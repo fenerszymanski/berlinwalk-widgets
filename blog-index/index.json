@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-28T07:40:55.442Z",
+  "updatedAt": "2026-11-28T21:52:29.523Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 480,
+  "totalPosts": 481,
   "toolsTotal": 400,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Berlin Hoodies: How to Find One That Says More Than BERLIN",
+      "slug": "berlin-hoodies",
+      "path": "/post/berlin-hoodies",
+      "url": "https://www.berlinwalk.com/post/berlin-hoodies",
+      "excerpt": "Most Berlin hoodies say only the name of the city. How to pick one that points at a real place, habit or joke, by the kind of person who will wear it, plus fabric, sizing and care.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-11-28T21:50:00.195Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_d972bcfcc1584f04beb9b74c34e1a002~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-hoodies-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_d972bcfcc1584f04beb9b74c34e1a002~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-hoodies-cover.jpg",
+      "alt": "Six Berlin hoodies side by side on cream: Teufelsberg, Zurückbleiben bitte, Brandenburger Tor, Fernsehturm Sleigh, Berlin Gaslaterne and Currywurst",
+      "relatedToolSlug": ""
+    },
+    {
       "title": "Berlin Mugs: How to Pick One That Actually Says Berlin",
       "slug": "berlin-mugs",
       "path": "/post/berlin-mugs",
@@ -1828,7 +1845,7 @@
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
       "topicLabel": "Living in Berlin",
-      "readTime": "7 min read",
+      "readTime": "8 min read",
       "publishedDate": "2026-11-27T20:12:08.874Z",
       "image": "https://static.wixstatic.com/media/5a08a3_b8a059a02d9947c0a091bc956aa7c071~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pariser-platz-sign-cover.jpg",
       "thumb": "https://static.wixstatic.com/media/5a08a3_b8a059a02d9947c0a091bc956aa7c071~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pariser-platz-sign-cover.jpg",
@@ -1959,7 +1976,7 @@
       "slug": "christmas-shipping-deadlines-berlin",
       "path": "/post/christmas-shipping-deadlines-berlin",
       "url": "https://www.berlinwalk.com/post/christmas-shipping-deadlines-berlin",
-      "excerpt": "Inside Germany you have until 21 December. A parcel leaving Europe has to go by 26 November. The Deutsche Post and DHL dates country by country, and the customs points that slow a gift down.",
+      "excerpt": "Inside Germany you have until 21 December, and parcels to Europe go by 14 December. Outside Europe the normal post has closed and DHL Express runs until 18 December. The Deutsche Post and DHL dates country by country, and the customs points that slow a gift down.",
       "category": "Living in Berlin",
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_1890d9d78f3f4bed8b19140dc3920437~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-alexanderplatz-market-night.jpg",
       "alt": "The Alexanderplatz Christmas market at night, with a lit wooden Christmas pyramid and stalls under strings of lights",
       "relatedToolSlug": "mitte-christmas-market-walk"
-    },
-    {
-      "title": "Tunnel 57: Where It Happened, Episode 7",
-      "slug": "where-it-happened-tunnel-57",
-      "path": "/post/where-it-happened-tunnel-57",
-      "url": "https://www.berlinwalk.com/post/where-it-happened-tunnel-57",
-      "excerpt": "Episode 7 of Where It Happened: a bakery basement on Bernauer Straße, a toilet hut in a courtyard on Strelitzer Straße, and the two nights in October 1964 when 57 people crawled under the Wall.",
-      "category": "Where It Happened",
-      "categorySlug": "where-it-happened",
-      "topic": "first-day",
-      "topicLabel": "First Day in Berlin",
-      "readTime": "13 min read",
-      "publishedDate": "2026-11-20T07:13:07.974Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_f7f23bf4fddd416d81b51497e93782a9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-tunnel-57-marker-1600.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_f7f23bf4fddd416d81b51497e93782a9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-tunnel-57-marker-1600.jpg",
-      "alt": "Metal plate in the grass reading Fluchttunnel, \"Tunnel 57\" 1964, marking the escape tunnel at Bernauer Straße",
-      "relatedToolSlug": ""
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T07:41:14.629Z",
+ "updatedAt": "2026-11-28T21:52:35.862Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "berlin-history",
  "categoryId": "5f58da11-347d-43f0-b3c3-2cb1cdeb7a79",
@@ -15,8 +15,8 @@
   "slug": "berlin-street-signs",
   "path": "/post/berlin-street-signs",
   "excerpt": "You walk past hundreds of Berlin street signs every week. Here is how to read all of one: the house-number plate, the two alphabets, the plaque underneath and the crossed-out old names. And how to get one with your own name on it.",
-  "minutes": 7,
-  "readTime": "7 min read",
+  "minutes": 8,
+  "readTime": "8 min read",
   "publishedDate": "2026-11-27T20:12:08.874Z",
   "alt": "The ornate street sign for Pariser Platz with the Berlin bear crest, with the Brandenburg Gate blurred behind it",
   "lead": "https://static.wixstatic.com/media/5a08a3_b8a059a02d9947c0a091bc956aa7c071~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
@@ -683,7 +683,7 @@
      "title": "Berlin Street Signs: How to Read the Name, the Numbers and the Plaque Underneath",
      "slug": "berlin-street-signs",
      "path": "/post/berlin-street-signs",
-     "minutes": 7,
+     "minutes": 8,
      "alt": "The ornate street sign for Pariser Platz with the Berlin bear crest, with the Brandenburg Gate blurred behind it",
      "thumb": "https://static.wixstatic.com/media/5a08a3_b8a059a02d9947c0a091bc956aa7c071~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "You walk past hundreds of Berlin street signs every week."
@@ -732,7 +732,7 @@
      "title": "Historical Aerial Photos of Berlin: How to Find Your Street",
      "slug": "historical-aerial-photos-berlin",
      "path": "/post/historical-aerial-photos-berlin",
-     "minutes": 6,
+     "minutes": 10,
      "alt": "Potsdamer Platz and the octagon of Leipziger Platz from above in 1928 and 2026, side by side at the same scale",
      "thumb": "https://static.wixstatic.com/media/5a08a3_8acbb84536bd46b6ae19b2cdcef6b576~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Berlin photographed almost the whole city from a plane in 1928 and again after the war, and the photos are free online."
