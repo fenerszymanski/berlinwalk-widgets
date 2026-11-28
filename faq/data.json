@@ -15009,5 +15009,35 @@
         "a": "Yes. They are **made to order**, and shipping is **free to Germany, the UK and the US**, with **€4.90** to the rest of the EU. So you can send one straight to family or friends abroad."
       }
     ]
+  },
+  "berlin-hoodies": {
+    "title": "Berlin Hoodies - FAQ",
+    "subtitle": "Which Berlin hoodie to give, what the fabric is and how sizing and shipping work.",
+    "items": [
+      {
+        "q": "What is a good Berlin hoodie to bring home as a souvenir?",
+        "a": "One that points at a real place, habit or joke instead of only spelling the city. A **platform announcement**, a **Späti** or a **landmark** you saw yourself works better than a hoodie with BERLIN in big letters, which looks the same in every city."
+      },
+      {
+        "q": "What are your Berlin hoodies made of?",
+        "a": "They are **Gildan Softstyle SF500** midweight fleece hoodies, **285 g/m²**, brushed on the inside with a cotton face and a classic fit. The mix is **80 percent cotton and 20 percent polyester**; Ring Spun Sports Grey is 75 and 25."
+      },
+      {
+        "q": "What sizes do they come in, and how do I pick one?",
+        "a": "Sizes run **S to 3XL**, and **S to 2XL** on the six Christmas designs. The product page gives flat measurements: in size M the hoodie is 73.7 cm long and 56 cm across half the chest. Lay a hoodie you already wear on the floor and compare."
+      },
+      {
+        "q": "Do you ship Berlin hoodies outside Germany?",
+        "a": "Yes. Every hoodie is **made to order**, and shipping is **free to Germany, the EU, the UK and the US**, checked at checkout on 28 November. Check the delivery estimate on the product page before you order a Christmas present."
+      },
+      {
+        "q": "How do I wash a printed hoodie?",
+        "a": "Wash **warm and inside out** with similar colours, use only non-chlorine bleach, and tumble dry at medium heat. **Do not iron** the print and **do not dry clean** it."
+      },
+      {
+        "q": "Is a small left-chest print or a big chest print better?",
+        "a": "It depends on the person. A **big chest print** is a statement and works for landmarks and lettering. A **small left-chest print**, like Zug fällt aus or Wegbier, is for someone who wants only people who know Berlin to get the joke."
+      }
+    ]
   }
 }
