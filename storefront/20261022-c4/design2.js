@@ -2,7 +2,7 @@ import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=cloth
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=unisex-product-names-20261122-v1';
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=poster-physical-20261129-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
-import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=berlin-bear-black-20261120-v1';
+import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=hoodie-portrait-cards-20261129-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-share-20261125-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=premium-totes-20261124-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';

@@ -14,8 +14,11 @@ export function apparelCardColors(product,native){
 export function apparelCardSelection(product,selected,native){const colors=apparelCardColors(product,native);return colors.includes(selected)?selected:colors.includes(product?.apparelMedia?.defaultColor)?product.apparelMedia.defaultColor:colors[0]||null;}
 export function apparelCardProduct(product,color){
  if(!apparelCardColors(product).includes(color))return product;
- const lead=product.apparelMedia.colors[color].lead;
+ const {lead,cardPhoto,productPagePhotos}=product.apparelMedia.colors[color];
+ const photo=product.apparelKind==='hoodie'&&Array.isArray(productPagePhotos)&&productPagePhotos.includes(cardPhoto)
+  ? product.apparelMedia.sharedGallery?.find(item=>item?.image===cardPhoto&&item.modelColor===color)
+  : null;
  const target=new URL(product.productUrl);target.searchParams.set('color',color);
- return {...product,image:lead.image,alt:lead.alt,productUrl:target.href,apparelMedia:{...product.apparelMedia,defaultColor:color}};
+ return {...product,image:lead.image,alt:lead.alt,productUrl:target.href,apparelMedia:{...product.apparelMedia,defaultColor:color},cardPhoto:photo||undefined};
 }
 export function colorName(color,german=false){return german?COLOR_SWATCHES[color]?.[1]||color:color;}

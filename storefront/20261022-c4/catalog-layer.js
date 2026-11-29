@@ -49,7 +49,8 @@ export function apparelMedia(product, color = product?.apparelMedia?.defaultColo
   const lead = media(entry?.lead) && entry.lead.kind === 'garmentPreview' ? entry.lead : null;
   const seen = new Set(lead ? [lead.image] : []);
   const colorGallery = list(entry?.gallery);
-  const sharedGallery = list(config.sharedGallery);
+  const studioPhotos = new Set(Object.values(config.colors || {}).flatMap(entry => list(entry?.productPagePhotos)));
+  const sharedGallery = list(config.sharedGallery).filter(item => !studioPhotos.has(item?.image) || item.modelColor === color);
   const galleryItems = config.firstImageFraming === 'print-detail'
     ? [...colorGallery, ...sharedGallery]
     : [...sharedGallery, ...colorGallery];
