@@ -12223,6 +12223,33 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_f805ccbf7fc8410e9d79aaeab202f885~mv2.png",
       "cmsItemId": "281217c3-8737-49fb-8a24-c4eabd8fdfa0"
+    },
+    {
+      "slug": "berlin-bear-finder",
+      "title": "Find Your Berlin Bear",
+      "lead": "Three taps about your baby, and the Berlin bear that fits points you to one place for today. Thirteen bears, thirteen everyday Berlin spots.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-bear-finder/",
+      "embedHeight": 820,
+      "hubCategory": "TripPlans",
+      "type": "Quiz",
+      "priority": 3,
+      "tags": [
+        "baby",
+        "family",
+        "berlin bear",
+        "stroller",
+        "berlin with a baby"
+      ],
+      "aliases": [
+        "berlin with a baby",
+        "berlin bear baby",
+        "baby day out berlin",
+        "berlin baby places"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_5b18dea655d7471085b923c4ad83e7ef~mv2.png",
+      "cmsItemId": "bad99cf8-8c59-4bb4-bb91-d072e6911e08"
     }
   ],
   "hubCategories": [
