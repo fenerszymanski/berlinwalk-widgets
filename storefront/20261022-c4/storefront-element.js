@@ -933,7 +933,7 @@
         const requestedColor=new URLSearchParams(location.search).get('color');
         const requestedMedia=apparel&&requestedColor?this.layer?.apparelMedia(product,requestedColor):null;
         const validColor=!!requestedMedia?.lead&&requestedMedia.unavailable===false&&rows.some(row=>row.inStock&&row.choices.Color===requestedColor);
-        const defaultColor=apparel?(validColor?requestedColor:product.apparelMedia?.defaultColor):null;
+        const defaultColor=apparel&&keys.includes('Color')?(validColor?requestedColor:product.apparelMedia?.defaultColor):null;
         const sizedRow=apparel&&size?rows.find(row=>row.inStock&&(!defaultColor||row.choices.Color===defaultColor)&&row.choices.Size===size):null;
         const defaultRow=defaultColor?rows.find(row=>row.inStock&&row.choices.Color===defaultColor)||rows.find(row=>row.choices.Color===defaultColor):null;
         const first=sizedRow||(defaultColor?defaultRow:posterRefresh(product)

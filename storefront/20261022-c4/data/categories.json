@@ -615,7 +615,14 @@
       "description": "Thirteen Berlin bear illustrations on white cotton baby T-shirts, size 12 months.",
       "allFilterLabel": "All baby T-shirts",
       "filters": [],
-      "detailLabel": "Product details"
+      "detailLabel": "Product details",
+      "shelf": {
+        "previewLimit": 6,
+        "featureBelowCount": 3,
+        "moreLabel": "All baby T-shirts",
+        "imageFit": "contain",
+        "order": 20
+      }
     }
   ],
   "fulfilments": [
