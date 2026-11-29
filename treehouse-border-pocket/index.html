@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treehouse Border Pocket</title>
+<meta name="description" content="Slide from 1961 to today on a small map of Bethaniendamm in Berlin and watch a wedge of East Berlin land west of the Wall become Osman Kalın's garden.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
+  .wg { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #f4f6ef; }
+  .wg-head { padding: 18px 18px 6px; }
+  .wg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .wg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .wg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
+  .slider { margin: 10px 12px 0; background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px 14px; }
+  .slider label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; color: #123D18; }
+  .slider label output { font-family: 'Merriweather', Georgia, serif; font-size: 26px; color: #1B5E20; }
+  input[type=range] { width: 100%; margin-top: 8px; accent-color: #1B5E20; height: 32px; cursor: pointer; }
+  input[type=range]:focus-visible { outline: 3px solid #1B5E20; outline-offset: 3px; border-radius: 6px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: #555c50; font-weight: 700; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .jump button { font-family: inherit; font-size: 12px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
+  .jump button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .jump button.on { background: #FFE600; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  svg text { paint-order: stroke; stroke: #FBF8EC; stroke-width: 5px; stroke-linejoin: round; }
+  svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #FBF8EC; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #20241d; margin-top: 8px; }
+  .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .cap { font-size: 11.5px; color: #43493f; padding-top: 6px; line-height: 1.45; }
+  .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .count { background: #f4f6ef; border-radius: 10px; padding: 8px 10px; }
+  .count b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #123D18; line-height: 1.2; }
+  .count span { font-size: 11px; color: #43493f; line-height: 1.35; display: block; }
+  .state { font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1B5E20; background: #f4f6ef; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+  .state b { color: #123D18; }
+  #log { list-style: none; }
+  #log li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.5; padding: 6px 0; border-bottom: 1px solid #e6ebdf; }
+  #log li:last-child { border-bottom: 0; }
+  #log .y { flex: 0 0 44px; font-weight: 800; color: #1B5E20; }
+  #log .soft { color: #3a4036; font-style: italic; }
+  #log li.new { background: #FFF9C4; border-radius: 6px; padding-left: 6px; margin-bottom: 3px; }
+  .empty { font-size: 12.5px; color: #555c50; }
+  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+    .slider { margin: 8px 8px 0; }
+    .wg-head h1 { font-size: 18px; }
+    svg text { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="wg">
+  <div class="wg-head">
+    <span class="wg-kick">Bethaniendamm · Kreuzberg / Mitte</span>
+    <h1>The treehouse border pocket</h1>
+    <p>A wedge of East Berlin land ended up on the western side of the Wall. Slide through the years and watch what happened to it.</p>
+  </div>
+  <div class="slider">
+    <label for="yr"><span>Year</span><output id="yrOut" for="yr">1961</output></label>
+    <input type="range" id="yr" min="1961" max="2026" step="1" value="1961" aria-describedby="stateText">
+    <div class="jump" role="group" aria-label="Jump to a year">
+      <button type="button" data-y="1961">1961</button>
+      <button type="button" data-y="1983">1983</button>
+      <button type="button" data-y="1990">1990</button>
+      <button type="button" data-y="2004">2004</button>
+      <button type="button" data-y="2026">Today</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>The corner, seen from above</h2>
+      <svg id="map" viewBox="0 0 600 430" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Schematic map of Bethaniendamm, St. Thomas church, Bethanien and the Engelbecken, with the district border, the Wall and the treehouse plot</title>
+      </svg>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#7fb3d5"></i>old canal strip</span>
+        <span><i style="background:#c62828;height:2px;border-top:2px dashed #c62828;background:none"></i>East/West border</span>
+        <span><i style="background:#5f6368;height:6px"></i>the Wall, 1961 to 1989</span>
+        <span><i style="background:#FFE600;border:1px solid #123D18;height:10px;width:12px"></i>the plot</span>
+      </div>
+      <p class="cap">Schematic and not to scale. Points placed from OpenStreetMap coordinates.</p>
+    </div>
+    <div class="panel">
+      <h2>What the year shows</h2>
+      <div class="counts">
+        <div class="count"><b id="cWall">0</b><span>years the Wall had stood</span></div>
+        <div class="count"><b id="cGarden">0</b><span>years since the garden began</span></div>
+      </div>
+      <p class="state" id="stateText" aria-live="polite"></p>
+      <h2>Events so far</h2>
+      <ul id="log"></ul>
+      <p class="cap">Italic lines are context or Kalın's own account, not dated records.</p>
+    </div>
+  </div>
+  <p class="foot">Sources: Berlin monument database (Landesdenkmalamt), Kreuzberger Chronik 2005, Luise-Nord and Tagesspiegel reports of June 2026, SPD group motion of 27 May 2026. Checked 29 November 2026. Kalın's account of the border guards is his own and not backed by documents.</p>
+</div>
+
+<script>
+(function () {
+  // Real coordinates (OpenStreetMap), projected to the SVG box.
+  var P = {
+    treehouse: [52.5062, 13.4272], thomas: [52.5054, 13.4262], bethanien: [52.5039, 13.4232],
+    engel: [52.5070, 13.4184], michael: [52.5083, 13.4182], heine: [52.5106, 13.4163], spree: [52.5103, 13.4318]
+  };
+  var BOX = { latMin: 52.5035, latMax: 52.5110, lonMin: 13.4150, lonMax: 13.4330 };
+  function xy(p) {
+    var x = (p[1] - BOX.lonMin) / (BOX.lonMax - BOX.lonMin) * 600;
+    var y = (BOX.latMax - p[0]) / (BOX.latMax - BOX.latMin) * 430;
+    return [Math.round(x), Math.round(y)];
+  }
+  var EVENTS = [
+    { y: 1961, t: 'The Wall goes up along the old canal strip, the border between Mitte (East) and Kreuzberg (West).' },
+    { y: 1961, t: 'It runs straighter than the border, so a wedge of about 350 m² of East Berlin ground is left outside it.', soft: true },
+    { y: 1980, t: 'Osman Kalın moves into a flat on Bethaniendamm facing the Wall.' },
+    { y: 1983, t: 'He starts clearing the rubbish and planting onions on the wedge (most sources say 1983).' },
+    { y: 1984, t: 'His account: border soldiers come through a door in the Wall, say the land is GDR, and later let him carry on.', soft: true },
+    { y: 1989, t: 'The Wall opens on 9 November.' },
+    { y: 1990, t: 'The Wall is taken down. The plot still belongs to Mitte, which wants it cleared.' },
+    { y: 1991, t: 'The house is set on fire and built up again.' },
+    { y: 2003, t: 'A second fire. Built up again.' },
+    { y: 2004, t: 'A boundary swap to Kreuzberg is announced and Kalın gets a permit to use the plot. The swap is never completed.' },
+    { y: 2018, t: 'Osman Kalın dies. His son Mehmet takes over; a museum plan is announced but never happens.' },
+    { y: 2026, t: 'Reports in June: the namesake tree is gone, the plot is fenced and closed to visitors.' },
+    { y: 2026, t: 'A motion to straighten the district border at Bethaniendamm is taken off the agenda.', soft: true }
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('map');
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function pts(list) { return list.map(function (p) { return xy(p).join(','); }).join(' '); }
+
+  // Static base layer
+  var canal = [[52.5030, 13.4190], P.engel, [52.5060, 13.4232], [52.5057, 13.4262], [52.5058, 13.4285], [52.5075, 13.4305], P.spree];
+  el('polyline', { points: pts(canal), fill: 'none', stroke: '#7fb3d5', 'stroke-width': 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.5 });
+  var border = el('polyline', { points: pts(canal), fill: 'none', stroke: '#c62828', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' });
+  var wallLine = [[52.5030, 13.4190], P.engel, [52.5062, 13.4232], [52.5067, 13.4262], [52.5069, 13.4285], [52.5075, 13.4305], P.spree];
+  var wall = el('polyline', { points: pts(wallLine), fill: 'none', stroke: '#5f6368', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  var plot = el('polygon', { points: pts([[52.5061, 13.4237], [52.5057, 13.4262], [52.5058, 13.4285], [52.5069, 13.4285], [52.5067, 13.4262]]), fill: '#d7ccc8', stroke: '#123D18', 'stroke-width': 1.5 });
+  var tp = xy(P.treehouse);
+  var house = el('rect', { x: tp[0] - 11, y: tp[1] - 12, width: 22, height: 19, rx: 2, fill: '#8d6e63', stroke: '#3e2723', 'stroke-width': 1.2 });
+  var tree = el('circle', { cx: tp[0] + 22, cy: tp[1] - 6, r: 12, fill: '#43a047', stroke: '#1B5E20', 'stroke-width': 1.2 });
+  var fence = el('rect', { x: tp[0] - 18, y: tp[1] - 22, width: 56, height: 36, rx: 4, fill: 'none', stroke: '#20241d', 'stroke-width': 2, 'stroke-dasharray': '3 3' });
+  function dot(p, r, fill) { var c = xy(p); return el('circle', { cx: c[0], cy: c[1], r: r, fill: fill, stroke: '#20241d', 'stroke-width': 1 }); }
+  function label(p, text, dx, dy, anchor) { var c = xy(p); var t = el('text', { x: c[0] + dx, y: c[1] + dy, 'font-size': 16, 'font-weight': 700, fill: '#20241d', 'text-anchor': anchor || 'start', 'font-family': 'Montserrat, sans-serif' }); t.textContent = text; return t; }
+  dot(P.thomas, 7, '#b5523b'); label(P.thomas, 'St. Thomas', -14, 32, 'middle');
+  dot(P.bethanien, 7, '#c9a227'); label(P.bethanien, 'Bethanien', -12, -6, 'end');
+  dot(P.michael, 6, '#b5523b'); label(P.michael, 'St. Michael', 12, -4);
+  dot(P.heine, 6, '#1565c0'); label(P.heine, 'U Heinrich-Heine-Str.', 10, 18);
+  var ec = xy(P.engel); el('ellipse', { cx: ec[0], cy: ec[1], rx: 22, ry: 12, fill: '#4fa3d9', stroke: '#1565c0', 'stroke-width': 1 });
+  label(P.engel, 'Engelbecken', 28, -22);
+  label([52.5103, 13.4318], 'Spree', -20, -10, 'end');
+  var mitte = el('text', { x: 260, y: 120, 'font-size': 17, 'font-weight': 800, fill: '#123D18', 'font-family': 'Montserrat, sans-serif' }); mitte.textContent = 'MITTE (East)';
+  var kreuz = el('text', { x: 320, y: 418, 'font-size': 17, 'font-weight': 800, fill: '#123D18', 'font-family': 'Montserrat, sans-serif' }); kreuz.textContent = 'KREUZBERG (West)';
+  var tag = el('text', { x: tp[0] - 70, y: tp[1] - 52, 'font-size': 15, 'font-weight': 800, fill: '#123D18', 'font-family': 'Montserrat, sans-serif' });
+
+  var range = document.getElementById('yr');
+  var out = document.getElementById('yrOut');
+  var logEl = document.getElementById('log');
+  var stateEl = document.getElementById('stateText');
+  var shown = [];   // events currently listed, in order
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.jump button'));
+
+  function stateFor(y) {
+    if (y < 1980) return { plot: 'rubbish', txt: '<b>' + y + ':</b> East Berlin land outside the Wall. Nobody from the East can reach it, and West Berlin may not touch it. It fills with rubbish and weeds.' };
+    if (y < 1983) return { plot: 'rubbish', txt: '<b>' + y + ':</b> Osman Kalın now looks at this strip from his window on Bethaniendamm.' };
+    if (y < 1990) return { plot: 'garden', txt: '<b>' + y + ':</b> A vegetable garden and a low hut, kept lower than the Wall, on GDR soil that you could only reach from the West.' };
+    if (y < 2018) return { plot: 'house', txt: '<b>' + y + ':</b> The Wall is gone, but the plot still belongs to Mitte on paper, and Kalın keeps building.' };
+    if (y < 2026) return { plot: 'house', txt: '<b>' + y + ':</b> His son Mehmet looks after the house and garden.' };
+    return { plot: 'fenced', txt: '<b>Today:</b> the tree is gone and the plot is fenced and closed. You can only look from the pavement.' };
+  }
+
+  function render(y, animate) {
+    out.textContent = y === 2026 ? 'Today' : String(y);
+    range.setAttribute('aria-valuetext', y === 2026 ? 'Today, 2026' : String(y));
+    var wallUp = y >= 1961 && y < 1990;
+    wall.setAttribute('opacity', wallUp ? 1 : 0.15);
+    wall.setAttribute('stroke-dasharray', y >= 1990 ? '2 6' : 'none');
+    var s = stateFor(y);
+    plot.setAttribute('fill', s.plot === 'rubbish' ? '#d7ccc8' : '#FFE600');
+    house.setAttribute('opacity', s.plot === 'rubbish' ? 0 : 1);
+    house.setAttribute('height', s.plot === 'garden' ? 10 : 19);
+    house.setAttribute('y', s.plot === 'garden' ? tp[1] - 3 : tp[1] - 12);
+    tree.setAttribute('opacity', s.plot === 'fenced' ? 0 : 1);
+    fence.setAttribute('opacity', s.plot === 'fenced' ? 1 : 0);
+    tag.textContent = s.plot === 'rubbish' ? 'the wedge' : (s.plot === 'fenced' ? 'fenced plot' : 'the garden');
+    stateEl.innerHTML = s.txt;
+
+    // Accumulate the log: add events up to y, remove those after y.
+    for (var i = shown.length - 1; i >= 0; i--) { if (shown[i].y > y) shown.splice(i, 1); }
+    var fresh = [];
+    EVENTS.forEach(function (e) { if (e.y <= y && shown.indexOf(e) === -1) { shown.push(e); fresh.push(e); } });
+    shown.sort(function (a, b) { return EVENTS.indexOf(a) - EVENTS.indexOf(b); });
+    logEl.innerHTML = '';
+    if (!shown.length) { var li0 = document.createElement('li'); li0.className = 'empty'; li0.textContent = 'Move the slider.'; logEl.appendChild(li0); }
+    shown.forEach(function (e) {
+      var li = document.createElement('li');
+      if (animate && fresh.indexOf(e) !== -1) li.className = 'new';
+      li.innerHTML = '<span class="y">' + e.y + '</span><span class="' + (e.soft ? 'soft' : '') + '"></span>';
+      li.lastChild.textContent = e.t;
+      logEl.appendChild(li);
+    });
+
+    // Running totals
+    var spans = [{ from: 1961, to: Math.min(y, 1989) }];
+    var wallYears = spans.reduce(function (total, sp) { return total + Math.max(0, sp.to - sp.from); }, 0);
+    var gardenTotal = y >= 1983 ? y - 1983 : 0;
+    document.getElementById('cWall').textContent = y >= 1990 ? '28, gone' : wallYears;
+    document.getElementById('cGarden').textContent = gardenTotal;
+    buttons.forEach(function (b) { b.classList.toggle('on', Number(b.getAttribute('data-y')) === y); b.setAttribute('aria-pressed', Number(b.getAttribute('data-y')) === y ? 'true' : 'false'); });
+  }
+
+  range.addEventListener('input', function () { render(Number(range.value), true); });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { range.value = b.getAttribute('data-y'); render(Number(range.value), true); }); });
+  render(1961, false);
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

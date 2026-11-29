@@ -12194,6 +12194,35 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_491be1928ce943d4b9a7fdd5fa4adf61~mv2.png",
       "cmsItemId": "b9b55ea1-c438-415d-a00d-8056d4464427"
+    },
+    {
+      "slug": "treehouse-border-pocket",
+      "title": "Treehouse Border Pocket",
+      "lead": "Slide from 1961 to today on a small map of Bethaniendamm and watch a wedge of East Berlin land, left on the western side of the Wall, become Osman Kalın's garden.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/treehouse-border-pocket/",
+      "embedHeight": 1150,
+      "hubCategory": "CultureLandmarks",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "kreuzberg",
+        "berlin-wall",
+        "history",
+        "tourist tips",
+        "mitte",
+        "garden"
+      ],
+      "aliases": [
+        "berlin wall treehouse",
+        "baumhaus an der mauer",
+        "osman kalin treehouse",
+        "treehouse berlin wall",
+        "bethaniendamm"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_f805ccbf7fc8410e9d79aaeab202f885~mv2.png",
+      "cmsItemId": "281217c3-8737-49fb-8a24-c4eabd8fdfa0"
     }
   ],
   "hubCategories": [
