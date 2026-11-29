@@ -114,12 +114,12 @@
    "approvalBusinessDays": 1,
    "bufferBusinessDays": 1,
    "productionShippingCalendarDays": [
-    5,
-    6
+    3,
+    5
    ],
-   "basis": "27 Nov 2026 read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), Berlin 10178 and Munich 80331: printed in Germany, DHL Parcel 5-6 calendar days (UPS Express Saver 5, DHL Express 5-6). Approval 1 business day: every sign is a Gelato DRAFT that Yusuf places by hand after checking the proof. +1 German delivery business day margin. AT, NL, PL also print in Germany (DHL Global Parcel 6-10 days); FR, GB and US print locally (FR 5-7, GB 5-7, US 10-11 with the standard method). Requote after 7 days. See output/production/berlin-sign-20261127/route/QUOTES_20261127.json.",
-   "quotedAt": "2026-11-27",
-   "validThrough": "2026-12-04"
+   "basis": "29 Nov 2026 read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), Berlin 10178 and Munich 80331: printed in Germany, DHL Parcel 3-4 calendar days quoted on a Sunday (UPS Express Saver 3, DHL Express 3-4); the 27 Nov quote, taken on a Friday evening, said 5-6 for the same arrival weekdays, so the real time is 2-3 working days after production starts. Range 3-5 calendar days: 3-4 as quoted, +1 so an approval late on a Thursday or Friday is still covered. Approval 1 business day: every sign is a Gelato DRAFT that Yusuf places by hand after checking the proof. +1 German delivery business day margin. AT, NL, PL also print in Germany (DHL Global Parcel 4-8 days); FR, GB and US print locally (FR 3-5, GB 4-5, US 8-9 with the standard method). Requote after 7 days. See output/store/delivery-requote-20261129/SIGN_QUOTES_20261129.json.",
+   "quotedAt": "2026-11-29",
+   "validThrough": "2026-12-06"
   },
   "gelato-calendar": {
       "provider": "Gelato",
