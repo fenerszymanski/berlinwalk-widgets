@@ -4556,6 +4556,18 @@
           "modelColor": "White",
           "modelColorDe": "Weiß",
           "pairedWith": "gallery-2e2333dd163202e794b62547.jpg"
+        },
+        {
+          "image": "gallery-9c7d79e87fd1773cccd808b0-1250px-q76.jpg",
+          "alt": "Woman looking left in a white Späti hoodie against a light grey studio wall. AI model visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-c00ced573b622bdc1df3f0b5-1250px-q76.jpg",
+          "alt": "Man looking left in a white Späti hoodie against a light grey studio wall. AI model visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         }
       ],
       "colors": {
@@ -4566,7 +4578,11 @@
             "sha256": "86493ff1effb47baa1fd0427ecaf4bd7a7afdaeacdbec19d184561b5c642cbd6",
             "alt": "Späti Hoodie in White, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-9c7d79e87fd1773cccd808b0-1250px-q76.jpg",
+            "gallery-c00ced573b622bdc1df3f0b5-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -7660,6 +7676,7 @@
     "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
     "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
     "group": "stories",
+    "alternativeProductId": "b8a29704-0786-40c4-aa61-aa0e06583536",
     "visualCreditsHtml": "<p>History references: Landesdenkmalamt Berlin, Großsiedlung Britz, and its Berlin Modernism housing estates overview, checked for my Hufeisensiedlung story.</p><p>Aerial reference: Geoportal Berlin / Senatsverwaltung, 2026 true orthophoto, truedop_2026, <a href=\"https://www.govdata.de/dl-de/zero-2-0\">Datenlizenz Deutschland Zero 2.0</a>. The building outline was checked against © OpenStreetMap contributors, <a href=\"https://www.openstreetmap.org/copyright\">Open Database Licence</a>; no measured outline was transferred into the artwork.</p><p>I interpreted the horseshoe as a painted top-down view. The pond is larger than in reality; the horseshoe, surrounding rows, paths, trees and colours are simplified. The artwork is not a map or a measured plan. It has no affiliation with UNESCO.</p>",
     "sizeImages": {
       "30x40 cm": "hufeisensiedlung-horseshoe-30x40.jpg"
@@ -7670,6 +7687,13 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
+    "roomImage": "hufeisensiedlung-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included",
+    "roomAlt": "The Hufeisensiedlung print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-thumb.jpg",
     "wixProductId": "684163ce-2c25-f8a9-9c7f-80a7f3038e05"
   },
   {
@@ -10840,5 +10864,34 @@
       }
     ],
     "wixProductId": "fe07550b-11f4-24fd-6ad7-8b6a15c66bbd"
+  },
+  {
+    "id": "pr-hufeisensiedlung",
+    "name": "Hufeisensiedlung",
+    "place": "Hufeisensiedlung · A horseshoe around water",
+    "image": "hufeisensiedlung-horseshoe-fullart.jpg",
+    "alt": "Painted top-down view of the Hufeisensiedlung horseshoe around a blue pond, with green gardens, red-roofed homes and the Hufeisensiedlung, Berlin footer.",
+    "typeLine": "PREMIUM MATTE · 200 GSM · UNFRAMED",
+    "wixProductId": "b8a29704-0786-40c4-aa61-aa0e06583536",
+    "group": "stories",
+    "alternativeProductId": "684163ce-2c25-f8a9-9c7f-80a7f3038e05",
+    "visualCreditsHtml": "<p>History references: Landesdenkmalamt Berlin, Großsiedlung Britz, and its Berlin Modernism housing estates overview, checked for my Hufeisensiedlung story.</p><p>Aerial reference: Geoportal Berlin / Senatsverwaltung, 2026 true orthophoto, truedop_2026, <a href=\"https://www.govdata.de/dl-de/zero-2-0\">Datenlizenz Deutschland Zero 2.0</a>. The building outline was checked against © OpenStreetMap contributors, <a href=\"https://www.openstreetmap.org/copyright\">Open Database Licence</a>; no measured outline was transferred into the artwork.</p><p>I interpreted the horseshoe as a painted top-down view. The pond is larger than in reality; the horseshoe, surrounding rows, paths, trees and colours are simplified. The artwork is not a map or a measured plan. It has no affiliation with UNESCO.</p>",
+    "sizeImages": {
+      "30x40 cm": "hufeisensiedlung-30x40.jpg",
+      "50x70 cm": "hufeisensiedlung-50x70.jpg"
+    },
+    "gallery": [
+      {
+        "image": "hufeisensiedlung-fullart.jpg",
+        "alt": "The complete Hufeisensiedlung artwork, without cropping."
+      }
+    ],
+    "roomImage": "hufeisensiedlung-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included",
+    "roomAlt": "The Hufeisensiedlung print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-thumb.jpg"
   }
 ]
