@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-29T09:39:15.472Z",
+  "updatedAt": "2026-11-29T10:44:41.425Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 482,
+  "totalPosts": 483,
   "toolsTotal": 401,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
+      "slug": "berlin-with-a-baby",
+      "path": "/post/berlin-with-a-baby",
+      "url": "https://www.berlinwalk.com/post/berlin-with-a-baby",
+      "excerpt": "Thirteen Berlin places for a day out with a baby, from the Oberbaum Bridge to a currywurst stop: which station has a lift, what to watch with a pram, one tip each, plus a baby gift from Berlin.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "5 min read",
+      "publishedDate": "2026-11-29T10:35:46.099Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+      "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
+      "relatedToolSlug": ""
+    },
+    {
       "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
       "slug": "berlin-wall-treehouse",
       "path": "/post/berlin-wall-treehouse",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_73b3bfd76e5740beb54bc7ee863af0f0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/06-wall-slab-leipziger-platz.jpg",
       "alt": "A brightly painted slab of the inner Berlin Wall standing on the lawn of Leipziger Platz with glass towers behind it",
       "relatedToolSlug": "leipziger-platz-look-for-walk"
-    },
+    }
+  ],
+  "allPosts": [
     {
-      "title": "Christmas Shipping Deadlines From Berlin: The Last Day to Post, Country by Country",
-      "slug": "christmas-shipping-deadlines-berlin",
-      "path": "/post/christmas-shipping-deadlines-berlin",
-      "url": "https://www.berlinwalk.com/post/christmas-shipping-deadlines-berlin",
-      "excerpt": "Inside Germany you have until 21 December, and parcels to Europe go by 14 December. Outside Europe the normal post has closed and DHL Express runs until 18 December. The Deutsche Post and DHL dates country by country, and the customs points that slow a gift down.",
+      "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
+      "slug": "berlin-with-a-baby",
+      "path": "/post/berlin-with-a-baby",
+      "url": "https://www.berlinwalk.com/post/berlin-with-a-baby",
+      "excerpt": "Thirteen Berlin places for a day out with a baby, from the Oberbaum Bridge to a currywurst stop: which station has a lift, what to watch with a pram, one tip each, plus a baby gift from Berlin.",
       "category": "Living in Berlin",
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
       "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-11-21T10:09:49.858Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_e3a96566150e409caef6688901451efd~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/07-dhl-van-snow-weissensee-dec2021.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_e3a96566150e409caef6688901451efd~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/07-dhl-van-snow-weissensee-dec2021.jpg",
-      "alt": "Yellow DHL delivery van with snow on its roof and bonnet parked on a snowy street in Berlin-Weißensee",
-      "relatedToolSlug": "christmas-post-send-by-line"
-    }
-  ],
-  "allPosts": [
+      "readTime": "5 min read",
+      "publishedDate": "2026-11-29T10:35:46.099Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+      "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
+      "relatedToolSlug": ""
+    },
     {
       "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
       "slug": "berlin-wall-treehouse",
