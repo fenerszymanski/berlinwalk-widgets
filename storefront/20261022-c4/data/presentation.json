@@ -5668,6 +5668,18 @@
           "image": "berlin-cliches-20261117/design-42-detail.png",
           "sha256": "6dea46f98198c59b88d95493e090d9edd694101deb1c6787b527c870591fe7cf",
           "alt": "ZUG FÄLLT AUS in three tightly stacked lines of bold condensed capitals."
+        },
+        {
+          "image": "gallery-75607b0d1d88982a95f73a11-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Zug fällt aus Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-57c0cedaa883f9efd8bf45d6-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Zug fällt aus Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -5709,7 +5721,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/zug-faellt-aus-hoodie--black.jpg",
             "alt": "Black hoodie pullover, left-chest print detail. Black Gildan SF500 hoodie with the Zug fällt aus design printed small on the left chest.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-75607b0d1d88982a95f73a11-1250px-q76.jpg",
+            "gallery-57c0cedaa883f9efd8bf45d6-1250px-q76.jpg"
+          ]
         },
         "Maroon": {
           "lead": {
@@ -6018,6 +6034,18 @@
           "image": "berlin-cliches-20261117/design-1-detail.png",
           "sha256": "b9a372ec62dea182cc2ec601fda446beaefa806ac7afd2a1aec9df35a2a9d40d",
           "alt": "A rear-facing bear holding a beer joins a queue at a döner counter."
+        },
+        {
+          "image": "gallery-349d5d0797c610bdd613b92e-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Döner Bear in the Queue Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-6f742c40a0252f258154883f-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Döner Bear in the Queue Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         }
       ],
       "colors": {
@@ -6046,7 +6074,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/doner-bear-queue-hoodie--white.jpg",
             "alt": "White hoodie pullover, left-chest print detail. White Gildan SF500 hoodie with the Döner Bear in the Queue design; A rear-facing bear holding a beer joins a queue at a döner counter.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-349d5d0797c610bdd613b92e-1250px-q76.jpg",
+            "gallery-6f742c40a0252f258154883f-1250px-q76.jpg"
+          ]
         },
         "Black": {
           "lead": {
@@ -6365,6 +6397,18 @@
           "image": "berlin-cliches-20261117/design-4-detail.png",
           "sha256": "ba33f732bf887668d5e488368d8e7a1a3f5e077c028acff35456ebc1d6d1004a",
           "alt": "A seated bear holding and eating a döner."
+        },
+        {
+          "image": "gallery-d365e94ad375aadb513dcc28-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Döner Bear Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-d8e09edc2da3a59466e51b6d-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Döner Bear Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -6412,7 +6456,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/doner-bear-eating-hoodie--black.jpg",
             "alt": "Black hoodie pullover, left-chest print detail. Black Gildan SF500 hoodie with the Döner Bear design; A seated bear holding and eating a döner.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-d365e94ad375aadb513dcc28-1250px-q76.jpg",
+            "gallery-d8e09edc2da3a59466e51b6d-1250px-q76.jpg"
+          ]
         },
         "Cocoa": {
           "lead": {
@@ -6717,6 +6765,18 @@
           "image": "berlin-cliches-20261117/design-15-detail.png",
           "sha256": "30d08e661f6bcfd82cc08a19169c8e8c00758a771d7f3161d201a9baa5f77adc",
           "alt": "A supermarket checkout with a banana, milk carton, card terminal and card above the handwritten words Mit Karte bitte."
+        },
+        {
+          "image": "gallery-bad49a84a15b22a664852f46-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Mit Karte bitte Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-20bad8c01f4e90995aa54827-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Mit Karte bitte Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -6757,7 +6817,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/mit-karte-bitte-hoodie--black.jpg",
             "alt": "Black hoodie pullover, left-chest print detail. Black Gildan SF500 hoodie with the Mit Karte bitte design; A supermarket checkout with a banana, milk carton, card terminal and card above the handwritten words Mit Karte bitte.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-bad49a84a15b22a664852f46-1250px-q76.jpg",
+            "gallery-20bad8c01f4e90995aa54827-1250px-q76.jpg"
+          ]
         },
         "Stone Blue": {
           "lead": {
@@ -7048,6 +7112,18 @@
           "image": "berlin-cliches-20261117/design-22-detail.png",
           "sha256": "388ea547c39a620506193201ef18437ac7f0cbfcbdafaf3c934e4f2776fc8dd9",
           "alt": "A cardboard giveaway box with books, a lamp and a mug, and a taped handwritten Zu verschenken note."
+        },
+        {
+          "image": "gallery-e5aabf413bdd4d7605c07fe6-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Zu verschenken Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-614251097a37cf821c02a06d-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Zu verschenken Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         }
       ],
       "colors": {
@@ -7076,7 +7152,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/zu-verschenken-hoodie--white.jpg",
             "alt": "White hoodie pullover, left-chest print detail. White Gildan SF500 hoodie with the Zu verschenken design; A cardboard giveaway box with books, a lamp and a mug, and a taped handwritten Zu verschenken note.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-e5aabf413bdd4d7605c07fe6-1250px-q76.jpg",
+            "gallery-614251097a37cf821c02a06d-1250px-q76.jpg"
+          ]
         },
         "Black": {
           "lead": {
@@ -7393,6 +7473,18 @@
           "image": "berlin-cliches-20261117/design-25-detail.png",
           "sha256": "87985d877e2390ac247c0757b364ba47491a34a8861b5140a7a5c46758900366",
           "alt": "A trash bin with YOU DESERVE BETTER. in three condensed lines, a bottle beside it and grass at its base."
+        },
+        {
+          "image": "gallery-c63ce1710472d27ea5ca9f98-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Pfand: You deserve better Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-9ea201d0e7f8b6196aceac33-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Pfand: You deserve better Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -7434,7 +7526,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/pfand-you-deserve-better-hoodie--black.jpg",
             "alt": "Black hoodie pullover, left-chest print detail. Black Gildan SF500 hoodie with the Pfand: You deserve better design; A trash bin with YOU DESERVE BETTER. in three condensed lines, a bottle beside it and grass at its base.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-c63ce1710472d27ea5ca9f98-1250px-q76.jpg",
+            "gallery-9ea201d0e7f8b6196aceac33-1250px-q76.jpg"
+          ]
         },
         "Forest Green": {
           "lead": {
@@ -7725,6 +7821,18 @@
           "image": "berlin-cliches-20261117/design-31-detail.png",
           "sha256": "895f839c4b58a5acac663f6f17bd9c27c87c5700958b97449a717dab0046f812",
           "alt": "A hand holding a bottle above motion marks, two footprints and the handwritten word Wegbier."
+        },
+        {
+          "image": "gallery-7eadb7dc63e325dd50a06982-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Wegbier Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-0a28e3f43e1bbc2d45cf0065-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Wegbier Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         }
       ],
       "colors": {
@@ -7753,7 +7861,11 @@
           "printDetail": {
             "image": "berlin-cliches-20261117/garment-details/wegbier-hoodie--white.jpg",
             "alt": "White hoodie pullover, left-chest print detail. White Gildan SF500 hoodie with the Wegbier design; A hand holding a bottle above motion marks, two footprints and the handwritten word Wegbier.. Digital mockup."
-          }
+          },
+          "productPagePhotos": [
+            "gallery-7eadb7dc63e325dd50a06982-1250px-q76.jpg",
+            "gallery-0a28e3f43e1bbc2d45cf0065-1250px-q76.jpg"
+          ]
         },
         "Black": {
           "lead": {
@@ -7904,6 +8016,18 @@
           "alt": "Two models wearing the Berlin Brutalism Hoodie in Black. Styling preview.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-3147d3eacf3c4c0d59c9438f-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Brutalism Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-aabedcefbffc777afdc93390-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Brutalism Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -7914,7 +8038,11 @@
             "sha256": "38b58f789fe297b7468b50d866055ee62a2a163dc26db4b92d52ad92236ec232",
             "alt": "Berlin Brutalism Hoodie in Black, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-3147d3eacf3c4c0d59c9438f-1250px-q76.jpg",
+            "gallery-aabedcefbffc777afdc93390-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -7951,6 +8079,18 @@
           "alt": "Two models wearing the Berlin East–West Hoodie in Sand. Styling preview.",
           "modelColor": "Sand",
           "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-761bc1524801c2a992d96bf7-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin East–West Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-b7becefbe222de26be126630-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin East–West Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
         }
       ],
       "colors": {
@@ -7961,7 +8101,11 @@
             "sha256": "00c0fa62dbfd8ddecb9b7b23f3b764025d6242e6edd77dbadd6f33676785a61f",
             "alt": "Berlin East–West Hoodie in Sand, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-761bc1524801c2a992d96bf7-1250px-q76.jpg",
+            "gallery-b7becefbe222de26be126630-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -7998,6 +8142,18 @@
           "alt": "Two models wearing the Berlin Spree Hoodie in Ring Spun Sports Grey. Styling preview.",
           "modelColor": "ring spun sports grey",
           "modelColorDe": "Sportgrau"
+        },
+        {
+          "image": "gallery-33a20dec427ec717ba555768-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Spree Hoodie in heather sport grey. AI studio visualization.",
+          "modelColor": "ring spun sports grey",
+          "modelColorDe": "Sportgrau meliert"
+        },
+        {
+          "image": "gallery-705df7172fff229eee358d20-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Spree Hoodie in heather sport grey. AI studio visualization.",
+          "modelColor": "ring spun sports grey",
+          "modelColorDe": "Sportgrau meliert"
         }
       ],
       "colors": {
@@ -8008,7 +8164,11 @@
             "sha256": "ad64a3e7393abb8cbfa965e99ec913e224c1ab2c154193936d825d1f5fe7a322",
             "alt": "Berlin Spree Hoodie in Ring Spun Sports Grey, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-33a20dec427ec717ba555768-1250px-q76.jpg",
+            "gallery-705df7172fff229eee358d20-1250px-q76.jpg"
+          ]
         }
       }
     },
