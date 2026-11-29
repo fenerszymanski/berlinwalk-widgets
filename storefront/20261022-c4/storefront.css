@@ -824,6 +824,9 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 /* All Explore placements share the same full-bleed 4:3 product photography. */
 :host([design2]) .d2-card .tile.d2-picture,:host([design2]) .tile.d2-picture{padding:0;aspect-ratio:4/3;background:#123d18}
 :host([design2]) .d2-card .tile.d2-picture img.tile-photo,:host([design2]) .tile.d2-picture img.tile-photo{inset:0;width:100%;height:100%;object-fit:cover}
+/* Product cards with a model portrait (hoodies, 29 Nov 2026): the same 3:4 frame as every other product card, so a row keeps one height (Yusuf: "preview boylarının eşitsizliği"). d2-picture alone stays 4:3 for the wide Explore pictures. */
+:host([design2]) .d2-card .tile.d2-picture.d2-portrait,:host([design2]) .tile.d2-picture.d2-portrait{aspect-ratio:3/4}
+:host([design2]) .tile.d2-picture.d2-portrait img.tile-photo{object-position:50% 0}
 /* A genuinely single eligible recommendation uses one column, also on phones. */
 
 
