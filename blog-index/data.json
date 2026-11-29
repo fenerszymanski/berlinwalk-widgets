@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-28T21:52:29.523Z",
+  "updatedAt": "2026-11-29T09:39:15.472Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 481,
-  "toolsTotal": 400,
+  "totalPosts": 482,
+  "toolsTotal": 401,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
+      "slug": "berlin-wall-treehouse",
+      "path": "/post/berlin-wall-treehouse",
+      "url": "https://www.berlinwalk.com/post/berlin-wall-treehouse",
+      "excerpt": "A crooked wooden house on Bethaniendamm stands on East Berlin land that ended up on the western side of the Wall. Here is its story, what changed this year and the walk I would do around it.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "history-myths",
+      "topicLabel": "Berlin History & Myths",
+      "readTime": "7 min read",
+      "publishedDate": "2026-11-29T09:36:23.039Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
+      "alt": "The two-storey wooden treehouse at the Berlin Wall on Bethaniendamm in low sun, with a bare tree in front and a sign reading Baumhaus an der Mauer",
+      "relatedToolSlug": "treehouse-border-pocket"
+    },
+    {
       "title": "Berlin Hoodies: How to Find One That Says More Than BERLIN",
       "slug": "berlin-hoodies",
       "path": "/post/berlin-hoodies",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_e3a96566150e409caef6688901451efd~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/07-dhl-van-snow-weissensee-dec2021.jpg",
       "alt": "Yellow DHL delivery van with snow on its roof and bonnet parked on a snowy street in Berlin-Weißensee",
       "relatedToolSlug": "christmas-post-send-by-line"
-    },
-    {
-      "title": "Christmas Markets in Mitte: One Evening Walk, in the Order They Close",
-      "slug": "christmas-markets-in-mitte",
-      "path": "/post/christmas-markets-in-mitte",
-      "url": "https://www.berlinwalk.com/post/christmas-markets-in-mitte",
-      "excerpt": "Five Christmas markets sit on one 3 km line through Mitte, but they do not close at the same time. Which to start with on a weekday, a Saturday or Christmas Eve, and where to finish.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "practical",
-      "topicLabel": "Practical Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-11-20T10:04:52.195Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_1890d9d78f3f4bed8b19140dc3920437~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-alexanderplatz-market-night.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_1890d9d78f3f4bed8b19140dc3920437~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-alexanderplatz-market-night.jpg",
-      "alt": "The Alexanderplatz Christmas market at night, with a lit wooden Christmas pyramid and stalls under strings of lights",
-      "relatedToolSlug": "mitte-christmas-market-walk"
     }
   ],
   "allPosts": [
+    {
+      "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
+      "slug": "berlin-wall-treehouse",
+      "path": "/post/berlin-wall-treehouse",
+      "url": "https://www.berlinwalk.com/post/berlin-wall-treehouse",
+      "excerpt": "A crooked wooden house on Bethaniendamm stands on East Berlin land that ended up on the western side of the Wall. Here is its story, what changed this year and the walk I would do around it.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "history-myths",
+      "topicLabel": "Berlin History & Myths",
+      "readTime": "7 min read",
+      "publishedDate": "2026-11-29T09:36:23.039Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
+      "alt": "The two-storey wooden treehouse at the Berlin Wall on Bethaniendamm in low sun, with a bare tree in front and a sign reading Baumhaus an der Mauer",
+      "relatedToolSlug": "treehouse-border-pocket"
+    },
     {
       "title": "Berlin Hoodies: How to Find One That Says More Than BERLIN",
       "slug": "berlin-hoodies",
