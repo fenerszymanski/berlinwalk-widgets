@@ -8205,6 +8205,18 @@
           "alt": "Two models wearing the Berlin Plattenbau Hoodie in Black. Styling preview.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-cd5f9f772e0da06affc0476a-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Plattenbau Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-118ac488809a1e4857e766b3-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Plattenbau Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -8215,7 +8227,11 @@
             "sha256": "57664e63ce2616b5deb041b9b28e532ed7a068079dd6616db79f3078b5a222f0",
             "alt": "Berlin Plattenbau Hoodie in Black, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-cd5f9f772e0da06affc0476a-1250px-q76.jpg",
+            "gallery-118ac488809a1e4857e766b3-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8252,6 +8268,18 @@
           "alt": "Two models wearing the Berlin Litfaß Hoodie in White. Styling preview.",
           "modelColor": "White",
           "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-3bd32e8d2ee531e1e2b63bf0-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Litfaß Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-3f7e710fdfc448770e56dc80-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Litfaß Hoodie in white. AI studio visualization.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         }
       ],
       "colors": {
@@ -8262,7 +8290,11 @@
             "sha256": "c4d92f49a8354fde7fce46fcc19a06d99ac263e13e9ba64467ebc8289dec08a9",
             "alt": "Berlin Litfaß Hoodie in White, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-3bd32e8d2ee531e1e2b63bf0-1250px-q76.jpg",
+            "gallery-3f7e710fdfc448770e56dc80-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8299,6 +8331,18 @@
           "alt": "Two models wearing the Berlin Bierpinsel Hoodie in Charcoal. Styling preview.",
           "modelColor": "Charcoal",
           "modelColorDe": "Anthrazit"
+        },
+        {
+          "image": "gallery-ddac88369832489badb1758e-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Bierpinsel Hoodie in charcoal. AI studio visualization.",
+          "modelColor": "Charcoal",
+          "modelColorDe": "Anthrazit"
+        },
+        {
+          "image": "gallery-05201fb729a0641fd24c71b4-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Bierpinsel Hoodie in charcoal. AI studio visualization.",
+          "modelColor": "Charcoal",
+          "modelColorDe": "Anthrazit"
         }
       ],
       "colors": {
@@ -8309,7 +8353,11 @@
             "sha256": "905c783ef76ef7ba2248bc4b98a76eb68789e075f669a9c07355643de9202c4b",
             "alt": "Berlin Bierpinsel Hoodie in Charcoal, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-ddac88369832489badb1758e-1250px-q76.jpg",
+            "gallery-05201fb729a0641fd24c71b4-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8346,6 +8394,18 @@
           "alt": "Two models wearing the Berliner Gehweg Hoodie in Sand. Styling preview.",
           "modelColor": "Sand",
           "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-6abd3939015f16e77a256904-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berliner Gehweg Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-5b5c8d6fd4e6e270f09a13b9-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berliner Gehweg Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
         }
       ],
       "colors": {
@@ -8356,7 +8416,11 @@
             "sha256": "c920c326815a9879694c06d4a5937fa54cbf35d4839c5474d7d45684ebe6122e",
             "alt": "Berliner Gehweg Hoodie in Sand, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-6abd3939015f16e77a256904-1250px-q76.jpg",
+            "gallery-5b5c8d6fd4e6e270f09a13b9-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8393,6 +8457,18 @@
           "alt": "Two models wearing the Berlin Gaslaterne Hoodie in Maroon. Styling preview.",
           "modelColor": "Maroon",
           "modelColorDe": "Weinrot"
+        },
+        {
+          "image": "gallery-3273ff17440927ba4f470d8f-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Gaslaterne Hoodie in maroon. AI studio visualization.",
+          "modelColor": "Maroon",
+          "modelColorDe": "Bordeaux"
+        },
+        {
+          "image": "gallery-f2fd6c06b0c59d553430ee13-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Gaslaterne Hoodie in maroon. AI studio visualization.",
+          "modelColor": "Maroon",
+          "modelColorDe": "Bordeaux"
         }
       ],
       "colors": {
@@ -8403,7 +8479,11 @@
             "sha256": "e7878a2ef8628a5ef6681a7ba7977f3919294b0b5fda0adf911ff5d7af58e126",
             "alt": "Berlin Gaslaterne Hoodie in Maroon, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-3273ff17440927ba4f470d8f-1250px-q76.jpg",
+            "gallery-f2fd6c06b0c59d553430ee13-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8440,6 +8520,18 @@
           "alt": "Two models wearing the Brandenburger Tor Berlin Hoodie in Sand. Styling preview.",
           "modelColor": "Sand",
           "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-1aa8f045f06e3b453c69e014-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Brandenburger Tor Berlin Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "gallery-f0fb713a708dc1d668fa77ef-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Brandenburger Tor Berlin Hoodie in sand. AI studio visualization.",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
         }
       ],
       "colors": {
@@ -8450,7 +8542,11 @@
             "sha256": "4bc308eaffba10e85b9fe67f13b77a74edeb65e9e49d3f38596060943c053046",
             "alt": "Brandenburger Tor Berlin Hoodie in Sand, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-1aa8f045f06e3b453c69e014-1250px-q76.jpg",
+            "gallery-f0fb713a708dc1d668fa77ef-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8481,6 +8577,18 @@
           "image": "berlin-hoodies-20261120/berlin-bear-map-hoodie-detail.png",
           "sha256": "6408972750a6147c25534b04cf723975b2b33a6c38623b417c573d92fda50249",
           "alt": "Close-up of the cinnamon Berlin bear holding a folded city map under cream BERLIN lettering on a forest green fabric background."
+        },
+        {
+          "image": "gallery-33f4337f30fbaeadb01e93c5-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Bear Map Hoodie in forest green. AI studio visualization.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "gallery-1388507c7c8737e79e8735ad-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Bear Map Hoodie in forest green. AI studio visualization.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
         }
       ],
       "colors": {
@@ -8491,7 +8599,11 @@
             "sha256": "97f1bae9cbed875b7dabcc5f19b06fa4dfb2c1a9a374b6c68e68a4d826946ad3",
             "alt": "Berlin Bear Map Hoodie in Forest Green, actual Gelato garment preview"
           },
-          "gallery": []
+          "gallery": [],
+          "productPagePhotos": [
+            "gallery-33f4337f30fbaeadb01e93c5-1250px-q76.jpg",
+            "gallery-1388507c7c8737e79e8735ad-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8528,6 +8640,18 @@
           "alt": "Two models wearing the Berlin Bear Map Hoodie in Black. Styling preview.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-16eefb381b6338829840d7dd-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin Bear Map Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-dad5f0bdabc23de1be814996-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin Bear Map Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -8546,7 +8670,11 @@
             "alt": "Berlin Bear Map Hoodie in Black, worn at a café table, short looping video.",
             "fit": "cover",
             "position": "50% 20%"
-          }
+          },
+          "productPagePhotos": [
+            "gallery-16eefb381b6338829840d7dd-1250px-q76.jpg",
+            "gallery-dad5f0bdabc23de1be814996-1250px-q76.jpg"
+          ]
         }
       }
     },
@@ -8583,6 +8711,18 @@
           "alt": "Two models wearing the Berlin & Cölln 1652 Hoodie in Black. Styling preview.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-32642f9ada334ce1e0a60383-1250px-q76.jpg",
+          "alt": "Woman facing slightly left in the Berlin & Cölln 1652 Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-4ef81624cd65f2ee3a13aded-1250px-q76.jpg",
+          "alt": "Man facing slightly left in the Berlin & Cölln 1652 Hoodie in black. AI studio visualization.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -8600,7 +8740,11 @@
             "thumb": "apparel-samples-20261127/berlin-colln-1652-hoodie-black-light-v2-thumb.jpg",
             "alt": "Close-up of the Berlin & Cölln 1652 map print and front pocket on a black hoodie.",
             "fit": "contain"
-          }
+          },
+          "productPagePhotos": [
+            "gallery-32642f9ada334ce1e0a60383-1250px-q76.jpg",
+            "gallery-4ef81624cd65f2ee3a13aded-1250px-q76.jpg"
+          ]
         }
       }
     },
