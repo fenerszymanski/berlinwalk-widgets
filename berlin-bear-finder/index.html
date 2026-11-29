@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find your Berlin bear</title>
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Montserrat, Arial, sans-serif; background: #FFFFFF; color: #212121; padding: 10px; }
+  .bf { background: #F3F0E7; border-radius: 28px; padding: 20px 16px 22px; border: 2px solid #DCE8C8; }
+  .bf h2 { font-size: 30px; line-height: 1.1; color: #1B5E20; }
+  .bf .lead { font-size: 16px; line-height: 1.5; margin-top: 8px; color: #3b463b; }
+  .dots { display: flex; gap: 8px; margin: 16px 0 6px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: #DCE8C8; }
+  .dots i.on { background: #1B5E20; }
+  .q h3 { font-size: 26px; line-height: 1.15; color: #123D18; margin: 10px 0 12px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { font: inherit; font-size: 18px; font-weight: 700; text-align: left; background: #fff; color: #123D18; border: 3px solid #fff; border-radius: 22px; padding: 14px 16px; cursor: pointer; min-height: 64px; box-shadow: 0 2px 0 #cfd8bd; }
+  .opt small { display: block; font-size: 16px; font-weight: 500; color: #4E5A4E; margin-top: 2px; }
+  .opt:hover { border-color: #FFE600; }
+  .opt:focus-visible, .btn:focus-visible, .tile:focus-visible, .link:focus-visible { outline: 4px solid #1B5E20; outline-offset: 3px; }
+  .res { display: none; }
+  .res.show { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .res.show { animation: none; } }
+  .card { background: #fff; border-radius: 26px; padding: 14px; text-align: center; }
+  .card img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 20px; }
+  .kick { font-size: 16px; font-weight: 700; color: #4E5A4E; margin-top: 10px; }
+  .card h3 { font-size: 30px; line-height: 1.1; color: #1B5E20; margin: 4px 0 8px; }
+  .tip { font-size: 17px; line-height: 1.5; text-align: left; background: #F2F8E8; border-radius: 16px; padding: 12px 14px; }
+  .tip b { color: #123D18; }
+  .btns { display: grid; gap: 10px; margin-top: 12px; }
+  .btn { display: block; font: inherit; font-size: 18px; font-weight: 800; text-align: center; text-decoration: none; border-radius: 999px; padding: 14px 18px; cursor: pointer; border: 3px solid #FFE600; background: #FFE600; color: #123D18; min-height: 54px; }
+  .btn.alt { background: #fff; border-color: #1B5E20; color: #1B5E20; }
+  .all { margin-top: 16px; }
+  .grid { display: none; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .grid.show { display: grid; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .tile { font: inherit; font-size: 16px; font-weight: 700; color: #123D18; background: #fff; border: 3px solid #fff; border-radius: 20px; padding: 8px 8px 10px; cursor: pointer; text-align: center; }
+  .tile img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 6px; }
+  .tile[aria-current="true"] { border-color: #1B5E20; }
+</style>
+</head>
+<body>
+<div class="bf" id="bf">
+  <h2>Find your Berlin bear</h2>
+  <p class="lead">Three taps about your baby. The bear that fits points you to one Berlin place for today.</p>
+  <div id="quiz" class="q">
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h3 id="qt" tabindex="-1"></h3>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="all">
+    <button class="btn alt" id="toggle" type="button" aria-expanded="false" aria-controls="grid">Show all 13 bears</button>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<script src="bears.js"></script>
+<script>
+(function () {
+  var B = window.BearFinder, ans = {}, step = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var quiz = $('quiz'), res = $('res');
+
+  function renderQ() {
+    var q = B.QUESTIONS[step];
+    $('qt').textContent = q.title;
+    var d = $('dots').children;
+    for (var i = 0; i < d.length; i++) d[i].className = i <= step ? 'on' : '';
+    var o = $('opts'); o.innerHTML = '';
+    q.options.forEach(function (op) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = '<span></span><small></small>';
+      b.firstChild.textContent = op.label; b.lastChild.textContent = op.hint;
+      b.addEventListener('click', function () {
+        ans[q.id] = op.v;
+        if (step < B.QUESTIONS.length - 1) { step++; renderQ(); $('qt').focus({ preventScroll: true }); }
+        else showResult(B.pickBear(ans), true);
+      });
+      o.appendChild(b);
+    });
+  }
+
+  function showResult(b, fromQuiz) {
+    quiz.style.display = 'none';
+    res.className = 'res show';
+    res.innerHTML = '';
+    var card = document.createElement('div'); card.className = 'card';
+    var img = document.createElement('img'); img.src = b.img; img.alt = b.alt; img.width = 640; img.height = 640;
+    var k = document.createElement('p'); k.className = 'kick'; k.textContent = fromQuiz ? 'Your bear today' : 'The bear for';
+    var h = document.createElement('h3'); h.textContent = b.place; h.id = 'resh'; h.tabIndex = -1;
+    var t = document.createElement('p'); t.className = 'tip'; t.innerHTML = '<b>The bear\'s tip:</b> ';
+    t.appendChild(document.createTextNode(b.tip));
+    var btns = document.createElement('div'); btns.className = 'btns';
+    var a = document.createElement('a'); a.className = 'btn link'; a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'See the ' + b.place + ' bear T-shirt';
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'btn alt'; r.textContent = 'Start again';
+    r.addEventListener('click', function () { ans = {}; step = 0; res.className = 'res'; quiz.style.display = ''; markCurrent(null); renderQ(); });
+    btns.appendChild(a); btns.appendChild(r);
+    card.appendChild(img); card.appendChild(k); card.appendChild(h); card.appendChild(t); card.appendChild(btns);
+    res.appendChild(card);
+    markCurrent(b.key);
+    h.focus({ preventScroll: true });
+    res.scrollIntoView({ block: 'nearest' });
+  }
+
+  function markCurrent(key) {
+    var ts = $('grid').children;
+    for (var i = 0; i < ts.length; i++) ts[i].setAttribute('aria-current', ts[i].getAttribute('data-key') === key ? 'true' : 'false');
+  }
+
+  B.BEARS.forEach(function (b) {
+    var t = document.createElement('button'); t.type = 'button'; t.className = 'tile'; t.setAttribute('data-key', b.key);
+    var im = document.createElement('img'); im.src = b.img; im.alt = ''; im.loading = 'lazy'; im.width = 640; im.height = 640;
+    t.appendChild(im); t.appendChild(document.createTextNode(b.place));
+    t.addEventListener('click', function () { showResult(b, false); });
+    $('grid').appendChild(t);
+  });
+  $('toggle').addEventListener('click', function () {
+    var g = $('grid'), on = !g.classList.contains('show');
+    g.classList.toggle('show', on);
+    this.setAttribute('aria-expanded', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide all 13 bears' : 'Show all 13 bears';
+  });
+  renderQ();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
