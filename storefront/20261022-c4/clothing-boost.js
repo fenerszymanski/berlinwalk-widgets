@@ -115,7 +115,8 @@ export function secondItemsHtml({de = false, esc, cards, now} = {}) {
 // Gildan SF500 spec sheet), which Gelato's own garment data confirms within its stated 2.5 cm tolerance; receipt output/store/clothing-page-boost-20261121/size-guides/.
 // Rows are [size, body length, half chest]: length from the highest shoulder point to the hem, chest as the width across the chest, laid flat.
 export const SIZE_CHARTS = Object.freeze({
-  'baby-tee': Object.freeze({kind:'tee',rows:Object.freeze([['12M',34.2,27.9]])}),
+  // Baby T-shirt: Gelato's own garment data (product API dimensions Length / Half Chest, 29 Nov 2026), four sizes since 29 Nov 2026.
+  'baby-tee': Object.freeze({kind:'babytee',rows:Object.freeze([['6 months',31.7,25.4],['12 months',34.2,27.9],['18 months',36.7,30.5],['24 months',39.3,33.0]])}),
   'classic-tee': Object.freeze({kind: 'tee', rows: Object.freeze([["S",71.1,45.7],["M",73.7,50.8],["L",76.2,55.9],["XL",78.7,61.0],["2XL",81.3,66.0],["3XL",83.8,71.1]])}),
   'premium-tee': Object.freeze({kind: 'tee', rows: Object.freeze([["S",71.1,45.7],["M",73.7,50.8],["L",76.2,55.9],["XL",78.7,61.0],["2XL",81.3,66.0],["3XL",83.8,71.1]])}),
   'hoodie-sf500': Object.freeze({kind: 'hoodie', rows: Object.freeze([["S",71.1,50.8],["M",73.7,55.9],["L",76.2,61.0],["XL",78.7,66.0],["2XL",81.3,71.1],["3XL",83.8,76.2]])})
@@ -126,16 +127,16 @@ export function sizeChartFor(product) {
   return key ? {id: key, ...SIZE_CHARTS[key]} : null;
 }
 const SIZE_TEXT = Object.freeze({
-  en: {title: 'Size guide', size: 'Size', length: 'Length (cm)', chest: 'Chest width (cm)', tee: 'T-shirt', hoodie: 'hoodie',
-    note: kind => `Measured flat, in cm. Length runs from the highest point of the shoulder to the hem. Chest width is straight across the chest, so double it for the full chest. Lay a ${kind} that fits you on a table and compare. Measurements can vary by up to 2.5 cm.`},
-  de: {title: 'Größentabelle', size: 'Größe', length: 'Länge (cm)', chest: 'Brustbreite (cm)', tee: 'T-Shirt', hoodie: 'Hoodie',
-    note: kind => `Flach gemessen, in cm. Die Länge reicht vom höchsten Punkt der Schulter bis zum Saum. Die Brustbreite wird quer über der Brust gemessen, für den ganzen Brustumfang verdoppeln. Lege ein ${kind}, das dir passt, flach hin und vergleiche. Die Maße können um bis zu 2,5 cm abweichen.`}
+  en: {title: 'Size guide', size: 'Size', length: 'Length (cm)', chest: 'Chest width (cm)', tee: 'T-shirt', hoodie: 'hoodie', babytee: 'baby T-shirt',
+    note: kind => kind === 'baby T-shirt' ? `Measured flat, in cm. Length runs from the highest point of the shoulder to the hem. Chest width is straight across the chest. Lay a baby T-shirt that fits your baby on a table and compare. Measurements can vary by up to 2.5 cm.` : `Measured flat, in cm. Length runs from the highest point of the shoulder to the hem. Chest width is straight across the chest, so double it for the full chest. Lay a ${kind} that fits you on a table and compare. Measurements can vary by up to 2.5 cm.`},
+  de: {title: 'Größentabelle', size: 'Größe', length: 'Länge (cm)', chest: 'Brustbreite (cm)', tee: 'T-Shirt', hoodie: 'Hoodie', babytee: 'Baby-T-Shirt',
+    note: kind => kind === 'Baby-T-Shirt' ? `Flach gemessen, in cm. Die Länge reicht vom höchsten Punkt der Schulter bis zum Saum. Die Brustbreite wird quer über der Brust gemessen. Lege ein Baby-T-Shirt, das deinem Baby passt, flach hin und vergleiche. Die Maße können um bis zu 2,5 cm abweichen.` : `Flach gemessen, in cm. Die Länge reicht vom höchsten Punkt der Schulter bis zum Saum. Die Brustbreite wird quer über der Brust gemessen, für den ganzen Brustumfang verdoppeln. Lege ein ${kind}, das dir passt, flach hin und vergleiche. Die Maße können um bis zu 2,5 cm abweichen.`}
 });
 export function sizeGuideHtml({product, de = false, esc} = {}) {
   const chart = sizeChartFor(product);
   if (!chart) return '';
   const t = SIZE_TEXT[de ? 'de' : 'en'], num = value => de ? value.toFixed(1).replace('.', ',') : value.toFixed(1);
-  const rows = chart.rows.map(([size, length, chest]) => `<tr><th scope="row">${esc(size)}</th><td>${num(length)}</td><td>${num(chest)}</td></tr>`).join('');
+  const rows = chart.rows.map(([size, length, chest]) => `<tr><th scope="row">${esc(de ? size.replace(/ months$/, ' Monate') : size)}</th><td>${num(length)}</td><td>${num(chest)}</td></tr>`).join('');
   return `<details class="bw-size-guide bw-raw" data-size-guide="${esc(chart.id)}"><summary>${esc(t.title)}</summary><div class="bw-size-body"><table><caption class="sr-only">${esc(t.title)}</caption><thead><tr><th scope="col">${esc(t.size)}</th><th scope="col">${esc(t.length)}</th><th scope="col">${esc(t.chest)}</th></tr></thead><tbody>${rows}</tbody></table><p>${esc(t.note(t[chart.kind]))}</p></div></details>`;
 }
 
