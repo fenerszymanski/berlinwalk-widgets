@@ -1475,16 +1475,52 @@
       if(live){catalogue=this.catalogue;model=this.model;}
       else{if(this.catalogue||this.giftSnapshotUsable())return null;const sale=!this.catalogSnapshotUsable();if(sale&&!this.saleSnapshotUsable(route.productId))return null;model=sale?this.saleEarlyModel():this.skeletonCatalog();if(this.earlyCatalogueSource!==this.catalogSnapshot){this.earlyCatalogueSource=this.catalogSnapshot;this.earlyCatalogue={products:this.catalogSnapshot.products.filter(p=>p.visible===true)};}catalogue=this.earlyCatalogue;}
       const product=model?.products.find(p=>p.wixProductId===route.productId),native=catalogue.products.find(p=>p.productId===route.productId);
-      if(!product||!native||product.group!=='apparel'||product.unavailable||native.requiresOptions!==true||!Array.isArray(native.variants)||!native.variants.length)return null;
-      return {catalogue,model,product,native,live,context:this.context?.mode==='product'&&this.context.productId===route.productId?this.context:{...this.context,mode:'product',productId:route.productId}};
+      const kind=product&&native&&!product.unavailable?this.earlyKind(product,native,route):'';if(!kind)return null;
+      if(!live&&product.group!=='apparel'&&!native.earlyText)return null;
+      return {catalogue,model,product,native,live,kind,context:this.context?.mode==='product'&&this.context.productId===route.productId?this.context:{...this.context,mode:'product',productId:route.productId}};
+    }
+    // Early poster view (29 Nov 2026, Yusuf: "poster sayfalarında da aynısını yapalım"). Printed posters and mugs ('options': size, paper or colour rows, the same "Add to cart" as clothing) and
+    // standard digital posters ('direct': one price, one button) are drawn early too. Their story and info rows come from Wix, which our catalogue copy does not carry, so the hourly copy job writes one
+    // small file per product (product-text/<id>.json: description and additional info, what every visitor reads on the page) and the page fetches the one it needs. The personalised pages
+    // (1928, 1979, sign, calendar, gifts) keep their own loading views.
+    earlyKind(product,native,route) {
+      const options=native.requiresOptions===true&&Array.isArray(native.variants)&&native.variants.length>0;
+      if(product.group==='apparel')return options?'options':'';
+      if(this.ysEarlyKind(route)||this.gift?.isGiftId(native.productId)||native.productId===CALENDAR_PRODUCT_ID||native.productId===this.signMod?.SIGN_ID||/^(?:ys|personalised)/.test(product.group||''))return '';
+      if(native.posterOptions===true&&options)return 'options';
+      return product.group&&product.kind==='digital'&&native.requiresOptions===false&&native.directAddAllowed===true?'direct':'';
+    }
+    // The product whose text file the loading view needs, or null. Only from the copy: once the live catalogue is here it brings the text itself.
+    earlyTextProduct(route=this.skeletonRoute()) {
+      if(this.revealed||this.hidden||this.catalogue||!this.layer||!this.presentation||route.mode!=='product'||!route.productId||PRODUCT_VIEW_ALIASES[route.productId]||this.giftSnapshotUsable())return null;
+      if(!this.catalogSnapshotUsable()&&!this.saleSnapshotUsable(route.productId))return null;
+      const native=this.catalogSnapshot.products.find(p=>p.productId===route.productId&&p.visible===true),item=native&&this.presentation.find(p=>p.wixProductId===route.productId);
+      return item&&item.group!=='apparel'&&this.earlyKind(item,native,route)?native:null;
+    }
+    // true while the text file is on its way (1.5 s at most): the loading box stays hidden for that moment, so the plain box does not flash before the early page.
+    earlyTextPending(route=this.skeletonRoute()) {
+      const native=this.earlyTextProduct(route);if(!native||native.earlyText)return false;
+      const id=native.productId,state=this.earlyTexts=this.earlyTexts||{};
+      if(!state[id]){
+        state[id]={at:Date.now(),done:false};
+        const settle=()=>{if(!this.revealed&&!this.hidden)this.render();};
+        fetch(asset('product-text/'+id+'.json'),{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():null).catch(()=>null).then(text=>{
+          state[id].done=true;
+          if(text?.schema===1&&text.productId===id&&typeof text.description==='string'&&Array.isArray(text.additionalInfoSections)){Object.assign(native,{description:text.description,additionalInfoSections:text.additionalInfoSections,earlyText:true});this.saleModel=null;}
+          settle();
+        });
+        setTimeout(settle,1500);
+      }
+      return !state[id].done&&Date.now()-state[id].at<1500;
     }
     earlyProductHtml(route) {
       const data=this.earlyData(route);if(!data)return '';
       const saved=[this.catalogue,this.model,this.context];let html='';
       try{this.catalogue=data.catalogue;this.model=data.model;this.context=data.context;html=this.product()||'';}catch{html='';}finally{[this.catalogue,this.model,this.context]=saved;}
-      if(!html.includes('data-action="poster-add"'))return '';
+      const buy=data.kind==='direct'?'add':'poster-add';
+      if(!html.includes(`<button class="primary" data-action="${buy}"`))return '';
       const queued=this.earlyAdd?.productId===data.product.wixProductId,de=this.campaignGerman();
-      html=html.replace(/<button class="primary" data-action="poster-add"([^>]*)>([^<]*)<\/button>/,(match,attrs,label)=>queued?`<button class="primary" data-action="early-add"${attrs.replace(/\sdisabled(?=\s|$)/,'')} aria-disabled="true" aria-busy="true">${de?'Wird hinzugefügt …':'Adding to cart …'}</button>`:`<button class="primary" data-action="early-add"${attrs}>${label}</button>`);
+      html=html.replace(new RegExp(`<button class="primary" data-action="${buy}"([^>]*)>([^<]*)<\\/button>`),(match,attrs,label)=>queued?`<button class="primary" data-action="early-add"${attrs.replace(/\sdisabled(?=\s|$)/,'')} aria-disabled="true" aria-busy="true">${de?'Wird hinzugefügt …':'Adding to cart …'}</button>`:`<button class="primary" data-action="early-add"${attrs}>${label}</button>`);
       if(queued)html=html.replace('<p class="delivery">',`<p class="delivery" role="status" data-early-note><strong>${de?'Einen Moment, der Warenkorb öffnet sich.':'One moment, the cart is opening.'}</strong> ${de?'Deine Auswahl ist gespeichert.':'Your choice is saved.'}</p><p class="delivery">`);
       html=html.replace(/data-action="(?:add|gift-add|ys-add)"/g,'data-action="preview-wait" aria-disabled="true"');
       // Only the photo on stage is downloaded while Wix is still starting: measured at 4 Mbit/s, the other pictures of the page (about 3 MB of thumbnails and recommendation cards) pushed Wix's own start from 12 s to 19.6 s. They load with the finished page.
@@ -1562,7 +1598,7 @@
       const queued=this.earlyAdd;if(!queued||!this.revealed||this.busy)return;
       this.earlyAdd=null;this.saveEarly();
       if(Date.now()-queued.at>180000||this.context.mode!=='product'||this.productViewId()!==queued.productId)return;
-      const button=this.shadowRoot.querySelector(`.surface [data-action="poster-add"][data-product="${queued.productId}"]`);
+      const button=this.shadowRoot.querySelector(`.surface [data-action="poster-add"][data-product="${queued.productId}"],.surface .buy-box button.primary[data-action="add"][data-product="${queued.productId}"]`);
       if(!button||button.disabled){this.measure('earlyStep','refused');this.error='CART_ITEMS_UNAVAILABLE';this.render();return;}
       this.measure('earlyStep','sent');button.click();
     }
@@ -1714,7 +1750,7 @@
       let box=this.shadowRoot.querySelector('.skeleton');
       try {
         const route=this.skeletonRoute(),ysPicture=!!this.ysEarlyModule(route),key=ysPicture?['ys-picture',route.productId,this.campaignGerman()].join('|'):[route.mode,route.productId||'',route.categorySlug||'',this.catalogue?'live':this.snapshotUsable()?'snapshot':'loading',this.campaignGerman(),this.earlyData(route)?JSON.stringify([this.posterChoices?.[route.productId]||null,this.view,this.quantity,!!this.earlyAdd]):''].join('|');
-        if(box&&box.dataset.key===key)return true;
+        if(box&&box.dataset.key===key){if(box.hidden&&!this.earlyTextPending(route))this.showWhenStyled(box);return true;}
         const model=this.skeletonCatalog();
         const body=(route.mode==='cart'?this.skeletonCart(model):route.mode==='product'?this.skeletonProduct(route,model):this.skeletonShop(route,model)).replace('</aside>','</aside>'+this.campaignBanner());
         if(!box){this.ensureLink();box=document.createElement('div');box.className='skeleton';box.setAttribute('aria-busy','true');box.hidden=true;this.shadowRoot.append(box);}
@@ -1722,7 +1758,7 @@
         if(!this.catalogue&&!this.giftSnapshotUsable()&&route.mode!=='cart'&&(this.catalogSnapshotUsable()||box.querySelector('[data-early]')))this.snapshotShown=true;
         const early=!!box.querySelector('[data-early]');box.setAttribute('aria-busy',early?'false':'true');if(early){box.querySelector(':scope > .sr-only')?.remove();this.saveEarly();if(!this.earlyCounted){this.earlyCounted=true;this.measure('earlyStep','shown');}}
       }catch{box?.remove();return false;}
-      this.showWhenStyled(box);this.watchSize(box);return true;
+      if(!(box.hidden&&this.earlyTextPending()))this.showWhenStyled(box);this.watchSize(box);return true;
     }
     render() {
       if(this.configuredFailure&&this.isConfiguredDigitalRoute()){this.renderConfiguredFailure();return;}
@@ -1934,7 +1970,7 @@
       const action=button.dataset.action;
       if(action==='buy-bar'){this.buyBarTap();return;}
       if((action==='early-add'||action==='poster-add')&&!button.disabled&&this.requireApparelSize(button))return;
-      if(action==='early-add'){const data=this.earlyData();if(!data||this.earlyAdd||button.disabled||button.dataset.product!==data.product.wixProductId||!this.posterPack(data.product,data.native)?.canAdd)return;this.earlyAdd={productId:data.product.wixProductId,at:Date.now()};this.measure('earlyStep','add');this.render();return;}
+      if(action==='early-add'){const data=this.earlyData();if(!data||this.earlyAdd||button.disabled||button.dataset.product!==data.product.wixProductId||!(data.kind==='direct'?data.native.inStock!==false:this.posterPack(data.product,data.native)?.canAdd))return;this.earlyAdd={productId:data.product.wixProductId,at:Date.now()};this.measure('earlyStep','add');this.render();return;}
       if(action==='buy-options'){const box=this.viewRoot().querySelector('.buy-box');if(box){box.style.scrollMarginTop='100px';box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});(box.querySelector('select:not([disabled])')||box.querySelector('button:not([disabled]),a'))?.focus({preventScroll:true});}return;}
       if(action==='ys-add-another'){this.measure('ysAddAnother');return;}   // plain link: the 1928 page opens with the same options
       if(action==='close-drawer'){this.shadowRoot.querySelector('dialog').close();return;}
