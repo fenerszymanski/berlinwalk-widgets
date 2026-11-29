@@ -1,5 +1,5 @@
 {
   "schema": 1,
   "name": "1979 page: Keep this picture mail box (button A only). Set on to true to show it. The server asset street-1979-preview must be live first.",
-  "on": false
+  "on": true
 }
