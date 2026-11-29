@@ -963,7 +963,10 @@
           :(key==='Size'||pack.keys.filter(other=>other!==key).every(other=>row.choices[other]===pack.choices[other]));
         return `<label>${esc(key)}<select data-poster-option="${esc(key)}" data-poster-product="${esc(product.wixProductId)}" ${validation}${paperHelp?'aria-describedby="poster-paper-note" ':''}${this.busy?'disabled':''}>${placeholder}${values.map(value=>{
           const available=pack.rows.some(row=>row.inStock&&row.choices[key]===value&&availableForChoices(row));
-          return `<option value="${esc(value)}" ${pack.choices[key]===value?'selected':''} ${available?'':'disabled'}>${esc(value)}${key==='Paper'&&posterRefresh(product)&&POSTER_PAPERS[value]?' ('+POSTER_PAPERS[value].weight+' g)':''}</option>`;
+          // Baby T-shirts (29 Nov 2026, Yusuf: "arayüzde düzelt"): Gelato created their one Wix size as "White - 12M - DTG (Direct-to-garment)". Renaming it in Wix
+          // gives the variant a new id and breaks the Gelato link, so only the words the customer reads change (value and cart payload stay); same in lineCustom.
+          const text=size&&value==='White - 12M - DTG (Direct-to-garment)'?(/^\/de(?:\/|$)/.test(location.pathname)?'12 Monate':'12 months'):value;
+          return `<option value="${esc(value)}" ${pack.choices[key]===value?'selected':''} ${available?'':'disabled'}>${esc(text)}${key==='Paper'&&posterRefresh(product)&&POSTER_PAPERS[value]?' ('+POSTER_PAPERS[value].weight+' g)':''}</option>`;
         }).join('')}</select>${paperHelp?`<small class="poster-paper-note" id="poster-paper-note">${esc(paperHelp.note)}</small>`:''}</label>`;
       }).join('')}</div>`;
     }
@@ -1223,7 +1226,7 @@
       if(this.ysMod?.decodeHomes && line.customText?.some(f=>f.title===this.ysMod.HOMES_CONFIG.fields.first)){
         try{const data=this.ysMod.decodeHomes(Object.fromEntries(line.customText.map(f=>[f.title,f.value])));return `<p class="meta line-custom bw-raw"><strong>${esc(data.heading)}</strong></p>`+data.homes.map((h,i)=>`<p class="meta line-custom bw-raw">${i+1}. ${esc(h.title)} · ${esc(h.area)}${h.line?' · '+esc(h.line):''}</p>`).join('');}catch{return '<p class="meta line-custom">Print details need checking.</p>'}
       }
-      const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(item.title)}:</strong> <span class="bw-raw">${esc(item.value)}</span></p>`;
+      const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&item.value==='White - 12M - DTG (Direct-to-garment)'?(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman()?'12 Monate':'12 months'):item.value)}</span></p>`;
       const details=fields.find(f=>f.title==='Print details (set by the map)'),address=fields.find(f=>f.title==='Address or place in Berlin');
       const parsed=details&&this.ysMod?.parsePrintDetails?.(String(details.value));
       if(!parsed)return fields.map(raw).join('');
