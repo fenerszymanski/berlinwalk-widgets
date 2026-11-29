@@ -36,6 +36,13 @@
         "prints30x40": "3-6 (PL, four papers) / 2-3 (DE, Classic Matte)",
         "prints45x60and50x70": "2-3",
         "quotedAt": "2026-11-24"
+      },
+      {
+        "source": "output/store/delivery-requote-20261129/QUOTES_20261129.json",
+        "country": "DE",
+        "prints30x40": "3-4 (PL, four papers) / 2-3 (DE, Classic Matte)",
+        "prints45x60and50x70": "2-3",
+        "quotedAt": "2026-11-29"
       }
     ],
     "mounted": "output/production/ys1928-framed-20261111/gelato/quote-DE.json; live Wix DE profile 5-8 working days incl processing",
@@ -54,6 +61,14 @@
         "hoodies": "6-9",
         "totes": "6-8",
         "quotedAt": "2026-11-24"
+      },
+      {
+        "source": "output/store/delivery-requote-20261129/QUOTES_20261129.json",
+        "country": "DE",
+        "tees": "3-10",
+        "hoodies": "4-9",
+        "totes": "4-8",
+        "quotedAt": "2026-11-29"
       }
     ],
     "shipping": "SHIPPING_AUDIT.json live read 15 Nov 2026 (free rates in DE); output/store/apparel-shipping-check-20261120/READ_20261120.json: tee profile 44b6f79a and General profile e14f5be8 (hoodies, tote bags) also ship free to the EU, UK and US",
@@ -64,25 +79,25 @@
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "24 Nov Berlin quotes for all 11 live print formats (30x40, 45x60, 50x70 cm; five papers), every offered method: 30x40 Premium Matte, both Semi-Gloss papers and Museum-Quality are now printed in Poland and sent as Kleinpaket, 3-6 calendar days; 30x40 Classic Matte and every 45x60 and 50x70 print come from Germany by DHL Parcel, 2-3 days. Range 3-6 calendar days covers the slowest common route (the standard 30x40 poster), +1 German delivery business day margin. Requote after 7 days. See output/store/delivery-requote-20261124/QUOTES_20261124.json.",
+      "basis": "29 Nov Berlin quotes for all 11 live print formats (30x40, 45x60, 50x70 cm; five papers), every offered method: 30x40 Premium Matte, both Semi-Gloss papers and Museum-Quality are printed in Poland and sent as Kleinpaket, now 3-4 calendar days (24 Nov: 3-6); 30x40 Classic Matte and every 45x60 and 50x70 print come from Germany by DHL Parcel, 2-3 days. Range 3-4 calendar days covers the slowest common route (the standard 30x40 poster), +1 German delivery business day margin. Requote after 7 days. See output/store/delivery-requote-20261129/QUOTES_20261129.json.",
       "productionShippingCalendarDays": [
         3,
-        6
+        4
       ],
-      "quotedAt": "2026-11-24",
-      "validThrough": "2026-12-01"
+      "quotedAt": "2026-11-29",
+      "validThrough": "2026-12-06"
     },
     "gelato-tee": {
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "24 Nov Berlin quotes for all 45 live garment model x colour combinations (one size each) and both tote bag colours, every offered method: tees 3-10, hoodies 6-9, tote bags 6-8 calendar days (cheapest route per item: Kleinpaket 6-8, DHL Parcel 7-8, Standard delivery 5-10); range 6-10 calendar days +1 German delivery business day margin covers it, unchanged from 20 Nov. Requote after 7 days. See output/store/delivery-requote-20261124/QUOTES_20261124.json.",
+      "basis": "29 Nov Berlin quotes for all 46 live garment model x colour combinations (one size each, baby tee included) and both tote bag colours, every offered method: tees 3-10, hoodies 4-9, tote bags 4-8 calendar days (cheapest route per item: Kleinpaket 4-5 from Poland or 5-8 from Germany, one hoodie colour 5-9, DHL Parcel 5-8 for tote bags, Standard delivery 5-10 for three tee colours); range 6-10 calendar days +1 German delivery business day margin covers the slow end, unchanged from 20 and 24 Nov. Requote after 7 days. See output/store/delivery-requote-20261129/QUOTES_20261129.json.",
       "productionShippingCalendarDays": [
         6,
         10
       ],
-      "quotedAt": "2026-11-24",
-      "validThrough": "2026-12-01"
+      "quotedAt": "2026-11-29",
+      "validThrough": "2026-12-06"
     },
     "gelato-mounted": {
       "provider": "Gelato",
@@ -153,5 +168,5 @@
     "e14f5be8-effd-4d3b-ab67-2a8c1a077754": true,
     "f277153c-6055-48aa-9052-79fc84cd09f5": true
   },
-  "updatedAt": "2026-11-24"
+  "updatedAt": "2026-11-29"
 }
