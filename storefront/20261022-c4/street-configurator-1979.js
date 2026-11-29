@@ -300,6 +300,7 @@ export function createYs1979(base, profile) {
         <p class="ys-quick-spec"><span data-ys="quickspec">Personalised print</span><span class="ys-quick-sep"> · </span><button type="button" class="ys-link" data-ys-jump>Change size, paper or text</button></p>
         ${base.trustHtml(true, 'ys-trust-compact')}
       </div>
+      ${base.mailBoxHtml({hidden: true, remind: false, year: '1979', german: de})}
     </div>`;
     const searchHtml = `<div class="ys-form ys-searchform">
       <label class="ys-label ys-find" for="ys-q">${escape(T().find)}</label>
@@ -530,9 +531,26 @@ export function createYs1979(base, profile) {
       if (why) why.textContent = recActive(state) ? '' : !ready ? (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.')
         : state.cover === 'blocked' ? T().whyBlocked : state.cover === 'error' ? T().whyError : state.cover === 'loading' ? T().whyChecking : '';
       paintCover();
+      paintMailBox(); paintAddFile();
       api.refreshBuyBar?.();
     };
     api.refresh = refreshButton;
+    // ---- 29 Nov 2026 (Yusuf: "hadi hepsini yapalım"): "Keep this picture" box, button A only, and "also add the digital file" (see street-configurator.js, switches data/mail-1979.json and data/addfile.json) ----
+    // The box shows for a picked spot whose 1979 photo is verified (not on the recommendation card), print formats only like the 1928 box. Hidden otherwise, and always while its switch is off.
+    const mailVisible = () => api.sw?.mail1979 === true && !!state.lat && state.cover === 'ok' && !recActive(state) && !ysMounted(state);
+    function paintMailBox() {
+      const box = $('mail'); if (!box) return;
+      const show = mailVisible(); box.hidden = !show;
+      if (show && !api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }
+    }
+    base.wireMailA(host, state, api, {assetId: base.MAIL_ASSET_1979, ready: () => readyToCheck(state) && state.cover === 'ok'});
+    // The add step here has no confirm panel (the 1979 photo is verified by the gate), so the box sits at the end of the options, right above the buy box's add button
+    // (the add button under the picture is hidden in the compact product layout, so there is no second place).
+    function paintAddFile() {
+      const form = host.querySelector('.ys-optform');
+      base.syncAddFile(host, state, api, [{el: form, before: null}], () => !!state.lat && state.cover === 'ok' && !recActive(state));
+    }
+    api.swPaint = () => { if (host.isConnected) { paintMailBox(); paintAddFile(); } };
     const onOldPhoto = ({kind, share, alt}) => {
       state.cover = kind === 'ok' ? 'ok' : kind === 'error' ? 'error' : 'blocked';
       state.coverKind = kind; state.coverShare = share; state.seen = kind === 'ok';
@@ -723,6 +741,26 @@ export function createYs1979(base, profile) {
     const onCardClick = event => { if (event.composedPath().some(node => node?.matches?.('[data-ys-to1928]'))) api.track?.('ys79-to-1928'); };
     window.addEventListener('click', onCardClick, true);
     api.cleanup1979 = () => window.removeEventListener('click', onCardClick, true);
+    // The spot from the picture email's link (<1979 page>?p=<token>&utm_source=ysmail&…): same token, same endpoint and same answer as on the 1928 page, read once, taken out of the address at once.
+    async function restorePreview(context) {
+      const quiet = () => { api.track?.('restorefail'); api.restoreNote = 'I could not reopen your saved preview. The link may be older than 30 days, so search your address to start again.'; if (host.isConnected && !state.lat) setNote(api.restoreNote); };
+      try {
+        const spot = base.spotFromPreview(await context);
+        if (!spot) return quiet();
+        if (state.lat) return;
+        Object.assign(state, {lat: spot.lat, lon: spot.lon, title: spot.title, area: spot.area, address: spot.address, query: spot.title, format: spot.format, layout: spot.layout, colour: spot.colour, size: spot.size || state.size, paper: spot.paper || state.paper});
+        api.track?.('restored');
+        if (!host.isConnected) { api.remount?.(); return; }
+        $('title').value = state.title; $('area').value = state.area; input.value = state.query; $('paper').value = ysPaper(state).name;
+        paintVariant(); showPoint(true); refreshButton();
+      } catch (e) { quiet(); }
+    }
+    if (api.restoreNote && !state.lat) setNote(api.restoreNote);   // the storefront may rebuild the form after the answer: the plain message stays
+    const emailedToken = !state.lat && !api.restoreDone ? base.takePreviewToken() : '';
+    if (emailedToken) {
+      api.restoreDone = true;
+      restorePreview(fetch(base.CONTEXT_ENDPOINT + emailedToken, {method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'}).then(response => response.ok ? response.json() : null).then(data => data?.preview));
+    }
     if (state.lat) showPoint(false);
     refreshButton();
   }

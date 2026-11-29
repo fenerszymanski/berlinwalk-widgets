@@ -1298,6 +1298,29 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .d2-intro details.intro-more{margin:0}
 :host([design2]) .xg-long{margin:16px auto 0}
 :host([design2]) .xg-long .d2-intro{margin:0}
+/* Store changes of 29 Nov 2026 (Yusuf: "hadi hepsini yapalım"; street-configurator.js). Each sits behind its own data-file switch, so these rules show nothing while the switches are off.
+   1. The picture mail box on the 1979 page reuses .ys-mail above. 2. "Coming next: 1928, 1979 and today on one sheet" (desktop only, 1928 page). 3. "Also add the digital file" row. */
+.ys-era{display:none}
+@media(min-width:741px){
+.ys-era{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 16px;align-items:center;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;line-height:1.45;color:var(--ink);text-align:left}
+.ys-era[hidden]{display:none}
+.ys-era p{margin:0;text-wrap:pretty}
+.ys-era-photo{min-width:0;aspect-ratio:1400/746;background:#eae8df;border-radius:4px;overflow:hidden}
+.ys-era-photo img,.ys-era-photo canvas{display:block;width:100%;height:100%;object-fit:cover}
+.ys-era-photo img[hidden]{display:none}
+.ys-era-body{display:grid;gap:6px;min-width:0}
+.ys-era-t{font-size:15px;font-weight:700;line-height:1.3}
+.ys-era-line{color:var(--ink)}
+.ys-era-buy{justify-self:start;min-height:44px;padding:8px 18px;font-size:14px}
+.ys-era-thanks{font-weight:600}
+.ys-era-link{display:inline-block;margin-top:2px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ys-era-credit{font-size:12px;line-height:1.4;color:var(--muted)}
+.ys-era-credit a{color:inherit;text-decoration:underline}
+}
+.ys-addfile{display:flex;align-items:flex-start;gap:10px;margin:2px 0 4px;font-size:14px;line-height:1.4;color:var(--ink);text-align:left;cursor:pointer}
+.ys-addfile input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--green)}
+.ys-addfile span{min-width:0;text-wrap:pretty}
+.ys-quick>.ys-addfile{margin:4px 0 10px}
 /* wobby step 1: shop home and listings (hero, shelf and section titles, personal cards, picks, list titles, product names on cards) */
 :host([design2]) .d2-hero-copy h1,
 :host([design2]) .d2-hero-bw .d2-hero-copy h1,

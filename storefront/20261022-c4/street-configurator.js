@@ -1,6 +1,6 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=bf-digital-20261127-v1';
-import {loadAerialPhoto,loadAerialImage} from './aerial-source.js';
+import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 export {HOMES_CONFIG,decodeHomes};
 // Palette file is byte-identical to generator/print-options.json; no independent CSS colour approximation.
 export const PRINT_OPTIONS = await fetch(new URL('./print-options.json', import.meta.url)).then(r => {if(!r.ok)throw Error('PRINT_OPTIONS_UNAVAILABLE');return r.json();});
@@ -293,8 +293,8 @@ export const mailRemindOpen = (now = Date.now()) => now <= MAIL_REMIND_UNTIL;
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');
 // The body of one send. `shown` is the consent sentence exactly as it is on screen (English, or German after ys-de.js translated it); the version follows it.
-export const mailRequest = ({remind, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey}) => ({
-  ...(remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : MAIL_ASSET_A),
+export const mailRequest = ({remind, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId}) => ({
+  ...(remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : assetId ? {assetId} : MAIL_ASSET_A),
   email, consent: !!remind, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey});
 export const mailMessage = (status, marketing, remind = false) => {
   if (status === 200) {
@@ -312,8 +312,8 @@ export const mailMessage = (status, marketing, remind = false) => {
 // The "Keep this picture" box under the poster. Order: heading and text, label and email field (its own full-width row), button A, button B, status line, consent
 // sentence. A is the solid button and the form's own submit (first in the DOM, so Enter in the email field sends A); B is a plain outline button of the same size, a
 // second choice of equal weight. Never ticked, never pre-selected. `remind` false leaves B and its sentence out (after 20 Dec 23:59 Berlin).
-export const mailBoxHtml = ({hidden = false, remind = true} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
-        <p class="ys-mail-t"><strong>Keep this picture</strong> I email you this picture of your street in 1928, free, with a link back to your preview and the print options.</p>
+export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
+        <p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
         <div class="ys-mail-field">
           <label class="ys-mail-l" for="ys-mail-email">Your email</label>
           <input id="ys-mail-email" data-ys="mailemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="you@example.com" required>
@@ -326,6 +326,106 @@ export const mailBoxHtml = ({hidden = false, remind = true} = {}) => `<form clas
         <p class="ys-mail-status" data-ys="mailstatus" role="status" aria-live="polite"></p>
         ${remind ? `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(MAIL_REMIND_CONSENT)} Read the <a href="https://walkofberlin.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>` : ''}
       </form>`;
+// ---- Three store changes of 29 Nov 2026 (Yusuf: "hadi hepsini yapalım") ----
+// Each one sits behind its own data file, read once per document by storefront-element.js with cache "no-cache": data/mail-1979.json, data/era3.json, data/addfile.json,
+// each {"on": true}. A missing, unreadable or non-true file means OFF, so the code can ship before the switch is turned on, and a switch off stops the feature without a git revert.
+// The state is handed to the designers as api.sw = {mail1979, era3, addfile}; api.swPaint() repaints once the answer is in.
+// 1. "Keep this picture" on the 1979 page: button A only (no Christmas reminder, no consent sentence, no checkbox). Same request as the 1928 button A, asset street-1979-preview.
+export const MAIL_ASSET_1979 = 'street-1979-preview';
+export const MAIL_1979_DE = Object.freeze({title: 'Behalte dieses Bild', text: 'Ich schicke dir dieses Bild deiner Straße von 1979 per E-Mail, kostenlos, mit einem Link zurück zu deiner Vorschau und zu den Druckoptionen.'});
+// The wiring of one button-A mail box (the 1979 page; the 1928 page keeps its own two-button code above untouched). `ready()` says a spot is there to send. Nothing is stored on the device.
+export function wireMailA(host, state, api, {assetId = MAIL_ASSET_A.assetId, ready = () => true} = {}) {
+  const $ = name => host.querySelector(`[data-ys="${name}"]`), form = $('mail');
+  if (!form) return null;
+  const paint = (kind, text = '') => {
+    const status = $('mailstatus'); status.textContent = text; status.dataset.kind = kind || '';
+    const busy = kind === 'busy', sent = kind === 'ok';
+    $('mailgo').disabled = busy; $('mailgo').textContent = busy ? 'Sending…' : (sent ? 'Send again' : 'Send me the picture');
+  };
+  form.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
+  async function send() {
+    if (!ready() || $('mailgo').disabled) return;
+    const email = $('mailemail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paint('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
+    const q = new URLSearchParams(location.search);
+    paint('busy', 'Sending…');
+    const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
+    try {
+      const response = await fetch(MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(mailRequest({
+        remind: false, assetId, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(),
+        utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
+        website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
+        idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
+      await response.json().catch(() => ({}));
+      if (response.ok) { paint('ok', mailMessage(200, '', false)); api.track?.('mailsend'); }
+      else paint('error', mailMessage(response.status, '', false));
+    } catch (e) { paint('error', mailMessage(0, '', false)); }
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); send(); });
+  return {paint, send};
+}
+// 2. Desktop demand test, 1928 page only: a small panel under the preview shows the same spot in 1979 and asks "I would buy this" for a three-era sheet that does not exist yet.
+// 54.90 is the stated test price of that sheet (Yusuf, 29 Nov 2026), not a catalogue price: nothing can be bought at it.
+export const ERA3_PRICE = 54.90;
+export const PAGE_1979 = Object.freeze({en: 'https://walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print', de: 'https://walkofberlin.com/de/product-page/your-west-berlin-street-in-1979-personalised-aerial-print'});
+export const SOURCES_1979 = 'https://walkofberlin.com/sources?post=your-street-1979';
+const deMoney = value => `${Number(value).toFixed(2).replace('.', ',')} €`;
+export const ERA3_TEXT = Object.freeze({
+  en: Object.freeze({title: 'Coming next: 1928, 1979 and today on one sheet', line: `Your spot three times, 30 × 40 cm, €${ERA3_PRICE.toFixed(2)}. Not ready yet.`, buy: 'I would buy this',
+    thanks: 'Thank you, that tells me to build it. The 1979 print of this exact spot is ready now:', link: 'See this spot in 1979', alt: 'Aerial photograph of your spot in May 1979, with a cross on your building',
+    credit: link => `Aerial photograph: Geoportal Berlin, dl-de/zero-2.0. ${link('Image credits &amp; licences')}`}),
+  de: Object.freeze({title: 'Bald: 1928, 1979 und heute auf einem Blatt', line: `Dein Ort dreimal, 30 × 40 cm, ${deMoney(ERA3_PRICE)}. Noch nicht fertig.`, buy: 'Das würde ich kaufen',
+    thanks: 'Danke, das sagt mir, dass ich es bauen soll. Den Druck von 1979 genau dieses Ortes gibt es schon:', link: 'Diesen Ort 1979 ansehen', alt: 'Luftbild deines Ortes vom Mai 1979, mit einem Kreuz auf deinem Gebäude',
+    credit: link => `Luftbild: Geoportal Berlin, dl-de/zero-2.0. ${link('Bildnachweise &amp; Lizenzen')}`}),
+});
+// The spot as it travels to the 1979 page: in the address FRAGMENT (no server, pixel or analytics request carries it), like the 1979 page's own link to this page. Point to five decimals, title, area, address.
+export function eraSpotFragment(state) {
+  const q = new URLSearchParams();
+  q.set('ys', `${Number(state.lat).toFixed(5)},${Number(state.lon).toFixed(5)}`);
+  for (const [key, value] of [['t', state.title], ['a', state.area], ['q', state.address]]) if (value) q.set(key, String(value));
+  return q.toString();
+}
+export const eraLink = (state, german = false) => `${german ? PAGE_1979.de : PAGE_1979.en}#${eraSpotFragment(state)}`;
+// The panel's markup. `tapped` swaps the button for the thank-you line and the link. Everything except the link and the credit's link is plain text.
+export const eraPanelHtml = ({german = false, tapped = false, link = '#'} = {}) => { const t = ERA3_TEXT[german ? 'de' : 'en']; return `<section class="ys-era" data-ys="era" aria-label="${esc(t.title)}">
+        <div class="ys-era-photo" data-ys="eraphoto"><img alt="${esc(t.alt)}" decoding="async"></div>
+        <div class="ys-era-body">
+          <p class="ys-era-t">${esc(t.title)}</p>
+          <p class="ys-era-line">${esc(t.line)}</p>
+          ${tapped ? `<p class="ys-era-thanks" role="status">${esc(t.thanks)} <a class="ys-era-link" data-ys-to1979 href="${esc(link)}">${esc(t.link)}</a></p>` : `<button type="button" class="outline ys-era-buy" data-ys="eratap">${esc(t.buy)}</button>`}
+          <p class="ys-era-credit">${t.credit(label => `<a href="${SOURCES_1979}" target="_blank" rel="noopener">${label}</a>`)}</p>
+        </div>
+      </section>`; };
+// 3. "Also add the digital file of this sheet": an UNCHECKED box next to the add step of the poster, framed and canvas prints (EU rule: never pre-ticked). Ticked, the cart gets the print as before and
+// a second line, the digital file of the same page, with the same map fields and custom text, so fulfilment builds the same sheet (ys1928-fulfil.mjs reads both lines alike). The price is the catalogue's own
+// (api.digitalPrice, live copy), never a literal. Homes are out of scope. The tick belongs to one spot and one set of print choices (addFileKey): change them and the box is empty again.
+export const ADDFILE_TEXT = Object.freeze({en: price => `Also add the digital file of this sheet (JPG + PDF) · ${price}`, de: price => `Auch die digitale Datei dieses Blatts dazu (JPG + PDF) · ${price}`});
+export const addFileOffered = (state, api) => api?.sw?.addfile === true && !isHomes(state) && !ysDigital(state) && api.digital === true && Number.isFinite(api.digitalPrice) && api.digitalPrice > 0;
+export const addFileKey = state => [state.lat, state.lon, ysLayout(state), ysColour(state), state.format || 'poster'].join('|');
+export const addFileWanted = (state, api) => addFileOffered(state, api) && state.addFile === true && state.addFileKey === addFileKey(state);
+export const addFileLabel = (price, german = false) => ADDFILE_TEXT[german ? 'de' : 'en'](german ? deMoney(price) : euro(price));
+// Puts the row into each place once (`before` = the element it goes in front of, or null for the end), keeps every row in step with `state`, takes them out when the file cannot be offered, and
+// counts addfile-shown once per page load when a row is really on screen (`visible()`). Returns whether the file is offered.
+export function syncAddFile(host, state, api, places, visible = () => true) {
+  const offered = addFileOffered(state, api);
+  if (!offered) { host.querySelectorAll('.ys-addfile').forEach(row => row.remove()); return false; }
+  const german = mailLocale() === 'de', text = addFileLabel(api.digitalPrice, german), wanted = addFileWanted(state, api);
+  for (const {el, before = null} of places) {
+    if (!el || el.querySelector(':scope > .ys-addfile')) continue;
+    const holder = document.createElement('template');
+    holder.innerHTML = `<label class="ys-addfile"><input type="checkbox" data-ys-addfile><span data-ys-addfile-t></span></label>`;
+    const row = holder.content.firstElementChild;
+    row.querySelector('input').addEventListener('change', event => {
+      state.addFile = event.target.checked; state.addFileKey = addFileKey(state);
+      if (state.addFile) api.track?.('addfile-on');
+      host.querySelectorAll('.ys-addfile input').forEach(box => { box.checked = state.addFile === true; });
+    });
+    el.insertBefore(row, before && before.parentNode === el ? before : null);
+  }
+  host.querySelectorAll('.ys-addfile').forEach(row => { const label = row.querySelector('[data-ys-addfile-t]'), box = row.querySelector('input'); if (label.textContent !== text) label.textContent = text; if (box.checked !== wanted) box.checked = wanted; });
+  if (!api.addFileSeen && visible()) { api.addFileSeen = true; api.track?.('addfile-shown'); }
+  return true;
+}
 // ---- "Send this to someone who lived here" (25 Nov 2026) ----
 // One secondary action under the Add to cart button once a preview is showing: the visitor sends the SAME spot to a parent, a neighbour, an old flatmate. The link
 // is the clean short path plus the spot in the address FRAGMENT (the 1979 page's spot link, read once by storefront-element.js): a fragment goes to no server, pixel
@@ -810,6 +910,7 @@ export function mountConfigurator(host, state, api) {
     $('caption').textContent=captionFor(state,!!state.lat);
     if(!state.lat)$('example').querySelector('img').src=ysColour(state)==='sepia'&&ysLayout(state)==='then-now'?api.sample:new URL(`./assets/options/${ysColour(state)}-${ysLayout(state)}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href;
     paintWallPrint();
+    eraGrade();
   }
   host.querySelectorAll('[data-ys-layout]').forEach(b=>b.addEventListener('click',()=>{if(state.layout===b.dataset.ysLayout)return;state.layout=b.dataset.ysLayout;state.seen=false;state.confirming=null;api.track?.('layout-'+state.layout);paintOptions();if(state.lat)showPoint(true);}));
   host.querySelectorAll('[data-ys-colour]').forEach(b=>b.addEventListener('click',()=>{if(state.colour===b.dataset.ysColour)return;state.colour=b.dataset.ysColour;api.track?.('colour-'+state.colour);paintOptions();}));
@@ -827,7 +928,7 @@ export function mountConfigurator(host, state, api) {
   const setStatus = text => { status.textContent = text; status.hidden = !text; };
   const setStatusToday = text => { statusToday.textContent = text; statusToday.hidden = !text; };
   // The confirm panel shows under the button that opened it (state.confirming = "quick" | "form"); it survives storefront re-renders.
-  const paintConfirm = () => { host.querySelectorAll('[data-ys-confirm]').forEach(p => { p.hidden = !state.lat || state.seen === true || state.confirming !== p.dataset.ysConfirm; if (p.hidden) p.querySelector('[data-ys-noinfo]').hidden = true; }); };
+  const paintConfirm = () => { host.querySelectorAll('[data-ys-confirm]').forEach(p => { p.hidden = !state.lat || state.seen === true || state.confirming !== p.dataset.ysConfirm; if (p.hidden) p.querySelector('[data-ys-noinfo]').hidden = true; }); paintAddFile(); };
   const refreshButton = () => {
     const ready = readyToCheck(state), off = !ready || api.busy() || (ysMounted(state)&&!Number.isFinite(currentPrice(state)));
     const b = host.getRootNode().querySelector?.('[data-ys-add]'); if (b) b.disabled = off;
@@ -841,6 +942,7 @@ export function mountConfigurator(host, state, api) {
 
   function showPoint(fresh) {
     if (!state.lat) return;
+    eraCheckSpot();
     $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false;
     $('mail').hidden = ysMounted(state);
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
@@ -865,6 +967,7 @@ export function mountConfigurator(host, state, api) {
       if (loaded.size === layers.length) {
         api.track?.('preview');
         if (fromFinder) api.track?.('finder-preview');
+        eraRefresh();   // desktop demand test: only once my own two photos are in
       }
     };
     const cancel = layers.map(layer => loadAerialPhoto({
@@ -998,7 +1101,7 @@ export function mountConfigurator(host, state, api) {
   host.addEventListener('click', event => {
     const t = event.target.closest?.('[data-ys-quickadd], [data-ys-walladd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); return; }
+    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); eraRefresh(); return; }
     if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); realAdd()?.click(); return; }
     if (!readyToCheck(state)) return;
     api.track?.('addtap');
@@ -1103,6 +1206,64 @@ export function mountConfigurator(host, state, api) {
       if (fromFinder) scrollSheetSoon();
     } catch (e) { quiet(); }
   }
+  // ---- Desktop demand test (29 Nov 2026): "Coming next: 1928, 1979 and today on one sheet" ----
+  // Plain single-home 1928 page, desktop layout (wider than 740 px), switch data/era3.json on, a spot picked, my two photos loaded. Then the 1979 frame of the SAME ground box as the 1979 page
+  // draws it (aerial-1979.js, fetched only now, only on desktop) and, when it is a full photo (West Berlin and the strip along the Wall), a small panel appears at the end of the preview column.
+  // East Berlin, a gap in the flight, a failed photo, a phone, Homes: no panel and nothing counted. Counted steps (page counter only): era3-shown, era3-tap, era3-to1979. Nothing is stored, nobody is asked for an email.
+  api.eraCleanup?.();
+  let eraKey = '', eraJob = 0, eraStop = null, eraPanel = null, eraRaw = null, eraInserted = false;
+  const eraDesktop = () => { try { return !matchMedia('(max-width:740px)').matches; } catch (e) { return false; } };
+  const eraWanted = () => api.sw?.era3 === true && api.plain1928 === true && eraDesktop() && !isHomes(state) && !!state.lat && state.blank !== true;
+  function eraDrop() { eraJob++; try { eraStop?.(); } catch (e) { /* stopping twice is fine */ } eraStop = null; eraPanel?.remove(); eraPanel = null; eraRaw = null; eraKey = ''; eraInserted = false; }
+  function eraCheckSpot() { if (eraKey && eraKey !== `${state.lat}|${state.lon}`) eraDrop(); }   // a new spot: the old spot's 1979 photo goes at once
+  function eraGrade() {   // the sheet's own colour grade, the way the 1979 page draws its old photo
+    const canvas = eraPanel?.querySelector('canvas'); if (!eraRaw || !canvas) return;
+    canvas.width = eraRaw.width; canvas.height = eraRaw.height;
+    canvas.getContext('2d').putImageData(new ImageData(gradePixels(eraRaw.data, PRINT_OPTIONS.themes[ysColour(state)], true), eraRaw.width, eraRaw.height), 0, 0);
+  }
+  function eraBuild(tapped) {
+    const german = mailLocale() === 'de', holder = document.createElement('div');
+    holder.innerHTML = eraPanelHtml({german, tapped, link: eraLink(state, german)});
+    const next = holder.firstElementChild, old = eraPanel;
+    if (old) next.querySelector('[data-ys="eraphoto"]').replaceWith(old.querySelector('[data-ys="eraphoto"]'));
+    return next;
+  }
+  function eraInsert() {
+    const next = eraBuild(api.eraTapped === true);
+    if (eraPanel && eraInserted) eraPanel.replaceWith(next); else host.querySelector('.ys-visual').append(next);
+    eraPanel = next; eraInserted = true;
+    next.querySelector('[data-ys="eratap"]')?.addEventListener('click', () => { api.eraTapped = true; api.track?.('era3-tap'); eraInsert(); });
+    if (!api.eraSeen) { api.eraSeen = true; api.track?.('era3-shown'); }
+  }
+  async function eraRefresh() {
+    if (!eraWanted()) { if (eraKey) eraDrop(); return; }
+    const key = `${state.lat}|${state.lon}`;
+    if (key === eraKey) return;
+    eraDrop(); eraKey = key;
+    const mine = ++eraJob, valid = () => mine === eraJob && host.isConnected && eraWanted();
+    let old1979; try { old1979 = await import('./aerial-1979.js'); } catch (e) { return; }
+    const box = boxFromWmsUrl(urlToday(state.lat, state.lon));
+    if (!valid() || !box) return;
+    eraPanel = eraBuild(false); eraInserted = false;
+    const slot = eraPanel.querySelector('[data-ys="eraphoto"]'); let full = false;
+    eraStop = old1979.loadOldPhoto({slot, box, valid, text: {loading: '', retrying: '', down: '', gaveUp: ''}, result: ({kind}) => { full = kind === 'ok'; },
+      loaded: () => {
+        if (!full || !valid()) return;
+        const img = slot.querySelector('img'), canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+        const context = canvas.getContext('2d'); context.drawImage(img, 0, 0); eraRaw = context.getImageData(0, 0, canvas.width, canvas.height);
+        canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt); img.after(canvas); img.hidden = true;
+        eraInsert(); eraGrade();
+      }});
+  }
+  const onEraClick = event => { if (event.composedPath().some(node => node?.matches?.('[data-ys-to1979]'))) api.track?.('era3-to1979'); };
+  window.addEventListener('click', onEraClick, true);
+  api.eraCleanup = () => { window.removeEventListener('click', onEraClick, true); eraDrop(); };
+  function paintAddFile() {   // the "also add the digital file" row in every confirm panel (the 1928 add step is the panel the add buttons open)
+    const panels = [...host.querySelectorAll('[data-ys-confirm]')];
+    syncAddFile(host, state, api, panels.map(el => ({el, before: el.querySelector('.ys-confirm-row')})), () => panels.some(panel => !panel.hidden));
+  }
+  api.swPaint = () => { if (!host.isConnected) return; paintAddFile(); eraRefresh(); };
   const emailedToken = !state.lat && !api.restoreDone ? takePreviewToken() : '';
   if (!state.lat && !api.restoreDone && (emailedToken || api.finderPreview)) {
     api.restoreDone = true;
