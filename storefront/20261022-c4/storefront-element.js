@@ -1473,7 +1473,7 @@
       if(this.revealed||this.hidden||this.configuredFailure||!this.layer||!this.presentation||route.mode!=='product'||!route.productId||PRODUCT_VIEW_ALIASES[route.productId])return null;
       let catalogue,model;const live=Array.isArray(this.catalogue?.products)&&!!this.model;
       if(live){catalogue=this.catalogue;model=this.model;}
-      else{if(this.catalogue||this.giftSnapshotUsable()||!this.catalogSnapshotUsable())return null;model=this.skeletonCatalog();if(this.earlyCatalogueSource!==this.catalogSnapshot){this.earlyCatalogueSource=this.catalogSnapshot;this.earlyCatalogue={products:this.catalogSnapshot.products.filter(p=>p.visible===true)};}catalogue=this.earlyCatalogue;}
+      else{if(this.catalogue||this.giftSnapshotUsable())return null;const sale=!this.catalogSnapshotUsable();if(sale&&!this.saleSnapshotUsable(route.productId))return null;model=sale?this.saleEarlyModel():this.skeletonCatalog();if(this.earlyCatalogueSource!==this.catalogSnapshot){this.earlyCatalogueSource=this.catalogSnapshot;this.earlyCatalogue={products:this.catalogSnapshot.products.filter(p=>p.visible===true)};}catalogue=this.earlyCatalogue;}
       const product=model?.products.find(p=>p.wixProductId===route.productId),native=catalogue.products.find(p=>p.productId===route.productId);
       if(!product||!native||product.group!=='apparel'||product.unavailable||native.requiresOptions!==true||!Array.isArray(native.variants)||!native.variants.length)return null;
       return {catalogue,model,product,native,live,context:this.context?.mode==='product'&&this.context.productId===route.productId?this.context:{...this.context,mode:'product',productId:route.productId}};
@@ -1580,9 +1580,26 @@
     snapshotUsable() {return this.giftSnapshotUsable()||this.catalogSnapshotUsable();}
     snapshotRows() {return this.giftSnapshotUsable()?this.priceSnapshot.products:this.catalogSnapshotUsable()?this.catalogSnapshot.products:null;}
     // Our own catalogue copy is drawn only in the loading view (buy buttons locked) and never during a sale window, whose prices follow their own rules.
+    catalogSnapshotFresh() {
+      const s=this.catalogSnapshot,now=Date.now(),at=Date.parse(s?.generatedAt);
+      return !!s&&s.schema===2&&s.kind==='catalog-snapshot'&&Array.isArray(s.products)&&Number.isFinite(at)&&at<=now+300000&&now-at<=CATALOG_SNAPSHOT_MAX_AGE;
+    }
+    // Early clothing page inside a sale window (29 Nov 2026, Yusuf: "final tasarımı çok geç yüklüyor ... önce eski tasarım geliyor"). catalogSnapshotUsable() switches the whole copy off
+    // while a sale runs, so from 27 Nov the clothing pages fell back to the plain loading box until Wix answered (5 s on a desktop, 16 s on a 4 Mbit/s phone). The copy stays off for
+    // every product the sale prices (their numbers follow the sale's own rules) and around the window's edges; a product outside the sale lists is drawn early from a copy that was
+    // made after the sale began, so the other cards on that page carry the prices Wix held during the sale.
+    saleSnapshotUsable(productId) {
+      const bf=this.bfConfig,at=Date.parse(this.catalogSnapshot?.generatedAt),start=Date.parse(bf?.start);
+      if(!productId||!this.catalogSnapshotFresh()||!this.bfActive()||this.campaign?.active(this.campaignConfig,'wix')||!Number.isFinite(start)||at<start)return false;
+      return !this.bf?.BF_PRODUCT_IDS?.includes(productId)&&!bf?.products?.[productId]&&!bf?.digital?.products?.[productId];
+    }
+    saleEarlyModel() {
+      if(this.saleModelSource!==this.catalogSnapshot||!this.saleModel){this.saleModelSource=this.catalogSnapshot;this.saleModel=this.snapshotModel(this.catalogSnapshot.products);}
+      return this.saleModel;
+    }
     catalogSnapshotUsable() {
       const s=this.catalogSnapshot,now=Date.now(),at=Date.parse(s?.generatedAt),bf=this.bfConfig;
-      if(!s||s.schema!==2||s.kind!=='catalog-snapshot'||!Array.isArray(s.products)||!Number.isFinite(at)||at>now+300000||now-at>CATALOG_SNAPSHOT_MAX_AGE)return false;
+      if(!this.catalogSnapshotFresh())return false;
       if(this.bfActive()||this.campaign?.active(this.campaignConfig,'wix'))return false;
       const start=Date.parse(bf?.start),end=Date.parse(bf?.end);
       if(Number.isFinite(start)&&Number.isFinite(end)&&((now>=start-3600000&&now<end+3*3600000)||(at<start&&now>=start)))return false;
@@ -1611,7 +1628,10 @@
     previewModel() {
       if(this.catalogue)return this.model;
       if(!this.snapshotUsable())return null;
-      const rows=this.snapshotRows().filter(p=>p.visible&&!PRODUCT_VIEW_ALIASES[p.productId]&&!this.gift?.isGiftId(p.productId)).map(row=>this.nativeProductRow(row));
+      return this.snapshotModel(this.snapshotRows());
+    }
+    snapshotModel(source) {
+      const rows=source.filter(p=>p.visible&&!PRODUCT_VIEW_ALIASES[p.productId]&&!this.gift?.isGiftId(p.productId)).map(row=>this.nativeProductRow(row));
       const products=[...this.layer.adaptWixProducts(rows,this.presentation),...this.layer.adaptExternalProducts(this.external)];
       products.sort((a,b)=>this.presentation.findIndex(item=>item.id===a.id)-this.presentation.findIndex(item=>item.id===b.id));
       for(const p of products){if(this.isFreeExternal(p))continue;const ref=this.campaign.entry(this.campaignConfig,p);if(p.source==='external'&&ref&&this.campaign.active(this.campaignConfig,this.campaign.systemOf(p)))p.priceCents=this.campaign.saleCents(Math.round(ref.price*100));}
@@ -1699,7 +1719,7 @@
         const body=(route.mode==='cart'?this.skeletonCart(model):route.mode==='product'?this.skeletonProduct(route,model):this.skeletonShop(route,model)).replace('</aside>','</aside>'+this.campaignBanner());
         if(!box){this.ensureLink();box=document.createElement('div');box.className='skeleton';box.setAttribute('aria-busy','true');box.hidden=true;this.shadowRoot.append(box);}
         box.dataset.key=key;box.innerHTML=`<p class="sr-only" role="status">Loading the store</p><div>${body}</div>`;
-        if(!this.catalogue&&!this.giftSnapshotUsable()&&this.catalogSnapshotUsable()&&route.mode!=='cart')this.snapshotShown=true;
+        if(!this.catalogue&&!this.giftSnapshotUsable()&&route.mode!=='cart'&&(this.catalogSnapshotUsable()||box.querySelector('[data-early]')))this.snapshotShown=true;
         const early=!!box.querySelector('[data-early]');box.setAttribute('aria-busy',early?'false':'true');if(early){box.querySelector(':scope > .sr-only')?.remove();this.saveEarly();if(!this.earlyCounted){this.earlyCounted=true;this.measure('earlyStep','shown');}}
       }catch{box?.remove();return false;}
       this.showWhenStyled(box);this.watchSize(box);return true;
