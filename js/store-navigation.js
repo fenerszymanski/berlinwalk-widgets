@@ -91,7 +91,7 @@ export const STORE_DESIGN2_MENU = true;
 // Apparel launch: preserve legacy exports; enable the new category only in current Design 2.
 FILTERS.apparel=['all'];
 FILTERS.hoodies=['all'];
-FILTERS.clothing=['all','t-shirts','hoodies'];
+FILTERS.clothing=['all','t-shirts','hoodies','baby-tee'];
 LEGACY_ROUTES['berlin-clothing']=['clothing','all'];
 export function clothingHref(filter='all'){if(!FILTERS.clothing.includes(filter))throw new TypeError('Unknown clothing filter');const u=new URL('https://walkofberlin.com/category/berlin-clothing');if(filter!=='all')u.searchParams.set('collection',filter);return u.href;}
 LEGACY_ROUTES['berlin-hoodies']=['hoodies','all'];
@@ -101,6 +101,9 @@ LEGACY_ROUTES['berlin-u-bahn-poster']=['print','all'];   // Berlin U-Bahn Poster
 // Premium tote bags (24 Nov 2026): their own category, listed under Gifts in the menu.
 FILTERS['tote-bags']=['all'];
 LEGACY_ROUTES['berlin-tote-bags']=['tote-bags','all'];
+FILTERS['berlin-baby-t-shirts']=['all'];
+LEGACY_ROUTES['berlin-baby-t-shirts']=['berlin-baby-t-shirts','all'];
+export const BABY_TEES_HREF = 'https://walkofberlin.com/category/berlin-baby-t-shirts';
 FILTERS['berlin-mugs']=['all'];
 LEGACY_ROUTES['berlin-mugs']=['berlin-mugs','all'];
 export const STORE_MENU_DESIGN2 = Object.freeze([
@@ -110,7 +113,7 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
     {label:'U-Bahn posters',de:'U-Bahn-Poster',href:'https://walkofberlin.com/category/berlin-u-bahn-poster'},
     {label:'Print at home',de:'Zum Selbstdrucken',href:storeHref('print')+'&format=digital'}
   ]},
-  {id:'clothing',label:'Clothing',de:'Kleidung',href:clothingHref(),allLabel:'All clothing',allDe:'Alle Kleidung',items:[{label:'T-shirts',de:'T-Shirts',href:'https://walkofberlin.com/category/berlin-t-shirts'},{label:'Hoodies',de:'Hoodies',href:'https://walkofberlin.com/category/berlin-hoodies'},{label:'Tote bags',de:'Stoffbeutel',href:'https://walkofberlin.com/category/berlin-tote-bags'},{label:'Berliner Sprüche',de:'Berliner Sprüche',href:'https://walkofberlin.com/category/berliner-sprueche'}]},
+  {id:'clothing',label:'Clothing',de:'Kleidung',href:clothingHref(),allLabel:'All clothing',allDe:'Alle Kleidung',items:[{label:'T-shirts',de:'T-Shirts',href:'https://walkofberlin.com/category/berlin-t-shirts'},{label:'Hoodies',de:'Hoodies',href:'https://walkofberlin.com/category/berlin-hoodies'},{label:'Baby T-shirts',de:'Baby-T-Shirts',href:BABY_TEES_HREF},{label:'Tote bags',de:'Stoffbeutel',href:'https://walkofberlin.com/category/berlin-tote-bags'},{label:'Berliner Sprüche',de:'Berliner Sprüche',href:'https://walkofberlin.com/category/berliner-sprueche'}]},
   {id:'gifts',label:'Gifts',de:'Geschenke',href:'https://walkofberlin.com/category/berlin-christmas-gifts',hrefDe:'https://walkofberlin.com/de/category/berlin-geschenke',items:[
     // Six items since 28 Nov 2026 (Yusuf: the Gifts menu had become too crowded). Newspapers, the two calendars, the digital file, the digital gift and the voucher left the list as separate lines (all still on sale and on the gift page); the calendars share one line, the mugs have their own.
     {label:'Your street in 1928',de:'Deine Straße 1928',href:STORE_PERSONALISED_PRODUCT},

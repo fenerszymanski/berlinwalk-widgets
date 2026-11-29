@@ -124,7 +124,7 @@ export function adaptWixProducts(nativeProducts, presentation = []) {
     const nativeCategoryIds = first(native.collectionIds, native.categoryIds, []);
     return {
       ...item,
-      ...(defaultMedia ? {image: defaultMedia.lead?.image || '', alt: defaultMedia.lead?.alt || ''} : {}),
+      ...(defaultMedia && item.apparelKind!=='baby-tee' ? {image: defaultMedia.lead?.image || '', alt: defaultMedia.lead?.alt || ''} : {}),
       id: item.id || wixProductId,
       source: 'wix',
       approvedForShop: Boolean(item.wixProductId) && item.enabled !== false,

@@ -180,6 +180,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "href": "https://walkofberlin.com/category/berlin-hoodies"
       },
       {
+        "label": "Baby T-shirts",
+        "de": "Baby-T-Shirts",
+        "href": "https://walkofberlin.com/category/berlin-baby-t-shirts"
+      },
+      {
         "label": "Tote bags",
         "de": "Stoffbeutel",
         "href": "https://walkofberlin.com/category/berlin-tote-bags"
@@ -327,6 +332,11 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Hoodies",
         "de": "Hoodies",
         "href": "https://walkofberlin.com/de/category/berlin-hoodies"
+      },
+      {
+        "label": "Baby-T-Shirts",
+        "de": "Baby-T-Shirts",
+        "href": "https://walkofberlin.com/de/category/berlin-baby-t-shirts"
       },
       {
         "label": "Stoffbeutel",

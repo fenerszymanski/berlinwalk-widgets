@@ -10893,5 +10893,798 @@
     "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung.mp4",
     "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-poster.jpg",
     "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/hufeisensiedlung-thumb.jpg"
+  },
+  {
+    "id": "baby-tee-oberbaumbruecke",
+    "name": "Oberbaum Bridge Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "2a58b56a-8bff-4a75-9636-6741ee131e93",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_10e8b4d7baa542a0a645e0a5cad61c93~mv2.jpg",
+    "alt": "Oberbaum Bridge bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear crosses the Spree at Oberbaum Bridge. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear crosses the Spree at Oberbaum Bridge. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär überquert die Spree auf der Oberbaumbrücke. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg",
+            "alt": "Oberbaum Bridge bear print on a white baby T-shirt",
+            "sha256": "7aa2127df106c769a7e7a1987720ff35ef194e30f72c0e9c65212c5589eb0225"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_10e8b4d7baa542a0a645e0a5cad61c93~mv2.jpg",
+              "alt": "Oberbaum Bridge bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg",
+              "alt": "Oberbaum Bridge bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_9140cf8471ce4bec974bbe4ebb9313ef~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_10e8b4d7baa542a0a645e0a5cad61c93~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_e3dd852eb8e3475aa9e914babe3a9f07~mv2.png",
+          "alt": "Oberbaum Bridge bear illustration",
+          "sha256": "cdf3e0688a1ef9dc66d4bcb110e1876ae217e53658ecfa2c8d360762f0c6058e"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-spaeti",
+    "name": "Späti Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "def81afd-f596-4f69-bd84-90cf502538e4",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_bc68cc5764b8422a87c76b93d5fbacf2~mv2.jpg",
+    "alt": "Späti bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear pops by the neighbourhood Späti. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear pops by the neighbourhood Späti. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär schaut beim Späti um die Ecke vorbei. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_1f8a9dc2e8dc4b8d965c19394e8a2ec7~mv2.jpg",
+            "alt": "Späti bear print on a white baby T-shirt",
+            "sha256": "57788aac59683beb52f1205370facc9548e24222ac36d3990f78971b272280c6"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_bc68cc5764b8422a87c76b93d5fbacf2~mv2.jpg",
+              "alt": "Späti bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_1f8a9dc2e8dc4b8d965c19394e8a2ec7~mv2.jpg",
+              "alt": "Späti bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_7a6f6aaa36f6413dadd37fbd92c9e879~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_bc68cc5764b8422a87c76b93d5fbacf2~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_1f8a9dc2e8dc4b8d965c19394e8a2ec7~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_ec60a6876923447eb53fb5c6f0cc3627~mv2.png",
+          "alt": "Späti bear illustration",
+          "sha256": "c20274ea4e9d8baec0b96e1982fa6ff0ef529f1e69349067cc0f36885dd4be30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-tempelhofer-feld",
+    "name": "Tempelhofer Feld Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "21f3229c-4672-4a24-bc2a-055c0cb39174",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_600c17a17af546569ffd88ef59733f48~mv2.jpg",
+    "alt": "Tempelhofer Feld bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear spends the day on Tempelhof’s former airfield. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear spends the day on Tempelhof’s former airfield. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär verbringt den Tag auf dem ehemaligen Flugfeld Tempelhof. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_8e12ffc6f4a1406aa8279ce675a63dd8~mv2.jpg",
+            "alt": "Tempelhofer Feld bear print on a white baby T-shirt",
+            "sha256": "731f4904e58df5d424804eba6630ac3ae150041b7a51dc5a5f50c0a2c5c52f08"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_600c17a17af546569ffd88ef59733f48~mv2.jpg",
+              "alt": "Tempelhofer Feld bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_8e12ffc6f4a1406aa8279ce675a63dd8~mv2.jpg",
+              "alt": "Tempelhofer Feld bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_4bb8fca3cb504466ba42f129bc5a64bc~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_600c17a17af546569ffd88ef59733f48~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_8e12ffc6f4a1406aa8279ce675a63dd8~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_3e3060c96eaa4c21a2c892fd1095ee40~mv2.png",
+          "alt": "Tempelhofer Feld bear illustration",
+          "sha256": "2f0ba1aa41bae0deb7322f1e75f054a89c4bd4f8cf9496e91e3e24137874cc0d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-u-bahn",
+    "name": "U-Bahn Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "c25e83ee-a04b-45c3-9915-9dfb5346f29b",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_7f0793de173440429ff93a1acb128dc3~mv2.jpg",
+    "alt": "U-Bahn bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear takes a ride on the U-Bahn. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear takes a ride on the U-Bahn. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär fährt eine Runde mit der U-Bahn. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_cf0648766dba49afa938b05d4ebba5d6~mv2.jpg",
+            "alt": "U-Bahn bear print on a white baby T-shirt",
+            "sha256": "62dd1862331e7d7dcdf03aa4df15ea3c101a58e2790b1dba6c3f35849b0a0e57"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_7f0793de173440429ff93a1acb128dc3~mv2.jpg",
+              "alt": "U-Bahn bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_cf0648766dba49afa938b05d4ebba5d6~mv2.jpg",
+              "alt": "U-Bahn bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_e9d5c35ba2a744b3bc28e2d273bef74f~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_7f0793de173440429ff93a1acb128dc3~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_cf0648766dba49afa938b05d4ebba5d6~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_a873ecfed2274314aaf09120d7b0d2a4~mv2.png",
+          "alt": "U-Bahn bear illustration",
+          "sha256": "de5268efb1d86a5833070453b297e580a846fed67f4bf3294e71aba3b3681500"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-prenzlauer-berg",
+    "name": "Prenzlauer Berg Water Tower Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "fee98b98-a8f8-4cb6-be44-415225a66d9b",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_ca4503723cab455cad6a9fc5efa8f4ee~mv2.jpg",
+    "alt": "Prenzlauer Berg Water Tower bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear visits the water tower in Prenzlauer Berg. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear visits the water tower in Prenzlauer Berg. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär besucht den Wasserturm in Prenzlauer Berg. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_0558602265c3451c850cbb8f22bd9a62~mv2.jpg",
+            "alt": "Prenzlauer Berg Water Tower bear print on a white baby T-shirt",
+            "sha256": "f94b238c96ee0da19c4c4e1d66929b180d08875875ac043ad304031f1893c632"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_ca4503723cab455cad6a9fc5efa8f4ee~mv2.jpg",
+              "alt": "Prenzlauer Berg Water Tower bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_0558602265c3451c850cbb8f22bd9a62~mv2.jpg",
+              "alt": "Prenzlauer Berg Water Tower bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_ed60d36fdac7423ca54caaa06f2b1bc3~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_ca4503723cab455cad6a9fc5efa8f4ee~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_0558602265c3451c850cbb8f22bd9a62~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_e0c70fc085124fb3a461988d2dbd5d2e~mv2.png",
+          "alt": "Prenzlauer Berg Water Tower bear illustration",
+          "sha256": "226ab5d855afa3b322f8af938ee7d189d5ed75f8f6fee38e790107cd74be1c46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-fernsehturm",
+    "name": "TV Tower Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "5dc473dc-a7ef-4703-befc-9a2926eeb4dd",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_572e13a99be44db0864f1c75e69d140e~mv2.jpg",
+    "alt": "TV Tower bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear finds the TV Tower by Alexanderplatz. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear finds the TV Tower by Alexanderplatz. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär entdeckt den Fernsehturm am Alexanderplatz. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_3bdc0065a0dc45639a27e04af99802ad~mv2.jpg",
+            "alt": "TV Tower bear print on a white baby T-shirt",
+            "sha256": "13642555ccc0b20937efcbbb4f0691eea505ef2c00c4ca7f932b10f8b5b56ed7"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_572e13a99be44db0864f1c75e69d140e~mv2.jpg",
+              "alt": "TV Tower bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_3bdc0065a0dc45639a27e04af99802ad~mv2.jpg",
+              "alt": "TV Tower bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_73ae69d5b0f846aaaaa71f28adc48cd3~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_572e13a99be44db0864f1c75e69d140e~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_3bdc0065a0dc45639a27e04af99802ad~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_775e5c38a93747efaaf6a423fa3231e7~mv2.png",
+          "alt": "TV Tower bear illustration",
+          "sha256": "d78daa6b30c40fb38733d4737c5b9dc21cdf073f0ad1e7bb2af151eac1af5e69"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-brandenburger-tor",
+    "name": "Brandenburg Gate Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "bba9bfd6-3390-420f-9cf9-a4efa9b6567c",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_97cbf20d37524003bc448c0b2bc4ec5b~mv2.jpg",
+    "alt": "Brandenburg Gate bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear stops at Brandenburg Gate. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear stops at Brandenburg Gate. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär macht am Brandenburger Tor Halt. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_f28bd2ef841f45caba2f7b55c6f12e32~mv2.jpg",
+            "alt": "Brandenburg Gate bear print on a white baby T-shirt",
+            "sha256": "812aacab047c9dd8be2abec10925b68b6473a4e882e69bd2cb4d93ef314bf271"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_97cbf20d37524003bc448c0b2bc4ec5b~mv2.jpg",
+              "alt": "Brandenburg Gate bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_f28bd2ef841f45caba2f7b55c6f12e32~mv2.jpg",
+              "alt": "Brandenburg Gate bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_b9093a0623a84aed88125ee28b8a7b5d~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_97cbf20d37524003bc448c0b2bc4ec5b~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_f28bd2ef841f45caba2f7b55c6f12e32~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_80551a0e69f0411497d51c468f308307~mv2.png",
+          "alt": "Brandenburg Gate bear illustration",
+          "sha256": "69f04da8293cc429bce56e2bc8a54e75a9d19ebb0d4cf46144fa1fc775c2de9b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-kudamm",
+    "name": "Ku’damm Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "53dabbb9-e79d-457c-bdd6-aad7fc336e7f",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_e1ffd5856f5d444bac3b3632a6ceee32~mv2.jpg",
+    "alt": "Ku’damm bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear goes for a stroll along Ku’damm. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear goes for a stroll along Ku’damm. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär schlendert über den Ku’damm. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_1e7689a8677340048fce48359fdb4934~mv2.jpg",
+            "alt": "Ku’damm bear print on a white baby T-shirt",
+            "sha256": "14a65381c7e3d31bf063d013ed3ce27ff5fa0e2b9daafac3a239913a6ea43559"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_e1ffd5856f5d444bac3b3632a6ceee32~mv2.jpg",
+              "alt": "Ku’damm bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_1e7689a8677340048fce48359fdb4934~mv2.jpg",
+              "alt": "Ku’damm bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_bd7a1564432b4622bd7d7b664d6e504c~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_e1ffd5856f5d444bac3b3632a6ceee32~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_1e7689a8677340048fce48359fdb4934~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_0458e1e8de2e4ee0b38e606ba2b1bc5e~mv2.png",
+          "alt": "Ku’damm bear illustration",
+          "sha256": "027c038d793165e381e3ce7780974a0f68480e0bb72026e43d5c233ece762899"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-landwehrkanal",
+    "name": "Landwehr Canal Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "1507157a-30bb-4ffd-90e5-25426a5e8266",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_14d94f44fde84bba961c99ee28099aff~mv2.jpg",
+    "alt": "Landwehr Canal bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear takes a break by the Landwehr Canal. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear takes a break by the Landwehr Canal. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär macht am Landwehrkanal eine Pause. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_90adfe11b023462f8e45e867813cc9b7~mv2.jpg",
+            "alt": "Landwehr Canal bear print on a white baby T-shirt",
+            "sha256": "b829bb25ad845592107a8a579d04b4b58b7fed07d32e5bf8ef9f38cb84bdde48"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_14d94f44fde84bba961c99ee28099aff~mv2.jpg",
+              "alt": "Landwehr Canal bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_90adfe11b023462f8e45e867813cc9b7~mv2.jpg",
+              "alt": "Landwehr Canal bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_edd6956801ca4453a87c94e312a2dddf~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_14d94f44fde84bba961c99ee28099aff~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_90adfe11b023462f8e45e867813cc9b7~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_e6c07b4c53e44435b3aa43efd7777dcf~mv2.png",
+          "alt": "Landwehr Canal bear illustration",
+          "sha256": "16eafe0a685b65e0454a9094b2c8e94375a2f1ecfe95cae77b8bec1fb67d9615"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-pfaueninsel",
+    "name": "Peacock Island Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "67c6d0cc-082c-436f-b0f2-78819591d087",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_48f11db87536485bbb78b1d8172c3d3f~mv2.jpg",
+    "alt": "Peacock Island bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear visits Pfaueninsel on the Havel. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear visits Pfaueninsel on the Havel. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär besucht die Pfaueninsel an der Havel. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_e0a6e099f75b446db127d507b8d711f9~mv2.jpg",
+            "alt": "Peacock Island bear print on a white baby T-shirt",
+            "sha256": "cd5d7eb1a0deddfa39634a79f999e5c705598381e015f3dd2fd3cca5d02951a9"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_48f11db87536485bbb78b1d8172c3d3f~mv2.jpg",
+              "alt": "Peacock Island bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_e0a6e099f75b446db127d507b8d711f9~mv2.jpg",
+              "alt": "Peacock Island bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_8c476653f5d647688d855e211efaa174~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_48f11db87536485bbb78b1d8172c3d3f~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_e0a6e099f75b446db127d507b8d711f9~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_384b654321664576aa2f2724dce65931~mv2.png",
+          "alt": "Peacock Island bear illustration",
+          "sha256": "4e3f2f59b5b311ed0a368412460573edddef5173dbd133a4370b463f03900f0a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-mauerpark",
+    "name": "Mauerpark Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "66b61948-bcf2-4525-a406-08362d33d0a2",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_fdb5dd086b3e48d2a5147c1d52210003~mv2.jpg",
+    "alt": "Mauerpark bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear spends a day in Mauerpark. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear spends a day in Mauerpark. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär verbringt einen Tag im Mauerpark. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_acfe3a67bcd54524aea9362362023be3~mv2.jpg",
+            "alt": "Mauerpark bear print on a white baby T-shirt",
+            "sha256": "90e50a1d4dcbab7a8fe1ba8071ac731780f9a5742201bce54aa182e45a822deb"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_fdb5dd086b3e48d2a5147c1d52210003~mv2.jpg",
+              "alt": "Mauerpark bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_acfe3a67bcd54524aea9362362023be3~mv2.jpg",
+              "alt": "Mauerpark bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_fe6b4af45feb4e808d5246fc25636164~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_fdb5dd086b3e48d2a5147c1d52210003~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_acfe3a67bcd54524aea9362362023be3~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_0fc5b50c064e41ed95b06cd9c0f24380~mv2.png",
+          "alt": "Mauerpark bear illustration",
+          "sha256": "53f7f0de078999cf47460b6c8b11bfe4950de7b331e20226517e825c9f896116"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-east-side-gallery",
+    "name": "East Side Gallery Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "2143a977-3655-4197-b705-e963c8ed5307",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_7a572e81b4624a999acf92eadb752860~mv2.jpg",
+    "alt": "East Side Gallery bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear follows the painted Berlin Wall along the Spree. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear follows the painted Berlin Wall along the Spree. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär läuft an der bemalten Berliner Mauer an der Spree entlang. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_4b53543429dc450fb1b314dc62b4db73~mv2.jpg",
+            "alt": "East Side Gallery bear print on a white baby T-shirt",
+            "sha256": "836dc5317f2bc8449a408b24436388b7d0565d68161dcb903714f4581a23b1df"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_7a572e81b4624a999acf92eadb752860~mv2.jpg",
+              "alt": "East Side Gallery bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_4b53543429dc450fb1b314dc62b4db73~mv2.jpg",
+              "alt": "East Side Gallery bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_f40a1648b9284c83bcf86f927d13cb0c~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_7a572e81b4624a999acf92eadb752860~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_4b53543429dc450fb1b314dc62b4db73~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_1f4a2f20712b4487911bfd58079de1f7~mv2.png",
+          "alt": "East Side Gallery bear illustration",
+          "sha256": "f15fa097c1e69392081c87830f61b2ef00dcc3868a1f17f0c10606ea71182985"
+        }
+      ]
+    }
+  },
+  {
+    "id": "baby-tee-kreuzberg-currywurst",
+    "name": "Kreuzberg Currywurst Bear Baby T-shirt",
+    "place": "Berlin",
+    "group": "apparel",
+    "apparelKind": "baby-tee",
+    "typeLine": "White cotton baby T-shirt · 12 months",
+    "wixProductId": "15fd3eb0-3dae-4a18-bae5-30288670e69c",
+    "enabled": true,
+    "image": "https://static.wixstatic.com/media/5a08a3_751b4a5f76364126a5d50c6b00db2f43~mv2.jpg",
+    "alt": "Kreuzberg Currywurst bear print on a white baby T-shirt, shown on a baby model",
+    "cardSummary": "The Berlin bear stops for currywurst in Kreuzberg. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.",
+    "description": "<p>The Berlin bear stops for currywurst in Kreuzberg. The illustration is printed on the front of a white, 100% cotton baby T-shirt. Made to order in size 12 months. Flat chest width 27.9 cm, length 34.2 cm. Shoulder fastening may vary by fulfilment region.</p><h3>Size and care</h3><p>12 months · flat chest width 27.9 cm · length 34.2 cm. Machine wash inside out at up to 40°C with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Der Berliner Bär holt sich eine Currywurst in Kreuzberg. Das Motiv ist vorne auf ein weißes Baby-T-Shirt aus 100 % Baumwolle gedruckt. Größe 12 Monate, auf Bestellung gefertigt. Brustweite flach 27,9 cm, Länge 34,2 cm. Der Schulterverschluss kann je nach Produktionsstandort variieren.</p><h3>Größe und Pflege</h3><p>Auf links bei bis zu 40 °C mit ähnlichen Farben waschen. Bei niedriger Temperatur trocknen. Nur chlorfreie Bleiche verwenden. Nicht bügeln oder chemisch reinigen.</p>",
+    "descriptionOverride": true,
+    "deliveryNote": "Made to order. Free shipping to the EU, the UK and the US.",
+    "deliveryDetails": "I have each T-shirt printed to order. Free shipping to the EU, the UK and the US.",
+    "imageFit": "contain",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "https://static.wixstatic.com/media/5a08a3_03eb697730e2415991c28ee16dd0b818~mv2.jpg",
+            "alt": "Kreuzberg Currywurst bear print on a white baby T-shirt",
+            "sha256": "b1390929fd83f89107ad214123d6de1c32aa6b51d9d65f5e75003c0542fdb8e9"
+          },
+          "gallery": [
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_751b4a5f76364126a5d50c6b00db2f43~mv2.jpg",
+              "alt": "Kreuzberg Currywurst bear print on a white baby T-shirt, shown on a baby model",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_03eb697730e2415991c28ee16dd0b818~mv2.jpg",
+              "alt": "Kreuzberg Currywurst bear print on a white baby T-shirt"
+            },
+            {
+              "image": "https://static.wixstatic.com/media/5a08a3_9cdb15591eb246ccb7121f80d06313ce~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+              "alt": "Gelato preview of the white baby T-shirt"
+            }
+          ],
+          "productPagePhotos": [
+            "https://static.wixstatic.com/media/5a08a3_751b4a5f76364126a5d50c6b00db2f43~mv2.jpg",
+            "https://static.wixstatic.com/media/5a08a3_03eb697730e2415991c28ee16dd0b818~mv2.jpg"
+          ]
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "https://static.wixstatic.com/media/5a08a3_e03569f2afcc4ca3953b9f29fc5393f7~mv2.png",
+          "alt": "Kreuzberg Currywurst bear illustration",
+          "sha256": "a10f1553dcef462da1c96c422afeb27c2628a7a614faba1b8aeee4dc141e0b33"
+        }
+      ]
+    }
   }
 ]

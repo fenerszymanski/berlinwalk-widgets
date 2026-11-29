@@ -8,7 +8,7 @@ import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible}
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
-import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=bf-weekline-20261127-v1';
+import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=baby-tees-20261129-v1';
 let recommendations,translations,exploreImages,listingOrder=null;
 // Sort data for store listings (Yusuf, 17 Nov 2026). Built by scripts/store-listing-order.mjs; a missing file keeps the curated order.
 // Selections survive Wix replacing the loading element within the same document.
@@ -23,7 +23,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'poster-physical-20261129-v1':'u8-digital-20261128-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'baby-tees-20261129-v2':'u8-digital-20261128-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -221,7 +221,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const apparel=product.group==='apparel',poster=product.categoryIds?.includes('print');
   const ready=!this.d2Loading&&(!apparel||(product.priceCents>0&&/^https:\/\/[^/]+\/(?:de\/)?product-page\/[^/?#]+/.test(product.productUrl)));
   const color=apparelCardSelection(product,apparelSelections.get(product.id),this.d2cardNative(product));
-  const p=this.d2product(ready?apparelCardProduct(product,color):product);
+  const p=this.d2product(ready&&product.apparelKind!=='baby-tee'?apparelCardProduct(product,color):product);
   const href=apparel&&!ready?'':editionHref(p.productUrl);
   const twin=poster?model?.getTwin(product):null;
   const typeLine=this.d2text(p.typeLine||'');
@@ -289,6 +289,17 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(this.isConnected)armBlackWeekEnd(this);
   return '<style>:host([design2]) .d2-shelf>.bw-offer{display:inline-block;max-width:100%;margin:2px 0 18px;padding:.5em 1em .45em;border-radius:12px;background:#FFE600;color:#123D18;font-size:15px;font-weight:600;line-height:1.35}</style>'+line;
  };
+ P.d2BabyTees=function(model){
+  const products=model.getCategoryView('berlin-baby-t-shirts')?.products || [];
+  if (!products.length) return '';
+  const german=this.campaignGerman();
+  const title=german?'Berliner Bären · Baby-T-Shirts':'Berlin Bear Baby T-shirts';
+  const more=german?'Alle Baby-T-Shirts':'All baby T-shirts';
+  const text=german?'13 Berliner Motive auf weißen Baumwollshirts in Größe 12 Monate.':'13 Berlin scenes on white cotton T-shirts in size 12 months.';
+  const href=this.d2href('https://walkofberlin.com/category/berlin-baby-t-shirts');
+  const cards=products.slice(0,6).map(product=>this.d2Loading?this.skeletonCard(product):this.card({...product,imageFit:'contain'},model));
+  return `<section class="wrap d2-shelf" data-d2-baby-tees><div class="d2-clothing-head bw-raw"><h2 class="d2-section-title">${esc(title)}</h2><a href="${esc(href)}">${esc(more)} →</a></div><p class="bw-raw">${esc(text)}</p><div class="grid category-grid d2-grid">${cards.join('')}</div></section>`;
+ };
  P.d2mugs=function(model){
   const products=MUG_IDS.map(id=>model.products.find(p=>p.id===id)).filter(Boolean);
   if(products.length<3)return '';
@@ -297,7 +308,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   return `<section class="wrap d2-shelf" data-d2-mugs><div class="d2-clothing-head bw-raw"><h2 class="d2-section-title">${esc(t.homeTitle)}</h2><a href="${esc(href)}">${esc(t.more)} →</a></div><p class="bw-raw">${esc(t.text)}</p><div class="grid category-grid d2-grid">${cards.join('')}</div></section>`;
  };
  P.d2clothing=function(model){
-  const cards=designCards(model.products.filter(p=>p.group==='apparel'&&p.apparelKind!=='tote'));
+  const cards=designCards(model.products.filter(p=>p.group==='apparel'&&!['tote','baby-tee'].includes(p.apparelKind)));
   const key=p=>p.id.split('-')[0]+'-'+garmentDesign(p);
   const preferred=HOME_APPAREL.map(id=>cards.find(p=>key(p)===id)).filter(Boolean);
   const candidates=[...preferred,...cards],used=new Set();
@@ -354,7 +365,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <div class="d2-hero-copy"><h1>${esc(copy.title)}</h1><a class="primary" data-d2-hero href="${esc(href)}">${esc(copy.cta)}<span aria-hidden="true">→</span></a></div>
   </section>${holiday?'':`<div class="wrap d2-hero-notes bw-raw"><small>${esc(this.d2text('Styling example · Frames not included'))}</small></div>`}`;
  };
- P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
+ P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
  P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
  // printed/digital twin and every colour/quality member of the same design, so it ranks by its best member.
@@ -442,7 +453,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const de=this.campaignGerman(),native=this.d2cardNative(product),eligible=blackWeekEligibleRow(native),buy=root.querySelector('.buy-box'),row=buy?.querySelector(':scope > .buy-row');
   if(eligible&&blackWeekActive()){const price=root.querySelector('.product-title .price'),line=offerLineHtml({de,esc});if(price&&line){price.insertAdjacentHTML('afterend',line);armBlackWeekEnd(this);}}
   // Tote bags (24 Nov 2026): one size, colour only, so no fit line and no size guide.
-  if(row&&product.apparelKind!=='tote')row.insertAdjacentHTML('beforebegin',`<p class="bw-unisex bw-raw" data-bw-unisex>${esc(this.d2text('Unisex fit. Size up for a looser look.'))}</p>`);
+  if(row&&!['tote','baby-tee'].includes(product.apparelKind))row.insertAdjacentHTML('beforebegin',`<p class="bw-unisex bw-raw" data-bw-unisex>${esc(this.d2text('Unisex fit. Size up for a looser look.'))}</p>`);
   const guide=sizeGuideHtml({product,de,esc});if(guide&&row)row.insertAdjacentHTML('beforebegin',guide);
   if(eligible&&row){const picks=secondItemsHtml({de,esc,cards:this.d2secondItems(product)}),note=buy.querySelector(':scope > .delivery');if(picks){if(note)note.insertAdjacentHTML('afterend',picks);else row.insertAdjacentHTML('afterend',picks);armBlackWeekEnd(this);}}
  };

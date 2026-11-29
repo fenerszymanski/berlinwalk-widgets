@@ -425,7 +425,20 @@
           "c0cc5d95-9e4f-42ad-ad2d-627ea47a9e83",
           "c560e1fa-89ed-4e9c-a245-63051cc08fa6",
           "7147b899-e860-4d1d-8e16-dc93a644393f",
-          "67be4359-ff50-4de3-a6a4-59954ec62c1f"
+          "67be4359-ff50-4de3-a6a4-59954ec62c1f",
+          "2a58b56a-8bff-4a75-9636-6741ee131e93",
+          "def81afd-f596-4f69-bd84-90cf502538e4",
+          "21f3229c-4672-4a24-bc2a-055c0cb39174",
+          "c25e83ee-a04b-45c3-9915-9dfb5346f29b",
+          "fee98b98-a8f8-4cb6-be44-415225a66d9b",
+          "5dc473dc-a7ef-4703-befc-9a2926eeb4dd",
+          "bba9bfd6-3390-420f-9cf9-a4efa9b6567c",
+          "53dabbb9-e79d-457c-bdd6-aad7fc336e7f",
+          "1507157a-30bb-4ffd-90e5-25426a5e8266",
+          "67c6d0cc-082c-436f-b0f2-78819591d087",
+          "66b61948-bcf2-4525-a406-08362d33d0a2",
+          "2143a977-3655-4197-b705-e963c8ed5307",
+          "15fd3eb0-3dae-4a18-bae5-30288670e69c"
         ]
       },
       "description": "Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.",
@@ -517,6 +530,27 @@
               "67be4359-ff50-4de3-a6a4-59954ec62c1f"
             ]
           }
+        },
+        {
+          "id": "baby-tee",
+          "label": "Baby T-shirts",
+          "match": {
+            "productKeys": [
+              "2a58b56a-8bff-4a75-9636-6741ee131e93",
+              "def81afd-f596-4f69-bd84-90cf502538e4",
+              "21f3229c-4672-4a24-bc2a-055c0cb39174",
+              "c25e83ee-a04b-45c3-9915-9dfb5346f29b",
+              "fee98b98-a8f8-4cb6-be44-415225a66d9b",
+              "5dc473dc-a7ef-4703-befc-9a2926eeb4dd",
+              "bba9bfd6-3390-420f-9cf9-a4efa9b6567c",
+              "53dabbb9-e79d-457c-bdd6-aad7fc336e7f",
+              "1507157a-30bb-4ffd-90e5-25426a5e8266",
+              "67c6d0cc-082c-436f-b0f2-78819591d087",
+              "66b61948-bcf2-4525-a406-08362d33d0a2",
+              "2143a977-3655-4197-b705-e963c8ed5307",
+              "15fd3eb0-3dae-4a18-bae5-30288670e69c"
+            ]
+          }
         }
       ],
       "shelf": {
@@ -568,6 +602,20 @@
         "imageFit": "contain",
         "order": 19
       }
+    },
+    {
+      "id": "berlin-baby-t-shirts",
+      "label": "Berlin Bear Baby T-shirts",
+      "order": 30,
+      "match": {
+        "nativeCategoryIds": [
+          "c953b1c3-228f-41be-9b1c-1f04efe25fb7"
+        ]
+      },
+      "description": "Thirteen Berlin bear illustrations on white cotton baby T-shirts, size 12 months.",
+      "allFilterLabel": "All baby T-shirts",
+      "filters": [],
+      "detailLabel": "Product details"
     }
   ],
   "fulfilments": [

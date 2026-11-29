@@ -115,13 +115,14 @@ export function secondItemsHtml({de = false, esc, cards, now} = {}) {
 // Gildan SF500 spec sheet), which Gelato's own garment data confirms within its stated 2.5 cm tolerance; receipt output/store/clothing-page-boost-20261121/size-guides/.
 // Rows are [size, body length, half chest]: length from the highest shoulder point to the hem, chest as the width across the chest, laid flat.
 export const SIZE_CHARTS = Object.freeze({
+  'baby-tee': Object.freeze({kind:'tee',rows:Object.freeze([['12M',34.2,27.9]])}),
   'classic-tee': Object.freeze({kind: 'tee', rows: Object.freeze([["S",71.1,45.7],["M",73.7,50.8],["L",76.2,55.9],["XL",78.7,61.0],["2XL",81.3,66.0],["3XL",83.8,71.1]])}),
   'premium-tee': Object.freeze({kind: 'tee', rows: Object.freeze([["S",71.1,45.7],["M",73.7,50.8],["L",76.2,55.9],["XL",78.7,61.0],["2XL",81.3,66.0],["3XL",83.8,71.1]])}),
   'hoodie-sf500': Object.freeze({kind: 'hoodie', rows: Object.freeze([["S",71.1,50.8],["M",73.7,55.9],["L",76.2,61.0],["XL",78.7,66.0],["2XL",81.3,71.1],["3XL",83.8,76.2]])})
 });
 export function sizeChartFor(product) {
   if (product?.group !== 'apparel' || typeof product.id !== 'string') return null;
-  const key = /-classic$/.test(product.id) ? 'classic-tee' : /-premium$/.test(product.id) ? 'premium-tee' : /-sf500$/.test(product.id) ? 'hoodie-sf500' : '';
+  const key = product.apparelKind==='baby-tee' ? 'baby-tee' : /-classic$/.test(product.id) ? 'classic-tee' : /-premium$/.test(product.id) ? 'premium-tee' : /-sf500$/.test(product.id) ? 'hoodie-sf500' : '';
   return key ? {id: key, ...SIZE_CHARTS[key]} : null;
 }
 const SIZE_TEXT = Object.freeze({
