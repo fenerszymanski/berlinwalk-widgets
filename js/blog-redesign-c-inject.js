@@ -36,7 +36,8 @@
     gifts: { kicker: 'BERLIN CHRISTMAS GIFTS', title: 'A Berlin gift for someone who loves the city.', text: 'Their street from above in 1928, Berlin posters, hoodies, the 2027 calendar and my audio walks.', cta: 'See the gifts', href: '/gifts', image: GIFT_IMAGES + 'gifts.webp', alt: 'A framed 1928 street print beside gift wrap' },
     'street-1928': { kicker: 'YOUR STREET IN 1928', title: 'See your Berlin street from above, almost a hundred years ago.', text: 'Type your Berlin address and see your street from above in 1928, with the same spot today right below it. A personalised print for your wall.', cta: 'Find my street', href: '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm', image: GIFT_IMAGES + '1928.webp', alt: 'A 1928 street print in a wooden frame on a dark green wall' },
     sprueche: { kicker: 'BERLINER SPRÜCHE', title: 'Wear the German you hear every day in Berlin.', text: 'Zurückbleiben bitte, Mit Karte bitte, Zug fällt aus, Wegbier, Pfand: Berlin sayings on T-shirts, hoodies and tote bags.', cta: 'See the sayings', href: '/category/berliner-sprueche', image: 'https://static.wixstatic.com/media/5a08a3_e9620aafceeb4265a3defe7fc5325b16~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'Someone in a black Zug fällt aus hoodie on a train platform bench' },
-    posters: { kicker: 'BERLIN EVERYDAY POSTERS', title: 'The Späti, the Currywurst, the U-Bahn: Berlin for your wall.', text: 'Everyday Berlin as art prints, from the Späti at night to the Currywurst stand. Printed posters or printable downloads.', cta: 'See the posters', href: '/category/berlin-everyday-posters', image: GIFT_IMAGES + 'poster.webp', alt: 'The Späti poster in a wooden frame on a light wall' }
+    posters: { kicker: 'BERLIN EVERYDAY POSTERS', title: 'The Späti, the Currywurst, the U-Bahn: Berlin for your wall.', text: 'Everyday Berlin as art prints, from the Späti at night to the Currywurst stand. Printed posters or printable downloads.', cta: 'See the posters', href: '/category/berlin-everyday-posters', image: GIFT_IMAGES + 'poster.webp', alt: 'The Späti poster in a wooden frame on a light wall' },
+    'baby-tees': { kicker: 'BERLIN BEAR BABY T-SHIRTS', title: 'One bear, thirteen Berlin places.', text: 'White cotton baby T-shirts in size 12 months, each with the bear in one Berlin scene. Free delivery to Germany, the EU, the UK and the US.', cta: 'See the baby T-shirts', href: '/category/berlin-baby-t-shirts', image: 'https://static.wixstatic.com/media/5a08a3_10e8b4d7baa542a0a645e0a5cad61c93~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'A baby in a white T-shirt with the Berlin bear at the Oberbaum Bridge' }
   };
   // Christmas posts (Yusuf, 28 Nov 2026: "bu yazıların içindeki diğer bannerları bulalım. Bu Christmas sesli yürüyüş hariç diğerlerini
   // çıkaralım. Sonra bu yazıya bizim Christmas ürünlerimizi entegre edelim ... oradan mı geliyorsunuz, evinize yollayalım"). On these posts
@@ -45,6 +46,8 @@
   // the closing band sells the Christmas Markets of Mitte audio walk, on sale until 3 Jan 2027. Checkout was verified on 28 Nov 2026:
   // hoodies free to DE, EU, UK, US; mugs free to DE, UK, US and EUR 4.90 to the rest of the EU (output/store/mug-shipping-eu-us-20261128).
   var XMAS_POSTS = { 'best-christmas-markets-berlin-2026': true, 'berlin-in-december-2026': true, 'christmas-in-berlin-what-is-open': true, 'berlin-christmas-market-souvenirs': true, 'christmas-markets-near-berlin': true, 'christmas-markets-in-mitte': true, 'christmas-garden-berlin': true, 'berlin-christmas-events-beyond-markets': true, 'christmas-shipping-deadlines-berlin': true };
+  // Posts that show neither the Date Check card nor the in-article tour card (Yusuf, 29 Nov 2026, berlin-with-a-baby). Hidden, not removed.
+  var NO_CARD_POSTS = { 'berlin-with-a-baby': true };
   var XMAS_UNTIL = Date.parse('2027-01-03T23:59:00+01:00');
   var XMAS_POST_BY = Date.parse('2026-12-12T23:59:00+01:00');
   var XMAS_IMG = 'https://static.wixstatic.com/media/';
@@ -56,6 +59,7 @@
   ];
   var EU_NAMES = { AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', HR: 'Croatia', CY: 'Cyprus', CZ: 'the Czech Republic', DK: 'Denmark', EE: 'Estonia', FI: 'Finland', FR: 'France', GR: 'Greece', HU: 'Hungary', IE: 'Ireland', IT: 'Italy', LV: 'Latvia', LT: 'Lithuania', LU: 'Luxembourg', MT: 'Malta', NL: 'the Netherlands', PL: 'Poland', PT: 'Portugal', RO: 'Romania', SK: 'Slovakia', SI: 'Slovenia', ES: 'Spain', SE: 'Sweden' };
   var ZONE_COUNTRY = { 'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE', 'Europe/Sofia': 'BG', 'Europe/Zagreb': 'HR', 'Asia/Nicosia': 'CY', 'Europe/Nicosia': 'CY', 'Europe/Prague': 'CZ', 'Europe/Copenhagen': 'DK', 'Europe/Tallinn': 'EE', 'Europe/Helsinki': 'FI', 'Europe/Paris': 'FR', 'Europe/Athens': 'GR', 'Europe/Budapest': 'HU', 'Europe/Dublin': 'IE', 'Europe/Rome': 'IT', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Luxembourg': 'LU', 'Europe/Malta': 'MT', 'Europe/Amsterdam': 'NL', 'Europe/Warsaw': 'PL', 'Europe/Lisbon': 'PT', 'Europe/Bucharest': 'RO', 'Europe/Bratislava': 'SK', 'Europe/Ljubljana': 'SI', 'Europe/Madrid': 'ES', 'Europe/Stockholm': 'SE', 'Europe/London': 'GB', 'Europe/Berlin': 'DE', 'Europe/Zurich': 'CH', 'Europe/Oslo': 'NO', 'Europe/Istanbul': 'TR' };
+  function noCardPost() { return NO_CARD_POSTS[slug()] === true; }
   function xmasPost(slugValue) { return Date.now() <= XMAS_UNTIL && XMAS_POSTS[slugValue === undefined ? slug() : slugValue] === true; }
   // A phone keeps its home language in Berlin, so a Berlin time zone defers to the language's region; any other zone wins over
   // the language, because "en-US" is the default English of many European browsers.
@@ -255,6 +259,7 @@
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-tourband-photo{position:relative;}',
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-credit{bottom:0;left:0;margin:0;position:absolute;}',
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-credit a{background:rgba(16,36,20,.74);color:#FAFAF5!important;display:block;font:500 10.5px/1.3 Montserrat,Arial,sans-serif;padding:6px 9px;text-decoration:none!important;}',
+      'html[data-bw-no-cards="1"][data-bw-redesign="1"] [data-bw-date-check-card].bw-c-date-card,html[data-bw-no-cards="1"] [data-bw-date-check-card],html[data-bw-no-cards="1"] [data-bw-blog-booking]{display:none!important;}',
       'html[data-bw-xmas-post="1"][data-bw-redesign="1"] [data-bw-date-check-card].bw-c-date-card,html[data-bw-xmas-post="1"] [data-bw-date-check-card],html[data-bw-xmas-post="1"] [data-bw-leadform],html[data-bw-xmas-post="1"] [data-bw-tourcta],html[data-bw-xmas-post="1"] .bw-c-rail-gifts,html[data-bw-xmas-post="1"] .bw-c-rail-tour,html[data-bw-xmas-post="1"] [id^="viewer-"]:has(iframe[src*="2b2e4b_d767b483cae16e027c4ea8ac7906fbf4"]){display:none!important;}',
       'html[data-bw-redesign="1"] .bw-c-xmas-card{background:#102414;border-radius:14px;box-sizing:border-box;color:#FAFAF5;display:block!important;margin:38px 0 42px!important;max-width:100%;padding:24px 24px 20px;}',
       'html[data-bw-redesign="1"] .bw-c-xmas-card .bw-c-xmas-kicker{color:#C5E1A5!important;display:block;font:600 10.5px/1.35 "IBM Plex Mono",monospace!important;letter-spacing:.13em!important;margin:0 0 8px!important;}',
@@ -751,6 +756,7 @@
     // Slug and title only: the topic label of every food post says "Food & Nightlife", which is not a club post.
     var words = [slugValue === undefined ? slug() : slugValue, post && post.title].join(' ').toLowerCase();
     if (xmasPost(slugValue)) return 'xmas-audio';
+    if ((slugValue === undefined ? slug() : slugValue) === 'berlin-with-a-baby') return 'baby-tees';
     var category = post && post.categorySlug || '', topic = post && post.topic || '';
     if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'club-night';
     if (/berlin[- ]wall|\bthe[- ]wall\b|\bwall[- ](?:trace|remains|trail|memorial|map|museum|in[- ]mitte)|mauerweg|\bmauer\b|death[- ]strip|checkpoint|east[- ]side[- ]gallery|east[- ]vs\.?[- ]west|divided/.test(words)) return 'wall-audio';
@@ -803,6 +809,7 @@
     var card = document.querySelector('[data-bw-c-offer-card]');
     var bookings = body.querySelectorAll('[data-bw-blog-booking]');
     var xmasId = /^xmas-products-/.test(id);
+    if (noCardPost()) { if (card) card.remove(); return; }
     if (!OFFERS[id] && !xmasId) {
       if (card) card.remove();
       Array.prototype.forEach.call(document.querySelectorAll('[data-bw-c-offer-replaced]'), function (node) { node.removeAttribute('data-bw-c-offer-replaced'); });
@@ -931,6 +938,12 @@
 
   // The country guess is made once a page view; the counter path carries only its bucket (de, us-uk, eu, other).
   function xmasMidId(post) {
+    if (noCardPost()) {
+      document.documentElement.setAttribute('data-bw-no-cards', '1');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-bw-date-check-card],[data-bw-blog-booking]'), function (node) { if (node.style.getPropertyValue('display') !== 'none') node.style.setProperty('display', 'none', 'important'); });
+      return offerIdFor(post);
+    }
+    document.documentElement.removeAttribute('data-bw-no-cards');
     if (!xmasPost()) { document.documentElement.removeAttribute('data-bw-xmas-post'); return offerIdFor(post); }
     document.documentElement.setAttribute('data-bw-xmas-post', '1');
     if (!state.xmasShip) {
