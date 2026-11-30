@@ -203,14 +203,14 @@ export function addressListNoticeHtml(german) {
   return `<p class="ys-address-list">${text} <a href="${policy}#ys1928-address-statistics">${german ? 'Datenschutz' : 'Privacy policy'}</a></p>`;
 }
 
-// ---- One quiet line under the search box: how many addresses this page has had searched, and (once above 50) how many sheets were ordered (30 Nov 2026) ----
+// ---- The search count badge, first element of the search form: how many addresses this page has had searched, and (once above 50) how many sheets were ordered (30 Nov 2026; first a quiet grey line, a pale green pill with a pin since the evening of 30 Nov) ----
 // Yusuf, 30 Nov 2026: "ikisine de her yere koyalim", then a sold count in the same line. Both numbers come from ONE server answer, read once per document by
 // storefront-element.js (ysSearchCountStart) behind the switch data/search-count.json:
 //   GET https://app.berlinwalk.com/api/traffic-count?action=searchCount  ->  {ok, flooredCounts: {1928, 1979}, flooredSold: {1928, 1979}}
 // The gates live on the server (searches null below 100 and (n - 1) rounded down, sold null at 50 and below), so a small number never reaches a browser; the checks here only repeat them (90 = the lowest number the server can send for 100 searches).
-// `share` = {on: null | true | false, answer: null | the answer}. on === null: the switch file has not answered yet. answer === null: the call failed or timed out.
+// `share` = {on: null | true | false, answer: null | the answer, done: true once the attempt is over}. on === null: the switch file has not answered yet. answer === null with done: the call failed or timed out; without done it is still running.
 // The 1928 page keeps the line's height from the first render (loading box and finished page alike) unless the switch says off, so the page never jumps when the
-// number arrives; a failed call leaves that one line empty instead of collapsing it (a collapse would move the page under a thumb). The 1979 page reserves nothing.
+// number arrives; a failed call leaves that one line empty and transparent instead of collapsing it (a collapse would move the page under a thumb). The 1979 page reserves nothing.
 // Same markup, same text on the phone and the desktop layout and in both arms of A/B test 1: nothing here reads the arm.
 export const SEARCH_COUNT_KEYS = Object.freeze(['1928', '1979']);
 export const SEARCHED_SHOW_MIN = 90;   // the server shows (n - 1) floored, so the lowest number it can send is 90 (100 searches); null below 100 is its gate
@@ -221,22 +221,42 @@ export function searchCountParts(share, key) {
   const searched = answer?.flooredCounts?.[key], sold = answer?.flooredSold?.[key];
   return {searched: Number.isFinite(searched) && searched >= SEARCHED_SHOW_MIN ? searched : null, sold: Number.isFinite(sold) && sold >= SOLD_SHOW_MIN ? sold : null};
 }
-export function searchCountText(share, key, german) {
+// The sentence as [text, isNumber] pieces, so the pill can set the numbers in bold while the words stay exactly as approved (30 Nov 2026).
+export function searchCountSegments(share, key, german) {
   const {searched, sold} = searchCountParts(share, key);
-  if (searched === null && sold === null) return '';
-  const fmt = new Intl.NumberFormat(german ? 'de-DE' : 'en-GB');
-  if (german) return searched !== null && sold !== null ? `Bisher über ${fmt.format(searched)} Adressen gesucht, über ${fmt.format(sold)} Blätter bestellt.` : searched !== null ? `Bisher über ${fmt.format(searched)} Adressen gesucht.` : `Bisher über ${fmt.format(sold)} Blätter bestellt.`;
-  return searched !== null && sold !== null ? `Over ${fmt.format(searched)} addresses searched, over ${fmt.format(sold)} sheets ordered.` : searched !== null ? `Over ${fmt.format(searched)} addresses searched so far.` : `Over ${fmt.format(sold)} sheets ordered so far.`;
+  if (searched === null && sold === null) return [];
+  const fmt = new Intl.NumberFormat(german ? 'de-DE' : 'en-GB'), s = searched === null ? '' : fmt.format(searched), o = sold === null ? '' : fmt.format(sold);
+  if (german) return searched !== null && sold !== null ? [['Bisher über '], [s, 1], [' Adressen gesucht, über '], [o, 1], [' Blätter bestellt.']] : searched !== null ? [['Bisher über '], [s, 1], [' Adressen gesucht.']] : [['Bisher über '], [o, 1], [' Blätter bestellt.']];
+  return searched !== null && sold !== null ? [['Over '], [s, 1], [' addresses searched, over '], [o, 1], [' sheets ordered.']] : searched !== null ? [['Over '], [s, 1], [' addresses searched so far.']] : [['Over '], [o, 1], [' sheets ordered so far.']];
 }
+export const searchCountText = (share, key, german) => searchCountSegments(share, key, german).map(piece => piece[0]).join('');
 export const searchCountReserved = (share, key) => key === '1928' && share?.on !== false;
-export function searchCountHtml(share, key, german = false) {
-  return `<p class="ys-searchcount" data-ys="searchcount"${searchCountReserved(share, key) ? ' data-reserve' : ''}>${escapeHtml(searchCountText(share, key, german))}</p>`;
+// The four states of the badge (Yusuf, 30 Nov 2026: "o çok sıradan kalmış ... biraz daha öne çıkan yapalım"):
+//   ready   = the sentence in a pale green pill with a map pin, numbers in bold (the first element of the search form, above "Find your home")
+//   loading = a grey pill placeholder of exactly the pill's height with the store shimmer (1928 only: the line is reserved from the first render); share.done is not set yet
+//   failed  = the call failed, timed out or answered null: the reserved height stays, nothing is drawn
+//   none    = switch off, or a page that reserves nothing (1979 until it has 100 searches) and has no number yet: no markup at all
+export function searchCountState(share, key, german) {
+  if (searchCountSegments(share, key, german).length) return 'ready';
+  if (!searchCountReserved(share, key)) return 'none';
+  return share?.done === true ? 'failed' : 'loading';
 }
-// Repaint every line under `root` (a host element or the shadow root): used when the switch or the answer arrives after the page was drawn.
+const COUNT_PIN = '<svg class="ys-count-pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+export function searchCountInner(share, key, german, state = searchCountState(share, key, german)) {
+  if (state === 'loading') return '<span class="ys-count-pill ys-count-sk" aria-hidden="true"></span>';
+  if (state !== 'ready') return '';
+  return `<span class="ys-count-pill">${COUNT_PIN}<span class="ys-count-t">${searchCountSegments(share, key, german).map(([text, number]) => number ? `<strong>${escapeHtml(text)}</strong>` : escapeHtml(text)).join('')}</span></span>`;
+}
+export function searchCountHtml(share, key, german = false) {
+  const state = searchCountState(share, key, german);
+  return `<p class="ys-searchcount" data-ys="searchcount" data-state="${state}"${searchCountReserved(share, key) ? ' data-reserve' : ''}>${searchCountInner(share, key, german, state)}</p>`;
+}
+// Repaint every badge under `root` (a host element or the shadow root): used when the switch or the answer arrives after the page was drawn. loading -> ready fades in (200 ms, not under reduced motion; see storefront.css).
 export function paintSearchCount(root, share, key, german = false) {
   for (const el of root?.querySelectorAll?.('[data-ys="searchcount"]') || []) {
-    const text = searchCountText(share, key, german);
-    if (el.textContent !== text) el.textContent = text;
+    const state = searchCountState(share, key, german), before = el.dataset.state, inner = searchCountInner(share, key, german, state);
+    if (before !== state || el.innerHTML !== inner) { el.innerHTML = inner; el.toggleAttribute('data-fade', before === 'loading' && state === 'ready'); }
+    el.dataset.state = state;
     el.toggleAttribute('data-reserve', searchCountReserved(share, key));
   }
 }
@@ -731,10 +751,10 @@ export function mountConfigurator(host, state, api) {
   // Address search first (own slot, top of the page on a phone and top of the right column on desktop). The suggestions list floats over the
   // content below the box, so it never pushes the poster down while it fills in.
   const searchHtml = `<div class="ys-form ys-searchform">
+      ${searchCountHtml(api.searchCount, '1928', mailLocale() === 'de')}
       <label class="ys-label ys-find" for="ys-q">Find your home in 1928</label>
       <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="${L.address}" placeholder="e.g. Chamissoplatz" value="${esc(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
       <p class="ys-note ys-note-hint" data-ys="searchnote" role="status">${SEARCH_HINT_HTML}</p>
-      ${searchCountHtml(api.searchCount, '1928', mailLocale() === 'de')}
       ${api.addressListEnabled ? addressListNoticeHtml(api.addressListGerman) : ''}
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
     </div>`;

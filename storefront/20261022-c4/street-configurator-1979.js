@@ -307,10 +307,10 @@ export function createYs1979(base, profile) {
       ${base.mailBoxHtml({hidden: true, remind: false, year: '1979', german: de})}
     </div>`;
     const searchHtml = `<div class="ys-form ys-searchform">
+      ${base.searchCountHtml?.(api.searchCount, '1979', base.mailLocale?.() === 'de') ?? ''}
       <label class="ys-label ys-find" for="ys-q">${escape(T().find)}</label>
       <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="${L.address}" placeholder="e.g. Kurfürstendamm" value="${escape(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
       <p class="ys-note ys-note-hint" data-ys="searchnote" role="status">${SEARCH_HINT_HTML}</p>
-      ${base.searchCountHtml?.(api.searchCount, '1979', base.mailLocale?.() === 'de') ?? ''}
       ${base.addressListNoticeHtml?.(api.addressListGerman ?? isGerman()) ?? ''}
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
       ${placeChipsShown(de) ? `<div class="ys-places" data-ys="places" role="group" aria-labelledby="ys-places-l"><p class="ys-places-l" id="ys-places-l">${escape(T().places)}</p><div class="ys-places-row">${PLACES_1979.map((p, i) => p.chip ? `<button type="button" class="ys-place" data-ys-place="${i}">${escape(de && p.de ? p.de : p.name)}</button>` : '').join('')}</div></div>` : ''}

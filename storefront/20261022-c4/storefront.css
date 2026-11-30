@@ -329,10 +329,23 @@ h2>.sk-heading{width:55%}
 .ys-places-row{display:flex;flex-wrap:wrap;gap:6px}.ys-place{background:#fff;color:#123D18;border:1px solid #b9b9b0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;line-height:1.2;min-height:36px;cursor:pointer}
 .ys-place:hover{border-color:#123D18}.ys-place:focus-visible{outline:2px solid #123D18;outline-offset:2px}
 .ys-address-list { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; }
-/* 30 Nov 2026: the "addresses searched so far" line, same quiet style as the privacy line above/below it; the 1928 page keeps its one line of height (data-reserve) so the page never jumps when the number arrives */
-.ys-searchcount{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+/* 30 Nov 2026 (ys-count-pill): the "addresses searched so far" badge is a pale green pill with a map pin and bold numbers, the first element of the search form (above "Find your home in ..."). The 1928 page keeps the pill's height
+   (30 px = 20 px line + 2 x 5 px, data-reserve) from the first render, so the page never jumps: loading = grey pill with the store shimmer, answer = the pill with a 200 ms fade-in, failed = the same height, nothing drawn.
+   The wrapper is a flex row so no line box adds height around the pill. Rollback = put the old three rules back (.ys-searchcount quiet grey 12 px line). */
+.ys-searchcount{display:flex;align-items:flex-start;margin:0;min-width:0}
 .ys-searchcount:empty{display:none}
-.ys-searchcount[data-reserve]:empty{display:block;min-height:18px}
+.ys-searchcount[data-reserve]{display:flex;min-height:30px}
+.ys-count-pill{display:inline-flex;align-items:flex-start;gap:6px;box-sizing:border-box;max-width:100%;padding:5px 12px 5px 9px;border-radius:16px;background:#E4EEDC;color:var(--green);font-family:inherit;font-size:14px;font-weight:500;line-height:20px}
+.ys-count-pin{flex:0 0 16px;width:16px;height:16px;margin-top:2px}
+:host([design2][data-bw-pdp="c"]) .ys-searchcount{margin-bottom:8px}   /* the search form is a grid without a gap on the street pages, so this is the space between the pill and the label */
+.ys-count-t{min-width:0}
+@media(max-width:335px){.ys-count-pill{gap:5px;padding:5px 10px 5px 8px;font-size:13px}}
+.ys-count-t strong{font-weight:700;font-variant-numeric:tabular-nums}
+.ys-count-pill.ys-count-sk{display:block;position:relative;overflow:hidden;width:290px;height:30px;padding:0;background:#E8E8E0}
+.ys-count-sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:sk-shimmer 1.4s linear infinite;pointer-events:none}
+.ys-searchcount[data-fade] .ys-count-pill{animation:ys-count-in .2s ease-out}
+@keyframes ys-count-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ys-count-sk::after{animation:none;content:none}.ys-searchcount[data-fade] .ys-count-pill{animation:none}}
 .ys-note-free{display:inline-block;padding:1px 7px;border-radius:4px;background:#FFE600;color:#123D18;font-weight:600;white-space:nowrap}
 #home-panel .ys-note{margin:8px 0 0;line-height:1.5}
 .ys-caption{min-height:3em}
