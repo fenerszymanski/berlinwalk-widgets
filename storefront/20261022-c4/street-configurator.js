@@ -203,6 +203,45 @@ export function addressListNoticeHtml(german) {
   return `<p class="ys-address-list">${text} <a href="${policy}#ys1928-address-statistics">${german ? 'Datenschutz' : 'Privacy policy'}</a></p>`;
 }
 
+// ---- One quiet line under the search box: how many addresses this page has had searched, and (once above 50) how many sheets were ordered (30 Nov 2026) ----
+// Yusuf, 30 Nov 2026: "ikisine de her yere koyalim", then a sold count in the same line. Both numbers come from ONE server answer, read once per document by
+// storefront-element.js (ysSearchCountStart) behind the switch data/search-count.json:
+//   GET https://app.berlinwalk.com/api/traffic-count?action=searchCount  ->  {ok, flooredCounts: {1928, 1979}, flooredSold: {1928, 1979}}
+// The gates live on the server (searches null below 100 and (n - 1) rounded down, sold null at 50 and below), so a small number never reaches a browser; the checks here only repeat them (90 = the lowest number the server can send for 100 searches).
+// `share` = {on: null | true | false, answer: null | the answer}. on === null: the switch file has not answered yet. answer === null: the call failed or timed out.
+// The 1928 page keeps the line's height from the first render (loading box and finished page alike) unless the switch says off, so the page never jumps when the
+// number arrives; a failed call leaves that one line empty instead of collapsing it (a collapse would move the page under a thumb). The 1979 page reserves nothing.
+// Same markup, same text on the phone and the desktop layout and in both arms of A/B test 1: nothing here reads the arm.
+export const SEARCH_COUNT_KEYS = Object.freeze(['1928', '1979']);
+export const SEARCHED_SHOW_MIN = 90;   // the server shows (n - 1) floored, so the lowest number it can send is 90 (100 searches); null below 100 is its gate
+export const SOLD_SHOW_MIN = 50;
+export const SEARCH_COUNT_ENDPOINT = 'https://app.berlinwalk.com/api/traffic-count?action=searchCount';
+export function searchCountParts(share, key) {
+  const answer = share?.on === true && share.answer?.ok === true ? share.answer : null;
+  const searched = answer?.flooredCounts?.[key], sold = answer?.flooredSold?.[key];
+  return {searched: Number.isFinite(searched) && searched >= SEARCHED_SHOW_MIN ? searched : null, sold: Number.isFinite(sold) && sold >= SOLD_SHOW_MIN ? sold : null};
+}
+export function searchCountText(share, key, german) {
+  const {searched, sold} = searchCountParts(share, key);
+  if (searched === null && sold === null) return '';
+  const fmt = new Intl.NumberFormat(german ? 'de-DE' : 'en-GB');
+  if (german) return searched !== null && sold !== null ? `Bisher über ${fmt.format(searched)} Adressen gesucht, über ${fmt.format(sold)} Blätter bestellt.` : searched !== null ? `Bisher über ${fmt.format(searched)} Adressen gesucht.` : `Bisher über ${fmt.format(sold)} Blätter bestellt.`;
+  return searched !== null && sold !== null ? `Over ${fmt.format(searched)} addresses searched, over ${fmt.format(sold)} sheets ordered.` : searched !== null ? `Over ${fmt.format(searched)} addresses searched so far.` : `Over ${fmt.format(sold)} sheets ordered so far.`;
+}
+export const searchCountReserved = (share, key) => key === '1928' && share?.on !== false;
+export function searchCountHtml(share, key, german = false) {
+  return `<p class="ys-searchcount" data-ys="searchcount"${searchCountReserved(share, key) ? ' data-reserve' : ''}>${escapeHtml(searchCountText(share, key, german))}</p>`;
+}
+// Repaint every line under `root` (a host element or the shadow root): used when the switch or the answer arrives after the page was drawn.
+export function paintSearchCount(root, share, key, german = false) {
+  for (const el of root?.querySelectorAll?.('[data-ys="searchcount"]') || []) {
+    const text = searchCountText(share, key, german);
+    if (el.textContent !== text) el.textContent = text;
+    el.toggleAttribute('data-reserve', searchCountReserved(share, key));
+  }
+}
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
 // The two values the cart line carries. Exact keys = the product's custom text field titles.
 // Ad reference for the order (24 Oct 2026, Meta test bw_ys_oct2026 and the walkofberlin.com/1928 short link): read from this page's
 // own address at add time, nothing is stored on the device. "Ref:" sits before "Line:", so make_print.py's parser is unchanged (the
@@ -695,6 +734,7 @@ export function mountConfigurator(host, state, api) {
       <label class="ys-label ys-find" for="ys-q">Find your home in 1928</label>
       <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="${L.address}" placeholder="e.g. Chamissoplatz" value="${esc(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
       <p class="ys-note ys-note-hint" data-ys="searchnote" role="status">${SEARCH_HINT_HTML}</p>
+      ${searchCountHtml(api.searchCount, '1928', mailLocale() === 'de')}
       ${api.addressListEnabled ? addressListNoticeHtml(api.addressListGerman) : ''}
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
     </div>`;

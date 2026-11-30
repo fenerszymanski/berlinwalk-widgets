@@ -317,6 +317,10 @@ h2>.sk-heading{width:55%}
 .ys-places-row{display:flex;flex-wrap:wrap;gap:6px}.ys-place{background:#fff;color:#123D18;border:1px solid #b9b9b0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;line-height:1.2;min-height:36px;cursor:pointer}
 .ys-place:hover{border-color:#123D18}.ys-place:focus-visible{outline:2px solid #123D18;outline-offset:2px}
 .ys-address-list { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; }
+/* 30 Nov 2026: the "addresses searched so far" line, same quiet style as the privacy line above/below it; the 1928 page keeps its one line of height (data-reserve) so the page never jumps when the number arrives */
+.ys-searchcount{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.ys-searchcount:empty{display:none}
+.ys-searchcount[data-reserve]:empty{display:block;min-height:18px}
 .ys-note-free{display:inline-block;padding:1px 7px;border-radius:4px;background:#FFE600;color:#123D18;font-weight:600;white-space:nowrap}
 #home-panel .ys-note{margin:8px 0 0;line-height:1.5}
 .ys-caption{min-height:3em}
