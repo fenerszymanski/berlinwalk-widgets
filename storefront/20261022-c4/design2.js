@@ -1,9 +1,9 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=house-cv-20261130-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-text-cuts-20261130-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=house-cv-20261130-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-text-cuts-20261130-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=premium-totes-20261124-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -36,7 +36,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'house-cv-20261130-v1':'u8-digital-20261128-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'ys-text-cuts-20261130-v1':'u8-digital-20261128-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -1001,7 +1001,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
 
   const strong=rw?.querySelector('.rw-delivery strong')?.textContent.trim()||'';
   const christmas=rw?.querySelector('.rw-christmas')?.textContent.trim()||'';
-  const rwSub=rw?.querySelector('.rw-delivery p:nth-of-type(2)')?.textContent.trim()||'';
+  const rwSub=rw?.querySelector('.rw-delivery .rw-sub')?.textContent.trim()||'';
   const shipTile=rw?.querySelector('.rw-tile')?.textContent.trim()||'';
   const rwDig=rw?.querySelector('.rw-digital');
   const plainEl=buyBox.querySelector(':scope > .delivery');

@@ -6,8 +6,8 @@ const GRID = {w: 1800, h: 2400}, PHOTO = {w: 1400, h: 746}, RING = 26, GROUND_W 
 const TX = {cx: 900, capOld: 990, capToday: 1836, title: 2011, area: 2083, coords: 2137, line: 2199, trackOld: 8, trackToday: 10};
 const BERLIN = {west: 13.0884, east: 13.7612, north: 52.6755, south: 52.3383};
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search', PHOTON = 'https://photon.komoot.io/api/';
-const SEARCH_HINT = 'Type the address of a home, yours now or one from years ago, then tap it. The preview is free.';
-const SEARCH_HINT_HTML = 'Type the address of a home, yours now or one from years ago, then tap it. <span class="ys-note-free">The preview is free.</span>';
+const SEARCH_HINT = 'Any home, yours now or from years ago. The preview is free.';
+const SEARCH_HINT_HTML = 'Any home, yours now or from years ago. <span class="ys-note-free">The preview is free.</span>';
 const DIGITAL_SPEC = 'Digital file · JPG + PDF · 45 x 60 cm at 300 ppi';
 const DIGITAL_DELIVERY = 'Prints cleanly at 30 x 40 cm too. Nothing is shipped, so it works anywhere.';
 const POSTER_DELIVERY = 'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.';

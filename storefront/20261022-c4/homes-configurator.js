@@ -1,6 +1,6 @@
 import {HOMES_CONFIG,encodeHomes,checkedText} from './homes-encoding.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEARCH_HINT_HTML='Type the address of a home, yours now or one from years ago, then tap it. <span class="ys-note-free">The preview is free.</span>';
+const SEARCH_HINT_HTML='Any home, yours now or from years ago. <span class="ys-note-free">The preview is free.</span>';
 export const isHomes=s=>[2,3].includes(Number(s.homesCount));
 export function homesReady(s) {
   if(!isHomes(s)||s.homes?.length<Number(s.homesCount))return false;

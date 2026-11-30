@@ -1,5 +1,5 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=bf-digital-20261127-v1';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-text-cuts-20261130-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 export {HOMES_CONFIG,decodeHomes};
 // Palette file is byte-identical to generator/print-options.json; no independent CSS colour approximation.
@@ -197,8 +197,8 @@ export function submitAddressList(result, year = '1928') {
 
 export function addressListNoticeHtml(german) {
   const text = german
-    ? 'Ich speichere bestätigte Adressen für eine interne Statistik, ohne sie mit deiner Sitzung oder Bestellung zu verknüpfen.'
-    : 'I keep verified addresses for internal statistics without linking them to your session or order.';
+    ? 'Adressen nur für die Statistik, nie mit dir verknüpft.'
+    : 'Addresses are kept for statistics only, never linked to you.';
   const policy = german ? '/de/privacy-policy' : '/privacy-policy';
   return `<p class="ys-address-list">${text} <a href="${policy}#ys1928-address-statistics">${german ? 'Datenschutz' : 'Privacy policy'}</a></p>`;
 }
@@ -660,8 +660,8 @@ const trustItems = kind => TRUST[kind].map(([icon, text]) => `<li>${TRUST_ICON[i
 // `secure` adds the "Secure checkout" item (the compact copy under the poster has no card marks next to it).
 export const trustHtml = (secure = false, cls = '') => ['poster', 'digital'].map(kind => `<ul class="ys-trust ${cls}" data-ys-legal="${kind}" ${kind === 'digital' ? 'hidden' : ''} aria-label="Why you can buy with confidence">${trustItems(kind)}${secure ? `<li>${TRUST_ICON.lock}<span>Secure checkout</span></li>` : ''}</ul>`).join('');
 // The line under the search box reads as a hint until a search runs (it keeps one line of height, so nothing below it moves).
-const SEARCH_HINT = 'Type the address of a home, yours now or one from years ago, then tap it. The preview is free.';
-const SEARCH_HINT_HTML = 'Type the address of a home, yours now or one from years ago, then tap it. <span class="ys-note-free">The preview is free.</span>';
+const SEARCH_HINT = 'Any home, yours now or from years ago. The preview is free.';
+const SEARCH_HINT_HTML = 'Any home, yours now or from years ago. <span class="ys-note-free">The preview is free.</span>';
 // Yusuf, 25 Oct 2026: only 4 of the first 174 previews got past the old "I can see the 1928 photo" checkbox, which kept the add button grey two
 // screens below the poster. Now an add button sits right under the poster and both add buttons are live; tapping one asks the same question
 // once, in place, and "Yes" adds to the cart. `where` is "quick" (under the poster) or "form" (the buy box).
