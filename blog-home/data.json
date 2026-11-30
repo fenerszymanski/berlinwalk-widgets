@@ -1,24 +1,24 @@
 {
   "featured": {
-    "title": "Schönhauser Allee Berlin: Walk Under the U2 Viaduct, or Ride Above It",
-    "category": "Tourist Tips",
-    "readTime": "7 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_5581d58cefe14fd4b8ad116bfe8a22bf~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-konnopke-viaduct-cover.jpg",
-    "alt": "A yellow U-Bahn train on a green steel viaduct above the yellow Konnopke's Imbiss stand under a blue sky in Prenzlauer Berg",
-    "url": "https://walkofberlin.com/post/schonhauser-allee-berlin",
-    "summary": "Walk beneath the U2 viaduct from Senefelderplatz towards Eberswalder Straße. The guide points out Konnopke’s Imbiss and the Kulturbrauerei, where the Lucia Christmas market runs until 22 December.",
-    "label": "Walk Schönhauser Allee"
+    "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
+    "category": "Living in Berlin",
+    "readTime": "5 min read",
+    "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+    "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
+    "url": "https://walkofberlin.com/post/berlin-with-a-baby",
+    "summary": "Choose one Berlin stop for a day out with a baby. The guide covers pram access, station lifts and places from Tempelhofer Feld to the Landwehr Canal.",
+    "label": "Plan a Berlin day with a baby"
   },
   "miniPosts": [
     {
-      "title": "Gleisdreieck Berlin: The Station Where Two Lines Cross and the Park on Old Rail Land",
+      "title": "Schönhauser Allee Berlin: Walk Under the U2 Viaduct, or Ride Above It",
       "category": "Tourist Tips",
-      "readTime": "6 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_1583d03d9eb243bcaa9493414dd45ceb~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-gleisdreieck-station-u2-viaduct-cover.jpg",
-      "alt": "Yellow U2 train on a steel viaduct at Gleisdreieck station in Berlin, with the station hall and a church spire behind",
-      "url": "https://walkofberlin.com/post/gleisdreieck-berlin",
-      "summary": "Start at Gleisdreieck U-Bahn station and walk through the park on the former rail yards. The route takes under an hour and points out the tracks and railway buildings along the way.",
-      "label": "Walk through Park am Gleisdreieck"
+      "readTime": "7 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_5581d58cefe14fd4b8ad116bfe8a22bf~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-konnopke-viaduct-cover.jpg",
+      "alt": "A yellow U-Bahn train on a green steel viaduct above the yellow Konnopke's Imbiss stand under a blue sky in Prenzlauer Berg",
+      "url": "https://walkofberlin.com/post/schonhauser-allee-berlin",
+      "summary": "Walk beneath the U2 viaduct from Senefelderplatz towards Eberswalder Straße. The guide points out Konnopke’s Imbiss and the Kulturbrauerei, where the Lucia Christmas market runs until 22 December.",
+      "label": "Walk Schönhauser Allee"
     },
     {
       "title": "Christmas Markets in Mitte: One Evening Walk, in the Order They Close",
@@ -31,14 +31,14 @@
       "label": "Plan an evening at the Mitte Christmas markets"
     },
     {
-      "title": "Wasserturm Prenzlauer Berg: What the Hill Above Kollwitzplatz Is Hiding",
-      "category": "Living in Berlin",
+      "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
+      "category": "Tourist Tips",
       "readTime": "7 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_76af6186d6124564a19c2159bd7372b3~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-wasserturm-cover.jpg",
-      "alt": "The round brick Wasserturm in Prenzlauer Berg with its ringed top, seen through autumn trees on its hill",
-      "url": "https://walkofberlin.com/post/wasserturm-prenzlauer-berg",
-      "summary": "The hill above Kollwitzplatz holds two former water reservoirs and a memorial to an early Nazi detention camp. Read the park’s history before you walk through it.",
-      "label": "Read the Wasserturm story"
+      "image": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
+      "alt": "The two-storey wooden treehouse at the Berlin Wall on Bethaniendamm in low sun, with a bare tree in front and a sign reading Baumhaus an der Mauer",
+      "url": "https://walkofberlin.com/post/berlin-wall-treehouse",
+      "summary": "At Bethaniendamm, Osman Kalın built a garden on a pocket of East Berlin land beside the Wall. Find the treehouse and read the border story from the street.",
+      "label": "Find the Berlin Wall treehouse"
     },
     {
       "title": "Berlin Street Signs: How to Read the Name, the Numbers and the Plaque Underneath",

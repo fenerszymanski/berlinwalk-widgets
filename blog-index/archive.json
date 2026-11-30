@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T10:44:41.425Z",
+  "updatedAt": "2026-11-30T03:01:39.565Z",
   "source": "Wix Blog API",
   "totalPosts": 483,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
@@ -19,7 +19,7 @@
       "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
       "thumb": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
       "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
-      "relatedToolSlug": ""
+      "relatedToolSlug": "berlin-bear-finder"
     },
     {
       "title": "Berlin Wall Treehouse: Osman Kalın's Garden and the Land Nobody Claimed",
