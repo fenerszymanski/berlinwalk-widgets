@@ -28,7 +28,7 @@
       },
       {
         "q": "Is a small left-chest print or a big chest print better?",
-        "a": "It depends on the person. A **big chest print** is a statement and works for landmarks and lettering. A **small left-chest print**, like Zug fällt aus or Wegbier, is for someone who wants only people who know Berlin to get the joke."
+        "a": "It depends on the person. A **big chest print** is a statement and works for landmarks and lettering. A **small left-chest print**, like Zug fällt aus, is for someone who wants only people who know Berlin to get the joke."
       }
     ]
   },
@@ -81,7 +81,7 @@
         "name": "Is a small left-chest print or a big chest print better?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It depends on the person. A big chest print is a statement and works for landmarks and lettering. A small left-chest print, like Zug fällt aus or Wegbier, is for someone who wants only people who know Berlin to get the joke."
+          "text": "It depends on the person. A big chest print is a statement and works for landmarks and lettering. A small left-chest print, like Zug fällt aus, is for someone who wants only people who know Berlin to get the joke."
         }
       }
     ]
