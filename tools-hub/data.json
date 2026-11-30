@@ -12225,6 +12225,36 @@
       "cmsItemId": "281217c3-8737-49fb-8a24-c4eabd8fdfa0"
     },
     {
+      "slug": "mehringplatz-ring-dial",
+      "title": "Mehringplatz Ring Dial",
+      "lead": "Stand at the Peace Column on Mehringplatz and turn round on a real map: see how far the view runs in each direction, where the passages through the ring are and why only the north gap stays open.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/mehringplatz-ring-dial/",
+      "embedHeight": 1100,
+      "hubCategory": "CultureLandmarks",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "kreuzberg",
+        "history",
+        "architecture",
+        "living in berlin",
+        "mehringplatz",
+        "friedrichstadt"
+      ],
+      "aliases": [
+        "mehringplatz berlin",
+        "mehringplatz",
+        "belle-alliance-platz",
+        "peace column berlin",
+        "friedenssäule",
+        "hallesches tor"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_dfa0efc7dd76451ab6466d2a898a74df~mv2.png",
+      "cmsItemId": "ec5ed9b2-2f67-4f31-b225-7c0615ab9921"
+    },
+    {
       "slug": "berlin-bear-finder",
       "title": "Find Your Berlin Bear",
       "lead": "Three taps about your baby, and the Berlin bear that fits points you to one place for today. Thirteen bears, thirteen everyday Berlin spots.",

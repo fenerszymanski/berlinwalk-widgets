@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehringplatz Ring Dial</title>
+<meta name="description" content="Stand at the Peace Column on Mehringplatz in Berlin and turn round on a real map: see how far the view runs in each direction, where the passages are and what lies beyond the ring.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
+  .wg { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #f4f6ef; }
+  .wg-head { padding: 18px 18px 6px; }
+  .wg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .wg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .wg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #FBF8EC; touch-action: none; cursor: grab; }
+  svg text { paint-order: stroke; stroke: #FBF8EC; stroke-width: 4px; stroke-linejoin: round; font-family: Montserrat, sans-serif; }
+  .dial { margin-top: 10px; }
+  .turn { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+  .turn button { font-family: inherit; font-size: 14px; font-weight: 800; color: #20241d; background: #FFE600; border: 2px solid #20241d; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+  .turn button:focus-visible, svg:focus-visible { outline: 3px solid #1B5E20; outline-offset: 3px; }
+  .facing { text-align: center; }
+  .facing span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
+  .facing output { font-family: 'Merriweather', Georgia, serif; font-size: 24px; color: #1B5E20; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .jump button { font-family: inherit; font-size: 12px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
+  .jump button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .jump button.on { background: #FFE600; box-shadow: inset 0 0 0 2px #20241d; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #20241d; margin-top: 8px; }
+  .legend i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .m { background: #f4f6ef; border-radius: 10px; padding: 8px 10px; }
+  .m b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #123D18; line-height: 1.2; }
+  .m span { font-size: 11px; color: #43493f; line-height: 1.35; display: block; }
+  .verdict { font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1B5E20; background: #f4f6ef; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+  .verdict.open { background: #FFF9C4; border-left-color: #20241d; }
+  .verdict b { color: #123D18; }
+  .sector h3 { font-family: 'Merriweather', Georgia, serif; font-size: 16px; color: #1B5E20; margin-bottom: 4px; }
+  .sector p { font-size: 13px; line-height: 1.6; color: #2c3128; margin-bottom: 6px; }
+  .sector ul { list-style: none; }
+  .sector li { font-size: 12.5px; line-height: 1.5; padding: 5px 0; border-top: 1px solid #e6ebdf; }
+  .sector li b { color: #123D18; }
+  .bar { height: 10px; border-radius: 5px; background: #e6ebdf; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: #1B5E20; width: 0; transition: width .15s; }
+  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+    .wg-head h1 { font-size: 18px; }
+    svg text { font-size: 21px; stroke-width: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wg">
+  <div class="wg-head">
+    <span class="wg-kick">Mehringplatz · Kreuzberg</span>
+    <h1>Stand at the Peace Column and turn round</h1>
+    <p>The map is drawn from real building outlines. Turn the dial, or drag on the map, and see how far your view runs from the column, where the passages through the ring are and what lies beyond it that way.</p>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>Your view from the column</h2>
+      <svg id="map" viewBox="0 0 560 560" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="359" aria-valuenow="354" aria-valuetext="354 degrees, north" aria-labelledby="mapTitle" aria-describedby="verdict">
+        <title id="mapTitle">Direction you face from the Peace Column. Drag on the map or use the arrow keys. Map of Mehringplatz in Berlin from OpenStreetMap building outlines, with the Peace Column at the centre, the area visible from the column shaded and the current line of sight drawn in yellow</title>
+      </svg>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#c9cfc1"></i>Buildings</span>
+        <span><i style="background:#a9d39b;border:1px solid #1B5E20"></i>What you can see from the column</span>
+        <span><i style="background:#FFE600;border:1px solid #20241d"></i>Your line of sight</span>
+        <span><i style="background:#8fc1e3"></i>Landwehrkanal</span>
+      </div>
+      <div class="dial">
+        <div class="turn">
+          <button type="button" id="left" aria-label="Turn 15 degrees to the left">&#8634; 15°</button>
+          <div class="facing"><span>Facing</span><output id="brgOut">354° N</output></div>
+          <button type="button" id="right" aria-label="Turn 15 degrees to the right">15° &#8635;</button>
+        </div>
+        <div class="jump" role="group" aria-label="Face a direction">
+          <button type="button" data-place="checkpoint">The north gap</button>
+          <button type="button" data-place="museum">Jewish Museum</button>
+          <button type="button" data-place="library">The library</button>
+          <button type="button" data-place="bridge">Mehringbrücke</button>
+          <button type="button" data-place="spd">Willy-Brandt-Haus</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <h2>What you see this way</h2>
+      <div class="meters">
+        <div class="m"><b id="firstHit">0 m</b><span id="firstLbl">until the first building stops your view</span></div>
+        <div class="m"><b id="openShare">0°</b><span>of the full circle, the view runs past the inner ring</span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="distBar"></i></div>
+      <div id="verdict" class="verdict" style="margin-top:10px"></div>
+      <div class="sector" id="sector"></div>
+    </div>
+  </div>
+  <p class="foot">Building outlines and passages: © OpenStreetMap contributors, ODbL, read on 30 November 2026. Distances are measured on the map from the centre of the column at roof height; under the houses, the ground-floor passages let you walk through. Directions are compass bearings, 0° is north.</p>
+</div>
+<script src="geo.js"></script>
+<script>
+(function () {
+  var G = window.MP_GEO;
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('map');
+  var S = 1.0, C = 280, MAXR = 270;
+  function X(p) { return C + p[0] * S; }
+  function Y(p) { return C + p[1] * S; }
+  function el(n, a, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+  function pts(list) { return list.map(function (p) { return X(p).toFixed(1) + ',' + Y(p).toFixed(1); }).join(' '); }
+
+  // Passages through the inner ring (OpenStreetMap footways tagged building_passage, 64-76 m from the column).
+  var PASSAGES = [23, 44, 62, 82, 100, 120, 137, 166, 170, 173, 187, 210, 228, 245, 267, 288, 306, 326];
+  var SECTORS = [
+    { from: 342, to: 6, name: 'North: the Friedrichstraße gap',
+      text: 'The only direction where the ring stays open. This is the baroque axis of the 1730s: Friedrichstraße starts here and runs straight north through the Friedrichstadt.',
+      items: [['About 1 km', 'Checkpoint Charlie, straight up Friedrichstraße'], ['1730s', 'one of the three streets the Rondell was laid out to open'], ['Today', 'the only one of the three that still points at the column']] },
+    { from: 6, to: 60, name: 'North-east: towards Lindenstraße',
+      text: 'Lindenstraße was the eastern of the three streets that met at the circle. Since the rebuilding it no longer leads into the square.',
+      items: [['About 400 m', 'the Jewish Museum on Lindenstraße'], ['About 260 m', 'the brick Umspannwerk Lindenstraße']] },
+    { from: 60, to: 125, name: 'East: Alte Jakobstraße and Gitschiner Straße',
+      text: 'Behind the inner ring the outer ring rises, then the quieter streets of the southern Friedrichstadt.',
+      items: [['Outer ring', 'the taller second ring of the 1967 to 1975 design'], ['About 400 m', 'Heilig-Kreuz-Kirche, to the south-east']] },
+    { from: 125, to: 205, name: 'South: Hallesches Tor, the canal and the library',
+      text: 'The old gate side. The U-Bahn comes up here, and beyond the ring lie the Landwehrkanal and the Amerika-Gedenkbibliothek.',
+      items: [['About 30 m', 'the U6 lift onto the square'], ['About 120 m', 'the Landwehrkanal at the Hallesches Tor bridge'], ['About 270 m', 'the Amerika-Gedenkbibliothek, opened in 1954']] },
+    { from: 205, to: 262, name: 'South-west: Mehringdamm',
+      text: 'Across the canal, Mehringdamm runs south into the Kreuzberg most residents know: Bergmannkiez and the hill of Viktoriapark.',
+      items: [['About 210 m', 'Mehringbrücke over the canal'], ['Beyond', 'Mehringdamm towards Kreuzberg 61']] },
+    { from: 262, to: 342, name: 'West and north-west: where Wilhelmstraße came in',
+      text: 'Wilhelmstraße was the western of the three streets. It now bends away before it reaches the square.',
+      items: [['About 340 m', 'Willy-Brandt-Haus on Wilhelmstraße'], ['Since about 1970', 'Wilhelmstraße no longer leads into the square']] }
+  ];
+  // Real coordinates (OpenStreetMap). Bearings and distances below are computed from them.
+  var COLUMN = [52.4989704, 13.3917652];
+  var PLACES = {
+    checkpoint: { name: 'Checkpoint Charlie', ll: [52.50750, 13.39042] },
+    museum: { name: 'the Jewish Museum', ll: [52.50202, 13.39510] },
+    library: { name: 'the Amerika-Gedenkbibliothek', ll: [52.49659, 13.39263] },
+    bridge: { name: 'Mehringbrücke', ll: [52.49800, 13.38920] },
+    spd: { name: 'Willy-Brandt-Haus', ll: [52.50043, 13.38724] }
+  };
+  function toPlace(ll) {
+    var k = Math.cos(COLUMN[0] * Math.PI / 180) * 111320, x = (ll[1] - COLUMN[1]) * k, y = (ll[0] - COLUMN[0]) * 110574;
+    return { b: Math.round((Math.atan2(x, y) * 180 / Math.PI + 360) % 360), d: Math.round(Math.hypot(x, y)) };
+  }
+  for (var pk in PLACES) { var tp = toPlace(PLACES[pk].ll); PLACES[pk].b = tp.b; PLACES[pk].d = tp.d; }
+  var DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  function dirName(b) { return DIRS[Math.round(b / 45) % 8]; }
+
+  // Base layers
+  var gRoads = el('g', {}), gWater = el('g', {}), gIso = el('g', {}), gB = el('g', {}), gTop = el('g', {});
+  G.w.forEach(function (w) { el('polyline', { points: pts(w), fill: 'none', stroke: '#8fc1e3', 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.8 }, gWater); });
+  G.r.forEach(function (r) {
+    var wdt = /primary|secondary/.test(r.h) ? 7 : (/pedestrian/.test(r.h) ? 4 : 4);
+    el('polyline', { points: pts(r.p), fill: 'none', stroke: '#e4dfcf', 'stroke-width': wdt, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gRoads);
+  });
+  var segs = [];
+  G.b.forEach(function (b) {
+    el('polygon', { points: pts(b.p), fill: '#c9cfc1', stroke: '#8f978a', 'stroke-width': 0.6 }, gB);
+    for (var i = 0; i < b.p.length - 1; i++) segs.push([b.p[i], b.p[i + 1]]);
+  });
+  function label(x, y, t, size, anchor) { var e = el('text', { x: x, y: y, 'font-size': size || 13, 'font-weight': 800, fill: '#123D18', 'text-anchor': anchor || 'middle' }, gTop); e.textContent = t; return e; }
+  label(C, 24, 'N', 16);
+  label(C + 6, 62, 'Friedrichstraße', 12, 'start');
+  label(395, 550, 'Library (AGB)', 12);
+  label(150, 448, 'Landwehrkanal', 12);
+  label(20, 196, 'Willy-Brandt-Haus', 11, 'start');
+
+  // Ray casting: distance from the column to building edges along a bearing.
+  function hits(deg) {
+    var a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), out = [];
+    for (var i = 0; i < segs.length; i++) {
+      var p = segs[i][0], q = segs[i][1], ex = q[0] - p[0], ey = q[1] - p[1];
+      var den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+      var t = (p[0] * ey - p[1] * ex) / den, u = (p[0] * dy - p[1] * dx) / den;
+      if (t > 0.5 && u >= 0 && u <= 1 && t <= MAXR) out.push(t);
+    }
+    out.sort(function (m, n) { return m - n; });
+    return out;
+  }
+  // Isovist (what the column sees), every degree.
+  var first = [], openDeg = 0;
+  for (var d = 0; d < 360; d++) { var h = hits(d); first[d] = h.length ? h[0] : MAXR; if (first[d] > 80) openDeg++; }
+  var iso = [];
+  for (var d2 = 0; d2 < 360; d2++) { var a2 = d2 * Math.PI / 180; iso.push([Math.sin(a2) * first[d2], -Math.cos(a2) * first[d2]]); }
+  el('polygon', { points: pts(iso), fill: '#a9d39b', stroke: '#1B5E20', 'stroke-width': 1.6, opacity: 0.9 }, gIso);
+  svg.insertBefore(gIso, gB);
+  // passages
+  PASSAGES.forEach(function (b) { var a = b * Math.PI / 180; el('circle', { cx: C + Math.sin(a) * 68, cy: C - Math.cos(a) * 68, r: 3.2, fill: '#fff', stroke: '#123D18', 'stroke-width': 1.4 }, gTop); });
+  var cone = el('polygon', { fill: '#FFE600', opacity: 0.55, stroke: 'none' }, gTop);
+  var ray = el('line', { x1: C, y1: C, stroke: '#20241d', 'stroke-width': 6, 'stroke-linecap': 'round' }, gTop);
+  var rayIn = el('line', { x1: C, y1: C, stroke: '#FFE600', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, gTop);
+  var stop = el('circle', { r: 6, fill: '#FFE600', stroke: '#20241d', 'stroke-width': 2 }, gTop);
+  var behind = el('circle', { r: 4.5, fill: '#fff', stroke: '#20241d', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }, gTop);
+  el('circle', { cx: C, cy: C, r: 7, fill: '#1B5E20', stroke: '#fff', 'stroke-width': 2 }, gTop);
+
+  var out = document.getElementById('brgOut'), cur = 354;
+  document.getElementById('openShare').textContent = openDeg + '°';
+
+  function sectorFor(b) {
+    for (var i = 0; i < SECTORS.length; i++) { var s = SECTORS[i]; if (s.from > s.to ? (b >= s.from || b < s.to) : (b >= s.from && b < s.to)) return s; }
+    return SECTORS[0];
+  }
+  function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function render(b) {
+    b = ((Math.round(b) % 360) + 360) % 360;
+    cur = b; out.textContent = b + '° ' + dirName(b);
+    svg.setAttribute('aria-valuenow', b); svg.setAttribute('aria-valuetext', b + ' degrees, ' + dirName(b));
+    var h = hits(b), f = h.length ? h[0] : MAXR, a = b * Math.PI / 180;
+    var ex = C + Math.sin(a) * f, ey = C - Math.cos(a) * f;
+    ray.setAttribute('x2', ex); ray.setAttribute('y2', ey); rayIn.setAttribute('x2', ex); rayIn.setAttribute('y2', ey);
+    stop.setAttribute('cx', ex); stop.setAttribute('cy', ey);
+    var a1 = (b - 4) * Math.PI / 180, a3 = (b + 4) * Math.PI / 180;
+    cone.setAttribute('points', [C + ',' + C, (C + Math.sin(a1) * f) + ',' + (C - Math.cos(a1) * f), (C + Math.sin(a3) * f) + ',' + (C - Math.cos(a3) * f)].join(' '));
+    // next building beyond the first one (skip the far wall of the same block)
+    var nxt = null; for (var i = 0; i < h.length; i++) { if (h[i] > f + 25) { nxt = h[i]; break; } }
+    if (nxt) { behind.setAttribute('cx', C + Math.sin(a) * nxt); behind.setAttribute('cy', C - Math.cos(a) * nxt); behind.style.display = ''; } else behind.style.display = 'none';
+    var fm = Math.round(f);
+    document.getElementById('firstHit').textContent = (f >= MAXR ? MAXR + '+ m' : fm + ' m');
+    document.getElementById('firstLbl').textContent = f >= MAXR ? 'no building in the way on this map' : 'until the first building stops your view';
+    document.getElementById('distBar').style.width = Math.min(100, f / MAXR * 100) + '%';
+    var pass = null; PASSAGES.forEach(function (p) { var dd = Math.abs(((p - b + 540) % 360) - 180); if (dd <= 3 && (pass === null || dd < pass.d)) pass = { b: p, d: dd }; });
+    var v = document.getElementById('verdict');
+    if (f > 80) { v.className = 'verdict open'; v.innerHTML = '<b>Open line.</b> Your view runs ' + (f >= MAXR ? 'more than ' + MAXR : fm) + ' m past the inner ring. Only the north gap does this.'; }
+    else if (f < 45) { v.className = 'verdict'; v.innerHTML = '<b>Close by:</b> the U6 lift building on the square, ' + fm + ' m away. Beyond it the inner ring closes the view.'; }
+    else { v.className = 'verdict'; v.innerHTML = '<b>The inner ring closes the view</b> at ' + fm + ' m.' + (pass ? ' A ground-floor passage at ' + pass.b + '° lets you walk through here.' : ' No passage in this exact line; the next one is a few steps round.') + (nxt ? ' Behind it, the next building stands at about ' + Math.round(nxt) + ' m.' : ''); }
+    var s = sectorFor(b);
+    document.getElementById('sector').innerHTML = '<h3>' + esc(s.name) + '</h3><p>' + esc(s.text) + '</p><ul>' + s.items.map(function (it) { return '<li><b>' + esc(it[0]) + ':</b> ' + esc(it[1]) + '</li>'; }).join('') + '</ul>';
+    var btns = document.querySelectorAll('.jump button');
+    for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('on', +btns[k].getAttribute('data-b') === b);
+  }
+  document.getElementById('left').addEventListener('click', function () { render(cur - 15); });
+  document.getElementById('right').addEventListener('click', function () { render(cur + 15); });
+  svg.addEventListener('keydown', function (e) {
+    var k = e.key, step = e.shiftKey ? 15 : 3;
+    if (k === 'ArrowRight' || k === 'ArrowUp') { render(cur + step); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowDown') { render(cur - step); e.preventDefault(); }
+  });
+  var jb = document.querySelectorAll('.jump button');
+  for (var j = 0; j < jb.length; j++) { var pl = PLACES[jb[j].getAttribute('data-place')]; jb[j].setAttribute('data-b', pl.b); jb[j].title = pl.name + ': ' + pl.d + ' m at ' + pl.b + '°'; jb[j].addEventListener('click', function () { render(+this.getAttribute('data-b')); }); }
+  var dragging = false;
+  function fromEvent(e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 560 - C, y = (e.clientY - r.top) / r.height * 560 - C;
+    if (Math.hypot(x, y) < 8) return;
+    render((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360);
+  }
+  svg.addEventListener('pointerdown', function (e) { dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} fromEvent(e); });
+  svg.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+  svg.addEventListener('pointerup', function () { dragging = false; });
+  svg.addEventListener('pointercancel', function () { dragging = false; });
+  render(PLACES.checkpoint.b);
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

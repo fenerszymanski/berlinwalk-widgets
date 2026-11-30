@@ -13945,6 +13945,36 @@
       "hasVisualLayer": true,
       "flatChipCard": false,
       "pageErrors": []
+    },
+    "mehringplatz-ring-dial": {
+      "slug": "mehringplatz-ring-dial",
+      "addedAt": "2026-11-30",
+      "measuredBy": "rendered",
+      "signals": {
+        "svgShapeNodes": 211,
+        "svgCount": 1,
+        "canvas": 0,
+        "contentImages": 0,
+        "mapLibrary": false,
+        "range": 0,
+        "dateInput": 0,
+        "radio": 0,
+        "checkbox": 0,
+        "select": 0,
+        "textInput": 0,
+        "buttons": 7,
+        "ariaPressed": 0,
+        "tables": 0,
+        "details": 0,
+        "textLength": 1424
+      },
+      "inputModel": "button-pick",
+      "stateProgression": "replace-on-pick",
+      "outputModel": "plotted-position",
+      "visualGrammar": "geographic-map",
+      "hasVisualLayer": true,
+      "flatChipCard": false,
+      "pageErrors": []
     }
   }
 }

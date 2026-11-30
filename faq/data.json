@@ -15111,5 +15111,43 @@
         "a": "Yes. Delivery is free to **Germany, the EU, the UK and the US**. Each shirt is made to order, so read the delivery estimate on the product page, and use my guide to Christmas shipping deadlines for anything you post yourself."
       }
     ]
+  },
+  "mehringplatz-berlin": {
+    "title": "Mehringplatz Berlin - FAQ",
+    "subtitle": "Why the square is round, what stands in the middle and what to look at.",
+    "items": [
+      {
+        "q": "Why is Mehringplatz round?",
+        "a": "It was laid out between **1732 and 1734** as the **Rondell**, a circular square at the Hallesches Tor where three streets began: **Wilhelmstraße, Friedrichstraße and Lindenstraße**. It was one of three geometric squares at the edge of the Friedrichstadt, with today's **Pariser Platz** and **Leipziger Platz**."
+      },
+      {
+        "q": "Why was it called Belle-Alliance-Platz?",
+        "a": "From **22 October 1815** it carried the name of the battle the Prussians called **La Belle Alliance** and the British call **Waterloo**. It became **Mehringplatz** in two steps, decided in **1946** and in its short form since **31 July 1947**, after the journalist and historian **Franz Mehring**."
+      },
+      {
+        "q": "What is the column in the middle of Mehringplatz?",
+        "a": "The **Peace Column** (Friedenssäule), built from **1840 to 1843** and unveiled on **3 August 1843** to mark the peace after the wars against Napoleon. **Christian Gottlieb Cantian** designed the column and **Christian Daniel Rauch** made the **Victoria** on top. With its base it is about **19 metres** high."
+      },
+      {
+        "q": "Who built the housing around the square?",
+        "a": "After the square was destroyed in the air raid of **3 February 1945**, **Hans Scharoun** won a competition in **1962** and **Werner Düttmann** took over the second phase in **1968**. The two rings of housing date from **1967 to 1975** and are listed together with the column as one protected ensemble."
+      },
+      {
+        "q": "Can you drive through Mehringplatz?",
+        "a": "No. The quarter is closed to cars. **Wilhelmstraße** and **Lindenstraße** no longer lead into the square, and **Friedrichstraße** is the only one of the three old streets that still points straight at the column."
+      },
+      {
+        "q": "How do I get to Mehringplatz?",
+        "a": "Take the U-Bahn to **Hallesches Tor** (U1, U3, U6). The square is directly above the station, and the **U6 lift** comes up onto the square itself."
+      },
+      {
+        "q": "What is there to see nearby?",
+        "a": "The **Amerika-Gedenkbibliothek**, opened in **1954**, about **300 metres** south, the **Landwehrkanal**, and the **Jewish Museum** a short walk north-east along Lindenstraße. A ceramic graffiti mosaic by **Brad Downey** was unveiled on **Friedrichstraße 245 A** in **June 2026**."
+      },
+      {
+        "q": "How long do I need there?",
+        "a": "About **ten minutes** for the column and the north gap, **twenty** if you walk out to the library and the canal. In December the sun sets around **15:55**, so the column reads best in daylight."
+      }
+    ]
   }
 }
