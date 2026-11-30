@@ -633,7 +633,21 @@
     "typeLine": "PERSONALISED PRINT · 30 × 40 OR 45 × 60 CM",
     "wixProductId": "25bc8435-341a-4abf-8341-ca64dfbe1b75",
     "storyHtml": "<p>Type your address and see your house in four pictures: today from above, in 1928, on the 1945 damage map and in 1953. Under them stands one sentence on what the old maps say at the spot where you put the marker.</p><p>Berlin changed a lot in those years, and the old maps do not always agree with the house you know. My advice: put the marker on the middle of your roof, then read the sentence. If the house on your spot came after the war, it says so. If the maps give no clear answer, the page tells you and I do not print a guess.</p><p>The print carries your street and house number, your district with the building period, and an optional line of your own.</p>",
-    "storyHtmlDigital": "<p>The digital version of my print: your house in four pictures, with one sentence from the old maps, your street and house number, your district and an optional line of your own.</p>"
+    "storyHtmlDigital": "<p>The digital version of my print: your house in four pictures, with one sentence from the old maps, your street and house number, your district and an optional line of your own.</p>",
+    "gallery": [
+      {
+        "image": "gallery-0e9ffc543ffb94d298888cb5.jpg",
+        "alt": "Styling example: the Halemweg 20 print in a bedroom. Your address will be different. Frame not included."
+      },
+      {
+        "image": "gallery-4eab133cf6dc922a465c8fe5.jpg",
+        "alt": "Styling example: the Martin-Luther-Straße 86 print above a desk. Your address will be different. Frame not included."
+      },
+      {
+        "image": "gallery-99e9b76dba36f0f869bb48b2.jpg",
+        "alt": "Styling example: the Oderberger Straße 15 print in a hallway. Your address will be different. Frame not included."
+      }
+    ]
   },
   {
     "id": "ed-print-01-tempelhof",
