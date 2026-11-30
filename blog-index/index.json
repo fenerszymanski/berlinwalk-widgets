@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-30T03:01:39.565Z",
+  "updatedAt": "2026-11-30T09:42:57.518Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 483,
-  "toolsTotal": 402,
+  "totalPosts": 484,
+  "toolsTotal": 403,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1066,7 +1066,7 @@
           "categorySlug": "berlin-history",
           "topic": "history-myths",
           "topicLabel": "Berlin History & Myths",
-          "readTime": "8 min read",
+          "readTime": "9 min read",
           "publishedDate": "2026-07-19T19:09:57.775Z",
           "image": "https://static.wixstatic.com/media/5a08a3_00d7de5001374180a09ddafe932dab79~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-nordbahnhof-mezzanine.jpg",
           "thumb": "https://static.wixstatic.com/media/5a08a3_00d7de5001374180a09ddafe932dab79~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-nordbahnhof-mezzanine.jpg",
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Mehringplatz Berlin: Why the Ring at the End of Friedrichstraße Looks Like This",
+      "slug": "mehringplatz-berlin",
+      "path": "/post/mehringplatz-berlin",
+      "url": "https://www.berlinwalk.com/post/mehringplatz-berlin",
+      "excerpt": "The round square above Hallesches Tor is older than almost anything around it. Here is why it is a ring, what the column in the middle marks, and the one direction where the view still runs on.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-11-30T09:39:29.851Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mehringplatz-square-2024-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mehringplatz-square-2024-cover.jpg",
+      "alt": "Mehringplatz in Kreuzberg in May 2024, a wide paved square with the Peace Column in the middle, the U-Bahn entrance and painted murals on the surrounding housing",
+      "relatedToolSlug": "mehringplatz-ring-dial"
+    },
+    {
       "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
       "slug": "berlin-with-a-baby",
       "path": "/post/berlin-with-a-baby",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_140ac51865f141adb16efe108f5b1a53~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-chamissoplatz-2025.jpg",
       "alt": "Green octagonal cast-iron Café Achteck pavilion standing on a cobblestone island at Chamissoplatz in Berlin-Kreuzberg under summer trees",
       "relatedToolSlug": "cafe-achteck-survivor-map"
-    },
-    {
-      "title": "Leipziger Platz Berlin: The Octagon Next to Potsdamer Platz and What to Look For",
-      "slug": "leipziger-platz-berlin",
-      "path": "/post/leipziger-platz-berlin",
-      "url": "https://www.berlinwalk.com/post/leipziger-platz-berlin",
-      "excerpt": "The eight-sided square next to Potsdamer Platz is older than almost everything around it. What stood on Leipziger Platz, where the Wall ran through it, and what to look for in 15, 30 or 45 minutes.",
-      "category": "Berlin History",
-      "categorySlug": "berlin-history",
-      "topic": "history-myths",
-      "topicLabel": "Berlin History & Myths",
-      "readTime": "6 min read",
-      "publishedDate": "2026-11-22T09:59:12.183Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_73b3bfd76e5740beb54bc7ee863af0f0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/06-wall-slab-leipziger-platz.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_73b3bfd76e5740beb54bc7ee863af0f0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/06-wall-slab-leipziger-platz.jpg",
-      "alt": "A brightly painted slab of the inner Berlin Wall standing on the lawn of Leipziger Platz with glass towers behind it",
-      "relatedToolSlug": "leipziger-platz-look-for-walk"
     }
   ]
 }

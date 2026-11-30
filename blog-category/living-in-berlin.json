@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T10:44:42.399Z",
+ "updatedAt": "2026-11-30T09:43:04.589Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "living-in-berlin",
  "categoryId": "00af1018-ef7b-465a-93b6-916187609da4",
@@ -8,28 +8,28 @@
  "shelfMode": "curated",
  "shelfLegend": "By the part of life it hits",
  "shelfLegendSub": "Four shelves, because that is how the questions actually arrive",
- "totalPosts": 92,
- "toolCount": 88,
+ "totalPosts": 93,
+ "toolCount": 90,
  "lead": {
-  "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
-  "slug": "berlin-with-a-baby",
-  "path": "/post/berlin-with-a-baby",
-  "excerpt": "Thirteen Berlin places for a day out with a baby, from the Oberbaum Bridge to a currywurst stop: which station has a lift, what to watch with a pram, one tip each, plus a baby gift from Berlin.",
-  "minutes": 5,
-  "readTime": "5 min read",
-  "publishedDate": "2026-11-29T10:35:46.099Z",
-  "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
-  "lead": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "thumb": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "square": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "title": "Mehringplatz Berlin: Why the Ring at the End of Friedrichstraße Looks Like This",
+  "slug": "mehringplatz-berlin",
+  "path": "/post/mehringplatz-berlin",
+  "excerpt": "The round square above Hallesches Tor is older than almost anything around it. Here is why it is a ring, what the column in the middle marks, and the one direction where the view still runs on.",
+  "minutes": 6,
+  "readTime": "6 min read",
+  "publishedDate": "2026-11-30T09:39:29.851Z",
+  "alt": "Mehringplatz in Kreuzberg in May 2024, a wide paved square with the Peace Column in the middle, the U-Bahn entrance and painted murals on the surrounding housing",
+  "lead": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "thumb": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "square": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
   "shelf": "draussen",
   "topic": "living-in-berlin",
-  "figure": "13",
-  "line": "places a small bear would take you, each with the lift to use and one tip for a baby or a pram.",
+  "figure": "1",
+  "line": "open line is all the ring of houses leaves you from the Peace Column on Mehringplatz: north, up Friedrichstra&szlig;e.",
   "term": "",
   "gloss": "",
   "termCta": "",
-  "tool": ""
+  "tool": "mehringplatz-ring-dial"
  },
  "glossary": [
   {
@@ -789,6 +789,17 @@
    "lead": "Weekends, water and forest inside the ticket",
    "posts": [
     {
+     "title": "Mehringplatz Berlin: Why the Ring at the End of Friedrichstraße Looks Like This",
+     "slug": "mehringplatz-berlin",
+     "path": "/post/mehringplatz-berlin",
+     "minutes": 6,
+     "alt": "Mehringplatz in Kreuzberg in May 2024, a wide paved square with the Peace Column in the middle, the U-Bahn entrance and painted murals on the surrounding housing",
+     "thumb": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+     "line": "open line is all the ring of houses leaves you from the Peace Column on Mehringplatz: north, up Friedrichstra&szlig;e.",
+     "figure": "1",
+     "tool": "mehringplatz-ring-dial"
+    },
+    {
      "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
      "slug": "berlin-with-a-baby",
      "path": "/post/berlin-with-a-baby",
@@ -796,7 +807,8 @@
      "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
      "thumb": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "places a small bear would take you, each with the lift to use and one tip for a baby or a pram.",
-     "figure": "13"
+     "figure": "13",
+     "tool": "berlin-bear-finder"
     },
     {
      "title": "Wasserturm Prenzlauer Berg: What the Hill Above Kollwitzplatz Is Hiding",

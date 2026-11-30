@@ -542,6 +542,12 @@
       "shelf": "draussen",
       "figure": "13",
       "line": "places a small bear would take you, each with the lift to use and one tip for a baby or a pram."
+    },
+    "mehringplatz-berlin": {
+      "shelf": "draussen",
+      "figure": "1",
+      "line": "open line is all the ring of houses leaves you from the Peace Column on Mehringplatz: north, up Friedrichstra&szlig;e.",
+      "tool": "mehringplatz-ring-dial"
     }
   }
 }

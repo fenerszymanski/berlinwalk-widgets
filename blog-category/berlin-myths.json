@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T10:44:46.460Z",
+ "updatedAt": "2026-11-30T09:43:08.172Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "berlin-myths",
  "categoryId": "97df9d0a-4e2e-49fc-bbc8-12f48f5bf671",
@@ -68,7 +68,7 @@
    "title": "Berlin Ghost Stations: The 16 Stops Trains Passed Without Stopping",
    "slug": "berlin-ghost-stations",
    "path": "/post/berlin-ghost-stations",
-   "minutes": 8,
+   "minutes": 9,
    "alt": "The empty tiled mezzanine level of Nordbahnhof S-Bahn station in Berlin",
    "thumb": "https://static.wixstatic.com/media/5a08a3_00d7de5001374180a09ddafe932dab79~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
    "line": "Fifteen underground stops and Bornholmer Straße were closed while West Berlin trains kept running.",
