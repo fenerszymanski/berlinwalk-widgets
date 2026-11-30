@@ -852,6 +852,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    const paperLbl=optForm.querySelector('[data-ys="paperlabel"]');
    const paperSel=optForm.querySelector('[data-ys="paper"]');
    const paperNote=optForm.querySelector('[data-ys="papernote"]');
+   const house=!!root.querySelector(at+'.ys-wrap-house');   // the house poster page (1 Dec 2026): paper is a line of its own, Customise holds only the print text
 
    if(!optForm.querySelector('.bw-ys-primary-fields')){
     const wrapFields=document.createElement('div');wrapFields.className='bw-ys-primary-fields';
@@ -880,6 +881,13 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
      const sizesBox=variantBox?.querySelector('.ys-sizes');
      if(SIZE_PRICE_IN_BOX&&sizesBox&&!sizesBox.dataset.bwPriceWatch){sizesBox.dataset.bwPriceWatch='1';new MutationObserver(()=>this.bwSyncYsControls?.()).observe(sizesBox,{subtree:true,childList:true,characterData:true});}
     }
+    // House poster (1 Dec 2026, Yusuf: "poster tipini customizeın içinden dışarı çıkaralım"): the paper choice sits under Size with its own label, outside Customise.
+    // data-ys="paperlabel" lets bwSyncYsControls hide the whole line for the digital file, as on the street pages.
+    if(house&&paperSel&&!paperLbl){
+     const pLbl=document.createElement('label');pLbl.className='bw-field-line bw-raw';pLbl.dataset.ys='paperlabel';
+     pLbl.innerHTML=`<span>${de?'Papier':'Paper'}</span>`;pLbl.append(paperSel);wrapFields.append(pLbl);
+     if(paperNote)wrapFields.append(paperNote);
+    }
     optForm.prepend(wrapFields);
    }
 
@@ -892,13 +900,26 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
     if(fieldsBox)body.append(fieldsBox);
     for(const cr of choiceRows)body.append(cr);
     if(frameChoices)body.append(frameChoices);
-    if(paperLbl)body.append(paperLbl);
-    if(paperSel)body.append(paperSel);
-    if(paperNote)body.append(paperNote);
+    if(!house){
+     if(paperLbl)body.append(paperLbl);
+     if(paperSel)body.append(paperSel);
+     if(paperNote)body.append(paperNote);
+    }else{
+     // Before an address the house page has no print text to change, so Customise is not shown; the configurator unhides the fields after a pick (observed, a pick by keyboard has no click).
+     more.hidden=!fieldsBox||fieldsBox.hidden;
+     if(fieldsBox&&at!==LOADING_VIEW&&typeof MutationObserver==='function'&&!fieldsBox.dataset.bwHiddenWatch){fieldsBox.dataset.bwHiddenWatch='1';new MutationObserver(()=>this.bwSyncYsControls?.()).observe(fieldsBox,{attributes:true,attributeFilter:['hidden']});}
+    }
     const confirmForm=optForm.querySelector('[data-ys-confirm="form"]');
     if(confirmForm)confirmForm.before(more);else optForm.append(more);
    }
 
+   // The house loading box (1 Dec 2026) has no configurator and bwSyncYsControls reads the page only: the box starts in the page's first state here (the format the page starts in,
+   // and no size or paper line on the digital-file page), so it has the page's layout.
+   if(house&&at===LOADING_VIEW){
+    const active=optForm.querySelector('[data-ys-format][aria-checked="true"]')?.dataset.ysFormat||'poster',fmtSel=optForm.querySelector('[data-bw-ys-format]');
+    if(fmtSel)fmtSel.value=active;
+    for(const node of optForm.querySelectorAll('[data-bw-ys-size-wrap],[data-ys="paperlabel"],[data-ys="papernote"]'))node.hidden=active==='digital';
+   }
    if(!buyBox.dataset.bwYsSyncBound){
     buyBox.dataset.bwYsSyncBound='1';
     const sync=()=>queueMicrotask(()=>this.bwSyncYsControls());
@@ -944,6 +965,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(paperNote)paperNote.hidden=hidePaper;
 
   const more=buyBox.querySelector('.bw-more-options');
+  if(more&&root.querySelector('.surface .ys-wrap-house')){const f=buyBox.querySelector('[data-ys="fields"]');more.hidden=!f||f.hidden;}   // house poster: Customise only once there is print text (1 Dec 2026)
   if(more&&!more.dataset.userToggled){
    const fields=buyBox.querySelector('[data-ys="fields"]');
    const needsText=fields&&!fields.hidden&&(!fields.querySelector('[data-ys="title"]')?.value.trim()||!fields.querySelector('[data-ys="area"]')?.value.trim());

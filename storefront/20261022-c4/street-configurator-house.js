@@ -389,7 +389,7 @@ const HOUSE_CSS = `.ys-visual-house .ys-stage{position:relative;overflow:hidden}
 .ys-visual-house .ys-stage.ys-hz-on .ys-sheet:not([hidden]){transform:scale(2.2);transition:none}
 .ys-hzoom{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #0000002e;background:#fffdf7eb;color:#221e1a;display:grid;place-items:center;cursor:zoom-in;padding:0;box-shadow:0 1px 4px #00000026}
 .ys-hzoom svg{width:20px;height:20px;display:block}
-.ys-htap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;pointer-events:none;background:#141414d6;color:#faf7ee;border-radius:999px;padding:5px 12px;font:600 clamp(11px,calc(var(--u)*30),14px)/1.25 'Space Grotesk','Space Grotesk Fallback',sans-serif;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.ys-htap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;pointer-events:none;background:#141414d6;color:#faf7ee;border-radius:999px;padding:5px 12px;font:600 clamp(11px,calc(var(--u)*30),14px)/1.25 'Space Grotesk','Space Grotesk Fallback',sans-serif;white-space:normal;text-align:center;width:max-content;max-width:90%}
 .ys-htap[hidden]{display:none}
 .ys-hcover{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
 .ys-hcover>summary{cursor:pointer;font-weight:600;color:var(--leaf,#123d18);text-decoration:underline;text-underline-offset:3px;width:max-content;max-width:100%}
@@ -454,14 +454,16 @@ export function createYsHouse(base, profile) {
   };
   const sketch = {};
 
-  function mountConfigurator(host, state, api) {
-    api.cleanupHouse?.();
-    if (!['digital'].includes(state.format) || !api.digital) state.format = 'poster';
+  // The page's own markup for the three slots (picture, search, options), 1 Dec 2026: the loading box draws the SAME markup (storefront-element.js earlyYsHtml, Yusuf 30 Nov 2026:
+  // "ilk önce diğer tasarım geliyor sonra bu yeni bizim tasarım yüklüyor"), so box and page have one layout at every width. Pure: reads state and api, touches nothing.
+  function captionFor(s, live) {
+    const t = T(), verb = verbOf(isGerman());
+    if (!live) return t.marker;
+    return ysDigital(s) ? t.captionDigital(verb) : t.captionPoster(ysSize(s), verb);
+  }
+  function houseMarkup(state, api) {
     const de = isGerman(), L = HOUSE_LIMITS, G = SHEET.grid;
-    const currentPrice = s => api.variantPrice ? api.variantPrice(s) : ysPrice(s);
-    const showPrice = (el, amount) => { if (el) el.innerHTML = api.priceHtml ? api.priceHtml(amount, state) : euro(amount); };
     const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
-    const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
     const ringUnits = SHEET.ringM / SHEET.mapM, thumbW = SHEET.th.w, thumbM = GROUND.w / thumbW;
     const thumbX = i => SHEET.x0 + i * (SHEET.th.w + SHEET.th.gap), thumbRing = SHEET.ringM / thumbM;
     const heroC = [SHEET.hero.x + SHEET.hero.w / 2, SHEET.hero.y + SHEET.hero.h / 2], thumbC = i => [thumbX(i) + SHEET.th.w / 2, SHEET.th.y + SHEET.th.h / 2];
@@ -469,7 +471,7 @@ export function createYsHouse(base, profile) {
     const tag = (ux, top, year, size) => `<g class="ys-htag"><rect data-tag-rect x="${ux - 3}" y="${top - 3}" width="${size * 2.2}" height="${size * 0.72 + size * 0.6 + 3}" /><text data-tag-text x="${ux + size * 0.38 - 3}" y="${top + size * 0.3 + size * 0.7 - 3}" style="font-size:${size}px">${year}</text></g>`;
     const slot = (cls, name, label) => `<div class="ys-hpic ${cls}" data-ys="${name}"><img alt="${esc(label)}" decoding="async"></div>`;
     const sampleUrl = ASSET(de ? 'ys-house-sample-de.jpg' : 'ys-house-sample-en.jpg');
-    visual.innerHTML = `<style>${HOUSE_CSS}</style><div class="ys-visual ys-visual-house">
+    const visualHtml = `<style>${HOUSE_CSS}</style><div class="ys-visual ys-visual-house">
       <div class="ys-stage">
         <button type="button" class="ys-hzoom" data-ys-zoom aria-label="${esc(T().zoom)}" title="${esc(T().zoom)}">${ZOOM_ICON}</button>
         <div class="ys-sheet ys-hsheet" data-ys="sheet" data-house ${state.lat ? '' : 'hidden'}>
@@ -532,22 +534,32 @@ export function createYsHouse(base, profile) {
             <div class="ys-sizes" role="radiogroup" aria-labelledby="ys-size-l">${YS_SIZES.map(z => `<button type="button" role="radio" class="ys-size" data-ys-size="${esc(z)}" aria-checked="${z === ysSize(state)}">${esc(z)}<small data-ys-sizeprice="${esc(z)}"></small></button>`).join('')}</div>
             <label class="ys-label" for="ys-paper">Paper</label>
             <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${esc(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
-            <p class="ys-hint" data-ys="papernote"></p>
+            <p class="ys-hint" data-ys="papernote">${esc(ysPaper(state).note || '')}</p>
           </div>
         </div>
       </details>
     </div>`;
+    return {visualHtml, searchHtml, optionsHtml};
+  }
+  function mountConfigurator(host, state, api) {
+    api.cleanupHouse?.();
+    if (!['digital'].includes(state.format) || !api.digital) state.format = 'poster';
+    const de = isGerman(), L = HOUSE_LIMITS, G = SHEET.grid;
+    const currentPrice = s => api.variantPrice ? api.variantPrice(s) : ysPrice(s);
+    const showPrice = (el, amount) => { if (el) el.innerHTML = api.priceHtml ? api.priceHtml(amount, state) : euro(amount); };
+    const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
+    const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
+    const ringUnits = SHEET.ringM / SHEET.mapM, thumbW = SHEET.th.w, thumbM = GROUND.w / thumbW;
+    const thumbX = i => SHEET.x0 + i * (SHEET.th.w + SHEET.th.gap), thumbRing = SHEET.ringM / thumbM;
+    const heroC = [SHEET.hero.x + SHEET.hero.w / 2, SHEET.hero.y + SHEET.hero.h / 2], thumbC = i => [thumbX(i) + SHEET.th.w / 2, SHEET.th.y + SHEET.th.h / 2];
+    const {visualHtml, searchHtml, optionsHtml} = houseMarkup(state, api);
+    visual.innerHTML = visualHtml;
     const searchSlot = host.querySelector('[data-ys-slot="search"]');
     if (searchSlot) { searchSlot.innerHTML = searchHtml; formSlot.innerHTML = optionsHtml; } else formSlot.innerHTML = searchHtml + optionsHtml;
     const $ = name => host.querySelector(`[data-ys="${name}"]`);
     $('photo-today').insertAdjacentHTML('beforeend', `<span class="ys-htap" data-ys="tap" aria-hidden="true" hidden>${esc(T().tapPill(verbOf(isGerman())))}</span>`);
     const quickFormats = [...host.querySelectorAll('[data-ys-quick-format]')];
 
-    function captionFor(s, live) {
-      const t = T(), verb = verbOf(isGerman());
-      if (!live) return t.marker;
-      return ysDigital(s) ? t.captionDigital(verb) : t.captionPoster(ysSize(s), verb);
-    }
     function paintVariant() {
       if (!api.digital && ysDigital(state)) state.format = 'poster';
       const optSummary = text => { $('optsummary').textContent = text; };
@@ -1054,6 +1066,6 @@ export function createYsHouse(base, profile) {
     { const q = clean(input.value, 80); if (q.length >= 3 && q !== state.searchedQ) schedule(); }
   }
 
-  return Object.freeze({...base, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: null, YS_CANVAS_ID: null, YS_LIMITS: HOUSE_LIMITS, YS_FIELDS: HOUSE_FIELDS,
+  return Object.freeze({...base, earlyMarkup: (state, api) => houseMarkup(state || {}, api || {}), YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: null, YS_CANVAS_ID: null, YS_LIMITS: HOUSE_LIMITS, YS_FIELDS: HOUSE_FIELDS,
     ysProductId, readyToCheck, readyToAdd, buildCustomText, mountConfigurator, titleFor, toLink1928, photoUrl, profile, textFor, isGerman, idsReady});
 }
