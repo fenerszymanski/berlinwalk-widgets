@@ -977,13 +977,14 @@ export function createYsHouse(base, profile) {
       const src = shownSheet(); if (!src) return;
       const t = T(), dialog = document.createElement('dialog');
       dialog.className = 'ys-hviewer'; dialog.setAttribute('aria-label', t.zoom);
-      dialog.innerHTML = `<div class="ys-hv-pane"></div><button type="button" class="ys-hv-close" aria-label="${esc(t.close)}">×</button><p class="ys-hv-hint">${esc(t.zoomHint[fine() ? 0 : 1])}</p>`;
+      dialog.innerHTML = `<style>${HOUSE_CSS}</style><div class="ys-hv-pane"></div><button type="button" class="ys-hv-close" aria-label="${esc(t.close)}">×</button><p class="ys-hv-hint">${esc(t.zoomHint[fine() ? 0 : 1])}</p>`;
       const copy = src.cloneNode(true);
       copy.hidden = false; copy.removeAttribute('data-ys'); copy.style.transform = ''; copy.style.transformOrigin = '';
       copy.querySelectorAll('[data-ys]').forEach(el => el.removeAttribute('data-ys')); copy.querySelectorAll('.ys-htap,.ys-status').forEach(el => el.remove());
       const from = src.querySelectorAll('canvas'), to = copy.querySelectorAll('canvas');
       to.forEach((c, i) => { try { c.width = from[i].width; c.height = from[i].height; c.getContext('2d').drawImage(from[i], 0, 0); } catch {} });
-      const pane = dialog.querySelector('.ys-hv-pane'); pane.append(copy); host.append(dialog);
+      // In the shadow root itself, with its own style (1 Dec 2026): a store render (every 15 s while the Black Friday catalogue is read) removes the page but keeps this view open; inside the page it was removed.
+      const pane = dialog.querySelector('.ys-hv-pane'); pane.append(copy); (host.getRootNode?.() || host).append(dialog);
       let view = {s: 1, x: 0, y: 0}, lastTap = 0, lastXY = [0, 0];
       const pointers = new Map();
       const centre = () => { const b = pane.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
