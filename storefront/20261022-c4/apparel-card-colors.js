@@ -5,7 +5,7 @@ export const COLOR_SWATCHES=Object.freeze({
 });
 export function apparelCardColors(product,native){
  if(product?.group!=='apparel'||product.apparelMedia?.version!==1)return [];
- const rows=Array.isArray(native?.variants)?native.variants:null;
+ const rows=Array.isArray(native?.variants)&&native.variants.some(row=>row?.choices&&'Color' in row.choices)?native.variants:null; // 30 Nov 2026: a single-colour product (baby tee, Size only) has no colour rows to filter by
  return Object.keys(product.apparelMedia.colors||{}).filter(color=>{
   const lead=product.apparelMedia.colors[color]?.lead;
   return COLOR_SWATCHES[color]&&lead?.kind==='garmentPreview'&&typeof lead.image==='string'&&lead.image&&(!rows||rows.some(row=>row.visible===true&&row.inStock===true&&row.choices?.Color===color));
