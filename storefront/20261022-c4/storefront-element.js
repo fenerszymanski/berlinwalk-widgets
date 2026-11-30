@@ -124,6 +124,7 @@
   // Own catalogue copy (data/catalog-snapshot.json, refreshed hourly by the Mac mini). Older than this, the loading view goes back to grey price bars.
   const CATALOG_SNAPSHOT_MAX_AGE = 36*3600000;
   const BRIDGE_RESEND_MS = Object.freeze([500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8500, 10500, 13000, 16000]);
+  const ACK_RESCUE_MS = 2000;   // 1 Dec 2026: how long a page with a proven lost bridge answer waits for render-state before it shows the store anyway (noteLostAnswer)
   // Early product view (19 Nov 2026): what the visitor chose survives Wix swapping the server-rendered copy of this element for a new one.
   let earlyCarry = null;
   const releaseNative = () => {try{document.documentElement.classList.add('bw-shop-native');}catch{}};
@@ -638,7 +639,7 @@
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    disconnectedCallback() {this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -684,7 +685,8 @@
       if(!this.isConnected || mount !== this.mount)return;
       // 19 Nov 2026: while the watchdog still waits for a slow Wix start (see slowStartGrace), an unanswered first catalogue read is asked again; the watchdog stays the only way out to Wix's own page.
       if(reads[0].status==='rejected'&&reads[0].reason?.message==='UPDATE_NOT_CONFIRMED'&&this.isConnected&&!this.revealed&&!this.hidden&&!this.watchdogFired&&(globalThis.performance?.now?.()||0)-(this.connectedAt||0)<62000){this.started=false;return this.start();}
-      for(let index=0;index<reads.length;index++)if(reads[index].status==='rejected'&&index===0)this.fail(reads[index].reason.message);
+      // 1 Dec 2026: a catalogue read whose answer was lost (UPDATE_NOT_CONFIRMED) no longer ends a store that already has the catalogue (it also comes as its own attribute).
+      for(let index=0;index<reads.length;index++)if(reads[index].status==='rejected'&&index===0&&!(this.catalogue&&reads[index].reason?.message==='UPDATE_NOT_CONFIRMED'))this.fail(reads[index].reason.message);
       this.render();this.signalReady();
     }
     async readInitialCart(mount = this.mount) {
@@ -709,12 +711,16 @@
         send();
         // 16 Nov 2026: Wix can show shop-bridge-ready before the page code listens, and then the first requests are lost
         // (store fell back to Wix's own page after 20 s). Re-send the same id while unanswered; the page code runs one id once.
-        for(const wait of BRIDGE_RESEND_MS)setTimeout(()=>{if(this.pending.has(id))send();},wait);
+        // 1 Dec 2026 (bridge timeout on the 1928/1979 pages): no re-send while this element waits for the answer to shop-render-ready. Wix writes the page code's
+        // answers onto this element as attributes and only the LAST value of an attribute in one batch arrives, so the instant answer to a late copy of 'get' wiped out
+        // the page code's one render-state answer (lab, iPhone 13 WebKit: 5 of 10 loads of the 1979 DE page ended BRIDGE_TIMEOUT render-ack). The page code is
+        // listening by then (render-ready goes out only after its catalogue arrived), so a copy in that window can only cause such a duplicate; later steps still run.
+        for(const wait of BRIDGE_RESEND_MS)setTimeout(()=>{if(this.pending.has(id)&&!(this.readySent&&!this.revealed&&!this.hidden))send();},wait);
       });
     }
     receive(response) {
       if(!response||response.channel!==CHANNEL)return;
-      if(Number.isFinite(response.delivery)){if(response.delivery<=this.delivery)return;this.delivery=response.delivery;}
+      if(Number.isFinite(response.delivery)){if(response.delivery<=this.delivery)return;if(this.delivery>=0&&response.delivery>this.delivery+1)this.noteLostAnswer();this.delivery=response.delivery;}
       if(response.event==='render-state') {
         clearTimeout(this.readyRetry);
         if(this.isConfiguredDigitalRoute()&&(!response.ok||response.nativeCollapsed!==true)){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
@@ -940,6 +946,17 @@
       if(this.context.mode==='cart'&&!this.cart)return;
       if(this.context.mode==='product'&&!this.model.products.some(p=>p.wixProductId===this.productViewId())&&!this.productAlias()&&!this.unavailableProduct())return;
       this.sendRenderReady();
+    }
+    // 1 Dec 2026 (bridge timeout fix, second half): the page code answers shop-render-ready only ONCE (its later copies are ignored once Wix's own product block is
+    // collapsed), and Wix can drop that single answer when another answer lands in the same batch (above). Every answer carries a delivery number that grows by one,
+    // so a gap in the numbers proves that an answer was lost. If a gap shows up while this element waits for render-state and render-state does not come within
+    // ACK_RESCUE_MS, the lost answer is taken as the render-state and the store is shown: this element's guard hold keeps Wix's own page hidden (no height) for as
+    // long as the element lives, so nothing shows twice; a late real answer changes nothing, a late failure answer still falls back. Counted once per page load as
+    // step-bridge-ack-recovered-<lang> under the page's own path (funnel.js count; not a step-fallback* row). Before this, such a load waited 20 s for the watchdog and then showed Wix's own product page.
+    noteLostAnswer() {
+      if(!this.readySent||this.revealed||this.hidden)return;
+      const path=this.context.path;clearTimeout(this.ackRescueTimer);
+      this.ackRescueTimer=setTimeout(()=>{if(!this.isConnected||!this.readySent||this.revealed||this.hidden||this.context.path!==path)return;const page=String(location.pathname||'').replace(/^\/de(?=\/|$)/,'').replace(/\/+$/,'').toLowerCase()||'/';import(asset('funnel.js')).then(m=>m.count?.('bridge-ack-recovered-'+(/^\/de(?:\/|$)/.test(location.pathname)?'de':'en'),page)).catch(()=>{});this.receive({channel:CHANNEL,event:'render-state',ok:true,nativeCollapsed:true});},ACK_RESCUE_MS);
     }
     releaseHomePaint(){
       if(!this.ysPaintPending||this.ysPaintWait)return;this.ysPaintWait=true;
