@@ -18,7 +18,7 @@ const BW_BLOG_INDEX_FRAUNCES_URL = new URL('../brand/fonts/editorial-v2/Fraunces
 const BW_BLOG_INDEX_FRAUNCES_ITALIC_URL = new URL('../brand/fonts/editorial-v2/Fraunces-Italic-Variable.woff2', BW_BLOG_INDEX_BASE_URL).href;
 const BW_BLOG_INDEX_PLEX_MONO_URL = new URL('../brand/fonts/editorial-v2/IBMPlexMono-SemiBold.woff2', BW_BLOG_INDEX_BASE_URL).href;
 // Wobby, the brand headline face (25 Nov 2026): the Wix-hosted site font, the same file every other Wobby heading on the site loads.
-const BW_BLOG_INDEX_WOBBY_URL = 'https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2';
+const BW_BLOG_INDEX_WOBBY_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2';
 // Berlin Then and Now, the paid walking tour.
 const BW_BLOG_INDEX_BOOKING_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now';
 const BW_BLOG_INDEX_TOPIC_TAGS = {

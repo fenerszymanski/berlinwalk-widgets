@@ -14,7 +14,7 @@ const BW_HEADER_MONO_URL = new URL('../brand/fonts/editorial-v2/IBMPlexMono-Semi
 // Top-level items are Wobby Bold 700, dropdown and mobile sub-items Wobby Regular 400; both are real faces (font-synthesis:none, no faux bold).
 // Regular is the Wix-hosted site font every other Wobby heading on the site already loads (shared cache). Bold has no Wix address, so it is
 // served from this repo next to the other brand fonts. Private font: all rights reserved, see brand/fonts/wobby/README.txt.
-const BW_HEADER_MENU_REGULAR_URL = 'https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2';
+const BW_HEADER_MENU_REGULAR_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2';
 const BW_HEADER_MENU_BOLD_URL = new URL('../brand/fonts/wobby/Wobby-Bold.woff2', BW_HEADER_SCRIPT_URL).href;
 const BW_HEADER_MENU_FAMILY = 'Wobby, Montserrat, Arial, sans-serif';
 // Berlin Then and Now (service 145cb27e). The legacy booking path stays

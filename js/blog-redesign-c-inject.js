@@ -214,7 +214,7 @@
       '@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(' + BASE + 'brand/fonts/editorial-v2/Fraunces-Italic-Variable.woff2) format("woff2");}',
       // Wobby, the brand headline face (Yusuf, 25 Nov 2026): one weight (400), no italic, so every Wobby heading
       // below sets font-weight 400, letter-spacing 0 and never asks for bold or italic.
-      '@font-face{font-family:"Wobby";src:url("https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}',
+      '@font-face{font-family:"Wobby";src:url("https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}',
       'html[data-bw-redesign="1"]{scroll-behavior:smooth;}',
       'html[data-bw-redesign="1"] [data-bw-redesign-native-header="1"]{display:none!important;}',
       'html[data-bw-redesign="1"] .bw-c-stage{margin:0!important;padding:0!important;width:100%!important;}html[data-bw-redesign="1"] .bw-c-hero{background-color:#102414;background-image:linear-gradient(rgba(250,250,245,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(250,250,245,.055) 1px,transparent 1px);background-size:34px 34px;box-sizing:border-box;color:#FAFAF5;left:50%;margin:0;position:relative;padding:70px max(28px,calc((100vw - 880px)/2)) 62px;transform:translateX(-50%);width:100vw;}html[data-bw-redesign="1"] .bw-c-stage .bw-c-hero{left:auto!important;margin:0!important;transform:none!important;width:100%!important;}',

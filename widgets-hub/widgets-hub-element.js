@@ -19,7 +19,7 @@ const BW_WIDGETS_HUB_DATA_URL = 'https://fenerszymanski.github.io/berlinwalk-wid
 const BW_EMBED_RESIZE_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/embed-resize.js';
 // Wobby, the brand headline face (25 Nov 2026): the Wix-hosted site font, the same file every other Wobby heading on the site loads.
 // Used only for this gallery's own page headings and widget card titles. The embed snippets that visitors copy stay Arial (third-party sites do not have Wobby).
-const BW_WIDGETS_HUB_WOBBY_URL = 'https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2';
+const BW_WIDGETS_HUB_WOBBY_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2';
 
 const BW_WIDGETS_THEMES = {
   standard: {

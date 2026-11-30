@@ -8,7 +8,7 @@
 /* Wobby, the brand headline face (Yusuf, 25 Nov 2026): page title and section headings. One weight (400), no tracking. */
 @font-face {
   font-family: Wobby;
-  src: url('https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2') format('woff2');
+  src: url('https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

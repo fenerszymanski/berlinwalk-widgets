@@ -1951,7 +1951,7 @@ html.bw-tools-shell-v2[data-bw-host-repair="all"].bw-host-repair-all body #comp-
 /* Wobby, the brand headline face (Yusuf, 25 Nov 2026): tool page headings. One weight (400), no italic, no tracking. Wix-hosted woff2, CORS *. */
 @font-face {
   font-family: Wobby;
-  src: url("https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2") format("woff2");
+  src: url("https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

@@ -65,7 +65,7 @@
     if (document.getElementById(WOBBY_FACE_ID)) return;
     var face = document.createElement('style');
     face.id = WOBBY_FACE_ID;
-    face.textContent = '@font-face{font-family:"Wobby";src:url("https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}';
+    face.textContent = '@font-face{font-family:"Wobby";src:url("https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}';
     document.head.appendChild(face);
   }
   // Card A/B ended by owner decision on 2026-09-10.  'form', the shipped

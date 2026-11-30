@@ -24,7 +24,7 @@
   var DATA_VERSION = '20260914-aushang-2';
   var MONO_URL = new URL('../brand/fonts/editorial-v2/IBMPlexMono-SemiBold.woff2', BASE).href;
   // Wobby, the brand headline face (25 Nov 2026): the Wix-hosted site font that every other Wobby heading on the site loads.
-  var WOBBY_URL = 'https://static.wixstatic.com/ufonts/5a08a3_53d3fadb4e6e4aadb41345f23354ae47/woff2/file.woff2';
+  var WOBBY_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2';
   // Walk of Berlin wordmark (A15a). Green on the light --pa paper; 140 px is the brand minimum width.
   var WORDMARK = new URL('../assets/walkofberlin-wordmark-green.png', BASE).href;
   var PORTRAIT = new URL('./assets/yusuf-portrait.jpg', BASE).href;
