@@ -813,9 +813,14 @@ export function createYsHouse(base, profile) {
       if (wait) await new Promise(r => setTimeout(r, wait));
       api.lastSearchAt = Date.now();
       const url = `${NOMINATIM}?format=jsonv2&addressdetails=1&limit=5&countrycodes=de&bounded=1&viewbox=${BERLIN.west},${BERLIN.north},${BERLIN.east},${BERLIN.south}&q=${encodeURIComponent(q + ', Berlin')}&email=info@berlinwalk.com`;
-      const response = await fetch(url, {signal, headers: {Accept: 'application/json'}});
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return (await response.json()).map(r => ({...r, lat: Number(r.lat), lon: Number(r.lon)}));
+      const own = new AbortController(), stop = () => own.abort(), slow = setTimeout(stop, 8000);   // 30 Nov 2026: without a limit a hanging answer kept "Searching…" for ever
+      signal.addEventListener('abort', stop);
+      try {
+        const response = await fetch(url, {signal: own.signal, headers: {Accept: 'application/json'}});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return (await response.json()).map(r => ({...r, lat: Number(r.lat), lon: Number(r.lon)}));
+      } catch (error) { if (signal.aborted) throw Object.assign(new Error('stopped'), {name: 'AbortError'}); throw error; }
+      finally { clearTimeout(slow); signal.removeEventListener('abort', stop); }
     }
     async function official(q, signal) {
       const body = officialRequest(q); if (!body) return [];
@@ -870,7 +875,7 @@ export function createYsHouse(base, profile) {
       if (!input.isConnected) return;
       q = clean(q, 80);
       if (q.length < 3) { results.hidden = true; setNote(q ? 'Keep typing (at least 3 letters).' : ''); refreshButton(); return; }
-      api.track?.('search');
+      api.track?.('search'); state.searchedQ = q;
       api.ysHouseSearch?.controller.abort();
       const job = api.ysHouseSearch = {q, controller: new AbortController()};
       job.done = lookup(q, job.controller.signal); job.done.catch(() => {});
@@ -1043,6 +1048,8 @@ export function createYsHouse(base, profile) {
       const el = $(sketch.focus.name);
       if (el) { const {start, end} = sketch.focus; try { el.focus({preventScroll: true}); el.setSelectionRange(start ?? el.value.length, end ?? el.value.length); } catch {} sketch.focus = {...sketch.focus, el}; }
     }
+    // A re-mount inside the pause after the last key took the waiting search with the old box: search what the new box holds, once.
+    { const q = clean(input.value, 80); if (q.length >= 3 && q !== state.searchedQ) schedule(); }
   }
 
   return Object.freeze({...base, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: null, YS_CANVAS_ID: null, YS_LIMITS: HOUSE_LIMITS, YS_FIELDS: HOUSE_FIELDS,
