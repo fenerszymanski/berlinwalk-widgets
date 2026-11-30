@@ -10,6 +10,19 @@ import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
 import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=baby-sizes-20261129-v1';
 let recommendations,translations,exploreImages,listingOrder=null;
+// Personalised aerial pages (1928, 1979, house poster), 30 Nov 2026, Yusuf: the folded options block had an older, longer label. One word per language, change it here.
+export const MORE_OPTIONS_LABEL=Object.freeze({en:'Customise',de:'Anpassen'});
+// Size box of those pages (30 Nov 2026): false = the box lists the size only ("30 x 40 cm"; the Add to cart button shows the price). true = "30 x 40 cm · €29.90": the price is added when it is
+// first known and then kept (an empty read, e.g. during a Black Friday re-render, never takes it away again), so the text never toggles. One switch, no other code path.
+export const SIZE_PRICE_IN_BOX=false;
+// The text of one size option. `known` keeps the last real price per size for the life of the box (a Map owned by the select).
+export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX,scope=''){
+ if(!showPrice)return size;
+ const price=String(priceText||'').trim(),key=scope+'|'+size;
+ if(/\d/.test(price))known?.set(key,price);
+ const kept=known?.get(key);
+ return kept?`${size} · ${kept}`:size;
+}
 // Sort data for store listings (Yusuf, 17 Nov 2026). Built by scripts/store-listing-order.mjs; a missing file keeps the curated order.
 // Selections survive Wix replacing the loading element within the same document.
 const apparelSelections=new Map();
@@ -856,12 +869,16 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
     if(sizeBtns.length){
      variantBox?.querySelector('#ys-size-l')?.classList.add('bw-hidden-control');
      variantBox?.querySelector('.ys-sizes')?.classList.add('bw-hidden-control');
+     const sizeKnown=this.bwSizePrices=this.bwSizePrices||new Map();
      const sLbl=document.createElement('label');sLbl.className='bw-field-line bw-raw';sLbl.dataset.bwYsSizeWrap='';
-     sLbl.innerHTML=`<span>${de?'Größe':'Size'}</span><select data-bw-ys-size>${sizeBtns.map(b=>`<option value="${esc(b.dataset.ysSize)}">${esc(b.dataset.ysSize)}</option>`).join('')}</select>`;
+     sLbl.innerHTML=`<span>${de?'Größe':'Size'}</span><select data-bw-ys-size>${sizeBtns.map(b=>`<option value="${esc(b.dataset.ysSize)}">${esc(sizeOptionLabel(b.dataset.ysSize,b.querySelector('[data-ys-sizeprice]')?.textContent,sizeKnown,SIZE_PRICE_IN_BOX,location.pathname))}</option>`).join('')}</select>`;
      sLbl.querySelector('select').addEventListener('change',e=>{
       optForm.querySelector(`[data-ys-size="${CSS.escape(e.target.value)}"]`)?.click();
      });
      wrapFields.append(sLbl);
+     // Switch true only: the prices of the size buttons are filled by the configurator after this select is built; the box follows them the moment they are written (never a later tap or re-render).
+     const sizesBox=variantBox?.querySelector('.ys-sizes');
+     if(SIZE_PRICE_IN_BOX&&sizesBox&&!sizesBox.dataset.bwPriceWatch){sizesBox.dataset.bwPriceWatch='1';new MutationObserver(()=>this.bwSyncYsControls?.()).observe(sizesBox,{subtree:true,childList:true,characterData:true});}
     }
     optForm.prepend(wrapFields);
    }
@@ -869,7 +886,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    if(!optForm.querySelector('.bw-more-options')){
     oldOptDetails?.classList.add('bw-hidden-control');
     const more=document.createElement('details');more.className='bw-more-options';
-    more.innerHTML=`<summary>${de?'Weitere Optionen':'More options'}</summary><div class="bw-more-body"></div>`;
+    more.innerHTML=`<summary>${esc(MORE_OPTIONS_LABEL[de?'de':'en'])}</summary><div class="bw-more-body"></div>`;
     const body=more.querySelector('.bw-more-body');
     if(homesCount)body.append(homesCount);
     if(fieldsBox)body.append(fieldsBox);
@@ -914,8 +931,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    for(const opt of sizeSel.options){
     const b=btns.find(x=>x.dataset.ysSize===opt.value);
     if(!b)continue;
-    const pr=b.querySelector('[data-ys-sizeprice]')?.textContent.trim()||'';
-    const label=pr?`${b.dataset.ysSize} · ${pr}`:b.dataset.ysSize;
+    const label=sizeOptionLabel(b.dataset.ysSize,b.querySelector('[data-ys-sizeprice]')?.textContent,this.bwSizePrices||(this.bwSizePrices=new Map()),SIZE_PRICE_IN_BOX,location.pathname);
     // Rewriting a native option can close Chrome's open select menu.
     if(opt.textContent!==label)opt.textContent=label;
     if(b.getAttribute('aria-checked')==='true'&&sizeSel.value!==opt.value)sizeSel.value=opt.value;

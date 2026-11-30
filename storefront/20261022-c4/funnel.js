@@ -284,10 +284,27 @@ function campaignGaEvent(name,data){
 // Storefront fall back to Wix's own shop (14 Nov 2026, Yusuf: "yes, add it"): the cart BRIDGE_TIMEOUT of 13 Nov had no record at all.
 // Lane 1: one identifier-free count per page load under the page's own path (step-fallback-timeout / step-fallback-error).
 // GA4: bw_store_fallback with the reason code, only with analytics consent (campaignGaEvent). Nothing else.
-export function fallback(reason) {
+// Detail count (30 Nov 2026, Yusuf: we cannot reproduce the 4-5 % fallbacks in the lab): next to the two counts above, ONE more identifier-free count per page load says
+// what the storefront was waiting for (timeouts) or which error code ended it, and in which language: step-fallback-timeout-<waiting>-<lang> and step-fallback-error-<code>-<lang>.
+// Nothing else (no timing, no id). The names are closed lists, so the path stays short and never carries free text; anything else is "other". Readers that sum every
+// step-fallback* row would count a page load twice: none does today (see the job notes); the detail rows are separate keys of their own.
+export const FALLBACK_WAITING = Object.freeze(['resources', 'catalogue', 'cart', 'render-ack', 'render-ready']);   // the values armWatchdog (storefront-element.js) writes into data-storefront-waiting
+export const FALLBACK_ERROR_CODES = Object.freeze(['SHOP_UNAVAILABLE', 'CART_UNAVAILABLE', 'CART_ITEMS_UNAVAILABLE', 'CONFIGURATOR_UNAVAILABLE', 'CONFIG_UNAVAILABLE', 'CONFIG_INVALID', 'RENDER_STATE_FAILED',
+  'YS1979_UNAVAILABLE', 'YSHOUSE_UNAVAILABLE', 'BRIDGE_NOT_READY', 'INVALID_CART_RESPONSE', 'QUOTE_UNAVAILABLE', 'UPDATE_NOT_CONFIRMED', 'CHOOSE_SHIPPING', 'NO_SHIPPING_AVAILABLE',
+  'INVALID_SHIPPING_OPTION', 'INVALID_DESTINATION', 'SHIPPING_SELECTION_NOT_CONFIRMED', 'APPLIED_CART_UNREADABLE', 'YS_NOT_READY', 'SCHILD_BEKLIYOR', 'TAKVIM_BEKLIYOR', 'TAKVIM_HAZIR_DEGIL']);   // every error code the element itself raises
+const FALLBACK_CODE_STEPS = new Set(FALLBACK_ERROR_CODES.map(code => code.toLowerCase().replaceAll('_', '-')));
+export function fallbackDetail(reason, waiting, pathname) {
+ const lang = /^\/de(?:\/|$)/.test(String(pathname || '')) ? 'de' : 'en';
+ const code = String(reason || 'SHOP_UNAVAILABLE').replace(/[^A-Z0-9_]/gi, '').slice(0, 40) || 'SHOP_UNAVAILABLE';
+ if (code === 'BRIDGE_TIMEOUT') { const w = String(waiting || ''); return `fallback-timeout-${FALLBACK_WAITING.includes(w) ? w : 'other'}-${lang}`; }
+ const step = code.toLowerCase().replaceAll('_', '-');
+ return `fallback-error-${FALLBACK_CODE_STEPS.has(step) ? step : 'other'}-${lang}`;
+}
+export function fallback(reason, waiting) {
  const page=String(W.location?.pathname||'').replace(/^\/de(?=\/|$)/,'').replace(/\/+$/,'').toLowerCase()||'/';
  const code=String(reason||'SHOP_UNAVAILABLE').replace(/[^A-Z0-9_]/gi,'').slice(0,40)||'SHOP_UNAVAILABLE';
  count(code==='BRIDGE_TIMEOUT'?'fallback-timeout':'fallback-error',page);
+ try{count(fallbackDetail(reason,waiting,W.location?.pathname),page);}catch(e){}
  try{campaignGaEvent('bw_store_fallback',{reason:code,page_path:page});}catch(e){}
 }
 

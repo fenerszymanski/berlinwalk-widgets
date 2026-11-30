@@ -34,9 +34,21 @@
 .skeleton{display:block}
 .skeleton a,.skeleton .tile{pointer-events:none;cursor:default}
 .sk-block{display:inline-block;position:relative;overflow:hidden;vertical-align:middle;background:#E8E8E0;border-radius:6px}
-.sk-block:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff99,transparent);transform:translateX(-100%);animation:sk-shimmer 1.6s ease-in-out infinite}
-@keyframes sk-shimmer{to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){.sk-block:after{animation:none;content:none}}
+/* Placeholder shimmer (30 Nov 2026, Yusuf): every grey placeholder of the loading view carries one soft light band that sweeps left to right (1.4 s loop), so a visitor sees that something is coming.
+   Calm on purpose: the band is the placeholder's own colour with white at 50 % in the middle. No text, no spinner, no JS; a transform on a pseudo-element, so nothing is repainted and nothing moves in the layout
+   (position:relative and clip-path add no box, no margin and no new formatting context). Reduced motion: the placeholders stay still. The two placeholders that are painted as backgrounds (the delivery bars,
+   the calendar pictures) sweep a gradient layer instead. Anything the Guard head snippet draws is not here. */
+.sk-block:after,
+:host([design2]) .skeleton [data-early-ys] .ys-sk::after,
+:host([design2]) .skeleton .cart-sk-neutral::after,
+:host([design2]) .skeleton [data-early-cfg] .cfg-sk-delivery::after,
+:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article)::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:sk-shimmer 1.4s linear infinite;pointer-events:none}
+:host([design2]) .skeleton [data-early-ys] .ys-sk,:host([design2]) .skeleton .cart-sk-neutral,:host([design2]) .skeleton [data-early-cfg] .cfg-sk-delivery,:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article){position:relative;clip-path:inset(0 round 8px)}
+:host([design2]) .skeleton [data-early-cfg] .cfg-sk-delivery,:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article){clip-path:inset(0 round 6px)}
+@keyframes sk-shimmer{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+@keyframes sk-sweep{from{background-position:-120% 0}to{background-position:220% 0}}
+@keyframes sk-sweep-bars{from{background-position:-120% 0,16px 10%,16px 50%,16px 90%}to{background-position:220% 0,16px 10%,16px 50%,16px 90%}}
+@media(prefers-reduced-motion:reduce){.sk-block:after,:host([design2]) .skeleton [data-early-ys] .ys-sk::after,:host([design2]) .skeleton .cart-sk-neutral::after,:host([design2]) .skeleton [data-early-cfg] .cfg-sk-delivery::after,:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article)::after{animation:none;content:none}}
 .sk-count{width:20px;height:16px}
 .sk-more{display:flex;align-items:center;min-height:44px;flex-shrink:0}.sk-more .sk-block{width:96px;height:16px}
 .sk-price{width:64px;height:.85em}
@@ -1395,7 +1407,9 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .skeleton [data-early-cfg="calendar"] .cal-thumbs{min-height:90px}
 @media(min-width:900px) and (max-width:1199px){:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-thumbs{min-height:58px}}
 @media(min-width:1200px){:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-thumbs{min-height:73px}}
-:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-pictures img{display:block;width:100%;aspect-ratio:1/1;background:#e8eadf}
+:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-pictures img{display:block;width:100%;aspect-ratio:1/1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent) -120% 0/60% 100% no-repeat,#e8eadf}
+:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-pictures img:not([src]){animation:sk-sweep 1.4s linear infinite}
+@media(prefers-reduced-motion:reduce){:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-pictures img:not([src]){animation:none}}
 @media(max-width:375px){:host([design2]) .skeleton [data-early-cfg="sign"] .cfg-sk-delivery{min-height:252px}}
 @media(min-width:376px) and (max-width:410px){:host([design2]) .skeleton [data-early-cfg] .cfg-sk-delivery{min-height:238px}}
 @media(min-width:411px) and (max-width:520px){:host([design2]) .skeleton [data-early-cfg="sign"] .cfg-sk-delivery{min-height:218px}:host([design2]) .skeleton [data-early-cfg="calendar"] .cfg-sk-delivery{min-height:224px}}
@@ -1548,7 +1562,8 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 @media(min-width:670px) and (max-width:899px){:host([design2]) .skeleton [data-early-ys="de"] .ys-sk-search{min-height:87px}}
 /* The delivery card under the button: the payment line is real; the three delivery lines need the delivery dates, so they are a grey stand-in of the same height (the old "Arrives in 3 to 5 working days" line is not shown). */
 :host([design2]) .skeleton [data-early-ys] .bw-delivery-card .bw-del-row:not(.bw-payment-row){display:none}
-:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{content:'';display:block;height:var(--ys-rows,198px);background:linear-gradient(#e8eadf,#e8eadf) 16px 10%/58% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 50%/44% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 90%/52% 12px no-repeat}
+:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{content:'';display:block;height:var(--ys-rows,198px);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent) -120% 0/60% 100% no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 10%/58% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 50%/44% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 90%/52% 12px no-repeat;animation:sk-sweep-bars 1.4s linear infinite}
+@media(prefers-reduced-motion:reduce){:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{animation:none}}
 :host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:198px}
 @media(min-width:460px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:180px}}
 @media(min-width:540px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:166px}}

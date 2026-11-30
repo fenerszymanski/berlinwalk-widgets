@@ -35,6 +35,10 @@ export const PLACES_1979 = Object.freeze([
   {name: 'Quartier Napoléon', aka: ['quartier napoleon', 'julius leber kaserne'], lat: 52.55598, lon: 13.31723, road: 'Kurt-Schumacher-Damm', suburb: 'Wedding', chip: true},
   {name: 'Tegel Airport', de: 'Flughafen Tegel', aka: ['flughafen tegel', 'base aerienne 165'], lat: 52.55972, lon: 13.28778, road: '', suburb: 'Tegel'},
 ].map(Object.freeze));
+// Where the one-tap base chips ("Stationed in West Berlin? Start from your base:") are shown (30 Nov 2026, Yusuf): the English page only. The German page draws neither the
+// label nor the chips (no empty gap); typed barracks names keep answering in both languages (matchPlaces1979). One list, so a later change is one word.
+export const PLACE_CHIP_LANGUAGES = Object.freeze(['en']);
+export const placeChipsShown = german => PLACE_CHIP_LANGUAGES.includes(german ? 'de' : 'en');
 const fold = value => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replaceAll('ß', 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
 // A row in the shape the search helpers read (Nominatim-like); osm 'historic' makes titleFrom print the place's own name.
 export const placeRow = (place, german = false) => ({lat: place.lat, lon: place.lon, name: german && place.de ? place.de : place.name, city: 'Berlin', osm: ['historic', 'military'], fixed: true,
@@ -309,7 +313,7 @@ export function createYs1979(base, profile) {
       ${base.searchCountHtml?.(api.searchCount, '1979', base.mailLocale?.() === 'de') ?? ''}
       ${base.addressListNoticeHtml?.(api.addressListGerman ?? isGerman()) ?? ''}
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
-      <div class="ys-places" data-ys="places" role="group" aria-labelledby="ys-places-l"><p class="ys-places-l" id="ys-places-l">${escape(T().places)}</p><div class="ys-places-row">${PLACES_1979.map((p, i) => p.chip ? `<button type="button" class="ys-place" data-ys-place="${i}">${escape(de && p.de ? p.de : p.name)}</button>` : '').join('')}</div></div>
+      ${placeChipsShown(de) ? `<div class="ys-places" data-ys="places" role="group" aria-labelledby="ys-places-l"><p class="ys-places-l" id="ys-places-l">${escape(T().places)}</p><div class="ys-places-row">${PLACES_1979.map((p, i) => p.chip ? `<button type="button" class="ys-place" data-ys-place="${i}">${escape(de && p.de ? p.de : p.name)}</button>` : '').join('')}</div></div>` : ''}
     </div>`;
     const optionsHtml = `<div class="ys-form ys-optform">
       <div class="ys-fields" data-ys="fields" ${state.lat ? '' : 'hidden'}>
@@ -690,7 +694,7 @@ export function createYs1979(base, profile) {
       pickRow(r, event.isTrusted);
     });
     // A chip under the search box puts that place on the poster in one tap (its name goes into the search box too).
-    $('places').addEventListener('click', event => {
+    $('places')?.addEventListener('click', event => {   // no chip row on the German page
       const chip = event.target.closest('[data-ys-place]'); if (!chip) return;
       const place = PLACES_1979[Number(chip.dataset.ysPlace)]; if (!place) return;
       clearTimeout(timer); api.ys1979Search?.controller.abort(); api.ys1979Search = null;
@@ -767,5 +771,5 @@ export function createYs1979(base, profile) {
   }
 
   return Object.freeze({...base, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: profile.framedId, YS_CANVAS_ID: profile.canvasId, ysProductId, readyToAdd,
-     recActive, optionNames, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979});
+     recActive, optionNames, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979, placeChipsShown, PLACE_CHIP_LANGUAGES});
 }
