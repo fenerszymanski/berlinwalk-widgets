@@ -1,6 +1,6 @@
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {designCards,designName,qualityOf,mergeDesignReviews} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {estimate,dateRange,crossFormats,extrasAllowedFor,RELEASE_1928_AT} from './delivery-engine.mjs?v=hoodies-20261116-v1';
+import {estimate,dateRange,crossFormats,extrasAllowedFor,RELEASE_1928_AT} from './delivery-engine.mjs?v=house-cv-20261130-v1';
 export const STORE_EXTRAS=true;
 export const extrasEnabled=()=>STORE_EXTRAS||new URLSearchParams(location.search).get('storeExtras')==='1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +15,7 @@ const css=`[data-rw-delivery]~.delivery{display:none}.rw-delivery{margin:16px 0;
 const icons={shipping:'<path d="M2 5h12v12H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',made:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',secure:'<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 6v3"/>'};
 function reviewProduct(store,p){if(['ys','ys-framed','ys-canvas'].includes(p.id)&&store.ysMod&&store.ys)return store.ysMod.ysProductId(store.ys);return p.wixProductId;}
 // 1979 pages read the same configurator state as 1928 (store.ys / store.ysMod switch to the 1979 product on its page).
-const STREET=/^ys(?:1979)?(?:-(?:framed|canvas))?$/,STREET_POSTER=/^ys(?:1979)?$/;
+const STREET=/^ys(?:1979|house)?(?:-(?:framed|canvas))?$/,STREET_POSTER=/^ys(?:1979|house)?$/;
 function selection(store,p){const s={...(store.posterChoices?.[p.wixProductId]||{})};if(store.ys&&STREET.test(p.id)&&store.ysMod){Object.assign(s,store.ysMod.ysChoices(store.ys),{format:store.ys.format||'poster',digital:store.ysMod.ysDigital(store.ys),homes:Number(store.ys.homesCount)>1});}return s;}
 function deliveryHtml(store,p){const t=s=>esc(store.d2text(s)),s=selection(store,p),e=estimate(p,s,routes),de=store.campaignGerman();if(e.unsupported)return '';if(e.digital)return `<p class="rw-digital">${t(STREET_POSTER.test(p.id)?'Digital file · nothing is shipped. After payment, my system checks for new orders every two minutes and prepares your file. I email the download when it is ready; processing can take longer.':'Digital download after payment · no physical delivery.')}</p>`;if(e.expired)return `<p>${t('I will confirm the delivery estimate before printing.')}</p>`;
  const profile=p.id.startsWith('shirt-')?'44b6f79a-b246-4219-a43a-365fdbf917a1':STREET_POSTER.test(p.id)?(s.format==='framed'||s.format==='canvas'?'515d1f09-f233-4fd1-920a-c365ed2e8ddf':'f277153c-6055-48aa-9052-79fc84cd09f5'):/^ys(?:1979)?-/.test(p.id)?'515d1f09-f233-4fd1-920a-c365ed2e8ddf':p.id==='dein-berlin-2027'?'a42775b0-be4e-4ebc-995f-427efa385b3c':'e14f5be8-effd-4d3b-ab67-2a8c1a077754';

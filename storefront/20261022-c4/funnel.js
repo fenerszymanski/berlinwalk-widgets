@@ -181,6 +181,15 @@ export function ysStep(step, profile) {
 export function ysAddAnother() {
   count('add-another', YS_PATH);
 }
+// House poster "What These Walls Have Seen" / "Wenn Wände reden könnten" (30 Nov 2026, local candidate): consent-free counts under its own page path (profile.path), once per page load, nothing else
+// (no journey, no pixel: the backend allowlist and the pixel do not know these steps). open = page opened, search = address typed, pick = a result tapped, move = the marker moved,
+// result-none / result-damaged / result-destroyed = a clear reading with four full pictures was shown (by 1945 class), off = the spot is off the damage sheet, unclear = the reading is
+// not clear, photo = a picture would be partly empty, addtap = the add button was pressed, to-1928 = the 1928 card button was pressed. The add itself is counted by added().
+const HOUSE_STEPS = new Set(['open', 'search', 'pick', 'move', 'result-none', 'result-damaged', 'result-destroyed', 'off', 'unclear', 'photo', 'addtap', 'to-1928']);
+export function houseStep(step, profile) {
+  if (!HOUSE_STEPS.has(step) || !profile?.path) return false;
+  return count('house-' + step, profile.path);
+}
 // ---- A/B test 1 on the 1928 product page (28 Nov 2026; plan: content/products/your-street-1928/marketing/AB_TEST_1_PLAN_20261128_TR.md) ----
 // Arm A is the page as it is. Arm B adds the "Your home on the wall" strip under the preview (street-configurator.js). Phone layout only,
 // the plain 1928 page only (not the 1979 page, not the 2 to 3 homes preset, not the framed or canvas entry pages).

@@ -390,6 +390,14 @@
     "forceNativeCategoryIds": true
   },
   {
+    "wixProductId": "25bc8435-341a-4abf-8341-ca64dfbe1b75",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "bw-personalised-print"
+    ],
+    "forceNativeCategoryIds": true
+  },
+  {
     "wixProductId": "ed545698-4cbc-41dc-8f0d-5fb0a335d70d",
     "nativeProductType": "physical",
     "nativeCategoryIds": [

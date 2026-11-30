@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "name": "House poster page (What These Walls Have Seen / Wenn Wände reden könnten): shows only when this is true AND the Wix product ids in storefront-element.js (YSHOUSE) are filled in. Shipped OFF, step 7 (Wix products) is not done.",
+  "on": false
+}

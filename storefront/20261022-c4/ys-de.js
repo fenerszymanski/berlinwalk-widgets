@@ -377,6 +377,28 @@ for (const [en, de] of [
 ]) { TEXT.set(en, de); ATTRS.set(en, de); }
 for (const [en, de] of [['e.g. Kurfürstendamm', 'z. B. Kurfürstendamm'], ['Home since 1979', 'Zuhause seit 1979'],
   ['Example personalised aerial print: Spandauer Damm in West Berlin in 1979 and today', 'Beispiel für einen persönlichen Luftbild-Druck: Spandauer Damm in West-Berlin 1979 und heute']]) ATTRS.set(en, de);
+// House poster (30 Nov 2026, street-configurator-house.js): the one English literal its search box carries and the dry-run labels of the local preview. All other house words come from TEXT_HOUSE.de.
+for (const [en, de] of [['e.g. Uhlandstraße 156', 'z. B. Uhlandstraße 156']]) ATTRS.set(en, de);
+// House poster story paragraphs and names (30 Nov 2026; German is a draft until Yusuf reads it). The strings are the exact paragraphs of data/presentation.json (row yshouse).
+for (const [en, de] of [
+  ["Type your address and see your house in four pictures: today from above, in 1928, on the 1945 damage map and in 1953. Under them stands one sentence on what the old maps say at the spot where you put the marker.",
+   "Gib deine Adresse ein und sieh dein Haus in vier Bildern: heute von oben, 1928, auf der Schadenskarte von 1945 und 1953. Darunter steht ein Satz dazu, was die alten Karten an der Stelle sagen, an die du die Markierung setzt."],
+  ["Berlin changed a lot in those years, and the old maps do not always agree with the house you know. My advice: put the marker on the middle of your roof, then read the sentence. If the house on your spot came after the war, it says so. If the maps give no clear answer, the page tells you and I do not print a guess.",
+   "Berlin hat sich in diesen Jahren stark verändert, und die alten Karten stimmen nicht immer mit dem Haus überein, das du kennst. Mein Rat: Setze die Markierung auf die Mitte deines Dachs und lies dann den Satz. Kam das Haus an deiner Stelle erst nach dem Krieg, steht das dort. Geben die Karten keine eindeutige Antwort, sagt dir das die Seite, und ich drucke keine Vermutung."],
+  ["The print carries your street and house number, your district with the building period, and an optional line of your own.",
+   "Auf dem Druck stehen deine Straße mit Hausnummer, dein Ortsteil mit der Bauzeit und auf Wunsch eine eigene Zeile."],
+  ["The digital version of my print: your house in four pictures, with one sentence from the old maps, your street and house number, your district and an optional line of your own.",
+   "Die digitale Version meines Drucks: dein Haus in vier Bildern, dazu ein Satz aus den alten Karten, deine Straße mit Hausnummer, dein Ortsteil und auf Wunsch eine eigene Zeile."],
+  ["What These Walls Have Seen",
+   "Wenn Wände reden könnten"],
+  ["Your house in four pictures",
+   "Dein Haus in vier Bildern"],
+  ["What These Walls Have Seen, Personalised House Print",
+   "Wenn Wände reden könnten, personalisierter Hausdruck"],
+  ["What These Walls Have Seen, Digital File",
+   "Wenn Wände reden könnten, digitale Datei"],
+]) { TEXT.set(en, de); ATTRS.set(en, de); }
+for (const [en, de] of [['Choices', 'Auswahl']]) TEXT.set(en, de);
 // 1928 multi-buy (9 Nov 2026).
 for (const [en, de] of [
   ['More homes, less each', 'Mehr Adressen, weniger pro Druck'], ['2 prints', '2 Drucke'], ['3 prints', '3 Drucke'], ['4 or more', 'ab 4'],
