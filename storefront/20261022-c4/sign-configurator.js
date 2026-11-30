@@ -291,3 +291,5 @@ export function mountSign(host, s, api) {
   io?.observe($('.sg-stage'));
   return () => { disposed = true; io?.disconnect(); cancelAnimationFrame(frame); };
 }
+// The two texts mountSign writes into the buy step at once (summary line and status line), for the loading view (30 Nov 2026): the summary wraps to two lines on a phone, so a box without it is 23 px shorter than the page.
+export const signDefaults = german => ({summary: [signText('Street sign 45 x 30 cm', german), OCCASIONS.move.name].join(' · '), why: signText('Type the name for your sign.', german)});

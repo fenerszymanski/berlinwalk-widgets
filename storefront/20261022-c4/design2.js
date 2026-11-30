@@ -1,6 +1,6 @@
-import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=clothing-page-20261116-v1';
-import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=unisex-product-names-20261122-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=all-pages-20261130-v1';
+import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
+import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=all-pages2-20261130-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-share-20261125-v1';
@@ -23,7 +23,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'gendarmenmarkt-digital-20261130-v1':'u8-digital-20261128-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'all-pages2-20261130-v1':'u8-digital-20261128-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -197,7 +197,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   return `<span class="d2-price-pair">${line(this.d2text('Poster'),print)}${line(this.d2text('File'),file)}</span>`;
  };
  const posterOptions=P.posterOptions;P.posterOptions=function(product,pack){const html=posterOptions.call(this,product,pack);if(!this.campaignGerman()||product.group!=='apparel')return html;const t=document.createElement('template');t.innerHTML=html;for(const option of t.content.querySelectorAll('[data-poster-option=Color] option'))option.textContent=colorName(option.value,true);return t.innerHTML;};
- P.d2hoodiePrice=function(p,value=p.priceCents/100){return this.campaignGerman()?new Intl.NumberFormat('de-DE',{style:'currency',currency:p.currency}).format(value):'EUR '+value.toFixed(2);};
+ P.d2moneyEn=function(currency,value){const code=String(currency||'EUR').toUpperCase();return ({EUR:'€',USD:'$',GBP:'£'}[code]||code+' ')+Number(value).toFixed(2);};   // English prices: euro sign first, like the cart and the poster cards ("€59.90"); 30 Nov 2026 round 2: tees and hoodies said "EUR 59.90"
+ P.d2hoodiePrice=function(p,value=p.priceCents/100){return this.campaignGerman()?new Intl.NumberFormat('de-DE',{style:'currency',currency:p.currency}).format(value):this.d2moneyEn(p.currency,value);};
  P.d2text=function(en){return displayName(this.campaignGerman()?(QUALITY_TEXT[en]||DESIGN2_TEXT[en]||translations['design2:'+en]||translations[en]||en):en);};
  P.d2href=function(href){return this.navigation.design2Href(href,this.campaignGerman());};
  P.storeHref=function(...args){return this.d2href(old.storeHref.apply(this,args));};
@@ -243,11 +244,15 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const art={...p,imageFit:product.source==='external'||poster?'contain':p.imageFit};
   const tile=href?this.tile(art):this.tile({...art,productUrl:null}).replace(' href="#"','');
   let price='';
-  if(!ready&&product.source!=='external')price='<span class="sk-block sk-price"></span>';
+  if(!ready&&product.source!=='external'){
+   // The loading box reserves the same lines as the finished card (1 Dec 2026: a poster with a twin or a fixed format has the two-line "Poster / File" price, the box had one grey line, +25 px per card row): label words are not prices, every amount stays a grey block.
+   const grey='<span class="sk-block sk-price"></span>',line=label=>`<span class="d2-price-line"><span class="d2-price-label">${esc(this.d2text(label))}</span> ${grey}</span>`;
+   price=poster&&format==='all'&&twin?`<span class="d2-price-pair">${line('Poster')}${line('File')}</span>`:poster&&format!=='all'?line(format==='digital'?'Digital file':'Printed poster'):grey;
+  }
   else if(poster&&(format!=='all'||twin))price=this.d2posterPrice(product,twin,format);
   else if(Number.isFinite(product.priceCents)){
    if(product.apparelKind==='hoodie')price=this.d2hoodiePrice(product);
-   else if(merged)price=this.campaignGerman()?'ab '+new Intl.NumberFormat('de-DE',{style:'currency',currency:product.currency}).format(product.priceCents/100):'from EUR '+(product.priceCents/100).toFixed(2);
+   else if(merged)price=this.campaignGerman()?'ab '+new Intl.NumberFormat('de-DE',{style:'currency',currency:product.currency}).format(product.priceCents/100):'From '+this.d2moneyEn(product.currency,product.priceCents/100);
    else price=this.campaignPrice(product);
   }
   const external=product.source==='external'?'d2-external '+(product.id.startsWith('np-')?'d2-paper-cover':product.id.startsWith('gd-')?'d2-green-cover':'d2-dark-cover'):'';
@@ -378,7 +383,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   </section>${holiday?'':`<div class="wrap d2-hero-notes bw-raw"><small>${esc(this.d2text('Styling example · Frames not included'))}</small></div>`}`;
  };
  P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
- P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
+ P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
  // printed/digital twin and every colour/quality member of the same design, so it ranks by its best member.
  // Lowest price uses the cheapest format the card offers; a product missing from the data file counts as newest.
@@ -438,7 +443,9 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  };
  P.d2recommendations=function(product){
  const gifts=(familyFor(recommendations,product.id)?.similarOnly?(this.earlyRecRows?this.earlyGiftOffers():this.giftOffersAll()):[]).map(o=>({...o.info,wixProductId:o.id,productUrl:o.row.productPageUrl,priceCents:Math.round(o.price*100),currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}}));
- const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(this.catalogue?.products.find(row=>row.productId===p.wixProductId)||this.earlyRecRows?.find(row=>row.productId===p.wixProductId),{trustedBridge:true})),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4}),usedLinks=new Set();
+ // The loading box reads the catalogue copy, whose rows carry option rows (variants) that the live read leaves out for the two personalised posters and the mugs (they open their own pages / have one colour). Without that, the box drew the 1928 poster where the finished page draws the framed print, and a mug where the page draws a poster (1 Dec 2026): the box judges those rows the way the live read delivers them.
+ const earlyRow=p=>{const row=this.earlyRecRows?.find(r=>r.productId===p.wixProductId);return row&&(p.group==='berlin-mugs'||p.id==='ys'||p.id==='ys1979')?{...row,variants:undefined}:row;};
+ const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p),{trustedBridge:true})),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4}),usedLinks=new Set();
  return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].map(([kind,title])=>{
   const ps=rows[kind];if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
   let target=this.d2rowTarget(ps,kind);
@@ -972,12 +979,14 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const isYs=!!root.querySelector(at+'.ys-layout');
   const de=this.campaignGerman();
 
-  const mounted1979=this.ysIs1979()&&this.ysMod?.ysMounted(this.ys||{});
+  // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
+  const earlyMounted=at===LOADING_VIEW&&!!this.ysMod1979&&!!root.querySelector(at+'[data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"])'),ysm=earlyMounted?this.ysMod1979:this.ysMod;
+  const mounted1979=earlyMounted||(this.ysIs1979()&&this.ysMod?.ysMounted(this.ys||{}));
   let rows='';
   if(mounted1979){
-   const delivery=de?'Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.':this.ysMod.MOUNTED_DELIVERY;
-   const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':this.ysMod.MOUNTED_CHRISTMAS;
-   const deadline=this.ysMod.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:'';
+   const delivery=de?'Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.':ysm.MOUNTED_DELIVERY;
+   const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':ysm.MOUNTED_CHRISTMAS;
+   const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:'';
    rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>`;
   }else if(strong){
    const returnLine=isYs
@@ -1009,7 +1018,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const box=this.revealed||this.hidden?null:root.querySelector('.skeleton');
   if(box){
    let route=null;try{route=this.skeletonRoute();}catch{}
-   const wrap=route?.mode==='product'?box.querySelector(':scope > div > .wrap,:scope > div > [data-early] > .wrap,:scope > div > [data-early-ys] > .wrap'):null,layout=wrap?.querySelector('.product-layout');
+   const wrap=route?.mode==='product'?box.querySelector(':scope > div > .wrap,:scope > div > [data-early] > .wrap,:scope > div > [data-early-ys] > .wrap,:scope > div > [data-early-gift] > .wrap'):null,layout=wrap?.querySelector('.product-layout');
    if(layout&&(wrap.classList.contains('d2-standard')||layout.classList.contains('ys-layout')))targets.push({at:LOADING_VIEW,wrap,layout,product:(this.model||this.skeletonModel)?.products?.find(p=>p.wixProductId===route.productId)});
   }
   const wrap=this.context?.mode==='product'?root.querySelector('.surface > .wrap'):null,layout=wrap?.querySelector('.product-layout');

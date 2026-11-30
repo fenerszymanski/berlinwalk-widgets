@@ -2350,7 +2350,11 @@
               "image": "gallery-f65cc3e16f4982b13e481ce1.jpg",
               "alt": "Berlin in Pink Classic T-shirt in White worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-classic--white.webp",
+            "alt": "Berlin in Pink Classic T-shirt in White, actual Gelato garment preview"
+          }
         },
         "Natural": {
           "lead": {
@@ -2379,6 +2383,10 @@
             "alt": "Berlin in Pink Classic T-shirt in Natural worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "55% 25%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-classic--natural.webp",
+            "alt": "Berlin in Pink Classic T-shirt in Natural, actual Gelato garment preview"
           }
         },
         "Ice Grey": {
@@ -2396,7 +2404,11 @@
               "image": "gallery-0ce0ebd09a3ece52b8004513.jpg",
               "alt": "Berlin in Pink Classic T-shirt in Ice Grey worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-classic--ice-grey.webp",
+            "alt": "Berlin in Pink Classic T-shirt in Ice Grey, actual Gelato garment preview"
+          }
         },
         "RS Sport Grey": {
           "lead": {
@@ -2413,7 +2425,11 @@
               "image": "gallery-bf7b867212ce756d97d3e0e4.jpg",
               "alt": "Berlin in Pink Classic T-shirt in RS Sport Grey worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-classic--rs-sport-grey.webp",
+            "alt": "Berlin in Pink Classic T-shirt in RS Sport Grey, actual Gelato garment preview"
+          }
         }
       }
     }
@@ -2461,7 +2477,11 @@
               "image": "gallery-a6a1d584b3e67c910520ebb4.jpg",
               "alt": "Berlin in Pink Premium T-shirt in Ash worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-premium--ash.webp",
+            "alt": "Berlin in Pink Premium T-shirt in Ash, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -2478,7 +2498,11 @@
               "image": "gallery-b4645b24269e087a2e5fb053.jpg",
               "alt": "Berlin in Pink Premium T-shirt in White worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-premium--white.webp",
+            "alt": "Berlin in Pink Premium T-shirt in White, actual Gelato garment preview"
+          }
         },
         "Natural": {
           "lead": {
@@ -2507,6 +2531,10 @@
             "alt": "Berlin in Pink Premium T-shirt in Natural worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "55% 0%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-in-pink-premium--natural.webp",
+            "alt": "Berlin in Pink Premium T-shirt in Natural, actual Gelato garment preview"
           }
         }
       }
@@ -2555,7 +2583,11 @@
               "image": "gallery-8b2ea30b5ccd49dadc643bb7.jpg",
               "alt": "Berlin-Uhr Classic T-shirt in White worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-classic--white.webp",
+            "alt": "Berlin-Uhr Classic T-shirt in White, actual Gelato garment preview"
+          }
         },
         "Natural": {
           "lead": {
@@ -2584,6 +2616,10 @@
             "alt": "Berlin-Uhr Classic T-shirt in Natural worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "45% 25%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-classic--natural.webp",
+            "alt": "Berlin-Uhr Classic T-shirt in Natural, actual Gelato garment preview"
           }
         },
         "Sand": {
@@ -2601,7 +2637,11 @@
               "image": "gallery-0aa8e5634e15767ec137e725.jpg",
               "alt": "Berlin-Uhr Classic T-shirt in Sand worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-classic--sand.webp",
+            "alt": "Berlin-Uhr Classic T-shirt in Sand, actual Gelato garment preview"
+          }
         }
       }
     }
@@ -2649,7 +2689,11 @@
               "image": "gallery-6d48a3a469a57aaeea794fcb.jpg",
               "alt": "Berlin-Uhr Premium T-shirt in White worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-premium--white.webp",
+            "alt": "Berlin-Uhr Premium T-shirt in White, actual Gelato garment preview"
+          }
         },
         "Natural": {
           "lead": {
@@ -2678,6 +2722,10 @@
             "alt": "Berlin-Uhr Premium T-shirt in Natural worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "50% 5%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-premium--natural.webp",
+            "alt": "Berlin-Uhr Premium T-shirt in Natural, actual Gelato garment preview"
           }
         },
         "Heather Dust": {
@@ -2695,7 +2743,11 @@
               "image": "gallery-44972506d5c3ed820d36bf02.jpg",
               "alt": "Berlin-Uhr Premium T-shirt in Heather Dust worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-premium--heather-dust.webp",
+            "alt": "Berlin-Uhr Premium T-shirt in Heather Dust, actual Gelato garment preview"
+          }
         },
         "Ash": {
           "lead": {
@@ -2712,7 +2764,11 @@
               "image": "gallery-3eea36320baa33d0813e237c.jpg",
               "alt": "Berlin-Uhr Premium T-shirt in Ash worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berlin-uhr-premium--ash.webp",
+            "alt": "Berlin-Uhr Premium T-shirt in Ash, actual Gelato garment preview"
+          }
         }
       }
     }
@@ -2772,6 +2828,10 @@
             "alt": "Teufelsberg Classic T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "55% 0%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-classic--black.webp",
+            "alt": "Teufelsberg Classic T-shirt in Black, actual Gelato garment preview"
           }
         },
         "Charcoal": {
@@ -2789,7 +2849,11 @@
               "image": "gallery-0439169743a5133bc7e7e0b2.jpg",
               "alt": "Teufelsberg Classic T-shirt in Charcoal worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-classic--charcoal.webp",
+            "alt": "Teufelsberg Classic T-shirt in Charcoal, actual Gelato garment preview"
+          }
         },
         "Military Green": {
           "lead": {
@@ -2806,7 +2870,11 @@
               "image": "gallery-516a2e46269aafd7e2cd286e.jpg",
               "alt": "Teufelsberg Classic T-shirt in Military Green worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-classic--military-green.webp",
+            "alt": "Teufelsberg Classic T-shirt in Military Green, actual Gelato garment preview"
+          }
         },
         "Navy": {
           "lead": {
@@ -2823,7 +2891,11 @@
               "image": "gallery-0049c96efceec5242d1cc9c0.jpg",
               "alt": "Teufelsberg Classic T-shirt in Navy worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-classic--navy.webp",
+            "alt": "Teufelsberg Classic T-shirt in Navy, actual Gelato garment preview"
+          }
         }
       }
     }
@@ -2883,6 +2955,10 @@
             "alt": "Teufelsberg Premium T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "55% 10%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-premium--black.webp",
+            "alt": "Teufelsberg Premium T-shirt in Black, actual Gelato garment preview"
           }
         },
         "Dark Grey": {
@@ -2900,7 +2976,11 @@
               "image": "gallery-11c19a80928cbb97ebdd7160.jpg",
               "alt": "Teufelsberg Premium T-shirt in Dark Grey worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-premium--dark-grey.webp",
+            "alt": "Teufelsberg Premium T-shirt in Dark Grey, actual Gelato garment preview"
+          }
         },
         "Military Green": {
           "lead": {
@@ -2917,7 +2997,11 @@
               "image": "gallery-61b0e1ee3d36ba4d5b92dab7.jpg",
               "alt": "Teufelsberg Premium T-shirt in Military Green worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-premium--military-green.webp",
+            "alt": "Teufelsberg Premium T-shirt in Military Green, actual Gelato garment preview"
+          }
         },
         "Navy": {
           "lead": {
@@ -2934,7 +3018,11 @@
               "image": "gallery-7b7e7be691d57bee9dd84831.jpg",
               "alt": "Teufelsberg Premium T-shirt in Navy worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-teufelsberg-premium--navy.webp",
+            "alt": "Teufelsberg Premium T-shirt in Navy, actual Gelato garment preview"
+          }
         }
       }
     }
@@ -3079,6 +3167,10 @@
             "alt": "Tempelhof Classic T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 25%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-tempelhof-classic--black.webp",
+            "alt": "Tempelhof Classic T-shirt in Black, actual Gelato garment preview"
           }
         }
       }
@@ -3140,6 +3232,10 @@
             "alt": "Tempelhof Premium T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 35%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-tempelhof-premium--black.webp",
+            "alt": "Tempelhof Premium T-shirt in Black, actual Gelato garment preview"
           }
         }
       }
@@ -3201,6 +3297,10 @@
             "alt": "Berolina — Modernist Classic T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 25%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berolina-modernist-classic--black.webp",
+            "alt": "Berolina — Modernist Classic T-shirt in Black, actual Gelato garment preview"
           }
         }
       }
@@ -3262,6 +3362,10 @@
             "alt": "Berolina — Modernist Premium T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 10%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-berolina-modernist-premium--black.webp",
+            "alt": "Berolina — Modernist Premium T-shirt in Black, actual Gelato garment preview"
           }
         }
       }
@@ -3320,7 +3424,11 @@
               "image": "tshirts-20261115/design-artwork/spaeti-front-25cm.jpg",
               "alt": "Späti original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-spaeti-classic--black.webp",
+            "alt": "Späti Classic T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -3338,7 +3446,11 @@
               "image": "tshirts-20261115/design-artwork/spaeti-front-25cm.jpg",
               "alt": "Späti original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-spaeti-classic--white.webp",
+            "alt": "Späti Classic T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -3397,6 +3509,10 @@
             "alt": "Späti Premium T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 20%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-spaeti-premium--black.webp",
+            "alt": "Späti Premium T-shirt in Black, actual Gelato garment preview"
           }
         },
         "White": {
@@ -3423,6 +3539,10 @@
             "alt": "Späti Premium T-shirt in White worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "70% 10%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-spaeti-premium--white.webp",
+            "alt": "Späti Premium T-shirt in White, actual Gelato garment preview"
           }
         }
       }
@@ -3470,7 +3590,11 @@
               "image": "tshirts-20261115/design-artwork/currywurst-front-25cm.jpg",
               "alt": "Currywurst original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-classic--natural.webp",
+            "alt": "Currywurst Classic T-shirt in Natural, actual Gelato garment preview"
+          }
         },
         "Black": {
           "lead": {
@@ -3488,7 +3612,11 @@
               "image": "tshirts-20261115/design-artwork/currywurst-front-25cm.jpg",
               "alt": "Currywurst original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-classic--black.webp",
+            "alt": "Currywurst Classic T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -3514,6 +3642,10 @@
             "alt": "Currywurst Classic T-shirt in White worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "50% 10%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-classic--white.webp",
+            "alt": "Currywurst Classic T-shirt in White, actual Gelato garment preview"
           }
         }
       }
@@ -3565,7 +3697,11 @@
               "image": "tshirts-20261115/design-artwork/currywurst-front-25cm.jpg",
               "alt": "Currywurst original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-premium--natural.webp",
+            "alt": "Currywurst Premium T-shirt in Natural, actual Gelato garment preview"
+          }
         },
         "Black": {
           "lead": {
@@ -3591,6 +3727,10 @@
             "alt": "Currywurst Premium T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 15%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-premium--black.webp",
+            "alt": "Currywurst Premium T-shirt in Black, actual Gelato garment preview"
           }
         },
         "White": {
@@ -3609,7 +3749,11 @@
               "image": "tshirts-20261115/design-artwork/currywurst-front-25cm.jpg",
               "alt": "Currywurst original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-currywurst-premium--white.webp",
+            "alt": "Currywurst Premium T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -3660,7 +3804,11 @@
               "image": "gallery-b692e62fc47f4c1b4184ab02.jpg",
               "alt": "Marzahn Classic T-shirt in Natural worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-classic--natural.webp",
+            "alt": "Marzahn Classic T-shirt in Natural, actual Gelato garment preview"
+          }
         },
         "Black": {
           "lead": {
@@ -3686,6 +3834,10 @@
             "alt": "Marzahn Classic T-shirt in Black worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "55% 35%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-classic--black.webp",
+            "alt": "Marzahn Classic T-shirt in Black, actual Gelato garment preview"
           }
         },
         "White": {
@@ -3704,7 +3856,11 @@
               "image": "tshirts-20261115/design-artwork/marzahn-front-25cm.jpg",
               "alt": "Marzahn original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-classic--white.webp",
+            "alt": "Marzahn Classic T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -3763,6 +3919,10 @@
             "alt": "Marzahn Premium T-shirt in Natural worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 0%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-premium--natural.webp",
+            "alt": "Marzahn Premium T-shirt in Natural, actual Gelato garment preview"
           }
         },
         "Black": {
@@ -3781,7 +3941,11 @@
               "image": "tshirts-20261115/design-artwork/marzahn-front-25cm.jpg",
               "alt": "Marzahn original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-premium--black.webp",
+            "alt": "Marzahn Premium T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -3799,7 +3963,11 @@
               "image": "tshirts-20261115/design-artwork/marzahn-front-25cm.jpg",
               "alt": "Marzahn original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-marzahn-premium--white.webp",
+            "alt": "Marzahn Premium T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -3850,7 +4018,11 @@
               "image": "gallery-229ce8bfe7ea670a412f3ced.jpg",
               "alt": "A Window in Berlin Classic T-shirt in Natural worn by an adult model against a Berlin-inspired street backdrop. Model visualization; actual colour, fit and print may vary."
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-classic--natural.webp",
+            "alt": "A Window in Berlin Classic T-shirt in Natural, actual Gelato garment preview"
+          }
         },
         "Black": {
           "lead": {
@@ -3875,6 +4047,10 @@
             "thumb": "apparel-samples-20261127/a-window-in-berlin-classic-black-light-v2-thumb.jpg",
             "alt": "Close-up of the city building print on a black A Window in Berlin Classic T-shirt.",
             "fit": "contain"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-classic--black.webp",
+            "alt": "A Window in Berlin Classic T-shirt in Black, actual Gelato garment preview"
           }
         },
         "White": {
@@ -3901,6 +4077,10 @@
             "alt": "A Window in Berlin Classic T-shirt in White worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "60% 30%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-classic--white.webp",
+            "alt": "A Window in Berlin Classic T-shirt in White, actual Gelato garment preview"
           }
         }
       }
@@ -3952,7 +4132,11 @@
               "image": "tshirts-20261115/design-artwork/window-in-berlin-front-25cm.jpg",
               "alt": "A Window in Berlin original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-premium--natural.webp",
+            "alt": "A Window in Berlin Premium T-shirt in Natural, actual Gelato garment preview"
+          }
         },
         "Black": {
           "lead": {
@@ -3970,7 +4154,11 @@
               "image": "tshirts-20261115/design-artwork/window-in-berlin-front-25cm.jpg",
               "alt": "A Window in Berlin original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-premium--black.webp",
+            "alt": "A Window in Berlin Premium T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -3996,6 +4184,10 @@
             "alt": "A Window in Berlin Premium T-shirt in White worn by an adult model, short looping video. Model visualization; actual colour, fit and print may vary.",
             "fit": "cover",
             "position": "65% 70%"
+          },
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-a-window-in-berlin-premium--white.webp",
+            "alt": "A Window in Berlin Premium T-shirt in White, actual Gelato garment preview"
           }
         }
       }
@@ -4042,7 +4234,11 @@
               "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
               "alt": "Schönhauser Allee original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-schoenhauser-allee-classic--black.webp",
+            "alt": "Schönhauser Allee Classic T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -4060,7 +4256,11 @@
               "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
               "alt": "Schönhauser Allee original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-schoenhauser-allee-classic--white.webp",
+            "alt": "Schönhauser Allee Classic T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -4106,7 +4306,11 @@
               "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
               "alt": "Schönhauser Allee original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-schoenhauser-allee-premium--black.webp",
+            "alt": "Schönhauser Allee Premium T-shirt in Black, actual Gelato garment preview"
+          }
         },
         "White": {
           "lead": {
@@ -4124,7 +4328,11 @@
               "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
               "alt": "Schönhauser Allee original rectangular print artwork"
             }
-          ]
+          ],
+          "cardPreview": {
+            "image": "tshirts-20261130/card-3x4/shirt-schoenhauser-allee-premium--white.webp",
+            "alt": "Schönhauser Allee Premium T-shirt in White, actual Gelato garment preview"
+          }
         }
       }
     },
@@ -11286,6 +11494,7 @@
     "alt": "Kotti illustration on a white ceramic mug with a yellow handle",
     "cardSummary": "A yellow U-Bahn train crosses a steel viaduct while a cyclist passes below. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "A yellow U-Bahn train crosses a steel viaduct while a cyclist passes below. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {
@@ -11310,6 +11519,7 @@
     "alt": "Mauerpark illustration on a white ceramic mug with a green handle",
     "cardSummary": "A singer steps into the open-air karaoke circle while listeners sit on the stone steps. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "A singer steps into the open-air karaoke circle while listeners sit on the stone steps. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {
@@ -11334,6 +11544,7 @@
     "alt": "Wannsee illustration on a white ceramic mug with a blue handle",
     "cardSummary": "A sailboat cuts across the lake past a small red buoy. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "A sailboat cuts across the lake past a small red buoy. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {
@@ -11358,6 +11569,7 @@
     "alt": "Gärten der Welt illustration on a white ceramic mug with a pink handle",
     "cardSummary": "A flowering branch frames a lakeside pavilion inspired by the Chinese Garden in Marzahn. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "A flowering branch frames a lakeside pavilion inspired by the Chinese Garden in Marzahn. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {
@@ -11382,6 +11594,7 @@
     "alt": "Brandenburg Gate illustration on a white ceramic mug with a red handle",
     "cardSummary": "The Brandenburg Gate and its Quadriga in warm vermilion with a low sun behind. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "The Brandenburg Gate and its Quadriga in warm vermilion with a low sun behind. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {
@@ -11402,6 +11615,7 @@
     "alt": "Tiergarten illustration on a white ceramic mug with a black handle",
     "cardSummary": "A winding path and an empty bench under the Tiergarten trees. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
     "description": "A winding path and an empty bench under the Tiergarten trees. White ceramic mug (11 fl oz / 325 ml / 0.325 L) with a coloured handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
     "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
     "gallery": [
       {

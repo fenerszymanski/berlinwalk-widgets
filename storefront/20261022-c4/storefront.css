@@ -926,6 +926,13 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2]) .xg-shelf[data-xg-section="wear"] .d2-card .tile.d2-portrait img.tile-photo{object-fit:cover;object-position:50% 0}
 :host([design2]) .xg-shelf[data-xg-section="email"] .d2-card .tile{aspect-ratio:3/4}
 :host([design2]) .xg-shelf[data-xg-section="email"] .d2-card img.tile-photo{object-fit:cover;width:100%;height:100%}
+/* 30 Nov 2026 (round 2, GG-9 / LP-11): three pictures that do not match their 3:4 frame. Panorama: its TV tower and tall buildings sit in the right third, so the hard crop keeps them. Framed print: the square room photo fills the frame (print 35-65 % of the width, desk and chair stay). Berliner Mauer cyclist poster (2:3): the mat takes the poster's own edge colour, so the side bars read as part of the picture. */
+:host([design2]) .xg-shelf[data-xg-section="email"] .d2-card[data-product="trio"] img.tile-photo{object-position:100% 50%}
+:host([design2]) .d2-card[data-product="ys-framed"] .tile img.tile-photo{object-fit:cover}
+:host([design2]) .d2-card[data-product="pr-berliner-mauer-cyclist"] .tile,:host([design2]) .d2-card[data-product="dl-berliner-mauer-cyclist"] .tile{background:#fce6c7}
+/* 1 Dec 2026: the street sign card picture is already 3:4 (900 x 1200, the sign sits on its own grey wall), but the 14 px / 7 px frame inset left a light band above and below it. It fills the whole frame, like the 3:4 card pictures of the clothing. */
+:host([design2]) .d2-card[data-product="berlin-street-sign"] .tile{padding:0}
+:host([design2]) .d2-card[data-product="berlin-street-sign"] .tile img.tile-photo{inset:0;width:100%;height:100%;object-fit:cover}
 /* Personal gift shelf: five product cards in one row on desktop (27 Nov 2026, Yusuf chose option A); 3 and 2 columns below as before. The voucher card keeps its full-width row. */
 @media(min-width:1101px){:host([design2]) .xg-shelf[data-xg-section="personal"] .d2-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px}:host([design2]) .xg-shelf[data-xg-section="personal"] .gw-badge{display:inline-block;font-size:11px;line-height:1.35}:host([design2]) .xg-shelf[data-xg-section="personal"] .gw-prices del,:host([design2]) .xg-shelf[data-xg-section="personal"] .gw-prices strong{white-space:nowrap}}
 /* Christmas hoodies shelf (26 Nov 2026): six cards, three across above phone width, two on phones; model photos (4:5) fill the tile. */
@@ -1363,6 +1370,19 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .skeleton .cart-line[data-sk-kind]{min-height:204px}
 :host([design2]) .skeleton .cart-line[data-sk-kind="1"]{min-height:275px}
 @media(max-width:740px){:host([design2]) .skeleton .cart-line[data-sk-kind]{min-height:228px}}
+/* A cart that is not known yet (30 Nov 2026, second pass): the empty cart page's own markup (so heading and height are the empty page's), its line, button and three cards as grey blocks, no words, no pictures. */
+:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article){background:#E8E8E0;border-color:transparent;color:transparent;box-shadow:none;pointer-events:none;border-radius:6px}
+:host([design2]) .skeleton .cart-sk-unknown :is(p,.primary,article) *{visibility:hidden}
+/* The 1928 gift pages' loading view (30 Nov 2026, second pass): the compact breadcrumb of the finished page. */
+@media(max-width:899px){:host([design2][data-bw-pdp="c"]) .skeleton [data-early-gift] > .wrap > .breadcrumb{padding-top:6px;margin-bottom:6px;line-height:1.35}}
+/* The street pictures on a tablet (741 to 899 px, 30 Nov 2026, second pass; measured at 768 px on all four formats of both streets): the finished page's picture dots make the row 20 px, the empty row of the box was 12, so the gallery grew 8 px at reveal. */
+@media(min-width:741px) and (max-width:899px){:host([design2][data-bw-pdp="c"]) .skeleton [data-early-ys] .bw-dots{min-height:20px}}
+/* 1979 framed and canvas loading view: the card holds the page's own two static delivery lines (design2 bwSyncDeliveryCard), no grey stand-in. */
+:host([design2]) .skeleton [data-early-ys][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]) .bw-delivery-card .bw-del-row:not(.bw-payment-row){display:grid}
+:host([design2]) .skeleton [data-early-ys][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]) .bw-delivery-card::after{content:none;display:none}
+/* Calendar loading view (30 Nov 2026, second pass): the price block is as wide as the price text (26 px: 90 px English, 97 px German), so the shipping line next to it wraps exactly as on the page (German desktop was 24 px short). */
+:host([design2]) .skeleton [data-early-cfg="calendar"] .cal-heading .price .sk-price{width:3.46em}
+:host([design2]) .skeleton [data-early-cfg="calendar"] [lang="de"] .cal-heading .price .sk-price{width:3.73em}
 /* wobby step 1: shop home and listings (hero, shelf and section titles, personal cards, picks, list titles, product names on cards) */
 :host([design2]) .d2-hero-copy h1,
 :host([design2]) .d2-hero-bw .d2-hero-copy h1,

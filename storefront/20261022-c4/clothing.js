@@ -1,4 +1,4 @@
-import {designCards,qualityOf} from './tshirt-designs.js?v=hoodies-20261116-v1';
+import {designCards,qualityOf} from './tshirt-designs.js?v=all-pages2-20261130-v1';
 // Presentation order only; native commerce and availability stay in the catalogue.
 export const garmentDesign=p=>p.id.replace(/^shirt-|^hoodie-/g,'').replace(/-(classic|premium|sf500)$/,'');
 export function clothingCards(rows,products=rows){
