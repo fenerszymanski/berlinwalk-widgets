@@ -884,8 +884,10 @@ export function createYsHouse(base, profile) {
     }
     const schedule = () => { clearTimeout(timer); timer = setTimeout(() => search(input.value), 280); };
     input.addEventListener('input', () => { state.query = input.value; schedule(); });
-    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); clearTimeout(timer); search(input.value); } });
-    $('go').addEventListener('click', () => { clearTimeout(timer); search(input.value); });
+    // Enter or Search: the list of an earlier, shorter search must not stay under the finger (30 Nov 2026: "Uhlandstraße" showed the U-Bahn station on Kurfürstendamm first).
+    const searchNow = () => { clearTimeout(timer); if (clean(input.value, 80) !== api.ysHouseSearch?.q) results.hidden = true; search(input.value); };
+    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); searchNow(); } });
+    $('go').addEventListener('click', searchNow);
     function pickRow(r) {
       if (api.ysHouseSearch) api.ysHouseSearch.picked = true;
       Object.assign(state, {lat: roundPoint(r.lat), lon: roundPoint(r.lon), address: addressLabel(r), title: titleFor(r), area: areaFrom(r), query: input.value, moved: false, autoNearest: !r.address?.house_number});
