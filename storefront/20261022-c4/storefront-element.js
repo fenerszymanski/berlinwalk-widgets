@@ -879,7 +879,7 @@
     // 27 Nov 2026: the Homes file price came from a fixed 24.9; it follows Wix now (Black Friday half price), 24.9 only as fallback.
     ysHomesDigitalPrice() {const id=this.ysMod?.HOMES_CONFIG?.products?.digital,n=this.catalogue?.products?.find(r=>r.productId===id),p=n?.discountedPrice??n?.price;return n&&n.inStock!==false&&Number.isFinite(p)&&p>0?p:24.9;}
     ysDigitalNative() {
-      const native=this.catalogue?.products?.find(row=>row.productId===this.ysMod?.YS_DIGITAL_ID);
+      const native=this.catalogue?.products?.find(row=>row.productId===(this.ysIsHouse?.()?YSHOUSE.digitalId:this.ysMod?.YS_DIGITAL_ID));   // 30 Nov 2026: the house file page can check the catalogue before its module has loaded
       const price=native?.discountedPrice??native?.price;
       return native&&native.inStock===true&&Number.isFinite(price)&&price>=0?{native,price}:null;
     }
