@@ -384,7 +384,7 @@ export function clampView(view, w, h, paneW, paneH) {
   return {s: view.s, x: view.s <= 1.001 ? 0 : Math.min(lx, Math.max(-lx, view.x)), y: view.s <= 1.001 ? 0 : Math.min(ly, Math.max(-ly, view.y))};
 }
 // Styles of the parts added on 30 Nov 2026 (zoom, tap hint, coverage map, nearest-house button). Kept in this module so storefront.css and its cache key stay as they are.
-const HOUSE_CSS = `.ys-visual-house .ys-stage{position:relative;overflow:hidden}
+const HOUSE_CSS = `.ys-visual-house{position:relative}.ys-visual-house .ys-stage{position:relative;overflow:hidden}.ys-visual-house .bw-ys-photo-view{position:relative;overflow:hidden;cursor:zoom-in}.ys-visual-house .bw-ys-photo-view img{transform-origin:50% 50%;transition:transform .14s ease-out}.ys-visual-house .bw-ys-photo-view.ys-hz-on img{transform:scale(2.2);transition:none}
 .ys-visual-house .ys-sheet{transform-origin:50% 50%;transition:transform .14s ease-out}
 .ys-visual-house .ys-stage.ys-hz-on .ys-sheet:not([hidden]){transform:scale(2.2);transition:none}
 .ys-hzoom{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #0000002e;background:#fffdf7eb;color:#221e1a;display:grid;place-items:center;cursor:zoom-in;padding:0;box-shadow:0 1px 4px #00000026}
@@ -406,7 +406,7 @@ const HOUSE_CSS = `.ys-visual-house .ys-stage{position:relative;overflow:hidden}
 .ys-hv-pane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden;cursor:zoom-in;user-select:none;-webkit-user-select:none}
 .ys-hv-pane.is-zoomed{cursor:grab}
 .ys-hv-pane .ys-sheet{width:min(94vw,calc(88dvh * .75));flex:none;box-shadow:none;transform-origin:50% 50%;transition:none}
-.ys-hv-pane .ys-hpic{cursor:inherit}
+.ys-hv-pane .ys-hpic{cursor:inherit}.ys-hv-pane .ys-hv-photo{display:block;flex:none;max-width:94vw;max-height:88dvh;width:auto;height:auto;transform-origin:50% 50%;transition:none;pointer-events:none;-webkit-user-drag:none;border-radius:4px}
 .ys-hv-close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#faf7ee;color:#141414;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
 .ys-hv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;max-width:calc(100% - 32px);width:max-content;text-align:center;font:13px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#faf7ee;background:#141414d9;border-radius:999px;padding:6px 14px;pointer-events:none;transition:opacity .4s}
 .ys-hv-hint.is-gone{opacity:0}`;
@@ -472,8 +472,8 @@ export function createYsHouse(base, profile) {
     const slot = (cls, name, label) => `<div class="ys-hpic ${cls}" data-ys="${name}"><img alt="${esc(label)}" decoding="async"></div>`;
     const sampleUrl = ASSET(de ? 'ys-house-sample-de.jpg' : 'ys-house-sample-en.jpg');
     const visualHtml = `<style>${HOUSE_CSS}</style><div class="ys-visual ys-visual-house">
+      <button type="button" class="ys-hzoom" data-ys-zoom aria-label="${esc(T().zoom)}" title="${esc(T().zoom)}">${ZOOM_ICON}</button>
       <div class="ys-stage">
-        <button type="button" class="ys-hzoom" data-ys-zoom aria-label="${esc(T().zoom)}" title="${esc(T().zoom)}">${ZOOM_ICON}</button>
         <div class="ys-sheet ys-hsheet" data-ys="sheet" data-house ${state.lat ? '' : 'hidden'}>
           ${slot('ys-hpic-hero', 'photo-today', T().altHero)}${slot('ys-hpic-th ys-hpic-th0', 'photo-1928', T().alt1928)}${slot('ys-hpic-th ys-hpic-th1', 'photo-1945', T().alt1945)}${slot('ys-hpic-th ys-hpic-th2', 'photo-1953', T().alt1953)}
           <span class="ys-status" data-ys="status" role="status" hidden></span>
@@ -973,16 +973,30 @@ export function createYsHouse(base, profile) {
       sheet.style.transformOrigin = `${x}px ${y}px`; stageEl.classList.add('ys-hz-on');
     });
     stageEl.addEventListener('pointerleave', () => stageEl.classList.remove('ys-hz-on'));
+    // The room photos (1 Dec 2026, Yusuf: "sadece ana poster değil, diğer fotoğraflara da aynı zoom fonksiyonunu ekle"): design2 shows them in .bw-ys-photo-view next to the stage.
+    // The same zoom: a mouse magnifies under the pointer, the zoom button (now on the whole picture area) and a tap or click open the full-screen view with that photo.
+    const visualEl = host.querySelector('.ys-visual-house');
+    const shownPhoto = () => { const view = visualEl?.querySelector('.bw-ys-photo-view'); const img = view && !view.hidden ? view.querySelector('img') : null; return img && (img.currentSrc || img.src) ? img : null; };
+    visualEl?.addEventListener('pointermove', event => {
+      const view = event.target.closest?.('.bw-ys-photo-view'), img = view?.querySelector('img');
+      if (!view || !img || event.pointerType !== 'mouse' || !fine()) { visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')); return; }
+      const box = img.getBoundingClientRect(); img.style.transformOrigin = `${event.clientX - box.left}px ${event.clientY - box.top}px`; view.classList.add('ys-hz-on');
+    });
+    visualEl?.addEventListener('pointerleave', () => visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')));
     function openViewer() {
-      const src = shownSheet(); if (!src) return;
+      const photo = shownPhoto(), src = photo ? null : shownSheet(); if (!photo && !src) return;
       const t = T(), dialog = document.createElement('dialog');
       dialog.className = 'ys-hviewer'; dialog.setAttribute('aria-label', t.zoom);
       dialog.innerHTML = `<style>${HOUSE_CSS}</style><div class="ys-hv-pane"></div><button type="button" class="ys-hv-close" aria-label="${esc(t.close)}">×</button><p class="ys-hv-hint">${esc(t.zoomHint[fine() ? 0 : 1])}</p>`;
-      const copy = src.cloneNode(true);
-      copy.hidden = false; copy.removeAttribute('data-ys'); copy.style.transform = ''; copy.style.transformOrigin = '';
-      copy.querySelectorAll('[data-ys]').forEach(el => el.removeAttribute('data-ys')); copy.querySelectorAll('.ys-htap,.ys-status').forEach(el => el.remove());
-      const from = src.querySelectorAll('canvas'), to = copy.querySelectorAll('canvas');
-      to.forEach((c, i) => { try { c.width = from[i].width; c.height = from[i].height; c.getContext('2d').drawImage(from[i], 0, 0); } catch {} });
+      let copy;
+      if (photo) { copy = document.createElement('img'); copy.className = 'ys-hv-photo'; copy.alt = photo.alt || ''; copy.decoding = 'async'; copy.src = photo.currentSrc || photo.src; }
+      else {
+        copy = src.cloneNode(true);
+        copy.hidden = false; copy.removeAttribute('data-ys'); copy.style.transform = ''; copy.style.transformOrigin = '';
+        copy.querySelectorAll('[data-ys]').forEach(el => el.removeAttribute('data-ys')); copy.querySelectorAll('.ys-htap,.ys-status').forEach(el => el.remove());
+        const from = src.querySelectorAll('canvas'), to = copy.querySelectorAll('canvas');
+        to.forEach((c, i) => { try { c.width = from[i].width; c.height = from[i].height; c.getContext('2d').drawImage(from[i], 0, 0); } catch {} });
+      }
       // In the shadow root itself, with its own style (1 Dec 2026): a store render (every 15 s while the Black Friday catalogue is read) removes the page but keeps this view open; inside the page it was removed.
       const pane = dialog.querySelector('.ys-hv-pane'); pane.append(copy); (host.getRootNode?.() || host).append(dialog);
       let view = {s: 1, x: 0, y: 0}, lastTap = 0, lastXY = [0, 0];
@@ -1025,6 +1039,7 @@ export function createYsHouse(base, profile) {
       if (event.target.closest?.('[data-ys-zoom]')) { event.preventDefault(); openViewer(); return; }
       if (event.target.closest?.('[data-ys-nearest]')) { event.preventDefault(); findNearest(); return; }
       if (!state.lat && event.target.closest?.('[data-ys="example"]')) openViewer();   // the example print: a tap or a click opens the big view
+      if (event.target.closest?.('.bw-ys-photo-view') && shownPhoto()) openViewer();   // a room photo: the same
     });
     // A re-mount must not take the cursor out of a field the buyer is typing in.
     const FIELDS = ['q', 'title', 'area', 'line'];
