@@ -401,6 +401,9 @@ for (const [en, de] of [
 for (const [en, de] of [['Choices', 'Auswahl']]) TEXT.set(en, de);
 // 1928 multi-buy (9 Nov 2026).
 for (const [en, de] of [
+  // 1 Dec 2026: the saving in one line under the Add to cart button (no-break space before %, as in the German material lines) and the button under the preview.
+  ['2 prints 5% off · 3 prints 10% · 4 or more 15%. Taken off in the cart.', '2 Drucke 5\u00a0% günstiger · 3 Drucke 10\u00a0% · ab 4 Drucke 15\u00a0%. Wird im Warenkorb abgezogen.'],
+  ['Change the text on the print', 'Text auf dem Druck ändern'],
   ['More homes, less each', 'Mehr Adressen, weniger pro Druck'], ['2 prints', '2 Drucke'], ['3 prints', '3 Drucke'], ['4 or more', 'ab 4'],
   ['5% off', '5 % Rabatt'], ['10% off', '10 % Rabatt'], ['15% off', '15 % Rabatt'],
   ['Mix posters and digital files. The discount comes off automatically.', 'Poster und digitale Dateien lassen sich mischen. Der Rabatt wird automatisch abgezogen.'],

@@ -199,6 +199,8 @@ export function spotFragment(state) {
 const deMoney = value => `${Number(value).toFixed(2).replace('.', ',')} €`;
 export const isGerman = (search = typeof location !== 'undefined' ? location.search : '') => new URLSearchParams(search).get('lang') === 'de';
 export const textFor = german => TEXT_1979[german ? 'de' : 'en'];
+// The button under the preview (1 Dec 2026), same words as the 1928 page (street-configurator.js): the print texts sit inside Customise, which stays closed after an address pick. The text node goes through ys-de.js.
+const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
 const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -292,6 +294,7 @@ export function createYs1979(base, profile) {
         </div>
         <div class="ys-sheet ys-sample" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(api.sample)}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Where we met · 1979</span></span></div>
       </div>
+      <button type="button" class="ys-edit-text" data-ys="edittext" ${state.lat && !recActive(state) ? '' : 'hidden'}>${EDIT_TEXT_HTML}</button>
       <p class="ys-caption" data-ys="caption">${escape(captionFor(state, !!state.lat))}</p>
       <div class="ys-nocover" data-ys="nocover" role="status" aria-live="polite" hidden></div>
       <div class="ys-quick${hasQuickFormats ? ' ys-quick-with-formats' : ''}" data-ys="quick" ${state.lat ? '' : 'hidden'}>
@@ -527,6 +530,7 @@ export function createYs1979(base, profile) {
       band.hidden = tag.hidden = !on;
       $('layoutrow').hidden = on;
       $('fields').toggleAttribute('data-rec', on);   // title, area and words cannot be printed for this spot: out of sight too
+      const edit = $('edittext'); if (edit) edit.hidden = on || !state.lat;   // no print words to change on a recommendation card, nor before a spot
     };
     const refreshButton = () => {
       const ready = readyToCheck(state), off = !ready || api.busy() || state.cover !== 'ok' || (ysMounted(state) && !Number.isFinite(currentPrice(state)));
@@ -728,7 +732,11 @@ export function createYs1979(base, profile) {
         state.lat = lat; state.lon = lon; showPoint(false);
       });
     }
-    $('wordstag').addEventListener('click', () => { const field = host.querySelector('[data-ys="line"]'); field.scrollIntoView({behavior: 'smooth', block: 'center'}); field.focus({preventScroll: true}); });
+    // The yellow "Your words" tag and the button under the preview: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and, on a desktop only,
+    // put the cursor in the personal line (on a phone the keyboard would cover the fields). 1 Dec 2026.
+    const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
+    $('wordstag').addEventListener('click', showPrintText);
+    $('edittext').addEventListener('click', showPrintText);
     for (const name of ['title', 'area', 'line']) {
       host.querySelector(`[data-ys="${name}"]`).addEventListener('input', event => { state[name] = event.target.value; paintWords(); refreshButton(); });
     }

@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-text-cuts-20261130-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-text-cuts-20261130-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-words-20261201-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=premium-totes-20261124-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -991,7 +991,10 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(confirmBox&&!(buyRow.compareDocumentPosition(confirmBox)&Node.DOCUMENT_POSITION_FOLLOWING))buyRow.after(confirmBox);
   const why=buyBox.querySelector('[data-ys-why]');
   if(why&&buyRow.nextElementSibling!==why)buyRow.after(why);
-  const anchor=confirmBox||why||buyRow;
+  // The multi-print line (1 Dec 2026) sits directly under the button: button, status line, saving line, then the confirm panel and the delivery card. The loading box and the page run this same code.
+  const multiLine=buyBox.querySelector(':scope > [data-ys-multi-line]');
+  if(multiLine&&(why||buyRow).nextElementSibling!==multiLine)(why||buyRow).after(multiLine);
+  const anchor=confirmBox||multiLine||why||buyRow;
   let card=buyBox.querySelector('.bw-delivery-card');
   if(!card){card=document.createElement('div');card.className='bw-delivery-card bw-raw';anchor.after(card);}
 

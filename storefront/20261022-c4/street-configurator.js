@@ -1,5 +1,5 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-text-cuts-20261130-v1';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-multi-words-20261201-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 export {HOMES_CONFIG,decodeHomes};
 // Palette file is byte-identical to generator/print-options.json; no independent CSS colour approximation.
@@ -348,6 +348,9 @@ export const MAIL_REMIND_TEXT_EN = `${MAIL_REMIND_CONSENT} Read the Privacy Poli
 // Button B leaves the page after 20 Dec 2026 23:59 Berlin (CET); the server closes it at the same moment for pages that stay open in a tab.
 export const MAIL_REMIND_UNTIL = Date.parse('2026-12-20T23:59:59.999+01:00');
 export const mailRemindOpen = (now = Date.now()) => now <= MAIL_REMIND_UNTIL;
+// The button under the preview (1 Dec 2026): the three print texts sit inside Customise, which stays closed after an address pick (orders with a personal line fell from 12 of 23 to 1 of 9 after the page moved them there on 22 Nov).
+// The icon is its own span so a screen reader skips it; the text is one text node, which ys-de.js translates.
+export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
 // The language the page is showing, from the very test ys-de.js uses to translate it: ?lang=de, or a /de/ path (the press short link /deine-strasse-1928 lands on the
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');
@@ -731,6 +734,7 @@ export function mountConfigurator(host, state, api) {
         </div>
         <div class="ys-sheet ys-sample" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${esc(api.sample)}" alt="Example print: Chamissoplatz in 1928 and today"><span class="ys-words-tag" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Home since 2014</span></span></div>
       </div>
+      <button type="button" class="ys-edit-text" data-ys="edittext" ${state.lat && state.blank !== true ? '' : 'hidden'}>${EDIT_TEXT_HTML}</button>
       <div class="ys-mockups" data-ys-mockups hidden><p>Example rooms. Your print shows the address you choose.</p><div data-ys-picture="framed"><img data-ys-frame-image alt="Framed print in an example room" width="1200" height="1200" loading="lazy"><img data-ys-frame-sizes src="${new URL('./assets/framed-20261111/room-two-sizes.webp',import.meta.url).href}" alt="Framed prints at 30 x 40 cm and 45 x 60 cm side by side" width="1200" height="1200" loading="lazy"></div><div data-ys-picture="canvas"><img src="${new URL('./assets/framed-20261111/canvas-front.webp',import.meta.url).href}" alt="Illustrated canvas front" width="1200" height="1200" loading="lazy"><img src="${new URL('./assets/framed-20261111/canvas-angle.webp',import.meta.url).href}" alt="Illustrated canvas with a 2 cm edge" width="1200" height="1200" loading="lazy"></div></div>
       <p class="ys-caption" data-ys="caption">${captionFor(state, !!state.lat)}</p>
       <div class="ys-quick${hasQuickFormats ? ' ys-quick-with-formats' : ''}" data-ys="quick" ${state.lat ? '' : 'hidden'}>
@@ -806,6 +810,7 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-frame]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.ysFrame===ysFrame(state))));
     host.querySelectorAll('[data-ys-poster-only]').forEach(el=>el.hidden=mounted||ysDigital(state));
     const multi=host.querySelector('[data-ys-multi]');if(multi)multi.hidden=mounted;
+    const multiLine=host.querySelector('[data-ys-multi-line]');if(multiLine)multiLine.hidden=mounted;   // the line under the add button follows the box (1 Dec 2026)
     $('mail').hidden=mounted||!state.lat;
     const gift=host.querySelector('[data-ys-gift]');if(gift)gift.hidden=mounted;
     const root=host.getRootNode();
@@ -1150,7 +1155,11 @@ export function mountConfigurator(host, state, api) {
       state.lat = lat; state.lon = lon; showPoint(false);
     });
   }
-  $('wordstag').addEventListener('click', () => { const input = $('line'); input.scrollIntoView({behavior: 'smooth', block: 'center'}); input.focus({preventScroll: true}); });
+  // The yellow "Your words" tag and the button under the preview do the same: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and,
+  // on a desktop only, put the cursor in the personal line (on a phone the keyboard would cover the fields and move the page). 1 Dec 2026.
+  const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
+  $('wordstag').addEventListener('click', showPrintText);
+  $('edittext').addEventListener('click', showPrintText);
   for (const name of ['title', 'area', 'line']) {
     host.querySelector(`[data-ys="${name}"]`).addEventListener('input', event => { state[name] = event.target.value; paintWords(); refreshButton(); });
   }
@@ -1215,6 +1224,7 @@ export function mountConfigurator(host, state, api) {
   const paintShare = () => {   // visible with a spot, hidden when the visitor said the 1928 photo is blank (nothing worth sending)
     const box = $('share'); if (!box) return;
     box.hidden = !state.lat || state.blank === true;
+    const edit = $('edittext'); if (edit) edit.hidden = box.hidden;   // the "Change the text on the print" button shows with the share block: a spot, and not after "It is blank"
     if (!box.hidden) { sharePaint(); if (!api.shareSeen) { api.shareSeen = true; api.track?.('share-shown'); } }
   };
   const sharePaint = () => {   // keeps the two addresses current, so a long press or "open in a new tab" works too
