@@ -435,7 +435,7 @@ const ZOOM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5"
 // Everything a house page needs from the street module (base = street-configurator.js) is taken from the object the storefront hands over, like the 1979 module does.
 // profile: the ids and addresses of this product. PLACEHOLDERS until step 7 (Wix products): while they are null every "add to cart" is a dry run.
 export function createYsHouse(base, profile) {
-  const {clean, inBerlin, utm33, fromUtm33, wmsUrl, euro, YS_SIZES, YS_PAPERS, ysSize, ysPaper, ysPrice, ysDigital, fromPhoton, placeLines, addressLabel, areaFrom, trustHtml} = base;
+  const {clean, inBerlin, utm33, fromUtm33, wmsUrl, euro, YS_SIZES, YS_PAPERS, ysSize, ysPaper, ysPrice, ysDigital, fromPhoton, placeLines, addressLabel, areaFrom, trustHtml, EDIT_TEXT_HTML} = base;
   const T = () => textFor(isGerman());
   const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
   const idsReady = () => !!(profile.posterId && profile.digitalId);
@@ -474,6 +474,10 @@ export function createYsHouse(base, profile) {
   };
   const sketch = {};
 
+  // The button under the preview (1 Dec 2026, same words and same tap as the 1928 page: street-configurator.js EDIT_TEXT_HTML, ys-de.js translates it). The three print texts sit inside the closed Customise panel,
+  // which an address pick never opens. Shown once an address is on the sheet, also while it says "Result unclear: tap your roof" (the buyer goes on from there and the sheet carries the words).
+  // Hidden before a pick and in the dead ends: a spot off the 1945 map (card to the 1928 print), a picture that would print half empty, a photo error.
+  const editTextShown = state => !!state.lat && state.closed !== 'off' && state.closed !== 'photo' && state.cover !== 'error';
   // The page's own markup for the three slots (picture, search, options), 1 Dec 2026: the loading box draws the SAME markup (storefront-element.js earlyYsHtml, Yusuf 30 Nov 2026:
   // "ilk önce diğer tasarım geliyor sonra bu yeni bizim tasarım yüklüyor"), so box and page have one layout at every width. Pure: reads state and api, touches nothing.
   function captionFor(s, live) {
@@ -512,6 +516,7 @@ export function createYsHouse(base, profile) {
         </div>
         <div class="ys-sheet ys-sample" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${esc(sampleUrl)}" alt="${esc(T().sampleAlt)}"><span class="ys-words-tag" aria-hidden="true"><span>${esc(T().sampleTag)}</span></span></div>
       </div>
+      <button type="button" class="ys-edit-text" data-ys="edittext" ${editTextShown(state) ? '' : 'hidden'}>${EDIT_TEXT_HTML}</button>
       <p class="ys-caption" data-ys="caption">${esc(captionFor(state, !!state.lat))}</p>
       <p class="ys-caption" data-ys="mapnote">${esc(T().mapNote)}</p>
       <p class="ys-found" data-ys="found" role="status" ${state.foundText ? '' : 'hidden'}>${esc(state.foundText || '')}</p>
@@ -703,6 +708,7 @@ export function createYsHouse(base, profile) {
       if (nocover._html !== html) { nocover._html = html; nocover.innerHTML = html; }   // only when it changes: a press on the card button must never meet a rebuilt button
       if (state.closed) $('sheet').dataset.closed = state.closed; else $('sheet').removeAttribute('data-closed');
     };
+    const paintEditText = () => { const edit = $('edittext'); if (edit) edit.hidden = !editTextShown(state); };
     const refreshButton = () => {
       const ready = readyToCheck(state), off = !ready || api.busy() || state.cover !== 'ok';
       const b = host.getRootNode().querySelector?.('[data-ys-add]'); if (b) b.disabled = off;
@@ -715,7 +721,7 @@ export function createYsHouse(base, profile) {
       }
       if (b) b.hidden = !!state.closed;
       const tap = $('tap'); if (tap) tap.hidden = !state.lat || state.cover === 'loading' || (!!state.moved && state.closed !== 'unclear') || state.closed === 'off';
-      paintCover();
+      paintCover(); paintEditText();
       api.refreshBuyBar?.();
     };
     api.refresh = refreshButton;
@@ -765,6 +771,7 @@ export function createYsHouse(base, profile) {
       if (!state.lat) return;
       state.lat = roundPoint(state.lat); state.lon = roundPoint(state.lon);
       $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false; $('quick').hidden = false;
+      paintEditText();
       $('caption').textContent = captionFor(state, true);
       api.cancelPhotos?.();
       const mine = state.token = (state.token || 0) + 1; pointToken = mine;
@@ -1085,6 +1092,10 @@ export function createYsHouse(base, profile) {
       box.hidden = false; box.dataset.fields = JSON.stringify(fields);
       api.track?.('addtap');
     }
+    // The button under the preview opens whatever <details> holds the three print texts (Customise), brings them to the middle of the screen and, on a desktop only, puts the cursor in the personal line
+    // (on a phone the keyboard would cover the fields and move the page). The very function street-configurator.js and street-configurator-1979.js run (1 Dec 2026).
+    const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
+    $('edittext').addEventListener('click', showPrintText);
     host.addEventListener('click', event => {
       const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-jump]'); if (!t) return;
       if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
