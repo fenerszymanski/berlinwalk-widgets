@@ -604,10 +604,11 @@
       ],
       "exploreMembers": [],
       "similar": [
+        "yshouse",
         "dein-berlin-2027",
         "np-birthday",
-        "np-big-day",
-        "gift-ys-poster"
+        "gift-ys-poster",
+        "np-big-day"
       ],
       "hangTogether": [
         "wc",
@@ -617,10 +618,11 @@
       ],
       "explore": [],
       "similarOnly": [
+        "yshouse",
         "dein-berlin-2027",
         "np-birthday",
-        "np-big-day",
-        "gift-ys-poster"
+        "gift-ys-poster",
+        "np-big-day"
       ]
     },
     {
@@ -1460,9 +1462,10 @@
       "exploreMembers": [],
       "similar": [
         "ys",
+        "yshouse",
         "np-birthday",
-        "np-big-day",
-        "gift-ys-poster"
+        "gift-ys-poster",
+        "np-big-day"
       ],
       "hangTogether": [
         "wc",
@@ -1473,9 +1476,10 @@
       "explore": [],
       "similarOnly": [
         "ys",
+        "yshouse",
         "np-birthday",
-        "np-big-day",
-        "gift-ys-poster"
+        "gift-ys-poster",
+        "np-big-day"
       ]
     },
     {
@@ -1780,6 +1784,77 @@
       "similar": [],
       "hangTogether": [],
       "explore": []
+    },
+    {
+      "id": "ys1979",
+      "members": [
+        "ys1979",
+        "ys1979-framed",
+        "ys1979-canvas"
+      ],
+      "themes": [],
+      "eligibleMembers": [],
+      "exploreMembers": [],
+      "similar": [
+        "yshouse",
+        "ys",
+        "dein-berlin-2027",
+        "berlin-street-sign"
+      ],
+      "hangTogether": [],
+      "explore": [],
+      "similarOnly": [
+        "yshouse",
+        "ys",
+        "dein-berlin-2027",
+        "berlin-street-sign"
+      ]
+    },
+    {
+      "id": "yshouse",
+      "members": [
+        "yshouse"
+      ],
+      "themes": [],
+      "eligibleMembers": [],
+      "exploreMembers": [],
+      "similar": [
+        "ys",
+        "ys1979",
+        "dein-berlin-2027",
+        "berlin-street-sign"
+      ],
+      "hangTogether": [],
+      "explore": [],
+      "similarOnly": [
+        "ys",
+        "ys1979",
+        "dein-berlin-2027",
+        "berlin-street-sign"
+      ]
+    },
+    {
+      "id": "berlin-street-sign",
+      "members": [
+        "berlin-street-sign"
+      ],
+      "themes": [],
+      "eligibleMembers": [],
+      "exploreMembers": [],
+      "similar": [
+        "yshouse",
+        "ys",
+        "ys1979",
+        "dein-berlin-2027"
+      ],
+      "hangTogether": [],
+      "explore": [],
+      "similarOnly": [
+        "yshouse",
+        "ys",
+        "ys1979",
+        "dein-berlin-2027"
+      ]
     }
   ],
   "pairSelections": [

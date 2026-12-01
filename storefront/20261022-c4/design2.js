@@ -36,7 +36,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'nikolaiviertel-digital-20261201-v1':'u8-digital-20261128-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'house-shelves-20261201-v1':'house-shelves-20261201-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -114,7 +114,9 @@ const MUG_TEXT = Object.freeze({
 const GIFT_GUIDE_SECTIONS = Object.freeze([
   // One row since 24 Nov 2026 (Yusuf: "bu gazete işi anlaşılmıyor burada ... tek satıra çevirebiliriz ... 1928, 1979, 1928 framed ve takvimi koyabiliriz"). The newspapers, the 1928 canvas and the framed 1979 print stay on sale; they left this shelf only.
   // 27 Nov 2026 (Yusuf chose A: "5 columns"): the street sign is card 5 after his four; storefront.css gives this shelf 5 columns above 1100 px.
-  {id:'personal',ids:['ys','ys1979','ys-framed','dein-berlin-2027','berlin-street-sign'],voucher:true,
+  // 1 Dec 2026 (Yusuf: "mağazaya ve ilgili ürünler kısımlarına ve menülere koyabiliriz"): the house poster takes card 3 and the framed 1928 print leaves this shelf
+  // (still on sale, and a format on the 1928 page), so the shelf stays the one row of five he chose on 27 Nov; six across was too narrow at 1280 px (look check).
+  {id:'personal',ids:['ys','ys1979','yshouse','dein-berlin-2027','berlin-street-sign'],voucher:true,
    en:{title:'Their own Berlin',text:'Made from their address or their places.'},
    de:{title:'Ihr eigenes Berlin',text:'Aus ihrer Adresse oder ihren Orten gemacht.'}},
   {id:'xmas',offer:true,ids:XMAS_HOODIES,more:'hoodies',en:XMAS_HOODIE_TEXT.en,de:XMAS_HOODIE_TEXT.de},
@@ -182,7 +184,7 @@ P.d2giftGuide=function(page,model,skeleton){
  const render=p=>skeleton||this.d2Loading?this.skeletonCard(p):this.card(p);
  const listed=id=>model.products.find(p=>p.wixProductId===id||p.id===id);
  const find=id=>{const file=XG_FILES[id];if(!file)return listed(id);const print=listed(file.from),native=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null)||[]).find(row=>String(row.productPageUrl||'').split(/[?#]/)[0].endsWith('/product-page/'+file.slug)),price=native?.discountedPrice??native?.price;if(!print||!native||native.visible===false||native.inStock===false||!Number.isFinite(price)||price<=0)return null;const l=file[lang];return {...print,id,wixProductId:native.productId,productUrl:'https://www.walkofberlin.com/product-page/'+file.slug,name:l.name,place:l.place,typeLine:l.type,priceCents:Math.round(price*100),requiresOptions:false,priceFrom:false,group:undefined,gallery:undefined};};
- const item=(product,section)=>{const o={...product,...page.cards?.[product.id]};try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','xmas-gifts-202611');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
+ const item=(product,section)=>{const o={...product,...page.cards?.[product.id],...(product.id==='yshouse'?{image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:{})};/* house: the 3:4 sample print (the square card picture is cropped by the 3:4 shelf tile) */try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','xmas-gifts-202611');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
  let voucher='';
  if(page.voucher){try{voucher=this.gift?.giftCardHtml?.(this.d2giftOffers(),page.voucher,{assetUrl:asset,printUrl:this.navigation.STORE_PERSONALISED_PRODUCT,redirecting:this.cartRedirect==='gift'})||'';if(skeleton)voucher=voucher.replace(/data-action="gift-add"/g,'data-action="preview-wait" aria-disabled="true" aria-busy="true"');}catch{voucher='';}}
  const offer=blackWeekActive(now)?BLACK_WEEK.copy[lang]:null;
@@ -279,17 +281,21 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.d2collections=function(){return `<nav class="d2-collections bw-raw" aria-label="${esc(this.d2text('Collections'))}">${[['all','All posters'],['everyday','Everyday'],['landmarks','Landmarks'],['stories','Berlin Stories'],['districts','Districts'],['sets','Sets']].map(([id,label])=>`<a href="${esc((()=>{const u=new URL(this.storeHref('print',id)),format=new URLSearchParams(location.search).get('format');if(['printed','digital'].includes(format))u.searchParams.set('format',format);return u.href;})())}" ${this.category==='print'&&this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  P.d2personal=function(model){
   const streetLabel='Find your street';
-  const products=[['ys',streetLabel],['ys1979',streetLabel],['dein-berlin-2027','Make your calendar']];
-  const show1979=model.products.some(p=>p.id==='ys1979'&&!p.unavailable&&p.priceCents>0&&p.productUrl);
-  const style=show1979?`<style>
+  // 1 Dec 2026: the house poster (What These Walls Have Seen) is the third personal card; four cards sit two by two (one column on phones, equal heights).
+  const products=[['ys',streetLabel],['ys1979',streetLabel],['yshouse','Find your house'],['dein-berlin-2027','Make your calendar']];
+  const live=id=>model.products.some(p=>p.id===id&&!p.unavailable&&p.priceCents>0&&p.productUrl);
+  const show1979=live('ys1979'),showHouse=live('yshouse'),count=1+Number(show1979)+Number(showHouse)+Number(model.products.some(p=>p.id==='dein-berlin-2027'));
+  const style=count===4?`<style>
+   @media(max-width:740px){:host([design2]) .d2-personal-grid.d2-personal-four{grid-auto-rows:1fr}}
+  </style>`:show1979?`<style>
    @media(min-width:1100px){:host([design2]) .d2-personal-grid.d2-personal-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
    @media(max-width:740px){:host([design2]) .d2-personal-grid.d2-personal-three{grid-auto-rows:1fr}}
   </style>`:'';
   const cards=products.map(([id,label])=>{
    const p=model.products.find(item=>item.id===id);
-   if(!p||(id==='ys1979'&&!show1979))return '';
+   if(!p||(id==='ys1979'&&!show1979)||(id==='yshouse'&&!showHouse))return '';
    const item=this.d2product(p),href=esc(item.productUrl);
-   const img=this.image(id==='dein-berlin-2027'?{...item,image:'design2/calendar-cover.webp?v=1'}:item);
+   const img=this.image(id==='dein-berlin-2027'?{...item,image:'design2/calendar-cover.webp?v=1'}:id==='yshouse'?{...item,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:item);   // the 3:4 sample print, not the square card picture
    const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
    return `<article class="d2-personal-card bw-raw" data-product="${esc(id)}">
     <a class="d2-sample" href="${href}"><img src="${esc(img)}"${this.cardSrcset?.(img)||''} alt="${esc(item.alt||item.name)}" width="600" height="600" loading="lazy"></a>
@@ -298,7 +304,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
     </div>
    </article>`;
   }).join('');
-  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2><div class="d2-personal-grid${show1979?' d2-personal-three':''}">${cards}</div></section>`;
+  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2><div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
  };
  P.d2xmas=function(model){
   if(Date.now()>=Date.parse(GIFT_GUIDE.festiveUntil))return '';
@@ -454,11 +460,16 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://walkofberlin.com/de/category/berlin-geschenke':'https://walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
  return {href:this.storeHref('all'),label:'All products'};
  };
+ const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse']);
  P.d2recommendations=function(product){
  const gifts=(familyFor(recommendations,product.id)?.similarOnly?(this.earlyRecRows?this.earlyGiftOffers():this.giftOffersAll()):[]).map(o=>({...o.info,wixProductId:o.id,productUrl:o.row.productPageUrl,priceCents:Math.round(o.price*100),currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}}));
  // The loading box reads the catalogue copy, whose rows carry option rows (variants) that the live read leaves out for the two personalised posters and the mugs (they open their own pages / have one colour). Without that, the box drew the 1928 poster where the finished page draws the framed print, and a mug where the page draws a poster (1 Dec 2026): the box judges those rows the way the live read delivers them.
- const earlyRow=p=>{const row=this.earlyRecRows?.find(r=>r.productId===p.wixProductId);return row&&(p.group==='berlin-mugs'||p.id==='ys'||p.id==='ys1979')?{...row,variants:undefined}:row;};
- const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p),{trustedBridge:true})),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4}),usedLinks=new Set();
+ const earlyRow=p=>{const row=this.earlyRecRows?.find(r=>r.productId===p.wixProductId);return row&&(p.group==='berlin-mugs'||PERSONAL_POSTERS.has(p.id))?{...row,variants:undefined}:row;};
+ // 1 Dec 2026: the three personalised posters (1928, 1979, house) are bought on their own pages, so their rows never pass the "can be added from a card" test
+ // (options required, no variants in the live read). A card only links to that page: on sale, in stock and priced is enough for them.
+ const personalCard=(p,row)=>PERSONAL_POSTERS.has(p.id)&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
+ const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
+ const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4}),usedLinks=new Set();
  return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].map(([kind,title])=>{
   const ps=rows[kind];if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
   let target=this.d2rowTarget(ps,kind);
@@ -467,7 +478,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(target)usedLinks.add(target.href);
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${ps.map(p=>this.card(p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${ps.map(p=>this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:

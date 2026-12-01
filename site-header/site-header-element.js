@@ -214,6 +214,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "href": "https://walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
       },
       {
+        "label": "Your house, 1928 to today",
+        "de": "Dein Haus, 1928 bis heute",
+        "href": "https://walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print"
+      },
+      {
         "label": "Your name on a street sign",
         "de": "Dein Name als Straßenschild",
         "href": "https://walkofberlin.com/product-page/berlin-street-sign-with-your-name"
@@ -366,6 +371,11 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Deine West-Berliner Straße 1979",
         "de": "Deine West-Berliner Straße 1979",
         "href": "https://walkofberlin.com/de/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
+      },
+      {
+        "label": "Dein Haus, 1928 bis heute",
+        "de": "Dein Haus, 1928 bis heute",
+        "href": "https://walkofberlin.com/de/product-page/what-these-walls-have-seen-personalised-house-print"
       },
       {
         "label": "Dein Name als Straßenschild",

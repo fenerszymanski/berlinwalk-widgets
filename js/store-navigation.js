@@ -118,6 +118,8 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
     // Six items since 28 Nov 2026 (Yusuf: the Gifts menu had become too crowded). Newspapers, the two calendars, the digital file, the digital gift and the voucher left the list as separate lines (all still on sale and on the gift page); the calendars share one line, the mugs have their own.
     {label:'Your street in 1928',de:'Deine Straße 1928',href:STORE_PERSONALISED_PRODUCT},
     {label:'Your West Berlin street in 1979',de:'Deine West-Berliner Straße 1979',href:'https://walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print'},
+    // 1 Dec 2026 (Yusuf: "mağazaya ve ilgili ürünler kısımlarına ve menülere koyabiliriz"): the house poster joins the Gifts menu after 1979 (seven items).
+    {label:'Your house, 1928 to today',de:'Dein Haus, 1928 bis heute',href:'https://walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print'},
     {label:'Your name on a street sign',de:'Dein Name als Straßenschild',href:'https://walkofberlin.com/product-page/berlin-street-sign-with-your-name'},
     {label:'2027 Calendars',de:'Kalender 2027',href:storeHref('calendar')},
     {label:'Berlin Mugs',de:'Berlin-Tassen',href:'https://walkofberlin.com/category/berlin-mugs'},
