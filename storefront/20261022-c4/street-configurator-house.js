@@ -530,7 +530,7 @@ export function createYsHouse(base, profile) {
     </div>`;
     const searchHtml = `<div class="ys-form ys-searchform">
       <label class="ys-label ys-find" for="ys-q">${esc(T().find)}</label>
-      <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="e.g. Uhlandstraße 156" value="${esc(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
+      <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="e.g. Uhlandstraße 156" value="${esc(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
       <p class="ys-note ys-note-hint" data-ys="searchnote" role="status">${T().hintHtml}</p>
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
       <details class="ys-hcover" data-ys="coverage"><summary>${esc(T().coverage.summary)}</summary><div class="ys-hcover-body">${coverageSvg(T(), null)}<p>${esc(T().coverage.text)}</p><p>${esc(T().coverage.districts)}</p></div></details>
