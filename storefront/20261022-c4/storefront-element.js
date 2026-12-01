@@ -730,7 +730,12 @@
         return;
       }
       if(response.context){this.context=response.context;this.syncConfiguredGuard();}
-      if(response.catalogue){this.catalogue=response.catalogue;this.buildModel();}
+      // An identical catalogue answer is not a reason to rebuild the page (29 Nov 2026: during Black Friday the 15 s poll redrew every store page,
+      // blanked the 1928 photos and dropped typed text; output/store/ys-preview-rebuild-20261129/FIX_PLAN_TR.md, part A). The signature is taken
+      // from the raw answer, before buildModel() fills sale variants into it, and also covers the context, the sale state and the campaign switches.
+      let sameCatalogue=false;
+      if(response.catalogue){const sig=JSON.stringify([response.catalogue,this.context,this.bfActive(),this.campaignConfig?.systems]);sameCatalogue=!!this.model&&sig===this.catalogueSig;this.catalogueSig=sig;if(!sameCatalogue){this.catalogue=response.catalogue;this.buildModel();}}
+      const cartSame=!response.cart||this.cart?.signature===response.cart.signature,shownBefore=`${this.error}|${this.uncertain}`;
       if(response.cart) {
         if(this.cart?.signature!==response.cart.signature){this.quote=null;this.quoteRevision++;}
         this.cart=response.cart;this.uncertain=false;if(this.error==='UPDATE_NOT_CONFIRMED')this.error='';this.rememberCart();
@@ -740,7 +745,8 @@
       if(uncertainMutation){this.uncertain=true;this.error='UPDATE_NOT_CONFIRMED';}
       if(response.quote&&pending?.op==='quote'&&pending.quoteRevision===this.quoteRevision)this.quote=response.quote;
       if(pending){clearTimeout(pending.timer);this.pending.delete(response.id);response.ok?pending.resolve(response):pending.reject(Error(typeof response.error==='string'?response.error:response.error?.code||'CART_UNAVAILABLE'));}
-      if(pending?.op==='quote'&&this.context.mode==='cart'&&this.shadowRoot.querySelector('.quote-area'))this.updateQuoteArea();else this.render();
+      if(pending?.op==='catalog'&&sameCatalogue&&cartSame&&!uncertainMutation&&shownBefore===`${this.error}|${this.uncertain}`){/* nothing new to show */}
+      else if(pending?.op==='quote'&&this.context.mode==='cart'&&this.shadowRoot.querySelector('.quote-area'))this.updateQuoteArea();else this.render();
       this.signalReady();
     }
     nativeProductRow(row) {
