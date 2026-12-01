@@ -12225,6 +12225,36 @@
       "cmsItemId": "281217c3-8737-49fb-8a24-c4eabd8fdfa0"
     },
     {
+      "slug": "mauerpark-ground-layers",
+      "title": "Mauerpark Ground Layers",
+      "lead": "Step through the ground under Mauerpark on a real map: the freight railway yard, the Wall border strip, the 1994 park, the 2020 extension and the Sunday park, with what each era left that you can still find.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/mauerpark-ground-layers/",
+      "embedHeight": 1500,
+      "hubCategory": "CultureLandmarks",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "prenzlauer berg",
+        "berlin wall",
+        "history",
+        "mauerpark",
+        "parks",
+        "sunday"
+      ],
+      "aliases": [
+        "mauerpark",
+        "mauerpark history",
+        "mauerpark berlin",
+        "mauerpark flea market",
+        "berlin wall park",
+        "gleimtunnel"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_5f3ddc1a156748c38f4ff8d9646a91cd~mv2.png",
+      "cmsItemId": "c5c8c3e5-50e2-4900-9b4d-a1d57acc2618"
+    },
+    {
       "slug": "mehringplatz-ring-dial",
       "title": "Mehringplatz Ring Dial",
       "lead": "Stand at the Peace Column on Mehringplatz and turn round on a real map: see how far the view runs in each direction, where the passages through the ring are and why only the north gap stays open.",

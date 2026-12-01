@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauerpark Ground Layers</title>
+<meta name="description" content="Step through the ground under Mauerpark in Berlin on a real map: the freight railway yard, the Wall border strip, the 1994 park, its 2020 extension and what you find there on a Sunday today.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
+  .mg { border-radius: 16px; overflow: hidden; border: 1px solid #d9dccf; background: #f6f4ec; }
+  .mg-head { padding: 18px 18px 8px; }
+  .mg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .mg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .mg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
+  .eras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 0; }
+  .eras button { font-family: inherit; text-align: left; background: #fff; border: 2px solid #c9ceb9; border-radius: 10px; padding: 7px 8px; min-height: 52px; cursor: pointer; color: #20241d; }
+  .eras button b { display: block; font-size: 13px; font-weight: 800; color: #123D18; }
+  .eras button span { display: block; font-size: 11px; line-height: 1.3; color: #4a5045; margin-top: 2px; }
+  .eras button[aria-current="step"] { background: #FFE600; border-color: #20241d; }
+  .eras button[aria-current="step"] b, .eras button[aria-current="step"] span { color: #20241d; }
+  .eras button:focus-visible, .nav button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #e0e2d6; border-radius: 14px; padding: 12px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #f3efe2; }
+  .stage canvas { display: block; width: 100%; height: auto; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage svg text { font-family: Montserrat, sans-serif; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #20241d; margin-top: 8px; }
+  .legend i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .nav { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .nav button { font-family: inherit; font-size: 13px; font-weight: 800; color: #20241d; background: #FFE600; border: 2px solid #20241d; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+  .nav button:disabled { background: #eceee6; border-color: #c9ceb9; color: #6b7066; cursor: default; }
+  .nav .pos { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
+  .era-years { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6a4b14; }
+  .era-title { font-family: 'Merriweather', Georgia, serif; font-size: 19px; line-height: 1.35; color: #1B5E20; margin: 3px 0 8px; }
+  .era-text { font-size: 13.5px; line-height: 1.65; color: #2c3128; }
+  .look { list-style: none; margin-top: 10px; }
+  .look li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.5; padding: 7px 0; border-top: 1px solid #e7e9df; }
+  .look li i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .look li b { color: #123D18; }
+  .move { margin-top: 10px; font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #20241d; background: #FFF9C4; border-radius: 0 8px 8px 0; color: #20241d; }
+  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+    .eras { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px 0; gap: 4px; }
+    .eras button { padding: 6px 4px; min-height: 46px; text-align: center; }
+    .eras button span { display: none; }
+    .eras button b { font-size: 12px; }
+    .mg-head h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="mg">
+  <div class="mg-head">
+    <span class="mg-kick">Mauerpark · Prenzlauer Berg</span>
+    <h1>Walk the ground under Mauerpark, one era at a time</h1>
+    <p>The map is drawn from real map data. Step from the railway yard to the border strip to the park, and see what each layer left behind that you can still find on a Sunday walk.</p>
+  </div>
+  <div class="eras" id="eras" role="group" aria-label="Choose an era"></div>
+  <div class="grid">
+    <div class="panel">
+      <h2 id="mapHead">The map</h2>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="920" height="1320" role="img" aria-label="Map of Mauerpark and its surroundings in Berlin, drawn from OpenStreetMap data, showing the layer of the chosen era"></canvas>
+        <svg id="ov" viewBox="0 0 920 1320" aria-hidden="true"></svg>
+      </div>
+      <div class="legend" id="legend" aria-hidden="true"></div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous era">&#8592; Earlier</button>
+        <div class="pos" id="pos">1 of 5</div>
+        <button type="button" id="next" aria-label="Next era">Later &#8594;</button>
+      </div>
+      <div class="era-years" id="years"></div>
+      <h3 class="era-title" id="title"></h3>
+      <p class="era-text" id="text"></p>
+      <ul class="look" id="look"></ul>
+      <p class="move" id="move"></p>
+    </div>
+  </div>
+  <p class="foot" id="foot">Map data: © OpenStreetMap contributors, ODbL, read on 1 December 2026. Streets and buildings are today's, kept on every layer so you can find your way; the coloured layer is the one that era added. The Wall line follows the mapped course of the border wall; the strip between the walls was wider in places.</p>
+</div>
+<script src="geo.js"></script>
+<script src="eras.js"></script>
+<script>
+(function () {
+  var G = window.MPG_GEO;
+  var B = G.box, PAD = 0;
+  var W = B[2] - B[0], H = B[3] - B[1];
+  var cv = document.getElementById('cv'), ov = document.getElementById('ov');
+  var NS = 'http://www.w3.org/2000/svg';
+  cv.width = W; cv.height = H; ov.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  function X(p) { return p[0] - B[0] + PAD; }
+  function Y(p) { return p[1] - B[1] + PAD; }
+
+  var ERAS = window.MPG_ERAS;
+  var stageIndex = 0;
+
+  var ctx = cv.getContext('2d');
+  function path(pts, close) {
+    ctx.beginPath();
+    pts.forEach(function (p, i) { if (i) ctx.lineTo(X(p), Y(p)); else ctx.moveTo(X(p), Y(p)); });
+    if (close) ctx.closePath();
+  }
+  function fillPoly(pts, fill, stroke, lw) { path(pts, true); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); } }
+  function strokeLine(pts, color, lw, dash) { path(pts, false); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.setLineDash([]); }
+
+  var LAYERS = {
+    yard: function () { G.yard.forEach(function (l) { strokeLine(l, '#8a5a1c', 6); }); G.mainline.forEach(function (l) { strokeLine(l, '#5c3d12', 8); }); },
+    wall: function () { G.wall.forEach(function (l) { strokeLine(l, 'rgba(198,40,40,.18)', 46); }); G.wall.forEach(function (l) { strokeLine(l, '#b71c1c', 6); }); },
+    hinterland: function () { strokeLine(G.graffitiWall, '#4a148c', 9); },
+    tunnelClosed: function () { fillPoly(G.gleimtunnel, 'rgba(33,33,33,.55)', '#212121', 2); },
+    park: function () { fillPoly(G.park, 'rgba(124,179,66,.55)', '#1B5E20', 3); },
+    park1994: function () { clipSide('east', function () { fillPoly(G.park, 'rgba(124,179,66,.6)', null); }); fillPoly(G.park, null, '#1B5E20', 3); strokeLine(G.graffitiWall, '#4a148c', 9); },
+    extension: function () { clipSide('east', function () { fillPoly(G.park, 'rgba(124,179,66,.6)', null); }); clipSide('west', function () { fillPoly(G.park, 'rgba(255,230,0,.62)', null); }); fillPoly(G.park, null, '#20241d', 3); },
+    sunday: function () { fillPoly(G.park, 'rgba(124,179,66,.38)', '#1B5E20', 2); fillPoly(G.flea, 'rgba(255,230,0,.8)', '#20241d', 2); G.amphi.forEach(function (a) { fillPoly(a, 'rgba(255,230,0,.8)', '#20241d', 2); }); fillPoly(G.mauergarten, 'rgba(46,125,50,.7)', '#1B5E20', 2); strokeLine(G.graffitiWall, '#4a148c', 9); },
+    stadium: function () { fillPoly(G.jahn, 'rgba(120,144,156,.35)', '#546e7a', 2); }
+  };
+
+  // The mapped Wall course splits the park: the strip side (east) became the 1994 park,
+  // the old freight-yard side (west) was added in 2020. The split is approximate.
+  var WL = G.wall[0].slice().sort(function (a, b) { return a[1] - b[1]; });
+  function clipSide(side, fn) {
+    ctx.save(); ctx.beginPath();
+    var ex = side === 'west' ? -50 : W + 50;
+    ctx.moveTo(ex, Y(WL[0]) - 2000); ctx.lineTo(X(WL[0]), Y(WL[0]) - 2000);
+    WL.forEach(function (p) { ctx.lineTo(X(p), Y(p)); });
+    ctx.lineTo(X(WL[WL.length - 1]), Y(WL[WL.length - 1]) + 2000); ctx.lineTo(ex, Y(WL[WL.length - 1]) + 2000);
+    ctx.closePath(); ctx.clip(); fn(); ctx.restore();
+  }
+  function drawBase() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#f3efe2'; ctx.fillRect(0, 0, W, H);
+    G.buildings.forEach(function (b) { fillPoly(b, '#d8d4c6', null); });
+    G.streets.forEach(function (s) { strokeLine(s, '#ffffff', 9); });
+    G.streets.forEach(function (s) { strokeLine(s, '#cfc9b6', 1.5); });
+    G.tram.forEach(function (s) { strokeLine(s, '#9e9a8c', 1.5, [6, 5]); });
+  }
+
+  function el(n, a, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (parent || ov).appendChild(e); return e; }
+
+  function render() {
+    var era = ERAS[stageIndex];
+    drawBase();
+    era.layers.forEach(function (k) { LAYERS[k](); });
+    // SVG overlay: numbered markers for the places named in the panel, scale bar and north arrow.
+    while (ov.firstChild) ov.removeChild(ov.firstChild);
+    var g = el('g', {});
+    era.look.forEach(function (it, i) {
+      var p = it.at;
+      el('circle', { cx: X(p), cy: Y(p), r: 17, fill: '#1B5E20', stroke: '#fff', 'stroke-width': 4 }, g);
+      var t = el('text', { x: X(p), y: Y(p) + 6, 'text-anchor': 'middle', 'font-size': 17, fill: '#fff', style: 'stroke:none' }, g);
+      t.textContent = String(i + 1);
+      if (it.label) {
+        var lx = X(p) + (it.lx || 24), ly = Y(p) + (it.ly || 6);
+        var lt = el('text', { x: lx, y: ly, 'font-size': 22, fill: '#20241d', 'text-anchor': it.anchor || 'start' }, g);
+        lt.textContent = it.label;
+      }
+    });
+    // Scale bar: 100 m (one map unit is one metre).
+    var sx = 30, sy = H - 34;
+    el('rect', { x: sx - 8, y: sy - 30, width: 132, height: 46, rx: 8, fill: 'rgba(255,255,255,.85)' });
+    el('line', { x1: sx, y1: sy, x2: sx + 100, y2: sy, stroke: '#20241d', 'stroke-width': 5 });
+    el('line', { x1: sx, y1: sy - 8, x2: sx, y2: sy + 8, stroke: '#20241d', 'stroke-width': 3 });
+    el('line', { x1: sx + 100, y1: sy - 8, x2: sx + 100, y2: sy + 8, stroke: '#20241d', 'stroke-width': 3 });
+    var st = el('text', { x: sx + 50, y: sy - 12, 'text-anchor': 'middle', 'font-size': 18, fill: '#20241d' }); st.textContent = '100 m';
+    var nx = W - 44, ny = 56;
+    el('circle', { cx: nx, cy: ny, r: 28, fill: 'rgba(255,255,255,.9)', stroke: '#20241d', 'stroke-width': 2 });
+    el('polygon', { points: nx + ',' + (ny - 20) + ' ' + (nx - 9) + ',' + (ny + 6) + ' ' + (nx + 9) + ',' + (ny + 6), fill: '#20241d' });
+    var nt = el('text', { x: nx, y: ny + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#20241d' }); nt.textContent = 'N';
+
+    // Panel
+    document.getElementById('years').textContent = era.years;
+    document.getElementById('title').textContent = era.title;
+    document.getElementById('text').textContent = era.text;
+    document.getElementById('mapHead').textContent = 'The map: ' + era.short;
+    var ul = document.getElementById('look'); ul.innerHTML = '';
+    era.look.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<i>' + (i + 1) + '</i><span><b></b> </span>';
+      li.querySelector('b').textContent = it.name;
+      li.querySelector('span').appendChild(document.createTextNode(it.note));
+      ul.appendChild(li);
+    });
+    document.getElementById('move').textContent = era.move;
+    document.getElementById('pos').textContent = (stageIndex + 1) + ' of ' + ERAS.length;
+    document.getElementById('prev').disabled = stageIndex === 0;
+    document.getElementById('next').disabled = stageIndex === ERAS.length - 1;
+    var lg = document.getElementById('legend'); lg.innerHTML = '';
+    era.legend.forEach(function (l) { var s = document.createElement('span'); s.innerHTML = '<i style="background:' + l[0] + '"></i>'; s.appendChild(document.createTextNode(l[1])); lg.appendChild(s); });
+    Array.prototype.forEach.call(document.querySelectorAll('#eras button'), function (b, i) {
+      if (i === stageIndex) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  var eb = document.getElementById('eras');
+  ERAS.forEach(function (e, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<b></b><span></span>';
+    b.querySelector('b').textContent = e.tab;
+    b.querySelector('span').textContent = e.short;
+    b.addEventListener('click', function () { stageIndex = i; render(); });
+    eb.appendChild(b);
+  });
+  document.getElementById('prev').addEventListener('click', function () { if (stageIndex > 0) { stageIndex--; render(); } });
+  document.getElementById('next').addEventListener('click', function () { if (stageIndex < ERAS.length - 1) { stageIndex++; render(); } });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

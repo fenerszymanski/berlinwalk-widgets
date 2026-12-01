@@ -15149,5 +15149,43 @@
         "a": "About **ten minutes** for the column and the north gap, **twenty** if you walk out to the library and the canal. In December the sun sets around **15:55**, so the column reads best in daylight."
       }
     ]
+  },
+  "mauerpark-history": {
+    "title": "Mauerpark History - FAQ",
+    "subtitle": "What the park was before it was a park, and what you can still see.",
+    "items": [
+      {
+        "q": "Why is it called Mauerpark?",
+        "a": "Mauerpark means **Wall Park**. Between **1961 and 1989** the ground was part of the **border strip** between East and West Berlin, and about **300 metres** of the concrete inner wall still stand at the top of the slope."
+      },
+      {
+        "q": "What was Mauerpark before the Berlin Wall?",
+        "a": "Two things. From the **1820s** the east side was a **Prussian army drill ground**, named after a lone poplar, and later sports grounds and the **Jahn-Sportpark**. The flat west side was a railway **freight yard** built in the **1870s**, with tracks running north over **Gleimstraße**."
+      },
+      {
+        "q": "Is the graffiti wall at Mauerpark the real Berlin Wall?",
+        "a": "Yes, it is a surviving part of the border installations: the **inner wall** that the East German border troops built on the East side in the **1970s**. It has been a **listed monument since 2001**. The paint on it changes all the time; the concrete underneath is the surviving border wall."
+      },
+      {
+        "q": "When did Mauerpark open?",
+        "a": "The first part, designed by landscape architect **Gustav Lange** and largely funded by the **Allianz Umweltstiftung**, opened in **1994**. The extension on the old freight yard opened on **26 June 2020** and roughly doubled the park to about **15 hectares**."
+      },
+      {
+        "q": "What is the archaeological window at Mauerpark?",
+        "a": "An open-air exhibit at the **Bernauer Straße** entrance showing a buried **vehicle barrier** and the entrance of an **escape tunnel**, found during works in **2018**. It is open day and night and free, and opened in **November 2020**."
+      },
+      {
+        "q": "Is the Mauerpark flea market open in December?",
+        "a": "The flea market runs on **Sundays** and is listed from **10:00 to 18:00**. In winter there are fewer traders and some listings give shorter hours, so check the operator before a special trip. **Bearpit Karaoke** usually runs only from about **May to October**."
+      },
+      {
+        "q": "What is happening at the Jahn-Sportpark next to Mauerpark?",
+        "a": "The old stadium is being demolished for a new **inclusive sports park**. In **February 2026** the city said demolition would finish during the year and work on the new stadium would start alongside it, so expect **fences and a building site** on the east side of the slope."
+      },
+      {
+        "q": "How do I get to Mauerpark?",
+        "a": "Take tram **M10** or **12** to **Wolliner Straße** or **Friedrich-Ludwig-Jahn-Sportpark**, or walk about **10 minutes** from **U2 Eberswalder Straße**. The **Berlin Wall Memorial** on Bernauer Straße is about **15 minutes** on foot to the west."
+      }
+    ]
   }
 }
