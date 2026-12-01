@@ -374,6 +374,23 @@ export function fromOfficial(candidate) {
     address: {road, house_number: String(c.houseNumber || '').trim() + String(c.houseNumberSuffix || '').trim(), postcode: String(c.postcode || ''), suburb: String(c.locality || c.district || ''), square: ''}};
 }
 const sameStreet = (a, b) => String(a ?? '').toLowerCase().replace(/\s+/g, ' ').trim() === String(b ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+// Street and house number for ranking a typed address ("Uhlandstr. 156" = "Uhlandstraße 156", "12 a" = "12A").
+export const streetKey = s => String(s ?? '').toLowerCase().normalize('NFC').replace(/stra(ß|ss)e\b|str\b\.?/g, 'str').replace(/[\s.'’-]+/g, '');
+const numberKey = s => String(s ?? '').toLowerCase().replace(/\s+/g, '');
+export function exactHouse(row, body) {
+  const a = row?.address || {};
+  return !!body?.houseNumber && numberKey(a.house_number) === numberKey(body.houseNumber) && streetKey(a.road) === streetKey(body.query);
+}
+const STOP_VALUES = new Set(['station', 'stop', 'halt', 'platform', 'subway_entrance', 'tram_stop', 'bus_stop', 'stop_position']);
+export const isStop = row => ['railway', 'public_transport'].includes(row?.osm?.[0] ?? row?.category) || STOP_VALUES.has(row?.osm?.[1] ?? row?.type);
+// When the official list stays silent (its 20 requests a minute are used up, or the address is not on it), Photon decides the order, and for
+// "Uhlandstraße 1" it put the U-Bahn station first (1 Dec 2026). For a typed house number: that house first, then houses on that street,
+// then the street, then anything else, stations and stops last. Stable, so Photon's own order holds inside each group.
+export function rankForNumber(rows, body) {
+  if (!body?.houseNumber || !Array.isArray(rows)) return rows;
+  const group = r => exactHouse(r, body) ? 0 : isStop(r) ? 4 : streetKey(r?.address?.road) === streetKey(body.query) ? (r?.address?.house_number ? 1 : 2) : 3;
+  return rows.map((r, i) => [group(r), i, r]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+}
 // Pinch and pan maths of the zoom view: zoom by factor f about client point (px, py); c = untransformed centre of the sheet. Pure, so node can test it.
 export function zoomAt(view, f, px, py, c, min = 1, max = 5) {
   const s = Math.min(max, Math.max(min, view.s * f)), r = s / view.s;
@@ -409,7 +426,10 @@ const HOUSE_CSS = `.ys-visual-house{position:relative}.ys-visual-house .ys-stage
 .ys-hv-pane .ys-hpic{cursor:inherit}.ys-hv-pane .ys-hv-photo{display:block;flex:none;max-width:94vw;max-height:88dvh;width:auto;height:auto;transform-origin:50% 50%;transition:none;pointer-events:none;-webkit-user-drag:none;border-radius:4px}
 .ys-hv-close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#faf7ee;color:#141414;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
 .ys-hv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;max-width:calc(100% - 32px);width:max-content;text-align:center;font:13px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#faf7ee;background:#141414d9;border-radius:999px;padding:6px 14px;pointer-events:none;transition:opacity .4s}
-.ys-hv-hint.is-gone{opacity:0}`;
+.ys-hv-hint.is-gone{opacity:0}
+.ys-visual-house .ys-sample .ys-words-tag,.ys-hv-pane .ys-sample .ys-words-tag{top:1.6%;left:9.5%;right:auto;bottom:auto;max-width:87%;transform:none}.ys-visual-house .ys-sample .ys-words-tag::before,.ys-hv-pane .ys-sample .ys-words-tag::before{display:none}`;
+// The "Example" tag sits in the empty paper above the address, on the left text margin, clear of the zoom button top right (1 Dec 2026): at the bottom, the 1928 place (bottom 2 %, arrow up) covered the
+// buyer's line on phones; the sample print has 7.5 % empty paper on top and 6.5 % under that line (measured on ys-house-sample-en/de.jpg).
 const ZOOM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
 // Everything a house page needs from the street module (base = street-configurator.js) is taken from the object the storefront hands over, like the 1979 module does.
@@ -853,17 +873,23 @@ export function createYsHouse(base, profile) {
       const body = officialRequest(q), numbered = !!body?.houseNumber;
       const fromList = body && (numbered || body.query.length >= 5) ? official(q, signal) : Promise.resolve([]); fromList.catch(() => {});   // the list allows 20 requests a minute per visitor
       const fromPhoton = photon(q, signal).catch(error => { if (error.name === 'AbortError') throw error; return []; }); fromPhoton.catch(() => {});
-      let rows = [];
+      let rows = [], asked = false;
       if (numbered) rows = await fromList;   // a street and a house number: the official point sits on the building, and it answers first
       if (!rows.length) {
-        rows = await fromPhoton;
+        rows = rankForNumber(await fromPhoton, body);
+        // The list was silent for a house number and Photon does not know that house: ask Nominatim too (one request a second) and put its exact house first.
+        if (numbered && !rows.some(r => exactHouse(r, body)) && clean(api.ysHouseInput.value, 80) === q) {
+          asked = true;
+          const extra = await nominatim(q, signal).catch(error => { if (error.name === 'AbortError') throw error; return []; });
+          rows = rankForNumber(rows.length ? [...extra.filter(r => exactHouse(r, body)), ...rows] : extra, body);
+        }
         // A square or a place name ("Alexanderplatz"): Photon puts the point in the middle of it, where there is no house. Real addresses of that name go first.
         const listed = await Promise.race([fromList, new Promise(resolve => setTimeout(() => resolve([]), 1200))]);
         const same = listed.filter(r => sameStreet(r.address.road, body?.query));
         if (!numbered && same.length && (!rows.length || (!rows[0].address?.house_number && rows[0].osm?.[0] !== 'highway'))) rows = [...same, ...rows];
         else if (!rows.length) rows = listed;
       }
-      try { if (!rows.length && clean(api.ysHouseInput.value, 80) === q) rows = await nominatim(q, signal); } catch (error) { throw error.name === 'AbortError' ? error : Object.assign(new Error('no answer'), {name: 'NoAnswer'}); }
+      try { if (!rows.length && !asked && clean(api.ysHouseInput.value, 80) === q) rows = await nominatim(q, signal); } catch (error) { throw error.name === 'AbortError' ? error : Object.assign(new Error('no answer'), {name: 'NoAnswer'}); }
       if (rows.length) { answers.set(q, rows); if (answers.size > 40) answers.delete(answers.keys().next().value); }
       return rows;
     }
