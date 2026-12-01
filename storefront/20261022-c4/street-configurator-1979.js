@@ -309,7 +309,7 @@ export function createYs1979(base, profile) {
     const searchHtml = `<div class="ys-form ys-searchform">
       ${base.searchCountHtml?.(api.searchCount, '1979', base.mailLocale?.() === 'de') ?? ''}
       <label class="ys-label ys-find" for="ys-q">${escape(T().find)}</label>
-      <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="${L.address}" placeholder="e.g. Kurfürstendamm" value="${escape(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
+      <div class="ys-search"><input id="ys-q" data-ys="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="${L.address}" placeholder="e.g. Kurfürstendamm" value="${escape(state.query || '')}"><button type="button" class="outline" data-ys="go">Search</button></div>
       <p class="ys-note ys-note-hint" data-ys="searchnote" role="status">${SEARCH_HINT_HTML}</p>
       ${base.addressListNoticeHtml?.(api.addressListGerman ?? isGerman()) ?? ''}
       <div class="ys-resultswrap"><ul class="ys-results" data-ys="results" role="listbox" aria-label="Matching places" hidden></ul></div>
