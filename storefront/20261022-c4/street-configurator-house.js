@@ -1012,8 +1012,10 @@ export function createYsHouse(base, profile) {
     const shownPhoto = () => { const view = visualEl?.querySelector('.bw-ys-photo-view'); const img = view && !view.hidden ? view.querySelector('img') : null; return img && (img.currentSrc || img.src) ? img : null; };
     visualEl?.addEventListener('pointermove', event => {
       const view = event.target.closest?.('.bw-ys-photo-view'), img = view?.querySelector('img');
-      if (!view || !img || event.pointerType !== 'mouse' || !fine()) { visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')); return; }
-      const box = img.getBoundingClientRect(); img.style.transformOrigin = `${event.clientX - box.left}px ${event.clientY - box.top}px`; view.classList.add('ys-hz-on');
+      if (!view || !img || event.pointerType !== 'mouse' || !fine() || event.target.closest?.('.ys-hzoom')) { visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')); return; }
+      const viewBox = view.getBoundingClientRect(), x = event.clientX - viewBox.left - img.offsetLeft, y = event.clientY - viewBox.top - img.offsetTop;
+      if (x < 0 || y < 0 || x > img.offsetWidth || y > img.offsetHeight) { view.classList.remove('ys-hz-on'); return; }
+      img.style.transformOrigin = `${x}px ${y}px`; view.classList.add('ys-hz-on');
     });
     visualEl?.addEventListener('pointerleave', () => visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')));
     function openViewer() {
