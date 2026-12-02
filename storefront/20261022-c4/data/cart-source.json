@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "cartSource": {
+    "name": "Store cart source note: every add-to-cart sends one coarse source label (data/cart-source.json, see cart-source.js)",
+    "on": true
+  }
+}
