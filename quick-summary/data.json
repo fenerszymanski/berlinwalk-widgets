@@ -6334,5 +6334,32 @@
       "**How to see it safely:** Take U9 to Schloßstraße (use open entrances outside Franz-Amrehn-Platz), look up at the matching 1970s concrete ceiling and sculptural yellow light fixtures downstairs, then view the tower from the open opposite sidewalk across Schloßstraße or south past Ahornstraße.",
       "**Why the name stuck:** The architects pictured a tree, but Berliners saw a giant shaving brush (Rasierpinsel) in the scaffolding and combined it with its beer-and-dining purpose into Bierpinsel."
     ]
+  },
+  "tempelhof-runway-markings": {
+    "title": "How to Read the Runway Markings at Tempelhofer Feld",
+    "kicker": "WALK OF BERLIN",
+    "items": [
+      "**09** is close to east. **27** is close to west.",
+      "On the **northern strip**, the ends are **09L** and **27R**.",
+      "**Tempelhofer Damm** is on the west side. **Oderstraße** is on the east."
+    ]
+  },
+  "berlin-building-file-bauakte": {
+    "title": "How to Request a Berlin Building File and Read the Plans",
+    "kicker": "WALK OF BERLIN",
+    "items": [
+      "Start with the **district where the property stands**.",
+      "Ask about the proof of ownership or permission the archive expects.",
+      "On each plan, find the **street side, stairs, courtyard and date** before comparing versions."
+    ]
+  },
+  "berlin-medieval-wall-waisenstrasse": {
+    "title": "Where to See Berlin's Medieval City Wall on Waisenstraße",
+    "kicker": "WALK OF BERLIN",
+    "items": [
+      "Start near **Klosterstraße**, then walk toward **Parochialkirche**.",
+      "On **Waisenstraße**, look for uneven fieldstone and more regular brick.",
+      "Continue to the **Spree** if you have time to follow the edge of the old city."
+    ]
   }
 }

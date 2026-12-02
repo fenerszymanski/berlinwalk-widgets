@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-bw-embed>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempelhof runway decoder</title>
+<style>
+:root { color-scheme: light; --green:#123d18; --ink:#19281c; --yellow:#ffe600; --cream:#f6efdf; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--cream); font:1rem/1.5 system-ui,sans-serif }
+main { max-width:860px; padding:clamp(16px,4.2vw,40px); margin:auto }
+h1 { margin:0; font:clamp(28px,6vw,48px)/1.05 Georgia,serif; color:var(--green) }
+p { max-width:62ch; margin:.75rem 0 }
+fieldset { display:flex; flex-wrap:wrap; gap:.5rem; border:0; padding:0; margin:1.2rem 0 }
+legend { margin-bottom:.45rem; font-weight:700 }
+input[type=radio] { margin-right:.6em; accent-color:var(--green) }
+label { display:flex; align-items:center; min-height:46px; padding:7px 12px; border:1px solid var(--green); border-radius:8px; cursor:pointer }
+label:has(:checked) { background:var(--yellow); color:var(--green); font-weight:650 }
+.map { background:#143d22; color:var(--cream); border-radius:14px; padding:clamp(12px,4vw,25px); overflow:hidden }
+.axis,.ends { display:grid; grid-template-columns:74px minmax(0,1fr) 74px; gap:4px; align-items:center; text-align:center }
+.axis { font-size:.75rem; font-weight:700; letter-spacing:.06em }
+.axis span:nth-child(2) { white-space:nowrap; letter-spacing:0 }
+.ends { margin-top:1.25rem }
+.end-label { padding:7px 2px; border:1px solid #718477; border-radius:5px; font-size:clamp(.85rem,4vw,1.14rem); font-variant-numeric:tabular-nums }
+.active { color:var(--green); background:var(--yellow); border-color:var(--yellow); font-weight:800 }
+.runway { position:relative; height:36px; border-block:3px solid #bfcaaf; background:#34453a }
+.runway::before { content:''; position:absolute; inset:50% 0 auto; border-top:2px dashed #f3ead4 }
+.runway::after { position:absolute; left:50%; top:50%; transform:translate(-50%,-55%); font-size:1.25rem; background:#34453a; padding-inline:5px }
+.map[data-facing=east] .runway::after { content:'→' }
+.map[data-facing=west] .runway::after { content:'←' }
+.lane { font-size:.8rem; font-weight:650; margin:.15rem 0 0; color:#f4ead4; text-align:center; }
+.legend { font-size:.8rem; margin:.8rem 0 0 }
+.result { border-left:4px solid var(--green); padding-left:12px; margin:1.1rem 0 0; }
+a { color:var(--green); text-underline-offset:.18em }
+@media (max-width:370px) { .axis,.ends { grid-template-columns:60px minmax(0,1fr) 60px } }
+</style>
+<main>
+<h1>Tempelhof runway decoder</h1>
+<p>Face one direction to read both runway ends as a pilot would have seen them.</p>
+<fieldset>
+<legend>Which way are you facing?</legend>
+<label><input name="facing" type="radio" value="east" checked>East from Tempelhofer Damm</label>
+<label><input name="facing" type="radio" value="west">West from Oderstraße</label>
+</fieldset>
+<div class="map" data-facing="east" id="runways" role="group" aria-label="Two former parallel runways, with north at the top">
+<div class="axis"><span>WEST</span><span>↑ North</span><span>EAST</span></div>
+<div class="ends"><span data-end="east" class="end-label active">09L</span><div class="runway" aria-hidden="true"></div><span data-end="west" class="end-label">27R</span></div>
+<p class="lane">Northern runway</p>
+<div class="ends"><span data-end="east" class="end-label active">09R</span><div class="runway" aria-hidden="true"></div><span data-end="west" class="end-label">27L</span></div>
+<p class="lane">Southern runway</p>
+<p class="legend">Historical layout, simplified. The highlighted ends face your approach.</p>
+</div>
+<p class="result" id="answer" aria-live="polite">Facing east, the northern runway is on your left. Its marking is <strong>09L</strong>. Face west and the same strip is on your right, marked <strong>27R</strong>.</p>
+<p><a href="https://www.tempelhoferfeld.de/service-infos/besuch-planen">Check entrances and opening hours</a> before you go.</p>
+</main>
+<script>
+const map = document.querySelector('#runways');
+const answer = document.querySelector('#answer');
+const facing = [...document.querySelectorAll('input[name=facing]')];
+const explanations = {
+  east: 'Facing east, the northern runway is on your left. Its marking is <strong>09L</strong>. Face west and the same strip is on your right, marked <strong>27R</strong>.',
+  west: 'Facing west, the northern runway is on your right. Its marking is <strong>27R</strong>. The southern runway is on your left, marked <strong>27L</strong>.'
+};
+for (const option of facing) {
+  option.addEventListener('change', () => {
+    map.dataset.facing = option.value;
+    for (const end of document.querySelectorAll('[data-end]')) {
+      end.classList.toggle('active', end.dataset.end === option.value);
+    }
+    answer.innerHTML = explanations[option.value];
+  });
+}
+</script>
+<script src="../js/brand.js" defer></script>
+</html>

@@ -15273,5 +15273,59 @@
         "a": "Do not rush out of the station. **U-Bahnhof Schloßstraße** (built 1967-1973, opened 1974) was designed by the same architects as part of the listed **Verkehrsknoten Steglitz** ensemble, featuring double-deck platforms built for an unrealised U10 line, raw board-formed concrete ceilings and sculptural yellow light fixtures."
       }
     ]
+  },
+  "tempelhof-runway-markings": {
+    "title": "Tempelhof runway decoder FAQ",
+    "subtitle": "Face east or west to see how the two former runways change names.",
+    "items": [
+      {
+        "q": "Which runway is 09L?",
+        "a": "On Tempelhof's historical aerodrome chart, **09L** is the west end of the northern runway. You face east to read it in the pilot's direction."
+      },
+      {
+        "q": "Why does 09L become 27R?",
+        "a": "You face the opposite way and read the other end. The runway that was on the left becomes the one on the right."
+      },
+      {
+        "q": "Which entrance should I use to see the runways?",
+        "a": "Use **Tempelhofer Damm** for the west side and **Oderstraße** for the east side. Focus on one end if you want a short walk."
+      }
+    ]
+  },
+  "berlin-building-file-bauakte": {
+    "title": "Berlin building file guide FAQ",
+    "subtitle": "Choose your reason for looking, find district instructions and explore an example courtyard plan.",
+    "items": [
+      {
+        "q": "Can a tenant request a Berlin Bauakte?",
+        "a": "Ask the district office what documents it expects, then ask the owner or their management company for the specified permission."
+      },
+      {
+        "q": "What does a Bauakte contain?",
+        "a": "An archive can hold plans and documents from building applications and changes. What survives varies by property."
+      },
+      {
+        "q": "How do I read a Berlin courtyard plan?",
+        "a": "Locate the street front and the main stair. Then follow the side wing and yard. Check the sheet date before comparing it with another version."
+      }
+    ]
+  },
+  "berlin-medieval-wall-waisenstrasse": {
+    "title": "Berlin medieval wall walk FAQ",
+    "subtitle": "Choose the surviving wall alone or add the Spree, with three stops on the old city's edge.",
+    "items": [
+      {
+        "q": "Where is the medieval city wall in Berlin?",
+        "a": "A standing fragment survives between **Waisenstraße and Littenstraße** in Mitte. Approach from Klosterstraße via Parochialstraße."
+      },
+      {
+        "q": "How old is the stone wall?",
+        "a": "The Berlin monument record dates the early fortification to the second half of the 13th century and describes subsequent work in brick."
+      },
+      {
+        "q": "Is this the Berlin Wall?",
+        "a": "This masonry is from the medieval city fortifications. The former Berlin Wall belongs to Berlin's twentieth-century division."
+      }
+    ]
   }
 }

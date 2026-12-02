@@ -12398,6 +12398,66 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_7543fdd65bf145d99cbdc7cc11378199~mv2.png",
       "cmsItemId": "f69f6cf9-6abd-436a-a9d7-b51d0924a336"
+    },
+    {
+      "slug": "tempelhof-runway-decoder",
+      "title": "Tempelhof runway decoder",
+      "lead": "Face east or west to see how the two former runways change names.",
+      "category": "Discovery",
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/tempelhof-runway-decoder/",
+      "embedHeight": 759,
+      "tags": [
+        "Berlin",
+        "Tempelhof runway markings"
+      ],
+      "aliases": [
+        "Tempelhof runway decoder"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_c351c691634a4e85a8df8052a1143081~mv2.png",
+      "iconStatus": "live-wix-media"
+    },
+    {
+      "slug": "berlin-building-file-guide",
+      "title": "Berlin building file guide",
+      "lead": "Choose your reason for looking, find district instructions and explore an example courtyard plan.",
+      "category": "Discovery",
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-building-file-guide/",
+      "embedHeight": 1074,
+      "tags": [
+        "Berlin",
+        "Berlin Bauakte"
+      ],
+      "aliases": [
+        "Berlin building file guide"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_79d7c6013e254124ac4072696197729a~mv2.png",
+      "iconStatus": "live-wix-media"
+    },
+    {
+      "slug": "berlin-medieval-wall-walk",
+      "title": "Berlin medieval wall walk",
+      "lead": "Choose the surviving wall alone or add the Spree, with three stops on the old city's edge.",
+      "category": "Discovery",
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-medieval-wall-walk/",
+      "embedHeight": 997,
+      "tags": [
+        "Berlin",
+        "Berlin medieval wall"
+      ],
+      "aliases": [
+        "Berlin medieval wall walk"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_230102d9ca4b40d393956b2dd46b1477~mv2.png",
+      "iconStatus": "live-wix-media"
     }
   ],
   "hubCategories": [

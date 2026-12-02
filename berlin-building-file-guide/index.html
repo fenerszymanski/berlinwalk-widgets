@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-bw-embed>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin building file guide</title>
+<style>
+:root{color-scheme:light;--green:#123d18;--paper:#f6efdf;--line:#c3b89e;--yellow:#ffe600}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#182a1c;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:clamp(16px,5vw,36px)}h1,h2{color:var(--green);font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(28px,6vw,46px);margin:0}h2{font-size:1.5rem;margin:.5rem 0}p{margin:.5rem 0}
+fieldset{border:0;padding:0;margin:1.1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+legend,label[for]{font-weight:700;margin-bottom:7px}fieldset label,select{min-height:44px;border:1px solid var(--green);border-radius:8px;padding:8px 11px;background:#fff9ea;color:var(--green)}
+fieldset label{display:flex;align-items:center;gap:6px;cursor:pointer}label:has(:checked){background:var(--yellow);font-weight:700}
+select{font:inherit;width:100%;margin-bottom:1rem}input[type=radio]{accent-color:var(--green)}
+.result{background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:1rem;min-height:195px}
+.result a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.plan{max-width:540px;display:grid;gap:4px;padding:14px;background:#193d24;border-radius:12px;margin:10px 0}
+.plan button{font:700 .93rem/1.3 system-ui,sans-serif;color:var(--green);background:#ede5c9;border:2px solid transparent;min-height:48px;cursor:pointer}
+.plan button[aria-pressed=true]{background:var(--yellow);border-color:#182a1c}
+.plan .middle{display:grid;grid-template-columns:42% 1fr}.side{letter-spacing:.02em}.middle span{color:white;display:grid;place-items:center}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #99400c;outline-offset:3px}
+footer{margin-top:1.25rem;font-size:.88rem}footer a{color:var(--green)}
+</style>
+<main>
+<h1>Berlin building file guide</h1>
+<p>Choose your starting point, then see what to prepare and where to ask.</p>
+<fieldset>
+<legend>Why are you looking?</legend>
+<label><input name="role" type="radio" value="owner" checked> I own it</label>
+<label><input name="role" type="radio" value="tenant"> I rent it</label>
+<label><input name="role" type="radio" value="history"> An older address</label>
+</fieldset>
+<label for="district">District of the property</label>
+<select id="district"><option value="other">Choose a district</option><option value="mitte">Mitte</option><option value="fk">Friedrichshain-Kreuzberg</option><option value="tk">Treptow-Köpenick</option><option value="other">Another Berlin district</option></select>
+<section class="result" aria-live="polite">
+<h2 id="step-title">Prepare your proof</h2>
+<p id="step-body"></p>
+<p id="district-detail"></p>
+<a id="district-link" href="https://service.berlin.de/dienstleistung/331641/">Find archive instructions</a>
+</section>
+<h2>Find your side of the plan</h2>
+<p>Choose a feature on this example layout.</p>
+<div class="plan" role="group" aria-label="Example courtyard plan">
+<button type="button" aria-pressed="true" data-feature="front">Street frontage</button>
+<div class="middle"><button type="button" class="side" aria-pressed="false" data-feature="wing">Side wing</button><span>Courtyard</span></div>
+<button type="button" aria-pressed="false" data-feature="rear">Rear building</button>
+</div>
+<p id="feature" aria-live="polite">Find the pavement and main door on the drawing. Use them to orient the page.</p>
+
+</main>
+<script>
+const roles = {
+  owner:["Prepare your proof","Write down the exact property and look up what the district accepts as evidence of ownership."],
+  tenant:["Ask the owner first","Ask the owner or their management company for the permission the archive specifies. Say if you also want copies."],
+  history:["Start with a historical address","Compare the old address books and a map. Bring both the old and present street names if you later contact the archive."]
+};
+const offices = {
+  mitte:["Mitte publishes appointment instructions for its archive.","https://www.berlin.de/ba-mitte/politik-und-verwaltung/aemter/stadtentwicklungsamt/bau-und-wohnungsaufsicht/artikel.158990.php"],
+  fk:["Friedrichshain-Kreuzberg publishes its archive application and asks who is applying and on what authority.","https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/aemter/stadtentwicklungsamt/bau-und-wohnungsaufsicht/bauaktenkammer-bezirk-friedrichshain-kreuzberg-177256.php"],
+  tk:["The district said on 2 December that its archive was closed and that applications could resume in January. Check for an update before applying.","https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/stadtentwicklungsamt/bau-und-wohnungsaufsicht/bauaktenarchiv-akteneinsicht-und-aktenauskunft-96649.php"],
+  other:["Use Service Berlin to look up the correct office and check the current instructions.","https://service.berlin.de/dienstleistung/331641/"]
+};
+const features = {
+  front:"Find the pavement and main door on the drawing. Use them to orient the page.",
+  wing:"Trace the side wing along the courtyard to find the stair that serves the rooms you are looking for.",
+  rear:"Follow the path from the street, through the courtyard, to the back building. Compare it with the date on the plan."
+};
+const $ = id=>document.getElementById(id);
+function update() {
+  const role=document.querySelector('[name=role]:checked').value;
+  [$('step-title').textContent,$('step-body').textContent]=roles[role];
+  [$('district-detail').textContent,$('district-link').href]=offices[$('district').value];
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',update));
+document.querySelectorAll('[data-feature]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-feature]').forEach(el=>el.setAttribute('aria-pressed',el===button));
+  $('feature').textContent=features[button.dataset.feature];
+}));
+update();
+</script>
+<script src="../js/brand.js" defer></script>
+</html>

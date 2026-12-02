@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-bw-embed>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin medieval wall walk</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{color-scheme:light;--green:#123d18;--paper:#f6efdf;--line:#c3b89e;--yellow:#ffe600}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#182a1c;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:clamp(16px,5vw,36px)}h1,h2{color:var(--green);font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(28px,6vw,46px);margin:0}h2{font-size:1.48rem;margin:.5rem 0}p{margin:.5rem 0}
+fieldset{border:0;padding:0;margin:1.1rem 0 .6rem;display:flex;gap:7px;flex-wrap:wrap}
+legend{font-weight:700;margin-bottom:7px}fieldset label{display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--green);border-radius:8px;padding:8px 11px;background:#fff9ea;color:var(--green);cursor:pointer}
+label:has(:checked){background:var(--yellow);font-weight:700}input{accent-color:var(--green)}
+#map{width:100%;height:clamp(280px,63vw,425px);background:#193d24;border-radius:12px}.stop-marker{box-shadow:0 2px 6px #0005;border:1px solid #123d18;background:#fff2cf;border-radius:50%;font:700 14px/26px system-ui;text-align:center;color:#123d18}.leaflet-tooltip{background:#193d24;color:#fff4d5;border:0;box-shadow:none}
+.walking-progress{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:14px 0}.walking-progress progress{width:100%;accent-color:#123d18}.walking-progress output{font-size:.92rem}.stage-directions{display:flex;justify-content:space-between;margin-top:12px;gap:8px}button:disabled{opacity:.55}.key{padding:.35rem 0 .6rem;font-size:.88rem}.key strong{color:#703b20}
+nav{display:flex;gap:7px;flex-wrap:wrap}button{padding:9px 13px;border:1px solid var(--green);min-height:44px;border-radius:8px;font:inherit;color:var(--green);background:#fff9ea;cursor:pointer}
+button[aria-pressed=true]{background:var(--yellow);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid #99400c;outline-offset:3px}
+.detail{margin-top:9px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fffaf0;min-height:154px}
+a{color:var(--green);text-underline-offset:2px}footer{margin-top:1.2rem;font-size:.88rem}
+</style>
+<main>
+<h1>Berlin medieval wall walk</h1>
+<p>Start near Klosterstraße station. Follow Parochialstraße to Waisenstraße for the surviving wall, then continue to the river if you have time.</p>
+<div class="walking-progress" aria-live="polite">
+<progress id="distance" max="200" value="0" aria-label="Distance walked"></progress>
+<output id="distance-text">0 m from the start</output>
+</div>
+<div id="map" role="region" aria-label="Map showing the public street route from Parochialkirche past the medieval wall toward the Spree"></div>
+<p class="key">Gold shows how far you have walked. <strong>Brick red shows surviving masonry.</strong></p>
+<nav aria-label="Stops"><button type="button" aria-pressed="true" data-stop="0">Parochialkirche</button><button type="button" aria-pressed="false" data-stop="1">Wall</button><button type="button" aria-pressed="false" data-stop="2">Spree</button></nav>
+<section class="detail" aria-live="polite"><h2 id="stop"></h2><p id="description"></p><a id="open" target="_blank" rel="noopener">Open this stop in OpenStreetMap</a></section>
+<div class="stage-directions"><button type="button" id="previous">Previous stop</button><button type="button" id="next">Next stop</button></div><footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011255">Berlin Heritage Register</a></footer>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script type="application/json" id="local-geometry">[{"id":4612970,"kind":"street","points":[[13.4113629,52.5170878],[13.4122735,52.5172188],[13.4124136,52.5172178]]},{"id":4612973,"kind":"street","points":[[13.4136777,52.5173794],[13.4131966,52.517301],[13.4128015,52.5172489],[13.4126036,52.5172265],[13.4125206,52.5172171],[13.4124136,52.5172178]]},{"id":43164692,"kind":"street","points":[[13.413593,52.5175803],[13.4136777,52.5173794]]},{"id":54698846,"kind":"street","points":[[13.4144931,52.5158013],[13.4143949,52.5159881],[13.4142528,52.5162181],[13.4139765,52.5167497],[13.4139326,52.5168309],[13.4138135,52.5170687],[13.4136777,52.5173794]]},{"id":105742815,"kind":"wall","points":[[13.4143814,52.5162645],[13.4142166,52.5165172],[13.4140889,52.5167693]]},{"id":105742816,"kind":"wall","points":[[13.4140453,52.5168708],[13.4139678,52.5170518]]},{"id":310176513,"kind":"street","points":[[13.4142276,52.5171253],[13.414303,52.5169867],[13.4143418,52.5169083],[13.4145144,52.5165897],[13.4146502,52.5163696],[13.4146936,52.5163002],[13.414782,52.5161561]]},{"id":1408799783,"kind":"street","points":[[13.4151192,52.515585],[13.4152879,52.5152731]]},{"id":1408820960,"kind":"street","points":[[13.4124136,52.5172178],[13.4124205,52.5171097],[13.4124165,52.5168752],[13.4123996,52.5166367]]},{"id":1408820964,"kind":"street","points":[[13.4123506,52.5174057],[13.4124136,52.5172178]]},{"id":1408889628,"kind":"street","points":[[13.414782,52.5161561],[13.4149518,52.5158791],[13.4149568,52.5158709]]},{"id":1408889631,"kind":"street","points":[[13.4140713,52.5174579],[13.4141428,52.5172962],[13.4142173,52.517146],[13.4142276,52.5171253]]}]</script>
+<script>
+const stops = [
+  {name:'Parochialkirche',point:[13.41276,52.517246],copy:'Use the church tower to orient yourself. Continue east along Parochialstraße and turn right into Waisenstraße.'},
+  {name:'Waisenstraße wall',point:[13.413968,52.516745],copy:'Look for the uneven fieldstones and the more regular courses of brick. Pause on the public street to see how closely the wall follows it.'},
+  {name:'The Spree',point:[13.415279,52.515285],copy:'Continue to the end of Waisenstraße and follow Littenstraße toward the riverside. Look back toward the streets you just crossed.'}
+];
+const path = [stops[0].point,[13.4131966,52.517301],[13.4136777,52.5173794],[13.4138135,52.5170687],[13.4139326,52.5168309],stops[1].point];
+const extension = [[13.4139765,52.5167497],[13.4142528,52.5162181],[13.4143949,52.5159881],[13.4144931,52.5158013],[13.414751,52.51568],[13.4150414,52.5157265],[13.4151192,52.515585],stops[2].point];
+const map=L.map('map',{scrollWheelZoom:false, zoomSnap:.2, attributionControl:false});
+const ll=([lon,lat])=>[lat,lon];
+const geomIcon=(number)=>L.divIcon({className:'stop-marker',html:String(number),iconSize:[26,26],iconAnchor:[13,13]});
+
+const buttons=[...document.querySelectorAll('[data-stop]')];
+const lines=JSON.parse(document.getElementById('local-geometry').textContent);
+const scrub=document.getElementById('distance');
+let currentStep=0;
+const previous=document.getElementById('previous');
+const next=document.getElementById('next');
+const route=[...path,...extension];
+const metres=(a,b)=>Math.hypot((b[0]-a[0])*67700,(b[1]-a[1])*111200);
+const distances=route.reduce((values,pos,i)=>[...values,i?values[i-1]+metres(route[i-1],pos):0],[]);
+const marks=[0,distances[path.length-1],distances.at(-1)];
+scrub.max=Math.round(marks[2]);
+const cursorAt=(position)=>{
+  const segment=distances.findIndex(d=>d>=position);
+  if(segment<=0)return route[0];
+  const a=route[segment-1],b=route[segment], f=(position-distances[segment-1])/(distances[segment]-distances[segment-1]);
+  return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+};
+const routeLayer=L.polyline(route.map(ll),{color:'#a4ad97',weight:5}).addTo(map);
+const progress=L.polyline([],{color:'#ffe600',weight:6}).addTo(map);
+const cursor=L.circleMarker(ll(stops[0].point),{color:'#ffe600',radius:8,weight:3,fillColor:'#123d18',fillOpacity:1}).addTo(map);
+lines.forEach(({kind,points})=>L.polyline(points.map(ll),{color:kind==='wall'?'#ffad88':'#849385',weight:kind==='wall'?7:3}).addTo(map));
+stops.forEach((s,i)=>L.marker(ll(s.point),{icon:geomIcon(i+1),alt:s.name}).addTo(map)
+  .bindTooltip(s.name,{direction:i<2?'right':'left',permanent:true,opacity:.94}).on('click',()=>showStop(i)));
+L.control.scale({imperial:false}).addTo(map);
+map.fitBounds(routeLayer.getBounds(),{padding:[36,36]});
+function render(){
+  const index=currentStep, position=marks[index];
+  scrub.value=Math.round(position);
+  document.getElementById('distance-text').textContent=`${Math.round(position)} m from the start`;
+  previous.disabled=index===0;
+  next.disabled=index===stops.length-1;
+  document.getElementById('stop').textContent=stops[index].name;
+  document.getElementById('description').textContent=stops[index].copy;
+  const [lon,lat]=stops[index].point;
+  document.getElementById('open').href=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=19/${lat}/${lon}`;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  const traced=route.filter((_,i)=>distances[i]<=position);
+  progress.setLatLngs([...traced,cursorAt(position)].map(ll));
+  cursor.setLatLng(ll(cursorAt(position)));
+}
+function showStop(i){currentStep=Math.max(0,Math.min(stops.length-1,i));render();}
+previous.addEventListener('click',()=>showStop(currentStep-1));
+next.addEventListener('click',()=>showStop(currentStep+1));
+buttons.forEach((button,i)=>button.addEventListener('click',()=>showStop(i)));
+render();
+</script>
+<script src="../js/brand.js" defer></script>
+</html>
