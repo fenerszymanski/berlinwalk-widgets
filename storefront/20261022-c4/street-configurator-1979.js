@@ -1,9 +1,24 @@
-// May 1979 West Berlin imagery and coverage, with the shared street configurator's print choices.
+// May 1979 West Berlin imagery and coverage, with the V4 Atlas Omurgası layout and 4-theme set.
 import {boxFromWmsUrl, loadAerialPhoto} from './aerial-source.js';
 import {loadOldPhoto, loadFrame, EMPTY_LIMIT} from './aerial-1979.js';
 
-const GRID = {w: 1800, h: 2400}, PHOTO = {w: 1400, h: 746}, RING = 26, GROUND_W = 368;
-const TX = {cx: 900, capOld: 990, capToday: 1836, title: 2011, area: 2083, coords: 2137, line: 2199, trackOld: 8, trackToday: 10};
+export const PRINT_OPTIONS_1979 = await fetch(new URL('./print-options-1979.json', import.meta.url)).then(r => {
+  if (!r.ok) throw Error('PRINT_OPTIONS_1979_UNAVAILABLE');
+  return r.json();
+});
+const DEFAULT_COLOUR = PRINT_OPTIONS_1979.defaultTheme || 'mist';
+export const resolveColour1979 = value => {
+  const key = String(value || DEFAULT_COLOUR).trim().toLowerCase();
+  if (Object.hasOwn(PRINT_OPTIONS_1979.themes, key)) return key;
+  const mapped = PRINT_OPTIONS_1979.legacyMap?.[key];
+  return mapped && Object.hasOwn(PRINT_OPTIONS_1979.themes, mapped) ? mapped : DEFAULT_COLOUR;
+};
+export const ysColour1979 = state => resolveColour1979(state?.colour);
+
+const GRID = {w: 1800, h: 2400}, PHOTO = {w: 1272, h: 760}, PHOTO_ONLY_H = 1564, RING = 26, GROUND_W = 368;
+const GROUND_H = GROUND_W * PHOTO.h / PHOTO.w, GROUND_ONLY_H = GROUND_W * PHOTO_ONLY_H / PHOTO.w;
+const SCREEN_W = 720, SCREEN_H = Math.round(SCREEN_W * PHOTO.h / PHOTO.w), SCREEN_ONLY_H = Math.round(SCREEN_W * PHOTO_ONLY_H / PHOTO.w);
+const TX = {title: 1949, area: 2040, line: 2116, coordN: 1901, coordE: 1941};
 const BERLIN = {west: 13.0884, east: 13.7612, north: 52.6755, south: 52.3383};
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search', PHOTON = 'https://photon.komoot.io/api/';
 const SEARCH_HINT = 'Any home, yours now or from years ago. The preview is free.';
@@ -205,11 +220,11 @@ const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 export function createYs1979(base, profile) {
-  const {PRINT_OPTIONS, ysLayout, ysColour, ysSize, ysPaper, ysPrice, ysDigital, readyToCheck, clean, coordsText, inBerlin, movePoint, utm33, urlToday, gradePixels,
-    titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, titleSize, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
+  const {ysLayout, ysSize, ysPaper, ysPrice, ysDigital, readyToCheck, clean, inBerlin, utm33, fromUtm33, urlToday, gradePixels,
+    titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
   const T = () => textFor(isGerman());
-  const layoutLabel = key => T().layouts[key] || PRINT_OPTIONS.layouts[key];
-  const optionNames = state => ({layout: layoutLabel(ysLayout(state)), colour: PRINT_OPTIONS.themes[ysColour(state)].name});
+  const layoutLabel = key => T().layouts[key] || PRINT_OPTIONS_1979.layouts[key];
+  const optionNames = state => ({layout: layoutLabel(ysLayout(state)), colour: PRINT_OPTIONS_1979.themes[ysColour1979(state)].name});
   const formatLabel = { poster: 'Poster', framed: 'Framed print', canvas: 'Canvas print' };
   const ysProductId = state => {
     if (ysDigital(state)) return profile.digitalId;
@@ -217,19 +232,43 @@ export function createYs1979(base, profile) {
     if (state.format === 'canvas') return profile.canvasId;
     return profile.posterId;
   };
-  // The old photo covers the same ground box as today's photo (368 m wide, 746:1400 high; 1592:1400 for the single large photo); asking
-  // urlToday for the box keeps the geometry in one place, the 1928 module.
+  // Today's photo URL adapted to V4's 1272 : 760 frame aspect (no hardcoded WMS origin here; derives from base.urlToday).
+  const urlToday1979 = (lat, lon) => {
+    const u = new URL(urlToday(lat, lon));
+    const box = boxFromWmsUrl(u.href);
+    u.searchParams.set('BBOX', [box.cx - GROUND_W / 2, box.cy - GROUND_H / 2, box.cx + GROUND_W / 2, box.cy + GROUND_H / 2].map(v => v.toFixed(2)).join(','));
+    u.searchParams.set('WIDTH', String(SCREEN_W));
+    u.searchParams.set('HEIGHT', String(SCREEN_H));
+    return u.href;
+  };
   const oldBox = (lat, lon, only) => {
-    const box = boxFromWmsUrl(urlToday(lat, lon));
-    return only ? {...box, h: box.w * 1592 / 1400, ph: Math.round(box.pw * 1592 / 1400)} : box;
+    const box = boxFromWmsUrl(urlToday1979(lat, lon));
+    return only ? {...box, h: GROUND_ONLY_H, ph: SCREEN_ONLY_H} : box;
+  };
+  const movePoint1979 = (lat, lon, fx, fy, only = false) => {
+    const [cx, cy] = utm33(lat, lon);
+    return fromUtm33(cx + (fx - 0.5) * GROUND_W, cy + (0.5 - fy) * (only ? GROUND_ONLY_H : GROUND_H), [lat, lon]).map(v => Math.round(v * 1e5) / 1e5);
+  };
+  const buildCustomText1979 = (state, search) => {
+    const out = base.buildCustomText(state, search);
+    const key = base.YS_FIELDS.details;
+    out[key] = out[key].replace(/(\/\/Colour:)[^/]*/i, `$1${ysColour1979(state)}`);
+    return out;
+  };
+  const mailPreview1979 = state => ({...base.mailPreview(state), colour: ysColour1979(state)});
+  const spotFromPreview1979 = preview => {
+    const spot = base.spotFromPreview(preview);
+    return spot ? {...spot, colour: resolveColour1979(preview?.colour)} : null;
+  };
+  const coordParts = (lat, lon) => {
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return ['', ''];
+    const r5 = v => Number(Number(v).toFixed(5));
+    return [`${r5(lat).toFixed(4)}° N`, `${r5(lon).toFixed(4)}° E`];
   };
   const oldPhotoBlocked = state => state.cover === 'blocked';
-  // The recommendation card is on screen: blocked, and the 1928 photo of the same box is the picture on the sheet.
   const recActive = state => oldPhotoBlocked(state) && !!state.rec;
-  // Everything the print needs AND a verified 1979 photo: no add button works without it (the storefront's add handler asks this too).
   const readyToAdd = state => readyToCheck(state) && state.cover === 'ok';
   const noCoverHtml = (german, link) => T().noCover(label => `<a href="${escape(link)}" data-ys-1928-link>${escape(label)}</a>`);
-  // The recommendation card: what the buyer reads and presses when the 1979 gate is shut and the 1928 photo of the same spot is on screen.
   const toLink1928 = (german, state) => `${german ? profile.page1928.de : profile.page1928.en}#${spotFragment(state)}`;
   const cardHtml = (german, side, link, price) => {
     const r = T().recommend, kind = side === 'east' ? r.east : r.hole, hint = Number.isFinite(price) ? r.from(german ? deMoney(price) : euro(price)) : '';
@@ -254,6 +293,37 @@ export function createYs1979(base, profile) {
     }
     return live ? t.captionPoster(ysSize(state), verb) : 'Example poster, SIZE. Search an address to see your home, then add your own words.'.replace('SIZE', ysSize(state));
   };
+  // Local copy of base.wireMailA that sends mailPreview1979(state) (V4 colour key) while leaving street-configurator.js untouched.
+  function wireMail1979(host, state, api, {assetId = base.MAIL_ASSET_1979, ready = () => true} = {}) {
+    const $ = name => host.querySelector(`[data-ys="${name}"]`), form = $('mail');
+    if (!form) return null;
+    const paint = (kind, text = '') => {
+      const status = $('mailstatus'); status.textContent = text; status.dataset.kind = kind || '';
+      const busy = kind === 'busy', sent = kind === 'ok';
+      $('mailgo').disabled = busy; $('mailgo').textContent = busy ? 'Sending…' : (sent ? 'Send again' : 'Send me the picture');
+    };
+    form.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
+    async function send() {
+      if (!ready() || $('mailgo').disabled) return;
+      const email = $('mailemail').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paint('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
+      const q = new URLSearchParams(location.search);
+      paint('busy', 'Sending…');
+      const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
+      try {
+        const response = await fetch(base.MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(base.mailRequest({
+          remind: false, assetId, email, preview: mailPreview1979(state), pagePath: location.pathname, locale: base.mailLocale(),
+          utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
+          website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
+          idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
+        await response.json().catch(() => ({}));
+        if (response.ok) { paint('ok', base.mailMessage(200, '', false)); api.track?.('mailsend'); }
+        else paint('error', base.mailMessage(response.status, '', false));
+      } catch (e) { paint('error', base.mailMessage(0, '', false)); }
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); send(); });
+    return {paint, send};
+  }
 
   function mountConfigurator(host, state, api) {
     api.homesCleanup?.(); api.cleanup1979?.();
@@ -265,9 +335,12 @@ export function createYs1979(base, profile) {
     const showPrice = (el, amount) => { if (el) el.innerHTML = api.priceHtml ? api.priceHtml(amount, state) : euro(amount); };
     const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
     const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
+    const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
+    const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'MASSTAB 1:1' : 'SAME SCALE';
+    const fallbackLine = de ? 'Gleicher Ausschnitt, gleicher Maßstab.' : 'Same ground, same scale.';
     visual.innerHTML = `<div class="ys-visual">
-      <div class="ys-stage">
-        <div class="ys-sheet" data-ys="sheet" ${state.lat ? '' : 'hidden'}>
+      <div class="ys-stage" data-ys-v4="1">
+        <div class="ys-sheet ys-sheet-v4" data-ys="sheet" ${state.lat ? '' : 'hidden'}>
           <div class="ys-photo ys-photo-1928" data-ys="photo-1928">
             <img class="ys-1928" alt="${escape(T().altOld)}" decoding="async">
             ${CROSS_SVG}
@@ -282,17 +355,34 @@ export function createYs1979(base, profile) {
             <span class="ys-wm" aria-hidden="true"></span>
             <span class="ys-status" data-ys="status-today" role="status" hidden></span>
           </div>
-          <svg class="ys-type" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print">
-            <text class="ys-cap ys-cap-1928" x="${TX.cx + TX.trackOld / 2}" y="${TX.capOld}">1979</text>
-            <text class="ys-cap ys-cap-today" x="${TX.cx + TX.trackToday / 2}" y="${TX.capToday}">${de ? 'HEUTE' : 'TODAY'}</text>
-            <text class="ys-ptitle" data-ys="ptitle" x="${TX.cx}" y="${TX.title}"></text>
-            <text class="ys-parea" data-ys="parea" x="${TX.cx}" y="${TX.area}"></text>
-            <text class="ys-pcoords" data-ys="pcoords" x="${TX.cx}" y="${TX.coords}"></text>
-            <text class="ys-pline" data-ys="pline" x="${TX.cx}" y="${TX.line}"></text>
+          <svg class="ys-type ys-type-v4" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print">
+            <g class="ys-v4-spine">
+              <text class="ys-v4-yr" x="118" y="294">19</text>
+              <text class="ys-v4-yr" x="118" y="452">79</text>
+              <rect class="ys-v4-bar" x="124" y="492" width="76" height="5"/>
+              <line class="ys-v4-axis ys-v4-axis-top" x1="132" y1="518" x2="132" y2="594"/>
+              <line class="ys-v4-axis ys-v4-axis-mid" x1="132" y1="622" x2="132" y2="970"/>
+              <line class="ys-v4-axis ys-v4-axis-low" x1="132" y1="998" x2="132" y2="1732"/>
+              <line class="ys-v4-axis ys-v4-axis-only" x1="132" y1="622" x2="132" y2="1732"/>
+              <rect class="ys-v4-dot-79" x="126" y="602" width="12" height="12"/>
+              <text class="ys-cap ys-cap-1928" x="154" y="616">${lbl79}</text>
+              <text class="ys-v4-sub" x="154" y="648">${sub79}</text>
+              <g class="ys-v4-today-mark">
+                <rect class="ys-v4-dot-td" x="126" y="978" width="12" height="12"/>
+                <text class="ys-cap ys-cap-today" x="154" y="992">${lblTd}</text>
+                <text class="ys-v4-sub" x="154" y="1024">${subTd}</text>
+              </g>
+            </g>
+            <text class="ys-pcoords ys-pcoords-n" data-ys="pcoords" x="124" y="${TX.coordN}"></text>
+            <text class="ys-pcoords ys-pcoords-e" data-ys="pcoords-e" x="124" y="${TX.coordE}"></text>
+            <line class="ys-v4-trule" x1="408" y1="1806" x2="1680" y2="1806"/>
+            <text class="ys-ptitle" data-ys="ptitle" x="408" y="${TX.title}"></text>
+            <text class="ys-parea" data-ys="parea" x="408" y="${TX.area}"></text>
+            <text class="ys-pline" data-ys="pline" x="408" y="${TX.line}"></text>
           </svg>
-          <button type="button" class="ys-words-tag" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
+          <button type="button" class="ys-words-tag ys-words-tag-v4" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
         </div>
-        <div class="ys-sheet ys-sample" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(api.sample)}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Where we met · 1979</span></span></div>
+        <div class="ys-sheet ys-sample ys-sample-v4" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(api.sample)}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag ys-words-tag-v4" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Sunday walks · 1979</span></span></div>
       </div>
       <button type="button" class="ys-edit-text" data-ys="edittext" ${state.lat && !recActive(state) ? '' : 'hidden'}>${EDIT_TEXT_HTML}</button>
       <p class="ys-caption" data-ys="caption">${escape(captionFor(state, !!state.lat))}</p>
@@ -328,8 +418,8 @@ export function createYs1979(base, profile) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster', 'Poster', true], ['framed', 'Framed', api.framed], ['canvas', 'Canvas', api.canvas], ['digital', 'Digital file', api.digital]].filter(([, , available]) => available).map(([key, label]) => `<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format || 'poster') === key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
-      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span><div class="ys-swatches" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS.themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${key === ysColour(state)}" style="--swatch:rgb(${t.mid.join(',')});--paper:rgb(${t.bg.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
+      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
+      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span><div class="ys-swatches ys-swatches-1979" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS_1979.themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${key === ysColour1979(state)}" style="--swatch:rgb(${t.main.join(',')});--paper:rgb(${t.bg.join(',')});--accent:rgb(${t.accent.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
         <div class="ys-options-body">
@@ -454,17 +544,21 @@ export function createYs1979(base, profile) {
     host.querySelectorAll('[data-ys-frame]').forEach(b => b.addEventListener('click', () => { state.frame = b.dataset.ysFrame; paintVariant(); refreshButton(); }));
     queueMicrotask(paintVariant);
     api.cancelPhotos?.();
-    const ptitle = $('ptitle'), parea = $('parea'), pcoords = $('pcoords'), pline = $('pline');
+    const ptitle = $('ptitle'), parea = $('parea'), pcoordsN = $('pcoords'), pcoordsE = $('pcoords-e'), pline = $('pline');
     function paintWords() {
-      ptitle.textContent = clean(state.title, L.title).toUpperCase().replaceAll('ẞ', 'SS'); parea.textContent = clean(state.area, L.area);
-      pcoords.textContent = coordsText(Number(state.lat), Number(state.lon));
+      ptitle.textContent = clean(state.title, L.title).toUpperCase().replaceAll('ẞ', 'SS');
+      parea.textContent = clean(state.area, L.area);
+      const [cn, ce] = coordParts(Number(state.lat), Number(state.lon));
+      pcoordsN.textContent = cn;
+      pcoordsE.textContent = ce;
       const line = clean(state.line, L.line);
-      pline.textContent = line || 'Same ground, same scale.'; pline.classList.toggle('ys-fallback', !line);
+      pline.textContent = line || fallbackLine;
+      pline.classList.toggle('ys-fallback', !line);
       $('wordstag').hidden = !!line;
-      let size = titleSize(ptitle.textContent);
+      let size = 98;
       ptitle.style.setProperty('--fs', size);
       const width = () => { try { return ptitle.getComputedTextLength(); } catch { return 0; } };
-      while (size > 48 && width() > PHOTO.w) { size -= 4; ptitle.style.setProperty('--fs', size); }
+      while (size > 44 && width() > PHOTO.w) { size -= 2; ptitle.style.setProperty('--fs', size); }
     }
     const rawPhotos = new Map();
     function paintPhoto(layer) {
@@ -472,7 +566,7 @@ export function createYs1979(base, profile) {
       const slot = $(layer === 'archive' ? 'photo-1928' : 'photo-today');
       let canvas = slot.querySelector('canvas'); if (!canvas) { canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); slot.querySelector('img').after(canvas); }
       canvas.width = data.width; canvas.height = data.height;
-      canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data, PRINT_OPTIONS.themes[ysColour(state)], layer === 'archive'), data.width, data.height), 0, 0);
+      canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data, PRINT_OPTIONS_1979.themes[ysColour1979(state)], layer === 'archive'), data.width, data.height), 0, 0);
     }
     function capturePhoto(layer) {
       const img = $(layer === 'archive' ? 'photo-1928' : 'photo-today').querySelector('img'), c = document.createElement('canvas');
@@ -480,15 +574,16 @@ export function createYs1979(base, profile) {
       rawPhotos.set(layer, ctx.getImageData(0, 0, c.width, c.height)); paintPhoto(layer);
     }
     function paintOptions() {
-      const only = ysLayout(state) === '1928-only', t = PRINT_OPTIONS.themes[ysColour(state)], sheet = $('sheet');
-      sheet.dataset.layout = ysLayout(state); sheet.dataset.colour = ysColour(state);
-      for (const key of ['bg', 'main', 'ink', 'grey', 'key']) sheet.style.setProperty('--print-' + key, `rgb(${t[key].join(',')})`);
+      const only = ysLayout(state) === '1928-only', ck = ysColour1979(state), t = PRINT_OPTIONS_1979.themes[ck], sheet = $('sheet');
+      sheet.dataset.layout = ysLayout(state); sheet.dataset.colour = ck;
+      for (const key of ['bg', 'main', 'ink', 'grey', 'key', 'accent']) sheet.style.setProperty('--print-' + key, `rgb(${t[key].join(',')})`);
+      sheet.style.setProperty('--print-trule', `rgb(${t.titleRule.join(',')})`);
+      sheet.style.setProperty('--print-trule-w', String(t.titleRuleW));
       host.querySelectorAll('[data-ys-layout]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysLayout === ysLayout(state))));
-      host.querySelectorAll('[data-ys-colour]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysColour === ysColour(state))));
+      host.querySelectorAll('[data-ys-colour]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysColour === ck)));
       $('colourname').textContent = optionNames(state).colour;
-      const cap = host.querySelector('.ys-cap-1928'); cap.setAttribute('y', only ? TX.capToday : TX.capOld);
-      $('photo-today').hidden = only; host.querySelector('.ys-cap-today').style.display = only ? 'none' : '';
-      const cross = $('photo-1928').querySelector('.ys-ring'); cross.setAttribute('viewBox', only ? '0 -423 1400 1592' : '0 0 1400 746');
+      $('photo-today').hidden = only;
+      const cross = $('photo-1928').querySelector('.ys-ring'); cross.setAttribute('viewBox', only ? '0 -402 1272 1564' : `0 0 ${PHOTO.w} ${PHOTO.h}`);
       for (const layer of rawPhotos.keys()) paintPhoto(layer);
       $('caption').textContent = captionFor(state, !!state.lat);
     }
@@ -497,7 +592,7 @@ export function createYs1979(base, profile) {
     queueMicrotask(paintOptions);
     let fontsReady = null;
     const ensureFonts = () => {
-      if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 118px 'DM Serif Display'", 'POTSDAMER PLATZ'], ["600 28px 'Space Grotesk'", '1979 TODAY'], ["300 40px 'Space Grotesk'", 'Berlin'], ["500 42px 'Space Grotesk'", 'Berlin'], ["400 30px 'IBM Plex Mono'", '52.5098° N, 13.3756° E']]
+      if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 98px 'Wobby'", 'SPANDAUER DAMM'], ["700 164px 'Wobby'", '1979'], ["400 38px 'Space Grotesk'", 'Berlin'], ["500 40px 'Space Grotesk'", 'Berlin'], ["600 23px 'IBM Plex Mono'", 'MAY 1979 TODAY'], ["400 22px 'IBM Plex Mono'", '52.5208° N 13.2957° E']]
         .map(([face, text]) => document.fonts.load(face, text))).catch(() => []) : Promise.resolve([])).then(() => { if (host.isConnected && state.lat) paintWords(); });
       return fontsReady;
     };
@@ -505,7 +600,6 @@ export function createYs1979(base, profile) {
     const setNote = (text, choose = false) => { if (text) note.textContent = text; else note.innerHTML = SEARCH_HINT_HTML; note.classList.toggle('ys-choose', !!text && choose); note.classList.toggle('ys-note-hint', !text); };
     const setStatus = text => { status.textContent = text; status.hidden = !text; };
     const setStatusToday = text => { statusToday.textContent = text; statusToday.hidden = !text; };
-    // The message under the preview: the gate's reason in words, with the link to my 1928 print when the spot has no 1979 photo.
     const paintCover = () => {
       const blocked = oldPhotoBlocked(state), loading = state.cover === 'loading' && !!state.lat, failed = state.cover === 'error';
       nocover.hidden = !(blocked || failed || loading);
@@ -513,14 +607,11 @@ export function createYs1979(base, profile) {
       nocover.dataset.rec = state.rec ? state.rec.side : '';
       nocover.classList.toggle('is-blocked', (blocked && !state.rec) || failed);
       nocover.classList.toggle('ys-recommend', blocked && !!state.rec);
-      // set the markup only when it changes: a press on the card button must never meet a freshly rebuilt button (this runs on every keystroke in the text fields too)
       const html = blocked && state.rec ? cardHtml(de, state.rec.side, toLink1928(de, state), api.price1928) : blocked ? noCoverHtml(de, de ? profile.page1928.de : profile.page1928.en)
         : failed ? escape(T().errorBlock) : loading ? escape(T().checking) : null;
       if (html !== null && nocover._html !== html) { nocover._html = html; nocover.innerHTML = html; }
       paintRec();
     };
-    // While the 1928 photo stands in for the missing 1979 one, the sheet is a recommendation card, not the 1979 poster: band and corner tag on the picture, the print words
-    // and the layout choice out of sight. Everything comes back exactly when a covered spot is picked (state.rec is null again then). Idempotent: runs on every refresh.
     const paintRec = () => {
       const on = recActive(state), r = T().recommend;
       $('sheet').toggleAttribute('data-rec', on);
@@ -529,8 +620,8 @@ export function createYs1979(base, profile) {
       if (on && tag.textContent !== r.tag) tag.textContent = r.tag;
       band.hidden = tag.hidden = !on;
       $('layoutrow').hidden = on;
-      $('fields').toggleAttribute('data-rec', on);   // title, area and words cannot be printed for this spot: out of sight too
-      const edit = $('edittext'); if (edit) edit.hidden = on || !state.lat;   // no print words to change on a recommendation card, nor before a spot
+      $('fields').toggleAttribute('data-rec', on);
+      const edit = $('edittext'); if (edit) edit.hidden = on || !state.lat;
     };
     const refreshButton = () => {
       const ready = readyToCheck(state), off = !ready || api.busy() || state.cover !== 'ok' || (ysMounted(state) && !Number.isFinite(currentPrice(state)));
@@ -544,17 +635,13 @@ export function createYs1979(base, profile) {
       api.refreshBuyBar?.();
     };
     api.refresh = refreshButton;
-    // ---- 29 Nov 2026 (Yusuf: "hadi hepsini yapalım"): "Keep this picture" box, button A only, and "also add the digital file" (see street-configurator.js, switches data/mail-1979.json and data/addfile.json) ----
-    // The box shows for a picked spot whose 1979 photo is verified (not on the recommendation card), print formats only like the 1928 box. Hidden otherwise, and always while its switch is off.
     const mailVisible = () => api.sw?.mail1979 === true && !!state.lat && state.cover === 'ok' && !recActive(state) && !ysMounted(state);
     function paintMailBox() {
       const box = $('mail'); if (!box) return;
       const show = mailVisible(); box.hidden = !show;
       if (show && !api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }
     }
-    base.wireMailA(host, state, api, {assetId: base.MAIL_ASSET_1979, ready: () => readyToCheck(state) && state.cover === 'ok'});
-    // The add step here has no confirm panel (the 1979 photo is verified by the gate), so the box sits at the end of the options, right above the buy box's add button
-    // (the add button under the picture is hidden in the compact product layout, so there is no second place).
+    wireMail1979(host, state, api, {assetId: base.MAIL_ASSET_1979, ready: () => readyToCheck(state) && state.cover === 'ok'});
     function paintAddFile() {
       const form = host.querySelector('.ys-optform');
       base.syncAddFile(host, state, api, [{el: form, before: null}], () => !!state.lat && state.cover === 'ok' && !recActive(state));
@@ -563,15 +650,13 @@ export function createYs1979(base, profile) {
     const onOldPhoto = ({kind, share, alt}) => {
       state.cover = kind === 'ok' ? 'ok' : kind === 'error' ? 'error' : 'blocked';
       state.coverKind = kind; state.coverShare = share; state.seen = kind === 'ok';
-      state.rec = state.cover === 'blocked' && alt ? {side: alt.side === 'east' ? 'east' : 'hole'} : null;   // the 1928 photo is on screen: show the card
-      const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = state.rec ? '1928' : '1979';
+      state.rec = state.cover === 'blocked' && alt ? {side: alt.side === 'east' ? 'east' : 'hole'} : null;
+      const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = state.rec ? '1928' : lbl79;
       const img = $('photo-1928').querySelector('img'); if (img) img.alt = state.rec ? T().altRec : T().altOld;
       $('caption').textContent = captionFor(state, !!state.lat);
       api.track?.(kind === 'ok' ? 'seen' : kind === 'error' ? 'photoerror' : 'blank');
       refreshButton();
     };
-    // The recommendation: the 1928 photo of the same box (same tiles folder layout, white = no photo) and the side of the Wall the spot was on. Null when the 1928
-    // photo is not there either (then the page keeps its plain message).
     async function alternativeFrame(box) {
       const [sides, frame] = await Promise.all([loadSides().catch(() => null), loadFrame(box, {folder: '1928', noData: 'white'}).catch(() => null)]);
       if (!frame || frame.kind !== 'ok') return null;
@@ -588,9 +673,8 @@ export function createYs1979(base, profile) {
       const valid = () => state.token === mine && host.isConnected;
       const loaded = new Set(), only = ysLayout(state) === '1928-only', layers = only ? ['archive'] : ['archive', 'today'];
       rawPhotos.clear(); host.querySelectorAll('.ys-photo canvas').forEach(c => c.remove()); paintOptions();
-      // The storefront re-renders (and remounts this form) around an add, with the same spot and layout: the verdict already given stands until the reload answers.
       const key = [state.lat, state.lon, ysLayout(state)].join('|'), keep = state.cover === 'ok' && state.coverKey === key;
-      if (!keep) { state.cover = 'loading'; state.coverKind = ''; state.coverShare = null; state.seen = false; state.rec = null; const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = '1979'; }
+      if (!keep) { state.cover = 'loading'; state.coverKind = ''; state.coverShare = null; state.seen = false; state.rec = null; const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = lbl79; }
       state.coverKey = key;
       const both = layer => {
         if (!valid()) return;
@@ -599,7 +683,7 @@ export function createYs1979(base, profile) {
       };
       const cancel = [loadOldPhoto({slot: $('photo-1928'), box: oldBox(state.lat, state.lon, only), valid, track: step => api.track?.(step), status: setStatus,
         text: T().photo, result: onOldPhoto, loaded: () => both('archive'), alternative: () => alternativeFrame(oldBox(state.lat, state.lon, only))})];
-      if (!only) cancel.push(loadAerialPhoto({slot: $('photo-today'), url: urlToday(state.lat, state.lon), layer: 'today', valid, track: step => api.track?.(step), status: setStatusToday, loaded: () => both('today')}));
+      if (!only) cancel.push(loadAerialPhoto({slot: $('photo-today'), url: urlToday1979(state.lat, state.lon), layer: 'today', valid, track: step => api.track?.(step), status: setStatusToday, loaded: () => both('today')}));
       api.cancelPhotos = () => cancel.forEach(stop => stop());
       refreshButton();
     }
@@ -609,7 +693,6 @@ export function createYs1979(base, profile) {
     const spacing = 1100;
     const PIN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>';
     async function photon(q, signal) {
-      // Photon gets 6 seconds; a hanging answer must not block the Nominatim fallback (seen 12 Nov 2026).
       const url = `${PHOTON}?q=${encodeURIComponent(q)}&limit=10&lang=de&bbox=${BERLIN.west},${BERLIN.south},${BERLIN.east},${BERLIN.north}`;
       const first = new AbortController(), stop = () => first.abort(), slow = setTimeout(stop, 6000);
       signal.addEventListener('abort', stop);
@@ -632,8 +715,6 @@ export function createYs1979(base, profile) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return (await response.json()).map(r => ({...r, lat: Number(r.lat), lon: Number(r.lon)}));
     }
-    // The storefront rebuilds this form now and then, once about a second after the page opens (seen 23 Nov 2026).
-    // The running search is kept on `api`, so the rebuilt form shows its answer instead of losing it.
     async function lookup(q, signal) {
       let rows = [];
       try { rows = await photon(q, signal); } catch (error) { if (error.name === 'AbortError') throw error; }
@@ -654,7 +735,7 @@ export function createYs1979(base, profile) {
       let rows;
       try { rows = await job.done; } catch (error) { if (error.name === 'NoAnswer' && api.ys1979Search === job && input.isConnected) setNote('The address search did not answer. Try again in a moment.'); return; }
       if (api.ys1979Search !== job || !input.isConnected || clean(input.value, 80) !== job.q) return;
-      if (job.early && rows.length === job.early && results.querySelectorAll('[data-ys-pick]').length === job.early) return;   // the fixed rows already on screen are the whole answer: no rebuild under the finger
+      if (job.early && rows.length === job.early && results.querySelectorAll('[data-ys-pick]').length === job.early) return;
       show(job, rows);
       if (job.submitted && !job.addressListHandled) {
         const match = base.singleSubmittedAddress?.(job.q, state.results);
@@ -671,7 +752,6 @@ export function createYs1979(base, profile) {
       api.track?.('search');
       api.ys1979Search?.controller.abort();
       const job = api.ys1979Search = {q, submitted, controller: new AbortController()};
-      // The fixed Allied places answer first: on screen at once, the address results join under them. The exact name needs no address search.
       const fixed = matchPlaces1979(q, de);
       job.done = fixed[0]?.exact ? Promise.resolve(fixed) : lookup(q, job.controller.signal).then(rows => [...fixed, ...rows], error => { if (error.name !== 'AbortError' && fixed.length) return fixed; throw error; });
       job.done.catch(() => {});
@@ -682,7 +762,6 @@ export function createYs1979(base, profile) {
     input.addEventListener('input', () => { state.query = input.value; schedule(); });
     input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); clearTimeout(timer); search(input.value, true); } });
     $('go').addEventListener('click', () => { clearTimeout(timer); search(input.value, true); });
-    // The address list accepts explicit searches and real result picks. Fixed places stay out.
     function pickRow(r, trusted = false) {
       if (api.ys1979Search) api.ys1979Search.picked = true;
       if (trusted && !r.fixed && !api.ys1979Search?.addressListHandled) base.submitAddressList?.(r, '1979');
@@ -697,8 +776,7 @@ export function createYs1979(base, profile) {
       if (r.fixed) api.track?.('place-list');
       pickRow(r, event.isTrusted);
     });
-    // A chip under the search box puts that place on the poster in one tap (its name goes into the search box too).
-    $('places')?.addEventListener('click', event => {   // no chip row on the German page
+    $('places')?.addEventListener('click', event => {
       const chip = event.target.closest('[data-ys-place]'); if (!chip) return;
       const place = PLACES_1979[Number(chip.dataset.ysPlace)]; if (!place) return;
       clearTimeout(timer); api.ys1979Search?.controller.abort(); api.ys1979Search = null;
@@ -706,9 +784,6 @@ export function createYs1979(base, profile) {
       api.track?.('place-chip');
       pickRow(r);
     });
-    // After a pick the poster must be in view (Yusuf, 23 Nov 2026). Side by side (desktop): only when it is almost off-screen.
-    // Stacked (phone, portrait iPad): whenever its top is cut off or less than 80 % of it shows between the store's sticky
-    // bar and the phone buy bar; it then lands just under the sticky bar. A touch keyboard is closed first.
     function showSheet() {
       if (matchMedia('(pointer: coarse)').matches) input.blur();
       const sheet = $('sheet'), root = host.getRootNode(), box = sheet.getBoundingClientRect(), field = input.getBoundingClientRect();
@@ -722,25 +797,21 @@ export function createYs1979(base, profile) {
     }
     const pending = api.ys1979Search;
     if (pending && !pending.picked && pending.q === clean(input.value, 80)) { setNote('Searching…'); follow(pending); }
-    // Tap either photo: pixel offset -> metres -> new point (both photos show the same ground box).
     for (const name of ['photo-1928', 'photo-today']) {
       $(name).addEventListener('click', event => {
         if (!state.lat) return;
         const box = $(name).querySelector('img').getBoundingClientRect(); if (!box.width || !box.height) return;
-        const [lat, lon] = movePoint(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name === 'photo-1928' && ysLayout(state) === '1928-only');
+        const [lat, lon] = movePoint1979(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name === 'photo-1928' && ysLayout(state) === '1928-only');
         if (!inBerlin(lat, lon)) return;
         state.lat = lat; state.lon = lon; showPoint(false);
       });
     }
-    // The yellow "Your words" tag and the button under the preview: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and, on a desktop only,
-    // put the cursor in the personal line (on a phone the keyboard would cover the fields). 1 Dec 2026.
     const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
     $('wordstag').addEventListener('click', showPrintText);
     $('edittext').addEventListener('click', showPrintText);
     for (const name of ['title', 'area', 'line']) {
       host.querySelector(`[data-ys="${name}"]`).addEventListener('input', event => { state[name] = event.target.value; paintWords(); refreshButton(); });
     }
-    // Add buttons. Both are disabled until the 1979 photo is verified; this guard also stops a stale click from reaching the storefront's handler.
     const realAdd = () => host.getRootNode().querySelector?.('[data-ys-add]');
     host.addEventListener('click', event => {
       const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-jump]'); if (!t) return;
@@ -749,16 +820,13 @@ export function createYs1979(base, profile) {
       api.track?.('addtap');
       if (t.matches('[data-ys-quickadd]')) realAdd()?.click();
     });
-    // The press on the card button is counted as its own funnel step. The store page takes over clicks on store links at the host (capture phase, to navigate with the exact
-    // URL), so a listener inside the form would never run: this one sits on the window and runs first (mouse, touch and the Enter key all arrive as a click).
     const onCardClick = event => { if (event.composedPath().some(node => node?.matches?.('[data-ys-to1928]'))) api.track?.('ys79-to-1928'); };
     window.addEventListener('click', onCardClick, true);
     api.cleanup1979 = () => window.removeEventListener('click', onCardClick, true);
-    // The spot from the picture email's link (<1979 page>?p=<token>&utm_source=ysmail&…): same token, same endpoint and same answer as on the 1928 page, read once, taken out of the address at once.
     async function restorePreview(context) {
       const quiet = () => { api.track?.('restorefail'); api.restoreNote = 'I could not reopen your saved preview. The link may be older than 30 days, so search your address to start again.'; if (host.isConnected && !state.lat) setNote(api.restoreNote); };
       try {
-        const spot = base.spotFromPreview(await context);
+        const spot = spotFromPreview1979(await context);
         if (!spot) return quiet();
         if (state.lat) return;
         Object.assign(state, {lat: spot.lat, lon: spot.lon, title: spot.title, area: spot.area, address: spot.address, query: spot.title, format: spot.format, layout: spot.layout, colour: spot.colour, size: spot.size || state.size, paper: spot.paper || state.paper});
@@ -768,7 +836,7 @@ export function createYs1979(base, profile) {
         paintVariant(); showPoint(true); refreshButton();
       } catch (e) { quiet(); }
     }
-    if (api.restoreNote && !state.lat) setNote(api.restoreNote);   // the storefront may rebuild the form after the answer: the plain message stays
+    if (api.restoreNote && !state.lat) setNote(api.restoreNote);
     const emailedToken = !state.lat && !api.restoreDone ? base.takePreviewToken() : '';
     if (emailedToken) {
       api.restoreDone = true;
@@ -778,6 +846,7 @@ export function createYs1979(base, profile) {
     refreshButton();
   }
 
-  return Object.freeze({...base, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: profile.framedId, YS_CANVAS_ID: profile.canvasId, ysProductId, readyToAdd,
-     recActive, optionNames, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979, placeChipsShown, PLACE_CHIP_LANGUAGES});
+  return Object.freeze({...base, PRINT_OPTIONS: PRINT_OPTIONS_1979, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: profile.framedId, YS_CANVAS_ID: profile.canvasId,
+    ysColour: ysColour1979, buildCustomText: buildCustomText1979, mailPreview: mailPreview1979, spotFromPreview: spotFromPreview1979, movePoint: movePoint1979, urlToday: urlToday1979,
+    ysProductId, readyToAdd, recActive, optionNames, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979, placeChipsShown, PLACE_CHIP_LANGUAGES});
 }

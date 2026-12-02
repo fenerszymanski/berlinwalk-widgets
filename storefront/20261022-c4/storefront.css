@@ -469,6 +469,34 @@ details.legal-foot>summary:after{top:50%;margin-top:-14px}
 .ys-layout-thumb{width:25px;height:34px;object-fit:cover;padding:0}
 .ys-sheet[data-colour] .ys-photo{box-shadow:0 0 0 calc(var(--u)*1) var(--print-bg),0 0 0 calc(var(--u)*3) var(--print-key)}
 
+/* ===== 1979 V4 Atlas Omurgasi (2 Dec 2026, scoped to .ys-sheet-v4 / .ys-sample-v4 / .ys-swatches-1979; 1928 untouched) ===== */
+.ys-sheet-v4 .ys-photo{left:calc(var(--u)*408);width:calc(var(--u)*1272);height:calc(var(--u)*760)}
+.ys-sheet-v4 .ys-photo-1928{top:calc(var(--u)*168)}
+.ys-sheet-v4 .ys-photo-today{top:calc(var(--u)*972)}
+.ys-sheet-v4[data-layout="1928-only"] .ys-photo-1928{height:calc(var(--u)*1564)}
+.ys-sheet-v4 .ys-type-v4 text{text-anchor:start;font-kerning:normal;font-variant-ligatures:none;text-rendering:geometricPrecision}
+.ys-sheet-v4 .ys-v4-yr{font-family:'Wobby','Fraunces','Fraunces Fallback',Georgia,serif;font-weight:700;font-size:164px;letter-spacing:2px;fill:var(--print-main)}
+.ys-sheet-v4 .ys-v4-bar{fill:var(--print-accent)}
+.ys-sheet-v4 .ys-v4-dot-79{fill:var(--print-main)}
+.ys-sheet-v4 .ys-v4-dot-td{fill:var(--print-accent)}
+.ys-sheet-v4 .ys-v4-axis{stroke:var(--print-key);stroke-width:2}
+.ys-sheet-v4 .ys-v4-axis-only{display:none}
+.ys-sheet-v4[data-layout="1928-only"] .ys-v4-axis-mid,.ys-sheet-v4[data-layout="1928-only"] .ys-v4-axis-low,.ys-sheet-v4[data-layout="1928-only"] .ys-v4-today-mark{display:none}
+.ys-sheet-v4[data-layout="1928-only"] .ys-v4-axis-only{display:inline}
+.ys-sheet-v4 .ys-cap,.ys-sheet-v4 .ys-cap-1928,.ys-sheet-v4 .ys-cap-today{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:23px;letter-spacing:2px;fill:var(--print-main)}
+.ys-sheet-v4 .ys-v4-sub{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:19px;letter-spacing:1.6px;fill:var(--print-grey)}
+.ys-sheet-v4 .ys-pcoords{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:22px;letter-spacing:1.2px;fill:var(--print-grey)}
+.ys-sheet-v4 .ys-v4-trule{stroke:var(--print-trule);stroke-width:var(--print-trule-w,4)}
+.ys-sheet-v4 .ys-ptitle{font-family:'Wobby','Fraunces','Fraunces Fallback',Georgia,serif;font-weight:400;font-size:calc(var(--fs,98)*1px);letter-spacing:1px;fill:var(--print-main)}
+.ys-sheet-v4 .ys-parea{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:400;font-size:38px;fill:var(--print-grey)}
+.ys-sheet-v4 .ys-pline{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:500;font-size:40px;fill:var(--print-ink)}
+.ys-sheet-v4 .ys-pline.ys-fallback{font-weight:400;font-size:36px;fill:var(--print-grey)}
+.ys-sheet-v4[data-rec] .ys-v4-spine,.ys-sheet-v4[data-rec] .ys-v4-trule{visibility:hidden}
+.ys-sheet-v4 .ys-words-tag-v4,.ys-sample-v4 .ys-words-tag-v4{left:22.6%;right:auto;bottom:3.8%;top:auto;max-width:70%}
+.ys-swatches-1979 button{padding:3px;border:1px solid #8a939e;background:#fff}
+.ys-swatches-1979 button span{position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(90deg,var(--swatch) 0 32%,var(--paper) 32% 100%);box-shadow:inset 0 0 0 1px rgba(18,50,68,.18)}
+.ys-swatches-1979 button span::after{content:'';position:absolute;inset:auto 0 0 0;height:5px;background:var(--accent)}
+
 /* "Your words" tag (5 Nov 2026, Yusuf: buyers did not see that the last line is theirs). Sits right of the personal line (baseline 2199 of 2400),
    on the example poster and on the live preview until a line is written; on the live preview it focuses the text field. */
 .ys-words-tag{position:absolute;left:65%;top:91.1%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:4px;margin:0;padding:3px 9px 3px 7px;border:0;border-radius:999px;background:var(--yellow);color:var(--green);font:600 12px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 3px #123d1833;pointer-events:none}
