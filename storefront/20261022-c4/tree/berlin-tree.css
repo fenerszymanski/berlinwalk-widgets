@@ -4,11 +4,15 @@
 .bt-page :is(h1,h2,h3){font-family:TreePageWobby,Arial,sans-serif;line-height:1.04;color:#1b5e20;margin:0 0 12px}
 .bt-page h1{font-size:clamp(46px,8.5vw,90px);letter-spacing:-.02em}
 .bt-page h2{font-size:clamp(30px,5vw,41px)}
+.bt-page .bt-gift-title{font-size:clamp(30px,5vw,41px)}
+.bt-page [data-bt-result] h2{scroll-margin-top:120px}
+.skeleton .bt-page a[href]{pointer-events:auto;cursor:pointer}
 .bt-page h3{font-size:clamp(25px,4vw,36px);margin-top:5px}
 .bt-page p{line-height:1.52;margin:0 0 12px}
 .bt-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,5vw,62px);align-items:start}
 .bt-page :is(.bt-search,[data-bt-gift]){padding:clamp(16px,3vw,34px);border:1px solid #d5dccb;border-radius:22px;background:#fafaf5}
 .bt-lead{font-size:clamp(17px,2vw,21px);max-width:34ch}
+.bt-entry-price{font-weight:650}
 .bt-art{min-width:0;align-self:start;max-width:462px;margin:0 auto;width:100%}
 .bt-art :is(img,canvas){display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:14px;background:#102414;box-shadow:0 5px 22px #10241420}
 .bt-page form{display:grid;gap:8px;max-width:475px;margin-top:18px}

@@ -1,11 +1,11 @@
 import { openRegistry } from './tree/pipeline/snapshot.mjs';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
-import { loadPosterState, geographicCoordinates, posterText } from './tree/poster/poster-model.mjs';
-import { renderPoster } from './tree/poster/poster-renderer.mjs';
 import { APPROVED_DESIGN, encodeTreeMatch, MARKETING_TEXT, MARKETING_VERSION, FRAMES, PAPERS, printName, PROOF, TREE_FIELDS, TREE_PATH, treeFormat, treeIdentity } from './tree/contract.js';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-audit', import.meta.url).href;
+const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
+  : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
   en: {
     title:'Your Berlin Tree', lead:'Enter your birth year and a Berlin street you know. I’ll find a tree from that year near your street.',
@@ -62,24 +62,25 @@ function galleryHtml(t,lock) {
     <h2 id="bt-gallery-title">${t.gallery}</h2>
     <div class="bt-media-buttons" role="group" aria-labelledby="bt-gallery-title">${Object.entries(choices).map(([id,label])=>
     `<button type="button" class="bt-secondary" aria-pressed="${id==='dark'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
-    <div id="bt-media-dark" data-bt-panel="dark"><img src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440" loading="lazy"></div>
-    <div id="bt-media-light" data-bt-panel="light" hidden><img src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440" loading="lazy"></div>
-    <div id="bt-media-wall" data-bt-panel="wall" hidden><img src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000" loading="lazy"><p>${t.roomNote}</p></div>
-    <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
+    <div id="bt-media-dark" data-bt-panel="dark"><img data-src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440"></div>
+    <div id="bt-media-light" data-bt-panel="light" hidden><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
+    <div id="bt-media-wall" data-bt-panel="wall" hidden><img data-src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000"><p>${t.roomNote}</p></div>
+    <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" data-poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
   </section>`;
 }
 export const treeHtml = ({ german, early = false }) => {
   const language = german ? 'de' : 'en';
-  const t = T[language], lock = early ? 'disabled' : '';
-  const digitalPage = /-digital-file\/?$/.test(location.pathname);
+  const t = T[language], lock = early ? 'disabled data-bt-start' : '';
+  const digitalPage = pageFormat()==='digital';
+  const sample = german ? 'example' : 'example-en';
   const familyPath = (german ? '/de' : '') + TREE_PATH;
   const alternate = digitalPage ? 'poster' : 'digital';
   const alternatePath = familyPath + (digitalPage ? '' : '-digital-file');
-  return `<link rel="stylesheet" href="${CSS}">
+  return `<link rel="stylesheet" data-tree-style href="${CSS}">
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top">
     <div class="bt-search">
-      <h1>${t.title}</h1><p class="bt-lead">${t.lead}</p>
+      <h1>${t.title}</h1><p class="bt-entry-price" data-bt-entry-price>${t[pageFormat()]}</p><p class="bt-lead">${t.lead}</p>
       <form data-tree-search>
         <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1987" required ${lock}>
         <div data-bt-street-wrap>
@@ -97,11 +98,11 @@ export const treeHtml = ({ german, early = false }) => {
       <p class="bt-date bt-register-date" data-bt-date aria-live="off"></p>
       <p class="bt-date" data-bt-format-link="${alternate}" hidden><a class="bt-link" href="${alternatePath}">${digitalPage ? t.printed : t.digital}</a></p>
     </div>
-    <div class="bt-art"><img data-bt-example src="${assetURL(german?'example.jpg':'example-en.jpg')}" width="900" height="1200" alt="${t.sample}"><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div>
+    <div class="bt-art"><img data-bt-example fetchpriority="high" src="${assetURL(sample+'-900.webp')}" srcset="${assetURL(sample+'-480.webp')} 480w, ${assetURL(sample+'-900.webp')} 900w" sizes="(max-width:720px) min(100vw,365px), 462px" width="900" height="1200" alt="${t.sample}"><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div>
   </div>
   <div class="bt-follow">
     <section data-bt-result hidden>
-      <h2>${t.results}</h2><p class="bt-chip" data-bt-badge hidden></p>
+      <h2 tabindex="-1">${t.results}</h2><p class="bt-chip" data-bt-badge hidden></p>
       <h3 data-bt-genus></h3><p data-bt-dated></p><dl class="bt-stats" data-bt-stats></dl>
       <p data-bt-count></p><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p>
       <button class="bt-secondary" type="button" data-bt-another>${t.another}</button>
@@ -109,7 +110,7 @@ export const treeHtml = ({ german, early = false }) => {
     <section data-bt-mail hidden>
       <h2>${t.mailHeading}</h2><p>${t.mailLead}</p>
       <form data-bt-mail-form>
-        <label for="bt-email">${t.email}</label><input id="bt-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="bt-email">${t.email}</label><input id="bt-email" name="email" type="email" maxlength="180" autocomplete="email" required>
         <input tabindex="-1" type="text" name="website" autocomplete="off" hidden>
         <button class="bt-primary" type="submit">${t.send}</button>
         <label class="bt-consent"><input type="checkbox" name="offers"> <span>${MARKETING_TEXT[language]}</span></label>
@@ -117,7 +118,7 @@ export const treeHtml = ({ german, early = false }) => {
       </form><p data-bt-mail-status role="status"></p>
     </section>
     <section data-bt-gift hidden>
-      <h2>${t.gift}</h2>
+      <h1 class="bt-gift-title">${t.gift}</h1>
       <p class="bt-location" data-bt-location></p><p><a data-bt-map target="_blank" rel="noopener noreferrer">${t.map}</a></p>
       <form data-bt-gift-form>
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
@@ -130,7 +131,7 @@ export const treeHtml = ({ german, early = false }) => {
         <p data-bt-price class="bt-price" role="status">${t.waitFormat}</p>
         <button class="bt-primary" type="submit" disabled>${t.add}</button>
       </form><p data-bt-cart-status role="status"></p>
-      <p class="bt-restart"><a href="${(german?'/de':'')+'/product-page/your-berlin-tree'}">${t.restart}</a></p>
+      <p class="bt-restart"><a href="${location.pathname}">${t.restart}</a></p>
     </section>
   </div>
   ${galleryHtml(t,lock)}
@@ -160,24 +161,36 @@ export function mountTree(host, app) {
   const $ = sel => host.querySelector(sel);
   const search = $('[data-tree-search]'), street = search.elements.street, year = search.elements.year, district = search.elements.district;
   const menu = $('#bt-streets'), status = $('[data-bt-search-status]'), switcher = $('[data-bt-switch]');
+  for(const control of host.querySelectorAll('[data-bt-start]'))control.disabled=false;
   const resultBox = $('[data-bt-result]'), emailBox = $('[data-bt-mail]'), giftBox = $('[data-bt-gift]');
   const emailForm = $('[data-bt-mail-form]'), gift = $('[data-bt-gift-form]');
   const formats = gift.elements.format, frames = gift.elements.frame, papers = gift.elements.paper, purchase = gift.querySelector('[type=submit]');
   const alternateFormatLink = $('[data-bt-format-link]');
+  const entryPrice = $('[data-bt-entry-price]');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const roomVideo=host.querySelector('.bt-gallery video');
+  function loadGalleryImage(panel){
+    const img=panel?.querySelector('img[data-src]');
+    if(img&&!img.hasAttribute('src'))img.src=img.dataset.src;
+  }
+  const galleryObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){loadGalleryImage(panels.find(p=>!p.hidden));galleryObserver.disconnect();}
+  },{rootMargin:'160px'}):null;
+  if(galleryObserver)galleryObserver.observe($('.bt-gallery'));else loadGalleryImage(panels[0]);
   for(const button of mediaButtons)on(button,'click',()=>{
     for(const choice of mediaButtons)choice.setAttribute('aria-pressed',String(choice===button));
     for(const panel of panels)panel.hidden=panel.dataset.btPanel!==button.dataset.btMedia;
     if(button.dataset.btMedia==='film'){
+      if(!roomVideo.hasAttribute('poster'))roomVideo.poster=roomVideo.dataset.poster;
       if(!roomVideo.hasAttribute('src'))roomVideo.src=roomVideo.dataset.src;
-    }else roomVideo.pause();
+    }else{roomVideo.pause();loadGalleryImage(panels.find(p=>!p.hidden));}
   });
 
   let registryPromise, generaPromise, leavesPromise, list = [], selected = null, active = -1, districtMode = false;
   let ranking, shown, index = 0, searchTicket = 0, previewTicket = 0, openProof = null, printState = null;
   let emailInFlight = false, inCart = false, mailKey = null;
+  let posterModel;
 
   const registryUrl = new URL(config.registryUrl, location.href);
   function registry() {
@@ -202,6 +215,15 @@ export function mountTree(host, app) {
   function closeMenu() {
     menu.hidden=true;street.setAttribute('aria-expanded','false');street.removeAttribute('aria-activedescendant');active=-1;
   }
+  function invalidateSearch() {
+    searchTicket++;
+    shown=null;ranking=null;mailKey=null;
+    resultBox.hidden=true;emailBox.hidden=true;
+    $('[data-bt-all]').hidden=true;
+    status.textContent='';
+  }
+  on(year,'input',invalidateSearch);
+  on(district,'change',invalidateSearch);
   function choose(i) {
     if (!list[i]) return;
     selected=list[i];
@@ -219,7 +241,7 @@ export function mountTree(host, app) {
     menu.hidden=!list.length;street.setAttribute('aria-expanded',String(!!list.length));active=-1;
   }
   on(street,'input',async ()=>{
-    selected=null;
+    invalidateSearch();selected=null;
     const value=street.value;
     try{const store=await registry();if(!scope.signal.aborted&&street.value===value&&!districtMode)suggestions(store.search(value));}
     catch {status.textContent=t.unavailable;}
@@ -238,10 +260,11 @@ export function mountTree(host, app) {
   on(menu,'pointerdown',event=>{const row=event.target.closest('[data-option]');if(!row)return;event.preventDefault();choose(Number(row.dataset.option));});
   on(street,'blur',()=>closeMenu());
   on(switcher,'click',()=>{
-    districtMode=!districtMode;closeMenu();
+    invalidateSearch();districtMode=!districtMode;closeMenu();
     $('[data-bt-street-wrap]').hidden=districtMode;
     $('[data-bt-district-wrap]').hidden=!districtMode;
     switcher.textContent=districtMode?t.streetHelp:t.districtHelp;
+    (districtMode?district:street).focus();
     if(districtMode)registry().catch(()=>{status.textContent=t.unavailable;});
   });
 
@@ -276,9 +299,10 @@ export function mountTree(host, app) {
     const ticket=++searchTicket;
     const targetYear = Number(year.value);
     status.textContent=t.wait;$('[data-bt-all]').hidden=true;
-    resultBox.hidden=true;emailBox.hidden=true;shown=null;
+    resultBox.hidden=true;emailBox.hidden=true;shown=null;mailKey=null;
     try{
       const store=await registry();
+      if(ticket!==searchTicket||scope.signal.aborted)return;
       let selectedStreet=null;
       if(!districtMode&&!all){
         if(!selected){
@@ -301,6 +325,9 @@ export function mountTree(host, app) {
         return;
       }
       lastResultInputs={store,table};status.textContent='';showResult(store,table);
+      const heading=resultBox.querySelector('h2');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start',behavior:'instant'});
     }catch{if(ticket===searchTicket)status.textContent=t.unavailable;}
   }
   on(search,'submit',event=>{event.preventDefault();void find();});
@@ -312,7 +339,7 @@ export function mountTree(host, app) {
 
   on(emailForm,'submit',async event=>{
     event.preventDefault();if(!shown||emailInFlight)return;
-    const info=new FormData(emailForm), button=emailForm.querySelector('button');
+    const info=new FormData(emailForm), button=emailForm.querySelector('button'), requestKey=mailKey;
     const emailStatus=$('[data-bt-mail-status]');
     emailInFlight=true;button.disabled=true;emailStatus.textContent=t.mailWait;
     try{
@@ -320,10 +347,10 @@ export function mountTree(host, app) {
       const requested=info.has('offers');
       const answer=await readJson(mailEndpoint('treeSubmit'),{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({ ...selection, email:info.get('email'), website:info.get('website'), locale:language,
-          startedAt,idempotencyKey:mailKey, offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
+          startedAt,idempotencyKey:requestKey, format:pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
       app.track('email');
-      emailStatus.textContent=answer.status==='unknown'?t.mailUnknown:t.mailOK;
-    } catch {emailStatus.textContent=t.mailFail;}
+      if(requestKey===mailKey)emailStatus.textContent=answer.status==='unknown'?t.mailUnknown:t.mailOK;
+    } catch {if(requestKey===mailKey)emailStatus.textContent=t.mailFail;}
     finally {emailInFlight=false;button.disabled=false;}
   });
 
@@ -339,6 +366,12 @@ export function mountTree(host, app) {
     if(key!==inventoryKey){
       inventoryKey=key;
       alternateFormatLink.hidden=!treeFormat(inventory,alternateFormatLink.dataset.btFormatLink).length;
+      const format=pageFormat(), rows=treeFormat(inventory,format);
+      if(rows.length){
+        const amounts=rows.map(row=>row.price), min=Math.min(...amounts);
+        const from=Math.max(...amounts)>min?(german?'ab ':'from '):'';
+        entryPrice.textContent=t[format]+' · '+from+currency(language,min,rows[0].currency);
+      }else entryPrice.textContent=t[format];
       const pathname=location.pathname.replace(/\/$/,'');
       const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital':'framed';
       const previous=formats.value||initial;
@@ -384,9 +417,9 @@ export function mountTree(host, app) {
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
     try {
       const state={...printState,name:gift.elements.name.value,theme:gift.elements.theme.value};
-      state.text=posterText(state);
+      state.text=posterModel.posterText(state);
       leavesPromise??=readJson(assetURL('leaves.json'),{signal:scope.signal}).catch(error=>{leavesPromise=null;throw error;});
-      const leaves=await leavesPromise;
+      const [leaves,{renderPoster}]=await Promise.all([leavesPromise,import('./tree/poster/poster-renderer.mjs')]);
       const leaf=leaves[state.tree.genus?.latin];
       const wordmarkUrl=assetURL('wordmark-'+(state.theme==='dark'?'white':'green')+'.png');
       const staging=document.createElement('canvas');
@@ -413,18 +446,19 @@ export function mountTree(host, app) {
     finally{inCart=false;refreshInventory();}
   });
 
-  registry().catch(()=>{if(!scope.signal.aborted)status.textContent=t.unavailable;});
   const proof=proofFromUrl();
+  if(!proof)registry().catch(()=>{if(!scope.signal.aborted)status.textContent=t.unavailable;});
   if(proof)void (async()=>{
     status.textContent=t.wait;
     try{
-      const response=await readJson(mailEndpoint('treeContext',proof),{signal:scope.signal});
+      const [response,model]=await Promise.all([readJson(mailEndpoint('treeContext',proof),{signal:scope.signal}),import('./tree/poster/poster-model.mjs')]);
+      posterModel=model;
       const selection=treeIdentity(response.tree);
       const pinned=await openRegistry(registryUrl,undefined,selection.version);
-      const full=await loadPosterState(pinned,{...selection,name:'',theme:'dark',language,...APPROVED_DESIGN});
+      const full=await model.loadPosterState(pinned,{...selection,name:'',theme:'dark',language,...APPROVED_DESIGN});
       if(scope.signal.aborted)return;
       printState=full;openProof=selection;
-      const coord=geographicCoordinates(full.tree.x,full.tree.y);
+      const coord=model.geographicCoordinates(full.tree.x,full.tree.y);
       const osm=new URL('https://www.openstreetmap.org/');
       osm.searchParams.set('mlat',coord.lat.toFixed(5));osm.searchParams.set('mlon',coord.lon.toFixed(5));
       osm.hash=`map=19/${coord.lat.toFixed(5)}/${coord.lon.toFixed(5)}`;
@@ -433,7 +467,7 @@ export function mountTree(host, app) {
       const searchCard=$('.bt-search');
       searchCard.replaceWith(giftBox);
       giftBox.hidden=false;status.textContent='';refreshInventory();void drawPreview();
-    }catch{if(!scope.signal.aborted)status.textContent=t.tokenFail;}
+    }catch{if(!scope.signal.aborted){status.textContent=t.tokenFail;registry().catch(()=>{});}}
   })();
-  return { refresh:refreshInventory, destroy(){scope.abort();roomVideo.pause();clearTimeout(previewTimer);} };
+  return {host, rebind(next){app=next;refreshInventory();}, destroy(){scope.abort();galleryObserver?.disconnect();roomVideo.pause();clearTimeout(previewTimer);} };
 }
