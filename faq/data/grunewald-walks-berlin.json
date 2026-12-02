@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "slug": "grunewald-walks-berlin",
+  "key": "grunewald-walks-berlin",
+  "config": {
+    "title": "Grunewald Walks - FAQ",
+    "subtitle": "Gates, dog-zone rules, transit zones and trail surfaces.",
+    "items": [
+      {
+        "q": "Do I need a Berlin ABC ticket for Grunewald?",
+        "a": "No. **S Grunewald (S7), S Schlachtensee (S1), S Nikolassee (S1/S7), U Onkel Toms Hütte (U3) and Bus 218 along Havelchaussee all sit inside VBB tariff zone Berlin AB**, so a standard AB ticket or Deutschlandticket covers the whole trip."
+      },
+      {
+        "q": "Where can dogs run off-leash in Grunewald, and how can I avoid off-leash dogs?",
+        "a": "The official **~810-hectare unfenced Hundeauslaufgebiet** covers Grunewaldsee, Hundekehlefenn and Hundekehlesee south toward Fischerhüttenweg above Krumme Lanke and Schlachtensee. If you prefer leashed trails without loose dogs, start at **S Grunewald** heading west on **Wanderweg M** (Teufelssee, Pechsee, Grunewaldturm), circle **Krumme Lanke**, or walk the **Havel ridge** north from **S Nikolassee**."
+      },
+      {
+        "q": "Which Grunewald walk is flattest and easiest after rain?",
+        "a": "The **5.5 km Schlachtensee shoreline loop** from S Schlachtensee and the **2.8 km Krumme Lanke lake loop** (about 4.4 km round-trip from U Onkel Toms Hütte) stay flat with well-packed paths. Deep sandy tracks around Teufelssee and hills up to Karlsberg (Grunewaldturm) get softer and slower in wet weather."
+      },
+      {
+        "q": "Can I reach Grunewaldturm by public transport without walking both ways?",
+        "a": "Yes. **BVG Bus 218** stops directly at Grunewaldturm along Havelchaussee, linking **S Wannsee** and **Theodor-Heuss-Platz**. That makes point-to-point walks like **Wanderweg M** from S Grunewald or the Havel ridge from S Nikolassee easy one-way trips."
+      },
+      {
+        "q": "Is Jagdschloss Grunewald right on the walking path?",
+        "a": "Yes. **Jagdschloss Grunewald** (begun in 1542 for Elector Joachim II) sits right on the eastern shore of Grunewaldsee on **Hüttenweg 100**, directly on the Grunewaldsee shore trail and a short detour off the Berliner Forsten **SW12** route where it crosses Hüttenweg."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a Berlin ABC ticket for Grunewald?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. S Grunewald (S7), S Schlachtensee (S1), S Nikolassee (S1/S7), U Onkel Toms Hütte (U3) and Bus 218 along Havelchaussee all sit inside VBB tariff zone Berlin AB, so a standard AB ticket or Deutschlandticket covers the whole trip."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can dogs run off-leash in Grunewald, and how can I avoid off-leash dogs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The official ~810-hectare unfenced Hundeauslaufgebiet covers Grunewaldsee, Hundekehlefenn and Hundekehlesee south toward Fischerhüttenweg above Krumme Lanke and Schlachtensee. If you prefer leashed trails without loose dogs, start at S Grunewald heading west on Wanderweg M (Teufelssee, Pechsee, Grunewaldturm), circle Krumme Lanke, or walk the Havel ridge north from S Nikolassee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Grunewald walk is flattest and easiest after rain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 5.5 km Schlachtensee shoreline loop from S Schlachtensee and the 2.8 km Krumme Lanke lake loop (about 4.4 km round-trip from U Onkel Toms Hütte) stay flat with well-packed paths. Deep sandy tracks around Teufelssee and hills up to Karlsberg (Grunewaldturm) get softer and slower in wet weather."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reach Grunewaldturm by public transport without walking both ways?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. BVG Bus 218 stops directly at Grunewaldturm along Havelchaussee, linking S Wannsee and Theodor-Heuss-Platz. That makes point-to-point walks like Wanderweg M from S Grunewald or the Havel ridge from S Nikolassee easy one-way trips."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Jagdschloss Grunewald right on the walking path?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Jagdschloss Grunewald (begun in 1542 for Elector Joachim II) sits right on the eastern shore of Grunewaldsee on Hüttenweg 100, directly on the Grunewaldsee shore trail and a short detour off the Berliner Forsten SW12 route where it crosses Hüttenweg."
+        }
+      }
+    ]
+  }
+}

@@ -15221,5 +15221,57 @@
         "a": "There is **no official average**. Each pit is usually pumped for **weeks or months**, but a pipe line can stay on a street for **years** when one building site follows another."
       }
     ]
+  },
+  "grunewald-walks-berlin": {
+    "title": "Grunewald Walks - FAQ",
+    "subtitle": "Gates, dog-zone rules, transit zones and trail surfaces.",
+    "items": [
+      {
+        "q": "Do I need a Berlin ABC ticket for Grunewald?",
+        "a": "No. **S Grunewald (S7), S Schlachtensee (S1), S Nikolassee (S1/S7), U Onkel Toms Hütte (U3) and Bus 218 along Havelchaussee all sit inside VBB tariff zone Berlin AB**, so a standard AB ticket or Deutschlandticket covers the whole trip."
+      },
+      {
+        "q": "Where can dogs run off-leash in Grunewald, and how can I avoid off-leash dogs?",
+        "a": "The official **~810-hectare unfenced Hundeauslaufgebiet** covers Grunewaldsee, Hundekehlefenn and Hundekehlesee south toward Fischerhüttenweg above Krumme Lanke and Schlachtensee. If you prefer leashed trails without loose dogs, start at **S Grunewald** heading west on **Wanderweg M** (Teufelssee, Pechsee, Grunewaldturm), circle **Krumme Lanke**, or walk the **Havel ridge** north from **S Nikolassee**."
+      },
+      {
+        "q": "Which Grunewald walk is flattest and easiest after rain?",
+        "a": "The **5.5 km Schlachtensee shoreline loop** from S Schlachtensee and the **2.8 km Krumme Lanke lake loop** (about 4.4 km round-trip from U Onkel Toms Hütte) stay flat with well-packed paths. Deep sandy tracks around Teufelssee and hills up to Karlsberg (Grunewaldturm) get softer and slower in wet weather."
+      },
+      {
+        "q": "Can I reach Grunewaldturm by public transport without walking both ways?",
+        "a": "Yes. **BVG Bus 218** stops directly at Grunewaldturm along Havelchaussee, linking **S Wannsee** and **Theodor-Heuss-Platz**. That makes point-to-point walks like **Wanderweg M** from S Grunewald or the Havel ridge from S Nikolassee easy one-way trips."
+      },
+      {
+        "q": "Is Jagdschloss Grunewald right on the walking path?",
+        "a": "Yes. **Jagdschloss Grunewald** (begun in 1542 for Elector Joachim II) sits right on the eastern shore of Grunewaldsee on **Hüttenweg 100**, directly on the Grunewaldsee shore trail and a short detour off the Berliner Forsten **SW12** route where it crosses Hüttenweg."
+      }
+    ]
+  },
+  "bierpinsel-berlin": {
+    "title": "Bierpinsel Berlin - FAQ",
+    "subtitle": "Visiting rules, safety closures, architecture and transit access.",
+    "items": [
+      {
+        "q": "Can you go inside the Bierpinsel in Berlin?",
+        "a": "No. **The Bierpinsel is closed to the public** and has stood empty since its last tenant, an art café, left in 2010. Following falling facade parts on **20 September 2026** and an October 2026 structural safety order from Bezirksamt Steglitz-Zehlendorf, you can only view the tower from outside the ~12-metre perimeter cordon."
+      },
+      {
+        "q": "How do I reach the Bierpinsel by public transport?",
+        "a": "Take **U-Bahn line U9 to U Schloßstraße** (Berlin AB zone, roughly 12 minutes from Zoologischer Garten), which sits directly beneath the tower, or walk about 500 metres north along Schloßstraße from **S+U Rathaus Steglitz (S1 / U9)**. Note that the **Franz-Amrehn-Platz** U-Bahn entrance was closed under the October 2026 safety cordon, so use the adjacent entrances on Schloßstraße."
+      },
+      {
+        "q": "Why is the Steglitz tower called the Bierpinsel?",
+        "a": "Architects **Ralf Schüler and Ursulina Schüler-Witte** had a stylized tree in mind when designing the 47-metre Turmrestaurant Steglitz (1972-1976). Berliners thought the flared concrete stem and scaffolding looked like a giant shaving brush (**Rasierpinsel**), and combined that with its planned beer and dining decks into **Bierpinsel**."
+      },
+      {
+        "q": "Why is the Bierpinsel no longer bright orange-red?",
+        "a": "It opened in **1976** in signal orange-red Pop-Art panels. In **2010**, street artists repainted the faded exterior in multicoloured bands for a temporary **street-art project** originally planned to last one year. Although it became a listed monument in **2017**, full restoration has not yet started."
+      },
+      {
+        "q": "What else should I see at U-Bahnhof Schloßstraße while I am there?",
+        "a": "Do not rush out of the station. **U-Bahnhof Schloßstraße** (built 1967-1973, opened 1974) was designed by the same architects as part of the listed **Verkehrsknoten Steglitz** ensemble, featuring double-deck platforms built for an unrealised U10 line, raw board-formed concrete ceilings and sculptural yellow light fixtures."
+      }
+    ]
   }
 }

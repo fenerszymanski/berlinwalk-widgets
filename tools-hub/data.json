@@ -12340,6 +12340,64 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_b70e73ff5b9c4589ac12295aa60c049b~mv2.png",
       "cmsItemId": "287384f6-5ea3-4c6a-b968-7032b4af421f"
+    },
+    {
+      "slug": "grunewald-trail-gate-finder",
+      "title": "Grunewald Trail & Gate Finder",
+      "lead": "Pick your Grunewald S-Bahn, U-Bahn or Bus 218 entry gate, choose a walk length, and filter around the 810-hectare off-leash dog zone.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/grunewald-trail-gate-finder/",
+      "embedHeight": 1070,
+      "hubCategory": "WeatherOutdoor",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "grunewald",
+        "walks",
+        "lakes",
+        "living in berlin",
+        "dogs",
+        "havel"
+      ],
+      "aliases": [
+        "grunewald walks",
+        "grunewald trail finder",
+        "grunewald dog zone map",
+        "schlachtensee loop",
+        "grunewaldturm walk"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_356ddfaab9da4e4cab3dfdcad7e6877b~mv2.png",
+      "cmsItemId": "90671ee8-682d-4f8e-9137-b0ce13231808"
+    },
+    {
+      "slug": "bierpinsel-tower-timeline-map",
+      "title": "Bierpinsel Elevation & Viewing Guide",
+      "lead": "Step through the Bierpinsel from 1976 Pop-Art red to the 2026 safety cordon and inspect all five levels from U9 Schloßstraße up to the 47-metre roof.",
+      "category": "Museums",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/bierpinsel-tower-timeline-map/",
+      "embedHeight": 920,
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "tags": [
+        "bierpinsel",
+        "steglitz",
+        "architecture",
+        "berlin history",
+        "tourist tips",
+        "u9"
+      ],
+      "aliases": [
+        "bierpinsel berlin",
+        "bierpinsel steglitz",
+        "turmrestaurant steglitz",
+        "schueler witte berlin",
+        "bierpinsel timeline"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_7543fdd65bf145d99cbdc7cc11378199~mv2.png",
+      "cmsItemId": "f69f6cf9-6abd-436a-a9d7-b51d0924a336"
     }
   ],
   "hubCategories": [

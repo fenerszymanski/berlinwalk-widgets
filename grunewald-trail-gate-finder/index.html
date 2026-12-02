@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunewald Trail &amp; Gate Finder | Walk of Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1A3A2A;
+    --green-mid: #2D4A3E;
+    --cream: #F7F6F1;
+    --card: #FFFFFF;
+    --yellow: #FFE600;
+    --ink: #17231C;
+    --muted: #52635A;
+    --line: #DDE3DC;
+    --water: #9ECAE1;
+    --water-stroke: #4E8BAE;
+    --dog-fill: rgba(255, 230, 0, 0.24);
+    --dog-stroke: #C4A400;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 3.2vw, 27px);
+    line-height: 1.15;
+    margin: 0 0 6px;
+    color: var(--green);
+  }
+  .lead {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .ctrl select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #C5D0C8;
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+  }
+  .ctrl input[type="range"] {
+    width: 100%;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .dog-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dog-pill {
+    border: 1px solid #C5D0C8;
+    background: var(--cream);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dog-pill[aria-pressed="true"] {
+    background: var(--green);
+    color: #FFFFFF;
+    border-color: var(--green);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .stage { grid-template-columns: 1fr; }
+    .wrap { padding: 14px; }
+  }
+  .map-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    background: #E8EFE6;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .routes-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--green);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .summary-bar strong {
+    color: var(--yellow);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .route-item {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .route-item:hover { border-color: var(--green-mid); }
+  .route-item.active {
+    border-color: var(--green);
+    background: #F2F7F3;
+    box-shadow: 0 2px 10px rgba(26, 58, 42, 0.08);
+  }
+  .route-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .route-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .route-km {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--yellow);
+    color: var(--green);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .route-meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #E9EFEA;
+    color: var(--green);
+  }
+  .badge.dog {
+    background: #FFF6B8;
+    color: #5C4B00;
+  }
+  .detail-box {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .detail-cell {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 7px 9px;
+  }
+  .detail-cell b {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .empty {
+    background: var(--card);
+    border: 1px dashed #B5C2B8;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <p class="kicker">Walk of Berlin · Grunewald Trail &amp; Gate Finder</p>
+  <h1>Pick your Grunewald entry gate and walk distance</h1>
+  <p class="lead">Filter six real Grunewald walks by S-Bahn, U-Bahn or Bus 218 gate, maximum kilometres, and whether you want to walk inside or outside the ~810 ha off-leash dog zone.</p>
+
+  <div class="controls">
+    <div class="ctrl">
+      <label for="gateSelect"><span>Starting transit gate</span></label>
+      <select id="gateSelect">
+        <option value="all">All Grunewald gates</option>
+        <option value="s-grunewald">S Grunewald (S7)</option>
+        <option value="s-schlachtensee">S Schlachtensee (S1)</option>
+        <option value="u-onkel-toms">U Onkel Toms Hütte (U3)</option>
+        <option value="s-nikolassee">S Nikolassee (S1 / S7)</option>
+        <option value="bus-218">Bus 218 Grunewaldturm</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label><span>Walk length</span></label>
+      <div class="dog-pills" role="group" aria-label="Maximum walk distance">
+        <button type="button" class="len-pill dog-pill" data-max="5.6" aria-pressed="false">Under 6 km</button>
+        <button type="button" class="len-pill dog-pill" data-max="8.5" aria-pressed="false">Up to 8.5 km</button>
+        <button type="button" class="len-pill dog-pill" data-max="13" aria-pressed="true">Any length</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span>Off-leash dog zone (~810 ha)</span></label>
+      <div class="dog-pills" role="group" aria-label="Dog zone preference">
+        <button type="button" class="dog-pill" data-dog="all" aria-pressed="true">Any</button>
+        <button type="button" class="dog-pill" data-dog="avoid" aria-pressed="false">Avoid dog zone</button>
+        <button type="button" class="dog-pill" data-dog="dog" aria-pressed="false">Off-leash OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="map-card">
+      <svg id="gwMap" class="map-svg" viewBox="0 0 640 440" role="img" aria-label="Schematic trail and gate map of Grunewald showing the Havel, Grunewaldsee, Teufelssee, Krumme Lanke, Schlachtensee, the off-leash dog zone, and five transit gates">
+        <!-- Forest backdrop -->
+        <rect x="0" y="0" width="640" height="440" fill="#DDE8DA"/>
+        <path d="M135,20 L585,20 L595,415 L155,415 L110,270 Z" fill="#CEE0CA" stroke="#B7CEB2" stroke-width="2"/>
+        <!-- Havel river on western flank -->
+        <path d="M0,0 L125,0 L108,85 L120,165 L95,255 L118,345 L88,440 L0,440 Z" fill="#9ECAE1" stroke="#4E8BAE" stroke-width="2"/>
+        <text x="44" y="210" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#235573" transform="rotate(-78 44 210)">HAVEL</text>
+
+        <!-- ~810 ha Off-leash dog zone polygon (Hundeauslaufgebiet around Grunewaldsee & Hundekehlesee) -->
+        <polygon id="dogZonePoly" points="295,115 470,120 495,245 430,305 300,275 275,185" fill="rgba(255,230,0,0.28)" stroke="#B89B00" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="385" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#6E5A00">OFF-LEASH DOG ZONE (~810 HA)</text>
+
+        <!-- Lakes -->
+        <ellipse cx="268" cy="96" rx="22" ry="11" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
+        <text x="268" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Teufelssee</text>
+
+        <path d="M402,160 C414,158 424,185 415,220 C406,245 384,242 382,216 C380,188 390,162 402,160 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
+        <text x="403" y="255" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Grunewaldsee</text>
+
+        <ellipse cx="478" cy="146" rx="16" ry="8" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
+        <text x="480" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1D4A64">Hundekehlesee</text>
+
+        <path d="M358,312 C378,300 416,302 424,316 C432,330 398,342 368,334 C354,330 348,318 358,312 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
+        <text x="394" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Krumme Lanke</text>
+
+        <path d="M210,364 C244,342 308,334 344,344 C355,348 345,362 318,366 C276,374 235,388 210,378 C202,374 202,368 210,364 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
+        <text x="282" y="390" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Schlachtensee</text>
+
+        <!-- Landmarks -->
+        <rect x="424" y="200" width="10" height="10" rx="2" fill="#7D4F2D" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="440" y="209" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#4B2F1B">Jagdschloss (1542)</text>
+
+        <polygon points="123,165 129.5,149 136,165" fill="#A63A2B" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="142" y="169" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#7A2419">Grunewaldturm (55 m)</text>
+
+        <!-- Route polylines layer (populated by JS) -->
+        <g id="routePaths"></g>
+
+        <!-- Clickable Transit Gates -->
+        <g id="gatePins"></g>
+      </svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:#1A3A2A"></i>Selected walk</span>
+        <span><i class="swatch" style="background:rgba(255,230,0,0.45);border:1px dashed #B89B00"></i>Off-leash dog zone</span>
+        <span><i class="swatch" style="background:#FFE600;border:2px solid #1A3A2A;border-radius:50%"></i>S / U / Bus gate</span>
+      </div>
+    </div>
+
+    <div class="routes-panel">
+      <div class="summary-bar">
+        <span id="matchSummary">Showing 6 walks sorted by distance</span>
+        <strong id="activeTag">SW12</strong>
+      </div>
+      <div id="routeList"></div>
+    </div>
+  </div>
+
+  <div class="detail-box" id="detailBox" aria-live="polite"></div>
+  <p class="foot">Routes and rules reflect Berliner Forsten (SW12), Bezirksamt Charlottenburg-Wilmersdorf (Wanderweg M), and VBB Berlin AB transit links. Distances are approximate walking totals.</p>
+</div>
+
+<script src="../js/brand.js"></script>
+<script>
+(function () {
+  // Real WGS84 coordinates (lat, lon) projected into Grunewald SVG viewport (640x440)
+  var BOUNDS = { minLat: 52.432, maxLat: 52.502, minLon: 13.178, maxLon: 13.285 };
+  function proj(lat, lon) {
+    var x = 28 + ((lon - BOUNDS.minLon) / (BOUNDS.maxLon - BOUNDS.minLon)) * 584;
+    var y = 418 - ((lat - BOUNDS.minLat) / (BOUNDS.maxLat - BOUNDS.minLat)) * 394;
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+  function ptsFromCoords(coords) {
+    return coords.map(function (c) { var p = proj(c[0], c[1]); return p[0] + ',' + p[1]; }).join(' ');
+  }
+
+  var GATES = {
+    's-grunewald': { id: 's-grunewald', label: 'S Grunewald (S7)', lat: 52.4883, lon: 13.2618 },
+    's-schlachtensee': { id: 's-schlachtensee', label: 'S Schlachtensee (S1)', lat: 52.4404, lon: 13.2149 },
+    'u-onkel-toms': { id: 'u-onkel-toms', label: 'U Onkel Toms Hütte (U3)', lat: 52.4502, lon: 13.2535 },
+    's-nikolassee': { id: 's-nikolassee', label: 'S Nikolassee (S1/S7)', lat: 52.4317, lon: 13.1932 },
+    'bus-218': { id: 'bus-218', label: 'Bus 218 Grunewaldturm', lat: 52.4783, lon: 13.1966 }
+  };
+  Object.keys(GATES).forEach(function (k) {
+    var p = proj(GATES[k].lat, GATES[k].lon);
+    GATES[k].x = p[0]; GATES[k].y = p[1];
+  });
+
+  var ROUTES = [
+    {
+      id: 'krumme-lanke',
+      code: 'KL',
+      name: 'Krumme Lanke Quiet Shore Loop',
+      km: 4.4,
+      time: '1 h 10 min',
+      startGate: 'u-onkel-toms',
+      endGate: 'u-onkel-toms',
+      gates: ['u-onkel-toms'],
+      inDogZone: false,
+      surface: 'Flat packed sand & roots',
+      dogNote: 'Leash required; stays south of the off-leash dog zone.',
+      note: 'A flat 2.8 km lake circuit (about 4.4 km round-trip on foot from U Onkel Toms Hütte on U3) under tall pines south of the off-leash dog zone.',
+      coords: [[52.4502,13.2535],[52.4509,13.2375],[52.4545,13.2310],[52.4508,13.2248],[52.4475,13.2335],[52.4502,13.2535]]
+    },
+    {
+      id: 'jagdschloss-loop',
+      code: 'JS',
+      name: 'Grunewaldsee & Jagdschloss Off-Leash Loop',
+      km: 6.0,
+      time: '1 h 30 min',
+      startGate: 'u-onkel-toms',
+      endGate: 'u-onkel-toms',
+      gates: ['u-onkel-toms', 's-grunewald'],
+      inDogZone: true,
+      surface: 'Wide sandy shore & forest track',
+      dogNote: 'Inside the ~810 ha off-leash dog zone (dogs swim freely; sensitive southern reed banks fenced).',
+      note: 'Circles Grunewaldsee right past Jagdschloss Grunewald, Berlin\'s oldest surviving palace building (begun in 1542 for Elector Joachim II). Expect lively dogs on weekends.',
+      coords: [[52.4502,13.2535],[52.4632,13.2615],[52.4682,13.2606],[52.4730,13.2625],[52.4718,13.2545],[52.4638,13.2538],[52.4502,13.2535]]
+    },
+    {
+      id: 'schlachtensee-loop',
+      code: 'SL',
+      name: 'Schlachtensee Full Shoreline Loop',
+      km: 5.5,
+      time: '1 h 25 min',
+      startGate: 's-schlachtensee',
+      endGate: 's-schlachtensee',
+      gates: ['s-schlachtensee', 's-nikolassee'],
+      inDogZone: false,
+      surface: 'Flat lakeside footpath (all seasons)',
+      dogNote: 'Dogs on leash around the shoreline footpath; official bathing beaches restrict dogs.',
+      note: 'Follows the full 5.5 km circumference of the 15,000-year-old glacial lake, passing Paul-Ernst-Park and the Alte Fischerhütte beer garden at the eastern end.',
+      coords: [[52.4404,13.2149],[52.4430,13.2238],[52.4468,13.2225],[52.4435,13.2085],[52.4385,13.1995],[52.4378,13.2075],[52.4404,13.2149]]
+    },
+    {
+      id: 'sw12-forsten',
+      code: 'SW12',
+      name: 'Berliner Forsten SW12: Slatsee to S Grunewald',
+      km: 8.0,
+      time: '2 h 30 min',
+      startGate: 's-schlachtensee',
+      endGate: 's-grunewald',
+      gates: ['s-schlachtensee', 's-grunewald'],
+      inDogZone: true,
+      surface: 'Mixed forest tracks & lakeside paths',
+      dogNote: 'Crosses the core ~810 ha off-leash dog zone along Grunewaldsee and Hundekehlefenn.',
+      note: 'Official Berliner Forsten point-to-point walk from S Schlachtensee (S1) via Alte Fischerhütte, Fischerhüttenweg above Krumme Lanke, Hüttenweg, Parforceweg, and above Hundekehlesee to S Grunewald (S7).',
+      coords: [[52.4404,13.2149],[52.4455,13.2230],[52.4525,13.2325],[52.4640,13.2450],[52.4730,13.2525],[52.4810,13.2610],[52.4883,13.2618]]
+    },
+    {
+      id: 'wanderweg-m',
+      code: 'WM',
+      name: 'Wanderweg M: S Grunewald to Grunewaldturm',
+      km: 6.0,
+      time: '1 h 30 min',
+      startGate: 's-grunewald',
+      endGate: 'bus-218',
+      gates: ['s-grunewald', 'bus-218'],
+      inDogZone: false,
+      surface: 'Forest trails, sandy slopes & nature reserve boardwalks',
+      dogNote: 'Leash required through Teufelssee, Pechsee and Barssee nature reserves.',
+      note: 'Bezirksamt Charlottenburg-Wilmersdorf\'s marked route M from Schmetterlingsplatz (S Grunewald west exit) past Försterei Eichkamp (1914), Teufelssee, and Pechsee to the 55 m Grunewaldturm on Karlsberg (Bus 218 back).',
+      coords: [[52.4883,13.2618],[52.4910,13.2495],[52.4916,13.2312],[52.4820,13.2160],[52.4783,13.1966]]
+    },
+    {
+      id: 'havel-ridge',
+      code: 'HR',
+      name: 'Nikolassee to Grunewaldturm Havel Ridge',
+      km: 9.0,
+      time: '2 h 15 min',
+      startGate: 's-nikolassee',
+      endGate: 'bus-218',
+      gates: ['s-nikolassee', 'bus-218'],
+      inDogZone: false,
+      surface: 'Rolling pine ridge trails & Havel shoreline steps',
+      dogNote: 'Leashed forest trail; completely clear of the Grunewaldsee off-leash zone.',
+      note: 'A ridge walk heading north from S Nikolassee (S1/S7) via Havelhöhenweg along the Havel bluff to Grunewaldturm (204 steps to the 36 m platform), returning by Bus 218 to S Wannsee or Theodor-Heuss-Platz.',
+      coords: [[52.4317,13.1932],[52.4445,13.1910],[52.4585,13.1945],[52.4695,13.1960],[52.4783,13.1966]]
+    }
+  ];
+  ROUTES.forEach(function (r) { r.pts = ptsFromCoords(r.coords); });
+
+  var state = { gate: 'all', maxKm: 13.0, dog: 'all', activeId: 'sw12-forsten' };
+
+  var gateSelect = document.getElementById('gateSelect');
+  var lenButtons = Array.prototype.slice.call(document.querySelectorAll('.len-pill'));
+  var dogButtons = Array.prototype.slice.call(document.querySelectorAll('.dog-pill:not(.len-pill)'));
+  var routePaths = document.getElementById('routePaths');
+  var gatePins = document.getElementById('gatePins');
+  var routeList = document.getElementById('routeList');
+  var detailBox = document.getElementById('detailBox');
+  var matchSummary = document.getElementById('matchSummary');
+  var activeTag = document.getElementById('activeTag');
+
+  function filteredRoutes() {
+    return ROUTES.filter(function (r) {
+      if (state.gate !== 'all' && r.gates.indexOf(state.gate) === -1) return false;
+      if (r.km > state.maxKm + 0.01) return false;
+      if (state.dog === 'avoid' && r.inDogZone) return false;
+      if (state.dog === 'dog' && !r.inDogZone) return false;
+      return true;
+    }).sort(function (a, b) { return a.km - b.km; });
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+    return el;
+  }
+
+  function render() {
+    var list = filteredRoutes();
+    if (list.length && !list.some(function (r) { return r.id === state.activeId; })) {
+      state.activeId = list[0].id;
+    }
+    var active = list.find(function (r) { return r.id === state.activeId; }) || null;
+
+    // 1. SVG route lines
+    routePaths.innerHTML = '';
+    ROUTES.forEach(function (r) {
+      var inList = list.some(function (x) { return x.id === r.id; });
+      var isAct = active && r.id === active.id;
+      if (!inList && !isAct) return;
+      if (isAct) {
+        routePaths.appendChild(svgEl('polyline', {
+          points: r.pts, fill: 'none', stroke: '#FFE600', 'stroke-width': 8,
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9
+        }));
+      }
+      routePaths.appendChild(svgEl('polyline', {
+        points: r.pts, fill: 'none',
+        stroke: isAct ? '#1A3A2A' : '#587864',
+        'stroke-width': isAct ? 4 : 2.2,
+        'stroke-dasharray': isAct ? 'none' : '5 5',
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        opacity: isAct ? 1 : 0.6
+      }));
+    });
+
+    // 2. SVG transit gates
+    gatePins.innerHTML = '';
+    Object.keys(GATES).forEach(function (gid) {
+      var g = GATES[gid];
+      var isStartOrEnd = active && (active.startGate === gid || active.endGate === gid);
+      var isChosen = state.gate === gid;
+      var grp = svgEl('g', { style: 'cursor:pointer' });
+      grp.addEventListener('click', function () {
+        state.gate = (state.gate === gid) ? 'all' : gid;
+        gateSelect.value = state.gate;
+        render();
+      });
+      grp.appendChild(svgEl('circle', {
+        cx: g.x, cy: g.y, r: (isStartOrEnd || isChosen) ? 9 : 6.5,
+        fill: (isStartOrEnd || isChosen) ? '#FFE600' : '#FFFFFF',
+        stroke: '#1A3A2A', 'stroke-width': (isStartOrEnd || isChosen) ? 3 : 2
+      }));
+      var lx = g.x > 460 ? g.x - 10 : g.x + 11;
+      var anchor = g.x > 460 ? 'end' : 'start';
+      var ly = g.y > 390 ? g.y + 18 : g.y - 11;
+      var txt = svgEl('text', {
+        x: lx, y: ly, 'text-anchor': anchor,
+        'font-family': 'Inter, sans-serif', 'font-size': 10.5,
+        'font-weight': (isStartOrEnd || isChosen) ? 700 : 600,
+        fill: '#1A3A2A'
+      });
+      txt.textContent = g.label;
+      grp.appendChild(txt);
+      gatePins.appendChild(grp);
+    });
+
+    // 3. Ranked list
+    matchSummary.textContent = list.length === 1
+      ? '1 matching walk sorted by distance'
+      : list.length + ' matching walks sorted by distance';
+    activeTag.textContent = active ? active.code : 'NONE';
+
+    routeList.innerHTML = '';
+    if (!list.length) {
+      routeList.innerHTML = '<div class="empty">No walk matches this combination. Switch the Walk length filter to "Any length" or set the dog-zone filter to "Any".</div>';
+      detailBox.innerHTML = '<strong>No walk selected.</strong> Choose a longer Walk length option or reset the gate filter to see Grunewald routes.';
+      return;
+    }
+
+    list.forEach(function (r) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'route-item' + (active && r.id === active.id ? ' active' : '');
+      btn.innerHTML =
+        '<div class="route-top"><span class="route-name">' + r.name + '</span><span class="route-km">' + r.km.toFixed(1) + ' km</span></div>' +
+        '<div class="route-meta">' + GATES[r.startGate].label + (r.endGate !== r.startGate ? ' → ' + GATES[r.endGate].label : ' (loop)') + ' · ' + r.time + '</div>' +
+        '<div class="badges"><span class="badge">' + r.surface + '</span><span class="badge' + (r.inDogZone ? ' dog' : '') + '">' + (r.inDogZone ? 'Off-leash dog zone' : 'Leashed zone') + '</span></div>';
+      btn.addEventListener('click', function () {
+        state.activeId = r.id;
+        render();
+      });
+      routeList.appendChild(btn);
+    });
+
+    // 4. Detail readout
+    detailBox.innerHTML =
+      '<div style="font-family:Space Grotesk,sans-serif;font-weight:700;font-size:15px;color:#1A3A2A">' + active.name + '</div>' +
+      '<p style="margin:6px 0 0;font-size:13px;color:#304037">' + active.note + '</p>' +
+      '<div class="detail-grid">' +
+        '<div class="detail-cell"><b>Start → Finish</b>' + GATES[active.startGate].label + ' → ' + GATES[active.endGate].label + '</div>' +
+        '<div class="detail-cell"><b>Distance &amp; Time</b>' + active.km.toFixed(1) + ' km · ' + active.time + '</div>' +
+        '<div class="detail-cell"><b>Dog &amp; Leash Rule</b>' + active.dogNote + '</div>' +
+      '</div>';
+  }
+
+  gateSelect.addEventListener('change', function () { state.gate = gateSelect.value; render(); });
+  lenButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.maxKm = parseFloat(btn.getAttribute('data-max'));
+      lenButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      render();
+    });
+  });
+  dogButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.dog = btn.getAttribute('data-dog');
+      dogButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

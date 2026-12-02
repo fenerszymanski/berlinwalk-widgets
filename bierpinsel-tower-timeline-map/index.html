@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bierpinsel Tower Timeline &amp; Viewing Map | Walk of Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1A3A2A;
+    --green-mid: #2D4A3E;
+    --cream: #F7F6F1;
+    --card: #FFFFFF;
+    --yellow: #FFE600;
+    --ink: #17231C;
+    --muted: #52635A;
+    --line: #DDE3DC;
+    --alert: #C43B2B;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 3.2vw, 27px);
+    line-height: 1.15;
+    margin: 0 0 6px;
+    color: var(--green);
+  }
+  .lead {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .era-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .era-btn {
+    border: 1.5px solid #C6D1C9;
+    background: var(--card);
+    color: var(--green);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .era-btn[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--green);
+    border-color: var(--green);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .stage { grid-template-columns: 1fr; }
+    .wrap { padding: 14px; }
+  }
+  .canvas-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .canvas-hint {
+    margin: 7px 2px 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .era-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .era-card.alert {
+    border-left-color: var(--alert);
+  }
+  .era-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .era-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .era-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--green);
+    color: var(--yellow);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .era-body {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #2B3B32;
+  }
+  .levels-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .sub-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .level-btns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .lvl-btn {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .lvl-btn[aria-pressed="true"] {
+    border-color: var(--green);
+    background: #EDF5EE;
+  }
+  .lvl-btn strong {
+    color: var(--green);
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .lvl-detail {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: #2E3F35;
+  }
+  .view-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .view-pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .view-pill b {
+    display: block;
+    color: var(--green);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 3px;
+  }
+  .foot {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <p class="kicker">Walk of Berlin · Bierpinsel Elevation &amp; Viewing Guide</p>
+  <h1>How the 47-metre Bierpinsel changed from 1972 to 2026</h1>
+  <p class="lead">Choose an era to switch the tower's facade and street perimeter, and pick any structural level from the U9 station underneath to the roof deck to inspect how the Steglitz interchange stacks up.</p>
+
+  <div class="era-bar" role="group" aria-label="Bierpinsel historical eras">
+    <button type="button" class="era-btn" data-era="1976" aria-pressed="false">1976 Opening</button>
+    <button type="button" class="era-btn" data-era="2010" aria-pressed="false">2010 Repaint &amp; Empty</button>
+    <button type="button" class="era-btn" data-era="2017" aria-pressed="false">2017 Monument</button>
+    <button type="button" class="era-btn" data-era="2025" aria-pressed="false">2025 Protest</button>
+    <button type="button" class="era-btn" data-era="2026" aria-pressed="true">2026 Safety Cordon</button>
+  </div>
+
+  <div class="stage">
+    <div class="canvas-card">
+      <canvas id="towerCanvas" width="520" height="500" aria-label="Interactive architectural elevation of the 47-metre Bierpinsel tower stacked over the Joachim-Tiburtius-Brücke and U9 Schloßstraße station"></canvas>
+      <p class="canvas-hint">Tap any level on the tower diagram or in the list to highlight its height and role.</p>
+    </div>
+
+    <div class="info-col">
+      <div class="era-card" id="eraCard" aria-live="polite"></div>
+
+      <div class="levels-card">
+        <p class="sub-kicker">Stacking the Verkehrsknoten Steglitz (click a layer)</p>
+        <div class="level-btns" id="levelBtns"></div>
+        <div class="lvl-detail" id="lvlDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-bar">
+    <div class="view-pill">
+      <b>1. Opposite Schloßstraße sidewalk</b>
+      Open southeast sidewalk across from the tower gives a clean full-height view outside the ~12 m October 2026 cordon.
+    </div>
+    <div class="view-pill">
+      <b>2. Ahornstraße / Boulevard corner</b>
+      Clear angle showing how the tower stem grows out of the Joachim-Tiburtius-Brücke deck.
+    </div>
+    <div class="view-pill">
+      <b>3. U9 Schloßstraße Platform</b>
+      Step inside the listed 1967-1973 (opened 1974) double-deck station by the same architects to see its raw concrete ceiling and yellow light fixtures.
+    </div>
+  </div>
+  <p class="foot">Facts checked against Landesdenkmalamt Berlin (Obj.-Dok.-Nr. 09097832,T), Berlin.de, and Bezirksamt Steglitz-Zehlendorf press releases (23 Sep &amp; 21 Oct 2026).</p>
+</div>
+
+<script src="../js/brand.js"></script>
+<script>
+(function () {
+  var ERAS = {
+    '1976': {
+      year: '1976',
+      title: 'Pop-Art red turret opens over Steglitz',
+      alert: false,
+      skin: 'red',
+      cordon: false,
+      status: 'OPEN AS RESTAURANT',
+      text: 'Built from 1972 to 1976 by Ralf Schüler and Ursulina Schüler-Witte, the 47-metre Turmrestaurant Steglitz opened in 1976 in bright orange-red panels. While the architects imagined a stylised tree, Berliners nicknamed it the Bierpinsel ("beer brush") during construction.'
+    },
+    '2010': {
+      year: '2010',
+      title: 'Last tenant leaves; temporary street-art repaint stays',
+      alert: false,
+      skin: 'mural',
+      cordon: false,
+      status: 'CLOSED TO PUBLIC',
+      text: 'In 2010 the tower\'s last tenant, an art café, moved out and water damage followed. That same year, street artists repainted the weathered orange-red exterior in multicoloured bands for a temporary project originally planned to last just one year.'
+    },
+    '2017': {
+      year: '2017',
+      title: 'Listed as a Berlin monument (Verkehrsknoten Steglitz)',
+      alert: false,
+      skin: 'mural-badge',
+      cordon: false,
+      status: 'LISTED MONUMENT',
+      text: 'Since 2017, the Landesdenkmalamt Berlin protects the entire Verkehrsknoten Steglitz ensemble (Obj.-Dok.-Nr. 09097832,T), linking the Bierpinsel, the Joachim-Tiburtius-Brücke, and U-Bahnhof Schloßstraße as one 1967-1976 work.'
+    },
+    '2025': {
+      year: '18 Oct 2025',
+      title: 'Vacancy debate & protest occupation',
+      alert: false,
+      skin: 'mural-badge',
+      cordon: false,
+      status: 'STILL VACANT',
+      text: 'While investor Götz Fluck proposed renovating the listed tower with offices, gastronomy and a greened facade, activists briefly occupied the empty building on 18 October 2025 to protest long vacancy and call for non-commercial neighbourhood space.'
+    },
+    '2026': {
+      year: 'Sep-Oct 2026',
+      title: 'Facade pieces fall; 12-metre street safety cordon',
+      alert: true,
+      skin: 'cordon',
+      cordon: true,
+      status: 'EXTERIOR VIEW ONLY',
+      text: 'On 20 September 2026, facade parts fell from roughly 30 metres height onto the Schildhornstraße side. On 21 October 2026, after the owner\'s structural inspectors reported the facade elements unsafe, Bezirksamt Steglitz-Zehlendorf ordered an immediate ~12-metre safety cordon closing adjacent lanes, bike paths, sidewalks, the bridge ramps, and the Franz-Amrehn-Platz U-Bahn entrance.'
+    }
+  };
+
+  var LEVELS = [
+    {
+      id: 'roof',
+      band: [34, 98],
+      height: 'Top · 47 m',
+      label: 'Roof crown & mast',
+      desc: 'Reaches 47 metres above street level. In September 2026 Berlin Fire Brigade rope-rescue crews abseiled from the roof to clear further loose facade panels.'
+    },
+    {
+      id: 'decks',
+      band: [98, 224],
+      height: 'Upper turret',
+      label: 'Three cantilevered decks',
+      desc: 'Octagonal steel-and-concrete turret holding three stacked floors originally built for restaurants, cafés, bars and panoramic Steglitz views.'
+    },
+    {
+      id: 'stem',
+      band: [224, 316],
+      height: 'Stem & stairs',
+      label: 'Concrete stem & separate stair tower',
+      desc: 'Supports the overhanging upper turret straight out of the bridge deck, flanked by a separate stair tower alongside it. Because the structure is integrated into the bridge and heritage-listed, adding a second escape staircase for modern fire-safety rules has proved nearly impossible.'
+    },
+    {
+      id: 'bridge',
+      band: [316, 378],
+      height: 'Bridge & street',
+      label: 'Joachim-Tiburtius-Brücke & Schloßstraße',
+      desc: 'The tower is structurally integrated into the road bridge crossing Schloßstraße. Following the 21 October 2026 order, both bridge sides and southbound Schloßstraße lanes toward Rathaus Steglitz were cordoned off.'
+    },
+    {
+      id: 'ubahn',
+      band: [378, 472],
+      height: 'Underground',
+      label: 'U9 Schloßstraße double-deck station',
+      desc: 'Designed by the same architects (built 1967-1973, opened 1974) as part of Verkehrsknoten Steglitz. Even with the Franz-Amrehn-Platz entrance closed, other U9 entrances stay open so you can inspect its raw concrete ceilings and sculptural yellow light fixtures.'
+    }
+  ];
+
+  var state = { era: '2026', level: 'decks' };
+  var canvas = document.getElementById('towerCanvas');
+  var ctx = canvas.getContext('2d');
+  var eraCard = document.getElementById('eraCard');
+  var levelBtns = document.getElementById('levelBtns');
+  var lvlDetail = document.getElementById('lvlDetail');
+  var eraButtons = Array.prototype.slice.call(document.querySelectorAll('.era-btn'));
+
+  function drawTower() {
+    var e = ERAS[state.era];
+    var activeLvl = LEVELS.find(function (l) { return l.id === state.level; });
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Sky & underground split
+    var sky = ctx.createLinearGradient(0, 0, 0, 378);
+    sky.addColorStop(0, e.cordon ? '#E7ECE9' : '#DFECE2');
+    sky.addColorStop(1, '#F5F4EC');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 520, 378);
+
+    // Ground / Underground section
+    ctx.fillStyle = '#24352C';
+    ctx.fillRect(0, 378, 520, 122);
+
+    // Active level highlight band
+    if (activeLvl) {
+      ctx.fillStyle = activeLvl.id === 'ubahn' ? 'rgba(255, 230, 0, 0.16)' : 'rgba(255, 230, 0, 0.24)';
+      ctx.fillRect(0, activeLvl.band[0], 520, activeLvl.band[1] - activeLvl.band[0]);
+      ctx.strokeStyle = '#C9A800';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, activeLvl.band[0]); ctx.lineTo(520, activeLvl.band[0]);
+      ctx.moveTo(0, activeLvl.band[1]); ctx.lineTo(520, activeLvl.band[1]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Height scale ruler on left
+    ctx.strokeStyle = '#1A3A2A';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(28, 46); ctx.lineTo(28, 372);
+    ctx.stroke();
+    var ticks = [[50, '47m'], [160, '30m'], [264, '15m'], [366, '0m'], [438, 'U9']];
+    ctx.font = '700 15px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left';
+    ticks.forEach(function (tk) {
+      ctx.fillStyle = tk[0] > 378 ? '#FFE600' : '#1A3A2A';
+      ctx.fillText(tk[1], 36, tk[0] + 5);
+      ctx.beginPath(); ctx.moveTo(22, tk[0]); ctx.lineTo(32, tk[0]); ctx.stroke();
+    });
+
+    var cx = 246;
+
+    // U9 station box underground
+    ctx.fillStyle = '#14241C';
+    ctx.fillRect(88, 392, 392, 82);
+    ctx.strokeStyle = '#FFE600';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(88, 392, 392, 82);
+    // Pop-Art U9 tiles motif
+    var tileCols = ['#FFE600', '#E04B3A', '#3B82C4', '#2F9E62', '#F7F6F1'];
+    for (var tx = 0; tx < 10; tx++) {
+      ctx.fillStyle = tileCols[tx % tileCols.length];
+      ctx.fillRect(108 + tx * 35, 404, 28, 16);
+    }
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 15px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('U9 SCHLOSSSTRASSE (1974)', 284, 456);
+
+    // Joachim-Tiburtius-Brücke deck
+    ctx.fillStyle = '#24352C';
+    ctx.fillRect(88, 318, 392, 28);
+    ctx.fillStyle = '#394A41';
+    ctx.fillRect(88, 346, 392, 32);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 14.5px "IBM Plex Mono", monospace';
+    ctx.fillText('JOACHIM-TIBURTIUS-BRÜCKE', 284, 338);
+
+    // Central stem
+    ctx.fillStyle = '#D9DCD5';
+    ctx.strokeStyle = '#1A3A2A';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, 324);
+    ctx.lineTo(cx - 22, 224);
+    ctx.lineTo(cx + 22, 224);
+    ctx.lineTo(cx + 28, 324);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Vertical shadow ribs on stem
+    ctx.fillStyle = '#BCC3B9';
+    ctx.fillRect(cx - 8, 226, 16, 96);
+
+    // Cantilevered lower cone
+    var bodyFill = e.skin === 'red' ? '#DF4B33'
+      : e.skin === 'faded-red' ? '#C26152'
+      : '#E5E7E1';
+    ctx.fillStyle = bodyFill;
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, 224);
+    ctx.lineTo(cx - 86, 192);
+    ctx.lineTo(cx + 86, 192);
+    ctx.lineTo(cx + 24, 224);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Three cantilevered octagonal decks
+    var deckY = [164, 134, 104];
+    var deckW = [184, 196, 164];
+    var muralPalette = ['#4E937A', '#E8B931', '#D9544D', '#5278A8', '#F2ECE1', '#2B3E35'];
+    for (var d = 0; d < 3; d++) {
+      var w = deckW[d], x0 = cx - w / 2, y0 = deckY[d];
+      if (e.skin === 'mural' || e.skin === 'mural-badge' || e.skin === 'cordon') {
+        var segs = 6;
+        var sw = w / segs;
+        for (var s = 0; s < segs; s++) {
+          ctx.fillStyle = muralPalette[(s + d * 2) % muralPalette.length];
+          ctx.fillRect(x0 + s * sw, y0, sw, 30);
+        }
+        ctx.strokeStyle = '#1A3A2A';
+        ctx.strokeRect(x0, y0, w, 30);
+      } else {
+        ctx.fillStyle = bodyFill;
+        ctx.fillRect(x0, y0, w, 30);
+        ctx.strokeStyle = '#1A3A2A';
+        ctx.strokeRect(x0, y0, w, 30);
+      }
+      // Window ribbon
+      ctx.fillStyle = '#1A3A2A';
+      ctx.fillRect(x0 + 10, y0 + 8, w - 20, 12);
+      ctx.fillStyle = e.skin === 'red' ? '#FFE600' : '#8BA498';
+      for (var wx = x0 + 14; wx < x0 + w - 20; wx += 18) {
+        ctx.fillRect(wx, y0 + 10, 10, 8);
+      }
+    }
+
+    // Roof crown & mast
+    ctx.fillStyle = '#3A4C43';
+    ctx.fillRect(cx - 48, 84, 96, 20);
+    ctx.strokeStyle = '#1A3A2A';
+    ctx.strokeRect(cx - 48, 84, 96, 20);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, 84); ctx.lineTo(cx, 44);
+    ctx.stroke();
+
+    // 2026 12-metre safety cordon overlay!
+    if (e.cordon) {
+      // Falling-panel height indicator at ~30 m cleanly to the right of tower
+      ctx.strokeStyle = '#B8281A';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx + 100, 160); ctx.lineTo(364, 160);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(366, 134, 140, 50);
+      ctx.strokeStyle = '#B8281A';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(366, 134, 140, 50);
+      ctx.fillStyle = '#9C1F14';
+      ctx.font = '700 14px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('~30m FALL', 376, 155);
+      ctx.fillText('20 SEP 2026', 376, 174);
+
+      // Bold high-contrast yellow safety cordon banner along street level
+      ctx.fillStyle = '#FFE600';
+      ctx.fillRect(96, 349, 376, 26);
+      ctx.strokeStyle = '#1A3A2A';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(96, 349, 376, 26);
+      ctx.fillStyle = '#1A3A2A';
+      ctx.font = '700 14px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('~12 M SAFETY CORDON · OCT 2026', 284, 367);
+    }
+
+    // Status pill at top right
+    ctx.fillStyle = e.alert ? '#B8281A' : '#1A3A2A';
+    ctx.beginPath();
+    ctx.roundRect(306, 12, 202, 32, 16);
+    ctx.fill();
+    ctx.fillStyle = e.alert ? '#FFFFFF' : '#FFE600';
+    ctx.font = '700 13.5px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(e.status, 407, 33);
+    ctx.textAlign = 'left';
+  }
+
+  function render() {
+    var e = ERAS[state.era];
+    eraButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-era') === state.era ? 'true' : 'false');
+    });
+
+    eraCard.className = 'era-card' + (e.alert ? ' alert' : '');
+    eraCard.innerHTML =
+      '<div class="era-head"><span class="era-title">' + e.title + '</span><span class="era-year">' + e.year + '</span></div>' +
+      '<p class="era-body">' + e.text + '</p>';
+
+    levelBtns.innerHTML = '';
+    LEVELS.forEach(function (l) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lvl-btn';
+      b.setAttribute('aria-pressed', l.id === state.level ? 'true' : 'false');
+      b.innerHTML = '<strong>' + l.height + '</strong>' + l.label;
+      b.addEventListener('click', function () { state.level = l.id; render(); });
+      levelBtns.appendChild(b);
+    });
+
+    var activeLvl = LEVELS.find(function (l) { return l.id === state.level; });
+    lvlDetail.innerHTML = '<strong style="color:#1A3A2A">' + activeLvl.label + ' (' + activeLvl.height + '):</strong> ' + activeLvl.desc;
+
+    drawTower();
+  }
+
+  eraButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.era = btn.getAttribute('data-era');
+      render();
+    });
+  });
+
+  canvas.addEventListener('click', function (ev) {
+    var rect = canvas.getBoundingClientRect();
+    var y = (ev.clientY - rect.top) * (canvas.height / rect.height);
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (y >= LEVELS[i].band[0] && y <= LEVELS[i].band[1]) {
+        state.level = LEVELS[i].id;
+        render();
+        break;
+      }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

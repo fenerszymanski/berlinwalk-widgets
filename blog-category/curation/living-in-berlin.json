@@ -554,6 +554,12 @@
       "figure": "2 to 7 m",
       "line": "is how far down the water sits under most of central Berlin, and 15 to 30 m under Prenzlauer Berg, which is why only some streets get pink pipes.",
       "tool": "berlin-groundwater-depth-check"
+    },
+    "grunewald-walks-berlin": {
+      "shelf": "draussen",
+      "figure": "810 hectares",
+      "line": "of Grunewald around Grunewaldsee are an off-leash dog zone, while Schlachtensee and Krumme Lanke stay quieter inside zone AB.",
+      "tool": "grunewald-trail-gate-finder"
     }
   }
 }

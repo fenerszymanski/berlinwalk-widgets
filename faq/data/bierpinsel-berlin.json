@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "slug": "bierpinsel-berlin",
+  "key": "bierpinsel-berlin",
+  "config": {
+    "title": "Bierpinsel Berlin - FAQ",
+    "subtitle": "Visiting rules, safety closures, architecture and transit access.",
+    "items": [
+      {
+        "q": "Can you go inside the Bierpinsel in Berlin?",
+        "a": "No. **The Bierpinsel is closed to the public** and has stood empty since its last tenant, an art café, left in 2010. Following falling facade parts on **20 September 2026** and an October 2026 structural safety order from Bezirksamt Steglitz-Zehlendorf, you can only view the tower from outside the ~12-metre perimeter cordon."
+      },
+      {
+        "q": "How do I reach the Bierpinsel by public transport?",
+        "a": "Take **U-Bahn line U9 to U Schloßstraße** (Berlin AB zone, roughly 12 minutes from Zoologischer Garten), which sits directly beneath the tower, or walk about 500 metres north along Schloßstraße from **S+U Rathaus Steglitz (S1 / U9)**. Note that the **Franz-Amrehn-Platz** U-Bahn entrance was closed under the October 2026 safety cordon, so use the adjacent entrances on Schloßstraße."
+      },
+      {
+        "q": "Why is the Steglitz tower called the Bierpinsel?",
+        "a": "Architects **Ralf Schüler and Ursulina Schüler-Witte** had a stylized tree in mind when designing the 47-metre Turmrestaurant Steglitz (1972-1976). Berliners thought the flared concrete stem and scaffolding looked like a giant shaving brush (**Rasierpinsel**), and combined that with its planned beer and dining decks into **Bierpinsel**."
+      },
+      {
+        "q": "Why is the Bierpinsel no longer bright orange-red?",
+        "a": "It opened in **1976** in signal orange-red Pop-Art panels. In **2010**, street artists repainted the faded exterior in multicoloured bands for a temporary **street-art project** originally planned to last one year. Although it became a listed monument in **2017**, full restoration has not yet started."
+      },
+      {
+        "q": "What else should I see at U-Bahnhof Schloßstraße while I am there?",
+        "a": "Do not rush out of the station. **U-Bahnhof Schloßstraße** (built 1967-1973, opened 1974) was designed by the same architects as part of the listed **Verkehrsknoten Steglitz** ensemble, featuring double-deck platforms built for an unrealised U10 line, raw board-formed concrete ceilings and sculptural yellow light fixtures."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can you go inside the Bierpinsel in Berlin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Bierpinsel is closed to the public and has stood empty since its last tenant, an art café, left in 2010. Following falling facade parts on 20 September 2026 and an October 2026 structural safety order from Bezirksamt Steglitz-Zehlendorf, you can only view the tower from outside the ~12-metre perimeter cordon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I reach the Bierpinsel by public transport?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Take U-Bahn line U9 to U Schloßstraße (Berlin AB zone, roughly 12 minutes from Zoologischer Garten), which sits directly beneath the tower, or walk about 500 metres north along Schloßstraße from S+U Rathaus Steglitz (S1 / U9). Note that the Franz-Amrehn-Platz U-Bahn entrance was closed under the October 2026 safety cordon, so use the adjacent entrances on Schloßstraße."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the Steglitz tower called the Bierpinsel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Architects Ralf Schüler and Ursulina Schüler-Witte had a stylized tree in mind when designing the 47-metre Turmrestaurant Steglitz (1972-1976). Berliners thought the flared concrete stem and scaffolding looked like a giant shaving brush (Rasierpinsel), and combined that with its planned beer and dining decks into Bierpinsel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the Bierpinsel no longer bright orange-red?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It opened in 1976 in signal orange-red Pop-Art panels. In 2010, street artists repainted the faded exterior in multicoloured bands for a temporary street-art project originally planned to last one year. Although it became a listed monument in 2017, full restoration has not yet started."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What else should I see at U-Bahnhof Schloßstraße while I am there?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Do not rush out of the station. U-Bahnhof Schloßstraße (built 1967-1973, opened 1974) was designed by the same architects as part of the listed Verkehrsknoten Steglitz ensemble, featuring double-deck platforms built for an unrealised U10 line, raw board-formed concrete ceilings and sculptural yellow light fixtures."
+        }
+      }
+    ]
+  }
+}
