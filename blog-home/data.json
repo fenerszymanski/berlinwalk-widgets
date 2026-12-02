@@ -1,24 +1,24 @@
 {
   "featured": {
-    "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
-    "category": "Living in Berlin",
-    "readTime": "5 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
-    "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
-    "url": "https://walkofberlin.com/post/berlin-with-a-baby",
-    "summary": "Choose one Berlin stop for a day out with a baby. The guide covers pram access, station lifts and places from Tempelhofer Feld to the Landwehr Canal.",
-    "label": "Plan a Berlin day with a baby"
+    "title": "Mauerpark History: What the Park Was Before It Was a Park",
+    "category": "Tourist Tips",
+    "readTime": "7 min read",
+    "image": "https://static.wixstatic.com/media/5a08a3_9d19ac9bcdc248e4b004910d777265b5~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mauerpark-path-tv-tower-cover.jpg",
+    "alt": "A sunlit path through Mauerpark in Berlin between tall poplars and shrubs, with the TV Tower and a church spire in the distance",
+    "url": "https://walkofberlin.com/post/mauerpark-history",
+    "summary": "Walk through Mauerpark from the old railway land to the former border strip. The guide shows what to look for on a one-hour walk through the park.",
+    "label": "Read Mauerpark on foot"
   },
   "miniPosts": [
     {
-      "title": "Schönhauser Allee Berlin: Walk Under the U2 Viaduct, or Ride Above It",
-      "category": "Tourist Tips",
-      "readTime": "7 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_5581d58cefe14fd4b8ad116bfe8a22bf~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-konnopke-viaduct-cover.jpg",
-      "alt": "A yellow U-Bahn train on a green steel viaduct above the yellow Konnopke's Imbiss stand under a blue sky in Prenzlauer Berg",
-      "url": "https://walkofberlin.com/post/schonhauser-allee-berlin",
-      "summary": "Walk beneath the U2 viaduct from Senefelderplatz towards Eberswalder Straße. The guide points out Konnopke’s Imbiss and the Kulturbrauerei, where the Lucia Christmas market runs until 22 December.",
-      "label": "Walk Schönhauser Allee"
+      "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
+      "category": "Living in Berlin",
+      "readTime": "5 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
+      "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
+      "url": "https://walkofberlin.com/post/berlin-with-a-baby",
+      "summary": "Choose one Berlin stop for a day out with a baby. The guide covers pram access, station lifts and places from Tempelhofer Feld to the Landwehr Canal.",
+      "label": "Plan a Berlin day with a baby"
     },
     {
       "title": "Christmas Markets in Mitte: One Evening Walk, in the Order They Close",
@@ -41,14 +41,14 @@
       "label": "Find the Berlin Wall treehouse"
     },
     {
-      "title": "Berlin Street Signs: How to Read the Name, the Numbers and the Plaque Underneath",
+      "title": "Mehringplatz Berlin: Why the Ring at the End of Friedrichstraße Looks Like This",
       "category": "Living in Berlin",
-      "readTime": "7 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_b8a059a02d9947c0a091bc956aa7c071~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pariser-platz-sign-cover.jpg",
-      "alt": "The ornate street sign for Pariser Platz with the Berlin bear crest, with the Brandenburg Gate blurred behind it",
-      "url": "https://walkofberlin.com/post/berlin-street-signs",
-      "summary": "Berlin street signs carry house-number ranges and, sometimes, a plaque explaining the name. Learn what to read at the next street corner.",
-      "label": "Read Berlin street signs"
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mehringplatz-square-2024-cover.jpg",
+      "alt": "Mehringplatz in Kreuzberg in May 2024, a wide paved square with the Peace Column in the middle, the U-Bahn entrance and painted murals on the surrounding housing",
+      "url": "https://walkofberlin.com/post/mehringplatz-berlin",
+      "summary": "At Hallesches Tor, walk into the ring around the Peace Column. The guide explains why Mehringplatz has this shape and where to look for its older layers.",
+      "label": "Read the ring at Mehringplatz"
     }
   ],
   "posts": [

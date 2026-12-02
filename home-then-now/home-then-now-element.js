@@ -185,10 +185,10 @@
         "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
       },
       {
-        "tag": "HALF-DAY TRIP",
-        "title": "Glienicke Bridge: walk the former border",
-        "href": "https://www.walkofberlin.com/post/glienicke-bridge-berlin",
-        "img": "assets/blog-glienicke-bridge-berlin.webp"
+        "tag": "CITY WALK",
+        "title": "Mauerpark: a one-hour history walk",
+        "href": "https://walkofberlin.com/post/mauerpark-history",
+        "img": "assets/blog-mauerpark-history.webp"
       },
       {
         "tag": "NIGHTS OUT",
@@ -288,11 +288,11 @@
         "url": "https://www.walkofberlin.com/product-page/siegessaeule-berlin-art-print"
       },
       {
-        "what": "Glienicke Bridge preview: the steel arches from the Potsdam shore",
-        "creator": "Loewenflausch",
+        "what": "Mauerpark preview: the main path facing south, 2014",
+        "creator": "Ansgar Koreng",
         "source": "Wikimedia Commons, cropped for the preview",
-        "licence": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Glienicke_Bridge_%282018%29.jpg"
+        "licence": "CC BY-SA 3.0 DE",
+        "url": "https://commons.wikimedia.org/wiki/File:140810_Berlin_Mauerpark.jpg"
       },
       {
         "what": "Club dress codes preview and Berghain Bouncer tile",
