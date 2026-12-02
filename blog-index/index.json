@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-02T03:00:17.952Z",
+  "updatedAt": "2026-12-02T09:42:37.987Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 485,
-  "toolsTotal": 404,
+  "totalPosts": 486,
+  "toolsTotal": 405,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Berlin Groundwater: Why Some Streets Get Pink Pipes and Others Never Do",
+      "slug": "berlin-groundwater",
+      "path": "/post/berlin-groundwater",
+      "url": "https://www.berlinwalk.com/post/berlin-groundwater",
+      "excerpt": "The pink pipes keep coming back to some Berlin streets and never reach others. The reason is how deep the groundwater sits under each part of the city, and you can check yours.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-02T09:39:28.869Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_41e374e28e20493cb479829d174ea530~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pink-pipes-rotes-rathaus-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_41e374e28e20493cb479829d174ea530~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pink-pipes-rotes-rathaus-cover.jpg",
+      "alt": "Pink construction groundwater pipes running at roof height across a Berlin street, with the tower of the Rotes Rathaus behind them",
+      "relatedToolSlug": "berlin-groundwater-depth-check"
+    },
+    {
       "title": "Mauerpark History: What the Park Was Before It Was a Park",
       "slug": "mauerpark-history",
       "path": "/post/mauerpark-history",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_a2636967db0343e7973ae8236b304366~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-bulowstrasse-u2-viaduct.jpg",
       "alt": "Yellow U2 train on the elevated viaduct at Bülowstraße in Berlin, between stone pylons with traffic below",
       "relatedToolSlug": "u-bahn-width-gauge"
-    },
-    {
-      "title": "Gleisdreieck Berlin: The Station Where Two Lines Cross and the Park on Old Rail Land",
-      "slug": "gleisdreieck-berlin",
-      "path": "/post/gleisdreieck-berlin",
-      "url": "https://www.berlinwalk.com/post/gleisdreieck-berlin",
-      "excerpt": "Most visitors only see Gleisdreieck through a train window. Here is why two U-Bahn lines cross there on two levels, how the rail yards became a park, and the walk I would do in under an hour.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "when-to-visit",
-      "topicLabel": "Month-by-Month Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-11-24T10:09:47.399Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_1583d03d9eb243bcaa9493414dd45ceb~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-gleisdreieck-station-u2-viaduct-cover.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_1583d03d9eb243bcaa9493414dd45ceb~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-gleisdreieck-station-u2-viaduct-cover.jpg",
-      "alt": "Yellow U2 train on a steel viaduct at Gleisdreieck station in Berlin, with the station hall and a church spire behind",
-      "relatedToolSlug": "gleisdreieck-rail-relic-walk"
     }
   ]
 }

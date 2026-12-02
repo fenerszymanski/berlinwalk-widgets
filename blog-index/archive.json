@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-01T09:35:42.363Z",
+  "updatedAt": "2026-12-02T09:42:37.987Z",
   "source": "Wix Blog API",
-  "totalPosts": 485,
+  "totalPosts": 486,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Berlin Groundwater: Why Some Streets Get Pink Pipes and Others Never Do",
+      "slug": "berlin-groundwater",
+      "path": "/post/berlin-groundwater",
+      "url": "https://www.berlinwalk.com/post/berlin-groundwater",
+      "excerpt": "The pink pipes keep coming back to some Berlin streets and never reach others. The reason is how deep the groundwater sits under each part of the city, and you can check yours.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-02T09:39:28.869Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_41e374e28e20493cb479829d174ea530~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pink-pipes-rotes-rathaus-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_41e374e28e20493cb479829d174ea530~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-pink-pipes-rotes-rathaus-cover.jpg",
+      "alt": "Pink construction groundwater pipes running at roof height across a Berlin street, with the tower of the Rotes Rathaus behind them",
+      "relatedToolSlug": "berlin-groundwater-depth-check"
+    },
     {
       "title": "Mauerpark History: What the Park Was Before It Was a Park",
       "slug": "mauerpark-history",
@@ -2071,7 +2088,7 @@
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
       "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
+      "readTime": "7 min read",
       "publishedDate": "2026-09-11T14:00:36.645Z",
       "image": "https://static.wixstatic.com/media/5a08a3_a24bdb7a928e4839bf741659dbb152e8~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-wasserturm-1600.jpg",
       "thumb": "https://static.wixstatic.com/media/5a08a3_a24bdb7a928e4839bf741659dbb152e8~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-wasserturm-1600.jpg",
