@@ -12594,5 +12594,51 @@
       }
     ],
     "wixProductId": "4f2d9d97-1eed-5869-8c3c-471409eaa2f5"
+  },
+  {
+    "id": "dl-gesundbrunnen-linocut",
+    "name": "Gesundbrunnen Linocut Printable Poster",
+    "place": "Gesundbrunnen · The spring house in the gable",
+    "image": "gesundbrunnen-linocut-fullart.jpg",
+    "alt": "Linocut-style print of the Luisenhaus in Berlin-Gesundbrunnen: a multi-storey corner house with gabled rooflines, pointed windows, a small pavilion in an arched niche and horizontal brick bands in black, cream and dark green under a green sky with wind streaks, with the GESUNDBRUNNEN, BERLIN footer in the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>Photographic references (form only): Babewyn, <a href=\"https://commons.wikimedia.org/wiki/File:Badstr-38_luisenhaus_2023-09-17.png\">Badstr-38 luisenhaus 2023-09-17.png</a>, 17 September 2023, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; unknown author, <a href=\"https://commons.wikimedia.org/wiki/File:Gesundbrunnen_Luisenhaus_Teilabbruch_1906_01.jpg\">Gesundbrunnen Luisenhaus Teilabbruch 1906 01.jpg</a>, 1906, Wikimedia Commons, public domain. Changes: reinterpreted as a linocut-style print; the wavy gable, the pavilion in its arched niche, the pointed windows, the brick bands, the sweeping cuts for the Panke and the black, cream and forest green inks are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin, Denkmaldatenbank, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09030171\">Luisenhaus</a>; Bezirksamt Mitte, <a href=\"https://www.berlin.de/ba-mitte/ueber-den-bezirk/ortsteile/gesundbrunnen\">Ortsteil Gesundbrunnen</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "gesundbrunnen-linocut-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "gesundbrunnen-linocut-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "05afa86e-6862-fbde-4035-3abc3f4f9902"
+  },
+  {
+    "id": "dl-britzer-garten-map",
+    "name": "Britzer Garten Map Printable Poster",
+    "place": "Britzer Garten · The three lakes",
+    "image": "britzer-garten-map-fullart.jpg",
+    "alt": "Drawn map of the Britzer Garten in Berlin from above: a large deep-blue lake with a small island and a curled western arm, two smaller lakes to the north-east and south, green lawns, groups of trees and thin tan paths on cream paper, with the BRITZER GARTEN, BERLIN footer in the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>Place reference: Geoportal Berlin / Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen, <a href=\"https://gdi.berlin.de/geonetwork/srv/api/records/6067c376-47e9-49d7-8d17-d3e56c0b8dd0\">Digitale farbige TrueOrthophotos 2026</a> (truedop_2026), <a href=\"https://www.govdata.de/dl-de/zero-2-0\">Datenlizenz Deutschland Zero 2.0</a>. The lake outlines were also compared with © OpenStreetMap contributors, <a href=\"https://www.openstreetmap.org/copyright\">Open Database Licence</a> (<a href=\"https://www.openstreetmap.org/relation/415787\">Hauptsee</a> and <a href=\"https://www.openstreetmap.org/relation/19376753\">Britzer Garten</a>).</p><p>I drew the shores, the island, the paths, the meadows, the hills and the tree groups as a simplified map from above. It is not a survey or a navigation map. No third-party photograph is reproduced.</p><p>Place facts: Deutsche Bundesgartenschau-Gesellschaft, <a href=\"https://www.bundesgartenschau.de/buga-iga/buga-berlin-1985\">BUGA Berlin 1985</a>; Bezirksamt Neukölln, <a href=\"https://www.berlin.de/ba-neukoelln/ueber-den-bezirk/sehenswertes/artikel.104470.php\">Britzer Garten</a> and <a href=\"https://www.berlin.de/ba-neukoelln/_assets/bilder/stadtentwicklungsamt/stadtplanung/britz-seine-geschichte-und-denkmale.pdf\">Britz, seine Geschichte und Denkmale</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "britzer-garten-map-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "britzer-garten-map-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "787bc5f1-8dbe-09c7-7c64-6c8614b11001"
   }
 ]
