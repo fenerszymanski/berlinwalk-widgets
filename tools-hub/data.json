@@ -12310,6 +12310,36 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_5b18dea655d7471085b923c4ad83e7ef~mv2.png",
       "cmsItemId": "bad99cf8-8c59-4bb4-bb91-d072e6911e08"
+    },
+    {
+      "slug": "berlin-groundwater-depth-check",
+      "title": "Berlin Groundwater Depth Check",
+      "lead": "Pick a part of Berlin and a dig depth and see on a cross-section whether the building site reaches the groundwater, has to pump it away through the pink pipes, or builds a sealed box instead.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-groundwater-depth-check/",
+      "embedHeight": 1250,
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "tags": [
+        "berlin groundwater",
+        "pink pipes",
+        "construction",
+        "kreuzberg",
+        "prenzlauer berg",
+        "living in berlin"
+      ],
+      "aliases": [
+        "berlin groundwater",
+        "berlin groundwater level",
+        "grundwasser berlin",
+        "pink pipes berlin",
+        "why are there pink pipes in berlin",
+        "berlin water table"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_b70e73ff5b9c4589ac12295aa60c049b~mv2.png",
+      "cmsItemId": "287384f6-5ea3-4c6a-b968-7032b4af421f"
     }
   ],
   "hubCategories": [

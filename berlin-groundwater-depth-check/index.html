@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Groundwater Depth Check</title>
+<meta name="description" content="Pick a part of Berlin and a dig depth and see on a cross-section whether the building site reaches the groundwater, which is when the pink pipes go up.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a2e; padding: 12px; }
+  .gw { border-radius: 16px; overflow: hidden; border: 1px solid #d5dde0; background: #f3f6f7; }
+  .gw-head { padding: 18px 18px 6px; }
+  .gw-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .gw-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .gw-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
+  fieldset { border: 0; padding: 10px 14px 0; min-width: 0; }
+  legend { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 7px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts label { position: relative; cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opts span { display: block; font-size: 12.5px; font-weight: 700; color: #1f2a2e; background: #fff; border: 2px solid #c3ced2; border-radius: 999px; padding: 8px 12px; min-height: 40px; line-height: 20px; }
+  .opts span small { font-weight: 600; color: #55646a; margin-left: 4px; }
+  .opts input:checked + span { background: #FFE600; border-color: #1f2a2e; color: #1f2a2e; }
+  .opts input:checked + span small { color: #1f2a2e; }
+  .opts input:focus-visible + span { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dde4e6; border-radius: 14px; padding: 12px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #e9eef0; }
+  .stage canvas { display: block; width: 100%; height: auto; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .stage svg text { font-family: Montserrat, sans-serif; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #1f2a2e; margin-top: 8px; }
+  .legend i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .verdict { font-family: 'Merriweather', Georgia, serif; font-size: 19px; line-height: 1.35; color: #1B5E20; margin: 2px 0 6px; }
+  .meter { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a2a5a; }
+  .txt { font-size: 13.5px; line-height: 1.65; color: #26343a; margin-top: 6px; }
+  .facts { list-style: none; margin-top: 10px; }
+  .facts li { display: grid; grid-template-columns: 118px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.5; padding: 6px 0; border-top: 1px solid #e6ecee; }
+  .facts li b { color: #123D18; }
+  .move { margin-top: 10px; font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1f2a2e; background: #FFF9C4; border-radius: 0 8px 8px 0; color: #1f2a2e; }
+  .foot { font-size: 11.5px; color: #3c4a50; padding: 0 18px 14px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+    fieldset { padding: 10px 8px 0; }
+    .opts span { font-size: 12px; padding: 7px 10px; }
+    .gw-head h1 { font-size: 18px; }
+    .facts li { grid-template-columns: 96px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="gw">
+  <div class="gw-head">
+    <span class="gw-kick">Under your street</span>
+    <h1>Does this dig hit the groundwater?</h1>
+    <p>Pick the part of Berlin and how deep the building site goes. The section shows where the water usually sits under that ground and whether the site has to pump it out, which is the moment the pink pipes go up.</p>
+  </div>
+  <fieldset>
+    <legend>Where is the site?</legend>
+    <div class="opts" id="areas" role="radiogroup"></div>
+  </fieldset>
+  <fieldset>
+    <legend>How deep does it dig?</legend>
+    <div class="opts" id="digs" role="radiogroup"></div>
+  </fieldset>
+  <div class="grid">
+    <div class="panel">
+      <h2>Cross-section</h2>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="640" height="440" aria-hidden="true"></canvas>
+        <svg id="ov" viewBox="0 0 640 440" aria-hidden="true"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:#d9b77a"></i>Dry ground</span><span><i style="background:none;border-top:2px dashed #1d5f8c;height:0"></i>Usual water range</span>
+        <span><i style="background:#4f97c9"></i>Wet sand below the water table</span>
+        <span><i style="background:#e2569b"></i>Pumped water pipe</span>
+      </div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <h2>What it means</h2>
+      <div class="meter" id="meter"></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="txt" id="txt"></p>
+      <ul class="facts" id="facts"></ul>
+      <p class="move" id="move"></p>
+    </div>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.GW_DATA;
+  var areaBox = document.getElementById('areas');
+  var digBox = document.getElementById('digs');
+  var state = { area: D.areas[1].id, dig: D.digs[1].id };
+
+  function opt(box, name, item, checked, note) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="' + name + '" value="' + item.id + '"' + (checked ? ' checked' : '') + '><span>' + item.label + (note ? '<small>' + note + '</small>' : '') + '</span>';
+    box.appendChild(l);
+  }
+  D.areas.forEach(function (a) { opt(areaBox, 'area', a, a.id === state.area, ''); });
+  D.digs.forEach(function (d) { opt(digBox, 'dig', d, d.id === state.dig, d.depth + ' m'); });
+
+  areaBox.addEventListener('change', function (e) { state.area = e.target.value; draw(); });
+  digBox.addEventListener('change', function (e) { state.dig = e.target.value; draw(); });
+
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var ov = document.getElementById('ov');
+  var W = 640, H = 440, TOP = 120, MAXD = 32;
+  var SCALES = [8, 12, 16, 24, 32, 40];
+  function y(m) { return TOP + (H - TOP - 24) * (m / MAXD); }
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; } return list[0]; }
+
+  function judge(a, d) {
+    var valley = a.max <= 7;
+    if (d.depth >= a.max && valley && d.depth >= 8) return 'trough';
+    if (d.depth >= a.max) return 'yes';
+    if (d.depth > a.min) return 'maybe';
+    return 'no';
+  }
+
+  function box(px, pb, pw, lw) {
+    ctx.strokeStyle = '#2f3a3e'; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(px, TOP); ctx.lineTo(px, pb); ctx.lineTo(px + pw, pb); ctx.lineTo(px + pw, TOP); ctx.stroke();
+  }
+
+  function draw() {
+    var a = find(D.areas, state.area), d = find(D.digs, state.dig);
+    var v = judge(a, d);
+    var need = Math.max(a.max, d.depth) + 2;
+    MAXD = SCALES[SCALES.length - 1];
+    for (var k = 0; k < SCALES.length; k++) { if (SCALES[k] >= need) { MAXD = SCALES[k]; break; } }
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, TOP);
+    g.addColorStop(0, '#dcebf3'); g.addColorStop(1, '#f2f6f8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, TOP);
+    ctx.fillStyle = '#9aa4a8'; ctx.fillRect(0, TOP - 8, W, 8);
+    ctx.fillStyle = '#c9b8a0'; ctx.fillRect(28, TOP - 78, 120, 70);
+    ctx.fillStyle = '#ffffff';
+    for (var r = 0; r < 2; r++) { for (var c = 0; c < 4; c++) { ctx.fillRect(40 + c * 27, TOP - 68 + r * 30, 14, 18); } }
+    ctx.fillStyle = '#d9b77a'; ctx.fillRect(0, TOP, W, H - TOP);
+    var wetTop = y(a.min), wetFull = y(a.max);
+    var wg = ctx.createLinearGradient(0, wetTop, 0, wetFull);
+    wg.addColorStop(0, 'rgba(79,151,201,0.30)'); wg.addColorStop(1, 'rgba(79,151,201,0.92)');
+    ctx.fillStyle = wg; ctx.fillRect(0, wetTop, W, wetFull - wetTop);
+    ctx.fillStyle = 'rgba(79,151,201,0.92)'; ctx.fillRect(0, wetFull, W, H - wetFull);
+    var px = 250, pw = 190, pb = y(d.depth);
+    if (v === 'yes' || v === 'maybe') {
+      // the pumped-down water around the pit
+      var cone = Math.min(pb + 10, H);
+      ctx.fillStyle = '#d9b77a';
+      ctx.beginPath();
+      ctx.moveTo(px - 130, wetTop);
+      ctx.quadraticCurveTo(px - 30, wetTop, px - 8, cone);
+      ctx.lineTo(px + pw + 8, cone);
+      ctx.quadraticCurveTo(px + pw + 30, wetTop, px + pw + 130, wetTop);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = '#f7f3ea'; ctx.fillRect(px, TOP, pw, pb - TOP);
+    box(px, pb, pw, v === 'trough' ? 12 : 4);
+    ctx.lineCap = 'round';
+    if (v === 'yes' || v === 'maybe') {
+      ctx.strokeStyle = '#5b6b72'; ctx.lineWidth = 3;
+      [px - 24, px + pw + 24].forEach(function (wx) { ctx.beginPath(); ctx.moveTo(wx, TOP - 10); ctx.lineTo(wx, Math.min(pb + 28, H - 4)); ctx.stroke(); });
+      ctx.strokeStyle = '#e2569b'; ctx.lineWidth = v === 'yes' ? 10 : 6;
+      ctx.beginPath();
+      ctx.moveTo(px - 24, TOP - 10); ctx.lineTo(px - 24, TOP - 34); ctx.lineTo(180, TOP - 34);
+      ctx.lineTo(180, 40); ctx.lineTo(14, 40);
+      ctx.moveTo(px + pw + 24, TOP - 10); ctx.lineTo(px + pw + 24, TOP - 34); ctx.lineTo(px - 24, TOP - 34);
+      ctx.stroke();
+    } else if (v === 'trough') {
+      // a small pump at the bottom of the sealed box, one short pipe to a container
+      ctx.fillStyle = '#4f97c9'; ctx.fillRect(px + 14, pb - 26, pw - 28, 18);
+      ctx.fillStyle = '#3d4a4f'; ctx.fillRect(px + pw - 46, pb - 44, 22, 22);
+      ctx.strokeStyle = '#e2569b'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(px + pw - 35, pb - 44); ctx.lineTo(px + pw - 35, TOP - 30); ctx.lineTo(px + pw + 70, TOP - 30); ctx.stroke();
+      ctx.fillStyle = '#7d8b91'; ctx.fillRect(px + pw + 70, TOP - 46, 58, 38);
+    }
+    ctx.lineCap = 'butt';
+    drawOverlay(a, d, v);
+    say(a, d, v);
+  }
+
+  function label(x, yy, t, size, fill, anchor) {
+    return '<text x="' + x + '" y="' + yy + '" font-size="' + size + '" text-anchor="' + (anchor || 'start') + '" fill="' + fill + '">' + t + '</text>';
+  }
+
+  function drawOverlay(a, d, v) {
+    var s = '';
+    var step = MAXD <= 12 ? 2 : (MAXD <= 24 ? 4 : 8);
+    for (var m = 0; m <= MAXD; m += step) {
+      s += '<line x1="604" x2="624" y1="' + y(m) + '" y2="' + y(m) + '" stroke="#1f2a2e" stroke-width="2"/>';
+      s += label(598, y(m) + 6, m + ' m', 17, '#1f2a2e', 'end');
+    }
+    s += '<line x1="624" x2="624" y1="' + y(0) + '" y2="' + y(MAXD) + '" stroke="#1f2a2e" stroke-width="2"/>';
+    [a.min, a.max].forEach(function (lv) {
+      s += '<line x1="0" x2="244" y1="' + y(lv) + '" y2="' + y(lv) + '" stroke="#1d5f8c" stroke-width="2.5" stroke-dasharray="8 6"/>';
+      s += '<line x1="446" x2="540" y1="' + y(lv) + '" y2="' + y(lv) + '" stroke="#1d5f8c" stroke-width="2.5" stroke-dasharray="8 6"/>';
+    });
+    s += label(12, Math.max(y(a.min) - 16, TOP + 20), 'Water at ' + a.min + ' to ' + a.max + ' m', 18, '#123f60');
+    s += '<line x1="250" x2="440" y1="' + y(d.depth) + '" y2="' + y(d.depth) + '" stroke="#8a2a5a" stroke-width="3"/>';
+    var dl = v === 'trough' ? TOP + 28 : ((y(d.depth) - TOP) > 44 ? y(d.depth) - 12 : Math.min(y(d.depth) + 24, H - 6));
+    s += label(v === 'trough' ? 320 : 345, dl, d.short + ', ' + d.depth + ' m', 18, '#6e1f47', 'middle');
+    if (v === 'yes' || v === 'maybe') s += label(194, 68, v === 'yes' ? 'To the sewer or the river' : 'Only if the water is high', 17, '#6e1f47');
+    if (v === 'trough') s += label(470, TOP - 54, 'Leftover water only', 16, '#6e1f47', 'middle');
+    ov.innerHTML = s;
+  }
+
+  function say(a, d, v) {
+    var M = D.verdicts[v];
+    document.getElementById('meter').textContent = M.meter;
+    document.getElementById('verdict').textContent = M.title;
+    document.getElementById('txt').textContent = M.text.replace('{depth}', d.depth).replace('{min}', a.min).replace('{max}', a.max).replace('{area}', a.label);
+    document.getElementById('facts').innerHTML =
+      '<li><b>Ground here</b><span>' + a.ground + '</span></li>' +
+      '<li><b>Water depth</b><span>Usually about ' + a.min + ' to ' + a.max + ' m below the street</span></li>' +
+      '<li><b>The dig</b><span>' + d.note + '</span></li>';
+    document.getElementById('move').textContent = v === 'no' ? D.moves.no : a.move;
+    document.getElementById('foot').textContent = D.foot;
+  }
+
+  draw();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

@@ -15187,5 +15187,39 @@
         "a": "Take tram **M10** or **12** to **Wolliner Straße** or **Friedrich-Ludwig-Jahn-Sportpark**, or walk about **10 minutes** from **U2 Eberswalder Straße**. The **Berlin Wall Memorial** on Bernauer Straße is about **15 minutes** on foot to the west."
       }
     ]
+  },
+  "berlin-groundwater": {
+    "title": "Berlin Groundwater - FAQ",
+    "subtitle": "How deep the water is under your part of Berlin, and what the pink pipes do with it.",
+    "items": [
+      {
+        "q": "How deep is the groundwater in Berlin?",
+        "a": "It depends on where you are. In the glacial valley that runs through the centre, the **Urstromtal**, the Senate's 2020 Umweltatlas puts most of the ground at **2 to 7 metres** above the water table. On the **Barnim** and **Teltow** plateaus it is usually **10 to 30 metres** down. About **10 percent** of Berlin has groundwater less than 2 metres down."
+      },
+      {
+        "q": "Why are there pink pipes in Berlin?",
+        "a": "They carry **groundwater** pumped out of building sites. Where a pit reaches the water table, wells around it pump the water down so the pit stays dry, and the above-ground pipes take that water to a **sewer**, a **storm drain** or a **river or canal**."
+      },
+      {
+        "q": "Which parts of Berlin get the most pink pipes?",
+        "a": "The valley ground: **Mitte**, flat **Kreuzberg**, **Moabit**, **Friedrichshain** towards the Spree, **north Neukölln** and the old town of **Spandau**. On plateau ground such as **Prenzlauer Berg**, **Tempelhof** and **Zehlendorf** a normal basement usually stays above the water."
+      },
+      {
+        "q": "Is the water in the pink pipes clean?",
+        "a": "It is groundwater, not sewage, but it is **not drinking water**. Before it may go into a storm drain or a waterway it has to meet limits, for example **2 milligrams of iron per litre**, so sites usually run it through **settling tanks and filters** first."
+      },
+      {
+        "q": "Do building sites pay for the groundwater they pump?",
+        "a": "Yes. Berlin charges a **groundwater abstraction fee** of **31 cents per cubic metre**, with the first **6,000 cubic metres** a year free. The pumping also needs a permit from the **Wasserbehörde** of the Senate environment department."
+      },
+      {
+        "q": "Why are the pipes pink?",
+        "a": "The colour has nothing to do with the water. The pipe firms paint them in their own colours, and **Pollems**, which supplies most of the pink ones, says it chose pink in the **1990s** because children like it. Blue pipes are usually another firm's."
+      },
+      {
+        "q": "How long do the pink pipes stay?",
+        "a": "There is **no official average**. Each pit is usually pumped for **weeks or months**, but a pipe line can stay on a street for **years** when one building site follows another."
+      }
+    ]
   }
 }

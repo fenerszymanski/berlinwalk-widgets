@@ -548,6 +548,12 @@
       "figure": "1",
       "line": "open line is all the ring of houses leaves you from the Peace Column on Mehringplatz: north, up Friedrichstra&szlig;e.",
       "tool": "mehringplatz-ring-dial"
+    },
+    "berlin-groundwater": {
+      "shelf": "wohnung",
+      "figure": "2 to 7 m",
+      "line": "is how far down the water sits under most of central Berlin, and 15 to 30 m under Prenzlauer Berg, which is why only some streets get pink pipes.",
+      "tool": "berlin-groundwater-depth-check"
     }
   }
 }

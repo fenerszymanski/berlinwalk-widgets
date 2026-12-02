@@ -14005,6 +14005,36 @@
       "hasVisualLayer": true,
       "flatChipCard": false,
       "pageErrors": []
+    },
+    "berlin-groundwater-depth-check": {
+      "slug": "berlin-groundwater-depth-check",
+      "addedAt": "2026-12-02",
+      "measuredBy": "rendered",
+      "signals": {
+        "svgShapeNodes": 23,
+        "svgCount": 1,
+        "canvas": 1,
+        "contentImages": 0,
+        "mapLibrary": false,
+        "range": 0,
+        "dateInput": 0,
+        "radio": 13,
+        "checkbox": 0,
+        "select": 0,
+        "textInput": 0,
+        "buttons": 0,
+        "ariaPressed": 0,
+        "tables": 0,
+        "details": 0,
+        "textLength": 1421
+      },
+      "inputModel": "single-choice",
+      "stateProgression": "replace-on-pick",
+      "outputModel": "plotted-position",
+      "visualGrammar": "canvas",
+      "hasVisualLayer": true,
+      "flatChipCard": false,
+      "pageErrors": []
     }
   }
 }
