@@ -9,6 +9,7 @@ import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
 import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=baby-sizes-20261129-v1';
+import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzzle-notify-20261202-v1';
 let recommendations,translations,exploreImages,listingOrder=null;
 // Personalised aerial pages (1928, 1979, house poster), 30 Nov 2026, Yusuf: the folded options block had an older, longer label. One word per language, change it here.
 export const MORE_OPTIONS_LABEL=Object.freeze({en:'Customise',de:'Anpassen'});
@@ -476,9 +477,12 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(usedLinks.has(target.href))target=ps.every(p=>p.categoryIds?.includes('print')||p.categoryIds?.includes('digital'))?{href:this.storeHref('print'),label:'All posters'}:null;
   if(target&&usedLinks.has(target.href))target=null;
   if(target)usedLinks.add(target.href);
+  // 2 Dec 2026 (Yusuf: "koyalım"): the 1928 and 1979 pages show ONE "notify me" card for the 1000-piece puzzle in the last of the four places of this row, in both A/B arms alike (puzzle-notify.js).
+  const cards=kind==='similar'?puzzleRow(ps,{productId:product.id,german:this.campaignGerman(),assetUrl:name=>this.productMedia(name)}):ps;
+  if(cards!==ps){puzzleLoadSwitch(this);armPuzzle(this);}
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${ps.map(p=>this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:
