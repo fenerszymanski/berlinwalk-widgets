@@ -463,22 +463,22 @@ export const eraPanelHtml = ({german = false, tapped = false, link = '#'} = {}) 
 // (api.digitalPrice, live copy), never a literal. Homes are out of scope. The tick belongs to one spot and one set of print choices (addFileKey): change them and the box is empty again.
 export const ADDFILE_TEXT = Object.freeze({en: price => `Also add the digital file of this sheet (JPG + PDF) · ${price}`, de: price => `Auch die digitale Datei dieses Blatts dazu (JPG + PDF) · ${price}`});
 export const addFileOffered = (state, api) => api?.sw?.addfile === true && !isHomes(state) && !ysDigital(state) && api.digital === true && Number.isFinite(api.digitalPrice) && api.digitalPrice > 0;
-export const addFileKey = state => [state.lat, state.lon, ysLayout(state), ysColour(state), state.format || 'poster'].join('|');
-export const addFileWanted = (state, api) => addFileOffered(state, api) && state.addFile === true && state.addFileKey === addFileKey(state);
+export const addFileKey = (state, colour = ysColour) => [state.lat, state.lon, ysLayout(state), colour(state), state.format || 'poster'].join('|');
+export const addFileWanted = (state, api, colour) => addFileOffered(state, api) && state.addFile === true && state.addFileKey === addFileKey(state, colour);
 export const addFileLabel = (price, german = false) => ADDFILE_TEXT[german ? 'de' : 'en'](german ? deMoney(price) : euro(price));
 // Puts the row into each place once (`before` = the element it goes in front of, or null for the end), keeps every row in step with `state`, takes them out when the file cannot be offered, and
 // counts addfile-shown once per page load when a row is really on screen (`visible()`). Returns whether the file is offered.
-export function syncAddFile(host, state, api, places, visible = () => true) {
+export function syncAddFile(host, state, api, places, visible = () => true, colour) {
   const offered = addFileOffered(state, api);
   if (!offered) { host.querySelectorAll('.ys-addfile').forEach(row => row.remove()); return false; }
-  const german = mailLocale() === 'de', text = addFileLabel(api.digitalPrice, german), wanted = addFileWanted(state, api);
+  const german = mailLocale() === 'de', text = addFileLabel(api.digitalPrice, german), wanted = addFileWanted(state, api, colour);
   for (const {el, before = null} of places) {
     if (!el || el.querySelector(':scope > .ys-addfile')) continue;
     const holder = document.createElement('template');
     holder.innerHTML = `<label class="ys-addfile"><input type="checkbox" data-ys-addfile><span data-ys-addfile-t></span></label>`;
     const row = holder.content.firstElementChild;
     row.querySelector('input').addEventListener('change', event => {
-      state.addFile = event.target.checked; state.addFileKey = addFileKey(state);
+      state.addFile = event.target.checked; state.addFileKey = addFileKey(state, colour);
       if (state.addFile) api.track?.('addfile-on');
       host.querySelectorAll('.ys-addfile input').forEach(box => { box.checked = state.addFile === true; });
     });

@@ -463,7 +463,7 @@
   const dataTools = importStoreModule(new URL('store-data.js',base).href);
   let ysT1Asked = false;   // A/B test 1: the switch file is read once per document
   const getResources = dataTools.then(({shareSuccessful,readStoreJson}) => shareSuccessful(() => Promise.all([
-    importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
+    importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')+'&rev=ys1979-audit-fixes-20261202'),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?new URL('data/presentation.json',base).href:asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
     importStoreModule(new URL('../../js/store-navigation.js?v=house-shelves-20261201-v1',base).href),
@@ -885,9 +885,10 @@
       return this.ysApi1928;
     }
     set ysApi(value) {if(this.ysIsHouse?.())this.ysApiHouse=value;else if(this.ysIs1979())this.ysApi1979=value;else this.ysApi1928=value;}
-    ensureYs1979(early=false) {
-      if(this.ysMod1979||!this.ysMod1928||!(this.ysIs1979()||(early&&this.ysEarly1979())))return Promise.resolve();
-      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')).then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
+    isYs1979Line(line) {return [YS1979.posterId,YS1979.digitalId,YS1979.framedId,YS1979.canvasId].includes(line.productId);}
+    ensureYs1979(early=false, forCart=false) {
+      if(this.ysMod1979||!this.ysMod1928||!(forCart||this.ysIs1979()||(early&&this.ysEarly1979())))return Promise.resolve();
+      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys1979-audit-fixes-20261202').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
       // Fetched early for the loading view only: a failure there is not a failure of the page (the context asks again, and fails properly, once Wix has answered).
       return early&&!this.ysIs1979()?this.ysLoad1979.catch(()=>{}):this.ysLoad1979;
     }
@@ -1510,12 +1511,18 @@
       }
       const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&/^\d+ months$/.test(item.value)&&(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman())?item.value.replace(' months',' Monate'):item.value)}</span></p>`;
       const details=fields.find(f=>f.title==='Print details (set by the map)'),address=fields.find(f=>f.title==='Address or place in Berlin');
-      const parsed=details&&this.ysMod?.parsePrintDetails?.(String(details.value));
+      const base=this.ysMod1928, parsed=details&&base?.parsePrintDetails(String(details.value));
       if(!parsed)return fields.map(raw).join('');
-      const {lat,lon}=parsed,coords=this.ysMod.coordsText(lat,lon),names=this.ysMod.optionNames(parsed);if([YS1979.posterId,YS1979.digitalId,YS1979.framedId,YS1979.canvasId].includes(line.productId))names.layout=parsed.layout==='1928-only'?'1979 only':'1979 & today';   // the layout KEY stays 1928-only (the generator's word), only the label says 1979
+      const is1979=this.isYs1979Line(line);
+      if(is1979&&!this.ysMod1979&&!this.ysLoad1979){
+        this.ensureYs1979(false,true).then(()=>{if(this.isConnected)this.render();},()=>{});
+      }
+      const optionModule=is1979?this.ysMod1979:base;
+      const coords=base.coordsText(parsed.lat,parsed.lon);
+      const names=optionModule?.optionNames(parsed,false);
       const row=(label,value,mine=true)=>`<p class="meta line-custom"><strong>${label}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;   // mine: the customer's own text, never translated
       const place=[parsed.title,parsed.area].filter(Boolean).join(' · ');
-      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+row('Layout',names.layout,false)+row('Colour',names.colour,false)+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(raw).join('');
+      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+(names?row('Layout',names.layout,false)+row('Colour',names.colour,false):'')+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(raw).join('');
     }
     // ---- 1928 multi-buy: count, titles, progress line, "+ Add another address" (9 Nov 2026) ----
     ysMultiLines() {return (this.cart?.lines||[]).filter(line=>YS_MULTI_IDS.includes(line.productId));}

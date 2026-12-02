@@ -250,7 +250,12 @@ export function createYs1979(base, profile) {
     titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
   const T = () => textFor(isGerman());
   const layoutLabel = key => T().layouts[key] || PRINT_OPTIONS_1979.layouts[key];
-  const optionNames = state => ({layout: layoutLabel(ysLayout(state)), colour: PRINT_OPTIONS_1979.themes[ysColour1979(state)].name});
+  const optionNames = (state, german = isGerman()) => ({
+    layout: textFor(german).layouts[ysLayout(state)],
+    colour: PRINT_OPTIONS_1979.themes[ysColour1979(state)].name,
+  });
+  const addFileKey = state => base.addFileKey(state, ysColour1979);
+  const addFileWanted = (state, api) => base.addFileWanted(state, api, ysColour1979);
   const formatLabel = { poster: 'Poster', framed: 'Framed print', canvas: 'Canvas print' };
   const ysProductId = state => {
     if (ysDigital(state)) return profile.digitalId;
@@ -362,11 +367,16 @@ export function createYs1979(base, profile) {
     const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
     const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
     const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
-    const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'MASSTAB 1:1' : 'SAME SCALE';
+    const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'GLEICHER MASSSTAB' : 'SAME SCALE';
     const fallbackLine = de ? 'Gleicher Ausschnitt, gleicher Maßstab.' : 'Same ground, same scale.';
+    const optionImage = (colour, layout) => {
+      const url = new URL(`./assets/options-1979/${colour}-${layout}${de ? '-de' : ''}.jpg`, import.meta.url);
+      if (de && layout === 'then-now') url.searchParams.set('v', '1979-scale-20261202');
+      return url.href;
+    };
     const sampleUrl = () => (!de && ysColour1979(state) === DEFAULT_COLOUR && ysLayout(state) === 'then-now'
       ? api.sample
-      : new URL(`./assets/options-1979/${ysColour1979(state)}-${ysLayout(state)}${de ? '-de' : ''}.jpg`, import.meta.url).href);
+      : optionImage(ysColour1979(state), ysLayout(state)));
     visual.innerHTML = `<style>${ZOOM_1979_CSS}</style><div class="ys-visual ys-visual-1979">
       <button type="button" class="ys-hzoom" data-ys-zoom aria-label="${escape(T().zoom)}" title="${escape(T().zoom)}">${ZOOM_ICON}</button>
       <div class="ys-stage" data-ys-v4="1">
@@ -448,7 +458,7 @@ export function createYs1979(base, profile) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster', 'Poster', true], ['framed', 'Framed', api.framed], ['canvas', 'Canvas', api.canvas], ['digital', 'Digital file', api.digital]].filter(([, , available]) => available).map(([key, label]) => `<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format || 'poster') === key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" src="${new URL(`./assets/options-1979/mist-${key}${de ? '-de' : ''}.jpg`, import.meta.url).href}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
+      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" src="${optionImage('mist', key)}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
       <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span><div class="ys-swatches ys-swatches-1979" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS_1979.themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${key === ysColour1979(state)}" style="--swatch:rgb(${t.main.join(',')});--paper:rgb(${t.bg.join(',')});--accent:rgb(${t.accent.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
@@ -675,7 +685,9 @@ export function createYs1979(base, profile) {
     wireMail1979(host, state, api, {assetId: base.MAIL_ASSET_1979, ready: () => readyToCheck(state) && state.cover === 'ok'});
     function paintAddFile() {
       const form = host.querySelector('.ys-optform');
-      base.syncAddFile(host, state, api, [{el: form, before: null}], () => !!state.lat && state.cover === 'ok' && !recActive(state));
+      if (state.addFile && state.addFileKey !== addFileKey(state)) state.addFile = false;
+      base.syncAddFile(host, state, api, [{el: form, before: null}],
+        () => !!state.lat && state.cover === 'ok' && !recActive(state), ysColour1979);
     }
     api.swPaint = () => { if (host.isConnected) { paintMailBox(); paintAddFile(); } };
     const onOldPhoto = ({kind, share, alt}) => {
@@ -956,5 +968,5 @@ export function createYs1979(base, profile) {
 
   return Object.freeze({...base, PRINT_OPTIONS: PRINT_OPTIONS_1979, YS_PRODUCT_ID: profile.posterId, YS_DIGITAL_ID: profile.digitalId, YS_FRAMED_ID: profile.framedId, YS_CANVAS_ID: profile.canvasId,
     ysColour: ysColour1979, buildCustomText: buildCustomText1979, mailPreview: mailPreview1979, spotFromPreview: spotFromPreview1979, movePoint: movePoint1979, urlToday: urlToday1979,
-    ysProductId, readyToAdd, recActive, optionNames, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979, placeChipsShown, PLACE_CHIP_LANGUAGES});
+    ysProductId, readyToAdd, recActive, optionNames, addFileKey, addFileWanted, mountConfigurator, oldBox, captionFor, EMPTY_LIMIT, profile, textFor, isGerman, classifySide, spotFragment, loadSides, PLACES_1979, placeChipsShown, PLACE_CHIP_LANGUAGES});
 }
