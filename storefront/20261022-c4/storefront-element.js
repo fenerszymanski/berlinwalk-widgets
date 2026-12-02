@@ -888,7 +888,7 @@
     isYs1979Line(line) {return [YS1979.posterId,YS1979.digitalId,YS1979.framedId,YS1979.canvasId].includes(line.productId);}
     ensureYs1979(early=false, forCart=false) {
       if(this.ysMod1979||!this.ysMod1928||!(forCart||this.ysIs1979()||(early&&this.ysEarly1979())))return Promise.resolve();
-      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys1979-audit-fixes-20261202').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
+      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys1979-audit-fixes-20261202-v2').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
       // Fetched early for the loading view only: a failure there is not a failure of the page (the context asks again, and fails properly, once Wix has answered).
       return early&&!this.ysIs1979()?this.ysLoad1979.catch(()=>{}):this.ysLoad1979;
     }

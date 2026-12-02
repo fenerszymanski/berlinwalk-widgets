@@ -629,7 +629,13 @@ export function createYs1979(base, profile) {
       if (!state.lat) { const exImg = $('example')?.querySelector('img'); if (exImg) exImg.src = sampleUrl(); }
     }
     host.querySelectorAll('[data-ys-layout]').forEach(b => b.addEventListener('click', () => { if (state.layout === b.dataset.ysLayout) return; state.layout = b.dataset.ysLayout; api.track?.('layout-' + state.layout); paintOptions(); if (state.lat) showPoint(true); }));
-    host.querySelectorAll('[data-ys-colour]').forEach(b => b.addEventListener('click', () => { if (state.colour === b.dataset.ysColour) return; state.colour = b.dataset.ysColour; api.track?.('colour-' + state.colour); paintOptions(); }));
+    host.querySelectorAll('[data-ys-colour]').forEach(button => button.addEventListener('click', () => {
+      if (state.colour === button.dataset.ysColour) return;
+      state.colour = button.dataset.ysColour;
+      api.track?.('colour-' + state.colour);
+      paintOptions();
+      paintAddFile();
+    }));
     queueMicrotask(paintOptions);
     let fontsReady = null;
     const ensureFonts = () => {
