@@ -2,7 +2,7 @@ import { openRegistry } from './tree/pipeline/snapshot.mjs';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
 import { loadPosterState, geographicCoordinates, posterText } from './tree/poster/poster-model.mjs';
 import { renderPoster } from './tree/poster/poster-renderer.mjs';
-import { APPROVED_DESIGN, encodeTreeMatch, MARKETING_TEXT, MARKETING_VERSION, FRAMES, PAPERS, printName, PROOF, TREE_FIELDS, treeFormat, treeIdentity } from './tree/contract.js';
+import { APPROVED_DESIGN, encodeTreeMatch, MARKETING_TEXT, MARKETING_VERSION, FRAMES, PAPERS, printName, PROOF, TREE_FIELDS, TREE_PATH, treeFormat, treeIdentity } from './tree/contract.js';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
 const CSS = new URL('./tree/berlin-tree.css', import.meta.url).href;
@@ -15,7 +15,7 @@ const T = {
     email:'Email address', send:'Send me my tree', privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
     fileNote:'30 × 40 cm PDF and JPG, sent by email after payment.',
-    poster:'Unframed print', framed:'Framed print', digital:'Digital file', black:'Black', white:'White', natural:'Natural wood',
+    poster:'Unframed print', framed:'Framed print', digital:'Digital file', printed:'Printed poster', black:'Black', white:'White', natural:'Natural wood',
     add:'Add to cart', map:'Open the map', date:'Register retrieved', results:'Your match', stats:['Height','Trunk girth','Crown width'],
     genusMissing:'Genus unrecorded', districtEmpty:'There’s no entry for that year in this district.', berlinEmpty:'There are no Berlin entries for that year.', searchBerlin:'Search all of Berlin',
     chooseStreet:'Select a street from the list, including its district.', wait:'Looking in the register…', unavailable:'I couldn’t read the tree register. Please try again.',
@@ -39,7 +39,7 @@ const T = {
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
     papers:{'Premium Matte':'Premium matt','Classic Matte':'Klassisch matt','Museum-Quality Matte':'Matt in Museumsqualität','Premium Semi-Gloss':'Premium seidenglänzend','Classic Semi-Gloss':'Klassisch seidenglänzend','Fine Art':'Fine Art'},
     fileNote:'PDF und JPG in 30 × 40 cm, per E-Mail nach der Zahlung.',
-    poster:'Druck ohne Rahmen', framed:'Gerahmter Druck', digital:'Digitale Datei', black:'Schwarz', white:'Weiß', natural:'Naturholz',
+    poster:'Druck ohne Rahmen', framed:'Gerahmter Druck', digital:'Digitale Datei', printed:'Gedrucktes Poster', black:'Schwarz', white:'Weiß', natural:'Naturholz',
     add:'In den Warenkorb', map:'Karte öffnen', date:'Kataster abgerufen', results:'Dein Ergebnis', stats:['Höhe','Stammumfang','Kronenbreite'],
     genusMissing:'Gattung nicht erfasst', districtEmpty:'Für dieses Jahr gibt es in diesem Bezirk keinen Eintrag.', berlinEmpty:'Für dieses Jahr gibt es in Berlin keinen Eintrag.', searchBerlin:'Ganz Berlin durchsuchen',
     chooseStreet:'Wähle die Straße mit dem passenden Bezirk aus der Liste.', wait:'Ich suche im Baumkataster…', unavailable:'Das Baumkataster war nicht erreichbar. Versuch es noch einmal.',
@@ -71,6 +71,10 @@ function galleryHtml(t,lock) {
 export const treeHtml = ({ german, early = false }) => {
   const language = german ? 'de' : 'en';
   const t = T[language], lock = early ? 'disabled' : '';
+  const digitalPage = /-digital-file\/?$/.test(location.pathname);
+  const familyPath = (german ? '/de' : '') + TREE_PATH;
+  const alternate = digitalPage ? 'poster' : 'digital';
+  const alternatePath = familyPath + (digitalPage ? '' : '-digital-file');
   return `<link rel="stylesheet" href="${CSS}">
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top">
@@ -91,6 +95,7 @@ export const treeHtml = ({ german, early = false }) => {
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
       <p class="bt-date bt-register-date" data-bt-date aria-live="off"></p>
+      <p class="bt-date" data-bt-format-link="${alternate}" hidden><a class="bt-link" href="${alternatePath}">${digitalPage ? t.printed : t.digital}</a></p>
     </div>
     <div class="bt-art"><img data-bt-example src="${assetURL(german?'example.jpg':'example-en.jpg')}" width="900" height="1200" alt="${t.sample}"><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div>
   </div>
@@ -158,6 +163,7 @@ export function mountTree(host, app) {
   const resultBox = $('[data-bt-result]'), emailBox = $('[data-bt-mail]'), giftBox = $('[data-bt-gift]');
   const emailForm = $('[data-bt-mail-form]'), gift = $('[data-bt-gift-form]');
   const formats = gift.elements.format, frames = gift.elements.frame, papers = gift.elements.paper, purchase = gift.querySelector('[type=submit]');
+  const alternateFormatLink = $('[data-bt-format-link]');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const roomVideo=host.querySelector('.bt-gallery video');
@@ -332,6 +338,7 @@ export function mountTree(host, app) {
     const inventory=app.variants(), key=JSON.stringify(inventory);
     if(key!==inventoryKey){
       inventoryKey=key;
+      alternateFormatLink.hidden=!treeFormat(inventory,alternateFormatLink.dataset.btFormatLink).length;
       const pathname=location.pathname.replace(/\/$/,'');
       const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital':'framed';
       const previous=formats.value||initial;
