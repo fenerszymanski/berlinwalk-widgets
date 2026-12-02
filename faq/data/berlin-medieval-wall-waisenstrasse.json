@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "slug": "berlin-medieval-wall-waisenstrasse",
+  "key": "berlin-medieval-wall-waisenstrasse",
+  "config": {
+    "title": "Berlin medieval wall walk FAQ",
+    "subtitle": "Choose the surviving wall alone or add the Spree, with three stops on the old city's edge.",
+    "items": [
+      {
+        "q": "Where is the medieval city wall in Berlin?",
+        "a": "A standing fragment survives between **Waisenstraße and Littenstraße** in Mitte. Approach from Klosterstraße via Parochialstraße."
+      },
+      {
+        "q": "How old is the stone wall?",
+        "a": "The Berlin monument record dates the early fortification to the second half of the 13th century and describes subsequent work in brick."
+      },
+      {
+        "q": "Is this the Berlin Wall?",
+        "a": "This masonry is from the medieval city fortifications. The former Berlin Wall belongs to Berlin's twentieth-century division."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where is the medieval city wall in Berlin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standing fragment survives between Waisenstraße and Littenstraße in Mitte. Approach from Klosterstraße via Parochialstraße."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How old is the stone wall?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Berlin monument record dates the early fortification to the second half of the 13th century and describes subsequent work in brick."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this the Berlin Wall?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This masonry is from the medieval city fortifications. The former Berlin Wall belongs to Berlin's twentieth-century division."
+        }
+      }
+    ]
+  }
+}

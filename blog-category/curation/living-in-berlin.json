@@ -560,6 +560,12 @@
       "figure": "810 hectares",
       "line": "of Grunewald around Grunewaldsee are an off-leash dog zone, while Schlachtensee and Krumme Lanke stay quieter inside zone AB.",
       "tool": "grunewald-trail-gate-finder"
+    },
+    "berlin-building-file-bauakte": {
+      "shelf": "wohnung",
+      "figure": "3 district offices",
+      "line": "explain how to request a building file in Mitte, Friedrichshain-Kreuzberg and Treptow-Koepenick.",
+      "tool": "berlin-building-file-guide"
     }
   }
 }

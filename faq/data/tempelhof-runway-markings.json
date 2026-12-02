@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "slug": "tempelhof-runway-markings",
+  "key": "tempelhof-runway-markings",
+  "config": {
+    "title": "Tempelhof runway decoder FAQ",
+    "subtitle": "Face east or west to see how the two former runways change names.",
+    "items": [
+      {
+        "q": "Which runway is 09L?",
+        "a": "On Tempelhof's historical aerodrome chart, **09L** is the west end of the northern runway. You face east to read it in the pilot's direction."
+      },
+      {
+        "q": "Why does 09L become 27R?",
+        "a": "You face the opposite way and read the other end. The runway that was on the left becomes the one on the right."
+      },
+      {
+        "q": "Which entrance should I use to see the runways?",
+        "a": "Use **Tempelhofer Damm** for the west side and **Oderstraße** for the east side. Focus on one end if you want a short walk."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which runway is 09L?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Tempelhof's historical aerodrome chart, 09L is the west end of the northern runway. You face east to read it in the pilot's direction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does 09L become 27R?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You face the opposite way and read the other end. The runway that was on the left becomes the one on the right."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which entrance should I use to see the runways?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Tempelhofer Damm for the west side and Oderstraße for the east side. Focus on one end if you want a short walk."
+        }
+      }
+    ]
+  }
+}

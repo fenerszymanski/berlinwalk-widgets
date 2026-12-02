@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "slug": "berlin-building-file-bauakte",
+  "key": "berlin-building-file-bauakte",
+  "config": {
+    "title": "Berlin building file guide FAQ",
+    "subtitle": "Choose your reason for looking, find district instructions and explore an example courtyard plan.",
+    "items": [
+      {
+        "q": "Can a tenant request a Berlin Bauakte?",
+        "a": "Ask the district office what documents it expects, then ask the owner or their management company for the specified permission."
+      },
+      {
+        "q": "What does a Bauakte contain?",
+        "a": "An archive can hold plans and documents from building applications and changes. What survives varies by property."
+      },
+      {
+        "q": "How do I read a Berlin courtyard plan?",
+        "a": "Locate the street front and the main stair. Then follow the side wing and yard. Check the sheet date before comparing it with another version."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a tenant request a Berlin Bauakte?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ask the district office what documents it expects, then ask the owner or their management company for the specified permission."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a Bauakte contain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An archive can hold plans and documents from building applications and changes. What survives varies by property."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I read a Berlin courtyard plan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Locate the street front and the main stair. Then follow the side wing and yard. Check the sheet date before comparing it with another version."
+        }
+      }
+    ]
+  }
+}
