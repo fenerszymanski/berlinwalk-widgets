@@ -88,7 +88,13 @@ export const DESIGN2_TEXT = Object.freeze({
   "Clothing": "Kleidung",
   "Three Berlin designs. Classic and Premium unisex T-shirts, made to order.": "Drei Berlin-Motive. Classic- und Premium-Unisex-T-Shirts, auf Bestellung gefertigt.",
   "Shop Clothing": "Kleidung ansehen",
-  "All T-shirts": "Alle T-Shirts"
+  "All T-shirts": "Alle T-Shirts",
+  "Need it sooner?": "Brauchst du es früher?",
+  "Too late for Christmas?": "Zu spät für Weihnachten?",
+  "Gift voucher": "Geschenkgutschein",
+  "Poster (before Christmas)": "Poster (vor Weihnachten)",
+  "Sent by email within 24 hours.": "Per E-Mail innerhalb von 24 Stunden.",
+  "Christmas delivery is no longer expected.": "Eine Lieferung vor Weihnachten ist nicht mehr zu erwarten."
 });
 // German layer for the 1928 page (30 Oct 2026, press launch). Loaded with ?lang=de (a /de/ page gets it too). It rewrites visible text inside the
 // storefront's shadow root and never touches cart, price or order logic, so a miss simply leaves that string in English.

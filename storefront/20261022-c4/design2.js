@@ -1,9 +1,9 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-text-cuts-20261130-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-delivery-rescue-20261201-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-words-20261201-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-delivery-rescue-20261201-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=premium-totes-20261124-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -1015,6 +1015,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
 
   const strong=rw?.querySelector('.rw-delivery strong')?.textContent.trim()||'';
   const christmas=rw?.querySelector('.rw-christmas')?.textContent.trim()||'';
+  const christmasLate=rw?.querySelector('.rw-christmas-late')?.textContent.trim()||'';
   const rwSub=rw?.querySelector('.rw-delivery .rw-sub')?.textContent.trim()||'';
   const shipTile=rw?.querySelector('.rw-tile')?.textContent.trim()||'';
   const rwDig=rw?.querySelector('.rw-digital');
@@ -1030,6 +1031,8 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   }
   const isYs=!!root.querySelector(at+'.ys-layout');
   const de=this.campaignGerman();
+  const berlinDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const festive=berlinDate<='2026-12-26';
 
   // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
   const earlyMounted=at===LOADING_VIEW&&!!this.ysMod1979&&!!root.querySelector(at+'[data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"])'),ysm=earlyMounted?this.ysMod1979:this.ysMod;
@@ -1038,13 +1041,13 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(mounted1979){
    const delivery=de?'Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.':ysm.MOUNTED_DELIVERY;
    const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':ysm.MOUNTED_CHRISTMAS;
-   const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:'';
+   const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:(festive?`<span data-ys1979-christmas-late>${esc(this.d2text('Christmas delivery is no longer expected.'))}</span>`:'');
    rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>`;
   }else if(strong){
    const returnLine=isYs
     ?(buyBox.querySelector('.ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||root.querySelector(at+'.bw-acc-details .ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||(de?'Für dich gefertigt · Rückgabe nur bei Mängeln.':'Made for you, so no returns for a change of mind. Faulty prints replaced free.'))
     :(root.querySelector(at+'.bw-acc-details .ys-trust li:last-child')?.textContent.trim()||buyBox.querySelector('.ys-trust li:last-child')?.textContent.trim()||(de?'14 Tage Widerrufsrecht für Verbraucher':'14-day right of withdrawal for consumers'));
-   const subParts=[christmas,rwSub].filter(Boolean).join(' · ');
+   const subParts=[christmas||christmasLate,rwSub].filter(Boolean).join(' · ');
    rows=[
     `<div class="bw-del-row">${ZALANDO_ICONS.truck}<div><strong>${esc(strong)}</strong>${subParts?`<span>${esc(subParts)}</span>`:''}</div></div>`,
     shipTile?`<div class="bw-del-row">${ZALANDO_ICONS.box}<div><span>${esc(shipTile)}</span></div></div>`:'',
@@ -1058,8 +1061,38 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   }else if(plain){
    rows=`<div class="bw-del-row">${ZALANDO_ICONS.mail}<div><span>${esc(plain)}</span></div></div>`;
   }
+  const rescue=this.bwDeliveryRescueHtml?.(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive})||'';
   const paymentLabel=de?'Sichere Kartenzahlung':'Secure card checkout';
-  card.innerHTML=`<div class="bw-del-row bw-payment-row">${ZALANDO_ICONS.lock}<div><strong>${paymentLabel}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div></div>${rows}`;
+  const html=`<div class="bw-del-row bw-payment-row">${ZALANDO_ICONS.lock}<div><strong>${paymentLabel}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div></div>${rows}${rescue}`;
+  if(card.__bwHtml!==html||!card.firstElementChild){card.__bwHtml=html;card.innerHTML=html;}
+ };
+ P.bwDeliveryRescueHtml=function(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive}){
+  if((at===LOADING_VIEW&&!earlyMounted)||!isYs)return '';
+  const root=this.shadowRoot;if(!root)return '';
+  const isDigital=!!rwDig||(!strong&&!mounted1979&&(this.ys?!!this.ysMod?.ysDigital?.(this.ys):this.productAlias()?.format==='digital'));
+  if(isDigital)return '';
+  const is1979=!!earlyMounted||!!this.ysIs1979?.(),isHouse=!!this.ysIsHouse?.(),isHomes=Number(this.ys?.homesCount)>1,is1928Single=!is1979&&!isHouse&&!isHomes;
+  const isMounted=mounted1979||!!this.ysMod?.ysMounted?.(this.ys||{});
+  const isLate=mounted1979?(!ysm?.mountedChristmasOpen?.()&&festive):(!!christmasLate&&festive);
+  const posterStillChristmas=isMounted&&isLate&&berlinDate<='2026-12-15'&&(!!earlyMounted||!!root.querySelector(at+'[data-ys-format="poster"]'));
+  const mode=!isLate?'pre':posterStillChristmas?'mounted-late':'late';
+  const actions=[];
+  const btn=(action,label)=>earlyMounted?`<button type="button" class="bw-del-rescue-btn" data-action="preview-wait" aria-disabled="true" tabindex="-1">${label}</button>`:`<button type="button" class="bw-del-rescue-btn" data-action="${action}">${label}</button>`;
+  if(posterStillChristmas)actions.push(btn('ys-rescue-poster',esc(this.d2text('Poster (before Christmas)'))));
+  const earlyDigId=earlyMounted?ysm?.YS_DIGITAL_ID:null;
+  const earlyDigRow=earlyDigId?(this.snapshotRows?.()||[])?.find(r=>r.productId===earlyDigId):null;
+  const digPrice=earlyMounted?(earlyDigRow?.discountedPrice??earlyDigRow?.price):isHomes?this.ysHomesDigitalPrice?.():(this.ysDigitalNative?.()?.price??this.ysApi?.digitalPrice);
+  const digReady=earlyMounted?(!!earlyDigRow&&earlyDigRow.inStock!==false&&earlyDigRow.visible!==false):isHomes?!!root.querySelector(at+'[data-homes-format="digital"]'):(!!this.ysApi?.digital&&!!root.querySelector(at+'[data-ys-format="digital"]'));
+  if(digReady&&Number.isFinite(digPrice)&&digPrice>0){
+   const priceText=de?new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(digPrice):'€'+Number(digPrice).toFixed(2);
+   actions.push(btn('ys-rescue-digital',`${esc(this.d2text('Digital file'))} (${esc(priceText)})`));
+  }
+  const hasGift=is1928Single&&(this.giftOffersAll?.().length>0)&&!!root.querySelector(at+'[data-ys-gift]');
+  if(hasGift)actions.push(btn('ys-rescue-gift',esc(this.d2text('Gift voucher'))));
+  if(!actions.length)return '';
+  const lead=this.d2text(mode==='pre'?'Need it sooner?':'Too late for Christmas?');
+  const note=this.d2text('Sent by email within 24 hours.');
+  return `<div class="bw-del-row bw-del-rescue" data-ys-rescue="${mode}"${earlyMounted?' aria-hidden="true" inert':''}>${ZALANDO_ICONS.mail}<div><strong>${esc(lead)}</strong><div class="bw-del-rescue-actions">${actions.join('<span class="bw-del-sep" aria-hidden="true"> · </span>')}</div><span class="bw-del-rescue-note">${esc(note)}</span></div></div>`;
  };
 
  // The loading box gets the same layout as the finished page (24 Nov 2026, Yusuf: "ilk açılışta eski tasarım geliyor ve birkaç saniye sonra yeni tasarıma geçiyoruz").

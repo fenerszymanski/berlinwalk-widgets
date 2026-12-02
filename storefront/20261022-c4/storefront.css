@@ -1193,6 +1193,13 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"]) .bw-payment-marks .ys-cards{display:flex}
 :host([design2][data-bw-pdp="c"]) .bw-payment-marks .ys-card{display:inline-flex;flex:none}
 :host([design2][data-bw-pdp="c"]) .ys-card-paypal img{display:block;width:54px;height:19px;object-fit:contain}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue{background:#F6F8F3}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:3px}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue-btn{appearance:none;background:none;border:0;padding:3px 0;min-height:28px;font:inherit;font-size:13px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue-btn:hover{color:#0B2A10}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:3px}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue .bw-del-sep{display:inline;color:var(--muted);font-size:12.5px}
+:host([design2][data-bw-pdp="c"]) .bw-del-rescue-note{margin-top:2px;font-size:12px}
 
 :host([design2][data-bw-pdp="c"]) .bw-accordions{margin:18px 0 0;border-top:1px solid #E2E2DA}
 :host([design2][data-bw-pdp="c"]) .bw-accordions > details{border:0;border-bottom:1px solid #E2E2DA;background:transparent;border-radius:0;margin:0;padding:0}
@@ -1574,18 +1581,7 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .skeleton [data-early-ys] .ys-sk-form{min-height:200px}
 :host([design2]) .skeleton [data-early-ys] .ys-mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 :host([design2]) .skeleton [data-early-ys] .ys-sk-sq{aspect-ratio:1/1}
-/* 1979 framed and canvas: the finished delivery card has one row less (66 px on a phone, 83 px on two columns; measured at 390 and 1440 px in English). */
-:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:132px}
-@media(min-width:460px){:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:114px}}
-@media(min-width:540px){:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:100px}}
-@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:115px}}
-@media(min-width:1000px){:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:97px}}
-:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:181px}
-@media(min-width:380px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:150px}}
-@media(min-width:420px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:132px}}
-@media(min-width:540px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:114px}}
-@media(min-width:720px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:100px}}
-@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"]){--ys-rows:115px}}
+/* ys-delivery-rescue (1 Dec 2026): updated --ys-rows bands for pre-cutoff (xmas="1"), mounted 9-15 Dec (xmas="0" festive="1" poster-xmas="1"), poster post-cutoff 16-26 Dec (xmas="0" festive="1" poster-xmas="0") and post-Christmas 27+ Dec (festive="0"). Measured 320-1500 px EN/DE in Chromium. */
 :host([design2]) .skeleton [data-early-ys][data-early-year="1979"]:not([data-early-kind="digital"]) .ys-sk-form{min-height:254px}
 @media(max-width:405px){:host([design2]) .skeleton [data-early-ys="en"][data-early-year="1979"]:not([data-early-kind="digital"]) .ys-sk-form{min-height:273px}}
 @media(max-width:445px){:host([design2]) .skeleton [data-early-ys="de"][data-early-year="1979"]:not([data-early-kind="digital"]) .ys-sk-form{min-height:273px}}
@@ -1596,21 +1592,63 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 @media(min-width:906px){:host([design2]) .skeleton [data-early-ys="de"] .ys-sk-search{min-height:86.9px}}
 /* The delivery card under the button: the payment line is real; the three delivery lines need the delivery dates, so they are a grey stand-in of the same height (the old "Arrives in 3 to 5 working days" line is not shown). */
 :host([design2]) .skeleton [data-early-ys] .bw-delivery-card .bw-del-row:not(.bw-payment-row){display:none}
-:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{content:'';display:block;height:var(--ys-rows,198px);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent) -120% 0/60% 100% no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 10%/58% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 50%/44% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 90%/52% 12px no-repeat;animation:sk-sweep-bars 1.4s linear infinite}
+:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{content:'';display:block;height:var(--ys-rows,254.37px);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent) -120% 0/60% 100% no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 10%/58% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 50%/44% 12px no-repeat,linear-gradient(#e8eadf,#e8eadf) 16px 90%/52% 12px no-repeat;animation:sk-sweep-bars 1.4s linear infinite}
 @media(prefers-reduced-motion:reduce){:host([design2]) .skeleton [data-early-ys] .bw-delivery-card::after{animation:none}}
-/* ys-text-cuts: the delivery card has one short line ("✓ Before Christmas (estimate; I check every print first)") instead of a three-line sentence, so the grey stand-in is one to two text lines shorter. Same sweep as the search area. */
-:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:197.7px}
-@media(min-width:341px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:180.2px}}
-@media(min-width:423px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:162.7px}}
-@media(min-width:560px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:148.7px}}
-@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"]{--ys-rows:162.7px}}
-:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:211.7px}
-@media(min-width:384px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:197.7px}}
-@media(min-width:415px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:180.2px}}
-@media(min-width:461px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:162.7px}}
-@media(min-width:704px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:148.7px}}
-@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:180.2px}}
-@media(min-width:974px){:host([design2]) .skeleton [data-early-ys="de"]{--ys-rows:162.7px}}
+/* Pre-cutoff (data-early-xmas="1") */
+:host([design2]) .skeleton [data-early-ys="en"]:not([data-early-kind="digital"]){--ys-rows:289.37px}
+@media(min-width:350px){:host([design2]) .skeleton [data-early-ys="en"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:430px){:host([design2]) .skeleton [data-early-ys="en"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+@media(min-width:560px){:host([design2]) .skeleton [data-early-ys="en"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:333.37px}
+@media(max-width:379px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-year="1928"]):not([data-early-kind="digital"]){--ys-rows:303.37px}}
+@media(min-width:380px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:303.37px}}
+@media(min-width:390px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:289.37px}}
+@media(min-width:420px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:470px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+@media(min-width:710px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:980px){:host([design2]) .skeleton [data-early-ys="de"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+/* Post-cutoff festive, poster cutoff passed (data-early-xmas="0" data-early-festive="1") */
+:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:306.87px}
+@media(min-width:350px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:560px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:350.87px}
+@media(max-width:379px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-year="1928"]):not([data-early-kind="digital"]){--ys-rows:320.87px}}
+@media(min-width:380px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:320.87px}}
+@media(min-width:390px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:306.87px}}
+@media(min-width:410px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:289.37px}}
+@media(min-width:420px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:710px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+/* Mounted 9-15 Dec (framed/canvas cutoff passed, poster still before Christmas) */
+:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:336.87px}
+@media(min-width:350px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:301.87px}}
+@media(min-width:490px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:271.87px}}
+@media(min-width:560px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:301.87px}}
+@media(min-width:1020px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:271.87px}}
+:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:380.87px}
+@media(min-width:380px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:350.87px}}
+@media(min-width:390px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:336.87px}}
+@media(min-width:410px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:319.37px}}
+@media(min-width:420px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:301.87px}}
+@media(min-width:550px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:271.87px}}
+@media(min-width:710px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="1"][data-early-poster-xmas="1"]:is([data-early-kind="framed"],[data-early-kind="canvas"]):not([data-early-year="1979"]){--ys-rows:301.87px}}
+/* Post-Christmas (27 Dec onward: data-early-festive="0") */
+:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:271.87px}
+@media(min-width:360px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+@media(min-width:560px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="en"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:333.37px}
+@media(min-width:340px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:315.87px}}
+@media(min-width:380px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:285.87px}}
+@media(min-width:385px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:271.87px}}
+@media(min-width:415px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
+@media(min-width:720px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:240.37px}}
+@media(min-width:900px){:host([design2]) .skeleton [data-early-ys="de"][data-early-xmas="0"][data-early-festive="0"]:not([data-early-kind="digital"]){--ys-rows:254.37px}}
 /* The two digital-file pages (data-early-kind="digital", 26 Nov 2026): a shorter form and ONE delivery line instead of three. Measured on the finished pages (1928 and 1979 alike) at 13 widths in English and German. */
 :host([design2]) .skeleton [data-early-ys][data-early-kind="digital"] .ys-sk-form{min-height:126px}
 :host([design2]) .skeleton [data-early-ys="en"][data-early-kind="digital"]{--ys-rows:58px}
