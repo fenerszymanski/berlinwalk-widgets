@@ -720,7 +720,8 @@
       for(const [format,id] of Object.entries(this.treeConfig.products)){
         if(!id||!Object.hasOwn(inventory,format))continue;
         const row=this.catalogue?.products?.find(p=>p.productId===id);
-        if(!row||row.visible!==true||row.inStock===false)continue;
+        // The Wix bridge returns public products and omits the visibility field.
+        if(!row||row.visible===false||row.inStock===false)continue;
         const valid=v=>v.visible===true&&v.inStock===true&&Number.isFinite(v.price);
         if(format==='digital'){
           if(row.directAddAllowed===true&&row.inStock===true&&Number.isFinite(row.price))inventory.digital.push({productId:id,price:row.discountedPrice??row.price,currency:row.currency||'EUR'});
