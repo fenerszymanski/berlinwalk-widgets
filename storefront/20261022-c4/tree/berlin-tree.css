@@ -1,0 +1,57 @@
+@font-face{font-family:TreePageWobby;src:url("./assets/Wobby-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+.bt-page{max-width:1120px;padding-top:clamp(22px,5vw,56px);padding-bottom:44px;color:#213425}
+.bt-page [hidden]{display:none!important}
+.bt-page :is(h1,h2,h3){font-family:TreePageWobby,Arial,sans-serif;line-height:1.04;color:#1b5e20;margin:0 0 12px}
+.bt-page h1{font-size:clamp(46px,8.5vw,90px);letter-spacing:-.02em}
+.bt-page h2{font-size:clamp(30px,5vw,41px)}
+.bt-page h3{font-size:clamp(25px,4vw,36px);margin-top:5px}
+.bt-page p{line-height:1.52;margin:0 0 12px}
+.bt-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,5vw,62px);align-items:start}
+.bt-page :is(.bt-search,[data-bt-gift]){padding:clamp(16px,3vw,34px);border:1px solid #d5dccb;border-radius:22px;background:#fafaf5}
+.bt-lead{font-size:clamp(17px,2vw,21px);max-width:34ch}
+.bt-art{min-width:0;align-self:start;max-width:462px;margin:0 auto;width:100%}
+.bt-art :is(img,canvas){display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:14px;background:#102414;box-shadow:0 5px 22px #10241420}
+.bt-page form{display:grid;gap:8px;max-width:475px;margin-top:18px}
+.bt-page form label{display:block;font-weight:650;font-size:15px}
+.bt-page form :is(input:not([type=checkbox]),select){width:100%;min-width:0;min-height:44px;border:1px solid #809280;border-radius:8px;padding:8px 11px;background:#fffef9;color:#152e1b;font:inherit;font-size:16px}
+.bt-page form select{height:44px}
+.bt-page form :is([data-bt-street-wrap],[data-bt-district-wrap],[data-bt-frame-wrap]){display:grid;gap:5px}
+.bt-page button{font:inherit;font-weight:700;min-height:42px}
+.bt-page :is(button,input,select,a):focus-visible{outline:2px solid #1b5e20;outline-offset:3px}
+.bt-primary,.bt-secondary{border-radius:8px;padding:9px 14px;cursor:pointer}
+.bt-primary{background:#ffe600;color:#123d18;border:1px solid #1b5e20}
+.bt-primary:is(:hover,:active,:focus-visible){color:#123d18;background:#f7d900}
+.bt-secondary{color:#1b5e20;background:#f4f6ed;border:1px solid #8a9e85}
+.bt-page button:disabled{opacity:.55;cursor:default}
+.bt-link{background:none;border:0;text-align:left;color:#1b5e20;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bt-suggestions{max-height:210px;overflow:auto;background:#fffef9;border:1px solid #829280;border-radius:8px}
+.bt-suggestions [role=option]{padding:10px 12px;cursor:pointer}
+.bt-suggestions [role=option]:is(:hover,[aria-selected=true]){background:#e2edda;color:#123d18}
+.bt-status{font-size:14px;color:#1b5e20}
+.bt-search .bt-status{margin:8px 0;min-height:1.3em}
+.bt-page .bt-date{font-size:13px;color:#516254}
+.bt-page .bt-date:empty:not(.bt-register-date){display:none}
+.bt-register-date{min-height:1.55em}
+.bt-source{margin-top:24px}
+.bt-source summary{font-weight:650;cursor:pointer}
+.bt-source p{margin-top:8px}
+.bt-restart{margin-top:10px!important}
+.bt-follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.bt-follow section{background:#fafaf5;border:1px solid #d5dccb;padding:clamp(17px,3vw,29px);border-radius:16px}
+.bt-follow [data-bt-gift]{grid-column:1/-1}
+.bt-page .bt-chip{display:inline-block;background:#ffe600;color:#123d18;border-radius:24px;padding:4px 10px;font-size:14px;font-weight:650}
+.bt-stats{display:grid;grid-template-columns:minmax(95px,auto) 1fr;gap:4px 10px}
+.bt-stats dd{margin:0}
+.bt-page a{color:#1b5e20;text-underline-offset:3px}
+.bt-page form .bt-consent{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:500;line-height:1.38;margin-top:6px}
+.bt-consent input{margin:3px 0;accent-color:#1b5e20}
+.bt-price{font-weight:700}
+.bt-location{overflow-wrap:anywhere}
+@media(max-width:720px){.bt-top,.bt-follow{grid-template-columns:minmax(0,1fr)}.bt-art{max-width:365px}.bt-follow [data-bt-gift]{grid-column:auto}.bt-search{border-radius:15px}}
+
+.bt-gallery{margin-top:36px}
+.bt-media-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.bt-media-buttons button[aria-pressed=true]{background:#e2edda;color:#123d18;border-color:#1b5e20}
+.bt-gallery [data-bt-panel]{max-width:510px}
+.bt-gallery [data-bt-panel] :is(img,video){display:block;width:100%;height:auto;border-radius:10px;background:#eeeae0}
+.bt-gallery [data-bt-panel] p{margin:8px 0 0;font-size:14px;color:#516254}

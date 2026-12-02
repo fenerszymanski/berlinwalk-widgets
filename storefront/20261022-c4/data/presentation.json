@@ -12640,5 +12640,91 @@
       }
     ],
     "wixProductId": "787bc5f1-8dbe-09c7-7c64-6c8614b11001"
+  },
+  {
+    "id": "berlin-tree-poster",
+    "wixProductId": "5c17c7f9-fc58-4004-b499-e6f359e6bab7",
+    "name": "Your Berlin Tree, Personalised Print",
+    "place": "Berlin",
+    "image": "berlin-tree-card.jpg",
+    "alt": "Personalised Berlin tree print with a sweetgum leaf and a map of trees",
+    "alternativeProductId": "af75397e-0108-0800-28ca-ed67356534a8",
+    "typeLine": "PERSONALISED PRINT · 30 × 40 CM",
+    "group": "berlin-tree-personalised",
+    "gallery": [
+      {
+        "image": "berlin-tree-dark-full.jpg",
+        "alt": "Dark green tree print with Treptower Park"
+      },
+      {
+        "image": "berlin-tree-light-full.jpg",
+        "alt": "Cream tree print with Forster Straße"
+      },
+      {
+        "image": "berlin-tree-room.jpg",
+        "alt": "30 × 40 cm tree print in a natural wood frame"
+      }
+    ],
+    "roomVideo": "berlin-tree-room.mp4",
+    "roomVideoPoster": "berlin-tree-room.jpg",
+    "enabled": true,
+    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
+  },
+  {
+    "id": "berlin-tree-framed",
+    "wixProductId": "1ee96867-9969-4bf4-ace5-8807b8b7362d",
+    "name": "Your Berlin Tree, Framed Print",
+    "place": "Berlin",
+    "image": "berlin-tree-card.jpg",
+    "alt": "Personalised Berlin tree print with a sweetgum leaf and a map of trees",
+    "typeLine": "PERSONALISED FRAMED PRINT · 30 × 40 CM",
+    "group": "berlin-tree-personalised",
+    "gallery": [
+      {
+        "image": "berlin-tree-dark-full.jpg",
+        "alt": "Dark green tree print with Treptower Park"
+      },
+      {
+        "image": "berlin-tree-light-full.jpg",
+        "alt": "Cream tree print with Forster Straße"
+      },
+      {
+        "image": "berlin-tree-room.jpg",
+        "alt": "30 × 40 cm tree print in a natural wood frame"
+      }
+    ],
+    "roomVideo": "berlin-tree-room.mp4",
+    "roomVideoPoster": "berlin-tree-room.jpg",
+    "enabled": true,
+    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
+  },
+  {
+    "id": "berlin-tree-digital",
+    "wixProductId": "af75397e-0108-0800-28ca-ed67356534a8",
+    "name": "Your Berlin Tree, Digital File",
+    "place": "Berlin",
+    "image": "berlin-tree-card.jpg",
+    "alt": "Personalised Berlin tree print with a sweetgum leaf and a map of trees",
+    "alternativeProductId": "5c17c7f9-fc58-4004-b499-e6f359e6bab7",
+    "typeLine": "PERSONALISED DIGITAL FILE",
+    "group": "berlin-tree-digital",
+    "gallery": [
+      {
+        "image": "berlin-tree-dark-full.jpg",
+        "alt": "Dark green tree print with Treptower Park"
+      },
+      {
+        "image": "berlin-tree-light-full.jpg",
+        "alt": "Cream tree print with Forster Straße"
+      },
+      {
+        "image": "berlin-tree-room.jpg",
+        "alt": "30 × 40 cm tree print in a natural wood frame"
+      }
+    ],
+    "roomVideo": "berlin-tree-room.mp4",
+    "roomVideoPoster": "berlin-tree-room.jpg",
+    "enabled": true,
+    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
   }
 ]

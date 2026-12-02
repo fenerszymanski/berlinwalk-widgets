@@ -8,12 +8,21 @@
       "label": "Posters",
       "order": 10,
       "match": {
-        "nativeCategoryIds": [
-          "03bc9fd6-f411-ed15-290b-2acf44bb430d",
-          "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
-          "a0685930-a374-4dc8-9ac6-48f92b535aa4",
-          "33ca6348-faae-4671-98d9-0221539b7cf2",
-          "02d24409-01f2-4b00-b24d-d762d74a4fb6"
+        "any": [
+          {
+            "nativeCategoryIds": [
+              "03bc9fd6-f411-ed15-290b-2acf44bb430d",
+              "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+              "a0685930-a374-4dc8-9ac6-48f92b535aa4",
+              "33ca6348-faae-4671-98d9-0221539b7cf2",
+              "02d24409-01f2-4b00-b24d-d762d74a4fb6"
+            ]
+          },
+          {
+            "presentationGroups": [
+              "berlin-tree-personalised"
+            ]
+          }
         ]
       },
       "description": "Each artwork as a printed poster or a file you print yourself",
@@ -188,6 +197,11 @@
               "newspaper-big-day",
               "newspaper-first-day",
               "newspaper-last-day"
+            ]
+          },
+          {
+            "presentationGroups": [
+              "berlin-tree-personalised"
             ]
           }
         ]

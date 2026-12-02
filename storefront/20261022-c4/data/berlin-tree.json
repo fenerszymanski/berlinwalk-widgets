@@ -1,0 +1,10 @@
+{
+  "on": true,
+  "registryUrl": "https://app.berlinwalk.com/tree-data/",
+  "mailUrl": "https://app.berlinwalk.com/api/download-lead",
+  "products": {
+    "poster": "5c17c7f9-fc58-4004-b499-e6f359e6bab7",
+    "framed": "1ee96867-9969-4bf4-ace5-8807b8b7362d",
+    "digital": "af75397e-0108-0800-28ca-ed67356534a8"
+  }
+}
