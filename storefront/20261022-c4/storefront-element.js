@@ -1101,6 +1101,11 @@
       const c=this.campaign,ref=c?.entry(this.campaignConfig,product),enabled=!!(ref&&(product.source==='wix'?this.campaignNativeOn(product.wixProductId):c.active(this.campaignConfig,c.systemOf(product))));
       const regular=choices?c?.reference(this.campaignConfig,product.wixProductId,choices):ref?.price;
       if(ref&&Date.now()>=Date.parse(this.campaignConfig.end)&&Date.now()<Date.parse(this.campaignConfig.end)+7200000){/* only while Wix may still hold the sale price after the end (12 Nov 2026: unlimited, it kept showing 34,90 after the 1928 price fell to 29,90) */const original=choices?ref.variants?.find(v=>Object.keys(v.choices).every(k=>v.choices[k]===choices[k]))?.price:ref.originalPrice??ref.price;if(Number.isFinite(original))amount=original;}
+      if(amount===undefined&&['berlin-tree-poster','berlin-tree-framed'].includes(product.id)){
+        const stock=this.catalogue?.products?.find(row=>row.productId===product.wixProductId)?.variants||[];
+        const prices=stock.filter(row=>row.visible===true&&row.inStock===true).map(row=>row.discountedPrice??row.price).filter(Number.isFinite);
+        if(prices.length)amount=Math.min(...prices);
+      }
       if(amount===undefined)amount=product.priceCents/100;
       return c?c.priceHtml({amount,regular,lowest30:choices?regular:ref?.lowest30,currency:product.currency,de:this.campaignGerman(),enabled,from:!choices&&((product.requiresOptions&&product.source==='wix')||product.priceFrom)}):esc(product.priceLabel);
     }
