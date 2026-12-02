@@ -372,7 +372,7 @@ PATTERNS.unshift(
 // and messages come from TEXT_1979 there). Same du-form as the 1928 page.
 for (const [en, de] of [
   ['Your West Berlin Street in 1979', 'Deine West-Berliner Straße 1979'], ['May 1979 and today', 'Mai 1979 und heute'],
-  ['Your West Berlin Street in 1979, Digital File', 'Deine West-Berliner Straße 1979, digitale Datei'], ['Where we met · 1979', 'Wo wir uns trafen · 1979'], ['Sunday walks · 1979', 'Sonntagsspaziergänge · 1979'],
+  ['Your West Berlin Street in 1979, Digital File', 'Deine West-Berliner Straße 1979, digitale Datei'], ['Where we met · 1979', 'Wo wir uns trafen · 1979'], ['Sunday walks · 1979', 'Sonntagsspaziergänge · 1979'], ['Sunday walks · since 1979', 'Sonntagsspaziergänge · seit 1979'],
   ['1979 & today', '1979 und heute'], ['1979 only', 'Nur 1979'],
   ['Type an address in West Berlin and see your street from above in May 1979, the way a survey plane photographed it, with the same spot today below it. The Wall still divided the city then. The flight was flown over West Berlin, and along the Wall it also caught a strip of East Berlin.',
    'Gib eine Adresse in West-Berlin ein und sieh deine Straße von oben im Mai 1979, so wie ein Vermessungsflugzeug sie fotografiert hat, darunter dieselbe Stelle heute. Die Mauer teilte die Stadt damals noch. Der Bildflug ging über West-Berlin, und entlang der Mauer hat er auch einen Streifen Ost-Berlins erfasst.'],

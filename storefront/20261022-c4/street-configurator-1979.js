@@ -7,6 +7,30 @@ export const PRINT_OPTIONS_1979 = await fetch(new URL('./print-options-1979.json
   return r.json();
 });
 const DEFAULT_COLOUR = PRINT_OPTIONS_1979.defaultTheme || 'mist';
+export function zoomAt(view, f, px, py, c, min = 1, max = 5) {
+  const s = Math.min(max, Math.max(min, view.s * f)), r = s / view.s;
+  return {s, x: px - c[0] - r * (px - c[0] - view.x), y: py - c[1] - r * (py - c[1] - view.y)};
+}
+export function clampView(view, w, h, paneW, paneH) {
+  const lx = Math.max(0, (w * view.s - paneW) / 2), ly = Math.max(0, (h * view.s - paneH) / 2);
+  return {s: view.s, x: view.s <= 1.001 ? 0 : Math.min(lx, Math.max(-lx, view.x)), y: view.s <= 1.001 ? 0 : Math.min(ly, Math.max(-ly, view.y))};
+}
+const ZOOM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ZOOM_1979_CSS = `.ys-visual-1979{position:relative}.ys-visual-1979 .ys-stage{position:relative;overflow:hidden}.ys-visual-1979 .ys-sample{cursor:zoom-in}
+.ys-visual-1979 .bw-ys-photo-view{position:relative;overflow:hidden;cursor:zoom-in}.ys-visual-1979 .bw-ys-photo-view img{transform-origin:50% 50%;transition:transform .14s ease-out}.ys-visual-1979 .bw-ys-photo-view.ys-hz-on img{transform:scale(2.2);transition:none}
+.ys-visual-1979 .ys-sheet{transform-origin:50% 50%;transition:transform .14s ease-out}
+.ys-visual-1979 .ys-stage.ys-hz-on .ys-sheet:not([hidden]){transform:scale(2.2);transition:none}
+.ys-hzoom{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #0000002e;background:#fffdf7eb;color:#221e1a;display:grid;place-items:center;cursor:zoom-in;padding:0;box-shadow:0 1px 4px #00000026}
+.ys-hzoom svg{width:20px;height:20px;display:block}
+.ys-hviewer{padding:0;border:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;background:#141414f5;color:#faf7ee;overflow:hidden}
+.ys-hviewer::backdrop{background:#141414e6}
+.ys-hv-pane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.ys-hv-pane.is-zoomed{cursor:grab}
+.ys-hv-pane .ys-sheet{width:min(94vw,calc(88dvh * .75));flex:none;box-shadow:none;transform-origin:50% 50%;transition:none}
+.ys-hv-pane .ys-photo{cursor:inherit}.ys-hv-pane .ys-hv-photo{display:block;flex:none;max-width:94vw;max-height:88dvh;width:auto;height:auto;transform-origin:50% 50%;transition:none;pointer-events:none;-webkit-user-drag:none;border-radius:4px}
+.ys-hv-close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#faf7ee;color:#141414;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
+.ys-hv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;max-width:calc(100% - 32px);width:max-content;text-align:center;font:13px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#faf7ee;background:#141414d9;border-radius:999px;padding:6px 14px;pointer-events:none;transition:opacity .4s}
+.ys-hv-hint.is-gone{opacity:0}`;
 export const resolveColour1979 = value => {
   const key = String(value || DEFAULT_COLOUR).trim().toLowerCase();
   if (Object.hasOwn(PRINT_OPTIONS_1979.themes, key)) return key;
@@ -92,6 +116,7 @@ export const TEXT_1979 = Object.freeze({
     captionOnly: 'Your home in 1979. One large aerial photograph, with your building marked.',
     captionRec: verb => `This spot in 1928 above, today below, same ground and scale. ${verb} either photo to move the cross.`,
     verbs: ['Click', 'Tap'],
+    zoom: 'Zoom in', close: 'Close', zoomHint: ['Click or scroll to zoom. Drag to look around.', 'Pinch or double-tap to zoom. Drag to look around.'],
     layouts: {'then-now': '1979 & today', '1928-only': '1979 only'},
     checking: 'Checking the 1979 photo…',
     whyChecking: 'Checking the 1979 photo for your spot…',
@@ -140,6 +165,7 @@ export const TEXT_1979 = Object.freeze({
     captionOnly: 'Dein Zuhause 1979. Ein großes Luftbild, dein Gebäude ist markiert.',
     captionRec: verb => `Diese Stelle um 1928 oben, heute unten, gleicher Ausschnitt und Maßstab. ${verb} auf ein Foto, um das Kreuz zu verschieben.`,
     verbs: ['Klicke', 'Tippe'],
+    zoom: 'Vergrößern', close: 'Schließen', zoomHint: ['Zum Vergrößern klicken oder scrollen, zum Umsehen ziehen.', 'Mit zwei Fingern oder Doppeltippen vergrößern, zum Umsehen ziehen.'],
     layouts: {'then-now': '1979 und heute', '1928-only': 'Nur 1979'},
     checking: 'Das Foto von 1979 wird geprüft…',
     whyChecking: 'Das Foto von 1979 wird für deine Stelle geprüft…',
@@ -338,7 +364,11 @@ export function createYs1979(base, profile) {
     const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
     const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'MASSTAB 1:1' : 'SAME SCALE';
     const fallbackLine = de ? 'Gleicher Ausschnitt, gleicher Maßstab.' : 'Same ground, same scale.';
-    visual.innerHTML = `<div class="ys-visual">
+    const sampleUrl = () => (!de && ysColour1979(state) === DEFAULT_COLOUR && ysLayout(state) === 'then-now'
+      ? api.sample
+      : new URL(`./assets/options-1979/${ysColour1979(state)}-${ysLayout(state)}${de ? '-de' : ''}.jpg`, import.meta.url).href);
+    visual.innerHTML = `<style>${ZOOM_1979_CSS}</style><div class="ys-visual ys-visual-1979">
+      <button type="button" class="ys-hzoom" data-ys-zoom aria-label="${escape(T().zoom)}" title="${escape(T().zoom)}">${ZOOM_ICON}</button>
       <div class="ys-stage" data-ys-v4="1">
         <div class="ys-sheet ys-sheet-v4" data-ys="sheet" ${state.lat ? '' : 'hidden'}>
           <div class="ys-photo ys-photo-1928" data-ys="photo-1928">
@@ -382,7 +412,7 @@ export function createYs1979(base, profile) {
           </svg>
           <button type="button" class="ys-words-tag ys-words-tag-v4" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
         </div>
-        <div class="ys-sheet ys-sample ys-sample-v4" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(api.sample)}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag ys-words-tag-v4" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Sunday walks · 1979</span></span></div>
+        <div class="ys-sheet ys-sample ys-sample-v4" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(sampleUrl())}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag ys-words-tag-v4" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Sunday walks · since 1979</span></span></div>
       </div>
       <button type="button" class="ys-edit-text" data-ys="edittext" ${state.lat && !recActive(state) ? '' : 'hidden'}>${EDIT_TEXT_HTML}</button>
       <p class="ys-caption" data-ys="caption">${escape(captionFor(state, !!state.lat))}</p>
@@ -418,7 +448,7 @@ export function createYs1979(base, profile) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster', 'Poster', true], ['framed', 'Framed', api.framed], ['canvas', 'Canvas', api.canvas], ['digital', 'Digital file', api.digital]].filter(([, , available]) => available).map(([key, label]) => `<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format || 'poster') === key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
+      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" src="${new URL(`./assets/options-1979/mist-${key}${de ? '-de' : ''}.jpg`, import.meta.url).href}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
       <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span><div class="ys-swatches ys-swatches-1979" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS_1979.themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${key === ysColour1979(state)}" style="--swatch:rgb(${t.main.join(',')});--paper:rgb(${t.bg.join(',')});--accent:rgb(${t.accent.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
@@ -586,6 +616,7 @@ export function createYs1979(base, profile) {
       const cross = $('photo-1928').querySelector('.ys-ring'); cross.setAttribute('viewBox', only ? '0 -402 1272 1564' : `0 0 ${PHOTO.w} ${PHOTO.h}`);
       for (const layer of rawPhotos.keys()) paintPhoto(layer);
       $('caption').textContent = captionFor(state, !!state.lat);
+      if (!state.lat) { const exImg = $('example')?.querySelector('img'); if (exImg) exImg.src = sampleUrl(); }
     }
     host.querySelectorAll('[data-ys-layout]').forEach(b => b.addEventListener('click', () => { if (state.layout === b.dataset.ysLayout) return; state.layout = b.dataset.ysLayout; api.track?.('layout-' + state.layout); paintOptions(); if (state.lat) showPoint(true); }));
     host.querySelectorAll('[data-ys-colour]').forEach(b => b.addEventListener('click', () => { if (state.colour === b.dataset.ysColour) return; state.colour = b.dataset.ysColour; api.track?.('colour-' + state.colour); paintOptions(); }));
@@ -807,6 +838,83 @@ export function createYs1979(base, profile) {
       });
     }
     const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
+    const stageEl = host.querySelector('.ys-visual-1979 .ys-stage'), visualEl = host.querySelector('.ys-visual-1979');
+    const fine = () => globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    const shownSheet = () => (state.lat ? $('sheet') : $('example'));
+    const shownPhoto = () => { const view = visualEl?.querySelector('.bw-ys-photo-view'); const img = view && !view.hidden ? view.querySelector('img') : null; return img && (img.currentSrc || img.src) ? img : null; };
+    stageEl?.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !fine() || event.target.closest?.('.ys-hzoom')) { stageEl.classList.remove('ys-hz-on'); return; }
+      const sheet = shownSheet(); if (!sheet || sheet.hidden) return;
+      const stageBox = stageEl.getBoundingClientRect(), x = event.clientX - stageBox.left - sheet.offsetLeft, y = event.clientY - stageBox.top - sheet.offsetTop;
+      if (x < 0 || y < 0 || x > sheet.offsetWidth || y > sheet.offsetHeight) { stageEl.classList.remove('ys-hz-on'); return; }
+      sheet.style.transformOrigin = `${x}px ${y}px`; stageEl.classList.add('ys-hz-on');
+    });
+    stageEl?.addEventListener('pointerleave', () => stageEl.classList.remove('ys-hz-on'));
+    visualEl?.addEventListener('pointermove', event => {
+      const view = event.target.closest?.('.bw-ys-photo-view'), img = view?.querySelector('img');
+      if (!view || !img || event.pointerType !== 'mouse' || !fine() || event.target.closest?.('.ys-hzoom')) { visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')); return; }
+      const viewBox = view.getBoundingClientRect(), x = event.clientX - viewBox.left - img.offsetLeft, y = event.clientY - viewBox.top - img.offsetTop;
+      if (x < 0 || y < 0 || x > img.offsetWidth || y > img.offsetHeight) { view.classList.remove('ys-hz-on'); return; }
+      img.style.transformOrigin = `${x}px ${y}px`; view.classList.add('ys-hz-on');
+    });
+    visualEl?.addEventListener('pointerleave', () => visualEl.querySelectorAll('.bw-ys-photo-view.ys-hz-on').forEach(node => node.classList.remove('ys-hz-on')));
+    function openViewer() {
+      const photo = shownPhoto(), src = photo ? null : shownSheet(); if (!photo && !src) return;
+      const t = T(), dialog = document.createElement('dialog');
+      dialog.className = 'ys-hviewer'; dialog.setAttribute('aria-label', t.zoom);
+      dialog.innerHTML = `<style>${ZOOM_1979_CSS}</style><div class="ys-hv-pane"></div><button type="button" class="ys-hv-close" aria-label="${escape(t.close)}">×</button><p class="ys-hv-hint">${escape(t.zoomHint[fine() ? 0 : 1])}</p>`;
+      let copy;
+      if (photo) { copy = document.createElement('img'); copy.className = 'ys-hv-photo'; copy.alt = photo.alt || ''; copy.decoding = 'async'; copy.src = photo.currentSrc || photo.src; }
+      else {
+        copy = src.cloneNode(true);
+        copy.hidden = false; copy.style.transform = ''; copy.style.transformOrigin = '';
+        copy.querySelectorAll('.ys-status,[data-ys="wordstag"]').forEach(el => el.remove());
+        copy.querySelectorAll('[data-ys]').forEach(el => el.removeAttribute('data-ys'));
+        const from = src.querySelectorAll('canvas'), to = copy.querySelectorAll('canvas');
+        to.forEach((c, i) => { try { c.width = from[i].width; c.height = from[i].height; c.getContext('2d').drawImage(from[i], 0, 0); } catch {} });
+      }
+      const pane = dialog.querySelector('.ys-hv-pane'); pane.append(copy); (host.getRootNode?.() || host).append(dialog);
+      let view = {s: 1, x: 0, y: 0}, lastTap = 0, lastXY = [0, 0];
+      const pointers = new Map();
+      const centre = () => { const b = pane.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+      const hint = dialog.querySelector('.ys-hv-hint'), hideHint = () => hint.classList.add('is-gone'); setTimeout(hideHint, 4000);
+      const apply = () => { const b = pane.getBoundingClientRect(); view = clampView(view, copy.offsetWidth, copy.offsetHeight, b.width, b.height); copy.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.s})`; pane.classList.toggle('is-zoomed', view.s > 1.001); if (view.s > 1.001) hideHint(); };
+      const toggleAt = (x, y) => { view = view.s > 1.05 ? {s: 1, x: 0, y: 0} : zoomAt(view, 2.6, x, y, centre()); apply(); };
+      let moved = 0, pinch = null;
+      pane.addEventListener('pointerdown', event => { pane.setPointerCapture?.(event.pointerId); pointers.set(event.pointerId, [event.clientX, event.clientY]); moved = 0;
+        if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]}; } });
+      pane.addEventListener('pointermove', event => {
+        const prev = pointers.get(event.pointerId); if (!prev) return;
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        if (pointers.size === 2 && pinch) {
+          const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          view = zoomAt(view, d / pinch.d, mid[0], mid[1], centre()); view = {...view, x: view.x + mid[0] - pinch.mid[0], y: view.y + mid[1] - pinch.mid[1]};
+          pinch = {d, mid}; moved += 10; apply(); return;
+        }
+        const dx = event.clientX - prev[0], dy = event.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+        if (view.s > 1.001) { view = {...view, x: view.x + dx, y: view.y + dy}; apply(); }
+      });
+      const up = event => {
+        if (!pointers.has(event.pointerId)) return;
+        pointers.delete(event.pointerId); if (pointers.size < 2) pinch = null;
+        if (event.type !== 'pointerup' || pointers.size || moved > 8) return;
+        const now = Date.now(), near = Math.hypot(event.clientX - lastXY[0], event.clientY - lastXY[1]) < 30;
+        if (event.pointerType === 'mouse') toggleAt(event.clientX, event.clientY);
+        else if (now - lastTap < 320 && near) { toggleAt(event.clientX, event.clientY); lastTap = 0; return; }
+        lastTap = now; lastXY = [event.clientX, event.clientY];
+      };
+      pane.addEventListener('pointerup', up); pane.addEventListener('pointercancel', up);
+      pane.addEventListener('wheel', event => { event.preventDefault(); view = zoomAt(view, Math.exp(-event.deltaY * 0.0022), event.clientX, event.clientY, centre()); apply(); }, {passive: false});
+      dialog.querySelector('.ys-hv-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => dialog.remove());
+      try { dialog.showModal(); } catch { dialog.setAttribute('open', ''); }
+      api.track?.('zoom');
+    }
+    host.addEventListener('click', event => {
+      if (event.target.closest?.('[data-ys-zoom]')) { event.preventDefault(); openViewer(); return; }
+      if (!state.lat && event.target.closest?.('[data-ys="example"]')) { openViewer(); return; }
+      if (event.target.closest?.('.bw-ys-photo-view') && shownPhoto()) openViewer();
+    });
     $('wordstag').addEventListener('click', showPrintText);
     $('edittext').addEventListener('click', showPrintText);
     for (const name of ['title', 'area', 'line']) {
