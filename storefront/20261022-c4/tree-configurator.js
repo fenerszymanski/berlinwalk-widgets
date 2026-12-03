@@ -3,13 +3,13 @@ import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
 import { MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct2', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct3', import.meta.url).href;
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
   : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
   en: {
     change:"Change year or street", sampleCaption:"Example print",
-    title:'Your Berlin Tree', lead:"Enter a birth year and a Berlin street you know. I’ll find a tree from that year near the street and show it as a print with the name you choose.",
+    title:'Your Berlin Tree', lead:"A real Berlin street tree from your birth year, as a print with your name.", free:"The preview is free. You only pay if you order.",
     year:'Birth year', street:'Berlin street', district:'District', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'Choose a district',
     find:'Find a tree', here:'On your street', another:'Show another tree',
     round:'For older trees the register often rounds the year.', mailHeading:"Visit your tree", mailLead:"I’ll email you a map link to the exact spot and a link back to this print, in case you want to order later. The link works for 30 days.",
@@ -33,7 +33,7 @@ const T = {
   },
   de: {
     change:"Jahr oder Straße ändern", sampleCaption:"Beispieldruck",
-    title:'Dein Berliner Baum', lead:"Gib ein Geburtsjahr und eine Berliner Straße ein, die du kennst. Ich suche einen Baum aus diesem Jahr in der Nähe dieser Straße und zeige ihn dir als Druck mit einem Namen deiner Wahl.",
+    title:'Dein Berliner Baum', lead:"Ein echter Berliner Straßenbaum aus deinem Geburtsjahr, als Druck mit deinem Namen.", free:"Die Vorschau ist kostenlos. Du zahlst nur, wenn du bestellst.",
     year:'Geburtsjahr', street:'Berliner Straße', district:'Bezirk', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Bezirk auswählen',
     find:'Baum finden', here:'In deiner Straße', another:'Weiteren Baum zeigen',
     round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum besuchen", mailLead:"Ich schicke dir einen Kartenlink zum genauen Standort und einen Link zurück zu diesem Druck, falls du später bestellen möchtest. Der Link gilt 30 Tage.",
@@ -78,9 +78,9 @@ export const treeHtml = ({ german, early = false }) => {
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top"><div class="bt-left">
     <div class="bt-search">
-      <h1 tabindex="-1">${t.title}</h1><p class="bt-entry-price" data-bt-entry-price></p><p class="bt-lead">${t.lead}</p>
+      <h1 tabindex="-1">${t.title}</h1><img class="bt-thumb" src="${assetURL(sample+'-480.webp')}" width="480" height="640" alt="${t.sample}" loading="lazy" decoding="async" style="display:none"><p class="bt-lead">${t.lead}</p>
       <form data-tree-search>
-        <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1987" required ${lock}>
+        <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
         <div data-bt-street-wrap>
           <label for="bt-s">${t.street}</label><input id="bt-s" name="street" type="search" role="combobox" aria-controls="bt-streets" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Forster Straße" ${lock}>
           <div class="bt-suggestions" id="bt-streets" role="listbox" hidden></div>
@@ -91,6 +91,7 @@ export const treeHtml = ({ german, early = false }) => {
         <button class="bt-link" type="button" data-bt-switch ${lock}>${t.districtHelp}</button>
         <button class="bt-primary" type="submit" ${lock}>${t.find}</button>
       </form>
+      <p class="bt-free">${t.free}</p><p class="bt-entry-price" data-bt-entry-price></p>
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
     </div>
@@ -409,7 +410,7 @@ export function mountTree(host, app) {
     });
     if(minima.every(Boolean)){
       const [p,f,d]=minima;
-      entryPrice.textContent=german?`30 × 40 cm Druck ab ${p} · gerahmt ab ${f} · digitale Datei ${d}`:`30 × 40 cm print from ${p} · framed from ${f} · digital file ${d}`;
+      entryPrice.textContent=(german?[`30 × 40 cm Druck ab ${p}`,`gerahmt ab ${f}`,`digitale Datei ${d}`]:[`30 × 40 cm print from ${p}`,`framed from ${f}`,`digital file ${d}`]).map(part=>part.replace(/\s/g,'\u00a0')).join(' · ');
     }
     editor?.refreshInventory();
   }
