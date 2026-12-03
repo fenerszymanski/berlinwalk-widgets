@@ -2029,7 +2029,7 @@ class BWBlogIndexElement extends HTMLElement {
         }
         .bw-ci-hero-in { max-width: 880px; margin: 0 auto; text-align: center; }
         .bw-ci-eyebrow { font: 500 14px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .22em; color: var(--lime); margin-bottom: 24px; text-transform: uppercase; }
-        .bw-ci-h1 { font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: clamp(34px, 5.5vw, 58px); line-height: 1.05; letter-spacing: -.015em; margin-bottom: 20px; color: var(--cream); }
+        .bw-ci-h1 { font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: clamp(36px, 5.5vw + 2px, 60px); line-height: 1.05; letter-spacing: -.015em; margin-bottom: 20px; color: var(--cream); }
         .bw-ci-h1 em { font-style: italic; color: var(--yellow); font-weight: 600; font-synthesis: none; }
         .bw-ci-dek { font: italic 300 18.5px/1.65 Merriweather, Georgia, serif; color: rgba(250, 250, 245, .85); max-width: 620px; margin: 0 auto 30px; }
         .bw-ci-search { max-width: 560px; margin: 0 auto 26px; display: flex; background: rgba(250, 250, 245, .06); border: 1px solid rgba(250, 250, 245, .22); border-radius: 999px; padding: 6px 6px 6px 22px; align-items: center; gap: 12px; }
@@ -2050,7 +2050,7 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-tile { padding: 24px 26px 22px; border-left: 1px solid var(--rule); min-width: 0; }
         .bw-ci-tile:first-child { border-left: none; }
         .bw-ci-tl { font: 500 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; color: var(--muted); margin-bottom: 10px; }
-        .bw-ci-tv { font: 800 19px/1.15 Montserrat, Arial, sans-serif; color: var(--deep); margin-bottom: 6px; overflow-wrap: anywhere; }
+        .bw-ci-tv { font: 800 21px/1.15 Montserrat, Arial, sans-serif; color: var(--deep); margin-bottom: 6px; overflow-wrap: anywhere; }
         .bw-ci-tn { font: 400 14.5px/1.55 Merriweather, Georgia, serif; color: var(--muted); }
 
         /* mobile sticky chip row */
@@ -2101,7 +2101,7 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-f-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .bw-ci-f-body { padding: 30px 32px 28px; display: flex; flex-direction: column; min-width: 0; }
         .bw-ci-f-cat { font: 600 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; color: var(--green); margin-bottom: 14px; }
-        .bw-ci-f-title { display: block; font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 14px; color: var(--ink); overflow-wrap: anywhere; }
+        .bw-ci-f-title { display: block; font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: 33px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 14px; color: var(--ink); overflow-wrap: anywhere; }
         .bw-ci-f-ex { display: block; font: 400 17px/1.7 Merriweather, Georgia, serif; color: #3c443c; margin-bottom: 22px; overflow-wrap: anywhere; }
         .bw-ci-f-cta { display: inline-block; background: var(--yellow); color: var(--deep); font: 800 12.5px/1 Montserrat, Arial, sans-serif; padding: 12px 22px; border-radius: 999px; margin: 0 0 20px; align-self: flex-start; }
         .bw-ci-f-meta { margin-top: auto; display: flex; align-items: center; gap: 12px; font: 500 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
@@ -2185,7 +2185,7 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-tourband-photo img { display: block; height: 100%; object-fit: cover; object-position: 54% center; width: 100%; }
         .bw-ci-tourband-copy { align-self: center; padding: 48px clamp(28px, 5vw, 64px); }
         .bw-ci-tb-eyebrow { font: 600 13px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; color: var(--lightgreen); margin-bottom: 16px; text-transform: uppercase; }
-        .bw-ci-tourband-copy h2 { color: var(--cream); font: 600 clamp(30px, 3.6vw, 42px)/1.12 Fraunces, Merriweather, Georgia, serif; margin: 0 0 16px; max-width: 560px; }
+        .bw-ci-tourband-copy h2 { color: var(--cream); font: 600 clamp(32px, 3.6vw + 2px, 44px)/1.12 Fraunces, Merriweather, Georgia, serif; margin: 0 0 16px; max-width: 560px; }
         .bw-ci-tb-sub { color: rgba(250, 250, 245, .84); font: 500 14px/1.8 'IBM Plex Mono', ui-monospace, monospace; text-transform: uppercase; }
         .bw-ci-tb-div { border-top: 2px dashed var(--yellow); margin: 24px 0 0; width: 110px; }
         .bw-ci-tb-cta { display: inline-block; background: var(--yellow); color: var(--deep); font: 800 14px/1 Montserrat, Arial, sans-serif; padding: 15px 30px; border-radius: 999px; margin-top: 26px; }
@@ -2207,7 +2207,7 @@ class BWBlogIndexElement extends HTMLElement {
         }
         @media (max-width: 760px) {
           .bw-ci-hero { padding: 44px 22px 40px; }
-          .bw-ci-h1 { font-size: 34px; }
+          .bw-ci-h1 { font-size: 36px; }
           .bw-ci-dek { font-size: 16px; }
           .bw-ci-search { padding: 6px 6px 6px 18px; }
           .bw-ci-tourband-inner { display: block; min-height: 0; }
@@ -2221,7 +2221,7 @@ class BWBlogIndexElement extends HTMLElement {
         /* Wobby step 8 (Yusuf, 25 Nov 2026: headings and titles in the brand face, plain text unchanged). Wobby Regular replaces Fraunces and
            Montserrat ExtraBold on the headline, the feature and band headings and on every post, card, tool and topic title. Mono labels
            (eyebrows, section labels, dates, counts), buttons, chips, excerpts and the advice quote keep their faces. Wobby is about 35 % narrower and
-           lighter than Montserrat ExtraBold with a smaller x-height, so the small titles use larger sizes; the headings keep their size.
+           lighter than Montserrat ExtraBold with a smaller x-height, so the small titles use larger sizes.
            font-synthesis:none, so nothing is faux bold or slanted (the yellow "History" keeps its colour, upright). */
         @font-face { font-family: Wobby; font-style: normal; font-weight: 400; font-display: swap; src: url(${BW_BLOG_INDEX_WOBBY_URL}) format('woff2'); }
         .bw-ci .bw-ci-h1, .bw-ci .bw-ci-h1 em, .bw-ci .bw-ci-f-title, .bw-ci .bw-ci-tourband-copy h2 {
