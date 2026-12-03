@@ -2,6 +2,8 @@ import { openRegistry } from './tree/pipeline/snapshot.mjs';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
 import { MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
 
+import {treeVisitor, treeAvailability, beginTreeCart, treeReservationDate} from './tree/availability.js?v=berlin-tree-20261203-reservation1';
+
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
 const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct5', import.meta.url).href;
 let pageCss = '';
@@ -24,6 +26,13 @@ const T = {
     chooseStreet:'Select a street from the list, including its district.', wait:'Looking in the register…', unavailable:'I couldn’t read the tree register. Please try again.',
     mailWait:'Sending…', mailOK:'Check your inbox for the location and print link.', mailUnknown:'Check your inbox before trying again.', mailFail:'The email could not be sent. Please try again.',
     tokenFail:'That print link has expired. Find the tree again to get a new link.', previewWait:'Preparing your print…', previewFail:"I can’t make a print of this tree. Please try another one.", nameFail:'Enter a name of up to 64 characters.',
+    reserveUntil:d=>`This tree is reserved for you until ${d}.`,
+    mailReserved:"The link is on its way.", sold:"This tree has already been ordered. I’ll look for another from the same year and district.",
+    held:"This tree is reserved by someone else. I’ll look for another from the same year and district.",
+    noFree:"I couldn't find another available tree for that year and district.",
+    exclusiveQ:'Can someone else order this tree?',
+    exclusiveA:'I sell each tree only once, whether you choose an unframed print, a framed print or a digital file. Once the order is paid, I take the tree out of the search. The tree stays where it grows in Berlin.',
+    alreadyInCart:'A print of this tree is already in your cart.',
     cartFail:'The print could not be added. Check your cart before trying again.', cartOK:'Added to your cart.', sample:'Example personalised tree print', yearCount:(count,year)=>`${count} Berlin trees are listed with planting year ${year}.`,
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
     dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, last:'You’ve reached the last match.', multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
@@ -49,6 +58,13 @@ const T = {
     chooseStreet:'Wähle die Straße mit dem passenden Bezirk aus der Liste.', wait:'Ich suche im Baumkataster…', unavailable:'Das Baumkataster war nicht erreichbar. Versuch es noch einmal.',
     mailWait:'Wird gesendet…', mailOK:'Standort und Link zum Druck sind unterwegs. Schau in dein Postfach.', mailUnknown:'Schau in dein Postfach, bevor du es erneut versuchst.', mailFail:'Die E-Mail konnte nicht gesendet werden. Versuch es noch einmal.',
     tokenFail:'Der Link ist abgelaufen. Suche den Baum erneut, um einen neuen Link zu erhalten.', previewWait:'Dein Druck wird vorbereitet…', previewFail:"Für diesen Baum kann ich keinen Druck erstellen. Probier bitte einen anderen.", nameFail:'Gib einen Namen mit bis zu 64 Zeichen ein.',
+    reserveUntil:d=>`Dieser Baum ist bis ${d} für dich reserviert.`,
+    mailReserved:"Der Link ist unterwegs.", sold:"Dieser Baum wurde schon bestellt. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
+    held:"Dieser Baum ist für jemand anderen reserviert. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
+    noFree:"Für dieses Jahr und diesen Bezirk habe ich keinen weiteren verfügbaren Baum gefunden.",
+    exclusiveQ:'Kann jemand anderes diesen Baum bestellen?',
+    exclusiveA:'Ich verkaufe jeden Baum nur einmal, ob als Druck ohne Rahmen, gerahmter Druck oder digitale Datei. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Er bleibt dort, wo er in Berlin wächst.',
+    alreadyInCart:'Ein Druck dieses Baums liegt bereits in deinem Warenkorb.',
     cartFail:'Der Druck konnte nicht hinzugefügt werden. Prüfe vor einem neuen Versuch den Warenkorb.', cartOK:'Im Warenkorb.', sample:'Beispiel für einen personalisierten Baumdruck', yearCount:(count,year)=>`${count} Berliner Bäume sind mit Pflanzjahr ${year} erfasst.`,
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
     dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, last:'Das war der letzte Treffer.', multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
@@ -103,6 +119,7 @@ export const treeHtml = ({ german, early = false }) => {
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
     </div>
     <section data-bt-result hidden>
+      <p class="bt-status" data-bt-conflict role="status" hidden></p>
       <p class="bt-summary"><span data-bt-summary></span> <button class="bt-link" type="button" data-bt-change>${t.change}</button><a data-bt-restart href="${location.pathname}" hidden>${t.restart}</a></p>
       <p class="bt-chip" data-bt-badge hidden></p><div data-bt-heading></div>
       <p data-bt-dated></p><p class="bt-location" data-bt-location></p><p data-bt-map hidden></p>
@@ -137,6 +154,7 @@ export const treeHtml = ({ german, early = false }) => {
     <div class="bt-art"><img data-bt-example fetchpriority="high" src="${assetURL(sample+'-900.webp')}" srcset="${assetURL(sample+'-480.webp')} 480w, ${assetURL(sample+'-900.webp')} 900w" sizes="(max-width:720px) min(100vw,365px), 462px" width="900" height="1200" alt="${t.sample}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div>
   </div>
   ${galleryHtml(t,lock)}
+  <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
   <details class="bt-source"><summary>${t.sourceQuestion}</summary><p data-bt-date></p><p>${t.sourceAnswer} <a href="/sources?post=your-berlin-tree">${t.sourceLink}</a></p></details>
 </main>`;
 };
@@ -144,7 +162,7 @@ export const treeHtml = ({ german, early = false }) => {
 async function readJson(url, init) {
   const res = await fetch(url, { credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', ...init });
   const result = await res.json();
-  if (!res.ok) throw Error(result.code || 'TREE_REQUEST_FAILED');
+  if (!res.ok) throw Error(result.code || result.status || 'TREE_REQUEST_FAILED');
   return result;
 }
 
@@ -200,7 +218,8 @@ export function mountTree(host, app) {
   // The order of the first 24 is drawn once per year and district for this visit, so the same search shows the same trees again.
   const picks = new Map(), unprintable = new Set();
   let skips = 0;
-  let ranking, shown, index = 0, searchTicket = 0, matchTicket = 0;
+  let ranking, shown, index = 0, searchTicket = 0, matchTicket = 0, resultTicket = 0;
+  let exclusionMessage = '';
   let emailInFlight = false, mailKey = null, editor;
 
   const registryUrl = new URL(config.registryUrl, location.href);
@@ -234,6 +253,7 @@ export function mountTree(host, app) {
   function invalidateSearch() {
     searchTicket++;
     matchTicket++;
+    resultTicket++;exclusionMessage='';
     editor?.clear();
     shown=null;ranking=null;mailKey=null;
     host.classList.remove('bt-matched');
@@ -243,7 +263,7 @@ export function mountTree(host, app) {
     map.hidden=true;map.replaceChildren();
     resultBox.hidden=true;emailBox.hidden=true;
     $('[data-bt-all]').hidden=true;
-    status.textContent='';
+    status.textContent='';delete resultBox.dataset.btGisid;
   }
   on($('[data-bt-change]'),'click',()=>{invalidateSearch();year.focus();});
   on(year,'input',invalidateSearch);
@@ -309,7 +329,7 @@ export function mountTree(host, app) {
     });
     $('[data-bt-stats]').replaceChildren(...stats);
   }
-  async function openMatch(store, selection, tree, fromMail, table) {
+  async function openMatch(store, selection, tree, fromMail, table, linkProof) {
     const ticket=++matchTicket;
     editor?.clear();
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
@@ -319,6 +339,7 @@ export function mountTree(host, app) {
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
+    resultBox.dataset.btGisid=selection.gisid;
     searchCard.hidden=true;resultBox.hidden=false;giftBox.hidden=false;facts.hidden=false;
     emailBox.hidden=fromMail;
     example.hidden=true;canvas.hidden=true;$('[data-bt-caption]').hidden=true;
@@ -326,23 +347,28 @@ export function mountTree(host, app) {
     $('[data-bt-another]').hidden=fromMail;$('[data-bt-change]').hidden=fromMail;
     $('[data-bt-restart]').hidden=!fromMail;
     map.hidden=true;map.replaceChildren();$('[data-bt-cart-status]').textContent='';
+    const conflict=$('[data-bt-conflict]');
+    conflict.textContent=exclusionMessage;conflict.hidden=!exclusionMessage;
     showHeading(tree,selection.year);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261203-direct1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261203-reservation1');
       if(!current())return;
-      editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app});
+      editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
+        reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),
+        reservationDate:expiresAt=>treeReservationDate(expiresAt,language),
+      });
       await editor.open(store,selection,fromMail?tree:null,table,full=>{
         if(!current())return;
         showHeading(full.tree,selection.year);
         $('[data-bt-location]').textContent=[full.text.location,full.text.district].filter(Boolean).join(' · ');
-      });
+      },linkProof,reason=>moveAfterConflict(reason,selection,tree,fromMail));
     } catch {
       if(!current())return;
       // Some register trees cannot be printed (too few neighbours for the map, mostly at the city's edge). The visitor did
       // not choose this tree, so the page moves on to the next one by itself instead of showing an error (3 Dec 2026).
       if(!fromMail&&tree===shown&&ranking?.matches[index+1]&&skips<12){
-        unprintable.add(tree.gisid);skips+=1;index+=1;showResult(store,table);return;
+        unprintable.add(tree.gisid);skips+=1;index+=1;void showResult(store,table);return;
       }
       label.hidden=false;label.textContent=t.previewFail;
     }
@@ -350,10 +376,36 @@ export function mountTree(host, app) {
   function focusHeading() {
     heading.focus({preventScroll:true});resultBox.scrollIntoView({block:'start',behavior:'instant'});
   }
-  function showResult(store, table) {
-    let entry=ranking.matches[index];
+  async function showResult(store, table) {
+    const ticket=++resultTicket;
+    const matches=ranking.matches;
+    const matchedYear=ranking.year;
+    $('[data-bt-another]').disabled=true;
+    let entry;
+    while(index<matches.length){
+      const pool=matches.slice(index,index+24);
+      const candidates=pool.filter(item=>!unprintable.has(item.row[0]));
+      let states;
+      if(candidates.length){
+        try{states=await treeAvailability(config.mailUrl,candidates.map(item=>item.row[0]));}
+        catch{
+          if(ticket===resultTicket){
+            invalidateSearch();status.textContent=t.unavailable;
+          }
+          return false;
+        }
+      }
+      if(ticket!==resultTicket||scope.signal.aborted)return false;
+      entry=candidates.find(item=>!['sold','reserved'].includes(states?.[item.row[0].toLowerCase()]?.status));
+      if(entry){index+=pool.indexOf(entry);break;}
+      index+=pool.length;
+    }
+    if(!entry){
+      const notice=exclusionMessage;
+      invalidateSearch();status.textContent=[notice,t.noFree].filter(Boolean).join(' ');
+      return false;
+    }
     shown=describeTree(entry.row,store.catalog,table);
-    while(unprintable.has(shown.gisid)&&ranking.matches[index+1]){index+=1;entry=ranking.matches[index];shown=describeTree(entry.row,store.catalog,table);}
     mailKey=crypto.randomUUID();
     const badge=$('[data-bt-badge]');
     badge.hidden=entry.distanceM===null;
@@ -366,10 +418,34 @@ export function mountTree(host, app) {
     $('[data-bt-last]').hidden=index<ranking.matches.length-1;
     $('[data-bt-mail-status]').textContent='';
     app.track('result');
+    return true;
   }
   let lastResultInputs;
-  async function find(all = false) {
+  async function moveAfterConflict(reason, selection, tree, fromMail) {
+    const message = reason==='sold'?t.sold:t.held;
+    if(!fromMail&&ranking){
+      exclusionMessage=message;
+      editor?.clear();
+      index+=1;skips=0;
+      if(await showResult(lastResultInputs.store,lastResultInputs.table))focusHeading();
+      return;
+    }
+    invalidateSearch();exclusionMessage=message;status.textContent=message;
+    const ticket=searchTicket;
+    try{
+      const store=await registry();
+      if(scope.signal.aborted||ticket!==searchTicket)return;
+      year.value=selection.year;
+      const districtIndex=store.catalog.districts.indexOf(tree.district);
+      if(districtIndex<0){status.textContent=[message,t.noFree].join(' ');return;}
+      district.value=String(districtIndex);
+      await find(false,selection.gisid);
+    }catch{status.textContent=[message,t.unavailable].join(' ');}
+  }
+  async function find(all = false, excluded = '') {
     const ticket=++searchTicket;
+    resultTicket++;matchTicket++;editor?.clear();
+    if(!excluded)exclusionMessage='';
     const targetYear = Number(year.value);
     status.textContent=t.wait;$('[data-bt-all]').hidden=true;
     resultBox.hidden=true;emailBox.hidden=true;shown=null;mailKey=null;
@@ -391,6 +467,7 @@ export function mountTree(host, app) {
       const [data,ref,table]=await Promise.all([store.loadYear(targetYear),selectedStreet===null?null:store.loadStreet(selectedStreet),genera(store)]);
       if(ticket!==searchTicket||scope.signal.aborted)return;
       ranking=rankTrees(data,{street:ref,district:districtMode&&!all?Number(district.value):null});
+      if(excluded)ranking.matches=ranking.matches.filter(match=>match.row[0]!==excluded);
       index=0;skips=0;
       if(selectedStreet===null&&ranking.matches.length>1){
         // Street trees with a house number come first: their place reads like an address on the print. Park and green-space
@@ -398,7 +475,8 @@ export function mountTree(host, app) {
         const addressed=[],rest=[];
         for(const match of ranking.matches){const d=describeTree(match.row,store.catalog,table);(d.street&&!d.park&&/[0-9]/.test(d.number??'')?addressed:rest).push(match);}
         ranking.matches=addressed.concat(rest);
-        const key=targetYear+'|'+(all?'all':district.value), pool=Math.min(addressed.length>=6?addressed.length:ranking.matches.length,24);
+        const pool=Math.min(addressed.length>=6?addressed.length:ranking.matches.length,24);
+        const key=targetYear+'|'+(all?'all':district.value)+'|'+pool;
         if(!picks.has(key)){
           const order=[...Array(pool).keys()];
           for(let i=pool-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
@@ -411,7 +489,9 @@ export function mountTree(host, app) {
         $('[data-bt-all]').hidden=!ranking.suggestBerlin;
         return;
       }
-      lastResultInputs={store,table};status.textContent='';showResult(store,table);
+      lastResultInputs={store,table};
+      if(!await showResult(store,table)||ticket!==searchTicket)return;
+      status.textContent='';
       $('[data-bt-summary]').textContent=[targetYear,all?'Berlin':districtMode?district.selectedOptions[0].textContent:selected.name+' · '+selected.district].join(' · ');
       focusHeading();
     }catch{if(ticket===searchTicket)status.textContent=t.unavailable;}
@@ -420,7 +500,7 @@ export function mountTree(host, app) {
   on($('[data-bt-all]'),'click',()=>void find(true));
   on($('[data-bt-another]'),'click',()=>{
     if(!ranking?.matches[index+1])return;
-    index+=1;skips=0;app.track('another');showResult(lastResultInputs.store,lastResultInputs.table);
+    exclusionMessage='';index+=1;skips=0;app.track('another');void showResult(lastResultInputs.store,lastResultInputs.table);
   });
 
   on(emailForm,'submit',async event=>{
@@ -433,10 +513,17 @@ export function mountTree(host, app) {
       const requested=info.has('offers');
       const answer=await readJson(mailEndpoint('treeSubmit'),{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({ ...selection, email:info.get('email'), website:info.get('website'), locale:language,
-          startedAt,idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
+          startedAt,visitor:treeVisitor(),idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
       app.track('email');
-      if(requestKey===mailKey)emailStatus.textContent=answer.status==='unknown'?t.mailUnknown:t.mailOK;
-    } catch {if(requestKey===mailKey)emailStatus.textContent=t.mailFail;}
+      const until=treeReservationDate(answer.expiresAt,language);
+      if(requestKey===mailKey)emailStatus.textContent=answer.status==='unknown'?t.mailUnknown:until
+        ? `${t.reserveUntil(until)} ${t.mailReserved}` : t.mailOK;
+    } catch(error) {
+      if(requestKey===mailKey){
+        if(['reserved','sold'].includes(error.message))await moveAfterConflict(error.message,null,null,false);
+        else emailStatus.textContent=t.mailFail;
+      }
+    }
     finally {emailInFlight=false;button.disabled=false;}
   });
 
@@ -472,7 +559,12 @@ export function mountTree(host, app) {
       $('[data-bt-round]').hidden=selection.year>=2000||selection.year%5!==0;
       status.textContent='';
       $('[data-bt-date]').textContent=t.date+' '+new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date(pinned.acquiredDate+'T12:00:00Z'));
-      await openMatch(pinned,selection,matchedTree,true,table);
+      const key=selection.gisid.toLowerCase();
+      const states=await treeAvailability(config.mailUrl,[key],{gisid:key,proof}).catch(()=>undefined);
+      if(scope.signal.aborted||searchTicket)return;
+      const reason=states?.[key]?.status;
+      if(['sold','reserved'].includes(reason))await moveAfterConflict(reason,selection,matchedTree,true);
+      else await openMatch(pinned,selection,matchedTree,true,table,proof);
     }catch{if(!scope.signal.aborted){status.textContent=t.tokenFail;registry().catch(()=>{});}}
   })();
   return {host, rebind(next){app=next;refreshInventory();}, destroy(){scope.abort();galleryObserver?.disconnect();roomVideo.pause();editor?.clear();} };

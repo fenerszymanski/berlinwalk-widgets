@@ -1,13 +1,13 @@
 import {APPROVED_DESIGN,encodeTreeMatch,FRAMES,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
 import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs';
 
-export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app}) {
+export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate}) {
   const gift=$('[data-bt-gift-form]'),canvas=$('[data-bt-canvas]'),map=$('[data-bt-map]');
   const formats=gift.elements.format,frames=gift.elements.frame,papers=gift.elements.paper,purchase=gift.querySelector('[type=submit]');
   const option=(label,value)=>new Option(label,value);
   const currency=(locale,amount,code)=>new Intl.NumberFormat(locale,{style:'currency',currency:code||'EUR'}).format(amount);
   let selection,printState,leavesPromise,inCart=false,rendered=false,mailEntry=false,previewTicket=0,selectionTicket=0;
-  let inventoryKey='';
+  let inventoryKey='', linkProof, onConflict;
   function chosen() {
     const rows=treeFormat(app().variants(),formats.value);
     if(formats.value==='digital')return rows[0];
@@ -87,10 +87,25 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app}) {
     inCart=true;refreshInventory();
     try{
       const fields={[TREE_FIELDS.name]:name,[TREE_FIELDS.match]:encodeTreeMatch({...selection,theme:gift.elements.theme.value,language})};
+      if(app().inCart(selection.gisid)){
+        $('[data-bt-cart-status]').textContent=t.alreadyInCart;return;
+      }
       const mailAdd=mailEntry;
-      await app().add(selected,fields);
+      const hold=await reserve(selection,linkProof);
+      if(ticket!==selectionTicket||scope.signal.aborted)return;
+      if(['sold','reserved'].includes(hold?.status)){
+        await onConflict(hold.status);return;
+      }
+      const added=await app().add(selected,fields);
+      if(!added){
+        if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.alreadyInCart;
+        return;
+      }
+      const settled=hold?.finish?await hold.finish().catch(()=>null):null;
+      app().refreshCartState();
       if(mailAdd)app().track('mail-add');
-      if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartOK;
+      const until=reservationDate(settled?.expiresAt);
+      if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=until?t.reserveUntil(until):t.cartOK;
     }catch{if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartFail;}
     finally{inCart=false;refreshInventory();}
   });
@@ -99,10 +114,10 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app}) {
     selectionTicket++;previewTicket++;clearTimeout(previewTimer);
     selection=null;printState=null;rendered=false;purchase.disabled=true;
   }
-  async function open(store,identity,mailTree,table,loaded){
+  async function open(store,identity,mailTree,table,loaded,proof,conflict){
     clear();
     const ticket=selectionTicket;
-    mailEntry=Boolean(mailTree);
+    mailEntry=Boolean(mailTree);linkProof=proof;onConflict=conflict;
     refreshInventory();
     if(mailTree){
       const {lat,lon}=geographicCoordinates(mailTree.x,mailTree.y);
