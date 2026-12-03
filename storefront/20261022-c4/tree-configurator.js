@@ -119,7 +119,7 @@ export const treeHtml = ({ german, early = false }) => {
     </section>
     <section data-bt-gift hidden>
       <h1 class="bt-gift-title">${t.gift}</h1>
-      <p class="bt-location" data-bt-location></p><p><a data-bt-map target="_blank" rel="noopener noreferrer">${t.map}</a></p>
+      <p class="bt-location" data-bt-location></p><p data-bt-map></p>
       <form data-bt-gift-form>
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
@@ -470,7 +470,12 @@ export function mountTree(host, app) {
       const osm=new URL('https://www.openstreetmap.org/');
       osm.searchParams.set('mlat',coord.lat.toFixed(5));osm.searchParams.set('mlon',coord.lon.toFixed(5));
       osm.hash=`map=19/${coord.lat.toFixed(5)}/${coord.lon.toFixed(5)}`;
-      map.href=osm.href;
+      const mapLink=document.createElement('a');
+      mapLink.href=osm.href;
+      mapLink.target='_blank';
+      mapLink.rel='noopener noreferrer';
+      mapLink.textContent=t.map;
+      map.replaceChildren(mapLink);
       $('[data-bt-location]').textContent=[full.text.location,full.text.district,full.text.coords].filter(Boolean).join(' · ');
       const searchCard=$('.bt-search');
       searchCard.replaceWith(giftBox);
