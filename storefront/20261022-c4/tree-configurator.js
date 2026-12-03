@@ -3,7 +3,7 @@ import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
 import { MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct3', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct4', import.meta.url).href;
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
   : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
