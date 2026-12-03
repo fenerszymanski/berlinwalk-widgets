@@ -114,7 +114,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     selectionTicket++;previewTicket++;clearTimeout(previewTimer);
     selection=null;printState=null;rendered=false;purchase.disabled=true;
   }
-  async function open(store,identity,mailTree,table,loaded,proof,conflict){
+  async function open(store,identity,mailTree,table,loaded,proof,conflict,prepared){
     clear();
     const ticket=selectionTicket;
     mailEntry=Boolean(mailTree);linkProof=proof;onConflict=conflict;
@@ -125,7 +125,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       link.href=`https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=19/${lat.toFixed(5)}/${lon.toFixed(5)}`;
       link.target='_blank';link.rel='noopener noreferrer';link.textContent=t.map;map.replaceChildren(link);map.hidden=false;
     }
-    const full=await loadPosterState(store,{...identity,name:'',theme:'dark',language,...APPROVED_DESIGN},table);
+    const full=prepared??await loadPosterState(store,{...identity,name:'',theme:'dark',language,...APPROVED_DESIGN},table);
     if(ticket!==selectionTicket||scope.signal.aborted)return;
     printState=full;selection=identity;loaded(full);
     await drawPreview();

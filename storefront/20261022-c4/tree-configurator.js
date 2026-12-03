@@ -1,11 +1,14 @@
 import { openRegistry } from './tree/pipeline/snapshot.mjs';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
-import { MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
+import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
 
 import {treeVisitor, treeAvailability, beginTreeCart, treeReservationDate} from './tree/availability.js?v=berlin-tree-20261203-reservation1';
 
+import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
+import { growthHtml, startGrowth } from './tree/growth.js?v=20261203-grow2';
+
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct5', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-grow3', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -13,9 +16,12 @@ const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-
 const T = {
   en: {
     change:"Change year or district", sampleCaption:"Example print",
-    title:'Your Berlin Tree', lead:"A real Berlin street tree from your birth year, as a print with your name.", free:"The preview is free. You only pay if you order.",
-    year:'Birth year', street:'Berlin street', district:'Berlin district', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'Choose a district',
-    find:'Find a tree', here:'On your street', another:'Show another tree',
+    title:'Your Berlin Tree', kicker:'Personalised Berlin wall print · 30\u00a0×\u00a040\u00a0cm',
+    lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a print with your name, its leaf and a map of its spot.",
+    planted:year=>`Planted in ${year}`, skip:'Skip', customise:'Customise your print',
+    grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
+    year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
+    find:'Preview your print (free)', here:'On your street', another:'Show another tree',
     round:'For older trees the register often rounds the year.', mailHeading:"Visit your tree", mailLead:"I’ll email you a map link to the exact spot and a link back to this print, in case you want to order later. The link works for 30 days.",
     email:'Email address', send:"Email me the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
@@ -44,9 +50,12 @@ const T = {
   },
   de: {
     change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck",
-    title:'Dein Berliner Baum', lead:"Ein echter Berliner Straßenbaum aus deinem Geburtsjahr, als Druck mit deinem Namen.", free:"Die Vorschau ist kostenlos. Du zahlst nur, wenn du bestellst.",
-    year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Bezirk auswählen',
-    find:'Baum finden', here:'In deiner Straße', another:'Weiteren Baum zeigen',
+    title:'Dein Berliner Baum', kicker:'Personalisierter Berlin-Wanddruck · 30\u00a0×\u00a040\u00a0cm',
+    lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts.',
+    planted:year=>`Gepflanzt ${year}`, skip:'Überspringen', customise:'Gestalte deinen Druck',
+    grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
+    year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
+    find:'Druck-Vorschau ansehen (kostenlos)', here:'In deiner Straße', another:'Weiteren Baum zeigen',
     round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum besuchen", mailLead:"Ich schicke dir einen Kartenlink zum genauen Standort und einen Link zurück zu diesem Druck, falls du später bestellen möchtest. Der Link gilt 30 Tage.",
     email:'E-Mail-Adresse', send:"Karte per E-Mail schicken", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
@@ -75,24 +84,22 @@ const T = {
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
   }
 };
-const galleryAsset = name => new URL('./assets/berlin-tree-'+name,import.meta.url).href;
+const galleryAsset = name => new URL('./assets/berlin-tree-'+name+(name==='room.jpg'?'?v=20261203-grow1':''),import.meta.url).href;
 function galleryHtml(t,lock) {
-  // The light print opens the gallery: the example at the top of the page is the dark one (Yusuf, 3 Dec 2026).
-  const choices={light:t.light,dark:t.dark,wall:t.room,film:t.roomFilm};
+  const choices={wall:t.room,dark:t.dark,light:t.light,film:t.roomFilm};
   return `<section class="bt-gallery" aria-labelledby="bt-gallery-title">
     <h2 id="bt-gallery-title">${t.gallery}</h2>
     <div class="bt-media-buttons" role="group" aria-labelledby="bt-gallery-title">${Object.entries(choices).map(([id,label])=>
-    `<button type="button" class="bt-secondary" aria-pressed="${id==='light'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
-    <div id="bt-media-light" data-bt-panel="light"><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
+    `<button type="button" class="bt-secondary" aria-pressed="${id==='wall'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
+    <div id="bt-media-wall" data-bt-panel="wall"><img data-src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000"><p>${t.roomNote}</p></div>
     <div id="bt-media-dark" data-bt-panel="dark" hidden><img data-src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440"></div>
-    <div id="bt-media-wall" data-bt-panel="wall" hidden><img data-src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000"><p>${t.roomNote}</p></div>
+    <div id="bt-media-light" data-bt-panel="light" hidden><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
     <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" data-poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
   </section>`;
 }
 export const treeHtml = ({ german, early = false }) => {
   const language = german ? 'de' : 'en';
   const t = T[language], lock = early ? 'disabled data-bt-start' : '';
-  const sample = german ? 'example' : 'example-en';
   // Page styles travel inside the markup once their text is known. The store redraws this markup several times while it
   // loads; a <link> starts again on every redraw and left a few frames without the page styles (headings in the store's
   // bold weight and size: the font flash of 3 Dec 2026). Only the very first paint can still use the link. The heading
@@ -101,7 +108,11 @@ export const treeHtml = ({ german, early = false }) => {
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top"><div class="bt-left">
     <div class="bt-search">
-      <h1 tabindex="-1">${t.title}</h1><img class="bt-thumb" src="${assetURL(sample+'-480.webp')}" width="480" height="640" alt="${t.sample}" loading="lazy" decoding="async" style="display:none"><p class="bt-lead">${t.lead}</p>
+      <p class="bt-kicker">${t.kicker}</p>
+      <h1 tabindex="-1">${t.title}</h1>
+      <img class="bt-thumb" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}" decoding="async" style="display:none">
+      <p class="bt-lead">${t.lead}</p>
+      <div class="bt-form-stage">
       <form data-tree-search>
         <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
         <div data-bt-street-wrap hidden>
@@ -114,19 +125,22 @@ export const treeHtml = ({ german, early = false }) => {
         <button class="bt-link" type="button" data-bt-switch hidden ${lock}>${t.districtHelp}</button>
         <button class="bt-primary" type="submit" ${lock}>${t.find}</button>
       </form>
-      <p class="bt-free">${t.free}</p><p class="bt-entry-price" data-bt-entry-price></p>
+      ${growthHtml(t)}
+      </div>
+      <p id="bt-grow-address" class="bt-grow-address" hidden></p>
+      <p class="bt-entry-price" data-bt-entry-price></p>
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
     </div>
     <section data-bt-result hidden>
       <p class="bt-status" data-bt-conflict role="status" hidden></p>
       <p class="bt-summary"><span data-bt-summary></span> <button class="bt-link" type="button" data-bt-change>${t.change}</button><a data-bt-restart href="${location.pathname}" hidden>${t.restart}</a></p>
-      <p class="bt-chip" data-bt-badge hidden></p><div data-bt-heading></div>
+      <p class="bt-chip" data-bt-badge hidden></p><div data-bt-heading><h2 data-bt-species hidden></h2></div>
       <p data-bt-dated></p><p class="bt-location" data-bt-location></p><p data-bt-map hidden></p>
       <button class="bt-link" type="button" data-bt-another>${t.another}</button><p class="bt-date" data-bt-last hidden>${t.last}</p>
     </section>
     <section data-bt-gift hidden>
-      <h2 class="bt-gift-title">${t.gift}</h2>
+      <h2 class="bt-gift-title" tabindex="-1">${t.gift}</h2>
       <form data-bt-gift-form>
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
@@ -151,7 +165,7 @@ export const treeHtml = ({ german, early = false }) => {
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-count></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
-    <div class="bt-art"><img data-bt-example fetchpriority="high" src="${assetURL(sample+'-900.webp')}" srcset="${assetURL(sample+'-480.webp')} 480w, ${assetURL(sample+'-900.webp')} 900w" sizes="(max-width:720px) min(100vw,365px), 462px" width="900" height="1200" alt="${t.sample}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div>
+    <div class="bt-visual"><div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
   </div>
   ${galleryHtml(t,lock)}
   <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
@@ -180,13 +194,16 @@ export function mountTree(host, app) {
   const on = (el,event,handler) => el.addEventListener(event,handler,{signal:scope.signal});
   const $ = sel => host.querySelector(sel);
   const search = $('[data-tree-search]'), street = search.elements.street, year = search.elements.year, district = search.elements.district;
+  const scene = $('[data-bt-growth]');
   const menu = $('#bt-streets'), status = $('[data-bt-search-status]'), switcher = $('[data-bt-switch]');
   for(const control of host.querySelectorAll('[data-bt-start]'))control.disabled=false;
   const resultBox = $('[data-bt-result]'), emailBox = $('[data-bt-mail]'), giftBox = $('[data-bt-gift]');
   const emailForm = $('[data-bt-mail-form]'), gift = $('[data-bt-gift-form]');
 
   const heading=$('h1'), searchCard=$('.bt-search'), facts=$('[data-bt-facts]');
-  const entryPrice = $('[data-bt-entry-price]');
+  const giftHeading=$('.bt-gift-title'), species=$('[data-bt-species]');
+  const visual=$('.bt-visual');
+  const entryPrice = $('[data-bt-entry-price]'), growthAddress = $('#bt-grow-address');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const roomVideo=host.querySelector('.bt-gallery video');
@@ -199,6 +216,7 @@ export function mountTree(host, app) {
   },{rootMargin:'160px'}):null;
   if(galleryObserver)galleryObserver.observe($('.bt-gallery'));else loadGalleryImage(panels[0]);
   for(const button of mediaButtons)on(button,'click',()=>{
+    $('.bt-gallery').classList.add('bt-gallery-used');
     for(const choice of mediaButtons)choice.setAttribute('aria-pressed',String(choice===button));
     for(const panel of panels)panel.hidden=panel.dataset.btPanel!==button.dataset.btMedia;
     if(button.dataset.btMedia==='film'){
@@ -217,7 +235,7 @@ export function mountTree(host, app) {
   // District only since 3 Dec 2026 (Yusuf): the visitor picks a year and a district, the page picks the tree.
   // The order of the first 24 is drawn once per year and district for this visit, so the same search shows the same trees again.
   const picks = new Map(), unprintable = new Set();
-  let skips = 0;
+  let skips = 0, growth, searched = Boolean(proofFromUrl());
   let ranking, shown, index = 0, searchTicket = 0, matchTicket = 0, resultTicket = 0;
   let exclusionMessage = '';
   let emailInFlight = false, mailKey = null, editor;
@@ -252,20 +270,31 @@ export function mountTree(host, app) {
   }
   function invalidateSearch() {
     searchTicket++;
+    const restoreFocus=growth&&scene.contains(scene.getRootNode().activeElement);
+    growth?.stop();growth=null;
     matchTicket++;
     resultTicket++;exclusionMessage='';
     editor?.clear();
     shown=null;ranking=null;mailKey=null;
-    host.classList.remove('bt-matched');
-    heading.textContent=t.title;searchCard.prepend(heading);searchCard.hidden=false;
+    host.classList.remove('bt-matched','bt-inline');
+    resultBox.after(giftBox);
+    growthAddress.hidden=true;growthAddress.textContent='';
+    heading.textContent=t.title;$('.bt-kicker').after(heading);searchCard.hidden=false;
     giftBox.hidden=true;facts.hidden=true;canvas.hidden=true;example.hidden=false;
     $('[data-bt-caption]').hidden=false;$('[data-bt-preview-status]').hidden=true;
     map.hidden=true;map.replaceChildren();
     resultBox.hidden=true;emailBox.hidden=true;
     $('[data-bt-all]').hidden=true;
     status.textContent='';delete resultBox.dataset.btGisid;
+    if(restoreFocus)year.focus({preventScroll:true});
   }
-  on($('[data-bt-change]'),'click',()=>{invalidateSearch();year.focus();});
+  const changeSearch=()=>{invalidateSearch();year.focus();};
+  on($('[data-bt-grow-customise]'),'click',()=>{
+    giftHeading.focus({preventScroll:true});
+    giftBox.scrollIntoView({block:'start'});
+  });
+  on($('[data-bt-change]'),'click',changeSearch);
+  on($('[data-bt-grow-change]'),'click',changeSearch);
   on(year,'input',invalidateSearch);
   on(district,'change',invalidateSearch);
   function choose(i) {
@@ -312,14 +341,21 @@ export function mountTree(host, app) {
     if(districtMode)registry().catch(()=>{status.textContent=t.unavailable;});
   });
 
-  function showHeading(tree, plantingYear) {
+  function speciesName(tree) {
     const common=tree.genus?.[language], latin=tree.genus?.latin;
-    heading.textContent=common && common!==latin ? common+' · '+latin : (common||latin||t.genusMissing);
+    return common && common!==latin ? common+' · '+latin : (common||latin||t.genusMissing);
+  }
+  function showHeading(tree, plantingYear, fromMail, printText) {
+    const title=fromMail?heading:species;
+    species.hidden=fromMail;
+    title.textContent=speciesName(tree);
     const parent=$('[data-bt-heading]');
-    if(heading.parentElement!==parent)parent.append(heading);
+    if(fromMail&&heading.parentElement!==parent)parent.append(heading);
     $('[data-bt-dated]').textContent=t.dated(plantingYear);
-    const address=tree.street?[tree.street,tree.number].filter(Boolean).join(' '):tree.place;
-    $('[data-bt-location]').textContent=[address,tree.district].filter(Boolean).join(' · ');
+    const {location,district}=printText??posterText({tree,year:plantingYear,language});
+    $('[data-bt-location]').textContent=[location,district].filter(Boolean).join(' · ');
+    growthAddress.textContent=fromMail?'':location;
+    growthAddress.hidden=fromMail;
     const values=[tree.heightM,tree.girthCm,tree.crownM];
     const type=['m','cm','m'];
     const stats=values.flatMap((v,i)=>{
@@ -329,18 +365,23 @@ export function mountTree(host, app) {
     });
     $('[data-bt-stats]').replaceChildren(...stats);
   }
-  async function openMatch(store, selection, tree, fromMail, table, linkProof) {
+  async function openMatch(store, selection, tree, fromMail, table, linkProof, prepared) {
     const ticket=++matchTicket;
     editor?.clear();
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261203-direct1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261203-grow2',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
+    host.classList.toggle('bt-inline',!fromMail);
+    if(!fromMail&&giftBox.parentElement!==visual)visual.prepend(giftBox);
+    giftHeading.textContent=fromMail?t.gift:t.customise;
+    if(fromMail)giftHeading.removeAttribute('aria-describedby');
+    else giftHeading.setAttribute('aria-describedby',growthAddress.id);
     resultBox.dataset.btGisid=selection.gisid;
-    searchCard.hidden=true;resultBox.hidden=false;giftBox.hidden=false;facts.hidden=false;
+    searchCard.hidden=fromMail;resultBox.hidden=false;giftBox.hidden=false;facts.hidden=false;
     emailBox.hidden=fromMail;
     example.hidden=true;canvas.hidden=true;$('[data-bt-caption]').hidden=true;
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
@@ -349,10 +390,10 @@ export function mountTree(host, app) {
     map.hidden=true;map.replaceChildren();$('[data-bt-cart-status]').textContent='';
     const conflict=$('[data-bt-conflict]');
     conflict.textContent=exclusionMessage;conflict.hidden=!exclusionMessage;
-    showHeading(tree,selection.year);
+    showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261203-reservation1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261203-grow1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),
@@ -360,9 +401,8 @@ export function mountTree(host, app) {
       });
       await editor.open(store,selection,fromMail?tree:null,table,full=>{
         if(!current())return;
-        showHeading(full.tree,selection.year);
-        $('[data-bt-location]').textContent=[full.text.location,full.text.district].filter(Boolean).join(' · ');
-      },linkProof,reason=>moveAfterConflict(reason,selection,tree,fromMail));
+        showHeading(full.tree,selection.year,fromMail,full.text);
+      },linkProof,reason=>moveAfterConflict(reason,selection,tree,fromMail),prepared);
     } catch {
       if(!current())return;
       // Some register trees cannot be printed (too few neighbours for the map, mostly at the city's edge). The visitor did
@@ -374,12 +414,17 @@ export function mountTree(host, app) {
     }
   }
   function focusHeading() {
-    heading.focus({preventScroll:true});resultBox.scrollIntoView({block:'start',behavior:'instant'});
+    if(host.classList.contains('bt-inline')){
+      giftHeading.focus({preventScroll:true});
+    }else{
+      heading.focus({preventScroll:true});
+      resultBox.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
-  async function showResult(store, table) {
+  async function showResult(store, table, animation) {
     const ticket=++resultTicket;
     const matches=ranking.matches;
-    const matchedYear=ranking.year;
+    const current=()=>ticket===resultTicket&&!scope.signal.aborted;
     $('[data-bt-another]').disabled=true;
     let entry;
     while(index<matches.length){
@@ -405,12 +450,30 @@ export function mountTree(host, app) {
       invalidateSearch();status.textContent=[notice,t.noFree].filter(Boolean).join(' ');
       return false;
     }
-    shown=describeTree(entry.row,store.catalog,table);
+    const tree=describeTree(entry.row,store.catalog,table);
+    const identity=treeIdentity({gisid:tree.gisid,year:ranking.year,version:store.version});
+    let prepared;
+    if(animation){
+      try{
+        prepared=await loadPosterState(store,{...identity,theme:'dark',language,...APPROVED_DESIGN},table);
+      }catch{
+        if(!current())return false;
+        unprintable.add(tree.gisid);
+        index+=1;
+        if(++skips<=12&&index<matches.length)return showResult(store,table,animation);
+        invalidateSearch();status.textContent=t.unavailable;
+        return false;
+      }
+    }
+    if(!current())return false;
+    await growth?.finish(tree,store.acquiredDate,tree.genus?.[language]||tree.genus?.latin||t.genusMissing);
+    if(!current())return false;
+    shown=tree;
     mailKey=crypto.randomUUID();
     const badge=$('[data-bt-badge]');
     badge.hidden=entry.distanceM===null;
     badge.textContent=entry.onStreet?t.here:t.dist(Math.max(1,Math.round(entry.distanceM??0)));
-    void openMatch(store,treeIdentity({gisid:shown.gisid,year:ranking.year,version:store.version}),shown,false,table);
+    void openMatch(store,identity,shown,false,table,undefined,prepared);
     $('[data-bt-count]').textContent=t.yearCount(ranking.berlinCount.toLocaleString(language),ranking.year);
     $('[data-bt-onstreet]').textContent=ranking.streetCount===null?'':t.named(ranking.streetYearCount,ranking.streetCount);
     $('[data-bt-round]').hidden=!ranking.approximateYear;
@@ -444,14 +507,21 @@ export function mountTree(host, app) {
   }
   async function find(all = false, excluded = '') {
     const ticket=++searchTicket;
+    all=all||(districtMode&&district.value==='');
+    const animate=!searched&&!excluded&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    searched=true;
+    growth?.stop();growth=null;
     resultTicket++;matchTicket++;editor?.clear();
     if(!excluded)exclusionMessage='';
     const targetYear = Number(year.value);
-    status.textContent=t.wait;$('[data-bt-all]').hidden=true;
+    const stage=startGrowth({scene,search,year:targetYear,t,language,assetURL,signal:scope.signal,track:step=>app.track(step),animate});
+    growth=stage;
+    status.textContent=animate?'':t.wait;$('[data-bt-all]').hidden=true;
     resultBox.hidden=true;emailBox.hidden=true;shown=null;mailKey=null;
     try{
       const store=await registry();
       if(ticket!==searchTicket||scope.signal.aborted)return;
+      stage.setEndYear(Number(store.acquiredDate.slice(0,4)));
       let selectedStreet=null;
       if(!districtMode&&!all){
         if(!selected){
@@ -461,7 +531,7 @@ export function mountTree(host, app) {
         }
         if(!selected){status.textContent=t.chooseStreet;street.focus();return;}
         selectedStreet=selected.id;
-      } else if(!all&&district.value===''){status.textContent=t.chooseDistrict;district.focus();return;}
+      }
       if(!Number.isInteger(targetYear)||targetYear<1000||targetYear>Number(year.max)){status.textContent=t.berlinEmpty;return;}
       closeMenu();app.track('search');
       const [data,ref,table]=await Promise.all([store.loadYear(targetYear),selectedStreet===null?null:store.loadStreet(selectedStreet),genera(store)]);
@@ -490,11 +560,18 @@ export function mountTree(host, app) {
         return;
       }
       lastResultInputs={store,table};
-      if(!await showResult(store,table)||ticket!==searchTicket)return;
+      if(!await showResult(store,table,animate)||ticket!==searchTicket)return;
       status.textContent='';
       $('[data-bt-summary]').textContent=[targetYear,all?'Berlin':districtMode?district.selectedOptions[0].textContent:selected.name+' · '+selected.district].join(' · ');
       focusHeading();
-    }catch{if(ticket===searchTicket)status.textContent=t.unavailable;}
+    }catch{if(ticket===searchTicket&&!scope.signal.aborted)status.textContent=t.unavailable;}
+    finally{
+      if(growth===stage&&resultBox.hidden){
+        const restoreFocus=scene.contains(scene.getRootNode().activeElement);
+        stage.stop();growth=null;
+        if(restoreFocus)year.focus({preventScroll:true});
+      }
+    }
   }
   on(search,'submit',event=>{event.preventDefault();void find();});
   on($('[data-bt-all]'),'click',()=>void find(true));
