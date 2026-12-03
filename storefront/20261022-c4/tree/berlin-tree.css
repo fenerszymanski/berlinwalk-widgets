@@ -66,3 +66,9 @@
 
 .bt-page .bt-status:empty{display:none}
 .bt-page [data-bt-result]{scroll-margin-top:112px}
+
+/* 320 px phones (3 Dec 2026): the explanation moves under the form so the Find button is on the first screen. */
+@media(max-width:340px){
+.bt-page .bt-search{display:flex;flex-direction:column}
+.bt-page .bt-search .bt-lead{order:1;margin:10px 0 0}
+}
