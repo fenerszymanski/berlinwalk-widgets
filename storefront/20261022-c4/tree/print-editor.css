@@ -1,0 +1,24 @@
+.bt-page .bt-gift-title{font-size:clamp(30px,5vw,41px)}
+.bt-page .bt-chip{display:inline-block;background:#ffe600;color:#123d18;border-radius:24px;padding:4px 10px;font-size:14px;font-weight:650}
+.bt-stats{display:grid;grid-template-columns:minmax(95px,auto) 1fr;gap:4px 10px}
+.bt-stats dd{margin:0}
+.bt-price{font-weight:700}
+.bt-location{overflow-wrap:anywhere}
+.bt-page .bt-art .bt-status{position:absolute;inset:auto 0 42%;margin:0}
+.bt-matched .bt-art{position:sticky;top:82px}
+.bt-matched .bt-art:has(canvas[hidden]){aspect-ratio:3/4;background:#e8eddf;border-radius:14px;display:grid;place-items:center}
+.bt-matched .bt-art .bt-status{padding:10px 18px;background:#f3f5ef;color:#1b451f;text-align:center;border-radius:8px}
+.bt-page [data-bt-result] h1{font-size:clamp(34px,4.2vw,58px)}
+.bt-page .bt-summary{font-size:14px;color:#425843}
+.bt-page .bt-summary button,.bt-page [data-bt-another]{font-size:14px;min-height:30px}
+.bt-page [data-bt-mail],.bt-page [data-bt-facts]{padding:14px 0;border-top:1px solid #d5dccb}
+.bt-page [data-bt-facts] p:empty,.bt-page [data-bt-cart-status]:empty{display:none}
+@media(max-width:720px){
+.bt-matched .bt-art{position:relative;top:auto;order:2}
+.bt-left>[data-bt-result]{order:1}
+.bt-left>[data-bt-gift]{order:3}
+.bt-left>[data-bt-mail]{order:4}
+.bt-left>[data-bt-facts]{order:5}
+.bt-matched .bt-art{max-width:min(100%,320px)}
+.bt-page .bt-gift-title{font-size:27px}
+}

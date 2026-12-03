@@ -1,0 +1,119 @@
+import {APPROVED_DESIGN,encodeTreeMatch,FRAMES,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
+import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs';
+
+export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app}) {
+  const gift=$('[data-bt-gift-form]'),canvas=$('[data-bt-canvas]'),map=$('[data-bt-map]');
+  const formats=gift.elements.format,frames=gift.elements.frame,papers=gift.elements.paper,purchase=gift.querySelector('[type=submit]');
+  const option=(label,value)=>new Option(label,value);
+  const currency=(locale,amount,code)=>new Intl.NumberFormat(locale,{style:'currency',currency:code||'EUR'}).format(amount);
+  let selection,printState,leavesPromise,inCart=false,rendered=false,mailEntry=false,previewTicket=0,selectionTicket=0;
+  let inventoryKey='';
+  function chosen() {
+    const rows=treeFormat(app().variants(),formats.value);
+    if(formats.value==='digital')return rows[0];
+    return rows.find(row=>row.choices.Paper===papers.value&&
+      (formats.value!=='framed'||row.choices.Frame===frames.value));
+  }
+  function refreshInventory() {
+    const inventory=app().variants(), key=JSON.stringify(inventory);
+    if(key!==inventoryKey){
+      inventoryKey=key;
+      const pathname=location.pathname.replace(/\/$/,'');
+      const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital':mailEntry&&pathname.endsWith('/your-berlin-tree')?'poster':'framed';
+      const previous=formats.value||initial;
+      formats.replaceChildren(...['framed','poster','digital'].filter(f=>treeFormat(inventory,f).length).map(f=>option(t[f],f)));
+      if([...formats.options].some(o=>o.value===previous))formats.value=previous;
+      updateOptions();
+    }
+    const variant=chosen();
+    $('[data-bt-price]').textContent=variant?currency(language,variant.price,variant.currency):t.noneFormat;
+    purchase.disabled=!(variant&&selection&&rendered)||inCart||app().busy();
+  }
+  function setOptions(select, values, names) {
+    const previous=select.value;
+    select.replaceChildren(...values.map(value=>option(names[value]??value,value)));
+    if(values.includes(previous))select.value=previous;
+  }
+  function updateOptions() {
+    const format=formats.value, framed=format==='framed', physical=Object.hasOwn(PAPERS,format);
+    const rows=treeFormat(app().variants(),format);
+    if(framed){
+      const available=FRAMES.filter(frame=>rows.some(row=>row.choices.Frame===frame));
+      setOptions(frames,available,{Black:t.black,White:t.white,'Natural wood':t.natural});
+    }
+    if(physical){
+      const available=PAPERS[format].filter(paper=>rows.some(row=>row.choices.Paper===paper&&
+        (!framed||row.choices.Frame===frames.value)));
+      setOptions(papers,available,t.papers);
+    }
+    $('[data-bt-frame-wrap]').hidden=!framed;
+    $('[data-bt-size-wrap]').hidden=!physical;
+    $('[data-bt-paper-wrap]').hidden=!physical;
+    $('[data-bt-file-note]').hidden=format!=='digital';
+  }
+  function changeOptions(){updateOptions();refreshInventory();}
+  on(formats,'change',changeOptions);
+  on(frames,'change',changeOptions);
+  on(papers,'change',refreshInventory);
+
+  let previewTimer;
+  async function drawPreview() {
+    if(!printState)return;
+    const ticket=++previewTicket;
+    const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
+    try {
+      const state={...printState,name:gift.elements.name.value,theme:gift.elements.theme.value};
+      state.text=posterText(state);
+      leavesPromise??=fetch(assetURL('leaves.json'),{signal:scope.signal}).then(response=>{if(!response.ok)throw Error('TREE_LEAVES');return response.json();}).catch(error=>{leavesPromise=null;throw error;});
+      const [leaves,{renderPoster}]=await Promise.all([leavesPromise,import('./poster/poster-renderer.mjs')]);
+      const leaf=leaves[state.tree.genus?.latin];
+      const wordmarkUrl=assetURL('wordmark-'+(state.theme==='dark'?'white':'green')+'.png');
+      const staging=document.createElement('canvas');
+      await renderPoster(staging,state,{trimWidth:540,trimHeight:720,leafUrl:leaf?assetURL(leaf+'.webp'):null,wordmarkUrl,assetUrl:assetURL});
+      if(ticket!==previewTicket||scope.signal.aborted)return;
+      canvas.width=staging.width;canvas.height=staging.height;canvas.getContext('2d').drawImage(staging,0,0);
+      canvas.setAttribute('aria-label',t.gift+' · '+state.year);canvas.hidden=false;label.hidden=true;rendered=true;refreshInventory();
+    } catch {
+      if(ticket===previewTicket&&!scope.signal.aborted){canvas.hidden=true;rendered=false;refreshInventory();label.textContent=t.previewFail;}
+    }
+  }
+  on(gift.elements.name,'input',()=>{rendered=false;purchase.disabled=true;previewTicket++;clearTimeout(previewTimer);previewTimer=setTimeout(drawPreview,100);});
+  on(gift.elements.theme,'change',()=>{rendered=false;purchase.disabled=true;void drawPreview();});
+  on(gift,'submit',async event=>{
+    event.preventDefault();if(inCart||app().busy()||!selection||!rendered)return;
+    const selected=chosen();if(!selected)return;
+    let name;try{name=printName(gift.elements.name.value);}catch{$('[data-bt-cart-status]').textContent=t.nameFail;return;}
+    const ticket=selectionTicket;
+    inCart=true;refreshInventory();
+    try{
+      const fields={[TREE_FIELDS.name]:name,[TREE_FIELDS.match]:encodeTreeMatch({...selection,theme:gift.elements.theme.value,language})};
+      const mailAdd=mailEntry;
+      await app().add(selected,fields);
+      if(mailAdd)app().track('mail-add');
+      if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartOK;
+    }catch{if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartFail;}
+    finally{inCart=false;refreshInventory();}
+  });
+
+  function clear(){
+    selectionTicket++;previewTicket++;clearTimeout(previewTimer);
+    selection=null;printState=null;rendered=false;purchase.disabled=true;
+  }
+  async function open(store,identity,mailTree,table,loaded){
+    clear();
+    const ticket=selectionTicket;
+    mailEntry=Boolean(mailTree);
+    refreshInventory();
+    if(mailTree){
+      const {lat,lon}=geographicCoordinates(mailTree.x,mailTree.y);
+      const link=document.createElement('a');
+      link.href=`https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=19/${lat.toFixed(5)}/${lon.toFixed(5)}`;
+      link.target='_blank';link.rel='noopener noreferrer';link.textContent=t.map;map.replaceChildren(link);map.hidden=false;
+    }
+    const full=await loadPosterState(store,{...identity,name:'',theme:'dark',language,...APPROVED_DESIGN},table);
+    if(ticket!==selectionTicket||scope.signal.aborted)return;
+    printState=full;selection=identity;loaded(full);
+    await drawPreview();
+  }
+  return {clear,open,refreshInventory};
+}

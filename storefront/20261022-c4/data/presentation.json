@@ -12668,7 +12668,7 @@
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
     "enabled": true,
-    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
+    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {
     "id": "berlin-tree-framed",
@@ -12696,7 +12696,7 @@
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
     "enabled": true,
-    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
+    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {
     "id": "berlin-tree-digital",
@@ -12725,6 +12725,6 @@
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
     "enabled": true,
-    "storyHtml": "<p>Enter a Berlin street you know and your birth year. I’ll find a tree with that planting year in the Berlin Tree Register. I’ll email you its location so you can visit it or make a print with your name. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus.</p>"
+    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   }
 ]
