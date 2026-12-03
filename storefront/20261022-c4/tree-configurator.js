@@ -3,7 +3,7 @@ import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
 import { MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct4', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-direct5', import.meta.url).href;
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
   : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
@@ -75,7 +75,10 @@ export const treeHtml = ({ german, early = false }) => {
   const language = german ? 'de' : 'en';
   const t = T[language], lock = early ? 'disabled data-bt-start' : '';
   const sample = german ? 'example' : 'example-en';
-  return `<link rel="stylesheet" data-tree-style href="${CSS}">
+  // The heading font is set inline as well: the stylesheet link below is part of the markup and is applied again a moment
+  // after every redraw, and in that gap the headings fell back to the store's own heading weight (Wobby Bold), which showed
+  // as a flash of the old font (3 Dec 2026). "Wobby" is the store's document-level face, already loaded before this markup.
+  return `<style>.bt-page :is(h1,h2,h3){font-family:"Wobby",Arial,sans-serif;font-weight:400;font-synthesis:none}</style><link rel="stylesheet" data-tree-style href="${CSS}">
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top"><div class="bt-left">
     <div class="bt-search">
@@ -149,7 +152,20 @@ const proofFromUrl = () => {
 const option = (label,value) => new Option(label,value);
 const currency = (language, amount, code) => new Intl.NumberFormat(language, {style:'currency',currency:code || 'EUR'}).format(amount);
 
+// The page stylesheet is also attached to the shadow root once, as a constructed sheet. The store redraws this markup
+// several times while it loads; a <link> starts again on every redraw and leaves a frame or two without the page styles
+// (wrong heading weight and size, seen as a font flash on 3 Dec 2026). An adopted sheet stays applied across redraws.
+// The <link> in the markup stays for the very first paint and for browsers without adoptedStyleSheets.
+let pageSheet;
+function adoptPageStyle(root) {
+  try {
+    if (!root || !('adoptedStyleSheets' in root) || typeof CSSStyleSheet !== 'function' || !CSSStyleSheet.prototype.replaceSync) return;
+    pageSheet ??= fetch(CSS).then(r => r.ok ? r.text() : Promise.reject(Error('style'))).then(text => { const sheet = new CSSStyleSheet(); sheet.replaceSync(text); return sheet; }).catch(() => { pageSheet = undefined; return null; });
+    pageSheet.then(sheet => { if (sheet && !root.adoptedStyleSheets.includes(sheet)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]; });
+  } catch {}
+}
 export function mountTree(host, app) {
+  adoptPageStyle(host.getRootNode());
   const { config, german } = app;
   const language = german ? 'de' : 'en', t = T[language], startedAt = Date.now();
   const scope = new AbortController();
