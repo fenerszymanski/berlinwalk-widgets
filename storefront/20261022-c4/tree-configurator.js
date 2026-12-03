@@ -198,7 +198,8 @@ export function mountTree(host, app) {
   let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = true;
   // District only since 3 Dec 2026 (Yusuf): the visitor picks a year and a district, the page picks the tree.
   // The order of the first 24 is drawn once per year and district for this visit, so the same search shows the same trees again.
-  const picks = new Map();
+  const picks = new Map(), unprintable = new Set();
+  let skips = 0;
   let ranking, shown, index = 0, searchTicket = 0, matchTicket = 0;
   let emailInFlight = false, mailKey = null, editor;
 
@@ -336,14 +337,23 @@ export function mountTree(host, app) {
         showHeading(full.tree,selection.year);
         $('[data-bt-location]').textContent=[full.text.location,full.text.district].filter(Boolean).join(' · ');
       });
-    } catch {if(current()){label.hidden=false;label.textContent=t.previewFail;}}
+    } catch {
+      if(!current())return;
+      // Some register trees cannot be printed (too few neighbours for the map, mostly at the city's edge). The visitor did
+      // not choose this tree, so the page moves on to the next one by itself instead of showing an error (3 Dec 2026).
+      if(!fromMail&&tree===shown&&ranking?.matches[index+1]&&skips<12){
+        unprintable.add(tree.gisid);skips+=1;index+=1;showResult(store,table);return;
+      }
+      label.hidden=false;label.textContent=t.previewFail;
+    }
   }
   function focusHeading() {
     heading.focus({preventScroll:true});resultBox.scrollIntoView({block:'start',behavior:'instant'});
   }
   function showResult(store, table) {
-    const entry=ranking.matches[index];
+    let entry=ranking.matches[index];
     shown=describeTree(entry.row,store.catalog,table);
+    while(unprintable.has(shown.gisid)&&ranking.matches[index+1]){index+=1;entry=ranking.matches[index];shown=describeTree(entry.row,store.catalog,table);}
     mailKey=crypto.randomUUID();
     const badge=$('[data-bt-badge]');
     badge.hidden=entry.distanceM===null;
@@ -381,9 +391,14 @@ export function mountTree(host, app) {
       const [data,ref,table]=await Promise.all([store.loadYear(targetYear),selectedStreet===null?null:store.loadStreet(selectedStreet),genera(store)]);
       if(ticket!==searchTicket||scope.signal.aborted)return;
       ranking=rankTrees(data,{street:ref,district:districtMode&&!all?Number(district.value):null});
-      index=0;
+      index=0;skips=0;
       if(selectedStreet===null&&ranking.matches.length>1){
-        const key=targetYear+'|'+(all?'all':district.value), pool=Math.min(ranking.matches.length,24);
+        // Street trees with a house number come first: their place reads like an address on the print. Park and green-space
+        // records often carry internal register names ("Gärtnerstützpunkt", "Ba SCH") and only fill in when nothing else is left.
+        const addressed=[],rest=[];
+        for(const match of ranking.matches){const d=describeTree(match.row,store.catalog,table);(d.street&&!d.park&&/[0-9]/.test(d.number??'')?addressed:rest).push(match);}
+        ranking.matches=addressed.concat(rest);
+        const key=targetYear+'|'+(all?'all':district.value), pool=Math.min(addressed.length>=6?addressed.length:ranking.matches.length,24);
         if(!picks.has(key)){
           const order=[...Array(pool).keys()];
           for(let i=pool-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
@@ -405,7 +420,7 @@ export function mountTree(host, app) {
   on($('[data-bt-all]'),'click',()=>void find(true));
   on($('[data-bt-another]'),'click',()=>{
     if(!ranking?.matches[index+1])return;
-    index+=1;app.track('another');showResult(lastResultInputs.store,lastResultInputs.table);
+    index+=1;skips=0;app.track('another');showResult(lastResultInputs.store,lastResultInputs.table);
   });
 
   on(emailForm,'submit',async event=>{
