@@ -59,13 +59,14 @@ const T = {
 };
 const galleryAsset = name => new URL('./assets/berlin-tree-'+name,import.meta.url).href;
 function galleryHtml(t,lock) {
-  const choices={dark:t.dark,light:t.light,wall:t.room,film:t.roomFilm};
+  // The light print opens the gallery: the example at the top of the page is the dark one (Yusuf, 3 Dec 2026).
+  const choices={light:t.light,dark:t.dark,wall:t.room,film:t.roomFilm};
   return `<section class="bt-gallery" aria-labelledby="bt-gallery-title">
     <h2 id="bt-gallery-title">${t.gallery}</h2>
     <div class="bt-media-buttons" role="group" aria-labelledby="bt-gallery-title">${Object.entries(choices).map(([id,label])=>
-    `<button type="button" class="bt-secondary" aria-pressed="${id==='dark'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
-    <div id="bt-media-dark" data-bt-panel="dark"><img data-src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440"></div>
-    <div id="bt-media-light" data-bt-panel="light" hidden><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
+    `<button type="button" class="bt-secondary" aria-pressed="${id==='light'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
+    <div id="bt-media-light" data-bt-panel="light"><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
+    <div id="bt-media-dark" data-bt-panel="dark" hidden><img data-src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440"></div>
     <div id="bt-media-wall" data-bt-panel="wall" hidden><img data-src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000"><p>${t.roomNote}</p></div>
     <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" data-poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
   </section>`;
