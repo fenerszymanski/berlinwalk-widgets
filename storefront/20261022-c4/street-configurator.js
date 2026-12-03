@@ -936,12 +936,12 @@ export function mountConfigurator(host, state, api) {
   queueMicrotask(paintVariant);
   api.cancelPhotos?.();
   const ptitle = $('ptitle'), parea = $('parea'), pcoords = $('pcoords'), pline = $('pline');
-  // Poster words follow the inputs (title, area, coordinates of the current point, personal line or the grey fallback); the title shrinks in 4-unit steps until it fits 1400 units.
+  // Poster words follow the inputs (title, area, coordinates of the current point, optional personal line); the title shrinks in 4-unit steps until it fits 1400 units.
   function paintWords() {
     ptitle.textContent = clean(state.title, L.title).toUpperCase().replaceAll("ẞ","SS"); parea.textContent = clean(state.area, L.area);
     pcoords.textContent = coordsText(Number(state.lat), Number(state.lon));
     const line = clean(state.line, L.line);
-    pline.textContent = line || 'Same ground, same scale.'; pline.classList.toggle('ys-fallback', !line);
+    pline.textContent = line;
     $('wordstag').hidden = !!line;   // the yellow "Your words" tag points at the empty line until the buyer writes one (5 Nov 2026, Yusuf)
     let size = titleSize(ptitle.textContent);
     ptitle.style.setProperty('--fs', size);
