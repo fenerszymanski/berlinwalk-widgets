@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261203-grow2';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-explain1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261203-hero-fit1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
