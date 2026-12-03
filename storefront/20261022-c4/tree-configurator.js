@@ -447,6 +447,8 @@ export function mountTree(host, app) {
   });
 
   const proof=proofFromUrl();
+  // An email link may change only the fragment of an already open product page.
+  on(window,'hashchange',()=>{if(proofFromUrl()!==proof)location.reload();});
   if(!proof)registry().catch(()=>{if(!scope.signal.aborted)status.textContent=t.unavailable;});
   if(proof)void (async()=>{
     status.textContent=t.wait;
