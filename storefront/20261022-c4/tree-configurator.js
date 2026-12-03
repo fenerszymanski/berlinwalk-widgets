@@ -8,9 +8,9 @@ const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-
   : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
   en: {
-    change:"Change year or street", sampleCaption:"Example print",
+    change:"Change year or district", sampleCaption:"Example print",
     title:'Your Berlin Tree', lead:"A real Berlin street tree from your birth year, as a print with your name.", free:"The preview is free. You only pay if you order.",
-    year:'Birth year', street:'Berlin street', district:'District', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'Choose a district',
+    year:'Birth year', street:'Berlin street', district:'Berlin district', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'Choose a district',
     find:'Find a tree', here:'On your street', another:'Show another tree',
     round:'For older trees the register often rounds the year.', mailHeading:"Visit your tree", mailLead:"I’ll email you a map link to the exact spot and a link back to this print, in case you want to order later. The link works for 30 days.",
     email:'Email address', send:"Email me the map", privacy:'Privacy policy',
@@ -32,9 +32,9 @@ const T = {
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
   },
   de: {
-    change:"Jahr oder Straße ändern", sampleCaption:"Beispieldruck",
+    change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck",
     title:'Dein Berliner Baum', lead:"Ein echter Berliner Straßenbaum aus deinem Geburtsjahr, als Druck mit deinem Namen.", free:"Die Vorschau ist kostenlos. Du zahlst nur, wenn du bestellst.",
-    year:'Geburtsjahr', street:'Berliner Straße', district:'Bezirk', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Bezirk auswählen',
+    year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Bezirk auswählen',
     find:'Baum finden', here:'In deiner Straße', another:'Weiteren Baum zeigen',
     round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum besuchen", mailLead:"Ich schicke dir einen Kartenlink zum genauen Standort und einen Link zurück zu diesem Druck, falls du später bestellen möchtest. Der Link gilt 30 Tage.",
     email:'E-Mail-Adresse', send:"Karte per E-Mail schicken", privacy:'Datenschutzerklärung',
@@ -81,14 +81,14 @@ export const treeHtml = ({ german, early = false }) => {
       <h1 tabindex="-1">${t.title}</h1><img class="bt-thumb" src="${assetURL(sample+'-480.webp')}" width="480" height="640" alt="${t.sample}" loading="lazy" decoding="async" style="display:none"><p class="bt-lead">${t.lead}</p>
       <form data-tree-search>
         <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
-        <div data-bt-street-wrap>
+        <div data-bt-street-wrap hidden>
           <label for="bt-s">${t.street}</label><input id="bt-s" name="street" type="search" role="combobox" aria-controls="bt-streets" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Forster Straße" ${lock}>
           <div class="bt-suggestions" id="bt-streets" role="listbox" hidden></div>
         </div>
-        <div data-bt-district-wrap hidden>
+        <div data-bt-district-wrap>
           <label for="bt-d">${t.district}</label><select id="bt-d" name="district" ${lock}><option value="">${t.chooseDistrict}</option></select>
         </div>
-        <button class="bt-link" type="button" data-bt-switch ${lock}>${t.districtHelp}</button>
+        <button class="bt-link" type="button" data-bt-switch hidden ${lock}>${t.districtHelp}</button>
         <button class="bt-primary" type="submit" ${lock}>${t.find}</button>
       </form>
       <p class="bt-free">${t.free}</p><p class="bt-entry-price" data-bt-entry-price></p>
@@ -188,7 +188,10 @@ export function mountTree(host, app) {
     }else{roomVideo.pause();loadGalleryImage(panels.find(p=>!p.hidden));}
   });
 
-  let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = false;
+  let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = true;
+  // District only since 3 Dec 2026 (Yusuf): the visitor picks a year and a district, the page picks the tree.
+  // The order of the first 24 is drawn once per year and district for this visit, so the same search shows the same trees again.
+  const picks = new Map();
   let ranking, shown, index = 0, searchTicket = 0, matchTicket = 0;
   let emailInFlight = false, mailKey = null, editor;
 
@@ -212,6 +215,10 @@ export function mountTree(host, app) {
     if(proof)url.searchParams.set('p',proof);
     return url;
   }
+  // The district list comes from the register, so read it before the visitor opens the list.
+  const warm=()=>{registry().catch(()=>{});};
+  on(year,'focus',warm);on(district,'pointerdown',warm);on(district,'focus',warm);
+  setTimeout(()=>{if(!scope.signal.aborted)warm();},1200);
   on(gift.elements.name,'input',()=>{if(gift.elements.name.value.trim())app.track('name');});
   function closeMenu() {
     menu.hidden=true;street.setAttribute('aria-expanded','false');street.removeAttribute('aria-activedescendant');active=-1;
@@ -368,6 +375,15 @@ export function mountTree(host, app) {
       if(ticket!==searchTicket||scope.signal.aborted)return;
       ranking=rankTrees(data,{street:ref,district:districtMode&&!all?Number(district.value):null});
       index=0;
+      if(selectedStreet===null&&ranking.matches.length>1){
+        const key=targetYear+'|'+(all?'all':district.value), pool=Math.min(ranking.matches.length,24);
+        if(!picks.has(key)){
+          const order=[...Array(pool).keys()];
+          for(let i=pool-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+          picks.set(key,order);
+        }
+        ranking.matches.splice(0,pool,...picks.get(key).map(i=>ranking.matches[i]));
+      }
       if(!ranking.matches.length){
         status.textContent=ranking.suggestBerlin?t.districtEmpty:t.berlinEmpty;
         $('[data-bt-all]').hidden=!ranking.suggestBerlin;
