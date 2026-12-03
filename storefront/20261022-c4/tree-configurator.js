@@ -183,7 +183,13 @@ export function mountTree(host, app) {
     for(const panel of panels)panel.hidden=panel.dataset.btPanel!==button.dataset.btMedia;
     if(button.dataset.btMedia==='film'){
       if(!roomVideo.hasAttribute('poster'))roomVideo.poster=roomVideo.dataset.poster;
-      if(!roomVideo.hasAttribute('src'))roomVideo.src=roomVideo.dataset.src;
+      if(!roomVideo.hasAttribute('src')){
+        roomVideo.preload='auto';
+        roomVideo.src=roomVideo.dataset.src;
+        roomVideo.load();
+      }
+      // Selecting the room video is the visitor's play gesture. Native controls remain available for replay.
+      roomVideo.play().catch(()=>{});
     }else{roomVideo.pause();loadGalleryImage(panels.find(p=>!p.hidden));}
   });
 
