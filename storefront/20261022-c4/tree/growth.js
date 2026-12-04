@@ -33,7 +33,7 @@ export function growthHtml(t) {
 }
 
 export function startGrowth({scene,search,year,t,language,assetURL,signal,track,animate}) {
-  const started=performance.now(), motionMs=2600;
+  const started=performance.now(), motionMs=5200, leadInMs=280;
   const $=selector=>scene.querySelector(selector);
   const sapling=$('[data-bt-sapling]'), grown=$('[data-bt-grown]'), leaf=$('[data-bt-grow-leaf]');
   const counter=$('[data-bt-grow-year]'), status=$('[data-bt-grow-status]');
@@ -63,7 +63,7 @@ export function startGrowth({scene,search,year,t,language,assetURL,signal,track,
     endMotion();
   }
   function tick(now) {
-    const progress=Math.min(1,Math.max(0,(now-started-140)/(motionMs-140)));
+    const progress=Math.min(1,Math.max(0,(now-started-leadInMs)/(motionMs-leadInMs)));
     paint(progress);
     if(progress<1)frame=requestAnimationFrame(tick);
     else{status.textContent=t.wait;endMotion();}
@@ -76,7 +76,8 @@ export function startGrowth({scene,search,year,t,language,assetURL,signal,track,
     delete scene.dataset.btGrowthComplete;
     search.inert=false;
   }
-  const customise=$('[data-bt-grow-customise]');
+  const customise=$('[data-bt-grow-customise]'), change=$('[data-bt-grow-change]');
+  change.hidden=false;
   skipButton.hidden=!animate;
   customise.hidden=true;
   if(animate){
@@ -103,6 +104,7 @@ export function startGrowth({scene,search,year,t,language,assetURL,signal,track,
       if(life.signal.aborted||current!==revision)return;
       if(!matched&&animate&&!skipped)track('grow_done');
       matched=true;
+      change.hidden=true;
       const acquired=new Intl.DateTimeFormat(language,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
       status.textContent=t.grown(species,tree.heightM?.toLocaleString(language)??null,acquired);
       paint(1);

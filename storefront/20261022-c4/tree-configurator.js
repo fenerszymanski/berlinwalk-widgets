@@ -5,7 +5,7 @@ import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, 
 import {treeVisitor, treeAvailability, beginTreeCart, treeReservationDate} from './tree/availability.js?v=berlin-tree-20261203-reservation1';
 
 import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
-import { growthHtml, startGrowth } from './tree/growth.js?v=20261203-grow2';
+import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
 const CSS = new URL('./tree/berlin-tree.css?v=20261204-intro1', import.meta.url).href;
@@ -25,7 +25,7 @@ const T = {
     planted:year=>`Planted in ${year}`, skip:'Skip', customise:'Customise your print',
     grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
     year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
-    find:'Preview your print (free)', here:'On your street', another:'Show another tree',
+    find:'Find your Berlin tree', here:'On your street',
     round:'For older trees the register often rounds the year.', mailHeading:"Visit your tree", mailLead:"I’ll email you a map link to the exact spot and a link back to this print, in case you want to order later. The link works for 30 days.",
     email:'Email address', send:"Email me the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
@@ -35,7 +35,7 @@ const T = {
     genusMissing:'Genus unrecorded', districtEmpty:'There’s no entry for that year in this district.', berlinEmpty:'There are no Berlin entries for that year.', searchBerlin:'Search all of Berlin',
     chooseStreet:'Select a street from the list, including its district.', wait:'Looking in the register…', unavailable:'I couldn’t read the tree register. Please try again.',
     mailWait:'Sending…', mailOK:'Check your inbox for the location and print link.', mailUnknown:'Check your inbox before trying again.', mailFail:'The email could not be sent. Please try again.',
-    tokenFail:'That print link has expired. Find the tree again to get a new link.', previewWait:'Preparing your print…', previewFail:"I can’t make a print of this tree. Please try another one.", nameFail:'Enter a name of up to 64 characters.',
+    tokenFail:'That print link has expired. Find the tree again to get a new link.', previewWait:'Preparing your print…', previewFail:"I can’t make a print of this tree. Please start a new search.", nameFail:'Enter a name of up to 64 characters.',
     reserveUntil:d=>`This tree is reserved for you until ${d}.`,
     mailReserved:"The link is on its way.", sold:"This tree has already been ordered. I’ll look for another from the same year and district.",
     held:"This tree is reserved by someone else. I’ll look for another from the same year and district.",
@@ -45,15 +45,15 @@ const T = {
     alreadyInCart:'A print of this tree is already in your cart.',
     cartFail:'The print could not be added. Check your cart before trying again.', cartOK:'Added to your cart.', sample:'Example personalised tree print', yearCount:(count,year)=>`${count} Berlin trees are listed with planting year ${year}.`,
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
-    dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, last:'You’ve reached the last match.', multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
-    restart:'Find another tree', sourceQuestion:'Where do the tree records and leaf illustrations come from?', sourceAnswer:'The planting year, location and measurements come from the Berlin Tree Register. I used AI to create the leaf illustrations and checked their shapes against historical botanical plates.', sourceLink:'See the sources',
+    dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
+    sourceQuestion:'Where do the tree records and leaf illustrations come from?', sourceAnswer:'The planting year, location and measurements come from the Berlin Tree Register. I used AI to create the leaf illustrations and checked their shapes against historical botanical plates.', sourceLink:'See the sources',
     gallery:'Print gallery', room:'On the wall', roomFilm:'Room video', roomNote:'Room visualisation of a 30 × 40 cm print. The frame is included only with the framed option.',
     darkArt:'Dark green print with a sweetgum leaf and Treptower Park', lightArt:'Cream print with a linden leaf and Forster Straße',
     wallArt:'Dark green 30 × 40 cm print in a natural wood frame above a sideboard',
     howTitle:'How it works',
     steps:[
       ['Enter a birth year', "I look for a tree listed in Berlin’s tree register with that planting year. Search all of Berlin or pick a district."],
-      ['Add a name', 'Preview the print with your chosen name in dark green or cream. You can try another tree from the same year.'],
+      ['Add a name', 'Preview the print with your chosen name in dark green or cream.'],
       ['Order your print', 'Unframed, framed or as a digital file. The print shows where your tree is listed, with its coordinates.'],
     ],
     printTitle:'What’s on your print', printHelp:'Select a number or a card to see where each detail appears.',
@@ -76,7 +76,7 @@ const T = {
     planted:year=>`Gepflanzt ${year}`, skip:'Überspringen', customise:'Gestalte deinen Druck',
     grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
     year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
-    find:'Druck-Vorschau ansehen (kostenlos)', here:'In deiner Straße', another:'Weiteren Baum zeigen',
+    find:'Finde deinen Berliner Baum', here:'In deiner Straße',
     round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum besuchen", mailLead:"Ich schicke dir einen Kartenlink zum genauen Standort und einen Link zurück zu diesem Druck, falls du später bestellen möchtest. Der Link gilt 30 Tage.",
     email:'E-Mail-Adresse', send:"Karte per E-Mail schicken", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
@@ -87,7 +87,7 @@ const T = {
     genusMissing:'Gattung nicht erfasst', districtEmpty:'Für dieses Jahr gibt es in diesem Bezirk keinen Eintrag.', berlinEmpty:'Für dieses Jahr gibt es in Berlin keinen Eintrag.', searchBerlin:'Ganz Berlin durchsuchen',
     chooseStreet:'Wähle die Straße mit dem passenden Bezirk aus der Liste.', wait:'Ich suche im Baumkataster…', unavailable:'Das Baumkataster war nicht erreichbar. Versuch es noch einmal.',
     mailWait:'Wird gesendet…', mailOK:'Standort und Link zum Druck sind unterwegs. Schau in dein Postfach.', mailUnknown:'Schau in dein Postfach, bevor du es erneut versuchst.', mailFail:'Die E-Mail konnte nicht gesendet werden. Versuch es noch einmal.',
-    tokenFail:'Der Link ist abgelaufen. Suche den Baum erneut, um einen neuen Link zu erhalten.', previewWait:'Dein Druck wird vorbereitet…', previewFail:"Für diesen Baum kann ich keinen Druck erstellen. Probier bitte einen anderen.", nameFail:'Gib einen Namen mit bis zu 64 Zeichen ein.',
+    tokenFail:'Der Link ist abgelaufen. Suche den Baum erneut, um einen neuen Link zu erhalten.', previewWait:'Dein Druck wird vorbereitet…', previewFail:"Für diesen Baum kann ich keinen Druck erstellen. Starte bitte eine neue Suche.", nameFail:'Gib einen Namen mit bis zu 64 Zeichen ein.',
     reserveUntil:d=>`Dieser Baum ist bis ${d} für dich reserviert.`,
     mailReserved:"Der Link ist unterwegs.", sold:"Dieser Baum wurde schon bestellt. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
     held:"Dieser Baum ist für jemand anderen reserviert. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
@@ -97,15 +97,15 @@ const T = {
     alreadyInCart:'Ein Druck dieses Baums liegt bereits in deinem Warenkorb.',
     cartFail:'Der Druck konnte nicht hinzugefügt werden. Prüfe vor einem neuen Versuch den Warenkorb.', cartOK:'Im Warenkorb.', sample:'Beispiel für einen personalisierten Baumdruck', yearCount:(count,year)=>`${count} Berliner Bäume sind mit Pflanzjahr ${year} erfasst.`,
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
-    dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, last:'Das war der letzte Treffer.', multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
-    restart:'Einen anderen Baum suchen', sourceQuestion:'Woher stammen die Baumdaten und die Blattillustrationen?', sourceAnswer:'Pflanzjahr, Standort und Maße stammen aus dem Berliner Baumkataster. Die Blattillustrationen habe ich mit KI erstellt und anhand historischer botanischer Tafeln geprüft.', sourceLink:'Zu den Quellen',
+    dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
+    sourceQuestion:'Woher stammen die Baumdaten und die Blattillustrationen?', sourceAnswer:'Pflanzjahr, Standort und Maße stammen aus dem Berliner Baumkataster. Die Blattillustrationen habe ich mit KI erstellt und anhand historischer botanischer Tafeln geprüft.', sourceLink:'Zu den Quellen',
     gallery:'Bilder zum Druck', room:'An der Wand', roomFilm:'Raumvideo', roomNote:'Raumansicht mit einem Druck in 30 × 40 cm. Der Rahmen gehört nur zur gerahmten Ausführung.',
     darkArt:'Dunkelgrüner Druck mit Amberbaumblatt und Treptower Park', lightArt:'Cremefarbener Druck mit Lindenblatt und Forster Straße',
     wallArt:'Dunkelgrüner Druck in 30 × 40 cm im Naturholzrahmen über einem Sideboard',
     howTitle:'So funktioniert’s',
     steps:[
       ['Geburtsjahr eingeben', 'Ich suche im Berliner Baumkataster einen Baum mit diesem Pflanzjahr. Du kannst ganz Berlin oder einen Bezirk wählen.'],
-      ['Namen hinzufügen', 'Sieh dir den Druck mit deinem Wunschnamen in Dunkelgrün oder Creme an. Du kannst dir einen weiteren Baum aus demselben Jahr anzeigen lassen.'],
+      ['Namen hinzufügen', 'Sieh dir den Druck mit deinem Wunschnamen in Dunkelgrün oder Creme an.'],
       ['Druck bestellen', 'Ohne Rahmen, gerahmt oder als digitale Datei. Der Druck zeigt, wo dein Baum im Kataster erfasst ist, und nennt die Koordinaten.'],
     ],
     printTitle:'Das steht auf deinem Druck', printHelp:'Wähle eine Zahl oder eine Karte, um das Detail auf dem Druck zu sehen.',
@@ -208,10 +208,9 @@ export const treeHtml = ({ german, early = false }) => {
     </div>
     <section data-bt-result hidden>
       <p class="bt-status" data-bt-conflict role="status" hidden></p>
-      <p class="bt-summary"><span data-bt-summary></span> <button class="bt-link" type="button" data-bt-change>${t.change}</button><a data-bt-restart href="${location.pathname}" hidden>${t.restart}</a></p>
+      <p class="bt-summary"><span data-bt-summary></span></p>
       <p class="bt-chip" data-bt-badge hidden></p><div data-bt-heading><h2 data-bt-species hidden></h2></div>
       <p data-bt-dated></p><p class="bt-location" data-bt-location></p><p data-bt-map hidden></p>
-      <button class="bt-link" type="button" data-bt-another>${t.another}</button><p class="bt-date" data-bt-last hidden>${t.last}</p>
     </section>
     <section data-bt-gift hidden>
       <h2 class="bt-gift-title" tabindex="-1">${t.gift}</h2>
@@ -390,7 +389,6 @@ export function mountTree(host, app) {
     giftHeading.focus({preventScroll:true});
     giftBox.scrollIntoView({block:'start'});
   });
-  on($('[data-bt-change]'),'click',changeSearch);
   on($('[data-bt-grow-change]'),'click',changeSearch);
   on(year,'input',invalidateSearch);
   on(district,'change',invalidateSearch);
@@ -482,8 +480,6 @@ export function mountTree(host, app) {
     emailBox.hidden=fromMail;
     example.hidden=true;canvas.hidden=true;$('[data-bt-caption]').hidden=true;
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
-    $('[data-bt-another]').hidden=fromMail;$('[data-bt-change]').hidden=fromMail;
-    $('[data-bt-restart]').hidden=!fromMail;
     map.hidden=true;map.replaceChildren();$('[data-bt-cart-status]').textContent='';
     const conflict=$('[data-bt-conflict]');
     conflict.textContent=exclusionMessage;conflict.hidden=!exclusionMessage;
@@ -522,7 +518,6 @@ export function mountTree(host, app) {
     const ticket=++resultTicket;
     const matches=ranking.matches;
     const current=()=>ticket===resultTicket&&!scope.signal.aborted;
-    $('[data-bt-another]').disabled=true;
     let entry;
     while(index<matches.length){
       const pool=matches.slice(index,index+24);
@@ -574,8 +569,6 @@ export function mountTree(host, app) {
     $('[data-bt-count]').textContent=t.yearCount(ranking.berlinCount.toLocaleString(language),ranking.year);
     $('[data-bt-onstreet]').textContent=ranking.streetCount===null?'':t.named(ranking.streetYearCount,ranking.streetCount);
     $('[data-bt-round]').hidden=!ranking.approximateYear;
-    $('[data-bt-another]').disabled=index>=ranking.matches.length-1;
-    $('[data-bt-last]').hidden=index<ranking.matches.length-1;
     $('[data-bt-mail-status]').textContent='';
     app.track('result');
     return true;
@@ -681,11 +674,6 @@ export function mountTree(host, app) {
   }
   on(search,'submit',event=>{event.preventDefault();void find();});
   on($('[data-bt-all]'),'click',()=>void find(true));
-  on($('[data-bt-another]'),'click',()=>{
-    if(!ranking?.matches[index+1])return;
-    exclusionMessage='';index+=1;skips=0;app.track('another');void showResult(lastResultInputs.store,lastResultInputs.table);
-  });
-
   on(emailForm,'submit',async event=>{
     event.preventDefault();if(!shown||emailInFlight)return;
     const info=new FormData(emailForm), button=emailForm.querySelector('button'), requestKey=mailKey;
