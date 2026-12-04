@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261203-grow2';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261203-hero-fit1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261204-intro1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -17,6 +17,9 @@ const T = {
   en: {
     change:"Change year or district", sampleCaption:"Example print",
     compactLead:'A Berlin tree from your birth year, printed with your name.',
+    introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
+    heroLabel:'Choose an example view', heroDark:'Close-up: Dark', heroCream:'Close-up: Cream', heroDarkShort:'Dark', heroCreamShort:'Cream',
+    heroBadge:'30 × 40 cm · Natural wood frame', instant:'Instant free preview', trust:['Real Berlin tree register data','Great for birthdays and births','Exact map spot by email'],
     title:'Your Berlin Tree', kicker:'Personalised Berlin wall print · 30\u00a0×\u00a040\u00a0cm',
     lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a print with your name, its leaf and a map of its spot.",
     planted:year=>`Planted in ${year}`, skip:'Skip', customise:'Customise your print',
@@ -64,6 +67,9 @@ const T = {
   },
   de: {
     change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck",
+    introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
+    heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
+    heroBadge:'30 × 40 cm · Naturholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
     title:'Dein Berliner Baum', kicker:'Personalisierter Berlin-Wanddruck · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'Ein Berliner Baum aus deinem Geburtsjahr. Dein Name auf dem Druck.',
     lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts.',
@@ -113,6 +119,19 @@ const T = {
   }
 };
 const galleryAsset = name => new URL('./assets/berlin-tree-'+name+(name==='room.jpg'?'?v=20261203-grow1':''),import.meta.url).href;
+const heroMedia = (t,id) => ({
+  wall:['room.jpg',t.wallArt],dark:['dark-full.jpg',t.darkArt],light:['light-full.jpg',t.lightArt],
+})[id];
+function entryGallery(t, lock, mobile) {
+  const options = [['wall',t.room],['dark',mobile?t.heroDarkShort:t.heroDark],['light',mobile?t.heroCreamShort:t.heroCream]];
+  return `<div class="bt-entry-gallery bt-entry-gallery-${mobile?'mobile':'desktop'}" data-bt-entry-gallery data-view="wall" style="display:none">
+    <div class="bt-entry-media"><img src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000" decoding="async">
+      ${mobile?'':`<span class="bt-entry-badge">${t.heroBadge}</span>`}</div>
+    <div class="bt-entry-tabs" role="group" aria-label="${t.heroLabel}">
+      ${options.map(([id,label])=>`<button type="button" data-bt-entry-view="${id}" aria-pressed="${id==='wall'}" ${lock}>${label}</button>`).join('')}
+    </div>
+  </div>`;
+}
 function galleryHtml(t,lock) {
   const choices={dark:t.dark,wall:t.room,light:t.light,film:t.roomFilm};
   return `<section class="bt-gallery" aria-labelledby="bt-gallery-title">
@@ -160,12 +179,12 @@ export const treeHtml = ({ german, early = false }) => {
   return `<style>.bt-page :is(h1,h2,h3){font-family:"Wobby",Arial,sans-serif;font-weight:400;font-synthesis:none}</style>${pageCss?`<style data-tree-style>${pageCss}</style>`:`<link rel="stylesheet" data-tree-style href="${CSS}">`}
   <main class="wrap bt-page bw-raw" data-tree-host lang="${language}">
   <div class="bt-top"><div class="bt-left">
-    <img class="bt-mobile-hero" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}" decoding="async" style="display:none">
     <div class="bt-search">
+      ${entryGallery(t,lock,true)}
       <p class="bt-kicker">${t.kicker}</p>
       <h1 tabindex="-1">${t.title}</h1>
       <img class="bt-search-image" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}" decoding="async" style="display:none">
-      <p class="bt-lead"><span>${t.lead}</span><span class="bt-compact-lead" style="display:none">${t.compactLead}</span></p>
+      <p class="bt-lead"><span>${t.lead}</span><span class="bt-compact-lead" style="display:none">${t.compactLead}</span><span class="bt-intro-lead" style="display:none">${t.introLead}</span></p>
       <div class="bt-form-stage">
       <form data-tree-search>
         <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
@@ -182,7 +201,8 @@ export const treeHtml = ({ german, early = false }) => {
       ${growthHtml(t)}
       </div>
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
-      <p class="bt-entry-price" data-bt-entry-price></p>
+      <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant} · </strong><span data-bt-entry-price></span></p>
+      <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
     </div>
@@ -219,7 +239,7 @@ export const treeHtml = ({ german, early = false }) => {
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-count></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
-    <div class="bt-visual"><div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
+    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
   </div>
   ${stepsHtml(t)}
   ${galleryHtml(t,lock)}
@@ -263,6 +283,17 @@ export function mountTree(host, app) {
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const gallery=$('.bt-gallery'), roomVideo=gallery.querySelector('video');
+  const entryGalleries=[...host.querySelectorAll('[data-bt-entry-gallery]')];
+  for(const entry of entryGalleries) for(const button of entry.querySelectorAll('[data-bt-entry-view]')) {
+    on(button,'click',()=>{
+      const id=button.dataset.btEntryView, [url,alt]=heroMedia(t,id);
+      for(const panel of entryGalleries) {
+        panel.dataset.view=id;
+        const img=panel.querySelector('img');img.src=galleryAsset(url);img.alt=alt;
+        for(const choice of panel.querySelectorAll('[data-bt-entry-view]'))choice.setAttribute('aria-pressed',String(choice.dataset.btEntryView===id));
+      }
+    });
+  }
   const detailButtons=[...host.querySelectorAll('[data-bt-detail]')];
   for(const button of detailButtons)on(button,'click',()=>{
     for(const detail of detailButtons)detail.setAttribute('aria-pressed',String(detail.dataset.btDetail===button.dataset.btDetail));
@@ -583,6 +614,11 @@ export function mountTree(host, app) {
     host.dataset.btSearching='';
     const stage=startGrowth({scene,search,year:targetYear,t,language,assetURL,signal:scope.signal,track:step=>app.track(step),animate});
     growth=stage;
+    // The mobile entry card is taller than the search card. Reveal the existing animation if the collapsed gallery left it above the sticky header.
+    if(animate&&matchMedia('(max-width:720px)').matches)requestAnimationFrame(()=>{
+      if(!scope.signal.aborted&&growth===stage&&searchCard.getBoundingClientRect().top<110)
+        searchCard.scrollIntoView({block:'start',behavior:'instant'});
+    });
     status.textContent=animate?'':t.wait;$('[data-bt-all]').hidden=true;
     resultBox.hidden=true;emailBox.hidden=true;shown=null;mailKey=null;
     try{
