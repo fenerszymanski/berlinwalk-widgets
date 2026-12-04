@@ -1,6 +1,6 @@
 import { openRegistry } from './tree/pipeline/snapshot.mjs';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
-import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, treeFormat, treeIdentity } from './tree/contract.js';
+import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, treeIdentity } from './tree/contract.js';
 
 import {treeVisitor, treeAvailability, beginTreeCart, treeReservationDate} from './tree/availability.js?v=berlin-tree-20261203-reservation1';
 
@@ -203,7 +203,7 @@ export const treeHtml = ({ german, early = false }) => {
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
       <p class="bt-grow-count" data-bt-count hidden></p>
       <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
-      <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant} · </strong><span data-bt-entry-price></span></p>
+      <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant}</strong></p>
       <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
@@ -263,7 +263,6 @@ const proofFromUrl = () => {
   return proof && /^[A-Za-z0-9._-]{24,375}$/.test(proof) ? proof : '';
 };
 const option = (label,value) => new Option(label,value);
-const currency = (language, amount, code) => new Intl.NumberFormat(language, {style:'currency',currency:code || 'EUR'}).format(amount);
 
 export function mountTree(host, app) {
   const { config, german } = app;
@@ -281,7 +280,7 @@ export function mountTree(host, app) {
   const heading=$('h1'), searchCard=$('.bt-search'), facts=$('[data-bt-facts]');
   const giftHeading=$('.bt-gift-title'), species=$('[data-bt-species]');
   const visual=$('.bt-visual');
-  const entryPrice = $('[data-bt-entry-price]'), growthAddress = $('#bt-grow-address');
+  const growthAddress = $('#bt-grow-address');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const gallery=$('.bt-gallery'), roomVideo=gallery.querySelector('video');
@@ -706,15 +705,6 @@ export function mountTree(host, app) {
   });
 
   function refreshInventory() {
-    const inventory=app.variants();
-    const minima=['poster','framed','digital'].map(f=>{
-      const rows=treeFormat(inventory,f);
-      return rows.length?currency(language,Math.min(...rows.map(r=>r.price)),rows[0].currency):null;
-    });
-    if(minima.every(Boolean)){
-      const [p,f,d]=minima;
-      entryPrice.textContent=(german?[`30 × 40 cm Druck ab ${p}`,`gerahmt ab ${f}`,`digitale Datei ${d}`]:[`30 × 40 cm print from ${p}`,`framed from ${f}`,`digital file ${d}`]).map(part=>part.replace(/\s/g,'\u00a0')).join(' · ');
-    }
     editor?.refreshInventory();
   }
   refreshInventory();
