@@ -14,19 +14,44 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     return rows.find(row=>row.choices.Paper===papers.value&&
       (formats.value!=='framed'||row.choices.Frame===frames.value));
   }
+  const delivery=$('[data-bt-delivery]');
+  // DE Posterflow: production, transit, one approval day and the storefront buffer.
+  // Gelato: 4 Dec 2026 standard-service quotes for the 30 × 40 variants, plus 1–2 days for order review.
+  const unframed=[['DE','2–6',true],['AT','6–9'],['GB','6–9'],['US','7–9']];
+  const framed=[['DE','3–7',true],['AT','7–12'],['GB','7–9'],['US','11–13']];
+  const countries=german?{DE:'Deutschland',AT:'Österreich',GB:'Großbritannien',US:'USA'}
+    :{DE:'Germany',AT:'Austria',GB:'UK',US:'US'};
+  function updateDelivery(variant) {
+    const format=formats.value, paper=papers.value;
+    delivery.hidden=!variant||!['framed','poster'].includes(format);
+    if(delivery.hidden)return;
+    const key=format+'|'+paper;
+    if(delivery.dataset.selection===key)return;
+    delivery.dataset.selection=key;
+    const rows=format==='framed'?framed:unframed;
+    delivery.innerHTML=`<strong>${german?'Geschätzte Lieferzeit':'Estimated delivery'}</strong>
+      <dl>${rows.map(([iso,days,working])=>{
+        if(iso==='DE'&&['Museum-Quality Matte','Fine Art'].includes(paper)){days='6–8';working=false;}
+        const unit=working?(german?'Werktage':'working days'):(german?'Kalendertage':'calendar days');
+        return `<div><dt>${countries[iso]}</dt><dd>${days} ${unit}</dd></div>`;
+      }).join('')}</dl>
+      <p>${german?'Inklusive Druck. Die Lieferzeit kann je nach Postleitzahl variieren.':'Includes printing. Delivery times can vary by postcode.'}</p>`;
+  }
   function refreshInventory() {
     const inventory=app().variants(), key=JSON.stringify(inventory);
     if(key!==inventoryKey){
       inventoryKey=key;
       const pathname=location.pathname.replace(/\/$/,'');
-      const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital':mailEntry&&pathname.endsWith('/your-berlin-tree')?'poster':'framed';
+      const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital'
+        :pathname.endsWith('/your-berlin-tree-framed-print')?'framed':'poster';
       const previous=formats.value||initial;
-      formats.replaceChildren(...['framed','poster','digital'].filter(f=>treeFormat(inventory,f).length).map(f=>option(t[f],f)));
+      formats.replaceChildren(...['poster','framed','digital'].filter(f=>treeFormat(inventory,f).length).map(f=>option(t[f],f)));
       if([...formats.options].some(o=>o.value===previous))formats.value=previous;
       updateOptions();
     }
     const variant=chosen();
     $('[data-bt-price]').textContent=variant?currency(language,variant.price,variant.currency):t.noneFormat;
+    updateDelivery(variant);
     purchase.disabled=!(variant&&selection&&rendered)||inCart||app().busy();
   }
   function setOptions(select, values, names) {
@@ -44,7 +69,9 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     if(physical){
       const available=PAPERS[format].filter(paper=>rows.some(row=>row.choices.Paper===paper&&
         (!framed||row.choices.Frame===frames.value)));
-      setOptions(papers,available,t.papers);
+      const ordered=format==='poster'&&available.includes('Classic Matte')
+        ? ['Classic Matte',...available.filter(paper=>paper!=='Classic Matte')] : available;
+      setOptions(papers,ordered,t.papers);
     }
     $('[data-bt-frame-wrap]').hidden=!framed;
     $('[data-bt-size-wrap]').hidden=!physical;
@@ -52,7 +79,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     $('[data-bt-file-note]').hidden=format!=='digital';
   }
   function changeOptions(){updateOptions();refreshInventory();}
-  on(formats,'change',changeOptions);
+  on(formats,'change',()=>{papers.value='';changeOptions();});
   on(frames,'change',changeOptions);
   on(papers,'change',refreshInventory);
 

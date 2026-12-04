@@ -22,3 +22,9 @@
 .bt-matched .bt-art{max-width:min(100%,320px)}
 .bt-page .bt-gift-title{font-size:27px}
 }
+
+.bt-page .bt-delivery{margin-top:5px;border-top:1px solid #d5dccb;padding-top:10px;color:#36573b;font-size:13px;line-height:1.45}
+.bt-delivery dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:6px 0}
+.bt-delivery dl div{display:flex;flex-wrap:wrap;column-gap:5px}
+.bt-delivery dt{font-weight:650}
+.bt-delivery dd,.bt-page .bt-delivery p{margin:0}
