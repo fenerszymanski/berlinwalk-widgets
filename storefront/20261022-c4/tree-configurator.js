@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261204-intro1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261204-mobile2', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -201,6 +201,7 @@ export const treeHtml = ({ german, early = false }) => {
       ${growthHtml(t)}
       </div>
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
+      <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
       <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant} · </strong><span data-bt-entry-price></span></p>
       <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
       <p class="bt-status" data-bt-search-status role="status"></p>
@@ -214,7 +215,7 @@ export const treeHtml = ({ german, early = false }) => {
     </section>
     <section data-bt-gift hidden>
       <h2 class="bt-gift-title" tabindex="-1">${t.gift}</h2>
-      <form data-bt-gift-form>
+      <form data-bt-gift-form id="bt-print-form">
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
         <label for="bt-format">${t.format}</label><select id="bt-format" name="format"></select>
@@ -385,7 +386,7 @@ export function mountTree(host, app) {
     if(restoreFocus)year.focus({preventScroll:true});
   }
   const changeSearch=()=>{invalidateSearch();year.focus();};
-  on($('[data-bt-grow-customise]'),'click',()=>{
+  on($('.bt-mobile-customise'),'click',()=>{
     giftHeading.focus({preventScroll:true});
     giftBox.scrollIntoView({block:'start'});
   });
