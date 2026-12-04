@@ -204,6 +204,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
     "items": [
       {
+        "label": "Your Berlin tree",
+        "de": "Dein Berliner Baum",
+        "href": "https://walkofberlin.com/product-page/your-berlin-tree"
+      },
+      {
         "label": "Your street in 1928",
         "de": "Deine Straße 1928",
         "href": "https://walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
@@ -362,6 +367,11 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "href": "https://walkofberlin.com/de/category/berlin-geschenke",
     "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
     "items": [
+      {
+        "label": "Dein Berliner Baum",
+        "de": "Dein Berliner Baum",
+        "href": "https://walkofberlin.com/de/product-page/your-berlin-tree"
+      },
       {
         "label": "Deine Straße 1928",
         "de": "Deine Straße 1928",

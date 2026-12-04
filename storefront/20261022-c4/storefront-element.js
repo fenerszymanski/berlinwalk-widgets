@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 4 Dec 2026, Your Berlin Tree on the shelves and in the Gifts menu: design2.js and the German words take the release key (the data reads in design2.js and EARLY_DATA mirror it).
+    if (['design2.js', 'data/de-store.json'].includes(value)) {
+      const treeShelfAsset = new URL(value, base);
+      treeShelfAsset.searchParams.set('v', 'tree-shelves-20261204-v1');
+      return treeShelfAsset.href;
+    }
     if (['data/presentation.json', 'data/native-bindings.json', 'data/categories.json', 'data/de-store.json', 'design2.js'].includes(value)) {
       const mugAsset = new URL(value, base);
       mugAsset.searchParams.set('v', 'berlin-mug-panoramas-20261204');
@@ -445,7 +451,7 @@
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
   const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-delivery-rescue-20261201-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-delivery-rescue-20261201-v1','design2-catalog.js?v=premium-totes-20261124-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=house-shelves-20261201-v1','data/de-store.json?v=reel-posters-digital-20261202-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=tree-shelves-20261204-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});}}}
@@ -490,7 +496,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')+'&rev=ys1979-audit-fixes-20261202'),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?new URL('data/presentation.json',base).href:asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=berlin-mug-panoramas-20261204',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=tree-shelves-20261204-v1',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),

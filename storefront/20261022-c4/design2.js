@@ -37,7 +37,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'reel-posters-digital-20261202-v1':'house-shelves-20261201-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'tree-shelves-20261204-v1':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -112,12 +112,16 @@ const MUG_TEXT = Object.freeze({
   en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'Berlin panoramas on white ceramic mugs, 325 ml, each with a coloured handle. Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.',more:'All mugs'},
   de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Berliner Panoramen auf weißen Keramiktassen mit farbigem Henkel und 325 ml Fassungsvermögen. Auf Bestellung gefertigt. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU.',more:'Alle Tassen'}
 });
+// Your Berlin Tree card picture (4 Dec 2026): the product's own 3:4 example print, English (Anton 1995) or the German one (tree/assets/example.jpg, copied).
+const treeSample=de=>de?'berlin-tree-card-de.jpg':'berlin-tree-card.jpg';
 const GIFT_GUIDE_SECTIONS = Object.freeze([
   // One row since 24 Nov 2026 (Yusuf: "bu gazete işi anlaşılmıyor burada ... tek satıra çevirebiliriz ... 1928, 1979, 1928 framed ve takvimi koyabiliriz"). The newspapers, the 1928 canvas and the framed 1979 print stay on sale; they left this shelf only.
   // 27 Nov 2026 (Yusuf chose A: "5 columns"): the street sign is card 5 after his four; storefront.css gives this shelf 5 columns above 1100 px.
   // 1 Dec 2026 (Yusuf: "mağazaya ve ilgili ürünler kısımlarına ve menülere koyabiliriz"): the house poster takes card 3 and the framed 1928 print leaves this shelf
   // (still on sale, and a format on the 1928 page), so the shelf stays the one row of five he chose on 27 Nov; six across was too narrow at 1280 px (look check).
-  {id:'personal',ids:['ys','ys1979','yshouse','dein-berlin-2027','berlin-street-sign'],voucher:true,
+  // 4 Dec 2026 (Yusuf: "gift sayfasına ... bu ürün feature olsun"): Your Berlin Tree takes card 2, after the 1928 print; the street sign leaves this shelf
+  // (still on sale, in the Gifts menu and in the Similar designs rows), so the shelf stays one row of five.
+  {id:'personal',ids:['ys','berlin-tree-poster','ys1979','yshouse','dein-berlin-2027'],voucher:true,
    en:{title:'Their own Berlin',text:'Made from their address or their places.'},
    de:{title:'Ihr eigenes Berlin',text:'Aus ihrer Adresse oder ihren Orten gemacht.'}},
   {id:'xmas',offer:true,ids:XMAS_HOODIES,more:'hoodies',en:XMAS_HOODIE_TEXT.en,de:XMAS_HOODIE_TEXT.de},
@@ -185,7 +189,7 @@ P.d2giftGuide=function(page,model,skeleton){
  const render=p=>skeleton||this.d2Loading?this.skeletonCard(p):this.card(p);
  const listed=id=>model.products.find(p=>p.wixProductId===id||p.id===id);
  const find=id=>{const file=XG_FILES[id];if(!file)return listed(id);const print=listed(file.from),native=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null)||[]).find(row=>String(row.productPageUrl||'').split(/[?#]/)[0].endsWith('/product-page/'+file.slug)),price=native?.discountedPrice??native?.price;if(!print||!native||native.visible===false||native.inStock===false||!Number.isFinite(price)||price<=0)return null;const l=file[lang];return {...print,id,wixProductId:native.productId,productUrl:'https://www.walkofberlin.com/product-page/'+file.slug,name:l.name,place:l.place,typeLine:l.type,priceCents:Math.round(price*100),requiresOptions:false,priceFrom:false,group:undefined,gallery:undefined};};
- const item=(product,section)=>{const o={...product,...page.cards?.[product.id],...(product.id==='yshouse'?{image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:{})};/* house: the 3:4 sample print (the square card picture is cropped by the 3:4 shelf tile) */try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','xmas-gifts-202611');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
+ const item=(product,section)=>{const o={...product,...page.cards?.[product.id],...(product.id==='yshouse'?{image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:product.id==='berlin-tree-poster'?this.d2treeCard(product):{})};/* house: the 3:4 sample print (the square card picture is cropped by the 3:4 shelf tile) */try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','xmas-gifts-202611');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
  let voucher='';
  if(page.voucher){try{voucher=this.gift?.giftCardHtml?.(this.d2giftOffers(),page.voucher,{assetUrl:asset,printUrl:this.navigation.STORE_PERSONALISED_PRODUCT,redirecting:this.cartRedirect==='gift'})||'';if(skeleton)voucher=voucher.replace(/data-action="gift-add"/g,'data-action="preview-wait" aria-disabled="true" aria-busy="true"');}catch{voucher='';}}
  const offer=blackWeekActive(now)?BLACK_WEEK.copy[lang]:null;
@@ -305,7 +309,36 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
     </div>
    </article>`;
   }).join('');
-  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2><div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
+  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2>${this.d2treeFeature(model)}<div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
+ };
+ // 4 Dec 2026 (Yusuf: "store ana sayfaya ... bu ürün feature olsun"): Your Berlin Tree as one wide featured card above the four personal cards
+ // (picture left, text right; one column on phones). Its own block, so the two-by-two grid and its equal heights stay as they were.
+ // The tree as a small card on shelves and in Similar designs: short name, a place line that says what it is, the 3:4 example print in the page's language,
+ // and one price like its neighbours (the digital twin stays a format on its own page; without this the card drew "Printed / Digital" and two price lines).
+ P.d2treeCard=function(p){return {...p,image:treeSample(this.campaignGerman()),name:this.d2text('Your Berlin Tree'),place:this.d2text('A real street tree from your birth year'),alternativeProductId:undefined};};
+ P.d2treeFeature=function(model){
+  const p=model.products.find(x=>x.id==='berlin-tree-poster');
+  if(!p||p.unavailable||!(p.priceCents>0)||!p.productUrl)return '';
+  const item=this.d2product(p),href=esc(item.productUrl),img=this.image({...item,image:treeSample(this.campaignGerman())});
+  const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
+  return `<style>
+   :host([design2]) .d2-tree-feature{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:28px;padding:24px 28px;background:#e7ece3;min-width:0}
+   :host([design2]) .d2-tree-feature .d2-sample{display:block}
+   :host([design2]) .d2-tree-feature .d2-sample img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;box-shadow:0 2px 10px rgba(18,61,24,.18)}
+   :host([design2]) .d2-tree-feature .d2-new{display:inline-block;margin:0 0 10px;padding:3px 9px;background:var(--green);color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+   :host([design2]) .d2-tree-feature h2{font-size:32px;margin:0 0 10px}
+   :host([design2]) .d2-tree-feature h2 a{text-decoration:none}
+   :host([design2]) .d2-tree-feature p{font-size:16px;line-height:1.45;color:var(--ink);max-width:48ch;margin:0 0 12px}
+   :host([design2]) .d2-tree-feature .price{display:block;margin-bottom:14px}
+   :host([design2]) .d2-tree-feature .outline{font-size:14px;display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+   @media(max-width:740px){:host([design2]) .d2-tree-feature{grid-template-columns:38% minmax(0,1fr);gap:16px;padding:14px;margin-bottom:16px}:host([design2]) .d2-tree-feature h2{font-size:24px}:host([design2]) .d2-tree-feature p{font-size:14px;margin-bottom:8px}:host([design2]) .d2-tree-feature .outline{font-size:13px;padding:7px 12px}}
+   @media(max-width:360px){:host([design2]) .d2-tree-feature{grid-template-columns:minmax(0,1fr)}:host([design2]) .d2-tree-feature .d2-sample{max-width:200px;width:100%;margin-inline:auto}}
+  </style><article class="d2-tree-feature bw-raw" data-product="berlin-tree-poster">
+   <a class="d2-sample" href="${href}"><img src="${esc(img)}"${this.cardSrcset?.(img)||''} alt="${esc(this.d2text('Your Berlin Tree: example print of a real Berlin street tree with a name'))}" width="900" height="1200" loading="lazy"></a>
+   <div><span class="d2-new">${esc(this.d2text('New'))}</span><h2><a href="${href}">${esc(this.d2text('Your Berlin Tree'))}</a></h2><p>${esc(this.d2text('A real Berlin street tree from your birth year, as a print with your name.'))}</p>
+    <span class="price">${price}</span><a class="outline" href="${href}">${esc(this.d2text('Find your tree'))}</a>
+   </div>
+  </article>`;
  };
  P.d2xmas=function(model){
   if(Date.now()>=Date.parse(GIFT_GUIDE.festiveUntil))return '';
@@ -461,7 +494,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://walkofberlin.com/de/category/berlin-geschenke':'https://walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
  return {href:this.storeHref('all'),label:'All products'};
  };
- const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse']);
+ const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse','berlin-tree-poster']);   // 4 Dec 2026: the tree print is bought on its own page too
  P.d2recommendations=function(product){
  const gifts=(familyFor(recommendations,product.id)?.similarOnly?(this.earlyRecRows?this.earlyGiftOffers():this.giftOffersAll()):[]).map(o=>({...o.info,wixProductId:o.id,productUrl:o.row.productPageUrl,priceCents:Math.round(o.price*100),currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}}));
  // The loading box reads the catalogue copy, whose rows carry option rows (variants) that the live read leaves out for the two personalised posters and the mugs (they open their own pages / have one colour). Without that, the box drew the 1928 poster where the finished page draws the framed print, and a mug where the page draws a poster (1 Dec 2026): the box judges those rows the way the live read delivers them.
@@ -482,7 +515,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(cards!==ps){puzzleLoadSwitch(this);armPuzzle(this);}
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:

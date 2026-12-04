@@ -604,6 +604,7 @@
       ],
       "exploreMembers": [],
       "similar": [
+        "berlin-tree-poster",
         "yshouse",
         "dein-berlin-2027",
         "np-birthday",
@@ -618,6 +619,7 @@
       ],
       "explore": [],
       "similarOnly": [
+        "berlin-tree-poster",
         "yshouse",
         "dein-berlin-2027",
         "np-birthday",
@@ -1462,6 +1464,7 @@
       "exploreMembers": [],
       "similar": [
         "ys",
+        "berlin-tree-poster",
         "yshouse",
         "np-birthday",
         "gift-ys-poster",
@@ -1476,6 +1479,7 @@
       "explore": [],
       "similarOnly": [
         "ys",
+        "berlin-tree-poster",
         "yshouse",
         "np-birthday",
         "gift-ys-poster",
@@ -1796,6 +1800,7 @@
       "eligibleMembers": [],
       "exploreMembers": [],
       "similar": [
+        "berlin-tree-poster",
         "yshouse",
         "ys",
         "dein-berlin-2027",
@@ -1804,6 +1809,7 @@
       "hangTogether": [],
       "explore": [],
       "similarOnly": [
+        "berlin-tree-poster",
         "yshouse",
         "ys",
         "dein-berlin-2027",
@@ -1820,6 +1826,7 @@
       "exploreMembers": [],
       "similar": [
         "ys",
+        "berlin-tree-poster",
         "ys1979",
         "dein-berlin-2027",
         "berlin-street-sign"
@@ -1828,6 +1835,7 @@
       "explore": [],
       "similarOnly": [
         "ys",
+        "berlin-tree-poster",
         "ys1979",
         "dein-berlin-2027",
         "berlin-street-sign"
@@ -1842,6 +1850,7 @@
       "eligibleMembers": [],
       "exploreMembers": [],
       "similar": [
+        "berlin-tree-poster",
         "yshouse",
         "ys",
         "ys1979",
@@ -1850,10 +1859,38 @@
       "hangTogether": [],
       "explore": [],
       "similarOnly": [
+        "berlin-tree-poster",
         "yshouse",
         "ys",
         "ys1979",
         "dein-berlin-2027"
+      ]
+    },
+    {
+      "id": "berlin-tree-poster",
+      "members": [
+        "berlin-tree-poster",
+        "berlin-tree-framed",
+        "berlin-tree-digital"
+      ],
+      "themes": [],
+      "eligibleMembers": [],
+      "exploreMembers": [],
+      "similar": [
+        "ys",
+        "yshouse",
+        "ys1979",
+        "dein-berlin-2027",
+        "berlin-street-sign"
+      ],
+      "hangTogether": [],
+      "explore": [],
+      "similarOnly": [
+        "ys",
+        "yshouse",
+        "ys1979",
+        "dein-berlin-2027",
+        "berlin-street-sign"
       ]
     }
   ],
