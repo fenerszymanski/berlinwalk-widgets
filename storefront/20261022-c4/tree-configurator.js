@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261204-mobile2', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261204-reserve-count1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -26,24 +26,24 @@ const T = {
     grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
     year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
     find:'Find your Berlin tree', here:'On your street',
-    round:'For older trees the register often rounds the year.', mailHeading:"Visit your tree", mailLead:"I’ll email you a map link to the exact spot and a link back to this print, in case you want to order later. The link works for 30 days.",
-    email:'Email address', send:"Email me the map", privacy:'Privacy policy',
+    round:'For older trees the register often rounds the year.', mailHeading:"Save your tree for later", mailLead:"I’ll reserve this tree for you for 48 hours and email you its exact location and a link back to your print. The print link works for 30 days. No purchase required.",
+    email:'Email address', send:"Reserve my tree & email the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
     fileNote:'30 × 40 cm PDF and JPG, sent by email after payment.',
     poster:'Unframed print', framed:'Framed print', digital:'Digital file', black:'Black', white:'White', natural:'Natural wood',
     add:'Add to cart', map:'Open the map', date:'Tree register as of', stats:['Height','Trunk girth','Crown width'],
     genusMissing:'Genus unrecorded', districtEmpty:'There’s no entry for that year in this district.', berlinEmpty:'There are no Berlin entries for that year.', searchBerlin:'Search all of Berlin',
     chooseStreet:'Select a street from the list, including its district.', wait:'Looking in the register…', unavailable:'I couldn’t read the tree register. Please try again.',
-    mailWait:'Sending…', mailOK:'Check your inbox for the location and print link.', mailUnknown:'Check your inbox before trying again.', mailFail:'The email could not be sent. Please try again.',
+    mailWait:'Sending…', mailUnknown:'Check your inbox before trying again.', mailFail:'The email could not be sent. Please try again.',
     tokenFail:'That print link has expired. Find the tree again to get a new link.', previewWait:'Preparing your print…', previewFail:"I can’t make a print of this tree. Please start a new search.", nameFail:'Enter a name of up to 64 characters.',
     reserveUntil:d=>`This tree is reserved for you until ${d}.`,
-    mailReserved:"The link is on its way.", sold:"This tree has already been ordered. I’ll look for another from the same year and district.",
+    mailReserved:"The link is on its way.", mailNoHold:'The email is on its way, but the reservation could not be confirmed.', sold:"This tree has already been ordered. I’ll look for another from the same year and district.",
     held:"This tree is reserved by someone else. I’ll look for another from the same year and district.",
     noFree:"I couldn't find another available tree for that year and district.",
     exclusiveQ:'Can someone else order this tree?',
     exclusiveA:'I sell each tree only once, whether you choose an unframed print, a framed print or a digital file. Once the order is paid, I take the tree out of the search. The tree stays where it grows in Berlin.',
     alreadyInCart:'A print of this tree is already in your cart.',
-    cartFail:'The print could not be added. Check your cart before trying again.', cartOK:'Added to your cart.', sample:'Example personalised tree print', yearCount:(count,year)=>`${count} Berlin trees are listed with planting year ${year}.`,
+    cartFail:'The print could not be added. Check your cart before trying again.', cartOK:'Added to your cart.', sample:'Example personalised tree print', yearCount:(count,year)=>`Berlin’s tree register lists ${count.toLocaleString("en")} ${count===1?"tree":"trees"} planted in ${year}.`,
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
     dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
     sourceQuestion:'Where do the tree records and leaf illustrations come from?', sourceAnswer:'The planting year, location and measurements come from the Berlin Tree Register. I used AI to create the leaf illustrations and checked their shapes against historical botanical plates.', sourceLink:'See the sources',
@@ -77,8 +77,8 @@ const T = {
     grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
     year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
     find:'Finde deinen Berliner Baum', here:'In deiner Straße',
-    round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum besuchen", mailLead:"Ich schicke dir einen Kartenlink zum genauen Standort und einen Link zurück zu diesem Druck, falls du später bestellen möchtest. Der Link gilt 30 Tage.",
-    email:'E-Mail-Adresse', send:"Karte per E-Mail schicken", privacy:'Datenschutzerklärung',
+    round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum für später merken", mailLead:"Ich reserviere diesen Baum 48 Stunden für dich und schicke dir den genauen Standort und den Link zu deinem Druck per E-Mail. Der Drucklink ist 30 Tage gültig. Du musst nichts kaufen.",
+    email:'E-Mail-Adresse', send:"Baum reservieren & Karte erhalten", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
     papers:{'Premium Matte':'Premium matt','Classic Matte':'Klassisch matt','Museum-Quality Matte':'Matt in Museumsqualität','Premium Semi-Gloss':'Premium seidenglänzend','Classic Semi-Gloss':'Klassisch seidenglänzend','Fine Art':'Fine Art'},
     fileNote:'PDF und JPG in 30 × 40 cm, per E-Mail nach der Zahlung.',
@@ -86,16 +86,16 @@ const T = {
     add:'In den Warenkorb', map:'Karte öffnen', date:'Baumkataster, Stand', stats:['Höhe','Stammumfang','Kronenbreite'],
     genusMissing:'Gattung nicht erfasst', districtEmpty:'Für dieses Jahr gibt es in diesem Bezirk keinen Eintrag.', berlinEmpty:'Für dieses Jahr gibt es in Berlin keinen Eintrag.', searchBerlin:'Ganz Berlin durchsuchen',
     chooseStreet:'Wähle die Straße mit dem passenden Bezirk aus der Liste.', wait:'Ich suche im Baumkataster…', unavailable:'Das Baumkataster war nicht erreichbar. Versuch es noch einmal.',
-    mailWait:'Wird gesendet…', mailOK:'Standort und Link zum Druck sind unterwegs. Schau in dein Postfach.', mailUnknown:'Schau in dein Postfach, bevor du es erneut versuchst.', mailFail:'Die E-Mail konnte nicht gesendet werden. Versuch es noch einmal.',
+    mailWait:'Wird gesendet…', mailUnknown:'Schau in dein Postfach, bevor du es erneut versuchst.', mailFail:'Die E-Mail konnte nicht gesendet werden. Versuch es noch einmal.',
     tokenFail:'Der Link ist abgelaufen. Suche den Baum erneut, um einen neuen Link zu erhalten.', previewWait:'Dein Druck wird vorbereitet…', previewFail:"Für diesen Baum kann ich keinen Druck erstellen. Starte bitte eine neue Suche.", nameFail:'Gib einen Namen mit bis zu 64 Zeichen ein.',
     reserveUntil:d=>`Dieser Baum ist bis ${d} für dich reserviert.`,
-    mailReserved:"Der Link ist unterwegs.", sold:"Dieser Baum wurde schon bestellt. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
+    mailReserved:"Der Link ist unterwegs.", mailNoHold:"Die E-Mail ist unterwegs, aber die Reservierung konnte nicht bestätigt werden.", sold:"Dieser Baum wurde schon bestellt. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
     held:"Dieser Baum ist für jemand anderen reserviert. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
     noFree:"Für dieses Jahr und diesen Bezirk habe ich keinen weiteren verfügbaren Baum gefunden.",
     exclusiveQ:'Kann jemand anderes diesen Baum bestellen?',
     exclusiveA:'Ich verkaufe jeden Baum nur einmal, ob als Druck ohne Rahmen, gerahmter Druck oder digitale Datei. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Er bleibt dort, wo er in Berlin wächst.',
     alreadyInCart:'Ein Druck dieses Baums liegt bereits in deinem Warenkorb.',
-    cartFail:'Der Druck konnte nicht hinzugefügt werden. Prüfe vor einem neuen Versuch den Warenkorb.', cartOK:'Im Warenkorb.', sample:'Beispiel für einen personalisierten Baumdruck', yearCount:(count,year)=>`${count} Berliner Bäume sind mit Pflanzjahr ${year} erfasst.`,
+    cartFail:'Der Druck konnte nicht hinzugefügt werden. Prüfe vor einem neuen Versuch den Warenkorb.', cartOK:'Im Warenkorb.', sample:'Beispiel für einen personalisierten Baumdruck', yearCount:(count,year)=>`Im Berliner Baumkataster ${count===1?"steht":"stehen"} für das Pflanzjahr ${year} ${count.toLocaleString("de")} ${count===1?"Baum":"Bäume"}.`,
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
     dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
     sourceQuestion:'Woher stammen die Baumdaten und die Blattillustrationen?', sourceAnswer:'Pflanzjahr, Standort und Maße stammen aus dem Berliner Baumkataster. Die Blattillustrationen habe ich mit KI erstellt und anhand historischer botanischer Tafeln geprüft.', sourceLink:'Zu den Quellen',
@@ -201,6 +201,7 @@ export const treeHtml = ({ german, early = false }) => {
       ${growthHtml(t)}
       </div>
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
+      <p class="bt-grow-count" data-bt-count hidden></p>
       <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
       <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant} · </strong><span data-bt-entry-price></span></p>
       <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
@@ -237,7 +238,7 @@ export const treeHtml = ({ german, early = false }) => {
         <a href="${german ? '/de/privacy-policy' : '/privacy-policy'}">${t.privacy}</a>
       </form><p data-bt-mail-status role="status"></p>
     </section>
-    <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-count></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
+    <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
     <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
   </div>
@@ -376,6 +377,7 @@ export function mountTree(host, app) {
     delete host.dataset.btSearching;
     resultBox.after(giftBox);
     growthAddress.hidden=true;growthAddress.textContent='';
+    $('[data-bt-count]').hidden=true;$('[data-bt-count]').textContent='';
     heading.textContent=t.title;$('.bt-kicker').after(heading);searchCard.hidden=false;
     giftBox.hidden=true;facts.hidden=true;canvas.hidden=true;example.hidden=false;
     $('[data-bt-caption]').hidden=false;$('[data-bt-preview-status]').hidden=true;
@@ -567,7 +569,9 @@ export function mountTree(host, app) {
     badge.hidden=entry.distanceM===null;
     badge.textContent=entry.onStreet?t.here:t.dist(Math.max(1,Math.round(entry.distanceM??0)));
     void openMatch(store,identity,shown,false,table,undefined,prepared);
-    $('[data-bt-count]').textContent=t.yearCount(ranking.berlinCount.toLocaleString(language),ranking.year);
+    const yearCount=$('[data-bt-count]');
+    yearCount.textContent=t.yearCount(ranking.berlinCount,ranking.year);
+    yearCount.hidden=false;
     $('[data-bt-onstreet]').textContent=ranking.streetCount===null?'':t.named(ranking.streetYearCount,ranking.streetCount);
     $('[data-bt-round]').hidden=!ranking.approximateYear;
     $('[data-bt-mail-status]').textContent='';
@@ -688,8 +692,9 @@ export function mountTree(host, app) {
           startedAt,visitor:treeVisitor(),idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
       app.track('email');
       const until=treeReservationDate(answer.expiresAt,language);
-      if(requestKey===mailKey)emailStatus.textContent=answer.status==='unknown'?t.mailUnknown:until
-        ? `${t.reserveUntil(until)} ${t.mailReserved}` : t.mailOK;
+      if(requestKey===mailKey)emailStatus.textContent=until
+        ? `${t.reserveUntil(until)} ${answer.status==='unknown'?t.mailUnknown:t.mailReserved}`
+        : answer.status==='unknown'?t.mailUnknown:t.mailNoHold;
     } catch(error) {
       if(requestKey===mailKey){
         if(['reserved','sold'].includes(error.message))await moveAfterConflict(error.message,null,null,false);
