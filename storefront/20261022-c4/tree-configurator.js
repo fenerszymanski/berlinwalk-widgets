@@ -286,6 +286,27 @@ export function mountTree(host, app) {
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
   const gallery=$('.bt-gallery'), roomVideo=gallery.querySelector('[data-bt-panel=film] video'), watchVideo=gallery.querySelector('[data-bt-panel=watch] video');
+  // 4 Dec 2026 (film2): the store re-parents the page content once, a few seconds after load. A video that was playing (or just started) is then
+  // aborted by the browser and stays stuck. Remember the visitor's play intent; on abort/emptied while it is set, reload and play again.
+  // Loop guard: ignore the events of our own load(), at most 3 restarts per video, intent cleared on pause and ended.
+  function keepPlaying(video){
+    let want=false,restarts=0,own=false,last=0;
+    on(video,'play',()=>{want=true;});
+    on(video,'pause',()=>{want=false;});
+    on(video,'ended',()=>{want=false;restarts=0;last=0;});
+    on(video,'loadstart',()=>{own=false;});
+    on(video,'timeupdate',()=>{if(video.currentTime>0)last=video.currentTime;});
+    const restart=()=>{
+      if(!want||own||restarts>=3||!video.isConnected||!video.hasAttribute('src'))return;
+      restarts++;own=true;const at=last;
+      video.addEventListener('loadedmetadata',()=>{if(at>1)try{video.currentTime=at;}catch{}},{once:true});
+      video.load();
+      video.play().catch(()=>{want=false;});
+    };
+    on(video,'emptied',restart);
+    on(video,'abort',restart);
+  }
+  keepPlaying(watchVideo);keepPlaying(roomVideo);
   const entryGalleries=[...host.querySelectorAll('[data-bt-entry-gallery]')];
   for(const entry of entryGalleries) for(const button of entry.querySelectorAll('[data-bt-entry-view]')) {
     on(button,'click',()=>{
