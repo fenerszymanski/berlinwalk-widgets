@@ -19,38 +19,38 @@
   "january": {
     "label": "JAN 1",
     "longLabel": "January 1",
-    "sunrise": "08:16",
-    "sunset": "16:03",
-    "daylightMinutes": 467,
-    "daylightDisplay": "7h 47m",
+    "sunrise": "08:17",
+    "sunset": "16:02",
+    "daylightMinutes": 465,
+    "daylightDisplay": "7h 45m",
     "comparisonText": "After the winter solstice the days slowly lengthen again, gaining nearly an hour of evening light across January."
   },
   "february": {
     "label": "FEB 1",
     "longLabel": "February 1",
-    "sunrise": "07:41",
-    "sunset": "16:57",
-    "daylightMinutes": 556,
-    "daylightDisplay": "9h 16m",
+    "sunrise": "07:48",
+    "sunset": "16:52",
+    "daylightMinutes": 543,
+    "daylightDisplay": "9h 03m",
     "comparisonText": "February adds daylight quickly, with sunset moving from around 5 pm to nearly 5:45 pm by the end of the month."
   },
   "march": {
     "label": "MAR 1",
     "longLabel": "March 1",
-    "sunrise": "06:48",
-    "sunset": "17:46",
-    "daylightMinutes": 658,
-    "daylightDisplay": "10h 58m",
+    "sunrise": "06:53",
+    "sunset": "17:44",
+    "daylightMinutes": 651,
+    "daylightDisplay": "10h 51m",
     "comparisonText": "March transforms the evenings: the clocks go forward on March 28, 2027, pushing sunset close to 8 pm."
   },
   "april": {
     "label": "APR 1",
     "longLabel": "April 1",
-    "sunrise": "06:56",
-    "sunset": "19:56",
-    "daylightMinutes": 780,
-    "daylightDisplay": "13h 00m",
-    "comparisonText": "April keeps stretching the evenings, with sunset reaching nearly 8:45 pm by the end of the month."
+    "sunrise": "06:41",
+    "sunset": "19:40",
+    "daylightMinutes": 779,
+    "daylightDisplay": "12h 59m",
+    "comparisonText": "April keeps stretching the evenings, with sunset moving from 7:40 pm on April 1 to 8:30 pm by the end of the month."
   },
   "may": {
     "label": "MAY 1",

@@ -173,18 +173,18 @@
     "days": [
       { "dayNumber": 1, "theme": "Historic core, then deep indoors", "schedule": [
         { "time": "Late morning", "activity": "Start at Alexanderplatz to use the short daylight. Real winter layers, hat and gloves." },
-        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
+        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour (selected weekend dates in winter). About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
         { "time": "Afternoon", "activity": "Warm lunch, then go deep on Museum Island as it gets dark early." },
         { "time": "Evening", "activity": "A long dinner or a coffee house. The light goes early, so lean into the evening." }
       ]},
       { "dayNumber": 2, "theme": "Museum Island and indoor Berlin", "schedule": [
         { "time": "Morning", "activity": "A second museum, while crowds are at their lowest all year." },
         { "time": "Midday", "activity": "Hearty lunch in Mitte or Prenzlauer Berg." },
-        { "time": "Afternoon", "activity": "If Grune Woche is on, the Messe halls are a giant indoor food festival." },
+        { "time": "Afternoon", "activity": "If Grüne Woche is on (January 15 to 24, 2027), the Messe Berlin halls work like a giant indoor food hall." },
         { "time": "Evening", "activity": "Early blue-hour walk past the Brandenburg Gate, then a warm dinner." }
       ]},
       { "dayNumber": 3, "theme": "The Wall, history, and warmth", "schedule": [
-        { "time": "Morning", "activity": "Bernauer Strasse Wall Memorial, wrapped up warm." },
+        { "time": "Morning", "activity": "Bernauer Straße Wall Memorial, wrapped up warm." },
         { "time": "Midday", "activity": "Lunch, then the Reichstag dome if booked." },
         { "time": "Afternoon", "activity": "A covered route through galleries, the Futurium, or another indoor highlight." },
         { "time": "Evening", "activity": "A concert, a warm bar, or a long meal. January rewards a slow indoor pace." }
@@ -197,7 +197,7 @@
     "days": [
       { "dayNumber": 1, "theme": "Historic core in late winter", "schedule": [
         { "time": "Morning", "activity": "Start at Alexanderplatz, especially on a brighter day. Warm coat, hat and gloves." },
-        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
+        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour (selected winter weekends). About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
         { "time": "Afternoon", "activity": "Warm lunch, then Museum Island or a gallery." },
         { "time": "Evening", "activity": "During the Berlinale (Feb 10-21), book a film, or enjoy the buzz around Potsdamer Platz." }
       ]},
@@ -221,7 +221,7 @@
     "days": [
       { "dayNumber": 1, "theme": "Historic core as spring begins", "schedule": [
         { "time": "Morning", "activity": "Start at Alexanderplatz. Layers and a rain jacket, since March weather swings." },
-        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
+        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour (selected dates). About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
         { "time": "Afternoon", "activity": "Lunch near Hackescher Markt, then Museum Island or a cafe if it rains." },
         { "time": "Evening", "activity": "After the clock change (Mar 28), use the new long evenings for the Spree or a first terrace drink." }
       ]},
@@ -232,7 +232,7 @@
         { "time": "Evening", "activity": "Around Easter (Mar 26-29 in 2027), check opening hours and book dinner early." }
       ]},
       { "dayNumber": 3, "theme": "The Wall, history, and spring light", "schedule": [
-        { "time": "Morning", "activity": "Bernauer Strasse Wall Memorial." },
+        { "time": "Morning", "activity": "Bernauer Straße Wall Memorial." },
         { "time": "Midday", "activity": "Lunch in a neighborhood, with an indoor backup if it rains." },
         { "time": "Afternoon", "activity": "East Side Gallery, then the fresh spring light along the river." },
         { "time": "Evening", "activity": "Use the lengthening evenings for a long walk before dinner." }
@@ -245,7 +245,7 @@
     "days": [
       { "dayNumber": 1, "theme": "Historic core in spring light", "schedule": [
         { "time": "Morning", "activity": "Start at Alexanderplatz. Pack for sun and rain, since April does both." },
-        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
+        { "time": "12:30", "activity": "Berlin Then and Now, my walking tour (selected dates). About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
         { "time": "Afternoon", "activity": "Lunch near Hackescher Markt, then Museum Island or a covered stop if it rains." },
         { "time": "Evening", "activity": "Use the long light for the Spree, a canal in Kreuzberg, or a terrace dinner." }
       ]},
@@ -256,9 +256,9 @@
         { "time": "Evening", "activity": "A beer garden reopening, or a long park evening in the late light." }
       ]},
       { "dayNumber": 3, "theme": "The Wall, neighborhoods, and culture", "schedule": [
-        { "time": "Morning", "activity": "Bernauer Strasse Wall Memorial." },
+        { "time": "Morning", "activity": "Bernauer Straße Wall Memorial." },
         { "time": "Midday", "activity": "Lunch in Prenzlauer Berg or Kreuzberg." },
-        { "time": "Afternoon", "activity": "East Side Gallery, or Gallery Weekend if it lands on your dates." },
+        { "time": "Afternoon", "activity": "East Side Gallery, or Gallery Weekend Berlin (April 30 to May 2, 2027) if it lands on your dates." },
         { "time": "Evening", "activity": "Long spring evening by the canal or the Spree, then dinner." }
       ]}
     ]
