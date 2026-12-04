@@ -109,8 +109,8 @@ const XMAS_HOODIE_TEXT = Object.freeze({
 const MUG_IDS = Object.freeze(['mug-kotti','mug-mauerpark','mug-wannsee','mug-gaerten-der-welt','mug-brandenburg-gate','mug-tiergarten']);
 const MUG_HREF = 'https://walkofberlin.com/category/berlin-mugs';
 const MUG_TEXT = Object.freeze({
-  en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'Six Berlin places on white ceramic mugs, 325 ml, each with a coloured handle. Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.',more:'All mugs'},
-  de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Sechs Berliner Orte auf weißen Keramiktassen, 325 ml, jede mit farbigem Henkel. Auf Bestellung gefertigt. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU.',more:'Alle Tassen'}
+  en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'Berlin panoramas on white ceramic mugs, 325 ml, each with a coloured handle. Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.',more:'All mugs'},
+  de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Berliner Panoramen auf weißen Keramiktassen mit farbigem Henkel und 325 ml Fassungsvermögen. Auf Bestellung gefertigt. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU.',more:'Alle Tassen'}
 });
 const GIFT_GUIDE_SECTIONS = Object.freeze([
   // One row since 24 Nov 2026 (Yusuf: "bu gazete işi anlaşılmıyor burada ... tek satıra çevirebiliriz ... 1928, 1979, 1928 framed ve takvimi koyabiliriz"). The newspapers, the 1928 canvas and the framed 1979 print stay on sale; they left this shelf only.
