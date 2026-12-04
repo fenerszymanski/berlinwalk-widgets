@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "slug": "berlin-building-war-damage",
+  "key": "berlin-building-war-damage",
+  "config": {
+    "title": "Berlin Building War Damage - FAQ",
+    "subtitle": "Your building and the 1945 map",
+    "items": [
+      {
+        "q": "Where can I see which Berlin buildings were damaged in 1945?",
+        "a": "On **Geoportal Berlin**, layer **Gebäudeschäden 1945**. It covers the **inner city only** and marks buildings as **destroyed** or as **damaged and fit for rebuilding**."
+      },
+      {
+        "q": "Does a house with no blue on the 1945 map count as undamaged?",
+        "a": "No. The map has only **two damage classes** and is a scan of a printed map, so an unmarked house is simply **not marked**. Check the 1953 aerial photo and the neighbours before you trust it."
+      },
+      {
+        "q": "Can a tenant see the Bauakte of the building?",
+        "a": "Usually only with the **owner's written authority**. Mitte and Tempelhof-Schöneberg publish their own rules and fees, and your **Hausverwaltung** is the first person to ask."
+      },
+      {
+        "q": "How far back do the Berlin address books go?",
+        "a": "The **Zentral- und Landesbibliothek Berlin** has them online from **1799 to 1943**. The last book is 1943, so the trail goes quiet right where the war begins."
+      }
+    ]
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where can I see which Berlin buildings were damaged in 1945?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Geoportal Berlin, layer Gebäudeschäden 1945. It covers the inner city only and marks buildings as destroyed or as damaged and fit for rebuilding."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a house with no blue on the 1945 map count as undamaged?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The map has only two damage classes and is a scan of a printed map, so an unmarked house is simply not marked. Check the 1953 aerial photo and the neighbours before you trust it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a tenant see the Bauakte of the building?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually only with the owner's written authority. Mitte and Tempelhof-Schöneberg publish their own rules and fees, and your Hausverwaltung is the first person to ask."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How far back do the Berlin address books go?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Zentral- und Landesbibliothek Berlin has them online from 1799 to 1943. The last book is 1943, so the trail goes quiet right where the war begins."
+        }
+      }
+    ]
+  }
+}

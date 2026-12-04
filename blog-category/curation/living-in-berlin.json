@@ -566,6 +566,12 @@
       "figure": "3 district offices",
       "line": "explain how to request a building file in Mitte, Friedrichshain-Kreuzberg and Treptow-Koepenick.",
       "tool": "berlin-building-file-guide"
+    },
+    "berlin-building-war-damage": {
+      "shelf": "wohnung",
+      "figure": "One evening",
+      "line": "is enough to check what the 1945 damage map, the 1953 aerial photo and the old address books say about your own house.",
+      "tool": "berlin-aerial-photo-finder"
     }
   }
 }

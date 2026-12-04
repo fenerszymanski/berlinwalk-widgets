@@ -1,0 +1,12 @@
+{
+  "title": "Berlin Building War Damage - Quick Summary",
+  "icon": "🗺️",
+  "kicker": "WALK OF BERLIN • LIVING IN BERLIN",
+  "items": [
+    "**Start here:** Geoportal Berlin has a free **Gebäudeschäden 1945** layer. It marks buildings as destroyed or as damaged and fit for rebuilding, for the **inner city only**.",
+    "**Read the neighbours:** a house with blue and neighbours without tells you something. No blue does not mean undamaged, it means the map does not mark the building.",
+    "**Check the same ground:** the **1 June 1953** aerial photo and the **Gebäudealter 1992/93** layer show whether the street front was still closed and which age band your house falls in.",
+    "**Who lived there:** the Berlin **address books** run from 1799 to 1943, **Stolpersteine** and plaques name people, the **Bauakte** tells you what was built and changed.",
+    "**My move:** give one evening to the free layers, then email your Hausverwaltung about the plans."
+  ]
+}
