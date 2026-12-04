@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 4 Dec 2026, Christmas hero picture (Yusuf): design2.js names the new holiday-20261204 files and shows the frame note under the holiday hero.
+    if (value === 'design2.js') {
+      const holidayHeroAsset = new URL(value, base);
+      holidayHeroAsset.searchParams.set('v', 'holiday-hero-20261204-v1');
+      return holidayHeroAsset.href;
+    }
     // 4 Dec 2026, empty personal line (Yusuf): the three street modules lose their example placeholder and the 1928 and house pages gain the one-line hint under the field; ys-de.js carries its German.
     if (['street-configurator.js', 'street-configurator-1979.js', 'street-configurator-house.js', 'ys-de.js'].includes(value)) {
       const emptyLineAsset = new URL(value, base);
