@@ -28,3 +28,24 @@
 .bt-delivery dl div{display:flex;flex-wrap:wrap;column-gap:5px}
 .bt-delivery dt{font-weight:650}
 .bt-delivery dd,.bt-page .bt-delivery p{margin:0}
+
+/* The matched poster is a design preview, not a thumbnail. Keep phone ordering unchanged. */
+@media(min-width:721px){
+  .bt-page.bt-matched [data-bt-gift-form] select{
+    appearance:none;padding-inline-end:39px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%23152e1b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position:right 14px center;background-size:16px 16px;background-repeat:no-repeat;
+  }
+}
+@media(min-width:721px) and (max-width:969px){
+  .bt-page.bt-inline .bt-visual>.bt-art{grid-row:1}
+}
+@media(min-width:970px){
+  .bt-page.bt-inline .bt-top{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(20px,2.4vw,36px)}
+  .bt-page.bt-inline .bt-visual{grid-template-columns:minmax(220px,.9fr) minmax(0,1.2fr);gap:clamp(14px,1.7vw,22px)}
+  .bt-page.bt-inline .bt-visual>.bt-art{max-width:410px;margin-top:0;position:sticky;top:82px}
+  .bt-page.bt-inline [data-bt-gift]{padding-inline:clamp(15px,1.7vw,22px)}
+}
+@media(min-width:721px) and (forced-colors:active){
+  .bt-page.bt-matched [data-bt-gift-form] select{appearance:auto;background-image:none;padding-inline-end:11px}
+}
