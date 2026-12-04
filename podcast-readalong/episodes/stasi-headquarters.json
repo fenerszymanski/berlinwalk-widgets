@@ -1,0 +1,2663 @@
+{
+ "id": "E09-stasi-headquarters-1990",
+ "slug": "stasi-headquarters",
+ "title": "The Gate on Ruschestraße",
+ "episodeUri": "spotify:episode:4PD02Xims4SSxax9DOW4oF",
+ "audioUrl": "https://anchor.fm/s/1186f4668/podcast/play/128828267/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-5%2F2887c80e-6c97-567e-3d72-c2d7928b95c9.mp3",
+ "audioBytes": 20796372,
+ "cover": "img/cover-360.jpg",
+ "show": {
+  "title": "Where It Happened",
+  "artist": "Walk of Berlin",
+  "spotifyUrl": "https://open.spotify.com/show/4hd8BvMRs7dwdogXr3mzzG",
+  "rssUrl": "https://anchor.fm/s/1186f4668/podcast/rss"
+ },
+ "duration": 1243.92,
+ "chapters": [
+  {
+   "title": "The gate on Ruschestraße",
+   "t": 0
+  },
+  {
+   "title": "A city of offices",
+   "t": 80
+  },
+  {
+   "title": "Smoke from the chimneys",
+   "t": 162
+  },
+  {
+   "title": "The call for 15 January",
+   "t": 313
+  },
+  {
+   "title": "Through the gate",
+   "t": 467
+  },
+  {
+   "title": "Who opened the gate",
+   "t": 679
+  },
+  {
+   "title": "The committee and the shredder",
+   "t": 786
+  },
+  {
+   "title": "Sixteen thousand sacks",
+   "t": 885
+  },
+  {
+   "title": "The files and the law",
+   "t": 1046
+  },
+  {
+   "title": "Where to stand today",
+   "t": 1155
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0.3,
+   "t1": 3.58,
+   "text": "Stand at the gate on Ruschestraße in Lichtenberg,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 3.62,
+   "t1": 8.3,
+   "text": "in the east of Berlin, on a January afternoon in 1990.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 8.34,
+   "t1": 11.26,
+   "text": "The gate is made of sheet metal, and it is shut.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 11.9,
+   "t1": 14.22,
+   "text": "Thousands of people are pressing against it.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 14.86,
+   "t1": 18.3,
+   "text": "They came because the civil rights group New Forum had called",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 18.38,
+   "t1": 22.54,
+   "text": "them here, and the plan was to wall up the gate symbolically,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 22.62,
+   "t1": 26.62,
+   "text": "as a sign that the Ministry for State Security was finished.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 26.94,
+   "t1": 30.3,
+   "text": "The sources agree on the date, the place and the call.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 30.86,
+   "t1": 34.22,
+   "text": "They do not agree on every minute of what came next,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 34.3,
+   "t1": 36.66,
+   "text": "and you will hear where they part ways.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 37.02,
+   "t1": 39.5,
+   "text": "Start with the gate, because it is the door",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 39.62,
+   "t1": 42.94,
+   "text": "into the headquarters of the East German secret police.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 43.46,
+   "t1": 48.42,
+   "text": "The New Forum had grown out of the protests of autumn 1989.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 48.5,
+   "t1": 51.94,
+   "text": "Its motto, in the German of the time, meant roughly:",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 52.02,
+   "t1": 57.06,
+   "text": "with imagination and without violence. The aim was symbolic.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 57.46,
+   "t1": 60.98,
+   "text": "The crowd would seal the gates of the ministry's headquarters,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 61.06,
+   "t1": 62.98,
+   "text": "to mark the end of the building that had",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 63.06,
+   "t1": 66.02,
+   "text": "kept watch over the country for four decades.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 66.58,
+   "t1": 70.18,
+   "text": "The Ministry for State Security, known as the Stasi,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 70.26,
+   "t1": 73.46,
+   "text": "was the secret police of the German Democratic Republic.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 73.94,
+   "t1": 76.5,
+   "text": "Its main offices stood in Lichtenberg,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 76.58,
+   "t1": 79.06,
+   "text": "a district on the eastern side of the city.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 79.58,
+   "t1": 85.42,
+   "text": "The site was enormous. According to the Bundesarchiv, the federal archive,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 85.5,
+   "t1": 90.7,
+   "text": "the complex covered about 22 hectares by October 1989.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 90.78,
+   "t1": 95.86,
+   "text": "It was made up of 29 properties and 41 separate buildings.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 96.22,
+   "t1": 100.06,
+   "text": "The Ministry was founded on 8 February 1950, and",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 100.14,
+   "t1": 105.42,
+   "text": "its secret police moved into the former Lichtenberg tax office on Normannenstraße.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 106.06,
+   "t1": 108.86,
+   "text": "Today the Lichtenberg tax office has its seat",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 108.94,
+   "t1": 110.94,
+   "text": "in Haus 2 of the site.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 111.26,
+   "t1": 116.94,
+   "text": "The same archive estimates that between 5,000 and 7,000 people worked there.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 117.58,
+   "t1": 120.38,
+   "text": "Keep those numbers in mind, because the day's story",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 120.62,
+   "t1": 124.14,
+   "text": "depends on which of those buildings people actually reached.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 124.66,
+   "t1": 128.98,
+   "text": "At the top of that complex stood Erich Mielke, the minister,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 129.06,
+   "t1": 134.02,
+   "text": "who held the post from 1957 until November 1989.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 134.1,
+   "t1": 137.7,
+   "text": "His office was in Haus 1, a building that the Stasi",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 137.78,
+   "t1": 143.38,
+   "text": "museum says was built in 1960 and 1961 as the minister's seat.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 143.62,
+   "t1": 146.38,
+   "text": "Today the museum occupies that house.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 146.58,
+   "t1": 150.1,
+   "text": "Its own page describes the office rooms as preserved",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 150.18,
+   "t1": 154.58,
+   "text": "in their original state, and they form the centrepiece of the exhibition.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 154.9,
+   "t1": 157.86,
+   "text": "When you stand outside that building, you are looking at the",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 158.02,
+   "t1": 161.3,
+   "text": "seat of the man at the top of the whole apparatus.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 161.82,
+   "t1": 165.02,
+   "text": "Then came the autumn of 1989.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 165.1,
+   "t1": 170.22,
+   "text": "The Wall opened on 9 November, and the files began to disappear.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 170.62,
+   "t1": 175.74,
+   "text": "According to the bpb, the federal agency for civic education, the Stasi",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 175.78,
+   "t1": 179.82,
+   "text": "began to destroy its files soon after the fall of the Wall.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 179.9,
+   "t1": 183.74,
+   "text": "The aim, the bpb says, was to conceal what the service",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 183.86,
+   "t1": 187.74,
+   "text": "had done and to protect its unofficial collaborators,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 187.82,
+   "t1": 192.62,
+   "text": "the people who had informed on their neighbours and colleagues. From outside,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 192.7,
+   "t1": 196.94,
+   "text": "the signs were smoke from the chimneys and busy paper transports,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 197.02,
+   "t1": 201.18,
+   "text": "and that is how the suspicion began, according to the same account.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 201.7,
+   "t1": 205.7,
+   "text": "Citizens began to notice, and then to act.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 206.02,
+   "t1": 210.82,
+   "text": "On the morning of 4 December 1989, according to the bpb,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 210.9,
+   "t1": 214.26,
+   "text": "a group of courageous women made the start in Erfurt.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 214.82,
+   "t1": 217.38,
+   "text": "Other district towns followed the next day,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 217.46,
+   "t1": 222.26,
+   "text": "and citizens entered Stasi offices to stop the destruction of files.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 222.58,
+   "t1": 226.58,
+   "text": "The bpb also reports an occupation of the Stasi district office",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 226.62,
+   "t1": 229.66,
+   "text": "in Frankfurt on the Oder on 5 December.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 229.94,
+   "t1": 233.06,
+   "text": "The occupations spread from one town to the next,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 233.14,
+   "t1": 237.7,
+   "text": "and their purpose was the same: to stop the paper from disappearing.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 238.3,
+   "t1": 242.62,
+   "text": "Both the bpb and the federal government report that citizens had",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 242.7,
+   "t1": 248.46,
+   "text": "occupied Stasi offices in Erfurt and Leipzig in December 1989.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 248.54,
+   "t1": 252.86,
+   "text": "So when Berlin came, the government's page notes, the storming of the",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 252.98,
+   "t1": 256.78,
+   "text": "headquarters was not the first occupation of a Stasi office.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 257.66,
+   "t1": 263.26,
+   "text": "In early January 1990 the Stasi was largely paralysed in the regions,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 263.3,
+   "t1": 266.3,
+   "text": "the federal archive writes, while staff at the Berlin",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 266.38,
+   "t1": 270.7,
+   "text": "headquarters hoped to find places in successor organisations.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 271.02,
+   "t1": 275.66,
+   "text": "The centre in Lichtenberg was still standing, and so were its files.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 276.18,
+   "t1": 278.9,
+   "text": "The shredding itself ran for weeks.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 279.14,
+   "t1": 282.02,
+   "text": "A photo caption in the bpb's material says it",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 282.18,
+   "t1": 287.3,
+   "text": "lasted from late November 1989 into February 1990,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 287.46,
+   "t1": 290.9,
+   "text": "until the machines had overheated and stopped working.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 290.94,
+   "t1": 294.18,
+   "text": "The Bundesarchiv's chronology describes the early days of",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 294.42,
+   "t1": 296.02,
+   "text": "December in the same way,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 296.14,
+   "t1": 301.14,
+   "text": "with citizens demanding that the shredding be stopped and the archives sealed.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 301.18,
+   "t1": 304.5,
+   "text": "The citizens' committees came in the middle of this process,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 304.54,
+   "t1": 308.1,
+   "text": "and the bpb says that some files were lost.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 308.22,
+   "t1": 309.3,
+   "text": "Keep that in mind,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 309.38,
+   "t1": 312.66,
+   "text": "because the shredding was still running when the gate opened.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 313.18,
+   "t1": 317.98,
+   "text": "Against this background, the New Forum called people to a demonstration in",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 318.06,
+   "t1": 322.46,
+   "text": "front of the headquarters for 15 January 1990.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 322.54,
+   "t1": 324.78,
+   "text": "The call used the same motto,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 324.82,
+   "t1": 328.18,
+   "text": "and the plan was to wall up the gates symbolically.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 328.62,
+   "t1": 332.62,
+   "text": "The Round Table, the body where parties and civil rights groups were",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 332.7,
+   "t1": 337.02,
+   "text": "negotiating the country's future with the government, had also been working on",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 337.1,
+   "t1": 340.22,
+   "text": "how the dissolution of the Stasi should be controlled.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 340.86,
+   "t1": 346.7,
+   "text": "Its plan was independent supervision by jurists, according to Klaus Bästlein,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 346.74,
+   "t1": 349.98,
+   "text": "a historian who wrote about the day for the bpb.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 350.5,
+   "t1": 355.62,
+   "text": "On the day itself, Bästlein writes that more than 10,000 demonstrators",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 355.7,
+   "t1": 359.46,
+   "text": "had gathered at the site by about 16:45.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 359.54,
+   "t1": 363.7,
+   "text": "The bpb says that thousands followed the call and demanded",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 363.78,
+   "t1": 367.3,
+   "text": "the abolition of the East German secret service.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 367.34,
+   "t1": 372.18,
+   "text": "The Bundesarchiv puts the decisive moment at about 17:00.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 372.38,
+   "t1": 376.42,
+   "text": "Several thousand people pressed against the gate on Ruschestraße,",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 376.5,
+   "t1": 380.3,
+   "text": "and Bästlein says they pushed against it rhythmically.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 380.74,
+   "t1": 384.98,
+   "text": "Inside, the site was guarded by the police, under a site commander.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 385.62,
+   "t1": 388.1,
+   "text": "The demonstration had been meant as a peaceful,",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 388.34,
+   "t1": 392.42,
+   "text": "symbolic act, the bpb says. Now the gate was",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 392.5,
+   "t1": 395.7,
+   "text": "the only thing between the crowd and the grounds.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 396.22,
+   "t1": 399.58,
+   "text": "Bärbel Bohley, a leading civil rights campaigner,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 399.66,
+   "t1": 403.98,
+   "text": "tried to calm the crowd and was booed, the bpb accounts say.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 404.54,
+   "t1": 407.58,
+   "text": "Demonstrators shouted for the Stasi to go,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 407.66,
+   "t1": 410.62,
+   "text": "and for the corrupt nobility of the SED,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 410.7,
+   "t1": 413.74,
+   "text": "the ruling party, to be put in the pillory,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 413.82,
+   "t1": 416.78,
+   "text": "and they demanded the abolition of the secret police.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 417.42,
+   "t1": 419.34,
+   "text": "Then the gate gave way.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 419.98,
+   "t1": 423.5,
+   "text": "The bpb's summary says only that it opened suddenly.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 424.06,
+   "t1": 426.7,
+   "text": "Bästlein gives a more specific picture:",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 426.74,
+   "t1": 430.3,
+   "text": "that the police site commander, a major named Rögner,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 430.38,
+   "t1": 435.74,
+   "text": "had the gate opened from inside after consulting the pastor Martin Montag,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 435.82,
+   "t1": 439.26,
+   "text": "and that it is unclear whether climbing demonstrators or",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 439.3,
+   "t1": 443.26,
+   "text": "the police opened it. So who opened the gate,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 443.34,
+   "t1": 446.06,
+   "text": "and did anyone plan for the crowd to get in?",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 447.18,
+   "t1": 450.94,
+   "text": "Quick break. I'm Yusuf, and this is Walk of Berlin.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 451.34,
+   "t1": 453.26,
+   "text": "If you enjoy stories like this one,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 453.34,
+   "t1": 454.7,
+   "text": "come and walk one with me.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 454.94,
+   "t1": 456.98,
+   "text": "My walk, Berlin Then and Now,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 457.1,
+   "t1": 460.7,
+   "text": "goes from the World Clock on Alexanderplatz to Hackescher Markt,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 460.78,
+   "t1": 463.18,
+   "text": "with an archive photo at every stop.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 463.22,
+   "t1": 465.82,
+   "text": "You'll find it at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]",
+   "display": "You'll find it at walkofberlin.com."
+  },
+  {
+   "t0": 466.98,
+   "t1": 469.9,
+   "text": "Inside the gate, the courtyard filled.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 470.18,
+   "t1": 473.86,
+   "text": "The federal government's page says that when the entrance opened,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 473.94,
+   "t1": 478.06,
+   "text": "the crowd pushed into the courtyard and stormed the corridors.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 478.42,
+   "t1": 480.18,
+   "text": "According to the bpb,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 480.26,
+   "t1": 484.74,
+   "text": "about 2,000 people streamed into the courtyard and the corridors,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 484.82,
+   "t1": 487.06,
+   "text": "and most of them reached the supply wing,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 487.1,
+   "t1": 490.02,
+   "text": "where they found an abundance of Western delicacies.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 490.66,
+   "t1": 495.22,
+   "text": "Bästlein writes that Western goods in the supermarket there were inspected.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 495.54,
+   "t1": 498.9,
+   "text": "A photo caption in his article shows the crush in front of",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 498.94,
+   "t1": 502.74,
+   "text": "the supply wing, which was partly looted and wrecked.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 503.14,
+   "t1": 506.9,
+   "text": "The federal government's page gives the purpose of the storming in one",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 506.98,
+   "t1": 512.82,
+   "text": "line: citizens stormed the Berlin headquarters to stop the shredding of files.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 513.34,
+   "t1": 518.38,
+   "text": "The scenes became tumultuous. Windows were smashed, and papers,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 518.46,
+   "t1": 522.22,
+   "text": "chairs and tables were thrown out of them, the bpb says.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 522.86,
+   "t1": 526.66,
+   "text": "The federal government's page says that anger broke loose.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 527.02,
+   "t1": 530.38,
+   "text": "Bästlein says the post office on the grounds was searched,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 530.46,
+   "t1": 534.34,
+   "text": "and that rooms of one of the Stasi's departments were broken into.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 534.62,
+   "t1": 538.14,
+   "text": "By his account, the supply wing was partly looted.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 538.46,
+   "t1": 541.82,
+   "text": "The bpb's account of the citizens' committees notes that",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 541.98,
+   "t1": 545.18,
+   "text": "most people entered the grounds out of curiosity.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 545.5,
+   "t1": 550.94,
+   "text": "The bpb's account reports considerable material damage and no casualties,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 551.02,
+   "t1": 553.98,
+   "text": "while Bästlein describes the damage as limited.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 554.5,
+   "t1": 556.9,
+   "text": "Not every part of the site was reached.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 557.38,
+   "t1": 561.06,
+   "text": "Bästlein writes that the building of the foreign intelligence service,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 561.18,
+   "t1": 564.18,
+   "text": "known as the HVA, was not entered,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 564.3,
+   "t1": 567.14,
+   "text": "because its staff stopped people in the basement.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 567.46,
+   "t1": 569.46,
+   "text": "So the storming was not a single,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 569.74,
+   "t1": 572.58,
+   "text": "complete takeover of the whole headquarters.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 572.62,
+   "t1": 575.22,
+   "text": "It was a rush through some parts of the complex,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 575.34,
+   "t1": 578.18,
+   "text": "while others stayed closed to the crowd.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 578.22,
+   "t1": 581.7,
+   "text": "The history project Revolution 89 calls the day",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 582.02,
+   "t1": 584.5,
+   "text": "one of the key events of the revolution.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 585.02,
+   "t1": 589.38,
+   "text": "Earlier that day, Bästlein notes, an arrangement had been made.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 589.66,
+   "t1": 592.62,
+   "text": "Invited people were to meet inside the headquarters",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 592.7,
+   "t1": 595.18,
+   "text": "at a quarter to two in the afternoon,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 595.22,
+   "t1": 599.02,
+   "text": "and the Stasi staff were to leave the complex by three o'clock,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 599.06,
+   "t1": 603.58,
+   "text": "to avoid any confrontation. According to the bpb,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 603.62,
+   "t1": 606.3,
+   "text": "the Round Table broke off its talks and drove",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 606.38,
+   "t1": 610.38,
+   "text": "to Normannenstraße with the prime minister, Hans Modrow.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 610.42,
+   "t1": 614.38,
+   "text": "The federal government's page adds that its members called for calm",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 614.46,
+   "t1": 618.54,
+   "text": "and restraint, and managed to defuse the situation.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 618.74,
+   "t1": 621.58,
+   "text": "Around seven in the evening, Bästlein writes,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 621.66,
+   "t1": 626.54,
+   "text": "Round Table politicians spoke to the crowd, Bärbel Bohley among them.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 626.62,
+   "t1": 629.9,
+   "text": "By about eight, most people had left the grounds.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 630.42,
+   "t1": 633.86,
+   "text": "After the crowd left, the complex did not empty.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 634.42,
+   "t1": 638.82,
+   "text": "Bästlein writes that thousands of Stasi staff were still working there.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 639.38,
+   "t1": 644.1,
+   "text": "He counts about 250 police under the site commander on the day,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 644.18,
+   "t1": 648.66,
+   "text": "including a riot-police company and a company of police cadets.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 648.98,
+   "t1": 654.1,
+   "text": "After the day, one riot-police platoon of 21 men guarded the grounds.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 654.74,
+   "t1": 658.26,
+   "text": "The central archive still had 86 staff,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 658.34,
+   "t1": 661.3,
+   "text": "and 78 of them came from the Stasi itself.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 661.94,
+   "t1": 664.42,
+   "text": "These are Bästlein's own counts.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 664.74,
+   "t1": 667.22,
+   "text": "For the whole service, not this site,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 667.26,
+   "t1": 674.74,
+   "text": "the federal government's page gives about 85,000 full-time staff and 109,000 unofficial",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 674.82,
+   "t1": 678.18,
+   "text": "collaborators active at the end of the 1980s.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 678.7,
+   "t1": 680.54,
+   "text": "Even the clock is not agreed.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 681.02,
+   "t1": 686.62,
+   "text": "The Bundesarchiv places the moment the sheet-metal doors opened at about 17:00,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 686.66,
+   "t1": 688.46,
+   "text": "in the chaos of the situation.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 688.86,
+   "t1": 692.94,
+   "text": "Bästlein says the crowd was pushing at about 17:00,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 693.06,
+   "t1": 697.9,
+   "text": "and that around 17:20 the gate could no longer be held closed.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 698.14,
+   "t1": 700.46,
+   "text": "The gap is only about twenty minutes,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 700.54,
+   "t1": 703.58,
+   "text": "but it is the gap between a gate that was opened and",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 703.66,
+   "t1": 705.82,
+   "text": "a gate that could no longer be held.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 706.3,
+   "t1": 708.94,
+   "text": "What they share is that the gate came open in the",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 709.02,
+   "t1": 712.06,
+   "text": "late afternoon, and that the crowd came in.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 712.58,
+   "t1": 716.82,
+   "text": "The most disputed part of the story starts after the storming.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 717.14,
+   "t1": 721.54,
+   "text": "Bästlein argues that the ruling party and the Stasi could then present",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 721.58,
+   "t1": 725.86,
+   "text": "the building as guarded by a security partnership of prosecutors,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 725.9,
+   "t1": 728.94,
+   "text": "the People's Police and the citizens' committee.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 729.3,
+   "t1": 732.26,
+   "text": "That, he writes, gave them what they wanted,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 732.38,
+   "t1": 736.42,
+   "text": "because it ended the Round Table's plan for independent control.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 736.74,
+   "t1": 740.02,
+   "text": "He says the Modrow government and the Stasi leadership",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 740.34,
+   "t1": 743.18,
+   "text": "saw a chance to undermine the Round Table.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 743.46,
+   "t1": 745.54,
+   "text": "He calls the day, above all,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 745.58,
+   "t1": 749.3,
+   "text": "a success for the SED and its state security.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 749.62,
+   "t1": 751.78,
+   "text": "This is his interpretation.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 752.3,
+   "t1": 755.38,
+   "text": "Other historians read the same day differently.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 755.66,
+   "t1": 759.5,
+   "text": "The bpb account says that the publicist Anne Worst believes",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 759.58,
+   "t1": 762.94,
+   "text": "the demonstrators became part of a Stasi staging.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 763.18,
+   "t1": 767.98,
+   "text": "Other historians, the same account says, think that people inside opened the",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 768.06,
+   "t1": 771.5,
+   "text": "gate because they feared that someone in the crush would be hurt.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 772.06,
+   "t1": 775.26,
+   "text": "The federal government's page says that in the afternoon,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 775.3,
+   "t1": 779.34,
+   "text": "when the crowd threatened to crush some people, the gates opened.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 779.46,
+   "t1": 781.9,
+   "text": "These readings are all in the sources,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 781.98,
+   "t1": 785.1,
+   "text": "and this episode does not settle which one is right.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 785.62,
+   "t1": 787.62,
+   "text": "Out of the day came the committee that",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 787.74,
+   "t1": 789.42,
+   "text": "would guard what was left.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 789.7,
+   "t1": 793.46,
+   "text": "According to the bpb, several hundred people had signed the",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 793.54,
+   "t1": 797.26,
+   "text": "lists in the first days of mid-January 1990.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 797.62,
+   "t1": 801.54,
+   "text": "David Gill joined the forming committee a day after the storming,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 801.62,
+   "t1": 805.7,
+   "text": "and says that he became its chairman, so to speak, overnight.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 806.02,
+   "t1": 808.58,
+   "text": "The committee worked in seven working groups.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 808.98,
+   "t1": 811.94,
+   "text": "When its statute was adopted on 13 February 1990,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 811.98,
+   "t1": 819.62,
+   "text": "about 80 members remained. From December 1989, another bpb article notes,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 820.1,
+   "t1": 824.26,
+   "text": "citizens' committees had taken over power in many Stasi offices.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 824.82,
+   "t1": 827.62,
+   "text": "These numbers come from one bpb article.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 828.14,
+   "t1": 831.34,
+   "text": "The committee did not have the site to itself.",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 831.42,
+   "t1": 836.22,
+   "text": "Bästlein writes that the shredder was switched on again in February 1990,",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 836.3,
+   "t1": 838.22,
+   "text": "with the committee's consent.",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 838.26,
+   "t1": 842.54,
+   "text": "It was a wet shredder that the staff called the Verkollerungsanlage.",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 843.02,
+   "t1": 845.74,
+   "text": "He also writes that the Round Table approved the",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 845.82,
+   "t1": 850.54,
+   "text": "destruction of electronic data on 19 February 1990,",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 850.58,
+   "t1": 854.3,
+   "text": "and that about six million people's data went that way.",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 854.62,
+   "t1": 857.14,
+   "text": "Bästlein also writes that the destruction of the",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 857.18,
+   "t1": 859.82,
+   "text": "electronic data carriers was disputed.",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 860.46,
+   "t1": 863.42,
+   "text": "So what was left by the time the citizens' committee had",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 863.5,
+   "t1": 867.1,
+   "text": "its rules, and who decided what could be kept?",
+   "kind": "story",
+   "para": 21,
+   "part": "p21"
+  },
+  {
+   "t0": 868.22,
+   "t1": 871.74,
+   "text": "Yusuf again, one more thing before the story goes on.",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 871.98,
+   "t1": 873.82,
+   "text": "If you can't join me in person,",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 873.94,
+   "t1": 876.38,
+   "text": "my audio walks take you along the Berlin Wall at",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 876.46,
+   "t1": 879.66,
+   "text": "Bernauer Straße and through the medieval old town,",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 879.74,
+   "t1": 881.9,
+   "text": "at your own pace, on your phone.",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 881.94,
+   "t1": 884.14,
+   "text": "They're at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 22,
+   "part": "[[SPOT-B]]",
+   "display": "They're at walkofberlin.com."
+  },
+  {
+   "t0": 885.3,
+   "t1": 889.18,
+   "text": "The paper that survived is the part you can still hold.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 889.46,
+   "t1": 894.18,
+   "text": "The citizens saved about 16,000 sacks of torn documents.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 894.74,
+   "t1": 897.94,
+   "text": "Two bpb articles and the Bundesarchiv's page on",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 898.02,
+   "t1": 900.66,
+   "text": "reconstruction all give that figure,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 900.7,
+   "t1": 907.18,
+   "text": "and the archive says each sack held roughly 2,500 to 3,500 shreds.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 907.46,
+   "t1": 913.54,
+   "text": "The total, the page estimates, is between 400 and 600 million shreds,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 913.66,
+   "t1": 917.54,
+   "text": "or about 40 to 55 million sheets of paper.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 917.86,
+   "t1": 922.02,
+   "text": "The bpb says the occupiers saved them from final destruction.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 922.58,
+   "t1": 924.82,
+   "text": "That is the scale of the puzzle.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 925.34,
+   "t1": 928.78,
+   "text": "The hand reconstruction began in the 1990s.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 929.02,
+   "t1": 932.86,
+   "text": "The bpb says that staff of the Stasi records office,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 932.98,
+   "t1": 934.62,
+   "text": "known as the BStU,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 935.02,
+   "t1": 940.06,
+   "text": "have been laboriously piecing the files together since 1995.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 940.1,
+   "t1": 944.3,
+   "text": "The Bundesarchiv says that about 1.7 million sheets,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 944.38,
+   "t1": 948.3,
+   "text": "from a little over 600 sacks, have since been reassembled.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 948.94,
+   "t1": 952.82,
+   "text": "That is a small part of the 16,000 sacks.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 953.1,
+   "t1": 957.58,
+   "text": "The same page says that shredded paper from 1990 was destroyed in",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 957.66,
+   "t1": 963.34,
+   "text": "1991, after review by the BStU, and cannot be reconstructed.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 963.98,
+   "t1": 966.78,
+   "text": "So part of the record is lost for good,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 966.86,
+   "t1": 969.42,
+   "text": "and the rest is slow to rebuild.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 969.94,
+   "t1": 971.78,
+   "text": "A computer method was tried.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 972.26,
+   "t1": 976.9,
+   "text": "A pilot project with the Fraunhofer research organisation reassembled about",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 977.06,
+   "t1": 983.38,
+   "text": "91,000 pages from 23 sacks, according to the Bundesarchiv page,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 983.42,
+   "t1": 986.02,
+   "text": "and it never reached the planned automated rate of",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 986.1,
+   "t1": 989.62,
+   "text": "at least 80 percent. The page says the project",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 989.7,
+   "t1": 994.98,
+   "text": "cost about 6.5 million euros from 2007 onward.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 995.38,
+   "t1": 1000.9,
+   "text": "Scanning stopped in 2014, and the puzzling stopped in 2016.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1001.22,
+   "t1": 1005.86,
+   "text": "The federal procurement office ended the contract in January 2023.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1006.42,
+   "t1": 1010.9,
+   "text": "A settlement on 15 May 2024 ended the dispute,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1010.98,
+   "t1": 1016.02,
+   "text": "under which the Federal Republic pays 470,000 euros.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1016.54,
+   "t1": 1019.5,
+   "text": "The Bundesarchiv has since decided that the project",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1019.58,
+   "t1": 1021.74,
+   "text": "cannot continue in its current form.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1022.22,
+   "t1": 1026.06,
+   "text": "It is preparing a requirements catalogue and a market survey,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1026.14,
+   "t1": 1028.62,
+   "text": "the page says, and it gives no date for",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1028.7,
+   "t1": 1032.7,
+   "text": "either step and no figure for what the next phase will cost.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1033.02,
+   "t1": 1037.74,
+   "text": "So the sacks wait. And that leaves the question of access,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1037.82,
+   "t1": 1039.5,
+   "text": "which is the next part of the story.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1040.14,
+   "t1": 1042.7,
+   "text": "Those who want to know what the Stasi wrote about them",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1042.86,
+   "t1": 1045.98,
+   "text": "go to the archive, not to the sacks.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1046.5,
+   "t1": 1049.46,
+   "text": "The sacks were only one part of the answer.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1049.5,
+   "t1": 1051.38,
+   "text": "The other was the law.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1051.7,
+   "t1": 1055.62,
+   "text": "The Stasi Records Act came into force on 29 December 1991,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1055.7,
+   "t1": 1058.98,
+   "text": "according to the Bundesarchiv.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1059.3,
+   "t1": 1062.58,
+   "text": "The office for the files already existed by then:",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1062.66,
+   "t1": 1067.06,
+   "text": "on 3 October 1990, the day Germany was reunified,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1067.14,
+   "t1": 1071.62,
+   "text": "Joachim Gauck was appointed special commissioner for the Stasi records.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1071.94,
+   "t1": 1073.62,
+   "text": "When the law came into force,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1073.74,
+   "t1": 1077.54,
+   "text": "his office became the Federal Commissioner for the Stasi Records.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1077.86,
+   "t1": 1079.86,
+   "text": "The law gave people the right to see",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1079.94,
+   "t1": 1081.62,
+   "text": "the files kept on them.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1082.14,
+   "t1": 1086.3,
+   "text": "The access itself was won in the streets and through protest.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1086.78,
+   "t1": 1091.02,
+   "text": "The Bundesarchiv's page on the site says that in 1990 civil",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1091.1,
+   "t1": 1095.02,
+   "text": "rights campaigners occupied parts of Haus 7 and,",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1095.1,
+   "t1": 1099.58,
+   "text": "through a hunger strike, secured free access to the Stasi files.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1099.9,
+   "t1": 1102.14,
+   "text": "The files became open to the people they were",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1102.22,
+   "t1": 1107.1,
+   "text": "kept on because people fought for it, and the law came later.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1107.14,
+   "t1": 1112.06,
+   "text": "The government's 2026 statement adds that many victims of the SED",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1112.14,
+   "t1": 1116.78,
+   "text": "dictatorship have used the files to seek recognition for their suffering.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1117.3,
+   "t1": 1120.18,
+   "text": "The records then moved into the federal archive.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1120.58,
+   "t1": 1124.82,
+   "text": "The Bundestag adopted the framework for the transfer on 19 November 2020,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1124.9,
+   "t1": 1130.66,
+   "text": "and the transfer was completed on 17 June 2021,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1130.86,
+   "t1": 1132.26,
+   "text": "according to the Bundesarchiv.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1132.82,
+   "t1": 1135.86,
+   "text": "The government's statement for the anniversary of the storming,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1136.06,
+   "t1": 1138.5,
+   "text": "published in January 2026,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1138.62,
+   "t1": 1141.62,
+   "text": "says that millions of people have viewed their files.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1142.18,
+   "t1": 1146.9,
+   "text": "Since 2021 the Stasi files have been part of the Bundesarchiv,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1146.98,
+   "t1": 1150.34,
+   "text": "the same federal archive whose figures run through this story.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1150.82,
+   "t1": 1154.82,
+   "text": "The statement calls the takeover an act of self-liberation.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1155.34,
+   "t1": 1158.14,
+   "text": "Today the site is the Campus for Democracy.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1158.62,
+   "t1": 1161.1,
+   "text": "The Bundesarchiv says the site has been linked",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1161.18,
+   "t1": 1164.38,
+   "text": "to that campus idea since 2012.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1164.42,
+   "t1": 1167.02,
+   "text": "Haus 1 is the Stasi museum,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1167.14,
+   "t1": 1172.14,
+   "text": "which says it has informed visitors at the historic site since 1990.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1172.18,
+   "t1": 1176.3,
+   "text": "Haus 7 holds the permanent exhibition of the records archive,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1176.46,
+   "t1": 1181.22,
+   "text": "called Einblick ins Geheime, which means a look into the secret.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1181.5,
+   "t1": 1184.62,
+   "text": "Haus 8 stores a large part of the files.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1184.86,
+   "t1": 1188.22,
+   "text": "Haus 22 holds the campus visitor centre,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1188.38,
+   "t1": 1191.58,
+   "text": "and in the courtyard stands an open-air exhibition on",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1191.62,
+   "t1": 1194.06,
+   "text": "the revolution and the fall of the Wall.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1194.58,
+   "t1": 1199.94,
+   "text": "To get there, take the U5 underground line to Magdalenenstraße station,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1200.02,
+   "t1": 1202.5,
+   "text": "and leave by the exit for Ruschestraße.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1202.98,
+   "t1": 1207.7,
+   "text": "The museum says the ride from Alexanderplatz takes about 15 minutes.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1208.02,
+   "t1": 1210.66,
+   "text": "Then walk to the gate on Ruschestraße,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1210.74,
+   "t1": 1214.1,
+   "text": "where the crowd pressed in January 1990,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1214.18,
+   "t1": 1215.86,
+   "text": "and stand there for a minute.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1216.18,
+   "t1": 1219.38,
+   "text": "On this one site you can walk from the gate the crowd",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1219.54,
+   "t1": 1222.98,
+   "text": "pushed through to the buildings where the files are kept today.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1223.62,
+   "t1": 1227.38,
+   "text": "Who opened that gate is still not settled in the sources,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1227.46,
+   "t1": 1230.1,
+   "text": "and that is the honest place to end.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1231.22,
+   "t1": 1232.7,
+   "text": "That's this week's story.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1232.9,
+   "t1": 1236.02,
+   "text": "I'm Yusuf, and if you want to stand where it happened,",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1236.1,
+   "t1": 1239.9,
+   "text": "my walks and audio walks are at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]",
+   "display": "my walks and audio walks are at walkofberlin.com."
+  },
+  {
+   "t0": 1240.18,
+   "t1": 1242.42,
+   "text": "Next week, another Berlin story.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  }
+ ]
+}
