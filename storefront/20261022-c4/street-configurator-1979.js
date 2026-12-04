@@ -451,7 +451,7 @@ export function createYs1979(base, profile) {
     const optionsHtml = `<div class="ys-form ys-optform">
       <div class="ys-fields" data-ys="fields" ${state.lat ? '' : 'hidden'}>
         <div class="ys-row"><label>Title on the print<input data-ys="title" maxlength="${L.title}" autocapitalize="characters" value="${escape(state.title || '')}"></label><label>Area line<input data-ys="area" maxlength="${L.area}" value="${escape(state.area || '')}"></label></div>
-        <label>Your words on the print (optional)<input data-ys="line" maxlength="${L.line}" placeholder="Home since 1979" value="${escape(state.line || '')}"></label>
+        <label>Your words on the print (optional)<input data-ys="line" maxlength="${L.line}" value="${escape(state.line || '')}"></label>
         <p class="ys-hint">The house number is never printed.</p>
       </div>
       <div class="ys-format ys-format-top" data-ys="format" ${api.digital || api.framed || api.canvas ? '' : 'hidden'}>

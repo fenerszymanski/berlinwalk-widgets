@@ -5,6 +5,7 @@
   "destination": "DE",
   "timeZone": "Europe/Berlin",
   "cutoffHour": 12,
+  "textCheckBusinessDays": 1,
   "posterflowEnabled": true,
   "christmas": {
     "year": 2026,

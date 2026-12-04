@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 4 Dec 2026, empty personal line (Yusuf): the three street modules lose their example placeholder and the 1928 and house pages gain the one-line hint under the field; ys-de.js carries its German.
+    if (['street-configurator.js', 'street-configurator-1979.js', 'street-configurator-house.js', 'ys-de.js'].includes(value)) {
+      const emptyLineAsset = new URL(value, base);
+      emptyLineAsset.searchParams.set('v', 'ys-empty-line-20261204-v1');
+      return emptyLineAsset.href;
+    }
     // 4 Dec 2026, Your Berlin Tree on the shelves and in the Gifts menu: design2.js and the German words take the release key (the data reads in design2.js and EARLY_DATA mirror it).
     if (['design2.js', 'data/de-store.json'].includes(value)) {
       const treeShelfAsset = new URL(value, base);

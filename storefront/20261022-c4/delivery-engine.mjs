@@ -38,7 +38,10 @@ export function estimate(product,selection,config,now=new Date()){
  const r=config.routes[route];if(r.validThrough&&date>r.validThrough)return {expired:true,route};let start=date;
  if(!isBusinessDay(start)){while(!isBusinessDay(start))start=addBusinessDays(start,1);}else if(hour>=config.cutoffHour)start=addBusinessDays(start,1);
  const personal=STREET_POSTER.test(product.id)||/^ys(?:1979)?-/.test(product.id)||product.id==='dein-berlin-2027';
- const approval=personal?Math.max(1,r.approvalBusinessDays):r.approvalBusinessDays;
+ // 4 Dec 2026 (Yusuf): a personalised physical print waits up to 8 hours for the buyer's text check before it goes to the printer, so those products
+ // (street prints, house poster, calendar, street sign) count config.textCheckBusinessDays more approval day(s). Digital files never reach this line; 0 or a missing key switches it off.
+ const textCheck=personal||product.id==='berlin-street-sign'||product.wixProductId==='47769d05-a3fa-4e22-8b0b-ae9cd3cc67e3';
+ const approval=(personal?Math.max(1,r.approvalBusinessDays):r.approvalBusinessDays)+(textCheck?Math.max(0,Number(config.textCheckBusinessDays)||0):0);
  const phase=r.productionShippingCalendarDays||r.productionShippingBusinessDays||r.productionBusinessDays.map((n,i)=>n+r.shippingBusinessDays[i]);
  // Quote calendar totals already contain production, weekends and origin holidays.
  // Apply no second production-calendar conversion. Only local cutoff, approval and arrival margin are added.

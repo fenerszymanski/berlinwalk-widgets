@@ -172,7 +172,7 @@ export const TEXT_HOUSE = Object.freeze({
     sampleAlt: 'Example print: Uhlandstraße 156 today, in 1928, on the 1945 map and in 1953',
     sampleTag: 'Example · your own address next',
     legend: ['destroyed', 'damaged'],
-    fieldTitle: 'Title on the print (street and house number)', fieldArea: 'Area line', fieldLine: 'Your words on the print (optional)', linePlaceholder: 'Home since 2019',
+    fieldTitle: 'Title on the print (street and house number)', fieldArea: 'Area line', fieldLine: 'Your words on the print (optional)', lineHint: 'Leave it empty for no text on the print.',
     fieldHint: 'The house number is printed here. Up to 30, 30 and 40 characters.',
     badChars: chars => `The print font cannot draw ${chars.length > 1 ? 'these characters' : 'this character'}: ${chars.join(' ')}. Please change the text.`,
     closed: {
@@ -227,7 +227,7 @@ export const TEXT_HOUSE = Object.freeze({
     sampleAlt: 'Beispieldruck: Uhlandstraße 156 heute, 1928, auf der Karte von 1945 und 1953',
     sampleTag: 'Beispiel · als Nächstes deine Adresse',
     legend: ['zerstört', 'beschädigt'],
-    fieldTitle: 'Titel auf dem Druck (Straße und Hausnummer)', fieldArea: 'Ortsteil-Zeile', fieldLine: 'Deine Worte auf dem Druck (optional)', linePlaceholder: 'Zuhause seit 2019',
+    fieldTitle: 'Titel auf dem Druck (Straße und Hausnummer)', fieldArea: 'Ortsteil-Zeile', fieldLine: 'Deine Worte auf dem Druck (optional)', lineHint: 'Leer lassen = kein Text auf dem Druck.',
     fieldHint: 'Die Hausnummer wird hier gedruckt. Bis zu 30, 30 und 40 Zeichen.',
     badChars: chars => `Die Schrift auf dem Druck kann ${chars.length > 1 ? 'diese Zeichen' : 'dieses Zeichen'} nicht zeichnen: ${chars.join(' ')}. Bitte ändere den Text.`,
     closed: {
@@ -543,7 +543,8 @@ export function createYsHouse(base, profile) {
     const optionsHtml = `<div class="ys-form ys-optform">
       <div class="ys-fields" data-ys="fields" ${state.lat ? '' : 'hidden'}>
         <div class="ys-row"><label>${esc(T().fieldTitle)}<input data-ys="title" maxlength="${L.title}" autocapitalize="words" value="${esc(state.title || '')}"></label><label>${esc(T().fieldArea)}<input data-ys="area" maxlength="${L.area}" value="${esc(state.area || '')}"></label></div>
-        <label>${esc(T().fieldLine)}<input data-ys="line" maxlength="${L.line}" placeholder="${esc(T().linePlaceholder)}" value="${esc(state.line || '')}"></label>
+        <label>${esc(T().fieldLine)}<input data-ys="line" maxlength="${L.line}" value="${esc(state.line || '')}"></label>
+        <p class="ys-hint" data-ys="linehint">${esc(T().lineHint)}</p>
         <p class="ys-hint" data-ys="fieldhint">${esc(T().fieldHint)}</p>
         <p class="ys-hint ys-hbad" data-ys="badchars" role="alert" hidden></p>
       </div>
