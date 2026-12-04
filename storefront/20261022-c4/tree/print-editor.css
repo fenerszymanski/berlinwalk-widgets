@@ -49,3 +49,17 @@
 @media(min-width:721px) and (forced-colors:active){
   .bt-page.bt-matched [data-bt-gift-form] select{appearance:auto;background-image:none;padding-inline-end:11px}
 }
+
+/* Mouseover zoom of the matched print preview: desktop with a mouse only. The box keeps its size; the canvas scales inside it. */
+@media(hover:hover) and (pointer:fine) and (min-width:721px){
+  .bt-page.bt-matched .bt-zoombox{display:block;position:relative;overflow:hidden;border-radius:14px;box-shadow:0 5px 22px #10241420;cursor:zoom-in;isolation:isolate}
+  .bt-page.bt-matched .bt-zoombox:has(>canvas[hidden]){display:none}
+  .bt-page.bt-matched .bt-zoombox canvas{box-shadow:none;transform-origin:var(--bt-ox,50%) var(--bt-oy,50%)}
+  .bt-page.bt-matched .bt-zoombox canvas.bt-zoom-hi{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;pointer-events:none}
+  .bt-page.bt-matched .bt-zoombox canvas.bt-zoom-hi[data-ready]{opacity:1}
+  .bt-page.bt-matched .bt-zoombox canvas{transition:transform .16s ease-out}
+  .bt-page.bt-matched .bt-zoombox.bt-zooming canvas{transform:scale(var(--bt-zoom,2.2))}
+}
+@media(hover:hover) and (pointer:fine) and (min-width:721px) and (prefers-reduced-motion:reduce){
+  .bt-page.bt-matched .bt-zoombox canvas{transition:none}
+}

@@ -83,6 +83,55 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   on(frames,'change',changeOptions);
   on(papers,'change',refreshInventory);
 
+  // Mouseover zoom of the print preview, desktop with a mouse only (Yusuf, 4 Dec 2026). The box never changes size; the canvas
+  // scales inside it, following the cursor. The preview canvas is 540 px wide, too soft for a 2x zoom, so the first hover draws a
+  // larger copy with the same renderer (kept in memory only, dropped on every new drawing and on clear()).
+  const zoombox=canvas.closest('.bt-zoombox');
+  const zoomQuery=window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:721px)');
+  const ZOOM=2.2,PREVIEW_WIDTH=540,HI_MAX=2160;
+  let lastDraw=null,hiCanvas=null,hiId=0,hiTicket=0,hovering=false;
+  function zoomPlan() {
+    const shown=zoombox.clientWidth||PREVIEW_WIDTH,ratio=window.devicePixelRatio||1,needed=Math.ceil(shown*ZOOM*ratio);
+    if(canvas.width>=needed)return {zoom:ZOOM,width:0};
+    const width=Math.min(needed,HI_MAX);
+    return {zoom:Math.min(ZOOM,width/(shown*ratio)),width};
+  }
+  function dropHi() {
+    hiTicket++;hiId=0;
+    if(hiCanvas){hiCanvas.removeAttribute('data-ready');hiCanvas.width=hiCanvas.height=0;}
+  }
+  async function ensureHi() {
+    const draw=lastDraw,plan=zoomPlan();
+    if(!draw||!plan.width||hiId===draw.id)return;
+    const ticket=++hiTicket;
+    try {
+      const target=document.createElement('canvas');
+      const width=Math.round(plan.width),height=Math.round(plan.width*4/3);
+      await draw.renderPoster(target,draw.state,{...draw.options,trimWidth:width,trimHeight:height});
+      if(ticket!==hiTicket||scope.signal.aborted||lastDraw!==draw)return;
+      if(!hiCanvas){
+        hiCanvas=document.createElement('canvas');hiCanvas.className='bt-zoom-hi';hiCanvas.setAttribute('aria-hidden','true');
+        zoombox.append(hiCanvas);
+      }
+      hiCanvas.width=target.width;hiCanvas.height=target.height;hiCanvas.getContext('2d').drawImage(target,0,0);
+      hiId=draw.id;hiCanvas.toggleAttribute('data-ready',true);
+    } catch {/* the preview keeps its normal canvas */}
+  }
+  function aimZoom(event) {
+    const box=zoombox.getBoundingClientRect();
+    zoombox.style.setProperty('--bt-ox',Math.max(0,Math.min(100,(event.clientX-box.left)/box.width*100)).toFixed(1)+'%');
+    zoombox.style.setProperty('--bt-oy',Math.max(0,Math.min(100,(event.clientY-box.top)/box.height*100)).toFixed(1)+'%');
+  }
+  if(zoombox){
+    on(zoombox,'pointerenter',event=>{
+      if(event.pointerType!=='mouse'||!zoomQuery.matches||canvas.hidden||!lastDraw)return;
+      hovering=true;zoombox.style.setProperty('--bt-zoom',String(zoomPlan().zoom.toFixed(3)));
+      aimZoom(event);zoombox.classList.add('bt-zooming');void ensureHi();
+    });
+    on(zoombox,'pointermove',event=>{if(hovering)aimZoom(event);});
+    on(zoombox,'pointerleave',()=>{hovering=false;zoombox.classList.remove('bt-zooming');});
+  }
+
   let previewTimer;
   async function drawPreview() {
     if(!printState)return;
@@ -96,10 +145,13 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       const leaf=leaves[state.tree.genus?.latin];
       const wordmarkUrl=assetURL('wordmark-'+(state.theme==='dark'?'white':'green')+'.png');
       const staging=document.createElement('canvas');
-      await renderPoster(staging,state,{trimWidth:540,trimHeight:720,leafUrl:leaf?assetURL(leaf+'.webp'):null,wordmarkUrl,assetUrl:assetURL});
+      const options={leafUrl:leaf?assetURL(leaf+'.webp'):null,wordmarkUrl,assetUrl:assetURL};
+      await renderPoster(staging,state,{trimWidth:PREVIEW_WIDTH,trimHeight:720,...options});
       if(ticket!==previewTicket||scope.signal.aborted)return;
       canvas.width=staging.width;canvas.height=staging.height;canvas.getContext('2d').drawImage(staging,0,0);
       canvas.setAttribute('aria-label',t.gift+' · '+state.year);canvas.hidden=false;label.hidden=true;rendered=true;refreshInventory();
+      lastDraw={id:(lastDraw?.id??0)+1,state,renderPoster,options};dropHi();
+      if(hovering)void ensureHi();
     } catch {
       if(ticket===previewTicket&&!scope.signal.aborted){canvas.hidden=true;rendered=false;refreshInventory();label.textContent=t.previewFail;}
     }
@@ -139,6 +191,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
 
   function clear(){
     selectionTicket++;previewTicket++;clearTimeout(previewTimer);
+    lastDraw=null;hovering=false;dropHi();zoombox?.classList.remove('bt-zooming');
     selection=null;printState=null;rendered=false;purchase.disabled=true;
   }
   async function open(store,identity,mailTree,table,loaded,proof,conflict,prepared){

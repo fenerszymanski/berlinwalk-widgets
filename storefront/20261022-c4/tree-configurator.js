@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261204-reserve-count1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261204-film1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -47,7 +47,7 @@ const T = {
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
     dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
     sourceQuestion:'Where do the tree records and leaf illustrations come from?', sourceAnswer:'The planting year, location and measurements come from the Berlin Tree Register. I used AI to create the leaf illustrations and checked their shapes against historical botanical plates.', sourceLink:'See the sources',
-    gallery:'Print gallery', room:'On the wall', roomFilm:'Room video', roomNote:'Room visualisation of a 30 × 40 cm print. The frame is included only with the framed option.',
+    gallery:'Print gallery', watch:'Watch the film', productFilm:'Product film', room:'On the wall', roomFilm:'Room video', roomNote:'Room visualisation of a 30 × 40 cm print. The frame is included only with the framed option.',
     darkArt:'Dark green print with a sweetgum leaf and Treptower Park', lightArt:'Cream print with a linden leaf and Forster Straße',
     wallArt:'Dark green 30 × 40 cm print in a natural wood frame above a sideboard',
     howTitle:'How it works',
@@ -99,7 +99,7 @@ const T = {
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
     dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
     sourceQuestion:'Woher stammen die Baumdaten und die Blattillustrationen?', sourceAnswer:'Pflanzjahr, Standort und Maße stammen aus dem Berliner Baumkataster. Die Blattillustrationen habe ich mit KI erstellt und anhand historischer botanischer Tafeln geprüft.', sourceLink:'Zu den Quellen',
-    gallery:'Bilder zum Druck', room:'An der Wand', roomFilm:'Raumvideo', roomNote:'Raumansicht mit einem Druck in 30 × 40 cm. Der Rahmen gehört nur zur gerahmten Ausführung.',
+    gallery:'Bilder zum Druck', watch:'Film ansehen', productFilm:'Produktfilm', room:'An der Wand', roomFilm:'Raumvideo', roomNote:'Raumansicht mit einem Druck in 30 × 40 cm. Der Rahmen gehört nur zur gerahmten Ausführung.',
     darkArt:'Dunkelgrüner Druck mit Amberbaumblatt und Treptower Park', lightArt:'Cremefarbener Druck mit Lindenblatt und Forster Straße',
     wallArt:'Dunkelgrüner Druck in 30 × 40 cm im Naturholzrahmen über einem Sideboard',
     howTitle:'So funktioniert’s',
@@ -118,7 +118,7 @@ const T = {
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
   }
 };
-const galleryAsset = name => new URL('./assets/berlin-tree-'+name+(name==='room.jpg'?'?v=20261203-grow1':''),import.meta.url).href;
+const galleryAsset = name => new URL('./assets/berlin-tree-'+name+(name==='room.jpg'?'?v=20261203-grow1':name.startsWith('film-')?'?v=20261204-film1':''),import.meta.url).href;
 const heroMedia = (t,id) => ({
   wall:['room.jpg',t.wallArt],dark:['dark-full.jpg',t.darkArt],light:['light-full.jpg',t.lightArt],
 })[id];
@@ -132,15 +132,17 @@ function entryGallery(t, lock, mobile) {
     </div>
   </div>`;
 }
-function galleryHtml(t,lock) {
-  const choices={light:t.light,dark:t.dark,wall:t.room,film:t.roomFilm};
+function galleryHtml(t,german,lock) {
+  const choices={watch:t.watch,light:t.light,dark:t.dark,wall:t.room,film:t.roomFilm};
+  const film=german?'film-de':'film-en';
   return `<section class="bt-gallery" aria-labelledby="bt-gallery-title">
     <h2 id="bt-gallery-title">${t.gallery}</h2>
     <div class="bt-media-buttons" role="group" aria-labelledby="bt-gallery-title">${Object.entries(choices).map(([id,label])=>
-    `<button type="button" class="bt-secondary" aria-pressed="${id==='light'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
+    `<button type="button" class="bt-secondary" aria-pressed="${id==='watch'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
     <div id="bt-media-wall" data-bt-panel="wall" hidden><img data-src="${galleryAsset('room.jpg')}" alt="${t.wallArt}" width="800" height="1000"><p>${t.roomNote}</p></div>
     <div id="bt-media-dark" data-bt-panel="dark" hidden><img data-src="${galleryAsset('dark-full.jpg')}" alt="${t.darkArt}" width="1080" height="1440"></div>
-    <div id="bt-media-light" data-bt-panel="light"><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
+    <div id="bt-media-watch" data-bt-panel="watch"><video controls playsinline preload="none" width="800" height="1000" data-poster="${galleryAsset(film+'.jpg')}" aria-label="${t.productFilm}" src="${galleryAsset(film+'.mp4')}"></video></div>
+    <div id="bt-media-light" data-bt-panel="light" hidden><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
     <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" data-poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
   </section>`;
 }
@@ -241,10 +243,10 @@ export const treeHtml = ({ german, early = false }) => {
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
-    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><canvas data-bt-canvas hidden role="img"></canvas><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
+    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
   </div>
   ${stepsHtml(t)}
-  ${galleryHtml(t,lock)}
+  ${galleryHtml(t,german,lock)}
   ${printDetailsHtml(t,german,lock)}
   <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
   <details class="bt-source"><summary>${t.sourceQuestion}</summary><p data-bt-date></p><p>${t.sourceAnswer} <a href="/sources?post=your-berlin-tree">${t.sourceLink}</a></p></details>
@@ -283,7 +285,7 @@ export function mountTree(host, app) {
   const growthAddress = $('#bt-grow-address');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
-  const gallery=$('.bt-gallery'), roomVideo=gallery.querySelector('video');
+  const gallery=$('.bt-gallery'), roomVideo=gallery.querySelector('[data-bt-panel=film] video'), watchVideo=gallery.querySelector('[data-bt-panel=watch] video');
   const entryGalleries=[...host.querySelectorAll('[data-bt-entry-gallery]')];
   for(const entry of entryGalleries) for(const button of entry.querySelectorAll('[data-bt-entry-view]')) {
     on(button,'click',()=>{
@@ -302,6 +304,8 @@ export function mountTree(host, app) {
   function loadGalleryImage(panel){
     const img=panel?.querySelector('img[data-src]');
     if(img&&!img.hasAttribute('src'))img.src=img.dataset.src;
+    const film=panel?.querySelector('video[data-poster]');
+    if(film&&film===watchVideo&&!film.hasAttribute('poster'))film.poster=film.dataset.poster;
   }
   const activePanel=()=>panels.find(panel=>!panel.hidden);
   const galleryObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
@@ -316,6 +320,7 @@ export function mountTree(host, app) {
   if(galleryObserver)galleryObserver.observe(gallery);else loadGalleryImage(activePanel());
   for(const button of mediaButtons)on(button,'click',()=>{
     selectMedia(button.dataset.btMedia);
+    if(button.dataset.btMedia!=='watch')watchVideo.pause();
     if(button.dataset.btMedia==='film'){
       if(!roomVideo.hasAttribute('poster'))roomVideo.poster=roomVideo.dataset.poster;
       if(!roomVideo.hasAttribute('src')){
@@ -469,7 +474,7 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261204-desktop-preview1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261204-film1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
@@ -489,7 +494,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261204-buy1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261204-film1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),
@@ -741,5 +746,5 @@ export function mountTree(host, app) {
       }
     }
   })();
-  return {host, rebind(next){app=next;refreshInventory();}, destroy(){scope.abort();galleryObserver?.disconnect();roomVideo.pause();editor?.clear();} };
+  return {host, rebind(next){app=next;refreshInventory();}, destroy(){scope.abort();galleryObserver?.disconnect();roomVideo.pause();watchVideo.pause();editor?.clear();} };
 }

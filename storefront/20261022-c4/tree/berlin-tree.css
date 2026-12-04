@@ -238,3 +238,6 @@
   .bt-page:not([data-bt-searching],.bt-matched) .bt-search form label{font-size:12px}
   .bt-entry-gallery-mobile .bt-entry-media{aspect-ratio:1.04}
 }
+
+/* Preview zoom wrapper: invisible to the layout except on desktop with a mouse (see print-editor.css). */
+.bt-zoombox{display:contents}
