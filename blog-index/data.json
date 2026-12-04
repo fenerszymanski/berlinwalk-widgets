@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-04T07:14:35.106Z",
+  "updatedAt": "2026-12-04T15:42:11.769Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 492,
+  "totalPosts": 493,
   "toolsTotal": 410,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Berlin Building War Damage: How to Check What Happened to Yours",
+      "slug": "berlin-building-war-damage",
+      "path": "/post/berlin-building-war-damage",
+      "url": "https://www.berlinwalk.com/post/berlin-building-war-damage",
+      "excerpt": "Most streets have one house that does not fit. Here is the order I use to find out what the war did to it, and where each record stops.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-04T15:40:06.370Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "alt": "Four views of the same spot in Wilmersdorf: an aerial photo of 1928, the 1945 building-damage map, an aerial photo of 1953 and a photo from today, each with a red ring on the same house",
+      "relatedToolSlug": "berlin-aerial-photo-finder"
+    },
+    {
       "title": "The Gate on Ruschestraße: Where It Happened, Episode 9",
       "slug": "where-it-happened-stasi-headquarters",
       "path": "/post/where-it-happened-stasi-headquarters",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_012b264c3a9841e4b60396ff9e17f3c9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-treehouse-2012-cover.jpg",
       "alt": "The two-storey wooden treehouse at the Berlin Wall on Bethaniendamm in low sun, with a bare tree in front and a sign reading Baumhaus an der Mauer",
       "relatedToolSlug": "treehouse-border-pocket"
-    },
+    }
+  ],
+  "allPosts": [
     {
-      "title": "Berlin Hoodies: How to Find One That Says More Than BERLIN",
-      "slug": "berlin-hoodies",
-      "path": "/post/berlin-hoodies",
-      "url": "https://www.berlinwalk.com/post/berlin-hoodies",
-      "excerpt": "Most Berlin hoodies say only the name of the city. How to pick one that points at a real place, habit or joke, by the kind of person who will wear it, plus fabric, sizing and care.",
+      "title": "Berlin Building War Damage: How to Check What Happened to Yours",
+      "slug": "berlin-building-war-damage",
+      "path": "/post/berlin-building-war-damage",
+      "url": "https://www.berlinwalk.com/post/berlin-building-war-damage",
+      "excerpt": "Most streets have one house that does not fit. Here is the order I use to find out what the war did to it, and where each record stops.",
       "category": "Living in Berlin",
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
       "topicLabel": "Living in Berlin",
       "readTime": "7 min read",
-      "publishedDate": "2026-11-28T21:50:00.195Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_d972bcfcc1584f04beb9b74c34e1a002~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-hoodies-cover.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_d972bcfcc1584f04beb9b74c34e1a002~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-hoodies-cover.jpg",
-      "alt": "Six Berlin hoodies side by side on cream: Teufelsberg, Zurückbleiben bitte, Brandenburger Tor, Fernsehturm Sleigh, Berlin Gaslaterne and Currywurst",
-      "relatedToolSlug": ""
-    }
-  ],
-  "allPosts": [
+      "publishedDate": "2026-12-04T15:40:06.370Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "alt": "Four views of the same spot in Wilmersdorf: an aerial photo of 1928, the 1945 building-damage map, an aerial photo of 1953 and a photo from today, each with a red ring on the same house",
+      "relatedToolSlug": "berlin-aerial-photo-finder"
+    },
     {
       "title": "The Gate on Ruschestraße: Where It Happened, Episode 9",
       "slug": "where-it-happened-stasi-headquarters",

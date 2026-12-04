@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-04T07:14:35.106Z",
+  "updatedAt": "2026-12-04T15:42:11.769Z",
   "source": "Wix Blog API",
-  "totalPosts": 492,
+  "totalPosts": 493,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Berlin Building War Damage: How to Check What Happened to Yours",
+      "slug": "berlin-building-war-damage",
+      "path": "/post/berlin-building-war-damage",
+      "url": "https://www.berlinwalk.com/post/berlin-building-war-damage",
+      "excerpt": "Most streets have one house that does not fit. Here is the order I use to find out what the war did to it, and where each record stops.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-04T15:40:06.370Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_189bc44fc8af4f99b14133eaac94df6d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover.jpg",
+      "alt": "Four views of the same spot in Wilmersdorf: an aerial photo of 1928, the 1945 building-damage map, an aerial photo of 1953 and a photo from today, each with a red ring on the same house",
+      "relatedToolSlug": "berlin-aerial-photo-finder"
+    },
     {
       "title": "The Gate on Ruschestraße: Where It Happened, Episode 9",
       "slug": "where-it-happened-stasi-headquarters",
