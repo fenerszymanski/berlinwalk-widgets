@@ -141,6 +141,11 @@ const GIFT_GUIDE_SECTIONS = Object.freeze([
 // dated steps that drop out by themselves. Sources of the dates: the product pages' own Christmas lines (framed and canvas 8 Dec, calendar 10 Dec)
 // and delivery-engine.mjs with data/delivery-routes.json as of 24 Nov, latest arrival 23 Dec (clothing and tote bags 12 Dec, 1928 print 15 Dec,
 // posters 16 Dec; the shared step uses the earlier 15 Dec). Each `until` is the first instant after that day in Berlin.
+// 5 Dec 2026 (Yusuf: "Evet, kaldır"): every row now equals the last day the product pages tick "arrives before Christmas", computed with the engine on the
+// 4 Dec routes (personalised physical prints count one more approval day, data textCheckBusinessDays 1; routes treated as valid to 31 Dec, the same `far`
+// config as tests/store-extras.test.mjs, 09:00 UTC each day): framed and canvas street prints 8 Dec, personalised calendar (dein-berlin-2027) 9 Dec,
+// A3 wall calendar (pr-berlin-2027-wall-calendar) 10 Dec, street signs 11 Dec, clothing and tote bags 12 Dec, street and house prints 14 Dec, posters 15 Dec.
+// The test asserts each row against the engine, so a routes change that moves a tick fails there until the row follows.
 // The digital street files have no row in presentation.json (their page is the print's page in its digital format), so each card borrows its
 // print's picture and takes its id and price from the catalogue row with that page address (the 1979 ids may live only in storefront-element.js,
 // ys1979.test.mjs). No row, or a hidden one, and the card is left out.
@@ -159,10 +164,12 @@ const GIFT_GUIDE = Object.freeze({
       by:'Lieferung vor Weihnachten in Deutschland: bestellen bis',abroad:'Ins Ausland bitte früher bestellen.',own:'Jede Produktseite zeigt ihr eigenes Datum.',email:'Digitale Geschenke und Gutscheine kommen per E-Mail.',late:'Zu spät für die Post? Digitale Geschenke und Gutscheine kommen trotzdem per E-Mail.'},
   deadlines:Object.freeze([
     {until:'2026-12-09T00:00:00+01:00',en:['8 December','framed and canvas prints'],de:['8. Dezember','gerahmte Drucke, Leinwände']},
-    {until:'2026-12-11T00:00:00+01:00',en:['10 December','2027 calendars'],de:['10. Dezember','Kalender für 2027']},
+    {until:'2026-12-10T00:00:00+01:00',en:['9 December','personalised calendar'],de:['9. Dezember','persönlicher Kalender']},
+    {until:'2026-12-11T00:00:00+01:00',en:['10 December','A3 wall calendar'],de:['10. Dezember','A3-Wandkalender']},
+    {until:'2026-12-12T00:00:00+01:00',en:['11 December','street signs'],de:['11. Dezember','Straßenschilder']},   // gelato-metal route, requoted 29 Nov (3-5 days) + one text-check day (4 Dec 2026)
     {until:'2026-12-13T00:00:00+01:00',en:['12 December','clothing and tote bags'],de:['12. Dezember','Kleidung und Stoffbeutel']},
-    {until:'2026-12-15T00:00:00+01:00',en:['14 December','street signs'],de:['14. Dezember','Straßenschilder']},   // gelato-metal route, latest arrival 23 Dec (27 Nov 2026)
-    {until:'2026-12-16T00:00:00+01:00',en:['15 December','posters and street prints'],de:['15. Dezember','Poster und Straßen-Drucke']}
+    {until:'2026-12-15T00:00:00+01:00',en:['14 December','street prints'],de:['14. Dezember','Straßen-Drucke']},   // 1928, 1979 and house poster: one text-check day more since 4 Dec 2026
+    {until:'2026-12-16T00:00:00+01:00',en:['15 December','posters'],de:['15. Dezember','Poster']}
   ]),
   festiveUntil:'2026-12-27T00:00:00+01:00',sections:GIFT_GUIDE_SECTIONS
 });

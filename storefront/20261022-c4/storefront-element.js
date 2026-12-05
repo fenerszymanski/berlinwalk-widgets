@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 5 Dec 2026, 1979 page without its own caption (Yusuf: "Evet, kaldır"): the 1979 module (empty line prints nothing, hint under the field) and design2.js (gift guide order-by rows equal the product pages' Christmas tick) take the release key.
+    if (['design2.js', 'street-configurator-1979.js'].includes(value)) {
+      const ys1979LineAsset = new URL(value, base);
+      ys1979LineAsset.searchParams.set('v', 'ys1979-empty-line-20261205-v1');
+      return ys1979LineAsset.href;
+    }
     // 4 Dec 2026, Christmas hero picture (Yusuf): design2.js names the new holiday-20261204 files and shows the frame note under the holiday hero.
     if (value === 'design2.js') {
       const holidayHeroAsset = new URL(value, base);

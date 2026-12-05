@@ -368,7 +368,6 @@ export function createYs1979(base, profile) {
     const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
     const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
     const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'GLEICHER MASSSTAB' : 'SAME SCALE';
-    const fallbackLine = de ? 'Gleicher Ausschnitt, gleicher Maßstab.' : 'Same ground, same scale.';
     const optionImage = (colour, layout) => {
       const url = new URL(`./assets/options-1979/${colour}-${layout}${de ? '-de' : ''}.jpg`, import.meta.url);
       if (de && layout === 'then-now') url.searchParams.set('v', '1979-scale-20261202');
@@ -452,6 +451,7 @@ export function createYs1979(base, profile) {
       <div class="ys-fields" data-ys="fields" ${state.lat ? '' : 'hidden'}>
         <div class="ys-row"><label>Title on the print<input data-ys="title" maxlength="${L.title}" autocapitalize="characters" value="${escape(state.title || '')}"></label><label>Area line<input data-ys="area" maxlength="${L.area}" value="${escape(state.area || '')}"></label></div>
         <label>Your words on the print (optional)<input data-ys="line" maxlength="${L.line}" value="${escape(state.line || '')}"></label>
+        <p class="ys-hint" data-ys="linehint">Leave it empty for no text on the print.</p>
         <p class="ys-hint">The house number is never printed.</p>
       </div>
       <div class="ys-format ys-format-top" data-ys="format" ${api.digital || api.framed || api.canvas ? '' : 'hidden'}>
@@ -592,8 +592,7 @@ export function createYs1979(base, profile) {
       pcoordsN.textContent = cn;
       pcoordsE.textContent = ce;
       const line = clean(state.line, L.line);
-      pline.textContent = line || fallbackLine;
-      pline.classList.toggle('ys-fallback', !line);
+      pline.textContent = line;   // 5 Dec 2026 (Yusuf: "Evet, kaldır"): an empty line prints nothing, no caption of our own (same as the 1928 page)
       $('wordstag').hidden = !!line;
       let size = 98;
       ptitle.style.setProperty('--fs', size);
