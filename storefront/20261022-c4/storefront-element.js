@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 5 Dec 2026, "Looking for a different personalised gift?" row at the foot of the tree page (Yusuf: "Ekle"): design2.js draws and counts it.
+    if (value === 'design2.js') {
+      const treeMoreAsset = new URL(value, base);
+      treeMoreAsset.searchParams.set('v', 'tree-xsell-20261205-v1');
+      return treeMoreAsset.href;
+    }
     // 5 Dec 2026, personalised calendar line "order by 9 December" (Yusuf: "Evet, çek"): the protected calendar module and ys-de.js (new German text; the 1928, 1979 and house pages read the same table) take the release key.
     if (['calendar-configurator.js', 'ys-de.js'].includes(value)) {
       const cal9decAsset = new URL(value, base);
