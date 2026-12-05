@@ -44,6 +44,14 @@
         "prints30x40": "3-4 (PL, four papers) / 2-3 (DE, Classic Matte)",
         "prints45x60and50x70": "2-3",
         "quotedAt": "2026-11-29"
+      },
+      {
+        "source": "output/store/delivery-requote-20261205/QUOTES_20261205.json",
+        "country": "DE",
+        "prints30x40": "4-5 (PL, four papers) / 3-4 (DE, Classic Matte)",
+        "prints45x60": "3-4 (DE)",
+        "prints50x70": "5-6 (CZ, the one paper in the store)",
+        "quotedAt": "2026-12-05"
       }
     ],
     "mounted": "output/production/ys1928-framed-20261111/gelato/quote-DE.json; live Wix DE profile 5-8 working days incl processing",
@@ -70,6 +78,14 @@
         "hoodies": "4-9",
         "totes": "4-8",
         "quotedAt": "2026-11-29"
+      },
+      {
+        "source": "output/store/delivery-requote-20261205/QUOTES_20261205.json",
+        "country": "DE",
+        "tees": "4-10",
+        "hoodies": "5-10",
+        "totes": "5-9",
+        "quotedAt": "2026-12-05"
       }
     ],
     "shipping": "SHIPPING_AUDIT.json live read 15 Nov 2026 (free rates in DE); output/store/apparel-shipping-check-20261120/READ_20261120.json: tee profile 44b6f79a and General profile e14f5be8 (hoodies, tote bags) also ship free to the EU, UK and US",
@@ -80,25 +96,25 @@
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "29 Nov Berlin quotes for all 11 live print formats (30x40, 45x60, 50x70 cm; five papers), every offered method: 30x40 Premium Matte, both Semi-Gloss papers and Museum-Quality are printed in Poland and sent as Kleinpaket, now 3-4 calendar days (24 Nov: 3-6); 30x40 Classic Matte and every 45x60 and 50x70 print come from Germany by DHL Parcel, 2-3 days. Range 3-4 calendar days covers the slowest common route (the standard 30x40 poster), +1 German delivery business day margin. Requote after 7 days. See output/store/delivery-requote-20261129/QUOTES_20261129.json.",
+      "basis": "5 Dec Berlin quotes for all 11 live print formats (30x40, 45x60, 50x70 cm; five papers), every offered method: 30x40 Premium Matte, both Semi-Gloss papers and Museum-Quality are printed in Poland and sent as Kleinpaket, now 4-5 calendar days (29 Nov: 3-4); 30x40 Classic Matte and every 45x60 print come from Germany by DHL Parcel, now 3-4 days (29 Nov: 2-3); the one 50x70 paper is now printed in Czechia, DHL Parcel 5-6 days (29 Nov: Germany 2-3), which the +1 German delivery business day margin covers. Range 4-5 calendar days covers the slowest common route (the standard 30x40 poster), +1 German delivery business day margin. Requote after 7 days. See output/store/delivery-requote-20261205/QUOTES_20261205.json.",
       "productionShippingCalendarDays": [
-        3,
-        4
+        4,
+        5
       ],
-      "quotedAt": "2026-11-29",
-      "validThrough": "2026-12-06"
+      "quotedAt": "2026-12-05",
+      "validThrough": "2026-12-13"
     },
     "gelato-tee": {
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "29 Nov Berlin quotes for all 46 live garment model x colour combinations (one size each, baby tee included) and both tote bag colours, every offered method: tees 3-10, hoodies 4-9, tote bags 4-8 calendar days (cheapest route per item: Kleinpaket 4-5 from Poland or 5-8 from Germany, one hoodie colour 5-9, DHL Parcel 5-8 for tote bags, Standard delivery 5-10 for three tee colours); range 6-10 calendar days +1 German delivery business day margin covers the slow end, unchanged from 20 and 24 Nov. Requote after 7 days. See output/store/delivery-requote-20261129/QUOTES_20261129.json.",
+      "basis": "5 Dec Berlin quotes for all 46 live garment model x colour combinations (one size each, baby tee included) and both tote bag colours, every offered method: tees 4-10, hoodies 5-10, tote bags 5-9 calendar days (cheapest route per item: Kleinpaket 5-6 from Poland or 6-9 from Germany and the Netherlands, DHL Warenpost 5-9, DHL Parcel 5-6 for one hoodie and 6-9 for the other hoodies from Czechia and for tote bags, Standard delivery 5-10 for three tee colours); range 6-10 calendar days +1 German delivery business day margin still covers the slow end, unchanged from 20, 24 and 29 Nov. Requote after 7 days. See output/store/delivery-requote-20261205/QUOTES_20261205.json.",
       "productionShippingCalendarDays": [
         6,
         10
       ],
-      "quotedAt": "2026-11-29",
-      "validThrough": "2026-12-06"
+      "quotedAt": "2026-12-05",
+      "validThrough": "2026-12-13"
     },
     "gelato-mounted": {
       "provider": "Gelato",
@@ -115,12 +131,12 @@
    "approvalBusinessDays": 1,
    "bufferBusinessDays": 1,
    "productionShippingCalendarDays": [
-    3,
-    5
+    4,
+    6
    ],
-   "basis": "29 Nov 2026 read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), Berlin 10178 and Munich 80331: printed in Germany, DHL Parcel 3-4 calendar days quoted on a Sunday (UPS Express Saver 3, DHL Express 3-4); the 27 Nov quote, taken on a Friday evening, said 5-6 for the same arrival weekdays, so the real time is 2-3 working days after production starts. Range 3-5 calendar days: 3-4 as quoted, +1 so an approval late on a Thursday or Friday is still covered. Approval 1 business day: every sign is a Gelato DRAFT that Yusuf places by hand after checking the proof. +1 German delivery business day margin. AT, NL, PL also print in Germany (DHL Global Parcel 4-8 days); FR, GB and US print locally (FR 3-5, GB 4-5, US 8-9 with the standard method). Requote after 7 days. See output/store/delivery-requote-20261129/SIGN_QUOTES_20261129.json.",
-   "quotedAt": "2026-11-29",
-   "validThrough": "2026-12-06"
+   "basis": "5 Dec 2026 read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), Berlin 10178 and Munich 80331: printed in Germany, DHL Parcel 4-5 calendar days (UPS Express Saver 4, DHL Express 4-5); 29 Nov said 3-4. Range 4-6 calendar days: 4-5 as quoted, +1 so an approval late on a Thursday or Friday is still covered. Approval 1 business day: every sign is a Gelato DRAFT that Yusuf places by hand after checking the proof. +1 German delivery business day margin. AT, NL, PL also print in Germany (DHL Global Parcel 5-9 days); FR, GB and US print locally (FR 4-6, GB 4-6, US 9-11 with the standard method). Requote after 7 days. See output/store/delivery-requote-20261205/SIGN_QUOTES_20261205.json.",
+   "quotedAt": "2026-12-05",
+   "validThrough": "2026-12-13"
   },
   "gelato-calendar": {
       "provider": "Gelato",
@@ -169,5 +185,5 @@
     "e14f5be8-effd-4d3b-ab67-2a8c1a077754": true,
     "f277153c-6055-48aa-9052-79fc84cd09f5": true
   },
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-05"
 }

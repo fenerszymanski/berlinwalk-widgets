@@ -106,11 +106,10 @@ h2>.sk-heading{width:55%}
 .ys-cap-today{letter-spacing:10px}
 .ys-ptitle{font-family:'DM Serif Display',serif;font-weight:400;font-size:calc(var(--fs,118)*1px);fill:#1B5E20}
 /* Area and fallback line: the generator draws them with Space Grotesk's default instance, which is wght 300 (fvar default), not 400. --ys-light is the one number to change if the print ever moves to 400. */
-.ys-parea,.ys-pline.ys-fallback{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:var(--ys-light,300)}
+.ys-parea{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:var(--ys-light,300)}
 .ys-parea{font-size:40px;fill:#1B5E20}
 .ys-pcoords{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:30px;fill:#6E6E69}
 .ys-pline{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:500;font-size:42px;fill:#212121}
-.ys-pline.ys-fallback{font-size:34px;fill:#6E6E69}
 .ys-caption{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
 .ys-form{display:grid;gap:12px;margin-bottom:6px}
 .ys-form label,.ys-label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--green)}
@@ -458,11 +457,11 @@ details.legal-foot>summary:after{top:50%;margin-top:-14px}
 .ys-swatches{display:flex;gap:8px}.ys-swatches button{width:38px;height:40px;padding:4px;border:1px solid #999;border-radius:6px;background:var(--paper);cursor:pointer}.ys-swatches span{display:block;width:100%;height:100%;background:var(--swatch);border-radius:2px}
 .ys-sheet[data-colour]{background:var(--print-bg)}.ys-sheet[data-colour] .ys-photo{border-color:var(--print-key)}
 .ys-sheet[data-colour] .ys-cap,.ys-sheet[data-colour] .ys-ptitle,.ys-sheet[data-colour] .ys-parea{fill:var(--print-main)}
-.ys-sheet[data-colour] .ys-pcoords,.ys-sheet[data-colour] .ys-pline.ys-fallback{fill:var(--print-grey)}.ys-sheet[data-colour] .ys-pline{fill:var(--print-ink)}
+.ys-sheet[data-colour] .ys-pcoords{fill:var(--print-grey)}.ys-sheet[data-colour] .ys-pline{fill:var(--print-ink)}
 .ys-sheet[data-colour] .ys-photo>img{filter:none;opacity:0}.ys-photo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ys-sheet[data-layout="1928-only"] .ys-photo-1928{height:calc(var(--u)*1592)}
 .ys-photo[hidden]{display:none!important}
-.ys-sheet[data-colour="dark"] .ys-parea,.ys-sheet[data-colour="dark"] .ys-pline.ys-fallback{font-weight:400}
+.ys-sheet[data-colour="dark"] .ys-parea{font-weight:400}
 
 @media(max-width:360px){.ys-choice-row{gap:6px}.ys-swatches{gap:5px}.ys-swatches button{width:34px}.ys-layouts{gap:5px}.ys-layouts button{font-size:11px}}
 
@@ -490,7 +489,6 @@ details.legal-foot>summary:after{top:50%;margin-top:-14px}
 .ys-sheet-v4 .ys-ptitle{font-family:'Wobby','Fraunces','Fraunces Fallback',Georgia,serif;font-weight:400;font-size:calc(var(--fs,98)*1px);letter-spacing:1px;fill:var(--print-main)}
 .ys-sheet-v4 .ys-parea{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:400;font-size:38px;fill:var(--print-grey)}
 .ys-sheet-v4 .ys-pline{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:500;font-size:40px;fill:var(--print-ink)}
-.ys-sheet-v4 .ys-pline.ys-fallback{font-weight:400;font-size:36px;fill:var(--print-grey)}
 .ys-sheet-v4[data-rec] .ys-v4-spine,.ys-sheet-v4[data-rec] .ys-v4-trule{visibility:hidden}
 .ys-sheet-v4 .ys-words-tag-v4,.ys-sample-v4 .ys-words-tag-v4{left:22.6%;right:auto;bottom:3.8%;top:auto;max-width:70%}
 .ys-swatches-1979 button{padding:3px;border:1px solid #8a939e;background:#fff}
