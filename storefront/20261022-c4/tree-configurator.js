@@ -41,7 +41,11 @@ const T = {
     held:"This tree is reserved by someone else. I’ll look for another from the same year and district.",
     noFree:"I couldn't find another available tree for that year and district.",
     exclusiveQ:'Can someone else order this tree?',
-    exclusiveA:'I sell each tree only once, whether you choose an unframed print, a framed print or a digital file. Once the order is paid, I take the tree out of the search. The tree stays where it grows in Berlin.',
+    exclusiveA:'Each tree goes on one order only, whether you choose an unframed print, a framed print or a digital file. Once the order is paid, I take the tree out of the search. The tree itself stays where it grows in Berlin.',
+    ownQ:'Is the tree mine after I order?',
+    ownA:'No. The print is a personal keepsake of a tree listed in Berlin\'s public tree register. It gives you no ownership, sponsorship or other right to the tree. The tree stands on public land and the district office looks after it, so please don\'t attach anything to it. I am independent and not connected to the city or the register.',
+    ownLink:'Store terms, section 6b',
+    ownHref:'https://app.berlinwalk.com/store-terms#s6b',
     alreadyInCart:'A print of this tree is already in your cart.',
     cartFail:'The print could not be added. Check your cart before trying again.', cartOK:'Added to your cart.', sample:'Example personalised tree print', yearCount:(count,year)=>`Berlin’s tree register lists ${count.toLocaleString("en")} ${count===1?"tree":"trees"} planted in ${year}.`,
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
@@ -93,7 +97,11 @@ const T = {
     held:"Dieser Baum ist für jemand anderen reserviert. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
     noFree:"Für dieses Jahr und diesen Bezirk habe ich keinen weiteren verfügbaren Baum gefunden.",
     exclusiveQ:'Kann jemand anderes diesen Baum bestellen?',
-    exclusiveA:'Ich verkaufe jeden Baum nur einmal, ob als Druck ohne Rahmen, gerahmter Druck oder digitale Datei. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Er bleibt dort, wo er in Berlin wächst.',
+    exclusiveA:'Jeder Baum kommt nur auf eine Bestellung, ob ungerahmter Druck, gerahmter Druck oder Datei. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Der Baum selbst bleibt, wo er in Berlin wächst.',
+    ownQ:'Gehört mir der Baum nach der Bestellung?',
+    ownA:'Nein. Der Druck ist ein persönliches Erinnerungsstück an einen Baum aus dem öffentlichen Berliner Baumkataster. Du erhältst kein Eigentum, keine Patenschaft und kein anderes Recht an dem Baum. Er steht auf öffentlichem Grund und das Bezirksamt pflegt ihn, also bitte nichts daran befestigen. Ich bin unabhängig und stehe in keiner Verbindung zur Stadt oder zum Kataster.',
+    ownLink:'AGB, Abschnitt 6b',
+    ownHref:'https://app.berlinwalk.com/store-terms-de#s6b',
     alreadyInCart:'Ein Druck dieses Baums liegt bereits in deinem Warenkorb.',
     cartFail:'Der Druck konnte nicht hinzugefügt werden. Prüfe vor einem neuen Versuch den Warenkorb.', cartOK:'Im Warenkorb.', sample:'Beispiel für einen personalisierten Baumdruck', yearCount:(count,year)=>`Im Berliner Baumkataster ${count===1?"steht":"stehen"} für das Pflanzjahr ${year} ${count.toLocaleString("de")} ${count===1?"Baum":"Bäume"}.`,
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
@@ -250,6 +258,7 @@ export const treeHtml = ({ german, early = false }) => {
   ${printDetailsHtml(t,german,lock)}
   <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
   <details class="bt-source"><summary>${t.sourceQuestion}</summary><p data-bt-date></p><p>${t.sourceAnswer} <a href="/sources?post=your-berlin-tree">${t.sourceLink}</a></p></details>
+  <details class="bt-source" data-bt-own><summary>${t.ownQ}</summary><p>${t.ownA} <a href="${t.ownHref}" target="_blank" rel="noopener">${t.ownLink}</a></p></details>
 </main>`;
 };
 
