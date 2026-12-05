@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 5 Dec 2026, personalised calendar line "order by 9 December" (Yusuf: "Evet, çek"): the protected calendar module and ys-de.js (new German text; the 1928, 1979 and house pages read the same table) take the release key.
+    if (['calendar-configurator.js', 'ys-de.js'].includes(value)) {
+      const cal9decAsset = new URL(value, base);
+      cal9decAsset.searchParams.set('v', 'cal-9dec-20261205-v1');
+      return cal9decAsset.href;
+    }
     // 5 Dec 2026, 1979 page without its own caption (Yusuf: "Evet, kaldır"): the 1979 module (empty line prints nothing, hint under the field) and design2.js (gift guide order-by rows equal the product pages' Christmas tick) take the release key.
     if (['design2.js', 'street-configurator-1979.js'].includes(value)) {
       const ys1979LineAsset = new URL(value, base);

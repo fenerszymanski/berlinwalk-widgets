@@ -121,7 +121,7 @@ const TEXT = new Map(Object.entries({
   "With the Berlin public holidays.": "Mit den Berliner Feiertagen.",
   "Your house number is never printed.": "Deine Hausnummer wird nie gedruckt.",
   "Free delivery to Germany, the EU and the UK. Germany 5 to 8 working days, most of the EU and the UK 6 to 12. Exact days at checkout.": "Kostenloser Versand nach Deutschland, in die EU und nach Großbritannien. Deutschland 5 bis 8 Werktage, der Großteil der EU und UK 6 bis 12. Die genauen Tage siehst du an der Kasse.",
-  "For Christmas: order by 10 December (Germany) or 4 December (EU, UK).": "Für Weihnachten: bis 10. Dezember (Deutschland) oder 4. Dezember (EU, UK) bestellen.",
+  "For Christmas: order by 9 December (Germany) or 4 December (EU, UK).": "Für Weihnachten: bis 9. Dezember (Deutschland) oder 4. Dezember (EU, UK) bestellen.",
   "Calendar language": "Sprache im Kalender",
   "Preview": "Vorschau",
   "PERSONALISED WALL CALENDAR · A3 · 2027": "PERSONALISIERTER WANDKALENDER · A3 · 2027",
