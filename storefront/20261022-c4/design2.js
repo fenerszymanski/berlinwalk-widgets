@@ -502,6 +502,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  return {href:this.storeHref('all'),label:'All products'};
  };
  const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse','berlin-tree-poster']);   // 4 Dec 2026: the tree print is bought on its own page too
+ // 5 Dec 2026 (Yusuf: same row as the tree page on the personalised pages): their "Similar designs" row keeps its cards and takes the tree page's heading.
+ const PERSONAL_GIFT_PAGES=new Set(['ys','ys1979','yshouse','dein-berlin-2027','berlin-street-sign']);
  P.d2recommendations=function(product){
  const gifts=(familyFor(recommendations,product.id)?.similarOnly?(this.earlyRecRows?this.earlyGiftOffers():this.giftOffersAll()):[]).map(o=>({...o.info,wixProductId:o.id,productUrl:o.row.productPageUrl,priceCents:Math.round(o.price*100),currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}}));
  // The loading box reads the catalogue copy, whose rows carry option rows (variants) that the live read leaves out for the two personalised posters and the mugs (they open their own pages / have one colour). Without that, the box drew the 1928 poster where the finished page draws the framed print, and a mug where the page draws a poster (1 Dec 2026): the box judges those rows the way the live read delivers them.
@@ -522,7 +524,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(cards!==ps){puzzleLoadSwitch(this);armPuzzle(this);}
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(kind==='similar'&&PERSONAL_GIFT_PAGES.has(product.id)?(this.campaignGerman()?'Suchst du ein anderes persönliches Geschenk?':'Looking for a different personalised gift?'):this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:
