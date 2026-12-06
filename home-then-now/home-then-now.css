@@ -928,6 +928,9 @@ bw-home-then-now .bwh-slide__visual--duo { display: flex; justify-content: cente
 bw-home-then-now .bwh-slide__duo-item { flex: 0 0 auto; width: min(54%, calc(var(--bwh-vis) * .672)); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #1A211B; box-shadow: 0 16px 36px rgba(0, 0, 0, .5); }
 bw-home-then-now .bwh-slide__duo-item img { width: 100%; height: 100%; object-fit: cover; }
 bw-home-then-now .bwh-slide__duo-item + .bwh-slide__duo-item { position: relative; z-index: 1; margin: calc(var(--bwh-vis) * .16) 0 0 calc(var(--bwh-vis) * -.07); outline: 3px solid #0E1210; }
+/* 7 Dec 2026: the 1979 and Berlin tree slides use the duo on the light slide; cream gap and the softer light shadow there. */
+bw-home-then-now .bwh-slide:not([data-bwh-theme="bw"]) .bwh-slide__duo-item { background: #fff; box-shadow: 0 10px 28px rgba(16, 36, 20, .2); }
+bw-home-then-now .bwh-slide:not([data-bwh-theme="bw"]) .bwh-slide__duo-item + .bwh-slide__duo-item { outline-color: var(--bwh-cream); }
 @media (min-width: 761px) {
   bw-home-then-now .bwh-slide[data-bwh-theme="bw"] .bwh-eyebrow { font-size: 13px; }
   bw-home-then-now .bwh-eyebrow__name { font-size: 17px; }

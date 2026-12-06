@@ -1,5 +1,5 @@
 {
-  "release": "home-then-now-20261127-black-friday-2",
+  "release": "home-then-now-20261207-1979-tree",
   "hero": {
     "img1928": "assets/hero-1928.webp",
     "imgToday": "assets/hero-today.webp",
@@ -353,6 +353,62 @@
       }
     },
     {
+      "key": "tree",
+      "label": "Berlin tree",
+      "eyebrow": "NEW · YOUR BERLIN TREE",
+      "title": "A Berlin tree from your birth year.",
+      "lead": "A real Berlin street tree from the year you were born, as a print with your name. Type the year and see your tree before you order.",
+      "cta": {
+        "text": "Find your tree",
+        "href": "https://www.walkofberlin.com/product-page/your-berlin-tree"
+      },
+      "visual": {
+        "type": "duo",
+        "items": [
+          {
+            "img": "assets/slide-tree-room.webp",
+            "alt": "Your Berlin Tree print framed on a wall at home",
+            "w": 640,
+            "h": 800
+          },
+          {
+            "img": "assets/slide-tree-print.webp",
+            "alt": "Your Berlin Tree: example print of a real Berlin street tree with a name",
+            "w": 640,
+            "h": 800
+          }
+        ]
+      }
+    },
+    {
+      "key": "1979",
+      "label": "1979",
+      "eyebrow": "WEST BERLIN · MAY 1979 AND TODAY",
+      "title": "Your street in 1979.",
+      "lead": "Type a West Berlin address and see it from above in May 1979, when the Wall still divided the city. The same spot today sits below it.",
+      "cta": {
+        "text": "Find your street in 1979",
+        "href": "https://www.walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
+      },
+      "visual": {
+        "type": "duo",
+        "items": [
+          {
+            "img": "assets/slide-1979-altbau.webp",
+            "alt": "Framed 1979 aerial print of Potsdamer Platz in a West Berlin Altbau sitting room",
+            "w": 640,
+            "h": 800
+          },
+          {
+            "img": "assets/slide-1979-gate.webp",
+            "alt": "Close-up of the framed 1979 Pariser Platz print with the Brandenburg Gate",
+            "w": 640,
+            "h": 800
+          }
+        ]
+      }
+    },
+    {
       "key": "posters",
       "label": "Posters",
       "eyebrow": "POSTERS · PRINTED OR PRINT AT HOME",
@@ -391,38 +447,6 @@
       }
     },
     {
-      "key": "calendars",
-      "label": "Calendars",
-      "eyebrow": "2027 WALL CALENDARS",
-      "title": "Your Berlin, month by month.",
-      "lead": "Dein Berlin 2027 shows your own places from above, about 1928 and today. The Berlin 2027 wall calendar brings one district a month.",
-      "cta": {
-        "text": "See the calendars",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=calendar"
-      },
-      "cta2": {
-        "text": "Make your calendar",
-        "href": "https://www.walkofberlin.com/product-page/dein-berlin-2027-personalised-wall-calendar"
-      },
-      "visual": {
-        "type": "stack",
-        "items": [
-          {
-            "img": "assets/cal-feature.webp",
-            "alt": "Illustrated preview of the Dein Berlin 2027 wall calendar on a wall, open at January with Chamissoplatz from above in 1928 and today",
-            "w": 720,
-            "h": 720
-          },
-          {
-            "img": "assets/door-calendar.webp",
-            "alt": "Berlin 2027 wall calendar",
-            "w": 600,
-            "h": 420
-          }
-        ]
-      }
-    },
-    {
       "key": "tour",
       "label": "Walking tour",
       "eyebrow": "BERLIN THEN AND NOW · WALKING TOUR",
@@ -438,26 +462,6 @@
         "alt": "On my Berlin Then and Now walk",
         "w": 1000,
         "h": 800
-      }
-    },
-    {
-      "key": "audio",
-      "label": "Audio walks",
-      "eyebrow": "AUDIO WALKS · FOR YOUR PHONE",
-      "title": "Explore Berlin at your own pace.",
-      "lead": "Self-guided walks for your phone, from the Berlin Wall to the Christmas markets of Mitte. Start when you like and pause whenever you want.",
-      "cta": {
-        "text": "See the audio walks",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=audio"
-      },
-      "visual": {
-        "type": "player",
-        "img": "assets/slide-audio-christmas-mitte.webp",
-        "alt": "The Christmas market at Gendarmenmarkt at dusk, with a lit church tower and a Christmas tree",
-        "w": 960,
-        "h": 656,
-        "kicker": "NOW PLAYING",
-        "title": "Christmas Markets of Mitte"
       }
     },
     {
@@ -617,5 +621,6 @@
         }
       ]
     }
-  }
+  },
+  "slidesNote": "7 Dec 2026 (Yusuf: \"calendars, audio walks şimdilik kalksın, daha popüler ürünlerimiz 1979 ve ağaç ürünü gelsin\"): Calendars and Audio walks slides out (copy in git history, commit before this one), Berlin tree and 1979 in, right after 1928."
 }
