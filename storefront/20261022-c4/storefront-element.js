@@ -53,6 +53,11 @@
       house1928SuggestAsset.searchParams.set('v', 'house-1928-suggest-20261206-v1');
       return house1928SuggestAsset.href;
     }
+    if (['data/native-bindings.json', 'data/categories.json', 'data/de-store.json', 'design2.js'].includes(value)) {
+      const toteData = new URL(value, base);
+      toteData.searchParams.set('v', 'berlin-totes-20261206');
+      return toteData.href;
+    }
     // 5 Dec 2026, "Looking for a different personalised gift?" row at the foot of the tree page (Yusuf: "Ekle"; key tree-xsell-20261205-v1), then the
     // same heading on the Similar designs row of the personalised pages (1928, 1979, house, Dein Berlin, street sign): design2.js takes this key.
     if (value === 'design2.js') {
@@ -488,7 +493,7 @@
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
   const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-delivery-rescue-20261201-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-delivery-rescue-20261201-v1','design2-catalog.js?v=premium-totes-20261124-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=tree-shelves-20261204-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=berlin-totes-20261206','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});}}}

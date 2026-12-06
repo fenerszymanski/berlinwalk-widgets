@@ -9197,6 +9197,476 @@
     "description": "<p>‘Zurückbleiben bitte.’ is the line you hear on the U-Bahn platform just before the doors close. I set it on one line, the last word in bold italic, across the front of a heavy cotton tote. Choose a natural bag with dark lettering or a black bag with white lettering. A small Walk of Berlin wordmark sits on the back.</p><p>Front print about 22 cm wide.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><p>Free shipping to Germany, the EU, the UK and the US. Made to order.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>"
   },
   {
+    "id": "tote-fundstuecke-vom-boxi",
+    "name": "Fundstücke vom Boxi Premium Tote Bag",
+    "wixProductId": "422542a2-7e12-43ad-909a-bd2585508fa4",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/fundstuecke-vom-boxi.jpg",
+    "alt": "Fundstücke vom Boxi Premium Tote Bag in Natural",
+    "cardSummary": "I put a few flea-market finds from Boxhagener Platz on this tote.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>I put a few flea-market finds from Boxhagener Platz on this tote.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/fundstuecke-vom-boxi.jpg",
+            "sha256": "48f8d4fe47cca2e906839d4e9e51eaf2ff66f51ba85eff908384051ea6117fac",
+            "alt": "Fundstücke vom Boxi Premium Tote Bag in Natural"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/fundstuecke-vom-boxi-detail.jpg",
+              "sha256": "f9d8d85f934aa1c5286afebc7715ed99e4cd8fb62104e8d49190bfafc272bb32",
+              "alt": "Front print detail: Fundstücke vom Boxi"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
+              "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
+              "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-tempelhofer-feld",
+    "name": "Tempelhofer Feld Premium Tote Bag",
+    "wixProductId": "762393af-4dac-43a8-b2b4-f3d257e9d4f6",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/tempelhofer-feld.jpg",
+    "alt": "Tempelhofer Feld Premium Tote Bag in Black",
+    "cardSummary": "A graphic print inspired by the open runways at Tempelhofer Feld.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>A graphic print inspired by the open runways at Tempelhofer Feld.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/tempelhofer-feld.jpg",
+            "sha256": "34ccf534313d45dd4e4da88d3fe089dab2ab854c22d329426f1478009bea90e5",
+            "alt": "Tempelhofer Feld Premium Tote Bag in Black"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/tempelhofer-feld-detail.jpg",
+              "sha256": "62ae433fdbfca8a84d5c351c37a37c0afcf5f28c730140ae377cbabab40513a2",
+              "alt": "Front print detail: Tempelhofer Feld"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
+              "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
+              "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-feierabend-am-kanal",
+    "name": "Feierabend am Kanal Premium Tote Bag",
+    "wixProductId": "178ef370-8777-4478-81bf-acbf9b73eb23",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/feierabend-am-kanal.jpg",
+    "alt": "Feierabend am Kanal Premium Tote Bag in Black",
+    "cardSummary": "I drew the Landwehrkanal at the end of the working day.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>I drew the Landwehrkanal at the end of the working day.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/feierabend-am-kanal.jpg",
+            "sha256": "9081f5e8d25eb84234adb739e8bccc67d169c33285f6fc981ae09796503f8beb",
+            "alt": "Feierabend am Kanal Premium Tote Bag in Black"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/feierabend-am-kanal-detail.jpg",
+              "sha256": "2a894449e30eaf4aace37b784a10b21b521e907542dff1ed6520db656f430414",
+              "alt": "Front print detail: Feierabend am Kanal"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
+              "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
+              "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-rundlauf-im-park",
+    "name": "Rundlauf im Park Premium Tote Bag",
+    "wixProductId": "5fa821fc-b47f-419d-966f-36c40c0fa678",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/rundlauf-im-park.jpg",
+    "alt": "Rundlauf im Park Premium Tote Bag in Natural",
+    "cardSummary": "A graphic print about doing a lap in a Berlin park.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>A graphic print about doing a lap in a Berlin park.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/rundlauf-im-park.jpg",
+            "sha256": "5beec47fe6eaab9343e85b57374989b2dc6e05526a4dc08e0bfeb1cc6a95e381",
+            "alt": "Rundlauf im Park Premium Tote Bag in Natural"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/rundlauf-im-park-detail.jpg",
+              "sha256": "60e2b4f77bfca09b122a7d5e9fe16c96f7f23d061a35e81b168d60a9f85855d2",
+              "alt": "Front print detail: Rundlauf im Park"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
+              "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
+              "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-zwischen-den-steinen",
+    "name": "Zwischen den Steinen Premium Tote Bag",
+    "wixProductId": "177b9ae9-06a9-4b4d-a670-7dd18689a51a",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/zwischen-den-steinen.jpg",
+    "alt": "Zwischen den Steinen Premium Tote Bag in Black",
+    "cardSummary": "A close look at the small details between the stones of a Berlin pavement.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>A close look at the small details between the stones of a Berlin pavement.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/zwischen-den-steinen.jpg",
+            "sha256": "04ce09c17867d3e9000e66dfa912b5f30f0bd3c079437145b68d912dc41c25cb",
+            "alt": "Zwischen den Steinen Premium Tote Bag in Black"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/zwischen-den-steinen-detail.jpg",
+              "sha256": "e67139f6939a1665c0d0a029c587edf387cba8a6b6eccf2c7d9709b7b6b602be",
+              "alt": "Front print detail: Zwischen den Steinen"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
+              "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
+              "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-berlin-0417",
+    "name": "Berlin 04:17 Premium Tote Bag",
+    "wixProductId": "a1bcdfc5-44cf-4126-b477-4342e9267429",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/berlin-0417.jpg",
+    "alt": "Berlin 04:17 Premium Tote Bag in Black",
+    "cardSummary": "I set this Berlin scene at 04:17, when the city is still dark.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>I set this Berlin scene at 04:17, when the city is still dark.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/berlin-0417.jpg",
+            "sha256": "91c5239129298900e164a63a7a5f2802cc43ffaedb769d63eee7d801bf8b5c9b",
+            "alt": "Berlin 04:17 Premium Tote Bag in Black"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/berlin-0417-detail.jpg",
+              "sha256": "ebebdf13514c10702709cf99957b80e622e03460c6e3cadbe158f1611e7868d9",
+              "alt": "Front print detail: Berlin 04:17"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
+              "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
+              "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-ringbahn-in-or-out-red",
+    "name": "Ringbahn · in or out? Premium Tote Bag",
+    "wixProductId": "3ce476b1-9e3b-4a25-9673-91dd9fff5a67",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/ringbahn-in-or-out-red.jpg",
+    "alt": "Ringbahn · in or out? Premium Tote Bag in Natural",
+    "cardSummary": "I traced the actual route of Berlin’s Ringbahn in red. Inside the Ring or outside it?",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>I traced the actual route of Berlin’s Ringbahn in red. Inside the Ring or outside it?</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><p>Ringbahn route data: © OpenStreetMap contributors (ODbL). <a href=\"https://www.openstreetmap.org/copyright\">Map data credits</a></p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/ringbahn-in-or-out-red.jpg",
+            "sha256": "fa77d762ed420ed64bb8141a6c5f8dbb98aeee53d5263a634a32952de5e1fc5d",
+            "alt": "Ringbahn · in or out? Premium Tote Bag in Natural"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/ringbahn-in-or-out-red-detail.jpg",
+              "sha256": "e111289307775d8b82a4bb8ed022fcf38b08cc3ee1f4a9201982258141a40f45",
+              "alt": "Front print detail: Ringbahn · in or out?"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
+              "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
+              "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-berlin-368-m",
+    "name": "Berlin · 368 m Premium Tote Bag",
+    "wixProductId": "b6dfdf2c-cd64-46f8-8bfc-cda5368afba2",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/berlin-368-m.jpg",
+    "alt": "Berlin · 368 m Premium Tote Bag in Black",
+    "cardSummary": "The silhouette of Berlin’s 368-metre Fernsehturm, printed on black cotton.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>The silhouette of Berlin’s 368-metre Fernsehturm, printed on black cotton.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/berlin-368-m.jpg",
+            "sha256": "54045fef1247f3d97d392a031a7ae8424db2f0809791c106e3e0e05995c338d0",
+            "alt": "Berlin · 368 m Premium Tote Bag in Black"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/berlin-368-m-detail.jpg",
+              "sha256": "01dff7c7da4b0e50a1ae239b7fef759623109d758c7fb588f0f212a3f3d6284d",
+              "alt": "Front print detail: Berlin · 368 m"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
+              "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
+              "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-brandenburger-tor",
+    "name": "Brandenburger Tor Premium Tote Bag",
+    "wixProductId": "d3837204-37f0-48c9-8e1a-7b8982673cb3",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/brandenburger-tor.jpg",
+    "alt": "Brandenburger Tor Premium Tote Bag in Natural",
+    "cardSummary": "The Brandenburger Tor in a minimal print on natural cotton.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>The Brandenburger Tor in a minimal print on natural cotton.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/brandenburger-tor.jpg",
+            "sha256": "5a6f3077c757702561542c0b5ca3365fcbe27acb42276d58c2d140fc2150b446",
+            "alt": "Brandenburger Tor Premium Tote Bag in Natural"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/brandenburger-tor-detail.jpg",
+              "sha256": "52eb503dcaff991892160258b8ce8308cd5af6d37ae7f18cb5f19f1f533063d8",
+              "alt": "Front print detail: Brandenburger Tor"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
+              "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
+              "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tote-museumsinsel",
+    "name": "Museumsinsel Premium Tote Bag",
+    "wixProductId": "3d965298-8d5b-42df-83d4-4d39203d7f22",
+    "place": "Berlin",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "group": "apparel",
+    "apparelKind": "tote",
+    "image": "berlin-totes-20261206/museumsinsel.jpg",
+    "alt": "Museumsinsel Premium Tote Bag in Natural",
+    "cardSummary": "A minimal print inspired by Berlin’s Museumsinsel.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>A minimal print inspired by Berlin’s Museumsinsel.</p><p>A small Walk of Berlin wordmark is printed on the back.</p><p>Premium tote bag: 100% cotton, 310 to 400 g/m², 38 × 42 cm with 67 cm handles, about 10 litres. I have each bag made to order by Gelato.</p><h3>Care</h3><p>Hand wash lukewarm. Do not iron directly on the print.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "berlin-totes-20261206/museumsinsel.jpg",
+            "sha256": "1a34d340332c76dc3e5a2b84a1822e01508f1cbbe5665ac9448d711d9a02daa4",
+            "alt": "Museumsinsel Premium Tote Bag in Natural"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "berlin-totes-20261206/museumsinsel-detail.jpg",
+              "sha256": "0b60998f0f173ed849d5ce1f6d25bfcb0dda2053277fe7001d713de2962fa621",
+              "alt": "Front print detail: Museumsinsel"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
+              "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
+              "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "dl-staaken-church",
     "name": "Staaken Church Printable Poster",
     "place": "Alt-Staaken · Winter light at the church",
