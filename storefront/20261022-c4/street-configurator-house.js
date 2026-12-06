@@ -157,6 +157,7 @@ export const TEXT_HOUSE = Object.freeze({
     marker: 'This is an example. Type your address to see your own house.',
     tapPill: verb => `${verb} your roof to move the ring`,
     zoom: 'Zoom in', close: 'Close', zoomHint: ['Click or scroll to zoom. Drag to look around.', 'Pinch or double-tap to zoom. Drag to look around.'],
+    suggest1928: 'This address can still work for my 1928 poster.',
     coverage: {summary: 'Which addresses work?', box: '1945 map', you: 'Your spot', aria: 'Map of Berlin with the area of the 1945 map marked as a box',
       text: 'The 1945 damage map is one atlas sheet of the old inner city, about 13 by 10 km. Roughly: everything inside the S-Bahn ring except its eastern end around Ostkreuz, plus Westend and a strip just outside the ring in the north and south.',
       districts: 'All of Mitte, Tiergarten, Moabit, Hansaviertel, Kreuzberg, Charlottenburg, Charlottenburg-Nord, Wilmersdorf, Halensee, Schmargendorf and Friedenau. Most of Schöneberg, Prenzlauer Berg and Neukölln. About half of Friedrichshain, Wedding, Gesundbrunnen and Tempelhof. Not on it: Spandau, Steglitz, Zehlendorf, Pankow, Lichtenberg, Marzahn, Köpenick and the other outer districts.'},
@@ -212,6 +213,7 @@ export const TEXT_HOUSE = Object.freeze({
     marker: 'Das ist ein Beispiel. Gib deine Adresse ein, um dein eigenes Haus zu sehen.',
     tapPill: verb => `${verb} auf dein Dach, um den Ring zu verschieben`,
     zoom: 'Vergrößern', close: 'Schließen', zoomHint: ['Zum Vergrößern klicken oder scrollen, zum Umsehen ziehen.', 'Mit zwei Fingern oder Doppeltippen vergrößern, zum Umsehen ziehen.'],
+    suggest1928: 'Für mein Poster von 1928 kann diese Adresse trotzdem passen.',
     coverage: {summary: 'Welche Adressen gehen?', box: 'Karte 1945', you: 'Deine Stelle', aria: 'Karte von Berlin, das Gebiet der Karte von 1945 als Feld markiert',
       text: 'Die Schadenskarte von 1945 ist ein einziges Atlasblatt der alten Innenstadt, etwa 13 mal 10 km. Grob: alles innerhalb des S-Bahn-Rings außer seinem Ostende rund um Ostkreuz, dazu Westend und ein Streifen knapp außerhalb des Rings im Norden und Süden.',
       districts: 'Ganz dabei: Mitte, Tiergarten, Moabit, Hansaviertel, Kreuzberg, Charlottenburg, Charlottenburg-Nord, Wilmersdorf, Halensee, Schmargendorf und Friedenau. Größtenteils: Schöneberg, Prenzlauer Berg und Neukölln. Etwa zur Hälfte: Friedrichshain, Wedding, Gesundbrunnen und Tempelhof. Nicht dabei: Spandau, Steglitz, Zehlendorf, Pankow, Lichtenberg, Marzahn, Köpenick und die anderen Außenbezirke.'},
@@ -417,6 +419,10 @@ const HOUSE_CSS = `.ys-visual-house{position:relative}.ys-visual-house .ys-stage
 .ys-hcover-box{font-size:15px;font-weight:600;fill:#9c3222!important}.ys-hcover-small{font-size:12px}.ys-hcover-you{font-size:14px;font-weight:600;fill:#b02a17!important}
 .ys-hcard .ys-hcover-map{max-width:340px;margin:8px 0}
 .ys-hcard button.ys-rec-button{border:0;cursor:pointer;font:inherit}
+.ys-hcard .ys-rec-1928{display:grid;gap:6px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e3b9bd}
+.ys-hcard .ys-rec-1928 .ys-rec-line{margin:0}
+.ys-hcard .ys-rec-1928 .ys-rec-go{margin:2px 0 0}
+.ys-hcard .ys-rec-1928 .ys-rec-button{max-width:100%;box-sizing:border-box}
 .ys-hcard button.ys-rec-button[disabled]{opacity:.6;cursor:progress}
 .ys-hviewer{padding:0;border:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;background:#141414f5;color:#faf7ee;overflow:hidden}
 .ys-hviewer::backdrop{background:#141414e6}
@@ -689,18 +695,23 @@ export function createYsHouse(base, profile) {
       const t = T(), kind = state.closed;
       if (!kind) return state.cover === 'loading' && state.lat ? esc(t.reading) : state.cover === 'error' ? esc(t.photo.down) : '';
       const c = t.closed[kind];
+      // The 1928 button with its price hint, the same on the off card and (6 Dec 2026, Yusuf: when the typed place does not work the page suggests the 1928 poster) under the unclear and partly-empty cards.
+      const to1928Html = () => {
+        const o = t.closed.off, price = api.price1928, hint = Number.isFinite(price) ? o.from(de ? deMoney(price) : euro(price)) : '';
+        return `<p class="ys-rec-go"><a class="ys-rec-button" href="${esc(toLink1928(de, state))}" data-ys-to1928>${esc(o.button)}</a>${hint ? `<span class="ys-rec-price">${esc(hint)}</span>` : ''}</p>`;
+      };
+      const suggestHtml = () => `<div class="ys-rec-1928"><p class="ys-rec-line">${esc(t.suggest1928)}</p>${to1928Html()}</div>`;
       if (kind === 'off') {
-        const price = api.price1928, hint = Number.isFinite(price) ? c.from(de ? deMoney(price) : euro(price)) : '';
-        return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line">${esc(c.line)}</p>${coverageSvg(t, [state.lat, state.lon])}<p class="ys-rec-line ys-hexplain">${esc(t.coverage.text)}</p><p class="ys-rec-go"><a class="ys-rec-button" href="${esc(toLink1928(de, state))}" data-ys-to1928>${esc(c.button)}</a>${hint ? `<span class="ys-rec-price">${esc(hint)}</span>` : ''}</p>`;
+        return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line">${esc(c.line)}</p>${coverageSvg(t, [state.lat, state.lon])}<p class="ys-rec-line ys-hexplain">${esc(t.coverage.text)}</p>${to1928Html()}`;
       }
       if (kind === 'unclear') {
         const why = state.result?.why || [], noHouse = why.length === 1 && why[0] === 'age' && state.result?.damage?.class === 'none';
         const explain = noHouse ? c.nohouse : why.length === 2 ? c.both : why[0] === 'age' ? c.age : c.damage;
         const near = state.nearest === 'busy' ? `<p class="ys-rec-go"><button type="button" class="ys-rec-button" disabled>${esc(c.looking)}</button></p>`
           : state.nearest === 'none' ? `<p class="ys-rec-line">${esc(c.none)}</p>` : `<p class="ys-rec-go"><button type="button" class="ys-rec-button" data-ys-nearest>${esc(c.nearest)}</button></p>`;
-        return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line ys-hexplain">${esc(explain)}</p><p class="ys-rec-line">${esc(c.line)}</p>${near}`;
+        return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line ys-hexplain">${esc(explain)}</p><p class="ys-rec-line">${esc(c.line)}</p>${near}${suggestHtml()}`;
       }
-      return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line">${esc(c.line)}</p>`;
+      return `<p class="ys-rec-head"><strong>${esc(c.head)}</strong></p><p class="ys-rec-line">${esc(c.line)}</p>${suggestHtml()}`;
     };
     const paintCover = () => {
       const html = cardHtml(), show = !!html;

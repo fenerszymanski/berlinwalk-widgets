@@ -47,6 +47,12 @@
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = value => {
+    // 6 Dec 2026, house poster: when the typed place does not work (unclear, partly empty picture) the page suggests the 1928 poster like it already does off the map sheet (Yusuf: "bu üründe eğer kişinin yazdığı lokasyon çalışmıyorsa sayfa 1928 önersin").
+    if (value === 'street-configurator-house.js') {
+      const house1928SuggestAsset = new URL(value, base);
+      house1928SuggestAsset.searchParams.set('v', 'house-1928-suggest-20261206-v1');
+      return house1928SuggestAsset.href;
+    }
     // 5 Dec 2026, "Looking for a different personalised gift?" row at the foot of the tree page (Yusuf: "Ekle"; key tree-xsell-20261205-v1), then the
     // same heading on the Similar designs row of the personalised pages (1928, 1979, house, Dein Berlin, street sign): design2.js takes this key.
     if (value === 'design2.js') {
