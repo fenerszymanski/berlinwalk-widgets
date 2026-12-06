@@ -97,7 +97,7 @@
 <script>
 (function () {
   var DAYS = {
-    d24: { name: 'Thursday 24 December', line: '<strong>Christmas Eve is a normal working day until the shops shut at 14:00.</strong> Most markets and every state museum are closed; the evening belongs to church and family.' },
+    d24: { name: 'Thursday 24 December', line: '<strong>Christmas Eve is a normal working day until the shops shut at 14:00.</strong> Most markets and state museums are closed; Neue Nationalgalerie opens 10:00-18:00. The evening belongs to church and family.' },
     d25: { name: 'Friday 25 December', line: '<strong>A public holiday.</strong> Shops are shut, the state museums open with Sunday hours, and four big markets are back.' },
     d26: { name: 'Saturday 26 December', line: '<strong>The second public holiday.</strong> Same pattern as the 25th, with the same museum and market pattern.' },
     d27: { name: 'Sunday 27 December', line: '<strong>An ordinary Berlin Sunday:</strong> shops still shut, so this is the fourth day in a row without normal shopping. Charlottenburg market closes for the season tonight.' }
@@ -121,8 +121,8 @@
       d24: ['shut'], d25: ['set', 8, 24], d26: ['set', 8, 24], d27: ['set', 8, 24],
       note: 'Closed all day on 24 December. Last entry 21:45; you need a booked slot.' },
     { g: 1, n: 'TV Tower', s: 'observation deck',
-      d24: ['set', 10, 16], d25: ['usual', 9, 23], d26: ['usual', 9, 23], d27: ['usual', 9, 23],
-      note: 'The tower explicitly lists 10:00 to 16:00 on 24 December. Its general opening blocks differ on the normal start time, so check your ticket for 25 to 27 December. <a href="https://tv-turm.de/en/faqs/" target="_blank" rel="noopener">TV Tower FAQ</a>.' },
+      d24: ['set', 10, 16], d25: ['usual', 10, 23], d26: ['usual', 10, 23], d27: ['usual', 10, 23],
+      note: 'The tower lists 10:00 to 16:00 on 24 December and winter hours of 10:00 to 23:00 on 25 to 27 December. Check your booked time before you go. <a href="https://tv-turm.de/en/faqs/" target="_blank" rel="noopener">TV Tower FAQ</a>.' },
     { g: 1, n: 'Berliner Dom', s: 'cathedral',
       d24: ['unclear'], d25: ['unclear'], d26: ['unclear'], d27: ['usual', 12, 17],
       note: 'Public Christmas Eve services: 14:00, 16:00, 18:00, 22:00 and the midnight service. Sightseeing hours are listed separately. <a href="https://www.berlinerdom.de/termine/" target="_blank" rel="noopener">Berliner Dom calendar</a>.' },
@@ -131,7 +131,7 @@
       note: 'Open every day of the year; on the 24th it shuts at 14:00. Last entry an hour before closing.' },
     { g: 2, n: 'Museum Island', s: 'Neues, Altes, Bode, Alte Nationalgalerie',
       d24: ['shut'], d25: ['set', 10, 18], d26: ['set', 10, 18], d27: ['set', 10, 18],
-      note: 'All state museums are closed on 24 December and open with Sunday hours on the 25th and 26th. The Pergamonmuseum stays closed for building work.' },
+      note: 'These Museum Island museums are closed on 24 December and open with Sunday hours on the 25th and 26th. Neue Nationalgalerie is the state-museum exception on the 24th, open 10:00-18:00. The Pergamonmuseum stays closed for building work.' },
     { g: 2, n: 'DDR Museum', s: 'opposite the Dom',
       d24: ['set', 9, 16], d25: ['set', 9, 21], d26: ['set', 9, 21], d27: ['set', 9, 21],
       note: 'One of the few museums open on Christmas Eve, until 16:00.' },
