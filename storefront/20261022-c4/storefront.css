@@ -290,6 +290,7 @@ h2>.sk-heading{width:55%}
 .ys-card{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:38px;padding:0 6px;border:1px solid var(--line,#d8d8d0);border-radius:5px;background:#fff}
 .ys-card svg{width:26px;height:18px;fill:#3a3a36}
 .ys-card-more{font-size:.75rem;color:var(--muted)}
+.ys-card-klarna{background:#ffb3c7;border-color:#ffb3c7;color:#0b051d;font:800 .78rem/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.01em}
 .ys-maker{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:12px;border:1px solid var(--line,#d8d8d0);border-radius:12px;background:#fff}
 .ys-maker img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto}
 .ys-maker p{margin:0;font-size:.9rem;line-height:1.45}

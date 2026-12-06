@@ -1176,7 +1176,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    rows=`<div class="bw-del-row">${ZALANDO_ICONS.mail}<div><span>${esc(plain)}</span></div></div>`;
   }
   const rescue=this.bwDeliveryRescueHtml?.(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive})||'';
-  const paymentLabel=de?'Sichere Kartenzahlung':'Secure card checkout';
+  const paymentLabel=de?'Sichere Zahlung':'Secure checkout';
   const html=`<div class="bw-del-row bw-payment-row">${ZALANDO_ICONS.lock}<div><strong>${paymentLabel}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div></div>${rows}${rescue}`;
   if(card.__bwHtml!==html||!card.firstElementChild){card.__bwHtml=html;card.innerHTML=html;}
  };
