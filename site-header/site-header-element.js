@@ -117,47 +117,47 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "id": "posters",
     "label": "Posters",
     "de": "Poster",
-    "href": "https://walkofberlin.com/category/all-products?tab=print",
+    "href": "https://www.walkofberlin.com/category/all-products?tab=print",
     "items": [
       {
         "label": "All posters",
         "de": "Alle Poster",
-        "href": "https://walkofberlin.com/category/all-products?tab=print"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print"
       },
       {
         "label": "Everyday",
         "de": "Berliner Alltag",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&collection=everyday"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=everyday"
       },
       {
         "label": "Landmarks",
         "de": "Wahrzeichen",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&collection=landmarks"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=landmarks"
       },
       {
         "label": "Berlin Stories",
         "de": "Berliner Geschichten",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&collection=stories"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=stories"
       },
       {
         "label": "Districts",
         "de": "Bezirke",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&collection=districts"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=districts"
       },
       {
         "label": "Sets",
         "de": "Sets",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&collection=sets"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=sets"
       },
       {
         "label": "U-Bahn posters",
         "de": "U-Bahn-Poster",
-        "href": "https://walkofberlin.com/category/berlin-u-bahn-poster"
+        "href": "https://www.walkofberlin.com/category/berlin-u-bahn-poster"
       },
       {
         "label": "Print at home",
         "de": "Zum Selbstdrucken",
-        "href": "https://walkofberlin.com/category/all-products?tab=print&format=digital"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&format=digital"
       }
     ]
   },
@@ -165,34 +165,34 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "id": "clothing",
     "label": "Clothing",
     "de": "Kleidung",
-    "href": "https://walkofberlin.com/category/berlin-clothing",
+    "href": "https://www.walkofberlin.com/category/berlin-clothing",
     "allLabel": "All clothing",
     "allDe": "Alle Kleidung",
     "items": [
       {
         "label": "T-shirts",
         "de": "T-Shirts",
-        "href": "https://walkofberlin.com/category/berlin-t-shirts"
+        "href": "https://www.walkofberlin.com/category/berlin-t-shirts"
       },
       {
         "label": "Hoodies",
         "de": "Hoodies",
-        "href": "https://walkofberlin.com/category/berlin-hoodies"
+        "href": "https://www.walkofberlin.com/category/berlin-hoodies"
       },
       {
         "label": "Baby T-shirts",
         "de": "Baby-T-Shirts",
-        "href": "https://walkofberlin.com/category/berlin-baby-t-shirts"
+        "href": "https://www.walkofberlin.com/category/berlin-baby-t-shirts"
       },
       {
         "label": "Tote bags",
         "de": "Stoffbeutel",
-        "href": "https://walkofberlin.com/category/berlin-tote-bags"
+        "href": "https://www.walkofberlin.com/category/berlin-tote-bags"
       },
       {
         "label": "Berliner Sprüche",
         "de": "Berliner Sprüche",
-        "href": "https://walkofberlin.com/category/berliner-sprueche"
+        "href": "https://www.walkofberlin.com/category/berliner-sprueche"
       }
     ]
   },
@@ -200,48 +200,48 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "id": "gifts",
     "label": "Gifts",
     "de": "Geschenke",
-    "href": "https://walkofberlin.com/category/berlin-christmas-gifts",
+    "href": "https://www.walkofberlin.com/category/berlin-christmas-gifts",
     "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
     "items": [
       {
         "label": "Your Berlin tree",
         "de": "Dein Berliner Baum",
-        "href": "https://walkofberlin.com/product-page/your-berlin-tree"
+        "href": "https://www.walkofberlin.com/product-page/your-berlin-tree"
       },
       {
         "label": "Your street in 1928",
         "de": "Deine Straße 1928",
-        "href": "https://walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
+        "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
       },
       {
         "label": "Your West Berlin street in 1979",
         "de": "Deine West-Berliner Straße 1979",
-        "href": "https://walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
+        "href": "https://www.walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
       },
       {
         "label": "Your house, 1928 to today",
         "de": "Dein Haus, 1928 bis heute",
-        "href": "https://walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print"
+        "href": "https://www.walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print"
       },
       {
         "label": "Your name on a street sign",
         "de": "Dein Name als Straßenschild",
-        "href": "https://walkofberlin.com/product-page/berlin-street-sign-with-your-name"
+        "href": "https://www.walkofberlin.com/product-page/berlin-street-sign-with-your-name"
       },
       {
         "label": "2027 Calendars",
         "de": "Kalender 2027",
-        "href": "https://walkofberlin.com/category/all-products?tab=calendar"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=calendar"
       },
       {
         "label": "Berlin Mugs",
         "de": "Berlin-Tassen",
-        "href": "https://walkofberlin.com/category/berlin-mugs"
+        "href": "https://www.walkofberlin.com/category/berlin-mugs"
       },
       {
         "label": "Digital gifts & vouchers",
         "de": "Digitale Geschenke & Gutscheine",
-        "href": "https://walkofberlin.com/category/berlin-christmas-gifts#xg-email",
+        "href": "https://www.walkofberlin.com/category/berlin-christmas-gifts#xg-email",
         "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke#xg-email"
       }
     ]
@@ -251,27 +251,27 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "label": "Explore Berlin",
     "de": "Berlin entdecken",
     "noteDe": "Alle auf Englisch",
-    "href": "https://walkofberlin.com/category/all-products?tab=audio",
+    "href": "https://www.walkofberlin.com/category/all-products?tab=audio",
     "items": [
       {
         "label": "Audio walks",
         "de": "Audiotouren",
-        "href": "https://walkofberlin.com/category/all-products?tab=audio"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=audio"
       },
       {
         "label": "Trip Planner",
         "de": "Reiseplaner",
-        "href": "https://walkofberlin.com/berlin-trip-planner"
+        "href": "https://www.walkofberlin.com/berlin-trip-planner"
       },
       {
         "label": "Guides & photo missions",
         "de": "Guides & Foto-Missionen",
-        "href": "https://walkofberlin.com/category/all-products?tab=guides"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=guides"
       },
       {
         "label": "Virtual tours & Night In",
         "de": "Virtuelle Touren & Night In",
-        "href": "https://walkofberlin.com/category/all-products?tab=guides&view=virtual"
+        "href": "https://www.walkofberlin.com/category/all-products?tab=guides&view=virtual"
       }
     ]
   }
@@ -281,47 +281,47 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "id": "posters",
     "label": "Poster",
     "de": "Poster",
-    "href": "https://walkofberlin.com/de/category/all-products?tab=print",
+    "href": "https://www.walkofberlin.com/de/category/all-products?tab=print",
     "items": [
       {
         "label": "Alle Poster",
         "de": "Alle Poster",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print"
       },
       {
         "label": "Berliner Alltag",
         "de": "Berliner Alltag",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&collection=everyday"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=everyday"
       },
       {
         "label": "Wahrzeichen",
         "de": "Wahrzeichen",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&collection=landmarks"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=landmarks"
       },
       {
         "label": "Berliner Geschichten",
         "de": "Berliner Geschichten",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&collection=stories"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=stories"
       },
       {
         "label": "Bezirke",
         "de": "Bezirke",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&collection=districts"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=districts"
       },
       {
         "label": "Sets",
         "de": "Sets",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&collection=sets"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=sets"
       },
       {
         "label": "U-Bahn-Poster",
         "de": "U-Bahn-Poster",
-        "href": "https://walkofberlin.com/de/category/berlin-u-bahn-poster"
+        "href": "https://www.walkofberlin.com/de/category/berlin-u-bahn-poster"
       },
       {
         "label": "Zum Selbstdrucken",
         "de": "Zum Selbstdrucken",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=print&format=digital"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&format=digital"
       }
     ]
   },
@@ -329,34 +329,34 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "id": "clothing",
     "label": "Kleidung",
     "de": "Kleidung",
-    "href": "https://walkofberlin.com/de/category/berlin-clothing",
+    "href": "https://www.walkofberlin.com/de/category/berlin-clothing",
     "allLabel": "Alle Kleidung",
     "allDe": "Alle Kleidung",
     "items": [
       {
         "label": "T-Shirts",
         "de": "T-Shirts",
-        "href": "https://walkofberlin.com/de/category/berlin-t-shirts"
+        "href": "https://www.walkofberlin.com/de/category/berlin-t-shirts"
       },
       {
         "label": "Hoodies",
         "de": "Hoodies",
-        "href": "https://walkofberlin.com/de/category/berlin-hoodies"
+        "href": "https://www.walkofberlin.com/de/category/berlin-hoodies"
       },
       {
         "label": "Baby-T-Shirts",
         "de": "Baby-T-Shirts",
-        "href": "https://walkofberlin.com/de/category/berlin-baby-t-shirts"
+        "href": "https://www.walkofberlin.com/de/category/berlin-baby-t-shirts"
       },
       {
         "label": "Stoffbeutel",
         "de": "Stoffbeutel",
-        "href": "https://walkofberlin.com/de/category/berlin-tote-bags"
+        "href": "https://www.walkofberlin.com/de/category/berlin-tote-bags"
       },
       {
         "label": "Berliner Sprüche",
         "de": "Berliner Sprüche",
-        "href": "https://walkofberlin.com/de/category/berliner-sprueche"
+        "href": "https://www.walkofberlin.com/de/category/berliner-sprueche"
       }
     ]
   },
@@ -364,48 +364,48 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "id": "gifts",
     "label": "Geschenke",
     "de": "Geschenke",
-    "href": "https://walkofberlin.com/de/category/berlin-geschenke",
+    "href": "https://www.walkofberlin.com/de/category/berlin-geschenke",
     "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
     "items": [
       {
         "label": "Dein Berliner Baum",
         "de": "Dein Berliner Baum",
-        "href": "https://walkofberlin.com/de/product-page/your-berlin-tree"
+        "href": "https://www.walkofberlin.com/de/product-page/your-berlin-tree"
       },
       {
         "label": "Deine Straße 1928",
         "de": "Deine Straße 1928",
-        "href": "https://walkofberlin.com/de/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
+        "href": "https://www.walkofberlin.com/de/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
       },
       {
         "label": "Deine West-Berliner Straße 1979",
         "de": "Deine West-Berliner Straße 1979",
-        "href": "https://walkofberlin.com/de/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
+        "href": "https://www.walkofberlin.com/de/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
       },
       {
         "label": "Dein Haus, 1928 bis heute",
         "de": "Dein Haus, 1928 bis heute",
-        "href": "https://walkofberlin.com/de/product-page/what-these-walls-have-seen-personalised-house-print"
+        "href": "https://www.walkofberlin.com/de/product-page/what-these-walls-have-seen-personalised-house-print"
       },
       {
         "label": "Dein Name als Straßenschild",
         "de": "Dein Name als Straßenschild",
-        "href": "https://walkofberlin.com/de/product-page/berlin-street-sign-with-your-name"
+        "href": "https://www.walkofberlin.com/de/product-page/berlin-street-sign-with-your-name"
       },
       {
         "label": "Kalender 2027",
         "de": "Kalender 2027",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=calendar"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=calendar"
       },
       {
         "label": "Berlin-Tassen",
         "de": "Berlin-Tassen",
-        "href": "https://walkofberlin.com/de/category/berlin-mugs"
+        "href": "https://www.walkofberlin.com/de/category/berlin-mugs"
       },
       {
         "label": "Digitale Geschenke & Gutscheine",
         "de": "Digitale Geschenke & Gutscheine",
-        "href": "https://walkofberlin.com/de/category/berlin-geschenke#xg-email",
+        "href": "https://www.walkofberlin.com/de/category/berlin-geschenke#xg-email",
         "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke#xg-email"
       }
     ]
@@ -415,27 +415,27 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "label": "Berlin entdecken",
     "de": "Berlin entdecken",
     "noteDe": "Alle auf Englisch",
-    "href": "https://walkofberlin.com/de/category/all-products?tab=audio",
+    "href": "https://www.walkofberlin.com/de/category/all-products?tab=audio",
     "items": [
       {
         "label": "Audiotouren",
         "de": "Audiotouren",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=audio"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=audio"
       },
       {
         "label": "Reiseplaner",
         "de": "Reiseplaner",
-        "href": "https://walkofberlin.com/berlin-trip-planner"
+        "href": "https://www.walkofberlin.com/de/berlin-trip-planner"
       },
       {
         "label": "Guides & Foto-Missionen",
         "de": "Guides & Foto-Missionen",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=guides"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=guides"
       },
       {
         "label": "Virtuelle Touren & Night In",
         "de": "Virtuelle Touren & Night In",
-        "href": "https://walkofberlin.com/de/category/all-products?tab=guides&view=virtual"
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=guides&view=virtual"
       }
     ],
     "note": "Alle auf Englisch"
@@ -2038,17 +2038,22 @@ function bwHeaderStoreFooter() {
   const credits = String((store ? window.__bwStoreCreditsHtml : home ? window.__bwHomeCreditsHtml : '') || '');
   let contact = links.querySelector('[data-bw-store-contact]');
   // The strategy footer (29 Oct 2026) already carries Contact; add the store's own only to an older footer without one.
-  if (store && !contact && !links.querySelector('a[href="/contact"]')) links.insertAdjacentHTML('afterbegin', '<a href="/contact" data-bw-store-contact>Contact</a>');
+  const contactHref = BW_HEADER_GERMAN ? '/de/contact' : '/contact';
+  const contactLabel = BW_HEADER_GERMAN ? 'Kontakt' : 'Contact';
+  if (store && !contact && !links.querySelector('a[href="/contact"],a[href="/de/contact"]')) links.insertAdjacentHTML('afterbegin', `<a href="${contactHref}" data-bw-store-contact>${contactLabel}</a>`);
   if (!store && contact) contact.remove();
   let clothing = links.querySelector('[data-bw-store-clothing]');
   if (store && !clothing) links.insertAdjacentHTML('afterbegin', `<a data-bw-store-clothing href="https://www.walkofberlin.com/${BW_HEADER_GERMAN?'de/':''}category/berlin-clothing">${BW_HEADER_GERMAN?'Kleidung':'Clothing'}</a>`);
   if (!store && clothing) clothing.remove();
+  const creditsLabel = BW_HEADER_GERMAN ? 'Bildnachweise' : 'Image credits';
   let details = links.querySelector('[data-bw-store-credits]');
   if (!credits) { if (details) details.remove(); return; }
   if (!details) {
-    links.insertAdjacentHTML('beforeend', '<details data-bw-store-credits><summary>Image credits</summary><div></div></details>');
+    links.insertAdjacentHTML('beforeend', `<details data-bw-store-credits><summary>${creditsLabel}</summary><div></div></details>`);
     details = links.querySelector('[data-bw-store-credits]');
   }
+  const summary = details.querySelector('summary');
+  if (summary && summary.textContent !== creditsLabel) summary.textContent = creditsLabel;
   if (details.bwHtml !== credits) { details.lastElementChild.innerHTML = credits; details.bwHtml = credits; }
 }
 document.addEventListener('pointerdown', (event) => {

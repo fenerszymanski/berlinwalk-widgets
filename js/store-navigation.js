@@ -136,9 +136,9 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
 ]);
 export function design2Href(href,german=false) {
   const target=new URL(href,STORE_HOME);
+  if(target.hostname==='walkofberlin.com')target.hostname='www.walkofberlin.com';
   if(german&&target.hostname.endsWith('walkofberlin.com')) {
-    if(/^\/(?:category|product-page|cart-page)(?:\/|$)/.test(target.pathname)){target.pathname='/de'+target.pathname;target.searchParams.delete('lang');}
-    else if(/^\/products\//.test(target.pathname))target.searchParams.set('lang','de');
+    if(/^\/(?:category|product-page|cart-page|berlin-trip-planner|products)(?:\/|$)/.test(target.pathname)){target.pathname='/de'+target.pathname;target.searchParams.delete('lang');}
   }
   return target.href;
 }

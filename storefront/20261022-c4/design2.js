@@ -37,7 +37,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'berlin-totes-20261206':'tree-shelves-20261204-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'de-store-audit-20261206-v1':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -63,6 +63,43 @@ export function mergeProductQuestions(root) {
   // Attribution and other non-accordion content must remain on the page.
   for(const node of [...disclosures.childNodes])faq.insertBefore(node,contact);
   disclosures.remove();
+ }
+}
+export function syncStoreSeo(store){
+ if(typeof document==='undefined')return;
+ const q=new URLSearchParams(location.search).get('q');
+ const de=!!store.campaignGerman?.();
+ const path=String(location.pathname||'').replace(/\/+$/,'');
+ const clothingActive=store.context?.mode==='shop'&&store.category==='clothing'&&!q;
+ const shopDe=!clothingActive&&store.context?.mode==='shop'&&de&&path==='/de/category/all-products'&&!q;
+ const productDe=store.context?.mode==='product'&&de&&typeof translations!=='undefined'&&!!translations;
+ const product=productDe?store.model?.products.find(p=>p.wixProductId===store.productViewId()):null;
+ const titleName=product?store.d2product(product).name:'';
+ if(!shopDe&&!(productDe&&titleName)){if(store.storeSeoUndo){store.storeSeoUndo();store.storeSeoUndo=null;}return;}
+ if(!store.storeSeoUndo){const title=document.title,undo=[];store.storeSeoUndo=()=>{document.title=title;for(const fn of undo.reverse())fn();};store.storeSeoOriginals=undo;}
+ const undo=store.storeSeoOriginals;
+ const set=(selector,tag,attrs,value,field)=>{
+  let node=document.head.querySelector(selector);
+  if(!node){node=document.createElement(tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);document.head.append(node);undo.push(()=>node.remove());}
+  else if(!node.dataset.storeSeoSaved){const old=node.getAttribute(field);node.dataset.storeSeoSaved='1';undo.push(()=>{if(old===null)node.removeAttribute(field);else node.setAttribute(field,old);delete node.dataset.storeSeoSaved;});}
+  node.setAttribute(field,value);
+ };
+ if(shopDe){
+  const title='Berlin-Poster, T-Shirts, Hoodies & Geschenke | Walk of Berlin';
+  const description='Berliner Wahrzeichen, alle 12 Bezirke und Geschichten aus Berlin als Poster, T-Shirts, Hoodies, Tassen, Kalender 2027 und personalisierte Geschenke.';
+  const canonical='https://www.walkofberlin.com/de/category/all-products';
+  const en='https://www.walkofberlin.com/category/all-products';
+  document.title=title;
+  set('meta[name="description"]','meta',{name:'description'},description,'content');
+  set('meta[property="og:title"]','meta',{property:'og:title'},title,'content');
+  set('meta[property="og:description"]','meta',{property:'og:description'},description,'content');
+  set('meta[property="og:url"]','meta',{property:'og:url'},canonical,'content');
+  set('link[rel="canonical"]','link',{rel:'canonical'},canonical,'href');
+  for(const lang of ['en','de','x-default'])set(`link[rel="alternate"][hreflang="${lang}"]`,'link',{rel:'alternate',hreflang:lang},lang==='de'?canonical:en,'href');
+ }else if(productDe&&titleName){
+  const title=`${titleName} | Walk of Berlin`;
+  document.title=title;
+  set('meta[property="og:title"]','meta',{property:'og:title'},title,'content');
  }
 }
 export function install(Store,{asset,esc,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab}) {
@@ -107,7 +144,7 @@ const XMAS_HOODIE_TEXT = Object.freeze({
 // Berlin mugs (Yusuf, 28 Nov 2026: "yeni mug kategorisini store ana sayfasına ve gifts sayfasına koyalım"): the six ceramic mugs of 27 Nov get their own shelf on the store home page
 // (after the Christmas hoodies) and on the two gift landings (after the hoodie shelf), three across on desktop. Their own shelf, not part of "Wear Berlin": the mugs have their own delivery profile (28 Nov 2026: Germany, the UK and the US free, EUR 4.90 to the rest of the EU).
 const MUG_IDS = Object.freeze(['mug-kotti','mug-mauerpark','mug-wannsee','mug-gaerten-der-welt','mug-brandenburg-gate','mug-tiergarten']);
-const MUG_HREF = 'https://walkofberlin.com/category/berlin-mugs';
+const MUG_HREF = 'https://www.walkofberlin.com/category/berlin-mugs';
 const MUG_TEXT = Object.freeze({
   en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'Berlin panoramas on white ceramic mugs, 325 ml, each with a coloured handle. Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.',more:'All mugs'},
   de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Berliner Panoramen auf weißen Keramiktassen mit farbigem Henkel und 325 ml Fassungsvermögen. Auf Bestellung gefertigt. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU.',more:'Alle Tassen'}
@@ -226,15 +263,24 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  const posterOptions=P.posterOptions;P.posterOptions=function(product,pack){const html=posterOptions.call(this,product,pack);if(!this.campaignGerman()||product.group!=='apparel')return html;const t=document.createElement('template');t.innerHTML=html;for(const option of t.content.querySelectorAll('[data-poster-option=Color] option'))option.textContent=colorName(option.value,true);return t.innerHTML;};
  P.d2moneyEn=function(currency,value){const code=String(currency||'EUR').toUpperCase();return ({EUR:'€',USD:'$',GBP:'£'}[code]||code+' ')+Number(value).toFixed(2);};   // English prices: euro sign first, like the cart and the poster cards ("€59.90"); 30 Nov 2026 round 2: tees and hoodies said "EUR 59.90"
  P.d2hoodiePrice=function(p,value=p.priceCents/100){return this.campaignGerman()?new Intl.NumberFormat('de-DE',{style:'currency',currency:p.currency}).format(value):this.d2moneyEn(p.currency,value);};
- P.d2text=function(en){return displayName(this.campaignGerman()?(QUALITY_TEXT[en]||DESIGN2_TEXT[en]||translations['design2:'+en]||translations[en]||en):en);};
+ P.d2text=function(en){return displayName(this.campaignGerman()?(QUALITY_TEXT[en]||DESIGN2_TEXT[en]||translations?.['design2:'+en]||translations?.[en]||en):en);};
  P.d2href=function(href){return this.navigation.design2Href(href,this.campaignGerman());};
  P.storeHref=function(...args){return this.d2href(old.storeHref.apply(this,args));};
  P.d2explore=function(p){return p.source==='external'&&p.categoryIds?.some(c=>['audio','guides'].includes(c));};
  P.d2languageNote=function(){return this.campaignGerman()?`<p class="d2-language-note bw-raw">${esc(this.d2text('All in English'))}</p>`:'';};
- P.d2product=function(p){if(!this.campaignGerman())return {...p,name:this.productDisplayName(p,displayName(p.name))};const override=this.navigation.GIFT_CARDS_DE?.[p.id]||{};const target=override.productUrl||p.productUrl;return {...p,name:this.productDisplayName(p,displayName(this.d2explore(p)?p.name:override.name||this.d2text(p.name))),place:override.place||this.d2text(p.place),alt:translations['@alt: '+p.alt]||p.alt,image:override.image||p.image,typeLine:['np-first-day','np-last-day'].includes(p.id)?this.d2text(p.typeLine)+' · ENGLISCH':p.typeLine,productUrl:this.d2href(target)};};
+ P.d2product=function(p){
+  if(!this.campaignGerman())return {...p,name:this.productDisplayName(p,displayName(p.name))};
+  const override=this.navigation.GIFT_CARDS_DE?.[p.id]||{};
+  const target=override.productUrl||p.productUrl;
+  const image=override.image||(p.image==='berlin-tree-card.jpg'?treeSample(true):p.image==='ys-sample.jpg'?'ys-sample-de.jpg':p.image==='ys-house-sample-en.jpg'?'ys-house-sample-de.jpg':p.image);
+  const trAlt=a=>a?(translations?.['@alt: '+a]||a):a;
+  const cardPhoto=p.cardPhoto?{...p.cardPhoto,alt:trAlt(p.cardPhoto.alt)}:undefined;
+  const apparelMedia=p.apparelMedia?.printDetail?{...p.apparelMedia,printDetail:{...p.apparelMedia.printDetail,alt:trAlt(p.apparelMedia.printDetail.alt)}}:p.apparelMedia;
+  return {...p,name:this.productDisplayName(p,displayName(this.d2explore(p)?p.name:override.name||this.d2text(p.name))),place:override.place||this.d2text(p.place),alt:trAlt(p.alt),image,cardPhoto,apparelMedia,typeLine:['np-first-day','np-last-day'].includes(p.id)?this.d2text(p.typeLine)+' · ENGLISCH':p.typeLine,productUrl:this.d2href(target)};
+ };
  P.d2groups=function(){return this.navigation.STORE_MENU_DESIGN2.map(g=>({...g,label:this.d2text(g.label),allLabel:this.d2text(g.allLabel||'View all'),href:this.d2href(this.campaignGerman()&&g.hrefDe?g.hrefDe:g.href),items:g.items.map(i=>({...i,label:this.d2text(i.label),href:this.d2href(this.campaignGerman()&&i.hrefDe?i.hrefDe:i.href)}))}));};
  P.langSwitch=function(){const t=document.createElement('template');t.innerHTML=old.langSwitch.call(this);const slug=location.pathname.split('/').filter(Boolean).at(-1),en=t.content.querySelector('[hreflang="en"]'),de=t.content.querySelector('[hreflang="de"]');let target;
- if(slug==='berlin-poster')target=this.navigation.storeHref('print');else if(slug==='berlin-kalender-2027')target=this.navigation.storeHref('calendar');else if(slug==='berlin-geschenke')target='https://walkofberlin.com/category/berlin-christmas-gifts';
+ if(slug==='berlin-poster')target=this.navigation.storeHref('print');else if(slug==='berlin-kalender-2027')target=this.navigation.storeHref('calendar');else if(slug==='berlin-geschenke')target='https://www.walkofberlin.com/category/berlin-christmas-gifts';
  if(target&&en){const u=new URL(target),original=new URL(en.getAttribute('href'),location.origin);for(const [k,v] of original.searchParams)if(k!=='lang'&&k!=='baseline')u.searchParams.set(k,v);en.setAttribute('href',u.href);}
  if(slug==='berlin-christmas-gifts'&&de){const u=new URL(de.getAttribute('href'),location.origin);u.pathname='/de/category/berlin-geschenke';de.setAttribute('href',u.pathname+u.search);}
  const choices=this.posterChoices?.[this.productViewId()];for(const a of t.content.querySelectorAll('a')){const u=new URL(a.getAttribute('href'),location.origin);if(choices?.Size)u.searchParams.set('size',choices.Size);if(choices?.Paper)u.searchParams.set('paper',choices.Paper);if(choices?.Color)u.searchParams.set('color',choices.Color);u.hash=location.hash;a.setAttribute('href',languageUrl(u.href,a.hreflang));}return t.innerHTML;};
@@ -257,7 +303,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    product=designRepresentative(product,model?.products||[product]);
    product={...product,name:designName(product),typeLine:'UNISEX T-SHIRT · CLASSIC / PREMIUM'};
   }
-  if(this.context.mode==='cart')return old.card.call(this,product,feature);
+  if(this.context.mode==='cart')return old.card.call(this,this.d2product(product),feature);
   const apparel=product.group==='apparel',poster=product.categoryIds?.includes('print');
   const ready=!this.d2Loading&&(!apparel||(product.priceCents>0&&/^https:\/\/[^/]+\/(?:de\/)?product-page\/[^/?#]+/.test(product.productUrl)));
   const color=apparelCardSelection(product,apparelSelections.get(product.id),this.d2cardNative(product));
@@ -373,7 +419,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const title=german?'Berliner Bären · Baby-T-Shirts':'Berlin Bear Baby T-shirts';
   const more=german?'Alle Baby-T-Shirts':'All baby T-shirts';
   const text=german?'13 Berliner Motive auf weißen Baumwollshirts in Größe 12 Monate.':'13 Berlin scenes on white cotton T-shirts in size 12 months.';
-  const href=this.d2href('https://walkofberlin.com/category/berlin-baby-t-shirts');
+  const href=this.d2href('https://www.walkofberlin.com/category/berlin-baby-t-shirts');
   const cards=products.slice(0,6).map(product=>this.d2Loading?this.skeletonCard(product):this.card({...product,imageFit:'contain'},model));
   return `<section class="wrap d2-shelf" data-d2-baby-tees><div class="d2-clothing-head bw-raw"><h2 class="d2-section-title">${esc(title)}</h2><a href="${esc(href)}">${esc(more)} →</a></div><p class="bw-raw">${esc(text)}</p><div class="grid category-grid d2-grid">${cards.join('')}</div></section>`;
  };
@@ -498,7 +544,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const collection=['everyday','landmarks','stories','districts','sets'].find(id=>all(p=>this.model.getCategoryView('print',id)?.products.some(x=>x.id===p.id)));
   return {href:this.storeHref('print',collection||'all'),label:collection?({everyday:'All Everyday posters',landmarks:'All Landmarks posters',stories:'All Berlin Stories posters',districts:'All Districts posters',sets:'All poster sets'}[collection]):'All posters'};
  }
- if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://walkofberlin.com/de/category/berlin-geschenke':'https://walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
+ if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://www.walkofberlin.com/de/category/berlin-geschenke':'https://www.walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
  return {href:this.storeHref('all'),label:'All products'};
  };
  const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse','berlin-tree-poster']);   // 4 Dec 2026: the tree print is bought on its own page too
@@ -643,7 +689,7 @@ if(el.closest?.('[data-d2-hero]'))this.measure('design2Step','hero');const rec=e
  const search=el.closest?.('[data-d2-search-toggle]');if(search){const on=search.getAttribute('aria-expanded')!=='true';search.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-bar-search').classList.toggle('d2-open',on);if(on)this.shadowRoot.querySelector('#d2-query')?.focus();return;}
  const a=el.closest?.('a[href]');if(a&&this.d2navigate(a.href,event))return;
  this.d2closeMenus();return old.click.call(this,event);};
- P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();syncClothingSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
+ P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
  if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
 for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child,.breadcrumb > span:first-child')){crumb.classList.add('bw-raw');crumb.textContent='Store';}if(this.d2Outside&&!this.d2OutsideAttached){window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;}if(this.campaignGerman())translateDesign2(this.shadowRoot,translations);for(const el of this.shadowRoot.querySelectorAll('.product-title h1,.breadcrumb,.cart-line h3')){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.textContent=displayName(node.textContent);}if(!this.d2Bound){this.d2Bound=true;this.d2Key=event=>{if(event.key==='Escape'){this.d2closeMenus(true);const browse=this.shadowRoot.querySelector('[data-d2-browse]');if(browse?.getAttribute('aria-expanded')==='true'){browse.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-groups')?.classList.remove('d2-open');browse.focus();}const search=this.shadowRoot.querySelector('[data-d2-search-toggle]');if(search?.getAttribute('aria-expanded')==='true'){search.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-bar-search')?.classList.remove('d2-open');search.focus();}}
  const trigger=event.target.closest?.('[data-d2-group]');if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')trigger.click();const links=this.shadowRoot.getElementById(trigger.getAttribute('aria-controls')).querySelectorAll('a');(event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();}
