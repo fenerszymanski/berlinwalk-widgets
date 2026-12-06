@@ -2,39 +2,21 @@ const SCRIPT_URL = document.currentScript && document.currentScript.src ? docume
 const BASE_URL = SCRIPT_URL 
   ? new URL('../', SCRIPT_URL).toString() 
   : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-const ASSET_BUILD = 'bouncer-r1-r3-v20261019-timeout';
+const ASSET_BUILD = 'bouncer-backup-20261206';
 const GAMES_PREVIEW_BUILD = 'games-preview-rail-cta-contrast-20261019';
 const BOUNCER_CONTEXT_MESSAGE = 'bw-berghain-bouncer-context';
 const BOUNCER_READY_MESSAGE = 'bw-berghain-bouncer-ready';
 const BOUNCER_VISIBLE_MESSAGE = 'bw-berghain-bouncer-visible';
 const BOUNCER_TRACK_MESSAGE = 'bw-berghain-bouncer-track';
 const BOUNCER_RESULT_MESSAGE = 'bw-berghain-bouncer-result';
-/* Club guide demand test v2 (25 Nov 2026): the box beside the game replaces the tour box and follows
-   the game result. Clicks count as bw_berlin_bouncer_tour_cta_click, ctaName club_guide_box_<state>. */
-const CLUB_GUIDE_SAMPLE_URL = 'https://app.berlinwalk.com/products/club-night-rescue-plan/'; /* sales page since 26 Nov 2026: guide on sale, EUR 4.99 */
+const CLUB_GUIDE_SAMPLE_URL = 'https://app.berlinwalk.com/products/club-night-rescue-plan/sample/';
 const CLUB_GUIDE_BOX_COPY = {
-  before: {
-    title: 'Going clubbing in Berlin?',
-    text: '7 real doors. A Plan B for each. Free sample.',
-    button: 'Open the free guide \u2192',
-    hash: '#home',
-  },
-  passed: {
-    title: 'You got in. Real doors are harder.',
-    text: 'What 7 Berlin clubs really publish. Free sample.',
-    button: 'See the 7 doors \u2192',
-    hash: '#home',
-  },
-  rejected: {
-    title: 'Turned away? Don\u2019t go home.',
-    text: 'Your next move when the door says no. Free sample.',
-    button: 'Your Plan B for tonight \u2192',
-    hash: '#no-bgh',
-  },
+  before: { title: 'Planning a Berlin club night?', text: 'See the walk from Berghain to Tresor or Kater and check the programme.', button: 'Pick a backup club' },
+  passed: { title: 'Where else would you go?', text: 'Compare the walk to Tresor and Kater from the Berghain door.', button: 'Pick a backup club' },
+  rejected: { title: 'Where would you go next?', text: 'See how to reach Tresor or Kater from the Berghain door.', button: 'Pick a backup club' },
 };
 function clubGuideBoxHref(state) {
-  const copy = CLUB_GUIDE_BOX_COPY[state] || CLUB_GUIDE_BOX_COPY.before;
-  return `${CLUB_GUIDE_SAMPLE_URL}?from=bouncer-box-${state}${copy.hash}`;
+  return `${CLUB_GUIDE_SAMPLE_URL}?from=bouncer-box-${state}#pick`;
 }
 const BOUNCER_PAGE_SESSION_KEY = 'bw_berghain_bouncer_page_session_id';
 const BOUNCER_LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
@@ -760,7 +742,7 @@ class BwBerlinBouncerPage extends HTMLElement {
         const state = box && box.dataset.state ? box.dataset.state : 'before';
         this._sendBouncerTrack('bw_berlin_bouncer_tour_cta_click', {
           ctaName: `club_guide_box_${state}`,
-          targetPath: '/products/club-night-rescue-plan/',
+          targetPath: '/products/club-night-rescue-plan/sample/',
           href: CLUB_GUIDE_SAMPLE_URL,
         });
       };

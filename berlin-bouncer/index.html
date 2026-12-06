@@ -414,50 +414,23 @@
       text-transform: uppercase;
     }
 
-    /* Club guide demand test v2 (25 Nov 2026): a large button high on the result screen. */
+    .backup-choice { margin: 0 auto 16px; max-width: 360px; }
+    .backup-choice p { font-weight: 700; margin: 0 0 8px; }
+    .backup-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .result-next-step {
-      align-items: center;
+      align-content: center;
       background: var(--bw-yellow);
-      border-radius: 12px;
-      box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 0 26px rgba(255,255,0,0.45);
-      color: #070707;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin: 2px auto 16px;
-      max-width: 340px;
-      padding: 12px 16px 13px;
-      text-decoration: none;
-      width: 100%;
-      animation: bw-next-step-glow 2.2s ease-in-out 0.8s 2;
-    }
-
-    .result-next-step:hover {
-      background: #F2FF3D;
-    }
-
-    .result-next-kicker {
-      font-size: 12px;
+      border-radius: 10px;
+      color: #123d18;
+      display: block;
+      font: inherit;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
-      text-transform: uppercase;
+      min-height: 44px;
+      padding: 9px;
+      text-align: center;
+      text-decoration: none;
     }
-
-    .result-next-label {
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    @keyframes bw-next-step-glow {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 0 26px rgba(255,255,0,0.45); }
-      50% { box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 0 44px rgba(255,255,0,0.85); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .result-next-step { animation: none; }
-    }
+    .result-next-step:hover { background: #f2ff3d; }
 
     .bw-visually-hidden {
       border: 0;
@@ -600,15 +573,7 @@
         padding: 10px 16px;
       }
 
-      .result-next-step {
-        margin: 0 auto 10px;
-        max-width: 330px;
-        padding: 10px 14px 11px;
-      }
 
-      .result-next-label {
-        font-size: 18px;
-      }
     }
     
     /* Force hide brand.js auto-injected footer badge in standalone view */
@@ -648,7 +613,13 @@
       <p class="result-persona" id="result-persona"></p>
       <p class="result-msg" id="result-msg"></p>
       <p class="result-score" id="result-score"></p>
-      <a class="result-next-step" id="result-next-step" target="_blank" rel="noopener" href="https://app.berlinwalk.com/products/club-night-rescue-plan/?from=bouncer-passed" onclick="trackResultNextStepClick()"><span class="result-next-kicker" id="result-next-kicker">You got in. Real doors are harder.</span><span class="result-next-label" id="result-next-label">See 7 real Berlin doors &rarr;</span></a>
+      <div class="backup-choice" role="group" aria-labelledby="backup-prompt">
+        <p id="backup-prompt">Planning a Berlin club night? Pick your backup.</p>
+        <div class="backup-links">
+          <a class="result-next-step" data-backup="tresor" target="_blank" rel="noopener" href="https://app.berlinwalk.com/products/club-night-rescue-plan/sample/?from=bouncer-result#backup-tresor">Tresor</a>
+          <a class="result-next-step" data-backup="kater" target="_blank" rel="noopener" href="https://app.berlinwalk.com/products/club-night-rescue-plan/sample/?from=bouncer-result#backup-kater">Kater</a>
+        </div>
+      </div>
       <picture>
         <source id="result-art-avif" type="image/avif">
         <source id="result-art-webp" type="image/webp">
@@ -1164,22 +1135,17 @@
       }
     }
 
-    /* Club guide demand test (24 Nov 2026, v2 25 Nov 2026): the result button opens the free sample
-       of the Club Night Rescue Plan; the tour link is gone from the result screen. Passed runs open the
-       seven doors, rejected runs open the Berghain Plan B screen. The wrapper page hears the result
-       (CLUB_GUIDE_RESULT_MESSAGE) and switches its own guide box to the same wording. */
-    const CLUB_GUIDE_SAMPLE_URL = 'https://app.berlinwalk.com/products/club-night-rescue-plan/'; /* sales page since 26 Nov 2026: guide on sale, EUR 4.99 */
     const CLUB_GUIDE_RESULT_MESSAGE = 'bw-berghain-bouncer-result';
-    let resultNextStepKind = 'club_guide_passed';
     function setClubGuideNextStep(isSuccess) {
-      const link = document.getElementById('result-next-step');
-      if (!link) return;
-      resultNextStepKind = isSuccess ? 'club_guide_passed' : 'club_guide_rejected';
-      link.href = CLUB_GUIDE_SAMPLE_URL + (isSuccess ? '?from=bouncer-passed#home' : '?from=bouncer-rejected#no-bgh');
-      const kicker = document.getElementById('result-next-kicker');
-      const label = document.getElementById('result-next-label');
-      if (kicker) kicker.textContent = isSuccess ? 'You got in. Real doors are harder.' : 'Turned away? Don’t go home.';
-      if (label) label.textContent = isSuccess ? 'See 7 real Berlin doors →' : 'Your Plan B for tonight →';
+      const state = isSuccess ? 'passed' : 'rejected';
+      for (const link of document.querySelectorAll('.backup-choice [data-backup]')) {
+        const url = new URL(link.href);
+        url.searchParams.set('from', 'bouncer-' + state);
+        link.href = url.href;
+        link.onclick = () => sendBouncerEvent('bw_berlin_bouncer_tour_cta_click', {
+          ctaName: 'club_guide_' + state, targetPath: url.pathname, href: url.href
+        });
+      }
       postParentResult(isSuccess);
     }
     function postParentResult(isSuccess) {
@@ -1192,14 +1158,6 @@
         /* The wrapper box is optional outside the Wix page. */
       }
     }
-    function trackResultNextStepClick() {
-      sendBouncerEvent('bw_berlin_bouncer_tour_cta_click', {
-        ctaName: resultNextStepKind,
-        targetPath: '/products/club-night-rescue-plan/',
-        href: CLUB_GUIDE_SAMPLE_URL
-      });
-    }
-
     function showShareToast(message, isError = false) {
       const toast = document.getElementById('share-toast');
       if (!toast) return;
