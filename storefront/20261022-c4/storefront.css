@@ -1228,6 +1228,7 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"]) .bw-payment-marks{margin-top:7px}
 :host([design2][data-bw-pdp="c"]) .bw-payment-marks .ys-cards{display:flex}
 :host([design2][data-bw-pdp="c"]) .bw-payment-marks .ys-card{display:inline-flex;flex:none}
+:host([design2][data-bw-pdp="c"]) .bw-payment-marks .ys-card-klarna{color:#0b051d}
 :host([design2][data-bw-pdp="c"]) .ys-card-paypal img{display:block;width:54px;height:19px;object-fit:contain}
 :host([design2][data-bw-pdp="c"]) .bw-del-rescue{background:#F6F8F3}
 :host([design2][data-bw-pdp="c"]) .bw-del-rescue-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:3px}
