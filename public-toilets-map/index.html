@@ -592,6 +592,7 @@
         <button class="bw-filter" type="button" data-filter="free">Free</button>
         <button class="bw-filter" type="button" data-filter="accessible">Accessible</button>
         <button class="bw-filter" type="button" data-filter="baby">Baby changing</button>
+        <button class="bw-filter" type="button" data-filter="berlinwc">Berlin WC cafés</button>
       </div>
 
       <div class="bw-map-grid">
@@ -750,13 +751,19 @@
         var distance = state.userLocation ? '<div class="bw-popup-row"><span class="bw-popup-label">Distance</span><span>' + formatDistance(toilet.distance) + ' as the crow flies</span></div>' : '';
         var hours = toilet.hours ? '<div class="bw-popup-row"><span class="bw-popup-label">Hours</span><span>' + escapeHtml(toilet.hours).replace(/\n/g, '<br>') + '</span></div>' : '';
         var route = '<a class="bw-popup-route" href="' + googleRouteUrl(toilet) + '" target="_blank" rel="noopener">Open walking route</a>';
+        var address = toilet.address ? '<div class="bw-popup-row"><span class="bw-popup-label">Address</span><span>' + escapeHtml(toilet.address) + '</span></div>' : '';
+        var partnerNote = toilet.partner ? '<div class="bw-popup-row"><span class="bw-popup-label">Berlin WC</span><span>Free for everyone, no purchase needed. Look for the BERLIN WC sticker on the door.</span></div>' : '';
+        var cabins = toilet.cabins ? '<div class="bw-popup-row"><span class="bw-popup-label">Toilets</span><span>' + escapeHtml(toilet.cabins) + '</span></div>' : '';
 
         return '<div class="bw-popup-head">'
           + '<span class="bw-popup-type">' + escapeHtml(toilet.type || toilet.district || 'Public toilet') + '</span>'
           + '<div class="bw-popup-name">' + escapeHtml(toilet.name) + '</div>'
           + '</div>'
           + '<div class="bw-popup-body">'
+          + address
+          + partnerNote
           + '<div class="bw-popup-row"><span class="bw-popup-label">Cost</span><span>' + formatFee(toilet) + '</span></div>'
+          + cabins
           + '<div class="bw-popup-row"><span class="bw-popup-label">Access</span><span>' + (toilet.accessible ? 'Accessible' : (toilet.lowBarrier ? 'Low-barrier' : 'Not marked accessible')) + '</span></div>'
           + '<div class="bw-popup-row"><span class="bw-popup-label">Changing</span><span>' + (toilet.baby ? 'Baby changing table' : 'Not listed') + '</span></div>'
           + distance
@@ -765,16 +772,64 @@
           + '</div>';
       }
 
+      // The city data names types in German (kategorie / modelltyp); symbol is an internal logo code, never shown.
+      var CATEGORY_LABELS = {
+        'berliner': 'Berliner Toilette',
+        'kooperationstoilette': 'Berlin WC partner',
+        'friedhof': 'Cemetery toilet',
+        'sanitärcontainer': 'Toilet container',
+        'wc in bahnhof': 'Station toilet',
+        'wc in gebäude': 'Toilet in a building',
+        'gastronomie/einzelhandel': 'Café or kiosk',
+        'park oder autarke': 'Park toilet',
+        'veranstaltungstoilette': 'Event toilet',
+        'forsten': 'Forest toilet',
+        'öffentliches gebäude': 'Public building'
+      };
+      var MODEL_LABELS = {
+        'café achteck': 'Café Achteck (urinal)',
+        'pissoir': 'Urinal',
+        'bibliothek': 'Library',
+        'bürgeramt': 'Bürgeramt (citizens office)',
+        'museum': 'Museum',
+        'wc-center': 'Toilet centre',
+        'automatisches wc': 'Automatic toilet',
+        'ecotoilette autark+modular': 'Dry toilet',
+        'finizio libre': 'Dry toilet',
+        'eco-toilette': 'Dry toilet'
+      };
+
+      function typeLabel(p) {
+        var category = normalize(p.kategorie).trim();
+        var model = normalize(p.modelltyp).trim();
+        if (category === 'berliner' && model.indexOf('pissoir') !== -1) return 'Berliner Toilette with urinals';
+        if (MODEL_LABELS[model]) return MODEL_LABELS[model];
+        if (CATEGORY_LABELS[category]) return CATEGORY_LABELS[category];
+        return 'Public toilet';
+      }
+
+      function cabinsLabel(value) {
+        var v = normalize(value).trim();
+        if (v === 'unisex') return 'Unisex';
+        if (v === 'getrennt') return 'Separate for women and men';
+        return '';
+      }
+
       function toiletFromFeature(feature) {
         var p = feature.properties || {};
         var coords = feature.geometry && feature.geometry.coordinates;
         if (!coords || coords.length < 2) return null;
+        var partner = normalize(p.kategorie).trim() === 'kooperationstoilette';
+        var type = typeLabel(p);
 
         return {
           id: String(p.fid || feature.id || coords.join(',')),
-          name: p.standort || 'Public toilet',
+          name: (partner && p.betreiber) ? p.betreiber : (p.standort || 'Public toilet'),
+          address: partner ? (p.standort || '') : '',
+          partner: partner,
+          cabins: cabinsLabel(p.kabinen),
           district: p.bezirk || '',
-          type: p.modelltyp || p.symbol || 'Public toilet',
+          type: type,
           operator: p.betreiber || '',
           hours: p.oeffnungszeiten || '',
           fee: p.nutzungsentgelt,
@@ -784,11 +839,12 @@
           baby: isYes(p.wickeltisch),
           lat: Number(coords[1]),
           lng: Number(coords[0]),
-          search: normalize([p.standort, p.bezirk, p.modelltyp, p.symbol, p.betreiber].join(' '))
+          search: normalize([p.standort, p.bezirk, p.modelltyp, p.kategorie, type, p.betreiber, partner ? 'berlin wc cafe café' : ''].join(' '))
         };
       }
 
       function passesFilter(toilet) {
+        if (state.activeFilter === 'berlinwc' && !toilet.partner) return false;
         if (state.activeFilter === 'free' && !isFree(toilet)) return false;
         if (state.activeFilter === 'accessible' && !toilet.accessible && !toilet.lowBarrier) return false;
         if (state.activeFilter === 'baby' && !toilet.baby) return false;
@@ -838,11 +894,13 @@
         var cost = chip(formatFee(toilet), isFree(toilet) ? 'free' : 'paid');
         var access = toilet.accessible ? chip('Accessible') : (toilet.lowBarrier ? chip('Low-barrier') : '');
         var baby = toilet.baby ? chip('Baby table') : '';
+        var partner = toilet.partner ? chip('Berlin WC') : '';
 
         return '<span class="bw-nearest-name">' + escapeHtml(toilet.name) + '</span>'
           + '<span class="bw-nearest-meta">'
           + distance
           + cost
+          + partner
           + access
           + baby
           + chip(toilet.district || toilet.type)
