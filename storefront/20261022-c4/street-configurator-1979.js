@@ -37,9 +37,21 @@ export const resolveColour1979 = value => {
   const mapped = PRINT_OPTIONS_1979.legacyMap?.[key];
   return mapped && Object.hasOwn(PRINT_OPTIONS_1979.themes, mapped) ? mapped : DEFAULT_COLOUR;
 };
-export const ysColour1979 = state => resolveColour1979(state?.colour);
+// Design "Classic (like 1928)" (7 Dec 2026): the 1928 sheet with the 1979 photo, the 1928 colour set (Sepia default). Atlas stays the default; state.design 'classic' is the only other value.
+// The design travels in the Print details as `Design: classic` (absent = Atlas). Colours are per design; a colour of the other design maps to its twin (mist/sepia, white/bw, linen/cream, navy/dark).
+export const ysDesign1979 = state => (state?.design === 'classic' ? 'classic' : 'atlas');
+export const CLASSIC_COLOURS_1979 = Object.freeze(['sepia', 'bw', 'cream', 'blue', 'dark']);
+const CLASSIC_TWIN = Object.freeze({mist: 'sepia', white: 'bw', linen: 'cream', navy: 'dark'});
+export const resolveClassicColour1979 = value => {
+  const key = String(value || '').trim().toLowerCase();
+  return CLASSIC_COLOURS_1979.includes(key) ? key : CLASSIC_TWIN[key] || 'sepia';
+};
+export const ysColour1979 = state => (ysDesign1979(state) === 'classic' ? resolveClassicColour1979(state?.colour) : resolveColour1979(state?.colour));
 
 const GRID = {w: 1800, h: 2400}, PHOTO = {w: 1272, h: 760}, PHOTO_ONLY_H = 1564, RING = 26, GROUND_W = 368;
+// Classic (the 1928 sheet, generator make_print_classic.py): photos 1400 x 746 units, single photo 1592 tall, everything centred on x = 900.
+const CLASSIC = {photo: {w: 1400, h: 746}, onlyH: 1592, tx: {cx: 900, cap: 990, capOnly: 1836, capToday: 1836, title: 2011, area: 2083, coords: 2137, line: 2199, track79: 8, trackToday: 10}};
+const CLASSIC_GROUND_ONLY_H = GROUND_W * CLASSIC.onlyH / CLASSIC.photo.w, CLASSIC_SCREEN_ONLY_H = Math.round(720 * CLASSIC.onlyH / CLASSIC.photo.w);
 const GROUND_H = GROUND_W * PHOTO.h / PHOTO.w, GROUND_ONLY_H = GROUND_W * PHOTO_ONLY_H / PHOTO.w;
 const SCREEN_W = 720, SCREEN_H = Math.round(SCREEN_W * PHOTO.h / PHOTO.w), SCREEN_ONLY_H = Math.round(SCREEN_W * PHOTO_ONLY_H / PHOTO.w);
 const TX = {title: 1949, area: 2040, line: 2116, coordN: 1901, coordE: 1941};
@@ -240,6 +252,10 @@ export function spotFragment(state) {
 const deMoney = value => `${Number(value).toFixed(2).replace('.', ',')} €`;
 export const isGerman = (search = typeof location !== 'undefined' ? location.search : '') => new URLSearchParams(search).get('lang') === 'de';
 export const textFor = german => TEXT_1979[german ? 'de' : 'en'];
+export const DESIGN_TEXT_1979 = Object.freeze({
+  en: Object.freeze({label: 'Design', atlas: 'Atlas', classic: 'Classic (like 1928)', hint: 'Classic: the same design as the 1928 print, to hang next to it.'}),
+  de: Object.freeze({label: 'Design', atlas: 'Atlas', classic: 'Klassisch (wie 1928)', hint: 'Klassisch: dasselbe Design wie der 1928-Druck, passend daneben.'}),
+});
 // The button under the preview (1 Dec 2026), same words as the 1928 page (street-configurator.js): the print texts sit inside Customise, which stays closed after an address pick. The text node goes through ys-de.js.
 const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
 const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
@@ -248,11 +264,16 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&am
 export function createYs1979(base, profile) {
   const {ysLayout, ysSize, ysPaper, ysPrice, ysDigital, readyToCheck, clean, inBerlin, utm33, fromUtm33, urlToday, gradePixels,
     titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
+  const L1979 = YS_LIMITS;
   const T = () => textFor(isGerman());
+  const D = () => DESIGN_TEXT_1979[isGerman() ? 'de' : 'en'];
   const layoutLabel = key => T().layouts[key] || PRINT_OPTIONS_1979.layouts[key];
+  const classicOptions = base.PRINT_OPTIONS;   // the 1928 file (print-options.json): Sepia, Black & white, Cream, Blue, Dark
+  const themeOf = state => (ysDesign1979(state) === 'classic' ? classicOptions.themes : PRINT_OPTIONS_1979.themes)[ysColour1979(state)];
   const optionNames = (state, german = isGerman()) => ({
     layout: textFor(german).layouts[ysLayout(state)],
-    colour: PRINT_OPTIONS_1979.themes[ysColour1979(state)].name,
+    colour: themeOf(state).name,
+    design: DESIGN_TEXT_1979[german ? 'de' : 'en'][ysDesign1979(state)],
   });
   const addFileKey = state => base.addFileKey(state, ysColour1979);
   const addFileWanted = (state, api) => base.addFileWanted(state, api, ysColour1979);
@@ -264,7 +285,8 @@ export function createYs1979(base, profile) {
     return profile.posterId;
   };
   // Today's photo URL adapted to V4's 1272 : 760 frame aspect (no hardcoded WMS origin here; derives from base.urlToday).
-  const urlToday1979 = (lat, lon) => {
+  const urlToday1979 = (lat, lon, design = 'atlas') => {
+    if (design === 'classic') return urlToday(lat, lon);   // the 1928 shape: 1400 : 746, 720 x 384 px
     const u = new URL(urlToday(lat, lon));
     const box = boxFromWmsUrl(u.href);
     u.searchParams.set('BBOX', [box.cx - GROUND_W / 2, box.cy - GROUND_H / 2, box.cx + GROUND_W / 2, box.cy + GROUND_H / 2].map(v => v.toFixed(2)).join(','));
@@ -272,11 +294,13 @@ export function createYs1979(base, profile) {
     u.searchParams.set('HEIGHT', String(SCREEN_H));
     return u.href;
   };
-  const oldBox = (lat, lon, only) => {
-    const box = boxFromWmsUrl(urlToday1979(lat, lon));
+  const oldBox = (lat, lon, only, design = 'atlas') => {
+    const box = boxFromWmsUrl(urlToday1979(lat, lon, design));
+    if (design === 'classic') return only ? {...box, h: CLASSIC_GROUND_ONLY_H, ph: CLASSIC_SCREEN_ONLY_H} : box;
     return only ? {...box, h: GROUND_ONLY_H, ph: SCREEN_ONLY_H} : box;
   };
-  const movePoint1979 = (lat, lon, fx, fy, only = false) => {
+  const movePoint1979 = (lat, lon, fx, fy, only = false, design = 'atlas') => {
+    if (design === 'classic') return base.movePoint(lat, lon, fx, fy, only);
     const [cx, cy] = utm33(lat, lon);
     return fromUtm33(cx + (fx - 0.5) * GROUND_W, cy + (0.5 - fy) * (only ? GROUND_ONLY_H : GROUND_H), [lat, lon]).map(v => Math.round(v * 1e5) / 1e5);
   };
@@ -284,12 +308,25 @@ export function createYs1979(base, profile) {
     const out = base.buildCustomText(state, search);
     const key = base.YS_FIELDS.details;
     out[key] = out[key].replace(/(\/\/Colour:)[^/]*/i, `$1${ysColour1979(state)}`);
+    if (ysDesign1979(state) === 'classic') {
+      // `Design:classic` follows the colour. The shared builder fills the 200 characters with the source Ref; the Ref gives way (the longest line without it is 199).
+      const parts = out[key].split('//'), at = parts.findIndex(part => /^Colour:/i.test(part));
+      parts.splice(at + 1, 0, 'Design:classic');
+      const refAt = parts.findIndex(part => /^Ref:/i.test(part)), ref = refAt >= 0 ? parts.splice(refAt, 1)[0] : '';
+      let details = parts.join('//');
+      if (details.length > L1979.details) throw Error('PRINT_DETAILS_TOO_LONG');
+      const room = L1979.details - details.length - '//Ref:'.length;
+      if (ref && room >= 6) details += '//Ref:' + ref.slice(4, 4 + room);
+      out[key] = details;
+    }
     return out;
   };
-  const mailPreview1979 = state => ({...base.mailPreview(state), colour: ysColour1979(state)});
+  const mailPreview1979 = state => ({...base.mailPreview(state), colour: ysColour1979(state), ...(ysDesign1979(state) === 'classic' ? {design: 'classic'} : {})});
   const spotFromPreview1979 = preview => {
     const spot = base.spotFromPreview(preview);
-    return spot ? {...spot, colour: resolveColour1979(preview?.colour)} : null;
+    if (!spot) return null;
+    const design = preview?.design === 'classic' ? 'classic' : undefined;
+    return {...spot, design, colour: design ? resolveClassicColour1979(preview?.colour) : resolveColour1979(preview?.colour)};
   };
   const coordParts = (lat, lon) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return ['', ''];
@@ -361,6 +398,9 @@ export function createYs1979(base, profile) {
     if (state.homesCount) state.homesCount = 0;
     if (!['digital', 'framed', 'canvas'].includes(state.format) || !api[state.format]) state.format = 'poster';
     const L = YS_LIMITS, de = isGerman();
+    // The design row follows data/classic-1979.json (api.sw, filled in after the first paint). A design in the state (link, preview mail) while the answer says off falls back to Atlas; before the answer is in (api.sw.known) the wish is kept.
+    const dropDesign = () => { if (state.design === 'classic' && api.sw?.known === true && api.sw?.classic1979 !== true) { state.design = undefined; state.colour = resolveColour1979(state.colour); return true; } return false; };
+    dropDesign();
     const currentPrice = s => api.variantPrice ? api.variantPrice(s) : ysMounted(s) ? null : ysPrice(s);
     const priceLabel = amount => Number.isFinite(amount) ? euro(amount) : 'Currently unavailable';
     const showPrice = (el, amount) => { if (el) el.innerHTML = api.priceHtml ? api.priceHtml(amount, state) : euro(amount); };
@@ -368,12 +408,13 @@ export function createYs1979(base, profile) {
     const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
     const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
     const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'GLEICHER MASSSTAB' : 'SAME SCALE';
-    const optionImage = (colour, layout) => {
-      const url = new URL(`./assets/options-1979/${colour}-${layout}${de ? '-de' : ''}.jpg`, import.meta.url);
-      if (de && layout === 'then-now') url.searchParams.set('v', '1979-scale-20261202');
+    const classicOn = () => ysDesign1979(state) === 'classic';
+    const optionImage = (colour, layout, classic = false) => {
+      const url = new URL(`./assets/options-1979/${classic ? 'classic-' : ''}${colour}-${layout}${de ? '-de' : ''}.jpg`, import.meta.url);
+      if (de && layout === 'then-now' && !classic) url.searchParams.set('v', '1979-scale-20261202');
       return url.href;
     };
-    const sampleUrl = () => (!de && ysColour1979(state) === DEFAULT_COLOUR && ysLayout(state) === 'then-now'
+    const sampleUrl = () => (classicOn() ? optionImage(ysColour1979(state), ysLayout(state), true) : !de && ysColour1979(state) === DEFAULT_COLOUR && ysLayout(state) === 'then-now'
       ? api.sample
       : optionImage(ysColour1979(state), ysLayout(state)));
     visual.innerHTML = `<style>${ZOOM_1979_CSS}</style><div class="ys-visual ys-visual-1979">
@@ -419,6 +460,14 @@ export function createYs1979(base, profile) {
             <text class="ys-parea" data-ys="parea" x="408" y="${TX.area}"></text>
             <text class="ys-pline" data-ys="pline" x="408" y="${TX.line}"></text>
           </svg>
+          <svg class="ys-type ys-type-classic" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print" aria-hidden="true">
+            <text class="ys-cap ys-cap-c79" data-ys="ccap79" x="${CLASSIC.tx.cx + CLASSIC.tx.track79 / 2}" y="${CLASSIC.tx.cap}">1979</text>
+            <text class="ys-cap ys-cap-ctd" data-ys="ccaptoday" x="${CLASSIC.tx.cx + CLASSIC.tx.trackToday / 2}" y="${CLASSIC.tx.capToday}">${de ? 'HEUTE' : 'TODAY'}</text>
+            <text class="ys-ptitle" data-ys="cptitle" x="${CLASSIC.tx.cx}" y="${CLASSIC.tx.title}"></text>
+            <text class="ys-parea" data-ys="cparea" x="${CLASSIC.tx.cx}" y="${CLASSIC.tx.area}"></text>
+            <text class="ys-pcoords" data-ys="cpcoords" x="${CLASSIC.tx.cx}" y="${CLASSIC.tx.coords}"></text>
+            <text class="ys-pline" data-ys="cpline" x="${CLASSIC.tx.cx}" y="${CLASSIC.tx.line}"></text>
+          </svg>
           <button type="button" class="ys-words-tag ys-words-tag-v4" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
         </div>
         <div class="ys-sheet ys-sample ys-sample-v4" data-ys="example" ${state.lat ? 'hidden' : ''}><img src="${escape(sampleUrl())}" alt="${escape(T().sampleAlt)}"><span class="ys-words-tag ys-words-tag-v4" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Sunday walks · since 1979</span></span></div>
@@ -458,8 +507,10 @@ export function createYs1979(base, profile) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster', 'Poster', true], ['framed', 'Framed', api.framed], ['canvas', 'Canvas', api.canvas], ['digital', 'Digital file', api.digital]].filter(([, , available]) => available).map(([key, label]) => `<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format || 'poster') === key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" src="${optionImage('mist', key)}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
-      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span><div class="ys-swatches ys-swatches-1979" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS_1979.themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${key === ysColour1979(state)}" style="--swatch:rgb(${t.main.join(',')});--paper:rgb(${t.bg.join(',')});--accent:rgb(${t.accent.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
+      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage(classicOn() ? 'sepia' : 'mist', key, classicOn())}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
+      <div class="ys-choice-row ys-design-row" data-ys="designrow" role="group" aria-label="${escape(D().label)}" ${api.sw?.classic1979 === true ? '' : 'hidden'}><span class="ys-label">${escape(D().label)}</span><div class="ys-layouts ys-designs" role="radiogroup" aria-label="${escape(D().label)}">${['atlas', 'classic'].map(key => `<button type="button" role="radio" data-ys-design="${key}" aria-checked="${key === ysDesign1979(state)}">${escape(D()[key])}</button>`).join('')}</div></div>
+      <p class="ys-hint ys-design-hint" data-ys="designhint" ${api.sw?.classic1979 === true ? '' : 'hidden'}>${escape(D().hint)}</p>
+      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span>${[['atlas', PRINT_OPTIONS_1979.themes], ['classic', classicOptions.themes]].map(([design, themes]) => `<div class="ys-swatches${design === 'classic' ? '' : ' ys-swatches-1979'}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design === ysDesign1979(state) ? '' : 'hidden'}>${Object.entries(themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${design === ysDesign1979(state) && key === ysColour1979(state)}" style="--swatch:rgb(${(design === 'classic' ? t.mid : t.main).join(',')});--paper:rgb(${t.bg.join(',')})${design === 'atlas' ? `;--accent:rgb(${t.accent.join(',')})` : ''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
         <div class="ys-options-body">
@@ -592,8 +643,20 @@ export function createYs1979(base, profile) {
       pcoordsN.textContent = cn;
       pcoordsE.textContent = ce;
       const line = clean(state.line, L.line);
-      pline.textContent = line;   // 5 Dec 2026 (Yusuf: "Evet, kaldır"): an empty line prints nothing, no caption of our own (same as the 1928 page)
+      pline.textContent = line;
+      const cl = name => $(name);
+      cl('cptitle').textContent = ptitle.textContent; cl('cparea').textContent = parea.textContent;
+      cl('cpcoords').textContent = base.coordsText(Number(state.lat), Number(state.lon)); cl('cpline').textContent = line;
+      // 5 Dec 2026 (Yusuf: "Evet, kaldır"): an empty line prints nothing, no caption of our own (same as the 1928 page)
       $('wordstag').hidden = !!line;
+      if (classicOn()) {   // the 1928 sheet: 118 (96 from 17 letters), shrinking in steps of 4 until it fits 1400 units
+        const ctitle = cl('cptitle');
+        let csize = base.titleSize(ctitle.textContent);
+        ctitle.style.setProperty('--fs', csize);
+        const cwidth = () => { try { return ctitle.getComputedTextLength(); } catch { return 0; } };
+        while (csize > 48 && cwidth() > CLASSIC.photo.w) { csize -= 4; ctitle.style.setProperty('--fs', csize); }
+        return;
+      }
       let size = 98;
       ptitle.style.setProperty('--fs', size);
       const width = () => { try { return ptitle.getComputedTextLength(); } catch { return 0; } };
@@ -605,26 +668,42 @@ export function createYs1979(base, profile) {
       const slot = $(layer === 'archive' ? 'photo-1928' : 'photo-today');
       let canvas = slot.querySelector('canvas'); if (!canvas) { canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); slot.querySelector('img').after(canvas); }
       canvas.width = data.width; canvas.height = data.height;
-      canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data, PRINT_OPTIONS_1979.themes[ysColour1979(state)], layer === 'archive'), data.width, data.height), 0, 0);
+      canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data, themeOf(state), layer === 'archive'), data.width, data.height), 0, 0);
     }
     function capturePhoto(layer) {
       const img = $(layer === 'archive' ? 'photo-1928' : 'photo-today').querySelector('img'), c = document.createElement('canvas');
       c.width = img.naturalWidth; c.height = img.naturalHeight; const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
       rawPhotos.set(layer, ctx.getImageData(0, 0, c.width, c.height)); paintPhoto(layer);
     }
+    // The small label over the old photo: 1979 (MAY 1979 on Atlas); the recommendation card shows a 1928 picture there, so it says 1928.
+    function paintOldCap() {
+      const v4 = host.querySelector('.ys-cap-1928'), c79 = $('ccap79');
+      if (v4) v4.textContent = state.rec ? '1928' : lbl79;
+      if (c79) c79.textContent = state.rec ? '1928' : '1979';
+    }
     function paintOptions() {
-      const only = ysLayout(state) === '1928-only', ck = ysColour1979(state), t = PRINT_OPTIONS_1979.themes[ck], sheet = $('sheet');
-      sheet.dataset.layout = ysLayout(state); sheet.dataset.colour = ck;
-      for (const key of ['bg', 'main', 'ink', 'grey', 'key', 'accent']) sheet.style.setProperty('--print-' + key, `rgb(${t[key].join(',')})`);
-      sheet.style.setProperty('--print-trule', `rgb(${t.titleRule.join(',')})`);
-      sheet.style.setProperty('--print-trule-w', String(t.titleRuleW));
+      const only = ysLayout(state) === '1928-only', ck = ysColour1979(state), t = themeOf(state), sheet = $('sheet'), classic = classicOn(), design = ysDesign1979(state);
+      sheet.dataset.layout = ysLayout(state); sheet.dataset.colour = ck; sheet.dataset.design = design;
+      sheet.classList.toggle('ys-sheet-v4', !classic);
+      for (const key of ['bg', 'main', 'ink', 'grey', 'key', 'accent']) if (t[key]) sheet.style.setProperty('--print-' + key, `rgb(${t[key].join(',')})`);
+      if (t.titleRule) { sheet.style.setProperty('--print-trule', `rgb(${t.titleRule.join(',')})`); sheet.style.setProperty('--print-trule-w', String(t.titleRuleW)); }
+      host.querySelectorAll('.ys-words-tag').forEach(tag => tag.classList.toggle('ys-words-tag-v4', !classic));
+      $('example')?.classList.toggle('ys-sample-v4', !classic);
+      host.querySelectorAll('[data-ys-design]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysDesign === design)));
+      host.querySelectorAll('[data-ys-swatches]').forEach(group => { group.hidden = group.dataset.ysSwatches !== design; });
+      host.querySelectorAll('[data-ys-thumb]').forEach(img => { img.src = optionImage(classic ? 'sepia' : 'mist', img.dataset.ysThumb, classic); });
+      const cap79 = $('ccap79'), capToday = $('ccaptoday');
+      cap79.setAttribute('y', only ? CLASSIC.tx.capOnly : CLASSIC.tx.cap); capToday.style.display = only ? 'none' : '';
       host.querySelectorAll('[data-ys-layout]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysLayout === ysLayout(state))));
       host.querySelectorAll('[data-ys-colour]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysColour === ck)));
       $('colourname').textContent = optionNames(state).colour;
       $('photo-today').hidden = only;
-      const cross = $('photo-1928').querySelector('.ys-ring'); cross.setAttribute('viewBox', only ? '0 -402 1272 1564' : `0 0 ${PHOTO.w} ${PHOTO.h}`);
+      const cross = $('photo-1928').querySelector('.ys-ring');
+      cross.setAttribute('viewBox', classic ? (only ? '0 -423 1400 1592' : '0 0 1400 746') : only ? '0 -402 1272 1564' : `0 0 ${PHOTO.w} ${PHOTO.h}`);
       for (const layer of rawPhotos.keys()) paintPhoto(layer);
       $('caption').textContent = captionFor(state, !!state.lat);
+      paintOldCap();
+      if (state.lat) paintWords();
       if (!state.lat) { const exImg = $('example')?.querySelector('img'); if (exImg) exImg.src = sampleUrl(); }
     }
     host.querySelectorAll('[data-ys-layout]').forEach(b => b.addEventListener('click', () => { if (state.layout === b.dataset.ysLayout) return; state.layout = b.dataset.ysLayout; api.track?.('layout-' + state.layout); paintOptions(); if (state.lat) showPoint(true); }));
@@ -635,10 +714,21 @@ export function createYs1979(base, profile) {
       paintOptions();
       paintAddFile();
     }));
+    // Design row (7 Dec 2026): Atlas (default) or Classic (like 1928). The photos are loaded again, because the two sheets cut different ground boxes (1272 : 760 against 1400 : 746).
+    host.querySelectorAll('[data-ys-design]').forEach(button => button.addEventListener('click', () => {
+      const next = button.dataset.ysDesign === 'classic' ? 'classic' : 'atlas';
+      if (ysDesign1979(state) === next || api.sw?.classic1979 !== true) return;
+      state.design = next === 'classic' ? 'classic' : undefined;
+      state.colour = ysColour1979(state);
+      api.track?.('design-' + next);
+      paintOptions(); paintAddFile();
+      if (state.lat) showPoint(true);
+    }));
     queueMicrotask(paintOptions);
     let fontsReady = null;
     const ensureFonts = () => {
-      if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 98px 'Wobby'", 'SPANDAUER DAMM'], ["700 164px 'Wobby'", '1979'], ["400 38px 'Space Grotesk'", 'Berlin'], ["500 40px 'Space Grotesk'", 'Berlin'], ["600 23px 'IBM Plex Mono'", 'MAY 1979 TODAY'], ["400 22px 'IBM Plex Mono'", '52.5208° N 13.2957° E']]
+      if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 98px 'Wobby'", 'SPANDAUER DAMM'], ["700 164px 'Wobby'", '1979'], ["400 38px 'Space Grotesk'", 'Berlin'], ["500 40px 'Space Grotesk'", 'Berlin'], ["600 23px 'IBM Plex Mono'", 'MAY 1979 TODAY'], ["400 22px 'IBM Plex Mono'", '52.5208° N 13.2957° E'],
+        ...(classicOn() ? [["400 118px 'DM Serif Display'", 'SPANDAUER DAMM'], ["600 28px 'Space Grotesk'", '1979 TODAY HEUTE'], ["400 30px 'IBM Plex Mono'", '52.5208° N, 13.2957° E']] : [])]
         .map(([face, text]) => document.fonts.load(face, text))).catch(() => []) : Promise.resolve([])).then(() => { if (host.isConnected && state.lat) paintWords(); });
       return fontsReady;
     };
@@ -694,12 +784,17 @@ export function createYs1979(base, profile) {
       base.syncAddFile(host, state, api, [{el: form, before: null}],
         () => !!state.lat && state.cover === 'ok' && !recActive(state), ysColour1979);
     }
-    api.swPaint = () => { if (host.isConnected) { paintMailBox(); paintAddFile(); } };
+    const paintDesignRow = () => {
+      const on = api.sw?.classic1979 === true;
+      $('designrow').hidden = !on; $('designhint').hidden = !on;
+      if (dropDesign()) { paintOptions(); paintAddFile(); if (state.lat) showPoint(true); }
+    };
+    api.swPaint = () => { if (host.isConnected) { paintMailBox(); paintAddFile(); paintDesignRow(); } };
     const onOldPhoto = ({kind, share, alt}) => {
       state.cover = kind === 'ok' ? 'ok' : kind === 'error' ? 'error' : 'blocked';
       state.coverKind = kind; state.coverShare = share; state.seen = kind === 'ok';
       state.rec = state.cover === 'blocked' && alt ? {side: alt.side === 'east' ? 'east' : 'hole'} : null;
-      const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = state.rec ? '1928' : lbl79;
+      paintOldCap();
       const img = $('photo-1928').querySelector('img'); if (img) img.alt = state.rec ? T().altRec : T().altOld;
       $('caption').textContent = captionFor(state, !!state.lat);
       api.track?.(kind === 'ok' ? 'seen' : kind === 'error' ? 'photoerror' : 'blank');
@@ -721,17 +816,17 @@ export function createYs1979(base, profile) {
       const valid = () => state.token === mine && host.isConnected;
       const loaded = new Set(), only = ysLayout(state) === '1928-only', layers = only ? ['archive'] : ['archive', 'today'];
       rawPhotos.clear(); host.querySelectorAll('.ys-photo canvas').forEach(c => c.remove()); paintOptions();
-      const key = [state.lat, state.lon, ysLayout(state)].join('|'), keep = state.cover === 'ok' && state.coverKey === key;
-      if (!keep) { state.cover = 'loading'; state.coverKind = ''; state.coverShare = null; state.seen = false; state.rec = null; const capOld = host.querySelector('.ys-cap-1928'); if (capOld) capOld.textContent = lbl79; }
+      const key = [state.lat, state.lon, ysLayout(state), ysDesign1979(state)].join('|'), keep = state.cover === 'ok' && state.coverKey === key;
+      if (!keep) { state.cover = 'loading'; state.coverKind = ''; state.coverShare = null; state.seen = false; state.rec = null; paintOldCap(); }
       state.coverKey = key;
       const both = layer => {
         if (!valid()) return;
         capturePhoto(layer); loaded.add(layer);
         if (loaded.size === layers.length && state.cover === 'ok') api.track?.('preview');
       };
-      const cancel = [loadOldPhoto({slot: $('photo-1928'), box: oldBox(state.lat, state.lon, only), valid, track: step => api.track?.(step), status: setStatus,
-        text: T().photo, result: onOldPhoto, loaded: () => both('archive'), alternative: () => alternativeFrame(oldBox(state.lat, state.lon, only))})];
-      if (!only) cancel.push(loadAerialPhoto({slot: $('photo-today'), url: urlToday1979(state.lat, state.lon), layer: 'today', valid, track: step => api.track?.(step), status: setStatusToday, loaded: () => both('today')}));
+      const cancel = [loadOldPhoto({slot: $('photo-1928'), box: oldBox(state.lat, state.lon, only, ysDesign1979(state)), valid, track: step => api.track?.(step), status: setStatus,
+        text: T().photo, result: onOldPhoto, loaded: () => both('archive'), alternative: () => alternativeFrame(oldBox(state.lat, state.lon, only, ysDesign1979(state)))})];
+      if (!only) cancel.push(loadAerialPhoto({slot: $('photo-today'), url: urlToday1979(state.lat, state.lon, ysDesign1979(state)), layer: 'today', valid, track: step => api.track?.(step), status: setStatusToday, loaded: () => both('today')}));
       api.cancelPhotos = () => cancel.forEach(stop => stop());
       refreshButton();
     }
@@ -849,7 +944,7 @@ export function createYs1979(base, profile) {
       $(name).addEventListener('click', event => {
         if (!state.lat) return;
         const box = $(name).querySelector('img').getBoundingClientRect(); if (!box.width || !box.height) return;
-        const [lat, lon] = movePoint1979(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name === 'photo-1928' && ysLayout(state) === '1928-only');
+        const [lat, lon] = movePoint1979(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name === 'photo-1928' && ysLayout(state) === '1928-only', ysDesign1979(state));
         if (!inBerlin(lat, lon)) return;
         state.lat = lat; state.lon = lon; showPoint(false);
       });
@@ -954,7 +1049,7 @@ export function createYs1979(base, profile) {
         const spot = spotFromPreview1979(await context);
         if (!spot) return quiet();
         if (state.lat) return;
-        Object.assign(state, {lat: spot.lat, lon: spot.lon, title: spot.title, area: spot.area, address: spot.address, query: spot.title, format: spot.format, layout: spot.layout, colour: spot.colour, size: spot.size || state.size, paper: spot.paper || state.paper});
+        Object.assign(state, {lat: spot.lat, lon: spot.lon, title: spot.title, area: spot.area, address: spot.address, query: spot.title, format: spot.format, layout: spot.layout, colour: spot.colour, design: api.sw?.classic1979 === true ? spot.design : undefined, size: spot.size || state.size, paper: spot.paper || state.paper});
         api.track?.('restored');
         if (!host.isConnected) { api.remount?.(); return; }
         $('title').value = state.title; $('area').value = state.area; input.value = state.query; $('paper').value = ysPaper(state).name;

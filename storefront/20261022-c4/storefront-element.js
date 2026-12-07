@@ -53,6 +53,12 @@
       deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261206-v1');
       return deAssistantAsset.href;
     }
+    // 7 Dec 2026, second design on the 1979 and 1928 pages (Classic (like 1928) on 1979, Atlas (like 1979) on 1928; both behind data/classic-1979.json and data/atlas-1928.json): the two street modules, the German words, the stylesheet and the two switch files take the release key.
+    if (['street-configurator.js', 'street-configurator-1979.js', 'ys-de.js', 'storefront.css', 'data/classic-1979.json', 'data/atlas-1928.json'].includes(value)) {
+      const designChoiceAsset = new URL(value, base);
+      designChoiceAsset.searchParams.set('v', 'ys-design-choice-20261207-v1');
+      return designChoiceAsset.href;
+    }
     // 6 Dec 2026, DE store audit fixes: German tree card image on ?tab=print, German <title>/meta, Bildnachweise, World Clock in empty cart, @alt translations, and /de/ + www. URLs.
     if (['design2.js', 'data/de-store.json'].includes(value)) {
       const deStoreAuditAsset = new URL(value, base);
@@ -142,7 +148,7 @@
   })();
   // Three data-file switches of 29 Nov 2026 (data/mail-1979.json, data/era3.json, data/addfile.json, each {"on": true}), read once per document with cache "no-cache".
   // Missing, unreadable or anything but true = off. The designers get the answer as api.sw and repaint through api.swPaint().
-  const YS_SW = {mail1979: false, era3: false, addfile: false};
+  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
   // Search count line (30 Nov 2026, Yusuf: "ikisine de her yere koyalim"): "Over 8,300 addresses searched so far." under the search box of the 1928 and 1979 pages (and, above 50, the sheets ordered).
   // Switch data/search-count.json (missing, unreadable or anything but true = off, no request is made), read once per document with cache "no-cache", then ONE plain GET of the floored numbers
   // from the content app (the server holds the gates: 1979 stays hidden below 100 searches, sold below 51). No answer within 4 s, an error or null: nothing is shown, nothing is retried.
@@ -547,7 +553,7 @@
   const dataTools = importStoreModule(new URL('store-data.js',base).href);
   let ysT1Asked = false;   // A/B test 1: the switch file is read once per document
   const getResources = dataTools.then(({shareSuccessful,readStoreJson}) => shareSuccessful(() => Promise.all([
-    importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')+'&rev=ys1979-audit-fixes-20261202'),
+    importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')+'&rev=ys-design-choice-20261207'),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?new URL('data/presentation.json',base).href:asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
     importStoreModule(new URL('../../js/store-navigation.js?v=de-store-audit-20261206-v1',base).href),
@@ -1074,7 +1080,7 @@
     isYs1979Line(line) {return [YS1979.posterId,YS1979.digitalId,YS1979.framedId,YS1979.canvasId].includes(line.productId);}
     ensureYs1979(early=false, forCart=false) {
       if(this.ysMod1979||!this.ysMod1928||!(forCart||this.ysIs1979()||(early&&this.ysEarly1979())))return Promise.resolve();
-      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys1979-audit-fixes-20261202-v2').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
+      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys-design-choice-20261207').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
       // Fetched early for the loading view only: a failure there is not a failure of the page (the context asks again, and fails properly, once Wix has answered).
       return early&&!this.ysIs1979()?this.ysLoad1979.catch(()=>{}):this.ysLoad1979;
     }
@@ -1646,8 +1652,8 @@
       if(ysSwAsked)return;
       ysSwAsked=true;
       const read=name=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/'+name+'.json'),{cache:'no-cache'})).then(file=>file?.on===true,()=>false);
-      Promise.all([read('mail-1979'),read('era3'),read('addfile')]).then(([mail1979,era3,addfile])=>{
-        Object.assign(YS_SW,{mail1979,era3,addfile});
+      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928')]).then(([mail1979,era3,addfile,classic1979,atlas1928])=>{
+        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,known:true});
         for(const store of new Set([this,document.querySelector('bw-storefront')])){for(const api of [store?.ysApi1928,store?.ysApi1979]){try{api?.swPaint?.();}catch(e){}}}
       });
     }
@@ -1722,7 +1728,7 @@
       const names=optionModule?.optionNames(parsed,false);
       const row=(label,value,mine=true)=>`<p class="meta line-custom"><strong>${label}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;   // mine: the customer's own text, never translated
       const place=[parsed.title,parsed.area].filter(Boolean).join(' · ');
-      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+(names?row('Layout',names.layout,false)+row('Colour',names.colour,false):'')+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(raw).join('');
+      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+(names?(parsed.design&&names.design?row('Design',names.design,false):'')+row('Layout',names.layout,false)+row('Colour',names.colour,false):'')+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(raw).join('');
     }
     // ---- 1928 multi-buy: count, titles, progress line, "+ Add another address" (9 Nov 2026) ----
     ysMultiLines() {return (this.cart?.lines||[]).filter(line=>YS_MULTI_IDS.includes(line.productId));}
@@ -1731,7 +1737,7 @@
       const fields=Object.fromEntries((line?.customText||[]).map(f=>[f.title,f.value]));
       try{if(this.ysMod?.decodeHomes&&fields[this.ysMod.HOMES_CONFIG?.fields?.first]){const d=this.ysMod.decodeHomes(fields);return {titles:d.homes.map(h=>h.title),colour:d.colour,lang:d.lang==='de'?'de':'en',homes:true};}}catch(e){return {titles:[]};}
       const value=String(fields['Print details (set by the map)']||''),p=this.ysMod?.parsePrintDetails?.(value);
-      return p?{titles:[p.title],layout:p.layout,colour:p.colour,lang:/(?:^|\/\/)\s*Lang:\s*de\b/i.test(value)?'de':'en'}:{titles:[]};
+      return p?{titles:[p.title],layout:p.layout,colour:p.colour,design:p.design,lang:/(?:^|\/\/)\s*Lang:\s*de\b/i.test(value)?'de':'en'}:{titles:[]};
     }
     ysMultiTitles() {const out=[];for(const line of this.ysMultiLines())for(const t of this.ysLineData(line).titles||[]){const name=ysPlaceName(t);if(name&&!out.includes(name))out.push(name);}return out;}
     // Same format, size, paper, colour and layout as the newest 1928 line. Layout and colour come from that line; size and paper (not in the cart data) from the
@@ -1741,7 +1747,7 @@
       q.set('f',format);
       let kept=null;try{kept=JSON.parse(sessionStorage.getItem('bwYsLastChoice')||'null');}catch(e){}
       if(format==='poster'&&kept&&kept.f==='poster'&&Date.now()-Number(kept.at)<864e5){const size=Object.keys(YS_MULTI_SIZES).find(k=>YS_MULTI_SIZES[k]===kept.size);if(size)q.set('size',size);if(typeof kept.paper==='string'&&kept.paper.length<40)q.set('paper',kept.paper);}
-      for(const k of ['colour','layout'])if(/^[a-z0-9-]{1,24}$/.test(data[k]||''))q.set(k,data[k]);
+      for(const k of ['colour','layout','design'])if(/^[a-z0-9-]{1,24}$/.test(data[k]||''))q.set(k,data[k]);
       if(data.lang==='de'||this.cartGerman())q.set('lang','de');
       return YS_MULTI_PAGE+'?'+q.toString();
     }
@@ -1778,7 +1784,7 @@
       const f=q.get('f');if(f==='digital'&&this.ysDigitalNative())this.ys.format='digital';else if(f==='poster')this.ys.format='poster';
       const size=YS_MULTI_SIZES[q.get('size')];if(size)this.ys.size=size;
       const paper=q.get('paper');if(paper&&(this.ysMod.YS_PAPERS||[]).some(p=>p.name===paper))this.ys.paper=paper;
-      for(const k of ['layout','colour']){const v=q.get(k);if(v&&/^[a-z0-9-]{1,24}$/.test(v))this.ys[k]=v;}
+      for(const k of ['layout','colour','design']){const v=q.get(k);if(v&&/^[a-z0-9-]{1,24}$/.test(v))this.ys[k]=v;}
       this.ysFocusUntil=Date.now()+8000;
     }
     // The address search gets the focus while the page settles (the storefront may re-render and remount the configurator once the cart arrives).

@@ -383,6 +383,10 @@ for (const [en, de] of [
 ]) { TEXT.set(en, de); ATTRS.set(en, de); }
 for (const [en, de] of [['e.g. Kurfürstendamm', 'z. B. Kurfürstendamm'], ['Home since 1979', 'Zuhause seit 1979'],
   ['Example personalised aerial print: Spandauer Damm in West Berlin in 1979 and today', 'Beispiel für einen persönlichen Luftbild-Druck: Spandauer Damm in West-Berlin 1979 und heute']]) ATTRS.set(en, de);
+// Design choice on the 1979 and 1928 pages (7 Dec 2026): the pages build both languages themselves; these entries cover the cart line and any English leftovers.
+for (const [en, de] of [['Classic (like 1928)', 'Klassisch (wie 1928)'], ['Atlas (like 1979)', 'Atlas (wie 1979)'],
+  ['Classic: the same design as the 1928 print, to hang next to it.', 'Klassisch: dasselbe Design wie der 1928-Druck, passend daneben.'],
+  ['Atlas: the same design as the 1979 print, to hang next to it.', 'Atlas: dasselbe Design wie der 1979-Druck, passend daneben.']]) { TEXT.set(en, de); ATTRS.set(en, de); }
 // Personal line (4 Dec 2026, Yusuf): an empty field prints no text and shows no example; the hint under the field says so (1928 page; the house module has its own TEXT_HOUSE entry).
 TEXT.set('Leave it empty for no text on the print.', 'Leer lassen = kein Text auf dem Druck.');
 // House poster (30 Nov 2026, street-configurator-house.js): the one English literal its search box carries and the dry-run labels of the local preview. All other house words come from TEXT_HOUSE.de.

@@ -2,14 +2,26 @@ import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-multi-words-20261201-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 export {HOMES_CONFIG,decodeHomes};
+// Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
+// A missing or unreadable file turns the second design off (ATLAS_OPTIONS = null); the 1928 sheet never depends on it.
+const ATLAS_LOAD = fetch(new URL('./print-options-1979.json', import.meta.url)).then(r => (r.ok ? r.json() : null)).catch(() => null);
 // Palette file is byte-identical to generator/print-options.json; no independent CSS colour approximation.
 export const PRINT_OPTIONS = await fetch(new URL('./print-options.json', import.meta.url)).then(r => {if(!r.ok)throw Error('PRINT_OPTIONS_UNAVAILABLE');return r.json();});
 export const ysLayout = state => Object.hasOwn(PRINT_OPTIONS.layouts,state.layout) ? state.layout : 'then-now';
-export const ysColour = state => Object.hasOwn(PRINT_OPTIONS.themes,state.colour) ? state.colour : 'sepia';
-export const optionNames = state => ({layout:PRINT_OPTIONS.layouts[ysLayout(state)], colour:PRINT_OPTIONS.themes[ysColour(state)].name});
+export const ATLAS_OPTIONS = await ATLAS_LOAD.then(o => (o && o.layouts && o.themes && o.themes.mist ? o : null));
+// state.design is 'atlas' or absent (= the 1928 design). Colours are per design; a colour of the other design maps to its twin (sepia/mist, bw/white, cream/linen, blue and dark/navy, and back).
+export const ATLAS_COLOURS_28 = Object.freeze(['mist', 'white', 'linen', 'navy']);
+const ATLAS_TWIN_28 = Object.freeze({sepia: 'mist', bw: 'white', cream: 'linen', blue: 'navy', dark: 'navy'});
+const CLASSIC_TWIN_28 = Object.freeze({mist: 'sepia', white: 'bw', linen: 'cream', navy: 'dark'});
+export const resolveAtlasColour28 = value => { const key = String(value || '').trim().toLowerCase(); return ATLAS_COLOURS_28.includes(key) ? key : ATLAS_TWIN_28[key] || 'mist'; };
+export const resolveClassicColour28 = value => { const key = String(value || '').trim().toLowerCase(); return Object.hasOwn(PRINT_OPTIONS.themes, key) ? key : CLASSIC_TWIN_28[key] || 'sepia'; };
+export const ysDesign = state => (state?.design === 'atlas' && ATLAS_OPTIONS ? 'atlas' : 'classic');
+export const ysThemes = state => (ysDesign(state) === 'atlas' ? ATLAS_OPTIONS : PRINT_OPTIONS).themes;
+export const ysColour = state => (ysDesign(state) === 'atlas' ? resolveAtlasColour28(state.colour) : Object.hasOwn(PRINT_OPTIONS.themes,state.colour) ? state.colour : 'sepia');
+export const optionNames = (state, german = false) => ({layout:PRINT_OPTIONS.layouts[ysLayout(state)], colour:ysThemes(state)[ysColour(state)].name, ...(ysDesign(state) === 'atlas' ? {design: german ? 'Atlas (wie 1979)' : 'Atlas (like 1979)'} : {})});
 export function parsePrintDetails(value) {
   const point=/Map point\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)/.exec(value || '');
-  const fields=Object.fromEntries([...String(value||'').matchAll(/(?:^|\/\/|\|)\s*(Title|Area|Line|Ref|Layout|Colour):\s*(.*?)(?=\s*(?:\/\/|\|)|$)/gi)].map(m=>[m[1].toLowerCase(),m[2].trim()]));
+  const fields=Object.fromEntries([...String(value||'').matchAll(/(?:^|\/\/|\|)\s*(Title|Area|Line|Ref|Layout|Colour|Design):\s*(.*?)(?=\s*(?:\/\/|\|)|$)/gi)].map(m=>[m[1].toLowerCase(),m[2].trim()]));
   return point && fields.title && fields.area ? {...fields,lat:Number(point[1]),lon:Number(point[2])} : null;
 }
 // Same Pillow L conversion, 1% autocontrast LUT and three-stop palette as the print.
@@ -42,6 +54,10 @@ export const YS_LIMITS = Object.freeze({address: 80, details: 200, title: 24, ar
 // both showing the identical ground box, 368 m wide and 196.09 m tall (3.8043 units per metre), centred on the buyer's point. Ring: 26 m outer radius, stroke inside it.
 const GRID = {w: 1800, h: 2400}, PHOTO = {w: 1400, h: 746};
 const GROUND_W = 368, GROUND_H = GROUND_W * PHOTO.h / PHOTO.w, RING = 26, RING_STROKE = 8;
+// The Atlas sheet (V4) cuts a different ground box: photos 1272 : 760 units, single photo 1564 tall, same 368 m width (the same numbers as the 1979 page).
+const PHOTO_V4 = {w: 1272, h: 760, onlyH: 1564}, GROUND_H_V4 = GROUND_W * PHOTO_V4.h / PHOTO_V4.w, GROUND_ONLY_H_V4 = GROUND_W * PHOTO_V4.onlyH / PHOTO_V4.w;
+const SCREEN_V4 = [720, Math.round(720 * PHOTO_V4.h / PHOTO_V4.w)], SCREEN_ONLY_H_V4 = Math.round(720 * PHOTO_V4.onlyH / PHOTO_V4.w);
+const GRID_V4 = {tx: {coordN: 1901, coordE: 1941, title: 1949, area: 2040, line: 2116}};
 const SCREEN_PX = [720, 384];   // WMS pixels per photo on screen, the 1400 : 746 shape (the print asks for 2756 x 1468). 720 since 24 Oct 2026
                                  // (Yusuf: protect the preview): sharp on a phone, about 80 dpi if a screenshot is printed at 30 x 40 cm
 // Text block, baselines on the design grid, everything centred on x = 900. The two captions are letter-spaced (8 and 10 units); the generator centres the
@@ -85,6 +101,12 @@ export function wmsUrl(base, layer, cx, cy, w, h, pw, ph) {
 // Both photos ask for the same BBOX and the same pixel size: only the layer differs.
 export const url1928 = (lat, lon, only = false) => { const [x, y] = utm33(lat, lon); return wmsUrl(WMS_1928, LAYER_1928, x, y, GROUND_W, only ? GROUND_W * 1592 / 1400 : GROUND_H, SCREEN_PX[0], only ? Math.round(SCREEN_PX[0]*1592/1400) : SCREEN_PX[1]); };
 export const urlToday = (lat, lon) => { const [x, y] = utm33(lat, lon); return wmsUrl(WMS_TODAY, LAYER_TODAY, x, y, GROUND_W, GROUND_H, SCREEN_PX[0], SCREEN_PX[1]); };
+export const url1928Atlas = (lat, lon, only = false) => { const [x, y] = utm33(lat, lon); return wmsUrl(WMS_1928, LAYER_1928, x, y, GROUND_W, only ? GROUND_ONLY_H_V4 : GROUND_H_V4, SCREEN_V4[0], only ? SCREEN_ONLY_H_V4 : SCREEN_V4[1]); };
+export const urlTodayAtlas = (lat, lon) => { const [x, y] = utm33(lat, lon); return wmsUrl(WMS_TODAY, LAYER_TODAY, x, y, GROUND_W, GROUND_H_V4, SCREEN_V4[0], SCREEN_V4[1]); };
+export function movePointAtlas(lat, lon, fx, fy, only = false) {
+  const [cx, cy] = utm33(lat, lon);
+  return fromUtm33(cx + (fx - 0.5) * GROUND_W, cy + (0.5 - fy) * (only ? GROUND_ONLY_H_V4 : GROUND_H_V4), [lat, lon]).map(v => Math.round(v * 1e5) / 1e5);
+}
 // Pixel offset inside either displayed photo (fractions 0..1, origin top-left) to a new lat/lon. Both photos show the same ground box, so the maths is the same.
 export function movePoint(lat, lon, fx, fy, only = false) {
   const [cx, cy] = utm33(lat, lon);
@@ -327,10 +349,10 @@ export function spotFromPreview(preview) {
   const area = clean(preview?.area, YS_LIMITS.area);
   return {lat, lon, title, area, address: clean([title, area].filter(Boolean).join(', '), YS_LIMITS.address),
     format: preview?.format === 'digital' ? 'digital' : 'poster', size: ({'30x40': YS_SIZES[0], '45x60': YS_SIZES[1]})[preview?.size] || '',
-    paper: preview?.format !== 'digital' && YS_PAPERS.some(p => p.name === preview?.paper) ? preview.paper : '', layout:ysLayout(preview||{}),colour:ysColour(preview||{})};
+    paper: preview?.format !== 'digital' && YS_PAPERS.some(p => p.name === preview?.paper) ? preview.paper : '', layout:ysLayout(preview||{}),design:preview?.design==='atlas'&&ATLAS_OPTIONS?'atlas':undefined,colour:ysColour({colour:preview?.colour,design:preview?.design==='atlas'?'atlas':undefined})};
 }
 // What the preview-mail endpoint takes as `preview` (the server rounds and re-validates it; a house number is stripped there too).
-export const mailPreview = state => ({lat: Number(state.lat), lon: Number(state.lon), title: clean(state.title, YS_LIMITS.title).toUpperCase(), area: clean(state.area, YS_LIMITS.area),layout:ysLayout(state),colour:ysColour(state),
+export const mailPreview = state => ({lat: Number(state.lat), lon: Number(state.lon), title: clean(state.title, YS_LIMITS.title).toUpperCase(), area: clean(state.area, YS_LIMITS.area),layout:ysLayout(state),colour:ysColour(state),...(ysDesign(state)==='atlas'?{design:'atlas'}:{}),
   format: ysDigital(state) ? 'digital' : 'poster', size: ysDigital(state) ? '' : ysSize(state), paper: ysDigital(state) ? '' : ysPaper(state).name});
 export const MAIL_ENDPOINT = 'https://app.berlinwalk.com/api/download-lead?action=previewSubmit';
 // "Keep this picture" (24 Nov 2026). Button A, "Send me the picture", is the free service email and the main action (the solid button): nothing is stored for
@@ -585,7 +607,7 @@ export function buildCustomText(state, search) {
   const title = clean(state.title, YS_LIMITS.title).toUpperCase(), area = clean(state.area, YS_LIMITS.area), line = clean(state.line, YS_LIMITS.line);
   const [lat, lon] = [Number(state.lat), Number(state.lon)];
   // Compact delimiters preserve all printable text within Wix's actual 200-character limit.
-  const parts = [`Map point ${lat.toFixed(5)},${lon.toFixed(5)}`, `Title:${title}|Area:${area}`, ...(line ? [`Line:${line}`] : []), `Layout:${ysLayout(state)}`, `Colour:${ysColour(state)}`];
+  const parts = [`Map point ${lat.toFixed(5)},${lon.toFixed(5)}`, `Title:${title}|Area:${area}`, ...(line ? [`Line:${line}`] : []), `Layout:${ysLayout(state)}`, `Colour:${ysColour(state)}`, ...(ysDesign(state) === 'atlas' ? ['Design:atlas'] : [])];   // the Ref gives way when the 200 characters are full (the longest line without it is 199)
   if(new URLSearchParams(search??(typeof location!=='undefined'?location.search:'')).get('lang')==='de')parts.push('Lang:de');
   const journeyRef = typeof window !== 'undefined' && /^[a-z0-9]{6,16}$/.test(window.__bwStoreJourneyRef || '') ? `j${window.__bwStoreJourneyRef}` : '';
   const t1Ref = typeof window !== 'undefined' && /^t1[ab]$/.test(window.__bwYsT1Ref || '') ? window.__bwYsT1Ref : '';   // A/B test 1 arm (funnel.js); never set for a forced look
@@ -649,16 +671,22 @@ export function readyToCheck(state) {
 // The cart request itself still needs that yes, given once per spot in the confirm panel the add buttons open.
 export const readyToAdd = state => isHomes(state) ? homesReady(state) : readyToCheck(state) && state.seen === true;
 
+const ysGerman = () => { try { return new URLSearchParams(location.search).get('lang') === 'de'; } catch (e) { return false; } };
+const optionImage28 = (kind, layout) => new URL(`./assets/options/${kind}-${layout}${ysGerman() ? '-de' : ''}.jpg`, import.meta.url).href;
+const DESIGN_28 = () => (ysGerman()
+  ? {label: 'Design', classic: 'Klassisch', atlas: 'Atlas (wie 1979)', hint: 'Atlas: dasselbe Design wie der 1979-Druck, passend daneben.'}
+  : {label: 'Design', classic: 'Classic', atlas: 'Atlas (like 1979)', hint: 'Atlas: the same design as the 1979 print, to hang next to it.'});
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // One marker per photo, centred, in the photo's own 1400 x 746 units: the survey cross of make_print.ring() (26 Oct 2026, Yusuf picked it
 // over the yellow ring). Arms from 0.35 to 0.75 of the 26 m radius (98.91 units), cream 2.4 units on a dark 4.4-unit hairline, open centre.
-const CROSS_SVG = (() => {
-  const r = RING * PHOTO.w / GROUND_W, g = r * 0.35, L = r * 0.75, x = PHOTO.w / 2, y = PHOTO.h / 2;
+const crossSvg = (pw, ph, cls) => {
+  const r = RING * pw / GROUND_W, g = r * 0.35, L = r * 0.75, x = pw / 2, y = ph / 2;
   const arms = [[x - L, y, x - g, y], [x + g, y, x + L, y], [x, y - L, x, y - g], [x, y + g, x, y + L]].map(a => a.map(v => v.toFixed(2)));
   const draw = (stroke, w) => arms.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}"/>`).join('');
-  return `<svg class="ys-ring" viewBox="0 0 ${PHOTO.w} ${PHOTO.h}" aria-hidden="true">${draw('#141414', 4.4)}${draw('#FAF7EE', 2.4)}</svg>`;
-})();
-const RING_SVG = CROSS_SVG;
+  return `<svg class="${cls}" viewBox="0 0 ${pw} ${ph}" aria-hidden="true">${draw('#141414', 4.4)}${draw('#FAF7EE', 2.4)}</svg>`;
+};
+const CROSS_SVG = crossSvg(PHOTO.w, PHOTO.h, 'ys-ring ys-ring-c'), CROSS_SVG_V4 = crossSvg(PHOTO_V4.w, PHOTO_V4.h, 'ys-ring ys-ring-v4');   // the Atlas cross is cut for its own 1272 : 760 photo
+const RING_SVG = CROSS_SVG + CROSS_SVG_V4;
 // The preview is the print itself: a 30 x 40 cm sheet laid out on make_print.py's 1800 x 2400 design grid (CSS unit --u = 1/1800 of the sheet width; the words are SVG text on the same grid).
 // Title size follows the generator: 118 (96 above 16 letters), shrunk by 4 until it fits the 1400-unit width of the photos (never below 48).
 export const titleSize = title => (String(title || '').length <= 16 ? 118 : 96);
@@ -700,6 +728,11 @@ export function mountConfigurator(host, state, api) {
   if(isHomes(state)&&['framed','canvas'].includes(state.format))state.format='poster';
   if(isHomes(state))return mountHomes(host,state,api,{PRINT_OPTIONS,gradePixels,utm33,fromUtm33,wmsUrl,loadAerialImage,inBerlin,fromPhoton,addressLabel,titleFrom,areaFrom,YS_SIZES,YS_PAPERS,ysSize,ysPaper,ysPrice});
   const L = YS_LIMITS;
+  // Second design (7 Dec 2026): the row shows only when data/atlas-1928.json is on and the palette file loaded. A design in the state (link, preview mail) while the answer says off falls back to the 1928 design;
+  // before the answer is in (api.sw.known) the wish is kept so a link with ?design=atlas still lands on it.
+  const designOn = () => api.sw?.atlas1928 === true && !!ATLAS_OPTIONS;
+  const dropDesign = () => { if (state.design === 'atlas' && api.sw?.known === true && !designOn()) { state.design = undefined; state.colour = resolveClassicColour28(state.colour); return true; } return false; };
+  dropDesign();
   const currentPrice=state=>api.variantPrice?api.variantPrice(state):ysPrice(state);
   const showPrice=(el,amount)=>{if(el)el.innerHTML=api.priceHtml?api.priceHtml(amount,state):euro(amount);};
   const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
@@ -722,13 +755,38 @@ export function mountConfigurator(host, state, api) {
             <span class="ys-wm" aria-hidden="true"></span>
             <span class="ys-status" data-ys="status-today" role="status" hidden></span>
           </div>
-          <svg class="ys-type" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print">
+          <svg class="ys-type ys-type-classic" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print">
             <text class="ys-cap ys-cap-1928" x="${TX.cx + TX.track1928 / 2}" y="${TX.cap1928}">1928</text>
             <text class="ys-cap ys-cap-today" x="${TX.cx + TX.trackToday / 2}" y="${TX.capToday}">${new URLSearchParams(location.search).get('lang')==='de'?'HEUTE':'TODAY'}</text>
             <text class="ys-ptitle" data-ys="ptitle" x="${TX.cx}" y="${TX.title}"></text>
             <text class="ys-parea" data-ys="parea" x="${TX.cx}" y="${TX.area}"></text>
             <text class="ys-pcoords" data-ys="pcoords" x="${TX.cx}" y="${TX.coords}"></text>
             <text class="ys-pline" data-ys="pline" x="${TX.cx}" y="${TX.line}"></text>
+          </svg>
+          <svg class="ys-type ys-type-v4" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print" aria-hidden="true">
+            <g class="ys-v4-spine">
+              <text class="ys-v4-yr" x="118" y="294">19</text>
+              <text class="ys-v4-yr" x="118" y="452">28</text>
+              <rect class="ys-v4-bar" x="124" y="492" width="76" height="5"/>
+              <line class="ys-v4-axis ys-v4-axis-top" x1="132" y1="518" x2="132" y2="594"/>
+              <line class="ys-v4-axis ys-v4-axis-mid" x1="132" y1="622" x2="132" y2="970"/>
+              <line class="ys-v4-axis ys-v4-axis-low" x1="132" y1="998" x2="132" y2="1732"/>
+              <line class="ys-v4-axis ys-v4-axis-only" x1="132" y1="622" x2="132" y2="1732"/>
+              <rect class="ys-v4-dot-79" x="126" y="602" width="12" height="12"/>
+              <text class="ys-cap ys-cap-1928" x="154" y="616">1928</text>
+              <text class="ys-v4-sub" x="154" y="648">${ysGerman() ? 'LUFTBILD' : 'AERIAL'}</text>
+              <g class="ys-v4-today-mark">
+                <rect class="ys-v4-dot-td" x="126" y="978" width="12" height="12"/>
+                <text class="ys-cap ys-cap-today" x="154" y="992">${ysGerman() ? 'HEUTE' : 'TODAY'}</text>
+                <text class="ys-v4-sub" x="154" y="1024">${ysGerman() ? 'GLEICHER MASSSTAB' : 'SAME SCALE'}</text>
+              </g>
+            </g>
+            <text class="ys-pcoords ys-pcoords-n" data-ys="vpcoords-n" x="124" y="${GRID_V4.tx.coordN}"></text>
+            <text class="ys-pcoords ys-pcoords-e" data-ys="vpcoords-e" x="124" y="${GRID_V4.tx.coordE}"></text>
+            <line class="ys-v4-trule" x1="408" y1="1806" x2="1680" y2="1806"/>
+            <text class="ys-ptitle" data-ys="vptitle" x="408" y="${GRID_V4.tx.title}"></text>
+            <text class="ys-parea" data-ys="vparea" x="408" y="${GRID_V4.tx.area}"></text>
+            <text class="ys-pline" data-ys="vpline" x="408" y="${GRID_V4.tx.line}"></text>
           </svg>
           <button type="button" class="ys-words-tag" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
         </div>
@@ -773,8 +831,10 @@ export function mountConfigurator(host, state, api) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster','Poster',true],['framed','Framed',api.framed],['canvas','Canvas',api.canvas],['digital','Digital file',api.digital]].filter(([, ,available])=>available).map(([key,label])=>`<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format||'poster')===key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.entries(PRINT_OPTIONS.layouts).map(([key,name])=>`<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key===ysLayout(state)}"><img class="ys-layout-thumb" src="${new URL(`./assets/options/sepia-${key}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href}" alt="">${name}</button>`).join('')}</div></div>
-      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${optionNames(state).colour}</small></span><div class="ys-swatches" role="radiogroup" aria-label="Colour">${Object.entries(PRINT_OPTIONS.themes).map(([key,t])=>`<button type="button" role="radio" data-ys-colour="${key}" title="${esc(t.name)}" aria-label="${esc(t.name)}" aria-checked="${key===ysColour(state)}" style="--swatch:rgb(${t.mid.join(',')});--paper:rgb(${t.bg.join(',')})"><span aria-hidden="true"></span></button>`).join('')}</div></div>
+      <div class="ys-choice-row" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.entries(PRINT_OPTIONS.layouts).map(([key,name])=>`<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key===ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage28(ysDesign(state)==='atlas'?'atlas-mist':'sepia',key)}" alt="">${name}</button>`).join('')}</div></div>
+      ${ATLAS_OPTIONS?`<div class="ys-choice-row ys-design-row" data-ys="designrow" role="group" aria-label="${esc(DESIGN_28().label)}" ${designOn()?'':'hidden'}><span class="ys-label">${esc(DESIGN_28().label)}</span><div class="ys-layouts ys-designs" role="radiogroup" aria-label="${esc(DESIGN_28().label)}">${['classic','atlas'].map(key=>`<button type="button" role="radio" data-ys-design="${key}" aria-checked="${key===ysDesign(state)}">${esc(DESIGN_28()[key])}</button>`).join('')}</div></div>
+      <p class="ys-hint ys-design-hint" data-ys="designhint" ${designOn()?'':'hidden'}>${esc(DESIGN_28().hint)}</p>`:''}
+      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${optionNames(state).colour}</small></span>${[['classic',PRINT_OPTIONS.themes],...(ATLAS_OPTIONS?[['atlas',ATLAS_OPTIONS.themes]]:[])].map(([design,themes])=>`<div class="ys-swatches${design==='atlas'?' ys-swatches-1979':''}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design===ysDesign(state)?'':'hidden'}>${Object.entries(themes).map(([key,t])=>`<button type="button" role="radio" data-ys-colour="${key}" title="${esc(t.name)}" aria-label="${esc(t.name)}" aria-checked="${design===ysDesign(state)&&key===ysColour(state)}" style="--swatch:rgb(${(design==='atlas'?t.main:t.mid).join(',')});--paper:rgb(${t.bg.join(',')})${design==='atlas'?`;--accent:rgb(${t.accent.join(',')})`:''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
         <div class="ys-options-body">
@@ -948,6 +1008,16 @@ export function mountConfigurator(host, state, api) {
     ptitle.style.setProperty('--fs', size);
     const width = () => { try { return ptitle.getComputedTextLength(); } catch { return 0; } };   // 0 while the sheet is not rendered
     while (size > 48 && width() > PHOTO.w) { size -= 4; ptitle.style.setProperty('--fs', size); }
+    // The Atlas sheet's own words (same texts, its own places): the title starts at 98 and shrinks in steps of 2 until it fits 1272 units; the point is split over two lines.
+    const vt = $('vptitle'), n5 = v => Number(Number(v).toFixed(5));
+    vt.textContent = ptitle.textContent; $('vparea').textContent = parea.textContent; $('vpline').textContent = line;
+    const finite = Number.isFinite(Number(state.lat)) && Number.isFinite(Number(state.lon));
+    $('vpcoords-n').textContent = finite ? `${n5(state.lat).toFixed(4)}° N` : ''; $('vpcoords-e').textContent = finite ? `${n5(state.lon).toFixed(4)}° E` : '';
+    if (ysDesign(state) === 'atlas') {
+      let vsize = 98; vt.style.setProperty('--fs', vsize);
+      const vwidth = () => { try { return vt.getComputedTextLength(); } catch { return 0; } };
+      while (vsize > 44 && vwidth() > PHOTO_V4.w) { vsize -= 2; vt.style.setProperty('--fs', vsize); }
+    }
     paintWallPrint();
   }
   const rawPhotos=new Map();
@@ -956,35 +1026,54 @@ export function mountConfigurator(host, state, api) {
     const slot=$(layer==='archive'?'photo-1928':'photo-today');
     let canvas=slot.querySelector('canvas');if(!canvas){canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');slot.querySelector('img').after(canvas);}
     canvas.width=data.width;canvas.height=data.height;
-    canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data,PRINT_OPTIONS.themes[ysColour(state)],layer==='archive'),data.width,data.height),0,0);
+    canvas.getContext('2d').putImageData(new ImageData(gradePixels(data.data,ysThemes(state)[ysColour(state)],layer==='archive'),data.width,data.height),0,0);
   }
   function capturePhoto(layer) {
     const img=$(layer==='archive'?'photo-1928':'photo-today').querySelector('img'),c=document.createElement('canvas');
     c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);rawPhotos.set(layer,ctx.getImageData(0,0,c.width,c.height));paintPhoto(layer);
   }
   function paintOptions() {
-    const only=ysLayout(state)==='1928-only',t=PRINT_OPTIONS.themes[ysColour(state)],sheet=$('sheet');
-    sheet.dataset.layout=ysLayout(state);sheet.dataset.colour=ysColour(state);
-    for(const key of ['bg','main','ink','grey','key'])sheet.style.setProperty('--print-'+key,`rgb(${t[key].join(',')})`);
+    const only=ysLayout(state)==='1928-only',design=ysDesign(state),atlas=design==='atlas',t=ysThemes(state)[ysColour(state)],sheet=$('sheet');
+    sheet.dataset.layout=ysLayout(state);sheet.dataset.colour=ysColour(state);sheet.dataset.design=design;
+    sheet.classList.toggle('ys-sheet-v4',atlas);
+    for(const key of ['bg','main','ink','grey','key','accent'])if(t[key])sheet.style.setProperty('--print-'+key,`rgb(${t[key].join(',')})`);
+    if(t.titleRule){sheet.style.setProperty('--print-trule',`rgb(${t.titleRule.join(',')})`);sheet.style.setProperty('--print-trule-w',String(t.titleRuleW));}
+    host.querySelectorAll('.ys-words-tag').forEach(tag=>tag.classList.toggle('ys-words-tag-v4',atlas));
+    $('example')?.classList.toggle('ys-sample-v4',atlas);
+    host.querySelectorAll('[data-ys-design]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.ysDesign===design)));
+    host.querySelectorAll('[data-ys-swatches]').forEach(group=>{group.hidden=group.dataset.ysSwatches!==design;});
+    host.querySelectorAll('[data-ys-thumb]').forEach(img=>{img.src=optionImage28(atlas?'atlas-mist':'sepia',img.dataset.ysThumb);});
     host.querySelectorAll('[data-ys-layout]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.ysLayout===ysLayout(state))));
     host.querySelectorAll('[data-ys-colour]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.ysColour===ysColour(state))));
     $('colourname').textContent=optionNames(state).colour;
     const cap=host.querySelector('.ys-cap-1928');cap.setAttribute('y',only?TX.capToday:TX.cap1928);
     $('photo-today').hidden=only;host.querySelector('.ys-cap-today').style.display=only?'none':'';
-    const cross=$('photo-1928').querySelector('.ys-ring');cross.setAttribute('viewBox',only?'0 -423 1400 1592':'0 0 1400 746');
+    const cross=$('photo-1928').querySelector('.ys-ring-c');cross.setAttribute('viewBox',only?'0 -423 1400 1592':'0 0 1400 746');
+    $('photo-1928').querySelector('.ys-ring-v4').setAttribute('viewBox',only?`0 -402 ${PHOTO_V4.w} ${PHOTO_V4.onlyH}`:`0 0 ${PHOTO_V4.w} ${PHOTO_V4.h}`);
     for(const layer of rawPhotos.keys())paintPhoto(layer);
     $('caption').textContent=captionFor(state,!!state.lat);
-    if(!state.lat)$('example').querySelector('img').src=ysColour(state)==='sepia'&&ysLayout(state)==='then-now'?api.sample:new URL(`./assets/options/${ysColour(state)}-${ysLayout(state)}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href;
+    if(!state.lat)$('example').querySelector('img').src=atlas?optionImage28('atlas-'+ysColour(state),ysLayout(state)):ysColour(state)==='sepia'&&ysLayout(state)==='then-now'?api.sample:new URL(`./assets/options/${ysColour(state)}-${ysLayout(state)}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href;
+    if(state.lat)paintWords();
     paintWallPrint();
     eraGrade();
   }
   host.querySelectorAll('[data-ys-layout]').forEach(b=>b.addEventListener('click',()=>{if(state.layout===b.dataset.ysLayout)return;state.layout=b.dataset.ysLayout;state.seen=false;state.confirming=null;api.track?.('layout-'+state.layout);paintOptions();if(state.lat)showPoint(true);}));
   host.querySelectorAll('[data-ys-colour]').forEach(b=>b.addEventListener('click',()=>{if(state.colour===b.dataset.ysColour)return;state.colour=b.dataset.ysColour;api.track?.('colour-'+state.colour);paintOptions();}));
+  // Design row (7 Dec 2026): Classic (the 1928 sheet, default) or Atlas (like 1979). The photos are loaded again, because the two sheets cut different ground boxes (1400 : 746 against 1272 : 760).
+  host.querySelectorAll('[data-ys-design]').forEach(button=>button.addEventListener('click',()=>{
+    const next=button.dataset.ysDesign==='atlas'?'atlas':'classic';
+    if(ysDesign(state)===next||!designOn())return;
+    state.design=next==='atlas'?'atlas':undefined;
+    state.colour=next==='atlas'?resolveAtlasColour28(state.colour):resolveClassicColour28(state.colour);
+    api.track?.('design-'+next);
+    paintOptions();paintAddFile();
+    if(state.lat)showPoint(true);
+  }));
   queueMicrotask(paintOptions);
   // The sheet's fonts (DM Serif Display, Space Grotesk, IBM Plex Mono) are only fetched when first needed; once they are in, the title is fitted again (a fallback font measures differently).
   let fontsReady = null;
   const ensureFonts = () => {
-    if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 118px 'DM Serif Display'", 'POTSDAMER PLATZ'], ["600 28px 'Space Grotesk'", '1928 TODAY'], ["300 40px 'Space Grotesk'", 'Berlin'], ["500 42px 'Space Grotesk'", 'Berlin'], ["400 30px 'IBM Plex Mono'", '52.5098° N, 13.3756° E']]
+    if (!fontsReady) fontsReady = (document.fonts?.load ? Promise.all([["400 118px 'DM Serif Display'", 'POTSDAMER PLATZ'], ["600 28px 'Space Grotesk'", '1928 TODAY'], ["300 40px 'Space Grotesk'", 'Berlin'], ["500 42px 'Space Grotesk'", 'Berlin'], ["400 30px 'IBM Plex Mono'", '52.5098° N, 13.3756° E'], ...(ATLAS_OPTIONS ? [["400 98px 'Wobby'", 'CHAMISSOPLATZ'], ["700 164px 'Wobby'", '1928'], ["400 38px 'Space Grotesk'", 'Berlin'], ["500 40px 'Space Grotesk'", 'Berlin'], ["600 23px 'IBM Plex Mono'", '1928 TODAY'], ["400 22px 'IBM Plex Mono'", '52.4890° N 13.3921° E']] : [])]
       .map(([face, text]) => document.fonts.load(face, text))).catch(() => []) : Promise.resolve([])).then(() => { if (host.isConnected && state.lat) paintWords(); });
     return fontsReady;
   };
@@ -1038,7 +1127,7 @@ export function mountConfigurator(host, state, api) {
     };
     const cancel = layers.map(layer => loadAerialPhoto({
       slot: $(layer === 'archive' ? 'photo-1928' : 'photo-today'),
-      url: layer === 'archive' ? url1928(state.lat, state.lon, ysLayout(state)==='1928-only') : urlToday(state.lat, state.lon),
+      url: ysDesign(state) === 'atlas' ? (layer === 'archive' ? url1928Atlas(state.lat, state.lon, ysLayout(state)==='1928-only') : urlTodayAtlas(state.lat, state.lon)) : layer === 'archive' ? url1928(state.lat, state.lon, ysLayout(state)==='1928-only') : urlToday(state.lat, state.lon),
       layer, valid, track: step => { if (/^photo(?:archive|today)failed$/.test(step) && valid()) { api.wallBroken = true; paintWall(); } api.track?.(step); }, status: layer === 'archive' ? setStatus : setStatusToday,
       loaded: () => both(layer),
     }));
@@ -1151,7 +1240,7 @@ export function mountConfigurator(host, state, api) {
     $(name).addEventListener('click', event => {
       if (!state.lat) return;
       const box = $(name).querySelector('img').getBoundingClientRect(); if (!box.width || !box.height) return;
-      const [lat, lon] = movePoint(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name==='photo-1928' && ysLayout(state)==='1928-only');
+      const [lat, lon] = (ysDesign(state) === 'atlas' ? movePointAtlas : movePoint)(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name==='photo-1928' && ysLayout(state)==='1928-only');
       if (!inBerlin(lat, lon)) return;
       state.lat = lat; state.lon = lon; showPoint(false);
     });
@@ -1268,7 +1357,8 @@ export function mountConfigurator(host, state, api) {
         state.finderPoint = {lat: spot.lat, lon: spot.lon};
         api.scrollSheet = Date.now();
       } else {
-        Object.assign(state, {format: spot.format, layout: spot.layout, colour: spot.colour, size: spot.size || state.size, paper: spot.paper || state.paper});
+        Object.assign(state, {format: spot.format, layout: spot.layout, colour: spot.colour, design: spot.design, size: spot.size || state.size, paper: spot.paper || state.paper});
+        dropDesign(); paintOptions();
       }
       api.track?.(fromFinder ? 'finder-restored' : 'restored');
       if (!host.isConnected) { api.remount?.(); return; }
@@ -1290,7 +1380,7 @@ export function mountConfigurator(host, state, api) {
   function eraGrade() {   // the sheet's own colour grade, the way the 1979 page draws its old photo
     const canvas = eraPanel?.querySelector('canvas'); if (!eraRaw || !canvas) return;
     canvas.width = eraRaw.width; canvas.height = eraRaw.height;
-    canvas.getContext('2d').putImageData(new ImageData(gradePixels(eraRaw.data, PRINT_OPTIONS.themes[ysColour(state)], true), eraRaw.width, eraRaw.height), 0, 0);
+    canvas.getContext('2d').putImageData(new ImageData(gradePixels(eraRaw.data, ysThemes(state)[ysColour(state)], true), eraRaw.width, eraRaw.height), 0, 0);
   }
   function eraBuild(tapped) {
     const german = mailLocale() === 'de', holder = document.createElement('div');
@@ -1334,7 +1424,16 @@ export function mountConfigurator(host, state, api) {
     const panels = [...host.querySelectorAll('[data-ys-confirm]')];
     syncAddFile(host, state, api, panels.map(el => ({el, before: el.querySelector('.ys-confirm-row')})), () => panels.some(panel => !panel.hidden));
   }
-  api.swPaint = () => { if (!host.isConnected) return; paintAddFile(); eraRefresh(); };
+  // The design row follows data/atlas-1928.json (api.sw, filled in after the first paint). Switched off while a design is chosen: back to the 1928 design and the photos of its box.
+  const paintDesignRow = () => {
+    const on = designOn();
+    const row = $('designrow'), hint = $('designhint');
+    if (row) row.hidden = !on; if (hint) hint.hidden = !on;
+    const changed = dropDesign();
+    paintOptions();
+    if (changed && state.lat) showPoint(true);
+  };
+  api.swPaint = () => { if (!host.isConnected) return; paintDesignRow(); paintAddFile(); eraRefresh(); };
   const emailedToken = !state.lat && !api.restoreDone ? takePreviewToken() : '';
   if (!state.lat && !api.restoreDone && (emailedToken || api.finderPreview)) {
     api.restoreDone = true;
