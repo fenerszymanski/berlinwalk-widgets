@@ -46,7 +46,13 @@
   const TREE_DIGITAL_ID='af75397e-0108-0800-28ca-ed67356534a8';
   const CALENDAR_LISTED=true;   // Yusuf 13 Nov 2026: "şimdi bunu store'da, menüde vs nerede gerekli varsa koyalım" (12 Nov it was direct link only)
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if (['de-product-assistant.js', 'de-product-assistant.css', 'data/assistant-config.json'].includes(value)) {
+      const deAssistantAsset = new URL(value, base);
+      deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261206-v1');
+      return deAssistantAsset.href;
+    }
     // 6 Dec 2026, DE store audit fixes: German tree card image on ?tab=print, German <title>/meta, Bildnachweise, World Clock in empty cart, @alt translations, and /de/ + www. URLs.
     if (['design2.js', 'data/de-store.json'].includes(value)) {
       const deStoreAuditAsset = new URL(value, base);
@@ -2447,7 +2453,62 @@
       dialog.addEventListener('close',()=>{this.shadowRoot.querySelector(`[data-action="add"][data-product="${this.lastAddedId||''}"]`)?.focus({preventScroll:true});});
       if(open&&this.revealed)dialog.showModal();
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
-      this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();
+      this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
+    }
+    deAssistantContext() {
+      const route=this.skeletonRoute();
+      return {pathname:location.pathname,productId:this.context?.productId||route.productId||'',german:this.campaignGerman()};
+    }
+    deAssistantViewport() {
+      const root=[...this.shadowRoot.children].find(n=>n.classList?.contains('bw-da-root'));
+      if(!root)return;
+      root.dataset.buyBarOpen=this.shadowRoot.querySelector('.buy-bar:not([hidden])')?'true':'false';
+      root.dataset.cartDrawerOpen=this.shadowRoot.querySelector('dialog.drawer[open]')?'true':'false';
+    }
+    syncDeAssistant() {
+      if(this.deAssistantCssLink&&!this.deAssistantCssLink.isConnected)this.shadowRoot.prepend(this.deAssistantCssLink);
+      if(this.deAssistantRoot&&!this.deAssistantRoot.isConnected)this.shadowRoot.append(this.deAssistantRoot);
+      if(this.deAssistantUi){this.deAssistantUi.sync();this.deAssistantViewport();return;}
+      const ctx=this.deAssistantContext(),mode=this.context?.mode||this.skeletonRoute().mode;
+      const eligible=ctx.german&&mode==='product'&&DE_ASSISTANT_SLUG_RE.test(ctx.pathname);
+      const existing=this.deAssistantRoot||[...this.shadowRoot.children].find(n=>n.classList?.contains('bw-da-root'));
+      if(!eligible){if(existing)existing.hidden=true;return;}
+      if(!this.deAssistantCfgAsked){
+        this.deAssistantCfgAsked=true;
+        fetch(asset('data/assistant-config.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(cfg=>{
+          if(!this.isConnected||cfg?.enabled!==true)return;
+          this.deAssistantConfig=cfg;
+          this.syncDeAssistant();
+        });
+        return;
+      }
+      if(!this.deAssistantConfig||this.deAssistantConfig.enabled!==true)return;
+      if(existing){this.deAssistantRoot=existing;if(!existing.isConnected)this.shadowRoot.append(existing);existing.hidden=false;this.deAssistantViewport();return;}
+      const root=document.createElement('div');
+      root.className='bw-da-root';
+      root.innerHTML='<style>.bw-da-root{position:fixed;right:20px;bottom:20px;z-index:25}.bw-da-root[hidden],.bw-da-root[data-cart-drawer-open="true"]{display:none!important}.bw-da-launcher{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 11px;border:0;border-radius:999px;background:#123D18;color:#FAFAF5;font:600 14px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(18,61,24,.28),0 2px 6px rgba(18,61,24,.18);cursor:pointer}.bw-da-launcher-dot{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#FFE600;color:#123D18}.bw-da-launcher-dot::before{content:"?";font:700 14px/1 system-ui,sans-serif}@media(max-width:740px){.bw-da-root{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.bw-da-root[data-buy-bar-open="true"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}</style><button type="button" class="bw-da-launcher" data-da-open aria-expanded="false" aria-label="Produktassistent öffnen: Frage zum Druck?"><span class="bw-da-launcher-dot" aria-hidden="true"></span><span>Frage zum Druck?</span></button>';
+      this.deAssistantRoot=root;
+      this.shadowRoot.append(root);
+      this.deAssistantViewport();
+      root.querySelector('[data-da-open]')?.addEventListener('click', async ()=>{
+        if(this.deAssistantLoading||this.deAssistantUi)return;
+        this.deAssistantLoading=true;
+        try{
+          const mod=await import(asset('de-product-assistant.js'));
+          let routes=this.deliveryRoutes||null;
+          if(!routes){try{const rr=await fetch(asset('data/delivery-routes.json'));if(rr.ok)routes=this.deliveryRoutes=await rr.json();}catch{}}
+          this.deAssistantUi=mod.mountDeProductAssistant({
+            shadowRoot:this.shadowRoot,
+            cssHref:asset('de-product-assistant.css'),
+            getContext:()=>this.deAssistantContext(),
+            config:this.deAssistantConfig,
+            deliveryRoutes:routes,
+          });
+          this.deAssistantRoot=this.deAssistantUi?.root||root;
+          this.deAssistantCssLink=this.deAssistantUi?.cssLink||null;
+          this.deAssistantUi?.openPanel();
+        }finally{this.deAssistantLoading=false;}
+      },{once:true});
     }
     // A data-inview video plays muted only while half of it is on screen and the tab is visible; it pauses when scrolled away or the tab is hidden.
     watchStageVideo() {
@@ -2550,7 +2611,7 @@
           on=r.height>0&&(r.top>h-8||r.bottom<0)&&end>h&&clearOfDialog;
         }
       }
-      if(!on){if(bar&&!bar.hidden){bar.hidden=true;bar.setAttribute('aria-hidden','true');}return;}
+      if(!on){if(bar&&!bar.hidden){bar.hidden=true;bar.setAttribute('aria-hidden','true');}this.deAssistantViewport?.();return;}
       if(!bar){bar=document.createElement('div');bar.className='buy-bar';bar.hidden=true;bar.innerHTML='<div class="buy-bar-text"><strong data-buy-bar-name></strong><span data-buy-bar-price></span></div><button class="primary" type="button" data-action="buy-bar"></button>';this.shadowRoot.append(bar);this.buyBarText={};}
       // During a sale the title price is a block (badge, struck price, new price, 30-day note). As one line of text it was cut off in the bar before the price
       // ("Black Friday · until Monday 30 Novem…", seen 28 Nov 2026). The bar shows the charged price first, then the sale's name; the full sale line stays at the title.
@@ -2560,6 +2621,7 @@
       const set=(key,node,value)=>{if(node&&this.buyBarText[key]!==value){this.buyBarText[key]=value;node.textContent=value;}};
       set('name',bar.querySelector('[data-buy-bar-name]'),name);set('price',bar.querySelector('[data-buy-bar-price]'),price);set('label',bar.querySelector('[data-action="buy-bar"]'),target.label);
       if(bar.hidden){bar.hidden=false;bar.removeAttribute('aria-hidden');}
+      this.deAssistantViewport?.();
     }
     buyBarTap() {
       const target=this.buyBarTarget();if(!target)return;

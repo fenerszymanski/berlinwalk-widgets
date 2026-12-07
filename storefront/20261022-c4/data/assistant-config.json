@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "endpoint": "https://app.berlinwalk.com/api/store-assistant",
+  "privacyUrl": "https://www.walkofberlin.com/de/privacy-policy",
+  "products": {
+    "your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm": {
+      "family": "1928",
+      "format": "poster",
+      "productId": "8aaf5412-7f21-42c7-acfb-85dd8417d68c",
+      "titleDe": "Deine Berliner Straße 1928"
+    },
+    "your-berlin-street-in-1928-framed-print": {
+      "family": "1928",
+      "format": "framed",
+      "productId": "33c1b670-fadc-4bcf-a1a5-82cc14b668ea",
+      "titleDe": "Deine Berliner Straße 1928 (Gerahmt)"
+    },
+    "your-berlin-street-in-1928-canvas-print": {
+      "family": "1928",
+      "format": "canvas",
+      "productId": "6cf293bb-ae66-4cc0-a028-e6c08a15b325",
+      "titleDe": "Deine Berliner Straße 1928 (Leinwand)"
+    },
+    "your-berlin-street-in-1928-digital-file": {
+      "family": "1928",
+      "format": "digital",
+      "productId": "9b6fbecf-32e4-27dc-f3e6-9c887fe7f495",
+      "titleDe": "Deine Berliner Straße 1928 (Digital)"
+    },
+    "your-berlin-homes-in-1928-personalised-aerial-print": {
+      "family": "1928",
+      "format": "poster",
+      "productId": "86b55ab4-f8d4-4720-9763-5ee20f5cc0ac",
+      "titleDe": "Mehrere Berliner Adressen 1928"
+    },
+    "your-berlin-homes-in-1928-digital-file": {
+      "family": "1928",
+      "format": "digital",
+      "productId": "64a55858-b960-02d7-53b5-7f6761c19957",
+      "titleDe": "Mehrere Berliner Adressen 1928 (Digital)"
+    },
+    "your-west-berlin-street-in-1979-personalised-aerial-print": {
+      "family": "1979",
+      "format": "poster",
+      "productId": "923c7a4c-93fe-460a-8e53-1ef546906021",
+      "titleDe": "Deine West-Berliner Straße 1979"
+    },
+    "your-west-berlin-street-in-1979-framed-print": {
+      "family": "1979",
+      "format": "framed",
+      "productId": "c438afb4-ad5d-4e9e-a2b3-280c29eb80de",
+      "titleDe": "Deine West-Berliner Straße 1979 (Gerahmt)"
+    },
+    "your-west-berlin-street-in-1979-canvas-print": {
+      "family": "1979",
+      "format": "canvas",
+      "productId": "0f55e7a9-de79-436e-8b57-bc5c8f2e1892",
+      "titleDe": "Deine West-Berliner Straße 1979 (Leinwand)"
+    },
+    "your-west-berlin-street-in-1979-digital-file": {
+      "family": "1979",
+      "format": "digital",
+      "productId": "f26c918b-d0cf-1089-2e1d-853bd7190129",
+      "titleDe": "Deine West-Berliner Straße 1979 (Digital)"
+    },
+    "what-these-walls-have-seen-personalised-house-print": {
+      "family": "house",
+      "format": "poster",
+      "productId": "25bc8435-341a-4abf-8341-ca64dfbe1b75",
+      "titleDe": "Wenn Wände reden könnten"
+    },
+    "what-these-walls-have-seen-digital-file": {
+      "family": "house",
+      "format": "digital",
+      "productId": "ec193a7d-99dc-006e-674f-8b94a7c9cf06",
+      "titleDe": "Wenn Wände reden könnten (Digital)"
+    },
+    "your-berlin-tree": {
+      "family": "tree",
+      "format": "poster",
+      "productId": "5c17c7f9-fc58-4004-b499-e6f359e6bab7",
+      "titleDe": "Dein Berliner Baum"
+    },
+    "your-berlin-tree-framed-print": {
+      "family": "tree",
+      "format": "framed",
+      "productId": "1ee96867-9969-4bf4-ace5-8807b8b7362d",
+      "titleDe": "Dein Berliner Baum (Gerahmt)"
+    },
+    "your-berlin-tree-digital-file": {
+      "family": "tree",
+      "format": "digital",
+      "productId": "af75397e-0108-0800-28ca-ed67356534a8",
+      "titleDe": "Dein Berliner Baum (Digital)"
+    }
+  }
+}
