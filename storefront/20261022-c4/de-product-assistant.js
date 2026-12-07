@@ -535,6 +535,7 @@ export function mountDeProductAssistant({
       state.open = true;
       state.animateIn = true;
       state.openedAtMs = Date.now();
+      measure('chat-open'); // the first open comes from the storefront launcher through here (7 Dec 2026: it was never counted)
       render();
       void ensureSession().catch(() => {});
     },
