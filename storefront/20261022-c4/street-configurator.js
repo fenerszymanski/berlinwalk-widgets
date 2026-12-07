@@ -15,7 +15,7 @@ const ATLAS_TWIN_28 = Object.freeze({sepia: 'mist', bw: 'white', cream: 'linen',
 const CLASSIC_TWIN_28 = Object.freeze({mist: 'sepia', white: 'bw', linen: 'cream', navy: 'dark'});
 export const resolveAtlasColour28 = value => { const key = String(value || '').trim().toLowerCase(); return ATLAS_COLOURS_28.includes(key) ? key : ATLAS_TWIN_28[key] || 'mist'; };
 export const resolveClassicColour28 = value => { const key = String(value || '').trim().toLowerCase(); return Object.hasOwn(PRINT_OPTIONS.themes, key) ? key : CLASSIC_TWIN_28[key] || 'sepia'; };
-export const ysDesign = state => (state?.design === 'atlas' && ATLAS_OPTIONS ? 'atlas' : 'classic');
+export const ysDesign = state => (state?.design === 'atlas' && ATLAS_OPTIONS && !isHomes(state) ? 'atlas' : 'classic');
 export const ysThemes = state => (ysDesign(state) === 'atlas' ? ATLAS_OPTIONS : PRINT_OPTIONS).themes;
 export const ysColour = state => (ysDesign(state) === 'atlas' ? resolveAtlasColour28(state.colour) : Object.hasOwn(PRINT_OPTIONS.themes,state.colour) ? state.colour : 'sepia');
 export const optionNames = (state, german = false) => ({layout:PRINT_OPTIONS.layouts[ysLayout(state)], colour:ysThemes(state)[ysColour(state)].name, ...(ysDesign(state) === 'atlas' ? {design: german ? 'Atlas (wie 1979)' : 'Atlas (like 1979)'} : {})});
@@ -726,6 +726,8 @@ const confirmHtml = where => `<div class="ys-confirm" data-ys-confirm="${where}"
 export function mountConfigurator(host, state, api) {
   api.homesCleanup?.();
   if(isHomes(state)&&['framed','canvas'].includes(state.format))state.format='poster';
+  // The Homes print exists in the 1928 design only (7 Dec 2026): an Atlas choice is dropped here and its colour goes to the 1928 twin. Without this the Homes sheet looked up an Atlas colour in the 1928 palette and the page fell over.
+  if(isHomes(state)){state.design=undefined;state.colour=resolveClassicColour28(state.colour);}
   if(isHomes(state))return mountHomes(host,state,api,{PRINT_OPTIONS,gradePixels,utm33,fromUtm33,wmsUrl,loadAerialImage,inBerlin,fromPhoton,addressLabel,titleFrom,areaFrom,YS_SIZES,YS_PAPERS,ysSize,ysPaper,ysPrice});
   const L = YS_LIMITS;
   // Second design (7 Dec 2026): the row shows only when data/atlas-1928.json is on and the palette file loaded. A design in the state (link, preview mail) while the answer says off falls back to the 1928 design;
