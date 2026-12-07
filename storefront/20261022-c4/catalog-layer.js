@@ -65,7 +65,7 @@ export function apparelMedia(product, color = product?.apparelMedia?.defaultColo
 
 // The current bridge projects native Size/Color description lines to customText.
 // Also accept raw/native option and variant identities when a caller retains them.
-// Missing or conflicting evidence is deliberately not the product's default Color.
+// Color-selectable products require exact line evidence to choose their image.
 export function apparelCartMedia(product, line, native) {
   if (product?.group !== 'apparel' || !product.apparelMedia) return null;
   const colors = new Set();
@@ -78,6 +78,8 @@ export function apparelCartMedia(product, line, native) {
     const variant = list(native?.variants).find(row => [row.variantId, row.id, row._id].includes(variantId));
     add(variant?.choices?.Color);
   }
+  if (!colors.size && product.apparelKind === 'standalone-tee' &&
+      Object.keys(product.apparelMedia.colors || {}).length === 1) return apparelMedia(product);
   return apparelMedia(product, colors.size === 1 ? [...colors][0] : null);
 }
 
