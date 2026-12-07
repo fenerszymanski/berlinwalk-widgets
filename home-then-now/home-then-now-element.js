@@ -8,7 +8,7 @@
   'use strict';
 
   const DATA = {
-    "release": "home-then-now-20261207-1979-tree",
+    "release": "home-then-now-20261207-no-calendar",
     "hero": {
       "img1928": "assets/hero-1928.webp",
       "imgToday": "assets/hero-today.webp",
@@ -132,10 +132,10 @@
         "img": "assets/door-1928.webp"
       },
       {
-        "name": "2027 calendars",
-        "line": "Your own places, or one district a month",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=calendar",
-        "img": "assets/door-calendar.webp"
+        "name": "Your Berlin tree",
+        "line": "A real street tree from your birth year",
+        "href": "https://www.walkofberlin.com/product-page/your-berlin-tree",
+        "img": "assets/door-tree.webp"
       },
       {
         "name": "Audio walks",
@@ -302,13 +302,6 @@
         "url": "https://www.walkofberlin.com/post/berlin-club-dress-codes-by-venue"
       },
       {
-        "what": "Dein Berlin 2027 calendar preview: Chamissoplatz from above, about 1928 and 2026",
-        "creator": "Geoportal Berlin (aerial photographs), calendar design my own",
-        "source": "Cropped, shown on a drawn wall",
-        "licence": "Datenlizenz Deutschland Zero 2.0",
-        "url": ""
-      },
-      {
         "what": "Christmas Markets tile: Gendarmenmarkt at dusk",
         "creator": "Adobe Stock 311145723",
         "source": "Cropped",
@@ -337,15 +330,6 @@
         "url": ""
       }
     ],
-    "calFeature": {
-      "name": "Dein Berlin 2027",
-      "eyebrow": "NEW FOR 2027 · MADE WITH YOUR PLACES",
-      "line": "A wall calendar of your own Berlin places. Every month shows one of them from above, about 1928 and today. Preview all twelve months before you order.",
-      "cta": "Make your calendar",
-      "href": "https://www.walkofberlin.com/product-page/dein-berlin-2027-personalised-wall-calendar",
-      "img": "assets/cal-feature.webp",
-      "alt": "Illustrated preview of the Dein Berlin 2027 wall calendar on a wall, open at January with Chamissoplatz from above in 1928 and today"
-    },
     "slides": [
       {
         "key": "1928",
@@ -631,7 +615,7 @@
         ]
       }
     },
-    "slidesNote": "7 Dec 2026 (Yusuf: \"calendars, audio walks şimdilik kalksın, daha popüler ürünlerimiz 1979 ve ağaç ürünü gelsin\"): Calendars and Audio walks slides out (copy in git history, commit before this one), Berlin tree and 1979 in, right after 1928."
+    "slidesNote": "7 Dec 2026 (Yusuf: \"calendars, audio walks şimdilik kalksın, daha popüler ürünlerimiz 1979 ve ağaç ürünü gelsin\"): Calendars and Audio walks slides out (copy in git history, commit before this one), Berlin tree and 1979 in, right after 1928. 7 Dec, later (Yusuf: \"takvimi kaldır sadece\"): Dein Berlin 2027 feature card and the 2027 calendars door out too; the tree takes door 2 so the four-door grid stays full. Audio walks door stays."
   };
 
   const BWH_SCRIPT_URL = (document.currentScript && document.currentScript.src)

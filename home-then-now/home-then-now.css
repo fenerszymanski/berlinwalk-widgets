@@ -951,3 +951,6 @@ bw-home-then-now .bwh-clothingfeature__body{display:flex;flex-direction:column;a
 @media(min-width:761px){bw-home-then-now .bwh-clothingfeature{grid-row:3;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}bw-home-then-now .bwh-shop .bwh-doors{grid-row:4}}
 
 bw-home-then-now .bwh-bw-note { margin: 0; color: rgba(250, 250, 245, .88); font-size: 13px; line-height: 1.4; }
+
+/* 7 Dec 2026 (Yusuf: "takvimi kaldır sadece"): no Dein Berlin 2027 card, so the clothing card and the doors move up one row (no empty grid row). */
+@media(min-width:761px){bw-home-then-now .bwh-shop:not(:has(.bwh-calfeature)) .bwh-clothingfeature{grid-row:2}bw-home-then-now .bwh-shop:not(:has(.bwh-calfeature)) .bwh-doors{grid-row:3}}
