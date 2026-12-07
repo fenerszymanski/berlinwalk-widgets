@@ -50,7 +50,7 @@
   const asset = value => {
     if (['de-product-assistant.js', 'de-product-assistant.css', 'data/assistant-config.json'].includes(value)) {
       const deAssistantAsset = new URL(value, base);
-      deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261207-yield1');
+      deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261207-yield2');
       return deAssistantAsset.href;
     }
     // 7 Dec 2026, second design on the 1979 and 1928 pages (Classic (like 1928) on 1979, Atlas (like 1979) on 1928; both behind data/classic-1979.json and data/atlas-1928.json): the two street modules, the German words, the stylesheet and the two switch files take the release key.
@@ -2477,14 +2477,14 @@
       this.deAssistantYieldTick();
     }
     // 7 Dec 2026 (Yusuf: "almanca asistan düğmesinin posteri örtmesini de düzelt"): on a phone the closed launcher steps aside while it
-    // would sit on the tree poster (or any [data-bw-da-keep-clear] box) and comes back once the poster has scrolled past.
+    // would sit on the tree poster, a 1928/1979/house/homes sheet or its quick Add to cart (or any [data-bw-da-keep-clear] box) and comes back once the poster has scrolled past.
     deAssistantYield() {
       const root=[...this.shadowRoot.children].find(n=>n.classList?.contains('bw-da-root'));
       if(!root||root.hidden)return;
       let cover=false;
       if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],[data-bw-da-keep-clear]')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear]')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }
