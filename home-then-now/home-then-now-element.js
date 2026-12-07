@@ -8,7 +8,7 @@
   'use strict';
 
   const DATA = {
-    "release": "home-then-now-20261207-no-calendar",
+    "release": "home-then-now-20261207-reels",
     "hero": {
       "img1928": "assets/hero-1928.webp",
       "imgToday": "assets/hero-today.webp",
@@ -22,24 +22,24 @@
     },
     "reels": [
       {
-        "title": "Your S-Bahn curves around an old moat",
-        "len": "0:53",
-        "href": "https://www.instagram.com/reel/DfTxkGoAR6y/",
-        "img": "assets/reel-hackescher-markt.webp",
-        "productLabel": "Hackescher Markt poster · from €29.90",
-        "productHref": "https://www.walkofberlin.com/product-page/hackescher-markt-berlin-art-print",
-        "video": "video/reel-hackescher-markt.mp4",
-        "giftProductLabel": "Hackescher Markt poster · from €29.90"
+        "title": "Why is a Berlin district called Wedding?",
+        "len": "0:38",
+        "href": "https://www.instagram.com/reel/Df30sQ1DGPD/",
+        "img": "assets/reel-wedding.webp",
+        "productLabel": "Wedding Fields poster · from €29.90",
+        "productHref": "https://www.walkofberlin.com/product-page/wedding-fields-berlin-art-print",
+        "video": "video/reel-wedding.mp4",
+        "giftProductLabel": "Wedding Fields poster · from €29.90"
       },
       {
-        "title": "One road split Lietzensee in two",
-        "len": "0:55",
-        "href": "https://www.instagram.com/reel/DfVfbPQjQJn/",
-        "img": "assets/reel-lietzensee.webp",
-        "productLabel": "Lietzensee poster · from €29.90",
-        "productHref": "https://www.walkofberlin.com/product-page/lietzensee-berlin-art-print",
-        "video": "video/reel-lietzensee.mp4",
-        "giftProductLabel": "Lietzensee poster · from €29.90"
+        "title": "Why is U Heidelberger Platz so deep?",
+        "len": "0:52",
+        "href": "https://www.instagram.com/reel/Dfh1pOaktcx/",
+        "img": "assets/reel-heidelberger-platz.webp",
+        "productLabel": "Heidelberger Platz printable · €7.90",
+        "productHref": "https://www.walkofberlin.com/product-page/heidelberger-platz-printable-berlin-poster",
+        "video": "video/reel-heidelberger-platz.mp4",
+        "giftProductLabel": "Heidelberger Platz printable · €7.90"
       },
       {
         "title": "What is this giant pink pipe for?",
@@ -52,14 +52,14 @@
         "giftProductLabel": "Berlin in Pink poster · from €26.90"
       },
       {
-        "title": "One square, five ages",
-        "len": "0:44",
-        "href": "https://www.instagram.com/reel/DfXtUa4EeHh/",
-        "img": "assets/reel-leipziger-platz.webp",
-        "productLabel": "Leipziger Platz poster · from €29.90",
-        "productHref": "https://www.walkofberlin.com/product-page/leipziger-platz-berlin-art-print",
-        "video": "video/reel-leipziger-platz.mp4",
-        "giftProductLabel": "Leipziger Platz poster · from €29.90"
+        "title": "Moabit is an island in Berlin",
+        "len": "0:45",
+        "href": "https://www.instagram.com/reel/Df1PjdkExfY/",
+        "img": "assets/reel-moabit-island.webp",
+        "productLabel": "Moabit Water Ring poster · from €29.90",
+        "productHref": "https://www.walkofberlin.com/product-page/moabit-water-ring-berlin-art-print",
+        "video": "video/reel-moabit-island.mp4",
+        "giftProductLabel": "Moabit Water Ring poster · from €29.90"
       },
       {
         "title": "The Berlin café nobody orders coffee in",
@@ -246,18 +246,25 @@
         "url": ""
       },
       {
-        "what": "Hackescher Markt reel cover",
-        "creator": "Map drawn by me from the plan Berlin um 1690 (Städtebauliche Entwicklung Berlins seit 1650 in Karten, Geoportal Berlin)",
-        "source": "Drawn by me",
-        "licence": "Datenlizenz Deutschland Zero 2.0",
-        "url": "https://www.walkofberlin.com/sources?post=open-the-map-12-hackescher-markt-curve"
+        "what": "Wedding reel cover",
+        "creator": "Photo by Bildarbeiter",
+        "source": "Wikimedia Commons, cropped, title added",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://www.walkofberlin.com/sources?post=name-check-03-wedding"
       },
       {
-        "what": "Lietzensee reel cover",
-        "creator": "City atlas map of about 1880 and aerial photograph of 2026, Geoportal Berlin",
-        "source": "Cropped, title added",
-        "licence": "Datenlizenz Deutschland Zero 2.0",
-        "url": "https://www.walkofberlin.com/sources?post=from-above-15-lietzensee"
+        "what": "Heidelberger Platz reel cover",
+        "creator": "Photo by T meltzer",
+        "source": "Wikimedia Commons, cropped, title added",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://www.walkofberlin.com/sources?post=line-logic-02-heidelberger-platz"
+      },
+      {
+        "what": "Moabit reel cover",
+        "creator": "Map drawn by me from OpenStreetMap data (© OpenStreetMap contributors)",
+        "source": "Drawn by me",
+        "licence": "ODbL 1.0",
+        "url": "https://www.walkofberlin.com/sources?post=open-the-map-16-moabit-island"
       },
       {
         "what": "Pink pipe reel cover",
@@ -615,7 +622,8 @@
         ]
       }
     },
-    "slidesNote": "7 Dec 2026 (Yusuf: \"calendars, audio walks şimdilik kalksın, daha popüler ürünlerimiz 1979 ve ağaç ürünü gelsin\"): Calendars and Audio walks slides out (copy in git history, commit before this one), Berlin tree and 1979 in, right after 1928. 7 Dec, later (Yusuf: \"takvimi kaldır sadece\"): Dein Berlin 2027 feature card and the 2027 calendars door out too; the tree takes door 2 so the four-door grid stays full. Audio walks door stays."
+    "slidesNote": "7 Dec 2026 (Yusuf: \"calendars, audio walks şimdilik kalksın, daha popüler ürünlerimiz 1979 ve ağaç ürünü gelsin\"): Calendars and Audio walks slides out (copy in git history, commit before this one), Berlin tree and 1979 in, right after 1928. 7 Dec, later (Yusuf: \"takvimi kaldır sadece\"): Dein Berlin 2027 feature card and the 2027 calendars door out too; the tree takes door 2 so the four-door grid stays full. Audio walks door stays.",
+    "reelsNote": "7 Dec 2026 (Yusuf: \"buradaki seriyi de güncelleyelim\"): reels picked by 72 h IG numbers (scoreboard.json): Wedding 99k / 2.07 % shares, Heidelberger Platz 33k, Umlauftank 31k, Moabit 10k, Café Achteck 1.22 % shares; each links its store poster. Out: Hackescher Markt, Lietzensee, Leipziger Platz."
   };
 
   const BWH_SCRIPT_URL = (document.currentScript && document.currentScript.src)
