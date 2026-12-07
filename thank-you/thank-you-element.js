@@ -30,6 +30,32 @@ const BW_THANK_YOU_CALENDAR = {
     BW_THANK_YOU_MEETING_POINT_URL
   ].join('\n')
 };
+const BW_HEARD_FROM_SWITCH_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/thank-you/data/heard-from.json';
+const BW_HEARD_FROM_COUNTER_URL = 'https://app.berlinwalk.com/api/traffic-count';
+const BW_HEARD_FROM_HOSTS = ['www.walkofberlin.com', 'www.berlinwalk.com'];
+
+// The page counter's own skip rules (storefront funnel.js): only the live site, top window, a person's browser, no GPC, no opt-out.
+function bwHeardFromSkipReason() {
+  try {
+    if (window.location.protocol !== 'https:' || !BW_HEARD_FROM_HOSTS.includes(window.location.hostname)) return 'host';
+    if (window.top !== window.self) return 'frame';
+  } catch (error) { return 'frame'; }
+  const nav = window.navigator || {};
+  if (nav.webdriver === true) return 'webdriver';
+  if (nav.globalPrivacyControl === true) return 'gpc';
+  try { if (window.localStorage.getItem('bwTrafficCountOptOut') === '1') return 'optout'; } catch (error) { /* storage blocked: count like the page counter does */ }
+  if (typeof window.fetch !== 'function') return 'nofetch';
+  return '';
+}
+
+function bwHeardFromCount(step, log) {
+  const path = `/store/heard-from/step-${step}`;
+  try {
+    window.fetch(BW_HEARD_FROM_COUNTER_URL, { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true,
+      referrerPolicy: 'no-referrer', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ v: 1, p: path }) }).catch(() => {});
+    log.counted.push(path);
+  } catch (error) { log.skipped.push('send-failed'); }
+}
 
 class BWThankYouElement extends HTMLElement {
   connectedCallback() {
@@ -101,6 +127,15 @@ class BWThankYouElement extends HTMLElement {
         .bw-ty-store p { font-size: 16px; line-height: 1.6; margin: 0 0 14px; overflow-wrap: break-word; }
         .bw-ty-store a { color: #1B5E20; font-weight: 700; }
         .bw-ty-store-back { display: inline-block; margin-top: 10px; background: #1B5E20; color: #fff !important; padding: 12px 20px; text-decoration: none; border-radius: 999px; }
+        .bw-ty-heard { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E4E4DA; }
+        .bw-ty-heard[hidden] { display: none !important; }
+        .bw-ty-store .bw-ty-heard-q { font-size: 17px; font-weight: 700; line-height: 1.4; margin: 0 0 4px; }
+        .bw-ty-store .bw-ty-heard-note { color: #5A5A52; font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+        .bw-ty-heard-options { display: flex; flex-wrap: wrap; gap: 8px; }
+        .bw-ty-heard-options button { appearance: none; background: #fff; border: 1.5px solid #1B5E20; border-radius: 999px; color: #1B5E20; cursor: pointer;
+          font: 600 15px/1.2 Montserrat, Arial, sans-serif; min-height: 44px; padding: 10px 16px; }
+        .bw-ty-heard-options button:hover, .bw-ty-heard-options button:focus-visible { background: #E8F5E9; outline: 2px solid #1B5E20; outline-offset: 2px; }
+        .bw-ty-store .bw-ty-heard-thanks { color: #1B5E20; font-weight: 700; margin: 0; }
       </style>
       <section class="bw-ty-store" lang="${order.de ? 'de' : 'en'}" aria-labelledby="bw-ty-store-title" data-bw-ty-store>
         <div class="bw-ty-store-inner">
@@ -110,8 +145,63 @@ class BWThankYouElement extends HTMLElement {
           <p>${order.digital ? t.digital : t.print}</p>
           <p>${t.help} <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>. ${t.reply}</p>
           <a class="bw-ty-store-back" href="${t.store}">${t.back}</a>
+          <div class="bw-ty-heard" data-bw-heard-from hidden></div>
         </div>
       </section>`;
+    this._mountHeardFrom(order);
+  }
+
+  // "How did you hear about Walk of Berlin?" (Yusuf, 7 Dec 2026: "Evet, hazırla"), store orders only. One tap, anonymous: the answer is
+  // counted on my own page counter as /store/heard-from/step-<answer> with the counter's contract ({"v":1,"p":<path>}, no cookie, no
+  // identifier, no order number), plus /store/heard-from/step-shown once per order page, so the share of buyers who answered is known.
+  // Same skip rules as the page counter (other host, frame, automated browser, Global Privacy Control, opt-out). Switch:
+  // thank-you/data/heard-from.json {"on": false} hides the card from the next page load. window.__bwHeardFrom logs what happened, for QA.
+  _mountHeardFrom(order) {
+    const box = this.querySelector('[data-bw-heard-from]');
+    const log = window.__bwHeardFrom = window.__bwHeardFrom || { counted: [], skipped: [] };
+    if (!box) return;
+    const skip = bwHeardFromSkipReason();
+    if (skip) { log.skipped.push(skip); return; }
+    const page = window.location.pathname;
+    let state = {};
+    try { state = JSON.parse(window.sessionStorage.getItem('bwHeardFrom') || '{}') || {}; } catch (error) { state = {}; }
+    if (state.path === page && state.answer) { log.skipped.push('answered'); return; }
+    const save = (next) => { try { window.sessionStorage.setItem('bwHeardFrom', JSON.stringify(next)); } catch (error) { /* storage blocked: the card still works */ } };
+    const t = order.de ? {
+      q: 'Eine kurze Frage: Wie bist du auf Walk of Berlin gekommen?',
+      note: 'Ein Klick, anonym. Ich zähle nur die Antworten.',
+      thanks: 'Danke, das hilft mir sehr.',
+      options: [['friend', 'Freunde oder Familie'], ['seen', 'Bei jemandem gesehen'], ['instagram', 'Instagram'], ['facebook', 'Facebook'],
+        ['press', 'Zeitung oder Artikel'], ['google', 'Google'], ['chatgpt', 'ChatGPT'], ['other', 'Anders']]
+    } : {
+      q: 'One quick question: how did you hear about Walk of Berlin?',
+      note: 'One tap, anonymous. I only count the answers.',
+      thanks: 'Thank you, that helps me a lot.',
+      options: [['friend', 'Friends or family'], ['seen', "Saw one at someone's place"], ['instagram', 'Instagram'], ['facebook', 'Facebook'],
+        ['press', 'Newspaper or article'], ['google', 'Google'], ['chatgpt', 'ChatGPT'], ['other', 'Somewhere else']]
+    };
+    const show = () => {
+      if (!this.isConnected || box.childElementCount) return;
+      box.innerHTML = `<p class="bw-ty-heard-q" id="bw-ty-heard-q">${t.q}</p><p class="bw-ty-heard-note">${t.note}</p>
+        <div class="bw-ty-heard-options" role="group" aria-labelledby="bw-ty-heard-q">${t.options.map(([key, label]) => `<button type="button" data-answer="${key}">${label}</button>`).join('')}</div>`;
+      box.hidden = false;
+      if (state.path !== page) { state = { path: page }; save(state); bwHeardFromCount('shown', log); }
+      box.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-answer]');
+        if (!button || !box.contains(button)) return;
+        const answer = button.getAttribute('data-answer');
+        bwHeardFromCount(answer, log);
+        save({ path: page, answer });
+        box.innerHTML = `<p class="bw-ty-heard-thanks" role="status">${t.thanks}</p>`;
+      });
+    };
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = window.setTimeout(() => ctrl && ctrl.abort(), 5000);
+    window.fetch(BW_HEARD_FROM_SWITCH_URL, { cache: 'no-store', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (data && data.on === true) show(); else log.skipped.push('switch-off'); })
+      .catch(() => log.skipped.push('switch-unreadable'))
+      .finally(() => window.clearTimeout(timer));
   }
 
   _render() {
