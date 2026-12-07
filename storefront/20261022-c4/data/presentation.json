@@ -13563,6 +13563,12 @@
       },
       "sharedGallery": [
         {
+          "image": "gallery-9e750dbeeb6a723a9575f97d-1000px-q78.jpg",
+          "alt": "Two models in the navy Neptunbrunnen on Ice T-shirt, one seated and one standing. AI-generated studio visualization.",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
           "kind": "designDetail",
           "image": "neptunbrunnen-tee/neptunbrunnen-tee-print-detail.jpg",
           "sha256": "6aece2707e9700940272aa331752832183c28792a3515f4ee8c04438155e691a",
