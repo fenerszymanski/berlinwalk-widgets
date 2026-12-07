@@ -1,5 +1,5 @@
 // Presentation families only: never replace native IDs, variants or feed records.
-export const qualityOf=p=>p?.group==='apparel'&&/-(classic|premium)$/.exec(p.id)?.[1]||null;
+export const qualityOf=p=>p?.group==='apparel'&&p.apparelKind!=='standalone-tee'&&/-(classic|premium)$/.exec(p.id)?.[1]||null;
 export const designKey=p=>qualityOf(p)?p.id.replace(/-(classic|premium)$/,''):null;
 export const displayName=name=>name.replace(/Berolina — Modernist/g,'Berolina Modernist').replace(/T-([Ss]hirt)/g,'T‑$1');
 export const designName=p=>p.name.replace(/ (Classic|Premium)(?= T-shirt$)/,'').replace(/Berolina — Modernist/g,'Berolina Modernist');

@@ -13523,5 +13523,52 @@
         "alt": "Lifestyle visualization. On a restoration workbench, showing the rectangular red entrance at the center of the Berliner Türen panorama."
       }
     ]
+  },
+  {
+    "id": "shirt-neptunbrunnen-on-ice-classic",
+    "apparelKind": "standalone-tee",
+    "name": "Neptunbrunnen on Ice Classic Unisex T-Shirt",
+    "place": "Mitte",
+    "image": "neptunbrunnen-tee/neptunbrunnen-tee-navy.jpg",
+    "alt": "Navy Neptunbrunnen on Ice Classic Unisex T-Shirt with the front print, shown flat.",
+    "typeLine": "Classic unisex T-shirt · Navy · Front print",
+    "wixProductId": "2c0932d2-1233-43de-a591-9386224ab038",
+    "group": "apparel",
+    "cardSummary": "A skater crosses the ice by the Neptune Fountain, beneath the winter fair lights in Berlin-Mitte.",
+    "deliveryNote": "Made to order.",
+    "deliveryDetails": "I have this T-shirt made to order by Gelato. Delivery options appear at checkout.",
+    "enabled": true,
+    "descriptionOverride": true,
+    "description": "<p>A skater crosses the ice by the Neptune Fountain, beneath the winter fair lights in Berlin-Mitte.</p><p>I have this navy Gildan 64000 unisex T-shirt made to order. The original artwork is printed 22 cm wide on the chest. 100% ring-spun cotton.</p><h3>Size and care</h3><p>Machine wash warm, inside out, with similar colours. Tumble dry low. Use only non-chlorine bleach. Do not iron the print or dry clean.</p><p>Photo reference by <a href=\"https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Berlin_2008_4.JPG\">Angela Monika Arnold</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>. The fountain geometry was adapted and the night, ice and skater were composed for this illustration. Copyrightable contributions to the adaptation are available under CC BY-SA 3.0.</p>",
+    "descriptionDe": "<p>Eine Eisläuferin gleitet im Licht des Winterrummels am Neptunbrunnen in Berlin-Mitte übers Eis.</p><p>Ich lasse dieses marineblaue Unisex-T-Shirt von Gildan (64000) auf Bestellung bedrucken. Der Frontdruck ist 22 cm breit. 100 % ringgesponnene Baumwolle.</p><h3>Größe und Pflege</h3><p>Auf links mit ähnlichen Farben warm in der Maschine waschen. Bei niedriger Temperatur im Trockner trocknen. Nur chlorfreie Bleiche verwenden. Den Aufdruck nicht bügeln und nicht chemisch reinigen.</p><p>Fotovorlage von <a href=\"https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Berlin_2008_4.JPG\">Angela Monika Arnold</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>. Die Form des Brunnens wurde für die Illustration angepasst. Nachtszene, Eisfläche und Eisläuferin wurden neu gestaltet. Urheberrechtlich geschützte Beiträge zur Bearbeitung stehen unter CC BY-SA 3.0.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Navy",
+      "colors": {
+        "Navy": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "neptunbrunnen-tee/neptunbrunnen-tee-navy.jpg",
+            "sha256": "1d93ea2d6137fec25d0a0d46571418faf64a7fd0c4d13a1a41534da868d15a30",
+            "alt": "Navy Neptunbrunnen on Ice Classic Unisex T-Shirt with the front print, shown flat."
+          },
+          "cardPreview": {
+            "kind": "garmentPreview",
+            "image": "neptunbrunnen-tee/neptunbrunnen-tee-navy.jpg",
+            "sha256": "1d93ea2d6137fec25d0a0d46571418faf64a7fd0c4d13a1a41534da868d15a30",
+            "alt": "Navy Neptunbrunnen on Ice Classic Unisex T-Shirt with the front print, shown flat."
+          },
+          "gallery": []
+        }
+      },
+      "sharedGallery": [
+        {
+          "kind": "designDetail",
+          "image": "neptunbrunnen-tee/neptunbrunnen-tee-print-detail.jpg",
+          "sha256": "6aece2707e9700940272aa331752832183c28792a3515f4ee8c04438155e691a",
+          "alt": "Detail of the Neptune Fountain, Ferris wheel and ice skater on the T-shirt print."
+        }
+      ]
+    }
   }
 ]
