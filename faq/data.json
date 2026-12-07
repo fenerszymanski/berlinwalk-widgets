@@ -1053,7 +1053,11 @@
     "items": [
       {
         "q": "Are public toilets free in Berlin?",
-        "a": "Most are not. A standard Berliner Toilette costs 50 cents per use. As of 2026, 107 of the 278 automatic cabins are being made permanently free and gender-neutral after a successful pilot, but the remaining 171 still charge 50 cents. Train station toilets usually cost around 1 euro."
+        "a": "Some are. Since July 2024 the 107 Berliner Toiletten that also have urinals are completely free, and cafés with a BERLIN WC sticker let anyone use their toilet without buying anything. The other 171 automatic cabins cost 50 cents, and train station toilets usually cost around 1 euro."
+      },
+      {
+        "q": "What does the BERLIN WC sticker on a café door mean?",
+        "a": "It marks a café, restaurant or shop that the city pays to open its toilet to everyone. You can use it for free without buying anything. The trial started on 1 August 2026, runs until the end of 2027 and had about 40 places in mid November 2026. The toilet is only open during the place's opening hours."
       },
       {
         "q": "How do I pay for a Berlin public toilet?",
