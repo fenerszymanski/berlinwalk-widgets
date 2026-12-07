@@ -1,7 +1,7 @@
 import {APPROVED_DESIGN,encodeTreeMatch,FRAMES,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
 import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs';
 
-export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate}) {
+export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate,compact=()=>false}) {
   const gift=$('[data-bt-gift-form]'),canvas=$('[data-bt-canvas]'),map=$('[data-bt-map]');
   const formats=gift.elements.format,frames=gift.elements.frame,papers=gift.elements.paper,purchase=gift.querySelector('[type=submit]');
   const option=(label,value)=>new Option(label,value);
@@ -29,13 +29,18 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     if(delivery.dataset.selection===key)return;
     delivery.dataset.selection=key;
     const rows=format==='framed'?framed:unframed;
-    delivery.innerHTML=`<strong>${german?'Geschätzte Lieferzeit':'Estimated delivery'}</strong>
-      <dl>${rows.map(([iso,days,working])=>{
-        if(iso==='DE'&&['Museum-Quality Matte','Fine Art'].includes(paper)){days='6–8';working=false;}
-        const unit=working?(german?'Werktage':'working days'):(german?'Kalendertage':'calendar days');
-        return `<div><dt>${countries[iso]}</dt><dd>${days} ${unit}</dd></div>`;
-      }).join('')}</dl>
-      <p>${german?'Inklusive Druck. Die Lieferzeit kann je nach Postleitzahl variieren.':'Includes printing. Delivery times can vary by postcode.'}</p>`;
+    // On a phone after a direct search the box is a closed fold whose summary already names the German time (7 Dec 2026).
+    const open=delivery.querySelector('details')?.open??!compact();
+    let home='';
+    const list=rows.map(([iso,days,working])=>{
+      if(iso==='DE'&&['Museum-Quality Matte','Fine Art'].includes(paper)){days='6–8';working=false;}
+      const unit=working?(german?'Werktage':'working days'):(german?'Kalendertage':'calendar days');
+      if(iso==='DE')home=`${countries[iso]} ${days} ${unit}`;
+      return `<div><dt>${countries[iso]}</dt><dd>${days} ${unit}</dd></div>`;
+    }).join('');
+    delivery.innerHTML=`<details class="bt-delivery-fold" data-bt-fold="delivery"${open?' open':''}><summary><strong>${german?'Geschätzte Lieferzeit':'Estimated delivery'}</strong><span class="bt-fold-hint">${home}</span></summary>
+      <dl>${list}</dl>
+      <p>${german?'Inklusive Druck. Die Lieferzeit kann je nach Postleitzahl variieren.':'Includes printing. Delivery times can vary by postcode.'}</p></details>`;
   }
   function refreshInventory() {
     const inventory=app().variants(), key=JSON.stringify(inventory);

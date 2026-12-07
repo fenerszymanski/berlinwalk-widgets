@@ -8,14 +8,14 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261204-film1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=20261207-mobile1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
   : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
 const T = {
   en: {
-    change:"Change year or district", sampleCaption:"Example print",
+    change:"Change year or district", sampleCaption:"Example print", about:'About this tree',
     compactLead:'A Berlin tree from your birth year, printed with your name.',
     introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
     heroLabel:'Choose an example view', heroDark:'Close-up: Dark', heroCream:'Close-up: Cream', heroDarkShort:'Dark', heroCreamShort:'Cream',
@@ -70,7 +70,7 @@ const T = {
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
   },
   de: {
-    change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck",
+    change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
     introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
     heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
     heroBadge:'30 × 40 cm · Naturholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
@@ -143,7 +143,7 @@ function entryGallery(t, lock, mobile) {
 function galleryHtml(t,german,lock) {
   const choices={watch:t.watch,light:t.light,dark:t.dark,wall:t.room,film:t.roomFilm};
   const film=german?'film-de':'film-en';
-  return `<section class="bt-gallery" aria-labelledby="bt-gallery-title">
+  return `<section class="bt-gallery" aria-labelledby="bt-gallery-title"><details class="bt-fold" data-bt-fold="gallery" open><summary>${t.gallery}</summary>
     <h2 id="bt-gallery-title">${t.gallery}</h2>
     <div class="bt-media-buttons" role="group" aria-labelledby="bt-gallery-title">${Object.entries(choices).map(([id,label])=>
     `<button type="button" class="bt-secondary" aria-pressed="${id==='watch'}" aria-controls="bt-media-${id}" data-bt-media="${id}" ${lock}>${label}</button>`).join('')}</div>
@@ -152,7 +152,7 @@ function galleryHtml(t,german,lock) {
     <div id="bt-media-watch" data-bt-panel="watch"><video controls playsinline preload="none" width="800" height="1000" data-poster="${galleryAsset(film+'.jpg')}" aria-label="${t.productFilm}" src="${galleryAsset(film+'.mp4')}"></video></div>
     <div id="bt-media-light" data-bt-panel="light" hidden><img data-src="${galleryAsset('light-full.jpg')}" alt="${t.lightArt}" width="1080" height="1440"></div>
     <div id="bt-media-film" data-bt-panel="film" hidden><video controls playsinline muted preload="none" width="800" height="1000" data-poster="${galleryAsset('room.jpg')}" aria-label="${t.roomFilm}" data-src="${galleryAsset('room.mp4')}"></video><p>${t.roomNote}</p></div>
-  </section>`;
+  </details></section>`;
 }
 function stepsHtml(t) {
   return `<section class="bt-explain" aria-labelledby="bt-how-title">
@@ -212,6 +212,7 @@ export const treeHtml = ({ german, early = false }) => {
       </div>
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
       <p class="bt-grow-count" data-bt-count hidden></p>
+      <button type="button" class="bt-link bt-change" data-bt-change style="display:none">${t.change}</button>
       <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
       <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant}</strong></p>
       <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
@@ -220,9 +221,11 @@ export const treeHtml = ({ german, early = false }) => {
     </div>
     <section data-bt-result hidden>
       <p class="bt-status" data-bt-conflict role="status" hidden></p>
+      <details class="bt-fold" data-bt-fold="about" open><summary>${t.about}</summary>
       <p class="bt-summary"><span data-bt-summary></span></p>
       <p class="bt-chip" data-bt-badge hidden></p><div data-bt-heading><h2 data-bt-species hidden></h2></div>
       <p data-bt-dated></p><p class="bt-location" data-bt-location></p><p data-bt-map hidden></p>
+      </details>
     </section>
     <section data-bt-gift hidden>
       <h2 class="bt-gift-title" tabindex="-1">${t.gift}</h2>
@@ -240,6 +243,7 @@ export const treeHtml = ({ german, early = false }) => {
       </form><p data-bt-cart-status role="status"></p>
     </section>
     <section data-bt-mail hidden>
+      <details class="bt-fold" data-bt-fold="mail" open><summary>${t.mailHeading}</summary>
       <h2>${t.mailHeading}</h2><p>${t.mailLead}</p>
       <form data-bt-mail-form>
         <label for="bt-email">${t.email}</label><input id="bt-email" name="email" type="email" maxlength="180" autocomplete="email" required>
@@ -247,7 +251,7 @@ export const treeHtml = ({ german, early = false }) => {
         <button class="bt-secondary" type="submit">${t.send}</button>
         <label class="bt-consent"><input type="checkbox" name="offers"> <span>${MARKETING_TEXT[language]}</span></label>
         <a href="${german ? '/de/privacy-policy' : '/privacy-policy'}">${t.privacy}</a>
-      </form><p data-bt-mail-status role="status"></p>
+      </form></details><p data-bt-mail-status role="status"></p>
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
@@ -397,6 +401,42 @@ export function mountTree(host, app) {
   on(year,'focus',warm);on(district,'pointerdown',warm);on(district,'focus',warm);
   setTimeout(()=>{if(!scope.signal.aborted)warm();},1200);
   on(gift.elements.name,'input',()=>{if(gift.elements.name.value.trim())app.track('name');});
+  // Phone layout after a direct search (7 Dec 2026, Yusuf: "formun üstünde poster gözüksün, aşağıdaki bilgileri collapse"):
+  // one address strip with a change link, the poster, the form; delivery, the tree facts, the email box and the gallery fold
+  // closed. Desktop and the email-link page keep every fold open and look as before.
+  const phoneQuery=window.matchMedia('(max-width:720px)');
+  const conflictLine=$('[data-bt-conflict]'), aboutFold=$('[data-bt-fold=about]');
+  let foldScript=false;
+  const compact=()=>phoneQuery.matches&&host.classList.contains('bt-matched')&&host.classList.contains('bt-inline');
+  const folds=()=>host.querySelectorAll('details[data-bt-fold]');
+  function setFolds(open){foldScript=true;for(const fold of folds())fold.open=open;queueMicrotask(()=>{foldScript=false;});}
+  function arrange(){
+    if(compact()){
+      if(conflictLine.parentElement!==searchCard)searchCard.append(conflictLine);
+      if(facts.parentElement!==aboutFold)aboutFold.append(facts);
+    }else{
+      if(conflictLine.parentElement!==resultBox)resultBox.prepend(conflictLine);
+      if(facts.parentElement!==emailBox.parentElement||facts.previousElementSibling!==emailBox)emailBox.after(facts);
+    }
+    if(!compact())setFolds(true);
+  }
+  on(phoneQuery,'change',arrange);
+  host.addEventListener('toggle',event=>{
+    const fold=event.target;
+    if(!foldScript&&fold.open&&fold.dataset?.btFold&&compact())app.track('collapse-'+fold.dataset.btFold);
+  },{capture:true,signal:scope.signal});
+  on($('[data-bt-change]'),'click',()=>{
+    app.track('change');changeSearch();
+    year.focus({preventScroll:true});searchCard.scrollIntoView({block:'start'});
+  });
+  let posterSeen=false;
+  const posterWatch=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    if(!posterSeen&&host.classList.contains('bt-matched')&&entries.some(entry=>entry.isIntersecting&&!canvas.hidden)){
+      posterSeen=true;app.track('poster-seen');
+    }
+  },{threshold:.5}):null;
+  posterWatch?.observe(canvas);
+  scope.signal.addEventListener('abort',()=>posterWatch?.disconnect(),{once:true});
   function closeMenu() {
     menu.hidden=true;street.setAttribute('aria-expanded','false');street.removeAttribute('aria-activedescendant');active=-1;
   }
@@ -409,6 +449,7 @@ export function mountTree(host, app) {
     editor?.clear();
     shown=null;ranking=null;mailKey=null;
     host.classList.remove('bt-matched','bt-inline');
+    arrange();
     delete host.dataset.btSearching;
     resultBox.after(giftBox);
     growthAddress.hidden=true;growthAddress.textContent='';
@@ -504,11 +545,20 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261204-film1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261207-mobile1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
     host.classList.toggle('bt-inline',!fromMail);
+    posterSeen=false;
+    arrange();
+    if(compact()){
+      setFolds(false);
+      // The search card shrinks to one strip; a visitor who scrolled down to tap Find would land below the poster.
+      requestAnimationFrame(()=>{
+        if(current()&&compact()&&searchCard.getBoundingClientRect().top<100)searchCard.scrollIntoView({block:'start',behavior:'instant'});
+      });
+    }
     if(!fromMail&&giftBox.parentElement!==visual)visual.prepend(giftBox);
     giftHeading.textContent=fromMail?t.gift:t.customise;
     if(fromMail)giftHeading.removeAttribute('aria-describedby');
@@ -519,15 +569,15 @@ export function mountTree(host, app) {
     example.hidden=true;canvas.hidden=true;$('[data-bt-caption]').hidden=true;
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
     map.hidden=true;map.replaceChildren();$('[data-bt-cart-status]').textContent='';
-    const conflict=$('[data-bt-conflict]');
+    const conflict=conflictLine;
     conflict.textContent=exclusionMessage;conflict.hidden=!exclusionMessage;
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261204-film1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261207-mobile1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
-        reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),
+        reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,
         reservationDate:expiresAt=>treeReservationDate(expiresAt,language),
       });
       await editor.open(store,selection,fromMail?tree:null,table,full=>{
