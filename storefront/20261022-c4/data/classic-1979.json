@@ -1,5 +1,5 @@
 {
   "schema": 1,
   "name": "1979 page: the Design row (Atlas | Classic (like 1928)). Set on to true to show it; false hides the row and every 1979 print is Atlas as before.",
-  "on": false
+  "on": true
 }
