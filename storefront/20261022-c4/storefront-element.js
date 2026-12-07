@@ -50,7 +50,7 @@
   const asset = value => {
     if (['de-product-assistant.js', 'de-product-assistant.css', 'data/assistant-config.json'].includes(value)) {
       const deAssistantAsset = new URL(value, base);
-      deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261206-v1');
+      deAssistantAsset.searchParams.set('v', 'de-product-assistant-20261207-yield1');
       return deAssistantAsset.href;
     }
     // 7 Dec 2026, second design on the 1979 and 1928 pages (Classic (like 1928) on 1979, Atlas (like 1979) on 1928; both behind data/classic-1979.json and data/atlas-1928.json): the two street modules, the German words, the stylesheet and the two switch files take the release key.
@@ -2470,6 +2470,27 @@
       if(!root)return;
       root.dataset.buyBarOpen=this.shadowRoot.querySelector('.buy-bar:not([hidden])')?'true':'false';
       root.dataset.cartDrawerOpen=this.shadowRoot.querySelector('dialog.drawer[open]')?'true':'false';
+      if(!this.deAssistantYieldTick){
+        this.deAssistantYieldTick=()=>{if(this.deAssistantYieldFrame)return;this.deAssistantYieldFrame=requestAnimationFrame(()=>{this.deAssistantYieldFrame=0;this.deAssistantYield();});};
+        addEventListener('scroll',this.deAssistantYieldTick,{passive:true});addEventListener('resize',this.deAssistantYieldTick,{passive:true});
+      }
+      this.deAssistantYieldTick();
+    }
+    // 7 Dec 2026 (Yusuf: "almanca asistan düğmesinin posteri örtmesini de düzelt"): on a phone the closed launcher steps aside while it
+    // would sit on the tree poster (or any [data-bw-da-keep-clear] box) and comes back once the poster has scrolled past.
+    deAssistantYield() {
+      const root=[...this.shadowRoot.children].find(n=>n.classList?.contains('bw-da-root'));
+      if(!root||root.hidden)return;
+      let cover=false;
+      if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
+        const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],[data-bw-da-keep-clear]')){
+          const box=el.getBoundingClientRect();
+          if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
+        }
+      }
+      const next=cover?'true':'false';
+      if(root.dataset.yield!==next)root.dataset.yield=next;
     }
     syncDeAssistant() {
       if(this.deAssistantCssLink&&!this.deAssistantCssLink.isConnected)this.shadowRoot.prepend(this.deAssistantCssLink);
@@ -2492,7 +2513,7 @@
       if(existing){this.deAssistantRoot=existing;if(!existing.isConnected)this.shadowRoot.append(existing);existing.hidden=false;this.deAssistantViewport();return;}
       const root=document.createElement('div');
       root.className='bw-da-root';
-      root.innerHTML='<style>.bw-da-root{position:fixed;right:20px;bottom:20px;z-index:25}.bw-da-root[hidden],.bw-da-root[data-cart-drawer-open="true"]{display:none!important}.bw-da-launcher{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 11px;border:0;border-radius:999px;background:#123D18;color:#FAFAF5;font:600 14px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(18,61,24,.28),0 2px 6px rgba(18,61,24,.18);cursor:pointer}.bw-da-launcher-dot{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#FFE600;color:#123D18}.bw-da-launcher-dot::before{content:"?";font:700 14px/1 system-ui,sans-serif}@media(max-width:740px){.bw-da-root{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.bw-da-root[data-buy-bar-open="true"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}</style><button type="button" class="bw-da-launcher" data-da-open aria-expanded="false" aria-label="Produktassistent öffnen: Frage zum Druck?"><span class="bw-da-launcher-dot" aria-hidden="true"></span><span>Frage zum Druck?</span></button>';
+      root.innerHTML='<style>.bw-da-root{position:fixed;right:20px;bottom:20px;z-index:25;transition:opacity .15s}.bw-da-root[data-yield="true"]:not([data-panel-open="true"]){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}.bw-da-root[hidden],.bw-da-root[data-cart-drawer-open="true"]{display:none!important}.bw-da-launcher{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 11px;border:0;border-radius:999px;background:#123D18;color:#FAFAF5;font:600 14px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(18,61,24,.28),0 2px 6px rgba(18,61,24,.18);cursor:pointer}.bw-da-launcher-dot{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#FFE600;color:#123D18}.bw-da-launcher-dot::before{content:"?";font:700 14px/1 system-ui,sans-serif}@media(max-width:740px){.bw-da-root{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.bw-da-root[data-buy-bar-open="true"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}</style><button type="button" class="bw-da-launcher" data-da-open aria-expanded="false" aria-label="Produktassistent öffnen: Frage zum Druck?"><span class="bw-da-launcher-dot" aria-hidden="true"></span><span>Frage zum Druck?</span></button>';
       this.deAssistantRoot=root;
       this.shadowRoot.append(root);
       this.deAssistantViewport();
