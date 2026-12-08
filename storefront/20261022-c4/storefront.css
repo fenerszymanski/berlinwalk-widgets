@@ -1266,6 +1266,44 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"]) .bw-acc-gpsr .details-body p{font-size:13.5px;line-height:1.55;margin:0 0 10px;overflow-wrap:break-word}
 :host([design2][data-bw-pdp="c"]) .bw-acc-gpsr .details-body p:last-child{margin-bottom:0}
 
+/* Wave 1.5 trust elements (8 Dec 2026): A1 cart/drawer, A2 store/category strip, A3 real photos open, A4 3-step order timeline */
+.bw-cart-trust{margin-top:16px;padding:12px 14px;border:1px solid #d5dccb;border-radius:8px;background:#fff;display:grid;gap:8px}
+.bw-cart-trust-compact{margin-top:14px;padding:10px 12px}
+.bw-cart-pay strong{display:block;font-size:12.5px;line-height:1.35;color:var(--green);margin-bottom:6px}
+.bw-cart-trust .bw-payment-marks{margin-top:0}
+.bw-cart-trust .ys-cards{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bw-cart-trust .ys-card{display:inline-flex;flex:none}
+.bw-cart-trust .ys-card-klarna{background:#ffb3c7;border-color:#ffb3c7;color:#0b051d}
+.bw-cart-trust .ys-card-paypal img{display:block;width:54px;height:19px;object-fit:contain}
+.bw-cart-proof{margin:0;padding:8px 10px;border-radius:6px;background:#f4f7f1;border:1px solid #dde4d5;font-size:12px;line-height:1.45;color:var(--ink)}
+.bw-cart-proof strong{color:var(--green)}
+.bw-cart-meta{margin:0;font-size:12px;line-height:1.45;color:#475246;overflow-wrap:break-word}
+.bw-cart-meta a{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.bw-shop-trust{margin-top:14px;margin-bottom:6px}
+:host([design2]) .d2-listing>.bw-shop-trust{padding-inline:0;margin-top:14px;margin-bottom:14px}
+.bw-shop-trust ul{list-style:none;margin:0;padding:9px 14px;border:1px solid #d8dcd2;border-radius:8px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;line-height:1.4;color:#2b3128}
+.bw-shop-trust li{display:inline-flex;align-items:center;gap:14px;font-weight:500}
+.bw-shop-trust li+li::before{content:"·";color:#6d7868;font-weight:700}
+@media(max-width:740px){
+  .bw-shop-trust ul{padding:8px 12px;gap:4px 10px;font-size:11.5px}
+  .bw-shop-trust li{gap:8px}
+}
+:host([design2][data-bw-pdp="c"]) .bw-order-steps{margin:10px 0 0;padding:12px 14px;border:1px solid #d8dcd2;border-radius:6px;background:#fff}
+:host([design2][data-bw-pdp="c"]) .bw-steps-title{display:block;font-size:12.5px;line-height:1.35;color:var(--green);margin-bottom:8px}
+:host([design2][data-bw-pdp="c"]) .bw-steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:host([design2][data-bw-pdp="c"]) .bw-steps-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+:host([design2][data-bw-pdp="c"]) .bw-step-num{width:22px;height:22px;border-radius:50%;background:#eef3ea;color:var(--green);border:1px solid #cdd8c6;font:700 11.5px/1 var(--mono);display:grid;place-items:center;margin-top:1px}
+:host([design2][data-bw-pdp="c"]) .bw-steps-list div strong{display:block;font-size:12.5px;line-height:1.3;color:var(--green)}
+:host([design2][data-bw-pdp="c"]) .bw-steps-list div span{display:block;font-size:11.5px;line-height:1.38;color:#475246;margin-top:1px}
+@media(max-width:599px){
+  :host([design2][data-bw-pdp="c"]) .bw-steps-list{grid-template-columns:1fr;gap:8px}
+}
+:host([design2][data-bw-pdp="c"]) .bw-real-print-open{margin:20px 0 4px}
+:host([design2][data-bw-pdp="c"]) .bw-real-print-open h2{font-size:20px;line-height:1.25;margin-bottom:6px;color:var(--green)}
+:host([design2][data-bw-pdp="c"]) .bw-real-print-open>p{font-size:13.5px;line-height:1.5;color:#475246;margin:0 0 12px}
+:host([design2][data-bw-pdp="c"]) .bw-real-print-open .p12-real-photos{margin-top:0;gap:12px}
+:host([design2][data-bw-pdp="c"]) .bw-real-print-open figcaption{font-size:12px;color:#475246}
+
 :host([design2][data-bw-pdp="c"]) .bw-accordions{margin:18px 0 0;border-top:1px solid #E2E2DA}
 :host([design2][data-bw-pdp="c"]) .bw-accordions > details{border:0;border-bottom:1px solid #E2E2DA;background:transparent;border-radius:0;margin:0;padding:0}
 :host([design2][data-bw-pdp="c"]) .bw-accordions > details > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;min-height:52px;font:600 15px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}

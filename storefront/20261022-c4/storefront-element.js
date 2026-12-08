@@ -60,6 +60,12 @@
       firstTouchAsset.searchParams.set('v', 'first-touch-20261208-v1');
       return firstTouchAsset.href;
     }
+    // 8 Dec 2026, Wave 1.5 trust elements (A1 cart/drawer, A2 store/category strip, A3 1928 real photos, A4 3-step order timeline).
+    if (['design2.js', 'storefront.css'].includes(value)) {
+      const trust1bAsset = new URL(value, base);
+      trust1bAsset.searchParams.set('v', 'trust-wave1b-20261208-v1');
+      return trust1bAsset.href;
+    }
     // 8 Dec 2026, Wave 1 storefront trust elements (Yusuf): updated Design 2 PDP, CSS and Berlin Tree configurator/editor.
     if (['design2.js', 'storefront.css', 'tree-configurator.js', 'tree/print-editor.js'].includes(value)) {
       const trustAsset = new URL(value, base);
@@ -2033,6 +2039,34 @@
         }
       }catch{}
     }
+    isPersonalisedPhysicalLine(line) {
+      if (!line || line.shippable === false) return false;
+      if ((this.presentation || []).some(row => row.wixProductId === line.productId && row.group === 'apparel')) return false;
+      if (this.gift?.isGiftId(line.productId)) return false;
+      if (['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495', '64a55858-b960-02d7-53b5-7f6761c19957', YS1979_DIGITAL_ID, YSHOUSE.digitalId, TREE_DIGITAL_ID].includes(line.productId)) return false;
+      return line.productId === YS_ID
+        || line.productId === YS1979.posterId
+        || line.productId === YS1979.framedId
+        || line.productId === YS1979.canvasId
+        || line.productId === YSHOUSE.posterId
+        || line.productId === CALENDAR_PRODUCT_ID
+        || ['33c1b670-fadc-4bcf-a1a5-82cc14b668ea', '6cf293bb-ae66-4cc0-a028-e6c08a15b325'].includes(line.productId)
+        || (line.customText || []).some(field => !['Size', 'Paper'].includes(field.title));
+    }
+    cartTrustHtml({ compact = false, skeleton = false } = {}) {
+      const de = this.cartGerman();
+      const hasPersonal = !skeleton && Array.isArray(this.cart?.lines) && this.cart.lines.some(line => this.isPersonalisedPhysicalLine(line));
+      const digital = !skeleton && this.digitalOnly();
+      const proof = hasPersonal
+        ? (de
+            ? '<p class="bw-cart-proof" data-bw-cart-proof><strong>Druckvorschau vor dem Druck:</strong> Nach der Bestellung erhältst du eine Prüf-E-Mail – 8 Stunden Zeit für Änderungen.</p>'
+            : '<p class="bw-cart-proof" data-bw-cart-proof><strong>Proof email before printing:</strong> You get a preview after ordering — 8 hours to check or fix any text.</p>')
+        : '';
+      const metaLine = de
+        ? `${digital ? 'Sofort-Download / E-Mail-Versand' : 'Kostenloser Versand (DE, EU, UK & USA)'} · Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`
+        : `${digital ? 'Digital delivery by email' : 'Free shipping (Germany, EU, UK & US)'} · Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`;
+      return `<div class="bw-cart-trust${compact ? ' bw-cart-trust-compact' : ''} bw-raw" data-bw-cart-trust><div class="bw-cart-pay"><strong>${de ? 'Sichere Zahlung' : 'Secure checkout'}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div>${proof}<p class="bw-cart-meta">${metaLine}</p></div>`;
+    }
     lineLegalNotice(line) {
       // Standard apparel choices do not make a product customer-personalised.
       if((this.presentation||[]).some(row=>row.wixProductId===line.productId&&row.group==='apparel'))return '';
@@ -2058,7 +2092,7 @@
       if(!this.cart.count)return `<section class="wrap empty"><h1>Your cart is empty.</h1><p>Explore Berlin prints, or listen to a city walk.</p><a class="primary" href="${esc(this.storeHref())}">Browse the shop</a><div class="grid">${this.model.products.filter(p=>p.fulfilment.cartEligible).slice(0,3).map(p=>this.card(p)).join('')}</div></section>`;
       this.guessDestination();
       const form=this.cart.hasShippableItems===null?'<p>Delivery requirements have not been confirmed. Continue in the original cart.</p><button class="outline" data-action="native-fallback">Open original cart</button>':this.addressForm();
-      return `<section class="wrap cart-page cart-mode${this.mobileCartClass()}"><h1>Your cart <span class="meta">(${this.cart.count} ${this.cart.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${this.lines()}<details class="promo"><summary>Promo code</summary><div class="details-body"><span>You can enter a promo code in checkout.</span>${this.cart.coupon?.kind==='multi'?' <span>A code you enter there replaces the multi-print saving.</span>':''}</div></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong data-cart-subtotal>${esc(textMoney(this.shownSubtotal()))}</strong></div>${form}<p class="sr-only" role="status" aria-live="polite" data-quote-status></p><div class="quote-area">${this.quoteArea()}</div>${this.withdrawButton()}</aside></div></section>`;
+      return `<section class="wrap cart-page cart-mode${this.mobileCartClass()}"><h1>Your cart <span class="meta">(${this.cart.count} ${this.cart.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${this.lines()}<details class="promo"><summary>Promo code</summary><div class="details-body"><span>You can enter a promo code in checkout.</span>${this.cart.coupon?.kind==='multi'?' <span>A code you enter there replaces the multi-print saving.</span>':''}</div></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong data-cart-subtotal>${esc(textMoney(this.shownSubtotal()))}</strong></div>${form}<p class="sr-only" role="status" aria-live="polite" data-quote-status></p><div class="quote-area">${this.quoteArea()}</div>${this.cartTrustHtml()}${this.withdrawButton()}</aside></div></section>`;
     }
     // ---- Loading skeleton ----
     // Drawn from the element's own static files only (stylesheet, data/*.json, assets/*), so it appears as soon as they are loaded and before the page-code bridge answers. It shows the shop bar, headings, names, places and bundled poster images, never a price, stock state, link or working button. It uses the same classes and container widths as the real surface and is removed in the same render that reveals the real surface (render-state, native widget collapsed), so the layout hardly moves.
@@ -2448,7 +2482,7 @@
       const line=kind=>`<article class="cart-line" data-sk-kind="${kind}"><div class="line-image"></div><div class="line-main"><h3>${sk('sk-line sk-w60 sk-heading')}</h3>${sk('sk-line sk-w40')}<div class="line-bottom">${sk('sk-qty')}<span class="price">${sk('sk-price')}</span></div></div></article>`;
       const groups=memory.groups.map(([kind,lines])=>`<section class="cart-group"><h2>${CART_GROUP_LABELS[kind]}</h2>${Array.from({length:lines},()=>line(kind)).join('')}</section>`).join('');
       const ships=memory.groups.some(([kind])=>kind===0||kind===3),mobile=!!globalThis.matchMedia?.('(max-width:740px)').matches;
-      return `${bar}<section class="wrap cart-page cart-mode${mobile?' mobile-cart-checkout':''}"${mobile?' style="--mobile-checkout-height:260px"':''}><h1>Your cart <span class="meta">(${memory.count} ${memory.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${groups}<details class="promo"><summary>Promo code</summary></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong>${sk('sk-amount')}</strong></div><form class="cart-sk-form"><p class="destination-label">${ships?'Delivery destination':'Billing destination for tax'}</p><div class="address-grid">${sk('sk-field')}${sk('sk-field')}</div></form><div class="quote-area"><div class="native-cart-bottom" aria-hidden="true">${ships?`<div class="summary-row"><span>Delivery</span><strong>${sk('sk-amount')}</strong></div>`:''}<div class="summary-row"><span>Tax</span><strong>${sk('sk-amount')}</strong></div><div class="summary-row"><span>Estimated total</span><strong>${sk('sk-amount')}</strong></div></div><div class="checkout-area">${sk('sk-reason')}${this.legalBox()}${sk('sk-primary')}${sk('sk-note')}<span class="sk-link-row">${sk('sk-label')}</span></div></div>${this.withdrawButton()}</aside></div></section>`;
+      return `${bar}<section class="wrap cart-page cart-mode${mobile?' mobile-cart-checkout':''}"${mobile?' style="--mobile-checkout-height:260px"':''}><h1>Your cart <span class="meta">(${memory.count} ${memory.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${groups}<details class="promo"><summary>Promo code</summary></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong>${sk('sk-amount')}</strong></div><form class="cart-sk-form"><p class="destination-label">${ships?'Delivery destination':'Billing destination for tax'}</p><div class="address-grid">${sk('sk-field')}${sk('sk-field')}</div></form><div class="quote-area"><div class="native-cart-bottom" aria-hidden="true">${ships?`<div class="summary-row"><span>Delivery</span><strong>${sk('sk-amount')}</strong></div>`:''}<div class="summary-row"><span>Tax</span><strong>${sk('sk-amount')}</strong></div><div class="summary-row"><span>Estimated total</span><strong>${sk('sk-amount')}</strong></div></div><div class="checkout-area">${sk('sk-reason')}${this.legalBox()}${sk('sk-primary')}${sk('sk-note')}<span class="sk-link-row">${sk('sk-label')}</span></div></div>${this.cartTrustHtml({skeleton:true})}${this.withdrawButton()}</aside></div></section>`;
     }
     showWhenStyled(box) {
       const link=this.ensureLink(),reveal=()=>{if(box.isConnected&&box.hidden)box.hidden=false;if(box.querySelector('[data-early-ys],[data-early-gift]')){this.releaseHomePaint();}if(this.skeletonRoute().mode!=='cart')document.documentElement.classList.add('bw-shop-preview-p19');this.style.minHeight='';this.style.display='';};
@@ -2506,7 +2540,7 @@
       // 1 Dec 2026 (Yusuf: zoomed into the house print on a phone, "bir anda cart'a gitti"): the two picture zoom views (gallery-zoom.js gz-dialog, the house viewer ys-hviewer) stay open across
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
-      surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">✕</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p><div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div></dialog></div>`;
+      surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">✕</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p><div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
       const treeHost=this.treeUI?.host;
       const treeReplacement=surface.content.querySelector('[data-tree-host]');
       const treeFocus=treeHost?.contains(focus)?focus:null;
