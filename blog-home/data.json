@@ -11,6 +11,16 @@
   },
   "miniPosts": [
     {
+      "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
+      "category": "Tourist Tips",
+      "readTime": "5 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
+      "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
+      "url": "https://www.walkofberlin.com/post/berlin-christmas-markets-after-christmas",
+      "summary": "Alexanderplatz and Potsdamer Platz pack up on 26 December. Check which four markets carry on into the new year, and until when, before you set out.",
+      "label": "Find a market open after Christmas"
+    },
+    {
       "title": "How to Read the Runway Markings at Tempelhofer Feld",
       "category": "Tourist Tips",
       "readTime": "4 min read",
@@ -39,16 +49,6 @@
       "url": "https://walkofberlin.com/post/mauerpark-history",
       "summary": "Walk through Mauerpark from the old railway land to the former border strip. The guide shows what to look for on a one-hour walk through the park.",
       "label": "Read Mauerpark on foot"
-    },
-    {
-      "title": "Berlin With a Baby: 13 Places a Little Bear Would Take You",
-      "category": "Living in Berlin",
-      "readTime": "5 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_47e7ad9e1b26430ebc19e02b96e17c95~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-berlin-with-a-baby-cover.jpg",
-      "alt": "Six small bear illustrations on cream under the headline Berlin with a baby: Oberbaum Bridge, U-Bahn, TV Tower, Brandenburg Gate, Mauerpark and Kreuzberg currywurst",
-      "url": "https://walkofberlin.com/post/berlin-with-a-baby",
-      "summary": "Choose one Berlin stop for a day out with a baby. The guide covers pram access, station lifts and places from Tempelhofer Feld to the Landwehr Canal.",
-      "label": "Plan a Berlin day with a baby"
     }
   ],
   "posts": [
