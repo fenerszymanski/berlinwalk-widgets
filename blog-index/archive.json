@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-08T03:07:23.249Z",
+  "updatedAt": "2026-12-08T09:31:10.313Z",
   "source": "Wix Blog API",
-  "totalPosts": 493,
+  "totalPosts": 494,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
+      "slug": "berlin-christmas-markets-after-christmas",
+      "path": "/post/berlin-christmas-markets-after-christmas",
+      "url": "https://www.berlinwalk.com/post/berlin-christmas-markets-after-christmas",
+      "excerpt": "Alexanderplatz and Potsdamer Platz pack up on 26 December, but four Berlin markets carry on into the new year. Here is which ones, until when, and how to plan the days between Christmas and New Year.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "5 min read",
+      "publishedDate": "2026-12-08T09:28:19.027Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
+      "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
+      "relatedToolSlug": "berlin-after-christmas-market-map"
+    },
     {
       "title": "Berlin Building War Damage: How to Check What Happened to Yours",
       "slug": "berlin-building-war-damage",
