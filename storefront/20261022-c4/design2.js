@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-delivery-rescue-20261201-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-friction-20261208-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-delivery-rescue-20261201-v1';
@@ -37,7 +37,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'poster-series-20261208-v1':'tree-shelves-20261204-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'review-friction-20261208-v1':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -219,7 +219,9 @@ const xgHashScroll=host=>{if(host.__xgHashDone||host.d2Loading||!host.catalogue)
 const rwTopCover=host=>{let bottom=0;const roots=[document,host?.shadowRoot].filter(Boolean);for(let grew=true,round=0;grew&&round<4;round++){grew=false;for(const x of [innerWidth*.2,innerWidth*.5,innerWidth*.8])for(const root of roots)for(let n of root.elementsFromPoint?.(x,bottom+2)||[]){for(;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement||n.getRootNode?.()?.host){const p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){const r=n.getBoundingClientRect();if(r.top<=bottom+1&&r.height<=160&&r.bottom>bottom){bottom=r.bottom;grew=true;}break;}}}}return Math.min(bottom,innerHeight/2);};
 // The fixed site header and the store bar sit over the top of the window (thin bars pinned at the top, chained; a tall sticky column does not count), so the row stops just under them. A visitor from the review mail also finds the "Write a review" form open; the stars link only opens the reviews.
 const rwOpenReviews=(host,smooth,write)=>{const acc=host?.shadowRoot?.querySelector('details.bw-acc-reviews');if(!acc)return false;acc.open=true;if(write){const form=[...acc.querySelectorAll('.rw-reviews details')].find(d=>d.querySelector('form'));if(form)form.open=true;}const go=behavior=>window.scrollTo({top:Math.max(0,acc.getBoundingClientRect().top+scrollY-rwTopCover(host)-8),behavior});if(smooth&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)go('smooth');else{go('auto');requestAnimationFrame(()=>go('auto'));}return true;};
-const rwHashOpen=host=>{if(host.__rwHashDone||host.d2Loading||!host.catalogue||location.hash!=='#rw-reviews')return;host.__rwHashDone=true;let stop=false;const cancel=()=>{stop=true;};for(const type of ['wheel','touchstart','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});
+const rwConsumeHash=()=>{try{const h=String(location.hash||'');if(!h.startsWith('#rw-reviews;'))return;const inv={};for(const part of h.slice('#rw-reviews;'.length).split(';')){const eq=part.indexOf('=');if(eq<1)continue;const k=part.slice(0,eq).trim(),v=decodeURIComponent(part.slice(eq+1).trim());if(k==='t'&&v&&v.length<=1024)inv.token=v;else if(k==='r'&&/^[1-5]$/.test(v))inv.rating=Number(v);}if(inv.token||inv.rating)window.__bwReviewInvite={...(window.__bwReviewInvite||{}),...inv};history.replaceState(history.state,'',location.pathname+location.search+'#rw-reviews');}catch{}};
+rwConsumeHash();
+const rwHashOpen=host=>{rwConsumeHash();if(host.__rwHashDone||host.d2Loading||!host.catalogue||location.hash!=='#rw-reviews')return;host.__rwHashDone=true;let stop=false;const cancel=()=>{stop=true;};for(const type of ['wheel','touchstart','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});
  [350,1100,2200,3600,5200,7500].forEach(delay=>setTimeout(()=>{if(stop)return;try{const acc=host.shadowRoot?.querySelector('details.bw-acc-reviews');if(acc){const top=acc.getBoundingClientRect().top,cover=rwTopCover(host);if(!acc.open||top<cover-2||top>cover+70)rwOpenReviews(host,false,true);}}catch{}},delay));};
 if(!window.__rwJump){window.__rwJump=true;document.addEventListener('click',event=>{const path=event.composedPath?.()||[];const a=path.find(n=>n?.tagName==='A'&&n.getAttribute?.('href')==='#rw-reviews');if(!a)return;const host=a.getRootNode?.()?.host;if(!host||!rwOpenReviews(host,true))return;event.preventDefault();event.stopPropagation();},true);}
 // Christmas gift guide (17 Nov 2026): themed shelves, a dated post line and festive styling for the two gift landings.
