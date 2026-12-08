@@ -22,9 +22,11 @@ export function recommendationRows(data,product,products,related=[],{similarLimi
  const family=familyFor(data,product.id),excluded=excludedFamilies(data,family);
  const digital=p=>p.kind==='digital'||p.nativeProductType==='digital';
  const key=p=>familyFor(data,p.id)?.id||p.id;
- const used=new Set([...excluded,key(product)]), rows={similar:[],'hang-together':[],explore:[]};
+ // A printed poster and its download are one design: a row never shows both halves of a pair.
+ const twin=p=>p?.wixProductId&&p.alternativeProductId?[p.wixProductId,p.alternativeProductId].sort().join('|'):'';
+ const used=new Set([...excluded,key(product),twin(product)].filter(Boolean)), rows={similar:[],'hang-together':[],explore:[]};
  const personalSimilar=kind=>kind==='similar'&&Array.isArray(family?.similarOnly);
- const eligible=(p,kind)=>p&&p.id!==product.id&&p.visible!==false&&p.inStock===true&&p.status==='available'&&!used.has(key(p))&&
+ const eligible=(p,kind)=>p&&p.id!==product.id&&p.visible!==false&&p.inStock===true&&p.status==='available'&&!used.has(key(p))&&!(twin(p)&&used.has(twin(p)))&&
   (!personalSimilar(kind)||family.similarOnly.includes(key(p)))&&
   (personalSimilar(kind)&&p.action==='external'?family.similarOnly.includes(key(p)):kind==='explore'?p.action==='external'&&!p.externalSourceKey?.startsWith('newspaper-'):product.action==='external'?p.action==='external'&&p.categoryIds?.some(c=>product.categoryIds?.includes(c)):p.fulfilment?.cartEligible===true)&&
   (!product.alternativeProductId||p.wixProductId!==product.alternativeProductId)&&(!p.alternativeProductId||p.alternativeProductId!==product.wixProductId);
@@ -33,9 +35,15 @@ export function recommendationRows(data,product,products,related=[],{similarLimi
  // Editorial choices are filled first; related() leads the fallback order.
  const sameCollection=p=>(product.group&&p.group===product.group)||p.nativeCategoryIds?.some(id=>product.nativeCategoryIds?.includes(id))||familyFor(data,p.id)?.themes.some(t=>family?.themes.includes(t));
  const fallback=[...related,...products.filter(sameCollection),...products.filter(p=>digital(p)===digital(product)),...products];
- const fill=(kind,candidates,limit)=>{for(const p of candidates){if(rows[kind].length===limit)break;if(eligible(p,kind)){rows[kind].push(p);used.add(key(p));}}};
+ // 8 Dec 2026 (Yusuf: "şu storedaki düzeni daha güzel yapmalıyız"): a poster from a series (Cubist Berlin, Berlin Plakat) fills both rows
+ // from its own series before any other poster, so a new series never falls back to the first posters on the shelf. Same format first
+ // (print beside print, download beside download), then the nearest neighbours in shelf order, the earlier one first on a tie.
+ const shelf=product.series?products.filter(p=>p.series===product.series):[],at=Math.max(0,shelf.findIndex(p=>p.id===product.id));
+ const series=shelf.map((p,i)=>({p,i})).sort((a,b)=>Number(digital(a.p)!==digital(product))-Number(digital(b.p)!==digital(product))||Math.abs(a.i-at)-Math.abs(b.i-at)||a.i-b.i).map(({p})=>p);
+ const fill=(kind,candidates,limit)=>{for(const p of candidates){if(rows[kind].length===limit)break;if(eligible(p,kind)){rows[kind].push(p);used.add(key(p));if(twin(p))used.add(twin(p));}}};
  // Reserve each row's editorial choices before filling gaps in either row.
  fill('similar',editorial('similar'),similarLimit);fill('hang-together',editorial('hang-together'),hangLimit);
+ fill('similar',series,similarLimit);fill('hang-together',series,hangLimit);
  fill('similar',fallback,similarLimit);fill('hang-together',fallback,hangLimit);
  fill('explore',[...editorial('explore'),...products],exploreLimit);
  return rows;

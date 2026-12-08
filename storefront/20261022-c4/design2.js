@@ -4,7 +4,7 @@ import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-del
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-delivery-rescue-20261201-v1';
-import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=premium-totes-20261124-v1';
+import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=series-recs-20261208-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -577,6 +577,9 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  if(all(p=>p.categoryIds?.includes('guides')))return {href:this.storeHref('guides'),label:'All guides'};
  const poster=p=>p.categoryIds?.includes('print')||p.categoryIds?.includes('digital');
  if(all(poster)){
+  // 8 Dec 2026: a row from one poster series links to that series' shelf.
+  const series=this.navigation?.STORE_POSTER_SERIES?.find(s=>all(p=>p.series===s.id));
+  if(series)return {href:this.storeHref('print',series.id)+(all(isDigital)?'&format=digital':''),label:this.campaignGerman()?`Alle Motive der Serie ${series.label}`:`All ${series.label} posters`};
   if(all(isDigital))return {href:this.storeHref('print')+'&format=digital',label:'Print at home'};
   const collection=['everyday','landmarks','stories','districts','sets'].find(id=>all(p=>this.model.getCategoryView('print',id)?.products.some(x=>x.id===p.id)));
   return {href:this.storeHref('print',collection||'all'),label:collection?({everyday:'All Everyday posters',landmarks:'All Landmarks posters',stories:'All Berlin Stories posters',districts:'All Districts posters',sets:'All poster sets'}[collection]):'All posters'};
