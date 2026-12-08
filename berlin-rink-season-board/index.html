@@ -107,7 +107,7 @@
   </div>
 
   <ul class="rk-cards" id="rkCards"></ul>
-  <p class="rk-foot">Dates and prices from the operators and berlin.de, checked on 8 October 2026. Where a 2026/27 timetable is not out yet, the session times are the last ones the rink published, so check its page before a long trip across town.</p>
+  <p class="rk-foot">Dates and prices from the operators and berlin.de, checked on 8 December 2026. Holiday hours and some end dates differ from the regular week or are not published yet, so check the rink's page before a long trip across town.</p>
 </div>
 
 <script>
@@ -115,29 +115,29 @@
   'use strict';
   var RINKS = [
     { id: 'sportforum', short: 'Sportforum', name: 'Sportforum Hohenschönhausen', area: 'Alt-Hohenschönhausen', roof: 'Indoor speed-skating hall', lat: 52.5379, lon: 13.4975,
-      open: '2026-10-12', close: null, likelyClose: '2027-03-14', status: 'Start provisional because of building work',
-      price: 'Adults 4 euros, reduced 2, skate hire 7. Friday to Sunday, Monday evening and school-holiday tickets online only.',
+      open: '2026-10-12', close: null, likelyClose: '2027-03-14', status: 'Open since 12 October, end date not published',
+      price: 'Adults 4 euros, reduced and children 4 to 14 2, skate hire 7. Friday to Sunday, Monday evening and school-holiday tickets online only.',
       days: { 1: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 2: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 3: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 4: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 5: ['19:00-21:00'], 6: ['16:00-18:00 (families)', '19:00-21:00'], 0: ['10:30-12:30 (families)', '15:00-17:00 (families)'] }, timesFresh: true },
     { id: 'winterquartier', short: 'Winterquartier', name: 'Winterquartier at Ostkreuz', area: 'Friedrichshain', roof: 'Indoor, 1,000 square metres', lat: 52.5040, lon: 13.4640,
       open: '2026-11-06', close: null, likelyClose: '2027-02-28', status: 'Season runs into February',
       price: 'Adults 6 to 9.50 euros by time slot (6 on weekdays before 16:00), skate hire 5. Book online.',
       days: { 1: [], 2: ['90-minute slots, times on its booking page'], 3: ['90-minute slots, times on its booking page'], 4: ['90-minute slots, times on its booking page'], 5: ['90-minute slots, ice disco in the evening'], 6: ['90-minute slots, ice disco in the evening'], 0: ['90-minute slots, times on its booking page'] }, mondayShut: true, timesFresh: true },
     { id: 'horstdohm', short: 'Horst-Dohm', name: 'Horst-Dohm-Eisstadion', area: 'Wilmersdorf', roof: 'Outdoor 400-metre oval', lat: 52.4812, lon: 13.2975,
-      open: null, likelyOpen: '2026-11-01', likelyClose: '2027-03-07', status: 'berlin.de expects November to early March',
-      price: 'Adults 4 euros, reduced 2. Skate hire and sharpening on site.',
-      days: { 1: ['19:15-22:00'], 2: ['09:00-18:00', '19:30-22:00'], 3: ['09:00-18:00', '19:30-22:00'], 4: ['09:00-18:00', '19:30-22:00'], 5: ['09:00-18:00', '19:30-22:00'], 6: ['09:00-22:00'], 0: ['10:00-18:00'] } },
+      open: '2026-11-16', close: null, likelyClose: '2027-03-07', status: 'Season from 16 November, ends in March',
+      price: 'Adults 4 euros, reduced and children 4 to 14 2. Skate hire and sharpening on site.',
+      days: { 1: ['19:00-22:00'], 2: ['09:00-16:00', '17:30-22:00'], 3: ['09:00-16:00', '17:30-22:00'], 4: ['09:00-16:00', '17:30-22:00'], 5: ['09:00-16:00', '17:30-22:00'], 6: ['09:00-22:00'], 0: ['10:00-18:00'] } },
     { id: 'lankwitz', short: 'Lankwitz', name: 'Eisbahn Lankwitz', area: 'Lankwitz', roof: 'Outdoor rink', lat: 52.4370, lon: 13.3450,
-      open: null, likelyOpen: '2026-11-01', likelyClose: '2027-02-28', status: 'Usually opens at the start of November',
-      price: 'Adults 7 euros, reduced 6, children under 12 4, skate hire 7.',
+      open: '2026-11-06', close: null, likelyClose: '2027-03-15', status: 'Season runs until mid-March',
+      price: 'Adults 7 euros, reduced 6, children 4, skate hire 7.',
       days: { 1: ['10:00-13:00'], 2: ['10:00-14:30'], 3: ['10:00-14:30'], 4: ['10:00-14:30'], 5: ['10:00-18:00'], 6: ['12:00-21:00'], 0: ['12:00-18:00'] } },
     { id: 'neukoelln', short: 'Neukölln', name: 'Eisstadion Neukölln', area: 'Neukölln, Oderstraße', roof: 'Outdoor, open to the sky', lat: 52.4715, lon: 13.4225,
-      open: null, status: 'No 2026/27 date yet. In 2024 it opened on 2 November',
-      price: 'Adults 4 euros, reduced 2. Cheaper happy hour near the end of a session.',
+      open: '2026-10-31', close: '2027-03-14', status: 'Season runs from 31 October to 14 March',
+      price: 'Adults 4 euros, reduced and children 4 to 14 2, skate hire from 3.50 euros an hour. Cheaper happy hour near the end of a session.',
       days: { 1: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 2: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 3: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 4: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 5: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 6: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 0: ['09:00-13:00', '14:00-17:00'] } },
-    { id: 'erikahess', short: 'Erika-Heß', name: 'Erika-Heß-Eisstadion', area: 'Wedding, Müllerstraße', roof: 'Indoor hall plus outdoor rink', lat: 52.5440, lon: 13.3640,
-      open: null, status: 'No 2026/27 date yet. The outdoor rink came back in January 2026',
-      price: 'Adults 7 euros, reduced 6, children 4.',
-      days: { 1: ['09:00-13:00'], 2: ['09:00-13:00'], 3: ['09:00-13:00', '17:00-21:00'], 4: ['09:00-13:00', '17:00-21:00'], 5: ['10:00-21:00'], 6: ['10:00-21:00'], 0: ['10:00-19:00'] } }
+    { id: 'erikahess', short: 'Erika-Heß', name: 'Erika-Heß-Eisstadion', area: 'Wedding, Müllerstraße', roof: 'Outdoor rink for public skating', lat: 52.5440, lon: 13.3640,
+      open: '2026-11-04', close: null, likelyClose: '2027-03-15', status: 'Outdoor rink open since 4 November, end date not published',
+      price: 'Adults 7 euros, reduced 6, children 4. Skate hire on site, cash only.',
+      days: { 1: ['09:00-13:00'], 2: ['09:00-13:00'], 3: ['09:00-13:00', '17:00-20:15'], 4: ['09:00-13:00', '17:00-20:15'], 5: ['10:00-20:15'], 6: ['12:00-22:00'], 0: ['10:00-19:00'] } }
   ];
   var RING = [[52.5487,13.3884],[52.5492,13.4146],[52.5446,13.4271],[52.5402,13.4384],[52.5291,13.4552],[52.5236,13.4649],[52.5136,13.4752],[52.5031,13.4693],[52.4935,13.4613],[52.4728,13.4555],[52.4693,13.4428],[52.4675,13.4316],[52.4709,13.3858],[52.4753,13.3654],[52.4795,13.3519],[52.4782,13.3428],[52.4776,13.3290],[52.4802,13.3121],[52.4886,13.3004],[52.4963,13.2906],[52.5013,13.2834],[52.5076,13.2833],[52.5185,13.2846],[52.5306,13.2996],[52.5344,13.3291],[52.5361,13.3436],[52.5426,13.3664],[52.5487,13.3884]];
   var ALEX = [52.5219, 13.4132];
