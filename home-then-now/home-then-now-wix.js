@@ -8,7 +8,7 @@
   style.textContent = `
     html.bw-home-then-now-active, html.bw-home-then-now-active body { overflow-x:clip!important; }
     #c1dmp .bw-home-then-now-layout { display:flex!important; flex-direction:column!important; gap:0!important; height:auto!important; min-height:0!important; }
-    #c1dmp .bw-home-then-now-layout > #comp-kbgakxea { position:relative!important; inset:auto!important; order:0!important; flex:none!important; width:100%!important; margin:0!important; }
+    #c1dmp .bw-home-then-now-layout > #comp-kbgakxea { position:relative!important; inset:auto!important; order:0!important; flex:none!important; width:100%!important; margin:0!important; min-height:var(--bw-home-header-h,0px)!important; }
     #c1dmp .bw-home-then-now-layout > #PAGE_SECTIONSc1dmp { display:block!important; order:1!important; width:100%!important; min-height:0!important; height:auto!important; margin:0!important; padding:0!important; }
     #PAGE_SECTIONSc1dmp.bw-home-then-now-mounted > :not(bw-home-then-now) { display:none!important; }
     #PAGE_SECTIONSc1dmp.bw-home-then-now-mounted > bw-home-then-now { display:block!important; width:100%!important; pointer-events:auto!important; }
@@ -41,6 +41,23 @@
   let layout = null;
   let component = null;
   let earlyOfferRefreshed = false;
+  let headerSection = null;
+  let headerObserver = null;
+  // Wix sometimes client-renders the whole page: for a frame or two every section,
+  // the header included, is an empty placeholder. Keep the header's last real
+  // height reserved so the page below it does not jump (CLS, 8 Dec 2026).
+  function watchHeader() {
+    const section = layout?.querySelector(':scope > #comp-kbgakxea > section');
+    if (!section || section === headerSection || !('ResizeObserver' in window)) return;
+    headerObserver = headerObserver || new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      const height = Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
+      if (height >= 40) document.documentElement.style.setProperty('--bw-home-header-h', height + 'px');
+    });
+    if (headerSection) headerObserver.unobserve(headerSection);
+    headerSection = section;
+    headerObserver.observe(section);
+  }
   function setClass(node, name, active) {
     if (node && node.classList.contains(name) !== active) node.classList.toggle(name, active);
   }
@@ -73,9 +90,12 @@
       return;
     }
     if (!cssReady || !customElements.get('bw-home-then-now')) return;
-    if (mountIntact()) return;
+    if (mountIntact()) { watchHeader(); return; }
     const main = document.getElementById('PAGE_SECTIONSc1dmp');
-    if (!main || !main.parentElement.querySelector('#comp-kbgakxea') || !main.querySelector('bw-hero-home')) return;
+    // Do not wait for the native hero: during a Wix client render the sections are
+    // empty placeholders, and an unmounted frame let the footer jump into view
+    // (mobile CLS 0.40, desktop 0.16, 8 Dec 2026).
+    if (!main || !main.parentElement.querySelector('#comp-kbgakxea')) return;
     if (mounted !== main || layout !== main.parentElement) clearMount();
     const existing = main.querySelector('bw-home-then-now');
     if (existing) {
@@ -94,6 +114,7 @@
     setClass(main.parentElement, 'bw-home-then-now-layout', true);
     mounted = main;
     layout = main.parentElement;
+    watchHeader();
     // An early mount can paint before the offer's DOMContentLoaded pass.
     // Render only this component; the global observer waits for document parsing.
     if (!earlyOfferRefreshed && document.readyState === 'loading'
@@ -109,7 +130,8 @@
     // rewriting its classes for every such change (including our own mount).
     if (window.__bwHomeReadyBoot?.ready || window.__bwHomeReadyBoot?.pending) return;
     if (location.pathname === '/') {
-      if (!cssReady || !customElements.get('bw-home-then-now') || mountIntact()) return;
+      if (!cssReady || !customElements.get('bw-home-then-now')
+        || (mountIntact() && headerSection?.isConnected)) return;
     } else if (!mounted) return;
     if (scheduled) return;
     scheduled = true;
