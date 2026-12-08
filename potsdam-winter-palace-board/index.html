@@ -78,7 +78,7 @@
   <div class="pw-note" id="pw-note"></div>
   <div class="pw-ticket" id="pw-ticket"></div>
 
-  <div class="pw-foot">Hours from the Prussian Palaces and Gardens Foundation (SPSG) season overview for winter 2026/27 and its palace pages, Christmas market dates from Potsdam's tourism office, checked on 9 October 2026. Last entry is 30 minutes before closing. On public holidays the palaces keep weekend hours. Sunset is calculated for Potsdam.</div>
+  <div class="pw-foot">Hours from the Prussian Palaces and Gardens Foundation (SPSG) season overview for winter 2026/27 and its palace pages, Christmas market dates from Potsdam's tourism office, checked on 9 October 2026, with New Year hours and ticket prices rechecked on 8 December 2026. Last entry is 30 minutes before closing. On public holidays the palaces keep weekend hours. Sunset is calculated for Potsdam.</div>
 </div>
 
 <script>
@@ -95,23 +95,23 @@
 
   // Each rule returns null (shut, with a reason) or [open, close, kind].
   var SITES = [
-    { group: 'Sanssouci Park', name: 'Sanssouci Palace', sub: '14 euros, timed entry', main: true,
+    { group: 'Sanssouci Park', name: 'Sanssouci Palace', sub: '14 euros in 2026, timed entry', main: true,
       rule: function (d) {
         var k = key(d);
         if (k === '2026-12-24' || k === '2026-12-25') return { shut: 'Closed for Christmas' };
-        if (k === '2026-12-31') return [10, 14, 'self'];
+        if (k === '2026-12-31') return [10, 14.5, 'self'];
         if (k === '2027-01-01') return [11, 16.5, 'self'];
         if (d.getDay() === 1 && !HOLIDAYS[k]) return { shut: 'Closed on Mondays' };
         return [10, 16.5, 'self'];
       } },
-    { group: 'Sanssouci Park', name: 'New Palace', sub: '14 euros, German tour', main: true,
+    { group: 'Sanssouci Park', name: 'New Palace', sub: '14 euros in 2026, German tour', main: true,
       rule: function (d) {
         var k = key(d);
         if (k === '2026-12-24' || k === '2026-12-25') return { shut: 'Closed for Christmas' };
-        if (k === '2026-12-31') return [10, 14, 'guided'];
+        if (k === '2026-12-31') return [10, 14.5, 'guided'];
         if (k === '2027-01-01') return [11, 16.5, 'guided'];
         var shutDay = d.getFullYear() >= 2027 ? 1 : 2;
-        if (d.getDay() === shutDay && !HOLIDAYS[k]) return { shut: shutDay === 1 ? 'Closed on Mondays from 2027' : 'Closed on Tuesdays' };
+        if (d.getDay() === shutDay && !HOLIDAYS[k] && k !== '2026-12-29') return { shut: shutDay === 1 ? 'Closed on Mondays from 2027' : 'Closed on Tuesdays' };
         return [10, 16.5, 'guided'];
       } },
     { group: 'Sanssouci Park', name: 'Church of Peace', sub: 'Friedenskirche',
@@ -307,11 +307,11 @@
     var t = document.getElementById('pw-ticket');
     if (both) {
       var singles = 28 + (Array.isArray(c) ? 8 : 0);
-      t.innerHTML = '<b>Ticket move:</b> Sanssouci and the New Palace are both open. The <b>sanssouci+ ticket at 22 euros</b> covers them' + (Array.isArray(c) ? ' and the Marble House' : '') + ' for the day, against ' + singles + ' euros in single tickets. Book it online with your Sanssouci time slot.';
+      t.innerHTML = '<b>Ticket move:</b> Sanssouci and the New Palace are both open. The <b>sanssouci+ ticket (22 euros in 2026, 24 in 2027)</b> covers them' + (Array.isArray(c) ? ' and the Marble House' : '') + ' for the day, against ' + singles + ' euros in single tickets at 2026 prices. Book it online with your Sanssouci time slot.';
     } else if (Array.isArray(a)) {
-      t.innerHTML = '<b>Ticket move:</b> only Sanssouci Palace among the big two is open. A <b>single ticket at 14 euros</b> is enough; book the time slot ahead, the daily number is limited.';
+      t.innerHTML = '<b>Ticket move:</b> only Sanssouci Palace among the big two is open. A <b>single ticket</b> (14 euros in 2026, more from 2027) is enough; book the time slot ahead, the daily number is limited.';
     } else if (Array.isArray(b)) {
-      t.innerHTML = '<b>Ticket move:</b> Sanssouci Palace is closed, the New Palace is open. Buy its <b>14 euro ticket</b> at the visitor centre for a German-language tour.';
+      t.innerHTML = '<b>Ticket move:</b> Sanssouci Palace is closed, the New Palace is open. Buy its <b>ticket</b> (14 euros in 2026, more from 2027) at the visitor centre for a German-language tour.';
     } else {
       t.innerHTML = '<b>Ticket move:</b> neither Sanssouci nor the New Palace opens on this day. Save your money for another date.';
     }
