@@ -65,6 +65,12 @@
       firstTouchAsset.searchParams.set('v', 'first-touch-20261208-v1');
       return firstTouchAsset.href;
     }
+    // 8 Dec 2026, shelf recommendations (Yusuf: "diğer tüm serilerin sayfalarına da bakmalıyız"): every product page fills its rows from its own shelf; clothing and mug pages show their own kind, then posters "For your wall". design2.js carries the new design2-catalog.js import.
+    if (value === 'design2.js') {
+      const shelfRecsAsset = new URL(value, base);
+      shelfRecsAsset.searchParams.set('v', 'shelf-recs-20261208-v1');
+      return shelfRecsAsset.href;
+    }
     // 8 Dec 2026, poster series recommendations (Yusuf: "Evet, yayınla"): a series poster's Similar / Hang-together rows come from its own series; design2.js carries the new design2-catalog.js import.
     if (value === 'design2.js') {
       const seriesRecsAsset = new URL(value, base);
@@ -578,7 +584,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-delivery-rescue-20261201-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-delivery-rescue-20261201-v1','design2-catalog.js?v=series-recs-20261208-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-delivery-rescue-20261201-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-delivery-rescue-20261201-v1','design2-catalog.js?v=shelf-recs-20261208-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=poster-series-20261208-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {

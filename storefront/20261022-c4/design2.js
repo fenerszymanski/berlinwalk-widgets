@@ -4,7 +4,7 @@ import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-del
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-delivery-rescue-20261201-v1';
-import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible} from './design2-catalog.js?v=series-recs-20261208-v1';
+import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=shelf-recs-20261208-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -584,6 +584,11 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const collection=['everyday','landmarks','stories','districts','sets'].find(id=>all(p=>this.model.getCategoryView('print',id)?.products.some(x=>x.id===p.id)));
   return {href:this.storeHref('print',collection||'all'),label:collection?({everyday:'All Everyday posters',landmarks:'All Landmarks posters',stories:'All Berlin Stories posters',districts:'All Districts posters',sets:'All poster sets'}[collection]):'All posters'};
  }
+ // 8 Dec 2026 (Yusuf: "diğer tüm serilerin sayfalarına da bakmalıyız"): a row of one clothing kind or of mugs links to that shelf.
+ const wear=[['hoodie','All hoodies','https://walkofberlin.com/category/berlin-hoodies'],['tote','All tote bags','https://walkofberlin.com/category/berlin-tote-bags'],['baby-tee','All baby T-shirts','https://walkofberlin.com/category/berlin-baby-t-shirts']].find(([k])=>all(p=>p.group==='apparel'&&p.apparelKind===k));
+ if(wear)return {href:this.d2href(wear[2]),label:wear[1]};
+ if(all(p=>p.group==='apparel'&&(!p.apparelKind||p.apparelKind==='standalone-tee')))return {href:this.d2href('https://walkofberlin.com/category/berlin-t-shirts'),label:'All T-shirts'};
+ if(all(p=>p.group==='berlin-mugs'))return {href:this.d2href(MUG_HREF),label:'All mugs'};
  if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://www.walkofberlin.com/de/category/berlin-geschenke':'https://www.walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
  return {href:this.storeHref('all'),label:'All products'};
  };
@@ -596,9 +601,10 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  const earlyRow=p=>{const row=this.earlyRecRows?.find(r=>r.productId===p.wixProductId);return row&&(p.group==='berlin-mugs'||PERSONAL_POSTERS.has(p.id))?{...row,variants:undefined}:row;};
  // 1 Dec 2026: the three personalised posters (1928, 1979, house) are bought on their own pages, so their rows never pass the "can be added from a card" test
  // (options required, no variants in the live read). A card only links to that page: on sale, in stock and priced is enough for them.
- const personalCard=(p,row)=>PERSONAL_POSTERS.has(p.id)&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
+ // 8 Dec 2026: the mugs pass the same way (one colour, no variants in the live read); their card only links to the mug's page.
+ const personalCard=(p,row)=>(PERSONAL_POSTERS.has(p.id)||p.group==='berlin-mugs')&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
  const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
- const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4}),usedLinks=new Set();
+ const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
  return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].map(([kind,title])=>{
   const ps=rows[kind];if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
   let target=this.d2rowTarget(ps,kind);
@@ -610,7 +616,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(cards!==ps){puzzleLoadSwitch(this);armPuzzle(this);}
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(kind==='similar'&&PERSONAL_GIFT_PAGES.has(product.id)?(this.campaignGerman()?'Suchst du ein anderes persönliches Geschenk?':'Looking for a different personalised gift?'):this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(kind==='similar'&&PERSONAL_GIFT_PAGES.has(product.id)?(this.campaignGerman()?'Suchst du ein anderes persönliches Geschenk?':'Looking for a different personalised gift?'):kind==='hang-together'&&isWear(product)?(this.campaignGerman()?'Für deine Wand':'For your wall'):this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:
