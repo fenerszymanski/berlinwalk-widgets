@@ -57,7 +57,7 @@
     // 8 Dec 2026, Wave 1 storefront trust elements (Yusuf): updated Design 2 PDP, CSS and Berlin Tree configurator/editor.
     if (['design2.js', 'storefront.css', 'tree-configurator.js', 'tree/print-editor.js'].includes(value)) {
       const trustAsset = new URL(value, base);
-      trustAsset.searchParams.set('v', 'trust-wave1-20261208-v1');
+      trustAsset.searchParams.set('v', 'trust-wave1-20261208-v2');
       return trustAsset.href;
     }
     if (['catalog-layer.js','data/categories.json','data/presentation.json','data/de-store.json','design2.js','storefront.css'].includes(value)) {

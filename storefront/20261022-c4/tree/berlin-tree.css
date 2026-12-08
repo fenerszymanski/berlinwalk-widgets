@@ -250,11 +250,11 @@
 .bt-pay-marks .ys-card-klarna{background:#ffb3c7;border-color:#ffb3c7;color:#0b051d}
 .bt-pay-marks .ys-card-paypal img{display:block;width:54px;height:19px;object-fit:contain}
 .bt-trust-line{margin:0;font-size:12.5px;line-height:1.45;color:#36573b}
-.bt-maker{margin-top:10px;padding:10px 12px;border:1px solid #d5dccb;border-radius:12px;background:#fff;display:flex;gap:10px;align-items:center}
-.bt-maker img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;display:block}
-.bt-maker div{min-width:0;overflow-wrap:break-word}
-.bt-maker strong{display:block;font-size:13px;line-height:1.35;color:#123d18}
-.bt-maker span{display:block;font-size:12.5px;line-height:1.45;color:#475246;margin-top:2px}
+.bt-maker{margin-top:10px;padding:10px 12px;border:1px solid #d5dccb;border-radius:12px;background:#fff;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:center}
+.bt-maker img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.bt-maker>div{display:contents}
+.bt-maker strong{display:block;font-size:13px;line-height:1.3;color:#123d18;min-width:0}
+.bt-maker span{grid-column:1/-1;display:block;font-size:12.5px;line-height:1.45;color:#475246;margin-top:0;min-width:0;overflow-wrap:break-word}
 .bt-maker a,:is(.bt-source,.bt-gpsr) a{color:#1b5e20;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 /* Folds (7 Dec 2026). Closed only on a phone after a direct search; everywhere else every fold is open and its summary hidden,
