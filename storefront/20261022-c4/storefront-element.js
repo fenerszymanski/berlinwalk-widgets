@@ -50,7 +50,7 @@
   const asset = value => {
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json', 'design2.js'].includes(value)) {
       const posterAsset = new URL(value, base);
-      posterAsset.searchParams.set('v', 'berlin-landmark-posterflow-20261208-v2');
+      posterAsset.searchParams.set('v', 'berlin-landmark-posterflow-20261208-v3');
       return posterAsset.href;
     }
     if (['de-product-assistant.js', 'de-product-assistant.css', 'data/assistant-config.json'].includes(value)) {
@@ -2594,6 +2594,10 @@
     // Every Wix delivery option is free (read 20 Nov 2026: 18 options, all 0 €). The 2027 calendar profile has no US region.
     drawerDeliveryNote() {
       if(this.digitalOnly())return 'Nothing is shipped. Tax is confirmed after your billing country is entered.';
+      const productsById = new Map((this.model?.products || []).map(product => [product.wixProductId, product]));
+      if ((this.cart?.lines || []).some(line => productsById.get(line.productId)?.printProvider === 'Posterflow')) {
+        return 'Free delivery within Germany for this basket.';
+      }
       const calendar=(this.cart?.lines||[]).some(line=>this.model?.products?.find(p=>p.wixProductId===line.productId)?.id==='dein-berlin-2027');
       const mug=(this.cart?.lines||[]).some(line=>/^mug-/.test(this.model?.products?.find(p=>p.wixProductId===line.productId)?.id||''));   // 28 Nov 2026: mugs ship free to Germany, the UK and the US, EUR 4.90 to the rest of the EU
       return mug?'Free delivery to Germany, the UK and the US; €4.90 to the rest of the EU.':calendar?'Free delivery to Germany, the EU and the UK.':'Free delivery to Germany, the EU, the UK and the US.';
