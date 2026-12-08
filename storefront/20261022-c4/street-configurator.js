@@ -316,6 +316,31 @@ export function sourceLabel(search = '', referrer = '', via = '') {
   return host ? tidy(host) : 'direct';
 }
 const LANDING_SOURCE = typeof location !== 'undefined' ? sourceLabel(location.search, typeof document !== 'undefined' ? document.referrer : '', typeof window !== 'undefined' ? window.__bwYsVia : '') : '';
+// First-touch source (8 Dec 2026, Yusuf: "bunu kur"). The order Ref above is the LAST touch: every buyer who comes back through the preview e-mail shows
+// `src.ysmail`. So the first visit's channel label rides through the mail: the preview request sends it as `firstSrc` (the same label the Ref carries without
+// consent: the landing label, plus ":" and the ad part when there is one, e.g. "meta:meta/house-de-1-film", "instagram", "direct"), the content app keeps it in the
+// token row, `previewContext` hands it back, and the page that was opened from the mail adds it to the order as the LAST Ref part, "~f.<firstSrc>". Never a journey id, click id, referrer URL or anything personal; nothing is
+// stored on the device (one in-memory window value for this page load, like the journey id).
+export const FIRST_SRC_RE = /^[a-z0-9_.:\/-]{1,60}$/;
+export function cleanFirstSrc(value) {
+  const text = String(value ?? '').toLowerCase().replace(/[^a-z0-9_.:\/-]+/g, '').slice(0, 60);
+  return FIRST_SRC_RE.test(text) ? text : '';
+}
+// Pure. `restored` = the first source the mail token already carried; else this load's own label (+ ":" + ad). A load that itself came through our preview mail (label
+// ysmail) and carries no earlier source has nothing to say about the first visit, so it sends nothing rather than "ysmail".
+export function firstSrcFor({restored = '', landing = '', ad = ''} = {}) {
+  const kept = cleanFirstSrc(restored);
+  if (kept) return kept;
+  if (!landing || landing === 'ysmail') return '';
+  return cleanFirstSrc(ad ? `${landing}:${ad}` : landing);
+}
+export const currentFirstSrc = (search) => firstSrcFor({restored: typeof window !== 'undefined' ? window.__bwYsFirstSrc : '', landing: LANDING_SOURCE, ad: adRef(search)});
+// The restored context gives its first source to this page load (in memory only; an empty answer never clears one).
+export function rememberFirstSrc(value) {
+  const kept = cleanFirstSrc(value);
+  if (kept && typeof window !== 'undefined') window.__bwYsFirstSrc = kept;
+  return kept;
+}
 // Spot restored from the "send this preview to my inbox" email (27 Oct 2026). The mail links to the product page with #p=<token>: an opaque
 // 32-character random token in the URL FRAGMENT, which is never sent in an HTTP request or a Referer header. The spot itself never appears in
 // a URL (this page runs the Meta pixel and analytics, which record page URLs). The token is read from location.hash, removed from the address
@@ -377,9 +402,9 @@ export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');
 // The body of one send. `shown` is the consent sentence exactly as it is on screen (English, or German after ys-de.js translated it); the version follows it.
-export const mailRequest = ({remind, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId}) => ({
+export const mailRequest = ({remind, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId, firstSrc = ''}) => ({
   ...(remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : assetId ? {assetId} : MAIL_ASSET_A),
-  email, consent: !!remind, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey});
+  email, consent: !!remind, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey, ...(cleanFirstSrc(firstSrc) ? {firstSrc: cleanFirstSrc(firstSrc)} : {})});
 export const mailMessage = (status, marketing, remind = false) => {
   if (status === 200) {
     if (!remind) return 'Sent. Check your inbox in a minute (and the spam folder).';
@@ -436,7 +461,7 @@ export function wireMailA(host, state, api, {assetId = MAIL_ASSET_A.assetId, rea
     const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
     try {
       const response = await fetch(MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(mailRequest({
-        remind: false, assetId, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(),
+        remind: false, assetId, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(),
         utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
         website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
@@ -602,7 +627,7 @@ export const wallDeliveryText = text => { const parts = String(text || '').split
 export const wallVisible = (state, arm, broken = false) => arm === 'b' && !!state.lat && !isHomes(state) && !ysMounted(state) && !ysDigital(state) && broken !== true;
 // Phones with the system share sheet use it; a desktop browser that has navigator.share (Safari, Edge) still gets the three buttons, because there the sheet is a poor menu.
 export const shareNativeAvailable = () => typeof navigator !== 'undefined' && typeof navigator.share === 'function' && !!globalThis.matchMedia?.('(pointer: coarse)')?.matches;
-export function buildCustomText(state, search) {
+export function buildCustomText(state, search, reserve = 0) {
   if(isHomes(state))return encodeHomes({homes:state.homes.slice(0,Number(state.homesCount)),heading:state.heading,colour:ysColour(state),lang:new URLSearchParams(search??location.search).get('lang')==='de'?'de':'en',ref:adRef(search).slice(0,24)});
   const title = clean(state.title, YS_LIMITS.title).toUpperCase(), area = clean(state.area, YS_LIMITS.area), line = clean(state.line, YS_LIMITS.line);
   const [lat, lon] = [Number(state.lat), Number(state.lon)];
@@ -612,15 +637,30 @@ export function buildCustomText(state, search) {
   const journeyRef = typeof window !== 'undefined' && /^[a-z0-9]{6,16}$/.test(window.__bwStoreJourneyRef || '') ? `j${window.__bwStoreJourneyRef}` : '';
   const t1Ref = typeof window !== 'undefined' && /^t1[ab]$/.test(window.__bwYsT1Ref || '') ? window.__bwYsT1Ref : '';   // A/B test 1 arm (funnel.js); never set for a forced look
   const ref = [LANDING_SOURCE && `src.${LANDING_SOURCE}`, t1Ref, journeyRef, adRef(search)].filter(Boolean).join('~');   // source first, so a short room keeps it
-  const room = YS_LIMITS.details - parts.join('//').length - '//Ref:'.length;
-  if (ref && room >= 6) parts.push(`Ref:${ref.slice(0,room)}`);
+  const room = YS_LIMITS.details - parts.join('//').length - '//Ref:'.length - reserve;   // `reserve`: characters the caller still adds to the line (the 1979 page's Design part)
+  const firstSrc = typeof window !== 'undefined' && /^[a-z0-9_.:\/-]{1,60}$/.test(window.__bwYsFirstSrc || '') ? window.__bwYsFirstSrc : '';   // the page was opened from a preview mail whose token carried the first visit's source
+  const refText = firstSrc ? refWithFirst(ref, `f.${firstSrc}`, room) : ref;   // without a first source the Ref is byte for byte what it was
+  if (refText && room >= 6) parts.push(`Ref:${refText.slice(0,room)}`);
   const details=parts.join('//');
   if(details.length>YS_LIMITS.details)throw Error('PRINT_DETAILS_TOO_LONG');
   return {[YS_FIELDS.address]:clean(state.address,YS_LIMITS.address),[YS_FIELDS.details]:details};
 }
+// The Ref with the first-touch part last. When the 200 characters are tight, the ad part, then the journey id, then the A/B arm give way before the first source does;
+// the source label of this visit (src.<label>) always stays. If even that plus the first source does not fit, the Ref stays as it was (cut at the room by the caller).
+// A plain function declaration on purpose: it sits inside the text buildCustomText is evaluated from by tests/paid-attribution.test.mjs, and is exported after YS_SIZES.
+function refWithFirst(ref, first, room) {
+  const kind = part => /^src\./.test(part) ? 'src' : /^j[a-z0-9]{6,16}$/.test(part) ? 'j' : /^t1[ab]$/.test(part) ? 't1' : 'ad';
+  const pieces = String(ref || '').split('~').filter(Boolean);
+  for (const drop of [[], ['ad'], ['ad', 'j'], ['ad', 'j', 't1']]) {
+    const text = [...pieces.filter(part => !drop.includes(kind(part))), first].join('~');
+    if (text.length <= room) return text;
+  }
+  return ref;
+}
 // Size x paper variants (Yusuf, 24 Oct 2026). Prices mirror the Wix variants (output/store-variants-20261024/variants.json);
 // Wix charges its own variant price at checkout, these only label the choice.
 export const YS_SIZES = Object.freeze(['30 x 40 cm', '45 x 60 cm']);
+export {refWithFirst};   // declared as a plain function inside buildCustomText's text above
 export const YS_PAPERS = Object.freeze([
   {name: 'Premium Matte', note: '200 g matte paper, smooth and white. My pick.', price: [34.90, 47.90]},
   {name: 'Classic Matte', note: '170 g matte paper, a little lighter.', price: [29.90, 44.90]},
@@ -1298,7 +1338,7 @@ export function mountConfigurator(host, state, api) {
     const shown = remind ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
     try {
       const response = await fetch(MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(mailRequest({
-        remind, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(),
+        remind, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(),
         utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
         website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
@@ -1441,7 +1481,7 @@ export function mountConfigurator(host, state, api) {
     api.restoreDone = true;
     api.handoffDone = true;
     const context = emailedToken ? fetch(CONTEXT_ENDPOINT + emailedToken, {method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'})
-      .then(response => response.ok ? response.json() : null).then(data => data?.preview) : api.finderPreview;
+      .then(response => response.ok ? response.json() : null).then(data => { rememberFirstSrc(data?.preview?.firstSrc); return data?.preview; }) : api.finderPreview;   // first-touch source of the visit that asked for the mail (8 Dec 2026)
     restorePreview(context, !emailedToken);
   }
   if (state.lat) showPoint(false);

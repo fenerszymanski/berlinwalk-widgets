@@ -305,10 +305,14 @@ export function createYs1979(base, profile) {
     return fromUtm33(cx + (fx - 0.5) * GROUND_W, cy + (0.5 - fy) * (only ? GROUND_ONLY_H : GROUND_H), [lat, lon]).map(v => Math.round(v * 1e5) / 1e5);
   };
   const buildCustomText1979 = (state, search) => {
-    const out = base.buildCustomText(state, search);
+    // Classic adds `//Design:classic` (16 characters) after the colour, and the 1979 colour name can be longer or shorter than the shared builder's: the shared builder is told how many
+    // characters are still to come, so its Ref (with the first-touch part last, 8 Dec 2026) is already cut for the final room and needs no second cut here.
+    const classic = ysDesign1979(state) === 'classic';
+    const reserve = classic ? 16 + ysColour1979(state).length - base.ysColour(state).length : 0;
+    const out = base.buildCustomText(state, search, reserve);
     const key = base.YS_FIELDS.details;
     out[key] = out[key].replace(/(\/\/Colour:)[^/]*/i, `$1${ysColour1979(state)}`);
-    if (ysDesign1979(state) === 'classic') {
+    if (classic) {
       // `Design:classic` follows the colour. The shared builder fills the 200 characters with the source Ref; the Ref gives way (the longest line without it is 199).
       const parts = out[key].split('//'), at = parts.findIndex(part => /^Colour:/i.test(part));
       parts.splice(at + 1, 0, 'Design:classic');
@@ -380,7 +384,7 @@ export function createYs1979(base, profile) {
       const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
       try {
         const response = await fetch(base.MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(base.mailRequest({
-          remind: false, assetId, email, preview: mailPreview1979(state), pagePath: location.pathname, locale: base.mailLocale(),
+          remind: false, assetId, email, preview: mailPreview1979(state), pagePath: location.pathname, locale: base.mailLocale(), firstSrc: base.currentFirstSrc(),
           utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
           website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
           idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
@@ -1060,7 +1064,7 @@ export function createYs1979(base, profile) {
     const emailedToken = !state.lat && !api.restoreDone ? base.takePreviewToken() : '';
     if (emailedToken) {
       api.restoreDone = true;
-      restorePreview(fetch(base.CONTEXT_ENDPOINT + emailedToken, {method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'}).then(response => response.ok ? response.json() : null).then(data => data?.preview));
+      restorePreview(fetch(base.CONTEXT_ENDPOINT + emailedToken, {method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'}).then(response => response.ok ? response.json() : null).then(data => { base.rememberFirstSrc(data?.preview?.firstSrc); return data?.preview; }));   // first-touch source of the visit that asked for the mail (8 Dec 2026)
     }
     if (state.lat) showPoint(false);
     refreshButton();

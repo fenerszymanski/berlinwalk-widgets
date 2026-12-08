@@ -38,9 +38,15 @@ export function landingSource(search = '', referrer = '', via = '') {
 }
 // The value that goes with an add: "src.<label>[~j<journey>][~<utm_source>/<utm_content>]", the personalised Ref's order and alphabet. `journey` is the in-memory
 // per-page-load id that only exists with analytics consent (window.__bwStoreJourneyRef, read at add time). Empty string = send nothing. Never longer than 160 characters.
-export function cartSourceValue(landing, journey = '') {
+// `first` (8 Dec 2026) = window.__bwYsFirstSrc, set only when the page was opened from a preview mail whose token carried the first visit's source: it is appended as "~f.<first>".
+export function cartSourceValue(landing, journey = '', first = '') {
   const label = String(landing?.label || ''); if (!label) return '';
   const j = /^[a-z0-9]{6,16}$/.test(String(journey || '')) ? `j${journey}` : '';
-  const value = [`src.${label}`, j, landing?.ad || ''].filter(Boolean).join('~');
-  return value.length <= 160 && /^[a-z0-9._~\/:-]+$/i.test(value) ? value : '';
+  const base = [`src.${label}`, j, landing?.ad || ''].filter(Boolean).join('~');
+  // First-touch source (8 Dec 2026): a page opened from a preview mail whose token carried the first visit's label adds it as the LAST part, "~f.<label>", the order Ref's own form.
+  // A value that is not the label alphabet (or does not fit the 160) is left out; the rest of the value is what it always was.
+  const f = /^[a-z0-9_.:\/-]{1,60}$/.test(String(first || '')) ? `f.${first}` : '';
+  const value = f ? `${base}~${f}` : base;
+  const ok = text => text.length <= 160 && /^[a-z0-9._~\/:-]+$/i.test(text);
+  return ok(value) ? value : (f && ok(base) ? base : '');
 }

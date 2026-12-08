@@ -48,6 +48,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 8 Dec 2026, first-touch source (Yusuf: "bunu kur"): the two street modules and the cart-source module take the release key.
+    if (['street-configurator.js', 'street-configurator-1979.js', 'cart-source.js'].includes(value)) {
+      const firstTouchAsset = new URL(value, base);
+      firstTouchAsset.searchParams.set('v', 'first-touch-20261208-v1');
+      return firstTouchAsset.href;
+    }
     if (['catalog-layer.js','data/categories.json','data/presentation.json','data/de-store.json','design2.js','storefront.css'].includes(value)) {
       const seriesAsset = new URL(value, base);
       seriesAsset.searchParams.set('v', 'poster-series-20261208-v1');
@@ -924,7 +930,7 @@
       this.cartReadState='error';this.render();
       if(this.context.mode==='cart'&&!this.cart)this.fail(failure?.message||'CART_UNAVAILABLE');
     }
-    cartSrcFor() {try{return cartSourceState.landing?cartSourceState.mod.cartSourceValue(cartSourceState.landing,window.__bwStoreJourneyRef):'';}catch(error){return '';}}
+    cartSrcFor() {try{return cartSourceState.landing?cartSourceState.mod.cartSourceValue(cartSourceState.landing,window.__bwStoreJourneyRef,window.__bwYsFirstSrc):'';}catch(error){return '';}}
     request(op, fields={}) {
       if(this.getAttribute('shop-bridge-ready')!==CHANNEL)return Promise.reject(Error('BRIDGE_NOT_READY'));
       const id=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
