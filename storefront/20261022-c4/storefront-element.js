@@ -54,6 +54,12 @@
       firstTouchAsset.searchParams.set('v', 'first-touch-20261208-v1');
       return firstTouchAsset.href;
     }
+    // 8 Dec 2026, Wave 1 storefront trust elements (Yusuf): updated Design 2 PDP, CSS and Berlin Tree configurator/editor.
+    if (['design2.js', 'storefront.css', 'tree-configurator.js', 'tree/print-editor.js'].includes(value)) {
+      const trustAsset = new URL(value, base);
+      trustAsset.searchParams.set('v', 'trust-wave1-20261208-v1');
+      return trustAsset.href;
+    }
     if (['catalog-layer.js','data/categories.json','data/presentation.json','data/de-store.json','design2.js','storefront.css'].includes(value)) {
       const seriesAsset = new URL(value, base);
       seriesAsset.searchParams.set('v', 'poster-series-20261208-v1');
@@ -842,7 +848,12 @@
         const de=this.campaignGerman(),home=de?'/de/category/all-products':'/category/all-products';
         return `<main class="wrap bw-raw" data-tree-off><h1>${de?'Dein Berliner Baum':'Your Berlin Tree'}</h1><p>${de?'Diese Seite ist gerade nicht verfügbar.':'This page is currently unavailable.'}</p><p><a href="${home}">${de?'Zum Shop':'Back to the store'}</a></p></main>`;
       }
-      return this.treeModule.treeHtml({german:this.treeGerman(),early});
+      return this.treeModule.treeHtml({
+        german:this.treeGerman(),
+        early,
+        paymentChips:this.bwPaymentChips(this.treeGerman()),
+        makerImg:asset('assets/yusuf-maker.jpg'),
+      });
     }
     treeVariants() {
       const inventory={poster:[],framed:[],digital:[]}, {SIZE,PAPERS,FRAMES}=this.treeContract;

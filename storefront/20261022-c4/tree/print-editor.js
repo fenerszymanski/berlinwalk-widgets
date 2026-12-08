@@ -82,6 +82,9 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     $('[data-bt-size-wrap]').hidden=!physical;
     $('[data-bt-paper-wrap]').hidden=!physical;
     $('[data-bt-file-note]').hidden=format!=='digital';
+    const physTrust=$('[data-bt-trust-physical]'), digTrust=$('[data-bt-trust-digital]');
+    if(physTrust)physTrust.hidden=format==='digital';
+    if(digTrust)digTrust.hidden=format!=='digital';
   }
   function changeOptions(){updateOptions();refreshInventory();}
   on(formats,'change',()=>{papers.value='';changeOptions();});

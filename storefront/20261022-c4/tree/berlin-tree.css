@@ -32,9 +32,9 @@
 .bt-search .bt-status{margin:8px 0;min-height:1.3em}
 .bt-page .bt-date{font-size:13px;color:#516254}
 .bt-page .bt-date:empty{display:none}
-.bt-source{margin-top:24px}
-.bt-source summary{font-weight:650;cursor:pointer}
-.bt-source p{margin-top:8px}
+:is(.bt-source,.bt-gpsr){margin-top:24px}
+:is(.bt-source,.bt-gpsr) summary{font-weight:650;cursor:pointer}
+:is(.bt-source,.bt-gpsr) p{margin-top:8px}
 .bt-page a{color:#1b5e20;text-underline-offset:3px}
 .bt-page form .bt-consent{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:500;line-height:1.38;margin-top:6px}
 .bt-consent input{margin:3px 0;accent-color:#1b5e20}
@@ -242,6 +242,21 @@
 /* Preview zoom wrapper: invisible to the layout except on desktop with a mouse (see print-editor.css). */
 .bt-zoombox{display:contents}
 
+/* Wave 1 trust elements (8 Dec 2026) */
+.bt-trust-card{margin-top:14px;padding:12px 14px;border:1px solid #d5dccb;border-radius:12px;background:#fff;display:grid;gap:10px}
+.bt-pay-row strong{display:block;font-size:13px;line-height:1.35;color:#123d18;margin-bottom:6px}
+.bt-pay-marks .ys-cards{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bt-pay-marks .ys-card{display:inline-flex;flex:none}
+.bt-pay-marks .ys-card-klarna{background:#ffb3c7;border-color:#ffb3c7;color:#0b051d}
+.bt-pay-marks .ys-card-paypal img{display:block;width:54px;height:19px;object-fit:contain}
+.bt-trust-line{margin:0;font-size:12.5px;line-height:1.45;color:#36573b}
+.bt-maker{margin-top:10px;padding:10px 12px;border:1px solid #d5dccb;border-radius:12px;background:#fff;display:flex;gap:10px;align-items:center}
+.bt-maker img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;display:block}
+.bt-maker div{min-width:0;overflow-wrap:break-word}
+.bt-maker strong{display:block;font-size:13px;line-height:1.35;color:#123d18}
+.bt-maker span{display:block;font-size:12.5px;line-height:1.45;color:#475246;margin-top:2px}
+.bt-maker a,:is(.bt-source,.bt-gpsr) a{color:#1b5e20;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
 /* Folds (7 Dec 2026). Closed only on a phone after a direct search; everywhere else every fold is open and its summary hidden,
    so desktop and the email-link page read as before. The delivery summary is the old "Estimated delivery" heading. */
 /* The store's shadow stylesheet gives every details a bottom line and every summary a 60 px serif row with a + sign: undone here. */
@@ -271,8 +286,8 @@
   pointer-events:auto;border-top:1px solid #d5dccb;color:#1b5e20;font-weight:650;font-size:16px;line-height:1.25;font-family:inherit;font-style:normal
 }
 .bt-page.bt-matched.bt-inline .bt-fold>summary::-webkit-details-marker{display:none}
-.bt-page.bt-matched.bt-inline :is(.bt-fold,.bt-delivery-fold,.bt-source)>summary::after{content:"+";position:static;flex:none;font:500 22px/1 "IBM Plex Mono",monospace;color:#1b5e20}
-.bt-page.bt-matched.bt-inline :is(.bt-fold,.bt-delivery-fold,.bt-source)[open]>summary::after{content:"−"}
+.bt-page.bt-matched.bt-inline :is(.bt-fold,.bt-delivery-fold,.bt-source,.bt-gpsr)>summary::after{content:"+";position:static;flex:none;font:500 22px/1 "IBM Plex Mono",monospace;color:#1b5e20}
+.bt-page.bt-matched.bt-inline :is(.bt-fold,.bt-delivery-fold,.bt-source,.bt-gpsr)[open]>summary::after{content:"−"}
 .bt-page.bt-matched.bt-inline .bt-fold>h2{display:none}
 .bt-page.bt-matched.bt-inline .bt-fold[open]{padding-bottom:12px}
 .bt-page.bt-matched.bt-inline .bt-delivery{border-top:0;padding-top:0}
@@ -282,12 +297,12 @@
 .bt-page.bt-matched.bt-inline .bt-delivery-fold>summary::after{grid-area:1/2/3/3;align-self:center}
 .bt-page.bt-matched.bt-inline .bt-fold-hint{display:block;grid-column:1}
 .bt-page.bt-matched.bt-inline .bt-gallery{margin-top:0}
-.bt-page.bt-matched.bt-inline .bt-source{margin-top:0}
-.bt-page.bt-matched.bt-inline .bt-source>summary::-webkit-details-marker{display:none}
-.bt-page.bt-matched.bt-inline .bt-source>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;border-top:1px solid #d5dccb;color:#1b5e20;
+.bt-page.bt-matched.bt-inline :is(.bt-source,.bt-gpsr){margin-top:0}
+.bt-page.bt-matched.bt-inline :is(.bt-source,.bt-gpsr)>summary::-webkit-details-marker{display:none}
+.bt-page.bt-matched.bt-inline :is(.bt-source,.bt-gpsr)>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;border-top:1px solid #d5dccb;color:#1b5e20;
   padding:4px 2px;font-family:inherit;font-weight:650;font-size:16px;line-height:1.25;font-style:normal}
-.bt-page.bt-matched.bt-inline .bt-source{border-bottom:0}
-.bt-page.bt-matched.bt-inline .bt-source:last-of-type{border-bottom:1px solid #d5dccb}
+.bt-page.bt-matched.bt-inline :is(.bt-source,.bt-gpsr){border-bottom:0}
+.bt-page.bt-matched.bt-inline .bt-gpsr{border-bottom:1px solid #d5dccb}
 .bt-page.bt-matched.bt-inline :is([data-bt-result],[data-bt-mail]){margin-bottom:0}
 .bt-page.bt-matched.bt-inline .bt-left>[data-bt-mail]{margin-top:-12px;border-top:0}
 .bt-page.bt-matched.bt-inline [data-bt-mail-status]:empty{display:none}

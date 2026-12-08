@@ -737,6 +737,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   undo:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   mail:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   info:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
   chevron:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
  };
 
@@ -1180,12 +1181,16 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
   const earlyMounted=at===LOADING_VIEW&&!!this.ysMod1979&&!!root.querySelector(at+'[data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"])'),ysm=earlyMounted?this.ysMod1979:this.ysMod;
   const mounted1979=earlyMounted||(this.ysIs1979()&&this.ysMod?.ysMounted(this.ys||{}));
+  const isYsPhysical=isYs&&(mounted1979||(!!strong&&!rwDig));
+  const proofRow=isYsPhysical?(de
+   ?`<div class="bw-del-row bw-proof-row">${ZALANDO_ICONS.check}<div><strong>Druckvorschau vor dem Druck</strong><span>Nach der Bestellung erhältst du eine Prüf-E-Mail mit Vorschau – 8 Stunden Zeit für Änderungen, bevor der Druck startet.</span></div></div>`
+   :`<div class="bw-del-row bw-proof-row">${ZALANDO_ICONS.check}<div><strong>Proof email before printing</strong><span>You get a preview by email after ordering — 8 hours to check or fix any text before printing starts.</span></div></div>`):'';
   let rows='';
   if(mounted1979){
    const delivery=de?'Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.':ysm.MOUNTED_DELIVERY;
    const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':ysm.MOUNTED_CHRISTMAS;
    const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:(festive?`<span data-ys1979-christmas-late>${esc(this.d2text('Christmas delivery is no longer expected.'))}</span>`:'');
-   rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>`;
+   rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>${proofRow}`;
   }else if(strong){
    const returnLine=isYs
     ?(buyBox.querySelector('.ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||root.querySelector(at+'.bw-acc-details .ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||(de?'Für dich gefertigt · Rückgabe nur bei Mängeln.':'Made for you, so no returns for a change of mind. Faulty prints replaced free.'))
@@ -1194,6 +1199,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    rows=[
     `<div class="bw-del-row">${ZALANDO_ICONS.truck}<div><strong>${esc(strong)}</strong>${subParts?`<span>${esc(subParts)}</span>`:''}</div></div>`,
     shipTile?`<div class="bw-del-row">${ZALANDO_ICONS.box}<div><span>${esc(shipTile)}</span></div></div>`:'',
+    proofRow,
     returnLine?`<div class="bw-del-row">${ZALANDO_ICONS.undo}<div><span>${esc(returnLine)}</span></div></div>`:''
    ].filter(Boolean).join('');
   }else if(rwDig){
@@ -1263,6 +1269,43 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    else this.bwCalmArrange(target);
   }
  };
+ P.bwMakerStripHtml=function(product,de){
+  const is1928=Boolean(product&&(product.id==='ys'||product.group==='ys1928-mounted'||/^ys(?:-(?:framed|canvas))?$/.test(product.id||'')||product.id==='file-your-berlin-street-in-1928-digital-file'))&&!this.ysIs1979?.()&&!this.ysIsHouse?.();
+  const alt=de?'Yusuf, der Berliner Stadtführer hinter Walk of Berlin':'Yusuf, the Berlin guide behind Walk of Berlin';
+  const copy=de
+   ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
+   :'<strong>Made in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
+  const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Bekannt aus <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> („Wie sah Berlin 1928 aus?“)':'Featured in <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> (German feature on the 1928 street print)'}</p>`:'';
+  return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
+ };
+ P.bwGpsrBodyHtml=function(product,de){
+  const seller=de
+   ?'<p><strong>Verantwortlicher Anbieter (GPSR):</strong><br>Yusuf Ucuz · Walk of Berlin<br>Marzahner Promenade 28, 12679 Berlin, Deutschland<br>E-Mail: <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · Tel.: +49 1522 8483662</p>'
+   :'<p><strong>Responsible seller (EU GPSR):</strong><br>Yusuf Ucuz · Walk of Berlin<br>Marzahner Promenade 28, 12679 Berlin, Germany<br>Email: <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · Tel: +49 1522 8483662</p>';
+  let safety='';
+  if(product?.apparelKind==='baby-tee'){
+   safety=de
+    ?'<p><strong>Sicherheitshinweis (Baby-Textil):</strong> Auf Bestellung bedrucktes Baumwoll-T-Shirt. Vor dem ersten Tragen auf links waschen; Versandverpackung/Folie von Babys und Kleinkindern fernhalten (Erstickungsgefahr).</p>'
+    :'<p><strong>Safety note (baby garment):</strong> Printed cotton T-shirt made to order. Wash inside out before first wear; keep shipping packaging film away from babies and small children (suffocation hazard).</p>';
+  }else if(product?.group==='apparel'){
+   safety=de
+    ?'<p><strong>Produkt- &amp; Pflegehinweis:</strong> Auf Bestellung bedrucktes Textil. Bei niedriger Temperatur auf links waschen; Versandverpackung von Kleinkindern fernhalten.</p>'
+    :'<p><strong>Product &amp; care note:</strong> Printed textile made to order. Wash inside out at low temperature; keep shipping packaging away from small children.</p>';
+  }else if(product?.group==='berlin-mugs'){
+   safety=de
+    ?'<p><strong>Sicherheitshinweis (Keramiktasse):</strong> Auf Bestellung bedruckte Keramiktasse (325 ml). Vor dem ersten Gebrauch ausspülen; Vorsicht bei heißen Getränken und starken Temperaturschocks.</p>'
+    :'<p><strong>Safety note (ceramic mug):</strong> Printed ceramic mug (325 ml), made to order. Rinse before first use; handle hot liquids carefully and avoid sudden thermal shock.</p>';
+  }else if(product&&(isDigital(product)||/^gift-/.test(product.id||''))){
+   safety=de
+    ?'<p>Digitales Produkt zum Herunterladen – es wird keine physische Ware versendet.</p>'
+    :'<p>Digital download — no physical goods are shipped.</p>';
+  }else{
+   safety=de
+    ?'<p><strong>Sicherheitshinweis (Kunstdruck / Wandbild):</strong> Dekorativer Druck, auf Bestellung gefertigt. Von offenen Flammen und direkter Feuchtigkeit fernhalten; bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden.</p>'
+    :'<p><strong>Safety note (wall print):</strong> Decorative print made to order. Keep away from open flames and direct moisture; for framed prints, use wall fixings suited to your wall type.</p>';
+  }
+  return seller+safety;
+ };
  P.bwCalmArrange=function({at,wrap,layout,product}){
   const root=this.shadowRoot,page=at==='.surface ';
   if(layout.dataset.bwCalm==='c'){this.bwSyncDeliveryCard(at);if(page)this.bwSyncYsControls?.();return;}
@@ -1315,13 +1358,13 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    accList.append(storyAcc.d);
   }
 
-  layout.querySelectorAll('.ys-pay').forEach(node=>node.remove());
+  layout.querySelectorAll('.ys-pay,.ys-maker').forEach(node=>node.remove());
 
-  // 2. Details & paper / materials (includes spec mirror, paper note, trust, maker, multi-buy, voucher, legalline, real-print, Black Week picks, cross-formats)
+  // 2. Details & paper / materials (includes spec mirror, paper note, trust, multi-buy, voucher, legalline, real-print, Black Week picks, cross-formats)
   const specEl=buyBox.querySelector('.spec');if(specEl)specEl.classList.add('bw-hidden-control');
   const paperNote=buyBox.querySelector('#poster-paper-note');
   const detailNodes=[];
-  for(const sel of ['.ys-multi','[data-ys-mounted-saving]','.ys-trust','[data-ys-gift]','[data-ys-mounted-spec]','[data-ys-mounted-christmas]','.ys-legalline','.ys-maker']){
+  for(const sel of ['.ys-multi','[data-ys-mounted-saving]','.ys-trust','[data-ys-gift]','[data-ys-mounted-spec]','[data-ys-mounted-christmas]','.ys-legalline']){
    for(const n of buyBox.querySelectorAll(`:scope > ${sel}`))detailNodes.push(n);
   }
   const wallPhotos=this.ysIs1979()?[...(infoBox?.querySelectorAll('.p12-real-print')||[])]:[];
@@ -1392,6 +1435,13 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    accList.append(faqAcc.d);
   }
 
+  // 5b. EU GPSR seller & product safety
+  if(!accList.querySelector('[data-bw-gpsr]')){
+   const gpsrAcc=makeAcc('bw-acc-gpsr',de?'Anbieter & Produktsicherheit (GPSR)':'Seller & product safety (GPSR)',{'data-bw-gpsr':''});
+   gpsrAcc.body.innerHTML=this.bwGpsrBodyHtml(product,de);
+   accList.append(gpsrAcc.d);
+  }
+
   // 6. Legal & withdrawal
   let legalFoot=wrap.querySelector('.legal-foot');
   if(legalFoot){
@@ -1431,6 +1481,11 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
     else{const extra=makeAcc('bw-acc-details','Details');extra.body.append(...remaining);accList.append(extra.d);}
    }
    infoBox.remove();
+  }
+  if(!rightCol.querySelector('[data-bw-maker]')){
+   const makerHolder=document.createElement('template');
+   makerHolder.innerHTML=this.bwMakerStripHtml(product,de);
+   rightCol.append(makerHolder.content);
   }
   rightCol.append(accList);
   this.bwSyncDeliveryCard(at);

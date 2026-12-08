@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=20261207-mobile1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=trust-wave1-20261208-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -68,6 +68,13 @@ const T = {
       ['Name, measurements and location', 'I add the name you choose, the recorded address and coordinates, and any measurements listed.'],
     ],
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
+    secureCheckout:'Secure checkout',
+    physicalTrust:'Free shipping (Germany, EU, UK & US) · Proof email before printing (8 hours to check or fix text) · Faulty prints replaced free.',
+    digitalTrust:'Digital PDF & JPG (300 ppi) sent by email · Nothing shipped · 14-day right of withdrawal before delivery.',
+    makerTitle:'Made in Berlin by me, Yusuf',
+    makerSub:'Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a>',
+    gpsrQ:'Seller & product safety (GPSR)',
+    gpsrBody:'Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints.',
   },
   de: {
     change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
@@ -124,6 +131,13 @@ const T = {
       ['Name, Maße und Standort', 'Ich ergänze deinen Wunschnamen sowie die erfasste Adresse, die Koordinaten und die verfügbaren Maße.'],
     ],
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
+    secureCheckout:'Sichere Zahlung',
+    physicalTrust:'Kostenloser Versand (DE, EU, UK & USA) · Druckvorschau per E-Mail vor dem Druck (8 Stunden Zeit für Änderungen) · Kostenloser Ersatz bei Mängeln.',
+    digitalTrust:'Digitale Datei (PDF & JPG, 300 ppi) per E-Mail · Kein Versand · 14-tägiges Widerrufsrecht bis zur Bereitstellung.',
+    makerTitle:'Von mir in Berlin gestaltet – Yusuf',
+    makerSub:'Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a>',
+    gpsrQ:'Anbieter & Produktsicherheit (GPSR)',
+    gpsrBody:'Verantwortlicher Anbieter (GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Deutschland · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Dekorativer Druck, auf Bestellung gefertigt; von offenen Flammen und direkter Feuchtigkeit fernhalten und bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden.',
   }
 };
 const galleryAsset = name => new URL('./assets/berlin-tree-'+name+(name==='room.jpg'?'?v=20261203-grow1':name.startsWith('film-')?'?v=20261204-film1':''),import.meta.url).href;
@@ -179,9 +193,10 @@ function printDetailsHtml(t,german,lock) {
     </div>
   </section>`;
 }
-export const treeHtml = ({ german, early = false }) => {
+export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = '' }) => {
   const language = german ? 'de' : 'en';
   const t = T[language], lock = early ? 'disabled data-bt-start' : '';
+  const makerSrc = makerImg || new URL('./assets/yusuf-maker.jpg', import.meta.url).href;
   // Page styles travel inside the markup once their text is known. The store redraws this markup several times while it
   // loads; a <link> starts again on every redraw and left a few frames without the page styles (headings in the store's
   // bold weight and size: the font flash of 3 Dec 2026). Only the very first paint can still use the link. The heading
@@ -241,6 +256,15 @@ export const treeHtml = ({ german, early = false }) => {
         <button class="bt-primary" type="submit" disabled>${t.add}</button>
         <div class="bt-delivery" data-bt-delivery hidden></div>
       </form><p data-bt-cart-status role="status"></p>
+      <div class="bt-trust-card" data-bt-trust>
+        ${paymentChips ? `<div class="bt-pay-row"><strong>${t.secureCheckout}</strong><div class="bt-pay-marks">${paymentChips}</div></div>` : ''}
+        <p class="bt-trust-line" data-bt-trust-physical>${t.physicalTrust}</p>
+        <p class="bt-trust-line" data-bt-trust-digital hidden>${t.digitalTrust}</p>
+      </div>
+      <div class="bt-maker" data-bt-maker>
+        <img src="${makerSrc}" alt="${german ? 'Yusuf, der Berliner Stadtführer hinter Walk of Berlin' : 'Yusuf, the Berlin guide behind Walk of Berlin'}" width="44" height="44" loading="lazy" decoding="async">
+        <div><strong>${t.makerTitle}</strong><span>${t.makerSub}</span></div>
+      </div>
     </section>
     <section data-bt-mail hidden>
       <details class="bt-fold" data-bt-fold="mail" open><summary>${t.mailHeading}</summary>
@@ -263,6 +287,7 @@ export const treeHtml = ({ german, early = false }) => {
   <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
   <details class="bt-source"><summary>${t.sourceQuestion}</summary><p data-bt-date></p><p>${t.sourceAnswer} <a href="/sources?post=your-berlin-tree">${t.sourceLink}</a></p></details>
   <details class="bt-source" data-bt-own><summary>${t.ownQ}</summary><p>${t.ownA} <a href="${t.ownHref}" target="_blank" rel="noopener">${t.ownLink}</a></p></details>
+  <details class="bt-gpsr" data-bt-gpsr><summary>${t.gpsrQ}</summary><p>${t.gpsrBody}</p></details>
 </main>`;
 };
 
@@ -574,7 +599,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=20261207-mobile1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=trust-wave1-20261208-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,
