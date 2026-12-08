@@ -36,6 +36,28 @@ export function sourceLabel(search = '', referrer = '', via = '') {
 export function landingSource(search = '', referrer = '', via = '') {
   return {label: sourceLabel(search, referrer, via), ad: adRef(search)};
 }
+// First-touch source for the tree mail (8 Dec 2026, second round). The same rules street-configurator.js uses for the preview mails (firstSrcFor / cleanFirstSrc there; tests/first-touch-tree.test.mjs
+// fails if the two ever differ), kept here because the tree page does not load the street module. The tree page asks its bridge (storefront-element.js) for `firstSrc()` when it sends the
+// mail request, and hands the answer of the mail link's token back to `rememberFirstSrc()`, which sets the one in-memory page value cartSourceValue() reads. Nothing is stored on the device.
+export const FIRST_SRC_RE = /^[a-z0-9_.:\/-]{1,60}$/;
+export function cleanFirstSrc(value) {
+  const text = String(value ?? '').toLowerCase().replace(/[^a-z0-9_.:\/-]+/g, '').slice(0, 60);
+  return FIRST_SRC_RE.test(text) ? text : '';
+}
+// The labels of a page load that came through one of OUR mails (the street preview mail and the tree mail): such a load says nothing about the first visit, so it sends nothing.
+export const OWN_MAIL_LABELS = Object.freeze(['ysmail', 'tree-email']);
+export function firstSrcFor({restored = '', landing = '', ad = ''} = {}) {
+  const kept = cleanFirstSrc(restored);
+  if (kept) return kept;
+  if (!landing || OWN_MAIL_LABELS.includes(landing)) return '';
+  return cleanFirstSrc(ad ? `${landing}:${ad}` : landing);
+}
+// `target` = the page's window, passed in by the caller (this module never touches a global). An empty or bad answer never clears a value that is already there.
+export function rememberFirstSrc(value, target) {
+  const kept = cleanFirstSrc(value);
+  if (kept && target && typeof target === 'object') target.__bwYsFirstSrc = kept;
+  return kept;
+}
 // The value that goes with an add: "src.<label>[~j<journey>][~<utm_source>/<utm_content>]", the personalised Ref's order and alphabet. `journey` is the in-memory
 // per-page-load id that only exists with analytics consent (window.__bwStoreJourneyRef, read at add time). Empty string = send nothing. Never longer than 160 characters.
 // `first` (8 Dec 2026) = window.__bwYsFirstSrc, set only when the page was opened from a preview mail whose token carried the first visit's source: it is appended as "~f.<first>".

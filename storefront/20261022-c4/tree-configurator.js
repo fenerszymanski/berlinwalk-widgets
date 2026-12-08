@@ -797,9 +797,12 @@ export function mountTree(host, app) {
     try{
       const selection=treeIdentity({gisid:shown.gisid,year:ranking.year,version:lastResultInputs.store.version});
       const requested=info.has('offers');
+      // First-touch source (8 Dec 2026): the channel label of this visit (or of the visit a mail link already carried), the one the order's cart source gets back as "~f.<label>".
+      const firstSrc=app.firstSrc?.()||'';
       const answer=await readJson(mailEndpoint('treeSubmit'),{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({ ...selection, email:info.get('email'), website:info.get('website'), locale:language,
-          startedAt,visitor:treeVisitor(),idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null })});
+          startedAt,visitor:treeVisitor(),idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null,
+          ...(firstSrc?{firstSrc}:{}) })});
       app.track('email');
       const until=treeReservationDate(answer.expiresAt,language);
       if(requestKey===mailKey)emailStatus.textContent=until
@@ -827,6 +830,7 @@ export function mountTree(host, app) {
     status.textContent=t.wait;
     try{
       const response=await readJson(mailEndpoint('treeContext',proof),{signal:scope.signal});
+      if(response.firstSrc)void Promise.resolve(app.rememberFirstSrc?.(response.firstSrc)).catch(()=>{});   // first-touch source (8 Dec 2026): in memory for this page load only, read when the tree is added to the cart
       const selection=treeIdentity(response.tree);
       const pinned=await openRegistry(registryUrl,undefined,selection.version);
       if(scope.signal.aborted||searchTicket)return;

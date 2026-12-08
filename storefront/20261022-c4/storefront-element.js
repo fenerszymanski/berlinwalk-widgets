@@ -48,8 +48,14 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    // 8 Dec 2026, first-touch source (Yusuf: "bunu kur"): the two street modules and the cart-source module take the release key.
-    if (['street-configurator.js', 'street-configurator-1979.js', 'cart-source.js'].includes(value)) {
+    // 8 Dec 2026, first-touch source for the tree mail (Yusuf: "bunu kur", second round): the tree page and the cart-source module take the release key, in front of every older key.
+    if (['tree-configurator.js', 'cart-source.js'].includes(value)) {
+      const firstTouchTreeAsset = new URL(value, base);
+      firstTouchTreeAsset.searchParams.set('v', 'first-touch-tree-20261208-v1');
+      return firstTouchTreeAsset.href;
+    }
+    // 8 Dec 2026, first-touch source (Yusuf: "bunu kur"): the two street modules take the release key.
+    if (['street-configurator.js', 'street-configurator-1979.js'].includes(value)) {
       const firstTouchAsset = new URL(value, base);
       firstTouchAsset.searchParams.set('v', 'first-touch-20261208-v1');
       return firstTouchAsset.href;
@@ -157,8 +163,8 @@
   // to where the buyer came from. Read from THIS page load's address query and referrer at the moment the element starts, nothing is stored on the device. Switch data/cart-source.json
   // ({"cartSource":{"on":true}}), read with cache "no-cache"; missing, unreadable or anything but true = nothing is sent (the Wix page code ignores a missing src). Never delays or blocks an add:
   // an add made before the label is ready simply goes without one. The page code posts {cartId, src, productId} to the content app after a successful add.
-  const cartSourceState = {landing: null, mod: null};
-  (async () => {
+  const cartSourceState = {landing: null, mod: null, ready: null};
+  cartSourceState.ready = (async () => {
     try {
       const search = location.search, referrer = (typeof document !== 'undefined' && document.referrer) || '', via = (typeof window !== 'undefined' && window.__bwYsVia) || '';
       const response = await fetch(asset('data/cart-source.json'), {cache: 'no-cache'});
@@ -881,6 +887,9 @@
         config:this.treeConfig,german:this.treeGerman(),variants:()=>this.treeVariants(),
         busy:()=>!this.revealed||this.busy||this.uncertain,
         track:step=>this.measure('count','tree-'+step,this.treeContract.TREE_PATH),
+        // First-touch source (8 Dec 2026): the label of the visit that asks for the tree mail ("" while the cart-source module is not ready), and the one the mail link's token brings back.
+        firstSrc:()=>{try{const state=cartSourceState;return state.landing?state.mod.firstSrcFor({restored:window.__bwYsFirstSrc,landing:state.landing.label,ad:state.landing.ad}):'';}catch(error){return '';}},
+        rememberFirstSrc:async value=>{try{await cartSourceState.ready;return cartSourceState.mod?cartSourceState.mod.rememberFirstSrc(value,window):'';}catch(error){return '';}},
         refreshCartState:()=>void this.readTreeCartState(),
         inCart:gisid=>this.cart?.lines?.some(line=>this.treeLineId(line)===gisid.toLowerCase()),
         add:async (variant,fields)=>{
