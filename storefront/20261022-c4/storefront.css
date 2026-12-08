@@ -687,6 +687,12 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2]) .skeleton [data-d2-apparel-ready] a[href]{pointer-events:auto;cursor:pointer}
 :host([design2]) .d2-color-swatch:disabled{cursor:default;opacity:.55}
 :host([design2]) .d2-section-title{margin-bottom:24px;font-size:34px}
+:host([design2]) .d2-series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,28px)}
+:host([design2]) .d2-series-card{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;padding:clamp(12px,2vw,24px);text-align:center;text-decoration:none;color:var(--green);background:#eee9dc}
+:host([design2]) .d2-series-card:nth-child(2){background:#e8ebdf}
+:host([design2]) .d2-series-card img{display:block;width:100%;height:clamp(150px,25vw,320px);object-fit:contain}
+:host([design2]) .d2-series-card>span{font:600 clamp(18px,2.5vw,28px)/1.2 var(--serif)}
+:host([design2]) .d2-series-card:hover>span,:host([design2]) .d2-series-card:focus-visible>span{text-decoration:underline;text-underline-offset:.2em}
 :host([design2]) .d2-collections{display:flex;gap:12px 28px;border-bottom:1px solid #b7bfaf;flex-wrap:wrap;padding-bottom:14px;margin-bottom:26px}
 :host([design2]) .d2-collections a{font:500 19px/1.3 var(--serif);text-decoration:none;min-height:32px;display:flex;align-items:center}
 :host([design2]) .d2-collections a[aria-current]{box-shadow:inset 0 -2px var(--green)}

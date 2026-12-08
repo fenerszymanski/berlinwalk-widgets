@@ -106,10 +106,24 @@ LEGACY_ROUTES['berlin-baby-t-shirts']=['berlin-baby-t-shirts','all'];
 export const BABY_TEES_HREF = 'https://walkofberlin.com/category/berlin-baby-t-shirts';
 FILTERS['berlin-mugs']=['all'];
 LEGACY_ROUTES['berlin-mugs']=['berlin-mugs','all'];
+export const STORE_POSTER_SERIES = Object.freeze([
+  {id:'berlin-plakat',label:'Berlin Plakat',coverId:'pr-berliner-dom-plakat'},
+  {id:'cubist-berlin',label:'Cubist Berlin',coverId:'pr-brandenburger-tor-cubist'}
+]);
+FILTERS.print.push(...STORE_POSTER_SERIES.map(series=>series.id));
+export const STORE_POSTER_COLLECTIONS = Object.freeze([
+  {id:'all',label:'All posters',de:'Alle Poster'},
+  {id:'everyday',label:'Everyday',de:'Berliner Alltag'},
+  {id:'landmarks',label:'Landmarks',de:'Wahrzeichen'},
+  ...STORE_POSTER_SERIES.map(({id,label})=>({id,label,de:label})),
+  {id:'stories',label:'Berlin Stories',de:'Berliner Geschichten'},
+  {id:'districts',label:'Districts',de:'Bezirke'},
+  {id:'sets',label:'Sets',de:'Sets'}
+]);
+
 export const STORE_MENU_DESIGN2 = Object.freeze([
   {id:'posters',label:'Posters',de:'Poster',href:storeHref('print'),items:[
-    {label:'All posters',de:'Alle Poster',href:storeHref('print')},
-    ...[['everyday','Everyday','Berliner Alltag'],['landmarks','Landmarks','Wahrzeichen'],['stories','Berlin Stories','Berliner Geschichten'],['districts','Districts','Bezirke'],['sets','Sets','Sets']].map(([id,label,de])=>({label,de,href:storeHref('print',id)})),
+    ...STORE_POSTER_COLLECTIONS.map(({id,label,de})=>({label,de,href:storeHref('print',id)})),
     {label:'U-Bahn posters',de:'U-Bahn-Poster',href:'https://walkofberlin.com/category/berlin-u-bahn-poster'},
     {label:'Print at home',de:'Zum Selbstdrucken',href:storeHref('print')+'&format=digital'}
   ]},

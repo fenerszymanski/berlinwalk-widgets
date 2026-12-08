@@ -1,7 +1,7 @@
 (() => {
-const BW_HEADER_NAV_VERSION = 'menu-size-20261127';
+const BW_HEADER_NAV_VERSION = 'poster-series-20261208';
 if (customElements.get('bw-site-header')?.navigationVersion === BW_HEADER_NAV_VERSION
-  || customElements.get('bw-site-header-menu-size')?.navigationVersion === BW_HEADER_NAV_VERSION) return;
+  || customElements.get('bw-site-header-poster-series')?.navigationVersion === BW_HEADER_NAV_VERSION) return;
 
 const BW_HEADER_SCRIPT_URL = (document.currentScript && document.currentScript.src) || 'https://fenerszymanski.github.io/berlinwalk-widgets/site-header/site-header-element.js';
 // Walk of Berlin wordmark (A15a, live 2 October 2026). The old berlinwalk-wordmark-*
@@ -133,6 +133,16 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "label": "Landmarks",
         "de": "Wahrzeichen",
         "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=landmarks"
+      },
+      {
+        "label": "Berlin Plakat",
+        "de": "Berlin Plakat",
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=berlin-plakat"
+      },
+      {
+        "label": "Cubist Berlin",
+        "de": "Cubist Berlin",
+        "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=cubist-berlin"
       },
       {
         "label": "Berlin Stories",
@@ -297,6 +307,16 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Wahrzeichen",
         "de": "Wahrzeichen",
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=landmarks"
+      },
+      {
+        "label": "Berlin Plakat",
+        "de": "Berlin Plakat",
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=berlin-plakat"
+      },
+      {
+        "label": "Cubist Berlin",
+        "de": "Cubist Berlin",
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=cubist-berlin"
       },
       {
         "label": "Berliner Geschichten",
@@ -2086,15 +2106,16 @@ if (!customElements.get('bw-site-header')) {
   if(!customElements.get('bw-site-header-walking-tours'))customElements.define('bw-site-header-walking-tours', class extends BWHeaderElement {});
   if(!customElements.get('bw-site-header-west-berlin'))customElements.define('bw-site-header-west-berlin', class extends BWHeaderElement {});
   if(!customElements.get('bw-site-header-menu-size'))customElements.define('bw-site-header-menu-size', class extends BWHeaderElement {});
+  if(!customElements.get('bw-site-header-poster-series'))customElements.define('bw-site-header-poster-series', class extends BWHeaderElement {});
   const upgrade = () => {
     for (const host of document.querySelectorAll('bw-site-header')) {
-      if(host.constructor.navigationVersion===BW_HEADER_NAV_VERSION&&!host.querySelector('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin'))continue;
-      if(host.querySelector('bw-site-header-menu-size'))continue;
+      if(host.constructor.navigationVersion===BW_HEADER_NAV_VERSION&&!host.querySelector('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size'))continue;
+      if(host.querySelector('bw-site-header-poster-series'))continue;
       // Preserve older compatibility hosts: their observers use the direct
       // child tag as an upgrade guard. Removing it makes two builds fight.
-      const legacy=[host,...host.querySelectorAll('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-desktop-align,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin')];
+      const legacy=[host,...host.querySelectorAll('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-desktop-align,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size')];
       const mount=legacy.at(-1);
-      const next=document.createElement('bw-site-header-menu-size');
+      const next=document.createElement('bw-site-header-poster-series');
       next._preservedCommerceForm=host.querySelector('form[data-bw-landmarks-guide-header-checkout]');
       next._preservedCommerceForm?.remove();
       for(const previous of legacy)previous.disconnectedCallback?.();

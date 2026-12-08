@@ -37,7 +37,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'berlin-landmark-posterflow-20261208-v3':'tree-shelves-20261204-v1'),import.meta.url)));
+ const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'poster-series-20261208-v1':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
@@ -336,7 +336,16 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;
   try{return this.card(p,feature,format,this.skeletonModel);}finally{this.d2Loading=before;}
  };
- P.d2collections=function(){return `<nav class="d2-collections bw-raw" aria-label="${esc(this.d2text('Collections'))}">${[['all','All posters'],['everyday','Everyday'],['landmarks','Landmarks'],['stories','Berlin Stories'],['districts','Districts'],['sets','Sets']].map(([id,label])=>`<a href="${esc((()=>{const u=new URL(this.storeHref('print',id)),format=new URLSearchParams(location.search).get('format');if(['printed','digital'].includes(format))u.searchParams.set('format',format);return u.href;})())}" ${this.category==='print'&&this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
+ P.d2collections=function(){
+  const format=new URLSearchParams(location.search).get('format');
+  const links=this.navigation.STORE_POSTER_COLLECTIONS.map(({id,label,de})=>{
+   const href=new URL(this.d2href(this.storeHref('print',id)));
+   if(['printed','digital'].includes(format))href.searchParams.set('format',format);
+   const active=this.category==='print'&&this.filter===id?' aria-current="page"':'';
+   return `<a href="${esc(href.href)}"${active}>${esc(this.campaignGerman()?de:label)}</a>`;
+  });
+  return `<nav class="d2-collections bw-raw" aria-label="${esc(this.d2text('Collections'))}">${links.join('')}</nav>`;
+ };
  P.d2personal=function(model){
   const streetLabel='Find your street';
   // 1 Dec 2026: the house poster (What These Walls Have Seen) is the third personal card; four cards sit two by two (one column on phones, equal heights).
@@ -488,7 +497,27 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <div class="d2-hero-copy"><h1>${esc(copy.title)}</h1><a class="primary" data-d2-hero href="${esc(href)}">${esc(copy.cta)}<span aria-hidden="true">→</span></a></div>
   </section><div class="wrap d2-hero-notes bw-raw"><small>${esc(this.d2text('Styling example · Frames not included'))}</small></div>`;
  };
- P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
+ P.d2posterSeries=function(model){
+  const cards=this.navigation.STORE_POSTER_SERIES.map(({id,label,coverId})=>{
+   const cover=model.products.find(product=>product.id===coverId);
+   if(!cover?.image)return '';
+   const href=this.d2href(this.storeHref('print',id));
+   const source=this.thumbnailMedia(cover.image);
+   const image=source.startsWith('https://static.wixstatic.com/media/')
+    ?source+'/v1/fit/w_480,h_640,q_85/file.jpg'
+    :source;
+   return `<a class="d2-series-card" href="${esc(href)}">
+    <img src="${esc(image)}" alt="" loading="lazy" decoding="async">
+    <span>${esc(label)} <span aria-hidden="true">→</span></span>
+   </a>`;
+  }).filter(Boolean);
+  if(!cards.length)return '';
+  return `<section class="wrap d2-shelf d2-poster-series bw-raw" aria-labelledby="d2-poster-series-title">
+   <h2 class="d2-section-title" id="d2-poster-series-title">${esc(this.d2text('Poster series'))}</h2>
+   <div class="d2-series-grid">${cards.join('')}</div>
+  </section>`;
+ };
+ P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.d2posterSeries(model)}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
  P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
  // printed/digital twin and every colour/quality member of the same design, so it ranks by its best member.
@@ -524,7 +553,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
  const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
  products=this.d2sortCards(products,model,cardFormat);const keepSort=u=>{const s=new URLSearchParams(location.search).get('sort');if(s)u.searchParams.set('sort',s);return u;};
- const title=q.get('view')==='explore'?'Explore Berlin':search?'Search results':this.category==='print'?this.filter==='all'?'All posters':({everyday:'Everyday',landmarks:'Landmarks',stories:'Berlin Stories',districts:'Districts',sets:'Sets'}[this.filter]):selected?.title||'Available products';
+ const title=q.get('view')==='explore'?'Explore Berlin':search?'Search results':this.category==='print'?this.navigation.STORE_POSTER_COLLECTIONS.find(collection=>collection.id===this.filter)?.label||'All posters':selected?.title||'Available products';
  const introPage=!search&&!q.has('tab')&&!q.has('collection')&&!q.get('format')&&!q.get('view')&&!digitalPage?this.navigation.STORE_INTROS?.[this.context?.categorySlug||this.skeletonRoute?.().categorySlug]:null,intro=introPage?`<div class="d2-intro bw-raw" lang="${introPage.lang||'en'}">${this.introHtml(introPage.text,introPage.lang||'en')}</div>`:'';
  const hasOffer=!search&&blackWeekActive()&&products.some(p=>blackWeekEligibleRow(this.d2cardNative(p)));
  const offer=hasOffer?offerLineHtml({de:this.campaignGerman(),esc}):'';

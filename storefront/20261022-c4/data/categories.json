@@ -56,6 +56,24 @@
           }
         },
         {
+          "id": "berlin-plakat",
+          "label": "Berlin Plakat",
+          "match": {
+            "presentationSeries": [
+              "berlin-plakat"
+            ]
+          }
+        },
+        {
+          "id": "cubist-berlin",
+          "label": "Cubist Berlin",
+          "match": {
+            "presentationSeries": [
+              "cubist-berlin"
+            ]
+          }
+        },
+        {
           "id": "stories",
           "label": "Berlin Stories",
           "match": {

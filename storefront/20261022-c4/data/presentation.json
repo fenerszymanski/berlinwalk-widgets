@@ -13596,6 +13596,7 @@
       }
     ],
     "id": "pr-brandenburger-tor-plakat",
+    "series": "berlin-plakat",
     "name": "Brandenburger Tor · Berlin Plakat Art Print",
     "wixProductId": "2006359b-930e-4df4-8faa-fb4785e9015a",
     "alternativeProductId": "d7a9d281-eef3-db2c-c0d1-cdaf18201456",
@@ -13633,6 +13634,7 @@
       }
     ],
     "id": "dl-brandenburger-tor-plakat",
+    "series": "berlin-plakat",
     "name": "Brandenburger Tor · Berlin Plakat Printable Poster",
     "wixProductId": "d7a9d281-eef3-db2c-c0d1-cdaf18201456",
     "alternativeProductId": "2006359b-930e-4df4-8faa-fb4785e9015a",
@@ -13660,6 +13662,7 @@
       }
     ],
     "id": "pr-reichstag-plakat",
+    "series": "berlin-plakat",
     "name": "Reichstag · Berlin Plakat Art Print",
     "wixProductId": "84dfa699-71c7-45b8-8088-4387f0b65289",
     "alternativeProductId": "081db4b6-07d0-1280-5352-e21dd787d0e5",
@@ -13697,6 +13700,7 @@
       }
     ],
     "id": "dl-reichstag-plakat",
+    "series": "berlin-plakat",
     "name": "Reichstag · Berlin Plakat Printable Poster",
     "wixProductId": "081db4b6-07d0-1280-5352-e21dd787d0e5",
     "alternativeProductId": "84dfa699-71c7-45b8-8088-4387f0b65289",
@@ -13724,6 +13728,7 @@
       }
     ],
     "id": "pr-fernsehturm-plakat",
+    "series": "berlin-plakat",
     "name": "Fernsehturm · Berlin Plakat Art Print",
     "wixProductId": "612f4241-e95e-4984-96b8-4ef48d9923ea",
     "alternativeProductId": "13b87605-13e7-52c5-9675-5a4618cd2047",
@@ -13761,6 +13766,7 @@
       }
     ],
     "id": "dl-fernsehturm-plakat",
+    "series": "berlin-plakat",
     "name": "Fernsehturm · Berlin Plakat Printable Poster",
     "wixProductId": "13b87605-13e7-52c5-9675-5a4618cd2047",
     "alternativeProductId": "612f4241-e95e-4984-96b8-4ef48d9923ea",
@@ -13788,6 +13794,7 @@
       }
     ],
     "id": "pr-berliner-mauer-plakat",
+    "series": "berlin-plakat",
     "name": "Berliner Mauer (Bernauer Straße) · Berlin Plakat Art Print",
     "wixProductId": "3d9ee4d8-cd5a-495e-906d-94f159d949c8",
     "alternativeProductId": "62bce0f4-f82b-25c5-af0b-867438d5d7bc",
@@ -13825,6 +13832,7 @@
       }
     ],
     "id": "dl-berliner-mauer-plakat",
+    "series": "berlin-plakat",
     "name": "Berliner Mauer (Bernauer Straße) · Berlin Plakat Printable Poster",
     "wixProductId": "62bce0f4-f82b-25c5-af0b-867438d5d7bc",
     "alternativeProductId": "3d9ee4d8-cd5a-495e-906d-94f159d949c8",
@@ -13852,6 +13860,7 @@
       }
     ],
     "id": "pr-checkpoint-charlie-plakat",
+    "series": "berlin-plakat",
     "name": "Checkpoint Charlie · Berlin Plakat Art Print",
     "wixProductId": "ac77d226-ca62-4a76-a745-08e085862523",
     "alternativeProductId": "035021b9-988d-08de-c938-6ea8fb3d135b",
@@ -13889,6 +13898,7 @@
       }
     ],
     "id": "dl-checkpoint-charlie-plakat",
+    "series": "berlin-plakat",
     "name": "Checkpoint Charlie · Berlin Plakat Printable Poster",
     "wixProductId": "035021b9-988d-08de-c938-6ea8fb3d135b",
     "alternativeProductId": "ac77d226-ca62-4a76-a745-08e085862523",
@@ -13916,6 +13926,7 @@
       }
     ],
     "id": "pr-schloss-charlottenburg-plakat",
+    "series": "berlin-plakat",
     "name": "Schloss Charlottenburg · Berlin Plakat Art Print",
     "wixProductId": "6d1a4a4d-b804-45c5-8858-698627e21791",
     "alternativeProductId": "2b5fb760-eed6-2c7f-638f-fa2c45532c20",
@@ -13953,6 +13964,7 @@
       }
     ],
     "id": "dl-schloss-charlottenburg-plakat",
+    "series": "berlin-plakat",
     "name": "Schloss Charlottenburg · Berlin Plakat Printable Poster",
     "wixProductId": "2b5fb760-eed6-2c7f-638f-fa2c45532c20",
     "alternativeProductId": "6d1a4a4d-b804-45c5-8858-698627e21791",
@@ -13980,6 +13992,7 @@
       }
     ],
     "id": "pr-siegessaeule-plakat",
+    "series": "berlin-plakat",
     "name": "Siegessäule · Berlin Plakat Art Print",
     "wixProductId": "24702a8b-b79a-412b-9db7-e36954e40f62",
     "alternativeProductId": "5dd85732-cef6-2d4f-5d0e-cda0b15c67b4",
@@ -14017,6 +14030,7 @@
       }
     ],
     "id": "dl-siegessaeule-plakat",
+    "series": "berlin-plakat",
     "name": "Siegessäule · Berlin Plakat Printable Poster",
     "wixProductId": "5dd85732-cef6-2d4f-5d0e-cda0b15c67b4",
     "alternativeProductId": "24702a8b-b79a-412b-9db7-e36954e40f62",
@@ -14044,6 +14058,7 @@
       }
     ],
     "id": "pr-gedaechtniskirche-plakat",
+    "series": "berlin-plakat",
     "name": "Kaiser-Wilhelm-Gedächtniskirche · Berlin Plakat Art Print",
     "wixProductId": "63a4a738-87a6-4ca5-966b-3faee17d0722",
     "alternativeProductId": "59d0c49f-bbe9-e936-85f5-34de5de1709d",
@@ -14081,6 +14096,7 @@
       }
     ],
     "id": "dl-gedaechtniskirche-plakat",
+    "series": "berlin-plakat",
     "name": "Kaiser-Wilhelm-Gedächtniskirche · Berlin Plakat Printable Poster",
     "wixProductId": "59d0c49f-bbe9-e936-85f5-34de5de1709d",
     "alternativeProductId": "63a4a738-87a6-4ca5-966b-3faee17d0722",
@@ -14108,6 +14124,7 @@
       }
     ],
     "id": "pr-oberbaumbruecke-plakat",
+    "series": "berlin-plakat",
     "name": "Oberbaumbrücke · Berlin Plakat Art Print",
     "wixProductId": "081d0dfb-3e49-4b27-8cd6-104dd88b695b",
     "alternativeProductId": "20bef6b9-d825-f5d8-cd29-b45b0eddd57c",
@@ -14145,6 +14162,7 @@
       }
     ],
     "id": "dl-oberbaumbruecke-plakat",
+    "series": "berlin-plakat",
     "name": "Oberbaumbrücke · Berlin Plakat Printable Poster",
     "wixProductId": "20bef6b9-d825-f5d8-cd29-b45b0eddd57c",
     "alternativeProductId": "081d0dfb-3e49-4b27-8cd6-104dd88b695b",
@@ -14172,6 +14190,7 @@
       }
     ],
     "id": "pr-rotes-rathaus-plakat",
+    "series": "berlin-plakat",
     "name": "Rotes Rathaus · Berlin Plakat Art Print",
     "wixProductId": "6d961197-0a9f-476e-8265-d70d4aee7c65",
     "alternativeProductId": "3ca75d71-e552-6bfd-ed07-bddc4c3a1416",
@@ -14209,6 +14228,7 @@
       }
     ],
     "id": "dl-rotes-rathaus-plakat",
+    "series": "berlin-plakat",
     "name": "Rotes Rathaus · Berlin Plakat Printable Poster",
     "wixProductId": "3ca75d71-e552-6bfd-ed07-bddc4c3a1416",
     "alternativeProductId": "6d961197-0a9f-476e-8265-d70d4aee7c65",
@@ -14236,6 +14256,7 @@
       }
     ],
     "id": "pr-berliner-dom-plakat",
+    "series": "berlin-plakat",
     "name": "Berliner Dom · Berlin Plakat Art Print",
     "wixProductId": "f7dfe71a-2223-4f7f-be86-00e90d45a153",
     "alternativeProductId": "636478eb-9f1c-2149-065a-67238a6b7817",
@@ -14273,6 +14294,7 @@
       }
     ],
     "id": "dl-berliner-dom-plakat",
+    "series": "berlin-plakat",
     "name": "Berliner Dom · Berlin Plakat Printable Poster",
     "wixProductId": "636478eb-9f1c-2149-065a-67238a6b7817",
     "alternativeProductId": "f7dfe71a-2223-4f7f-be86-00e90d45a153",
@@ -14300,6 +14322,7 @@
       }
     ],
     "id": "pr-neues-museum-plakat",
+    "series": "berlin-plakat",
     "name": "Neues Museum · Berlin Plakat Art Print",
     "wixProductId": "ca508c16-df9a-46a7-b92a-303b90c4c2bc",
     "alternativeProductId": "90a93e63-df98-371a-2df2-e787e129bfa9",
@@ -14337,6 +14360,7 @@
       }
     ],
     "id": "dl-neues-museum-plakat",
+    "series": "berlin-plakat",
     "name": "Neues Museum · Berlin Plakat Printable Poster",
     "wixProductId": "90a93e63-df98-371a-2df2-e787e129bfa9",
     "alternativeProductId": "ca508c16-df9a-46a7-b92a-303b90c4c2bc",
@@ -14364,6 +14388,7 @@
       }
     ],
     "id": "pr-berliner-dom-cubist",
+    "series": "cubist-berlin",
     "name": "Berliner Dom · Cubist Berlin Art Print",
     "wixProductId": "3752fbf4-175d-4711-9e84-6d8aa8a85f1c",
     "alternativeProductId": "54393e50-1970-466c-a437-ecda2a2954a8",
@@ -14401,6 +14426,7 @@
       }
     ],
     "id": "dl-berliner-dom-cubist",
+    "series": "cubist-berlin",
     "name": "Berliner Dom · Cubist Berlin Printable Poster",
     "wixProductId": "54393e50-1970-466c-a437-ecda2a2954a8",
     "alternativeProductId": "3752fbf4-175d-4711-9e84-6d8aa8a85f1c",
@@ -14428,6 +14454,7 @@
       }
     ],
     "id": "pr-neues-museum-cubist",
+    "series": "cubist-berlin",
     "name": "Neues Museum · Cubist Berlin Art Print",
     "wixProductId": "33aa9cfb-3abb-4e8c-87ae-aff47e2586bb",
     "alternativeProductId": "e7e37b6f-1334-1de8-b9e8-aaef0a30ce64",
@@ -14465,6 +14492,7 @@
       }
     ],
     "id": "dl-neues-museum-cubist",
+    "series": "cubist-berlin",
     "name": "Neues Museum · Cubist Berlin Printable Poster",
     "wixProductId": "e7e37b6f-1334-1de8-b9e8-aaef0a30ce64",
     "alternativeProductId": "33aa9cfb-3abb-4e8c-87ae-aff47e2586bb",
@@ -14492,6 +14520,7 @@
       }
     ],
     "id": "pr-brandenburger-tor-cubist",
+    "series": "cubist-berlin",
     "name": "Brandenburger Tor · Cubist Berlin Art Print",
     "wixProductId": "3aedfdff-4cfe-4ac1-9893-7bf8f4319052",
     "alternativeProductId": "370721da-165b-5a4a-bd27-5e9693cd442c",
@@ -14529,6 +14558,7 @@
       }
     ],
     "id": "dl-brandenburger-tor-cubist",
+    "series": "cubist-berlin",
     "name": "Brandenburger Tor · Cubist Berlin Printable Poster",
     "wixProductId": "370721da-165b-5a4a-bd27-5e9693cd442c",
     "alternativeProductId": "3aedfdff-4cfe-4ac1-9893-7bf8f4319052",
@@ -14556,6 +14586,7 @@
       }
     ],
     "id": "pr-reichstag-cubist",
+    "series": "cubist-berlin",
     "name": "Reichstag · Cubist Berlin Art Print",
     "wixProductId": "13221f90-3735-40dc-9cdc-79638d237411",
     "alternativeProductId": "29243c17-8df6-40e2-fbc0-1e5d33a1ecd3",
@@ -14593,6 +14624,7 @@
       }
     ],
     "id": "dl-reichstag-cubist",
+    "series": "cubist-berlin",
     "name": "Reichstag · Cubist Berlin Printable Poster",
     "wixProductId": "29243c17-8df6-40e2-fbc0-1e5d33a1ecd3",
     "alternativeProductId": "13221f90-3735-40dc-9cdc-79638d237411",
@@ -14620,6 +14652,7 @@
       }
     ],
     "id": "pr-fernsehturm-cubist",
+    "series": "cubist-berlin",
     "name": "Fernsehturm · Cubist Berlin Art Print",
     "wixProductId": "ef062074-bbab-4a5e-b73e-229ff354d769",
     "alternativeProductId": "e28d3607-8429-8fc8-e670-e75747e6fee0",
@@ -14657,6 +14690,7 @@
       }
     ],
     "id": "dl-fernsehturm-cubist",
+    "series": "cubist-berlin",
     "name": "Fernsehturm · Cubist Berlin Printable Poster",
     "wixProductId": "e28d3607-8429-8fc8-e670-e75747e6fee0",
     "alternativeProductId": "ef062074-bbab-4a5e-b73e-229ff354d769",
@@ -14684,6 +14718,7 @@
       }
     ],
     "id": "pr-berliner-mauer-cubist",
+    "series": "cubist-berlin",
     "name": "Berliner Mauer (Bernauer Straße) · Cubist Berlin Art Print",
     "wixProductId": "19ddf759-5d70-4d25-b496-c479c4fd5568",
     "alternativeProductId": "8c444df7-5283-0a63-adcd-402ab35e0474",
@@ -14721,6 +14756,7 @@
       }
     ],
     "id": "dl-berliner-mauer-cubist",
+    "series": "cubist-berlin",
     "name": "Berliner Mauer (Bernauer Straße) · Cubist Berlin Printable Poster",
     "wixProductId": "8c444df7-5283-0a63-adcd-402ab35e0474",
     "alternativeProductId": "19ddf759-5d70-4d25-b496-c479c4fd5568",
@@ -14748,6 +14784,7 @@
       }
     ],
     "id": "pr-checkpoint-charlie-cubist",
+    "series": "cubist-berlin",
     "name": "Checkpoint Charlie · Cubist Berlin Art Print",
     "wixProductId": "ce873d7b-284a-47ca-93a3-30675a0b77d4",
     "alternativeProductId": "55f07a7d-f522-8eb1-1630-c7a541e25adb",
@@ -14785,6 +14822,7 @@
       }
     ],
     "id": "dl-checkpoint-charlie-cubist",
+    "series": "cubist-berlin",
     "name": "Checkpoint Charlie · Cubist Berlin Printable Poster",
     "wixProductId": "55f07a7d-f522-8eb1-1630-c7a541e25adb",
     "alternativeProductId": "ce873d7b-284a-47ca-93a3-30675a0b77d4",
@@ -14812,6 +14850,7 @@
       }
     ],
     "id": "pr-schloss-charlottenburg-cubist",
+    "series": "cubist-berlin",
     "name": "Schloss Charlottenburg · Cubist Berlin Art Print",
     "wixProductId": "f62a88e8-3ad0-4424-a83f-2c40c2f78360",
     "alternativeProductId": "ed0a5beb-cd22-ae76-453d-fe51868600e3",
@@ -14849,6 +14888,7 @@
       }
     ],
     "id": "dl-schloss-charlottenburg-cubist",
+    "series": "cubist-berlin",
     "name": "Schloss Charlottenburg · Cubist Berlin Printable Poster",
     "wixProductId": "ed0a5beb-cd22-ae76-453d-fe51868600e3",
     "alternativeProductId": "f62a88e8-3ad0-4424-a83f-2c40c2f78360",
@@ -14876,6 +14916,7 @@
       }
     ],
     "id": "pr-siegessaeule-cubist",
+    "series": "cubist-berlin",
     "name": "Siegessäule · Cubist Berlin Art Print",
     "wixProductId": "d8f0b964-aac9-48d2-a69d-93fb3cc1280d",
     "alternativeProductId": "fae4afa8-e3cf-e20c-57b3-c1de44875800",
@@ -14913,6 +14954,7 @@
       }
     ],
     "id": "dl-siegessaeule-cubist",
+    "series": "cubist-berlin",
     "name": "Siegessäule · Cubist Berlin Printable Poster",
     "wixProductId": "fae4afa8-e3cf-e20c-57b3-c1de44875800",
     "alternativeProductId": "d8f0b964-aac9-48d2-a69d-93fb3cc1280d",
@@ -14940,6 +14982,7 @@
       }
     ],
     "id": "pr-gedaechtniskirche-cubist",
+    "series": "cubist-berlin",
     "name": "Kaiser-Wilhelm-Gedächtniskirche · Cubist Berlin Art Print",
     "wixProductId": "7665157c-568e-459d-b4d8-fc7dd4148060",
     "alternativeProductId": "3e6a5a7e-eafd-51da-65dc-6bcb5a0165d8",
@@ -14977,6 +15020,7 @@
       }
     ],
     "id": "dl-gedaechtniskirche-cubist",
+    "series": "cubist-berlin",
     "name": "Kaiser-Wilhelm-Gedächtniskirche · Cubist Berlin Printable Poster",
     "wixProductId": "3e6a5a7e-eafd-51da-65dc-6bcb5a0165d8",
     "alternativeProductId": "7665157c-568e-459d-b4d8-fc7dd4148060",
@@ -15004,6 +15048,7 @@
       }
     ],
     "id": "pr-oberbaumbruecke-cubist",
+    "series": "cubist-berlin",
     "name": "Oberbaumbrücke · Cubist Berlin Art Print",
     "wixProductId": "d395c2ae-ccf5-454d-a00f-33f1f06a16d5",
     "alternativeProductId": "d4b3ed35-6f67-ebf2-01a6-8896692c1d26",
@@ -15041,6 +15086,7 @@
       }
     ],
     "id": "dl-oberbaumbruecke-cubist",
+    "series": "cubist-berlin",
     "name": "Oberbaumbrücke · Cubist Berlin Printable Poster",
     "wixProductId": "d4b3ed35-6f67-ebf2-01a6-8896692c1d26",
     "alternativeProductId": "d395c2ae-ccf5-454d-a00f-33f1f06a16d5",
@@ -15068,6 +15114,7 @@
       }
     ],
     "id": "pr-rotes-rathaus-cubist",
+    "series": "cubist-berlin",
     "name": "Rotes Rathaus · Cubist Berlin Art Print",
     "wixProductId": "e63c5403-ab00-453c-9969-95eb8ff3046c",
     "alternativeProductId": "261fd171-35b4-3188-65e3-9b75a62515e3",
@@ -15105,6 +15152,7 @@
       }
     ],
     "id": "dl-rotes-rathaus-cubist",
+    "series": "cubist-berlin",
     "name": "Rotes Rathaus · Cubist Berlin Printable Poster",
     "wixProductId": "261fd171-35b4-3188-65e3-9b75a62515e3",
     "alternativeProductId": "e63c5403-ab00-453c-9969-95eb8ff3046c",

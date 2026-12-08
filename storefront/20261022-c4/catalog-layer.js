@@ -104,6 +104,7 @@ function match(product, rule = {}) {
   if (rule.nativeCategoryIds) checks.push(intersects(list(rule.nativeCategoryIds), list(product.nativeCategoryIds)));
   if (rule.externalSourceKeys) checks.push(rule.externalSourceKeys.includes(product.externalSourceKey));
   if (rule.presentationGroups) checks.push(list(rule.presentationGroups).includes(product.group));
+  if (rule.presentationSeries) checks.push(list(rule.presentationSeries).includes(product.series));
   if (rule.productKeys) checks.push(rule.productKeys.includes(keyOf(product)));
   return checks.length > 0 && checks.every(Boolean);
 }
