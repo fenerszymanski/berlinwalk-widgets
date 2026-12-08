@@ -186,9 +186,9 @@
       },
       {
         "tag": "CITY WALK",
-        "title": "Mauerpark: a one-hour history walk",
-        "href": "https://walkofberlin.com/post/mauerpark-history",
-        "img": "assets/blog-mauerpark-history.webp"
+        "title": "Tempelhofer Feld: read the old runway markings",
+        "href": "https://walkofberlin.com/post/tempelhof-runway-markings",
+        "img": "assets/blog-tempelhof-runway.webp"
       },
       {
         "tag": "NIGHTS OUT",
@@ -295,11 +295,11 @@
         "url": "https://www.walkofberlin.com/product-page/siegessaeule-berlin-art-print"
       },
       {
-        "what": "Mauerpark preview: the main path facing south, 2014",
-        "creator": "Ansgar Koreng",
-        "source": "Wikimedia Commons, cropped for the preview",
-        "licence": "CC BY-SA 3.0 DE",
-        "url": "https://commons.wikimedia.org/wiki/File:140810_Berlin_Mauerpark.jpg"
+        "what": "Tempelhof preview: white runway threshold stripes",
+        "creator": "Tony Webster",
+        "source": "Wikimedia Commons, cropped for the published article preview",
+        "licence": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Tempelhof_Airport_Runway_09L_-_Tempelhofer_Feld_(15159356029).jpg"
       },
       {
         "what": "Club dress codes preview and Berghain Bouncer tile",
