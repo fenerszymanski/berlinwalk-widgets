@@ -50,7 +50,7 @@
   const asset = value => {
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json', 'design2.js'].includes(value)) {
       const posterAsset = new URL(value, base);
-      posterAsset.searchParams.set('v', 'berlin-landmark-posterflow-20261208-v1');
+      posterAsset.searchParams.set('v', 'berlin-landmark-posterflow-20261208-v2');
       return posterAsset.href;
     }
     if (['de-product-assistant.js', 'de-product-assistant.css', 'data/assistant-config.json'].includes(value)) {
