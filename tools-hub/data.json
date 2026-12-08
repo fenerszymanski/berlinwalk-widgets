@@ -12458,6 +12458,36 @@
       ],
       "image": "https://static.wixstatic.com/media/5a08a3_230102d9ca4b40d393956b2dd46b1477~mv2.png",
       "iconStatus": "live-wix-media"
+    },
+    {
+      "slug": "berlin-after-christmas-market-map",
+      "title": "Berlin After-Christmas Market Map",
+      "lead": "Pick a day between 24 December and 6 January and see on a map which Berlin Christmas markets are still open, which have already closed, and the hours each organiser publishes for that day.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-after-christmas-market-map/",
+      "embedHeight": 1150,
+      "hubCategory": "EventsSports",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "christmas markets",
+        "after christmas",
+        "new year",
+        "gendarmenmarkt",
+        "rotes rathaus",
+        "tourist tips"
+      ],
+      "aliases": [
+        "berlin christmas markets after christmas",
+        "christmas markets open after christmas berlin",
+        "berlin christmas market dates",
+        "christmas markets berlin new year",
+        "which christmas markets are open on 26 december berlin",
+        "weihnachtsmarkt berlin nach weihnachten"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_14b9d628946b470aa9c8ae5b6de70b58~mv2.png",
+      "cmsItemId": "5712c9ca-a9ae-4363-8124-a6dccdfea225"
     }
   ],
   "hubCategories": [

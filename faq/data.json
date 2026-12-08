@@ -15353,5 +15353,35 @@
         "a": "The **Zentral- und Landesbibliothek Berlin** has them online from **1799 to 1943**. The last book is 1943, so the trail goes quiet right where the war begins."
       }
     ]
+  },
+  "berlin-christmas-markets-after-christmas": {
+    "title": "Berlin Christmas Markets After Christmas - FAQ",
+    "subtitle": "Which markets are still open between Christmas and early January, and until when.",
+    "items": [
+      {
+        "q": "Are Berlin Christmas markets open after Christmas?",
+        "a": "Some are. **Gendarmenmarkt** runs until **31 December**, the market at the **Gedächtniskirche** on Breitscheidplatz until **1 January**, and the **Rotes Rathaus** and **Humboldt Forum** markets until **3 January**. **Alexanderplatz** and **Potsdamer Platz** end on **26 December**, **Schloss Charlottenburg** on **27 December**."
+      },
+      {
+        "q": "Which Berlin Christmas market stays open the longest?",
+        "a": "The **Berliner Weihnachtszeit at the Rotes Rathaus** and the **Wintermarkt at the Humboldt Forum**, both until **Sunday 3 January**. On that last day the Rotes Rathaus closes at **20:00**."
+      },
+      {
+        "q": "Are Berlin Christmas markets open on 25 and 26 December?",
+        "a": "Yes. Both days are public holidays and shops are closed, but the big markets are open. Breitscheidplatz publishes **13:00 to 22:00** for both days; the others have not published separate holiday hours, so expect their normal hours."
+      },
+      {
+        "q": "Which Christmas markets are open on Christmas Eve in Berlin?",
+        "a": "**Gendarmenmarkt** opens **11:00 to 18:00**, **Alexanderplatz** and **Breitscheidplatz** **11:00 to 14:00**. The **Rotes Rathaus**, the **Humboldt Forum** and **Schloss Charlottenburg** are closed on 24 December."
+      },
+      {
+        "q": "Are any Christmas markets open on New Year's Eve and New Year's Day?",
+        "a": "On **31 December** Gendarmenmarkt has its last day, Breitscheidplatz is open **11:00 to 20:00**, and the Rotes Rathaus and Humboldt Forum markets are open. On **1 January** Breitscheidplatz opens **13:00 to 18:00** for its last day, and the Rotes Rathaus and Humboldt Forum are open too."
+      },
+      {
+        "q": "Does the Gendarmenmarkt Christmas market cost entry?",
+        "a": "Yes, **EUR 2**. The free weekday lunchtime entry, Monday to Friday 11:00 to 14:00, does not apply on **24, 25, 26 or 31 December**."
+      }
+    ]
   }
 }
