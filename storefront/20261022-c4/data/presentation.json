@@ -13576,5 +13576,1541 @@
         }
       ]
     }
+  },
+  {
+    "place": "Brandenburger Tor",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
+    "alt": "Brandenburger Tor in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_45c0e5fe5fcd43ad9a0b449995277e53/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomAlt": "Brandenburger Tor poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
+        "alt": "Brandenburger Tor in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-brandenburger-tor-plakat",
+    "name": "Brandenburger Tor · Berlin Plakat Art Print",
+    "wixProductId": "2006359b-930e-4df4-8faa-fb4785e9015a",
+    "alternativeProductId": "d7a9d281-eef3-db2c-c0d1-cdaf18201456",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Brandenburger Tor",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
+    "alt": "Brandenburger Tor in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_45c0e5fe5fcd43ad9a0b449995277e53/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_64452c62e8464d5c8c7369470bca20e6~mv2.jpg",
+    "roomAlt": "Brandenburger Tor poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
+        "alt": "Brandenburger Tor in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-brandenburger-tor-plakat",
+    "name": "Brandenburger Tor · Berlin Plakat Printable Poster",
+    "wixProductId": "d7a9d281-eef3-db2c-c0d1-cdaf18201456",
+    "alternativeProductId": "2006359b-930e-4df4-8faa-fb4785e9015a",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Reichstag",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
+    "alt": "Reichstag in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b9d3177d0ed8470e8c9c2508ca9d791a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomAlt": "Reichstag poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
+        "alt": "Reichstag in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-reichstag-plakat",
+    "name": "Reichstag · Berlin Plakat Art Print",
+    "wixProductId": "84dfa699-71c7-45b8-8088-4387f0b65289",
+    "alternativeProductId": "081db4b6-07d0-1280-5352-e21dd787d0e5",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Reichstag",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
+    "alt": "Reichstag in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b9d3177d0ed8470e8c9c2508ca9d791a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b2a6d929c25f4efa96fa1ee2e11fea59~mv2.jpg",
+    "roomAlt": "Reichstag poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
+        "alt": "Reichstag in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-reichstag-plakat",
+    "name": "Reichstag · Berlin Plakat Printable Poster",
+    "wixProductId": "081db4b6-07d0-1280-5352-e21dd787d0e5",
+    "alternativeProductId": "84dfa699-71c7-45b8-8088-4387f0b65289",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Fernsehturm",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
+    "alt": "Fernsehturm in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9b479fc562b54be1af4e5534c5087704/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomAlt": "Fernsehturm poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
+        "alt": "Fernsehturm in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-fernsehturm-plakat",
+    "name": "Fernsehturm · Berlin Plakat Art Print",
+    "wixProductId": "612f4241-e95e-4984-96b8-4ef48d9923ea",
+    "alternativeProductId": "13b87605-13e7-52c5-9675-5a4618cd2047",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Fernsehturm",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
+    "alt": "Fernsehturm in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9b479fc562b54be1af4e5534c5087704/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_876e5b67fb6f4671b5c110611558965b~mv2.jpg",
+    "roomAlt": "Fernsehturm poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
+        "alt": "Fernsehturm in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-fernsehturm-plakat",
+    "name": "Fernsehturm · Berlin Plakat Printable Poster",
+    "wixProductId": "13b87605-13e7-52c5-9675-5a4618cd2047",
+    "alternativeProductId": "612f4241-e95e-4984-96b8-4ef48d9923ea",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Berliner Mauer (Bernauer Straße)",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2c9d9c10fd944139919a3c02917c8f1a~mv2.jpg",
+    "alt": "Berliner Mauer (Bernauer Straße) in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_c03ab3835fa54dd4b1ccff7e2c607f3b/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomAlt": "Berliner Mauer (Bernauer Straße) poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2c9d9c10fd944139919a3c02917c8f1a~mv2.jpg",
+        "alt": "Berliner Mauer (Bernauer Straße) in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-berliner-mauer-plakat",
+    "name": "Berliner Mauer (Bernauer Straße) · Berlin Plakat Art Print",
+    "wixProductId": "3d9ee4d8-cd5a-495e-906d-94f159d949c8",
+    "alternativeProductId": "62bce0f4-f82b-25c5-af0b-867438d5d7bc",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Berliner Mauer (Bernauer Straße)",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2c9d9c10fd944139919a3c02917c8f1a~mv2.jpg",
+    "alt": "Berliner Mauer (Bernauer Straße) in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_c03ab3835fa54dd4b1ccff7e2c607f3b/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_fd50bdd842c04a869ac1261e0a3bc5d8~mv2.jpg",
+    "roomAlt": "Berliner Mauer (Bernauer Straße) poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2c9d9c10fd944139919a3c02917c8f1a~mv2.jpg",
+        "alt": "Berliner Mauer (Bernauer Straße) in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-berliner-mauer-plakat",
+    "name": "Berliner Mauer (Bernauer Straße) · Berlin Plakat Printable Poster",
+    "wixProductId": "62bce0f4-f82b-25c5-af0b-867438d5d7bc",
+    "alternativeProductId": "3d9ee4d8-cd5a-495e-906d-94f159d949c8",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Checkpoint Charlie",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
+    "alt": "Checkpoint Charlie in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_c8421151a98c4c04b50c1b22c884cd93/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomAlt": "Checkpoint Charlie poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
+        "alt": "Checkpoint Charlie in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-checkpoint-charlie-plakat",
+    "name": "Checkpoint Charlie · Berlin Plakat Art Print",
+    "wixProductId": "ac77d226-ca62-4a76-a745-08e085862523",
+    "alternativeProductId": "035021b9-988d-08de-c938-6ea8fb3d135b",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Checkpoint Charlie",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
+    "alt": "Checkpoint Charlie in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_c8421151a98c4c04b50c1b22c884cd93/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_327cfeab3cd5499aba2b758b717d5fec~mv2.jpg",
+    "roomAlt": "Checkpoint Charlie poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
+        "alt": "Checkpoint Charlie in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-checkpoint-charlie-plakat",
+    "name": "Checkpoint Charlie · Berlin Plakat Printable Poster",
+    "wixProductId": "035021b9-988d-08de-c938-6ea8fb3d135b",
+    "alternativeProductId": "ac77d226-ca62-4a76-a745-08e085862523",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Schloss Charlottenburg",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
+    "alt": "Schloss Charlottenburg in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7944f2adedfd479ca5607b5fbd1ad53e/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomAlt": "Schloss Charlottenburg poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
+        "alt": "Schloss Charlottenburg in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-schloss-charlottenburg-plakat",
+    "name": "Schloss Charlottenburg · Berlin Plakat Art Print",
+    "wixProductId": "6d1a4a4d-b804-45c5-8858-698627e21791",
+    "alternativeProductId": "2b5fb760-eed6-2c7f-638f-fa2c45532c20",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Schloss Charlottenburg",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
+    "alt": "Schloss Charlottenburg in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7944f2adedfd479ca5607b5fbd1ad53e/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_83a15f859ee94142ab63ed02584312f5~mv2.jpg",
+    "roomAlt": "Schloss Charlottenburg poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
+        "alt": "Schloss Charlottenburg in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-schloss-charlottenburg-plakat",
+    "name": "Schloss Charlottenburg · Berlin Plakat Printable Poster",
+    "wixProductId": "2b5fb760-eed6-2c7f-638f-fa2c45532c20",
+    "alternativeProductId": "6d1a4a4d-b804-45c5-8858-698627e21791",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Siegessäule",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_b4e6ed81d1d64db3bd2fa8d7688a375a~mv2.jpg",
+    "alt": "Siegessäule in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8d7f40fd7d3b40aba998ed69975c2e9a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomAlt": "Siegessäule poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_b4e6ed81d1d64db3bd2fa8d7688a375a~mv2.jpg",
+        "alt": "Siegessäule in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-siegessaeule-plakat",
+    "name": "Siegessäule · Berlin Plakat Art Print",
+    "wixProductId": "24702a8b-b79a-412b-9db7-e36954e40f62",
+    "alternativeProductId": "5dd85732-cef6-2d4f-5d0e-cda0b15c67b4",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Siegessäule",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_b4e6ed81d1d64db3bd2fa8d7688a375a~mv2.jpg",
+    "alt": "Siegessäule in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8d7f40fd7d3b40aba998ed69975c2e9a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_94ac8a4c4e254954b88806744b269218~mv2.jpg",
+    "roomAlt": "Siegessäule poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_b4e6ed81d1d64db3bd2fa8d7688a375a~mv2.jpg",
+        "alt": "Siegessäule in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-siegessaeule-plakat",
+    "name": "Siegessäule · Berlin Plakat Printable Poster",
+    "wixProductId": "5dd85732-cef6-2d4f-5d0e-cda0b15c67b4",
+    "alternativeProductId": "24702a8b-b79a-412b-9db7-e36954e40f62",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Kaiser-Wilhelm-Gedächtniskirche",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
+    "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9bc12fc3ad59433381eb86dcaa35af74/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomAlt": "Kaiser-Wilhelm-Gedächtniskirche poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
+        "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-gedaechtniskirche-plakat",
+    "name": "Kaiser-Wilhelm-Gedächtniskirche · Berlin Plakat Art Print",
+    "wixProductId": "63a4a738-87a6-4ca5-966b-3faee17d0722",
+    "alternativeProductId": "59d0c49f-bbe9-e936-85f5-34de5de1709d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Kaiser-Wilhelm-Gedächtniskirche",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
+    "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9bc12fc3ad59433381eb86dcaa35af74/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_ede21d0064fc4ad28b2ff0954c455a44~mv2.jpg",
+    "roomAlt": "Kaiser-Wilhelm-Gedächtniskirche poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
+        "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-gedaechtniskirche-plakat",
+    "name": "Kaiser-Wilhelm-Gedächtniskirche · Berlin Plakat Printable Poster",
+    "wixProductId": "59d0c49f-bbe9-e936-85f5-34de5de1709d",
+    "alternativeProductId": "63a4a738-87a6-4ca5-966b-3faee17d0722",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Oberbaumbrücke",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
+    "alt": "Oberbaumbrücke in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e6e9bf5f661f466fab3ca12c242880b5/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomAlt": "Oberbaumbrücke poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
+        "alt": "Oberbaumbrücke in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-oberbaumbruecke-plakat",
+    "name": "Oberbaumbrücke · Berlin Plakat Art Print",
+    "wixProductId": "081d0dfb-3e49-4b27-8cd6-104dd88b695b",
+    "alternativeProductId": "20bef6b9-d825-f5d8-cd29-b45b0eddd57c",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Oberbaumbrücke",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
+    "alt": "Oberbaumbrücke in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e6e9bf5f661f466fab3ca12c242880b5/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_15860b7bf9754198a843a9c0d4930803~mv2.jpg",
+    "roomAlt": "Oberbaumbrücke poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
+        "alt": "Oberbaumbrücke in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-oberbaumbruecke-plakat",
+    "name": "Oberbaumbrücke · Berlin Plakat Printable Poster",
+    "wixProductId": "20bef6b9-d825-f5d8-cd29-b45b0eddd57c",
+    "alternativeProductId": "081d0dfb-3e49-4b27-8cd6-104dd88b695b",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Rotes Rathaus",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_10cf84fc61d04612911634720ac86e3d~mv2.jpg",
+    "alt": "Rotes Rathaus in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ff9d8685a9b14636a73fea2a89f37701/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomAlt": "Rotes Rathaus poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_10cf84fc61d04612911634720ac86e3d~mv2.jpg",
+        "alt": "Rotes Rathaus in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-rotes-rathaus-plakat",
+    "name": "Rotes Rathaus · Berlin Plakat Art Print",
+    "wixProductId": "6d961197-0a9f-476e-8265-d70d4aee7c65",
+    "alternativeProductId": "3ca75d71-e552-6bfd-ed07-bddc4c3a1416",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Rotes Rathaus",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_10cf84fc61d04612911634720ac86e3d~mv2.jpg",
+    "alt": "Rotes Rathaus in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ff9d8685a9b14636a73fea2a89f37701/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_6c09f17756994a8da14c02658cccee6c~mv2.jpg",
+    "roomAlt": "Rotes Rathaus poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_10cf84fc61d04612911634720ac86e3d~mv2.jpg",
+        "alt": "Rotes Rathaus in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-rotes-rathaus-plakat",
+    "name": "Rotes Rathaus · Berlin Plakat Printable Poster",
+    "wixProductId": "3ca75d71-e552-6bfd-ed07-bddc4c3a1416",
+    "alternativeProductId": "6d961197-0a9f-476e-8265-d70d4aee7c65",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Berliner Dom",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
+    "alt": "Berliner Dom in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_785904518a0c40bcb9284c54f94d7c7f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomAlt": "Berliner Dom poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
+        "alt": "Berliner Dom in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-berliner-dom-plakat",
+    "name": "Berliner Dom · Berlin Plakat Art Print",
+    "wixProductId": "f7dfe71a-2223-4f7f-be86-00e90d45a153",
+    "alternativeProductId": "636478eb-9f1c-2149-065a-67238a6b7817",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Berliner Dom",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
+    "alt": "Berliner Dom in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_785904518a0c40bcb9284c54f94d7c7f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_6cbbd629627a4349911738bd8b4573c6~mv2.jpg",
+    "roomAlt": "Berliner Dom poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
+        "alt": "Berliner Dom in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-berliner-dom-plakat",
+    "name": "Berliner Dom · Berlin Plakat Printable Poster",
+    "wixProductId": "636478eb-9f1c-2149-065a-67238a6b7817",
+    "alternativeProductId": "f7dfe71a-2223-4f7f-be86-00e90d45a153",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Neues Museum",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
+    "alt": "Neues Museum in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_84f8ea59db6b41adb5fb2e503bafcd36/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomAlt": "Neues Museum poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
+        "alt": "Neues Museum in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "pr-neues-museum-plakat",
+    "name": "Neues Museum · Berlin Plakat Art Print",
+    "wixProductId": "ca508c16-df9a-46a7-b92a-303b90c4c2bc",
+    "alternativeProductId": "90a93e63-df98-371a-2df2-e787e129bfa9",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Neues Museum",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
+    "alt": "Neues Museum in the Berlin Plakat poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_84f8ea59db6b41adb5fb2e503bafcd36/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_40ab92977aa44fc8b55d37e5a9c629a7~mv2.jpg",
+    "roomAlt": "Neues Museum poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
+        "alt": "Neues Museum in the Berlin Plakat poster series"
+      }
+    ],
+    "id": "dl-neues-museum-plakat",
+    "name": "Neues Museum · Berlin Plakat Printable Poster",
+    "wixProductId": "90a93e63-df98-371a-2df2-e787e129bfa9",
+    "alternativeProductId": "ca508c16-df9a-46a7-b92a-303b90c4c2bc",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 45 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 45 cm print."
+  },
+  {
+    "place": "Berliner Dom",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_c300cfcb350e42e298a42c9e37435a13~mv2.jpg",
+    "alt": "Berliner Dom in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_cb5bc6345063415f956a75b1223e64be/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomAlt": "Berliner Dom poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_c300cfcb350e42e298a42c9e37435a13~mv2.jpg",
+        "alt": "Berliner Dom in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-berliner-dom-cubist",
+    "name": "Berliner Dom · Cubist Berlin Art Print",
+    "wixProductId": "3752fbf4-175d-4711-9e84-6d8aa8a85f1c",
+    "alternativeProductId": "54393e50-1970-466c-a437-ecda2a2954a8",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Berliner Dom",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_c300cfcb350e42e298a42c9e37435a13~mv2.jpg",
+    "alt": "Berliner Dom in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_cb5bc6345063415f956a75b1223e64be/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_19235371dcba4c2dbd914e568be86940~mv2.jpg",
+    "roomAlt": "Berliner Dom poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_c300cfcb350e42e298a42c9e37435a13~mv2.jpg",
+        "alt": "Berliner Dom in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-berliner-dom-cubist",
+    "name": "Berliner Dom · Cubist Berlin Printable Poster",
+    "wixProductId": "54393e50-1970-466c-a437-ecda2a2954a8",
+    "alternativeProductId": "3752fbf4-175d-4711-9e84-6d8aa8a85f1c",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Neues Museum",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2e4e17c54f8c4387bf25b3db9290f65e~mv2.jpg",
+    "alt": "Neues Museum in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a786a3f802e04351972665e1db0d5080/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomAlt": "Neues Museum poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2e4e17c54f8c4387bf25b3db9290f65e~mv2.jpg",
+        "alt": "Neues Museum in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-neues-museum-cubist",
+    "name": "Neues Museum · Cubist Berlin Art Print",
+    "wixProductId": "33aa9cfb-3abb-4e8c-87ae-aff47e2586bb",
+    "alternativeProductId": "e7e37b6f-1334-1de8-b9e8-aaef0a30ce64",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Neues Museum",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2e4e17c54f8c4387bf25b3db9290f65e~mv2.jpg",
+    "alt": "Neues Museum in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a786a3f802e04351972665e1db0d5080/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_226e1272ca2e4545ae51fa96fa77befe~mv2.jpg",
+    "roomAlt": "Neues Museum poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2e4e17c54f8c4387bf25b3db9290f65e~mv2.jpg",
+        "alt": "Neues Museum in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-neues-museum-cubist",
+    "name": "Neues Museum · Cubist Berlin Printable Poster",
+    "wixProductId": "e7e37b6f-1334-1de8-b9e8-aaef0a30ce64",
+    "alternativeProductId": "33aa9cfb-3abb-4e8c-87ae-aff47e2586bb",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Brandenburger Tor",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_56fc3adad1fe44c1a0fca976496f168b~mv2.jpg",
+    "alt": "Brandenburger Tor in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9f048a11233e49a99ce42c1f6e2116e9/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomAlt": "Brandenburger Tor poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_56fc3adad1fe44c1a0fca976496f168b~mv2.jpg",
+        "alt": "Brandenburger Tor in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-brandenburger-tor-cubist",
+    "name": "Brandenburger Tor · Cubist Berlin Art Print",
+    "wixProductId": "3aedfdff-4cfe-4ac1-9893-7bf8f4319052",
+    "alternativeProductId": "370721da-165b-5a4a-bd27-5e9693cd442c",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Brandenburger Tor",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_56fc3adad1fe44c1a0fca976496f168b~mv2.jpg",
+    "alt": "Brandenburger Tor in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9f048a11233e49a99ce42c1f6e2116e9/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_32618cef36cc4d0ba5fb6ea8cad92733~mv2.jpg",
+    "roomAlt": "Brandenburger Tor poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_56fc3adad1fe44c1a0fca976496f168b~mv2.jpg",
+        "alt": "Brandenburger Tor in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-brandenburger-tor-cubist",
+    "name": "Brandenburger Tor · Cubist Berlin Printable Poster",
+    "wixProductId": "370721da-165b-5a4a-bd27-5e9693cd442c",
+    "alternativeProductId": "3aedfdff-4cfe-4ac1-9893-7bf8f4319052",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Reichstag",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_46ad1ad6438b44f2bba3248b7db45ee6~mv2.jpg",
+    "alt": "Reichstag in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_517c84e17116480a95b70265873e84b6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomAlt": "Reichstag poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_46ad1ad6438b44f2bba3248b7db45ee6~mv2.jpg",
+        "alt": "Reichstag in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-reichstag-cubist",
+    "name": "Reichstag · Cubist Berlin Art Print",
+    "wixProductId": "13221f90-3735-40dc-9cdc-79638d237411",
+    "alternativeProductId": "29243c17-8df6-40e2-fbc0-1e5d33a1ecd3",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Reichstag",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_46ad1ad6438b44f2bba3248b7db45ee6~mv2.jpg",
+    "alt": "Reichstag in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_517c84e17116480a95b70265873e84b6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_38075877e4984ce3bde295ba08db6d7c~mv2.jpg",
+    "roomAlt": "Reichstag poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_46ad1ad6438b44f2bba3248b7db45ee6~mv2.jpg",
+        "alt": "Reichstag in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-reichstag-cubist",
+    "name": "Reichstag · Cubist Berlin Printable Poster",
+    "wixProductId": "29243c17-8df6-40e2-fbc0-1e5d33a1ecd3",
+    "alternativeProductId": "13221f90-3735-40dc-9cdc-79638d237411",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Fernsehturm",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_0bb16f72a6c84cd7b833c3a291e7a9c9~mv2.jpg",
+    "alt": "Fernsehturm in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b0e1eec7e12e4780ab54eb53effbb9e7/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomAlt": "Fernsehturm poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_0bb16f72a6c84cd7b833c3a291e7a9c9~mv2.jpg",
+        "alt": "Fernsehturm in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-fernsehturm-cubist",
+    "name": "Fernsehturm · Cubist Berlin Art Print",
+    "wixProductId": "ef062074-bbab-4a5e-b73e-229ff354d769",
+    "alternativeProductId": "e28d3607-8429-8fc8-e670-e75747e6fee0",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Fernsehturm",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_0bb16f72a6c84cd7b833c3a291e7a9c9~mv2.jpg",
+    "alt": "Fernsehturm in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b0e1eec7e12e4780ab54eb53effbb9e7/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5086f17964e540f18afcc267deb699a1~mv2.jpg",
+    "roomAlt": "Fernsehturm poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_0bb16f72a6c84cd7b833c3a291e7a9c9~mv2.jpg",
+        "alt": "Fernsehturm in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-fernsehturm-cubist",
+    "name": "Fernsehturm · Cubist Berlin Printable Poster",
+    "wixProductId": "e28d3607-8429-8fc8-e670-e75747e6fee0",
+    "alternativeProductId": "ef062074-bbab-4a5e-b73e-229ff354d769",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Berliner Mauer (Bernauer Straße)",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_423c478967a64d269e3bf6c144d71d41~mv2.jpg",
+    "alt": "Berliner Mauer (Bernauer Straße) in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fe6492fed1f4a43aaab0603b5aa6a32/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomAlt": "Berliner Mauer (Bernauer Straße) poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_423c478967a64d269e3bf6c144d71d41~mv2.jpg",
+        "alt": "Berliner Mauer (Bernauer Straße) in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-berliner-mauer-cubist",
+    "name": "Berliner Mauer (Bernauer Straße) · Cubist Berlin Art Print",
+    "wixProductId": "19ddf759-5d70-4d25-b496-c479c4fd5568",
+    "alternativeProductId": "8c444df7-5283-0a63-adcd-402ab35e0474",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Berliner Mauer (Bernauer Straße)",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_423c478967a64d269e3bf6c144d71d41~mv2.jpg",
+    "alt": "Berliner Mauer (Bernauer Straße) in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fe6492fed1f4a43aaab0603b5aa6a32/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_542aab6d277c410ab404026ee77d5995~mv2.jpg",
+    "roomAlt": "Berliner Mauer (Bernauer Straße) poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_423c478967a64d269e3bf6c144d71d41~mv2.jpg",
+        "alt": "Berliner Mauer (Bernauer Straße) in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-berliner-mauer-cubist",
+    "name": "Berliner Mauer (Bernauer Straße) · Cubist Berlin Printable Poster",
+    "wixProductId": "8c444df7-5283-0a63-adcd-402ab35e0474",
+    "alternativeProductId": "19ddf759-5d70-4d25-b496-c479c4fd5568",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Checkpoint Charlie",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2c0b4e96040d4fd8949554c59cf6bcab~mv2.jpg",
+    "alt": "Checkpoint Charlie in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fbb8109a7ab436cae329c2c912aa43f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomAlt": "Checkpoint Charlie poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2c0b4e96040d4fd8949554c59cf6bcab~mv2.jpg",
+        "alt": "Checkpoint Charlie in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-checkpoint-charlie-cubist",
+    "name": "Checkpoint Charlie · Cubist Berlin Art Print",
+    "wixProductId": "ce873d7b-284a-47ca-93a3-30675a0b77d4",
+    "alternativeProductId": "55f07a7d-f522-8eb1-1630-c7a541e25adb",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Checkpoint Charlie",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2c0b4e96040d4fd8949554c59cf6bcab~mv2.jpg",
+    "alt": "Checkpoint Charlie in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fbb8109a7ab436cae329c2c912aa43f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3c23e42659124e0aa1ea0c1e3260673b~mv2.jpg",
+    "roomAlt": "Checkpoint Charlie poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2c0b4e96040d4fd8949554c59cf6bcab~mv2.jpg",
+        "alt": "Checkpoint Charlie in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-checkpoint-charlie-cubist",
+    "name": "Checkpoint Charlie · Cubist Berlin Printable Poster",
+    "wixProductId": "55f07a7d-f522-8eb1-1630-c7a541e25adb",
+    "alternativeProductId": "ce873d7b-284a-47ca-93a3-30675a0b77d4",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Schloss Charlottenburg",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_e058334eff7b438795791b39c11bbcb5~mv2.jpg",
+    "alt": "Schloss Charlottenburg in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e32200f4e5cb4599a3299ef23e924444/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomAlt": "Schloss Charlottenburg poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e058334eff7b438795791b39c11bbcb5~mv2.jpg",
+        "alt": "Schloss Charlottenburg in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-schloss-charlottenburg-cubist",
+    "name": "Schloss Charlottenburg · Cubist Berlin Art Print",
+    "wixProductId": "f62a88e8-3ad0-4424-a83f-2c40c2f78360",
+    "alternativeProductId": "ed0a5beb-cd22-ae76-453d-fe51868600e3",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Schloss Charlottenburg",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_e058334eff7b438795791b39c11bbcb5~mv2.jpg",
+    "alt": "Schloss Charlottenburg in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e32200f4e5cb4599a3299ef23e924444/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_de4312c169024fad9d62f593e75cf094~mv2.jpg",
+    "roomAlt": "Schloss Charlottenburg poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e058334eff7b438795791b39c11bbcb5~mv2.jpg",
+        "alt": "Schloss Charlottenburg in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-schloss-charlottenburg-cubist",
+    "name": "Schloss Charlottenburg · Cubist Berlin Printable Poster",
+    "wixProductId": "ed0a5beb-cd22-ae76-453d-fe51868600e3",
+    "alternativeProductId": "f62a88e8-3ad0-4424-a83f-2c40c2f78360",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Siegessäule",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_a342801ec84445a3a39ed50d7ac5575a~mv2.jpg",
+    "alt": "Siegessäule in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_65ecf00d967346f9a262f07bd4c4bcdb/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomAlt": "Siegessäule poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_a342801ec84445a3a39ed50d7ac5575a~mv2.jpg",
+        "alt": "Siegessäule in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-siegessaeule-cubist",
+    "name": "Siegessäule · Cubist Berlin Art Print",
+    "wixProductId": "d8f0b964-aac9-48d2-a69d-93fb3cc1280d",
+    "alternativeProductId": "fae4afa8-e3cf-e20c-57b3-c1de44875800",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Siegessäule",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_a342801ec84445a3a39ed50d7ac5575a~mv2.jpg",
+    "alt": "Siegessäule in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_65ecf00d967346f9a262f07bd4c4bcdb/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2b56806ce8434963b7c8e37d694c283c~mv2.jpg",
+    "roomAlt": "Siegessäule poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_a342801ec84445a3a39ed50d7ac5575a~mv2.jpg",
+        "alt": "Siegessäule in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-siegessaeule-cubist",
+    "name": "Siegessäule · Cubist Berlin Printable Poster",
+    "wixProductId": "fae4afa8-e3cf-e20c-57b3-c1de44875800",
+    "alternativeProductId": "d8f0b964-aac9-48d2-a69d-93fb3cc1280d",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Kaiser-Wilhelm-Gedächtniskirche",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_25cd820636f842549d5126867e098c0c~mv2.jpg",
+    "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_fbc8775a534f4ba2a9160bb039da9795/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomAlt": "Kaiser-Wilhelm-Gedächtniskirche poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_25cd820636f842549d5126867e098c0c~mv2.jpg",
+        "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-gedaechtniskirche-cubist",
+    "name": "Kaiser-Wilhelm-Gedächtniskirche · Cubist Berlin Art Print",
+    "wixProductId": "7665157c-568e-459d-b4d8-fc7dd4148060",
+    "alternativeProductId": "3e6a5a7e-eafd-51da-65dc-6bcb5a0165d8",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Kaiser-Wilhelm-Gedächtniskirche",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_25cd820636f842549d5126867e098c0c~mv2.jpg",
+    "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_fbc8775a534f4ba2a9160bb039da9795/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5dbbd2f88dcc47b59c22d67ce72655ab~mv2.jpg",
+    "roomAlt": "Kaiser-Wilhelm-Gedächtniskirche poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_25cd820636f842549d5126867e098c0c~mv2.jpg",
+        "alt": "Kaiser-Wilhelm-Gedächtniskirche in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-gedaechtniskirche-cubist",
+    "name": "Kaiser-Wilhelm-Gedächtniskirche · Cubist Berlin Printable Poster",
+    "wixProductId": "3e6a5a7e-eafd-51da-65dc-6bcb5a0165d8",
+    "alternativeProductId": "7665157c-568e-459d-b4d8-fc7dd4148060",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Oberbaumbrücke",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_def620ceda8547869754bcec05e76eeb~mv2.jpg",
+    "alt": "Oberbaumbrücke in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0aa87ac078f143c7b3fb8f04119c614f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomAlt": "Oberbaumbrücke poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_def620ceda8547869754bcec05e76eeb~mv2.jpg",
+        "alt": "Oberbaumbrücke in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-oberbaumbruecke-cubist",
+    "name": "Oberbaumbrücke · Cubist Berlin Art Print",
+    "wixProductId": "d395c2ae-ccf5-454d-a00f-33f1f06a16d5",
+    "alternativeProductId": "d4b3ed35-6f67-ebf2-01a6-8896692c1d26",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Oberbaumbrücke",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_def620ceda8547869754bcec05e76eeb~mv2.jpg",
+    "alt": "Oberbaumbrücke in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0aa87ac078f143c7b3fb8f04119c614f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_0356dfa4615b4adda558136fde26f4bc~mv2.jpg",
+    "roomAlt": "Oberbaumbrücke poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_def620ceda8547869754bcec05e76eeb~mv2.jpg",
+        "alt": "Oberbaumbrücke in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-oberbaumbruecke-cubist",
+    "name": "Oberbaumbrücke · Cubist Berlin Printable Poster",
+    "wixProductId": "d4b3ed35-6f67-ebf2-01a6-8896692c1d26",
+    "alternativeProductId": "d395c2ae-ccf5-454d-a00f-33f1f06a16d5",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "place": "Rotes Rathaus",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_bba03498cf284fd29a78f9275bd5326f~mv2.jpg",
+    "alt": "Rotes Rathaus in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a42ebeaa755c42b480365ca64d582cec/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomAlt": "Rotes Rathaus poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_bba03498cf284fd29a78f9275bd5326f~mv2.jpg",
+        "alt": "Rotes Rathaus in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "pr-rotes-rathaus-cubist",
+    "name": "Rotes Rathaus · Cubist Berlin Art Print",
+    "wixProductId": "e63c5403-ab00-453c-9969-95eb8ff3046c",
+    "alternativeProductId": "261fd171-35b4-3188-65e3-9b75a62515e3",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Rotes Rathaus",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_bba03498cf284fd29a78f9275bd5326f~mv2.jpg",
+    "alt": "Rotes Rathaus in the Cubist Berlin poster series",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a42ebeaa755c42b480365ca64d582cec/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_0356584ca6a1439490f8dd407e391db1~mv2.jpg",
+    "roomAlt": "Rotes Rathaus poster displayed in a living room",
+    "roomVideoFit": "contain",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_bba03498cf284fd29a78f9275bd5326f~mv2.jpg",
+        "alt": "Rotes Rathaus in the Cubist Berlin poster series"
+      }
+    ],
+    "id": "dl-rotes-rathaus-cubist",
+    "name": "Rotes Rathaus · Cubist Berlin Printable Poster",
+    "wixProductId": "261fd171-35b4-3188-65e3-9b75a62515e3",
+    "alternativeProductId": "e63c5403-ab00-453c-9969-95eb8ff3046c",
+    "kind": "digital",
+    "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
+    "deliveryNote": "Download your ZIP after purchase.",
+    "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
   }
 ]
