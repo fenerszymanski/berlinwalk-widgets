@@ -76,7 +76,7 @@
     // 8 Dec 2026, first-touch source for the tree mail (Yusuf: "bunu kur", second round): the tree page and the cart-source module take the release key, in front of every older key.
     if (['tree-configurator.js', 'cart-source.js'].includes(value)) {
       const firstTouchTreeAsset = new URL(value, base);
-      firstTouchTreeAsset.searchParams.set('v', 'first-touch-tree-20261208-v1');
+      firstTouchTreeAsset.searchParams.set('v', value === 'tree-configurator.js' ? 'berlin-tree-20261209-mail1' : 'first-touch-tree-20261208-v1');
       return firstTouchTreeAsset.href;
     }
     // 8 Dec 2026, first-touch source (Yusuf: "bunu kur"): the two street modules take the release key.
