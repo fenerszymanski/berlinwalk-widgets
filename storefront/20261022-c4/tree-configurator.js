@@ -26,7 +26,7 @@ const T = {
     grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
     year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
     find:'Find your Berlin tree', here:'On your street',
-    round:'For older trees the register often rounds the year.', mailHeading:"Save your tree for later", mailLead:"I’ll reserve this tree for you for 48 hours and email you its exact location and a link back to your print. The print link works for 30 days. No purchase required.",
+    round:'For older trees the register often rounds the year.', mailCta:"Email me the tree location", mailHeading:"Save your tree for later", mailLead:"I’ll reserve this tree for you for 48 hours and email you its exact location and a link back to your print. The print link works for 30 days. No purchase required.",
     email:'Email address', send:"Reserve my tree & email the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
     fileNote:'30 × 40 cm PDF and JPG, sent by email after payment.',
@@ -88,7 +88,7 @@ const T = {
     grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
     year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
     find:'Finde deinen Berliner Baum', here:'In deiner Straße',
-    round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailHeading:"Deinen Baum für später merken", mailLead:"Ich reserviere diesen Baum 48 Stunden für dich und schicke dir den genauen Standort und den Link zu deinem Druck per E-Mail. Der Drucklink ist 30 Tage gültig. Du musst nichts kaufen.",
+    round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailCta:"Standort per E-Mail erhalten", mailHeading:"Deinen Baum für später merken", mailLead:"Ich reserviere diesen Baum 48 Stunden für dich und schicke dir den genauen Standort und den Link zu deinem Druck per E-Mail. Der Drucklink ist 30 Tage gültig. Du musst nichts kaufen.",
     email:'E-Mail-Adresse', send:"Baum reservieren & Karte erhalten", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
     papers:{'Premium Matte':'Premium matt','Classic Matte':'Klassisch matt','Museum-Quality Matte':'Matt in Museumsqualität','Premium Semi-Gloss':'Premium seidenglänzend','Classic Semi-Gloss':'Klassisch seidenglänzend','Fine Art':'Fine Art'},
@@ -226,6 +226,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       ${growthHtml(t)}
       </div>
       <p id="bt-grow-address" class="bt-grow-address" hidden></p>
+      <button class="bt-secondary" type="button" data-bt-mail-cta aria-controls="bt-mail-panel" style="margin-top:8px;min-height:44px" hidden>${t.mailCta}</button>
       <p class="bt-grow-count" data-bt-count hidden></p>
       <button type="button" class="bt-link bt-change" data-bt-change style="display:none">${t.change}</button>
       <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
@@ -267,7 +268,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       </div>
     </section>
     <section data-bt-mail hidden>
-      <details class="bt-fold" data-bt-fold="mail" open><summary>${t.mailHeading}</summary>
+      <details id="bt-mail-panel" class="bt-fold" data-bt-fold="mail" open><summary>${t.mailHeading}</summary>
       <h2>${t.mailHeading}</h2><p>${t.mailLead}</p>
       <form data-bt-mail-form>
         <label for="bt-email">${t.email}</label><input id="bt-email" name="email" type="email" maxlength="180" autocomplete="email" required>
@@ -315,6 +316,7 @@ export function mountTree(host, app) {
   const menu = $('#bt-streets'), status = $('[data-bt-search-status]'), switcher = $('[data-bt-switch]');
   for(const control of host.querySelectorAll('[data-bt-start]'))control.disabled=false;
   const resultBox = $('[data-bt-result]'), emailBox = $('[data-bt-mail]'), giftBox = $('[data-bt-gift]');
+  const emailCta = $('[data-bt-mail-cta]'), emailFold = $('[data-bt-fold=mail]');
   const emailForm = $('[data-bt-mail-form]'), gift = $('[data-bt-gift-form]');
 
   const heading=$('h1'), searchCard=$('.bt-search'), facts=$('[data-bt-facts]');
@@ -483,7 +485,7 @@ export function mountTree(host, app) {
     giftBox.hidden=true;facts.hidden=true;canvas.hidden=true;example.hidden=false;
     $('[data-bt-caption]').hidden=false;$('[data-bt-preview-status]').hidden=true;
     map.hidden=true;map.replaceChildren();
-    resultBox.hidden=true;emailBox.hidden=true;
+    resultBox.hidden=true;emailBox.hidden=true;emailCta.hidden=true;
     $('[data-bt-all]').hidden=true;
     status.textContent='';delete resultBox.dataset.btGisid;
     if(restoreFocus)year.focus({preventScroll:true});
@@ -492,6 +494,12 @@ export function mountTree(host, app) {
   on($('.bt-mobile-customise'),'click',()=>{
     giftHeading.focus({preventScroll:true});
     giftBox.scrollIntoView({block:'start'});
+  });
+  on(emailCta,'click',()=>{
+    if(emailBox.hidden)return;
+    emailFold.open=true;
+    emailForm.elements.email.focus({preventScroll:true});
+    emailFold.scrollIntoView({block:'center'});
   });
   on($('[data-bt-grow-change]'),'click',changeSearch);
   on(year,'input',invalidateSearch);
@@ -590,7 +598,7 @@ export function mountTree(host, app) {
     else giftHeading.setAttribute('aria-describedby',growthAddress.id);
     resultBox.dataset.btGisid=selection.gisid;
     searchCard.hidden=fromMail;resultBox.hidden=false;giftBox.hidden=false;facts.hidden=false;
-    emailBox.hidden=fromMail;
+    emailBox.hidden=fromMail;emailCta.hidden=fromMail;
     example.hidden=true;canvas.hidden=true;$('[data-bt-caption]').hidden=true;
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
     map.hidden=true;map.replaceChildren();$('[data-bt-cart-status]').textContent='';
@@ -728,7 +736,7 @@ export function mountTree(host, app) {
         searchCard.scrollIntoView({block:'start',behavior:'instant'});
     });
     status.textContent=animate?'':t.wait;$('[data-bt-all]').hidden=true;
-    resultBox.hidden=true;emailBox.hidden=true;shown=null;mailKey=null;
+    resultBox.hidden=true;emailBox.hidden=true;emailCta.hidden=true;shown=null;mailKey=null;
     try{
       const store=await registry();
       if(ticket!==searchTicket||scope.signal.aborted)return;
