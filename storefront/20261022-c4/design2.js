@@ -608,7 +608,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
  const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
  // 9 Dec 2026 (Yusuf: too much text everywhere): on a phone the plain 1928 page keeps ONE row of other products, "Looking for a different personalised gift?" (the Similar row); Made to hang together and Explore Berlin leave it.
- const oneRow=product.id==='ys'&&!!this.bwFlowActive?.();
+ const oneRow=['ys','ys1979','yshouse'].includes(product.id)&&!!this.bwFlowActive?.();
  return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].filter(([kind])=>!oneRow||kind==='similar').map(([kind,title])=>{
   const ps=rows[kind];if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
   let target=this.d2rowTarget(ps,kind);
@@ -1183,27 +1183,37 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   buyBox.before(flow);
   const panels=document.createElement('div');panels.className='bw-panels';
   const panel=name=>{const el=document.createElement('section');el.className='bw-panel ys-form ys-optform';el.id='ys-panel-'+name;el.dataset.panel=name;el.setAttribute('role','tabpanel');el.setAttribute('aria-labelledby','ys-tab-'+name);panels.append(el);return el;};
-  const colour=panel('colour'),design=panel('design'),text=panel('text'),size=panel('size');
+  // One panel for each tab the configurator wrote: Colour, Design, Text, Size on the 1928 and 1979 pages, Size and Text on the house page (10 Dec 2026).
+  const made={};for(const button of tabs.querySelectorAll('[data-ys-tab]'))made[button.dataset.ysTab]=panel(button.dataset.ysTab);
+  const colour=made.colour,design=made.design,text=made.text,size=made.size;
   // The design2 arrangement hid some of these controls (bw-hidden-control); in the flow they are the visible ones.
-  const take=(el,into)=>{if(!el)return null;el.classList.remove('bw-hidden-control');into.append(el);return el;};
+  const take=(el,into)=>{if(!el||!into)return null;el.classList.remove('bw-hidden-control');into.append(el);return el;};
   take(q('[data-ys="colourrow"]'),colour);
   take(q('[data-ys="layoutrow"]'),design);take(q('[data-ys="designrow"]'),design);take(q('[data-ys="designhint"]'),design);
   take(q('[data-ys="fields"]'),text);
   take(q('[data-ys="format"]'),size);
   const variant=take(q('[data-ys="variant"]'),size);
   variant?.querySelectorAll('.bw-hidden-control').forEach(n=>n.classList.remove('bw-hidden-control'));
+  // The frame colours of the framed print: the design2 arrangement put them into the Customise fold, which the flow hides; they sit between the size and the paper.
+  take(q('[data-ys="framechoices"]'),size);
   const paperLbl=q('[data-ys="paperlabel"]'),paperSel=q('[data-ys="paper"]'),paperNote=q('[data-ys="papernote"]');
-  if(paperLbl||paperSel){
+  if(size&&(paperLbl||paperSel)){
    const line=document.createElement('div');line.className='bw-paperline';
    if(paperLbl){paperLbl.classList.remove('bw-hidden-control');line.append(paperLbl);}
    if(paperSel){paperSel.classList.remove('bw-hidden-control');line.append(paperSel);}
    size.append(line);
   }
-  if(paperNote){paperNote.classList.remove('bw-hidden-control');size.append(paperNote);}
+  if(paperNote)take(paperNote,size);
   take(q('.homes-count'),size);
+  // The 1979 page's "Also add the digital file" box (written into the option form before the panel existed, or straight into the panel afterwards): it sits last in the Size panel.
+  take(q('.ys-optform > .ys-addfile'),size);   // (the 1928 page keeps its box in the confirm step: not a direct child of the form, never taken)
+  // The 1979 and house pages: the zoom button sits on the pinned poster, and the card of the blocked states (no 1979 photo, spot off the damage map, unclear reading, empty pictures) comes right under it, where the buyer is looking.
+  // The house page's "Found: ..." line (is the ring on your house?) ends the wrapper, below the delivery lines (there is no room for it between the poster and the add button on a phone).
+  const zoom=q('[data-ys-zoom]');if(zoom)stage.append(zoom);
+  const nocover=q('[data-ys="nocover"]'),found=q('[data-ys="found"]');
   // The German help button steps aside while it would sit on a panel, the tab bar or the buy box (deAssistantYield reads this attribute; the buy box carries the add button, the delivery and saving lines and the card) and comes back once they have scrolled past.
-  for(const el of [tabs,...panels.children,buyBox,q('.ys-search-slot'),q('[data-ys="mail"]')])el?.setAttribute('data-bw-da-keep-clear','');   // the search field (Change address) and the mail form too
-  flow.append(...[addr,stage,tabs,panels,buyBox].filter(Boolean));
+  for(const el of [tabs,...panels.children,buyBox,q('.ys-search-slot'),q('[data-ys="mail"]'),nocover])el?.setAttribute('data-bw-da-keep-clear','');   // the search field (Change address) and the mail form too
+  flow.append(...[addr,stage,nocover,tabs,panels,buyBox,found].filter(Boolean));
  };
  P.bwFlowTeardown=function(){
   const root=this.shadowRoot;if(!root)return;
@@ -1363,7 +1373,15 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  };
  // The plain single-home 1928 page (not the 1979 page, not the house page, not a framed / canvas / digital entry page, not the 2 to 3 homes preset): the one page the phone flow of 9 Dec 2026 changes.
  // The phone flow is on: a phone, the plain 1928 page, and the gate (?flow=2 or data/ys-flow.json, see ysFlowOn in storefront-element.js). The one place every piece of the flow asks.
- P.bwFlowActive=function(){return (typeof matchMedia==='function'&&matchMedia('(max-width:740px)').matches)&&!!this.bwYsPlain?.()&&!!this.ysFlowOn?.();};
+ // 10 Dec 2026: the same flow on the 1979 page and the house poster, each behind its own value of data/ys-flow.json. bwFlowKind names the page by its address (the box knows it before Wix names the page): '1928', '1979', 'house' or ''
+ // (the framed / canvas / digital entry pages, the 2 to 3 homes preset and every other page keep their layout). bwFlowActive is the one question every piece asks: a phone, a flow page, and the gate of that page.
+ P.bwFlowActive=function(){const kind=this.bwFlowKind?.();return !!kind&&(typeof matchMedia==='function'&&matchMedia('(max-width:740px)').matches)&&!!this.ysFlowOn?.(kind);};
+ P.bwFlowKind=function(){
+  const path=location.pathname.replace(/^\/de(?=\/)/,'');
+  if(/^\/product-page\/your-west-berlin-street-in-1979-personalised-aerial-print\/?$/.test(path))return '1979';
+  if(/^\/product-page\/what-these-walls-have-seen-personalised-house-print\/?$/.test(path))return this.ysIsHouse?.()||this.ysEarlyHouse?.()?'house':'';
+  return /^\/product-page\/your-berlin-street-in-1928-personalised-aerial-print/.test(path)&&this.bwYsPlain?.()?'1928':'';
+ };
  P.bwYsPlain=function(){return !this.ysIs1979?.()&&!this.ysIsHouse?.()&&!this.productAlias?.()&&!(Number(this.ys?.homesCount)>1);};
  P.bwCalmProductLayout=function(){
   const targets=this.bwCalmTargets();
@@ -1383,7 +1401,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    :'<strong>Made in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
   // 9 Dec 2026 (Yusuf: "too much text everywhere"): on a phone the plain 1928 page has ONE block of three short lines in place of the maker strip and the "What happens after you order" block. The steps line carries data-bw-steps,
   // so the digital file (no print, no proof email) still hides it. The press note leaves the phone page; the questions line keeps the mail address and the reviews link.
-  if(this.bwFlowActive?.()&&/\/product-page\/your-berlin-street-in-1928-personalised-aerial-print/.test(location.pathname)){
+  if(this.bwFlowActive?.()){
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
    return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Made in Berlin by me, Yusuf'}</strong><span data-bw-steps>${de?'Prüf-E-Mail in 8 Std., Text kostenlos änderbar, dann Druck und Versand.':'Proof email in 8 hrs, text fixes free, then print and ship.'}</span><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }

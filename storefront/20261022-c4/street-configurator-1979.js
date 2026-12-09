@@ -264,6 +264,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&am
 export function createYs1979(base, profile) {
   const {ysLayout, ysSize, ysPaper, ysPrice, ysDigital, readyToCheck, clean, inBerlin, utm33, fromUtm33, urlToday, gradePixels,
     titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
+  const {FLOW_TABS, FLOW_ADDR_HTML, MAIL_OPENER_HTML, flowTabsHtml, wireFlow, flowScrollToPoster} = base;
   const L1979 = YS_LIMITS;
   const T = () => textFor(isGerman());
   const D = () => DESIGN_TEXT_1979[isGerman() ? 'de' : 'en'];
@@ -398,6 +399,7 @@ export function createYs1979(base, profile) {
   }
 
   function mountConfigurator(host, state, api) {
+    api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
     api.homesCleanup?.(); api.cleanup1979?.();
     if (state.homesCount) state.homesCount = 0;
     if (!['digital', 'framed', 'canvas'].includes(state.format) || !api[state.format]) state.format = 'poster';
@@ -410,6 +412,11 @@ export function createYs1979(base, profile) {
     const showPrice = (el, amount) => { if (el) el.innerHTML = api.priceHtml ? api.priceHtml(amount, state) : euro(amount); };
     const hasQuickFormats = api.variants && api.digital && Number.isFinite(api.digitalPrice);
     const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
+    // The phone flow of the 1928 page (9 Dec 2026), on this page since the 10 Dec 2026 candidate: on a phone, plain 1979 page and the gate (storefront-element.js ysFlowOn): the poster is pinned, four tabs sit under it.
+    // The markup below is the same on every page; the tab bar and the address row are added next to the stage afterwards. Nothing shows before an address is picked.
+    const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.flowKind === '1979' && api.flowOn === true; } catch (e) { return false; } })();
+    host.toggleAttribute('data-ys-flow', flow);
+    if (flow) host.dataset.ysKind = '1979';
     const lbl79 = de ? 'MAI 1979' : 'MAY 1979', sub79 = de ? 'LUFTBILD' : 'AERIAL';
     const lblTd = de ? 'HEUTE' : 'TODAY', subTd = de ? 'GLEICHER MASSSTAB' : 'SAME SCALE';
     const classicOn = () => ysDesign1979(state) === 'classic';
@@ -491,6 +498,7 @@ export function createYs1979(base, profile) {
       </div>
       ${base.mailBoxHtml({hidden: true, remind: false, year: '1979', german: de})}
     </div>`;
+    if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', flowTabsHtml(FLOW_TABS, state.tab || 'colour')); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', FLOW_ADDR_HTML); visual.querySelector('[data-ys="mail"]')?.insertAdjacentHTML('afterbegin', MAIL_OPENER_HTML); }
     const searchHtml = `<div class="ys-form ys-searchform">
       ${base.searchCountHtml?.(api.searchCount, '1979', base.mailLocale?.() === 'de') ?? ''}
       <label class="ys-label ys-find" for="ys-q">${escape(T().find)}</label>
@@ -514,7 +522,7 @@ export function createYs1979(base, profile) {
       <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.keys(PRINT_OPTIONS_1979.layouts).map(key => `<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key === ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage(classicOn() ? 'sepia' : 'mist', key, classicOn())}" alt="">${escape(layoutLabel(key))}</button>`).join('')}</div></div>
       <div class="ys-choice-row ys-design-row" data-ys="designrow" role="group" aria-label="${escape(D().label)}" ${api.sw?.classic1979 === true ? '' : 'hidden'}><span class="ys-label">${escape(D().label)}</span><div class="ys-layouts ys-designs" role="radiogroup" aria-label="${escape(D().label)}">${['atlas', 'classic'].map(key => `<button type="button" role="radio" data-ys-design="${key}" aria-checked="${key === ysDesign1979(state)}">${escape(D()[key])}</button>`).join('')}</div></div>
       <p class="ys-hint ys-design-hint" data-ys="designhint" ${api.sw?.classic1979 === true ? '' : 'hidden'}>${escape(D().hint)}</p>
-      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span>${[['atlas', PRINT_OPTIONS_1979.themes], ['classic', classicOptions.themes]].map(([design, themes]) => `<div class="ys-swatches${design === 'classic' ? '' : ' ys-swatches-1979'}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design === ysDesign1979(state) ? '' : 'hidden'}>${Object.entries(themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${design === ysDesign1979(state) && key === ysColour1979(state)}" style="--swatch:rgb(${(design === 'classic' ? t.mid : t.main).join(',')});--paper:rgb(${t.bg.join(',')})${design === 'atlas' ? `;--accent:rgb(${t.accent.join(',')})` : ''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
+      <div class="ys-choice-row" data-ys="colourrow" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${escape(optionNames(state).colour)}</small></span>${[['atlas', PRINT_OPTIONS_1979.themes], ['classic', classicOptions.themes]].map(([design, themes]) => `<div class="ys-swatches${design === 'classic' ? '' : ' ys-swatches-1979'}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design === ysDesign1979(state) ? '' : 'hidden'}>${Object.entries(themes).map(([key, t]) => `<button type="button" role="radio" data-ys-colour="${key}" title="${escape(t.name)}" aria-label="${escape(t.name)}" aria-checked="${design === ysDesign1979(state) && key === ysColour1979(state)}" style="--swatch:rgb(${(design === 'classic' ? t.mid : t.main).join(',')});--paper:rgb(${t.bg.join(',')})${design === 'atlas' ? `;--accent:rgb(${t.accent.join(',')})` : ''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
         <div class="ys-options-body">
@@ -542,6 +550,7 @@ export function createYs1979(base, profile) {
       const mounted = ysMounted(state), framed = state.format === 'framed', canvas = state.format === 'canvas';
       const kind = ysDigital(state) ? 'digital' : 'poster';
       const stage = host.querySelector('.ys-stage');
+      if (flow) host.dataset.ysFmt = canvas ? 'canvas' : framed ? 'framed' : ysDigital(state) ? 'digital' : 'poster';   // the phone flow's Size panel hides what the chosen format has no use for (storefront.css)
       stage.dataset.format = mounted ? state.format : 'poster';
       stage.dataset.frame = ysFrame(state);
       stage.style.setProperty('--frame-ratio', String(12 / (ysSize(state) === YS_SIZES[1] ? 450 : 300)));
@@ -783,7 +792,7 @@ export function createYs1979(base, profile) {
     }
     wireMail1979(host, state, api, {assetId: base.MAIL_ASSET_1979, ready: () => readyToCheck(state) && state.cover === 'ok'});
     function paintAddFile() {
-      const form = host.querySelector('.ys-optform');
+      const form = (flow && host.querySelector('.bw-panel[data-panel="size"]')) || host.querySelector('.ys-optform');   // the phone flow: the box sits in the Size panel (design2.js moves a box that was written before the panel existed)
       if (state.addFile && state.addFileKey !== addFileKey(state)) state.addFile = false;
       base.syncAddFile(host, state, api, [{el: form, before: null}],
         () => !!state.lat && state.cover === 'ok' && !recActive(state), ysColour1979);
@@ -833,6 +842,7 @@ export function createYs1979(base, profile) {
       if (!only) cancel.push(loadAerialPhoto({slot: $('photo-today'), url: urlToday1979(state.lat, state.lon, ysDesign1979(state)), layer: 'today', valid, track: step => api.track?.(step), status: setStatusToday, loaded: () => both('today')}));
       api.cancelPhotos = () => cancel.forEach(stop => stop());
       refreshButton();
+      paintFlow();
     }
     // ---- Search: Photon first, Nominatim when Photon fails or finds nothing (one request per second, contact email). ----
     let timer = 0;
@@ -914,7 +924,7 @@ export function createYs1979(base, profile) {
       if (trusted && !r.fixed && !api.ys1979Search?.addressListHandled) base.submitAddressList?.(r, '1979');
       Object.assign(state, {lat: Math.round(Number(r.lat) * 1e5) / 1e5, lon: Math.round(Number(r.lon) * 1e5) / 1e5, address: addressLabel(r), title: titleFrom(r), area: areaFrom(r), query: input.value});
       host.querySelector('[data-ys="title"]').value = state.title; host.querySelector('[data-ys="area"]').value = state.area;
-      results.hidden = true; setNote(''); showPoint(true); api.track?.('pick');
+      results.hidden = true; setNote(''); if (flow) { host.dataset.ysAddr = ''; $('addrbtn')?.setAttribute('aria-expanded', 'false'); } showPoint(true); api.track?.('pick');
       showSheet();
     }
     results.addEventListener('click', event => {
@@ -933,6 +943,7 @@ export function createYs1979(base, profile) {
     });
     function showSheet() {
       if (matchMedia('(pointer: coarse)').matches) input.blur();
+      if (flow && flowScrollToPoster(host, $)) return;   // the phone flow: poster, tab bar and the open panel together (storefront.css pins the poster)
       const sheet = $('sheet'), root = host.getRootNode(), box = sheet.getBoundingClientRect(), field = input.getBoundingClientRect();
       const bar = selector => { const el = root.querySelector?.(selector), b = el?.getBoundingClientRect(); return b && b.height && b.bottom > 0 && b.top < innerHeight && /sticky|fixed/.test(getComputedStyle(el).position) ? b : null; };
       const top = Math.max(0, bar('.shopbar')?.bottom || 0), bottom = Math.min(innerHeight, bar('.buy-bar:not([hidden])')?.top || innerHeight);
@@ -1031,6 +1042,9 @@ export function createYs1979(base, profile) {
       if (!state.lat && event.target.closest?.('[data-ys="example"]')) { openViewer(); return; }
       if (event.target.closest?.('.bw-ys-photo-view') && shownPhoto()) openViewer();
     });
+    // The phone flow's tabs, address row and mail line (street-configurator.js wireFlow, the 1928 page's own code). It is registered before showPrintText's listeners below, which the Text tab opener then never lets through.
+    const flowApi = flow ? wireFlow(host, state, api, {$, input, tabs: FLOW_TABS, first: 'colour'}) : null;
+    const paintFlow = () => flowApi?.paint();
     $('wordstag').addEventListener('click', showPrintText);
     $('edittext').addEventListener('click', showPrintText);
     for (const name of ['title', 'area', 'line']) {

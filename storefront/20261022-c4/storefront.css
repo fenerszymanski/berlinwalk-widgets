@@ -1556,6 +1556,30 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"]) .bw-maker-strip.bw-compact .bw-maker-copy span[hidden]{display:none}
 :host([design2][data-bw-pdp="c"]) .bw-maker-strip.bw-compact .bw-maker-copy a{color:inherit;text-decoration:underline}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-tab="text"] .ys-stage .ys-words-tag{display:none}
+/* ===== the same flow on the 1979 page and the house poster (10 Dec 2026): what differs from the 1928 page =====
+   data-ys-kind on the layout names the page. The house poster has two tabs (Size, Text). The zoom button rides on the pinned poster. The card of a blocked state (no 1979 photo, spot off the damage map, unclear reading) sits right under the poster,
+   the house page's "Found: ..." line ends the wrapper. The "Also add the digital file" box ends the Size panel. */
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .ys-tabs[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* house poster: its Size panel is 158 px (the 1928 rule keeps 200 px free) and its Text panel 219 px (the long title label takes two lines): the poster takes what is left on a short screen, like the 1928 page */
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-kind="house"][data-ys-picked="1"][data-ys-tab="size"]{--bw-pw:min(31svh,calc((100svh - 300px) * .75))}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-kind="house"][data-ys-picked="1"][data-ys-tab="text"]:not([data-ys-kb="1"]){--bw-pw:min(31svh,calc((100svh - 351px) * .75))}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-kind="house"] .bw-panel .ys-formats{grid-template-columns:repeat(2,minmax(0,1fr))}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow>.ys-nocover{margin:8px 16px 0}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow>.ys-nocover[data-state="loading"]{display:none}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-closed] .bw-flow>.ys-tabs,:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-closed] .bw-flow>.bw-panels{display:none}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow>.ys-found{margin:8px 16px 0;padding:0;font-size:13px;line-height:1.4;color:var(--muted)}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-addfile{margin:4px 0 0;font-size:13px;line-height:1.35}
+/* the framed print's Size panel is 272 to 291 px (the frame colours are one row more, the German add-file line is longer): on the Size tab of that format the poster takes what is left, so the whole panel stays between the poster and the phone bar (664 px high: the poster is 252 px instead of 290) */
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-fmt="framed"][data-ys-tab="size"]{--bw-pw:min(31svh,calc((100svh - 428px) * .75))}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel [data-ys="framechoices"]{margin:0 0 8px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel [data-ys="framechoices"][hidden]{display:none}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel [data-ys="framechoices"]>.ys-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-frame{justify-content:center;min-height:44px;padding:6px 4px;font-size:13px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-frame[aria-checked="true"]{padding:5px 3px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-kind="house"] .bw-panel .ys-fields .ys-row input{padding-left:10px;padding-right:10px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline>label.bw-field-line{display:block;flex:0 0 64px;margin:0;font-size:13px;line-height:1.2}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline>label.bw-field-line>span{display:block;margin:0;font:inherit}
 }
 /* 1 Dec 2026 (Yusuf, "Evet, hazırla"): orders with a personal line fell from 12 of 23 to 1 of 9 once the print texts sat inside the closed Customise panel (22 Nov), and the saving box sits in a closed accordion.
    (a) one muted line under the Add to cart button, (b) a full-width button under the preview that opens the texts, (c) the yellow "Your words" tag with a 13 px font and a tap area of at least 32 px. */

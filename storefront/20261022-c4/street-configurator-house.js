@@ -442,6 +442,7 @@ const ZOOM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5"
 // profile: the ids and addresses of this product. PLACEHOLDERS until step 7 (Wix products): while they are null every "add to cart" is a dry run.
 export function createYsHouse(base, profile) {
   const {clean, inBerlin, utm33, fromUtm33, wmsUrl, euro, YS_SIZES, YS_PAPERS, ysSize, ysPaper, ysPrice, ysDigital, fromPhoton, placeLines, addressLabel, areaFrom, trustHtml, EDIT_TEXT_HTML} = base;
+  const {FLOW_TABS_HOUSE, FLOW_ADDR_HTML, flowTabsHtml, wireFlow, flowScrollToPoster} = base;
   const T = () => textFor(isGerman());
   const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
   const idsReady = () => !!(profile.posterId && profile.digitalId);
@@ -574,6 +575,7 @@ export function createYsHouse(base, profile) {
     return {visualHtml, searchHtml, optionsHtml};
   }
   function mountConfigurator(host, state, api) {
+    api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
     api.cleanupHouse?.();
     if (!['digital'].includes(state.format) || !api.digital) state.format = 'poster';
     const de = isGerman(), L = HOUSE_LIMITS, G = SHEET.grid;
@@ -584,8 +586,14 @@ export function createYsHouse(base, profile) {
     const ringUnits = SHEET.ringM / SHEET.mapM, thumbW = SHEET.th.w, thumbM = GROUND.w / thumbW;
     const thumbX = i => SHEET.x0 + i * (SHEET.th.w + SHEET.th.gap), thumbRing = SHEET.ringM / thumbM;
     const heroC = [SHEET.hero.x + SHEET.hero.w / 2, SHEET.hero.y + SHEET.hero.h / 2], thumbC = i => [thumbX(i) + SHEET.th.w / 2, SHEET.th.y + SHEET.th.h / 2];
+    // The phone flow of the 1928 page (9 Dec 2026), on this page since the 10 Dec 2026 candidate: on a phone, plain house page and the gate (storefront-element.js ysFlowOn) the poster is pinned and two tabs (Size, Text) sit under it.
+    // The markup is the same on every page; the tab bar and the address row are added next to the stage afterwards. Nothing shows before an address is picked.
+    const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.flowKind === 'house' && api.flowOn === true; } catch (e) { return false; } })();
+    host.toggleAttribute('data-ys-flow', flow);
+    if (flow) host.dataset.ysKind = 'house';
     const {visualHtml, searchHtml, optionsHtml} = houseMarkup(state, api);
     visual.innerHTML = visualHtml;
+    if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', flowTabsHtml(FLOW_TABS_HOUSE, state.tab || 'size')); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', FLOW_ADDR_HTML); }
     const searchSlot = host.querySelector('[data-ys-slot="search"]');
     if (searchSlot) { searchSlot.innerHTML = searchHtml; formSlot.innerHTML = optionsHtml; } else formSlot.innerHTML = searchHtml + optionsHtml;
     const $ = name => host.querySelector(`[data-ys="${name}"]`);
@@ -594,6 +602,7 @@ export function createYsHouse(base, profile) {
 
     function paintVariant() {
       if (!api.digital && ysDigital(state)) state.format = 'poster';
+      if (flow) host.dataset.ysFmt = ysDigital(state) ? 'digital' : 'poster';   // the phone flow's Size panel hides what the digital file has no use for (storefront.css)
       const optSummary = text => { $('optsummary').textContent = text; };
       host.querySelectorAll('[data-ys-format]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysFormat === (state.format || 'poster'))));
       if (hasQuickFormats) {
@@ -719,6 +728,7 @@ export function createYsHouse(base, profile) {
       nocover.classList.toggle('is-blocked', !!state.closed); nocover.classList.toggle('ys-recommend', state.closed === 'off');
       if (nocover._html !== html) { nocover._html = html; nocover.innerHTML = html; }   // only when it changes: a press on the card button must never meet a rebuilt button
       if (state.closed) $('sheet').dataset.closed = state.closed; else $('sheet').removeAttribute('data-closed');
+      if (flow) { if (state.closed) host.dataset.ysClosed = state.closed; else host.removeAttribute('data-ys-closed'); }   // the phone flow: nothing to choose while the spot cannot be printed (storefront.css hides the tab bar and the panels)
     };
     const paintEditText = () => { const edit = $('edittext'); if (edit) edit.hidden = !editTextShown(state); };
     const refreshButton = () => {
@@ -838,6 +848,7 @@ export function createYsHouse(base, profile) {
       for (const kind of restored) loaded.add(kind);
       if (restored.length) queueMicrotask(settle);
       api.cancelPhotos = () => { controller.abort(); cancels.forEach(stop => stop()); };
+      paintFlow();
     }
 
     // ---- Search: Photon first, Nominatim when Photon fails or finds nothing (one request per second, contact email). Same as the 1979 page. ----
@@ -950,7 +961,7 @@ export function createYsHouse(base, profile) {
       Object.assign(state, {lat: roundPoint(r.lat), lon: roundPoint(r.lon), address: addressLabel(r), title: titleFor(r), area: areaFrom(r), query: input.value, moved: false, autoNearest: !r.address?.house_number});
       host.querySelector('[data-ys="title"]').value = state.title; host.querySelector('[data-ys="area"]').value = state.area;
       const [main, sub] = placeLines(r), found = $('found'); found.textContent = state.foundText = T().found(state.title || main, state.area || sub); found.hidden = false;
-      results.hidden = true; setNote(''); showPoint(true); api.track?.('pick'); showSheet();
+      results.hidden = true; setNote(''); if (flow) { host.dataset.ysAddr = ''; $('addrbtn')?.setAttribute('aria-expanded', 'false'); } showPoint(true); api.track?.('pick'); showSheet();
     }
     results.addEventListener('click', event => {
       const pick = event.target.closest('[data-ys-pick]'); if (!pick) return;
@@ -959,6 +970,7 @@ export function createYsHouse(base, profile) {
     // After a pick the sheet must be in view; phones close the keyboard first. Same rule as the 1979 page.
     function showSheet() {
       if (matchMedia('(pointer: coarse)').matches) input.blur();
+      if (flow && flowScrollToPoster(host, $)) return;   // the phone flow: poster, tab bar and the open panel together (storefront.css pins the poster)
       const sheet = $('sheet'), root = host.getRootNode(), box = sheet.getBoundingClientRect(), field = input.getBoundingClientRect();
       const bar = selector => { const el = root.querySelector?.(selector), b = el?.getBoundingClientRect(); return b && b.height && b.bottom > 0 && b.top < innerHeight && /sticky|fixed/.test(getComputedStyle(el).position) ? b : null; };
       const top = Math.max(0, bar('.shopbar')?.bottom || 0), bottom = Math.min(innerHeight, bar('.buy-bar:not([hidden])')?.top || innerHeight);
@@ -1109,6 +1121,9 @@ export function createYsHouse(base, profile) {
     // The button under the preview opens whatever <details> holds the three print texts (Customise), brings them to the middle of the screen and, on a desktop only, puts the cursor in the personal line
     // (on a phone the keyboard would cover the fields and move the page). The very function street-configurator.js and street-configurator-1979.js run (1 Dec 2026).
     const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
+    // The phone flow's tabs and address row (street-configurator.js wireFlow, the 1928 page's own code). Registered before showPrintText's listener below, which the Text tab opener then never lets through.
+    const flowApi = flow ? wireFlow(host, state, api, {$, input, tabs: FLOW_TABS_HOUSE, first: 'size'}) : null;
+    const paintFlow = () => flowApi?.paint();
     $('edittext').addEventListener('click', showPrintText);
     host.addEventListener('click', event => {
       const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-jump]'); if (!t) return;

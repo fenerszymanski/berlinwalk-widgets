@@ -48,6 +48,13 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 10 Dec 2026 candidate, the phone flow of the 1979 page and the house poster (the 1928 flow of 9 Dec 2026, shared): the six files this change touched take one key, in front of every older key. street-configurator-1979.js and -house.js are
+    // imported with their own extra query by their loaders; the key is the first part of it. ys-de.js did not change and keeps its own key (design2.js imports it with that key: one module instance).
+    if (['street-configurator.js', 'street-configurator-1979.js', 'street-configurator-house.js', 'design2.js', 'storefront.css', 'funnel.js'].includes(value)) {
+      const flow2Asset = new URL(value, base);
+      flow2Asset.searchParams.set('v', 'ys-flow-20261210-v1');
+      return flow2Asset.href;
+    }
     // Later the same day (Yusuf on his phone: the poster got smaller on the Text tab only): the two files of that fix take a newer key, in front of the flow key.
     if (['street-configurator.js', 'storefront.css'].includes(value)) {
       const flowFixAsset = new URL(value, base);
@@ -223,7 +230,7 @@
   })();
   // Three data-file switches of 29 Nov 2026 (data/mail-1979.json, data/era3.json, data/addfile.json, each {"on": true}), read once per document with cache "no-cache".
   // Missing, unreadable or anything but true = off. The designers get the answer as api.sw and repaint through api.swPaint().
-  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
+  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, flow1979: false, flowHouse: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
   // Search count line (30 Nov 2026, Yusuf: "ikisine de her yere koyalim"): "Over 8,300 addresses searched so far." under the search box of the 1928 and 1979 pages (and, above 50, the sheets ordered).
   // Switch data/search-count.json (missing, unreadable or anything but true = off, no request is made), read once per document with cache "no-cache", then ONE plain GET of the floored numbers
   // from the content app (the server holds the gates: 1979 stays hidden below 100 searches, sold below 51). No answer within 4 s, an error or null: nothing is shown, nothing is retried.
@@ -826,7 +833,7 @@
       this.onCartViewport=()=>{cancelAnimationFrame(this.cartBarFrame);this.cartBarFrame=requestAnimationFrame(()=>{this.syncMobileCheckout();this.syncBarCompact();this.syncBuyBar();});};
     }
     // The stylesheet and data load in parallel. Product/category previews get a bounded 20 s bridge window measured from connection. Cart timing retains its existing behavior; terminal errors still restore the native store.
-    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});this.ensureLink();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);this.load();this.start();}
+    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);this.load();this.start();}
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
@@ -1678,6 +1685,7 @@
       this.ysApi.remount=()=>this.render();
       this.ysApi.price1928=this.ys1928MinPrice();
       this.ysApi.refreshBuyBar=this.onCartViewport;
+      this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the house page (10 Dec 2026, design2.js)
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
       this.ysFocusSearch(host);
       if(this.cartRedirect===true)queueMicrotask(()=>{host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b=>{b.textContent='Added. Opening your cart…';b.disabled=true;});});
@@ -1731,7 +1739,7 @@
       this.ysApi.priceHtml=(amount,state)=>{if(Number(state.homesCount)>1)return money('EUR',amount);const id=this.ysMod.ysProductId(state),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
       this.ysApi.remount=()=>this.render();
       this.ysApi.multiPaused=this.bfActive();
-      this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
+      this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
       this.ysApi.finderPreview=finderPreview;
       this.ysApi.price1928=p1979?this.ys1928MinPrice():null;
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
@@ -1762,23 +1770,29 @@
     }
     // The phone flow gate (9 Dec 2026): on for a visitor with ?flow=2 in the address, on for everybody when data/ys-flow.json says {"on": true}, off otherwise; ?flow=0 forces it off (to compare). Read by design2.js and the configurator.
     // The switch file of the phone flow is read as soon as the element is on a street page, before the page is drawn, so the loading box already has the answer when the file is on (one small read, once per document).
+    // 10 Dec 2026: the same file carries one value per page: "on" the 1928 page (as before), "y1979" the 1979 page, "house" the house poster; each only a boolean true turns on, a missing or broken file or any other value is off. One small read, on any of the three pages.
     ysFlowEarly() {
-      if(ysFlowAsked||!/^(?:\/de)?\/product-page\/your-berlin-street-in-1928-/.test(location.pathname))return;
+      if(ysFlowAsked||!/^(?:\/de)?\/product-page\/(?:your-berlin-street-in-1928-|your-west-berlin-street-in-1979-personalised-aerial-print|what-these-walls-have-seen-personalised-house-print)/.test(location.pathname))return;
       ysFlowAsked=true;
-      dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>{if(file?.on===true)YS_SW.flow=true;},()=>{});
+      dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>{if(file?.on===true)YS_SW.flow=true;if(file?.y1979===true)YS_SW.flow1979=true;if(file?.house===true)YS_SW.flowHouse=true;
+        // The house page has no switch read of its own at mount (ysSwitches runs on the 1928 and 1979 pages): a page that was drawn the old way before this answer arrived is drawn once more.
+        try{if(file?.house===true&&this.bwFlowKind?.()==='house'&&this.bwFlowActive?.()&&this.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))this.render();}catch(e){}
+      },()=>{});
     }
-    ysFlowOn() {
+    ysFlowOn(kind=this.bwFlowKind?.()) {
+      if(!kind)return false;
       try{const f=new URLSearchParams(location.search).get('flow');if(f==='0')return false;if(f==='2')return true;}catch(e){}
-      return YS_SW.flow===true;
+      return (kind==='1979'?YS_SW.flow1979:kind==='house'?YS_SW.flowHouse:YS_SW.flow)===true;
     }
     ysSwitches() {
       if(ysSwAsked)return;
       ysSwAsked=true;
       const read=name=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/'+name+'.json'),{cache:'no-cache'})).then(file=>file?.on===true,()=>false);
-      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928'),read('ys-flow')]).then(([mail1979,era3,addfile,classic1979,atlas1928,flow])=>{
-        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,flow,known:true});
+      const readFlow=()=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>({flow:file?.on===true,flow1979:file?.y1979===true,flowHouse:file?.house===true}),()=>({flow:false,flow1979:false,flowHouse:false}));
+      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928'),readFlow()]).then(([mail1979,era3,addfile,classic1979,atlas1928,flows])=>{
+        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,...flows,known:true});
         // The phone flow (data/ys-flow.json) turned on while a page is already drawn the old way: draw it again once, in the new layout (a visitor who came with ?flow=2 never gets here).
-        try{for(const store of new Set([this,document.querySelector('bw-storefront')])){if(flow&&store?.ysFlowOn?.()&&store.bwYsPlain?.()&&matchMedia('(max-width:740px)').matches&&store.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))store.render();}}catch(e){}
+        try{for(const store of new Set([this,document.querySelector('bw-storefront')])){if((flows.flow||flows.flow1979||flows.flowHouse)&&store?.ysFlowOn?.()&&store.bwFlowActive?.()&&store.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))store.render();}}catch(e){}
         for(const store of new Set([this,document.querySelector('bw-storefront')])){for(const api of [store?.ysApi1928,store?.ysApi1979]){try{api?.swPaint?.();}catch(e){}}}
       });
     }

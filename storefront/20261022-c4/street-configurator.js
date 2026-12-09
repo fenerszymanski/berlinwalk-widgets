@@ -421,8 +421,9 @@ export const mailMessage = (status, marketing, remind = false) => {
 // The "Keep this picture" box under the poster. Order: heading and text, label and email field (its own full-width row), button A, button B, status line, consent
 // sentence. A is the solid button and the form's own submit (first in the DOM, so Enter in the email field sends A); B is a plain outline button of the same size, a
 // second choice of equal weight. Never ticked, never pre-selected. `remind` false leaves B and its sentence out (after 20 Dec 23:59 Berlin).
+export const MAIL_OPENER_HTML = '<button type="button" class="ys-mail-open" data-ys="mailopen">Email me this picture</button>';   // the phone flow's one-line opener of the box (the 1979 page adds it after its own markup is written)
 export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
-        ${opener ? '<button type="button" class="ys-mail-open" data-ys="mailopen">Email me this picture</button>\n        ' : ''}<p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
+        ${opener ? MAIL_OPENER_HTML + '\n        ' : ''}<p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
         <div class="ys-mail-field">
           <label class="ys-mail-l" for="ys-mail-email">Your email</label>
           <input id="ys-mail-email" data-ys="mailemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="you@example.com" required>
@@ -728,6 +729,89 @@ const confirmHtml = where => `<div class="ys-confirm" data-ys-confirm="${where}"
     </div>`;
 
 export const FLOW_TABS = Object.freeze([['colour', 'Colour'], ['design', 'Design'], ['text', 'Text'], ['size', 'Size']]);
+// The house poster has no colour and no design to choose (10 Dec 2026 candidate): two tabs, Size first.
+export const FLOW_TABS_HOUSE = Object.freeze([['size', 'Size'], ['text', 'Text']]);
+// The tab bar and the "Change address" row of the phone flow (shared by the 1928, 1979 and house pages): written next to the poster after the page markup. Nothing of it shows before an address is picked.
+export const flowTabsHtml = (tabs, active) => `<div class="ys-tabs" data-ys="tabs" role="tablist" aria-label="Print options" data-n="${tabs.length}" hidden>${tabs.map(([key, label]) => `<button type="button" role="tab" id="ys-tab-${key}" data-ys-tab="${key}" aria-controls="ys-panel-${key}" aria-selected="${key === active}" tabindex="${key === active ? 0 : -1}">${label}</button>`).join('')}</div>`;
+export const FLOW_ADDR_HTML = '<div class="ys-addr" data-ys="addrrow" hidden><button type="button" class="ys-addr-btn" data-ys="addrbtn" aria-expanded="false">Change address</button></div>';
+// ---- The behaviour of the phone flow, shared by the 1928, 1979 and house configurators ----
+// 10 Dec 2026: the block that ran inline in the 1928 mountConfigurator (9 Dec 2026), moved here word for word so the other two pages run the same code. `$` finds a [data-ys] element of the page, `input` is the search field,
+// `tabs` the tab list and `first` the tab that shows first. Called only when the flow is on for this page (phone, gate). Returns {setTab, revealMail, paint}; `paint` is what showPoint calls once a spot is on the poster.
+export function wireFlow(host, state, api, {$, input, tabs, first}) {
+  const flow = true;
+  // (the original comment of 9 Dec 2026)
+  // The tab bar, the panels and the wrapper are built by design2.js (bwFlowSync) once a spot is picked; the state lives here. Counter steps (page counter only, once per page load each): tab-colour, tab-design, tab-text,
+  // tab-size (the first tap on each tab) and mailopen (the first tap on "Email me this picture").
+  api.tabSeen = api.tabSeen || new Set();
+  // A visit that came with ?flow=2 is a look (Yusuf, QA): its tab and mail-opener steps are never counted, like a forced ?t1 look before; they are listed as skipped for QA. Everybody else (the switch file) is counted.
+  const flowForced = (() => { try { return new URLSearchParams(location.search).get('flow') === '2'; } catch (e) { return false; } })();
+  const flowCount = step => { if (!flowForced) { api.track?.(step); return; } const log = (window.__bwStoreFunnel = window.__bwStoreFunnel || {counted: [], pixel: [], skipped: []}); log.skipped.push({path: `/step-${step}`, why: 'flow-forced'}); };
+  function setTab(name, track = true) {
+    if (!tabs.some(([key]) => key === name)) return;
+    state.tab = name; host.dataset.ysTab = name;
+    host.querySelectorAll('[data-ys-tab]').forEach(button => { const on = button.dataset.ysTab === name; button.setAttribute('aria-selected', String(on)); button.tabIndex = on ? 0 : -1; });
+    if (track && !api.tabSeen.has(name)) { api.tabSeen.add(name); flowCount('tab-' + name); }
+    api.flowChanged?.();   // the German help button steps aside (or comes back) for the new panel
+  }
+  api.setTab = setTab;
+  // After "Email me this picture" the form is taller than the room under the poster (469 px at 360 x 560): the page moves by the least that puts the email field and the first send button fully between the poster and the phone bar
+  // (the tap is an explicit request, so this one small scroll is fine). Nothing else in the flow scrolls the page.
+  function revealMail() {
+    const field = host.querySelector('.ys-mail-field'), send = $('mailgo'); if (!field || !send || $('mail').hidden) return;
+    const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])'), limit = (bar ? bar.getBoundingClientRect().top : innerHeight) - 12;
+    const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.top <= 1 && sr.bottom > 0 ? sr.bottom + 8 : 8;
+    const f = field.getBoundingClientRect(), b = send.getBoundingClientRect();
+    let dy = b.bottom - limit;
+    if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - floor)); else if (f.top < floor) dy = f.top - floor; else dy = 0;
+    if (Math.abs(dy) > 1) window.scrollBy({top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  function paintFlow() {
+    if (!flow) return;
+    const picked = !!state.lat;
+    host.dataset.ysPicked = picked ? '1' : '';
+    const tabs = $('tabs'), addr = $('addrrow'); if (tabs) tabs.hidden = !picked; if (addr) addr.hidden = !picked;
+    setTab(state.tab || first, false);
+    host.dataset.ysMail = state.mailOpen === true ? 'open' : '';
+    if (picked) api.flowSync?.();
+  }
+  if (flow) {
+    host.querySelectorAll('[data-ys-tab]').forEach(button => button.addEventListener('click', () => setTab(button.dataset.ysTab)));
+    $('tabs')?.addEventListener('keydown', event => {
+      const keys = tabs.map(([key]) => key), at = keys.indexOf(state.tab || first);
+      const next = event.key === 'ArrowRight' ? keys[(at + 1) % keys.length] : event.key === 'ArrowLeft' ? keys[(at + keys.length - 1) % keys.length] : '';
+      if (!next) return;
+      event.preventDefault(); setTab(next); host.querySelector(`[data-ys-tab="${next}"]`)?.focus({preventScroll: true});
+    });
+    $('addrbtn')?.addEventListener('click', () => {
+      const open = host.dataset.ysAddr !== 'open';
+      host.dataset.ysAddr = open ? 'open' : ''; $('addrbtn').setAttribute('aria-expanded', String(open));
+      if (open) input.focus();
+    });
+    $('mailopen')?.addEventListener('click', () => { state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen'); requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); }); });
+    host.addEventListener('focusin', () => api.flowChanged?.());
+    // Text tab: the poster has its full size, as on the other tabs (Yusuf, 9 Dec 2026). Only while one of the three print fields has the cursor on a touch screen is it smaller (storefront.css, data-ys-kb),
+    // so poster, tab bar and field fit above the keyboard. It comes back 300 ms after the cursor left the fields: a tap on a tab or a button has landed by then, on a page that had not moved.
+    let kbTimer = 0;
+    const kbField = el => !!el && /^(INPUT|TEXTAREA)$/.test(el.tagName || '') && !!el.closest?.('[data-ys="fields"]');
+    const kbPaint = on => { if ((host.dataset.ysKb === '1') === on) return; host.dataset.ysKb = on ? '1' : ''; api.flowChanged?.(); };
+    host.addEventListener('focusin', event => { if (!kbField(event.target) || !matchMedia('(pointer: coarse)').matches) return; clearTimeout(kbTimer); kbPaint(true); });
+    host.addEventListener('focusout', event => { if (!kbField(event.target)) return; clearTimeout(kbTimer); kbTimer = setTimeout(() => { if (!kbField(host.getRootNode().activeElement)) kbPaint(false); }, 300); });
+    // The yellow "Your words" tag and the "Change the text on the print" button open the Text tab where it is (no jump); registered before showPrintText's own listener, which they then never reach.
+    for (const name of ['wordstag', 'edittext']) $(name)?.addEventListener('click', event => { if (!host.querySelector('.bw-flow')) return; event.stopImmediatePropagation(); setTab('text', false); });
+  }
+  return {setTab, revealMail, paint: paintFlow};
+}
+// After a pick the pinned poster, the tab bar and the open panel must be in view together: the page goes back to the place where the poster has just reached the top. Returns false when the wrapper is not built yet.
+export function flowScrollToPoster(host, $) {
+    const wrapper = host.querySelector('.bw-flow');
+    if (!wrapper) return false;
+    const addr = $('addrrow'), tabs = $('tabs'), barH = host.getRootNode().querySelector?.('.buy-bar:not([hidden])')?.getBoundingClientRect().height || 60;
+    const top = Math.round(wrapper.getBoundingClientRect().top + scrollY + (addr && !addr.hidden ? addr.offsetHeight : 0));
+    const tabsBottom = tabs ? tabs.getBoundingClientRect().bottom + scrollY : top;
+    if (scrollY > top + 4 || tabsBottom + 80 > scrollY + innerHeight - barH) window.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    return true;
+}
+
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
   api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
@@ -753,8 +837,8 @@ export function mountConfigurator(host, state, api) {
   // panel shows at a time (design2.js builds the wrapper, storefront.css pins the poster). Before an address is picked nothing of it shows. Every other page and every wider screen keeps its layout.
   const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.plain1928 === true && api.flowOn === true; } catch (e) { return false; } })();
   host.toggleAttribute('data-ys-flow', flow);
-  const tabsHtml = flow ? `<div class="ys-tabs" data-ys="tabs" role="tablist" aria-label="Print options" hidden>${FLOW_TABS.map(([key, label]) => `<button type="button" role="tab" id="ys-tab-${key}" data-ys-tab="${key}" aria-controls="ys-panel-${key}" aria-selected="${key === (state.tab || 'colour')}" tabindex="${key === (state.tab || 'colour') ? 0 : -1}">${label}</button>`).join('')}</div>` : '';
-  const addrHtml = flow ? '<div class="ys-addr" data-ys="addrrow" hidden><button type="button" class="ys-addr-btn" data-ys="addrbtn" aria-expanded="false">Change address</button></div>' : '';
+  const tabsHtml = flow ? flowTabsHtml(FLOW_TABS, state.tab || 'colour') : '';
+  const addrHtml = flow ? FLOW_ADDR_HTML : '';
   visual.innerHTML = `<div class="ys-visual">
       <div class="ys-stage">
         <div class="ys-sheet" data-ys="sheet" ${state.lat ? '' : 'hidden'}>
@@ -1202,14 +1286,7 @@ export function mountConfigurator(host, state, api) {
     if (matchMedia('(pointer: coarse)').matches) input.blur();
     // The phone flow (9 Dec 2026): the poster is pinned once the page is scrolled past its own place, so a pick made further down (the search box sat under the poster) would leave the tab bar and the panel behind the poster.
     // The page goes back to the place where the poster has just reached the top: poster, tab bar and the open panel together. Nothing else in the flow scrolls the page.
-    const wrapper = flow ? host.querySelector('.bw-flow') : null;
-    if (wrapper) {
-      const addr = $('addrrow'), tabs = $('tabs'), barH = host.getRootNode().querySelector?.('.buy-bar:not([hidden])')?.getBoundingClientRect().height || 60;
-      const top = Math.round(wrapper.getBoundingClientRect().top + scrollY + (addr && !addr.hidden ? addr.offsetHeight : 0));
-      const tabsBottom = tabs ? tabs.getBoundingClientRect().bottom + scrollY : top;
-      if (scrollY > top + 4 || tabsBottom + 80 > scrollY + innerHeight - barH) window.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-      return;
-    }
+    if (flow && flowScrollToPoster(host, $)) return;
     const sheet = $('sheet'), root = host.getRootNode(), box = sheet.getBoundingClientRect(), field = input.getBoundingClientRect();
     const bar = selector => { const el = root.querySelector?.(selector), b = el?.getBoundingClientRect(); return b && b.height && b.bottom > 0 && b.top < innerHeight && /sticky|fixed/.test(getComputedStyle(el).position) ? b : null; };
     const top = Math.max(0, bar('.shopbar')?.bottom || 0), bottom = Math.min(innerHeight, bar('.buy-bar:not([hidden])')?.top || innerHeight);
@@ -1229,66 +1306,9 @@ export function mountConfigurator(host, state, api) {
       state.lat = lat; state.lon = lon; showPoint(false);
     });
   }
-  // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026) ----
-  // The tab bar, the panels and the wrapper are built by design2.js (bwFlowSync) once a spot is picked; the state lives here. Counter steps (page counter only, once per page load each): tab-colour, tab-design, tab-text,
-  // tab-size (the first tap on each tab) and mailopen (the first tap on "Email me this picture").
-  api.tabSeen = api.tabSeen || new Set();
-  // A visit that came with ?flow=2 is a look (Yusuf, QA): its tab and mail-opener steps are never counted, like a forced ?t1 look before; they are listed as skipped for QA. Everybody else (the switch file) is counted.
-  const flowForced = (() => { try { return new URLSearchParams(location.search).get('flow') === '2'; } catch (e) { return false; } })();
-  const flowCount = step => { if (!flowForced) { api.track?.(step); return; } const log = (window.__bwStoreFunnel = window.__bwStoreFunnel || {counted: [], pixel: [], skipped: []}); log.skipped.push({path: `/step-${step}`, why: 'flow-forced'}); };
-  function setTab(name, track = true) {
-    if (!FLOW_TABS.some(([key]) => key === name)) return;
-    state.tab = name; host.dataset.ysTab = name;
-    host.querySelectorAll('[data-ys-tab]').forEach(button => { const on = button.dataset.ysTab === name; button.setAttribute('aria-selected', String(on)); button.tabIndex = on ? 0 : -1; });
-    if (track && !api.tabSeen.has(name)) { api.tabSeen.add(name); flowCount('tab-' + name); }
-    api.flowChanged?.();   // the German help button steps aside (or comes back) for the new panel
-  }
-  api.setTab = setTab;
-  // After "Email me this picture" the form is taller than the room under the poster (469 px at 360 x 560): the page moves by the least that puts the email field and the first send button fully between the poster and the phone bar
-  // (the tap is an explicit request, so this one small scroll is fine). Nothing else in the flow scrolls the page.
-  function revealMail() {
-    const field = host.querySelector('.ys-mail-field'), send = $('mailgo'); if (!field || !send || $('mail').hidden) return;
-    const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])'), limit = (bar ? bar.getBoundingClientRect().top : innerHeight) - 12;
-    const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.top <= 1 && sr.bottom > 0 ? sr.bottom + 8 : 8;
-    const f = field.getBoundingClientRect(), b = send.getBoundingClientRect();
-    let dy = b.bottom - limit;
-    if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - floor)); else if (f.top < floor) dy = f.top - floor; else dy = 0;
-    if (Math.abs(dy) > 1) window.scrollBy({top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  }
-  function paintFlow() {
-    if (!flow) return;
-    const picked = !!state.lat;
-    host.dataset.ysPicked = picked ? '1' : '';
-    const tabs = $('tabs'), addr = $('addrrow'); if (tabs) tabs.hidden = !picked; if (addr) addr.hidden = !picked;
-    setTab(state.tab || 'colour', false);
-    host.dataset.ysMail = state.mailOpen === true ? 'open' : '';
-    if (picked) api.flowSync?.();
-  }
-  if (flow) {
-    host.querySelectorAll('[data-ys-tab]').forEach(button => button.addEventListener('click', () => setTab(button.dataset.ysTab)));
-    $('tabs')?.addEventListener('keydown', event => {
-      const keys = FLOW_TABS.map(([key]) => key), at = keys.indexOf(state.tab || 'colour');
-      const next = event.key === 'ArrowRight' ? keys[(at + 1) % keys.length] : event.key === 'ArrowLeft' ? keys[(at + keys.length - 1) % keys.length] : '';
-      if (!next) return;
-      event.preventDefault(); setTab(next); host.querySelector(`[data-ys-tab="${next}"]`)?.focus({preventScroll: true});
-    });
-    $('addrbtn')?.addEventListener('click', () => {
-      const open = host.dataset.ysAddr !== 'open';
-      host.dataset.ysAddr = open ? 'open' : ''; $('addrbtn').setAttribute('aria-expanded', String(open));
-      if (open) input.focus();
-    });
-    $('mailopen')?.addEventListener('click', () => { state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen'); requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); }); });
-    host.addEventListener('focusin', () => api.flowChanged?.());
-    // Text tab: the poster has its full size, as on the other tabs (Yusuf, 9 Dec 2026). Only while one of the three print fields has the cursor on a touch screen is it smaller (storefront.css, data-ys-kb),
-    // so poster, tab bar and field fit above the keyboard. It comes back 300 ms after the cursor left the fields: a tap on a tab or a button has landed by then, on a page that had not moved.
-    let kbTimer = 0;
-    const kbField = el => !!el && /^(INPUT|TEXTAREA)$/.test(el.tagName || '') && !!el.closest?.('[data-ys="fields"]');
-    const kbPaint = on => { if ((host.dataset.ysKb === '1') === on) return; host.dataset.ysKb = on ? '1' : ''; api.flowChanged?.(); };
-    host.addEventListener('focusin', event => { if (!kbField(event.target) || !matchMedia('(pointer: coarse)').matches) return; clearTimeout(kbTimer); kbPaint(true); });
-    host.addEventListener('focusout', event => { if (!kbField(event.target)) return; clearTimeout(kbTimer); kbTimer = setTimeout(() => { if (!kbField(host.getRootNode().activeElement)) kbPaint(false); }, 300); });
-    // The yellow "Your words" tag and the "Change the text on the print" button open the Text tab where it is (no jump); registered before showPrintText's own listener, which they then never reach.
-    for (const name of ['wordstag', 'edittext']) $(name)?.addEventListener('click', event => { if (!host.querySelector('.bw-flow')) return; event.stopImmediatePropagation(); setTab('text', false); });
-  }
+  // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026): the code is wireFlow above ----
+  const flowApi = flow ? wireFlow(host, state, api, {$, input, tabs: FLOW_TABS, first: 'colour'}) : null;
+  const paintFlow = () => flowApi?.paint();
   // The yellow "Your words" tag and the button under the preview do the same: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and,
   // on a desktop only, put the cursor in the personal line (on a phone the keyboard would cover the fields and move the page). 1 Dec 2026.
   const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
