@@ -292,6 +292,10 @@ const ATTRS = new Map(Object.entries({
   'Home since 2014': 'Zuhause seit 2014',
 }));
 TEXT.set('Physical print', 'Gedruckte Version');
+// 9 Dec 2026, phone flow of the 1928 page (Yusuf, to approve in STRINGS_TR.md): the two new buttons. The tab names Colour / Design / Text / Size already had their German (Farbe, Design, Text, Größe).
+TEXT.set('Email me this picture', 'Schick mir dieses Bild');
+TEXT.set('Change address', 'Adresse ändern');
+ATTRS.set('Print options', 'Druckoptionen');
 TEXT.set('Delivery in Germany in 3 to 5 working days', 'Lieferung in Deutschland in 3 bis 5 Werktagen');
 TEXT.set('Delivery in Germany in 5 to 8 working days', 'Lieferung in Deutschland in 5 bis 8 Werktagen');
 TEXT.set("How many homes?","Wie viele Adressen?");

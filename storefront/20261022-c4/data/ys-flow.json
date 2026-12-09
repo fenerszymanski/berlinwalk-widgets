@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "name": "1928 page, phone: the new purchase flow (pinned poster, four tabs, one add button). Set on to true to show it to everybody; ?flow=2 in the address shows it to one visitor, ?flow=0 forces the old page.",
+  "on": true
+}

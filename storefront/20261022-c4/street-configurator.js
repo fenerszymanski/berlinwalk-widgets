@@ -421,8 +421,8 @@ export const mailMessage = (status, marketing, remind = false) => {
 // The "Keep this picture" box under the poster. Order: heading and text, label and email field (its own full-width row), button A, button B, status line, consent
 // sentence. A is the solid button and the form's own submit (first in the DOM, so Enter in the email field sends A); B is a plain outline button of the same size, a
 // second choice of equal weight. Never ticked, never pre-selected. `remind` false leaves B and its sentence out (after 20 Dec 23:59 Berlin).
-export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
-        <p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
+export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
+        ${opener ? '<button type="button" class="ys-mail-open" data-ys="mailopen">Email me this picture</button>\n        ' : ''}<p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
         <div class="ys-mail-field">
           <label class="ys-mail-l" for="ys-mail-email">Your email</label>
           <input id="ys-mail-email" data-ys="mailemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="you@example.com" required>
@@ -591,40 +591,6 @@ export const shareBoxHtml = ({hidden = false, native = false} = {}) => native
         </div>
         <p class="ys-share-status" data-ys="sharestatus" role="status" aria-live="polite"></p>
       </div>`;
-// ---- "Your home on the wall" (A/B test 1, arm B only; 28 Nov 2026; plan: content/products/your-street-1928/marketing/AB_TEST_1_PLAN_20261128_TR.md) ----
-// A strip right under the preview on a phone: the room photo of the gallery (dark green wall) with the visitor's OWN print in its frame, next to the price, the
-// page's own delivery estimate and an add button. Previewers ask for the picture by mail (about 11 in 100) far more often than they tap an add button (1 to 2 in
-// 100); the wall photos of the gallery show an example address and sit behind a swipe. The strip is in the DOM for everyone and stays hidden unless the storefront
-// says this document is in arm B (api.t1 === 'b', decided in funnel.js). It shows for the poster format only, because its note says the poster has no frame.
-// The print in the frame is a live copy of the sheet above (the sheet scales itself by its own width), placed on the photo's print: x 273 to 677 and y 366 to 919
-// of 900 x 1200, measured on the file. The photo's print is 2.6 % taller than 3 : 4, so the copy is stretched by that much.
-// The note sits under both columns, so the picture, the price and the button stay together above the phone's buy bar in German and on narrow phones too.
-// German is written here and not in ys-de.js: these words exist only while the test runs.
-export const WALL_ROOM = 'assets/gallery-d486bd3e07810916dc69f3ac.jpg';
-export const WALL_TEXT = Object.freeze({
-  en: Object.freeze({title: 'Your home on the wall', spec: size => `${size} poster`, note: 'Shown in a frame. The poster comes without one; the framed version is below.', add: 'Add to cart',
-    larger: 'Show the room picture larger', smaller: 'Show the room picture smaller'}),
-  de: Object.freeze({title: 'Dein Zuhause an der Wand', spec: size => `Poster ${size}`, note: 'Gerahmt gezeigt. Das Poster kommt ohne Rahmen; die gerahmte Version findest du unten.', add: 'In den Warenkorb',
-    larger: 'Raumbild größer zeigen', smaller: 'Raumbild kleiner zeigen'}),
-});
-export const wallBoxHtml = ({german = false, confirm = ''} = {}) => { const t = WALL_TEXT[german ? 'de' : 'en']; return `<div class="ys-wall" data-ys="wall" hidden>
-        <button type="button" class="ys-wall-pic" data-ys="wallpic" aria-expanded="false" aria-label="${t.larger}">
-          <span class="ys-wall-scene"><img src="${new URL('./' + WALL_ROOM, import.meta.url).href}" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="ys-wall-print" data-ys="wallprint" aria-hidden="true"></span></span>
-        </button>
-        <div class="ys-wall-text">
-          <p class="ys-wall-t">${t.title}</p>
-          <p class="ys-wall-price"><span class="ys-wall-parts"><span data-ys="wallspec"></span><span data-ys="wallprice"></span></span></p>
-          <p class="ys-wall-delivery" data-ys="walldelivery" hidden></p>
-          <button type="button" class="primary" data-ys-walladd>${t.add}</button>
-        </div>
-        <p class="ys-wall-note">${t.note}</p>
-        ${confirm}
-      </div>`; };
-// The page's estimate is two dates joined by an en dash (U+2013), like "Arrives Wed 2 Dec [dash] Tue 8 Dec". It may break only after the dash, so a narrow column
-// never leaves "8 Dec" alone on a line.
-export const wallDeliveryText = text => { const parts = String(text || '').split(' \u2013 '); return parts.length === 2 ? `${parts[0]}\u00a0\u2013 ${parts[1].replace(/ /g, '\u00a0')}` : String(text || ''); };
-// When the strip may show. `arm` is the document's test arm, `broken` says a photo of this spot gave up loading.
-export const wallVisible = (state, arm, broken = false) => arm === 'b' && !!state.lat && !isHomes(state) && !ysMounted(state) && !ysDigital(state) && broken !== true;
 // Phones with the system share sheet use it; a desktop browser that has navigator.share (Safari, Edge) still gets the three buttons, because there the sheet is a poor menu.
 export const shareNativeAvailable = () => typeof navigator !== 'undefined' && typeof navigator.share === 'function' && !!globalThis.matchMedia?.('(pointer: coarse)')?.matches;
 export function buildCustomText(state, search, reserve = 0) {
@@ -635,8 +601,7 @@ export function buildCustomText(state, search, reserve = 0) {
   const parts = [`Map point ${lat.toFixed(5)},${lon.toFixed(5)}`, `Title:${title}|Area:${area}`, ...(line ? [`Line:${line}`] : []), `Layout:${ysLayout(state)}`, `Colour:${ysColour(state)}`, ...(ysDesign(state) === 'atlas' ? ['Design:atlas'] : [])];   // the Ref gives way when the 200 characters are full (the longest line without it is 199)
   if(new URLSearchParams(search??(typeof location!=='undefined'?location.search:'')).get('lang')==='de')parts.push('Lang:de');
   const journeyRef = typeof window !== 'undefined' && /^[a-z0-9]{6,16}$/.test(window.__bwStoreJourneyRef || '') ? `j${window.__bwStoreJourneyRef}` : '';
-  const t1Ref = typeof window !== 'undefined' && /^t1[ab]$/.test(window.__bwYsT1Ref || '') ? window.__bwYsT1Ref : '';   // A/B test 1 arm (funnel.js); never set for a forced look
-  const ref = [LANDING_SOURCE && `src.${LANDING_SOURCE}`, t1Ref, journeyRef, adRef(search)].filter(Boolean).join('~');   // source first, so a short room keeps it
+  const ref = [LANDING_SOURCE && `src.${LANDING_SOURCE}`, journeyRef, adRef(search)].filter(Boolean).join('~');   // source first, so a short room keeps it
   const room = YS_LIMITS.details - parts.join('//').length - '//Ref:'.length - reserve;   // `reserve`: characters the caller still adds to the line (the 1979 page's Design part)
   const firstSrc = typeof window !== 'undefined' && /^[a-z0-9_.:\/-]{1,60}$/.test(window.__bwYsFirstSrc || '') ? window.__bwYsFirstSrc : '';   // the page was opened from a preview mail whose token carried the first visit's source
   const refText = firstSrc ? refWithFirst(ref, `f.${firstSrc}`, room) : ref;   // without a first source the Ref is byte for byte what it was
@@ -645,13 +610,13 @@ export function buildCustomText(state, search, reserve = 0) {
   if(details.length>YS_LIMITS.details)throw Error('PRINT_DETAILS_TOO_LONG');
   return {[YS_FIELDS.address]:clean(state.address,YS_LIMITS.address),[YS_FIELDS.details]:details};
 }
-// The Ref with the first-touch part last. When the 200 characters are tight, the ad part, then the journey id, then the A/B arm give way before the first source does;
+// The Ref with the first-touch part last. When the 200 characters are tight, the ad part, then the journey id give way before the first source does;
 // the source label of this visit (src.<label>) always stays. If even that plus the first source does not fit, the Ref stays as it was (cut at the room by the caller).
 // A plain function declaration on purpose: it sits inside the text buildCustomText is evaluated from by tests/paid-attribution.test.mjs, and is exported after YS_SIZES.
 function refWithFirst(ref, first, room) {
-  const kind = part => /^src\./.test(part) ? 'src' : /^j[a-z0-9]{6,16}$/.test(part) ? 'j' : /^t1[ab]$/.test(part) ? 't1' : 'ad';
+  const kind = part => /^src\./.test(part) ? 'src' : /^j[a-z0-9]{6,16}$/.test(part) ? 'j' : 'ad';
   const pieces = String(ref || '').split('~').filter(Boolean);
-  for (const drop of [[], ['ad'], ['ad', 'j'], ['ad', 'j', 't1']]) {
+  for (const drop of [[], ['ad'], ['ad', 'j']]) {
     const text = [...pieces.filter(part => !drop.includes(kind(part))), first].join('~');
     if (text.length <= room) return text;
   }
@@ -762,8 +727,10 @@ const confirmHtml = where => `<div class="ys-confirm" data-ys-confirm="${where}"
       <p class="ys-confirm-no" data-ys-noinfo hidden>The 1928 survey did not reach that spot, so I cannot print it. Try a place nearby, or tap the photo to move the cross.</p>
     </div>`;
 
+export const FLOW_TABS = Object.freeze([['colour', 'Colour'], ['design', 'Design'], ['text', 'Text'], ['size', 'Size']]);
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
+  api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
   api.homesCleanup?.();
   if(isHomes(state)&&['framed','canvas'].includes(state.format))state.format='poster';
   // The Homes print exists in the 1928 design only (7 Dec 2026): an Atlas choice is dropped here and its colour goes to the 1928 twin. Without this the Homes sheet looked up an Atlas colour in the 1928 palette and the page fell over.
@@ -782,6 +749,12 @@ export function mountConfigurator(host, state, api) {
     ? (api[state.lastPrintFormat] ? state.lastPrintFormat : 'poster')
     : (state.format || 'poster');
   const visual = host.querySelector('[data-ys-slot="visual"]'), formSlot = host.querySelector('[data-ys-slot="form"]');
+  // The phone flow (9 Dec 2026, Yusuf: the poster must stay on screen while colour, design, text and size change): on the plain single-home 1928 page at 740 px and below the poster stays pinned, four tabs sit under it and one
+  // panel shows at a time (design2.js builds the wrapper, storefront.css pins the poster). Before an address is picked nothing of it shows. Every other page and every wider screen keeps its layout.
+  const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.plain1928 === true && api.flowOn === true; } catch (e) { return false; } })();
+  host.toggleAttribute('data-ys-flow', flow);
+  const tabsHtml = flow ? `<div class="ys-tabs" data-ys="tabs" role="tablist" aria-label="Print options" hidden>${FLOW_TABS.map(([key, label]) => `<button type="button" role="tab" id="ys-tab-${key}" data-ys-tab="${key}" aria-controls="ys-panel-${key}" aria-selected="${key === (state.tab || 'colour')}" tabindex="${key === (state.tab || 'colour') ? 0 : -1}">${label}</button>`).join('')}</div>` : '';
+  const addrHtml = flow ? '<div class="ys-addr" data-ys="addrrow" hidden><button type="button" class="ys-addr-btn" data-ys="addrbtn" aria-expanded="false">Change address</button></div>' : '';
   visual.innerHTML = `<div class="ys-visual">
       <div class="ys-stage">
         <div class="ys-sheet" data-ys="sheet" ${state.lat ? '' : 'hidden'}>
@@ -848,10 +821,11 @@ export function mountConfigurator(host, state, api) {
         ${confirmHtml('quick')}
         ${trustHtml(true, 'ys-trust-compact')}
       </div>
-      ${wallBoxHtml({german: mailLocale() === 'de', confirm: confirmHtml('wall')})}
       ${shareBoxHtml({hidden: !state.lat || state.blank === true, native: shareNativeAvailable()})}
-      ${mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen()})}
+      ${mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), opener: flow})}
     </div>`;
+  // The phone flow's tab bar and address row are added next to the stage after the markup above is written (the markup itself is the same on every page).
+  if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', tabsHtml); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', addrHtml); }
   // Address search first (own slot, top of the page on a phone and top of the right column on desktop). The suggestions list floats over the
   // content below the box, so it never pushes the poster down while it fills in.
   const searchHtml = `<div class="ys-form ys-searchform">
@@ -873,10 +847,10 @@ export function mountConfigurator(host, state, api) {
         <span class="ys-label" id="ys-format-l">What you get</span>
         <div class="ys-sizes ys-formats" role="radiogroup" aria-labelledby="ys-format-l">${[['poster','Poster',true],['framed','Framed',api.framed],['canvas','Canvas',api.canvas],['digital','Digital file',api.digital]].filter(([, ,available])=>available).map(([key,label])=>`<button type="button" role="radio" class="ys-size" data-ys-format="${key}" aria-checked="${(state.format||'poster')===key}"><span>${label}</span></button>`).join('')}</div>
       </div>
-      <div class="ys-choice-row" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.entries(PRINT_OPTIONS.layouts).map(([key,name])=>`<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key===ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage28(ysDesign(state)==='atlas'?'atlas-mist':'sepia',key)}" alt="">${name}</button>`).join('')}</div></div>
+      <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.entries(PRINT_OPTIONS.layouts).map(([key,name])=>`<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key===ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage28(ysDesign(state)==='atlas'?'atlas-mist':'sepia',key)}" alt="">${name}</button>`).join('')}</div></div>
       ${ATLAS_OPTIONS?`<div class="ys-choice-row ys-design-row" data-ys="designrow" role="group" aria-label="${esc(DESIGN_28().label)}" ${designOn()?'':'hidden'}><span class="ys-label">${esc(DESIGN_28().label)}</span><div class="ys-layouts ys-designs" role="radiogroup" aria-label="${esc(DESIGN_28().label)}">${['classic','atlas'].map(key=>`<button type="button" role="radio" data-ys-design="${key}" aria-checked="${key===ysDesign(state)}">${esc(DESIGN_28()[key])}</button>`).join('')}</div></div>
       <p class="ys-hint ys-design-hint" data-ys="designhint" ${designOn()?'':'hidden'}>${esc(DESIGN_28().hint)}</p>`:''}
-      <div class="ys-choice-row" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${optionNames(state).colour}</small></span>${[['classic',PRINT_OPTIONS.themes],...(ATLAS_OPTIONS?[['atlas',ATLAS_OPTIONS.themes]]:[])].map(([design,themes])=>`<div class="ys-swatches${design==='atlas'?' ys-swatches-1979':''}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design===ysDesign(state)?'':'hidden'}>${Object.entries(themes).map(([key,t])=>`<button type="button" role="radio" data-ys-colour="${key}" title="${esc(t.name)}" aria-label="${esc(t.name)}" aria-checked="${design===ysDesign(state)&&key===ysColour(state)}" style="--swatch:rgb(${(design==='atlas'?t.main:t.mid).join(',')});--paper:rgb(${t.bg.join(',')})${design==='atlas'?`;--accent:rgb(${t.accent.join(',')})`:''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
+      <div class="ys-choice-row" data-ys="colourrow" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${optionNames(state).colour}</small></span>${[['classic',PRINT_OPTIONS.themes],...(ATLAS_OPTIONS?[['atlas',ATLAS_OPTIONS.themes]]:[])].map(([design,themes])=>`<div class="ys-swatches${design==='atlas'?' ys-swatches-1979':''}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design===ysDesign(state)?'':'hidden'}>${Object.entries(themes).map(([key,t])=>`<button type="button" role="radio" data-ys-colour="${key}" title="${esc(t.name)}" aria-label="${esc(t.name)}" aria-checked="${design===ysDesign(state)&&key===ysColour(state)}" style="--swatch:rgb(${(design==='atlas'?t.main:t.mid).join(',')});--paper:rgb(${t.bg.join(',')})${design==='atlas'?`;--accent:rgb(${t.accent.join(',')})`:''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
         <div class="ys-options-body">
@@ -903,6 +877,7 @@ export function mountConfigurator(host, state, api) {
     if ((!api.digital && ysDigital(state)) || (ysMounted(state) && !api[state.format])) state.format = 'poster';
     const mounted=ysMounted(state),canvas=mounted&&state.format==='canvas',framed=mounted&&!canvas;
     const kind=mounted?'poster':ysDigital(state)?'digital':'poster';
+    host.dataset.ysFmt=canvas?'canvas':framed?'framed':ysDigital(state)?'digital':'poster';   // the phone flow's Size panel hides what the chosen format has no use for (storefront.css)
     const stage=host.querySelector('.ys-stage');stage.dataset.format=mounted?state.format:'poster';stage.dataset.frame=ysFrame(state);
     stage.style.setProperty('--frame-ratio',String(12/(ysSize(state)===YS_SIZES[1]?450:300)));
     const papers=framed?YS_FRAMED_PAPERS:YS_PAPERS;
@@ -981,46 +956,7 @@ export function mountConfigurator(host, state, api) {
     $('quickspec').textContent = `${ysSize(state)} · ${paper.name}`;
     host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = `Yes, add to cart · ${euro(currentPrice(state))}`; });
     $('caption').textContent = captionFor(state, !!state.lat);
-    paintWall();
   }
-  // ---- "Your home on the wall" strip (A/B test 1, arm B): see wallBoxHtml ----
-  // The framed print is a copy of the sheet as it is right now; a copied canvas starts empty, so its pixels are drawn across.
-  function paintWallPrint() {
-    const slot = $('wallprint'), sheet = $('sheet'), box = $('wall');
-    if (!slot || !sheet || !box || box.hidden) return;
-    const copy = sheet.cloneNode(true);
-    copy.hidden = false; copy.removeAttribute('data-ys');
-    copy.querySelectorAll('[data-ys]').forEach(el => el.removeAttribute('data-ys'));
-    copy.querySelectorAll('.ys-status, .ys-words-tag').forEach(el => el.remove());
-    const from = sheet.querySelectorAll('.ys-photo'), to = copy.querySelectorAll('.ys-photo');
-    from.forEach((photo, i) => { const a = photo.querySelector('canvas'), b = to[i]?.querySelector('canvas'); if (a && b) { try { b.getContext('2d').drawImage(a, 0, 0); } catch (e) {} } });
-    slot.replaceChildren(copy);
-  }
-  function paintWall() {
-    const box = $('wall'); if (!box) return;
-    const on = wallVisible(state, api.t1, api.wallBroken);
-    box.hidden = !on;
-    const add = host.querySelector('[data-ys-walladd]');
-    if (add) add.disabled = !readyToCheck(state) || api.busy();
-    if (!on) return;
-    const t = WALL_TEXT[mailLocale() === 'de' ? 'de' : 'en'], root = host.getRootNode();
-    $('wallspec').textContent = t.spec(ysSize(state).replace(' x ', ' × '));
-    showPrice($('wallprice'), currentPrice(state));
-    // The delivery line is the page's own dated estimate (store-extras.js writes it after each render), already in the page's language.
-    const source = root.querySelector?.('[data-rw-delivery]'), line = $('walldelivery'), text = source?.querySelector('.rw-delivery strong')?.textContent.trim() || '';
-    line.textContent = wallDeliveryText(text); line.hidden = !text;
-    if (source && api.wallDeliveryNode !== source && typeof MutationObserver === 'function') {
-      api.wallDeliveryWatch?.disconnect(); api.wallDeliveryNode = source;
-      api.wallDeliveryWatch = new MutationObserver(() => api.t1Paint?.());
-      api.wallDeliveryWatch.observe(source, {childList: true, characterData: true, subtree: true});
-    }
-    const open = state.wallOpen === true, pic = $('wallpic');
-    box.classList.toggle('ys-wall-open', open); pic.setAttribute('aria-expanded', String(open)); pic.setAttribute('aria-label', open ? t.smaller : t.larger);
-    paintWallPrint();
-    if (!api.wallSeen) { api.wallSeen = true; api.t1Track?.('wallshown'); }
-  }
-  api.t1Paint = () => { if (host.isConnected) paintWall(); };   // the storefront calls this when the test arm is known
-  $('wallpic')?.addEventListener('click', () => { state.wallOpen = state.wallOpen !== true; if (state.wallOpen) api.t1Track?.('wallzoom'); paintWall(); });
   host.querySelectorAll('[data-ys-size]').forEach(b => b.addEventListener('click', () => { state[sizeKey(state)] = b.dataset.ysSize; paintVariant(); }));
   function chooseFormat(format) {
     const previous = state.format || 'poster';
@@ -1060,7 +996,6 @@ export function mountConfigurator(host, state, api) {
       const vwidth = () => { try { return vt.getComputedTextLength(); } catch { return 0; } };
       while (vsize > 44 && vwidth() > PHOTO_V4.w) { vsize -= 2; vt.style.setProperty('--fs', vsize); }
     }
-    paintWallPrint();
   }
   const rawPhotos=new Map();
   function paintPhoto(layer) {
@@ -1096,7 +1031,6 @@ export function mountConfigurator(host, state, api) {
     $('caption').textContent=captionFor(state,!!state.lat);
     if(!state.lat)$('example').querySelector('img').src=atlas?optionImage28('atlas-'+ysColour(state),ysLayout(state)):ysColour(state)==='sepia'&&ysLayout(state)==='then-now'?api.sample:new URL(`./assets/options/${ysColour(state)}-${ysLayout(state)}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href;
     if(state.lat)paintWords();
-    paintWallPrint();
     eraGrade();
   }
   host.querySelectorAll('[data-ys-layout]').forEach(b=>b.addEventListener('click',()=>{if(state.layout===b.dataset.ysLayout)return;state.layout=b.dataset.ysLayout;state.seen=false;state.confirming=null;api.track?.('layout-'+state.layout);paintOptions();if(state.lat)showPoint(true);}));
@@ -1133,7 +1067,6 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; });
     const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
     paintConfirm();
-    paintWall();
   };
   api.refresh = refreshButton;
 
@@ -1143,7 +1076,6 @@ export function mountConfigurator(host, state, api) {
     $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false;
     $('mail').hidden = ysMounted(state);
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
-    if (fresh) api.wallBroken = false;   // and the strip of A/B test 1 starts without a failed photo
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
     if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // funnel: the preview exists and the mail box is on screen
     if (fresh) paintMail('');
@@ -1160,7 +1092,6 @@ export function mountConfigurator(host, state, api) {
       if (!valid()) return;
       capturePhoto(layer);
       loaded.add(layer);
-      if (api.wallBroken) { api.wallBroken = false; paintWall(); } else paintWallPrint();
       if (loaded.size === layers.length) {
         api.track?.('preview');
         if (fromFinder) api.track?.('finder-preview');
@@ -1170,12 +1101,13 @@ export function mountConfigurator(host, state, api) {
     const cancel = layers.map(layer => loadAerialPhoto({
       slot: $(layer === 'archive' ? 'photo-1928' : 'photo-today'),
       url: ysDesign(state) === 'atlas' ? (layer === 'archive' ? url1928Atlas(state.lat, state.lon, ysLayout(state)==='1928-only') : urlTodayAtlas(state.lat, state.lon)) : layer === 'archive' ? url1928(state.lat, state.lon, ysLayout(state)==='1928-only') : urlToday(state.lat, state.lon),
-      layer, valid, track: step => { if (/^photo(?:archive|today)failed$/.test(step) && valid()) { api.wallBroken = true; paintWall(); } api.track?.(step); }, status: layer === 'archive' ? setStatus : setStatusToday,
+      layer, valid, track: step => { api.track?.(step); }, status: layer === 'archive' ? setStatus : setStatusToday,
       loaded: () => both(layer),
     }));
     api.cancelPhotos = () => cancel.forEach(stop => stop());
     if (fresh) state.seen = false, state.confirming = null;   // a new spot may be outside the 1928 survey: ask again
     refreshButton();
+    paintFlow();
   }
   // ---- Search: Photon first (typo-tolerant, Berlin bbox), Nominatim when Photon fails or finds nothing (max one request per second, contact email). ----
   let timer = 0;
@@ -1260,7 +1192,7 @@ export function mountConfigurator(host, state, api) {
     if (api.addressListEnabled && event.isTrusted && !api.ysSearch?.addressListHandled) submitAddressList(r);
     Object.assign(state, {lat: Math.round(Number(r.lat) * 1e5) / 1e5, lon: Math.round(Number(r.lon) * 1e5) / 1e5, address: addressLabel(r), title: titleFrom(r), area: areaFrom(r), query: input.value});
     host.querySelector('[data-ys="title"]').value = state.title; host.querySelector('[data-ys="area"]').value = state.area;
-    results.hidden = true; setNote(''); showPoint(true); api.track?.('pick');
+    results.hidden = true; setNote(''); if (flow) { host.dataset.ysAddr = ''; $('addrbtn')?.setAttribute('aria-expanded', 'false'); } showPoint(true); api.track?.('pick');
     showSheet();
   });
   // After a pick the poster must be in view (Yusuf, 23 Nov 2026). Side by side (desktop): only when it is almost off-screen.
@@ -1268,6 +1200,16 @@ export function mountConfigurator(host, state, api) {
   // bar and the phone buy bar; it then lands just under the sticky bar. A touch keyboard is closed first.
   function showSheet() {
     if (matchMedia('(pointer: coarse)').matches) input.blur();
+    // The phone flow (9 Dec 2026): the poster is pinned once the page is scrolled past its own place, so a pick made further down (the search box sat under the poster) would leave the tab bar and the panel behind the poster.
+    // The page goes back to the place where the poster has just reached the top: poster, tab bar and the open panel together. Nothing else in the flow scrolls the page.
+    const wrapper = flow ? host.querySelector('.bw-flow') : null;
+    if (wrapper) {
+      const addr = $('addrrow'), tabs = $('tabs'), barH = host.getRootNode().querySelector?.('.buy-bar:not([hidden])')?.getBoundingClientRect().height || 60;
+      const top = Math.round(wrapper.getBoundingClientRect().top + scrollY + (addr && !addr.hidden ? addr.offsetHeight : 0));
+      const tabsBottom = tabs ? tabs.getBoundingClientRect().bottom + scrollY : top;
+      if (scrollY > top + 4 || tabsBottom + 80 > scrollY + innerHeight - barH) window.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      return;
+    }
     const sheet = $('sheet'), root = host.getRootNode(), box = sheet.getBoundingClientRect(), field = input.getBoundingClientRect();
     const bar = selector => { const el = root.querySelector?.(selector), b = el?.getBoundingClientRect(); return b && b.height && b.bottom > 0 && b.top < innerHeight && /sticky|fixed/.test(getComputedStyle(el).position) ? b : null; };
     const top = Math.max(0, bar('.shopbar')?.bottom || 0), bottom = Math.min(innerHeight, bar('.buy-bar:not([hidden])')?.top || innerHeight);
@@ -1287,6 +1229,59 @@ export function mountConfigurator(host, state, api) {
       state.lat = lat; state.lon = lon; showPoint(false);
     });
   }
+  // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026) ----
+  // The tab bar, the panels and the wrapper are built by design2.js (bwFlowSync) once a spot is picked; the state lives here. Counter steps (page counter only, once per page load each): tab-colour, tab-design, tab-text,
+  // tab-size (the first tap on each tab) and mailopen (the first tap on "Email me this picture").
+  api.tabSeen = api.tabSeen || new Set();
+  // A visit that came with ?flow=2 is a look (Yusuf, QA): its tab and mail-opener steps are never counted, like a forced ?t1 look before; they are listed as skipped for QA. Everybody else (the switch file) is counted.
+  const flowForced = (() => { try { return new URLSearchParams(location.search).get('flow') === '2'; } catch (e) { return false; } })();
+  const flowCount = step => { if (!flowForced) { api.track?.(step); return; } const log = (window.__bwStoreFunnel = window.__bwStoreFunnel || {counted: [], pixel: [], skipped: []}); log.skipped.push({path: `/step-${step}`, why: 'flow-forced'}); };
+  function setTab(name, track = true) {
+    if (!FLOW_TABS.some(([key]) => key === name)) return;
+    state.tab = name; host.dataset.ysTab = name;
+    host.querySelectorAll('[data-ys-tab]').forEach(button => { const on = button.dataset.ysTab === name; button.setAttribute('aria-selected', String(on)); button.tabIndex = on ? 0 : -1; });
+    if (track && !api.tabSeen.has(name)) { api.tabSeen.add(name); flowCount('tab-' + name); }
+    api.flowChanged?.();   // the German help button steps aside (or comes back) for the new panel
+  }
+  api.setTab = setTab;
+  // After "Email me this picture" the form is taller than the room under the poster (469 px at 360 x 560): the page moves by the least that puts the email field and the first send button fully between the poster and the phone bar
+  // (the tap is an explicit request, so this one small scroll is fine). Nothing else in the flow scrolls the page.
+  function revealMail() {
+    const field = host.querySelector('.ys-mail-field'), send = $('mailgo'); if (!field || !send || $('mail').hidden) return;
+    const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])'), limit = (bar ? bar.getBoundingClientRect().top : innerHeight) - 12;
+    const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.top <= 1 && sr.bottom > 0 ? sr.bottom + 8 : 8;
+    const f = field.getBoundingClientRect(), b = send.getBoundingClientRect();
+    let dy = b.bottom - limit;
+    if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - floor)); else if (f.top < floor) dy = f.top - floor; else dy = 0;
+    if (Math.abs(dy) > 1) window.scrollBy({top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  function paintFlow() {
+    if (!flow) return;
+    const picked = !!state.lat;
+    host.dataset.ysPicked = picked ? '1' : '';
+    const tabs = $('tabs'), addr = $('addrrow'); if (tabs) tabs.hidden = !picked; if (addr) addr.hidden = !picked;
+    setTab(state.tab || 'colour', false);
+    host.dataset.ysMail = state.mailOpen === true ? 'open' : '';
+    if (picked) api.flowSync?.();
+  }
+  if (flow) {
+    host.querySelectorAll('[data-ys-tab]').forEach(button => button.addEventListener('click', () => setTab(button.dataset.ysTab)));
+    $('tabs')?.addEventListener('keydown', event => {
+      const keys = FLOW_TABS.map(([key]) => key), at = keys.indexOf(state.tab || 'colour');
+      const next = event.key === 'ArrowRight' ? keys[(at + 1) % keys.length] : event.key === 'ArrowLeft' ? keys[(at + keys.length - 1) % keys.length] : '';
+      if (!next) return;
+      event.preventDefault(); setTab(next); host.querySelector(`[data-ys-tab="${next}"]`)?.focus({preventScroll: true});
+    });
+    $('addrbtn')?.addEventListener('click', () => {
+      const open = host.dataset.ysAddr !== 'open';
+      host.dataset.ysAddr = open ? 'open' : ''; $('addrbtn').setAttribute('aria-expanded', String(open));
+      if (open) input.focus();
+    });
+    $('mailopen')?.addEventListener('click', () => { state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen'); requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); }); });
+    host.addEventListener('focusin', () => api.flowChanged?.());
+    // The yellow "Your words" tag and the "Change the text on the print" button open the Text tab where it is (no jump); registered before showPrintText's own listener, which they then never reach.
+    for (const name of ['wordstag', 'edittext']) $(name)?.addEventListener('click', event => { if (!host.querySelector('.bw-flow')) return; event.stopImmediatePropagation(); setTab('text', false); });
+  }
   // The yellow "Your words" tag and the button under the preview do the same: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and,
   // on a desktop only, put the cursor in the personal line (on a phone the keyboard would cover the fields and move the page). 1 Dec 2026.
   const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
@@ -1300,16 +1295,15 @@ export function mountConfigurator(host, state, api) {
   // Funnel: addtap = an add button tapped with a printable spot, seen = "Yes" in the panel, blank = "It is blank", add = the cart took it (storefront).
   const realAdd = () => host.getRootNode().querySelector?.('[data-ys-add]');
   host.addEventListener('click', event => {
-    const t = event.target.closest?.('[data-ys-quickadd], [data-ys-walladd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
+    const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
     if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); eraRefresh(); return; }
     if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); realAdd()?.click(); return; }
     if (!readyToCheck(state)) return;
     api.track?.('addtap');
-    const wall = t.matches('[data-ys-walladd]'); if (wall) api.t1Track?.('walltap');   // A/B test 1: the strip's own button
-    if (state.seen === true) { if (wall || t.matches('[data-ys-quickadd]')) realAdd()?.click(); return; }
+    if (state.seen === true) { if (t.matches('[data-ys-quickadd]')) realAdd()?.click(); return; }
     event.stopPropagation();
-    state.confirming = t.matches('[data-ys-quickadd]') ? 'quick' : wall ? 'wall' : 'form'; paintConfirm();
+    state.confirming = t.matches('[data-ys-quickadd]') ? 'quick' : 'form'; paintConfirm();
     const panel = host.querySelector(`[data-ys-confirm="${state.confirming}"]`);
     if (panel.getBoundingClientRect().bottom > innerHeight - 16) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     panel.querySelector('[data-ys-yes]').focus({preventScroll: true});

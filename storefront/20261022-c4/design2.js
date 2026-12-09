@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-friction-20261208-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-delivery-rescue-20261201-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-flow-20261209-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=shelf-recs-20261208-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -607,7 +607,9 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  const personalCard=(p,row)=>(PERSONAL_POSTERS.has(p.id)||p.group==='berlin-mugs')&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
  const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
  const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
- return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].map(([kind,title])=>{
+ // 9 Dec 2026 (Yusuf: too much text everywhere): on a phone the plain 1928 page keeps ONE row of other products, "Looking for a different personalised gift?" (the Similar row); Made to hang together and Explore Berlin leave it.
+ const oneRow=product.id==='ys'&&!!this.bwFlowActive?.();
+ return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].filter(([kind])=>!oneRow||kind==='similar').map(([kind,title])=>{
   const ps=rows[kind];if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
   let target=this.d2rowTarget(ps,kind);
   if(usedLinks.has(target.href))target=ps.every(p=>p.categoryIds?.includes('print')||p.categoryIds?.includes('digital'))?{href:this.storeHref('print'),label:'All posters'}:null;
@@ -1156,6 +1158,63 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(this.ysIs1979())this.bwSyncDeliveryCard();
  };
 
+
+ // ---- Phone flow of the plain 1928 page (9 Dec 2026; Yusuf: the poster must stay on screen while colour, design, text and size change) ----
+ // Once a spot is picked, on a phone, the poster (.ys-stage), the tab bar, the four option panels and the buy box share one wrapper (.bw-flow, in the right column where the buy box was).
+ // storefront.css pins the poster inside it (position: sticky) for as long as the wrapper is on screen; the wrapper ends after the delivery lines, so the poster leaves with them.
+ // The rows are the configurator's own (the same buttons, the same listeners): they are only moved. Before a pick nothing here runs, and the page keeps its old layout.
+ // A remount of the configurator (mountConfigurator) calls bwFlowTeardown first, because it writes the poster and the rows again.
+ P.bwFlowSync=function(){
+  const root=this.shadowRoot;if(!root)return;
+  const layout=root.querySelector('.surface .ys-layout[data-ys-flow]');
+  if(!layout||layout.dataset.ysPicked!=='1')return;
+  const rightCol=layout.querySelector(':scope > .bw-right-col'),buyBox=rightCol?.querySelector(':scope > .buy-box');
+  if(!rightCol||!buyBox)return;   // not arranged yet: bwCalmArrange calls this again when it is done
+  this.setAttribute('data-bw-flow','');
+  if(!this.bwFlowMql&&typeof matchMedia==='function'){
+   // Turning the phone sideways crosses 740 px: the page is drawn again, from the start, in the layout of the new width.
+   this.bwFlowMql=matchMedia('(max-width:740px)');
+   this.bwFlowMql.addEventListener?.('change',()=>{try{this.render();}catch{}});
+  }
+  if(layout.querySelector(':scope > .bw-right-col > .bw-flow, .bw-flow'))return;
+  const q=sel=>layout.querySelector(sel),stage=q('.ys-stage'),tabs=q('[data-ys="tabs"]'),addr=q('[data-ys="addrrow"]');
+  if(!stage||!tabs)return;
+  const flow=document.createElement('div');flow.className='bw-flow';
+  buyBox.before(flow);
+  const panels=document.createElement('div');panels.className='bw-panels';
+  const panel=name=>{const el=document.createElement('section');el.className='bw-panel ys-form ys-optform';el.id='ys-panel-'+name;el.dataset.panel=name;el.setAttribute('role','tabpanel');el.setAttribute('aria-labelledby','ys-tab-'+name);panels.append(el);return el;};
+  const colour=panel('colour'),design=panel('design'),text=panel('text'),size=panel('size');
+  // The design2 arrangement hid some of these controls (bw-hidden-control); in the flow they are the visible ones.
+  const take=(el,into)=>{if(!el)return null;el.classList.remove('bw-hidden-control');into.append(el);return el;};
+  take(q('[data-ys="colourrow"]'),colour);
+  take(q('[data-ys="layoutrow"]'),design);take(q('[data-ys="designrow"]'),design);take(q('[data-ys="designhint"]'),design);
+  take(q('[data-ys="fields"]'),text);
+  take(q('[data-ys="format"]'),size);
+  const variant=take(q('[data-ys="variant"]'),size);
+  variant?.querySelectorAll('.bw-hidden-control').forEach(n=>n.classList.remove('bw-hidden-control'));
+  const paperLbl=q('[data-ys="paperlabel"]'),paperSel=q('[data-ys="paper"]'),paperNote=q('[data-ys="papernote"]');
+  if(paperLbl||paperSel){
+   const line=document.createElement('div');line.className='bw-paperline';
+   if(paperLbl){paperLbl.classList.remove('bw-hidden-control');line.append(paperLbl);}
+   if(paperSel){paperSel.classList.remove('bw-hidden-control');line.append(paperSel);}
+   size.append(line);
+  }
+  if(paperNote){paperNote.classList.remove('bw-hidden-control');size.append(paperNote);}
+  take(q('.homes-count'),size);
+  // The German help button steps aside while it would sit on a panel, the tab bar or the buy box (deAssistantYield reads this attribute; the buy box carries the add button, the delivery and saving lines and the card) and comes back once they have scrolled past.
+  for(const el of [tabs,...panels.children,buyBox,q('.ys-search-slot'),q('[data-ys="mail"]')])el?.setAttribute('data-bw-da-keep-clear','');   // the search field (Change address) and the mail form too
+  flow.append(...[addr,stage,tabs,panels,buyBox].filter(Boolean));
+ };
+ P.bwFlowTeardown=function(){
+  const root=this.shadowRoot;if(!root)return;
+  const layout=root.querySelector('.surface .ys-layout');
+  const flow=layout?.querySelector('.bw-flow');if(!flow)return;
+  const buyBox=flow.querySelector(':scope > .buy-box');
+  // The poster, the tab bar and the rows inside are stale: the configurator writes new ones next. Only the buy box (and its slot) must survive.
+  if(buyBox)flow.replaceWith(buyBox);else flow.remove();
+  this.removeAttribute('data-bw-flow');
+ };
+
  P.bwSyncDeliveryCard=function(at){
   const root=this.shadowRoot;if(!root)return;
   if(at!==LOADING_VIEW)at='.surface ';
@@ -1198,6 +1257,21 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const festive=berlinDate<='2026-12-26';
 
   // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
+  // Phone, plain 1928 page (9 Dec 2026, Yusuf: "too much text everywhere"): ONE line with the delivery estimate directly under the button, then the saving line, then a card of the payment marks and two short lines.
+  // The long rows (dates, Christmas sentence, proof email, return sentence) keep their full text in "Delivery & returns" and in the steps line under the card.
+  const compact=isYs&&!!this.bwFlowActive?.();
+  if(compact&&buyBox){
+   let line=buyBox.querySelector(':scope > .bw-flow-delivery');
+   const shortXmas=(christmas||christmasLate).replace(/\s*\((estimate|geschätzt)\b[^)]*\)/i,' ($1)').trim();
+   const text=[strong,christmas?shortXmas:''].filter(Boolean).join(' · ');
+   if(!line){line=document.createElement('p');line.className='bw-flow-delivery bw-raw';}
+   // button, status line, the delivery line, then the saving line (the lines above put the saving line right under the button first; the delivery line goes between)
+   if((why||buyRow).nextElementSibling!==line)(why||buyRow).after(line);
+   if(multiLine&&line.nextElementSibling!==multiLine)line.after(multiLine);
+   // The box has no dates yet: it keeps the line's height as an empty grey bar, so nothing under it moves when the page replaces the box.
+   line.classList.toggle('bw-flow-delivery-wait',!text&&at===LOADING_VIEW);line.hidden=!text&&at!==LOADING_VIEW;
+   if(line.textContent!==text)line.textContent=text;
+  }else buyBox?.querySelector(':scope > .bw-flow-delivery')?.remove();
   const earlyMounted=at===LOADING_VIEW&&!!this.ysMod1979&&!!root.querySelector(at+'[data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"])'),ysm=earlyMounted?this.ysMod1979:this.ysMod;
   const mounted1979=earlyMounted||(this.ysIs1979()&&this.ysMod?.ysMounted(this.ys||{}));
   const isYsPhysical=isYs&&(mounted1979||(!!strong&&!rwDig));
@@ -1210,6 +1284,12 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':ysm.MOUNTED_CHRISTMAS;
    const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:(festive?`<span data-ys1979-christmas-late>${esc(this.d2text('Christmas delivery is no longer expected.'))}</span>`:'');
    rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>${proofRow}`;
+  }else if(compact&&!rwDig){
+   // The two lines are fixed words, so the loading box draws them too (bw-del-static) and only the rescue row below them is a grey stand-in there.
+   rows=[
+    `<div class="bw-del-row bw-del-static">${ZALANDO_ICONS.box}<div><span>${de?'Kostenloser Versand · Deutschland, EU, UK & USA':'Free shipping · Germany, EU, UK & US'}</span></div></div>`,
+    `<div class="bw-del-row bw-del-static">${ZALANDO_ICONS.undo}<div><span>${de?'Für dich angefertigt, daher kein Widerruf.':'Made for you, so no change-of-mind returns.'}</span></div></div>`
+   ].join('');
   }else if(strong){
    const returnLine=isYs
     ?(buyBox.querySelector('.ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||root.querySelector(at+'.bw-acc-details .ys-legalline[data-ys-legal="poster"]')?.textContent.replace(/\s*Terms\s*$/i,'').trim()||(de?'Für dich gefertigt · Rückgabe nur bei Mängeln.':'Made for you, so no returns for a change of mind. Faulty prints replaced free.'))
@@ -1229,14 +1309,15 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   }else if(plain){
    rows=`<div class="bw-del-row">${ZALANDO_ICONS.mail}<div><span>${esc(plain)}</span></div></div>`;
   }
-  const rescue=this.bwDeliveryRescueHtml?.(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive})||'';
+  const rescue=this.bwDeliveryRescueHtml?.(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive,compact})||'';
   const paymentLabel=de?'Sichere Zahlung':'Secure checkout';
   const html=`<div class="bw-del-row bw-payment-row">${ZALANDO_ICONS.lock}<div><strong>${paymentLabel}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div></div>${rows}${rescue}`;
+  card.classList.toggle('bw-card-compact',compact);
   if(card.__bwHtml!==html||!card.firstElementChild){card.__bwHtml=html;card.innerHTML=html;}
   const stepsEl=root.querySelector(at+'[data-bw-steps]');
   if(stepsEl)stepsEl.hidden=!isYsPhysical;
  };
- P.bwDeliveryRescueHtml=function(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive}){
+ P.bwDeliveryRescueHtml=function(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive,compact=false}){
   if((at===LOADING_VIEW&&!earlyMounted)||!isYs)return '';
   const root=this.shadowRoot;if(!root)return '';
   const isDigital=!!rwDig||(!strong&&!mounted1979&&(this.ys?!!this.ysMod?.ysDigital?.(this.ys):this.productAlias()?.format==='digital'));
@@ -1262,7 +1343,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(!actions.length)return '';
   const lead=this.d2text(mode==='pre'?'Need it sooner?':'Too late for Christmas?');
   const note=this.d2text('Sent by email within 24 hours.');
-  return `<div class="bw-del-row bw-del-rescue" data-ys-rescue="${mode}"${earlyMounted?' aria-hidden="true" inert':''}>${ZALANDO_ICONS.mail}<div><strong>${esc(lead)}</strong><div class="bw-del-rescue-actions">${actions.join('<span class="bw-del-sep" aria-hidden="true"> · </span>')}</div><span class="bw-del-rescue-note">${esc(note)}</span></div></div>`;
+  return `<div class="bw-del-row bw-del-rescue" data-ys-rescue="${mode}"${earlyMounted?' aria-hidden="true" inert':''}>${ZALANDO_ICONS.mail}<div><strong>${esc(lead)}</strong><div class="bw-del-rescue-actions">${actions.join('<span class="bw-del-sep" aria-hidden="true"> · </span>')}</div>${compact?'':`<span class="bw-del-rescue-note">${esc(note)}</span>`}</div></div>`;
  };
 
  // The loading box gets the same layout as the finished page (24 Nov 2026, Yusuf: "ilk açılışta eski tasarım geliyor ve birkaç saniye sonra yeni tasarıma geçiyoruz").
@@ -1280,6 +1361,10 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(layout&&(layout.classList.contains('ys-layout')||wrap.classList.contains('d2-standard')))targets.push({at:'.surface ',wrap,layout,product:this.model?.products?.find(p=>p.wixProductId===this.productViewId())});
   return targets;
  };
+ // The plain single-home 1928 page (not the 1979 page, not the house page, not a framed / canvas / digital entry page, not the 2 to 3 homes preset): the one page the phone flow of 9 Dec 2026 changes.
+ // The phone flow is on: a phone, the plain 1928 page, and the gate (?flow=2 or data/ys-flow.json, see ysFlowOn in storefront-element.js). The one place every piece of the flow asks.
+ P.bwFlowActive=function(){return (typeof matchMedia==='function'&&matchMedia('(max-width:740px)').matches)&&!!this.bwYsPlain?.()&&!!this.ysFlowOn?.();};
+ P.bwYsPlain=function(){return !this.ysIs1979?.()&&!this.ysIsHouse?.()&&!this.productAlias?.()&&!(Number(this.ys?.homesCount)>1);};
  P.bwCalmProductLayout=function(){
   const targets=this.bwCalmTargets();
   if(!targets.length){this.removeAttribute('data-bw-pdp');return;}
@@ -1296,6 +1381,12 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const copy=de
    ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
    :'<strong>Made in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
+  // 9 Dec 2026 (Yusuf: "too much text everywhere"): on a phone the plain 1928 page has ONE block of three short lines in place of the maker strip and the "What happens after you order" block. The steps line carries data-bw-steps,
+  // so the digital file (no print, no proof email) still hides it. The press note leaves the phone page; the questions line keeps the mail address and the reviews link.
+  if(this.bwFlowActive?.()&&/\/product-page\/your-berlin-street-in-1928-personalised-aerial-print/.test(location.pathname)){
+   const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
+   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Made in Berlin by me, Yusuf'}</strong><span data-bw-steps>${de?'Prüf-E-Mail in 8 Std., Text kostenlos änderbar, dann Druck und Versand.':'Proof email in 8 hrs, text fixes free, then print and ship.'}</span><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
+  }
   const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Bekannt aus <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> („Wie sah Berlin 1928 aus?“)':'Featured in <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> (German feature on the 1928 street print)'}</p>`:'';
   return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
  };
@@ -1336,7 +1427,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  };
  P.bwCalmArrange=function({at,wrap,layout,product}){
   const root=this.shadowRoot,page=at==='.surface ';
-  if(layout.dataset.bwCalm==='c'){this.bwSyncDeliveryCard(at);if(page)this.bwSyncYsControls?.();return;}
+  if(layout.dataset.bwCalm==='c'){this.bwSyncDeliveryCard(at);if(page){this.bwSyncYsControls?.();this.bwFlowSync?.();}return;}
   layout.dataset.bwCalm='c';
   layout.dataset.bwGroup=product?.group||'';
   const de=this.campaignGerman(),isYs=layout.classList.contains('ys-layout');
@@ -1522,6 +1613,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   rightCol.append(accList);
   if(realPrint){realPrint.classList.add('bw-real-print-open');rightCol.append(realPrint);}
   this.bwSyncDeliveryCard(at);
+  if(page)this.bwFlowSync?.();
  };
 
  const prevRw=P.rwRefreshDelivery;
@@ -1530,6 +1622,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  const prevCalmRender=P.render;
  P.render=function(){
   const route=location.href;
+  this.removeAttribute('data-bw-flow');   // the phone flow (bwFlowSync) sets it again when this render ends with a picked spot on the plain 1928 page
   const group=this.d2RenderedRoute===route?this.shadowRoot.querySelector('[data-d2-group][aria-expanded="true"]')?.dataset.d2Group:null;
   const res=prevCalmRender.apply(this,arguments);
   this.d2RenderedRoute=route;

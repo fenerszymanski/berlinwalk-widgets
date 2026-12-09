@@ -48,6 +48,13 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 9 Dec 2026, phone purchase flow of the plain 1928 page (Yusuf: poster pinned while colour, design, text and size change; A/B test 1 removed): the five files this release changed take one key, in front of every older key.
+    // design2.js imports ys-de.js with the same key, so the page and the dictionary are one module instance.
+    if (['street-configurator.js', 'design2.js', 'storefront.css', 'funnel.js', 'ys-de.js'].includes(value)) {
+      const flowAsset = new URL(value, base);
+      flowAsset.searchParams.set('v', 'ys-flow-20261209-v1');
+      return flowAsset.href;
+    }
     if (value === 'storefront.css') {
       const stylesheet = new URL(value, base);
       stylesheet.searchParams.set('v', 'poster-room-media-20261208-v2');
@@ -210,7 +217,7 @@
   })();
   // Three data-file switches of 29 Nov 2026 (data/mail-1979.json, data/era3.json, data/addfile.json, each {"on": true}), read once per document with cache "no-cache".
   // Missing, unreadable or anything but true = off. The designers get the answer as api.sw and repaint through api.swPaint().
-  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
+  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
   // Search count line (30 Nov 2026, Yusuf: "ikisine de her yere koyalim"): "Over 8,300 addresses searched so far." under the search box of the 1928 and 1979 pages (and, above 50, the sheets ordered).
   // Switch data/search-count.json (missing, unreadable or anything but true = off, no request is made), read once per document with cache "no-cache", then ONE plain GET of the floored numbers
   // from the content app (the server holds the gates: 1979 stays hidden below 100 searches, sold below 51). No answer within 4 s, an error or null: nothing is shown, nothing is retried.
@@ -218,6 +225,7 @@
   const YS_COUNT = {on: null, answer: null, done: false};   // done: the attempt is over (answer, failure, timeout or switch off), so a reserved badge may stop shimmering
   let ysCountAsked = false;
   let ysSwAsked = false;
+  let ysFlowAsked = false;
   // House poster (30 Nov 2026, "What These Walls Have Seen" / "Wenn Wände reden könnten"): its own switch data/house-cv.json, shipped OFF. Nothing is read or shown while YSHOUSE has no product id.
   const YS_HOUSE_SW = {on: false};
   let ysHouseSwAsked = false;
@@ -595,7 +603,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-friction-20261208-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-delivery-rescue-20261201-v1','design2-catalog.js?v=shelf-recs-20261208-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-friction-20261208-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-flow-20261209-v1','design2-catalog.js?v=shelf-recs-20261208-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=baby-sizes-20261129-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=bear-map-hoodie-set-20261209-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
@@ -637,7 +645,6 @@
     }
   }
   const dataTools = importStoreModule(new URL('store-data.js',base).href);
-  let ysT1Asked = false;   // A/B test 1: the switch file is read once per document
   const getResources = dataTools.then(({shareSuccessful,readStoreJson}) => shareSuccessful(() => Promise.all([
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')+'&rev=ys-design-choice-20261207'),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?new URL('data/presentation.json',base).href:asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
@@ -1706,11 +1713,10 @@
     mountYs() {
       if(this.ysIsHouse?.()){this.mountYsHouse();return;}
       const host=this.shadowRoot.querySelector('[data-ys-host]');if(!host||!this.ysMod)return;
-      this.ys=this.ys||{};if(this.ysEntryProductId!==this.context.productId){this.ysEntryProductId=this.context.productId;this.ys.format=this.productAlias()?.format||'poster';this.ysApplyPreset();}const p1979=this.ysIs1979();this.ysApi=this.ysApi||{sample:this.productMedia(p1979?'ys1979-sample.jpg':this.campaignGerman()?'ys-sample-de.jpg':'ys-sample.jpg'),busy:()=>this.busy||this.uncertain,track:step=>{try{if(p1979)this.funnel?.ysStep(step,YS1979);else{this.funnel?.ysStep(step);this.funnel?.t1Step?.(step);}}catch(e){}}};
+      this.ys=this.ys||{};if(this.ysEntryProductId!==this.context.productId){this.ysEntryProductId=this.context.productId;this.ys.format=this.productAlias()?.format||'poster';this.ysApplyPreset();}const p1979=this.ysIs1979();this.ysApi=this.ysApi||{sample:this.productMedia(p1979?'ys1979-sample.jpg':this.campaignGerman()?'ys-sample-de.jpg':'ys-sample.jpg'),busy:()=>this.busy||this.uncertain,track:step=>{try{if(p1979)this.funnel?.ysStep(step,YS1979);else{this.funnel?.ysStep(step);}}catch(e){}}};
       this.ysApi.addressListEnabled=!p1979;
       this.ysApi.sw=YS_SW;this.ysApi.searchCount=YS_COUNT;this.ysApi.plain1928=!p1979&&!this.productAlias()&&!(Number(this.ys?.homesCount)>1);   // 29 Nov 2026 switches; plain1928 = the plain single-home 1928 page (desktop era panel)
       this.ysSwitches();
-      this.ysT1(p1979);
       this.ysApi.addressListGerman=this.campaignGerman();
       this.ysApi.variants=!!this.catalogue?.products?.find(row=>row.productId===this.ysMod.YS_PRODUCT_ID)?.requiresOptions;
       const digital=this.ysDigitalNative();this.ysApi.digital=!!digital;this.ysApi.digitalPrice=Number(this.ys.homesCount)>1?this.ysHomesDigitalPrice():(digital?.price??null);
@@ -1719,18 +1725,20 @@
       this.ysApi.priceHtml=(amount,state)=>{if(Number(state.homesCount)>1)return money('EUR',amount);const id=this.ysMod.ysProductId(state),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
       this.ysApi.remount=()=>this.render();
       this.ysApi.multiPaused=this.bfActive();
+      this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
       this.ysApi.finderPreview=finderPreview;
       this.ysApi.price1928=p1979?this.ys1928MinPrice():null;
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
       this.ysApplySpotLink();
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
       this.ysFocusSearch(host);
-      if(this.cartRedirect===true)queueMicrotask(()=>{host.querySelectorAll('[data-ys-add],[data-ys-quickadd],[data-ys-walladd]').forEach(b=>{b.textContent='Added. Opening your cart…';b.disabled=true;});});
+      if(this.cartRedirect===true)queueMicrotask(()=>{host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b=>{b.textContent='Added. Opening your cart…';b.disabled=true;});});
     }
     // Search count line: started as early as the element is on a 1928 or 1979 address (before the page is drawn), once per document. Every answer repaints the lines in the page and in the loading box.
     ysSearchCountStart() {
       if(ysCountAsked||!/^(?:\/de)?\/product-page\/your-(?:west-)?berlin-street-in-19(?:28|79)(?:-|\/|$)/.test(location.pathname))return;
       ysCountAsked=true;
+      this.ysFlowEarly();
       const key=/street-in-1979/.test(location.pathname)?'1979':'1928',german=/^\/de(?:\/|$)/.test(location.pathname)||/[?&]lang=de(?:&|$)/.test(location.search);
       const paint=()=>{for(const store of new Set([this,document.querySelector('bw-storefront')])){try{(this.ysMod1928||store?.ysMod1928)?.paintSearchCount?.(store?.shadowRoot,YS_COUNT,key,german);}catch(e){}}};
       this.ysCountPaint=paint;
@@ -1746,36 +1754,31 @@
         paint();
       }).catch(()=>{YS_COUNT.done=true;try{paint();}catch(e){}});
     }
+    // The phone flow gate (9 Dec 2026): on for a visitor with ?flow=2 in the address, on for everybody when data/ys-flow.json says {"on": true}, off otherwise; ?flow=0 forces it off (to compare). Read by design2.js and the configurator.
+    // The switch file of the phone flow is read as soon as the element is on a street page, before the page is drawn, so the loading box already has the answer when the file is on (one small read, once per document).
+    ysFlowEarly() {
+      if(ysFlowAsked||!/^(?:\/de)?\/product-page\/your-berlin-street-in-1928-/.test(location.pathname))return;
+      ysFlowAsked=true;
+      dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>{if(file?.on===true)YS_SW.flow=true;},()=>{});
+    }
+    ysFlowOn() {
+      try{const f=new URLSearchParams(location.search).get('flow');if(f==='0')return false;if(f==='2')return true;}catch(e){}
+      return YS_SW.flow===true;
+    }
     ysSwitches() {
       if(ysSwAsked)return;
       ysSwAsked=true;
       const read=name=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/'+name+'.json'),{cache:'no-cache'})).then(file=>file?.on===true,()=>false);
-      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928')]).then(([mail1979,era3,addfile,classic1979,atlas1928])=>{
-        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,known:true});
+      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928'),read('ys-flow')]).then(([mail1979,era3,addfile,classic1979,atlas1928,flow])=>{
+        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,flow,known:true});
+        // The phone flow (data/ys-flow.json) turned on while a page is already drawn the old way: draw it again once, in the new layout (a visitor who came with ?flow=2 never gets here).
+        try{for(const store of new Set([this,document.querySelector('bw-storefront')])){if(flow&&store?.ysFlowOn?.()&&store.bwYsPlain?.()&&matchMedia('(max-width:740px)').matches&&store.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))store.render();}}catch(e){}
         for(const store of new Set([this,document.querySelector('bw-storefront')])){for(const api of [store?.ysApi1928,store?.ysApi1979]){try{api?.swPaint?.();}catch(e){}}}
       });
     }
     // The digital file to add next to the print (the confirm-step box of 29 Nov 2026, street-configurator.js addFileWanted): its product id, or '' when the box is not ticked or cannot be offered.
     ysAddFileId() {
       try{const m=this.ysMod;return m?.addFileWanted?.(this.ys,this.ysApi)?m.ysProductId({...this.ys,format:'digital'}):'';}catch(e){return '';}
-    }
-    // A/B test 1 on the 1928 page (28 Nov 2026; funnel.js holds the rules, street-configurator.js the strip). Once per document: read the switch file, let
-    // funnel.js decide the arm (phone layout and the plain single-home 1928 page only; ?t1=a|b forces a look that is never counted), hand it to the designer
-    // and let it paint. Until the answer is in, and whenever the file cannot be read, the page is arm A. The steps go through track() and t1Track().
-    ysT1(p1979) {
-      if(p1979||!this.ysApi)return;
-      this.ysApi.t1Track=step=>{try{this.funnel?.t1Step?.(step);}catch(e){}};
-      this.ysApi.t1=this.funnel?.t1Arm?.()||'';
-      if(ysT1Asked||!this.funnel?.t1Enter)return;
-      ysT1Asked=true;
-      const enter=config=>{try{
-        let phone=false;try{phone=matchMedia('(max-width:740px)').matches;}catch(e){}
-        const plain=!this.productAlias()&&!(Number(this.ys?.homesCount)>1);
-        const arm=this.funnel.t1Enter({config,phone,plain,search:location.search}).arm;
-        // Wix can replace the element while the page settles: the answer goes to whichever element is on the page now.
-        for(const store of new Set([this,document.querySelector('bw-storefront')])){if(!store?.ysApi)continue;store.ysApi.t1=arm;store.ysApi.t1Paint?.();}
-      }catch(e){}};
-      dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ab-tests.json'),{cache:'no-cache'})).then(enter,()=>enter(null));
     }
     // "More from the shop": same group first, then same kind (digital or print), then the rest; the original order is kept inside each rank.
     related(product) {
@@ -2756,7 +2759,7 @@
         if(this.busy||this.uncertain||this.cartRedirect||!real.matches('[data-action="poster-add"],[data-action="add"],[data-action="ys-add"],[data-action="early-add"]'))return null;
         let choice=size&&!size.value&&!size.disabled?size:null;
         if(real.disabled&&real.hasAttribute('data-ys-add')){
-          const fields=box.querySelector('[data-ys="fields"]:not([hidden])');
+          const fields=box.querySelector('[data-ys="fields"]:not([hidden])')||this.shadowRoot.querySelector('.surface .bw-flow [data-ys="fields"]:not([hidden])');
           choice=[...(fields?.querySelectorAll('[data-ys="title"],[data-ys="area"]')||[])].find(field=>!field.value.trim())
             ||this.shadowRoot.querySelector('.ys-search-slot [data-ys="q"]');
         }
@@ -2779,11 +2782,15 @@
         const r=target.real.getBoundingClientRect(),h=window.innerHeight||0,end=this.getBoundingClientRect().bottom;
         const clearOfDialog=!this.shadowRoot.querySelector('dialog[open]');
         if(this.dataset?.bwPdp==='c'){
-          const headerBottom=view.querySelector('.d2-bar')?.getBoundingClientRect().bottom||0;
+          // The phone flow of the plain 1928 page (9 Dec 2026): the header scrolls away and the poster is pinned to the top; what scrolls under the poster is not on screen, so the bar takes over from there.
+          const pinned=view.querySelector('.bw-flow .ys-stage')?.getBoundingClientRect(),pinnedBottom=pinned&&pinned.top<=1&&pinned.bottom>0?pinned.bottom:0;
+          const headerBottom=Math.max(view.querySelector('.d2-bar')?.getBoundingClientRect().bottom||0,pinnedBottom);
           const accordionTop=view.querySelector('.bw-accordions')?.getBoundingClientRect().top??end;
           const confirming=target.box.querySelector('[data-ys-confirm="form"]:not([hidden])');
           const choiceInUse=target.choice&&this.shadowRoot.activeElement===target.choice;
-          on=r.height>0&&(r.top>=h||r.bottom<=headerBottom)&&accordionTop>headerBottom&&end>h&&clearOfDialog&&!confirming&&!choiceInUse;
+          // In the phone flow a button that is only half on the screen (cut by the bottom edge) counts as off screen: the bar shows then, and never next to a whole in-page button.
+          const cutAtBottom=!!view.querySelector('.bw-flow')&&r.bottom>h,underPoster=pinnedBottom>0&&r.bottom<=pinnedBottom+16;   // (a sliver of the button under the pinned poster counts as gone)
+          on=r.height>0&&(r.top>=h||r.bottom<=headerBottom||cutAtBottom||underPoster)&&accordionTop>headerBottom&&end>h&&clearOfDialog&&!confirming&&!choiceInUse;
         }else{
           on=r.height>0&&(r.top>h-8||r.bottom<0)&&end>h&&clearOfDialog;
         }
@@ -2808,6 +2815,13 @@
       if(this.dataset?.bwPdp==='c'){
         const more=target.choice?.closest('.bw-more-options');
         if(more)more.open=true;
+        const panel=target.choice?.closest?.('.bw-panel');
+        if(panel){
+          // The phone flow: open the tab that holds the field and leave the page where it is (the poster stays pinned above it).
+          this.ysApi?.setTab?.(panel.dataset.panel,false);
+          target.choice.focus({preventScroll:true});this.onCartViewport();
+          return;
+        }
         target.choice?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
         target.choice?.focus({preventScroll:true});
         this.onCartViewport();
