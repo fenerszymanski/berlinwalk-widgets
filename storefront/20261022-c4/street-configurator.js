@@ -1279,6 +1279,13 @@ export function mountConfigurator(host, state, api) {
     });
     $('mailopen')?.addEventListener('click', () => { state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen'); requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); }); });
     host.addEventListener('focusin', () => api.flowChanged?.());
+    // Text tab: the poster has its full size, as on the other tabs (Yusuf, 9 Dec 2026). Only while one of the three print fields has the cursor on a touch screen is it smaller (storefront.css, data-ys-kb),
+    // so poster, tab bar and field fit above the keyboard. It comes back 300 ms after the cursor left the fields: a tap on a tab or a button has landed by then, on a page that had not moved.
+    let kbTimer = 0;
+    const kbField = el => !!el && /^(INPUT|TEXTAREA)$/.test(el.tagName || '') && !!el.closest?.('[data-ys="fields"]');
+    const kbPaint = on => { if ((host.dataset.ysKb === '1') === on) return; host.dataset.ysKb = on ? '1' : ''; api.flowChanged?.(); };
+    host.addEventListener('focusin', event => { if (!kbField(event.target) || !matchMedia('(pointer: coarse)').matches) return; clearTimeout(kbTimer); kbPaint(true); });
+    host.addEventListener('focusout', event => { if (!kbField(event.target)) return; clearTimeout(kbTimer); kbTimer = setTimeout(() => { if (!kbField(host.getRootNode().activeElement)) kbPaint(false); }, 300); });
     // The yellow "Your words" tag and the "Change the text on the print" button open the Text tab where it is (no jump); registered before showPrintText's own listener, which they then never reach.
     for (const name of ['wordstag', 'edittext']) $(name)?.addEventListener('click', event => { if (!host.querySelector('.bw-flow')) return; event.stopImmediatePropagation(); setTab('text', false); });
   }

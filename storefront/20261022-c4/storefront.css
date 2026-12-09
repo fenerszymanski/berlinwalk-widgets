@@ -1453,8 +1453,13 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 @media(max-width:740px){
 :host([design2][data-bw-flow]) .d2-bar{position:static}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"]{--bw-pw:31svh}
-/* The Text tab has a smaller poster from the start, not only while a field has the keyboard: the page under the poster never moves when a field gains or loses the cursor (a tap on a tab would otherwise land on a bar that just moved), and the poster, the tab bar and the fields still fit above the keyboard (17svh = 113 px sheet, 151 px stage on a 664 px screen). */
-:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-tab="text"]{--bw-pw:17svh}
+/* The Text tab keeps the full poster, like the other three tabs (Yusuf, 9 Dec 2026, on his phone: the poster got smaller on Text only). It is smaller only while one of the three print fields has the cursor on a touch screen
+   (data-ys-kb="1", set by street-configurator.js), so the poster, the tab bar and the field fit above the keyboard (17svh = 113 px sheet, 167 px stage on a 664 px screen). The smaller size comes at once (no transition): the phone then
+   places the field on the final layout. The full size comes back 300 ms after the cursor left the fields, so a tap on a tab or a button lands on a page that has not moved yet. Only on a screen under 544 px high does the poster take what is left above the
+   three fields (the panel is 187 px; at 544 px its end meets the phone bar). */
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-tab="text"]{--bw-pw:min(31svh,calc((100svh - 319px) * .75))}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-tab="text"][data-ys-kb="1"]{--bw-pw:17svh}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-tab="text"][data-ys-kb="1"] .bw-flow .ys-stage{transition:none}
 /* Size tab: the panel is the tallest (200 px, 210 in German). On a short screen (360 x 560) the poster takes what is left above it, so the whole panel fits between the poster and the phone bar; on 664 px and taller the usual 31 svh stays. */
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"][data-ys-tab="size"]{--bw-pw:min(31svh,calc((100svh - 372px) * .75))}
 /* the order of the page: [search, when "Change address" opened] flow, mail line and share row, maker and steps, accordions, photos */

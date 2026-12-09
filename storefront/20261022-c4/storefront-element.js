@@ -48,6 +48,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // Later the same day (Yusuf on his phone: the poster got smaller on the Text tab only): the two files of that fix take a newer key, in front of the flow key.
+    if (['street-configurator.js', 'storefront.css'].includes(value)) {
+      const flowFixAsset = new URL(value, base);
+      flowFixAsset.searchParams.set('v', 'ys-flow-20261209-v2');
+      return flowFixAsset.href;
+    }
     // 9 Dec 2026, phone purchase flow of the plain 1928 page (Yusuf: poster pinned while colour, design, text and size change; A/B test 1 removed): the five files this release changed take one key, in front of every older key.
     // design2.js imports ys-de.js with the same key, so the page and the dictionary are one module instance.
     if (['street-configurator.js', 'design2.js', 'storefront.css', 'funnel.js', 'ys-de.js'].includes(value)) {
