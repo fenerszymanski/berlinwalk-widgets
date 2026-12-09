@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin School Holiday Year Ledger 2027</title>
+<meta name="description" content="Set your leave, your Hort hours and the days the Hort is shut, and see on the 2027 calendar who has the children on each of Berlin's 66 weekdays without school, and how much leave is left for anything else.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a2e; padding: 12px; }
+  .yl { border-radius: 16px; border: 1px solid #d5dde0; background: #f6f7f2; overflow: hidden; }
+  .yl-head { padding: 18px 18px 6px; }
+  .yl-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .yl-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .yl-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dde4e6; border-radius: 14px; padding: 14px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 10px; }
+  .ctl { margin-bottom: 14px; }
+  .ctl label, .ctl .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: #1f2a2e; margin-bottom: 5px; }
+  .ctl output { font-weight: 800; color: #1B5E20; white-space: nowrap; }
+  .ctl small { display: block; font-size: 11px; line-height: 1.45; color: #55646a; margin-top: 4px; }
+  input[type=range] { width: 100%; accent-color: #1B5E20; height: 26px; cursor: pointer; }
+  input[type=range]:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .seg button { font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.3; padding: 7px 4px; border-radius: 9px; border: 2px solid #c3ced2; background: #fff; color: #1f2a2e; cursor: pointer; min-height: 44px; }
+  .seg button[aria-pressed=true] { background: #FFE600; border-color: #1f2a2e; color: #1f2a2e; }
+  .seg button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .chart { width: 100%; overflow: hidden; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart text { font-family: Montserrat, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; margin: 8px 0 4px; color: #1f2a2e; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .tot { border: 1px solid #dde4e6; border-radius: 10px; padding: 8px 6px; text-align: center; background: #fbfcf8; }
+  .tot strong { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 21px; color: #1B5E20; line-height: 1.2; }
+  .tot span { display: block; font-size: 10.5px; line-height: 1.35; color: #3c4a50; margin-top: 2px; }
+  .tot.bad strong { color: #b3261e; }
+  .breaks { list-style: none; margin-top: 10px; }
+  .breaks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 6px 0; border-top: 1px solid #e6ecee; font-size: 12px; line-height: 1.45; }
+  .breaks b { color: #123D18; }
+  .breaks .gap { font-weight: 800; color: #b3261e; white-space: nowrap; }
+  .breaks .ok { font-weight: 800; color: #1B5E20; white-space: nowrap; }
+  .move { margin-top: 12px; font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1f2a2e; background: #FFF9C4; border-radius: 0 8px 8px 0; color: #1f2a2e; }
+  .foot { font-size: 11.5px; color: #3c4a50; padding: 0 18px 14px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .body { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+    .yl-head { padding: 14px 12px 4px; }
+    .yl-head h1 { font-size: 18px; }
+    .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot { padding: 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="yl">
+  <div class="yl-head">
+    <span class="yl-kick">School holidays 2027</span>
+    <h1>Who has the children on the 66 days without school?</h1>
+    <p>Berlin's schools are shut on 66 weekdays in 2027. Set your Hort hours, the days your Hort closes and the leave you can spare, and the year below fills in day by day: who covers it, and which days nobody does.</p>
+  </div>
+  <div class="body">
+    <div class="panel" id="controls">
+      <h2>Your year</h2>
+      <div class="ctl">
+        <span class="lab">Holiday care at school (Hort)</span>
+        <div class="seg" role="group" aria-label="Hort hours in the holidays">
+          <button type="button" data-hort="full" aria-pressed="true">Full day, to 16:00 or later</button>
+          <button type="button" data-hort="half" aria-pressed="false">Mornings, to 13:30</button>
+          <button type="button" data-hort="none" aria-pressed="false">No Hort</button>
+        </div>
+        <small>Grades 1 to 3 get 7:30 to 16:00 free. At an open all-day school the holiday core is 7:30 to 13:30 unless you booked the afternoon module.</small>
+      </div>
+      <div class="ctl">
+        <label for="closed">Days your Hort is shut <output id="closedOut"></output></label>
+        <input type="range" id="closed" min="0" max="20" step="1" value="9">
+        <small>Many Horte close over Christmas and on the bridge day, 7 May. Check your school's Schließzeiten list. Closed days are placed from Christmas backwards, then 7 May, then late summer.</small>
+      </div>
+      <div class="ctl">
+        <label for="trip">Holiday days you take together <output id="tripOut"></output></label>
+        <input type="range" id="trip" min="0" max="25" step="1" value="10">
+        <small>The family trip. It costs both of you a leave day for each day. Placed from the start of the summer holidays.</small>
+      </div>
+      <div class="ctl">
+        <label for="leaveA">Your leave for the year <output id="leaveAOut"></output></label>
+        <input type="range" id="leaveA" min="0" max="35" step="1" value="30">
+      </div>
+      <div class="ctl">
+        <label for="leaveB">Your partner's leave <output id="leaveBOut"></output></label>
+        <input type="range" id="leaveB" min="0" max="35" step="1" value="30">
+        <small>Set it to 0 if you are on your own.</small>
+      </div>
+      <div class="ctl">
+        <label for="keep">Leave each of you keeps back <output id="keepOut"></output></label>
+        <input type="range" id="keep" min="0" max="15" step="1" value="5">
+        <small>Days you will not spend on school holidays: your own appointments, a weekend away, the December slack.</small>
+      </div>
+      <div class="ctl">
+        <label for="help">Days grandparents or friends take <output id="helpOut"></output></label>
+        <input type="range" id="help" min="0" max="20" step="1" value="0">
+      </div>
+    </div>
+    <div class="panel">
+      <h2>2027, weekday by weekday</h2>
+      <div class="chart"><svg id="chart" viewBox="0 0 640 250" role="img" aria-label="The 66 Berlin weekdays without school in 2027, coloured by who covers each one"></svg></div>
+      <div class="legend">
+        <span><i style="background:#1B5E20"></i>Hort</span>
+        <span><i style="background:#FFE600;border:1px solid #1f2a2e"></i>Together</span>
+        <span><i style="background:#5B8DB8"></i>You</span>
+        <span><i style="background:#A77BCA"></i>Partner</span>
+        <span><i style="background:#F2A65A"></i>Grandparents, friends</span>
+        <span><i style="background:#fff;border:2px solid #b3261e"></i>Nobody</span>
+        <span><i style="background:linear-gradient(135deg,#ccc 45%,#1f2a2e 46%,#1f2a2e 54%,#ccc 55%)"></i>Hort shut that day</span>
+      </div>
+      <div class="totals" aria-live="polite">
+        <div class="tot"><strong id="tHort">0</strong><span>days the Hort covers</span></div>
+        <div class="tot"><strong id="tA">0</strong><span>of your leave days go on school holidays, trip included</span></div>
+        <div class="tot"><strong id="tB">0</strong><span>of your partner's, trip included</span></div>
+        <div class="tot" id="tGapBox"><strong id="tGap">0</strong><span>days nobody covers</span></div>
+      </div>
+      <ul class="breaks" id="breaks"></ul>
+      <p class="move" id="move"></p>
+    </div>
+  </div>
+  <p class="foot">School holiday dates from the Berlin Senate education department (Ferienordnung 2024/25 to 2029/30), checked on <span id="checked">9 December 2026</span>. Public holidays inside the breaks (Good Friday, Easter Monday) are not counted. A morning-only Hort day counts as half a leave day for the afternoon. Your school's own closing days decide the real numbers.</p>
+</div>
+<script>
+(function () {
+  var BREAKS = [
+    { key: "winter", name: "Winterferien", from: "2027-02-01", to: "2027-02-06" },
+    { key: "easter", name: "Osterferien", from: "2027-03-22", to: "2027-04-02" },
+    { key: "may7", name: "Bridge day after Ascension", from: "2027-05-07", to: "2027-05-07" },
+    { key: "pentecost", name: "Pfingstferien", from: "2027-05-18", to: "2027-05-19" },
+    { key: "summer", name: "Sommerferien", from: "2027-07-01", to: "2027-08-14" },
+    { key: "autumn", name: "Herbstferien", from: "2027-10-11", to: "2027-10-23" },
+    { key: "xmas", name: "Weihnachtsferien", from: "2027-12-22", to: "2027-12-31" }
+  ];
+  var HOLIDAYS = ["2027-01-01", "2027-03-08", "2027-03-26", "2027-03-29", "2027-05-01", "2027-05-06", "2027-05-17", "2027-10-03", "2027-12-25", "2027-12-26"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var COL = { hort: "#1B5E20", together: "#FFE600", a: "#5B8DB8", b: "#A77BCA", help: "#F2A65A", gap: "#FFFFFF" };
+
+  function iso(d) { return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); }
+  var days = [];
+  BREAKS.forEach(function (b, bi) {
+    var d = new Date(b.from + "T00:00:00Z"), end = new Date(b.to + "T00:00:00Z");
+    b.days = [];
+    while (d <= end) {
+      var wd = d.getUTCDay(), s = iso(d);
+      if (wd !== 0 && wd !== 6 && HOLIDAYS.indexOf(s) < 0) {
+        var o = { iso: s, m: d.getUTCMonth(), dt: d.getUTCDate(), wd: wd, b: bi, doy: Math.round((d - Date.UTC(2027, 0, 1)) / 864e5) };
+        days.push(o); b.days.push(o);
+      }
+      d = new Date(d.getTime() + 864e5);
+    }
+  });
+  // closure order: Christmas from the 31st backwards, then 7 May, then summer from the last day backwards
+  var closeOrder = [];
+  BREAKS[6].days.slice().reverse().forEach(function (d) { closeOrder.push(d); });
+  closeOrder.push(BREAKS[2].days[0]);
+  BREAKS[4].days.slice().reverse().forEach(function (d) { closeOrder.push(d); });
+  // together order: summer from the start, then Christmas, then autumn, then Easter
+  var tripOrder = [];
+  [4, 6, 5, 1, 0, 3, 2].forEach(function (bi) { BREAKS[bi].days.forEach(function (d) { tripOrder.push(d); }); });
+
+  var state = { hort: "full" };
+  var $ = function (id) { return document.getElementById(id); };
+  var inputs = ["closed", "trip", "leaveA", "leaveB", "keep", "help"];
+  function val(id) { return +$(id).value; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function fmtHalf(n) { return (Math.round(n * 2) / 2).toString().replace(".5", "½"); }
+
+  function compute() {
+    var closed = {}, i;
+    for (i = 0; i < Math.min(val("closed"), closeOrder.length); i++) closed[closeOrder[i].iso] = true;
+    var budgetA = Math.max(0, val("leaveA") - val("keep")), budgetB = Math.max(0, val("leaveB") - val("keep"));
+    var single = val("leaveB") === 0;
+    var usedA = 0, usedB = 0, help = val("help"), usedHelp = 0;
+    var res = {};
+    days.forEach(function (d) {
+      var hortOpen = state.hort !== "none" && !closed[d.iso];
+      res[d.iso] = { hortOpen: hortOpen, half: hortOpen && state.hort === "half", who: hortOpen && state.hort === "full" ? "hort" : null, closed: !!closed[d.iso] };
+    });
+    // together days take any day first, even a Hort day: that is the family trip
+    var tripLeft = val("trip");
+    tripOrder.forEach(function (d) {
+      if (tripLeft <= 0) return;
+      var r = res[d.iso];
+      var cost = 1;
+      if (single) { if (usedA + cost > budgetA) return; usedA += cost; }
+      else { if (usedA + cost > budgetA || usedB + cost > budgetB) return; usedA += cost; usedB += cost; }
+      r.who = "together"; r.half = false; tripLeft--;
+    });
+    // remaining uncovered days in date order
+    days.forEach(function (d) {
+      var r = res[d.iso];
+      if (r.who) return;
+      var cost = r.half ? 0.5 : 1;
+      if (!r.half && usedHelp < help) { r.who = "help"; usedHelp++; return; }
+      var aLeft = budgetA - usedA, bLeft = budgetB - usedB;
+      var pickA = single ? true : aLeft >= bLeft;
+      if (pickA && aLeft >= cost) { r.who = "a"; usedA += cost; return; }
+      if (!single && bLeft >= cost) { r.who = "b"; usedB += cost; return; }
+      if (aLeft >= cost) { r.who = "a"; usedA += cost; return; }
+      r.who = "gap";
+    });
+    return { res: res, usedA: usedA, usedB: usedB, single: single, budgetA: budgetA, budgetB: budgetB };
+  }
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+
+  function cellAttrs(r) {
+    return { fill: COL[r.who], stroke: r.who === "gap" ? "#b3261e" : (r.who === "together" ? "#1f2a2e" : "none"), "stroke-width": r.who === "gap" ? 2 : 1 };
+  }
+  function drawCell(svg, r, cx, cy, cw) {
+    var a = cellAttrs(r); a.x = cx; a.y = cy; a.width = cw; a.height = cw; a.rx = 2.5;
+    svg.appendChild(el("rect", a));
+    if (r.half && r.who !== "together" && r.who !== "hort") svg.appendChild(el("rect", { x: cx, y: cy, width: cw / 2, height: cw, fill: "#1B5E20" }));
+    if (r.closed && state.hort !== "none") svg.appendChild(el("line", { x1: cx + 2, y1: cy + cw - 2, x2: cx + cw - 2, y2: cy + 2, stroke: "#1f2a2e", "stroke-width": 1.6, opacity: 0.8 }));
+  }
+  function bars(svg, c, L, R, y0) {
+    var W = R - L;
+    function bar(y, label, used, total, color) {
+      svg.appendChild(el("text", { x: L, y: y - 5, "font-size": 11.5, "font-weight": 700, fill: "#1f2a2e" }, label));
+      var scale = W / 35;
+      svg.appendChild(el("rect", { x: L, y: y, width: Math.max(total * scale, 1), height: 10, rx: 5, fill: "#e3e8e4" }));
+      svg.appendChild(el("rect", { x: L, y: y, width: Math.min(used, total) * scale, height: 10, rx: 5, fill: color }));
+      svg.appendChild(el("text", { x: R, y: y - 5, "font-size": 11.5, "font-weight": 800, fill: "#1f2a2e", "text-anchor": "end" }, fmtHalf(total - used) + " left of " + total));
+    }
+    bar(y0, "Your leave", c.usedA, val("leaveA"), COL.a);
+    if (!c.single) bar(y0 + 32, "Your partner's leave", c.usedB, val("leaveB"), COL.b);
+    else svg.appendChild(el("text", { x: L, y: y0 + 30, "font-size": 11.5, "font-weight": 700, fill: "#55646a" }, "On your own: every open day comes out of your leave."));
+    return y0 + 44;
+  }
+  function draw(c) {
+    var svg = $("chart");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var narrow = (svg.parentNode.clientWidth || 640) < 560;
+    if (narrow) return drawRows(svg, c);
+    var L = 14, R = 626, top = 28, W = R - L;
+    var x = function (doy) { return L + W * doy / 365; };
+    var starts = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
+    for (var m = 0; m < 12; m++) {
+      svg.appendChild(el("rect", { x: x(starts[m]), y: top, width: x(starts[m + 1]) - x(starts[m]), height: 98, fill: m % 2 ? "#f2f5ee" : "#fbfcf8" }));
+      svg.appendChild(el("text", { x: (x(starts[m]) + x(starts[m + 1])) / 2, y: top - 9, "font-size": 11.5, "font-weight": 700, fill: "#55646a", "text-anchor": "middle" }, MON[m]));
+    }
+    var lastLabelX = -99, flip = false;
+    BREAKS.forEach(function (b) {
+      var weeks = {};
+      b.days.forEach(function (d) { var wk = Math.floor((d.doy + 4) / 7); (weeks[wk] = weeks[wk] || []).push(d); });
+      var wkKeys = Object.keys(weeks).map(Number).sort(function (p, q) { return p - q; });
+      var cw = 11, gap = 2, blockW = wkKeys.length * (cw + gap) - gap;
+      var bx = Math.min(Math.max(x(b.days[0].doy) - cw / 2, L), R - blockW);
+      wkKeys.forEach(function (wk, wi) {
+        weeks[wk].forEach(function (d) { drawCell(svg, c.res[d.iso], bx + wi * (cw + gap), top + 10 + (d.wd - 1) * (cw + gap), cw); });
+      });
+      var gapN = b.days.filter(function (d) { return c.res[d.iso].who === "gap"; }).length;
+      var lx = bx + blockW / 2;
+      flip = (lx - lastLabelX < 22) ? !flip : false; lastLabelX = lx;
+      svg.appendChild(el("text", { x: lx, y: top + 84 + (flip ? 12 : 0), "font-size": 11, "font-weight": 800, fill: gapN ? "#b3261e" : "#1B5E20", "text-anchor": "middle" }, String(b.days.length)));
+    });
+    var end = bars(svg, c, L, R, top + 128);
+    svg.setAttribute("viewBox", "0 0 640 " + Math.ceil(end + 6));
+  }
+  function drawRows(svg, c) {
+    var L = 8, R = 352, y = 6, cw = 15, gap = 3, perRow = 17;
+    BREAKS.forEach(function (b) {
+      var f = b.from.split("-"), e = b.to.split("-");
+      var gapN = b.days.filter(function (d) { return c.res[d.iso].who === "gap"; }).length;
+      svg.appendChild(el("text", { x: L, y: y + 12, "font-size": 12.5, "font-weight": 800, fill: "#123D18" }, b.name));
+      svg.appendChild(el("text", { x: R, y: y + 12, "font-size": 11.5, "font-weight": 700, fill: gapN ? "#b3261e" : "#55646a", "text-anchor": "end" },
+        +f[2] + " " + MON[+f[1] - 1] + (b.from !== b.to ? " to " + +e[2] + " " + MON[+e[1] - 1] : "")));
+      y += 19;
+      b.days.forEach(function (d, i) {
+        var row = Math.floor(i / perRow), col = i % perRow;
+        drawCell(svg, c.res[d.iso], L + col * (cw + gap), y + row * (cw + gap), cw);
+      });
+      y += Math.ceil(b.days.length / perRow) * (cw + gap) + 9;
+    });
+    var end = bars(svg, c, L, R, y + 16);
+    svg.setAttribute("viewBox", "0 0 360 " + Math.ceil(end + 6));
+  }
+
+  function render() {
+    inputs.forEach(function (id) { $(id + "Out").textContent = id === "closed" || id === "trip" || id === "help" ? plural(val(id), "day") : plural(val(id), "day"); });
+    var c = compute();
+    draw(c);
+    var hortN = 0, gapN = 0, halfN = 0;
+    days.forEach(function (d) { var r = c.res[d.iso]; if (r.who === "hort") hortN++; if (r.who === "gap") gapN++; if (r.half && (r.who === "a" || r.who === "b")) halfN++; });
+    $("tHort").textContent = state.hort === "half" ? hortN + halfN : hortN;
+    $("tA").textContent = fmtHalf(c.usedA);
+    $("tB").textContent = c.single ? "solo" : fmtHalf(c.usedB);
+    $("tGap").textContent = gapN;
+    $("tGapBox").className = "tot" + (gapN ? " bad" : "");
+    var ul = $("breaks"); ul.innerHTML = "";
+    BREAKS.forEach(function (b) {
+      var g = b.days.filter(function (d) { return c.res[d.iso].who === "gap"; });
+      var li = document.createElement("li");
+      var f = b.from.split("-"), e = b.to.split("-");
+      var span = +f[2] + " " + MON[+f[1] - 1] + (b.from !== b.to ? " to " + +e[2] + " " + MON[+e[1] - 1] : "");
+      li.innerHTML = "<span><b>" + b.name + "</b> " + span + ", " + plural(b.days.length, "weekday") + "</span>" +
+        (g.length ? "<span class=gap>" + g.length + " open</span>" : "<span class=ok>covered</span>");
+      ul.appendChild(li);
+    });
+    var move;
+    if (gapN === 0) {
+      move = "Every school-free weekday has a name next to it. You keep " + fmtHalf(val("leaveA") - c.usedA) + " leave days" + (c.single ? "" : " and your partner " + fmtHalf(val("leaveB") - c.usedB)) + " for everything else. Book the trip days with your employer in January, before colleagues with children take the same weeks.";
+    } else {
+      var worst = BREAKS.map(function (b) { return { b: b, n: b.days.filter(function (d) { return c.res[d.iso].who === "gap"; }).length }; }).sort(function (p, q) { return q.n - p.n; })[0];
+      move = gapN + " " + (gapN === 1 ? "day has" : "days have") + " nobody yet, most of them in the " + worst.b.name + ". " +
+        (state.hort === "none" ? "Without a Hort the sum rarely works: a holiday-only Hort module or a Ferienangebot week is the first thing to price." :
+          val("closed") > 9 ? "Ask the Hort whether a neighbouring school takes children on its closed days; many pair up for exactly that." :
+            "Move a few trip days, or ask grandparents for one block, and watch the red cells go.");
+    }
+    $("move").textContent = move;
+    if (window.BerlinWalk && typeof window.BerlinWalk.resize === "function") window.BerlinWalk.resize();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.hort = btn.getAttribute("data-hort");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      render();
+    });
+  });
+  inputs.forEach(function (id) { $(id).addEventListener("input", render); });
+  render();
+  var lastNarrow = null;
+  window.addEventListener("resize", function () { var n = ($("chart").parentNode.clientWidth || 640) < 560; if (n !== lastNarrow) { lastNarrow = n; render(); } });
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
