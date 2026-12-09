@@ -15160,5 +15160,28 @@
     "typeLine": "PRINTABLE JPEG · 30 × 40 cm",
     "deliveryNote": "Download your ZIP after purchase.",
     "deliveryDetails": "The ZIP contains one print-ready JPEG at 300 ppi for a 30 × 40 cm print."
+  },
+  {
+    "id": "dl-gleisdreieck-linocut",
+    "name": "Gleisdreieck Linocut Printable Poster",
+    "place": "Gleisdreieck · Two levels through the trees",
+    "image": "gleisdreieck-linocut-fullart.jpg",
+    "alt": "Linocut-style print of the Gleisdreieck station in Berlin: a yellow train on an elevated riveted steel truss above a glass-roofed brick station hall with a curved platform, framed by dark tree leaves and shrubs, in black ink on cream paper with yellow as the only accent colour, with the GLEISDREIECK, BERLIN footer in the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>Photographic references (form only): Jörg Zägel, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin,_Kreuzberg,_Gleisdreieck.jpg\">Berlin, Kreuzberg, Gleisdreieck.jpg</a>, 2012, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>; Waldemar Titzenthaler, <a href=\"https://commons.wikimedia.org/wiki/File:Gleisdreieck,_Berlin_1902.jpg\">Gleisdreieck, Berlin 1902.jpg</a>, 1902, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a>; unknown author, <a href=\"https://commons.wikimedia.org/wiki/File:Gleisdreieck,_1901.jpg\">Gleisdreieck, 1901.jpg</a>, 1901, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a>; Leonhard Lenz, <a href=\"https://commons.wikimedia.org/wiki/File:Park_am_Gleisdreieck_west_2024-03-07_08.jpg\">Park am Gleisdreieck west 2024-03-07 08.jpg</a>, 2024, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>; Membeth, <a href=\"https://commons.wikimedia.org/wiki/File:Hochbahn.U12.Gleispark.1.jpg\">Hochbahn.U12.Gleispark.1.jpg</a>, 2015, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>. Changes: reinterpreted as a linocut-style print; the two station levels, the riveted upper truss with its yellow train, the brick arches, the glass-roofed station hall and the park trees are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: <a href=\"https://en.wikipedia.org/wiki/Gleisdreieck_(Berlin_U-Bahn)\">Gleisdreieck (Berlin U-Bahn)</a>, Wikipedia; <a href=\"https://de.wikipedia.org/wiki/Bahnhof_Berlin_Gleisdreieck\">U-Bahnhof Gleisdreieck</a>, Wikipedia (German); Grün Berlin, <a href=\"https://www.berlin.de/ba-friedrichshain-kreuzberg/\">Park am Gleisdreieck</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "gleisdreieck-linocut-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "gleisdreieck-linocut-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "2b65c7f1-e2aa-0cd9-e672-02340df5a8af"
   }
 ]
