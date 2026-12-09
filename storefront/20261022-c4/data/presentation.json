@@ -8837,22 +8837,38 @@
       "defaultColor": "Forest Green",
       "sharedGallery": [
         {
+          "image": "gallery-5c3818a630debb5e5cb61cd8-20261209.jpg",
+          "alt": "Woman and man wearing the Berlin Bear Map Hoodie in forest green in a warm daylight studio.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "gallery-f58aeafcdd08f3b9050e4155-20261209.jpg",
+          "alt": "Woman and man wearing the Berlin Bear Map Hoodie in forest green on a Berlin Altbau street.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "gallery-e075cb32beeeaeb846331280-20261209.jpg",
+          "alt": "Woman wearing the Berlin Bear Map Hoodie in forest green. Studio lookbook.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "gallery-160579d4bd9d7bad09901ec9-20261209.jpg",
+          "alt": "Man wearing the Berlin Bear Map Hoodie in forest green. Studio lookbook.",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "gallery-69abd40cc1bf3039238e3ba1-20261209.jpg",
+          "alt": "Close-up of the brushed forest green fleece fabric and screen-printed Berlin Bear Map chest design."
+        },
+        {
           "kind": "designDetail",
           "image": "berlin-hoodies-20261120/berlin-bear-map-hoodie-detail.png",
           "sha256": "6408972750a6147c25534b04cf723975b2b33a6c38623b417c573d92fda50249",
           "alt": "Close-up of the cinnamon Berlin bear holding a folded city map under cream BERLIN lettering on a forest green fabric background."
-        },
-        {
-          "image": "gallery-33f4337f30fbaeadb01e93c5-1250px-q76.jpg",
-          "alt": "Woman facing slightly left in the Berlin Bear Map Hoodie in forest green. AI studio visualization.",
-          "modelColor": "Forest Green",
-          "modelColorDe": "Waldgrün"
-        },
-        {
-          "image": "gallery-1388507c7c8737e79e8735ad-1250px-q76.jpg",
-          "alt": "Man facing slightly left in the Berlin Bear Map Hoodie in forest green. AI studio visualization.",
-          "modelColor": "Forest Green",
-          "modelColorDe": "Waldgrün"
         }
       ],
       "colors": {
@@ -8865,10 +8881,12 @@
           },
           "gallery": [],
           "productPagePhotos": [
-            "gallery-33f4337f30fbaeadb01e93c5-1250px-q76.jpg",
-            "gallery-1388507c7c8737e79e8735ad-1250px-q76.jpg"
+            "gallery-5c3818a630debb5e5cb61cd8-20261209.jpg",
+            "gallery-f58aeafcdd08f3b9050e4155-20261209.jpg",
+            "gallery-e075cb32beeeaeb846331280-20261209.jpg",
+            "gallery-160579d4bd9d7bad09901ec9-20261209.jpg"
           ],
-          "cardPhoto": "gallery-33f4337f30fbaeadb01e93c5-1250px-q76.jpg"
+          "cardPhoto": "gallery-e075cb32beeeaeb846331280-20261209.jpg"
         }
       }
     },
