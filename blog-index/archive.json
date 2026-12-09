@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-08T15:51:32.399Z",
+  "updatedAt": "2026-12-09T09:29:34.345Z",
   "source": "Wix Blog API",
-  "totalPosts": 494,
+  "totalPosts": 495,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Berlin School Holidays 2027: Who Covers the 66 Days Without School",
+      "slug": "berlin-school-holidays-2027",
+      "path": "/post/berlin-school-holidays-2027",
+      "url": "https://www.berlinwalk.com/post/berlin-school-holidays-2027",
+      "excerpt": "Berlin schools are shut on 66 weekdays in 2027. Here are the school holiday dates, what the Hort covers, the days it usually closes, and how two working parents split the rest.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-09T09:27:09.557Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_e0ea8329db92467ca226f7528b441259~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-askanier-grundschule-spandau-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_e0ea8329db92467ca226f7528b441259~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-askanier-grundschule-spandau-cover.jpg",
+      "alt": "A paved path between two painted walls leading to the low entrance building of the Askanier-Grundschule in Spandau under a blue spring sky",
+      "relatedToolSlug": "berlin-school-holiday-year-ledger"
+    },
     {
       "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
       "slug": "berlin-christmas-markets-after-christmas",

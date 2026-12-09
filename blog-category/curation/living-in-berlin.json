@@ -572,6 +572,12 @@
       "figure": "One evening",
       "line": "is enough to check what the 1945 damage map, the 1953 aerial photo and the old address books say about your own house.",
       "tool": "berlin-aerial-photo-finder"
+    },
+    "berlin-school-holidays-2027": {
+      "shelf": "geld",
+      "figure": "66 weekdays",
+      "line": "without school in 2027, and the Hort covers most of them except the days it shuts, usually Christmas week and 7 May.",
+      "tool": "berlin-school-holiday-year-ledger"
     }
   }
 }
