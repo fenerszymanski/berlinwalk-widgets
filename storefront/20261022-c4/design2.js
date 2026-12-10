@@ -600,8 +600,32 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
     ${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div>
    </section>
    <p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;
-  // Native lazy loading keeps dimensions and scrolling intact. Let the lead picture win the network queue.
-  return `${this.d2homeHero(model)}${this.bwShopTrustBar()}` + shelves.replaceAll('loading="lazy"', 'loading="lazy" fetchpriority="low"');
+  // With the styles still loading, native lazy loading can discover distant cards as if they were all above the fold.
+  // Reserve the existing card layout, then give shelf images their URLs when they approach the viewport.
+  const deferred=shelves.replace(/<img\b[^>]*\bloading="lazy"[^>]*>/g,markup=>markup
+   .replace(/\s(src|srcset)=/g,' data-bw-home-$1=')
+   .replace('loading="lazy"','loading="lazy" fetchpriority="low"'));
+  return `${this.d2homeHero(model)}${this.bwShopTrustBar()}` + deferred;
+ };
+ P.loadHomeShelfImages=function(){
+  this.homeImageObserver?.disconnect();
+  const images=this.shadowRoot.querySelectorAll('img[data-bw-home-src],img[data-bw-home-srcset]');
+  if(!images.length)return;
+  const load=image=>{
+   if(image.dataset.bwHomeSrcset)image.srcset=image.dataset.bwHomeSrcset;
+   if(image.dataset.bwHomeSrc)image.src=image.dataset.bwHomeSrc;
+   delete image.dataset.bwHomeSrcset;
+   delete image.dataset.bwHomeSrc;
+  };
+  if(typeof IntersectionObserver!=='function'){images.forEach(load);return;}
+  this.homeImageObserver=new IntersectionObserver((entries,observer)=>{
+   for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    observer.unobserve(entry.target);
+    load(entry.target);
+   }
+  },{rootMargin:'320px'});
+  images.forEach(image=>this.homeImageObserver.observe(image));
  };
  P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
@@ -814,7 +838,7 @@ if(el.closest?.('[data-d2-hero]'))this.measure('design2Step','hero');const rec=e
  const search=el.closest?.('[data-d2-search-toggle]');if(search){const on=search.getAttribute('aria-expanded')!=='true';search.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-bar-search').classList.toggle('d2-open',on);if(on)this.shadowRoot.querySelector('#d2-query')?.focus();return;}
  const a=el.closest?.('a[href]');if(a&&this.d2navigate(a.href,event))return;
  this.d2closeMenus();return old.click.call(this,event);};
- P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
+ P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();this.loadHomeShelfImages();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
  if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;this.measure('homeLink',a.href,a.dataset.storeHomeLink);const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
 for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child,.breadcrumb > span:first-child')){crumb.classList.add('bw-raw');crumb.textContent='Store';}if(this.d2Outside&&!this.d2OutsideAttached){window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;}if(this.campaignGerman())translateDesign2(this.shadowRoot,translations);for(const el of this.shadowRoot.querySelectorAll('.product-title h1,.breadcrumb,.cart-line h3')){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.textContent=displayName(node.textContent);}if(!this.d2Bound){this.d2Bound=true;this.d2Key=event=>{if(event.key==='Escape'){this.d2closeMenus(true);const browse=this.shadowRoot.querySelector('[data-d2-browse]');if(browse?.getAttribute('aria-expanded')==='true'){browse.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-groups')?.classList.remove('d2-open');browse.focus();}const search=this.shadowRoot.querySelector('[data-d2-search-toggle]');if(search?.getAttribute('aria-expanded')==='true'){search.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-bar-search')?.classList.remove('d2-open');search.focus();}}
  const trigger=event.target.closest?.('[data-d2-group]');if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')trigger.click();const links=this.shadowRoot.getElementById(trigger.getAttribute('aria-controls')).querySelectorAll('a');(event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();}
