@@ -1924,6 +1924,8 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   background:#e8c4a4;
 }
 :host([design2]) .d2-home-photo picture img { object-position:70% 53%; }
+:host([design2]) .d2-hero-holiday .d2-home-photo picture { background:#9b6f47; }
+:host([design2]) .d2-hero-holiday .d2-home-photo picture img { object-position:50% 50%; }
 :host([design2]) .d2-home-photo figcaption {
   padding-top:5px;
   color:#4f5548;

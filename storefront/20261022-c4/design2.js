@@ -519,16 +519,16 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    : {title:this.d2text('Find your Berlin.'),cta:this.d2text('Shop the prints'),alt:this.d2text('Two Berlin prints in oak frames above a cabinet.')};
   const href=gifts?this.d2href(de?gifts.hrefDe:gifts.href):this.storeHref('print');
   const media='assets/design2/';
-  const mobileSrc=asset(media+(holiday?'holiday-20261204-mobile-600.webp':'hero-mobile.webp?v=3'));
-  const desktopSrc=asset(media+(holiday?'holiday-20261204-desktop-1120.webp':'hero-desktop.webp?v=3'));
+  const mobileSrc=asset(media+(holiday?'holiday-20261210-mobile-700.webp':'hero-mobile.webp?v=3'));
+  const desktopSrc=asset(media+(holiday?'holiday-20261210-desktop-1120.webp':'hero-desktop.webp?v=3'));
   const giftLinks=holiday&&gifts?`<div class="d2-home-gift-links">
    ${christmasDeadlines(now).length?`<a href="${esc(href)}#xg-delivery" data-store-home-link="delivery">${esc(feature.delivery)}</a>`:''}
    <a href="${esc(href)}#xg-email" data-store-home-link="digital-gifts">${esc(feature.digital)}</a>
   </div>`:'';
   return `<section class="wrap d2-home-hero d2-hero${holiday?' d2-hero-holiday':''} bw-raw" data-gift-dates="${holiday?christmasDeadlines(now).length:-1}" lang="${de?'de':'en'}">
    <figure class="d2-home-photo">
-    <picture><source media="(max-width:740px)" srcset="${esc(mobileSrc)}" width="${holiday?600:780}" height="${holiday?538:700}">
-     <img src="${esc(desktopSrc)}" alt="${esc(copy.alt)}" width="${holiday?1120:1600}" height="${holiday?630:900}" fetchpriority="high" decoding="async"></picture>
+    <picture><source media="(max-width:740px)" srcset="${esc(mobileSrc)}" width="${holiday?700:780}" height="${holiday?300:700}">
+     <img src="${esc(desktopSrc)}" alt="${esc(copy.alt)}" width="${holiday?1120:1600}" height="${holiday?700:900}" fetchpriority="high" decoding="async"></picture>
     <figcaption>${esc(feature.frame)}</figcaption>
    </figure>
    <div class="d2-home-copy">

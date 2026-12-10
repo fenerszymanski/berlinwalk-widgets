@@ -49,6 +49,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 10 Dec 2026 (Yusuf: "C olsun"): full-width holiday hero picture (holiday-20261210-desktop-1120.webp / -mobile-700.webp) and centered holiday framing.
+    if (['design2.js', 'storefront.css'].includes(value)) {
+      const holidayHeroAsset = new URL(value, base);
+      holidayHeroAsset.searchParams.set('v', 'holiday-hero-20261210-v1');
+      return holidayHeroAsset.href;
+    }
     // 10 Dec 2026 (owner decision: the multi-print saving is 2 prints 10 %, 3 or more 15 %, over the poster and digital file of the 1928, 1979, house and Berlin tree pages): the five files this change touched take one key, in front of every older key.
     // design2.js imports ys-de.js with the same key and the early module list below mirrors it, so the page and the dictionary stay one module instance. The two tree files inside tree-configurator.js (print-editor.js, berlin-tree.css) carry the key in its own import strings.
     if (['design2.js', 'storefront.css', 'ys-de.js', 'street-configurator-1979.js', 'tree-configurator.js'].includes(value)) {
