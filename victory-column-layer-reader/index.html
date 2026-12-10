@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victory Column Layer Reader</title>
+<meta name="description" content="Drag up Berlin's Victory Column from the granite base to the gilded Victoria, compare the 1873 column with the taller one rebuilt in 1939, and see how far it moved from the Königsplatz to the Großer Stern.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a2e; padding: 12px; }
+  .vc { border-radius: 16px; border: 1px solid #d6dcd2; background: #f7f6ef; overflow: hidden; }
+  .vc-head { padding: 18px 18px 4px; }
+  .vc-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .vc-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .vc-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
+  .vc-body { display: grid; grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.25fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 14px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 10px; }
+  .era { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .era { border: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .era label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.3; padding: 8px 8px; border-radius: 10px; border: 2px solid #c6cfc2; background: #fff; color: #1f2a2e; cursor: pointer; min-height: 44px; }
+  .era label:has(input:checked) { background: #FFE600; border-color: #1f2a2e; color: #1f2a2e; }
+  .era input { accent-color: #1B5E20; width: 16px; height: 16px; }
+  .era input:focus-visible, .lvl:focus-visible, .climb button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .climb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .climb button { font: inherit; font-size: 13px; font-weight: 800; padding: 10px 6px; border-radius: 10px; border: 2px solid #1B5E20; background: #1B5E20; color: #fff; cursor: pointer; min-height: 44px; }
+  .climb button.down { background: #fff; color: #1B5E20; }
+  .climb button:disabled { opacity: .4; cursor: default; }
+  .col-svg { width: 100%; height: 460px; display: block; cursor: pointer; background: linear-gradient(#e9f0f6, #f7f6ef 80%); border-radius: 12px; }
+  .hread { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; margin-top: 8px; font-size: 12.5px; font-weight: 700; }
+  .hread span { white-space: nowrap; }
+  .hread output { font-size: 20px; font-weight: 800; color: #1B5E20; }
+  .note { font-size: 11px; line-height: 1.45; color: #5a665c; margin-top: 6px; }
+  .card { border-radius: 12px; border: 2px solid #1B5E20; padding: 14px; background: #fbfdf8; }
+  .card .when { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: #C5E1A5; color: #123D18; }
+  .card .when.new { background: #FFE600; color: #123D18; }
+  .card h3 { font-family: 'Merriweather', Georgia, serif; font-size: 18px; line-height: 1.35; color: #1B5E20; margin: 8px 0 6px; }
+  .card p { font-size: 13px; line-height: 1.6; color: #2c383c; }
+  .card .look { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c6cfc2; font-size: 12.5px; line-height: 1.55; }
+  .card .look b { color: #1B5E20; }
+  .card .access { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #4b584d; }
+  .lvls { list-style: none; display: grid; gap: 4px; margin-top: 12px; }
+  .lvl { width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.35; padding: 8px 10px; border-radius: 9px; border: 1px solid #dde3da; background: #fff; color: #1f2a2e; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; }
+  .lvl[aria-current=true] { border-color: #1B5E20; background: #eef6e6; font-weight: 700; }
+  .lvl span:last-child { font-size: 11px; color: #5a665c; white-space: nowrap; }
+  .lvl .tag39 { font-size: 10px; font-weight: 800; background: #FFE600; color: #123D18; border-radius: 3px; padding: 1px 5px; margin-left: 4px; }
+  .map-wrap { margin-top: 12px; }
+  .map-svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #eef3e8; }
+  .map-cap { font-size: 12px; line-height: 1.55; color: #3c4a50; margin-top: 6px; }
+  .map-cap b { color: #1B5E20; }
+  @media (max-width: 640px) {
+    body { padding: 6px; }
+    .vc-body { grid-template-columns: 1fr; }
+    .col-svg { height: 380px; }
+    .vc-head h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="vc">
+  <div class="vc-head">
+    <span class="vc-kick">Großer Stern · Tiergarten</span>
+    <h1>Victory Column Layer Reader</h1>
+    <p>Climb the column one level at a time, from the granite base to the gilded Victoria, or tap a level on the drawing. Switch between the column unveiled on the Königsplatz in 1873 and the one rebuilt on the Großer Stern in 1939, and see which level you are looking at, when it was made and what to look for from the ground.</p>
+  </div>
+  <div class="vc-body">
+    <div class="panel">
+      <h2>The column, to scale</h2>
+      <fieldset class="era"><legend class="sr">Which version of the column</legend>
+        <label><input type="radio" name="era" value="1873"> 1873, Königsplatz</label>
+        <label><input type="radio" name="era" value="1939" checked> Since 1939, Großer Stern</label>
+      </fieldset>
+      <svg class="col-svg" id="col" viewBox="0 0 220 460" role="img" aria-label="Elevation of the Victory Column with the current level marked"></svg>
+      <div class="climb"><button type="button" class="down" id="down">Down one level</button><button type="button" id="up">Up one level</button></div>
+      <div class="hread"><span id="stepinfo">Level 1 of 9</span><output id="hout">0 to 7.5 m</output></div>
+      <p class="note">Totals from the Bundestag research service and the Mitte memorial plaque: 60.5 m in 1873, 66.9 m since 1939, Victoria 8.3 m. Heights of the levels in between are approximate.</p>
+    </div>
+    <div class="panel">
+      <h2>What you are looking at</h2>
+      <div class="card" id="card" aria-live="polite"></div>
+      <ul class="lvls" id="lvls"></ul>
+      <div class="map-wrap">
+        <h2 style="margin-top:14px">Where it stood</h2>
+        <svg class="map-svg" id="map" viewBox="0 0 400 240" role="img" aria-label="Map of the move from the Königsplatz to the Großer Stern"></svg>
+        <p class="map-cap" id="mapcap"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  // Level data. Totals are published figures; intermediate heights are approximate.
+  var LEVELS = [
+    { id: 'base', name: 'Granite base with four bronze reliefs', from: 0, to: 7.5, made: '1873, widened 1939', is39: false,
+      text: 'Red granite with four bronze reliefs: Düppel 1864, Königgrätz 1866, Sedan 1870 and the victory parade into Berlin on 16 June 1871. France had them removed in 1945; three went to Paris and came back in the 1980s.',
+      look: 'Walk round all four sides. The base you stand next to is wider than the 1873 one, because it was enlarged during the 1939 rebuild.',
+      access: 'Free, outside. Reach it through one of the four pedestrian tunnels.' },
+    { id: 'hall', name: 'Round colonnade with the glass mosaic', from: 7.5, to: 19, made: '1873, mosaic re-set 1939', is39: false,
+      text: 'A ring of columns modelled on Schinkel’s Große Neugierde at Glienicke. Inside runs a glass mosaic after Anton von Werner, made in the Salviati workshop in Venice, showing the war against France and the new empire.',
+      look: 'From outside you see the columns; the mosaic is on the inner wall, best seen on the way to the stairs.',
+      access: 'The hall is part of the paid climb.' },
+    { id: 'd1', name: 'First drum: cannon barrels, 1864 war', from: 19, to: 25.5, made: '1873', is39: false,
+      text: 'The lowest drum of the original shaft. Gilded barrels of captured guns sit in its flutes, trophies of the war against Denmark.',
+      look: 'Count upwards from the colonnade: this is drum one. Look for the gilded barrels, not garlands.',
+      access: 'Visible free from the ground.' },
+    { id: 'd2', name: 'Second drum: cannon barrels, 1866 war', from: 25.5, to: 32, made: '1873', is39: false,
+      text: 'The middle drum of the 1873 shaft, standing for the war against Austria. Again gilded captured barrels, about twenty per war.',
+      look: 'Same pattern as drum one: gilded barrels in every flute.',
+      access: 'Visible free from the ground.' },
+    { id: 'd3', name: 'Third drum: cannon barrels, 1870 and 1871 war', from: 32, to: 38.5, made: '1873', is39: false,
+      text: 'The top drum of the original column, standing for the war against France that ended with the founding of the German Empire.',
+      look: 'This is the last drum with barrels. Everything above it up to the capital is newer.',
+      access: 'Visible free from the ground.' },
+    { id: 'd4', name: 'Fourth drum: laurel garlands, added 1939', from: 38.5, to: 45, made: '1939', is39: true,
+      text: 'The drum the Nazi planners added when they moved the column for Speer’s East-West Axis: 6.5 metres of extra shaft. Its gilded laurel garlands imitate the barrels below from a distance.',
+      look: 'Garlands instead of barrels: that is how you spot 1939 on a 19th-century monument.',
+      access: 'Visible free from the ground; easier with a zoom lens.' },
+    { id: 'cap', name: 'Capital and viewing platform', from: 45, to: 51, made: '1873 design, raised 1939', is39: false,
+      text: 'An eagle frieze and capital carry the round platform, about 50 metres up after 285 steps. In 1873 it sat 6.5 metres lower.',
+      look: 'From the platform the Straße des 17. Juni runs dead straight to the Brandenburg Gate: the axis the column was moved for.',
+      access: 'Paid climb: EUR 4.50, reduced EUR 3.50, cash only (berlin.de, checked 10 Dec 2026).' },
+    { id: 'ped', name: 'Pedestal under the statue', from: 51, to: 58.6, made: '1873', is39: false,
+      text: 'The short drum above the platform that lifts Victoria clear of the railing.',
+      look: 'From the platform you stand right at her feet; from below this is where the gold starts.',
+      access: 'Seen from the platform.' },
+    { id: 'vic', name: 'Victoria, gilded bronze', from: 58.6, to: 66.9, made: '1873', is39: false,
+      text: 'Friedrich Drake’s statue, cast by Hermann Gladenbeck: about 8.3 metres tall and around 35 tonnes, with laurel wreath, field standard and eagle helmet. Berliners call her Goldelse.',
+      look: 'The gold reads from anywhere on the axis. Wim Wenders sat his angels on her shoulders in Wings of Desire.',
+      access: 'Visible free from anywhere on the axis.' }
+  ];
+  var ADDED = 6.4, D4 = LEVELS[5];
+  var era = '1939', currentStep = 0;
+  var svg = document.getElementById('col');
+  var NS = 'http://www.w3.org/2000/svg';
+  var TOP = 12, BOT = 448; // svg y for 66.9 m and 0 m
+  function total() { return era === '1939' ? 66.9 : 60.5; }
+  function levelsFor() {
+    if (era === '1939') return LEVELS;
+    return LEVELS.filter(function (l) { return !l.is39; }).map(function (l) {
+      var shift = l.from >= D4.to ? ADDED : 0;
+      return Object.assign({}, l, { from: l.from - shift, to: l.to - shift });
+    });
+  }
+  function y(m) { return BOT - (m / 66.9) * (BOT - TOP); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  function current(ls) { if (currentStep > ls.length - 1) currentStep = ls.length - 1; return ls[currentStep]; }
+  function drawColumn() {
+    svg.innerHTML = '';
+    var ls = levelsFor(), cur = current(ls);
+    // ground and scale
+    el('line', { x1: 8, x2: 212, y1: BOT, y2: BOT, stroke: '#7b8a6f', 'stroke-width': 2 });
+    [10, 20, 30, 40, 50, 60].forEach(function (m) {
+      el('line', { x1: 8, x2: 18, y1: y(m), y2: y(m), stroke: '#9aa59a', 'stroke-width': 1 });
+      var t = el('text', { x: 20, y: y(m) + 3.5, 'font-size': 10, fill: '#3f4b41' }); t.textContent = m + ' m';
+    });
+    if (era === '1873') {
+      var g = el('line', { x1: 60, x2: 205, y1: y(66.9), y2: y(66.9), stroke: '#b8c2b3', 'stroke-dasharray': '4 4' });
+      var gt = el('text', { x: 205, y: y(66.9) - 4, 'font-size': 11, 'font-weight': 700, fill: '#3f4b41', 'text-anchor': 'end' }); gt.textContent = 'today 66.9 m';
+    }
+    ls.forEach(function (l) {
+      var w, x, fill = '#d9d1bf', stroke = '#8f8670';
+      if (l.id === 'base') { w = era === '1939' ? 96 : 80; }
+      else if (l.id === 'hall') { w = 74; fill = '#e7e0cf'; }
+      else if (l.id.charAt(0) === 'd') { w = 34 - (+l.id.charAt(1)) * 2; fill = l.is39 ? '#efe4b0' : '#d9d1bf'; }
+      else if (l.id === 'cap') { w = 44; }
+      else if (l.id === 'ped') { w = 22; }
+      else { w = 30; fill = '#E3B23C'; stroke = '#9b7414'; }
+      x = 130 - w / 2;
+      var r = el('rect', { x: x, y: y(l.to), width: w, height: Math.max(1, y(l.from) - y(l.to)), fill: fill, stroke: l === cur ? '#1B5E20' : stroke, 'stroke-width': l === cur ? 3 : 1, rx: l.id === 'vic' ? 8 : 1 });
+      r.setAttribute('data-level', l.id);
+      r.addEventListener('click', function () { currentStep = ls.indexOf(l); render(); });
+      if (l.id.charAt(0) === 'd' && !l.is39) {
+        for (var k = 0; k < 3; k++) el('rect', { x: x + 4 + k * (w - 8) / 3, y: y(l.to) + 4, width: 3, height: y(l.from) - y(l.to) - 8, fill: '#C99A1E' });
+      }
+      if (l.is39) {
+        for (var j = 0; j < 3; j++) el('path', { d: 'M' + (x + 2) + ' ' + (y(l.to) + 8 + j * 9) + ' q' + (w / 4) + ' 6 ' + (w / 2 - 2) + ' 0 q' + (w / 4) + ' 6 ' + (w / 2 - 2) + ' 0', fill: 'none', stroke: '#C99A1E', 'stroke-width': 2 });
+        el('rect', { x: 130 + w / 2 + 16, y: (y(l.to) + y(l.from)) / 2 - 10, width: 70, height: 18, rx: 3, fill: '#FFE600' }); var tl = el('text', { x: 130 + w / 2 + 51, y: (y(l.to) + y(l.from)) / 2 + 3.5, 'font-size': 11, 'font-weight': 800, fill: '#123D18', 'text-anchor': 'middle' }); tl.textContent = '+6.5 m, 1939';
+      }
+    });
+    // marker
+    var my = y((cur.from + cur.to) / 2);
+    el('line', { x1: 60, x2: 100, y1: my, y2: my, stroke: '#1B5E20', 'stroke-width': 2 });
+    el('circle', { cx: 60, cy: my, r: 6, fill: '#FFE600', stroke: '#1B5E20', 'stroke-width': 2 });
+    return { ls: ls, cur: cur };
+  }
+  function drawCard(ls, cur) {
+    var c = document.getElementById('card');
+    c.innerHTML = '<span class="when' + (cur.is39 ? ' new' : '') + '">' + cur.made + '</span><h3>' + cur.name + '</h3><p>' + cur.text + '</p><p class="look"><b>Look for:</b> ' + cur.look + '</p><p class="access">' + cur.access + '</p>';
+    var list = document.getElementById('lvls'); list.innerHTML = '';
+    ls.slice().reverse().forEach(function (l) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'lvl'; b.setAttribute('aria-current', l === cur ? 'true' : 'false');
+      b.innerHTML = '<span>' + l.name + (l.is39 ? '<span class="tag39">1939</span>' : '') + '</span><span>' + l.from.toFixed(1) + '–' + l.to.toFixed(1) + ' m</span>';
+      b.addEventListener('click', function () { currentStep = ls.indexOf(l); render(); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  // map: Königsplatz site vs Großer Stern, equirectangular projection
+  var PTS = { old: [52.5183, 13.3725], now: [52.5145, 13.3501], gate: [52.5163, 13.3777], reich: [52.5186, 13.3762] };
+  function dist(a, b) { var R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180; var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2); return 2 * R * Math.asin(Math.sqrt(s)); }
+  function drawMap() {
+    var m = document.getElementById('map'); m.innerHTML = '';
+    var lon0 = 13.343, lon1 = 13.384, lat0 = 13.0, latTop = 52.5215, latBot = 52.5115;
+    var k = Math.cos(52.517 * Math.PI / 180);
+    function px(p) { return [20 + (p[1] - lon0) / (lon1 - lon0) * 360, 30 + (latTop - p[0]) / (latTop - latBot) * 180]; }
+    function add(tag, a) { var e = document.createElementNS(NS, tag); for (var q in a) e.setAttribute(q, a[q]); m.appendChild(e); return e; }
+    var a = px(PTS.now), g = px(PTS.gate), o = px(PTS.old), r = px(PTS.reich);
+    add('line', { x1: 10, y1: a[1] + (a[1] - g[1]) * 0.05, x2: g[0] + 6, y2: g[1], stroke: '#c9c2ae', 'stroke-width': 7, 'stroke-linecap': 'round' });
+    add('text', { x: 190, y: 172, 'font-size': 10.5, 'font-style': 'italic', fill: '#3f4b41', 'text-anchor': 'middle' }).textContent = 'Straße des 17. Juni';
+    add('rect', { x: r[0] - 7, y: r[1] - 6, width: 14, height: 12, fill: '#b7b1a3' });
+    add('text', { x: r[0] + 12, y: r[1] + 4, 'font-size': 10, 'font-weight': 700, fill: '#3c4a50' }).textContent = 'Reichstag';
+    for (var gi = 0; gi < 3; gi++) add('rect', { x: g[0] - 5 + gi * 4, y: g[1] - 7, width: 2.5, height: 14, fill: '#6f6855' });
+    add('text', { x: g[0] + 2, y: g[1] - 16, 'font-size': 10, 'font-weight': 700, fill: '#3c4a50', 'text-anchor': 'middle' }).textContent = 'Brandenburg Gate';
+    var oldOn = era === '1873';
+    var defs = add('defs', {}); var mk = document.createElementNS(NS, 'marker'); [['id','arr'],['viewBox','0 0 10 10'],['refX','9'],['refY','5'],['markerWidth','7'],['markerHeight','7'],['orient','auto-start-reverse']].forEach(function (kv) { mk.setAttribute(kv[0], kv[1]); }); var mp = document.createElementNS(NS, 'path'); mp.setAttribute('d', 'M0 0 L10 5 L0 10 z'); mp.setAttribute('fill', '#1B5E20'); mk.appendChild(mp); defs.appendChild(mk);
+    add('path', { 'marker-end': 'url(#arr)', d: 'M' + o[0] + ' ' + (o[1] - 8) + ' Q' + ((o[0] + a[0]) / 2) + ' ' + (Math.min(o[1], a[1]) - 75) + ' ' + (a[0] + 6) + ' ' + (a[1] - 8), fill: 'none', stroke: '#1B5E20', 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+    add('circle', { cx: o[0], cy: o[1], r: oldOn ? 8 : 6, fill: oldOn ? '#FFE600' : '#fff', stroke: '#1B5E20', 'stroke-width': 2 });
+    add('text', { x: o[0] - 12, y: o[1] + 8, 'font-size': 10, 'font-weight': 700, fill: '#123D18', 'text-anchor': 'end' }).textContent = 'Königsplatz 1873–1938';
+    add('circle', { cx: a[0], cy: a[1], r: oldOn ? 6 : 8, fill: oldOn ? '#fff' : '#FFE600', stroke: '#1B5E20', 'stroke-width': 2 });
+    add('text', { x: a[0] + 4, y: a[1] + 28, 'font-size': 10, 'font-weight': 700, fill: '#123D18', 'text-anchor': 'middle' }).textContent = 'Großer Stern since 1939';
+    var d = dist(PTS.old, PTS.now);
+    document.getElementById('mapcap').innerHTML = oldOn
+      ? 'In 1873 the column stood on the <b>Königsplatz</b>, today the lawn of the Platz der Republik. The Reichstag was built beside it only later, in the 1880s and 1890s.'
+      : 'In 1938 and 1939 it was taken down and rebuilt about <b>' + d.toFixed(1) + ' km</b> west, in the middle of the Großer Stern, as the centrepiece of the East-West Axis.';
+  }
+  function render() {
+    var res = drawColumn(); var ls = res.ls, cur = res.cur;
+    document.getElementById('hout').textContent = cur.from.toFixed(1) + ' to ' + cur.to.toFixed(1) + ' m';
+    document.getElementById('stepinfo').textContent = 'Level ' + (currentStep + 1) + ' of ' + ls.length + (era === '1873' ? ', column 60.5 m' : ', column 66.9 m');
+    document.getElementById('up').disabled = currentStep >= ls.length - 1;
+    document.getElementById('down').disabled = currentStep <= 0;
+    drawCard(ls, cur); drawMap();
+  }
+  document.getElementById('up').addEventListener('click', function () { currentStep++; render(); });
+  document.getElementById('down').addEventListener('click', function () { currentStep = Math.max(0, currentStep - 1); render(); });
+  document.querySelectorAll('input[name=era]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var ls0 = levelsFor(), id = ls0[currentStep] && ls0[currentStep].id;
+      era = r.value;
+      var ls1 = levelsFor(), idx = -1;
+      ls1.forEach(function (l, i) { if (l.id === id) idx = i; });
+      if (idx < 0) idx = Math.max(0, Math.min(currentStep - 1, ls1.length - 1));
+      currentStep = idx; render();
+    });
+  });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

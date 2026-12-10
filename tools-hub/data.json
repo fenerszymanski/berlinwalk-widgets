@@ -12520,6 +12520,38 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_b98660ffe18d453489c92d78ac0847af~mv2.png",
       "cmsItemId": "7bbbc7e9-895a-448b-9925-4c438f77a2fa"
+    },
+    {
+      "slug": "victory-column-layer-reader",
+      "title": "Victory Column Layer Reader",
+      "lead": "Climb Berlin's Victory Column level by level, from the granite base with its four reliefs to the gilded Victoria, switch between the 1873 column on the Königsplatz and the taller one rebuilt on the Großer Stern in 1939, and see which drum was added, what to look for from the ground and how far the column moved.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/victory-column-layer-reader/",
+      "embedHeight": 1250,
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 28,
+      "tags": [
+        "Victory Column",
+        "Siegessäule",
+        "Großer Stern",
+        "Tiergarten",
+        "Berlin history",
+        "Germania",
+        "Goldelse",
+        "Berlin landmarks"
+      ],
+      "aliases": [
+        "victory column history",
+        "siegessäule geschichte",
+        "why was the victory column moved",
+        "victory column fourth drum",
+        "victory column königsplatz",
+        "victory column reliefs"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_f95799fb591e4b90b00dec2a8a9708f5~mv2.png",
+      "cmsItemId": "fd088fa2-9876-418f-8211-14320eec39aa"
     }
   ],
   "hubCategories": [

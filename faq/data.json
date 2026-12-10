@@ -15413,5 +15413,35 @@
         "a": "Yes. From grade **4** you apply again, **three months** before the school year starts, and pay a contribution that depends on your income."
       }
     ]
+  },
+  "victory-column-history": {
+    "title": "Victory Column History - FAQ",
+    "subtitle": "What moved, what was added and what the column is about.",
+    "items": [
+      {
+        "q": "When was the Victory Column built?",
+        "a": "It was designed by Heinrich Strack after the war against Denmark in **1864** and unveiled on **2 September 1873**, the third anniversary of the battle of Sedan. By then Prussia had also beaten Austria and France."
+      },
+      {
+        "q": "Where did the Victory Column originally stand?",
+        "a": "On the **Königsplatz**, today the lawn of the Platz der Republik in front of the Reichstag. It stood there for **65 years** until it was moved in 1938 and 1939."
+      },
+      {
+        "q": "Why was the Victory Column moved?",
+        "a": "It was moved for the Nazi plans for a monumental **East-West Axis** through the Tiergarten, part of the Germania scheme. It was rebuilt in the middle of the **Großer Stern**, about **1.6 km** west, and finished on **19 April 1939**."
+      },
+      {
+        "q": "What was added to the Victory Column in 1939?",
+        "a": "A **fourth drum, 6.5 metres** high, which raised the monument from about **60.5 m** to **66.9 m**. The base was widened too. The new drum has **gilded laurel garlands**, while the three older drums carry captured **cannon barrels**."
+      },
+      {
+        "q": "What happened to the reliefs on the base?",
+        "a": "France had the four bronze reliefs removed in **1945**. Three went to Paris and came back in the **1980s**, the last for Berlin's 750th anniversary in **1987**. According to the Mitte district's memorial plaque, the relief of the war against Austria never left Berlin."
+      },
+      {
+        "q": "How much does it cost to climb the Victory Column?",
+        "a": "Adults **EUR 4.50**, reduced **EUR 3.50**, **cash only**, for **285 steps** with no lift. In winter it opens **9:30 to 17:30** and it is **closed on 24 December** (berlin.de, checked 10 December 2026)."
+      }
+    ]
   }
 }
