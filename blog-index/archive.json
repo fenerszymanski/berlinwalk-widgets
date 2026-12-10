@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-10T04:33:41.891Z",
+  "updatedAt": "2026-12-10T09:38:38.238Z",
   "source": "Wix Blog API",
-  "totalPosts": 495,
+  "totalPosts": 496,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Victory Column History: What Moved, What Was Added and How to Spot It",
+      "slug": "victory-column-history",
+      "path": "/post/victory-column-history",
+      "url": "https://www.berlinwalk.com/post/victory-column-history",
+      "excerpt": "The Victory Column you see is not the one unveiled in 1873. It stood in front of the Reichstag, was moved in 1939 and grew a fourth drum. Here is how to read it from the ground.",
+      "category": "Berlin History",
+      "categorySlug": "berlin-history",
+      "topic": "free-budget",
+      "topicLabel": "Free & Budget",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-10T09:35:51.912Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "alt": "A bird's eye view of the Victory Column with its gilded statue in the middle of the Großer Stern roundabout, surrounded by the green trees of the Tiergarten",
+      "relatedToolSlug": "victory-column-layer-reader"
+    },
     {
       "title": "Berlin School Holidays 2027: Who Covers the 66 Days Without School",
       "slug": "berlin-school-holidays-2027",

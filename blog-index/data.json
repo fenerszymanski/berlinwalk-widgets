@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-10T04:33:41.891Z",
+  "updatedAt": "2026-12-10T09:38:38.238Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 495,
-  "toolsTotal": 412,
+  "totalPosts": 496,
+  "toolsTotal": 413,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -298,23 +298,6 @@
       "relatedToolSlug": "berlin-landmarks-map"
     },
     {
-      "title": "5 Best Döner Kebab Spots in Berlin You Need to Try",
-      "slug": "5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
-      "path": "/post/5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
-      "url": "https://www.berlinwalk.com/post/5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
-      "excerpt": "Discover the 5 best döner kebab spots in Berlin — from cult Gemüse Kebab stands to top-rated yaprak döner shops locals swear by. If you want the most delicious kebab in the city, these places are worth the trip.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "food-nightlife",
-      "topicLabel": "Food & Nightlife",
-      "readTime": "6 min read",
-      "publishedDate": "2026-03-14T19:02:16.557Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_f6946ba54fe44a2ba5ca74e810732917~mv2.jpeg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/DonerBerlin.jpeg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_f6946ba54fe44a2ba5ca74e810732917~mv2.jpeg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/DonerBerlin.jpeg",
-      "alt": "Berlin döner kebab in flatbread with grilled vegetables, chicken meat, fresh salad and garlic sauce",
-      "relatedToolSlug": "berlin-doner-order-builder"
-    },
-    {
       "title": "Best Christmas Markets in Berlin 2026: Which Ones Are Actually Worth It",
       "slug": "best-christmas-markets-berlin-2026",
       "path": "/post/best-christmas-markets-berlin-2026",
@@ -330,6 +313,23 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_f8ac892c6dfd4b5eb74c6252ca2ee8a2~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/gendarmenmarkt.jpg",
       "alt": "WeihnachtsZauber Gendarmenmarkt under the winter lights",
       "relatedToolSlug": "christmas-markets-map"
+    },
+    {
+      "title": "5 Best Döner Kebab Spots in Berlin You Need to Try",
+      "slug": "5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
+      "path": "/post/5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
+      "url": "https://www.berlinwalk.com/post/5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
+      "excerpt": "Discover the 5 best döner kebab spots in Berlin — from cult Gemüse Kebab stands to top-rated yaprak döner shops locals swear by. If you want the most delicious kebab in the city, these places are worth the trip.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "food-nightlife",
+      "topicLabel": "Food & Nightlife",
+      "readTime": "6 min read",
+      "publishedDate": "2026-03-14T19:02:16.557Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_f6946ba54fe44a2ba5ca74e810732917~mv2.jpeg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/DonerBerlin.jpeg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_f6946ba54fe44a2ba5ca74e810732917~mv2.jpeg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/DonerBerlin.jpeg",
+      "alt": "Berlin döner kebab in flatbread with grilled vegetables, chicken meat, fresh salad and garlic sauce",
+      "relatedToolSlug": "berlin-doner-order-builder"
     }
   ],
   "shelves": [
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Victory Column History: What Moved, What Was Added and How to Spot It",
+      "slug": "victory-column-history",
+      "path": "/post/victory-column-history",
+      "url": "https://www.berlinwalk.com/post/victory-column-history",
+      "excerpt": "The Victory Column you see is not the one unveiled in 1873. It stood in front of the Reichstag, was moved in 1939 and grew a fourth drum. Here is how to read it from the ground.",
+      "category": "Berlin History",
+      "categorySlug": "berlin-history",
+      "topic": "free-budget",
+      "topicLabel": "Free & Budget",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-10T09:35:51.912Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "alt": "A bird's eye view of the Victory Column with its gilded statue in the middle of the Großer Stern roundabout, surrounded by the green trees of the Tiergarten",
+      "relatedToolSlug": "victory-column-layer-reader"
+    },
+    {
       "title": "Berlin School Holidays 2027: Who Covers the 66 Days Without School",
       "slug": "berlin-school-holidays-2027",
       "path": "/post/berlin-school-holidays-2027",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_9d19ac9bcdc248e4b004910d777265b5~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mauerpark-path-tv-tower-cover.jpg",
       "alt": "A sunlit path through Mauerpark in Berlin between tall poplars and shrubs, with the TV Tower and a church spire in the distance",
       "relatedToolSlug": "mauerpark-ground-layers"
-    },
-    {
-      "title": "Mehringplatz Berlin: Why the Ring at the End of Friedrichstraße Looks Like This",
-      "slug": "mehringplatz-berlin",
-      "path": "/post/mehringplatz-berlin",
-      "url": "https://www.berlinwalk.com/post/mehringplatz-berlin",
-      "excerpt": "The round square above Hallesches Tor is older than almost anything around it. Here is why it is a ring, what the column in the middle marks, and the one direction where the view still runs on.",
-      "category": "Living in Berlin",
-      "categorySlug": "living-in-berlin",
-      "topic": "living-in-berlin",
-      "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-11-30T09:39:29.851Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mehringplatz-square-2024-cover.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_04c3b12e861e486ca21eaf935f81375a~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mehringplatz-square-2024-cover.jpg",
-      "alt": "Mehringplatz in Kreuzberg in May 2024, a wide paved square with the Peace Column in the middle, the U-Bahn entrance and painted murals on the surrounding housing",
-      "relatedToolSlug": "mehringplatz-ring-dial"
     }
   ],
   "allPosts": [
+    {
+      "title": "Victory Column History: What Moved, What Was Added and How to Spot It",
+      "slug": "victory-column-history",
+      "path": "/post/victory-column-history",
+      "url": "https://www.berlinwalk.com/post/victory-column-history",
+      "excerpt": "The Victory Column you see is not the one unveiled in 1873. It stood in front of the Reichstag, was moved in 1939 and grew a fourth drum. Here is how to read it from the ground.",
+      "category": "Berlin History",
+      "categorySlug": "berlin-history",
+      "topic": "free-budget",
+      "topicLabel": "Free & Budget",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-10T09:35:51.912Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
+      "alt": "A bird's eye view of the Victory Column with its gilded statue in the middle of the Großer Stern roundabout, surrounded by the green trees of the Tiergarten",
+      "relatedToolSlug": "victory-column-layer-reader"
+    },
     {
       "title": "Berlin School Holidays 2027: Who Covers the 66 Days Without School",
       "slug": "berlin-school-holidays-2027",
