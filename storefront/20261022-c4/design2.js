@@ -320,7 +320,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const twin=poster?model?.getTwin(product):null;
   const typeLine=this.d2text(p.typeLine||'');
   const type=product.apparelKind==='hoodie'?this.cardType(product,model)
-   :poster?this.d2text(twin?'Printed / Digital':isDigital(product)?'Digital file':'Printed poster')
+   :poster?(product.id==='berlin-tree-poster'?displayName(this.campaignGerman()?'Gerahmter Druck':'Framed print'):this.d2text(twin?'Printed / Digital':isDigital(product)?'Digital file':'Printed poster'))
    :this.d2explore(product)?typeLine.replace(/ · ENGLISCH$/,''):typeLine;
   const art={...p,imageFit:product.source==='external'||poster?'contain':p.imageFit};
   const tile=href?this.tile(art):this.tile({...art,productUrl:null}).replace(' href="#"','');
@@ -385,6 +385,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  // (picture left, text right; one column on phones). Its own block, so the two-by-two grid and its equal heights stay as they were.
  // The tree as a small card on shelves and in Similar designs: short name, a place line that says what it is, the 3:4 example print in the page's language,
  // and one price like its neighbours (the digital twin stays a format on its own page; without this the card drew "Printed / Digital" and two price lines).
+ // 10 Dec 2026 (framed-only release, Yusuf: "Evet, bul ve ekle"): the tree card's type line says "Framed print" / "Gerahmter Druck" in card(), not "Printed poster".
  P.d2treeCard=function(p){return {...p,image:treeSample(this.campaignGerman()),name:this.d2text('Your Berlin Tree'),place:this.d2text('A real street tree from your birth year'),alternativeProductId:undefined};};
  P.d2treeFeature=function(model){
   const p=model.products.find(x=>x.id==='berlin-tree-poster');

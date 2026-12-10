@@ -49,6 +49,14 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 10 Dec 2026 (Yusuf: "Evet, bul ve ekle"): a disabled presentation row no longer hides an enabled row of the same Wix product, so the
+    // Your Berlin Tree card is back on the listings and shelves; design2.js gives that card the type line "Framed print" / "Gerahmter Druck".
+    // The two files this change touched take one key, in front of every older key (design2.js still imports ys-de.js with its own key).
+    if (['catalog-layer.js', 'design2.js'].includes(value)) {
+      const treeCardAsset = new URL(value, base);
+      treeCardAsset.searchParams.set('v', 'tree-card-list-20261210-v1');
+      return treeCardAsset.href;
+    }
     if (['data/presentation.json', 'data/de-store.json', 'data/sized-media.json'].includes(value)) {
       const boxiToteAsset = new URL(value, base);
       boxiToteAsset.searchParams.set('v', 'boxi-tote-set-20261210-v1');

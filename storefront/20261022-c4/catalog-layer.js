@@ -112,7 +112,11 @@ function match(product, rule = {}) {
 // Wix V1 and the native product object from the public SSR read share these fields.
 // The caller may query all categories once; adding a category does not add an independent price list.
 export function adaptWixProducts(nativeProducts, presentation = []) {
-  const meta = new Map(presentation.map(item => [item.wixProductId, item]));
+  // 10 Dec 2026: two presentation rows may name the same Wix product (Your Berlin Tree: the selling row `berlin-tree-poster` and the retired,
+  // disabled `berlin-tree-framed` both name the framed print 1ee96867). The later row used to win, so the disabled row took the card off every
+  // listing. A disabled row never replaces an enabled one; otherwise the later row still wins, as before.
+  const meta = new Map();
+  for (const item of presentation) { const held = meta.get(item.wixProductId); if (!held || held.enabled === false || item.enabled !== false) meta.set(item.wixProductId, item); }
   return list(nativeProducts).map(native => {
     const wixProductId = first(native.id, native._id);
     const item = meta.get(wixProductId) || {};
