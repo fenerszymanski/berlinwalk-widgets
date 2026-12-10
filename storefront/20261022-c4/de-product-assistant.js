@@ -166,14 +166,14 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
       id: 'tree-single-sale',
       label: 'Einzelverkauf & 48-Std.-Reservierung',
       answerDe:
-        'Jeder Baum kommt nur auf eine einzige Bestellung (über alle Formate hinweg). Beim Hinzufügen zum Warenkorb oder per E-Mail-Merken ist er 48 Stunden reserviert; nach Kauf verschwindet er aus der Suche.',
+        'Jeder Baum kommt nur auf eine einzige Bestellung. Beim Hinzufügen zum Warenkorb oder per E-Mail-Merken ist er 48 Stunden reserviert; nach Kauf verschwindet er aus der Suche.',
     },
     { id: 'tree-delivery', label: 'Lieferzeit & Weihnachten', answerDe: deliveryAnswer },
     {
       id: 'tree-prices',
-      label: 'Größe, Farben & Preise',
+      label: 'Größe, Rahmen & Preise',
       answerDe:
-        'Alle Varianten sind 30 × 40 cm: Druck ohne Rahmen 29,90 €–49,90 €, gerahmt (Schwarz, Weiß oder Naturholz) 69,90 € (Premium) / 99,90 € (Fine Art), digitale Datei (JPG + PDF) 14,90 €.\nFarbthemes: Dunkelgrün oder Creme.',
+        'Den Baumdruck gibt es nur gerahmt: 30 × 40 cm im Echtholzrahmen (Naturholz), 79,90 € auf Premium matt oder 109,90 € auf Fine Art.\nFarbthemes: Dunkelgrün oder Creme.',
     },
     ...commonTail,
   ];

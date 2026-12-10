@@ -8,20 +8,20 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=ys-multi-10pct-20261210-v1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=tree-wood-only-20261210-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
-const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
-  : location.pathname.replace(/\/$/,'').endsWith('-framed-print') ? 'framed' : 'poster';
+// 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): the tree is sold only as a framed print in a natural wood frame, whichever of the three addresses opened the page.
+const pageFormat = () => 'framed';
 const T = {
   en: {
     change:"Change year or district", sampleCaption:"Example print", about:'About this tree',
     compactLead:'A Berlin tree from your birth year, printed with your name.',
     introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
     heroLabel:'Choose an example view', heroDark:'Close-up: Dark', heroCream:'Close-up: Cream', heroDarkShort:'Dark', heroCreamShort:'Cream',
-    heroBadge:'30 × 40 cm · Natural wood frame', instant:'Instant free preview', trust:['Real Berlin tree register data','Great for birthdays and births','Exact map spot by email'],
-    title:'Your Berlin Tree', kicker:'Personalised Berlin wall print · 30\u00a0×\u00a040\u00a0cm',
-    lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a print with your name, its leaf and a map of its spot.",
+    heroBadge:'30 × 40 cm · Real wood frame', instant:'Instant free preview', trust:['Real Berlin tree register data','Great for birthdays and births','Exact map spot by email'],
+    title:'Your Berlin Tree', kicker:'Personalised framed Berlin print · 30\u00a0×\u00a040\u00a0cm',
+    lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a framed print with your name, its leaf and a map of its spot.",
     planted:year=>`Planted in ${year}`, skip:'Skip', customise:'Customise your print',
     grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
     year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
@@ -29,9 +29,8 @@ const T = {
     round:'For older trees the register often rounds the year.', mailCta:"Email me the tree location", mailHeading:"Save your tree for later", mailLead:"I’ll reserve this tree for you for 48 hours and email you its exact location and a link back to your print. The print link works for 30 days. No purchase required.",
     email:'Email address', send:"Reserve my tree & email the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
-    fileNote:'30 × 40 cm PDF and JPG, sent by email after payment.',
-    multi:'2 prints 10% off · 3 or more 15%. Taken off in the cart.',   // 10 Dec 2026: unframed prints and digital files only (hidden for the framed format, see print-editor.js)
-    poster:'Unframed print', framed:'Framed print', digital:'Digital file', black:'Black', white:'White', natural:'Natural wood',
+    multi:'2 prints 10% off · 3 or more 15%. Taken off in the cart.',   // 10 Dec 2026: unframed prints and digital files only; the tree is framed only now, so print-editor.js never shows this line
+    formatLine:'Framed print · Natural real-wood frame',
     add:'Add to cart', map:'Open the map', date:'Tree register as of', stats:['Height','Trunk girth','Crown width'],
     genusMissing:'Genus unrecorded', districtEmpty:'There’s no entry for that year in this district.', berlinEmpty:'There are no Berlin entries for that year.', searchBerlin:'Search all of Berlin',
     chooseStreet:'Select a street from the list, including its district.', wait:'Looking in the register…', unavailable:'I couldn’t read the tree register. Please try again.',
@@ -42,7 +41,7 @@ const T = {
     held:"This tree is reserved by someone else. I’ll look for another from the same year and district.",
     noFree:"I couldn't find another available tree for that year and district.",
     exclusiveQ:'Can someone else order this tree?',
-    exclusiveA:'Each tree goes on one order only, whether you choose an unframed print, a framed print or a digital file. Once the order is paid, I take the tree out of the search. The tree itself stays where it grows in Berlin.',
+    exclusiveA:'Each tree goes on one order only. Once the order is paid, I take the tree out of the search. The tree itself stays where it grows in Berlin.',
     ownQ:'Is the tree mine after I order?',
     ownA:'No. The print is a personal keepsake of a tree listed in Berlin\'s public tree register. It gives you no ownership, sponsorship or other right to the tree. The tree stands on public land and the district office looks after it, so please don\'t attach anything to it. I am independent and not connected to the city or the register.',
     ownLink:'Store terms, section 6b',
@@ -52,14 +51,14 @@ const T = {
     named:(a,b)=>`${a} of ${b} trees on this street are listed with that planting year.`, dist:n=>`About ${n} m from your street`,
     dated:y=>`Listed in Berlin’s tree register with planting year ${y}.`, multiple:"The register is public, so other people can find this tree too. The print carries the name you choose.",
     sourceQuestion:'Where do the tree records and leaf illustrations come from?', sourceAnswer:'The planting year, location and measurements come from the Berlin Tree Register. I used AI to create the leaf illustrations and checked their shapes against historical botanical plates.', sourceLink:'See the sources',
-    gallery:'Print gallery', watch:'Watch the film', productFilm:'Product film', room:'On the wall', roomFilm:'Room video', roomNote:'Room visualisation of a 30 × 40 cm print. The frame is included only with the framed option.',
+    gallery:'Print gallery', watch:'Watch the film', productFilm:'Product film', room:'On the wall', roomFilm:'Room video', roomNote:'Room visualisation of a 30 × 40 cm print in a real wood frame.',
     darkArt:'Dark green print with a sweetgum leaf and Treptower Park', lightArt:'Cream print with a linden leaf and Forster Straße',
     wallArt:'Dark green 30 × 40 cm print in a natural wood frame above a sideboard',
     howTitle:'How it works',
     steps:[
       ['Enter a birth year', "I look for a tree listed in Berlin’s tree register with that planting year. Search all of Berlin or pick a district."],
       ['Add a name', 'Preview the print with your chosen name in dark green or cream.'],
-      ['Order your print', 'Unframed, framed or as a digital file. The print shows where your tree is listed, with its coordinates.'],
+      ['Order your print', 'Your print comes in a real wood frame, 30 × 40 cm. It shows where your tree is listed, with its coordinates.'],
     ],
     printTitle:'What’s on your print', printHelp:'Select a number or a card to see where each detail appears.',
     details:[
@@ -71,7 +70,6 @@ const T = {
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
     secureCheckout:'Secure checkout',
     physicalTrust:'Free shipping (Germany, EU, UK & US) · Faulty prints replaced free.',
-    digitalTrust:'Digital PDF & JPG (300 ppi) sent by email · Nothing shipped · 14-day right of withdrawal before delivery.',
     makerTitle:'Made in Berlin by me, Yusuf',
     makerSub:'Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a>',
     gpsrQ:'Seller & product safety (GPSR)',
@@ -81,10 +79,10 @@ const T = {
     change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
     introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
     heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
-    heroBadge:'30 × 40 cm · Naturholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
-    title:'Dein Berliner Baum', kicker:'Personalisierter Berlin-Wanddruck · 30\u00a0×\u00a040\u00a0cm',
+    heroBadge:'30 × 40 cm · Echtholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
+    title:'Dein Berliner Baum', kicker:'Personalisierter gerahmter Berlin-Druck · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'Ein Berliner Baum aus deinem Geburtsjahr. Dein Name auf dem Druck.',
-    lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts.',
+    lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen gerahmten Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts.',
     planted:year=>`Gepflanzt ${year}`, skip:'Überspringen', customise:'Gestalte deinen Druck',
     grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
     year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
@@ -93,9 +91,8 @@ const T = {
     email:'E-Mail-Adresse', send:"Baum reservieren & Karte erhalten", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
     papers:{'Premium Matte':'Premium matt','Classic Matte':'Klassisch matt','Museum-Quality Matte':'Matt in Museumsqualität','Premium Semi-Gloss':'Premium seidenglänzend','Classic Semi-Gloss':'Klassisch seidenglänzend','Fine Art':'Fine Art'},
-    fileNote:'PDF und JPG in 30 × 40 cm, per E-Mail nach der Zahlung.',
     multi:'2 Drucke 10\u00a0% günstiger · ab 3 Drucke 15\u00a0%. Wird im Warenkorb abgezogen.',
-    poster:'Druck ohne Rahmen', framed:'Gerahmter Druck', digital:'Digitale Datei', black:'Schwarz', white:'Weiß', natural:'Naturholz',
+    formatLine:'Gerahmter Druck · Echtholzrahmen in Natur',
     add:'In den Warenkorb', map:'Karte öffnen', date:'Baumkataster, Stand', stats:['Höhe','Stammumfang','Kronenbreite'],
     genusMissing:'Gattung nicht erfasst', districtEmpty:'Für dieses Jahr gibt es in diesem Bezirk keinen Eintrag.', berlinEmpty:'Für dieses Jahr gibt es in Berlin keinen Eintrag.', searchBerlin:'Ganz Berlin durchsuchen',
     chooseStreet:'Wähle die Straße mit dem passenden Bezirk aus der Liste.', wait:'Ich suche im Baumkataster…', unavailable:'Das Baumkataster war nicht erreichbar. Versuch es noch einmal.',
@@ -106,7 +103,7 @@ const T = {
     held:"Dieser Baum ist für jemand anderen reserviert. Ich suche einen weiteren aus demselben Jahr und Bezirk.",
     noFree:"Für dieses Jahr und diesen Bezirk habe ich keinen weiteren verfügbaren Baum gefunden.",
     exclusiveQ:'Kann jemand anderes diesen Baum bestellen?',
-    exclusiveA:'Jeder Baum kommt nur auf eine Bestellung, ob ungerahmter Druck, gerahmter Druck oder Datei. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Der Baum selbst bleibt, wo er in Berlin wächst.',
+    exclusiveA:'Jeder Baum kommt nur auf eine Bestellung. Sobald die Bestellung bezahlt ist, nehme ich den Baum aus der Suche. Der Baum selbst bleibt, wo er in Berlin wächst.',
     ownQ:'Gehört mir der Baum nach der Bestellung?',
     ownA:'Nein. Der Druck ist ein persönliches Erinnerungsstück an einen Baum aus dem öffentlichen Berliner Baumkataster. Du erhältst kein Eigentum, keine Patenschaft und kein anderes Recht an dem Baum. Er steht auf öffentlichem Grund und das Bezirksamt pflegt ihn, also bitte nichts daran befestigen. Ich bin unabhängig und stehe in keiner Verbindung zur Stadt oder zum Kataster.',
     ownLink:'AGB, Abschnitt 6b',
@@ -116,14 +113,14 @@ const T = {
     named:(a,b)=>`${a} von ${b} Bäumen in dieser Straße sind mit diesem Pflanzjahr erfasst.`, dist:n=>`Etwa ${n} m von deiner Straße entfernt`,
     dated:y=>`Im Berliner Baumkataster mit Pflanzjahr ${y} erfasst.`, multiple:"Das Kataster ist öffentlich, auch andere können diesen Baum finden. Auf dem Druck steht der Name, den du wählst.",
     sourceQuestion:'Woher stammen die Baumdaten und die Blattillustrationen?', sourceAnswer:'Pflanzjahr, Standort und Maße stammen aus dem Berliner Baumkataster. Die Blattillustrationen habe ich mit KI erstellt und anhand historischer botanischer Tafeln geprüft.', sourceLink:'Zu den Quellen',
-    gallery:'Bilder zum Druck', watch:'Film ansehen', productFilm:'Produktfilm', room:'An der Wand', roomFilm:'Raumvideo', roomNote:'Raumansicht mit einem Druck in 30 × 40 cm. Der Rahmen gehört nur zur gerahmten Ausführung.',
+    gallery:'Bilder zum Druck', watch:'Film ansehen', productFilm:'Produktfilm', room:'An der Wand', roomFilm:'Raumvideo', roomNote:'Raumansicht mit einem Druck in 30 × 40 cm im Echtholzrahmen.',
     darkArt:'Dunkelgrüner Druck mit Amberbaumblatt und Treptower Park', lightArt:'Cremefarbener Druck mit Lindenblatt und Forster Straße',
     wallArt:'Dunkelgrüner Druck in 30 × 40 cm im Naturholzrahmen über einem Sideboard',
     howTitle:'So funktioniert’s',
     steps:[
       ['Geburtsjahr eingeben', 'Ich suche im Berliner Baumkataster einen Baum mit diesem Pflanzjahr. Du kannst ganz Berlin oder einen Bezirk wählen.'],
       ['Namen hinzufügen', 'Sieh dir den Druck mit deinem Wunschnamen in Dunkelgrün oder Creme an.'],
-      ['Druck bestellen', 'Ohne Rahmen, gerahmt oder als digitale Datei. Der Druck zeigt, wo dein Baum im Kataster erfasst ist, und nennt die Koordinaten.'],
+      ['Druck bestellen', 'Dein Druck kommt im Echtholzrahmen, 30 × 40 cm. Er zeigt, wo dein Baum im Kataster erfasst ist, und nennt die Koordinaten.'],
     ],
     printTitle:'Das steht auf deinem Druck', printHelp:'Wähle eine Zahl oder eine Karte, um das Detail auf dem Druck zu sehen.',
     details:[
@@ -135,7 +132,6 @@ const T = {
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
     secureCheckout:'Sichere Zahlung',
     physicalTrust:'Kostenloser Versand (DE, EU, UK & USA) · Kostenloser Ersatz bei Mängeln.',
-    digitalTrust:'Digitale Datei (PDF & JPG, 300 ppi) per E-Mail · Kein Versand · 14-tägiges Widerrufsrecht bis zur Bereitstellung.',
     makerTitle:'Von mir in Berlin gestaltet – Yusuf',
     makerSub:'Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a>',
     gpsrQ:'Anbieter & Produktsicherheit (GPSR)',
@@ -250,11 +246,10 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <form data-bt-gift-form id="bt-print-form">
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
-        <label for="bt-format">${t.format}</label><select id="bt-format" name="format"></select>
+        <p class="bt-date" data-bt-format-line>${t.formatLine}</p>
+        <select id="bt-format" name="format" hidden aria-hidden="true" tabindex="-1"></select><select id="bt-frame" name="frame" hidden aria-hidden="true" tabindex="-1"></select>
         <p class="bt-date" data-bt-size-wrap>${t.size} · 30 × 40 cm</p>
-        <div data-bt-frame-wrap><label for="bt-frame">${t.frame}</label><select id="bt-frame" name="frame"></select></div>
         <div data-bt-paper-wrap><label for="bt-paper">${t.paper}</label><select id="bt-paper" name="paper"></select></div>
-        <p data-bt-file-note hidden>${t.fileNote}</p>
         <p data-bt-price class="bt-price" role="status">${t.waitFormat}</p>
         <button class="bt-primary" type="submit" disabled>${t.add}</button>
         <p class="bt-multi-line" data-bt-multi-line hidden>${t.multi}</p>
@@ -263,7 +258,6 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <div class="bt-trust-card" data-bt-trust>
         ${paymentChips ? `<div class="bt-pay-row"><strong>${t.secureCheckout}</strong><div class="bt-pay-marks">${paymentChips}</div></div>` : ''}
         <p class="bt-trust-line" data-bt-trust-physical>${t.physicalTrust}</p>
-        <p class="bt-trust-line" data-bt-trust-digital hidden>${t.digitalTrust}</p>
       </div>
       <div class="bt-maker" data-bt-maker>
         <img src="${makerSrc}" alt="${german ? 'Yusuf, der Berliner Stadtführer hinter Walk of Berlin' : 'Yusuf, the Berlin guide behind Walk of Berlin'}" width="44" height="44" loading="lazy" decoding="async">
@@ -610,7 +604,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=ys-multi-10pct-20261210-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-wood-only-20261210-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,

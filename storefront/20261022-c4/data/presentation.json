@@ -13241,13 +13241,12 @@
   },
   {
     "id": "berlin-tree-poster",
-    "wixProductId": "5c17c7f9-fc58-4004-b499-e6f359e6bab7",
-    "name": "Your Berlin Tree, Personalised Print",
+    "wixProductId": "1ee96867-9969-4bf4-ace5-8807b8b7362d",
+    "name": "Your Berlin Tree, Framed Print",
     "place": "Berlin",
     "image": "berlin-tree-card.jpg",
     "alt": "Personalised Berlin tree print with a sweetgum leaf and a map of trees",
-    "alternativeProductId": "af75397e-0108-0800-28ca-ed67356534a8",
-    "typeLine": "PERSONALISED PRINT · 30 × 40 CM",
+    "typeLine": "PERSONALISED PRINT · NATURAL WOOD FRAME · 30 × 40 CM",
     "group": "berlin-tree-personalised",
     "gallery": [
       {
@@ -13266,7 +13265,7 @@
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
     "enabled": true,
-    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
+    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a framed print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. It comes in a real wood frame, 30 × 40 cm. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {
     "id": "berlin-tree-framed",
@@ -13293,7 +13292,7 @@
     ],
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
-    "enabled": true,
+    "enabled": false,
     "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {
@@ -13322,7 +13321,7 @@
     ],
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
-    "enabled": true,
+    "enabled": false,
     "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {

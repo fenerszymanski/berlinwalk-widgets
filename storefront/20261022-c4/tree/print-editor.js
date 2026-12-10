@@ -1,4 +1,4 @@
-import {APPROVED_DESIGN,encodeTreeMatch,FRAMES,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
+import {APPROVED_DESIGN,encodeTreeMatch,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
 import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs';
 
 export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate,compact=()=>false}) {
@@ -8,27 +8,28 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   const currency=(locale,amount,code)=>new Intl.NumberFormat(locale,{style:'currency',currency:code||'EUR'}).format(amount);
   let selection,printState,leavesPromise,inCart=false,rendered=false,mailEntry=false,previewTicket=0,selectionTicket=0;
   let inventoryKey='', linkProof, onConflict;
+  // 10 Dec 2026 (owner decision): the tree is sold only as a framed print in a natural wood frame, two papers. The format and frame selects stay in the form
+  // (hidden, one option each) so the order code reads the same fields; the page shows the choice as plain text. Whatever the catalogue still lists
+  // (unframed print, digital file, black or white frame) is ignored here, so an old catalogue state shows the same page.
+  const ONLY_FORMAT='framed', ONLY_FRAME='Natural wood';
   function chosen() {
-    const rows=treeFormat(app().variants(),formats.value);
-    if(formats.value==='digital')return rows[0];
-    return rows.find(row=>row.choices.Paper===papers.value&&
-      (formats.value!=='framed'||row.choices.Frame===frames.value));
+    const rows=treeFormat(app().variants(),ONLY_FORMAT);
+    return rows.find(row=>row.choices.Paper===papers.value&&row.choices.Frame===ONLY_FRAME);
   }
   const delivery=$('[data-bt-delivery]');
-  // DE Posterflow: production, transit, one approval day and the storefront buffer.
-  // Gelato: 4 Dec 2026 standard-service quotes for the 30 × 40 variants, plus 1–2 days for order review.
-  const unframed=[['DE','2–6',true],['AT','6–9'],['GB','6–9'],['US','7–9']];
+  // DE Posterflow (Premium Matte): production, transit, one approval day and the storefront buffer.
+  // Gelato (Fine Art): 4 Dec 2026 standard-service quotes for the 30 × 40 variants, plus 1–2 days for order review.
   const framed=[['DE','3–7',true],['AT','7–12'],['GB','7–9'],['US','11–13']];
   const countries=german?{DE:'Deutschland',AT:'Österreich',GB:'Großbritannien',US:'USA'}
     :{DE:'Germany',AT:'Austria',GB:'UK',US:'US'};
   function updateDelivery(variant) {
-    const format=formats.value, paper=papers.value;
-    delivery.hidden=!variant||!['framed','poster'].includes(format);
+    const paper=papers.value;
+    delivery.hidden=!variant;
     if(delivery.hidden)return;
-    const key=format+'|'+paper;
+    const key=ONLY_FORMAT+'|'+paper;
     if(delivery.dataset.selection===key)return;
     delivery.dataset.selection=key;
-    const rows=format==='framed'?framed:unframed;
+    const rows=framed;
     // On a phone after a direct search the box is a closed fold whose summary already names the German time (7 Dec 2026).
     const open=delivery.querySelector('details')?.open??!compact();
     let home='';
@@ -46,12 +47,8 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     const inventory=app().variants(), key=JSON.stringify(inventory);
     if(key!==inventoryKey){
       inventoryKey=key;
-      const pathname=location.pathname.replace(/\/$/,'');
-      const initial=pathname.endsWith('/your-berlin-tree-digital-file')?'digital'
-        :pathname.endsWith('/your-berlin-tree-framed-print')?'framed':'poster';
-      const previous=formats.value||initial;
-      formats.replaceChildren(...['poster','framed','digital'].filter(f=>treeFormat(inventory,f).length).map(f=>option(t[f],f)));
-      if([...formats.options].some(o=>o.value===previous))formats.value=previous;
+      formats.replaceChildren(...(treeFormat(inventory,ONLY_FORMAT).length?[option(t.formatLine,ONLY_FORMAT)]:[]));
+      formats.value=formats.options.length?ONLY_FORMAT:'';
       updateOptions();
     }
     const variant=chosen();
@@ -60,10 +57,10 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     purchase.disabled=!(variant&&selection&&rendered)||inCart||app().busy();
     syncMultiLine();
   }
-  // The saving line under the Add to cart button (10 Dec 2026): unframed prints and digital files only, and nothing while a sale window pauses the saving.
+  // The saving line under the Add to cart button (10 Dec 2026) belongs to unframed prints and digital files. The tree is framed only now and a framed print never counts for the saving, so the line stays hidden.
   function syncMultiLine() {
     const line=$('[data-bt-multi-line]');
-    if(line)line.hidden=!['poster','digital'].includes(formats.value)||!!app().multiPaused?.();   // starts hidden: it shows once the formats are known and the chosen one is an unframed print or a file
+    if(line)line.hidden=true;
   }
   function setOptions(select, values, names) {
     const previous=select.value;
@@ -71,31 +68,17 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     if(values.includes(previous))select.value=previous;
   }
   function updateOptions() {
-    const format=formats.value, framed=format==='framed', physical=Object.hasOwn(PAPERS,format);
-    const rows=treeFormat(app().variants(),format);
-    if(framed){
-      const available=FRAMES.filter(frame=>rows.some(row=>row.choices.Frame===frame));
-      setOptions(frames,available,{Black:t.black,White:t.white,'Natural wood':t.natural});
-    }
-    if(physical){
-      const available=PAPERS[format].filter(paper=>rows.some(row=>row.choices.Paper===paper&&
-        (!framed||row.choices.Frame===frames.value)));
-      const ordered=format==='poster'&&available.includes('Classic Matte')
-        ? ['Classic Matte',...available.filter(paper=>paper!=='Classic Matte')] : available;
-      setOptions(papers,ordered,t.papers);
-    }
-    $('[data-bt-frame-wrap]').hidden=!framed;
-    $('[data-bt-size-wrap]').hidden=!physical;
-    $('[data-bt-paper-wrap]').hidden=!physical;
-    $('[data-bt-file-note]').hidden=format!=='digital';
-    const physTrust=$('[data-bt-trust-physical]'), digTrust=$('[data-bt-trust-digital]');
-    if(physTrust)physTrust.hidden=format==='digital';
-    if(digTrust)digTrust.hidden=format!=='digital';
+    const rows=treeFormat(app().variants(),ONLY_FORMAT).filter(row=>row.choices.Frame===ONLY_FRAME);
+    frames.replaceChildren(...(rows.length?[option(ONLY_FRAME,ONLY_FRAME)]:[]));
+    frames.value=rows.length?ONLY_FRAME:'';
+    setOptions(papers,PAPERS[ONLY_FORMAT].filter(paper=>rows.some(row=>row.choices.Paper===paper)),t.papers);
+    const any=rows.length>0;
+    $('[data-bt-format-line]').hidden=!any;
+    $('[data-bt-size-wrap]').hidden=!any;
+    $('[data-bt-paper-wrap]').hidden=!any;
     syncMultiLine();
   }
   function changeOptions(){updateOptions();refreshInventory();}
-  on(formats,'change',()=>{papers.value='';changeOptions();});
-  on(frames,'change',changeOptions);
   on(papers,'change',refreshInventory);
 
   // Mouseover zoom of the print preview, desktop with a mouse only (Yusuf, 4 Dec 2026). The box never changes size; the canvas

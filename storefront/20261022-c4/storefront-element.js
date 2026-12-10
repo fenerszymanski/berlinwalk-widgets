@@ -49,6 +49,13 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): Your Berlin Tree is sold only as a framed print in a natural wood frame. The files this change touched take one key, in front of every older key.
+    // tree-configurator.js carries the same key in its own import strings (print-editor.js, berlin-tree.css); design2.js and storefront.css are not part of this change.
+    if (['tree-configurator.js', 'tree/print-editor.js', 'data/presentation.json', 'data/de-store.json', 'data/assistant-config.json', 'de-product-assistant.js'].includes(value)) {
+      const treeWoodAsset = new URL(value, base);
+      treeWoodAsset.searchParams.set('v', 'tree-wood-only-20261210-v1');
+      return treeWoodAsset.href;
+    }
     // 10 Dec 2026 (Yusuf: "C olsun"): full-width holiday hero picture (holiday-20261210-desktop-1120.webp / -mobile-700.webp) and centered holiday framing.
     if (['design2.js', 'storefront.css'].includes(value)) {
       const holidayHeroAsset = new URL(value, base);
@@ -949,7 +956,7 @@
     treeVariants() {
       const inventory={poster:[],framed:[],digital:[]}, {SIZE,PAPERS,FRAMES}=this.treeContract;
       for(const [format,id] of Object.entries(this.treeConfig.products)){
-        if(!id||!Object.hasOwn(inventory,format))continue;
+        if(format!=='framed'||!id)continue;   // 10 Dec 2026 (owner decision): the tree is sold only as a framed print in a natural wood frame; the unframed print and the digital file are never offered, whatever the catalogue still lists
         const row=this.catalogue?.products?.find(p=>p.productId===id);
         // The Wix bridge returns public products and omits the visibility field.
         if(!row||row.visible===false||row.inStock===false)continue;
@@ -959,7 +966,7 @@
           continue;
         }
         inventory[format]=(row.variants||[]).filter(v=>valid(v)&&v.choices?.Size===SIZE&&PAPERS[format].includes(v.choices?.Paper)&&
-          (format==='framed'?Object.keys(v.choices).length===3&&FRAMES.includes(v.choices.Frame):Object.keys(v.choices).length===2))
+          (format==='framed'?Object.keys(v.choices).length===3&&FRAMES.includes(v.choices.Frame)&&v.choices.Frame==='Natural wood':Object.keys(v.choices).length===2))
           .map(v=>({productId:id,choices:v.choices,price:v.discountedPrice??v.price,currency:v.currency||row.currency||'EUR'}));
       }
       return inventory;
@@ -1360,7 +1367,7 @@
       if(ref&&Date.now()>=Date.parse(this.campaignConfig.end)&&Date.now()<Date.parse(this.campaignConfig.end)+7200000){/* only while Wix may still hold the sale price after the end (12 Nov 2026: unlimited, it kept showing 34,90 after the 1928 price fell to 29,90) */const original=choices?ref.variants?.find(v=>Object.keys(v.choices).every(k=>v.choices[k]===choices[k]))?.price:ref.originalPrice??ref.price;if(Number.isFinite(original))amount=original;}
       if(amount===undefined&&['berlin-tree-poster','berlin-tree-framed'].includes(product.id)){
         const stock=this.catalogue?.products?.find(row=>row.productId===product.wixProductId)?.variants||[];
-        const prices=stock.filter(row=>row.visible===true&&row.inStock===true).map(row=>row.discountedPrice??row.price).filter(Number.isFinite);
+        const prices=stock.filter(row=>row.visible===true&&row.inStock===true&&(!row.choices?.Frame||row.choices.Frame==='Natural wood')).map(row=>row.discountedPrice??row.price).filter(Number.isFinite);
         if(prices.length)amount=Math.min(...prices);
       }
       if(amount===undefined)amount=product.priceCents/100;
@@ -1856,7 +1863,7 @@
       return row('Your address',f['Address or place in Berlin'])+row('On the print',[pick('Title'),pick('Area')].filter(Boolean).join(' · '))+row('Your words',pick('Line'));
     }
     lineCustom(line) {
-      const treeLine=(this.presentation||[]).some(row=>row.wixProductId===line.productId&&['berlin-tree-poster','berlin-tree-framed','berlin-tree-digital'].includes(row.id));
+      const treeLine=['5c17c7f9-fc58-4004-b499-e6f359e6bab7','af75397e-0108-0800-28ca-ed67356534a8'].includes(line.productId)||(this.presentation||[]).some(row=>row.wixProductId===line.productId&&['berlin-tree-poster','berlin-tree-framed','berlin-tree-digital'].includes(row.id));   // 10 Dec 2026: the unframed print and the digital file lose their card, but a line bought earlier keeps its tree wording
       if(treeLine){
         const label=this.cartGerman()?'Name auf dem Druck':'Name on the print';
         return (line.customText||[]).filter(field=>field.title!=='Tree match').map(field=>`<p class="meta line-custom"><strong>${esc(field.title==='Name on the print'?label:field.title)}:</strong> <span class="bw-raw">${esc(field.value)}</span></p>`).join('');
@@ -1949,6 +1956,10 @@
       [40,300,800,1600,2800,4500,7000].forEach(t=>setTimeout(tryFocus,t));
     }
     cartLineImage(product,line) {
+      if(!product&&[TREE_POSTER_ID,TREE_DIGITAL_ID].includes(line.productId)){   // 10 Dec 2026: an unframed tree print or digital file bought before the framed-only release has no card any more; its picture is still drawn from the line's own name and tree
+        const own=this.treeLinePicture?.({id:'berlin-tree-poster'},line);
+        return own?`<img src="${esc(own.src||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')}" alt="${esc(line.name||'')}"${own.wait?` data-tree-thumb="${esc(own.wait)}"`:''}>`:'';
+      }
       if(!product)return '';
       const native=this.catalogue?.products?.find(row=>row.productId===product.wixProductId),media=this.layer?.apparelCartMedia(product,line,native);
       if(media)return media.lead?`<img src="${esc(this.productMedia(media.lead.image))}" alt="${esc(media.lead.alt)}">`:'';
