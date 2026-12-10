@@ -562,8 +562,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.bwShopTrustBar=function(forceDe){
   const de=typeof forceDe==='boolean'?forceDe:this.campaignGerman();
   const items=de
-   ?['In Berlin gestaltet · Walk of Berlin','Kostenloser Versand (DE, EU, UK & USA)','Klarna, PayPal & Karte','8 Std. Prüf-E-Mail bei personalisierten Drucken']
-   :['Designed in Berlin · Walk of Berlin','Free shipping (Germany, EU, UK & US)','Klarna, PayPal & cards','8-hour proof email on personalised prints'];
+   ?['In Berlin gestaltet · Walk of Berlin','Kostenloser Versand (DE, EU, UK & USA)','Klarna, PayPal & Karte']
+   :['Designed in Berlin · Walk of Berlin','Free shipping (Germany, EU, UK & US)','Klarna, PayPal & cards'];
   return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
  };
  P.d2homePicks=function(model,render){

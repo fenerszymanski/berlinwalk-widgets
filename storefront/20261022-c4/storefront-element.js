@@ -50,7 +50,7 @@
   const asset = value => {
     if (value === 'design2.js') {
       const homeDesign = new URL(value, base);
-      homeDesign.searchParams.set('v', 'home-store-shelves-20261210');
+      homeDesign.searchParams.set('v', 'home-store-shelves-20261210-v2');
       return homeDesign.href;
     }
     if (['storefront.css', 'funnel.js'].includes(value)) {
