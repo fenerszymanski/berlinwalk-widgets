@@ -990,7 +990,7 @@
     return `
     <section class="bwh-band bwh-hero bwh-slider" id="bwh-top"${bw ? ' data-bwh-bw="true"' : ''} aria-roledescription="carousel" aria-label="${de ? 'Highlights von Walk of Berlin' : 'Walk of Berlin highlights'}"${de ? ' lang="de"' : ''}>
       <nav class="bwh-quick-links" aria-label="${de ? 'Schnellzugriff' : 'Quick links'}">
-        <a href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="hero-quick" data-bwh-item="store">${de ? 'Zum Shop' : 'Store'} ${BWH_ARROW}</a>
+        <a href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="hero-quick" data-bwh-item="store">${de ? 'Zum Store' : 'Store'} ${BWH_ARROW}</a>
         <a href="${bwhEsc(bwhHref(d.walk.datesHref))}" data-bwh-section="hero-quick" data-bwh-item="walk-dates"${de ? ' hreflang="en"' : ''}>${de ? 'Tourtermine (Englisch)' : 'See walk dates'} ${BWH_ARROW}</a>
       </nav>
       <div class="bwh-slider__track" aria-live="off">${slides.map(slide).join('')}

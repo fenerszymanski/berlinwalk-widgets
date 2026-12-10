@@ -556,7 +556,7 @@ const bwHeaderGermanHref = href => {
 if(BW_HEADER_STORE_DESIGN2)BW_HEADER_LINKS.home=bwHeaderGermanHref(BW_HEADER_LINKS.home);
 const BW_HEADER_MENU_GROUPS = BW_HEADER_STORE_DESIGN2?['shop','walk','blog','tools'].map(key=>{
  const group=BW_HEADER_LEGACY_GROUPS.find(g=>g.key===key);
- return {...group,label:key==='shop'?(BW_HEADER_GERMAN?'Shop':'Store'):BW_HEADER_GERMAN?(BW_HEADER_DE[group.label]||group.label):group.label,
+ return {...group,label:key==='shop'?'Store':BW_HEADER_GERMAN?(BW_HEADER_DE[group.label]||group.label):group.label,
  items:key==='shop'?group.items:group.items.map(i=>({...i,href:bwHeaderGermanHref(i.href),label:BW_HEADER_GERMAN?(BW_HEADER_DE[i.label]||i.label):i.label}))};
 }):BW_HEADER_LEGACY_GROUPS;
 function bwHeaderNavigateLink(event,link) {
