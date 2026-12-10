@@ -62,16 +62,16 @@ function liveDeliveryNote({ family, format, deliveryRoutes }) {
               ? 'Richtwert für Weihnachten in Deutschland: Bestellung bis 8. Dezember (Schätzung, keine Garantie).'
               : 'Richtwert für Weihnachten in Deutschland: Bestellung bis 15. Dezember (Schätzung, keine Garantie).')
           : 'Eine Lieferung vor Weihnachten wird laut aktueller Laufzeit nicht mehr erwartet (nur unverbindliche Schätzung).';
-        return `Aktuelle Schätzung für Deutschland: ${range} (inkl. 8-Stunden-Textprüfung nach der Bestellung). ${xmas} Versand nach DE ist kostenlos.`;
+        return `Aktuelle Schätzung für Deutschland: ${range}. ${xmas} Versand nach DE ist kostenlos.`;
       }
     } catch {
       // Fall through to deterministic copy
     }
   }
   if (format === 'framed' || format === 'canvas') {
-    return 'Geschätzte Lieferzeit in Deutschland: ca. 5–8 Werktage (inkl. 8-Stunden-Textprüfung). Weihnachtsschätzung DE: bis 8. Dezember bestellen (keine Garantie). Kostenloser Versand.';
+    return 'Geschätzte Lieferzeit in Deutschland: ca. 5–8 Werktage. Weihnachtsschätzung DE: bis 8. Dezember bestellen (keine Garantie). Kostenloser Versand.';
   }
-  return 'Geschätzte Lieferzeit in Deutschland: ca. 3–5 Werktage (inkl. 8-Stunden-Textprüfung). Weihnachtsschätzung DE: bis 15. Dezember bestellen (keine Garantie). Kostenloser Versand.';
+  return 'Geschätzte Lieferzeit in Deutschland: ca. 3–5 Werktage. Weihnachtsschätzung DE: bis 15. Dezember bestellen (keine Garantie). Kostenloser Versand.';
 }
 
 export function buildQuickChips({ family, format, deliveryRoutes }) {
@@ -80,9 +80,8 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
   const commonTail = [
     {
       id: `${family}-text-check`,
-      label: 'Tippfehler nach Bestellung?',
-      answerDe:
-        'Nach der Bestellung eines gedruckten Exemplars bekommst du eine Prüf-E-Mail („Bitte kurz prüfen“) mit der Vorschau. Der Druck startet erst nach 8 Stunden – bis dahin kannst du einfach auf die Mail antworten.',
+      label: 'Personalisierung prüfen',
+      answerDe: 'Prüfe deine Vorschau und alle eingegebenen Angaben vor der Bestellung. Wenn dir danach ein Fehler auffällt, nutze „Yusuf schreiben“ und gib deine Bestellnummer an.',
     },
     {
       id: `${family}-payment-returns`,

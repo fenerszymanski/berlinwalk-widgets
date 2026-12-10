@@ -1367,7 +1367,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
 
   // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
   // Phone, plain 1928 page (9 Dec 2026, Yusuf: "too much text everywhere"): ONE line with the delivery estimate directly under the button, then the saving line, then a card of the payment marks and two short lines.
-  // The long rows (dates, Christmas sentence, proof email, return sentence) keep their full text in "Delivery & returns" and in the steps line under the card.
+  // The long rows (dates, Christmas sentence, return sentence) keep their full text in "Delivery & returns" and in the steps line under the card.
   const compact=isYs&&!!this.bwFlowActive?.();
   if(compact&&buyBox){
    let line=buyBox.querySelector(':scope > .bw-flow-delivery');
@@ -1384,15 +1384,12 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const earlyMounted=at===LOADING_VIEW&&!!this.ysMod1979&&!!root.querySelector(at+'[data-early-year="1979"]:is([data-early-kind="framed"],[data-early-kind="canvas"])'),ysm=earlyMounted?this.ysMod1979:this.ysMod;
   const mounted1979=earlyMounted||(this.ysIs1979()&&this.ysMod?.ysMounted(this.ys||{}));
   const isYsPhysical=isYs&&(mounted1979||(!!strong&&!rwDig));
-  const proofRow=isYsPhysical?(de
-   ?`<div class="bw-del-row bw-proof-row">${ZALANDO_ICONS.check}<div><strong>Druckvorschau vor dem Druck</strong><span>Nach der Bestellung erhältst du eine Prüf-E-Mail mit Vorschau – 8 Stunden Zeit für Änderungen, bevor der Druck startet.</span></div></div>`
-   :`<div class="bw-del-row bw-proof-row">${ZALANDO_ICONS.check}<div><strong>Proof email before printing</strong><span>You get a preview by email after ordering — 8 hours to check or fix any text before printing starts.</span></div></div>`):'';
   let rows='';
   if(mounted1979){
    const delivery=de?'Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.':ysm.MOUNTED_DELIVERY;
    const cutoff=de?'Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.':ysm.MOUNTED_CHRISTMAS;
    const deadline=ysm.mountedChristmasOpen()?`<span data-ys1979-christmas>${esc(cutoff)}</span>`:(festive?`<span data-ys1979-christmas-late>${esc(this.d2text('Christmas delivery is no longer expected.'))}</span>`:'');
-   rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>${proofRow}`;
+   rows=`<div class="bw-del-row" data-ys1979-delivery>${ZALANDO_ICONS.truck}<div><strong>${esc(delivery)}</strong>${deadline}</div></div>`;
   }else if(compact&&!rwDig){
    // The two lines are fixed words, so the loading box draws them too (bw-del-static) and only the rescue row below them is a grey stand-in there.
    rows=[
@@ -1407,7 +1404,6 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    rows=[
     `<div class="bw-del-row">${ZALANDO_ICONS.truck}<div><strong>${esc(strong)}</strong>${subParts?`<span>${esc(subParts)}</span>`:''}</div></div>`,
     shipTile?`<div class="bw-del-row">${ZALANDO_ICONS.box}<div><span>${esc(shipTile)}</span></div></div>`:'',
-    proofRow,
     returnLine?`<div class="bw-del-row">${ZALANDO_ICONS.undo}<div><span>${esc(returnLine)}</span></div></div>`:''
    ].filter(Boolean).join('');
   }else if(rwDig){
@@ -1498,11 +1494,10 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const copy=de
    ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
    :'<strong>Made in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
-  // 9 Dec 2026 (Yusuf: "too much text everywhere"): on a phone the plain 1928 page has ONE block of three short lines in place of the maker strip and the "What happens after you order" block. The steps line carries data-bw-steps,
-  // so the digital file (no print, no proof email) still hides it. The press note leaves the phone page; the questions line keeps the mail address and the reviews link.
+  // In the compact layout, keep the maker, contact and reviews in one block.
   if(this.bwFlowActive?.()){
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
-   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Made in Berlin by me, Yusuf'}</strong><span data-bw-steps>${de?'Prüf-E-Mail in 8 Std., Text kostenlos änderbar, dann Druck und Versand.':'Proof email in 8 hrs, text fixes free, then print and ship.'}</span><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
+   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Made in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }
   const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Bekannt aus <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> („Wie sah Berlin 1928 aus?“)':'Featured in <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> (German feature on the 1928 street print)'}</p>`:'';
   return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
@@ -1510,8 +1505,8 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  P.bwOrderStepsHtml=function(de){
   const heading=de?'So läuft deine Bestellung ab':'What happens after you order';
   const steps=de
-   ?[['Bestellen','Adresse & Wunschtext werden gespeichert'],['Prüf-E-Mail (8 Std.)','Vorschau prüfen & kostenlos ändern'],['Druck & Versand','Auf Bestellung gefertigt, kostenlos geliefert']]
-   :[['Order','Your address & custom text are saved'],['Proof email (8 hrs)','Check preview & fix any text free'],['Print & ship','Made to order, free tracked delivery']];
+   ?[['Bestellen','Adresse & Wunschtext werden gespeichert'],['Druck & Versand','Auf Bestellung gefertigt, kostenlos geliefert']]
+   :[['Order','Your address & custom text are saved'],['Print & ship','Made to order, free tracked delivery']];
   return `<section class="bw-order-steps bw-raw" data-bw-steps aria-label="${esc(heading)}"><strong class="bw-steps-title">${esc(heading)}</strong><ol class="bw-steps-list">${steps.map(([t,b],i)=>`<li><span class="bw-step-num" aria-hidden="true">${i+1}</span><div><strong>${esc(t)}</strong><span>${esc(b)}</span></div></li>`).join('')}</ol></section>`;
  };
  P.bwGpsrBodyHtml=function(product,de){

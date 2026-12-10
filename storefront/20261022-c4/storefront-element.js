@@ -48,12 +48,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    if (value === 'design2.js') {
-      const homeDesign = new URL(value, base);
-      homeDesign.searchParams.set('v', 'home-store-shelves-20261210-v2');
-      return homeDesign.href;
+    if (['design2.js', 'storefront.css', 'tree-configurator.js', 'de-product-assistant.js'].includes(value)) {
+      const copyAsset = new URL(value, base);
+      copyAsset.searchParams.set('v', 'store-proof-copy-20261210');
+      return copyAsset.href;
     }
-    if (['storefront.css', 'funnel.js'].includes(value)) {
+    if (value === 'funnel.js') {
       const currentAsset = new URL(value, base);
       currentAsset.searchParams.set('v', 'home-store-ux-20261210');
       return currentAsset.href;
@@ -2102,33 +2102,13 @@
         }
       }catch{}
     }
-    isPersonalisedPhysicalLine(line) {
-      if (!line || line.shippable === false) return false;
-      if ((this.presentation || []).some(row => row.wixProductId === line.productId && row.group === 'apparel')) return false;
-      if (this.gift?.isGiftId(line.productId)) return false;
-      if (['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495', '64a55858-b960-02d7-53b5-7f6761c19957', YS1979_DIGITAL_ID, YSHOUSE.digitalId, TREE_DIGITAL_ID].includes(line.productId)) return false;
-      return line.productId === YS_ID
-        || line.productId === YS1979.posterId
-        || line.productId === YS1979.framedId
-        || line.productId === YS1979.canvasId
-        || line.productId === YSHOUSE.posterId
-        || line.productId === CALENDAR_PRODUCT_ID
-        || ['33c1b670-fadc-4bcf-a1a5-82cc14b668ea', '6cf293bb-ae66-4cc0-a028-e6c08a15b325'].includes(line.productId)
-        || (line.customText || []).some(field => !['Size', 'Paper'].includes(field.title));
-    }
     cartTrustHtml({ compact = false, skeleton = false } = {}) {
       const de = this.cartGerman();
-      const hasPersonal = !skeleton && Array.isArray(this.cart?.lines) && this.cart.lines.some(line => this.isPersonalisedPhysicalLine(line));
       const digital = !skeleton && this.digitalOnly();
-      const proof = hasPersonal
-        ? (de
-            ? '<p class="bw-cart-proof" data-bw-cart-proof><strong>Druckvorschau vor dem Druck:</strong> Nach der Bestellung erhältst du eine Prüf-E-Mail – 8 Stunden Zeit für Änderungen.</p>'
-            : '<p class="bw-cart-proof" data-bw-cart-proof><strong>Proof email before printing:</strong> You get a preview after ordering — 8 hours to check or fix any text.</p>')
-        : '';
       const metaLine = de
         ? `${digital ? 'Sofort-Download / E-Mail-Versand' : 'Kostenloser Versand (DE, EU, UK & USA)'} · Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`
         : `${digital ? 'Digital delivery by email' : 'Free shipping (Germany, EU, UK & US)'} · Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`;
-      return `<div class="bw-cart-trust${compact ? ' bw-cart-trust-compact' : ''} bw-raw" data-bw-cart-trust><div class="bw-cart-pay"><strong>${de ? 'Sichere Zahlung' : 'Secure checkout'}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div>${proof}<p class="bw-cart-meta">${metaLine}</p></div>`;
+      return `<div class="bw-cart-trust${compact ? ' bw-cart-trust-compact' : ''} bw-raw" data-bw-cart-trust><div class="bw-cart-pay"><strong>${de ? 'Sichere Zahlung' : 'Secure checkout'}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div><p class="bw-cart-meta">${metaLine}</p></div>`;
     }
     lineLegalNotice(line) {
       // Standard apparel choices do not make a product customer-personalised.
