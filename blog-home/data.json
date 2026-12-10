@@ -1,15 +1,25 @@
 {
   "featured": {
-    "title": "Christmas Markets in Mitte: One Evening Walk, in the Order They Close",
+    "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
     "category": "Tourist Tips",
-    "readTime": "6 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_1890d9d78f3f4bed8b19140dc3920437~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-alexanderplatz-market-night.jpg",
-    "alt": "The Alexanderplatz Christmas market at night, with a lit wooden Christmas pyramid and stalls under strings of lights",
-    "url": "https://www.walkofberlin.com/post/christmas-markets-in-mitte",
-    "summary": "Plan a walk from Alexanderplatz to Gendarmenmarkt around closing times. Check which stalls are open on your date before you set out from Hackescher Markt.",
-    "label": "Plan an evening at the Mitte Christmas markets"
+    "readTime": "7 min read",
+    "image": "https://static.wixstatic.com/media/5a08a3_84e870aa83c842e3b36932d48ca23d17~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-gendarmenmarkt-christmas-market-dusk.jpg",
+    "alt": "The lit Christmas tree and the domed tower of the cathedral on Gendarmenmarkt against a violet evening sky",
+    "url": "https://www.walkofberlin.com/post/christmas-in-berlin-what-is-open",
+    "summary": "Check what is open on 24, 25 and 26 December before you leave the hotel. Plan your meals and sights around the shut doors.",
+    "label": "Check what is open at Christmas"
   },
   "miniPosts": [
+    {
+      "title": "Christmas Markets in Mitte: One Evening Walk, in the Order They Close",
+      "category": "Tourist Tips",
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_1890d9d78f3f4bed8b19140dc3920437~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-alexanderplatz-market-night.jpg",
+      "alt": "The Alexanderplatz Christmas market at night, with a lit wooden Christmas pyramid and stalls under strings of lights",
+      "url": "https://www.walkofberlin.com/post/christmas-markets-in-mitte",
+      "summary": "Plan a walk from Alexanderplatz to Gendarmenmarkt around closing times. Check which stalls are open on your date before you set out from Hackescher Markt.",
+      "label": "Plan an evening at the Mitte Christmas markets"
+    },
     {
       "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
       "category": "Tourist Tips",
@@ -39,16 +49,6 @@
       "url": "https://walkofberlin.com/post/berlin-medieval-wall-waisenstrasse",
       "summary": "Start at Klosterstraße and walk to Waisenstraße to see the surviving medieval city wall. Look for the fieldstones beneath the later brickwork.",
       "label": "Find the medieval wall on Waisenstraße"
-    },
-    {
-      "title": "Mauerpark History: What the Park Was Before It Was a Park",
-      "category": "Tourist Tips",
-      "readTime": "7 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_9d19ac9bcdc248e4b004910d777265b5~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-mauerpark-path-tv-tower-cover.jpg",
-      "alt": "A sunlit path through Mauerpark in Berlin between tall poplars and shrubs, with the TV Tower and a church spire in the distance",
-      "url": "https://walkofberlin.com/post/mauerpark-history",
-      "summary": "Walk through Mauerpark from the old railway land to the former border strip. The guide shows what to look for on a one-hour walk through the park.",
-      "label": "Read Mauerpark on foot"
     }
   ],
   "posts": [
