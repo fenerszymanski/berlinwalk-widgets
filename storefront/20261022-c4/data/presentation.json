@@ -4437,9 +4437,28 @@
       "defaultColor": "White",
       "sharedGallery": [
         {
-          "image": "tshirts-20261113/berlin-in-pink-design-detail.webp",
-          "alt": "Berlin in Pink original print artwork",
-          "kind": "designDetail"
+          "image": "gallery-cbe20fec19df5ed28174ff7c-20261210.jpg",
+          "alt": "Woman and man wearing the Berlin in Pink Hoodie in white in a warm daylight studio.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-20f36369cad2bd6d0991f62f-20261210.jpg",
+          "alt": "Woman and man wearing the Berlin in Pink Hoodie in white beneath Berlin's pink groundwater pipes.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-9bb59b0c87a69e44fed7fd48-20261210.jpg",
+          "alt": "Woman wearing the Berlin in Pink Hoodie in white. Studio lookbook.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-c97c4202923bb96e02bed5f0-20261210.jpg",
+          "alt": "Man wearing the Berlin in Pink Hoodie in white. Studio lookbook.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         },
         {
           "image": "gallery-7ddf23ac0f981d569b0a1221.jpg",
@@ -4455,16 +4474,9 @@
           "pairedWith": "gallery-7ddf23ac0f981d569b0a1221.jpg"
         },
         {
-          "image": "gallery-8e67cc69097588107c765237-1250px-q76.jpg",
-          "alt": "Woman facing slightly left in the Berlin in Pink Hoodie in white. AI studio visualization.",
-          "modelColor": "White",
-          "modelColorDe": "Weiß"
-        },
-        {
-          "image": "gallery-c9a51da2ef7532f19cf655d8-1250px-q76.jpg",
-          "alt": "Man facing slightly left in the Berlin in Pink Hoodie in white. AI studio visualization.",
-          "modelColor": "White",
-          "modelColorDe": "Weiß"
+          "image": "tshirts-20261113/berlin-in-pink-design-detail.webp",
+          "alt": "Berlin in Pink original print artwork",
+          "kind": "designDetail"
         }
       ],
       "colors": {
@@ -4475,12 +4487,19 @@
             "sha256": "ddeee5adde1e92cb4a656bb27b64566b6fc676cee3073147b77290e67f1615fb",
             "alt": "Berlin in Pink Hoodie in White, actual Gelato garment preview"
           },
-          "gallery": [],
-          "productPagePhotos": [
-            "gallery-8e67cc69097588107c765237-1250px-q76.jpg",
-            "gallery-c9a51da2ef7532f19cf655d8-1250px-q76.jpg"
+          "gallery": [
+            {
+              "image": "gallery-0073e62c2a04f0c0f8fccda6-20261210.jpg",
+              "alt": "Close-up of the white cotton fleece fabric and Berlin in Pink pipes chest print."
+            }
           ],
-          "cardPhoto": "gallery-8e67cc69097588107c765237-1250px-q76.jpg"
+          "productPagePhotos": [
+            "gallery-cbe20fec19df5ed28174ff7c-20261210.jpg",
+            "gallery-20f36369cad2bd6d0991f62f-20261210.jpg",
+            "gallery-9bb59b0c87a69e44fed7fd48-20261210.jpg",
+            "gallery-c97c4202923bb96e02bed5f0-20261210.jpg"
+          ],
+          "cardPhoto": "gallery-9bb59b0c87a69e44fed7fd48-20261210.jpg"
         },
         "Sand": {
           "lead": {
@@ -5216,9 +5235,28 @@
       "defaultColor": "White",
       "sharedGallery": [
         {
-          "kind": "designDetail",
-          "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
-          "alt": "Schönhauser Allee original print artwork"
+          "image": "gallery-660ef43bf519794d7e63a8ec-20261210.jpg",
+          "alt": "Man and woman wearing the Schönhauser Allee Hoodie in white in a warm daylight studio.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-8a7d3288c3a4ff970de05d49-20261210.jpg",
+          "alt": "Man and woman wearing the Schönhauser Allee Hoodie in white under the elevated U2 viaduct in Berlin.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-b17d8b82607316f4e7e71d73-20261210.jpg",
+          "alt": "Man wearing the Schönhauser Allee Hoodie in white. Studio lookbook.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "gallery-01ebb46d7f57fd5b743746e5-20261210.jpg",
+          "alt": "Woman wearing the Schönhauser Allee Hoodie in white. Studio lookbook.",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
         },
         {
           "image": "gallery-db4d1284a9f969dc651890f6.jpg",
@@ -5234,16 +5272,9 @@
           "pairedWith": "gallery-db4d1284a9f969dc651890f6.jpg"
         },
         {
-          "image": "gallery-3e05b47c5d233aee3469a500-1250px-q76.jpg",
-          "alt": "Woman facing slightly left in the Schönhauser Allee Hoodie in white. AI studio visualization.",
-          "modelColor": "White",
-          "modelColorDe": "Weiß"
-        },
-        {
-          "image": "gallery-a486cad78fdbad3eae47c153-1250px-q76.jpg",
-          "alt": "Man facing slightly left in the Schönhauser Allee Hoodie in white. AI studio visualization.",
-          "modelColor": "White",
-          "modelColorDe": "Weiß"
+          "kind": "designDetail",
+          "image": "tshirts-20261115/design-artwork/schoenhauser-allee-front-25cm.jpg",
+          "alt": "Schönhauser Allee original print artwork"
         }
       ],
       "colors": {
@@ -5254,12 +5285,19 @@
             "sha256": "6d4f63a65bf3669b5f160a5cb813b222df445e265cecfb26b4ca68c7e1c3c045",
             "alt": "Schönhauser Allee Hoodie in White, actual Gelato garment preview"
           },
-          "gallery": [],
-          "productPagePhotos": [
-            "gallery-3e05b47c5d233aee3469a500-1250px-q76.jpg",
-            "gallery-a486cad78fdbad3eae47c153-1250px-q76.jpg"
+          "gallery": [
+            {
+              "image": "gallery-e64e67931bc4dba3949eb1a0-20261210.jpg",
+              "alt": "Close-up of the white cotton fleece fabric and Schönhauser Allee viaduct chest print."
+            }
           ],
-          "cardPhoto": "gallery-a486cad78fdbad3eae47c153-1250px-q76.jpg"
+          "productPagePhotos": [
+            "gallery-660ef43bf519794d7e63a8ec-20261210.jpg",
+            "gallery-8a7d3288c3a4ff970de05d49-20261210.jpg",
+            "gallery-b17d8b82607316f4e7e71d73-20261210.jpg",
+            "gallery-01ebb46d7f57fd5b743746e5-20261210.jpg"
+          ],
+          "cardPhoto": "gallery-b17d8b82607316f4e7e71d73-20261210.jpg"
         },
         "Black": {
           "lead": {
@@ -7005,14 +7043,26 @@
       "defaultColor": "Black",
       "sharedGallery": [
         {
-          "image": "gallery-867146fc8ce16816f65f0d11.jpg",
-          "alt": "Mit Karte bitte Hoodie in Black, worn by an adult model sitting and chatting near a Berlin market hall. Model visualization.",
+          "image": "gallery-a9e6fe38c26c84fd7be6574b-20261210.jpg",
+          "alt": "Woman and man wearing the Mit Karte bitte Hoodie in black outside a Berlin corner shop.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "gallery-811dbe293346c8e8f9ee059e.jpg",
-          "alt": "Mit Karte bitte Hoodie in Black, worn by an adult model beside a tiled U-Bahn entrance. Model visualization.",
+          "image": "gallery-09beb11206db8a0fd739acf0-20261210.jpg",
+          "alt": "Woman and man wearing the Mit Karte bitte Hoodie in black in a warm daylight studio.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-30e302ca1fbe8e75cc0986e9-20261210.jpg",
+          "alt": "Woman wearing the Mit Karte bitte Hoodie in black. Studio lookbook.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-8c1225d6ae936bff820e32f8-20261210.jpg",
+          "alt": "Man wearing the Mit Karte bitte Hoodie in black. Studio lookbook.",
           "modelColor": "Black",
           "modelColorDe": "Schwarz"
         },
@@ -7021,18 +7071,6 @@
           "image": "berlin-cliches-20261117/design-15-detail.png",
           "sha256": "30d08e661f6bcfd82cc08a19169c8e8c00758a771d7f3161d201a9baa5f77adc",
           "alt": "A supermarket checkout with a banana, milk carton, card terminal and card above the handwritten words Mit Karte bitte."
-        },
-        {
-          "image": "gallery-bad49a84a15b22a664852f46-1250px-q76.jpg",
-          "alt": "Woman facing slightly left in the Mit Karte bitte Hoodie in black. AI studio visualization.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz"
-        },
-        {
-          "image": "gallery-20bad8c01f4e90995aa54827-1250px-q76.jpg",
-          "alt": "Man facing slightly left in the Mit Karte bitte Hoodie in black. AI studio visualization.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -7058,16 +7096,14 @@
           },
           "gallery": [
             {
-              "image": "gallery-867146fc8ce16816f65f0d11.jpg",
-              "alt": "Mit Karte bitte Hoodie in Black, worn by an adult model sitting and chatting near a Berlin market hall. Model visualization.",
+              "image": "gallery-a9e6fe38c26c84fd7be6574b-20261210.jpg",
+              "alt": "Woman and man wearing the Mit Karte bitte Hoodie in black outside a Berlin corner shop.",
               "modelColor": "Black",
               "modelColorDe": "Schwarz"
             },
             {
-              "image": "gallery-811dbe293346c8e8f9ee059e.jpg",
-              "alt": "Mit Karte bitte Hoodie in Black, worn by an adult model beside a tiled U-Bahn entrance. Model visualization.",
-              "modelColor": "Black",
-              "modelColorDe": "Schwarz"
+              "image": "gallery-9de5736e8f88a8af3a5a83e7-20261210.jpg",
+              "alt": "Close-up of the black cotton fleece fabric and white Mit Karte bitte left-chest print."
             }
           ],
           "printDetail": {
@@ -7075,10 +7111,11 @@
             "alt": "Black hoodie pullover, left-chest print detail. Black Gildan SF500 hoodie with the Mit Karte bitte design; A supermarket checkout with a banana, milk carton, card terminal and card above the handwritten words Mit Karte bitte.. Digital mockup."
           },
           "productPagePhotos": [
-            "gallery-bad49a84a15b22a664852f46-1250px-q76.jpg",
-            "gallery-20bad8c01f4e90995aa54827-1250px-q76.jpg"
+            "gallery-09beb11206db8a0fd739acf0-20261210.jpg",
+            "gallery-30e302ca1fbe8e75cc0986e9-20261210.jpg",
+            "gallery-8c1225d6ae936bff820e32f8-20261210.jpg"
           ],
-          "cardPhoto": "gallery-bad49a84a15b22a664852f46-1250px-q76.jpg"
+          "cardPhoto": "gallery-30e302ca1fbe8e75cc0986e9-20261210.jpg"
         },
         "Stone Blue": {
           "lead": {
