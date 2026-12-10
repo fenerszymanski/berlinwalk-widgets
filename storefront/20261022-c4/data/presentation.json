@@ -9864,7 +9864,41 @@
               "image": "tote-bags-20261124/tote-bag-back-wordmark-black.jpg",
               "sha256": "f779a23882b2189484329536c6e64381dc4114e281f7d064724d596c4c0c76ab",
               "alt": "Back of the black tote bag: small Walk of Berlin wordmark in white ink"
+            },
+            {
+              "image": "gallery-93acfeae35146dd98c9ea6f6-20261210.jpg",
+              "alt": "Woman and man carrying the black Berlin · 368 m cotton tote bag in a warm daylight studio.",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "image": "gallery-b1bbdec710967d8d9272def5-20261210.jpg",
+              "alt": "Woman and man carrying the black Berlin · 368 m cotton tote bag in Berlin Mitte with the Fernsehturm TV Tower rising behind.",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "image": "gallery-2810e699170a2d36e034888e-20261210.jpg",
+              "alt": "Woman carrying the black Berlin · 368 m cotton tote bag on her shoulder. Studio lookbook.",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "image": "gallery-a81229f942d10ad001571f6c-20261210.jpg",
+              "alt": "Man carrying the black Berlin · 368 m cotton tote bag on his shoulder. Studio lookbook.",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "image": "gallery-2d642503486fdf98882aea4a-20261210.jpg",
+              "alt": "Close-up of the heavy black cotton canvas weave and Berlin 368 m Fernsehturm silhouette and shadow front print."
             }
+          ],
+          "productPagePhotos": [
+            "gallery-93acfeae35146dd98c9ea6f6-20261210.jpg",
+            "gallery-b1bbdec710967d8d9272def5-20261210.jpg",
+            "gallery-2810e699170a2d36e034888e-20261210.jpg",
+            "gallery-a81229f942d10ad001571f6c-20261210.jpg"
           ]
         }
       }
@@ -9911,7 +9945,41 @@
               "image": "tote-bags-20261124/tote-bag-back-wordmark-natural.jpg",
               "sha256": "3b397b2fd15ecd52fea3ab27b4a8b4ca36b0e05283f1b1ae80edd2c1b3877a35",
               "alt": "Back of the natural tote bag: small Walk of Berlin wordmark in dark ink"
+            },
+            {
+              "image": "gallery-0be29b81de49696666be7c30-20261210.jpg",
+              "alt": "Woman and man carrying the natural Brandenburger Tor cotton tote bag in a warm daylight studio.",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "image": "gallery-aea3f3fd7f816ecee15f5fc1-20261210.jpg",
+              "alt": "Woman and man carrying the natural Brandenburger Tor cotton tote bag along Pariser Platz in Berlin with the Brandenburger Tor behind.",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "image": "gallery-4cb04e949bab8f33397410d0-20261210.jpg",
+              "alt": "Woman carrying the natural Brandenburger Tor cotton tote bag on her shoulder. Studio lookbook.",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "image": "gallery-1f1a4e3586db42a863b6b8e9-20261210.jpg",
+              "alt": "Man carrying the natural Brandenburger Tor cotton tote bag on his shoulder. Studio lookbook.",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "image": "gallery-c687f45122f072e7e4466419-20261210.jpg",
+              "alt": "Close-up of the heavy natural cotton canvas weave and blue Brandenburger Tor silhouette and BERLIN lettering front print."
             }
+          ],
+          "productPagePhotos": [
+            "gallery-0be29b81de49696666be7c30-20261210.jpg",
+            "gallery-aea3f3fd7f816ecee15f5fc1-20261210.jpg",
+            "gallery-4cb04e949bab8f33397410d0-20261210.jpg",
+            "gallery-1f1a4e3586db42a863b6b8e9-20261210.jpg"
           ]
         }
       }
