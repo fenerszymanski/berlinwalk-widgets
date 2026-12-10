@@ -4710,34 +4710,37 @@
       "defaultColor": "Black",
       "sharedGallery": [
         {
+          "image": "gallery-5b3dbd168801a255bd00cb44-20261210.jpg",
+          "alt": "Woman and man wearing the Tempelhof Hoodie in black in a warm daylight studio.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-69d5252ecc90b897efb26454-20261210.jpg",
+          "alt": "Woman and man wearing the Tempelhof Hoodie in black on the Tempelhofer Feld runway in Berlin.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-11fc6794829c41442f582222-20261210.jpg",
+          "alt": "Woman wearing the Tempelhof Hoodie in black. Studio lookbook.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-9c70aad9f7806204df287942-20261210.jpg",
+          "alt": "Man wearing the Tempelhof Hoodie in black. Studio lookbook.",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "gallery-8762c36e99fa0fa2ef6be704-20261210.jpg",
+          "alt": "Close-up of the black cotton fleece fabric and Tempelhof runway chest print."
+        },
+        {
           "kind": "designDetail",
           "image": "tshirts-20261115/design-artwork/tempelhof-front-25cm.jpg",
           "alt": "Tempelhof original print artwork"
-        },
-        {
-          "image": "gallery-dc95a079fe6d059308fb62e5.jpg",
-          "alt": "Seated by the old runway at Tempelhofer Feld in the Tempelhof Hoodie in Black. Model visualization.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz"
-        },
-        {
-          "image": "gallery-fba37ee494ebd12eee6319ed.jpg",
-          "alt": "Tempelhof Hoodie in black, worn by a man.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz",
-          "pairedWith": "gallery-dc95a079fe6d059308fb62e5.jpg"
-        },
-        {
-          "image": "gallery-26baa92e61350a652a93aa4d-1250px-q76.jpg",
-          "alt": "Woman facing slightly left in the Tempelhof Hoodie in black. AI studio visualization.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz"
-        },
-        {
-          "image": "gallery-b26ca67689c91edfb90c3985-1250px-q76.jpg",
-          "alt": "Man facing slightly left in the Tempelhof Hoodie in black. AI studio visualization.",
-          "modelColor": "Black",
-          "modelColorDe": "Schwarz"
         }
       ],
       "colors": {
@@ -4750,10 +4753,12 @@
           },
           "gallery": [],
           "productPagePhotos": [
-            "gallery-26baa92e61350a652a93aa4d-1250px-q76.jpg",
-            "gallery-b26ca67689c91edfb90c3985-1250px-q76.jpg"
+            "gallery-5b3dbd168801a255bd00cb44-20261210.jpg",
+            "gallery-69d5252ecc90b897efb26454-20261210.jpg",
+            "gallery-11fc6794829c41442f582222-20261210.jpg",
+            "gallery-9c70aad9f7806204df287942-20261210.jpg"
           ],
-          "cardPhoto": "gallery-26baa92e61350a652a93aa4d-1250px-q76.jpg"
+          "cardPhoto": "gallery-11fc6794829c41442f582222-20261210.jpg"
         }
       }
     },
