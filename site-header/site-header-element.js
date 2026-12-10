@@ -1,7 +1,7 @@
 (() => {
-const BW_HEADER_NAV_VERSION = 'poster-series-20261208';
+const BW_HEADER_NAV_VERSION = 'home-store-ux-20261210';
 if (customElements.get('bw-site-header')?.navigationVersion === BW_HEADER_NAV_VERSION
-  || customElements.get('bw-site-header-poster-series')?.navigationVersion === BW_HEADER_NAV_VERSION) return;
+  || customElements.get('bw-site-header-home-store-ux')?.navigationVersion === BW_HEADER_NAV_VERSION) return;
 
 const BW_HEADER_SCRIPT_URL = (document.currentScript && document.currentScript.src) || 'https://fenerszymanski.github.io/berlinwalk-widgets/site-header/site-header-element.js';
 // Walk of Berlin wordmark (A15a, live 2 October 2026). The old berlinwalk-wordmark-*
@@ -531,9 +531,9 @@ const BW_HEADER_LEGACY_GROUPS = [
 // its same-origin referrer. Preserve that one German entry path in the header;
 // ordinary English home visits and links from other German pages stay English.
 function bwHeaderGermanPage(){
- if(/^\/de(?:\/|$)/.test(location.pathname)||new URLSearchParams(location.search).get('lang')==='de')return true;
+ if(/^\/de(?:\/|$)/.test(location.pathname)||['lang','bw_lang'].some(key=>new URLSearchParams(location.search).get(key)==='de'))return true;
  if(location.pathname!=='/')return false;
- try{const ref=new URL(document.referrer);return ref.origin===location.origin&&ref.pathname.replace(/\/+$/,'')==='/de';}catch{return false;}
+ try{const ref=new URL(document.referrer);return ref.origin===location.origin&&/^\/de(?:\/?$|\/(?:category|product-page|cart-page)(?:\/|$))/.test(ref.pathname);}catch{return false;}
 }
 const BW_HEADER_GERMAN = bwHeaderGermanPage();
 const BW_HEADER_DE = {
@@ -546,11 +546,17 @@ const BW_HEADER_DE = {
  'Meeting point':'Treffpunkt','The route':'Die Route','Meet Yusuf':'Yusuf kennenlernen','Reviews':'Bewertungen'
 };
 const BW_HEADER_DESIGN2_HOME = 'https://walkofberlin.com'+(BW_HEADER_GERMAN?'/de':'')+'/category/all-products';
-const bwHeaderGermanHref = href => {const u=new URL(href);if(BW_HEADER_GERMAN&&/(^|\.)walkofberlin\.com$/.test(u.hostname)&&/^\/(?:blog(?:\/|$)|$)/.test(u.pathname)){u.pathname='/de'+u.pathname.replace(/\/$/,'');u.searchParams.set('lang','de');}return u.href;};
+const bwHeaderGermanHref = href => {
+ const u=new URL(href);
+ if(!BW_HEADER_GERMAN||!/(^|\.)walkofberlin\.com$/.test(u.hostname))return u.href;
+ if(u.pathname==='/'){u.hostname='www.walkofberlin.com';u.searchParams.set('bw_lang','de');}
+ else if(/^\/blog(?:\/|$)/.test(u.pathname)){u.pathname='/de'+u.pathname.replace(/\/$/,'');u.searchParams.set('lang','de');}
+ return u.href;
+};
 if(BW_HEADER_STORE_DESIGN2)BW_HEADER_LINKS.home=bwHeaderGermanHref(BW_HEADER_LINKS.home);
 const BW_HEADER_MENU_GROUPS = BW_HEADER_STORE_DESIGN2?['shop','walk','blog','tools'].map(key=>{
  const group=BW_HEADER_LEGACY_GROUPS.find(g=>g.key===key);
- return {...group,label:key==='shop'?'Store':BW_HEADER_GERMAN?(BW_HEADER_DE[group.label]||group.label):group.label,
+ return {...group,label:key==='shop'?(BW_HEADER_GERMAN?'Shop':'Store'):BW_HEADER_GERMAN?(BW_HEADER_DE[group.label]||group.label):group.label,
  items:key==='shop'?group.items:group.items.map(i=>({...i,href:bwHeaderGermanHref(i.href),label:BW_HEADER_GERMAN?(BW_HEADER_DE[i.label]||i.label):i.label}))};
 }):BW_HEADER_LEGACY_GROUPS;
 function bwHeaderNavigateLink(event,link) {
@@ -1908,7 +1914,7 @@ class BWHeaderElement extends HTMLElement {
             <nav class="bw-header-nav" aria-label="Primary" data-bw-unified-menu="${BW_HEADER_NAV_VERSION}">
               <ul class="bw-header-nav-list" data-bw-home-nav>${BW_HEADER_MENU_GROUPS.filter(group=>BW_HEADER_STORE_DESIGN2||group.key!=='shop').map(group=>`
                 <li class="bw-header-dropdown ${group.key==='walk'?'bw-header-tours-dropdown':''}">
-                  ${group.key==='shop'?`<a class="bw-header-store-link" href="${BW_HEADER_DESIGN2_HOME}">Store</a><button class="bw-header-dropdown-trigger bw-header-store-expand" type="button" aria-label="${BW_HEADER_GERMAN?'Store-Menü öffnen':'Open Store menu'}" aria-expanded="false" aria-controls="${this._instanceId}-shop-menu"><span class="bw-header-caret" aria-hidden="true"></span></button>`:`<button class="bw-header-dropdown-trigger" type="button" aria-expanded="false" aria-controls="${this._instanceId}-${group.key}-menu">${bwHeaderEscape(group.label)} <span class="bw-header-caret" aria-hidden="true"></span></button>`}
+                  ${group.key==='shop'?`<a class="bw-header-store-link" href="${BW_HEADER_DESIGN2_HOME}">${bwHeaderEscape(group.label)}</a><button class="bw-header-dropdown-trigger bw-header-store-expand" type="button" aria-label="${BW_HEADER_GERMAN?'Store-Menü öffnen':'Open Store menu'}" aria-expanded="false" aria-controls="${this._instanceId}-shop-menu"><span class="bw-header-caret" aria-hidden="true"></span></button>`:`<button class="bw-header-dropdown-trigger" type="button" aria-expanded="false" aria-controls="${this._instanceId}-${group.key}-menu">${bwHeaderEscape(group.label)} <span class="bw-header-caret" aria-hidden="true"></span></button>`}
                   <ul id="${this._instanceId}-${group.key}-menu" class="bw-header-submenu" aria-label="${bwHeaderEscape(group.label)}"${group.key==='shop'&&BW_HEADER_STORE_DESIGN2?' data-bw-store-menu="design2"':''} hidden inert>${bwHeaderItems(group)}</ul>
                 </li>`).join('')}</ul>
             </nav>
@@ -2050,7 +2056,7 @@ function bwHeaderStoreMode() {
 // The footer is drawn by the separate footer-restore embed and may mount late or re-render, so the store items are re-checked every tick.
 function bwHeaderStoreFooter() {
   const footerLogo=document.querySelector('#bw-site-footer-restore .bw-logo-link');
-  if(footerLogo){const de=/^\/de(?:\/|$)/.test(location.pathname)||new URLSearchParams(location.search).get('lang')==='de';footerLogo.href='https://www.walkofberlin.com/'+(de?'de':'');footerLogo.setAttribute('aria-label',de?'Walk of Berlin Startseite':'Walk of Berlin home');}
+  if(footerLogo){const de=bwHeaderGermanPage();footerLogo.href='https://www.walkofberlin.com/'+(de?'?bw_lang=de':'');footerLogo.setAttribute('aria-label',de?'Walk of Berlin Startseite':'Walk of Berlin home');}
   const links = document.querySelector('#bw-site-footer-restore .bw-footer-bottom-links');
   if (!links) return;
   const store = BW_HEADER_STORE_ROUTE.test(location.pathname);
@@ -2107,15 +2113,16 @@ if (!customElements.get('bw-site-header')) {
   if(!customElements.get('bw-site-header-west-berlin'))customElements.define('bw-site-header-west-berlin', class extends BWHeaderElement {});
   if(!customElements.get('bw-site-header-menu-size'))customElements.define('bw-site-header-menu-size', class extends BWHeaderElement {});
   if(!customElements.get('bw-site-header-poster-series'))customElements.define('bw-site-header-poster-series', class extends BWHeaderElement {});
+  if(!customElements.get('bw-site-header-home-store-ux'))customElements.define('bw-site-header-home-store-ux', class extends BWHeaderElement {});
   const upgrade = () => {
     for (const host of document.querySelectorAll('bw-site-header')) {
-      if(host.constructor.navigationVersion===BW_HEADER_NAV_VERSION&&!host.querySelector('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size'))continue;
-      if(host.querySelector('bw-site-header-poster-series'))continue;
+      if(host.constructor.navigationVersion===BW_HEADER_NAV_VERSION&&!host.querySelector('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size,bw-site-header-poster-series'))continue;
+      if(host.querySelector('bw-site-header-home-store-ux'))continue;
       // Preserve older compatibility hosts: their observers use the direct
       // child tag as an upgrade guard. Removing it makes two builds fight.
-      const legacy=[host,...host.querySelectorAll('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-desktop-align,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size')];
+      const legacy=[host,...host.querySelectorAll('bw-site-header-unified,bw-site-header-design2,bw-site-header-design2-fix4,bw-site-header-design2-fix5,bw-site-header-design2-fix5b,bw-site-header-design2-fix6,bw-site-header-desktop-align,bw-site-header-clothing,bw-site-header-store-polish,bw-site-header-store-nav,bw-site-header-clothing-page,bw-site-header-walking-tours,bw-site-header-west-berlin,bw-site-header-menu-size,bw-site-header-poster-series')];
       const mount=legacy.at(-1);
-      const next=document.createElement('bw-site-header-poster-series');
+      const next=document.createElement('bw-site-header-home-store-ux');
       next._preservedCommerceForm=host.querySelector('form[data-bw-landmarks-guide-header-checkout]');
       next._preservedCommerceForm?.remove();
       for(const previous of legacy)previous.disconnectedCallback?.();

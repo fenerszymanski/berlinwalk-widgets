@@ -1,5 +1,5 @@
 {
-  "release": "home-then-now-20261207-wobby-covers",
+  "release": "home-then-now-20261210",
   "hero": {
     "img1928": "assets/hero-1928.webp",
     "imgToday": "assets/hero-today.webp",
@@ -9,7 +9,8 @@
     "altToday": "The Reichstag from above today, with its glass dome, Bundestag buildings along the Spree and an open lawn to the west",
     "caption": "The Reichstag from above, 1928 and today",
     "streetHref": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
-    "postersHref": "#bwh-posters"
+    "postersHref": "#bwh-posters",
+    "printFrom": 29.9
   },
   "reels": [
     {
@@ -113,7 +114,6 @@
       "giftPrice": "Gift Week from €21.50"
     }
   ],
-  "postersCount": 45,
   "postersAllHref": "https://www.walkofberlin.com/category/all-products?tab=print",
   "doors": [
     {
@@ -145,7 +145,7 @@
   "walk": {
     "img": "assets/walk.webp",
     "alt": "On my Berlin Then and Now walk",
-    "datesHref": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
+    "datesHref": "https://www.walkofberlin.com/book-then-and-now",
     "audioHref": "https://www.walkofberlin.com/audio-tours"
   },
   "visit": [
@@ -334,7 +334,7 @@
       "label": "1928",
       "eyebrow": "OLD PHOTOS · TODAY'S STREETS",
       "title": "Berlin, then and now.",
-      "lead": "Every reel I make starts with an old photograph and a place you can still stand on today. Your own street is in the 1928 aerial photos too.",
+      "lead": "See your Berlin address from above in 1928 and today.",
       "cta": {
         "text": "Find your street in 1928",
         "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
@@ -444,8 +444,8 @@
       "title": "Walk it with me.",
       "lead": "About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt, with an archive photo at every stop. Small groups of up to 10.",
       "cta": {
-        "text": "See dates and book",
-        "href": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now"
+        "text": "See dates and prices",
+        "href": "https://www.walkofberlin.com/book-then-and-now"
       },
       "visual": {
         "type": "single",

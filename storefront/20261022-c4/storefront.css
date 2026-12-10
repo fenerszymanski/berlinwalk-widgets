@@ -1877,3 +1877,107 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   position:absolute;bottom:0;left:0;width:100%;margin:0;padding:7px;
   color:var(--ink);background:#fafaf5ed;text-align:center;font-size:12px;pointer-events:none
 }
+
+/* Store home. The promotion and a priced print share the first screen. */
+:host([design2]) .d2-home-hero {
+  display:grid;
+  grid-template-columns:minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,60px);
+  margin:16px auto 0;
+  padding-block:22px;
+  background:#f3eadd;
+}
+:host([design2]) .d2-home-photo { min-width:0; margin:0; }
+:host([design2]) .d2-home-photo picture {
+  aspect-ratio:16/10;
+  overflow:hidden;
+  border-radius:8px;
+  background:#e8c4a4;
+}
+:host([design2]) .d2-home-photo picture img { object-position:70% 53%; }
+:host([design2]) .d2-home-photo figcaption {
+  padding-top:5px;
+  color:#4f5548;
+  font-size:11px;
+  line-height:1.4;
+}
+:host([design2]) .d2-home-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:11px;
+  min-width:0;
+  padding-block:4px;
+}
+:host([design2]) .d2-home-copy h1 {
+  margin:0;
+  color:var(--green);
+  font:400 clamp(38px,4.2vw,64px)/1.04 Wobby,var(--serif);
+  text-wrap:balance;
+}
+:host([design2]) .d2-home-copy .primary {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:8px 18px;
+  text-decoration:none;
+}
+:host([design2]) .d2-home-copy .primary:is(:link,:visited,:hover,:focus,:active) { color:var(--green); }
+:host([design2]) .d2-home-gift-links { display:flex; flex-wrap:wrap; gap:0 16px; }
+:host([design2]) .d2-home-gift-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--green);
+  font-size:14px;
+  line-height:1.2;
+  text-underline-offset:3px;
+}
+:host([design2]) .d2-home-print {
+  display:grid;
+  grid-template-columns:80px minmax(0, 1fr);
+  align-items:center;
+  gap:12px;
+  width:100%;
+  max-width:425px;
+  padding:9px 12px;
+  border:1px solid #d5dacd;
+  border-radius:8px;
+  background:#fff;
+  color:var(--green);
+  text-decoration:none;
+  line-height:1.25;
+}
+:host([design2]) .d2-home-print img {
+  display:block;
+  width:80px;
+  height:80px;
+  border-radius:4px;
+  background:#ebece4;
+  object-fit:cover;
+}
+:host([design2]) .d2-home-print strong { display:block; font-size:17px; }
+:host([design2]) .d2-home-price { display:block; min-height:1.25em; margin-top:3px; font-size:15px; }
+:host([design2]) .d2-home-print-link { display:block; margin-top:4px; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+:host([design2]) .d2-home-copy a:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+:host([design2]) .d2-home-hero + .bw-shop-trust ul { font-size:13px; }
+:host([design2]) .d2-home-tree .d2-tree-feature { margin-bottom:0; }
+:host([design2]) .xg-post[id] { scroll-margin-top:135px; }
+
+@media (max-width:740px) {
+  :host([design2]) .d2-home-hero { display:block; margin:0 auto; padding-block:12px 14px; }
+  :host([design2]) .d2-home-photo picture { aspect-ratio:2.6; }
+  :host([design2]) .d2-home-copy { gap:8px; padding-top:9px; }
+  :host([design2]) .d2-home-copy h1 { font-size:clamp(29px,8.1vw,39px); }
+  :host([design2]) .d2-home-gift-links { gap:0 14px; }
+  :host([design2]) .d2-home-gift-links a { font-size:13px; }
+  :host([design2]) .d2-home-print { grid-template-columns:64px minmax(0, 1fr); gap:10px; }
+  :host([design2]) .d2-home-print img { width:64px; height:64px; }
+  :host([design2]) .d2-home-print strong { font-size:16px; }
+}
+
+@media (min-width:361px) and (max-width:740px) {
+  :host([design2]) .d2-home-photo picture { aspect-ratio:2.33; }
+}

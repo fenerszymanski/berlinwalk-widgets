@@ -212,6 +212,21 @@ export function checkout(cart, profiles = []) {
   }
 }
 
+export function homeLink(link, placement) {
+  if (skipReason() || !analyticsAllowed()) return;
+  const path = W.location.pathname.replace(/\/$/, '');
+  const params = new URLSearchParams(W.location.search);
+  if (!/^\/(?:de\/)?category\/all-products$/.test(path) || params.get('q') || params.get('view') || (params.get('tab') || 'all') !== 'all') return;
+  if (params.get('bwqa') === '1' || params.get('utm_source') === 'codex_qa') return;
+  const target = new URL(link, W.location.href);
+  if (target.origin !== W.location.origin) return;
+  const events = {delivery:'delivery', 'digital-gifts':'digital_gifts', gifts:'gifts', posters:'posters'};
+  const action = /^\/(?:de\/)?product-page\//.test(target.pathname) ? 'product' : events[placement];
+  if (action) campaignGaEvent('bw_store_home_to_' + action,{
+    link_url:target.origin + target.pathname, language:path.startsWith('/de/')?'de':'en'
+  });
+}
+
 function campaignGaEvent(name,data){
  if(navigator.globalPrivacyControl)return;var policy;try{policy=window.consentPolicyManager.getCurrentConsentPolicy().policy;}catch{return;}if(policy.analytics!==true)return;
  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};

@@ -211,6 +211,11 @@ const GIFT_GUIDE = Object.freeze({
   festiveUntil:'2026-12-27T00:00:00+01:00',sections:GIFT_GUIDE_SECTIONS
 });
 const XG_SLUGS=['berlin-christmas-gifts','berlin-geschenke'];
+const christmasDeadlines=now=>GIFT_GUIDE.deadlines.filter(day=>now<Date.parse(day.until));
+const featuredPrintCopy={
+ en:{name:'Your Berlin Street in 1928',cta:'Find your street',frame:'Styling example · Frames not included',delivery:'Christmas delivery dates (Germany)',digital:'Digital gifts & vouchers'},
+ de:{name:'Deine Berliner Straße um 1928',cta:'Finde deine Straße',frame:'Einrichtungsbeispiel · Ohne Rahmen',delivery:'Weihnachtslieferung (Deutschland)',digital:'Digitale Geschenke & Gutscheine'}
+};
 // A menu link may carry #xg-<shelf> (Gifts menu "Gifts by email", 28 Nov 2026). The shelves live in the shadow root, where the browser cannot find the anchor, so the landing scrolls to it once its shelves are drawn.
 const xgHashScroll=host=>{if(host.__xgHashDone||host.d2Loading||!host.catalogue)return;const m=/^#xg-([a-z]+)$/.exec(location.hash||'');if(!m||!host.xgGuide?.()||!host.shadowRoot?.getElementById('xg-'+m[1]))return;host.__xgHashDone=true;let stop=false;const cancel=()=>{stop=true;};for(const type of ['wheel','touchstart','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});
  // The page settles for a few seconds (pictures, the Black Week line), so the scroll is repeated until the shelf sits at the top or the visitor scrolls.
@@ -231,7 +236,7 @@ const XG_ORN={personal:'M12 3h0a2 2 0 0 1 2 2v1h-4V5a2 2 0 0 1 2-2zm-7 7a7 7 0 1
 // Jump chips live in the shadow root; a capture listener on the document scrolls to the shelf before Wix's router sees the hash link.
 if(!window.__xgJump){window.__xgJump=true;document.addEventListener('click',event=>{const path=event.composedPath?.()||[];const a=path.find(n=>n?.dataset?.xgJump);if(!a)return;const root=a.getRootNode?.();const target=root?.getElementById?.('xg-'+a.dataset.xgJump);if(!target)return;event.preventDefault();event.stopPropagation();target.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},true);}
 P.d2giftGuide=function(page,model,skeleton){
- const de=page.lang==='de',lang=de?'de':'en',g=GIFT_GUIDE,t=g[lang],now=Date.now(),festive=now<Date.parse(g.festiveUntil),dates=g.deadlines.filter(d=>now<Date.parse(d.until));
+ const de=page.lang==='de',lang=de?'de':'en',g=GIFT_GUIDE,t=g[lang],now=Date.now(),festive=now<Date.parse(g.festiveUntil),dates=christmasDeadlines(now);
  const render=p=>skeleton||this.d2Loading?this.skeletonCard(p):this.card(p);
  const listed=id=>model.products.find(p=>p.wixProductId===id||p.id===id);
  const find=id=>{const file=XG_FILES[id];if(!file)return listed(id);const print=listed(file.from),native=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null)||[]).find(row=>String(row.productPageUrl||'').split(/[?#]/)[0].endsWith('/product-page/'+file.slug)),price=native?.discountedPrice??native?.price;if(!print||!native||native.visible===false||native.inStock===false||!Number.isFinite(price)||price<=0)return null;const l=file[lang];return {...print,id,wixProductId:native.productId,productUrl:'https://www.walkofberlin.com/product-page/'+file.slug,name:l.name,place:l.place,typeLine:l.type,priceCents:Math.round(price*100),requiresOptions:false,priceFrom:false,group:undefined,gallery:undefined};};
@@ -244,9 +249,9 @@ P.d2giftGuide=function(page,model,skeleton){
  const sections=g.sections.map(s=>{const rows=s.ids.map(find).filter(Boolean);const cards=(s.id==='wear'?designCards(rows,model.products):rows).map(p=>render(item(p,s.id)));if(s.voucher&&voucher)cards.push(voucher);if(!cards.length)return '';const st=s[de?'de':'en'],href=more(s);
   return `<section class="wrap xg-shelf" id="xg-${s.id}" data-xg-section="${s.id}"><div class="xg-head"><svg class="xg-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="${XG_ORN[s.id]||XG_ORN.personal}"/></svg><div><h2 class="bw-raw">${esc(st.title)}</h2><p class="bw-raw">${esc(st.text)}</p></div>${href?`<a class="xg-more bw-raw" href="${esc(href)}">${esc(st.more)} →</a>`:''}</div>${s.offer?offerLine:''}<div class="grid category-grid d2-grid${s.voucher?' d2-gifts-grid':''}">${cards.join('')}</div></section>`;}).join('');
  const jump=g.sections.filter(s=>s.ids.some(find)).map(s=>`<a href="#xg-${s.id}" data-xg-jump="${s.id}">${esc(s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</a>`).join('');
- const strip=festive?`<div class="wrap xg-post bw-raw" role="note">${XG_STAR}<div class="xg-post-copy">${dates.length?`<p><strong>${esc(t.by)}</strong></p><ul class="xg-dates">${dates.map(d=>`<li><b>${esc(d[lang][0])}</b> ${esc(d[lang][1])}</li>`).join('')}</ul><p><span>${esc(t.abroad)}</span> <span class="xg-mail">${esc(t.own)} ${esc(t.email)}</span></p>`:`<p><strong>${esc(t.late)}</strong></p>`}</div></div>`:'';
+ const strip=festive?`<div class="wrap xg-post bw-raw" id="xg-delivery" role="note">${XG_STAR}<div class="xg-post-copy">${dates.length?`<p><strong>${esc(t.by)}</strong></p><ul class="xg-dates">${dates.map(d=>`<li><b>${esc(d[lang][0])}</b> ${esc(d[lang][1])}</li>`).join('')}</ul><p><span>${esc(t.abroad)}</span> <span class="xg-mail">${esc(t.own)} ${esc(t.email)}</span></p>`:`<p><strong>${esc(t.late)}</strong></p>`}</div></div>`:'';
  const longText=page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
- return `<div class="xg${festive?' xg-festive':''}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p><nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav></div><div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div></div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
+ return `<div class="xg${festive?' xg-festive':''}" data-gift-dates="${festive?dates.length:-1}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p><nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav></div><div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div></div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
 };
 const insertLandingTrust=(html,bar)=>html.includes('<section class="wrap shelf">')?html.replace('<section class="wrap shelf">',bar+'<section class="wrap shelf">'):html;
 P.xgGuide=function(){return this.landing?.voucher&&XG_SLUGS.includes(this.skeletonRoute?.().categorySlug)?GIFT_GUIDE:null;};
@@ -374,7 +379,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
     </div>
    </article>`;
   }).join('');
-  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2>${this.d2treeFeature(model)}<div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
+  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2><div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
  };
  // 4 Dec 2026 (Yusuf: "store ana sayfaya ... bu ürün feature olsun"): Your Berlin Tree as one wide featured card above the four personal cards
  // (picture left, text right; one column on phones). Its own block, so the two-by-two grid and its equal heights stay as they were.
@@ -483,22 +488,56 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(html)armBlackWeekEnd(this);
   return html;
  };
- P.d2homeHero=function(){
+ P.d2homePrint=function(model){
+  const product=model?.products.find(p=>p.id==='ys');
+  if(!product||product.unavailable||!product.productUrl)return '';
+  const de=this.campaignGerman(),copy=featuredPrintCopy[de?'de':'en'];
+  const sample=de?'home-print-de-160.webp':'home-print-160.webp';
+  const price=!this.d2Loading&&product.priceCents>0?this.campaignPrice(product):'';
+  return `<a class="d2-home-print" href="${esc(this.d2href(product.productUrl))}" data-store-home-link="street-1928">
+   <img src="${esc(asset('assets/design2/'+sample))}" alt="" width="80" height="80" fetchpriority="low" decoding="async">
+   <span><strong>${esc(copy.name)}</strong><span class="d2-home-price">${price}</span>
+    <span class="d2-home-print-link">${esc(copy.cta)} <span aria-hidden="true">→</span></span></span>
+  </a>`;
+ };
+ P.refreshGiftDates=function(now=Date.now()){
+  const hero=this.shadowRoot?.querySelector('.d2-home-hero');
+  const guide=this.shadowRoot?.querySelector('.xg');
+  const view=hero||guide;
+  if(!view||!view.dataset.giftDates)return;
+  const signature=String(now<Date.parse(GIFT_GUIDE.festiveUntil)?christmasDeadlines(now).length:-1);
+  if(view.dataset.giftDates!==signature)this.render();
+ };
+ P.d2homeHero=function(model){
   if(blackWeekActive()){if(this.isConnected)armBlackWeekEnd(this);return this.d2blackWeekHero();}
-  const holiday=Date.now()<Date.parse(GIFT_GUIDE.festiveUntil);
-  const de=this.campaignGerman();
+  const now=Date.now(),holiday=now<Date.parse(GIFT_GUIDE.festiveUntil);
+  const de=this.campaignGerman(),feature=featuredPrintCopy[de?'de':'en'];
   const gifts=holiday?this.navigation.STORE_MENU_DESIGN2.find(group=>group.id==='gifts'):null;
   const copy=holiday
    ? de?{title:'Berlin-Geschenke zu Weihnachten',cta:'Geschenke entdecken',alt:'Ein gerahmter Berlin-Druck, eine Berlin-Tasse und ein Hoodie in einer Geschenkbox unter dem Weihnachtsbaum.'}
        : {title:'Christmas gifts from Berlin',cta:'Explore gifts',alt:'A framed Berlin print, a Berlin mug and a hoodie in a gift box under a Christmas tree.'}
    : {title:this.d2text('Find your Berlin.'),cta:this.d2text('Shop the prints'),alt:this.d2text('Two Berlin prints in oak frames above a cabinet.')};
-  const image=holiday?'holiday-20261204':'hero';   // 4 Dec 2026 (Yusuf): products under the Christmas tree replace the wrapped parcels; the print is framed, so the frame note shows here too
-  const version=holiday?'':'?v=3';
   const href=gifts?this.d2href(de?gifts.hrefDe:gifts.href):this.storeHref('print');
-  return `<section class="d2-hero${holiday?' d2-hero-holiday':''} bw-raw">
-   <picture><source media="(max-width:740px)" srcset="${esc(asset(`assets/design2/${image}-mobile.webp${version}`))}" width="780" height="700"><img src="${esc(asset(`assets/design2/${image}-desktop.webp${version}`))}" alt="${esc(copy.alt)}" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
-   <div class="d2-hero-copy"><h1>${esc(copy.title)}</h1><a class="primary" data-d2-hero href="${esc(href)}">${esc(copy.cta)}<span aria-hidden="true">→</span></a></div>
-  </section><div class="wrap d2-hero-notes bw-raw"><small>${esc(this.d2text('Styling example · Frames not included'))}</small></div>`;
+  const media='assets/design2/';
+  const mobileSrc=asset(media+(holiday?'holiday-20261204-mobile-600.webp':'hero-mobile.webp?v=3'));
+  const desktopSrc=asset(media+(holiday?'holiday-20261204-desktop-1120.webp':'hero-desktop.webp?v=3'));
+  const giftLinks=holiday&&gifts?`<div class="d2-home-gift-links">
+   ${christmasDeadlines(now).length?`<a href="${esc(href)}#xg-delivery" data-store-home-link="delivery">${esc(feature.delivery)}</a>`:''}
+   <a href="${esc(href)}#xg-email" data-store-home-link="digital-gifts">${esc(feature.digital)}</a>
+  </div>`:'';
+  return `<section class="wrap d2-home-hero d2-hero${holiday?' d2-hero-holiday':''} bw-raw" data-gift-dates="${holiday?christmasDeadlines(now).length:-1}" lang="${de?'de':'en'}">
+   <figure class="d2-home-photo">
+    <picture><source media="(max-width:740px)" srcset="${esc(mobileSrc)}" width="${holiday?600:780}" height="${holiday?538:700}">
+     <img src="${esc(desktopSrc)}" alt="${esc(copy.alt)}" width="${holiday?1120:1600}" height="${holiday?630:900}" fetchpriority="high" decoding="async"></picture>
+    <figcaption>${esc(feature.frame)}</figcaption>
+   </figure>
+   <div class="d2-home-copy">
+    <h1>${esc(copy.title)}</h1>
+    <a class="primary" data-d2-hero data-store-home-link="${holiday?'gifts':'posters'}" href="${esc(href)}">${esc(copy.cta)}<span aria-hidden="true">→</span></a>
+    ${giftLinks}
+    ${this.d2homePrint(model)}
+   </div>
+  </section>`;
  };
  P.d2posterSeries=function(model){
   const cards=this.navigation.STORE_POSTER_SERIES.map(({id,label,coverId})=>{
@@ -527,7 +566,43 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    :['Designed in Berlin · Walk of Berlin','Free shipping (Germany, EU, UK & US)','Klarna, PayPal & cards','8-hour proof email on personalised prints'];
   return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
  };
- P.d2home=function(model){const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);const all=model.getCategoryView('print')?.products||[],picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean),posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);return `${this.d2homeHero()}${this.bwShopTrustBar()}${this.d2posterSeries(model)}${this.d2personal(model)}${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}<section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}<div class="grid category-grid d2-grid">${posters.map(render).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>${this.d2bwShelfLine(['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>recommendations.pairSelections.find(p=>p.id===id)?.families||[]).map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean))}<div class="d2-picks">${['berlin-after-dark','room-to-breathe','berlin-clocks'].map(id=>{const pick=recommendations.pairSelections.find(p=>p.id===id);if(!pick)return '';const ps=pick.families.map(id=>recommendations.families.find(f=>f.id===id)).map(f=>f?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);if(ps.length<2)return '';return `<section><h3 class="bw-raw">${esc(this.d2text(pick.name))}</h3><div class="d2-pair">${ps.slice(0,2).map(render).join('')}</div></section>`;}).join('')}</div></section><section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div></section><p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;};
+ P.d2homePicks=function(model,render){
+  const items=['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>{
+   const pick=recommendations.pairSelections.find(p=>p.id===id);
+   if(!pick)return [];
+   const products=pick.families.map(fid=>recommendations.families.find(f=>f.id===fid))
+    .map(f=>f?.members.map(pid=>model.products.find(p=>p.id===pid)).find(p=>p?.fulfilment?.cartEligible&&!isDigital(p))).filter(Boolean);
+   return products.length>=2?[{name:pick.name,products:products.slice(0,2)}]:[];
+  });
+  return `<section class="wrap d2-shelf" data-d2-home-picks>
+   <h2 class="d2-section-title bw-raw">${esc(this.d2text('My picks'))}</h2>
+   ${this.d2bwShelfLine(items.flatMap(item=>item.products))}
+   <div class="d2-picks">${items.map(({name,products})=>`<section>
+    <h3 class="bw-raw">${esc(this.d2text(name))}</h3>
+    <div class="d2-pair">${products.map(render).join('')}</div>
+   </section>`).join('')}</div>
+  </section>`;
+ };
+ P.d2home=function(model){
+  const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);
+  const all=model.getCategoryView('print')?.products||[];
+  const picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean);
+  const posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);
+  const tree=this.d2treeFeature(model);
+  const shelves=`${this.d2posterSeries(model)}
+   ${tree?`<section class="wrap d2-personal d2-home-tree" aria-label="${esc(this.d2text('Your Berlin Tree'))}">${tree}</section>`:''}
+   ${this.d2homePicks(model,render)}${this.d2personal(model)}
+   ${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}
+   <section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}
+    <div class="grid category-grid d2-grid">${posters.map(render).join('')}</div>
+   </section>
+   <section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>
+    ${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div>
+   </section>
+   <p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;
+  // Native lazy loading keeps dimensions and scrolling intact. Let the lead picture win the network queue.
+  return `${this.d2homeHero(model)}${this.bwShopTrustBar()}` + shelves.replaceAll('loading="lazy"', 'loading="lazy" fetchpriority="low"');
+ };
  P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
  // printed/digital twin and every colour/quality member of the same design, so it ranks by its best member.
@@ -740,7 +815,7 @@ if(el.closest?.('[data-d2-hero]'))this.measure('design2Step','hero');const rec=e
  const a=el.closest?.('a[href]');if(a&&this.d2navigate(a.href,event))return;
  this.d2closeMenus();return old.click.call(this,event);};
  P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
- if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
+ if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;this.measure('homeLink',a.href,a.dataset.storeHomeLink);const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
 for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child,.breadcrumb > span:first-child')){crumb.classList.add('bw-raw');crumb.textContent='Store';}if(this.d2Outside&&!this.d2OutsideAttached){window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;}if(this.campaignGerman())translateDesign2(this.shadowRoot,translations);for(const el of this.shadowRoot.querySelectorAll('.product-title h1,.breadcrumb,.cart-line h3')){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.textContent=displayName(node.textContent);}if(!this.d2Bound){this.d2Bound=true;this.d2Key=event=>{if(event.key==='Escape'){this.d2closeMenus(true);const browse=this.shadowRoot.querySelector('[data-d2-browse]');if(browse?.getAttribute('aria-expanded')==='true'){browse.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-groups')?.classList.remove('d2-open');browse.focus();}const search=this.shadowRoot.querySelector('[data-d2-search-toggle]');if(search?.getAttribute('aria-expanded')==='true'){search.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-bar-search')?.classList.remove('d2-open');search.focus();}}
  const trigger=event.target.closest?.('[data-d2-group]');if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')trigger.click();const links=this.shadowRoot.getElementById(trigger.getAttribute('aria-controls')).querySelectorAll('a');(event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();}
  const link=event.target.closest?.('.d2-menu a');if(link&&['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const links=[...link.parentElement.querySelectorAll('a')],i=links.indexOf(link);links[event.key==='Home'?0:event.key==='End'?links.length-1:(i+(event.key==='ArrowDown'?1:-1)+links.length)%links.length]?.focus();}};this.shadowRoot.addEventListener('keydown',this.d2Key);this.shadowRoot.addEventListener('focusout',event=>{if(event.relatedTarget&&!event.relatedTarget.closest?.('.d2-group')&&!this.d2PointerLink)this.d2closeMenus();});this.shadowRoot.addEventListener('pointerdown',event=>{this.d2PointerLink=!!event.target.closest?.('.d2-menu a');});this.shadowRoot.addEventListener('pointerup',()=>setTimeout(()=>{this.d2PointerLink=false;},0));this.d2Outside=e=>{if(!e.composedPath().includes(this))this.d2closeMenus();};window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;this.shadowRoot.addEventListener('submit',event=>{if(!event.target.matches('[data-d2-search]'))return;event.preventDefault();const value=event.target.querySelector('input').value.trim().slice(0,100);const u=new URL(this.storeHref());if(value)u.searchParams.set('q',value);this.measure('design2Step','search');const found=this.model?.products.some(p=>matchesSearch(p,value,{family:familyFor(recommendations,p.id),translations}));if(value&&!found)this.measure('design2Step','search-empty');if(!this.d2navigate(u.href,event))location.assign(u.href);});}};

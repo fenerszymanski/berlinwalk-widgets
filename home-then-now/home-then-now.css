@@ -954,3 +954,58 @@ bw-home-then-now .bwh-bw-note { margin: 0; color: rgba(250, 250, 245, .88); font
 
 /* 7 Dec 2026 (Yusuf: "takvimi kaldır sadece"): no Dein Berlin 2027 card, so the clothing card and the doors move up one row (no empty grid row). */
 @media(min-width:761px){bw-home-then-now .bwh-shop:not(:has(.bwh-calfeature)) .bwh-clothingfeature{grid-row:2}bw-home-then-now .bwh-shop:not(:has(.bwh-calfeature)) .bwh-doors{grid-row:3}}
+
+/* Page shortcuts sit outside the changing slides. */
+bw-home-then-now .bwh-quick-links {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+bw-home-then-now .bwh-quick-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--bwh-line);
+  border-radius: 6px;
+  color: var(--bwh-green);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+bw-home-then-now .bwh-quick-links a:focus-visible {
+  outline: 3px solid var(--bwh-green-2);
+  outline-offset: 2px;
+}
+bw-home-then-now .bwh-print-note {
+  margin: 0;
+  color: var(--bwh-green);
+  font-size: 14px;
+  font-weight: 600;
+}
+bw-home-then-now .bwh-language-note {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 16px 16px;
+  color: var(--bwh-green);
+  font-size: 14px;
+}
+bw-home-then-now .bwh-slider__pill,
+bw-home-then-now .bwh-slider__btn { min-height: 44px; }
+bw-home-then-now .bwh-slider__btn { width: 44px; }
+
+@media (min-width: 981px) {
+  bw-home-then-now .bwh-quick-links { display: none; }
+}
+@media (max-width: 420px) and (max-height: 650px) {
+  bw-home-then-now .bwh-slider { --bwh-vis: 160px; --bwh-vis-pair: 136px; padding-block: 10px 16px; }
+  bw-home-then-now .bwh-slide__grid { gap: 10px; }
+  bw-home-then-now .bwh-slide__copy { gap: 8px; }
+  bw-home-then-now .bwh-slide .bwh-h1 { font-size: 32px; }
+  bw-home-then-now .bwh-slide .bwh-hero__lead { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  bw-home-then-now .bwh-slider__bar { animation: none !important; }
+}
