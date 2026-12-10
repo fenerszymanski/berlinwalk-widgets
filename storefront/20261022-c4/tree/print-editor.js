@@ -58,6 +58,12 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     $('[data-bt-price]').textContent=variant?currency(language,variant.price,variant.currency):t.noneFormat;
     updateDelivery(variant);
     purchase.disabled=!(variant&&selection&&rendered)||inCart||app().busy();
+    syncMultiLine();
+  }
+  // The saving line under the Add to cart button (10 Dec 2026): unframed prints and digital files only, and nothing while a sale window pauses the saving.
+  function syncMultiLine() {
+    const line=$('[data-bt-multi-line]');
+    if(line)line.hidden=!['poster','digital'].includes(formats.value)||!!app().multiPaused?.();   // starts hidden: it shows once the formats are known and the chosen one is an unframed print or a file
   }
   function setOptions(select, values, names) {
     const previous=select.value;
@@ -85,6 +91,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     const physTrust=$('[data-bt-trust-physical]'), digTrust=$('[data-bt-trust-digital]');
     if(physTrust)physTrust.hidden=format==='digital';
     if(digTrust)digTrust.hidden=format!=='digital';
+    syncMultiLine();
   }
   function changeOptions(){updateOptions();refreshInventory();}
   on(formats,'change',()=>{papers.value='';changeOptions();});

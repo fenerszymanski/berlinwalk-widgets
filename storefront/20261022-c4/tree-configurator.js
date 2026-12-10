@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=trust-wave1-20261208-v2', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=ys-multi-10pct-20261210-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 const pageFormat = () => location.pathname.replace(/\/$/,'').endsWith('-digital-file') ? 'digital'
@@ -30,6 +30,7 @@ const T = {
     email:'Email address', send:"Reserve my tree & email the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
     fileNote:'30 × 40 cm PDF and JPG, sent by email after payment.',
+    multi:'2 prints 10% off · 3 or more 15%. Taken off in the cart.',   // 10 Dec 2026: unframed prints and digital files only (hidden for the framed format, see print-editor.js)
     poster:'Unframed print', framed:'Framed print', digital:'Digital file', black:'Black', white:'White', natural:'Natural wood',
     add:'Add to cart', map:'Open the map', date:'Tree register as of', stats:['Height','Trunk girth','Crown width'],
     genusMissing:'Genus unrecorded', districtEmpty:'There’s no entry for that year in this district.', berlinEmpty:'There are no Berlin entries for that year.', searchBerlin:'Search all of Berlin',
@@ -93,6 +94,7 @@ const T = {
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
     papers:{'Premium Matte':'Premium matt','Classic Matte':'Klassisch matt','Museum-Quality Matte':'Matt in Museumsqualität','Premium Semi-Gloss':'Premium seidenglänzend','Classic Semi-Gloss':'Klassisch seidenglänzend','Fine Art':'Fine Art'},
     fileNote:'PDF und JPG in 30 × 40 cm, per E-Mail nach der Zahlung.',
+    multi:'2 Drucke 10\u00a0% günstiger · ab 3 Drucke 15\u00a0%. Wird im Warenkorb abgezogen.',
     poster:'Druck ohne Rahmen', framed:'Gerahmter Druck', digital:'Digitale Datei', black:'Schwarz', white:'Weiß', natural:'Naturholz',
     add:'In den Warenkorb', map:'Karte öffnen', date:'Baumkataster, Stand', stats:['Höhe','Stammumfang','Kronenbreite'],
     genusMissing:'Gattung nicht erfasst', districtEmpty:'Für dieses Jahr gibt es in diesem Bezirk keinen Eintrag.', berlinEmpty:'Für dieses Jahr gibt es in Berlin keinen Eintrag.', searchBerlin:'Ganz Berlin durchsuchen',
@@ -255,6 +257,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
         <p data-bt-file-note hidden>${t.fileNote}</p>
         <p data-bt-price class="bt-price" role="status">${t.waitFormat}</p>
         <button class="bt-primary" type="submit" disabled>${t.add}</button>
+        <p class="bt-multi-line" data-bt-multi-line hidden>${t.multi}</p>
         <div class="bt-delivery" data-bt-delivery hidden></div>
       </form><p data-bt-cart-status role="status"></p>
       <div class="bt-trust-card" data-bt-trust>
@@ -607,7 +610,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=trust-wave1-20261208-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=ys-multi-10pct-20261210-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,

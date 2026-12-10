@@ -32,6 +32,7 @@
 .bt-search .bt-status{margin:8px 0;min-height:1.3em}
 .bt-page .bt-date{font-size:13px;color:#516254}
 .bt-page .bt-date:empty{display:none}
+.bt-page .bt-multi-line{margin:0;font-size:13px;line-height:1.45;color:#516254}
 :is(.bt-source,.bt-gpsr){margin-top:24px}
 :is(.bt-source,.bt-gpsr) summary{font-weight:650;cursor:pointer}
 :is(.bt-source,.bt-gpsr) p{margin-top:8px}

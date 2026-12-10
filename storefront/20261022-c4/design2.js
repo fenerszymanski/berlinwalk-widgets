@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-friction-20261208-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-flow-20261209-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
 import {matchesSearch,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=shelf-recs-20261208-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';

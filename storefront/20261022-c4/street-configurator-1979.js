@@ -552,6 +552,7 @@ export function createYs1979(base, profile) {
       const stage = host.querySelector('.ys-stage');
       if (flow) host.dataset.ysFmt = canvas ? 'canvas' : framed ? 'framed' : ysDigital(state) ? 'digital' : 'poster';   // the phone flow's Size panel hides what the chosen format has no use for (storefront.css)
       stage.dataset.format = mounted ? state.format : 'poster';
+      const multiLine = host.querySelector('[data-ys-multi-line]'); if (multiLine) multiLine.hidden = mounted;   // the saving line under the add button is for posters and digital files only (10 Dec 2026)
       stage.dataset.frame = ysFrame(state);
       stage.style.setProperty('--frame-ratio', String(12 / (ysSize(state) === YS_SIZES[1] ? 450 : 300)));
       const picker = $('paper'), paperKind = framed ? 'framed' : 'poster';

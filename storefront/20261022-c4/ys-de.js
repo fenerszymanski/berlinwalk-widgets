@@ -418,15 +418,15 @@ for (const [en, de] of [['Choices', 'Auswahl']]) TEXT.set(en, de);
 // 1928 multi-buy (9 Nov 2026).
 for (const [en, de] of [
   // 1 Dec 2026: the saving in one line under the Add to cart button (no-break space before %, as in the German material lines) and the button under the preview.
-  ['2 prints 5% off · 3 prints 10% · 4 or more 15%. Taken off in the cart.', '2 Drucke 5\u00a0% günstiger · 3 Drucke 10\u00a0% · ab 4 Drucke 15\u00a0%. Wird im Warenkorb abgezogen.'],
+  // 10 Dec 2026: 2 prints 10 %, 3 or more 15 %, over the poster and digital file of the 1928, 1979, house and tree pages.
+  ['2 prints 10% off · 3 or more 15%. Taken off in the cart.', '2 Drucke 10\u00a0% günstiger · ab 3 Drucke 15\u00a0%. Wird im Warenkorb abgezogen.'],
   ['Change the text on the print', 'Text auf dem Druck ändern'],
-  ['More homes, less each', 'Mehr Adressen, weniger pro Druck'], ['2 prints', '2 Drucke'], ['3 prints', '3 Drucke'], ['4 or more', 'ab 4'],
-  ['5% off', '5 % Rabatt'], ['10% off', '10 % Rabatt'], ['15% off', '15 % Rabatt'],
+  ['More homes, less each', 'Mehr Adressen, weniger pro Druck'], ['2 prints', '2 Drucke'], ['3 or more', 'ab 3'],
+  ['10% off', '10\u00a0% Rabatt'], ['15% off', '15\u00a0% Rabatt'],
   ['Mix posters and digital files. The discount comes off automatically.', 'Poster und digitale Dateien lassen sich mischen. Der Rabatt wird automatisch abgezogen.'],
-  ['Add one more address and save 5% on both.', 'Noch eine Adresse dazu, und du sparst 5 % auf beide.'],
-  ['You save 5% now. Add a third and save 10%.', 'Du sparst jetzt 5 %. Mit einer dritten Adresse sind es 10 %.'],
-  ['You save 10% now. A fourth makes it 15%.', 'Du sparst jetzt 10 %. Mit einer vierten sind es 15 %.'],
-  ['You save 15% on all of them.', 'Du sparst 15 % auf alle.'],
+  ['Add one more print and save 10% on both.', 'Noch ein Druck dazu, und du sparst 10\u00a0% auf beide.'],
+  ['You save 10% now. A third print makes it 15%.', 'Du sparst jetzt 10\u00a0%. Mit einem dritten Druck sind es 15\u00a0%.'],
+  ['You save 15% on all of them.', 'Du sparst 15\u00a0% auf alle.'],
 ]) TEXT.set(en, de);
 PATTERNS.unshift(
   [/^In your cart: 1 print$/, 'Im Warenkorb: 1 Druck'],
