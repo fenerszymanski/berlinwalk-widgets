@@ -15243,5 +15243,28 @@
       }
     ],
     "wixProductId": "2b65c7f1-e2aa-0cd9-e672-02340df5a8af"
+  },
+  {
+    "id": "dl-suedstern-midcentury",
+    "name": "Südstern Mid-Century Printable Poster",
+    "place": "Südstern · The church on the square",
+    "image": "suedstern-midcentury-fullart.jpg",
+    "alt": "Print in the style of a 1950s travel poster of the Kirche am Südstern in Berlin: a tall slender church tower with a steep dark spire and a long nave in warm grey-yellow stone, standing on a round traffic island among green trees under a blue sky that fades to cream at the horizon, with a dark curved road in the foreground and the SÜDSTERN, BERLIN footer in cream letters at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The church, the round island, the trees, the road and the colours are my own interpretation in the style of a 1950s travel poster, and the proportions are simplified. It is not a drawing to scale.</p><p>Place facts: Berlin place and street directory (Kauperts), <a href=\"https://berlin.kauperts.de/Strassen/Suedstern-10961-Berlin\">Südstern</a> and <a href=\"https://berlin.kauperts.de/Strassen/Gneisenaustrasse-10961-Berlin\">Gneisenaustraße</a>; Wikipedia (German), <a href=\"https://de.wikipedia.org/wiki/S%C3%BCdstern_(Berlin)\">Südstern (Berlin)</a> and <a href=\"https://de.wikipedia.org/wiki/Kirche_am_S%C3%BCdstern\">Kirche am Südstern</a>; Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/S%C3%BCdstern_(Berlin_U-Bahn)\">Südstern (Berlin U-Bahn)</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "suedstern-midcentury-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "suedstern-midcentury-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "cf246e8e-f5a6-10fc-0c07-659ea901d0d7"
   }
 ]
