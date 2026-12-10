@@ -48,7 +48,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    if (['design2.js', 'storefront.css', 'tree-configurator.js', 'de-product-assistant.js'].includes(value)) {
+    if (value === 'storefront.css') {
+      const stylesheet = new URL(value, base);
+      stylesheet.searchParams.set('v', 'store-selects-20261210');
+      return stylesheet.href;
+    }
+    if (['design2.js', 'tree-configurator.js', 'de-product-assistant.js'].includes(value)) {
       const copyAsset = new URL(value, base);
       copyAsset.searchParams.set('v', 'store-proof-copy-20261210');
       return copyAsset.href;

@@ -498,8 +498,36 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 /* Select boxes (9 Nov 2026): one height in a row, own chevron 14px from the right edge, labels top-aligned so a note under one box never stretches its neighbour. */
 .poster-options{align-items:start}
 .poster-options label{align-content:start}
-.poster-options select,.ys-variant select,.destination-select,.address-grid select,.rw-reviews select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23123d18' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:40px;text-overflow:ellipsis;cursor:pointer}
+.poster-options select,.ys-variant select,.destination-select,.address-grid select,.rw-reviews select,
+.cal-layout select,.d2-sort select,.bw-field-line select,select[data-ys="paper"]{
+  -webkit-appearance:none;
+  appearance:none;
+  display:flex;
+  align-items:center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23123d18' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:12px 8px;
+  padding-right:40px;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+/* The default picker can also appear on browsers using the customizable select renderer. */
+@media(forced-colors:none){
+  :is(.poster-options,.ys-variant,.address-grid,.rw-reviews,.cal-layout,.d2-sort,.bw-field-line) select::picker-icon,
+  select:is(.destination-select,[data-ys="paper"])::picker-icon{display:none}
+}
+@media(forced-colors:active){
+  :is(.poster-options,.ys-variant,.address-grid,.rw-reviews,.cal-layout,.d2-sort,.bw-field-line) select,
+  select:is(.destination-select,[data-ys="paper"]){appearance:auto;background-image:none}
+}
+/* The Tree editor draws its own chevron only on desktop. */
+@media(min-width:721px) and (forced-colors:none){
+  .bt-page.bt-matched [data-bt-gift-form] select{display:flex;align-items:center}
+  .bt-page.bt-matched [data-bt-gift-form] select::picker-icon{display:none}
+}
 .poster-options select,.rw-reviews select{height:48px;min-height:48px;padding-top:0;padding-bottom:0;line-height:1.3}
+select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:1px solid var(--line,#d8d8d0);border-radius:8px;background-color:#fff;font-size:16px}
 
 /* 1928 multi-buy (9 Nov 2026): advantage block on the 1928 page, progress + "Add another address" under the 1928 cart lines */
 .ys-multi{margin:20px 0 0;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#fff}
@@ -582,8 +610,9 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 .cal-wrap .cal-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--green);font:500 16px/1 'Space Grotesk',sans-serif}.cal-wrap .cal-icon:hover:not(:disabled){border-color:var(--green)}.cal-wrap .cal-icon:disabled{visibility:hidden}
 .cal-wrap .cal-link{display:inline-flex;align-items:center;width:auto;min-height:40px;padding:0 8px;border:0;background:transparent;color:var(--green);font:600 13px/1 'Space Grotesk',sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .cal-row-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:4px 0 6px}.cal-row-fields label{display:block;margin:0;font-size:11px;letter-spacing:.03em;color:var(--muted)}
-.cal-layout input,.cal-layout select{display:block;width:100%;min-width:0;min-height:44px;margin-top:3px;padding:9px 12px;border:1px solid #b4c2b1;border-radius:10px;background:#fff;color:var(--green);font:500 16px/1.3 'Space Grotesk',sans-serif}.cal-layout input:focus,.cal-layout select:focus{outline:2px solid var(--green);outline-offset:1px}
-.cal-layout select{appearance:none;-webkit-appearance:none;padding-right:46px;background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);background-position:calc(100% - 24px) 50%,calc(100% - 18px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;cursor:pointer}
+.cal-layout input,.cal-layout select{width:100%;min-width:0;min-height:44px;margin-top:3px;padding:9px 12px;border:1px solid #b4c2b1;border-radius:10px;background-color:#fff;color:var(--green);font:500 16px/1.3 'Space Grotesk',sans-serif}.cal-layout input:focus,.cal-layout select:focus{outline:2px solid var(--green);outline-offset:1px}
+.cal-layout input{display:block}
+.cal-layout select{padding-right:40px}
 .cal-row-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}.cal-row small{display:block;font-size:12px;color:var(--muted)}.cal-rows small.cal-blank{color:#a12b1f;font-weight:600}
 .cal-search label,.cal-pair label{display:block;margin:0 0 4px;font-weight:600;font-size:15px;color:var(--green)}
 .cal-search .ys-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}.cal-search .ys-search input{min-height:50px;margin:0}.cal-search .ys-search button{min-height:50px;margin:0;padding-inline:20px;font-size:13px}
@@ -1010,7 +1039,7 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2]) .d2-sortbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;flex-wrap:wrap}
 :host([design2]) .d2-count{font-size:14px;color:#4a5a47}
 :host([design2]) .d2-sort{display:flex;align-items:center;gap:10px;font-size:14px}
-:host([design2]) .d2-sort select{min-height:44px;padding:8px 40px 8px 14px;border:1px solid #aeb7a8;border-radius:24px;background:#fafaf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23123d18' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;-webkit-appearance:none;appearance:none;cursor:pointer;font-size:14px}
+:host([design2]) .d2-sort select{min-height:44px;padding:8px 40px 8px 14px;border:1px solid #aeb7a8;border-radius:24px;background-color:#fafaf5;font-size:14px}
 :host([design2]) .d2-sort select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
 /* The seasonal image has its own light backdrop instead of the poster thumbnail. */
@@ -1153,7 +1182,7 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"]) .product-title .price{display:block;font-size:22px;font-weight:700;color:var(--green);margin:2px 0 0}
 
 :host([design2][data-bw-pdp="c"]) .bw-zalando-colors{margin:14px 0 0}
-:host([design2][data-bw-pdp="c"]) .bw-color-label{margin:0 0 8px;font-size:13px;color:var(--muted)}
+:host([design2][data-bw-pdp="c"]) .bw-color-label{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--muted)}
 :host([design2][data-bw-pdp="c"]) .bw-color-label strong{color:var(--green);font-weight:600}
 :host([design2][data-bw-pdp="c"]) .bw-color-thumbs{display:flex;flex-wrap:wrap;gap:8px}
 :host([design2][data-bw-pdp="c"]) .bw-color-thumb{width:56px;height:74px;min-height:74px;padding:2px;border:1px solid #D8DCD2;border-radius:5px;background:#F4F4EE;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1162,15 +1191,16 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 
 :host([design2][data-bw-pdp="c"]) .bw-info-bar{margin:14px 0 0;padding:10px 14px;background:#F2F2EC;border-radius:6px;display:flex;align-items:center;gap:10px;color:var(--ink)}
 :host([design2][data-bw-pdp="c"]) .bw-info-bar svg{flex:none;color:var(--green)}
-:host([design2][data-bw-pdp="c"]) .bw-info-bar .bw-unisex{margin:0;font-size:13px;line-height:1.4}
+:host([design2][data-bw-pdp="c"]) .bw-info-bar .bw-unisex{margin:0;font-size:14px;line-height:1.45}
 
 :host([design2][data-bw-pdp="c"]) .buy-box{margin-top:14px;width:100%}
 :host([design2][data-bw-pdp="c"]) .poster-options{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px}
 :host([design2][data-bw-pdp="c"]) .bw-field-line,
-:host([design2][data-bw-pdp="c"]) .poster-options label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin:0 0 12px}
+:host([design2][data-bw-pdp="c"]) .poster-options label{display:grid;gap:6px;font-size:14px;line-height:1.4;font-weight:600;color:var(--green);margin:0 0 12px}
 :host([design2][data-bw-pdp="c"]) .poster-options label{margin:0}
 :host([design2][data-bw-pdp="c"]) .bw-field-line select,
-:host([design2][data-bw-pdp="c"]) .poster-options select{width:100%;height:46px;min-height:46px;padding:0 40px 0 12px;border:1px solid #8A9486;border-radius:4px;background-color:#fff;color:var(--green);font:400 15px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23123d18' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;cursor:pointer}
+:host([design2][data-bw-pdp="c"]) .poster-options select{width:100%;min-width:0;height:46px;min-height:46px;padding:0 40px 0 12px;border:1px solid #8A9486;border-radius:4px;background-color:#fff;color:var(--green);font:400 15px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif}
+:host([design2][data-bw-pdp="c"]) .poster-options select[aria-invalid="true"]{border-color:#8b301f}
 
 :host([design2][data-bw-pdp="c"]) .ys-layout .product-title .place{margin:0 0 2px}
 :host([design2][data-bw-pdp="c"]) .ys-layout .product-title h1{font-size:clamp(24px,2.1vw,29px);margin:0 0 4px}
@@ -1515,7 +1545,7 @@ button.ys-words-tag:focus-visible{outline:2px solid var(--green);outline-offset:
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-variant .ys-size[aria-checked="true"]{padding:5px 9px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline .ys-label{flex:0 0 64px;margin:0;font-size:13px;display:block;line-height:1.2}
-:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline select{flex:1;min-width:0;height:44px;padding:0 10px;font-size:16px;border:1px solid var(--line,#d8d8d0);border-radius:10px;background:#fff;color:var(--ink)}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .bw-paperline select{flex:1;min-width:0;height:44px;padding:0 40px 0 12px;font-size:16px;border:1px solid var(--line,#d8d8d0);border-radius:10px;background-color:#fff;color:var(--ink)}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count{margin:0}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count [aria-checked=true]{background:#f4f8f2;color:var(--ink);border:2px solid var(--leaf)}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count legend{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
