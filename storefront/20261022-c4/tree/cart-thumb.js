@@ -1,10 +1,10 @@
 // Cart picture for a Your Berlin Tree line: the buyer's own print instead of the example print (3 Dec 2026).
 // Drawn from the two fields the cart line carries (tree match and name), with the same register snapshot,
 // model and renderer as the product page. Loaded by the store only when a tree line is in the cart.
-import {APPROVED_DESIGN,decodeTreeMatch,TREE_FIELDS} from './contract.js';
-import {openRegistry} from './pipeline/snapshot.mjs';
-import {loadPosterState} from './poster/poster-model.mjs';
-import {renderPoster} from './poster/poster-renderer.mjs';
+import {APPROVED_DESIGN,decodeTreeMatch,TREE_FIELDS} from './contract.js?v=tree-place-20261211-v1';
+import {openRegistry} from './pipeline/snapshot.mjs?v=tree-place-20261211-v1';
+import {loadPosterState} from './poster/poster-model.mjs?v=tree-place-20261211-v1';
+import {renderPoster} from './poster/poster-renderer.mjs?v=tree-place-20261211-v1';
 
 const assetURL = filename => new URL('./assets/' + filename, import.meta.url).href;
 const registries = new Map();
@@ -30,7 +30,7 @@ function registry(root, version) {
 }
 
 // 11 Dec 2026: the framed print's picture shows the natural wood frame (photo of the real frame, the print drawn into its opening, as on the page).
-const FRAME = {url: new URL('../assets/berlin-tree-frame-view.webp?v=tree-ux-20261211-v1', import.meta.url).href, ratio: 972 / 760, left: .088912, top: .068684, width: .82113, height: .852003};
+const FRAME = {url: new URL('../assets/berlin-tree-frame-view.webp?v=tree-place-20261211-v1', import.meta.url).href, ratio: 972 / 760, left: .088912, top: .068684, width: .82113, height: .852003};
 async function framedPicture(poster, width) {
   const frameUrl = await local(FRAME.url);
   try {
@@ -43,11 +43,12 @@ async function framedPicture(poster, width) {
   } finally { URL.revokeObjectURL(frameUrl); }
 }
 
-export async function treeThumb(fields, registryUrl, { width = 270, framed = false } = {}) {
+export async function treeThumb(fields, registryUrl, { width = 270, framed = false, details } = {}) {
   const match = decodeTreeMatch(fields?.[TREE_FIELDS.match]);
   const store = await registry(new URL(registryUrl), match.version);
-  const state = await loadPosterState(store, { gisid: match.gisid, year: match.year, name: fields[TREE_FIELDS.name] ?? '',
+  const state = await loadPosterState(store, { ...match, name: fields[TREE_FIELDS.name] ?? '',
     theme: match.theme, language: match.language, ...APPROVED_DESIGN });
+  details?.({ occasion: match.occasion, street: store.catalog.streets[match.street]?.[0] ?? null });
   leavesPromise ??= fetch(assetURL('leaves.json')).then(response => {
     if (!response.ok) throw Error('TREE_LEAVES');
     return response.json();

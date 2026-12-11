@@ -164,7 +164,12 @@ function drawMarker(ctx, state, p) {
   const labelW = 102;
   const title = chooseText(ctx, state.text.marker.toUpperCase(), 'mono', 6.2, 4.8, 92, 2);
   const place = chooseText(ctx, state.text.location, 'mono', 5.45, 4.5, 92, 2);
-  const labelH = 10 + 7 * (title.lines.length + place.lines.length);
+  const near = state.text.near ? chooseText(ctx, state.text.near, 'mono', 5.45, 4.5, 92, 2) : null;
+  if (near?.lines.length === 2) {
+    // Keep the distance phrase together when the street needs its own line.
+    near.lines = state.text.near.split(' · ');
+  }
+  const labelH = 10 + 7 * (title.lines.length + place.lines.length + (near?.lines.length ?? 0));
   const labelY = y - labelH / 2;
   ctx.beginPath();
   ctx.moveTo(x + 7.5, y);
@@ -178,6 +183,7 @@ function drawMarker(ctx, state, p) {
   const labelBox = { right: labelX + labelW - 4, top: labelY + 1, bottom: labelY + labelH - 1 };
   drawText(ctx, title, labelX + 5, labelY + 9, 7, p.accentText, labelBox);
   drawText(ctx, place, labelX + 5, labelY + 9 + title.lines.length * 7, 7, p.text, labelBox);
+  if (near) drawText(ctx, near, labelX + 5, labelY + 9 + (title.lines.length + place.lines.length) * 7, 7, p.text, labelBox);
 }
 
 function drawFooter(ctx, state, p) {

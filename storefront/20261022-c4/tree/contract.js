@@ -34,16 +34,31 @@ export function printName(value) {
   return name;
 }
 
+export const TREE_OCCASIONS = Object.freeze(['birth', 'wedding', 'together', 'berlin']);
+
+export function treePersonalisation({ occasion = 'birth', street = null } = {}) {
+  if (!TREE_OCCASIONS.includes(occasion)
+    || (street !== null && (!Number.isSafeInteger(street) || street < 0))) throw Error('TREE_MATCH_INVALID');
+  return { occasion, street };
+}
+
 export function encodeTreeMatch(value) {
   const { version, year, gisid } = treeIdentity(value);
+  const { occasion, street } = treePersonalisation(value);
   if (!['dark','light'].includes(value.theme) || !['en','de'].includes(value.language)) throw Error('TREE_MATCH_INVALID');
-  return ['BT1',version,year,gisid,value.theme,value.language].join(':');
+  const fields = [version, year, gisid, value.theme, value.language];
+  if (occasion === 'birth' && street === null) return ['BT1', ...fields].join(':');
+  return ['BT2', ...fields, occasion, street ?? '-'].join(':');
 }
 
 export function decodeTreeMatch(value) {
-  const [schema, version, year, gisid, theme, language, extra] = String(value ?? '').split(':');
-  if (schema !== 'BT1' || extra !== undefined) throw Error('TREE_MATCH_INVALID');
-  const result = {...treeIdentity({version,year:Number(year),gisid}),theme,language};
+  const [schema, version, year, gisid, theme, language, occasion, street] = String(value ?? '').split(':');
+  if (schema !== 'BT1' && schema !== 'BT2') throw Error('TREE_MATCH_INVALID');
+  const identity = treeIdentity({ version, year: Number(year), gisid });
+  const result = {
+    ...identity, theme, language,
+    ...treePersonalisation(schema === 'BT2' ? { occasion, street: street === '-' ? null : Number(street) } : {}),
+  };
   if (encodeTreeMatch(result) !== value) throw Error('TREE_MATCH_INVALID');
   return result;
 }

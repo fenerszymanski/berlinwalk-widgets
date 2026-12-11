@@ -1,4 +1,4 @@
-import { describeTree } from '../pipeline/matching.mjs';
+import { describeTree, streetDistance } from '../pipeline/matching.mjs?v=tree-place-20261211-v1';
 
 export const MAP_WIDTH_M = 1080;
 export const MAP_HEIGHT_M = 1440;
@@ -75,9 +75,32 @@ function locationName(tree, german) {
   return /^\d/u.test(number) ? `${tree.street} ${number}` : tree.street;
 }
 
-export function posterText({ tree, year, name, language }) {
+export const NEAR_LIMIT_M = 500;
+
+const OCCASIONS = Object.freeze({
+  birth: ['geboren', 'born'],
+  wedding: ['verheiratet', 'married'],
+  together: ['zusammen seit', 'together since'],
+  berlin: ['in Berlin seit', 'in Berlin since'],
+});
+
+export function formatDistance(distanceM, language) {
+  if (distanceM < 1000) return `${Math.max(10, Math.round(distanceM / 10) * 10)} m`;
+  const locale = language === 'de' ? 'de-DE' : 'en-GB';
+  const km = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return `${km.format(distanceM / 1000)} km`;
+}
+
+export function nearText({ street, distanceM }, language) {
+  const distance = formatDistance(distanceM, language);
+  return language === 'de' ? `Nähe ${street} · etwa ${distance}` : `Near ${street} · about ${distance}`;
+}
+
+export function posterText({ tree, year, name, language, occasion = 'birth', near = null }) {
   const german = language === 'de';
   const locale = german ? 'de-DE' : 'en-GB';
+  if (!Object.hasOwn(OCCASIONS, occasion)) throw Error('Invalid tree occasion');
+  const occasionText = OCCASIONS[occasion][german ? 0 : 1];
   const location = locationName(tree, german);
   const value = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const units = german
@@ -96,8 +119,9 @@ export function posterText({ tree, year, name, language }) {
       ? [`Das Pflanzjahr ${article}`, 'laut Berliner Baumkataster.']
       : [`The year on record for`, `this ${singular}.`],
     marker: name ? (german ? `Baum für ${name}` : `Tree for ${name}`) : (german ? 'Dieser Baum' : 'This tree'),
-    dedication: name ? (german ? `Für ${name}, geboren ${year}` : `For ${name}, born ${year}`)
+    dedication: name ? `${german ? 'Für' : 'For'} ${name}, ${occasionText} ${year}`
       : (german ? `Ein Berliner Baum von ${year}` : `A Berlin tree from ${year}`),
+    near: near ? nearText(near, language) : null,
     location,
     district: tree.district !== location ? tree.district : null,
     coords: german
@@ -150,7 +174,7 @@ export async function loadTreeMap(registry, tree, bleedRatio = 4 / 300) {
 }
 
 export async function loadPosterState(registry, request, genera = null) {
-  const { gisid, year, theme, language, leafAngle = 0, showWordmark = false } = request;
+  const { gisid, year, theme, language, leafAngle = 0, showWordmark = false, occasion = 'birth', street = null } = request;
   if (!/^[\da-z_:-]{4,80}$/iu.test(gisid ?? '')) throw Error('Invalid tree identifier');
   if (!['dark', 'light'].includes(theme) || !['en', 'de'].includes(language)) throw Error('Invalid poster theme or language');
   if (!Number.isFinite(leafAngle)) throw Error('Invalid leaf angle');
@@ -165,6 +189,14 @@ export async function loadPosterState(registry, request, genera = null) {
   }
   if (!row) throw Error(`Tree ${gisid} was not found in registry version ${registry.version}`);
   const tree = describeTree(row, registry.catalog, genera ?? await registry.loadGenera());
-  const state = { tree, year: snapshot.year, name, theme, language, leafAngle, showWordmark, date: registry.acquiredDate, version: registry.version };
+  let near = null;
+  if (street !== null) {
+    if (!Number.isInteger(street) || street < 0 || street >= registry.catalog.streets.length) {
+      throw Error('Invalid tree street');
+    }
+    const { onStreet, distanceM } = streetDistance(row, await registry.loadStreet(street));
+    if (!onStreet && distanceM <= NEAR_LIMIT_M) near = { street: registry.catalog.streets[street][0], distanceM };
+  }
+  const state = { occasion, street, near, tree, year: snapshot.year, name, theme, language, leafAngle, showWordmark, date: registry.acquiredDate, version: registry.version };
   return { ...state, text: posterText(state), map: await loadTreeMap(registry, tree) };
 }

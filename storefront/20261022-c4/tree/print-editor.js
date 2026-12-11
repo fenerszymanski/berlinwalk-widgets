@@ -1,5 +1,5 @@
-import {APPROVED_DESIGN,encodeTreeMatch,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js';
-import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs';
+import {APPROVED_DESIGN,encodeTreeMatch,PAPERS,printName,TREE_FIELDS,treeFormat} from './contract.js?v=tree-place-20261211-v1';
+import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-model.mjs?v=tree-place-20261211-v1';
 
 export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate,compact=()=>false}) {
   const gift=$('[data-bt-gift-form]'),canvas=$('[data-bt-canvas]'),map=$('[data-bt-map]');
@@ -140,10 +140,10 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     const ticket=++previewTicket;
     const label=$('[data-bt-preview-status]');label.hidden=false;label.textContent=t.previewWait;
     try {
-      const state={...printState,name:gift.elements.name.value,theme:gift.elements.theme.value};
+      const state={...printState,name:gift.elements.name.value,occasion:gift.elements.occasion.value,theme:gift.elements.theme.value};
       state.text=posterText(state);
       leavesPromise??=fetch(assetURL('leaves.json'),{signal:scope.signal}).then(response=>{if(!response.ok)throw Error('TREE_LEAVES');return response.json();}).catch(error=>{leavesPromise=null;throw error;});
-      const [leaves,{renderPoster}]=await Promise.all([leavesPromise,import('./poster/poster-renderer.mjs')]);
+      const [leaves,{renderPoster}]=await Promise.all([leavesPromise,import('./poster/poster-renderer.mjs?v=tree-place-20261211-v1')]);
       const leaf=leaves[state.tree.genus?.latin];
       const wordmarkUrl=assetURL('wordmark-'+(state.theme==='dark'?'white':'green')+'.png');
       const staging=document.createElement('canvas');
@@ -159,6 +159,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     }
   }
   on(gift.elements.name,'input',()=>{rendered=false;lockPurchase(true);previewTicket++;clearTimeout(previewTimer);previewTimer=setTimeout(drawPreview,100);});
+  on(gift.elements.occasion,'change',()=>{rendered=false;lockPurchase(true);void drawPreview();});
   on(gift.elements.theme,'change',()=>{rendered=false;lockPurchase(true);void drawPreview();});
   on(gift,'submit',async event=>{
     event.preventDefault();if(inCart||app().busy()||!selection||!rendered)return;
@@ -168,7 +169,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     const ticket=selectionTicket;
     inCart=true;refreshInventory();
     try{
-      const fields={[TREE_FIELDS.name]:name,[TREE_FIELDS.match]:encodeTreeMatch({...selection,theme:gift.elements.theme.value,language})};
+      const fields={[TREE_FIELDS.name]:name,[TREE_FIELDS.match]:encodeTreeMatch({...selection,occasion:gift.elements.occasion.value,theme:gift.elements.theme.value,language})};
       if(app().inCart(selection.gisid)){
         $('[data-bt-cart-status]').textContent=t.alreadyInCart;return;
       }

@@ -1,4 +1,4 @@
-import { streetReference, streetSearch } from './matching.mjs';
+import { streetReference, streetSearch } from './matching.mjs?v=tree-place-20261211-v1';
 
 export async function openRegistry(root, fetcher = globalThis.fetch, savedVersion = null) {
   async function load(url, init, allowMissing = false) {

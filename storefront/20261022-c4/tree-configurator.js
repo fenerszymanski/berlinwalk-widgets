@@ -1,32 +1,35 @@
-import { openRegistry } from './tree/pipeline/snapshot.mjs';
-import { describeTree, rankTrees } from './tree/pipeline/matching.mjs';
-import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, treeIdentity } from './tree/contract.js';
+import { openRegistry } from './tree/pipeline/snapshot.mjs?v=tree-place-20261211-v1';
+import { describeTree, rankTrees } from './tree/pipeline/matching.mjs?v=tree-place-20261211-v1';
+import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, printName, treeIdentity, treePersonalisation } from './tree/contract.js?v=tree-place-20261211-v1';
 
 import {treeVisitor, treeAvailability, beginTreeCart, treeReservationDate} from './tree/availability.js?v=berlin-tree-20261203-reservation1';
 
-import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
+import { loadPosterState, posterText, nearText, formatDistance, NEAR_LIMIT_M } from './tree/poster/poster-model.mjs?v=tree-place-20261211-v1';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=tree-ux-20261211-v1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=tree-place-20261211-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): the tree is sold only as a framed print in a natural wood frame, whichever of the three addresses opened the page.
 const pageFormat = () => 'framed';
 const T = {
   en: {
-    change:"Change year or district", sampleCaption:"Example print", about:'About this tree',
+    change:"Change year or street", sampleCaption:"Example print", about:'About this tree',
     namePlaceholder:'e.g. Anna', nameNeeded:'Please enter the name for the print.', viewsLabel:'Preview', viewFrame:'Framed', viewRoom:'In a room', quickLine:'Natural wood frame · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'A Berlin tree from your birth year, printed with your name.',
     introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
     heroLabel:'Choose an example view', heroDark:'Close-up: Dark', heroCream:'Close-up: Cream', heroDarkShort:'Dark', heroCreamShort:'Cream',
     heroBadge:'30 × 40 cm · Real wood frame', instant:'Instant free preview', trust:['Real Berlin tree register data','Great for birthdays and births','Exact map spot by email'],
     title:'Your Berlin Tree', kicker:'Personalised framed Berlin print · 30\u00a0×\u00a040\u00a0cm',
-    lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a framed print with your name, its leaf and a map of its spot.",
+    lead:"Enter a birth year. I find a real Berlin tree with that planting year in the city's official tree register and turn it into a framed print with your name, its leaf and a map of its spot. It can also be a wedding year, or the year someone came to Berlin.",
     planted:year=>`Planted in ${year}`, skip:'Skip', customise:'Customise your print',
     grown:(species,height,date)=>height===null?`${species} in the register (${date})`:`${species}, ${height} m in the register (${date})`,
-    year:'Birth year', street:'Berlin street', district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'Choose a street', chooseDistrict:'All of Berlin',
-    find:'Find your Berlin tree', here:'On your street',
+    year:'Birth year, or a year that matters', street:'A street that matters (optional)',
+    streetPlaceholder:'e.g. her first street in Berlin', occasion:'Occasion', occasions:['Birth','Wedding','Together since','In Berlin since'],
+    couplePlaceholder:'e.g. Anna & Max', districtSearch:'Search the district',
+    far:(year,distance)=>`No tree with planting year ${year} is on record near this street. The nearest is about ${distance} away.`, district:'Berlin district (optional)', districtHelp:'I’d rather choose a district', streetHelp:'I’d rather choose a street', chooseDistrict:'All of Berlin',
+    find:'Find your Berlin tree', here:'On this street',
     round:'For older trees the register often rounds the year.', mailCta:"Email me the tree location", mailHeading:"Save your tree for later", mailLead:"I’ll reserve this tree for you for 48 hours and email you its exact location and a link back to your print. The print link works for 30 days. No purchase required.",
     email:'Email address', send:"Reserve my tree & email the map", privacy:'Privacy policy',
     gift:'Make it a print', name:'Name on the print', theme:'Theme', dark:'Dark green', light:'Cream', format:'Format', size:'Size', frame:'Frame', paper:'Paper', papers:{},
@@ -57,7 +60,7 @@ const T = {
     wallArt:'Dark green 30 × 40 cm print in a natural wood frame above a sideboard',
     howTitle:'How it works',
     steps:[
-      ['Enter a birth year', "I look for a tree listed in Berlin’s tree register with that planting year. Search all of Berlin or pick a district."],
+      ['Enter a year', "I look for a tree with that planting year in Berlin's tree register. With a street, I look for the nearest one to it."],
       ['Add a name', 'Preview the print with your chosen name in dark green or cream.'],
       ['Order your print', 'Your print comes in a real wood frame, 30 × 40 cm. It shows where your tree is listed, with its coordinates.'],
     ],
@@ -77,18 +80,21 @@ const T = {
     gpsrBody:'Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints.',
   },
   de: {
-    change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
+    change:"Jahr oder Straße ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
     namePlaceholder:'z.\u00a0B. Anna', nameNeeded:'Gib bitte den Namen für den Druck ein.', viewsLabel:'Ansicht', viewFrame:'Im Rahmen', viewRoom:'Im Raum', quickLine:'Echtholzrahmen in Natur · 30\u00a0×\u00a040\u00a0cm',
     introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
     heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
     heroBadge:'30 × 40 cm · Echtholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
     title:'Dein Berliner Baum', kicker:'Personalisierter gerahmter Berlin-Druck · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'Ein Berliner Baum aus deinem Geburtsjahr. Dein Name auf dem Druck.',
-    lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen gerahmten Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts.',
+    lead:'Gib ein Geburtsjahr ein. Ich suche einen echten Berliner Baum mit diesem Pflanzjahr im offiziellen Baumkataster und mache daraus einen gerahmten Druck mit deinem Namen, seinem Blatt und einer Karte seines Standorts. Es kann auch ein Hochzeitsjahr sein oder das Jahr, in dem jemand nach Berlin kam.',
     planted:year=>`Gepflanzt ${year}`, skip:'Überspringen', customise:'Gestalte deinen Druck',
     grown:(species,height,date)=>height===null?`${species} im Baumkataster (${date})`:`${species}, ${height} m laut Baumkataster (${date})`,
-    year:'Geburtsjahr', street:'Berliner Straße', district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Eine Straße wählen', chooseDistrict:'Ganz Berlin',
-    find:'Finde deinen Berliner Baum', here:'In deiner Straße',
+    year:'Geburtsjahr oder ein Jahr, das zählt', street:'Eine Straße, die zählt (optional)',
+    streetPlaceholder:'z. B. ihre erste Straße in Berlin', occasion:'Anlass', occasions:['Geburt','Hochzeit','Zusammen seit','In Berlin seit'],
+    couplePlaceholder:'z. B. Anna & Max', districtSearch:'Im Bezirk suchen',
+    far:(year,distance)=>`Nahe dieser Straße ist kein Baum mit Pflanzjahr ${year} erfasst. Der nächste steht etwa ${distance} entfernt.`, district:'Berliner Bezirk (optional)', districtHelp:'Lieber einen Bezirk wählen', streetHelp:'Lieber eine Straße wählen', chooseDistrict:'Ganz Berlin',
+    find:'Finde deinen Berliner Baum', here:'Steht in dieser Straße',
     round:'Bei älteren Bäumen ist das Jahr im Kataster oft gerundet.', mailCta:"Standort per E-Mail erhalten", mailHeading:"Deinen Baum für später merken", mailLead:"Ich reserviere diesen Baum 48 Stunden für dich und schicke dir den genauen Standort und den Link zu deinem Druck per E-Mail. Der Drucklink ist 30 Tage gültig. Du musst nichts kaufen.",
     email:'E-Mail-Adresse', send:"Baum reservieren & Karte erhalten", privacy:'Datenschutzerklärung',
     gift:'Gestalte deinen Druck', name:'Name auf dem Druck', theme:'Farbe', dark:'Dunkelgrün', light:'Creme', format:'Ausführung', size:'Größe', frame:'Rahmen', paper:'Papier',
@@ -120,7 +126,7 @@ const T = {
     wallArt:'Dunkelgrüner Druck in 30 × 40 cm im Naturholzrahmen über einem Sideboard',
     howTitle:'So funktioniert’s',
     steps:[
-      ['Geburtsjahr eingeben', 'Ich suche im Berliner Baumkataster einen Baum mit diesem Pflanzjahr. Du kannst ganz Berlin oder einen Bezirk wählen.'],
+      ['Jahr eingeben', 'Ich suche im Berliner Baumkataster einen Baum mit diesem Pflanzjahr. Mit einer Straße suche ich den nächsten Baum dazu.'],
       ['Namen hinzufügen', 'Sieh dir den Druck mit deinem Wunschnamen in Dunkelgrün oder Creme an.'],
       ['Druck bestellen', 'Dein Druck kommt im Echtholzrahmen, 30 × 40 cm. Er zeigt, wo dein Baum im Kataster erfasst ist, und nennt die Koordinaten.'],
     ],
@@ -212,17 +218,17 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <p class="bt-lead"><span>${t.lead}</span><span class="bt-compact-lead" style="display:none">${t.compactLead}</span><span class="bt-intro-lead" style="display:none">${t.introLead}</span></p>
       <div class="bt-form-stage">
       <form data-tree-search data-bw-da-keep-clear>
-        <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
+        <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" placeholder="1995" required ${lock}>
         <div data-bt-name-early><label for="bt-n">${t.name}</label><input id="bt-n" name="printname" type="text" maxlength="64" autocomplete="off" placeholder="${t.namePlaceholder}" ${lock}></div>
-        <div data-bt-street-wrap hidden>
-          <label for="bt-s">${t.street}</label><input id="bt-s" name="street" type="search" role="combobox" aria-controls="bt-streets" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Forster Straße" ${lock}>
+        <div data-bt-street-wrap>
+          <label for="bt-s">${t.street}</label><input id="bt-s" name="street" type="search" role="combobox" aria-controls="bt-streets" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="${t.streetPlaceholder}" ${lock}>
           <div class="bt-suggestions" id="bt-streets" role="listbox" hidden></div>
         </div>
-        <div data-bt-district-wrap>
+        <div data-bt-district-wrap hidden>
           <label for="bt-d">${t.district}</label><select id="bt-d" name="district" ${lock}><option value="">${t.chooseDistrict}</option></select>
         </div>
-        <button class="bt-link" type="button" data-bt-switch hidden ${lock}>${t.districtHelp}</button>
         <button class="bt-primary" type="submit" ${lock}>${t.find}</button>
+        <button class="bt-link" type="button" data-bt-switch ${lock}>${t.districtHelp}</button>
       </form>
       ${growthHtml(t)}
       </div>
@@ -233,6 +239,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <button class="bt-primary bt-mobile-customise" type="button" aria-controls="bt-print-form" style="display:none">${t.customise}</button>
       <p class="bt-entry-price"><strong class="bt-intro-instant" style="display:none">${t.instant}</strong></p>
       <ul class="bt-intro-trust" style="display:none">${t.trust.map(label=>`<li>${label}</li>`).join('')}</ul>
+      <p class="bt-status" data-bt-far hidden><span></span> <button type="button" class="bt-link" data-bt-far-district>${t.districtSearch}</button></p>
       <p class="bt-status" data-bt-search-status role="status"></p>
       <button type="button" class="bt-link" data-bt-all hidden>${t.searchBerlin}</button>
     </div>
@@ -248,6 +255,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <h2 class="bt-gift-title" tabindex="-1" data-bw-da-keep-clear>${t.gift}</h2>
       <form data-bt-gift-form id="bt-print-form">
         <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" form="bt-print-form" placeholder="${t.namePlaceholder}" required>
+        <div data-bt-occasion><label for="bt-occasion">${t.occasion}</label><select id="bt-occasion" name="occasion" form="bt-print-form">${['birth','wedding','together','berlin'].map((value,index)=>`<option value="${value}">${t.occasions[index]}</option>`).join('')}</select></div>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
         <p class="bt-date" data-bt-format-line>${t.formatLine}</p>
         <select id="bt-format" name="format" hidden aria-hidden="true" tabindex="-1"></select><select id="bt-frame" name="frame" hidden aria-hidden="true" tabindex="-1"></select>
@@ -326,7 +334,7 @@ export function mountTree(host, app) {
   // wood frame (or in a room), and on a phone the name field and a price + Add to cart row sit right under the print.
   const nameEarly=search.elements.printname, nameLabel=$('label[for=bt-name]'), nameInput=$('#bt-name'), buyName=$('[data-bt-buy-name]');
   const frameBox=$('[data-bt-frame]'), viewButtons=[...host.querySelectorAll('[data-bt-view]')];
-  const SCENES={frame:new URL('./assets/berlin-tree-frame-view.webp?v=tree-ux-20261211-v1',import.meta.url).href,room:new URL('./assets/berlin-tree-room-view.webp?v=tree-ux-20261211-v1',import.meta.url).href};
+  const SCENES={frame:new URL('./assets/berlin-tree-frame-view.webp?v=tree-place-20261211-v1',import.meta.url).href,room:new URL('./assets/berlin-tree-room-view.webp?v=tree-place-20261211-v1',import.meta.url).href};
   function loadScenes(){
     for(const img of frameBox.querySelectorAll('[data-bt-scene]'))if(!img.getAttribute('src'))img.src=SCENES[img.dataset.btScene];
   }
@@ -411,8 +419,8 @@ export function mountTree(host, app) {
     }else{roomVideo.pause();loadGalleryImage(activePanel());}
   });
 
-  let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = true;
-  // District only since 3 Dec 2026 (Yusuf): the visitor picks a year and a district, the page picks the tree.
+  let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = false;
+  // Street and district share a single optional search field.: the visitor picks a year and a district, the page picks the tree.
   // The order of the first 24 is drawn once per year and district for this visit, so the same search shows the same trees again.
   const picks = new Map(), unprintable = new Set();
   let skips = 0, growth, searched = Boolean(proofFromUrl());
@@ -455,14 +463,15 @@ export function mountTree(host, app) {
   const folds=()=>host.querySelectorAll('details[data-bt-fold]');
   function setFolds(open){foldScript=true;for(const fold of folds())fold.open=open;queueMicrotask(()=>{foldScript=false;});}
   function arrange(){
+    const occasion=$('[data-bt-occasion]');
     if(compact()){
       if(conflictLine.parentElement!==searchCard)searchCard.append(conflictLine);
       if(facts.parentElement!==aboutFold)aboutFold.append(facts);
-      if(nameInput.parentElement!==buyName)buyName.append(nameLabel,nameInput);
+      if(nameInput.parentElement!==buyName)buyName.append(nameLabel,nameInput,occasion);
     }else{
       if(conflictLine.parentElement!==resultBox)resultBox.prepend(conflictLine);
       if(facts.parentElement!==emailBox.parentElement||facts.previousElementSibling!==emailBox)emailBox.after(facts);
-      if(nameInput.parentElement!==gift)gift.prepend(nameLabel,nameInput);
+      if(nameInput.parentElement!==gift)gift.prepend(nameLabel,nameInput,occasion);
     }
     if(!compact())setFolds(true);
   }
@@ -557,12 +566,19 @@ export function mountTree(host, app) {
     street.setAttribute('aria-activedescendant','bt-o'+active);
   });
   on(menu,'pointerdown',event=>{const row=event.target.closest('[data-option]');if(!row)return;event.preventDefault();choose(Number(row.dataset.option));});
+  on(street,'focus',()=>{
+    if(phoneQuery.matches)street.scrollIntoView({block:'start',behavior:'smooth'});
+  });
   on(street,'blur',()=>closeMenu());
-  on(switcher,'click',()=>{
-    invalidateSearch();districtMode=!districtMode;closeMenu();
+  function setDistrictMode(enabled){
+    districtMode=enabled;closeMenu();
     $('[data-bt-street-wrap]').hidden=districtMode;
     $('[data-bt-district-wrap]').hidden=!districtMode;
     switcher.textContent=districtMode?t.streetHelp:t.districtHelp;
+  }
+  on(switcher,'click',()=>{
+    invalidateSearch();setDistrictMode(!districtMode);
+    app.track(districtMode?'switch-district':'switch-street');
     (districtMode?district:street).focus();
     if(districtMode)registry().catch(()=>{status.textContent=t.unavailable;});
   });
@@ -597,7 +613,7 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=tree-ux-20261211-v1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=tree-place-20261211-v1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
@@ -627,7 +643,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-ux-20261211-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-place-20261211-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,
@@ -684,7 +700,10 @@ export function mountTree(host, app) {
       return false;
     }
     const tree=describeTree(entry.row,store.catalog,table);
-    const identity=treeIdentity({gisid:tree.gisid,year:ranking.year,version:store.version});
+    const streetId=lastResultInputs.street;
+    const streetName=store.catalog.streets[streetId]?.[0];
+    const far=entry.distanceM!==null&&entry.distanceM>NEAR_LIMIT_M;
+    const identity={...treeIdentity({gisid:tree.gisid,year:ranking.year,version:store.version}),street:far?null:streetId};
     let prepared;
     if(animation){
       try{
@@ -701,11 +720,17 @@ export function mountTree(host, app) {
     if(!current())return false;
     await growth?.finish(tree,store.acquiredDate,tree.genus?.[language]||tree.genus?.latin||t.genusMissing);
     if(!current())return false;
-    shown=tree;
+    shown=tree;shownIdentity=identity;
     mailKey=crypto.randomUUID();
     const badge=$('[data-bt-badge]');
     badge.hidden=entry.distanceM===null;
-    badge.textContent=entry.onStreet?t.here:t.dist(Math.max(1,Math.round(entry.distanceM??0)));
+    badge.textContent=entry.onStreet?t.here:streetName?nearText({street:streetName,distanceM:entry.distanceM},language):'';
+    const farNotice=$('[data-bt-far]');
+    farNotice.hidden=!far;
+    if(far){
+      farNotice.querySelector('span').textContent=t.far(ranking.year,formatDistance(entry.distanceM,language));
+      app.track('far');
+    }
     void openMatch(store,identity,shown,false,table,undefined,prepared);
     const yearCount=$('[data-bt-count]');
     yearCount.textContent=t.yearCount(ranking.berlinCount,ranking.year);
@@ -716,7 +741,7 @@ export function mountTree(host, app) {
     app.track('result');
     return true;
   }
-  let lastResultInputs;
+  let lastResultInputs, shownIdentity;
   async function moveAfterConflict(reason, selection, tree, fromMail) {
     const message = reason==='sold'?t.sold:t.held;
     if(!fromMail&&ranking){
@@ -732,15 +757,31 @@ export function mountTree(host, app) {
       const store=await registry();
       if(scope.signal.aborted||ticket!==searchTicket)return;
       year.value=selection.year;
+      if(selection.street!==null&&selection.street!==undefined){
+        const pinned=selection.version===store.version?store:await openRegistry(registryUrl,undefined,selection.version);
+        if(scope.signal.aborted||ticket!==searchTicket)return;
+        const savedStreet=pinned.catalog.streets[selection.street];
+        const corresponding=savedStreet&&store.search(savedStreet[0]).find(item=>
+          item.name===savedStreet[0]&&item.district===pinned.catalog.districts[savedStreet[1]]);
+        if(corresponding){
+          setDistrictMode(false);
+          selected=corresponding;
+          street.value=selected.name+' · '+selected.district;
+          await find(false,selection.gisid);
+          return;
+        }
+      }
       const districtIndex=store.catalog.districts.indexOf(tree.district);
       if(districtIndex<0){status.textContent=[message,t.noFree].join(' ');return;}
+      setDistrictMode(true);
       district.value=String(districtIndex);
       await find(false,selection.gisid);
     }catch{status.textContent=[message,t.unavailable].join(' ');}
   }
   async function find(all = false, excluded = '') {
     const ticket=++searchTicket;
-    all=all||(districtMode&&district.value==='');
+    all=all||(districtMode?district.value==='':!street.value.trim());
+    $('[data-bt-far]').hidden=true;
     const animate=!searched&&!excluded&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
     searched=true;
     growth?.stop();growth=null;
@@ -773,9 +814,10 @@ export function mountTree(host, app) {
       }
       if(!Number.isInteger(targetYear)||targetYear<1000||targetYear>Number(year.max)){status.textContent=t.berlinEmpty;return;}
       closeMenu();app.track('search');
+      app.track(all?'search-all':districtMode?'search-district':'search-street');
       const [data,ref,table]=await Promise.all([store.loadYear(targetYear),selectedStreet===null?null:store.loadStreet(selectedStreet),genera(store)]);
       if(ticket!==searchTicket||scope.signal.aborted)return;
-      ranking=rankTrees(data,{street:ref,district:districtMode&&!all?Number(district.value):null});
+      ranking=rankTrees(data,{street:ref,exactDistance:true,district:districtMode&&!all?Number(district.value):null});
       if(excluded)ranking.matches=ranking.matches.filter(match=>match.row[0]!==excluded);
       index=0;skips=0;
       if(selectedStreet===null&&ranking.matches.length>1){
@@ -798,7 +840,7 @@ export function mountTree(host, app) {
         $('[data-bt-all]').hidden=!ranking.suggestBerlin;
         return;
       }
-      lastResultInputs={store,table};
+      lastResultInputs={store,table,street:selectedStreet};
       if(!await showResult(store,table,animate)||ticket!==searchTicket)return;
       status.textContent='';
       $('[data-bt-summary]').textContent=[targetYear,all?'Berlin':districtMode?district.selectedOptions[0].textContent:selected.name+' · '+selected.district].join(' · ');
@@ -815,6 +857,21 @@ export function mountTree(host, app) {
       }
     }
   }
+  on($('[data-bt-far-district]'),'click',()=>{
+    const districtId=lastResultInputs?.store.catalog.streets[lastResultInputs.street]?.[1];
+    if(districtId===undefined)return;
+    setDistrictMode(true);
+    district.value=String(districtId);
+    app.track('switch-district');
+    void find();
+  });
+  on(nameInput,'input',()=>{mailKey=crypto.randomUUID();});
+  on(gift.elements.occasion,'change',()=>{
+    const value=gift.elements.occasion.value;
+    nameInput.placeholder=['wedding','together'].includes(value)?t.couplePlaceholder:t.namePlaceholder;
+    if(value!=='birth')app.track('occasion-'+value);
+    mailKey=crypto.randomUUID();
+  });
   on(search,'submit',event=>{
     event.preventDefault();
     loadScenes();
@@ -828,12 +885,13 @@ export function mountTree(host, app) {
     const emailStatus=$('[data-bt-mail-status]');
     emailInFlight=true;button.disabled=true;emailStatus.textContent=t.mailWait;
     try{
-      const selection=treeIdentity({gisid:shown.gisid,year:ranking.year,version:lastResultInputs.store.version});
+      const selection={...shownIdentity,occasion:gift.elements.occasion.value};
+      const name=nameInput.value.trim()?printName(nameInput.value):'';
       const requested=info.has('offers');
       // First-touch source (8 Dec 2026): the channel label of this visit (or of the visit a mail link already carried), the one the order's cart source gets back as "~f.<label>".
       const firstSrc=app.firstSrc?.()||'';
       const answer=await readJson(mailEndpoint('treeSubmit'),{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({ ...selection, email:info.get('email'), website:info.get('website'), locale:language,
+        body:JSON.stringify({ ...selection, ...(name?{name}:{}), email:info.get('email'), website:info.get('website'), locale:language,
           startedAt,visitor:treeVisitor(),idempotencyKey:requestKey, format:gift.elements.format.value||pageFormat(), offers:requested, consentVersion:requested?MARKETING_VERSION:null,
           ...(firstSrc?{firstSrc}:{}) })});
       app.track('email');
@@ -864,7 +922,10 @@ export function mountTree(host, app) {
     try{
       const response=await readJson(mailEndpoint('treeContext',proof),{signal:scope.signal});
       if(response.firstSrc)void Promise.resolve(app.rememberFirstSrc?.(response.firstSrc)).catch(()=>{});   // first-touch source (8 Dec 2026): in memory for this page load only, read when the tree is added to the cart
-      const selection=treeIdentity(response.tree);
+      const selection={...treeIdentity(response.tree),...treePersonalisation(response.tree)};
+      gift.elements.occasion.value=selection.occasion;
+      if(response.tree.name)nameInput.value=printName(response.tree.name);
+      nameInput.placeholder=['wedding','together'].includes(selection.occasion)?t.couplePlaceholder:t.namePlaceholder;
       const pinned=await openRegistry(registryUrl,undefined,selection.version);
       if(scope.signal.aborted||searchTicket)return;
       const [snapshot,table]=await Promise.all([pinned.loadYear(selection.year),genera(pinned)]);

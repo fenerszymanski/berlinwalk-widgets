@@ -316,7 +316,7 @@
    (64,117)-(1020,1340); room view x 273..804 / y 410..1114 of 1080 x 1440. tree-ux-20261211 */
 .bt-page form [data-bt-name-early]{display:grid;gap:5px;min-width:0}
 .bt-page:not([data-bt-searching],.bt-matched) .bt-search form>[data-bt-name-early]{grid-area:1/2/3/3;align-self:stretch;grid-template-rows:auto 1fr}
-.bt-page:not([data-bt-searching],.bt-matched) .bt-search form>[data-bt-district-wrap]{grid-area:auto;grid-column:1/-1;grid-template-rows:auto}
+.bt-page:not([data-bt-searching],.bt-matched) .bt-search form>:is([data-bt-district-wrap],[data-bt-street-wrap]){grid-area:auto;grid-column:1/-1;grid-template-rows:auto}
 .bt-frame,.bt-views,.bt-buy{display:none}
 .bt-page.bt-matched .bt-art .bt-frame:not(:has(>.bt-zoombox>canvas[hidden])){display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:760/972;background:#ece9e1;box-shadow:0 5px 22px #10241420}
 .bt-page.bt-matched .bt-art .bt-frame[data-view=room]{aspect-ratio:3/4}
@@ -345,4 +345,23 @@
   .bt-page .bt-buy-price strong:empty{display:none}
   .bt-page .bt-buy-price span{display:block;font-size:12.5px;color:#36573b}
   .bt-page .bt-buy .bt-primary{min-height:48px;padding:10px 16px;font-size:16px}
+}
+
+.bt-page form [hidden], .bt-page [data-bt-far][hidden]{display:none}
+.bt-page [data-bt-occasion]{display:grid;gap:4px}
+.bt-page #bt-s{scroll-margin-top:135px}
+@media(max-width:720px){
+  .bt-page :is(input,select){font-size:16px}
+  .bt-buy-name [data-bt-occasion]{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .bt-page:not([data-bt-searching],.bt-matched) .bt-search form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-page:not([data-bt-searching],.bt-matched) .bt-entry-media{max-height:calc(44svh - 96px)}
+  .bt-page.bt-matched.bt-inline .bt-art{width:clamp(195px,calc((100svh - 554px)*.782),100%)}
+  .bt-buy-name [data-bt-occasion]{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+  .bt-buy-name #bt-occasion{min-height:44px;min-width:0}
+}
+@media(max-width:720px){
+  .bt-page.bt-matched.bt-inline:has([data-bt-far]:not([hidden])) .bt-art{width:clamp(150px,calc((100svh - 638px)*.782),100%)}
+  .bt-page .bt-search [data-bt-far]{margin:4px 0;font-size:13px;line-height:1.3}
 }

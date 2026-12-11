@@ -58,6 +58,12 @@ export function closestDistance(point, node, best = Infinity) {
   return split * split < improved ? closestDistance(point, far, improved) : improved;
 }
 
+export function streetDistance(row, street) {
+  const onStreet = row[COL.street] === street.id;
+  const distanceM = onStreet ? 0 : Math.sqrt(closestDistance([row[COL.x], row[COL.y]], street.tree));
+  return { onStreet, distanceM };
+}
+
 function byPriority(a, b) {
   const left = a.row;
   const right = b.row;
@@ -82,7 +88,7 @@ function byDistanceWithTies(matches) {
   return ordered;
 }
 
-export function rankTrees(snapshot, { street = null, district = null } = {}) {
+export function rankTrees(snapshot, { street = null, district = null, exactDistance = false } = {}) {
   const { year, trees } = snapshot;
   if (!Number.isInteger(year) || !Array.isArray(trees)) throw Error('Invalid planting year data');
   if (street != null && district != null) throw Error('Select one search area');
@@ -91,14 +97,13 @@ export function rankTrees(snapshot, { street = null, district = null } = {}) {
   const other = [];
   for (const row of trees) {
     if (district != null && row[COL.district] !== district) continue;
-    if (street && row[COL.street] === street.id) {
-      onStreet.push({ row, onStreet: true, distanceM: 0 });
-    } else {
-      const distanceM = street ? Math.sqrt(closestDistance([row[COL.x], row[COL.y]], street.tree)) : null;
-      other.push({ row, onStreet: false, distanceM });
-    }
+    const distance = street ? streetDistance(row, street) : { onStreet: false, distanceM: null };
+    (distance.onStreet ? onStreet : other).push({ row, ...distance });
   }
-  const matches = street ? onStreet.sort(byPriority).concat(byDistanceWithTies(other)) : other.sort(byPriority);
+  const byExactDistance = (a, b) => a.distanceM - b.distanceM || byPriority(a, b);
+  const matches = street
+    ? onStreet.sort(byPriority).concat(exactDistance ? other.sort(byExactDistance) : byDistanceWithTies(other))
+    : other.sort(byPriority);
   return {
     year, berlinCount: trees.length, streetCount: street?.total ?? null,
     streetYearCount: street ? onStreet.length : null,

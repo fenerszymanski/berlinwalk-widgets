@@ -54,8 +54,13 @@
     // tree-configurator.js carries the same key in its own import strings (print-editor.js, print-editor.css, berlin-tree.css).
     if (['tree-configurator.js', 'tree/print-editor.js', 'tree/cart-thumb.js'].includes(value)) {
       const treeUxAsset = new URL(value, base);
-      treeUxAsset.searchParams.set('v', 'tree-ux-20261211-v1');
+      treeUxAsset.searchParams.set('v', 'tree-place-20261211-v1');
       return treeUxAsset.href;
+    }
+    if (value === 'tree/contract.js') {
+      const treeContractAsset = new URL(value, base);
+      treeContractAsset.searchParams.set('v', 'tree-place-20261211-v1');
+      return treeContractAsset.href;
     }
     // 10 Dec 2026 (Yusuf: "Evet, bul ve ekle"): a disabled presentation row no longer hides an enabled row of the same Wix product, so the
     // Your Berlin Tree card is back on the listings and shelves; design2.js gives that card the type line "Framed print" / "Gerahmter Druck".
@@ -1890,8 +1895,15 @@
       if(treeLine){
         // 11 Dec 2026: the variant fields Wix adds (Size, Paper, Frame) read German on a German page, the name comes first.
         const de=this.cartGerman(),titles=de?{'Name on the print':'Name auf dem Druck',Size:'Größe',Paper:'Papier',Frame:'Rahmen'}:{},values=de?{'Premium Matte':'Premium matt','Natural wood':'Echtholz, Natur',Black:'Schwarz',White:'Weiß'}:{};
+        const match=line.customText?.find(field=>field.title==='Tree match')?.value;
+        const details=this.treeCartDetails?.get(match);
+        const occasions=de?{wedding:'Hochzeit',together:'Zusammen seit',berlin:'In Berlin seit'}:{wedding:'Wedding',together:'Together since',berlin:'In Berlin since'};
+        const extra=[
+          [de?'Anlass':'Occasion',occasions[details?.occasion]],
+          [de?'Straße':'Street',details?.street],
+        ].filter(([,value])=>value).map(([label,value])=>`<p class="meta line-custom"><strong>${label}:</strong> <span>${esc(value)}</span></p>`).join('');
         const shown=(line.customText||[]).filter(field=>field.title!=='Tree match').sort((a,b)=>(a.title==='Name on the print'?0:1)-(b.title==='Name on the print'?0:1));
-        return shown.map(field=>{const mine=field.title==='Name on the print',value=mine?field.value:(values[field.value]??String(field.value??'').replace(/^(\d+) x (\d+) cm$/,'$1 × $2 cm'));return `<p class="meta line-custom"><strong>${esc(titles[field.title]??field.title)}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;}).join('');
+        return shown.map(field=>{const mine=field.title==='Name on the print',value=mine?field.value:(values[field.value]??String(field.value??'').replace(/^(\d+) x (\d+) cm$/,'$1 × $2 cm'));return `<p class="meta line-custom"><strong>${esc(titles[field.title]??field.title)}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;}).join('')+extra;
       }
       if(this.isHouseLine?.(line))return this.houseLineHtml(line);
       if(this.signMod&&line.productId===this.signMod.SIGN_ID)return this.signMod.signLineHtml(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),this.cartGerman());
@@ -2103,10 +2115,11 @@
     // tree, name and theme from the two fields the line carries, after the cart is on screen. Until it is ready, and whenever anything
     // fails, the product picture stays. Nothing is stored; the picture lives in this element's memory only.
     treeThumbs=new Map();
+    treeCartDetails=new Map();
     treeLinePicture(product,line) {
       if(!['berlin-tree-poster','berlin-tree-framed','berlin-tree-digital'].includes(product.id))return null;
       const fields=Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),match=fields['Tree match'];
-      if(typeof match!=='string'||!match.startsWith('BT1:'))return null;
+      if(!this.treeLineId(line))return null;
       const framed=line.productId==='1ee96867-9969-4bf4-ace5-8807b8b7362d';   // 11 Dec 2026: the framed print's cart picture shows the natural wood frame
       const key=match+'|'+(fields['Name on the print']||'')+(framed?'|framed':''),ready=this.treeThumbs.get(key);
       if(typeof ready==='string')return {src:ready};
@@ -2118,14 +2131,29 @@
         await new Promise(done=>setTimeout(done,150));
         const [config,thumb]=await Promise.all([dataTools.then(({readStoreJson})=>readStoreJson(asset('data/berlin-tree.json'),{cache:'no-cache'})),import(asset('tree/cart-thumb.js'))]);
         if(config?.on!==true||!config.registryUrl)return;
-        const src=await thumb.treeThumb(fields,new URL(config.registryUrl,location.href),{framed});
+        let details;
+        const src=await thumb.treeThumb(fields,new URL(config.registryUrl,location.href),{framed,details:value=>{details=value;}});
+        const match=fields['Tree match'];
+        const addDetails=match?.startsWith('BT2:')&&details&&!this.treeCartDetails.has(match);
+        if(addDetails)this.treeCartDetails.set(match,details);
         this.treeThumbs.set(key,src);
         for(const img of this.shadowRoot?.querySelectorAll('img[data-tree-thumb]')||[])if(img.dataset.treeThumb===key){img.src=src;img.removeAttribute('data-tree-thumb');}
+        if(addDetails&&this.isConnected)this.render();
       }catch(error){this.treeThumbError=String(error?.message||error).slice(0,120);}
     }
     treeLineId(line) {
       const field=(line.customText||[]).find(item=>item.title==='Tree match');
-      return /^BT1:[0-9]{8}-[a-f0-9]{16}:\d{4}:([a-f0-9]{8}_[a-f0-9]{8}):(?:dark|light):(?:en|de)$/i.exec(field?.value||'')?.[1].toLowerCase();
+      if(this.treeContract){
+        try{return this.treeContract.decodeTreeMatch(field?.value).gisid.toLowerCase();}catch{return undefined;}
+      }
+      const parts=String(field?.value??'').split(':');
+      const [schema,version,year,gisid,theme,language,occasion,street]=parts;
+      if(!/^\d{8}-[a-f0-9]{16}$/.test(version)||!/^\d{4}$/.test(year)||!/^([a-f0-9]{8}_[a-f0-9]{8})$/i.test(gisid)
+        ||!['dark','light'].includes(theme)||!['en','de'].includes(language))return undefined;
+      const valid= schema==='BT1'&&parts.length===6 || schema==='BT2'&&parts.length===8
+        && ['birth','wedding','together','berlin'].includes(occasion)
+        && (street==='-'?occasion!=='birth':/^(?:0|[1-9]\d*)$/.test(street)&&Number.isSafeInteger(Number(street)));
+      return valid?gisid.toLowerCase():undefined;
     }
     lineNotice(line) {
       const gisid=this.treeLineId(line);
