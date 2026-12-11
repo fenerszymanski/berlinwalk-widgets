@@ -49,6 +49,11 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if (['tree-configurator.js'].includes(value)) {
+      const treePicksAsset = new URL(value, base);
+      treePicksAsset.searchParams.set('v', 'tree-picks-20261211-v1');
+      return treePicksAsset.href;
+    }
     // 11 Dec 2026 (Yusuf: "Tamam yap"): tree page phone fixes (name next to the year, print shown framed and in a room, price + Add to cart under
     // the print, German tree cart lines, framed cart picture). The three files this change touched take one key, in front of every older key;
     // tree-configurator.js carries the same key in its own import strings (print-editor.js, print-editor.css, berlin-tree.css).

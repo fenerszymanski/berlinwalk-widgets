@@ -361,7 +361,26 @@
   .bt-buy-name [data-bt-occasion]{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
   .bt-buy-name #bt-occasion{min-height:44px;min-width:0}
 }
+.bt-picks:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;margin:0 auto 6px}
+.bt-picks button{min-width:0;min-height:44px;border:1px solid #81927b;border-radius:8px;background:#fffef9;color:#152e1b;text-align:left;padding:4px 6px;cursor:pointer;font-weight:500}
+.bt-picks button[aria-checked=true]{border-color:#29542c;box-shadow:inset 0 0 0 1px #29542c;background:#e2edda}
+.bt-picks button[aria-checked=true] strong::before{content:"\2713\00a0"}
+.bt-picks button span,.bt-picks button strong{display:block;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-picks button strong{font-weight:700}
+/* Desktop: the form keeps the wide column; the card row sits above the print in the narrow one. */
+@media(min-width:1050px){
+.bt-inline .bt-visual>[data-bt-gift]{grid-column:1;grid-row:1/span 2}
+.bt-inline .bt-visual>.bt-picks:not([hidden]){grid-column:2;grid-row:1;margin:clamp(16px,3vw,34px) 0 0}
+.bt-inline .bt-visual>.bt-art{grid-column:2;grid-row:1}
+.bt-inline .bt-visual:has(>.bt-picks:not([hidden]))>.bt-art{grid-row:2;margin-top:0}
+.bt-inline .bt-visual:has(>.bt-picks:not([hidden])){grid-template-rows:auto 1fr}
+}
+@media(max-width:720px){
+  .bt-page.bt-matched.bt-inline .bt-art{width:clamp(155px,calc((100svh - 620px)*.782),100%)}
+  .bt-page.bt-matched.bt-inline:has(.bt-picks[hidden]) .bt-art{width:clamp(195px,calc((100svh - 554px)*.782),100%)}
+}
 @media(max-width:720px){
   .bt-page.bt-matched.bt-inline:has([data-bt-far]:not([hidden])) .bt-art{width:clamp(150px,calc((100svh - 638px)*.782),100%)}
+  .bt-page.bt-matched.bt-inline:has([data-bt-far]:not([hidden])):has(.bt-picks:not([hidden])) .bt-art{width:clamp(110px,calc((100svh - 704px)*.782),100%)}
   .bt-page .bt-search [data-bt-far]{margin:4px 0;font-size:13px;line-height:1.3}
 }

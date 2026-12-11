@@ -8,14 +8,14 @@ import { loadPosterState, posterText, nearText, formatDistance, NEAR_LIMIT_M } f
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=tree-place-20261211-v1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=tree-picks-20261211-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): the tree is sold only as a framed print in a natural wood frame, whichever of the three addresses opened the page.
 const pageFormat = () => 'framed';
 const T = {
   en: {
-    change:"Change year or street", sampleCaption:"Example print", about:'About this tree',
+    picksTitle:'Choose a tree', pickHere:'On this street', pickAway:distance=>`about ${distance}`, change:"Change year or street", sampleCaption:"Example print", about:'About this tree',
     namePlaceholder:'e.g. Anna', nameNeeded:'Please enter the name for the print.', viewsLabel:'Preview', viewFrame:'Framed', viewRoom:'In a room', quickLine:'Natural wood frame · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'A Berlin tree from your birth year, printed with your name.',
     introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
@@ -80,7 +80,7 @@ const T = {
     gpsrBody:'Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints.',
   },
   de: {
-    change:"Jahr oder Straße ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
+    picksTitle:'Baum wählen', pickHere:'In dieser Straße', pickAway:distance=>`etwa ${distance}`, change:"Jahr oder Straße ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
     namePlaceholder:'z.\u00a0B. Anna', nameNeeded:'Gib bitte den Namen für den Druck ein.', viewsLabel:'Ansicht', viewFrame:'Im Rahmen', viewRoom:'Im Raum', quickLine:'Echtholzrahmen in Natur · 30\u00a0×\u00a040\u00a0cm',
     introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
     heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
@@ -288,7 +288,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
-    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-frame" data-bt-frame data-view="frame"><img class="bt-scene-frame" data-bt-scene="frame" alt="" width="760" height="972" decoding="async"><img class="bt-scene-room" data-bt-scene="room" alt="" width="720" height="960" decoding="async"><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div></div><div class="bt-views" data-bt-views role="group" aria-label="${t.viewsLabel}"><button type="button" data-bt-view="frame" aria-pressed="true">${t.viewFrame}</button><button type="button" data-bt-view="room" aria-pressed="false">${t.viewRoom}</button></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div><div class="bt-buy" data-bt-buy data-bw-da-keep-clear><div class="bt-buy-name" data-bt-buy-name></div><div class="bt-buy-row"><p class="bt-buy-price"><strong data-bt-price-quick></strong><span>${t.quickLine}</span></p><button class="bt-primary" type="submit" form="bt-print-form" data-bt-quick disabled>${t.add}</button></div></div></div>
+    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-picks" data-bt-picks role="radiogroup" aria-label="${t.picksTitle}" hidden></div><div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-frame" data-bt-frame data-view="frame"><img class="bt-scene-frame" data-bt-scene="frame" alt="" width="760" height="972" decoding="async"><img class="bt-scene-room" data-bt-scene="room" alt="" width="720" height="960" decoding="async"><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div></div><div class="bt-views" data-bt-views role="group" aria-label="${t.viewsLabel}"><button type="button" data-bt-view="frame" aria-pressed="true">${t.viewFrame}</button><button type="button" data-bt-view="room" aria-pressed="false">${t.viewRoom}</button></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div><div class="bt-buy" data-bt-buy data-bw-da-keep-clear><div class="bt-buy-name" data-bt-buy-name></div><div class="bt-buy-row"><p class="bt-buy-price"><strong data-bt-price-quick></strong><span>${t.quickLine}</span></p><button class="bt-primary" type="submit" form="bt-print-form" data-bt-quick disabled>${t.add}</button></div></div></div>
   </div>
   ${stepsHtml(t)}
   ${galleryHtml(t,german,lock)}
@@ -502,7 +502,7 @@ export function mountTree(host, app) {
     matchTicket++;
     resultTicket++;exclusionMessage='';
     editor?.clear();
-    shown=null;ranking=null;mailKey=null;
+    shown=null;ranking=null;mailKey=null;clearCandidates();
     host.classList.remove('bt-matched','bt-inline');
     arrange();
     delete host.dataset.btSearching;
@@ -607,7 +607,7 @@ export function mountTree(host, app) {
     });
     $('[data-bt-stats]').replaceChildren(...stats);
   }
-  async function openMatch(store, selection, tree, fromMail, table, linkProof, prepared) {
+  async function openMatch(store, selection, tree, fromMail, table, linkProof, prepared, keepView=false) {
     const ticket=++matchTicket;
     editor?.clear();
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
@@ -618,8 +618,8 @@ export function mountTree(host, app) {
     }
     host.classList.add('bt-matched');
     host.classList.toggle('bt-inline',!fromMail);
-    loadScenes();setView('frame');
-    posterSeen=false;
+    // 11 Dec 2026 (release 2): a card switch keeps the view and does not count poster-seen again; a new result opens Framed.
+    loadScenes();if(!keepView){setView('frame');posterSeen=false;}
     arrange();
     if(compact()){
       setFolds(false);
@@ -671,11 +671,98 @@ export function mountTree(host, app) {
       resultBox.scrollIntoView({block:'start',behavior:'instant'});
     }
   }
-  async function showResult(store, table, animation) {
+  const candidateBox=$('[data-bt-picks]');
+  let candidateChoices=[], activeCandidate=null;
+  function clearCandidates(){
+    candidateChoices=[];activeCandidate=null;candidateBox.hidden=true;candidateBox.replaceChildren();
+  }
+  function paintCandidates(){
+    candidateBox.hidden=candidateChoices.length<2;
+    candidateBox.replaceChildren(...candidateChoices.map(({tree, entry},position)=>{
+      const button=document.createElement('button');
+      button.type='button';button.setAttribute('role','radio');
+      const checked=tree.gisid===activeCandidate?.tree.gisid;
+      button.setAttribute('aria-checked',String(checked));button.tabIndex=checked?0:-1;
+      const streetName=lastResultInputs.store.catalog.streets[lastResultInputs.street]?.[0];
+      // One line each (species, height, place) so the card row keeps one height on a phone; the badge names the street.
+      const place=entry.onStreet?t.pickHere:streetName&&entry.distanceM!=null?t.pickAway(formatDistance(entry.distanceM,language)):tree.place||tree.district;
+      const lines=[tree.genus?.[language]||tree.genus?.latin||t.genusMissing,tree.heightM?Math.round(tree.heightM).toLocaleString(language)+' m':'',place||''];
+      button.append(...lines.map((text,i)=>{const line=document.createElement(i?'span':'strong');line.textContent=text;return line;}));
+      button.title=lines.filter(Boolean).join(' · ');
+      on(button,'click',()=>{
+        if(checked||app.busy())return;
+        exclusionMessage='';
+        setCandidate(candidateChoices[position],lastResultInputs.store,lastResultInputs.table,true);
+        const role=candidateChoices[position]?.role;
+        if(role==='tall'||role==='genus')app.track(role==='tall'?'pick-2':'pick-3');
+        candidateBox.children[position]?.focus({preventScroll:true});
+      });
+      on(button,'keydown',event=>{
+        const offset={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[event.key];
+        if(!offset)return;
+        event.preventDefault();
+        candidateBox.children[(position+offset+candidateChoices.length)%candidateChoices.length]?.click();
+      });
+      return button;
+    }));
+  }
+  function candidateEntry(entry,store,table){
+    const tree=describeTree(entry.row,store.catalog,table);
+    const streetId=lastResultInputs.street;
+    const far=entry.distanceM!==null&&entry.distanceM>NEAR_LIMIT_M;
+    const identity={...treeIdentity({gisid:tree.gisid,year:ranking.year,version:store.version}),street:far?null:streetId};
+    return {entry,tree,identity,far};
+  }
+  function setCandidate(candidate,store,table,switching=false){
+    const {entry,tree,identity,prepared}=candidate;
+    activeCandidate=candidate;shown=tree;shownIdentity=identity;
+    mailKey=crypto.randomUUID();
+    const streetName=store.catalog.streets[lastResultInputs.street]?.[0];
+    const badge=$('[data-bt-badge]');
+    badge.hidden=entry.distanceM===null;
+    badge.textContent=entry.onStreet?t.here:streetName?nearText({street:streetName,distanceM:entry.distanceM},language):'';
+    // The far notice speaks about the nearest free tree of the search (the first card), never about a card picked later.
+    const lead=candidateChoices[0]??candidate, farNotice=$('[data-bt-far]');
+    farNotice.hidden=!lead.far;
+    if(lead.far){
+      farNotice.querySelector('span').textContent=t.far(ranking.year,formatDistance(lead.entry.distanceM,language));
+      if(!switching)app.track('far');
+    }
+    $('[data-bt-mail-status]').textContent='';
+    if(switching)void growth?.finish(tree,store.acquiredDate,tree.genus?.[language]||tree.genus?.latin||t.genusMissing);
+    paintCandidates();
+    void openMatch(store,identity,shown,false,table,undefined,prepared,switching);
+  }
+  async function buildChoices(first,available,store,table,current,previous){
+    const choices=[first,...previous.filter(candidate=>candidate!==first&&available.includes(candidate.entry))];
+    const others=available.filter(entry=>!choices.some(candidate=>candidate.entry===entry)).map(entry=>candidateEntry(entry,store,table));
+    first.role??='first';
+    for(const [role,choose] of [
+      ['tall',() => others.reduce((best,item)=>item.tree.heightM!=null&&(!best||item.tree.heightM>best.tree.heightM)?item:best,null)],
+      ['genus',() => others.find(item=>!choices.some(pick=>pick.tree.genus?.latin===item.tree.genus?.latin))],
+    ]){
+      // After a conflict a kept card may already hold this role: then the slot is filled with the next tree instead.
+      const taken=choices.some(pick=>pick.role===role);
+      while(choices.length<3&&others.length&&current()){
+        const next=(taken?null:choose())??others[0];
+        next.role=taken?'fill':role;
+        others.splice(others.indexOf(next),1);
+        try{
+          next.prepared=await loadPosterState(store,{...next.identity,theme:'dark',language,...APPROVED_DESIGN},table);
+          choices.push(next);break;
+        }catch{unprintable.add(next.tree.gisid);}
+      }
+    }
+    if(!current())return;
+    candidateChoices=choices;
+    paintCandidates();
+    if(choices.length>1&&!previous.length)app.track('picks-shown');
+  }
+  async function showResult(store, table, animation, previous=[]) {
     const ticket=++resultTicket;
     const matches=ranking.matches;
     const current=()=>ticket===resultTicket&&!scope.signal.aborted;
-    let entry;
+    let entry, available;
     while(index<matches.length){
       const pool=matches.slice(index,index+24);
       const candidates=pool.filter(item=>!unprintable.has(item.row[0]));
@@ -690,7 +777,8 @@ export function mountTree(host, app) {
         }
       }
       if(ticket!==resultTicket||scope.signal.aborted)return false;
-      entry=candidates.find(item=>!['sold','reserved'].includes(states?.[item.row[0].toLowerCase()]?.status));
+      available=candidates.filter(item=>!['sold','reserved'].includes(states?.[item.row[0].toLowerCase()]?.status));
+      [entry]=available;
       if(entry){index+=pool.indexOf(entry);break;}
       index+=pool.length;
     }
@@ -699,20 +787,17 @@ export function mountTree(host, app) {
       invalidateSearch();status.textContent=[notice,t.noFree].filter(Boolean).join(' ');
       return false;
     }
-    const tree=describeTree(entry.row,store.catalog,table);
-    const streetId=lastResultInputs.street;
-    const streetName=store.catalog.streets[streetId]?.[0];
-    const far=entry.distanceM!==null&&entry.distanceM>NEAR_LIMIT_M;
-    const identity={...treeIdentity({gisid:tree.gisid,year:ranking.year,version:store.version}),street:far?null:streetId};
-    let prepared;
-    if(animation){
+    const first=previous.find(candidate=>available.includes(candidate.entry))??candidateEntry(entry,store,table);
+    const {tree,identity}=first;
+    let prepared=first.prepared;
+    if(!prepared){
       try{
         prepared=await loadPosterState(store,{...identity,theme:'dark',language,...APPROVED_DESIGN},table);
       }catch{
         if(!current())return false;
         unprintable.add(tree.gisid);
         index+=1;
-        if(++skips<=12&&index<matches.length)return showResult(store,table,animation);
+        if(++skips<=12&&index<matches.length)return showResult(store,table,animation,previous);
         invalidateSearch();status.textContent=t.unavailable;
         return false;
       }
@@ -720,18 +805,10 @@ export function mountTree(host, app) {
     if(!current())return false;
     await growth?.finish(tree,store.acquiredDate,tree.genus?.[language]||tree.genus?.latin||t.genusMissing);
     if(!current())return false;
-    shown=tree;shownIdentity=identity;
-    mailKey=crypto.randomUUID();
-    const badge=$('[data-bt-badge]');
-    badge.hidden=entry.distanceM===null;
-    badge.textContent=entry.onStreet?t.here:streetName?nearText({street:streetName,distanceM:entry.distanceM},language):'';
-    const farNotice=$('[data-bt-far]');
-    farNotice.hidden=!far;
-    if(far){
-      farNotice.querySelector('span').textContent=t.far(ranking.year,formatDistance(entry.distanceM,language));
-      app.track('far');
-    }
-    void openMatch(store,identity,shown,false,table,undefined,prepared);
+    first.prepared=prepared;
+    candidateChoices=[first];
+    setCandidate(first,store,table);
+    void buildChoices(first,available,store,table,current,previous);
     const yearCount=$('[data-bt-count]');
     yearCount.textContent=t.yearCount(ranking.berlinCount,ranking.year);
     yearCount.hidden=false;
@@ -747,8 +824,12 @@ export function mountTree(host, app) {
     if(!fromMail&&ranking){
       exclusionMessage=message;
       editor?.clear();
-      index+=1;skips=0;
-      if(await showResult(lastResultInputs.store,lastResultInputs.table))focusHeading();
+      if(activeCandidate)unprintable.add(activeCandidate.tree.gisid);
+      skips=0;
+      // No cards on screen while the next free tree is looked up, so a tap cannot be overwritten by the re-search.
+      const rest=candidateChoices.filter(candidate=>candidate!==activeCandidate);
+      clearCandidates();
+      if(await showResult(lastResultInputs.store,lastResultInputs.table,false,rest))focusHeading();
       return;
     }
     invalidateSearch();exclusionMessage=message;status.textContent=message;
@@ -797,7 +878,7 @@ export function mountTree(host, app) {
         searchCard.scrollIntoView({block:'start',behavior:'instant'});
     });
     status.textContent=animate?'':t.wait;$('[data-bt-all]').hidden=true;
-    resultBox.hidden=true;emailBox.hidden=true;emailCta.hidden=true;shown=null;mailKey=null;
+    resultBox.hidden=true;emailBox.hidden=true;emailCta.hidden=true;shown=null;mailKey=null;clearCandidates();
     try{
       const store=await registry();
       if(ticket!==searchTicket||scope.signal.aborted)return;
