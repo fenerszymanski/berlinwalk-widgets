@@ -578,6 +578,12 @@
       "figure": "66 weekdays",
       "line": "without school in 2027, and the Hort covers most of them except the days it shuts, usually Christmas week and 7 May.",
       "tool": "berlin-school-holiday-year-ledger"
+    },
+    "west-berlin-trams": {
+      "shelf": "wege",
+      "figure": "2 October 1967",
+      "line": "is the day West Berlin's last tram ran, and the M19, M29 and M49 still follow the rails it lost.",
+      "tool": "west-berlin-tram-ghost-lines"
     }
   }
 }

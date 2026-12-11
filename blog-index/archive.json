@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-11T07:20:03.527Z",
+  "updatedAt": "2026-12-11T09:50:28.494Z",
   "source": "Wix Blog API",
-  "totalPosts": 497,
+  "totalPosts": 498,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "West Berlin Trams: Which Bus Lines Still Follow the Old Rails",
+      "slug": "west-berlin-trams",
+      "path": "/post/west-berlin-trams",
+      "url": "https://www.berlinwalk.com/post/west-berlin-trams",
+      "excerpt": "West Berlin trams ran on most big western streets until the city swapped them for buses between 1954 and 1967. Here is which bus you ride was a tram, where the depots still stand and where the rails came back.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-11T09:47:40.648Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tram-at-u-turmstrasse-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tram-at-u-turmstrasse-cover.jpg",
+      "alt": "A yellow BVG tram waiting at the U Turmstraße stop in Moabit on a sunny day, with people on the platform under the canopy and a bus on the right",
+      "relatedToolSlug": "west-berlin-tram-ghost-lines"
+    },
     {
       "title": "The Station That Vanished: Where It Happened, Episode 10",
       "slug": "where-it-happened-anhalter-bahnhof",

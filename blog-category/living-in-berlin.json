@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T09:38:39.231Z",
+ "updatedAt": "2026-12-11T09:50:29.587Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "living-in-berlin",
  "categoryId": "00af1018-ef7b-465a-93b6-916187609da4",
@@ -8,28 +8,28 @@
  "shelfMode": "curated",
  "shelfLegend": "By the part of life it hits",
  "shelfLegendSub": "Four shelves, because that is how the questions actually arrive",
- "totalPosts": 98,
- "toolCount": 95,
+ "totalPosts": 99,
+ "toolCount": 96,
  "lead": {
-  "title": "Berlin School Holidays 2027: Who Covers the 66 Days Without School",
-  "slug": "berlin-school-holidays-2027",
-  "path": "/post/berlin-school-holidays-2027",
-  "excerpt": "Berlin schools are shut on 66 weekdays in 2027. Here are the school holiday dates, what the Hort covers, the days it usually closes, and how two working parents split the rest.",
+  "title": "West Berlin Trams: Which Bus Lines Still Follow the Old Rails",
+  "slug": "west-berlin-trams",
+  "path": "/post/west-berlin-trams",
+  "excerpt": "West Berlin trams ran on most big western streets until the city swapped them for buses between 1954 and 1967. Here is which bus you ride was a tram, where the depots still stand and where the rails came back.",
   "minutes": 6,
   "readTime": "6 min read",
-  "publishedDate": "2026-12-09T09:27:09.557Z",
-  "alt": "A paved path between two painted walls leading to the low entrance building of the Askanier-Grundschule in Spandau under a blue spring sky",
-  "lead": "https://static.wixstatic.com/media/5a08a3_e0ea8329db92467ca226f7528b441259~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "thumb": "https://static.wixstatic.com/media/5a08a3_e0ea8329db92467ca226f7528b441259~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "square": "https://static.wixstatic.com/media/5a08a3_e0ea8329db92467ca226f7528b441259~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "shelf": "geld",
+  "publishedDate": "2026-12-11T09:47:40.648Z",
+  "alt": "A yellow BVG tram waiting at the U Turmstraße stop in Moabit on a sunny day, with people on the platform under the canopy and a bus on the right",
+  "lead": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "thumb": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "square": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "shelf": "wege",
   "topic": "living-in-berlin",
-  "figure": "66 weekdays",
-  "line": "without school in 2027, and the Hort covers most of them except the days it shuts, usually Christmas week and 7 May.",
+  "figure": "2 October 1967",
+  "line": "is the day West Berlin's last tram ran, and the M19, M29 and M49 still follow the rails it lost.",
   "term": "",
   "gloss": "",
   "termCta": "",
-  "tool": "berlin-school-holiday-year-ledger"
+  "tool": "west-berlin-tram-ghost-lines"
  },
  "glossary": [
   {
@@ -1147,6 +1147,17 @@
    "title": "Wege",
    "lead": "Getting around, and keeping the bike you got around on",
    "posts": [
+    {
+     "title": "West Berlin Trams: Which Bus Lines Still Follow the Old Rails",
+     "slug": "west-berlin-trams",
+     "path": "/post/west-berlin-trams",
+     "minutes": 6,
+     "alt": "A yellow BVG tram waiting at the U Turmstraße stop in Moabit on a sunny day, with people on the platform under the canopy and a bus on the right",
+     "thumb": "https://static.wixstatic.com/media/5a08a3_ba21cf3ee2dc4076a35cf9b264dead72~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+     "line": "is the day West Berlin's last tram ran, and the M19, M29 and M49 still follow the rails it lost.",
+     "figure": "2 October 1967",
+     "tool": "west-berlin-tram-ghost-lines"
+    },
     {
      "title": "Berlin Street Signs: How to Read the Name, the Numbers and the Plaque Underneath",
      "slug": "berlin-street-signs",
