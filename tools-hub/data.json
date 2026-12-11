@@ -12552,6 +12552,38 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_f95799fb591e4b90b00dec2a8a9708f5~mv2.png",
       "cmsItemId": "fd088fa2-9876-418f-8211-14320eec39aa"
+    },
+    {
+      "slug": "west-berlin-tram-ghost-lines",
+      "title": "West Berlin Tram Ghost Lines",
+      "lead": "Type your stop or pick a MetroBus in the former West Berlin and see the tram line that ran on that corridor, the day the rails went, the old depots that still stand and where trams came back after 1995.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/west-berlin-tram-ghost-lines/",
+      "embedHeight": 1250,
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 28,
+      "tags": [
+        "West Berlin",
+        "trams",
+        "MetroBus",
+        "BVG",
+        "Berlin history",
+        "Berlin Wall",
+        "Kurfürstendamm",
+        "Kantstraße"
+      ],
+      "aliases": [
+        "west berlin trams",
+        "west berlin tram",
+        "why no trams in west berlin",
+        "berlin tram history",
+        "last tram west berlin 1967",
+        "which bus was a tram berlin"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_9a438344fce3425dbcbd82a769554e0c~mv2.png",
+      "cmsItemId": "fae9e814-11e0-4103-acaf-f5a54f9533eb"
     }
   ],
   "hubCategories": [

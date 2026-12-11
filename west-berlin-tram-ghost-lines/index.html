@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Berlin Tram Ghost Lines</title>
+<meta name="description" content="Pick a Berlin MetroBus and see the West Berlin tram line that ran on its corridor, the year the rails went, the depots that still stand and where trams came back after 1995.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a2e; padding: 12px; }
+  .tg { border-radius: 16px; border: 1px solid #d6dcd2; background: #f7f6ef; overflow: hidden; }
+  .tg-head { padding: 18px 18px 4px; }
+  .tg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .tg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .tg-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .tg-body { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.35fr); gap: 12px; padding: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 14px; min-width: 0; }
+  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 10px; }
+  fieldset { border: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bus { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .bus label { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 15px; font-weight: 800; padding: 8px 9px; border-radius: 10px; border: 2px solid #c6cfc2; background: #fff; color: #1f2a2e; cursor: pointer; min-height: 52px; position: relative; }
+  .bus label small { font-size: 10.5px; font-weight: 700; color: #5a665c; }
+  .bus label:has(input:checked) { background: #FFE600; border-color: #1f2a2e; }
+  .bus label:has(input:checked) small { color: #1f2a2e; }
+  .bus input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .bus label:has(input:focus-visible) { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .card { margin-top: 12px; border-radius: 12px; border: 2px solid #1B5E20; padding: 14px; background: #fbfdf8; }
+  .card .gone { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: #C5E1A5; color: #123D18; }
+  .card h3 { font-family: 'Merriweather', Georgia, serif; font-size: 17px; line-height: 1.35; color: #1B5E20; margin: 8px 0 6px; }
+  .card p { font-size: 13px; line-height: 1.6; color: #2c383c; }
+  .card .big { font-size: 30px; font-weight: 800; color: #1B5E20; line-height: 1; margin: 8px 0 2px; }
+  .card .now { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c6cfc2; font-size: 12.5px; line-height: 1.55; }
+  .card .now b { color: #1B5E20; }
+  .map-svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #eef3e8; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; font-weight: 700; color: #3c4a50; margin-top: 8px; }
+  .legend i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 5px; border-top: 4px solid #1B5E20; }
+  .legend i.wall { border-top: 3px solid #C62828; }
+  .legend i.ret { border-top: 4px dashed #C9A800; }
+  .legend i.oth { border-top: 3px solid #b8c4b4; }
+  .legend i.tram { border-top: 4px solid #C9A800; }
+  .legend i.dep { width: 11px; height: 11px; border: 2px solid #1f2a2e; background: #fff; border-radius: 50%; }
+  .yr { margin-top: 10px; }
+  .yr-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 700; color: #3c4a50; }
+  .yr-row output { font-size: 22px; font-weight: 800; color: #1B5E20; }
+  .yr-nav { display: grid; grid-template-columns: 48px 1fr 48px; gap: 8px; align-items: center; margin: 6px 0; }
+  .yr-nav button { font: inherit; font-size: 18px; font-weight: 800; min-height: 44px; border-radius: 10px; border: 2px solid #1B5E20; background: #1B5E20; color: #fff; cursor: pointer; }
+  .yr-nav button:disabled { opacity: .35; cursor: default; }
+  .yr-nav button:focus-visible, .find input:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
+  .yr-bar { height: 8px; border-radius: 4px; background: #dde3da; position: relative; }
+  .yr-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #1B5E20; }
+  .find { margin-bottom: 12px; }
+  .find label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 6px; }
+  .find input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 2px solid #c6cfc2; background: #fff; color: #1f2a2e; }
+  .find p { font-size: 12px; line-height: 1.5; color: #3c4a50; margin-top: 6px; min-height: 18px; }
+  .yr p { font-size: 12px; line-height: 1.5; color: #2c383c; }
+  .tl { margin-top: 12px; }
+  .tl-svg { width: 100%; height: auto; display: block; }
+  .deps { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+  .deps li { font-size: 12px; line-height: 1.5; color: #2c383c; padding-left: 26px; position: relative; }
+  .deps li span { position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; border: 2px solid #1f2a2e; background: #fff; font-size: 10.5px; font-weight: 800; text-align: center; line-height: 15px; }
+  .deps li b { color: #1B5E20; }
+  .src { font-size: 10.5px; line-height: 1.5; color: #5a665c; margin: 0 12px 12px; }
+  @media (max-width: 680px) {
+    body { padding: 6px; }
+    .tg-body { grid-template-columns: 1fr; }
+    .tg-head h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="tg">
+  <div class="tg-head">
+    <span class="tg-kick">West Berlin, 1954 to 1967</span>
+    <h1>Which of your buses used to be a tram?</h1>
+    <p>Pick a MetroBus. The map shows the route it runs today and the card tells you which tram ran on that corridor and when the rails went. Step back to 1950 to watch West Berlin swap its trams for buses, and forward again to see where trams came back. Or type the stop you use.</p>
+  </div>
+  <div class="tg-body">
+    <div class="panel">
+      <div class="find"><label for="find">Find your stop</label><input type="text" id="find" autocomplete="off" placeholder="e.g. Kantstr., Sonnenallee, Rathaus Steglitz"><p id="findTxt">Type a stop you use and I will pick the bus.</p></div>
+      <fieldset>
+        <legend class="panel-legend"><h2>Or pick your bus</h2></legend>
+        <div class="bus" id="bus"></div>
+      </fieldset>
+      <div class="card" id="card" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h2>Today's route and the old border</h2>
+      <svg class="map-svg" id="map" viewBox="0 0 640 470" role="img" aria-label="Map of Berlin with the chosen bus route, the 1989 Wall line and the tram lines that came back west"></svg>
+      <div class="legend"><span><i></i>Chosen bus today</span><span><i class="tram"></i>Still a tram that year</span><span><i class="oth"></i>Bus by then</span><span><i class="wall"></i>Wall, 1989</span><span><i class="ret"></i>Trams back in the west</span><span><i class="dep"></i>Old tram depot</span></div>
+      <div class="yr"><div class="yr-row"><span>Step through the years</span><output id="yrOut">2026</output></div><div class="yr-nav"><button type="button" id="yrPrev" aria-label="Earlier year">&lsaquo;</button><div class="yr-bar" aria-hidden="true"><i id="yrBar"></i></div><button type="button" id="yrNext" aria-label="Later year">&rsaquo;</button></div><p id="yrTxt" aria-live="polite"></p></div>
+      <div class="tl"><svg class="tl-svg" id="tl" viewBox="0 0 480 146" role="img" aria-label="Timeline from 1950 to 2035"></svg></div>
+      <ol class="deps" id="deps"></ol>
+    </div>
+  </div>
+  <p class="src">Bus routes: one run of each line read from the live BVG timetable on 11 December 2026. Tram lines and closing dates: Kramer, Linienchronik der Berliner Straßenbahn 1945 to 1993, as tabled on German Wikipedia, and berliner-verkehr.de. Wall line: Berlin Open Data. Depots: Berlin monument database. Plans: Senate project pages, checked 11 December 2026.</p>
+</div>
+<script>
+(function () {
+  var D = {"lines":{"M19":{"from":"S Grunewald","to":"U Mehringdamm","nStops":27,"path":[[13.2634,52.48744],[13.26402,52.48518],[13.26578,52.48339],[13.27384,52.48753],[13.27594,52.49025],[13.27873,52.49055],[13.28145,52.49294],[13.28326,52.49386],[13.28523,52.49396],[13.2862,52.49529],[13.28844,52.4964],[13.33496,52.50441],[13.34291,52.50155],[13.36523,52.49701],[13.36605,52.495],[13.36562,52.4935],[13.37684,52.49144],[13.38355,52.4935],[13.39066,52.49215],[13.38879,52.49285]],"stops":["S Grunewald","Taubertstr.","Hasensprung","Erdener Str.","Herbertstr.","Rathenauplatz","S Halensee","Agathe-Lasch-Platz","Lehniner Platz/Schaubühne","U Adenauerplatz","Olivaer Platz","Bleibtreustr.","U Uhlandstr.","U Kurfürstendamm","Europa-Center","U Wittenbergplatz","An der Urania","U Nollendorfplatz","U Bülowstr.","Dennewitzplatz","Mansteinstr.","S+U Yorckstr. (Großgörschenstr.)","S+U Yorckstr.","Katzbachstr.","Hornstr.(Berlin)","U Mehringdamm","U Mehringdamm"]},"M29":{"from":"Roseneck","to":"U Hermannplatz/Urbanstr.","nStops":45,"path":[[13.28178,52.47631],[13.28077,52.47721],[13.28128,52.48264],[13.2842,52.48532],[13.2852,52.49388],[13.2862,52.49529],[13.28844,52.4964],[13.33443,52.50438],[13.33615,52.50423],[13.34291,52.50155],[13.34679,52.50091],[13.34941,52.50237],[13.35232,52.5053],[13.35741,52.50645],[13.3629,52.50543],[13.36933,52.50564],[13.37254,52.50421],[13.37617,52.5016],[13.38263,52.50455],[13.38658,52.50532],[13.38631,52.50641],[13.39902,52.50684],[13.43166,52.49746],[13.43038,52.49552],[13.43717,52.49353],[13.43015,52.48623],[13.42411,52.48839]],"stops":["Roseneck","Roseneck/Teplitzer Str.","Joseph-Joachim-Platz","Delbrückstr.","Herthastr.","Lynarstr.","Bismarckplatz","Rathenauplatz","S Halensee","Agathe-Lasch-Platz","Lehniner Platz/Schaubühne","U Adenauerplatz","Olivaer Platz","Bleibtreustr.","U Uhlandstr.","U Kurfürstendamm","Europa-Center","U Wittenbergplatz","An der Urania","Schillstr.","Lützowplatz","Hiroshimasteg","Gedenkstätte Dt. Widerstand","Potsdamer Brücke","U Mendelssohn-Bartholdy-Park","Schöneberger Brücke","S Anhalter Bahnhof","Wilhelmstr./Kochstr.","U Kochstr. (Checkpoint Charlie)","Charlottenstr.","Lindenstr./Oranienstr.","Waldeckpark","Alexandrinenstr.","U Moritzplatz","Oranienplatz","Adalbertstr./Oranienstr.","Rio-Reiser-Platz","U Görlitzer Bahnhof","Spreewaldplatz","Ohlauer Str.","Glogauer Str.","Pflügerstr.","Sonnenallee/Pannierstr.","U Hermannplatz/Sonnenallee","U Hermannplatz/Urbanstr."]},"M41":{"from":"S+U Berlin Hauptbahnhof","to":"Sonnenallee/Baumschulenstr.","nStops":30,"path":[[13.36874,52.5266],[13.36781,52.52601],[13.3679,52.5254],[13.37242,52.52113],[13.37143,52.51864],[13.37139,52.51616],[13.37055,52.51498],[13.37109,52.51119],[13.37693,52.51234],[13.37672,52.50891],[13.38868,52.49924],[13.38897,52.49759],[13.3952,52.49761],[13.39517,52.49613],[13.39864,52.49468],[13.40937,52.49278],[13.41917,52.49008],[13.43346,52.48486],[13.45778,52.47284],[13.4648,52.47007],[13.47482,52.4634],[13.47948,52.46129]],"stops":["S+U Berlin Hauptbahnhof","S Potsdamer Platz Bhf/Voßstr.","S+U Potsdamer Platz Bhf","Abgeordnetenhaus","S Anhalter Bahnhof","Willy-Brandt-Haus","U Hallesches Tor","Blücherstr.","Tempelherrenstr.","Urbanstr./Baerwaldstr.","Klinikum Am Urban","Körtestr.","Graefestr.","Jahnstr.","U Hermannplatz/Urbanstr.","U Hermannplatz/Sonnenallee","Sonnenallee/Pannierstr.","Fuldastr.","Erkstr.","Geygerstr.","Hertzbergplatz","Mareschstr.","S Sonnenallee","Ziegrastr.","Dammweg/Sonnenallee","S Köllnische Heide","Schulenburgpark","Michael-Bohnen-Ring","Peter-Anders-Str.","Sonnenallee/Baumschulenstr."]},"M44":{"from":"S+U Hermannstr.","to":"Stuthirtenweg","nStops":18,"path":[[13.43139,52.46719],[13.43424,52.46285],[13.4385,52.45246],[13.43331,52.44494],[13.43462,52.44064],[13.4354,52.42499],[13.43796,52.42138],[13.43815,52.41751],[13.44811,52.41765]],"stops":["S+U Hermannstr.","Hermannstr./Mariendorfer Weg","Germaniapromenade","Wussowstr.","Britzer Damm/Gradestr.","Fulhamer Allee","Britzer Damm/Mohriner Allee","Buckower Damm/Gutschmidtstr.","Schlosserweg","Zimmererweg","Dachdeckerweg","Britzer Garten","Alt-Buckow","An den Achterhöfen","Mollnerweg","Buckower Damm/Ringslebenstr.","Ringslebenstr./Mollnerweg","Stuthirtenweg"]},"M45":{"from":"Johannesstift","to":"Hertzallee","nStops":41,"path":[[13.19263,52.5671],[13.19693,52.56218],[13.20088,52.54821],[13.20614,52.5429],[13.20534,52.54164],[13.20274,52.54072],[13.20081,52.53898],[13.19845,52.53303],[13.20755,52.52864],[13.21488,52.52677],[13.22327,52.52873],[13.22848,52.52822],[13.23824,52.52659],[13.25507,52.52245],[13.27852,52.51822],[13.29968,52.51952],[13.32059,52.51325],[13.32094,52.51223],[13.32587,52.50909],[13.3321,52.50619],[13.33326,52.50655],[13.33461,52.50833],[13.3336,52.50883]],"stops":["Johannesstift","Cautiusstr.","Mögeldorfer Weg","Klinkeplatz","Schülerbergstr.","Hügelschanze","Predigergarten","Wröhmännerpark","Moritzstr.","S+U Rathaus Spandau","Brunsbütteler Damm/Ruhlebener Str.","Ruhlebener Str./Grunewaldstr.","Heidereuterstr.","Teltower Str.","Güterbahnhof Ruhleben","Polizeidirektion 2","Krematorium Ruhleben","U Ruhleben","Machandelweg","Spandauer Damm/Reichsstr.","Park Ruhwald","Meiningenallee","Kirschenallee","Kastanienallee","DRK-Kliniken Westend","Königin-Elisabeth-Str/Spandauer Damm","S Westend","Sophie-Charlotten-Str.","Klausenerplatz","Schloss Charlottenburg","Luisenplatz/Schloss Charlottenburg","Eosanderstr.","U Richard-Wagner-Platz","Warburgzeile","Otto-Suhr-Allee/Leibnizstr.","Marchstr.","U Ernst-Reuter-Platz","Steinplatz","S+U Zoologischer Garten/Jebensstr.","S+U Zoologischer Garten Bhf","Hertzallee"]},"M46":{"from":"Hertzallee","to":"Gutschmidtstr.","nStops":39,"path":[[13.3321,52.50927],[13.33428,52.50849],[13.33137,52.50518],[13.33132,52.5038],[13.33615,52.50423],[13.34291,52.50155],[13.34612,52.50092],[13.346,52.49523],[13.34501,52.49318],[13.34493,52.4851],[13.34658,52.48264],[13.35297,52.47967],[13.35999,52.47521],[13.36167,52.47469],[13.36378,52.47672],[13.36415,52.47612],[13.36294,52.47608],[13.36161,52.47457],[13.3669,52.47254],[13.37885,52.46587],[13.39813,52.46512],[13.40071,52.46367],[13.40025,52.45912],[13.40545,52.46004],[13.41607,52.45949],[13.41807,52.4604],[13.42721,52.45643],[13.43428,52.45135],[13.43696,52.44853],[13.44024,52.44777],[13.44413,52.44588],[13.45479,52.44536],[13.45607,52.4428],[13.4587,52.44024],[13.45468,52.43478],[13.45094,52.43691],[13.44415,52.43709]],"stops":["Hertzallee","S+U Zoologischer Garten Bhf","U Kurfürstendamm","Europa-Center","U Wittenbergplatz","An der Urania","Motzstr.","Hohenstaufenstr.","Barbarossastr.","Grunewaldstr.","Rathaus Schöneberg","Dominicusstr./Hauptstr.","S Schöneberg","Sportzentrum Schöneberg","Sachsendamm/Gotenstr.","S Südkreuz Bhf","Reichartstr.","Schöneberger Str.","Berlinickeplatz","U Alt-Tempelhof","Felixstr.","Oberlandstr./Germaniastr.","Komturstr.","Rohdestr.","Bergholzstr.","Karl-Elsasser-Str.","Wilhelm-Borgmann-Brücke","Gradestr./Tempelhofer Weg","Fulhamer Allee","Paster-Behrens-Str.","U Parchimer Allee","Buschkrugallee/Parchimer Allee","Rudower Str./Grüner Weg","Klinikum Neukölln","Rotschwanzweg","Kolibriweg","Otto-Wels-Ring","U Britz-Süd","Gutschmidtstr."]},"M48":{"from":"U Anton-Wilhelm-Amo-Str.","to":"Busseallee","nStops":36,"path":[[13.38262,52.51127],[13.38337,52.51139],[13.38402,52.51007],[13.37091,52.50918],[13.36963,52.50858],[13.36779,52.50541],[13.36284,52.49993],[13.36112,52.49596],[13.3607,52.49128],[13.35651,52.48643],[13.34845,52.48208],[13.3355,52.47186],[13.31853,52.45465],[13.28607,52.44301],[13.27051,52.43818],[13.26544,52.43574],[13.2618,52.43495],[13.25619,52.43584],[13.25212,52.43729],[13.24953,52.43622],[13.25044,52.43531]],"stops":["U Anton-Wilhelm-Amo-Str.","Leipziger Str./Wilhelmstr.","S+U Potsdamer Platz Bhf","Varian-Fry-Str./Potsdamer Platz","Potsdamer Brücke","Lützowstr./Potsdamer Str.","U Kurfürstenstr.","U Bülowstr.","Goebenstr.","U Kleistpark","Richard-von-Weizsäcker-Platz","Albertstr.","Dominicusstr./Hauptstr.","Hauptstr./Martin-Luther-Str.","S+U Innsbrucker Platz","Hähnelstr.","Breslauer Platz","Kaisereiche","U Walther-Schreiber-Platz","U Schloßstr.","S+U Rathaus Steglitz","Schlossparktheater","Braillestr.","Unter den Eichen/Botanischer Garten","Asternplatz","Fabeckstr.","Unter den Eichen/Drakestr.","Von-Laue-Str.","Thielallee/Dahlemer Weg","Holländische Mühle","Winfriedstr.","Kleinaustr.","Zehlendorf Eiche","Fischerhüttenstr.","Plüschowstr.","Busseallee"]},"M49":{"from":"Hertzallee","to":"Heerstr./Nennhauser Damm","nStops":36,"path":[[13.3321,52.50927],[13.33428,52.50849],[13.33144,52.50539],[13.30128,52.50687],[13.28127,52.50648],[13.27374,52.50866],[13.27389,52.50965],[13.27194,52.51],[13.27084,52.50933],[13.22744,52.50694],[13.17452,52.5176],[13.12346,52.52879]],"stops":["Hertzallee","S+U Zoologischer Garten Bhf","Theater des Westens","Uhlandstr./Kantstr.","Savignyplatz","Schlüterstr.","Kantstr./Leibnizstr.","U Wilmersdorfer Str.","Kaiser-Friedrich-Str./Kantstr.","Amtsgerichtsplatz","Kuno-Fischer-Str.","S Messe Nord","Messegelände/ZOB","Haus des Rundfunks","U Theodor-Heuss-Platz","Württembergallee","S Heerstr.","Mohrunger Allee","Flatowallee/Olympiastadion","Ragniter Allee","Scholzplatz","Stößenseebrücke","Pichelswerder","Freybrücke","Alt-Pichelsdorf","Jaczostr.","Gatower Str./Heerstr.","Heerstr./Wilhelmstr.","Sandstr.","Heerstr./Magistratsweg","Heerstr. 438-446","Reimerweg","Hahneberg","Weidenweg","Buschower Weg","Heerstr./Nennhauser Damm"]},"M85":{"from":"S Lichterfelde Süd","to":"S+U Berlin Hauptbahnhof","nStops":39,"path":[[13.30852,52.41075],[13.30512,52.41025],[13.30492,52.41109],[13.30164,52.41372],[13.30518,52.41785],[13.30385,52.4192],[13.29872,52.4219],[13.30994,52.43144],[13.31596,52.4383],[13.31649,52.44009],[13.31543,52.44775],[13.31568,52.45034],[13.3197,52.45261],[13.31916,52.45468],[13.31969,52.45568],[13.33579,52.47187],[13.34905,52.48219],[13.35648,52.48617],[13.3576,52.48732],[13.36078,52.49096],[13.36127,52.49583],[13.363,52.49991],[13.36813,52.50536],[13.36991,52.50844],[13.37678,52.50964],[13.37714,52.51241],[13.3712,52.51129],[13.3707,52.51498],[13.37159,52.51615],[13.37157,52.51863],[13.3726,52.52013],[13.37253,52.52123],[13.36819,52.5253],[13.36784,52.52663]],"stops":["S Lichterfelde Süd","Ahlener Weg","Lippstädter Str.","Ostpreußendamm Süd","Feldstr.","Wismarer Str.","Prettauer Pfad","Appenzeller Str.","Engadiner Weg","Bremer Str.","Goerzallee/Drakestr.","Bäkestr.","Krahmerstr./Stockweg","Charité - Campus Benjamin Franklin","Hindenburgdamm/Klingsorstr.","Manteuffelstr.","Händelplatz","S+U Rathaus Steglitz","Kieler Str.","U Schloßstr.","U Walther-Schreiber-Platz","Kaisereiche","Breslauer Platz","Hähnelstr.","S+U Innsbrucker Platz","Hauptstr./Martin-Luther-Str.","Dominicusstr./Hauptstr.","Albertstr.","Richard-von-Weizsäcker-Platz","U Kleistpark","Goebenstr.","U Bülowstr.","U Kurfürstenstr.","Lützowstr./Potsdamer Str.","Potsdamer Brücke","Kulturforum","Varian-Fry-Str./Potsdamer Platz","S Potsdamer Platz Bhf/Voßstr.","S+U Berlin Hauptbahnhof"]}},"returns":{"M5":[[13.34061,52.52635],[13.355,52.52642],[13.35711,52.52361],[13.35925,52.52331],[13.38315,52.53046],[13.38821,52.5261],[13.40196,52.52225],[13.40461,52.52018]],"M13":[[13.33938,52.54377],[13.36445,52.55682],[13.3683,52.55712],[13.40351,52.55435]],"T50":[[13.33938,52.54377],[13.36445,52.55682],[13.3683,52.55712],[13.40351,52.55435]]},"wall":[[[13.38999,52.50778],[13.39001,52.50765]],[[13.39064,52.50782],[13.38999,52.50778]],[[13.39066,52.50768],[13.39064,52.50782]],[[13.41209,52.50516],[13.41179,52.50525]],[[13.41179,52.50525],[13.41157,52.50498]],[[13.41186,52.50485],[13.41209,52.50516]],[[13.44521,52.50116],[13.44491,52.50131]],[[13.44588,52.50169],[13.44521,52.50116]],[[13.45608,52.49797],[13.452,52.49918]],[[13.452,52.49918],[13.44588,52.50169]],[[13.45608,52.49797],[13.45839,52.49734]],[[13.47815,52.46163],[13.4784,52.4619]],[[13.4772,52.46193],[13.47815,52.46163]],[[13.4784,52.4619],[13.47745,52.46222]],[[13.5141,52.40129],[13.51605,52.40178]],[[13.40988,52.37657],[13.4126,52.3764]],[[13.34191,52.4112],[13.34325,52.41132]],[[13.19744,52.41172],[13.19669,52.41188]],[[13.17249,52.39782],[13.17213,52.39833]],[[13.13405,52.38871],[13.13065,52.39042],[13.14032,52.39623]],[[13.13326,52.38723],[13.13405,52.38871]],[[13.13127,52.38714],[13.13326,52.38723]],[[13.12755,52.38826],[13.12773,52.38813]],[[13.13163,52.39177],[13.13098,52.39175]],[[13.13731,52.39615],[13.13862,52.39598]],[[13.38923,52.56838],[13.38837,52.56954]],[[13.47869,52.45873],[13.47902,52.45901]],[[13.47504,52.45871],[13.47869,52.45873]],[[13.41799,52.37621],[13.41847,52.37563]],[[13.4177,52.37622],[13.41823,52.3756]],[[13.14326,52.52398],[13.14302,52.5239]],[[13.1239,52.53887],[13.14125,52.53766]],[[13.14142,52.53788],[13.1239,52.53909]],[[13.39844,52.55457],[13.39838,52.55481]],[[13.37399,52.528],[13.36651,52.53585],[13.37306,52.53799],[13.37454,52.53704]],[[13.37418,52.52777],[13.37399,52.528]],[[13.37418,52.52777],[13.37453,52.52792]],[[13.37399,52.528],[13.37406,52.52805]],[[13.47902,52.45901],[13.47509,52.45917]],[[13.47509,52.45917],[13.4772,52.46193]],[[13.13179,52.57962],[13.13243,52.57955]],[[13.11899,52.44373],[13.11879,52.4428],[13.11573,52.44191],[13.11421,52.43983],[13.11097,52.43859]],[[13.11105,52.40314],[13.1163,52.40174],[13.12381,52.39621],[13.12602,52.39563]],[[13.1357,52.39615],[13.13731,52.39615]],[[13.13862,52.39598],[13.13421,52.39354]],[[13.14032,52.39623],[13.14286,52.39673],[13.14906,52.39512]],[[13.14906,52.39512],[13.15875,52.39388],[13.16884,52.39437],[13.17196,52.39569],[13.17153,52.39758],[13.17249,52.39782]],[[13.22472,52.42082],[13.22536,52.4208]],[[13.34325,52.41132],[13.34297,52.40766]],[[13.44491,52.50131],[13.44618,52.50234]],[[13.39866,52.55372],[13.39844,52.55457]],[[13.39717,52.56045],[13.39413,52.56423],[13.38925,52.56721],[13.38923,52.56838]],[[13.45121,52.49719],[13.45608,52.49797]],[[13.37965,52.51894],[13.38011,52.51894]],[[13.38011,52.51894],[13.38003,52.51951]],[[13.16477,52.59884],[13.1674,52.59741],[13.18148,52.59436],[13.19141,52.59052],[13.20076,52.58884],[13.20653,52.58673],[13.20718,52.58846],[13.21375,52.58798],[13.21345,52.59265],[13.20971,52.5956],[13.20393,52.59776],[13.20192,52.59922],[13.20178,52.60041]],[[13.11009,52.4038],[13.11105,52.40314]],[[13.37901,52.50699],[13.37594,52.50844],[13.37748,52.51562],[13.37692,52.51941],[13.37965,52.51894]],[[13.39001,52.50765],[13.37901,52.50699]],[[13.39066,52.50768],[13.39917,52.50815],[13.40016,52.5095],[13.40443,52.50787],[13.4053,52.5083],[13.40804,52.50626],[13.41002,52.50702],[13.41157,52.50498]],[[13.41186,52.50485],[13.4175,52.50419],[13.4194,52.50574]],[[13.42934,52.50861],[13.42556,52.50541],[13.4194,52.50574]],[[13.42971,52.50944],[13.42934,52.50861]],[[13.44618,52.50234],[13.42971,52.50944]],[[13.44971,52.49621],[13.45063,52.49686]],[[13.44971,52.49621],[13.44305,52.49294]],[[13.47745,52.46222],[13.47862,52.4651],[13.46977,52.47339],[13.4706,52.47702],[13.45814,52.48585],[13.45608,52.48431],[13.44676,52.48904],[13.44438,52.4875],[13.43967,52.48991],[13.44305,52.49294]],[[13.42752,52.3858],[13.41852,52.40702],[13.41883,52.40995],[13.43201,52.41246],[13.45941,52.42054],[13.46355,52.42104],[13.46797,52.42001],[13.47758,52.40338],[13.47972,52.39589],[13.51356,52.40114]],[[13.41799,52.37621],[13.42086,52.37611],[13.42752,52.3858]],[[13.4177,52.37622],[13.4126,52.3764]],[[13.38839,52.37784],[13.40988,52.37657]],[[13.34297,52.40766],[13.3593,52.39842],[13.37188,52.39378],[13.37026,52.38838],[13.38724,52.38854],[13.38839,52.37784]],[[13.2821,52.40783],[13.29241,52.41363],[13.29589,52.4145],[13.31205,52.39906],[13.31449,52.40074],[13.34191,52.4112]],[[13.24866,52.4043],[13.25746,52.40611],[13.2663,52.40407],[13.27158,52.4041],[13.27682,52.40489],[13.2821,52.40783]],[[13.24866,52.4043],[13.24829,52.40478]],[[13.19744,52.41172],[13.19781,52.41298],[13.22472,52.42082]],[[13.17213,52.39833],[13.17013,52.39787],[13.16918,52.39903],[13.17022,52.40539],[13.18085,52.40829]],[[13.19669,52.41188],[13.19692,52.41281],[13.18085,52.40829]],[[13.12773,52.38813],[13.12826,52.38863],[13.13127,52.38714]],[[13.12602,52.39563],[13.12887,52.39592],[13.13492,52.39864],[13.13805,52.39784],[13.13527,52.39744],[13.1357,52.39615]],[[13.13456,52.48471],[13.12623,52.47872],[13.118,52.47733],[13.11775,52.47497],[13.11509,52.47367],[13.11529,52.47228],[13.1107,52.47067],[13.11022,52.46898]],[[13.11008,52.45909],[13.11139,52.45889],[13.11117,52.45682],[13.11221,52.4564],[13.11023,52.45212]],[[13.11185,52.4485],[13.11899,52.44373]],[[13.14302,52.5239],[13.14297,52.51968],[13.14515,52.5176],[13.16869,52.50926],[13.14879,52.49575],[13.13456,52.48471]],[[13.14125,52.53766],[13.14191,52.53469],[13.14096,52.53142],[13.14495,52.5297],[13.14338,52.52432]],[[13.13243,52.57955],[13.13926,52.58034],[13.14956,52.58328],[13.15282,52.57712],[13.1523,52.57048],[13.15119,52.57002],[13.14991,52.56695]],[[13.16477,52.59884],[13.15692,52.59776],[13.14969,52.59251],[13.14464,52.59044],[13.13267,52.58709],[13.12862,52.58754],[13.12761,52.58305],[13.13179,52.57962]],[[13.39838,52.55481],[13.39717,52.56045]],[[13.37493,52.53733],[13.37971,52.54012],[13.38768,52.53317]],[[13.37418,52.52777],[13.37362,52.52323],[13.37611,52.52216],[13.37731,52.52003],[13.38003,52.51951]],[[13.45063,52.49686],[13.45121,52.49719]],[[13.47504,52.45871],[13.4571,52.45915],[13.46288,52.45123],[13.46562,52.44907],[13.50445,52.43033]],[[13.50445,52.43033],[13.51201,52.42768],[13.52051,52.42659],[13.51856,52.42293],[13.5223,52.41831],[13.52242,52.41447],[13.52422,52.41363],[13.52182,52.40731]],[[13.51605,52.40178],[13.52182,52.40731]],[[13.24743,52.41735],[13.24823,52.40909],[13.24761,52.40755],[13.24948,52.40519],[13.24829,52.40478]],[[13.22536,52.4208],[13.23305,52.42028],[13.24595,52.4211],[13.24743,52.41735]],[[13.13098,52.39175],[13.12725,52.39166],[13.12671,52.38958],[13.12806,52.38876],[13.12755,52.38826]],[[13.11008,52.41124],[13.11145,52.41136],[13.11172,52.41046],[13.11039,52.41036],[13.11064,52.40948]],[[13.14142,52.53788],[13.14272,52.53973],[13.14386,52.54707],[13.14145,52.55245],[13.14573,52.55304],[13.14714,52.55508],[13.14554,52.56079],[13.14688,52.5615],[13.14733,52.56427],[13.14991,52.56695]],[[13.20515,52.61399],[13.20429,52.60999],[13.20057,52.6076],[13.19927,52.60379],[13.20178,52.60041]],[[13.36072,52.59118],[13.36976,52.59873],[13.37301,52.60278],[13.37634,52.60784],[13.37585,52.61333]],[[13.37116,52.57742],[13.34772,52.59006],[13.36072,52.59118]],[[13.38837,52.56954],[13.3831,52.57243],[13.37975,52.57262],[13.37682,52.57501],[13.37116,52.57742]],[[13.39866,52.55372],[13.39927,52.5491],[13.40357,52.54019],[13.39349,52.53742],[13.38768,52.53317]],[[13.13163,52.39177],[13.13421,52.39354]]]};
+  var NOW = 2026;
+  var T = {
+    M19: { trams: [{ n: '79', route: 'Grunewald, Hagenplatz to U Nollendorfplatz', closed: '1 July 1954', y: 1954, bus: 'A19' }], corridor: 'the Kurfürstendamm', note: 'One of the first two lines to go: the Kurfürstendamm lost its trams in 1954.' },
+    M29: { trams: [{ n: '76', route: 'Grunewald, Roseneck to Anhalter Bahnhof', closed: '1 July 1954', y: 1954, bus: 'A29' }], corridor: 'the Kurfürstendamm and Roseneck', note: 'The same day as the 79. The bus took over the number 29 and still carries it.' },
+    M41: { trams: [{ n: '94', route: 'Oranienplatz to Neukölln, Schulenburgplatz', closed: '1 October 1959', y: 1959, bus: 'A67' }, { n: '95', route: 'Sonnenallee at Schwarzer Weg to Mehringplatz', closed: '2 May 1965', y: 1965, bus: 'A95' }], corridor: 'Sonnenallee', note: 'Two tram lines shared parts of this corridor. Today the bus runs on past the old border into Baumschulenweg.' },
+    M44: { trams: [{ n: '27', route: 'Spreewaldplatz to Buckow, Alt-Buckow', closed: '1 October 1964', y: 1964, bus: 'A91' }], corridor: 'the road south to Buckow', note: 'The 27 linked Kreuzberg with the village centre of Buckow.' },
+    M45: { trams: [{ n: '54', route: 'Charlottenburg, Richard-Wagner-Platz to Spandau, Johannesstift', closed: '2 May 1967', y: 1967, bus: 'A54' }, { n: '76', route: 'Bahnhof Zoo to Spandau, Johannesstift (from 1959)', closed: '24 January 1966', y: 1966, bus: 'A94, A97' }], corridor: 'the way out to the Johannesstift in Spandau', note: 'Among the very last: the 54 closed five months before West Berlin\'s final tram.' },
+    M46: { trams: [{ n: '6', route: 'Charlottenburg, Richard-Wagner-Platz to Neukölln, Elsenstraße', closed: '1 July 1961', y: 1961, bus: 'A73' }], corridor: 'the cross-town route from Charlottenburg to Neukölln', note: 'A long cross-town tram that went six weeks before the Wall was built.' },
+    M48: { trams: [{ n: '73', route: 'Potsdamer Platz to Bahnhof Lichterfelde Ost', closed: '2 May 1962', y: 1962, bus: 'A48' }, { n: '74', route: 'Potsdamer Platz to Lichterfelde, Finckensteinallee', closed: '2 May 1963', y: 1963, bus: 'A83, A84' }], corridor: 'Potsdamer Straße and on into Steglitz', note: 'Both lines started at Potsdamer Platz, which had become the border. Today the bus runs through to Mitte again.' },
+    M49: { trams: [{ n: '75', route: 'Bahnhof Zoo to Spandau, Hakenfelde, via Kantstraße', closed: '24 January 1966', y: 1966, bus: 'A94, A97' }], corridor: 'Kantstraße', note: 'The bus follows the old Kantstraße corridor, not the whole way to Hakenfelde.' },
+    M85: { trams: [{ n: '73', route: 'Potsdamer Platz to Bahnhof Lichterfelde Ost', closed: '2 May 1962', y: 1962, bus: 'A48' }, { n: '74', route: 'Potsdamer Platz to Lichterfelde, Finckensteinallee', closed: '2 May 1963', y: 1963, bus: 'A83, A84' }], corridor: 'parts of the Steglitz corridor', note: 'It shares only sections with the 73 and 74; the M48 is the closer heir.' }
+  };
+  var DEPOTS = [
+    { name: 'Moabit', addr: 'Wiebestraße', lon: 13.31862, lat: 52.53031, txt: 'Built 1899 to 1901. Track remains and 24 arched gates survive; classic cars stand in it now.' },
+    { name: 'Gesundbrunnen', addr: 'Uferstraße 8', lon: 13.37491, lat: 52.55256, txt: 'BVG turned it into its main bus workshop from 1961. Today the Uferhallen arts site; the old gatehouse is a café.' },
+    { name: 'Wedding', addr: 'Müllerstraße 77 to 81', lon: 13.33703, lat: 52.55960, txt: 'Closed as a tram depot in 1958; the rails came out and it became a bus depot.' },
+    { name: 'Tempelhof', addr: 'Friedrich-Wilhelm-Straße 17 to 19', lon: 13.38296, lat: 52.45846, txt: 'A 1924 to 1925 tram hall by Jean Krämer with a pointed arch, still standing.' }
+  ];
+  var ORDER = ['M19', 'M29', 'M41', 'M44', 'M45', 'M46', 'M48', 'M49', 'M85'];
+  var LON0 = 13.13, LON1 = 13.52, LAT0 = 52.385, LAT1 = 52.595, W = 640, H = 470;
+  var KX = Math.cos(52.5 * Math.PI / 180);
+  var sx = W / ((LON1 - LON0) * KX), sy = H / (LAT1 - LAT0), s = Math.min(sx, sy);
+  var ox = (W - (LON1 - LON0) * KX * s) / 2, oy = (H - (LAT1 - LAT0) * s) / 2;
+  function px(p) { return [ox + (p[0] - LON0) * KX * s, oy + (LAT1 - p[1]) * s]; }
+  function path(pts) { return pts.map(function (p, i) { var q = px(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(''); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  var map = document.getElementById('map');
+  el('rect', { x: 0, y: 0, width: W, height: H, fill: '#eef3e8' }, map);
+  var wallG = el('g', {}, map);
+  D.wall.forEach(function (seg) { el('path', { d: path(seg), fill: 'none', stroke: '#C62828', 'stroke-width': 2.4, 'stroke-linejoin': 'round', opacity: .85 }, wallG); });
+  var others = el('g', {}, map);
+  var lineEls = {};
+  ORDER.forEach(function (k) { lineEls[k] = el('path', { d: path(D.lines[k].path), fill: 'none', stroke: '#b8c4b4', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, others); });
+  var RET_YEAR = { M13: 1995, T50: 1995, M5: 2014 };
+  var retEls = {};
+  Object.keys(D.returns).forEach(function (k) { if (D.returns[k].length > 1) retEls[k] = el('path', { d: path(D.returns[k]), fill: 'none', stroke: '#C9A800', 'stroke-width': 4, 'stroke-dasharray': '7 5', 'stroke-linecap': 'round' }, map); });
+  var hi = el('path', { fill: 'none', stroke: '#1B5E20', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, map);
+  var endA = el('circle', { r: 6, fill: '#FFE600', stroke: '#1f2a2e', 'stroke-width': 2 }, map);
+  var endB = el('circle', { r: 6, fill: '#FFE600', stroke: '#1f2a2e', 'stroke-width': 2 }, map);
+  var lab = el('text', { 'font-size': 20, 'font-weight': 800, fill: '#1B5E20', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4 }, map);
+  DEPOTS.forEach(function (d, i) { var q = px([d.lon, d.lat]); el('circle', { cx: q[0], cy: q[1], r: 9, fill: '#fff', stroke: '#1f2a2e', 'stroke-width': 2 }, map); var t = el('text', { x: q[0], y: q[1] + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#1f2a2e' }, map); t.textContent = String(i + 1); });
+  [['WEST', 13.24, 52.47], ['EAST', 13.47, 52.545]].forEach(function (a) { var q = px([a[1], a[2]]); var t = el('text', { x: q[0], y: q[1], 'font-size': 16, 'font-weight': 800, 'letter-spacing': '.2em', fill: '#4b584d' }, map); t.textContent = a[0]; });
+  var deps = document.getElementById('deps');
+  DEPOTS.forEach(function (d, i) { var li = document.createElement('li'); li.innerHTML = '<span>' + (i + 1) + '</span><b>' + d.name + ', ' + d.addr + '.</b> ' + d.txt; deps.appendChild(li); });
+  var tl = document.getElementById('tl');
+  var Y0 = 1950, Y1 = 2035, TX0 = 22, TX1 = 462;
+  function tx(y) { return TX0 + (y - Y0) / (Y1 - Y0) * (TX1 - TX0); }
+  function drawTL(info) {
+    while (tl.firstChild) tl.removeChild(tl.firstChild);
+    el('line', { x1: TX0, y1: 52, x2: TX1, y2: 52, stroke: '#9aa79a', 'stroke-width': 2 }, tl);
+    [1950, 1970, 1990, 2010, 2030].forEach(function (y) { el('line', { x1: tx(y), y1: 48, x2: tx(y), y2: 56, stroke: '#9aa79a', 'stroke-width': 1.5 }, tl); var t = el('text', { x: tx(y), y: 76, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#3c4a50' }, tl); t.textContent = y; });
+    var last = Math.max.apply(null, info.trams.map(function (t) { return t.y; }));
+    el('rect', { x: tx(1950), y: 40, width: tx(last) - tx(1950), height: 9, rx: 3, fill: '#C9A800' }, tl);
+    el('rect', { x: tx(last), y: 40, width: tx(NOW) - tx(last), height: 9, rx: 3, fill: '#1B5E20' }, tl);
+    var a = el('text', { x: tx(1950), y: 30, 'font-size': 16, 'font-weight': 800, fill: '#1B5E20' }, tl); a.innerHTML = '<tspan fill="#7a6500">tram to ' + last + '</tspan>, then bus';
+    [[1967, '1967 last tram', 'start', 108], [1995, '1995 back in Wedding', 'middle', 136], [2023, '2023 Turmstraße', 'end', 108]].forEach(function (m) { el('path', { d: 'M' + tx(m[0]) + ' 52l-5 -9h10z', fill: '#C62828' }, tl); el('line', { x1: tx(m[0]), y1: 84, x2: tx(m[0]), y2: m[3] - 14, stroke: '#C62828', 'stroke-width': 2 }, tl); var t = el('text', { x: tx(m[0]), y: m[3], 'text-anchor': m[2], 'font-size': 15, 'font-weight': 700, fill: '#8B1A1A' }, tl); t.textContent = m[1]; });
+    el('rect', { x: tx(2030), y: 44, width: tx(2035) - tx(2030), height: 5, fill: '#C9A800', opacity: .45 }, tl);
+    var p = el('text', { x: TX1, y: 30, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: '#7a6500' }, tl); p.textContent = 'plans: 2030+';
+  }
+  var box = document.getElementById('bus');
+  ORDER.forEach(function (k, i) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="bus" value="' + k + '"' + (i === 1 ? ' checked' : '') + '>' + k + '<small>tram' + (T[k].trams.length > 1 ? 's ' : ' ') + T[k].trams.map(function (t) { return t.n; }).join(' + ') + '</small>';
+    box.appendChild(l);
+  });
+  var card = document.getElementById('card');
+  var YEARS = [1950, 1954, 1959, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1995, 2006, 2014, 2023, 2026];
+  var stageIndex = YEARS.length - 1;
+  var yrOut = document.getElementById('yrOut'), yrTxt = document.getElementById('yrTxt'), yrPrev = document.getElementById('yrPrev'), yrNext = document.getElementById('yrNext'), yrBar = document.getElementById('yrBar');
+  var current = 'M29';
+  function lastYear(k) { return Math.max.apply(null, T[k].trams.map(function (t) { return t.y; })); }
+  function paintYear() {
+    var y = YEARS[stageIndex]; yrOut.textContent = y; yrPrev.disabled = stageIndex === 0; yrNext.disabled = stageIndex === YEARS.length - 1; yrBar.style.width = (100 * stageIndex / (YEARS.length - 1)) + '%';
+    var still = ORDER.filter(function (k) { return y < lastYear(k); });
+    ORDER.forEach(function (o) { var tram = y < lastYear(o); lineEls[o].setAttribute('stroke', tram ? '#C9A800' : (o === current ? '#a9b6a5' : '#b3bfae')); lineEls[o].setAttribute('stroke-width', tram ? 5 : 3.5); });
+    hi.setAttribute('stroke', y < lastYear(current) ? '#7a6500' : '#1B5E20');
+    Object.keys(retEls).forEach(function (k) { retEls[k].style.display = y >= RET_YEAR[k] ? '' : 'none'; });
+    wallG.style.opacity = (y >= 1961 && y <= 1989) ? 1 : 0.25;
+    var msg;
+    if (y < 1954) msg = 'In ' + y + ' all nine corridors still had trams.';
+    else if (y === 1954) msg = 'On 1 July 1954 the first two lines went: the 76 and 79 on the Kurfürstendamm. ' + still.length + ' of the nine corridors still had a tram.';
+    else if (still.length) msg = 'By the end of ' + y + ', ' + still.length + ' of the nine corridors still had a tram: ' + still.join(', ') + ' were trams then.';
+    else if (y < 1995) msg = 'In ' + y + ' West Berlin had no trams at all. The last one ran on 2 October 1967.';
+    else if (y < 2006) msg = 'In ' + y + ' trams were back in Wedding (since 14 October 1995), but none of these nine corridors had one.';
+    else if (y < 2014) msg = 'In ' + y + ' trams ran in Wedding and, since 28 May 2006, along Bernauer Straße. None of these nine corridors had one.';
+    else msg = 'In ' + y + ' trams ran in Wedding and Moabit again' + (y >= 2023 ? ', out to U Turmstraße since 9 September 2023' : '') + '. None of these nine bus corridors has one.';
+    yrTxt.textContent = msg;
+  }
+  yrPrev.addEventListener('click', function () { if (stageIndex > 0) { stageIndex--; paintYear(); } });
+  yrNext.addEventListener('click', function () { if (stageIndex < YEARS.length - 1) { stageIndex++; paintYear(); } });
+  var find = document.getElementById('find'), findTxt = document.getElementById('findTxt');
+  function norm(s) { return s.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/strasse/g, 'str').replace(/[^a-z0-9]/g, ''); }
+  find.addEventListener('input', function () {
+    var q = norm(find.value);
+    if (q.length < 3) { findTxt.textContent = 'Type a stop you use and I will pick the bus.'; return; }
+    var hits = [];
+    ORDER.forEach(function (k) { var st = D.lines[k].stops.filter(function (s) { return norm(s).indexOf(q) >= 0; }); if (st.length) hits.push({ k: k, stop: st[0], n: st.length }); });
+    hits.sort(function (a, b) { return b.n - a.n; });
+    if (!hits.length) { findTxt.textContent = 'None of these nine ex-tram buses stops there. Try a nearby street.'; return; }
+    findTxt.textContent = hits.map(function (h) { return h.k + ' at ' + h.stop.replace(/\.$/, ''); }).join(', ') + (hits.length > 1 ? '. Showing the ' + hits[0].k + ', which has the most stops there.' : '.');
+    var r = box.querySelector('input[value=' + hits[0].k + ']'); r.checked = true; render(hits[0].k);
+  });
+  function render(k) {
+    var info = T[k], ln = D.lines[k]; current = k;
+    hi.setAttribute('d', path(ln.path));
+    var a = px(ln.path[0]), b = px(ln.path[ln.path.length - 1]);
+    endA.setAttribute('cx', a[0]); endA.setAttribute('cy', a[1]); endB.setAttribute('cx', b[0]); endB.setAttribute('cy', b[1]);
+    lab.setAttribute('x', Math.max(8, Math.min(W - 52, a[0] + 12))); lab.setAttribute('y', Math.max(22, a[1] - 12)); lab.textContent = k;
+    var last = Math.max.apply(null, info.trams.map(function (t) { return t.y; }));
+    var html = '<span class="gone">Rails gone since ' + last + '</span>';
+    html += '<h3>The ' + k + ' runs on the corridor of tram' + (info.trams.length > 1 ? 's ' : ' ') + info.trams.map(function (t) { return t.n; }).join(' and ') + '</h3>';
+    html += '<div class="big">' + (NOW - last) + ' years</div><p>without a tram along ' + info.corridor + '.</p>';
+    info.trams.forEach(function (t) { html += '<p style="margin-top:7px"><b>Tram ' + t.n + ':</b> ' + t.route + '. Last day ' + t.closed + ', replaced by bus ' + t.bus + '.</p>'; });
+    html += '<div class="now"><b>Today:</b> ' + ln.from + ' to ' + ln.to + ', ' + ln.nStops + ' stops on the run I checked. ' + info.note + '</div>';
+    card.innerHTML = html;
+    drawTL(info);
+    paintYear();
+  }
+  box.addEventListener('change', function (e) { if (e.target && e.target.name === 'bus') render(e.target.value); });
+  render('M29');
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
