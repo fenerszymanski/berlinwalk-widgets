@@ -3,7 +3,10 @@ import {loadPosterState,posterText,geographicCoordinates} from './poster/poster-
 
 export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,reserve,reservationDate,compact=()=>false}) {
   const gift=$('[data-bt-gift-form]'),canvas=$('[data-bt-canvas]'),map=$('[data-bt-map]');
-  const formats=gift.elements.format,frames=gift.elements.frame,papers=gift.elements.paper,purchase=gift.querySelector('[type=submit]');
+  const formats=gift.elements.format,frames=gift.elements.frame,papers=gift.elements.paper;
+  // 11 Dec 2026: the form's own button and the quick one under the print (form="bt-print-form") act as one.
+  const purchases=()=>[...gift.elements].filter(element=>element.type==='submit');
+  const lockPurchase=locked=>{for(const button of purchases())button.disabled=locked;};
   const option=(label,value)=>new Option(label,value);
   const currency=(locale,amount,code)=>new Intl.NumberFormat(locale,{style:'currency',currency:code||'EUR'}).format(amount);
   let selection,printState,leavesPromise,inCart=false,rendered=false,mailEntry=false,previewTicket=0,selectionTicket=0;
@@ -53,8 +56,9 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
     }
     const variant=chosen();
     $('[data-bt-price]').textContent=variant?currency(language,variant.price,variant.currency):t.noneFormat;
+    const quick=$('[data-bt-price-quick]');if(quick)quick.textContent=variant?currency(language,variant.price,variant.currency):t.noneFormat;
     updateDelivery(variant);
-    purchase.disabled=!(variant&&selection&&rendered)||inCart||app().busy();
+    lockPurchase(!(variant&&selection&&rendered)||inCart||app().busy());
     syncMultiLine();
   }
   // The saving line under the Add to cart button (10 Dec 2026) belongs to unframed prints and digital files. The tree is framed only now and a framed print never counts for the saving, so the line stays hidden.
@@ -154,10 +158,11 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       if(ticket===previewTicket&&!scope.signal.aborted){canvas.hidden=true;rendered=false;refreshInventory();label.textContent=t.previewFail;}
     }
   }
-  on(gift.elements.name,'input',()=>{rendered=false;purchase.disabled=true;previewTicket++;clearTimeout(previewTimer);previewTimer=setTimeout(drawPreview,100);});
-  on(gift.elements.theme,'change',()=>{rendered=false;purchase.disabled=true;void drawPreview();});
+  on(gift.elements.name,'input',()=>{rendered=false;lockPurchase(true);previewTicket++;clearTimeout(previewTimer);previewTimer=setTimeout(drawPreview,100);});
+  on(gift.elements.theme,'change',()=>{rendered=false;lockPurchase(true);void drawPreview();});
   on(gift,'submit',async event=>{
     event.preventDefault();if(inCart||app().busy()||!selection||!rendered)return;
+    const quick=Boolean(event.submitter?.hasAttribute?.('data-bt-quick'));
     const selected=chosen();if(!selected)return;
     let name;try{name=printName(gift.elements.name.value);}catch{$('[data-bt-cart-status]').textContent=t.nameFail;return;}
     const ticket=selectionTicket;
@@ -181,6 +186,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       const settled=hold?.finish?await hold.finish().catch(()=>null):null;
       app().refreshCartState();
       if(mailAdd)app().track('mail-add');
+      if(quick)app().track('add-quick');
       const until=reservationDate(settled?.expiresAt);
       if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=until?t.reserveUntil(until):t.cartOK;
     }catch{if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartFail;}
@@ -190,7 +196,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   function clear(){
     selectionTicket++;previewTicket++;clearTimeout(previewTimer);
     lastDraw=null;hovering=false;dropHi();zoombox?.classList.remove('bt-zooming');
-    selection=null;printState=null;rendered=false;purchase.disabled=true;
+    selection=null;printState=null;rendered=false;lockPurchase(true);
   }
   async function open(store,identity,mailTree,table,loaded,proof,conflict,prepared){
     clear();

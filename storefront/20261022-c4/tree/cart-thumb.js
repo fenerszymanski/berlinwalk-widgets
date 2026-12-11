@@ -29,7 +29,21 @@ function registry(root, version) {
   return registries.get(key);
 }
 
-export async function treeThumb(fields, registryUrl, { width = 270 } = {}) {
+// 11 Dec 2026: the framed print's picture shows the natural wood frame (photo of the real frame, the print drawn into its opening, as on the page).
+const FRAME = {url: new URL('../assets/berlin-tree-frame-view.webp?v=tree-ux-20261211-v1', import.meta.url).href, ratio: 972 / 760, left: .088912, top: .068684, width: .82113, height: .852003};
+async function framedPicture(poster, width) {
+  const frameUrl = await local(FRAME.url);
+  try {
+    const img = new Image(); img.src = frameUrl; await img.decode();
+    const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = Math.round(width * FRAME.ratio);
+    const ctx = canvas.getContext('2d'), x = Math.round(width * FRAME.left), y = Math.round(canvas.height * FRAME.top), w = Math.round(width * FRAME.width), h = Math.round(canvas.height * FRAME.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height); ctx.drawImage(poster, x, y, w, h);
+    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(x, y, w, 2); ctx.fillRect(x, y, 2, h);
+    return canvas;
+  } finally { URL.revokeObjectURL(frameUrl); }
+}
+
+export async function treeThumb(fields, registryUrl, { width = 270, framed = false } = {}) {
   const match = decodeTreeMatch(fields?.[TREE_FIELDS.match]);
   const store = await registry(new URL(registryUrl), match.version);
   const state = await loadPosterState(store, { gisid: match.gisid, year: match.year, name: fields[TREE_FIELDS.name] ?? '',
@@ -46,6 +60,7 @@ export async function treeThumb(fields, registryUrl, { width = 270 } = {}) {
   try {
     const canvas = document.createElement('canvas');
     await renderPoster(canvas, state, { trimWidth: width, trimHeight: Math.round(width * 4 / 3), leafUrl, wordmarkUrl, assetUrl: assetURL });
+    if (framed) { try { return (await framedPicture(canvas, width)).toDataURL('image/jpeg', .86); } catch { /* the plain print below */ } }
     return canvas.toDataURL('image/jpeg', .86);
   } finally {
     for (const url of [leafUrl, wordmarkUrl]) if (url) URL.revokeObjectURL(url);

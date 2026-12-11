@@ -49,6 +49,14 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 11 Dec 2026 (Yusuf: "Tamam yap"): tree page phone fixes (name next to the year, print shown framed and in a room, price + Add to cart under
+    // the print, German tree cart lines, framed cart picture). The three files this change touched take one key, in front of every older key;
+    // tree-configurator.js carries the same key in its own import strings (print-editor.js, print-editor.css, berlin-tree.css).
+    if (['tree-configurator.js', 'tree/print-editor.js', 'tree/cart-thumb.js'].includes(value)) {
+      const treeUxAsset = new URL(value, base);
+      treeUxAsset.searchParams.set('v', 'tree-ux-20261211-v1');
+      return treeUxAsset.href;
+    }
     // 10 Dec 2026 (Yusuf: "Evet, bul ve ekle"): a disabled presentation row no longer hides an enabled row of the same Wix product, so the
     // Your Berlin Tree card is back on the listings and shelves; design2.js gives that card the type line "Framed print" / "Gerahmter Druck".
     // The two files this change touched take one key, in front of every older key (design2.js still imports ys-de.js with its own key).
@@ -1880,8 +1888,10 @@
     lineCustom(line) {
       const treeLine=['5c17c7f9-fc58-4004-b499-e6f359e6bab7','af75397e-0108-0800-28ca-ed67356534a8'].includes(line.productId)||(this.presentation||[]).some(row=>row.wixProductId===line.productId&&['berlin-tree-poster','berlin-tree-framed','berlin-tree-digital'].includes(row.id));   // 10 Dec 2026: the unframed print and the digital file lose their card, but a line bought earlier keeps its tree wording
       if(treeLine){
-        const label=this.cartGerman()?'Name auf dem Druck':'Name on the print';
-        return (line.customText||[]).filter(field=>field.title!=='Tree match').map(field=>`<p class="meta line-custom"><strong>${esc(field.title==='Name on the print'?label:field.title)}:</strong> <span class="bw-raw">${esc(field.value)}</span></p>`).join('');
+        // 11 Dec 2026: the variant fields Wix adds (Size, Paper, Frame) read German on a German page, the name comes first.
+        const de=this.cartGerman(),titles=de?{'Name on the print':'Name auf dem Druck',Size:'Größe',Paper:'Papier',Frame:'Rahmen'}:{},values=de?{'Premium Matte':'Premium matt','Natural wood':'Echtholz, Natur',Black:'Schwarz',White:'Weiß'}:{};
+        const shown=(line.customText||[]).filter(field=>field.title!=='Tree match').sort((a,b)=>(a.title==='Name on the print'?0:1)-(b.title==='Name on the print'?0:1));
+        return shown.map(field=>{const mine=field.title==='Name on the print',value=mine?field.value:(values[field.value]??String(field.value??'').replace(/^(\d+) x (\d+) cm$/,'$1 × $2 cm'));return `<p class="meta line-custom"><strong>${esc(titles[field.title]??field.title)}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;}).join('');
       }
       if(this.isHouseLine?.(line))return this.houseLineHtml(line);
       if(this.signMod&&line.productId===this.signMod.SIGN_ID)return this.signMod.signLineHtml(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),this.cartGerman());
@@ -2097,17 +2107,18 @@
       if(!['berlin-tree-poster','berlin-tree-framed','berlin-tree-digital'].includes(product.id))return null;
       const fields=Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),match=fields['Tree match'];
       if(typeof match!=='string'||!match.startsWith('BT1:'))return null;
-      const key=match+'|'+(fields['Name on the print']||''),ready=this.treeThumbs.get(key);
+      const framed=line.productId==='1ee96867-9969-4bf4-ace5-8807b8b7362d';   // 11 Dec 2026: the framed print's cart picture shows the natural wood frame
+      const key=match+'|'+(fields['Name on the print']||'')+(framed?'|framed':''),ready=this.treeThumbs.get(key);
       if(typeof ready==='string')return {src:ready};
-      if(ready===undefined){this.treeThumbs.set(key,null);this.drawTreeThumb(key,fields);}
+      if(ready===undefined){this.treeThumbs.set(key,null);this.drawTreeThumb(key,fields,framed);}
       return {wait:key};
     }
-    async drawTreeThumb(key,fields) {
+    async drawTreeThumb(key,fields,framed=false) {
       try{
         await new Promise(done=>setTimeout(done,150));
         const [config,thumb]=await Promise.all([dataTools.then(({readStoreJson})=>readStoreJson(asset('data/berlin-tree.json'),{cache:'no-cache'})),import(asset('tree/cart-thumb.js'))]);
         if(config?.on!==true||!config.registryUrl)return;
-        const src=await thumb.treeThumb(fields,new URL(config.registryUrl,location.href));
+        const src=await thumb.treeThumb(fields,new URL(config.registryUrl,location.href),{framed});
         this.treeThumbs.set(key,src);
         for(const img of this.shadowRoot?.querySelectorAll('img[data-tree-thumb]')||[])if(img.dataset.treeThumb===key){img.src=src;img.removeAttribute('data-tree-thumb');}
       }catch(error){this.treeThumbError=String(error?.message||error).slice(0,120);}
@@ -2680,6 +2691,7 @@
       if(!this.deAssistantYieldTick){
         this.deAssistantYieldTick=()=>{if(this.deAssistantYieldFrame)return;this.deAssistantYieldFrame=requestAnimationFrame(()=>{this.deAssistantYieldFrame=0;this.deAssistantYield();});};
         addEventListener('scroll',this.deAssistantYieldTick,{passive:true});addEventListener('resize',this.deAssistantYieldTick,{passive:true});
+        try{new ResizeObserver(()=>this.deAssistantYieldTick?.()).observe(this);}catch(e){}   // 11 Dec 2026: a tree result changes the page under the button without a scroll
       }
       this.deAssistantYieldTick();
     }

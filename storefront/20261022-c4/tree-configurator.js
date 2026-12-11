@@ -8,7 +8,7 @@ import { loadPosterState, posterText } from './tree/poster/poster-model.mjs';
 import { growthHtml, startGrowth } from './tree/growth.js?v=20261204-grow-slow1';
 
 const assetURL = filename => new URL('./tree/assets/' + filename, import.meta.url).href;
-const CSS = new URL('./tree/berlin-tree.css?v=tree-wood-only-20261210-v1', import.meta.url).href;
+const CSS = new URL('./tree/berlin-tree.css?v=tree-ux-20261211-v1', import.meta.url).href;
 let pageCss = '';
 try { fetch(CSS).then(r => r.ok ? r.text() : '').then(text => { if (!text.includes('</style')) pageCss = text; }).catch(() => {}); } catch {}
 // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): the tree is sold only as a framed print in a natural wood frame, whichever of the three addresses opened the page.
@@ -16,6 +16,7 @@ const pageFormat = () => 'framed';
 const T = {
   en: {
     change:"Change year or district", sampleCaption:"Example print", about:'About this tree',
+    namePlaceholder:'e.g. Anna', nameNeeded:'Please enter the name for the print.', viewsLabel:'Preview', viewFrame:'Framed', viewRoom:'In a room', quickLine:'Natural wood frame · 30\u00a0×\u00a040\u00a0cm',
     compactLead:'A Berlin tree from your birth year, printed with your name.',
     introLead:"Pick a birth year. I match it with a real tree from Berlin’s official tree register, turned into a custom print with a name, its leaf, and a map so you can visit it.",
     heroLabel:'Choose an example view', heroDark:'Close-up: Dark', heroCream:'Close-up: Cream', heroDarkShort:'Dark', heroCreamShort:'Cream',
@@ -77,6 +78,7 @@ const T = {
   },
   de: {
     change:"Jahr oder Bezirk ändern", sampleCaption:"Beispieldruck", about:'Über diesen Baum',
+    namePlaceholder:'z.\u00a0B. Anna', nameNeeded:'Gib bitte den Namen für den Druck ein.', viewsLabel:'Ansicht', viewFrame:'Im Rahmen', viewRoom:'Im Raum', quickLine:'Echtholzrahmen in Natur · 30\u00a0×\u00a040\u00a0cm',
     introLead:'Wähle ein Geburtsjahr. Ich finde im Berliner Baumkataster einen echten Baum mit diesem Pflanzjahr. Daraus entsteht ein Druck mit Namen, Blatt und einer Karte zum Standort.',
     heroLabel:'Beispielansicht wählen', heroDark:'Detail: Dunkel', heroCream:'Detail: Creme', heroDarkShort:'Dunkel', heroCreamShort:'Creme',
     heroBadge:'30 × 40 cm · Echtholzrahmen', instant:'Sofort zur kostenlosen Vorschau', trust:['Echte Daten aus dem Berliner Baumkataster','Zur Geburt und zum Geburtstag','Genauer Standort per E-Mail'],
@@ -209,8 +211,9 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       <img class="bt-search-image" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}" decoding="async" style="display:none">
       <p class="bt-lead"><span>${t.lead}</span><span class="bt-compact-lead" style="display:none">${t.compactLead}</span><span class="bt-intro-lead" style="display:none">${t.introLead}</span></p>
       <div class="bt-form-stage">
-      <form data-tree-search>
+      <form data-tree-search data-bw-da-keep-clear>
         <label for="bt-y">${t.year}</label><input id="bt-y" name="year" type="number" inputmode="numeric" min="1000" max="9999" step="1" autocomplete="bday-year" placeholder="1995" required ${lock}>
+        <div data-bt-name-early><label for="bt-n">${t.name}</label><input id="bt-n" name="printname" type="text" maxlength="64" autocomplete="off" placeholder="${t.namePlaceholder}" ${lock}></div>
         <div data-bt-street-wrap hidden>
           <label for="bt-s">${t.street}</label><input id="bt-s" name="street" type="search" role="combobox" aria-controls="bt-streets" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Forster Straße" ${lock}>
           <div class="bt-suggestions" id="bt-streets" role="listbox" hidden></div>
@@ -242,9 +245,9 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
       </details>
     </section>
     <section data-bt-gift hidden>
-      <h2 class="bt-gift-title" tabindex="-1">${t.gift}</h2>
+      <h2 class="bt-gift-title" tabindex="-1" data-bw-da-keep-clear>${t.gift}</h2>
       <form data-bt-gift-form id="bt-print-form">
-        <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" required>
+        <label for="bt-name">${t.name}</label><input id="bt-name" name="name" type="text" maxlength="64" form="bt-print-form" placeholder="${t.namePlaceholder}" required>
         <label for="bt-theme">${t.theme}</label><select id="bt-theme" name="theme"><option value="dark">${t.dark}</option><option value="light">${t.light}</option></select>
         <p class="bt-date" data-bt-format-line>${t.formatLine}</p>
         <select id="bt-format" name="format" hidden aria-hidden="true" tabindex="-1"></select><select id="bt-frame" name="frame" hidden aria-hidden="true" tabindex="-1"></select>
@@ -277,7 +280,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
     </section>
     <section data-bt-facts hidden><dl class="bt-stats" data-bt-stats></dl><p data-bt-onstreet></p><p data-bt-round hidden>${t.round}</p><p class="bt-date">${t.multiple}</p></section>
   </div>
-    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div></div>
+    <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-frame" data-bt-frame data-view="frame"><img class="bt-scene-frame" data-bt-scene="frame" alt="" width="760" height="972" decoding="async"><img class="bt-scene-room" data-bt-scene="room" alt="" width="720" height="960" decoding="async"><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div></div><div class="bt-views" data-bt-views role="group" aria-label="${t.viewsLabel}"><button type="button" data-bt-view="frame" aria-pressed="true">${t.viewFrame}</button><button type="button" data-bt-view="room" aria-pressed="false">${t.viewRoom}</button></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div><div class="bt-buy" data-bt-buy data-bw-da-keep-clear><div class="bt-buy-name" data-bt-buy-name></div><div class="bt-buy-row"><p class="bt-buy-price"><strong data-bt-price-quick></strong><span>${t.quickLine}</span></p><button class="bt-primary" type="submit" form="bt-print-form" data-bt-quick disabled>${t.add}</button></div></div></div>
   </div>
   ${stepsHtml(t)}
   ${galleryHtml(t,german,lock)}
@@ -319,6 +322,23 @@ export function mountTree(host, app) {
   const heading=$('h1'), searchCard=$('.bt-search'), facts=$('[data-bt-facts]');
   const giftHeading=$('.bt-gift-title'), species=$('[data-bt-species]');
   const visual=$('.bt-visual');
+  // 11 Dec 2026 (Yusuf: "Tamam yap", phone review of 10 Dec): the name can be typed next to the year, the matched print is shown in its natural
+  // wood frame (or in a room), and on a phone the name field and a price + Add to cart row sit right under the print.
+  const nameEarly=search.elements.printname, nameLabel=$('label[for=bt-name]'), nameInput=$('#bt-name'), buyName=$('[data-bt-buy-name]');
+  const frameBox=$('[data-bt-frame]'), viewButtons=[...host.querySelectorAll('[data-bt-view]')];
+  const SCENES={frame:new URL('./assets/berlin-tree-frame-view.webp?v=tree-ux-20261211-v1',import.meta.url).href,room:new URL('./assets/berlin-tree-room-view.webp?v=tree-ux-20261211-v1',import.meta.url).href};
+  function loadScenes(){
+    for(const img of frameBox.querySelectorAll('[data-bt-scene]'))if(!img.getAttribute('src'))img.src=SCENES[img.dataset.btScene];
+  }
+  function setView(id){
+    frameBox.dataset.view=id;
+    for(const button of viewButtons)button.setAttribute('aria-pressed',String(button.dataset.btView===id));
+  }
+  for(const button of viewButtons)on(button,'click',()=>{loadScenes();setView(button.dataset.btView);app.track('view-'+button.dataset.btView);});
+  // One name: whatever is typed in either field is the name on the print.
+  on(nameInput,'input',()=>{nameEarly.value=nameInput.value;nameInput.setCustomValidity('');});
+  on(nameInput,'invalid',()=>{nameInput.setCustomValidity(nameInput.value.trim()?'':t.nameNeeded);});
+  on(nameEarly,'input',()=>{if(!host.classList.contains('bt-matched'))return;nameInput.value=nameEarly.value;nameInput.dispatchEvent(new Event('input',{bubbles:true}));});
   const growthAddress = $('#bt-grow-address');
   const map = $('[data-bt-map]'), canvas = $('[data-bt-canvas]'), example = $('[data-bt-example]');
   const mediaButtons=[...host.querySelectorAll('[data-bt-media]')],panels=[...host.querySelectorAll('[data-bt-panel]')];
@@ -438,9 +458,11 @@ export function mountTree(host, app) {
     if(compact()){
       if(conflictLine.parentElement!==searchCard)searchCard.append(conflictLine);
       if(facts.parentElement!==aboutFold)aboutFold.append(facts);
+      if(nameInput.parentElement!==buyName)buyName.append(nameLabel,nameInput);
     }else{
       if(conflictLine.parentElement!==resultBox)resultBox.prepend(conflictLine);
       if(facts.parentElement!==emailBox.parentElement||facts.previousElementSibling!==emailBox)emailBox.after(facts);
+      if(nameInput.parentElement!==gift)gift.prepend(nameLabel,nameInput);
     }
     if(!compact())setFolds(true);
   }
@@ -575,11 +597,12 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=20261207-mobile1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=tree-ux-20261211-v1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
     host.classList.toggle('bt-inline',!fromMail);
+    loadScenes();setView('frame');
     posterSeen=false;
     arrange();
     if(compact()){
@@ -604,7 +627,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-wood-only-20261210-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-ux-20261211-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,
@@ -792,7 +815,12 @@ export function mountTree(host, app) {
       }
     }
   }
-  on(search,'submit',event=>{event.preventDefault();void find();});
+  on(search,'submit',event=>{
+    event.preventDefault();
+    loadScenes();
+    if(nameEarly.value.trim()&&nameInput.value!==nameEarly.value){nameInput.value=nameEarly.value;app.track('name-early');}
+    void find();
+  });
   on($('[data-bt-all]'),'click',()=>void find(true));
   on(emailForm,'submit',async event=>{
     event.preventDefault();if(!shown||emailInFlight)return;
