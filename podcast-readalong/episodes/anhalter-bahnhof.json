@@ -1,0 +1,2831 @@
+{
+ "id": "E10-anhalter-bahnhof",
+ "slug": "anhalter-bahnhof",
+ "title": "The Station That Vanished",
+ "episodeUri": "spotify:episode:1lxRIG5hcRg7LixqRll1Lv",
+ "audioUrl": "https://anchor.fm/s/1186f4668/podcast/play/130581020/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2F67516f82-af1d-a39b-f041-6e375b9f76cd.mp3",
+ "audioBytes": 21618055,
+ "cover": "img/cover-360.jpg",
+ "show": {
+  "title": "Where It Happened",
+  "artist": "Walk of Berlin",
+  "spotifyUrl": "https://open.spotify.com/show/4hd8BvMRs7dwdogXr3mzzG",
+  "rssUrl": "https://anchor.fm/s/1186f4668/podcast/rss"
+ },
+ "duration": 1295.28,
+ "chapters": [
+  {
+   "title": "The hall of 1880",
+   "t": 0
+  },
+  {
+   "title": "A small station at the edge of town",
+   "t": 33
+  },
+  {
+   "title": "The gateway to the south",
+   "t": 155
+  },
+  {
+   "title": "Under the ground",
+   "t": 234
+  },
+  {
+   "title": "The elderly transports",
+   "t": 334
+  },
+  {
+   "title": "The last spring",
+   "t": 479
+  },
+  {
+   "title": "The tunnel and the water",
+   "t": 555
+  },
+  {
+   "title": "The last trains",
+   "t": 782
+  },
+  {
+   "title": "Demolition and protest",
+   "t": 887
+  },
+  {
+   "title": "What is left",
+   "t": 1027
+  },
+  {
+   "title": "Lilli Henoch",
+   "t": 1110
+  },
+  {
+   "title": "Where to stand today",
+   "t": 1245
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0.3,
+   "t1": 5.98,
+   "text": "On 15 June 1880, the new Anhalter Bahnhof opened in Berlin,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 6.02,
+   "t1": 9.66,
+   "text": "and its train hall was about 170 metres long.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 10.14,
+   "t1": 13.1,
+   "text": "The hall stood some 34 metres high,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 13.18,
+   "t1": 17.66,
+   "text": "held up by an iron frame whose span was about 62 metres.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 18.38,
+   "t1": 22.7,
+   "text": "Keep that hall in mind. The station had begun far smaller.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 22.94,
+   "t1": 25.66,
+   "text": "Today what survives is a porch with part",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 25.7,
+   "t1": 29.02,
+   "text": "of its gable on Askanischer Platz in Kreuzberg,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 29.06,
+   "t1": 32.94,
+   "text": "and a sports pitch lies behind it. Start with the hall.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 33.46,
+   "t1": 36.1,
+   "text": "The station did not begin at this size.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 36.5,
+   "t1": 41.54,
+   "text": "In 1841 the first Anhalter Bahnhof went into service as a small",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 41.62,
+   "t1": 46.7,
+   "text": "head station at the Anhalter Tor, according to Berlin's state heritage office.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 46.98,
+   "t1": 49.14,
+   "text": "A head station is a terminus,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 49.26,
+   "t1": 52.3,
+   "text": "where trains come in and stop at the end of the line.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 52.58,
+   "t1": 55.38,
+   "text": "The engineering publisher Ernst and Sohn gives the",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 55.46,
+   "t1": 58.82,
+   "text": "day as 1 July 1841.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 58.86,
+   "t1": 61.3,
+   "text": "A history panel on the site says the station",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 61.42,
+   "t1": 63.46,
+   "text": "then stood on the edge of the city,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 63.54,
+   "t1": 66.74,
+   "text": "and that Berlin called it its gateway to the south.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 67.22,
+   "t1": 71.06,
+   "text": "The hall of 1880 was still almost forty years away.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 71.58,
+   "t1": 73.74,
+   "text": "The old building did not last.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 74.22,
+   "t1": 76.3,
+   "text": "The monument listing says it had to be",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 76.38,
+   "t1": 81.98,
+   "text": "replaced by a large new building between 1876 and 1880,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 82.02,
+   "t1": 87.82,
+   "text": "and the state heritage office dates the work from 1875 to 1880.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 87.86,
+   "t1": 93.02,
+   "text": "The heritage office also names the Berlin-Anhalt railway company as the builder,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 93.1,
+   "t1": 95.5,
+   "text": "and the architect was Franz Schwechten,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 95.74,
+   "t1": 98.86,
+   "text": "according to the Berlin Centre for Industrial Culture.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 99.26,
+   "t1": 101.9,
+   "text": "The monument magazine says the new building was of",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 101.98,
+   "t1": 106.3,
+   "text": "brick with terracotta decoration in a neo-Renaissance style.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 106.62,
+   "t1": 110.38,
+   "text": "The history panel says the hall took six years to build,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 110.46,
+   "t1": 114.7,
+   "text": "and that it opened in 1880 with a representative reception building.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 115.22,
+   "t1": 117.14,
+   "text": "The hall was a showpiece.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 117.38,
+   "t1": 122.26,
+   "text": "The listing calls its iron structure much admired and delicate.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 122.5,
+   "t1": 126.74,
+   "text": "The history panel gives the span as 62 metres and calls it",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 126.82,
+   "t1": 129.62,
+   "text": "the largest in continental Europe at the time.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 130.1,
+   "t1": 132.98,
+   "text": "The monument listing goes further and says the whole",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 133.06,
+   "t1": 136.1,
+   "text": "station was the largest on the European continent.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 136.58,
+   "t1": 139.94,
+   "text": "A 2023 page from the TU Darmstadt says",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 140.02,
+   "t1": 141.94,
+   "text": "the same of the year it opened.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 142.26,
+   "t1": 145.5,
+   "text": "The square in front of the station had a nickname as well.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 145.7,
+   "t1": 147.54,
+   "text": "At the end of the nineteenth century,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 147.78,
+   "t1": 151.86,
+   "text": "according to the monument magazine of the Deutsche Stiftung Denkmalschutz,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 151.9,
+   "t1": 154.9,
+   "text": "it was also called the gate to the world.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 155.42,
+   "t1": 158.78,
+   "text": "Early on, trains went from the station to Leipzig,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 158.86,
+   "t1": 163.1,
+   "text": "Frankfurt and Munich, the Berlin Centre for Industrial Culture says.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 163.74,
+   "t1": 169.66,
+   "text": "From 1882, the history panel adds, trains also ran to Prague, Vienna,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 169.74,
+   "t1": 174.38,
+   "text": "Rome, Basel, Athens and Constantinople, among other places.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 175.02,
+   "t1": 179.66,
+   "text": "That list runs from Leipzig to Constantinople, a long way from a",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 179.74,
+   "t1": 181.9,
+   "text": "small head station on the edge of the city.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 182.54,
+   "t1": 184.46,
+   "text": "The gateway to the south had become a",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 184.54,
+   "t1": 187.1,
+   "text": "gateway to several of Europe's capitals.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 187.82,
+   "t1": 190.22,
+   "text": "The hall that carried those trains would stand",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 190.3,
+   "t1": 193.18,
+   "text": "for about eighty years before it came down.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 193.7,
+   "t1": 197.62,
+   "text": "According to the street lexicon Kauperts, the square in front of the",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 197.7,
+   "t1": 203.86,
+   "text": "station got its name on 7 February 1844, as Askanischer Platz.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 204.34,
+   "t1": 208.34,
+   "text": "The same lexicon places it in Kreuzberg, and says that the new",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 208.42,
+   "t1": 212.5,
+   "text": "square lay in front of the Berlin-Anhalt railway's head station.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 212.98,
+   "t1": 216.98,
+   "text": "According to that source, the name goes back to the Ascanians,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 217.02,
+   "t1": 220.1,
+   "text": "a noble family from the county of Aschersleben,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 220.18,
+   "t1": 224.18,
+   "text": "and it was also a courtesy to the princes who ruled Anhalt.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 224.66,
+   "t1": 227.3,
+   "text": "The square still carries that name today.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 227.54,
+   "t1": 230.02,
+   "text": "The surviving part of the station stands on it,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 230.1,
+   "t1": 234.18,
+   "text": "at number six, and that is where this story ends up.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 234.7,
+   "t1": 239.3,
+   "text": "In 1939 the station gained an underground railway as well.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 239.58,
+   "t1": 243.98,
+   "text": "The S-Bahn's north-south tunnel ran through the city below ground,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 244.02,
+   "t1": 249.34,
+   "text": "and its southern sections, including the stretch from Anhalter Bahnhof to Papestraße,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 249.54,
+   "t1": 252.54,
+   "text": "opened in the autumn of 1939.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 252.62,
+   "t1": 255.9,
+   "text": "The S-Bahn's own history adds that the Second World War",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 255.98,
+   "t1": 259.46,
+   "text": "had already begun when those southern sections opened.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 259.82,
+   "t1": 266.14,
+   "text": "Papestraße is today's Südkreuz. Its timeline lists two openings that autumn,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 266.22,
+   "t1": 270.22,
+   "text": "one for Potsdamer Platz to Schöneberg on 9 October,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 270.3,
+   "t1": 274.38,
+   "text": "and one for Anhalter Bahnhof to Papestraße on 5 November.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 275.1,
+   "t1": 281.02,
+   "text": "So from 1939 the name Anhalter Bahnhof belonged to two stations,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 281.1,
+   "t1": 283.42,
+   "text": "one above ground and one below.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 283.94,
+   "t1": 289.46,
+   "text": "On Schöneberger Straße, the Anhalter Bunker went up in 1942.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 289.5,
+   "t1": 293.3,
+   "text": "The federal agency for civic education describes how forced",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 293.38,
+   "t1": 297.14,
+   "text": "labourers built it under an emergency bunker programme,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 297.22,
+   "t1": 299.62,
+   "text": "and says it was meant for civilians.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 299.94,
+   "t1": 304.82,
+   "text": "The same agency says it was designed for 3,500 people, and",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 304.9,
+   "t1": 309.06,
+   "text": "that by the end of the war 12,000 had found shelter inside.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 309.62,
+   "t1": 314.26,
+   "text": "The agency also says a tunnel linked it to the Anhalter Bahnhof,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 314.34,
+   "t1": 317.3,
+   "text": "and that the link brought travellers to safety.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 317.62,
+   "t1": 322.5,
+   "text": "Today the building holds the Berlin Story Bunker, and the agency names",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 322.58,
+   "t1": 327.82,
+   "text": "its operator as a non-profit association founded in 1996.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 328.18,
+   "t1": 332.42,
+   "text": "Stand outside number 23a on Schöneberger Straße,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 332.5,
+   "t1": 334.42,
+   "text": "which is the bunker's address today.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 334.94,
+   "t1": 337.5,
+   "text": "In early June 1942,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 337.58,
+   "t1": 341.34,
+   "text": "the first of the so-called elderly transports began here.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 341.66,
+   "t1": 344.7,
+   "text": "The memorial panel to the right of the portico calls",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 344.74,
+   "t1": 348.46,
+   "text": "the station a well-known and busy passenger station,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 348.54,
+   "t1": 352.46,
+   "text": "and says that 116 such transports left it,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 352.62,
+   "t1": 354.82,
+   "text": "until shortly before the war ended.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 355.18,
+   "t1": 359.58,
+   "text": "More than 9,600 people were deported from here.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 359.7,
+   "t1": 363.42,
+   "text": "Most transports carried 50 or 100 people.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 363.46,
+   "t1": 367.66,
+   "text": "The Stolpersteine project for Berlin gives the same totals and dates",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 367.7,
+   "t1": 372.62,
+   "text": "the transports from June 1942 to March 1945.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 373.14,
+   "t1": 377.46,
+   "text": "As a rule, two special third-class carriages were attached to a",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 377.54,
+   "t1": 380.82,
+   "text": "scheduled passenger train bound for Dresden or Prague.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 381.3,
+   "t1": 385.94,
+   "text": "A local history project called Anhalter Bahnhof, Track 1,",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 386.02,
+   "t1": 389.94,
+   "text": "says the people were taken to platform one through a side entrance,",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 390.02,
+   "t1": 392.9,
+   "text": "and that they had to board the third-class carriages there.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 393.38,
+   "t1": 396.78,
+   "text": "The train left at seven minutes past six in the morning.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 397.06,
+   "t1": 400.78,
+   "text": "The Stolpersteine project adds that this was a daily train.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 400.98,
+   "t1": 404.82,
+   "text": "The transports ran on the timetable, from an ordinary platform,",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 404.9,
+   "t1": 407.7,
+   "text": "in carriages added to a regular train.",
+   "kind": "story",
+   "para": 9,
+   "part": "p10"
+  },
+  {
+   "t0": 408.22,
+   "t1": 415.5,
+   "text": "The Charlottenburg-Wilmersdorf district's list of these elderly transports counts 123 from Berlin",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 415.58,
+   "t1": 422.3,
+   "text": "in all, carrying 15,122 Berlin Jews to Theresienstadt.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 422.34,
+   "t1": 427.02,
+   "text": "The list also says these transports left from the Anhalter Bahnhof.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 427.34,
+   "t1": 433.9,
+   "text": "Only 11 percent of those 15,122 people survived, the list says.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 434.46,
+   "t1": 438.86,
+   "text": "The plaque's count of 116 covers this one station,",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 438.94,
+   "t1": 441.58,
+   "text": "while the district's count covers the whole city.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 442.14,
+   "t1": 445.02,
+   "text": "It notes that about 7,000 Jews were still",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 445.1,
+   "t1": 448.54,
+   "text": "living in Berlin in May 1945.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 448.62,
+   "t1": 452.7,
+   "text": "The last transport from this station left shortly before the war ended.",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 453.42,
+   "t1": 456.06,
+   "text": "So what was still standing in the station",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 456.14,
+   "t1": 458.54,
+   "text": "by the spring of 1945?",
+   "kind": "story",
+   "para": 10,
+   "part": "p11"
+  },
+  {
+   "t0": 459.66,
+   "t1": 463.42,
+   "text": "Quick break. I'm Yusuf, and this is Walk of Berlin.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 463.82,
+   "t1": 465.74,
+   "text": "If you enjoy stories like this one,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 465.82,
+   "t1": 467.18,
+   "text": "come and walk one with me.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 467.42,
+   "t1": 469.46,
+   "text": "My walk, Berlin Then and Now,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 469.58,
+   "t1": 473.18,
+   "text": "goes from the World Clock on Alexanderplatz to Hackescher Markt,",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 473.26,
+   "t1": 475.66,
+   "text": "with an archive photo at every stop.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 475.7,
+   "t1": 478.3,
+   "text": "You'll find it at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 11,
+   "part": "[[SPOT-A]]",
+   "display": "You'll find it at walkofberlin.com."
+  },
+  {
+   "t0": 479.46,
+   "t1": 484.1,
+   "text": "The answer starts with the bombing in February 1945.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 484.14,
+   "t1": 486.5,
+   "text": "The federal archive's account of the air raid on",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 486.58,
+   "t1": 489.78,
+   "text": "3 February says the target area held the",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 489.86,
+   "t1": 493.38,
+   "text": "power and propaganda centre of the Nazi regime,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 493.46,
+   "t1": 500.02,
+   "text": "and two important long-distance stations, the Potsdamer Bahnhof and the Anhalter Bahnhof.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 500.34,
+   "t1": 504.34,
+   "text": "In February the main station building largely burned out,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 504.42,
+   "t1": 507.06,
+   "text": "and the roof over the platforms was destroyed.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 507.7,
+   "t1": 510.26,
+   "text": "The heritage office also records damage to the",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 510.34,
+   "t1": 513.38,
+   "text": "outbuildings and side wings from air raids.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 513.9,
+   "t1": 518.06,
+   "text": "The monumental station building, designed by Franz Schwechten,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 518.18,
+   "t1": 520.78,
+   "text": "came through the war with considerable damage,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 520.82,
+   "t1": 523.66,
+   "text": "the Berlin Centre for Industrial Culture says.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 523.98,
+   "t1": 526.46,
+   "text": "The history panel adds that air raids had",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 526.54,
+   "t1": 531.5,
+   "text": "badly damaged the station in 1944 and 1945.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 531.58,
+   "t1": 534.06,
+   "text": "The federal archive says that most of the Royal",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 534.14,
+   "t1": 541.1,
+   "text": "Air Force's attacks on Berlin came between November 1943 and March 1944,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 541.18,
+   "t1": 544.94,
+   "text": "and that the American air force joined in from 1944,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 545.047,
+   "t1": 548.14,
+   "text": "flying by day while the British flew by night.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 548.46,
+   "t1": 551.66,
+   "text": "The platforms were still there, under the open roof.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 552.3,
+   "t1": 554.7,
+   "text": "Then came the last weeks of the war.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 555.22,
+   "t1": 557.7,
+   "text": "Then came the last days of the war,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 557.74,
+   "t1": 560.62,
+   "text": "and the tunnel was blown up and flooded.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 560.98,
+   "t1": 564.66,
+   "text": "The S-Bahn's own history places the blasting and flooding on",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 564.74,
+   "t1": 569.22,
+   "text": "2 May 1945, during the battle for Berlin,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 569.26,
+   "t1": 573.22,
+   "text": "and its timeline files the event under the heading destruction.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 573.86,
+   "t1": 578.42,
+   "text": "A 2015 Tagesspiegel article describes the blast as blowing up",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 578.5,
+   "t1": 580.9,
+   "text": "the roof of the tunnel under the canal.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 581.22,
+   "t1": 585.62,
+   "text": "Berliner Unterwelten, an association that researches the underground,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 585.74,
+   "t1": 589.06,
+   "text": "says the event happened in the early hours of 2 May,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 589.14,
+   "t1": 591.74,
+   "text": "and that the SS blew up the tunnel.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 592.02,
+   "t1": 596.02,
+   "text": "The same Tagesspiegel article reports that eyewitness accounts point",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 596.1,
+   "t1": 600.06,
+   "text": "to 1 May instead. The date is disputed.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 600.34,
+   "t1": 604.42,
+   "text": "The toll is the harder question, and it is not settled.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 604.94,
+   "t1": 608.7,
+   "text": "The taz newspaper, writing in 1995,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 608.9,
+   "t1": 611.58,
+   "text": "places the blast at the Tempelhofer Ufer,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 611.66,
+   "t1": 613.9,
+   "text": "at the corner of Trebbiner Straße,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 614.06,
+   "t1": 617.66,
+   "text": "exactly where the S-Bahn tunnel crosses the Landwehr Canal.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 618.3,
+   "t1": 622.94,
+   "text": "The article says the charge exploded after Berlin had capitulated,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 622.98,
+   "t1": 625.5,
+   "text": "and that the canal's water flooded the tunnel,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 625.58,
+   "t1": 629.02,
+   "text": "which is 5.5 kilometres long, very quickly.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 629.66,
+   "t1": 632.62,
+   "text": "Berliner Unterwelten writes that the water floods the",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 632.7,
+   "t1": 635.82,
+   "text": "whole underground transport network in the city centre.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 636.54,
+   "t1": 638.7,
+   "text": "If the taz is right about the spot,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 638.74,
+   "t1": 641.5,
+   "text": "the canal bank at the Tempelhofer Ufer is where",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 641.58,
+   "t1": 643.9,
+   "text": "to stand for this part of the story.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 644.42,
+   "t1": 648.02,
+   "text": "How many people died in the water is still not settled.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 648.5,
+   "t1": 654.02,
+   "text": "The 2015 Tagesspiegel article gives the official count as 90 bodies,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 654.1,
+   "t1": 658.18,
+   "text": "recovered after the tunnel was drained in February 1946.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 658.9,
+   "t1": 662.42,
+   "text": "It presents that figure as the work of Rudolf Kerger,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 662.5,
+   "t1": 665.06,
+   "text": "who headed a construction department at the Reichsbahn",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 665.38,
+   "t1": 668.02,
+   "text": "and was commissioned to restore the S-Bahn tunnel.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 668.74,
+   "t1": 673.46,
+   "text": "The article says his precise details suggest knowledge and credibility.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 674.26,
+   "t1": 677.94,
+   "text": "Kerger dates the blast to five minutes to eight in the morning,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 678.02,
+   "t1": 682.26,
+   "text": "on 2 May, and names SS units as the perpetrators.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 682.98,
+   "t1": 686.66,
+   "text": "The same article's introduction says that hundreds died.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 687.18,
+   "t1": 691.1,
+   "text": "Other figures are far higher, and one is far lower.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 691.58,
+   "t1": 696.62,
+   "text": "In 1995 the taz reported that the Kreuzberg burial office claimed to",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 696.7,
+   "t1": 700.78,
+   "text": "have pulled 1,000 to 2,000 bodies out of the tunnel.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 701.42,
+   "t1": 704.54,
+   "text": "The same article says that recent historical research",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 704.7,
+   "t1": 707.82,
+   "text": "puts such figures in the realm of speculation,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 707.94,
+   "t1": 711.42,
+   "text": "and it gives an estimate of around 200 recovered dead.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 712.06,
+   "t1": 713.1,
+   "text": "At the low end,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 713.18,
+   "t1": 717.82,
+   "text": "Berliner Unterwelten writes that hardly any civilians were in the tunnels,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 717.9,
+   "t1": 719.82,
+   "text": "and that only a few people drowned.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 720.38,
+   "t1": 724.22,
+   "text": "The spread runs from a few people to more than a thousand.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 724.54,
+   "t1": 727.82,
+   "text": "The association adds that the reason for blowing up the tunnel",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 727.98,
+   "t1": 731.34,
+   "text": "will probably always remain a mystery of history.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 731.86,
+   "t1": 736.42,
+   "text": "Who did it is disputed. The taz also says the background",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 736.46,
+   "t1": 739.06,
+   "text": "of the deed largely lies in the dark,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 739.14,
+   "t1": 741.7,
+   "text": "and that much can no longer be answered.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 742.02,
+   "t1": 747.38,
+   "text": "The 2015 Tagesspiegel article says a unit war diary and a newspaper",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 747.62,
+   "t1": 753.38,
+   "text": "report from June 1945 name Wehrmacht engineers as the perpetrators,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 753.46,
+   "t1": 755.7,
+   "text": "and it treats rumours of a blast meant to",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 755.78,
+   "t1": 759.38,
+   "text": "hold back Soviet troops as not very credible.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 759.7,
+   "t1": 764.26,
+   "text": "A 2005 Tagesspiegel article called it one of the most puzzling",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 764.34,
+   "t1": 767.02,
+   "text": "tragedies of the final days of the war.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 767.3,
+   "t1": 771.22,
+   "text": "It said what exactly happened is still unexplained,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 771.3,
+   "t1": 774.02,
+   "text": "that no historian had been able to establish beyond",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 774.1,
+   "t1": 777.7,
+   "text": "doubt how many died or who was responsible,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 777.74,
+   "t1": 782.1,
+   "text": "and that even the day is only roughly known, sixty years on.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 782.62,
+   "t1": 785.42,
+   "text": "The station did not stop when the war ended.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 785.66,
+   "t1": 788.78,
+   "text": "The state heritage office and the history panel both",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 788.86,
+   "t1": 793.5,
+   "text": "say that train operation resumed in August 1945.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 793.54,
+   "t1": 796.94,
+   "text": "The Berlin Centre for Industrial Culture says that service",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 797.06,
+   "t1": 799.98,
+   "text": "was still only possible in a limited way,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 800.06,
+   "t1": 805.34,
+   "text": "and the monument listing says regular trains kept running until 1952,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 805.42,
+   "t1": 809.98,
+   "text": "through a hall that had lost its roof in February 1945.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 810.06,
+   "t1": 814.22,
+   "text": "That was nearly seven years of trains under a roofless hall,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 814.34,
+   "t1": 817.5,
+   "text": "from August 1945 to the closure.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 817.78,
+   "t1": 821.313,
+   "text": "Meanwhile the city around the station was being divided,",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 821.367,
+   "t1": 823.74,
+   "text": "and the trains were about to feel it.",
+   "kind": "story",
+   "para": 19,
+   "part": "p19"
+  },
+  {
+   "t0": 824.26,
+   "t1": 829.18,
+   "text": "In 1952 the division of the city ended the station's trains.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 829.46,
+   "t1": 833.7,
+   "text": "The monument magazine quotes the East German government's demand that trains",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 833.78,
+   "t1": 838.1,
+   "text": "which had left from and arrived at Anhalter Bahnhof would from then",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 838.18,
+   "t1": 843.3,
+   "text": "on begin and end at Ostbahnhof, Baumschulenweg and Teltow,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 843.38,
+   "t1": 846.82,
+   "text": "all outside West Berlin, on the GDR side.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 847.46,
+   "t1": 851.22,
+   "text": "The Berlin Centre for Industrial Culture gives the same cause,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 851.3,
+   "t1": 854.5,
+   "text": "and says that passenger traffic ended with the division.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 854.82,
+   "t1": 857.06,
+   "text": "The history panel says that with the political",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 857.14,
+   "t1": 860.58,
+   "text": "division of Berlin the station lost its importance,",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 860.66,
+   "t1": 864.18,
+   "text": "and dates the closure to May 1952.",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 864.26,
+   "t1": 866.42,
+   "text": "So what would the city do with a",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 866.5,
+   "t1": 869.06,
+   "text": "ruin that no longer had any trains?",
+   "kind": "story",
+   "para": 20,
+   "part": "p20"
+  },
+  {
+   "t0": 870.18,
+   "t1": 873.7,
+   "text": "Yusuf again, one more thing before the story goes on.",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 873.94,
+   "t1": 875.78,
+   "text": "If you can't join me in person,",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 875.9,
+   "t1": 878.34,
+   "text": "my audio walks take you along the Berlin Wall at",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 878.42,
+   "t1": 881.62,
+   "text": "Bernauer Straße and through the medieval old town,",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 881.7,
+   "t1": 883.86,
+   "text": "at your own pace, on your phone.",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 883.9,
+   "t1": 886.1,
+   "text": "They're at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 21,
+   "part": "[[SPOT-B]]",
+   "display": "They're at walkofberlin.com."
+  },
+  {
+   "t0": 887.26,
+   "t1": 891.66,
+   "text": "Then the station was left derelict, the monument magazine says.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 891.98,
+   "t1": 895.74,
+   "text": "West Berlin took the building down from 1959,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 895.78,
+   "t1": 898.06,
+   "text": "leaving only the portal remnant.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 898.38,
+   "t1": 901.98,
+   "text": "The state heritage office describes the demolition as running",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 902.06,
+   "t1": 905.02,
+   "text": "down to the portico and the vestibule gable,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 905.1,
+   "t1": 907.82,
+   "text": "and it is those parts that still stand.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 908.14,
+   "t1": 912.46,
+   "text": "The history panel says the building was blown up in 1959,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 912.54,
+   "t1": 914.86,
+   "text": "while the monument listing dates the decision to",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 914.94,
+   "t1": 918.7,
+   "text": "blow up and clear what remained to 1960.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 918.74,
+   "t1": 922.54,
+   "text": "The clearing ran into the early 1960s, and what was left",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 922.58,
+   "t1": 925.82,
+   "text": "on the square was the porch and part of its gable.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 926.34,
+   "t1": 930.5,
+   "text": "The Berlin Centre for Industrial Culture says the Senate decided on",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 930.54,
+   "t1": 934.42,
+   "text": "the blasting because of the danger that the ruin would collapse,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 934.46,
+   "t1": 938.18,
+   "text": "and the monument magazine says West Berliners did the demolition.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 938.82,
+   "t1": 941.62,
+   "text": "The same centre calls the surviving porch the",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 941.78,
+   "t1": 944.1,
+   "text": "last remnant of the old hall,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 944.18,
+   "t1": 950.98,
+   "text": "which was 34 metres high and 170 metres long, finished in 1880.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 951.06,
+   "t1": 955.06,
+   "text": "The porch, with part of its gable, was the piece left standing.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 955.3,
+   "t1": 958.98,
+   "text": "The next part of the story explains why it was spared.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 959.5,
+   "t1": 962.54,
+   "text": "Strong protests changed the plan for the porch.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 963.02,
+   "t1": 965.66,
+   "text": "The monument listing says that because of them,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 965.82,
+   "t1": 968.54,
+   "text": "only the demolition of the portal ruin was dropped.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 969.02,
+   "t1": 972.38,
+   "text": "The history panel speaks of protests by citizens,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 972.46,
+   "t1": 975.54,
+   "text": "which at least brought about the portico's preservation.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 975.82,
+   "t1": 978.54,
+   "text": "Both texts give the protests as the reason",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 978.62,
+   "t1": 980.94,
+   "text": "the porch still stands on the square,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 980.98,
+   "t1": 983.02,
+   "text": "and the rest of the building does not.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 983.34,
+   "t1": 986.06,
+   "text": "No source names the people who protested.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 986.58,
+   "t1": 989.46,
+   "text": "Today the portico is a listed monument,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 989.54,
+   "t1": 994.18,
+   "text": "recorded in the Berlin monument database, at Askanischer Platz 6.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 994.74,
+   "t1": 1000.82,
+   "text": "Restoration work ran from 2002 to 2005, according to the database,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1000.86,
+   "t1": 1006.02,
+   "text": "and the history panel gives 2003 to 2005 for the same work.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1006.26,
+   "t1": 1009.22,
+   "text": "The state heritage office lists the restoration as",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1009.26,
+   "t1": 1012.9,
+   "text": "the work of the Berlin practice Petersen Architekten,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1012.94,
+   "t1": 1015.86,
+   "text": "and it confirms that the securing and restoration of",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1015.94,
+   "t1": 1020.22,
+   "text": "the portal ruin was completed in June 2005.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1020.58,
+   "t1": 1023.54,
+   "text": "Stand under the porch on Askanischer Platz,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1023.62,
+   "t1": 1026.98,
+   "text": "the only relic of the station that the listing describes.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1027.5,
+   "t1": 1030.06,
+   "text": "Look up at the floral reliefs on the porch.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1030.46,
+   "t1": 1034.7,
+   "text": "They carry two years. One is 1839,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1034.78,
+   "t1": 1039.98,
+   "text": "the founding year of the Anhalt railway, and the other is 1879,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1040.02,
+   "t1": 1043.42,
+   "text": "the year the façade was built, the state heritage office says.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1043.98,
+   "t1": 1049.74,
+   "text": "Fragments of the allegorical figures Berolina and Anhaltina, by Gustav Eberlein,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1049.82,
+   "t1": 1053.18,
+   "text": "survive on the roof of the portico, the same office notes.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1053.74,
+   "t1": 1057.66,
+   "text": "The office says the porch keeps rich architectural sculpture.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1058.14,
+   "t1": 1061.98,
+   "text": "The listing calls the porch the only surviving relic of the brick",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1062.06,
+   "t1": 1064.38,
+   "text": "building, and it is the part of the station",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1064.46,
+   "t1": 1067.1,
+   "text": "you can still walk up to and touch.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1067.62,
+   "t1": 1069.3,
+   "text": "Turn to the right of the porch,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1069.38,
+   "t1": 1073.14,
+   "text": "and you will find a free-standing stainless steel memorial panel.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1073.62,
+   "t1": 1076.1,
+   "text": "It was unveiled on 27 January 2008,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1076.18,
+   "t1": 1080.5,
+   "text": "and it names the deportations to Theresienstadt.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1080.98,
+   "t1": 1084.34,
+   "text": "The inscription was written by Doctor Dietlinde Peters,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1084.54,
+   "t1": 1086.58,
+   "text": "according to the Berlin plaque database.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1087.06,
+   "t1": 1091.14,
+   "text": "The panel gives the count of 116 transports and more",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1091.26,
+   "t1": 1095.14,
+   "text": "than 9,600 people, the figures you heard earlier.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1095.7,
+   "t1": 1099.86,
+   "text": "A second panel, unveiled on 15 October 2020,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1099.94,
+   "t1": 1102.18,
+   "text": "tells the history of the station itself.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1102.66,
+   "t1": 1104.66,
+   "text": "Read both before you move on,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1104.82,
+   "t1": 1107.78,
+   "text": "because one is about the people who left from here and",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1107.82,
+   "t1": 1110.26,
+   "text": "the other is about the building they left.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1110.78,
+   "t1": 1112.7,
+   "text": "Now look past the porch.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1112.94,
+   "t1": 1117.34,
+   "text": "Behind it lies the Lilli-Henoch-Sportplatz, a sports pitch.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1117.66,
+   "t1": 1121.98,
+   "text": "The listing's wording is plain: the hall is no longer there,",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1122.02,
+   "t1": 1124.38,
+   "text": "and a sports field has taken its place.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1124.94,
+   "t1": 1127.58,
+   "text": "That hall was covered by an iron structure",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1127.74,
+   "t1": 1131.34,
+   "text": "the listing calls much admired and delicate.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1131.66,
+   "t1": 1135.1,
+   "text": "A plaque at the entrance to the pitch, behind the portico,",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1135.18,
+   "t1": 1137.18,
+   "text": "is what ties the name to the place.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1137.66,
+   "t1": 1140.46,
+   "text": "The pitch was named, and the plaque unveiled,",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1140.5,
+   "t1": 1146.46,
+   "text": "on 26 October 2004, her 105th birthday, the plaque says.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1146.94,
+   "t1": 1149.1,
+   "text": "The name belongs to an athlete,",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1149.18,
+   "t1": 1151.9,
+   "text": "and the next part of this story is about her.",
+   "kind": "story",
+   "para": 28,
+   "part": "p27"
+  },
+  {
+   "t0": 1152.5,
+   "t1": 1154.98,
+   "text": "Lilli Henoch was a Berlin athlete.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1155.38,
+   "t1": 1160.42,
+   "text": "The memorial plaque gives her four world records and ten German titles,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1160.5,
+   "t1": 1163.78,
+   "text": "and lists her disciplines as shot put, discus,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1163.9,
+   "t1": 1166.9,
+   "text": "long jump and the four by 100 metre relay.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1167.46,
+   "t1": 1168.58,
+   "text": "On 5 September 1942,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1168.66,
+   "t1": 1173.46,
+   "text": "the Nazis deported her and her mother to Riga.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1173.78,
+   "t1": 1177.38,
+   "text": "The plaque says they were murdered, and the Stolpersteine project for",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1177.46,
+   "t1": 1180.58,
+   "text": "Berlin says it came straight after their arrival.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1181.06,
+   "t1": 1186.1,
+   "text": "That project gives the date of her murder as 8 September 1942,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1186.14,
+   "t1": 1190.42,
+   "text": "and records that the two were sent on the nineteenth eastern transport.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1190.66,
+   "t1": 1192.26,
+   "text": "Her name is on the pitch,",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1192.3,
+   "t1": 1195.3,
+   "text": "and the plaque is part of how the place remembers her.",
+   "kind": "story",
+   "para": 29,
+   "part": "p28"
+  },
+  {
+   "t0": 1195.82,
+   "t1": 1199.58,
+   "text": "Other parts of the old railway ground are now something else.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1199.9,
+   "t1": 1201.66,
+   "text": "South of the old hall site,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1201.7,
+   "t1": 1206.42,
+   "text": "the Tempodrom event venue opened on 1 December 2001.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1206.7,
+   "t1": 1210.22,
+   "text": "At the Deutsches Technikmuseum, the monument magazine says,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1210.46,
+   "t1": 1212.94,
+   "text": "the original figures of Day and Night,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1213.06,
+   "t1": 1215.34,
+   "text": "which once stood in the station vestibule,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1215.42,
+   "t1": 1217.86,
+   "text": "are on display in a locomotive shed.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1218.14,
+   "t1": 1222.38,
+   "text": "Bronze copies stand on the ruin. On the old track beds,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1222.46,
+   "t1": 1226.94,
+   "text": "the Park am Gleisdreieck covers the ground of the former freight stations,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1226.98,
+   "t1": 1230.46,
+   "text": "and the long-distance line of Deutsche Bahn still cuts across it.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1230.94,
+   "t1": 1235.42,
+   "text": "Its eastern half, which a 2025 history of the Gleisdreieck says",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1235.5,
+   "t1": 1240.14,
+   "text": "opened in 2011, sits on a raised artificial plateau,",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1240.22,
+   "t1": 1244.94,
+   "text": "and the western half takes its layout from the characteristic U-Bahn viaducts.",
+   "kind": "story",
+   "para": 30,
+   "part": "p29"
+  },
+  {
+   "t0": 1245.46,
+   "t1": 1249.14,
+   "text": "Stand at the porch on Askanischer Platz, number six,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1249.22,
+   "t1": 1251.66,
+   "text": "and look past it toward the pitch.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1252.02,
+   "t1": 1253.62,
+   "text": "Where the pitch lies now,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1253.7,
+   "t1": 1257.42,
+   "text": "the hall of 1880 once stood, according to the listing.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1257.7,
+   "t1": 1261.06,
+   "text": "The entrance portal, which the monument magazine describes as",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1261.3,
+   "t1": 1263.94,
+   "text": "the only part left of the old building,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1264.02,
+   "t1": 1266.3,
+   "text": "is the piece you can still stand under.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1266.58,
+   "t1": 1270.9,
+   "text": "What is left is one porch with its reliefs, two panels,",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1270.98,
+   "t1": 1275.06,
+   "text": "a sports pitch and the old track beds that became a park.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1275.46,
+   "t1": 1276.86,
+   "text": "Stand there for a minute.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1277.14,
+   "t1": 1278.98,
+   "text": "You are standing at the front door of",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1279.06,
+   "t1": 1281.46,
+   "text": "a station that is no longer there.",
+   "kind": "story",
+   "para": 31,
+   "part": "p30"
+  },
+  {
+   "t0": 1282.58,
+   "t1": 1284.06,
+   "text": "That's this week's story.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1284.26,
+   "t1": 1287.38,
+   "text": "I'm Yusuf, and if you want to stand where it happened,",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1287.46,
+   "t1": 1291.26,
+   "text": "my walks and audio walks are at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]",
+   "display": "my walks and audio walks are at walkofberlin.com."
+  },
+  {
+   "t0": 1291.54,
+   "t1": 1293.78,
+   "text": "Next week, another Berlin story.",
+   "kind": "spot",
+   "para": 32,
+   "part": "[[SPOT-C]]"
+  }
+ ]
+}
