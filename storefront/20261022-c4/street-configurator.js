@@ -737,6 +737,10 @@ export const FLOW_ADDR_HTML = '<div class="ys-addr" data-ys="addrrow" hidden><bu
 // ---- The behaviour of the phone flow, shared by the 1928, 1979 and house configurators ----
 // 10 Dec 2026: the block that ran inline in the 1928 mountConfigurator (9 Dec 2026), moved here word for word so the other two pages run the same code. `$` finds a [data-ys] element of the page, `input` is the search field,
 // `tabs` the tab list and `first` the tab that shows first. Called only when the flow is on for this page (phone, gate). Returns {setTab, revealMail, paint}; `paint` is what showPoint calls once a spot is on the poster.
+export function phonePricePair(de) {
+  const box = (format, text) => `<button type="button" data-ys-pick-format="${format}" aria-pressed="false"><span>${text}</span> <strong></strong></button>`;
+  return `<div class="ys-price-pair bw-raw" data-ys="pricepair" role="group" aria-label="${de?'Druck oder Datei':'Print or file'}" hidden>${box('poster','Poster')}${box('digital',de?'Druckdatei':'Digital file')}</div>`;
+}
 export function wireFlow(host, state, api, {$, input, tabs, first}) {
   const flow = true;
   // (the original comment of 9 Dec 2026)
@@ -878,7 +882,10 @@ export function mountConfigurator(host, state, api) {
   // panel shows at a time (design2.js builds the wrapper, storefront.css pins the poster). Before an address is picked nothing of it shows. Every other page and every wider screen keeps its layout.
   const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.plain1928 === true && api.flowOn === true; } catch (e) { return false; } })();
   host.toggleAttribute('data-ys-flow', flow);
-  const tabsHtml = flow ? flowTabsHtml(FLOW_TABS, state.tab || 'colour') : '';
+  const tabsHtml = flow ? flowTabsHtml(FLOW_TABS.map(([k,t]) => [k, k === 'size' ? 'Format' : t]), state.tab || 'colour') : '';
+  // Only the single-address phone layout. Price changes never replace the real format
+  // controls, and both routes use chooseFormat, the same variant and the same cart line.
+  const pricePair = flow && hasQuickFormats && !api.multiPaused ? phonePricePair(mailLocale()==='de') : '';
   const addrHtml = flow ? FLOW_ADDR_HTML : '';
   visual.innerHTML = `<div class="ys-visual">
       <div class="ys-stage">
@@ -975,6 +982,7 @@ export function mountConfigurator(host, state, api) {
       <div class="ys-choice-row" data-ys="layoutrow" role="group" aria-label="Layout"><span class="ys-label">Layout</span><div class="ys-layouts" role="radiogroup" aria-label="Layout">${Object.entries(PRINT_OPTIONS.layouts).map(([key,name])=>`<button type="button" role="radio" data-ys-layout="${key}" aria-checked="${key===ysLayout(state)}"><img class="ys-layout-thumb" data-ys-thumb="${key}" src="${optionImage28(ysDesign(state)==='atlas'?'atlas-mist':'sepia',key)}" alt="">${name}</button>`).join('')}</div></div>
       ${ATLAS_OPTIONS?`<div class="ys-choice-row ys-design-row" data-ys="designrow" role="group" aria-label="${esc(DESIGN_28().label)}" ${designOn()?'':'hidden'}><span class="ys-label">${esc(DESIGN_28().label)}</span><div class="ys-layouts ys-designs" role="radiogroup" aria-label="${esc(DESIGN_28().label)}">${['classic','atlas'].map(key=>`<button type="button" role="radio" data-ys-design="${key}" aria-checked="${key===ysDesign(state)}">${esc(DESIGN_28()[key])}</button>`).join('')}</div></div>
       <p class="ys-hint ys-design-hint" data-ys="designhint" ${designOn()?'':'hidden'}>${esc(DESIGN_28().hint)}</p>`:''}
+      ${pricePair}
       <div class="ys-choice-row" data-ys="colourrow" role="group" aria-label="Colour"><span class="ys-label">Colour <small data-ys="colourname">${optionNames(state).colour}</small></span>${[['classic',PRINT_OPTIONS.themes],...(ATLAS_OPTIONS?[['atlas',ATLAS_OPTIONS.themes]]:[])].map(([design,themes])=>`<div class="ys-swatches${design==='atlas'?' ys-swatches-1979':''}" data-ys-swatches="${design}" role="radiogroup" aria-label="Colour" ${design===ysDesign(state)?'':'hidden'}>${Object.entries(themes).map(([key,t])=>`<button type="button" role="radio" data-ys-colour="${key}" title="${esc(t.name)}" aria-label="${esc(t.name)}" aria-checked="${design===ysDesign(state)&&key===ysColour(state)}" style="--swatch:rgb(${(design==='atlas'?t.main:t.mid).join(',')});--paper:rgb(${t.bg.join(',')})${design==='atlas'?`;--accent:rgb(${t.accent.join(',')})`:''}"><span aria-hidden="true"></span></button>`).join('')}</div>`).join('')}</div>
       <details class="ys-options" data-ys="options" ${state.optionsOpen ? 'open' : ''} ${api.variants && !ysDigital(state) ? '' : 'hidden'}>
         <summary><span class="ys-options-t">Size and paper</span><span class="ys-options-v" data-ys="optsummary"></span></summary>
@@ -1003,6 +1011,21 @@ export function mountConfigurator(host, state, api) {
     const mounted=ysMounted(state),canvas=mounted&&state.format==='canvas',framed=mounted&&!canvas;
     const kind=mounted?'poster':ysDigital(state)?'digital':'poster';
     host.dataset.ysFmt=canvas?'canvas':framed?'framed':ysDigital(state)?'digital':'poster';   // the phone flow's Size panel hides what the chosen format has no use for (storefront.css)
+    if (pricePair) {
+      const pair = $('pricepair'), print = currentPrice({...state,format:'poster'}), file = api.digitalPrice;
+      if (pair) {
+        pair.hidden = !api.digital || ![print,file].every(n=>Number.isFinite(n) && n>0);
+        if (!pair.hidden) {
+          const money = new Intl.NumberFormat(mailLocale()==='de'?'de-DE':'en-IE',{style:'currency',currency:'EUR'});
+          pair.querySelectorAll('button').forEach(button=>{
+            const digital = button.dataset.ysPickFormat==='digital';
+            button.setAttribute('aria-pressed',String(digital ? ysDigital(state) : !mounted && !ysDigital(state)));
+            const price = button.querySelector('strong'), text = money.format(digital?file:print);
+            if (price.textContent!==text) price.textContent=text;
+          });
+        }
+      }
+    }
     const stage=host.querySelector('.ys-stage');stage.dataset.format=mounted?state.format:'poster';stage.dataset.frame=ysFrame(state);
     stage.style.setProperty('--frame-ratio',String(12/(ysSize(state)===YS_SIZES[1]?450:300)));
     const papers=framed?YS_FRAMED_PAPERS:YS_PAPERS;
@@ -1093,6 +1116,12 @@ export function mountConfigurator(host, state, api) {
     paintVariant();
     refreshButton();
   }
+  host.querySelectorAll('[data-ys-pick-format]').forEach(button => button.addEventListener('click', () => {
+    const next = button.dataset.ysPickFormat;
+    if (api.busy() || next === (state.format || 'poster')) return;
+    chooseFormat(next);
+    api.track?.('pair-' + next);
+  }));
   host.querySelectorAll('[data-ys-format]').forEach(button => button.addEventListener('click', () => chooseFormat(button.dataset.ysFormat)));
   quickFormats.forEach(button => button.addEventListener('click', () => chooseFormat(button.dataset.ysQuickFormat === 'digital' ? 'digital' : printFormat())));
   $('paper').addEventListener('change', e => { state[ysMounted(state)?'framedPaper':'paper'] = e.target.value; paintVariant(); });

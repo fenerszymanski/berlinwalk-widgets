@@ -172,6 +172,9 @@ export function calendarStep(step,details={}) {
 export function ysStep(step, profile) {
   const path = profile?.path || YS_PATH, id = profile?.posterId || YS_ID;
   count(step, path);
+  // Only the two internal 1979 placements, tagged on this page load. Never carry the spot.
+  if ((adTag==='west1979' || adTag==='west1979tool') && path.includes('west-berlin-street-in-1979-') &&
+      ['search','pick','preview'].includes(step)) count(step,AD_BASE+adTag);
   if(['search','preview'].includes(step))W.WobCampaignFunnel?.emit('interest',step==='search'?'street_search':'street_preview');
   if (JOURNEY_STEPS[step]) journey(JOURNEY_STEPS[step], path, {productId: id});
   if (PIXEL_STEPS[step]) pixel('trackCustom', PIXEL_STEPS[step], {content_ids: [id], content_type: 'product'}, profile ? step + ':' + id : step);

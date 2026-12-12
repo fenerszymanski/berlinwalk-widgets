@@ -448,11 +448,47 @@ function renderResult(result) {
     tracePanel.appendChild(traceContent);
   }
   elements.result.appendChild(tracePanel);
+  // Only a West result after the historical answer. No address, house number,
+  // map selection or GPS data goes into a query string, log or tool event.
+  if (result.category === CATEGORY_KEYS.WEST && result.inSupportedScope) {
+    const spot = state.selection?.source === 'address' && state.selection.street ? state.selection : null;
+    const box = document.createElement('section');
+    box.className = 'batm-print';
+    const title = document.createElement('h3');
+    title.textContent = 'West Berlin from above, May 1979';
+    const info = document.createElement('p');
+    info.textContent = spot
+      ? 'Use this spot for a free print preview. Where the flight covered your street, you can compare it with today.'
+      : 'Check a West Berlin address for a free print preview of the same spot in May 1979 and today.';
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.textContent = spot ? 'Preview this spot in the shop ↗' : 'Check an address in the shop ↗';
+    action.addEventListener('click', () => {
+      const url = new URL('https://www.walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print?utm_source=tool&utm_content=west1979tool');
+      // Generate the short-lived fragment only on the visitor's explicit click.
+      // No identifying text is put into a link in the page. Storefront consumes and clears the fragment.
+      if (spot) {
+        const ys = [spot.point.lat,spot.point.lon].map(n => n.toFixed(5)).join(',');
+        const district = spot.district || 'Berlin';
+        const area = district === 'Berlin' || district.length + 8 > 30 ? district : district + ', Berlin';
+        const street = spot.street.toUpperCase();
+        const title = street.length <= 24 ? street : street.replace(/STRASSE$/, 'STR.').slice(0, 24).trim();
+        url.hash = new URLSearchParams({ys, t: title, a: area}).toString();
+      }
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    });
+    box.append(title, info, action);
+    elements.result.appendChild(box);
+  }
 }
 
 function resolvePoint(point, label, source) {
   const target = { lat: Number(point.lat), lon: Number(point.lon) };
   state.selection = { point: target, label, source };
+  if (source === 'address') {
+    state.selection.street = String(point.street || '').trim();
+    state.selection.district = String(point.district || '').trim();
+  }
   if (!state.data) {
     showTextualFallback(label);
     return;
@@ -569,7 +605,7 @@ async function init() {
     state.data = await loadData();
     renderMap();
     if (state.selection?.point && !state.result) {
-      resolvePoint(state.selection.point, state.selection.label, state.selection.source);
+      resolvePoint({...state.selection.point, street: state.selection.street, district: state.selection.district}, state.selection.label, state.selection.source);
     }
   } catch (error) {
     state.dataError = error;

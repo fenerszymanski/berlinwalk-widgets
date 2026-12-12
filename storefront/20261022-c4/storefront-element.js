@@ -49,6 +49,11 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if (['design2.js','street-configurator.js','storefront.css','funnel.js'].includes(value)) {
+      const street = new URL(value, base);
+      street.searchParams.set('v','street-sales-20261212-v1');
+      return street.href;
+    }
     if (['street-configurator.js','storefront.css'].includes(value)) {
       const current = new URL(value, base);
       current.searchParams.set('v','preview-format-20261212-v1');
@@ -1730,7 +1735,10 @@
       const photos=(product.gallery||[]).filter(g=>/^(?:Real photograph by Yusuf|Styling example)/.test(g.alt||''));
       if(!photos.length)return '';
       const de=this.campaignGerman();
-      return `<section class="p12-real-print" data-ys-poster-only data-ys-legal="poster" ${digital?'hidden':''}><h2>${de?'Dein Druck zu Hause':'Your print at home'}</h2><p>${de?'Gezeigt mit meinem Muster der Marzahner Promenade. Dein Druck zeigt deine gewählte Adresse. Rahmen nicht enthalten.':'Shown with my Marzahner Promenade sample. Your print shows the address you choose. Frame not included.'}</p><div class="p12-real-photos">${photos.map(g=>`<figure><img src="${esc(this.productMedia(g.image))}" alt="${esc(g.alt)}" width="450" height="600" loading="lazy" decoding="async"><figcaption>${/^Real/.test(g.alt)?(de?'Echter Druck, von mir fotografiert':'Real print, photographed by me'):(de?'Stylingbeispiel':'Styling example')}</figcaption></figure>`).join('')}</div></section>`;
+      // Existing original photo, lower edge only. The older sample's yellow markers
+      // are outside this crop. Never mix a sample photo with customer reviews.
+      const detail=product.id==='ys'?`<figure class="ys-print-detail bw-raw"><div><img loading="lazy" decoding="async" src="${esc(asset('assets/gallery-e0778d865a4bd846c6367f4f.jpg'))}" width="1200" height="1600" alt="${de?'Schrift und unterer Rand meines Probedrucks der Marzahner Promenade':'Lettering and lower edge of my Marzahner Promenade test print'}"></div><figcaption>${de?'Mein Probedruck zu Hause, von mir fotografiert. Der Rahmen ist mein eigener.':'My test print at home, photographed by me. I added my own frame.'}</figcaption></figure>`:'';
+      return `<section class="p12-real-print" data-ys-poster-only data-ys-legal="poster" ${digital?'hidden':''}><h2>${de?'Dein Druck zu Hause':'Your print at home'}</h2><p>${de?'Gezeigt mit meinem Muster der Marzahner Promenade. Dein Druck zeigt deine gewählte Adresse. Rahmen nicht enthalten.':'Shown with my Marzahner Promenade sample. Your print shows the address you choose. Frame not included.'}</p>${detail}<div class="p12-real-photos">${photos.map(g=>`<figure><img src="${esc(this.productMedia(g.image))}" alt="${esc(g.alt)}" width="450" height="600" loading="lazy" decoding="async"><figcaption>${/^Real/.test(g.alt)?(de?'Echter Druck, von mir fotografiert':'Real print, photographed by me'):(de?'Stylingbeispiel':'Styling example')}</figcaption></figure>`).join('')}</div></section>`;
     }
     ysProduct(product,native) {
       if(this.ysIs1979())return this.ysProduct1979(product,native);
