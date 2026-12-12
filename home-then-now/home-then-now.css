@@ -801,8 +801,9 @@ bw-home-then-now .bwh-calfeature__cta { min-height: 48px; padding: 0 22px; margi
  * drives autoplay (animationend in the element). */
 bw-home-then-now .bwh-slider { --bwh-vis: 220px; --bwh-vis-pair: 200px; padding-block: 20px 24px; }
 bw-home-then-now .bwh-slider__track { display: grid; touch-action: pan-y; }
-bw-home-then-now .bwh-slide { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
-bw-home-then-now .bwh-slide[data-bwh-current="true"] { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; }
+bw-home-then-now .bwh-slide { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility 0s linear .28s; }
+bw-home-then-now .bwh-slide[data-bwh-current="false"] { pointer-events: none; }
+bw-home-then-now .bwh-slide[data-bwh-current="true"] { z-index: 1; opacity: 1; visibility: visible; transition: opacity .28s ease, visibility 0s; }
 bw-home-then-now .bwh-slide__grid { display: flex; flex-direction: column; gap: 16px; }
 bw-home-then-now .bwh-slide__copy { order: 2; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 bw-home-then-now .bwh-slide__visual { order: 1; margin: 0; min-width: 0; }

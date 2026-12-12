@@ -8,7 +8,7 @@
   'use strict';
 
   const DATA = {
-    "release": "home-then-now-20261212",
+    "release": "home-then-now-20261212-focus",
     "hero": {
       "img1928": "assets/hero-1928.webp",
       "imgToday": "assets/hero-today.webp",
@@ -1008,7 +1008,7 @@
         : `<h2 class="bwh-h1 bwh-slide__title">${bwhTitle(s)}</h2>`;
       const cta2 = s.cta2 ? `<a class="bwh-btn bwh-btn--outline" href="${bwhEsc(bwhHref(s.cta2.href))}" data-bwh-section="hero" data-bwh-item="slide-${bwhEsc(s.key)}-more" data-bwh-position="${i + 1}">${bwhEsc(s.cta2.text)}</a>` : '';
       return `
-      <div class="bwh-slide" data-bwh-slide="${i}" data-bwh-key="${bwhEsc(s.key)}"${s.theme ? ` data-bwh-theme="${bwhEsc(s.theme)}"` : ''} data-bwh-current="${first ? 'true' : 'false'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${bwhEsc(s.label)}">
+      <div class="bwh-slide" data-bwh-slide="${i}" data-bwh-key="${bwhEsc(s.key)}"${s.theme ? ` data-bwh-theme="${bwhEsc(s.theme)}"` : ''} data-bwh-current="${first ? 'true' : 'false'}"${first ? '' : ' inert aria-hidden="true"'} role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${bwhEsc(s.label)}">
         <div class="bwh-slide__grid">
           <div class="bwh-slide__copy">
             <span class="bwh-eyebrow">${s.name ? `<b class="bwh-eyebrow__name">${bwhEsc(s.name)}</b> <span class="bwh-eyebrow__until"><span class="bwh-eyebrow__dot" aria-hidden="true">·</span> ${bwhEsc(s.eyebrow)}</span>` : bwhEsc(s.eyebrow)}</span>
@@ -1460,7 +1460,13 @@
       const i = ((to % slides.length) + slides.length) % slides.length;
       this._bwhSliderHydrate(slides[i]);
       this._bwhSliderHydrate(slides[(i + 1) % slides.length]);
-      slides.forEach((slide, k) => slide.setAttribute('data-bwh-current', k === i ? 'true' : 'false'));
+      // A departing slide is still painted while it fades. Only the new slide may receive input.
+      slides.forEach((slide, k) => {
+        slide.toggleAttribute('inert', k !== i);
+        if (k === i) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+        slide.setAttribute('data-bwh-current', k === i ? 'true' : 'false');
+      });
       this.querySelectorAll('.bwh-slider__pill').forEach((pill, k) => pill.setAttribute('aria-current', k === i ? 'true' : 'false'));
       const nav = this.querySelector('.bwh-slider__nav'), pill = nav && nav.querySelector('[aria-current="true"]');
       if (nav && pill && nav.scrollWidth > nav.clientWidth) {
