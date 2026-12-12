@@ -1,5 +1,5 @@
 {
-  "release": "home-then-now-20261210",
+  "release": "home-then-now-20261212",
   "hero": {
     "img1928": "assets/hero-1928.webp",
     "imgToday": "assets/hero-today.webp",
@@ -10,7 +10,8 @@
     "caption": "The Reichstag from above, 1928 and today",
     "streetHref": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
     "postersHref": "#bwh-posters",
-    "printFrom": 29.9
+    "printFrom": 29.9,
+    "treeFrom": 79.9
   },
   "reels": [
     {
@@ -71,7 +72,9 @@
       "img": "assets/poster-kottbusser-tor.webp",
       "alt": "Kottbusser Tor poster in a room",
       "price": "from €26.90",
-      "giftPrice": "Gift Week from €21.50"
+      "giftPrice": "Gift Week from €21.50",
+      "digitalHref": "https://www.walkofberlin.com/product-page/kottbusser-tor-printable-berlin-poster",
+      "digitalPrice": 6.9
     },
     {
       "name": "Berolina",
@@ -79,7 +82,9 @@
       "img": "assets/poster-berolina.webp",
       "alt": "Berolina poster in a room",
       "price": "from €29.90",
-      "giftPrice": "Gift Week from €23.90"
+      "giftPrice": "Gift Week from €23.90",
+      "digitalHref": "https://www.walkofberlin.com/product-page/berolina-modernist-printable-berlin-poster",
+      "digitalPrice": 6.9
     },
     {
       "name": "Siegessäule",
@@ -87,7 +92,9 @@
       "img": "assets/poster-siegessaeule.webp",
       "alt": "Siegessäule poster in a room",
       "price": "from €26.90",
-      "giftPrice": "Gift Week from €21.50"
+      "giftPrice": "Gift Week from €21.50",
+      "digitalHref": "https://www.walkofberlin.com/product-page/siegessaeule-printable-berlin-poster",
+      "digitalPrice": 6.9
     },
     {
       "name": "Berlin in Pink",
@@ -95,7 +102,9 @@
       "img": "assets/poster-berlin-in-pink.webp",
       "alt": "Berlin in Pink poster in a room",
       "price": "from €26.90",
-      "giftPrice": "Gift Week from €21.50"
+      "giftPrice": "Gift Week from €21.50",
+      "digitalHref": "https://www.walkofberlin.com/product-page/berlin-in-pink-printable-berlin-poster",
+      "digitalPrice": 6.9
     },
     {
       "name": "Gleisdreieck",
@@ -103,7 +112,9 @@
       "img": "assets/poster-gleisdreieck.webp",
       "alt": "Gleisdreieck poster in a room",
       "price": "from €26.90",
-      "giftPrice": "Gift Week from €21.50"
+      "giftPrice": "Gift Week from €21.50",
+      "digitalHref": "https://www.walkofberlin.com/product-page/gleisdreieck-printable-berlin-poster",
+      "digitalPrice": 6.9
     },
     {
       "name": "Two U-Bahn Profiles",
@@ -111,32 +122,34 @@
       "img": "assets/poster-u-bahn-two-sizes.webp",
       "alt": "Two U-Bahn Profiles poster in a room",
       "price": "from €26.90",
-      "giftPrice": "Gift Week from €21.50"
+      "giftPrice": "Gift Week from €21.50",
+      "digitalHref": "https://www.walkofberlin.com/product-page/two-berlin-u-bahn-profiles-printable-berlin-poster",
+      "digitalPrice": 6.9
     }
   ],
   "postersAllHref": "https://www.walkofberlin.com/category/all-products?tab=print",
   "doors": [
     {
       "name": "Your street in 1928",
-      "line": "Your address in the 1928 aerial photos",
+      "line": "Free preview · From €29.90",
       "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
       "img": "assets/door-1928.webp"
     },
     {
       "name": "Your Berlin tree",
-      "line": "A real street tree from your birth year",
+      "line": "Free preview · From €79.90",
       "href": "https://www.walkofberlin.com/product-page/your-berlin-tree",
       "img": "assets/door-tree.webp"
     },
     {
       "name": "Audio walks",
-      "line": "Five walks, one through the Christmas markets",
+      "line": "Listen to a sample · From €9.90",
       "href": "https://www.walkofberlin.com/audio-tours",
       "img": "assets/door-audio-walks.webp"
     },
     {
       "name": "Guides",
-      "line": "Plans, a virtual tour and a night in",
+      "line": "Trip plans, a virtual tour and a night in",
       "href": "https://www.walkofberlin.com/category/all-products?tab=guides",
       "img": "assets/door-guides.webp"
     }
@@ -146,7 +159,9 @@
     "img": "assets/walk.webp",
     "alt": "On my Berlin Then and Now walk",
     "datesHref": "https://www.walkofberlin.com/book-then-and-now",
-    "audioHref": "https://www.walkofberlin.com/audio-tours"
+    "audioHref": "https://www.walkofberlin.com/audio-tours",
+    "serviceId": "145cb27e-c5bd-456d-bfbd-a09d4d6f5f9d",
+    "perPerson": 15
   },
   "visit": [
     {
@@ -170,12 +185,6 @@
   ],
   "live": [
     {
-      "tag": "THIS SEASON",
-      "title": "Berlin Christmas market souvenirs: what fits in your bag",
-      "href": "https://walkofberlin.com/post/berlin-christmas-market-souvenirs",
-      "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
-    },
-    {
       "tag": "CITY WALK",
       "title": "Tempelhofer Feld: read the old runway markings",
       "href": "https://walkofberlin.com/post/tempelhof-runway-markings",
@@ -186,6 +195,12 @@
       "title": "Club dress codes: what Tresor, Sisyphos and RSO read",
       "href": "https://www.walkofberlin.com/post/berlin-club-dress-codes-by-venue",
       "img": "assets/blog-berlin-club-dress-codes-by-venue.webp"
+    },
+    {
+      "tag": "THIS SEASON",
+      "title": "Berlin Christmas market souvenirs: what fits in your bag",
+      "href": "https://walkofberlin.com/post/berlin-christmas-market-souvenirs",
+      "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
     }
   ],
   "blogHref": "https://www.walkofberlin.com/blog",
@@ -332,7 +347,7 @@
     {
       "key": "1928",
       "label": "1928",
-      "eyebrow": "OLD PHOTOS · TODAY'S STREETS",
+      "eyebrow": "OLD PHOTOS · TODAY’S STREETS",
       "title": "Berlin, then and now.",
       "lead": "See your Berlin address from above in 1928 and today.",
       "cta": {
@@ -346,9 +361,9 @@
     {
       "key": "tree",
       "label": "Berlin tree",
-      "eyebrow": "NEW · YOUR BERLIN TREE",
+      "eyebrow": "YOUR BERLIN TREE",
       "title": "A Berlin tree from your birth year.",
-      "lead": "A real Berlin street tree from the year you were born, as a print with your name. Type the year and see your tree before you order.",
+      "lead": "Choose a year. I’ll find a Berlin street tree planted that year and put your name on the print.",
       "cta": {
         "text": "Find your tree",
         "href": "https://www.walkofberlin.com/product-page/your-berlin-tree"
@@ -374,9 +389,9 @@
     {
       "key": "1979",
       "label": "1979",
-      "eyebrow": "WEST BERLIN · MAY 1979 AND TODAY",
+      "eyebrow": "WEST BERLIN · MAY 1979",
       "title": "Your street in 1979.",
-      "lead": "Type a West Berlin address and see it from above in May 1979, when the Wall still divided the city. The same spot today sits below it.",
+      "lead": "See a West Berlin address from above when the Wall still divided the city, alongside the same spot today.",
       "cta": {
         "text": "Find your street in 1979",
         "href": "https://www.walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
@@ -402,15 +417,11 @@
     {
       "key": "posters",
       "label": "Posters",
-      "eyebrow": "POSTERS · PRINTED OR PRINT AT HOME",
+      "eyebrow": "POSTERS",
       "title": "Berlin on your wall.",
-      "lead": "Landmarks, districts and everyday Berlin corners. Printed and posted to you, or a file you print at home.",
+      "lead": "Berlin landmarks, neighbourhoods and everyday street scenes. Choose a print or download a file.",
       "cta": {
-        "text": "Shop the posters",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=print"
-      },
-      "cta2": {
-        "text": "See a few favourites",
+        "text": "Explore the posters",
         "href": "#bwh-posters"
       },
       "visual": {
@@ -442,9 +453,9 @@
       "label": "Walking tour",
       "eyebrow": "BERLIN THEN AND NOW · WALKING TOUR",
       "title": "Walk it with me.",
-      "lead": "About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt, with an archive photo at every stop. Small groups of up to 10.",
+      "lead": "Join me from Alexanderplatz to Hackescher Markt. At each stop I’ll show you an archive photo of that spot.",
       "cta": {
-        "text": "See dates and prices",
+        "text": "See available dates",
         "href": "https://www.walkofberlin.com/book-then-and-now"
       },
       "visual": {
@@ -459,20 +470,20 @@
       "key": "blog",
       "label": "Blog",
       "eyebrow": "THE BLOG",
-      "title": "Berlin, explained by someone who lives here.",
-      "lead": "Practical posts on getting around, neighbourhoods, history and what is worth your evening this week.",
+      "title": "The Berlin I know.",
+      "lead": "My notes on getting around, neighbourhood history and places worth a detour.",
       "cta": {
-        "text": "Read the blog",
-        "href": "https://www.walkofberlin.com/blog"
+        "text": "Explore the guides",
+        "href": "#bwh-start"
       },
       "visual": {
         "type": "posts",
         "items": [
           {
-            "tag": "THIS SEASON",
-            "title": "Christmas markets: which ones are actually worth it",
-            "href": "https://www.walkofberlin.com/post/best-christmas-markets-berlin-2026",
-            "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
+            "tag": "CITY WALK",
+            "title": "Tempelhofer Feld: read the old runway markings",
+            "href": "https://walkofberlin.com/post/tempelhof-runway-markings",
+            "img": "assets/blog-tempelhof-runway.webp"
           },
           {
             "tag": "INTERACTIVE MAP",
@@ -493,15 +504,11 @@
       "key": "tools",
       "label": "Free tools",
       "eyebrow": "FREE BERLIN TOOLS",
-      "title": "Free tools for your Berlin days.",
-      "lead": "Maps, checkers and games, from the Christmas markets map to the Berghain Bouncer. The Trip Planner is free too.",
+      "title": "Make a plan for Berlin.",
+      "lead": "Find a Christmas market, check your neighbourhood or try your luck at the Berghain door.",
       "cta": {
-        "text": "Open the tools",
-        "href": "https://www.walkofberlin.com/berlin-tools"
-      },
-      "cta2": {
-        "text": "Plan my trip",
-        "href": "https://www.walkofberlin.com/berlin-trip-planner"
+        "text": "Explore free tools",
+        "href": "#bwh-tools"
       },
       "visual": {
         "type": "tiles",

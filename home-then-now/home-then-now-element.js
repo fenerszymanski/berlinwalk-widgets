@@ -8,7 +8,7 @@
   'use strict';
 
   const DATA = {
-    "release": "home-then-now-20261210",
+    "release": "home-then-now-20261212",
     "hero": {
       "img1928": "assets/hero-1928.webp",
       "imgToday": "assets/hero-today.webp",
@@ -19,7 +19,8 @@
       "caption": "The Reichstag from above, 1928 and today",
       "streetHref": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
       "postersHref": "#bwh-posters",
-      "printFrom": 29.9
+      "printFrom": 29.9,
+      "treeFrom": 79.9
     },
     "reels": [
       {
@@ -80,7 +81,9 @@
         "img": "assets/poster-kottbusser-tor.webp",
         "alt": "Kottbusser Tor poster in a room",
         "price": "from €26.90",
-        "giftPrice": "Gift Week from €21.50"
+        "giftPrice": "Gift Week from €21.50",
+        "digitalHref": "https://www.walkofberlin.com/product-page/kottbusser-tor-printable-berlin-poster",
+        "digitalPrice": 6.9
       },
       {
         "name": "Berolina",
@@ -88,7 +91,9 @@
         "img": "assets/poster-berolina.webp",
         "alt": "Berolina poster in a room",
         "price": "from €29.90",
-        "giftPrice": "Gift Week from €23.90"
+        "giftPrice": "Gift Week from €23.90",
+        "digitalHref": "https://www.walkofberlin.com/product-page/berolina-modernist-printable-berlin-poster",
+        "digitalPrice": 6.9
       },
       {
         "name": "Siegessäule",
@@ -96,7 +101,9 @@
         "img": "assets/poster-siegessaeule.webp",
         "alt": "Siegessäule poster in a room",
         "price": "from €26.90",
-        "giftPrice": "Gift Week from €21.50"
+        "giftPrice": "Gift Week from €21.50",
+        "digitalHref": "https://www.walkofberlin.com/product-page/siegessaeule-printable-berlin-poster",
+        "digitalPrice": 6.9
       },
       {
         "name": "Berlin in Pink",
@@ -104,7 +111,9 @@
         "img": "assets/poster-berlin-in-pink.webp",
         "alt": "Berlin in Pink poster in a room",
         "price": "from €26.90",
-        "giftPrice": "Gift Week from €21.50"
+        "giftPrice": "Gift Week from €21.50",
+        "digitalHref": "https://www.walkofberlin.com/product-page/berlin-in-pink-printable-berlin-poster",
+        "digitalPrice": 6.9
       },
       {
         "name": "Gleisdreieck",
@@ -112,7 +121,9 @@
         "img": "assets/poster-gleisdreieck.webp",
         "alt": "Gleisdreieck poster in a room",
         "price": "from €26.90",
-        "giftPrice": "Gift Week from €21.50"
+        "giftPrice": "Gift Week from €21.50",
+        "digitalHref": "https://www.walkofberlin.com/product-page/gleisdreieck-printable-berlin-poster",
+        "digitalPrice": 6.9
       },
       {
         "name": "Two U-Bahn Profiles",
@@ -120,32 +131,34 @@
         "img": "assets/poster-u-bahn-two-sizes.webp",
         "alt": "Two U-Bahn Profiles poster in a room",
         "price": "from €26.90",
-        "giftPrice": "Gift Week from €21.50"
+        "giftPrice": "Gift Week from €21.50",
+        "digitalHref": "https://www.walkofberlin.com/product-page/two-berlin-u-bahn-profiles-printable-berlin-poster",
+        "digitalPrice": 6.9
       }
     ],
     "postersAllHref": "https://www.walkofberlin.com/category/all-products?tab=print",
     "doors": [
       {
         "name": "Your street in 1928",
-        "line": "Your address in the 1928 aerial photos",
+        "line": "Free preview · From €29.90",
         "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
         "img": "assets/door-1928.webp"
       },
       {
         "name": "Your Berlin tree",
-        "line": "A real street tree from your birth year",
+        "line": "Free preview · From €79.90",
         "href": "https://www.walkofberlin.com/product-page/your-berlin-tree",
         "img": "assets/door-tree.webp"
       },
       {
         "name": "Audio walks",
-        "line": "Five walks, one through the Christmas markets",
+        "line": "Listen to a sample · From €9.90",
         "href": "https://www.walkofberlin.com/audio-tours",
         "img": "assets/door-audio-walks.webp"
       },
       {
         "name": "Guides",
-        "line": "Plans, a virtual tour and a night in",
+        "line": "Trip plans, a virtual tour and a night in",
         "href": "https://www.walkofberlin.com/category/all-products?tab=guides",
         "img": "assets/door-guides.webp"
       }
@@ -155,7 +168,9 @@
       "img": "assets/walk.webp",
       "alt": "On my Berlin Then and Now walk",
       "datesHref": "https://www.walkofberlin.com/book-then-and-now",
-      "audioHref": "https://www.walkofberlin.com/audio-tours"
+      "audioHref": "https://www.walkofberlin.com/audio-tours",
+      "serviceId": "145cb27e-c5bd-456d-bfbd-a09d4d6f5f9d",
+      "perPerson": 15
     },
     "visit": [
       {
@@ -179,12 +194,6 @@
     ],
     "live": [
       {
-        "tag": "THIS SEASON",
-        "title": "Berlin Christmas market souvenirs: what fits in your bag",
-        "href": "https://walkofberlin.com/post/berlin-christmas-market-souvenirs",
-        "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
-      },
-      {
         "tag": "CITY WALK",
         "title": "Tempelhofer Feld: read the old runway markings",
         "href": "https://walkofberlin.com/post/tempelhof-runway-markings",
@@ -195,6 +204,12 @@
         "title": "Club dress codes: what Tresor, Sisyphos and RSO read",
         "href": "https://www.walkofberlin.com/post/berlin-club-dress-codes-by-venue",
         "img": "assets/blog-berlin-club-dress-codes-by-venue.webp"
+      },
+      {
+        "tag": "THIS SEASON",
+        "title": "Berlin Christmas market souvenirs: what fits in your bag",
+        "href": "https://walkofberlin.com/post/berlin-christmas-market-souvenirs",
+        "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
       }
     ],
     "blogHref": "https://www.walkofberlin.com/blog",
@@ -341,7 +356,7 @@
       {
         "key": "1928",
         "label": "1928",
-        "eyebrow": "OLD PHOTOS · TODAY'S STREETS",
+        "eyebrow": "OLD PHOTOS · TODAY’S STREETS",
         "title": "Berlin, then and now.",
         "lead": "See your Berlin address from above in 1928 and today.",
         "cta": {
@@ -355,9 +370,9 @@
       {
         "key": "tree",
         "label": "Berlin tree",
-        "eyebrow": "NEW · YOUR BERLIN TREE",
+        "eyebrow": "YOUR BERLIN TREE",
         "title": "A Berlin tree from your birth year.",
-        "lead": "A real Berlin street tree from the year you were born, as a print with your name. Type the year and see your tree before you order.",
+        "lead": "Choose a year. I’ll find a Berlin street tree planted that year and put your name on the print.",
         "cta": {
           "text": "Find your tree",
           "href": "https://www.walkofberlin.com/product-page/your-berlin-tree"
@@ -383,9 +398,9 @@
       {
         "key": "1979",
         "label": "1979",
-        "eyebrow": "WEST BERLIN · MAY 1979 AND TODAY",
+        "eyebrow": "WEST BERLIN · MAY 1979",
         "title": "Your street in 1979.",
-        "lead": "Type a West Berlin address and see it from above in May 1979, when the Wall still divided the city. The same spot today sits below it.",
+        "lead": "See a West Berlin address from above when the Wall still divided the city, alongside the same spot today.",
         "cta": {
           "text": "Find your street in 1979",
           "href": "https://www.walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print"
@@ -411,15 +426,11 @@
       {
         "key": "posters",
         "label": "Posters",
-        "eyebrow": "POSTERS · PRINTED OR PRINT AT HOME",
+        "eyebrow": "POSTERS",
         "title": "Berlin on your wall.",
-        "lead": "Landmarks, districts and everyday Berlin corners. Printed and posted to you, or a file you print at home.",
+        "lead": "Berlin landmarks, neighbourhoods and everyday street scenes. Choose a print or download a file.",
         "cta": {
-          "text": "Shop the posters",
-          "href": "https://www.walkofberlin.com/category/all-products?tab=print"
-        },
-        "cta2": {
-          "text": "See a few favourites",
+          "text": "Explore the posters",
           "href": "#bwh-posters"
         },
         "visual": {
@@ -451,9 +462,9 @@
         "label": "Walking tour",
         "eyebrow": "BERLIN THEN AND NOW · WALKING TOUR",
         "title": "Walk it with me.",
-        "lead": "About 2.5 hours from the World Clock on Alexanderplatz to Hackescher Markt, with an archive photo at every stop. Small groups of up to 10.",
+        "lead": "Join me from Alexanderplatz to Hackescher Markt. At each stop I’ll show you an archive photo of that spot.",
         "cta": {
-          "text": "See dates and prices",
+          "text": "See available dates",
           "href": "https://www.walkofberlin.com/book-then-and-now"
         },
         "visual": {
@@ -468,20 +479,20 @@
         "key": "blog",
         "label": "Blog",
         "eyebrow": "THE BLOG",
-        "title": "Berlin, explained by someone who lives here.",
-        "lead": "Practical posts on getting around, neighbourhoods, history and what is worth your evening this week.",
+        "title": "The Berlin I know.",
+        "lead": "My notes on getting around, neighbourhood history and places worth a detour.",
         "cta": {
-          "text": "Read the blog",
-          "href": "https://www.walkofberlin.com/blog"
+          "text": "Explore the guides",
+          "href": "#bwh-start"
         },
         "visual": {
           "type": "posts",
           "items": [
             {
-              "tag": "THIS SEASON",
-              "title": "Christmas markets: which ones are actually worth it",
-              "href": "https://www.walkofberlin.com/post/best-christmas-markets-berlin-2026",
-              "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
+              "tag": "CITY WALK",
+              "title": "Tempelhofer Feld: read the old runway markings",
+              "href": "https://walkofberlin.com/post/tempelhof-runway-markings",
+              "img": "assets/blog-tempelhof-runway.webp"
             },
             {
               "tag": "INTERACTIVE MAP",
@@ -502,15 +513,11 @@
         "key": "tools",
         "label": "Free tools",
         "eyebrow": "FREE BERLIN TOOLS",
-        "title": "Free tools for your Berlin days.",
-        "lead": "Maps, checkers and games, from the Christmas markets map to the Berghain Bouncer. The Trip Planner is free too.",
+        "title": "Make a plan for Berlin.",
+        "lead": "Find a Christmas market, check your neighbourhood or try your luck at the Berghain door.",
         "cta": {
-          "text": "Open the tools",
-          "href": "https://www.walkofberlin.com/berlin-tools"
-        },
-        "cta2": {
-          "text": "Plan my trip",
-          "href": "https://www.walkofberlin.com/berlin-trip-planner"
+          "text": "Explore free tools",
+          "href": "#bwh-tools"
         },
         "visual": {
           "type": "tiles",
@@ -629,7 +636,6 @@
   const BWH_SCRIPT_URL = (document.currentScript && document.currentScript.src)
     || 'https://fenerszymanski.github.io/berlinwalk-widgets/home-then-now/home-then-now-element.js';
   const BWH_NARROW = '(max-width: 1099px)';
-  const BWH_REDUCED = '(prefers-reduced-motion: reduce)';
   const BWH_SCROLL_DRIVEN = !!(window.CSS && typeof window.CSS.supports === 'function'
     && window.CSS.supports('animation-timeline', 'scroll()'));
 
@@ -878,7 +884,7 @@
     if (!copy) return slide;
     const [label, eyebrow, title, lead, text, more] = copy;
     return { ...slide, label, eyebrow, title, lead, cta: { ...slide.cta, text },
-      cta2: more && { ...slide.cta2, text: more } };
+      cta2: more && slide.cta2 && { ...slide.cta2, text: more } };
   }
 
   function bwhBlackWeekSlide(d) {
@@ -955,12 +961,44 @@
 
   const BWH_CHEVRON = (dir) => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${dir === 'prev' ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 
+  const BWH_PATHS = {
+   arrow:'M4 12h16m-7-7 7 7-7 7', out:'M5 19 19 5M6 5h13v13',
+   down:'m6 9 6 6 6-6', prev:'m15 5-7 7 7 7', next:'m9 5 7 7-7 7',
+   play:'M7 4v16l13-8Z',pause:'M6 5h3v14H6zM15 5h3v14h-3z',
+   calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M7 14h2m3 0h1m3 0h1m-10 3h2m3 0h1',
+   close:'M5 5l14 14m0-14L5 19', menu:'M2 5h20M2 12h20M2 19h20', more:'M5 12h14M12 5v14', less:'M5 12h14',
+   clock:'M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 7v5l3 2',
+   guests:'M15 21v-2a6 6 0 0 0-12 0v2m6-11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7m7-7a3.5 3.5 0 0 1 0 7m1 4q5 1 5 7',
+   check:'m4 12 5 5L20 6',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+   globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18M12 3q8 9 0 18-8-9 0-18Z',
+   file:'M12 3v13M6 10l6 6 6-6M4 18v3h16v-3',frame:'M3 4h18v16H3zM7 8h10v8H7z'
+  };
+  function bwhIcon(name) {
+    return `<svg class="bwh-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true" focusable="false"><path d="${BWH_PATHS[name]}"/></svg>`;
+  }
+
+  function bwhMoney(amount) {
+    return new Intl.NumberFormat(bwhGerman() ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(amount);
+  }
+
+  function bwhNote(key, d, de) {
+    if (key === '1928' || key === 'tree') {
+      const tree = key === 'tree';
+      const price = bwhMoney(tree ? d.hero.treeFrom : d.hero.printFrom);
+      const item = de ? (tree ? 'Gerahmter Druck ab' : 'Personalisierter Druck ab') : (tree ? 'Framed print from' : 'Personalised print from');
+      return `<p class="bwh-print-note"><strong>${de ? 'Kostenlose Vorschau' : 'Free preview'}</strong> · <span>${item} ${price}</span></p>`;
+    }
+    const note = {
+      posters: de ? 'Druck ab 26,90 € · Datei 6,90 €' : 'Print from €26.90 · Download €6.90',
+      tour: de ? '15 € · Englisch · 2½ Stunden · Max. 10' : '€15 · English · 2½ hours · Max 10'
+    }[key];
+    return note ? `<p class="bwh-print-note">${note}</p>` : '';
+  }
+
   function bwhHero(d) {
     const de = bwhGerman();
     const normal = de ? d.slides.map(bwhGermanSlide) : d.slides;
     const bw = !!d.blackWeek && bwhBlackWeekActive();
-    const amount = new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(d.hero.printFrom);
-    const printNote = de ? `Personalisierter Druck · ab ${amount}` : `Personalised print · from ${amount}`;
     const slides = bw ? [bwhBlackWeekSlide(d)].concat(normal) : normal;
     const n = slides.length;
     const slide = (s, i) => {
@@ -978,10 +1016,10 @@
             ${s.note ? `<p class="bwh-bw-note">${bwhEsc(s.note)}</p>` : ''}
             <p class="bwh-lead bwh-hero__lead">${bwhEsc(s.lead)}</p>
             <div class="bwh-hero__ctas">
-              <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(bwhHref(s.cta.href))}" data-bwh-section="hero" data-bwh-item="slide-${bwhEsc(s.key)}" data-bwh-position="${i + 1}">${bwhEsc(s.cta.text)}</a>
+              <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(bwhHref(s.cta.href))}" data-bwh-section="hero" data-bwh-item="slide-${bwhEsc(s.key)}"${s.key === 'tour' ? ' data-bwh-dates aria-haspopup="dialog"' : ['tree', '1928'].includes(s.key) ? ` data-bwh-sample="${s.key === 'tree' ? 1 : 0}" aria-haspopup="dialog"` : ''} data-bwh-position="${i + 1}">${bwhEsc(s.cta.text)}${s.theme ? '' : bwhIcon('arrow')}</a>
               ${cta2}
             </div>
-            ${s.key === '1928' ? `<p class="bwh-print-note">${bwhEsc(printNote)}</p>` : ''}
+            ${bwhNote(s.key, d, de)}
           </div>
           ${bwhSlideVisual(d, s, first)}
         </div>
@@ -990,8 +1028,8 @@
     return `
     <section class="bwh-band bwh-hero bwh-slider" id="bwh-top"${bw ? ' data-bwh-bw="true"' : ''} aria-roledescription="carousel" aria-label="${de ? 'Highlights von Walk of Berlin' : 'Walk of Berlin highlights'}"${de ? ' lang="de"' : ''}>
       <nav class="bwh-quick-links" aria-label="${de ? 'Schnellzugriff' : 'Quick links'}">
-        <a href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="hero-quick" data-bwh-item="store">${de ? 'Zum Store' : 'Store'} ${BWH_ARROW}</a>
-        <a href="${bwhEsc(bwhHref(d.walk.datesHref))}" data-bwh-section="hero-quick" data-bwh-item="walk-dates"${de ? ' hreflang="en"' : ''}>${de ? 'Tourtermine (Englisch)' : 'See walk dates'} ${BWH_ARROW}</a>
+        <a href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="hero-quick" data-bwh-item="store">${de ? 'Zum Store' : 'Store'} ${bwhIcon('out')}</a>
+        <a href="${bwhEsc(bwhHref(d.walk.datesHref))}" data-bwh-section="hero-quick" data-bwh-item="walk-dates" data-bwh-dates aria-haspopup="dialog"${de ? ' hreflang="en"' : ''}>${bwhIcon('calendar')}${de ? 'Tourtermine · 15 €' : 'Walk dates · €15'}</a>
       </nav>
       <div class="bwh-slider__track" aria-live="off">${slides.map(slide).join('')}
       </div>
@@ -999,7 +1037,7 @@
         <div class="bwh-slider__nav" role="group" aria-label="${de ? 'Folie auswählen' : 'Choose a slide'}">${slides.map((s, i) => `<button type="button" class="bwh-slider__pill" data-bwh-go="${i}" aria-current="${i === 0 ? 'true' : 'false'}" aria-label="${bwhEsc(s.label)}, ${de ? 'Folie' : 'slide'} ${i + 1} ${de ? 'von' : 'of'} ${n}"><span class="bwh-slider__label">${bwhEsc(s.label)}</span><span class="bwh-slider__bar" aria-hidden="true"></span></button>`).join('')}</div>
         <div class="bwh-slider__buttons">
           <button type="button" class="bwh-slider__btn" data-bwh-step="-1" aria-label="${de ? 'Vorherige Folie' : 'Previous slide'}">${BWH_CHEVRON('prev')}</button>
-          <button type="button" class="bwh-slider__btn bwh-slider__toggle" data-bwh-toggle="pause" aria-label="${de ? 'Folien anhalten' : 'Pause slides'}"><span class="bwh-slider__pause" aria-hidden="true"></span></button>
+          <button type="button" class="bwh-slider__btn bwh-slider__toggle" data-bwh-toggle="play" aria-label="${de ? 'Folien abspielen' : 'Play slides'}"><span class="bwh-slider__pause" aria-hidden="true"></span></button>
           <button type="button" class="bwh-slider__btn" data-bwh-step="1" aria-label="${de ? 'Nächste Folie' : 'Next slide'}">${BWH_CHEVRON('next')}</button>
         </div>
       </div>
@@ -1025,8 +1063,11 @@
       <div class="bwh-head">
         <div class="bwh-head__copy">
           <div class="bwh-row-top">
-            <span class="bwh-eyebrow">FROM MY REELS<span class="bwh-count bwh-narrow"> · ${bwhEsc(d.reels.length)}</span></span>
-            ${BWH_CHIP}
+            <span class="bwh-eyebrow">FROM MY REELS</span>
+            <div class="bwh-rail">
+              <button type="button" class="bwh-round" data-bwh-rail="-1" aria-label="Previous stories">${bwhIcon('prev')}</button>
+              <button type="button" class="bwh-round" data-bwh-rail="1" aria-label="Next stories">${bwhIcon('next')}</button>
+            </div>
           </div>
           <h2 class="bwh-h2" id="bwh-reels-title">Watch the story, then take it home.</h2>
         </div>
@@ -1048,12 +1089,22 @@
   }
 
   function bwhPoster(p, i) {
+    const de = bwhGerman();
+    const format = (digital) => {
+      const price = digital ? bwhMoney(p.digitalPrice) : bwhMoney(Number(p.price.replace(/[^0-9.]/g, '')));
+      const label = digital ? 'Download' : de ? 'Druck ab' : 'Print from';
+      return `<a class="bwh-format" data-bwh-section="posters" data-bwh-item="${bwhEsc(p.name)}-${digital ? 'file' : 'print'}" data-bwh-position="${i + 1}"
+        href="${bwhEsc(bwhHref(digital ? p.digitalHref : p.href))}" aria-haspopup="dialog" data-bwh-poster="${i}" data-bwh-file="${digital}"
+        aria-label="${bwhEsc(p.name)} · ${label} ${price}">${bwhIcon(digital ? 'file' : 'frame')}${label} ${price}</a>`;
+    };
     return `
-        <a class="bwh-poster bwh-lift" href="${bwhEsc(bwhHref(p.href))}" data-bwh-section="posters" data-bwh-item="${bwhEsc(p.name)}" data-bwh-position="${i + 1}">
-          <img src="${bwhEsc(bwhSrc(p.img))}" alt="${bwhEsc(p.alt)}" width="460" height="575" loading="lazy" decoding="async">
-          <span class="bwh-poster__name">${bwhEsc(p.name)}</span>
-          <span class="bwh-poster__price">${bwhEsc(bwhPosterPrice(p))}</span>
-        </a>`;
+        <article class="bwh-poster">
+          <a class="bwh-picture bwh-lift" href="${bwhEsc(bwhHref(p.href))}" data-bwh-section="posters" data-bwh-item="${bwhEsc(p.name)}" data-bwh-position="${i + 1}" data-bwh-poster="${i}" aria-haspopup="dialog">
+            <img src="${bwhEsc(bwhSrc(p.img))}" alt="${bwhEsc(p.alt)}" width="460" height="575" loading="lazy" decoding="async">
+            <span class="bwh-poster__name">${bwhEsc(p.name)}</span>
+          </a>
+          ${format(false)}${format(true)}
+        </article>`;
   }
 
   function bwhPosters(d) {
@@ -1066,16 +1117,14 @@
         <div class="bwh-head__copy">
           <div class="bwh-row-top">
             <span class="bwh-eyebrow">${de ? 'POSTER' : 'POSTERS'}</span>
-            ${BWH_CHIP}
           </div>
           <h2 class="bwh-h2 bwh-h2--green" id="bwh-posters-title">${de ? 'Berlin für deine Wand' : 'Berlin on your wall'}</h2>
-          <p class="bwh-lead">${de ? 'Als gedrucktes Poster oder als Datei zum Selberdrucken.' : 'Each one as a printed poster or a file you print yourself.'}</p>
+          <p class="bwh-lead">${de ? 'Als gedrucktes Poster oder als Datei zum Selberdrucken.' : 'Get a print in the post or download the file and print it yourself.'}</p>
         </div>
-        <a class="bwh-head-link bwh-wide" href="${all}" data-bwh-section="posters" data-bwh-item="see-all-posters">${browse} →</a>
+        <a class="bwh-head-link" href="${all}" data-bwh-section="posters" data-bwh-item="see-all-posters">${browse} →</a>
       </div>
       <div class="bwh-row bwh-row--posters" data-bwh-row="posters">
         ${d.posters.map(bwhPoster).join('')}
-        <a class="bwh-tile bwh-narrow" href="${all}" data-bwh-section="posters" data-bwh-item="see-all-posters">${browse} →</a>
       </div>
       <div class="bwh-bar bwh-narrow" aria-hidden="true"><span class="bwh-bar__fill"></span></div>
     </section>`;
@@ -1083,9 +1132,9 @@
 
   function bwhDoor(x, i) {
     return `
-        <a class="bwh-door bwh-lift" href="${bwhEsc(bwhHref(x.href))}" data-bwh-section="shop" data-bwh-item="${bwhEsc(x.name)}" data-bwh-position="${i + 1}">
+        <a class="bwh-door bwh-lift" href="${bwhEsc(bwhHref(x.href))}" data-bwh-section="shop"${i < 2 ? ` data-bwh-sample="${i}" aria-haspopup="dialog"` : ''} data-bwh-item="${bwhEsc(x.name)}" data-bwh-position="${i + 1}">
           <img src="${bwhEsc(bwhSrc(x.img))}" alt="" width="600" height="420" loading="lazy" decoding="async">
-          <span class="bwh-door__name">${bwhEsc(x.name)}</span>
+          <span class="bwh-door__name">${bwhEsc(x.name)}${bwhIcon('arrow')}</span>
           <span class="bwh-door__line">${bwhEsc(x.line)}</span>
         </a>`;
   }
@@ -1111,54 +1160,65 @@
     const de = bwhGerman();
     return `<a class="bwh-clothingfeature bwh-lift" href="https://www.walkofberlin.com/${de?'de/':''}category/berlin-t-shirts" data-bwh-section="shop" data-bwh-item="clothing-feature">
       <img src="${bwhEsc(bwhSrc(x.img))}" alt="${bwhEsc(x.alt)}" width="1600" height="1066" loading="lazy" decoding="async">
-      <span class="bwh-clothingfeature__body"><span class="bwh-eyebrow">${de?'Kleidung':'Clothing'}</span><span class="bwh-calfeature__name">${de?'Berlin-T-Shirts':'Berlin T-shirts'}</span><span class="bwh-calfeature__line">${de?'Drei Berlin-Motive. Unisex-T-Shirts in Classic und Premium, auf Bestellung gefertigt.':'Three Berlin designs. Classic and Premium unisex T-shirts, made to order.'}</span><span class="bwh-btn bwh-btn--outline">${de?'Kleidung entdecken':'Shop Clothing'} →</span></span>
+      <span class="bwh-clothingfeature__body"><span class="bwh-eyebrow">${de?'Kleidung':'Clothing'}</span><span class="bwh-calfeature__name">${de?'Berlin-T-Shirts':'Berlin T-shirts'}</span><span class="bwh-calfeature__line">${de?'Berliner Sprüche, Straßenszenen und ein bisschen Currywurst. Unisex-T-Shirts, auf Bestellung bedruckt.':'Berlin sayings, street scenes and a little Currywurst. Unisex T-shirts printed to order.'}</span><span class="bwh-btn bwh-btn--outline">${de?'T-Shirts entdecken':'Shop T-shirts'} →</span></span>
     </a>`;
   }
 
   function bwhShop(d) {
     return `
     <section class="bwh-band bwh-shop" id="bwh-shop" aria-labelledby="bwh-shop-title">
-      <h2 class="bwh-h2 bwh-shop__title" id="bwh-shop-title">More from the store</h2>
+      <div class="bwh-head"><h2 class="bwh-h2 bwh-shop__title" id="bwh-shop-title">More from the store</h2>
+        <a class="bwh-head-link" href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="shop" data-bwh-item="open-the-store">Open the store →</a>
+      </div>
       ${bwhCalFeature(d.calFeature)}
       ${bwhClothingFeature(d.clothingFeature)}
-      <div class="bwh-doors">${d.doors.map(bwhDoor).join('')}</div>
-      <a class="bwh-btn bwh-btn--outline bwh-shop__store" href="${bwhEsc(bwhHref(d.storeHref))}" data-bwh-section="shop" data-bwh-item="open-the-store">Open the store</a>
+      <div class="bwh-doors" id="bwh-personal">${d.doors.map(bwhDoor).join('')}</div>
     </section>`;
   }
 
   function bwhWalk(d) {
     const w = d.walk;
     return `
-    <section class="bwh-band bwh-walk" id="bwh-walk">
-      <div class="bwh-letter" id="bwh-letter">
-        <span class="bwh-eyebrow bwh-letter__eyebrow">Walk of Berlin Weekly</span>
-        <h2 class="bwh-h2 bwh-h2--light" id="bwh-letter-title">One Berlin story a week.</h2>
-        <p class="bwh-letter__lead">The place, the old photograph and what to look for when you pass it. In your inbox, free.</p>
+    <section class="bwh-band bwh-walk" id="bwh-walk" aria-labelledby="bwh-walk-title">
+      <div class="bwh-tour">
+        <img src="${bwhEsc(bwhSrc(w.img))}" alt="${bwhEsc(w.alt)}" width="1000" height="800" loading="lazy" decoding="async">
+        <div class="bwh-tour-body">
+          <span class="bwh-eyebrow">BERLIN THEN AND NOW · WALKING TOUR</span>
+          <h2 class="bwh-h2 bwh-h2--green" id="bwh-walk-title">Walk Berlin with Yusuf</h2>
+          <div class="bwh-facts"><span>${bwhIcon('globe')}English</span><span>${bwhIcon('clock')}2½ hours</span><span>${bwhIcon('guests')}Max 10</span></div>
+          <p>From the World Clock to Hackescher Markt, I’ll show you an archive photo of each place as we stand there.</p>
+          <div class="bwh-tour-actions">
+            <a class="bwh-btn bwh-btn--yellow" data-bwh-dates href="${bwhEsc(bwhHref(w.datesHref))}" data-bwh-section="walk" data-bwh-item="see-walk-dates" aria-haspopup="dialog">${bwhIcon('calendar')}See available dates</a>
+            <span><b>€${w.perPerson}</b> per person</span>
+          </div>
+          <div class="bwh-terms">${bwhIcon('check')}Free cancellation up to 24 hours before</div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function bwhLetter() {
+    return `
+    <section class="bwh-band bwh-weekly" id="bwh-letter" aria-labelledby="bwh-letter-title">
+      <div class="bwh-letter">
+        <div class="bwh-letter-intro">
+          <span class="bwh-eyebrow bwh-letter__eyebrow">Walk of Berlin Weekly</span>
+          <h2 class="bwh-h2 bwh-h2--light" id="bwh-letter-title">Berlin in your inbox every Monday.</h2>
+          <p class="bwh-letter__lead">What’s changing in the city, places I’d visit this week and tips for getting around. In English, free.</p>
+          <a class="bwh-sample-letter" data-bwh-section="weekly" data-bwh-item="sample" href="https://www.walkofberlin.com/weekly">Read a sample letter ${bwhIcon('arrow')}</a>
+        </div>
         <form class="bwh-letter__form" novalidate>
           <label class="bwh-letter__label" for="bwh-letter-email">Your email</label>
-          <div class="bwh-letter__row">
-            <input class="bwh-letter__input" id="bwh-letter-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="bwh-letter__submit" type="submit">Send me the stories</button>
-          </div>
+          <input class="bwh-letter__input" id="bwh-letter-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="bwh-letter-hint" required>
           <label class="bwh-letter__consent">
             <input type="checkbox" name="consent" required>
-            <span>${bwhEsc(BWH_LETTER.consentText)} Read the <a href="https://www.walkofberlin.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            <span>${bwhEsc(BWH_LETTER.consentText)} <a href="https://www.walkofberlin.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></span>
           </label>
           <label class="bwh-hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="bwh-letter__submit" type="submit">Send me the weekly letter</button>
+          <small id="bwh-letter-hint">Confirm your email to join.</small>
           <p class="bwh-letter__msg" role="status" aria-live="polite"></p>
         </form>
-      </div>
-      <div class="bwh-walkcard">
-        <span class="bwh-eyebrow">WALK WITH ME</span>
-        <img class="bwh-walkcard__img" src="${bwhEsc(bwhSrc(w.img))}" alt="${bwhEsc(w.alt)}" width="1000" height="800" loading="lazy" decoding="async">
-        <div class="bwh-walkcard__text">
-          <h2 class="bwh-h2 bwh-h2--green" id="bwh-walk-title">See the same places on foot</h2>
-          <p class="bwh-lead">Berlin Then and Now is my small-group walk from the World Clock to Hackescher Markt, with an archive photo at every stop. Or take an audio walk at your own pace.</p>
-          <div class="bwh-walkcard__ctas">
-            <a class="bwh-btn bwh-btn--green" href="${bwhEsc(bwhHref(w.datesHref))}" data-bwh-section="walk" data-bwh-item="see-walk-dates">See dates and prices</a>
-            <a class="bwh-btn bwh-btn--outline" href="${bwhEsc(bwhHref(w.audioHref))}" data-bwh-section="walk" data-bwh-item="audio-walks">Audio walks</a>
-          </div>
-        </div>
       </div>
     </section>`;
   }
@@ -1174,31 +1234,24 @@
 
   function bwhTool(t, i) {
     return `
-        <a class="bwh-tool bwh-lift" href="${bwhEsc(bwhHref(t.href))}" style="background:${bwhColor(t.bg, '#EAF0E2')};color:${bwhColor(t.fg, '#123D18')}" data-bwh-section="tools" data-bwh-item="${bwhEsc(t.name)}" data-bwh-position="${i + 1}">
-          <span class="bwh-tool__kind">${bwhEsc(t.kind)}</span>
-          <span class="bwh-tool__body"><span class="bwh-tool__name">${bwhEsc(t.name)}</span><span class="bwh-tool__line">${bwhEsc(t.line)}</span></span>
+        <a class="bwh-guide-tool bwh-lift" href="${bwhEsc(bwhHref(t.href))}" data-bwh-section="tools" data-bwh-item="${bwhEsc(t.name)}" data-bwh-position="${i + 1}">
+          <div>${t.img ? `<img src="${bwhEsc(bwhSrc(t.img))}" alt="" width="960" height="640" loading="lazy" decoding="async">` : ''}<span class="bwh-eyebrow">${bwhEsc(t.kind)}</span></div>
+          <strong>${bwhEsc(t.name)} ${bwhIcon('arrow')}</strong>
+          <span>${bwhEsc(t.line)}</span>
         </a>`;
   }
 
   function bwhTools(d) {
-    const all = bwhEsc(bwhHref(d.toolsAllHref));
     return `
       <div class="bwh-tools" id="bwh-tools">
         <div class="bwh-head">
           <div class="bwh-head__copy">
-            <div class="bwh-row-top">
-              <span class="bwh-eyebrow">FREE TOOLS</span>
-              ${BWH_CHIP}
-            </div>
-            <h3 class="bwh-h3" id="bwh-tools-title">Maps, finders and one game</h3>
+            <span class="bwh-eyebrow">FREE TOOLS</span>
+            <h3 class="bwh-h3" id="bwh-tools-title">Maps, finders and a game</h3>
           </div>
-          <a class="bwh-head-link bwh-wide" href="${all}" data-bwh-section="tools" data-bwh-item="all-free-tools">All free tools →</a>
+          <a class="bwh-head-link" href="${bwhEsc(bwhHref(d.toolsAllHref))}" data-bwh-section="tools" data-bwh-item="all-free-tools">All free tools →</a>
         </div>
-        <div class="bwh-row bwh-row--tools" data-bwh-row="tools">
-          ${d.tools.map(bwhTool).join('')}
-          <a class="bwh-tile bwh-narrow" href="${all}" data-bwh-section="tools" data-bwh-item="all-free-tools">All free tools →</a>
-        </div>
-        <div class="bwh-bar bwh-narrow" aria-hidden="true"><span class="bwh-bar__fill"></span></div>
+        <div class="bwh-doors">${d.tools.map(bwhTool).join('')}</div>
       </div>`;
   }
 
@@ -1208,11 +1261,9 @@
     <section class="bwh-band bwh-start" id="bwh-start" aria-labelledby="bwh-start-title">
       <div class="bwh-start__head">
         <span class="bwh-eyebrow">START HERE</span>
-        <h2 class="bwh-h2 bwh-h2--green" id="bwh-start-title">Hundreds of Berlin guides. Start with these.</h2>
-        <p class="bwh-lead bwh-phone">Tell me which Berlin you need and I’ll show you the three I would read first.</p>
-        <p class="bwh-lead bwh-tablet-up">The three I would read first, for a visit and for life here.</p>
+        <h2 class="bwh-h2 bwh-h2--green" id="bwh-start-title">Three Berlin reads to start with.</h2>
       </div>
-      <a class="bwh-btn bwh-btn--outline bwh-start__blog-top bwh-tablet-up" href="${blog}" data-bwh-section="start" data-bwh-item="browse-the-blog">Browse the blog</a>
+      <a class="bwh-head-link bwh-start__blog-top" href="${blog}" data-bwh-section="start" data-bwh-item="browse-the-blog">Browse the blog →</a>
       <div class="bwh-tabs bwh-phone" role="tablist" aria-label="Start here">
         <button class="bwh-tab" type="button" role="tab" id="bwh-tab-visit" aria-controls="bwh-panel-visit" aria-selected="true" tabindex="0" data-bwh-tab="visit">I’m visiting</button>
         <button class="bwh-tab" type="button" role="tab" id="bwh-tab-live" aria-controls="bwh-panel-live" aria-selected="false" tabindex="-1" data-bwh-tab="live">I live here</button>
@@ -1225,7 +1276,6 @@
         <h3 class="bwh-col-title bwh-tablet-up">I live here</h3>
         <div class="bwh-picks">${bwhPicks(d.live)}</div>
       </div>
-      <a class="bwh-btn bwh-btn--outline bwh-phone bwh-start__blog" href="${blog}" data-bwh-section="start" data-bwh-item="browse-the-blog">Browse the blog</a>
       ${bwhTools(d)}
     </section>`;
   }
@@ -1243,7 +1293,48 @@
 
   function bwhMarkup(d) {
     const languageNote = bwhGerman() ? '<p class="bwh-language-note" lang="de">Weitere Beiträge auf dieser Seite sind auf Englisch.</p>' : '';
-    return [bwhGiftActive() ? bwhGiftHero(d) : bwhHero(d), languageNote, bwhReels(d), bwhPosters(d), bwhShop(d), bwhWalk(d), bwhStart(d)].join('\n');
+    return [bwhGiftActive() ? bwhGiftHero(d) : bwhHero(d), languageNote, bwhReels(d), bwhWalk(d), bwhPosters(d), bwhShop(d), bwhLetter(), bwhStart(d),
+      '<dialog class="bwh-modal" aria-labelledby="bwh-modal-title"></dialog>' ].join('\n');
+  }
+
+  // Match the native checkout's local Berlin start (YYYY-MM-DDTHH:mm) and 120-day horizon.
+  // Never send a session ID, address or customer details through the hand-off URL.
+  function bwhSlots(payload, now = Date.now()) {
+    if (payload?.ok !== true || !Array.isArray(payload.slots)) throw Error('Availability unavailable');
+    const slots = new Map();
+    const local = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    const berlin = ms => {
+      const p = Object.fromEntries(local.formatToParts(ms).map(part => [part.type, part.value]));
+      return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+    };
+    for (const slot of payload.slots) {
+      if (slot?.serviceId !== DATA.walk.serviceId || !Number.isInteger(slot.openSpots) ||
+          slot.openSpots < 1 || slot.openSpots > 10 || !/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(slot.startDate)) continue;
+      const ms = Date.parse(slot.startDate);
+      if (!Number.isFinite(ms) || ms <= now) continue;
+      const start = berlin(ms);
+      const end = berlin(ms + 150 * 60000).slice(11);
+      const places = Math.min(slot.openSpots, slots.get(start)?.places || 10);
+      slots.set(start, { start, ms, day: start.slice(0, 10), time: start.slice(11), end, places });
+    }
+    return [...slots.values()].sort((a, b) => a.ms - b.ms);
+  }
+
+  function bwhCheckoutUrl(slot, guests) {
+    if (!slot || slot.ms <= Date.now() || !Number.isInteger(guests) || guests < 1 || guests > slot.places) return '';
+    const url = new URL(DATA.walk.datesHref);
+    url.searchParams.set('start', slot.start);
+    url.searchParams.set('guests', guests);
+    const params = new URLSearchParams(location.search);
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      const value = params.get(key);
+      if (value && /^[\w .-]{1,100}$/.test(value)) url.searchParams.set(key, value);
+    }
+    if (params.get('bwqa') === '1') url.searchParams.set('bwqa', '1');
+    return url.href;
   }
 
   // ---- element ----------------------------------------------------------------------------
@@ -1259,13 +1350,16 @@
         this.innerHTML = bwhMarkup(DATA);
         this._bwhRows = new Map();
         this.querySelectorAll('[data-bwh-row]').forEach((row) => {
-          this._bwhRows.set(row, { seen: false, max: 0, sent: false, nudged: false });
+          this._bwhRows.set(row, { seen: false, max: 0, sent: false });
         });
         this._bwhBind();
         this._bwhSliderInit();
       }
       window.__bwHomeCreditsHtml = bwhCreditsHtml(DATA);
       this._bwhGiftStart();
+      this._bwhMotion?.addEventListener?.('change', this._bwhReduce);
+      this._bwhRail?.observe(this.querySelector('[data-bwh-row="reels"]'));
+      this._bwhHeroObserver?.observe(this.querySelector('.bwh-slider'));
       this._bwhWatch();
       if (this._bwhSliderVis) document.addEventListener('visibilitychange', this._bwhSliderVis);
     }
@@ -1274,17 +1368,19 @@
       if (!this.isConnected && location.pathname !== '/') window.__bwHomeCreditsHtml = '';
       this._bwhGiftStop();
       this._bwhStop();
+      this._bwhMotion?.removeEventListener?.('change', this._bwhReduce);
+      this._bwhHeroObserver?.disconnect();
+      this._bwhRail?.disconnect();
+      this._bwhRequest?.abort();
+      this.querySelector('.bwh-modal[open]')?.close();
       if (this._bwhSliderVis) document.removeEventListener('visibilitychange', this._bwhSliderVis);
     }
 
     // ---- hero slider ----------------------------------------------------------------------
-    // Autoplay advances on the progress bar's animationend (7 s, CSS) from the first slide on
-    // (Yusuf, 13 Nov 2026: "slider ilk slayttan itibaren otomatik kaysın"). A pill, arrow or swipe
-    // jumps there and the 7 s restart from that slide; only the pause button stops it. It waits
-    // while keyboard focus is inside and while the tab is hidden. prefers-reduced-motion: no fade.
+    // Rotation requires an explicit start. A manual selection stops it, including swipe and keyboard.
     _bwhSliderInit() {
       if (this._bwhSlider || !this.querySelector('.bwh-slider')) return;
-      const st = this._bwhSlider = { index: 0, playing: true, focus: false, swipe: null, swiped: 0 };
+      const st = this._bwhSlider = { index: 0, playing: false, outside: false, swipe: null, swiped: 0 };
       const inSlider = (node) => !!(node && node.closest && node.closest('.bwh-slider') && this.contains(node));
       this.addEventListener('click', (event) => {
         if (Date.now() - st.swiped < 400 && inSlider(event.target)) { event.preventDefault(); event.stopPropagation(); return; }
@@ -1311,12 +1407,24 @@
         this._bwhSliderGo(i);
         pills[i].focus();
       });
-      // Pause only while keyboard focus is inside (a mouse click on a pill does not pause).
-      this.addEventListener('focusin', (event) => { let kb = false; try { kb = event.target.matches(':focus-visible'); } catch (e) {} if (kb && inSlider(event.target) && !st.focus) { st.focus = true; this._bwhSliderSync(); } });
-      this.addEventListener('focusout', (event) => { if (st.focus && !inSlider(event.relatedTarget)) { st.focus = false; this._bwhSliderSync(); } });
+      this.addEventListener('focusin', (event) => {
+        if (inSlider(event.target) && !event.target.closest('[data-bwh-toggle]') && event.target.matches(':focus-visible')) {
+          st.playing = false;
+          this._bwhSliderSync();
+        }
+      });
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this._bwhMotion = motion;
+      this._bwhReduce = () => { st.playing = false; this._bwhSliderSync(); };
+      if ('IntersectionObserver' in window) {
+        this._bwhHeroObserver = new IntersectionObserver(([entry]) => {
+          st.outside = !entry.isIntersecting;
+          this._bwhSliderSync();
+        });
+      }
       this.addEventListener('animationend', (event) => {
         if (!event.target.classList || !event.target.classList.contains('bwh-slider__bar') || !inSlider(event.target)) return;
-        if (st.playing && event.target.closest('[aria-current="true"]')) this._bwhSliderGo(st.index + 1);
+        if (st.playing && event.target.closest('[aria-current="true"]')) this._bwhSliderGo(st.index + 1, true);
       });
       this.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'mouse' || !(event.target.closest && event.target.closest('.bwh-slider__track')) || !inSlider(event.target)) return;
@@ -1345,7 +1453,8 @@
 
     _bwhSliderHydrateAll() { this.querySelectorAll('.bwh-slide').forEach((slide) => this._bwhSliderHydrate(slide)); }
 
-    _bwhSliderGo(to) {
+    _bwhSliderGo(to, automatic = false) {
+      if (!automatic && this._bwhSlider) this._bwhSlider.playing = false;
       const slides = Array.from(this.querySelectorAll('.bwh-slide'));
       if (!slides.length || !this._bwhSlider) return;
       const i = ((to % slides.length) + slides.length) % slides.length;
@@ -1366,7 +1475,7 @@
       const section = this.querySelector('.bwh-slider'), st = this._bwhSlider;
       if (!section || !st) return;
       section.toggleAttribute('data-bwh-playing', st.playing);
-      section.toggleAttribute('data-bwh-paused', st.playing && (st.focus || document.hidden));
+      section.toggleAttribute('data-bwh-paused', st.playing && (st.outside || document.hidden));
       const toggle = section.querySelector('[data-bwh-toggle]');
       if (toggle) { toggle.setAttribute('aria-label', bwhGerman() ? (st.playing ? 'Folien anhalten' : 'Folien abspielen') : (st.playing ? 'Pause slides' : 'Play slides')); toggle.setAttribute('data-bwh-toggle', st.playing ? 'pause' : 'play'); }
       const track = section.querySelector('.bwh-slider__track');
@@ -1432,7 +1541,267 @@
       }
     }
 
+    // The Wix adapter owns the header portals. Keep their home destinations with the page data.
+    get homeNavigation() {
+      const de = bwhGerman();
+      const groups = {
+        walk: [
+          [de ? 'Berlin Then and Now · Termine & Tickets · 15 €' : 'Berlin Then and Now · Dates & tickets · €15', DATA.walk.datesHref],
+          [de ? 'Über die Tour' : 'About the walk', '#bwh-walk'],
+          [de ? 'Alle Touren' : 'All tours','/all-tours'], [de ? 'Private Touren' : 'Private tours','/private-tour'],
+          [de ? 'Virtuelle Touren' : 'Virtual tours','/virtual-walking-tours'],[de ? 'Treffpunkt' : 'Meeting point','/meeting-point'],
+          [de ? 'Die Route' : 'The route','/berlin-walking-tour-route'],[de ? 'Über Yusuf' : 'Meet Yusuf','/the-guide'],
+          [de ? 'Bewertungen' : 'Reviews','/reviews']
+        ]
+      };
+      if (!de) Object.assign(groups, {
+        shop: [
+          ['Gifts & vouchers','/category/berlin-christmas-gifts'], ['Digital gifts','/category/berlin-christmas-gifts#xg-email'],
+          ['Personalised prints','#bwh-personal'], ['Posters','#bwh-posters'], ['Print at home',DATA.postersAllHref + '&format=digital'],
+          ['T-shirts','/category/berlin-t-shirts'], ['All products',DATA.storeHref]
+        ],
+        blog: [
+          ['Start here','#bwh-start'], ['Tourist tips','/blog/categories/tourist-tips'], ['Living in Berlin','/blog/categories/living-in-berlin'],
+          ['Berlin history','/blog/categories/berlin-history'], ['The weekly letter','#bwh-letter'], ['All posts',DATA.blogHref]
+        ],
+        tools: [...DATA.tools.map(t => [t.name,bwhHref(t.href)]), ['All free tools',DATA.toolsAllHref]]
+      });
+      return {groups, de, url: DATA.walk.datesHref};
+    }
+
+    showWalkDates(trigger, section, afterClose) {
+      this._bwhAfterClose = afterClose;
+      this._bwhRestore = trigger;
+      bwhTrack('bw_home_tn_click', {section,item:'walk-dates'});
+      this._bwhDates();
+    }
+
+    // Preserve native exits and restore focus to the actionable opener.
+    _bwhDialog(content, initial) {
+      const dialog = this.querySelector('.bwh-modal');
+      if (this._bwhSlider) {
+        this._bwhSlider.playing = false;
+        this._bwhSliderSync();
+      }
+      dialog.innerHTML = `<button type="button" class="bwh-round bwh-x" aria-label="Close" data-bwh-close>${bwhIcon('close')}</button>${content}`;
+      dialog.toggleAttribute('data-bwh-wide', !!dialog.querySelector('.bwh-product'));
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      const focus = (initial && dialog.querySelector(initial)) || dialog.querySelector('#bwh-modal-title');
+      focus?.focus({preventScroll: true});
+      return dialog;
+    }
+
+    _bwhProduct(i, sample, file, switching = false) {
+      const p = (sample ? DATA.doors : DATA.posters)[i];
+      const de = bwhGerman();
+      const tree = i === 1;
+      const target = bwhHref(!sample && file ? p.digitalHref : p.href);
+      const img = sample && tree ? 'assets/slide-tree-room.webp' : p.img;
+      const print = sample ? bwhMoney(tree ? DATA.hero.treeFrom : DATA.hero.printFrom) : bwhMoney(Number(p.price.replace(/[^0-9.]/g, '')));
+      const note = de ? 'Kostenlose Vorschau · Beispiel' : 'Free preview · Example';
+      const about = tree
+        ? (de ? 'Wähle ein Geburtsjahr und füge einen Namen hinzu. Du siehst einen Berliner Baum aus diesem Jahr.' : 'See a tree planted the year you were born. Choose a year and add a name to personalise your print.')
+        : (de ? 'Suche deine Berliner Straße und sieh sie von oben, 1928 und heute auf einem Druck.' : 'Search for a Berlin street to see it from the air in 1928 and today, together on one print.');
+      const format = de ? (tree ? 'Gerahmter Druck ab' : 'Personalisierter Druck ab') : (tree ? 'Framed print from' : 'Personalised print from');
+      const action = sample
+        ? (de ? (tree ? 'Jahr ausprobieren' : 'Adresse ausprobieren') : (tree ? 'Try your birth year' : 'Try your address'))
+        : (de ? (file ? 'Zur Datei' : 'Zum Poster') : (file ? 'View digital file' : 'View printed poster'));
+      const label = sample && de ? (tree ? 'Dein Berliner Baum' : 'Deine Straße 1928') : p.name;
+      const text = file
+        ? (de ? 'Nach dem Kauf kannst du die Datei herunterladen und selbst drucken.' : 'Download a file after payment and print it yourself.')
+        : (de ? 'Wähle Papier und Größe für die Lieferung zu dir nach Hause.' : 'Choose paper and size for a print delivered to your door.');
+      const dialog = this._bwhDialog(`<div class="bwh-product"${de ? ' lang="de"' : ''}>
+        <div><img src="${bwhEsc(bwhSrc(img))}" alt="${bwhEsc(p.alt || label)}" width="600" height="750" loading="lazy" decoding="async"></div>
+        <div><span class="bwh-eyebrow">${sample ? note : de ? 'Berlin für deine Wand' : 'Berlin on your wall'}</span>
+          <h2 tabindex="-1" id="bwh-modal-title">${bwhEsc(label)}</h2>
+          ${sample ? `<p>${about}</p><strong>${format} ${print}</strong>` :
+            `<div class="bwh-options" role="group" aria-label="${de ? 'Format wählen' : 'Choose a format'}">
+              <button type="button" data-bwh-mode="print" aria-pressed="${!file}">${bwhIcon('frame')}${de ? 'Poster' : 'Printed poster'}<b>${de ? 'Ab' : 'From'} ${print}</b></button>
+              <button type="button" data-bwh-mode="file" aria-pressed="${file}">${bwhIcon('file')}${de ? 'Datei' : 'Digital file'}<b>${bwhMoney(p.digitalPrice)}</b></button>
+            </div><p aria-live="polite">${text}</p>`}
+          <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(target)}" data-bwh-section="${sample ? 'preview' : 'posters'}" data-bwh-item="${bwhEsc(p.name)}-${file ? 'file' : 'print'}">${action}${bwhIcon('out')}</a>
+          ${!sample && !file ? `<small>${de ? 'Rahmen nur zur Illustration.' : 'Frame shown for styling.'}</small>` : ''}
+        </div></div>`, switching ? `[data-bwh-mode="${file ? 'file' : 'print'}"]` : '');
+      dialog.querySelectorAll('[data-bwh-mode]').forEach(button => {
+        button.onclick = () => this._bwhProduct(i, false, button.dataset.bwhMode === 'file', true);
+      });
+    }
+
+    async _bwhDates() {
+      const title = '<span class="bwh-eyebrow">Berlin then and now</span><h2 tabindex="-1" id="bwh-modal-title">Choose a walk date</h2>';
+      const { datesHref, serviceId } = DATA.walk;
+      const direct = `<a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(bwhHref(datesHref))}" data-bwh-section="walk" data-bwh-item="open-booking">Open booking page ${bwhIcon('arrow')}</a>`;
+      const state = message => this._bwhDialog(`<div class="bwh-booking">${title}<p class="bwh-status" role="status">${message}</p>${direct}</div>`);
+      this._bwhRequest?.abort();
+      const request = this._bwhRequest = new AbortController();
+      const dialog = state('Checking available dates…');
+      const timer = setTimeout(() => request.abort(), 9000);
+      try {
+        const response = await fetch(`https://app.berlinwalk.com/api/booking-calendar-availability?serviceId=${serviceId}&days=120&guests=1`,
+          {credentials: 'omit', cache: 'no-store', signal: request.signal});
+        if (!response.ok) throw Error('Availability offline');
+        const slots = bwhSlots(await response.json());
+        if (!dialog.open || request !== this._bwhRequest) return;
+        if (!slots.length) return state('No open dates found. Check the booking page for updates.');
+        this._bwhCalendar({slots, month: slots[0].day.slice(0,7), selected: null, guests: 1});
+      } catch {
+        if (dialog.open && request === this._bwhRequest) state('I couldn’t load the calendar. You can check dates on the booking page.');
+      } finally {
+        clearTimeout(timer);
+        if (request === this._bwhRequest) this._bwhRequest = null;
+      }
+    }
+
+    _bwhCalendar(state, focus) {
+      const { slots, month } = state;
+      const months = [...new Set(slots.map(s => s.day.slice(0, 7)))];
+      const monthIndex = months.indexOf(month);
+      const current = slots.filter(s => s.day.startsWith(month));
+      const days = [...new Set(current.map(s => s.day))];
+      const times = [...new Set(current.map(s => s.time))];
+      const date = (key, options) => new Date(key + 'T12:00Z').toLocaleDateString('en-GB', {timeZone: 'Europe/Berlin', ...options});
+      const full = key => date(key, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});
+      const monthLabel = date(month + '-01', {month: 'long', year: 'numeric'});
+      const [year, m] = month.split('-').map(Number);
+      const offset = (new Date(Date.UTC(year, m - 1, 1)).getUTCDay() + 6) % 7;
+      const length = new Date(Date.UTC(year, m, 0)).getUTCDate();
+      const first = Math.floor((offset + Number(days[0].slice(8)) - 1) / 7) * 7;
+      const last = Math.ceil((offset + Number(days[days.length - 1].slice(8))) / 7) * 7;
+      const cells = [];
+      for (let i = first; i < last; i++) {
+        const n = i - offset + 1;
+        const day = month + '-' + String(n).padStart(2, '0');
+        const available = current.filter(s => s.day === day);
+        const label = !available.length ? '' : available.length === 1 ? full(day) + ' at ' + available[0].time : full(day);
+        cells.push(available.length
+          ? `<button type="button" data-bwh-day="${day}" aria-pressed="false" aria-label="${label}">${n}</button>`
+          : `<span class="bwh-off">${n > 0 && n <= length ? n : ''}</span>`);
+      }
+      const page = (step, name) => months.length > 1 ? `<button type="button" class="bwh-round" data-bwh-month="${step}" aria-label="${name} available month"${months[monthIndex + step] ? '' : ' disabled'}>${bwhIcon(step < 0 ? 'prev' : 'next')}</button>` : '';
+      const each = DATA.walk.perPerson;
+      const total = () => '€' + each * state.guests;
+      const people = () => state.guests + (state.guests === 1 ? ' guest' : ' guests');
+      const terms = `<div class="bwh-terms">${bwhIcon('check')}Free cancellation up to 24 hours before</div>`;
+      const dialog = this._bwhDialog(`<div class="bwh-booking">
+        <span class="bwh-eyebrow">Berlin then and now</span><h2 tabindex="-1" id="bwh-modal-title">Choose a walk date</h2>
+        <div class="bwh-fee">€${each} per person · English · 2½ hours · Max&nbsp;10</div>
+        <div class="bwh-cal">
+          <div class="bwh-month">${page(-1, 'Previous')}<b aria-live="polite">${monthLabel}</b>${page(1, 'Next')}</div>
+          <div class="bwh-weeks">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(s => `<span>${s}</span>`).join('')}${cells.join('')}</div>
+          <div class="bwh-sessions"></div>
+          <p class="bwh-times">${bwhIcon('clock')}<span></span></p>
+        </div>
+        <div class="bwh-guestrow"><b>Guests</b><div>
+          <button type="button" class="bwh-round" data-bwh-guest="-1" aria-label="Remove guest">${bwhIcon('less')}</button>
+          <strong aria-live="polite"></strong>
+          <button type="button" class="bwh-round" data-bwh-guest="1" aria-label="Add guest">${bwhIcon('more')}</button>
+        </div></div>
+        <div class="bwh-selection" aria-live="polite"></div>
+        <button type="button" disabled class="bwh-btn bwh-btn--yellow" data-bwh-review>Review walk ${bwhIcon('arrow')}</button>
+        ${terms}
+        <details><summary>3 digital gifts included with your walk</summary><p>You get the Berlin Landmarks PDF after payment. The Berlin Wall audio walk and Then and Now photo book follow after you attend.</p></details>
+      </div>`, focus);
+      const find = selector => dialog.querySelector(selector);
+      const eachButton = (selector, fn) => dialog.querySelectorAll(selector).forEach(fn);
+      const review = find('[data-bwh-review]');
+      const sync = () => {
+        const { guests, selected } = state;
+        const chosen = state.day || selected?.day;
+        const fits = s => s.places >= guests && s.ms > Date.now();
+        eachButton('[data-bwh-day]', button => {
+          button.disabled = !current.some(s => s.day === button.dataset.bwhDay && fits(s));
+          button.setAttribute('aria-pressed', String(chosen === button.dataset.bwhDay));
+        });
+        eachButton('[data-bwh-time]', button => {
+          button.disabled = !current.some(s => s.start === button.dataset.bwhTime && fits(s));
+          button.setAttribute('aria-pressed', String(selected?.start === button.dataset.bwhTime));
+        });
+        const time = selected || (times.length === 1 ? current[0] : null);
+        find('.bwh-times span').textContent = (time ? time.time + ' – ' + time.end : 'Choose a time') + ' · Berlin time · World Clock, Alexanderplatz';
+        find('.bwh-guestrow strong').textContent = guests;
+        find('[data-bwh-guest="-1"]').disabled = guests <= 1;
+        find('[data-bwh-guest="1"]').disabled = guests >= (selected?.places || 10);
+        const hint = selected ? date(selected.day, {weekday:'short', day:'numeric', month:'short'}) + ' · ' + people() :
+          !current.some(fits) ? 'Try another month or fewer guests' : chosen ? 'Choose a time' : 'Pick a date in green';
+        find('.bwh-selection').innerHTML = `<span>${hint}</span><b>${total()}</b>`;
+        review.disabled = !selected || !fits(selected);
+      };
+      const chooseDay = day => {
+        state.day = day;
+        const options = current.filter(s => s.day === day);
+        state.selected = options.length === 1 ? options[0] : options.find(s => s === state.selected) || null;
+        find('.bwh-sessions').innerHTML = options.length < 2 ? '' : options.map(s => `<button type="button" data-bwh-time="${s.start}">${s.time}</button>`).join('');
+        eachButton('[data-bwh-time]', b => { b.onclick = () => { state.selected = options.find(s => s.start === b.dataset.bwhTime); sync(); }; });
+        sync();
+      };
+      eachButton('[data-bwh-month]', b => {
+        b.onclick = () => this._bwhCalendar({...state, month: months[monthIndex + Number(b.dataset.bwhMonth)], selected: null, day: null}, '#bwh-modal-title');
+      });
+      eachButton('[data-bwh-day]', b => { b.onclick = () => chooseDay(b.dataset.bwhDay); });
+      eachButton('[data-bwh-guest]', b => {
+        b.onclick = () => {
+          state.guests = Math.max(1, Math.min(state.selected?.places || 10, state.guests + Number(b.dataset.bwhGuest)));
+          sync();
+        };
+      });
+      review.onclick = () => {
+        const s = state.selected;
+        const url = bwhCheckoutUrl(s, state.guests);
+        if (!url) return this._bwhDates();
+        const card = this._bwhDialog(`<div class="bwh-booking bwh-review">
+          <span class="bwh-eyebrow">Review your walk</span><h2 tabindex="-1" id="bwh-modal-title">Your walk with Yusuf</h2>
+          <div class="bwh-box"><p>${bwhIcon('calendar')}${full(s.day)} · ${s.time} Berlin time</p>
+            <p>${bwhIcon('pin')}World Clock, Alexanderplatz</p>
+            <p>${bwhIcon('guests')}${people()} · English · 2½ hours</p>
+            <button type="button" data-bwh-change>Change date or guests ${bwhIcon('arrow')}</button></div>
+          <div class="bwh-selection"><span>${state.guests} × €${each}</span><strong>Total ${total()}</strong></div>
+          ${terms}
+          <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(url)}" data-bwh-section="walk" data-bwh-item="confirm-date" data-bwh-checkout>Continue to booking ${bwhIcon('arrow')}</a>
+          <small>Availability is checked again on the booking page.</small>
+        </div>`);
+        card.querySelector('[data-bwh-change]').onclick = () => this._bwhCalendar(state, `[data-bwh-day="${s.day}"]`);
+      };
+      if (state.selected) chooseDay(state.selected.day);
+      else sync();
+    }
+
     _bwhBind() {
+      const modal = this.querySelector('.bwh-modal');
+      modal.addEventListener('close', () => {
+        if (modal.open) return;
+        this._bwhRequest?.abort();
+        this._bwhRequest = null;
+        modal.replaceChildren();
+        const restore = this._bwhRestore;
+        this._bwhRestore = null;
+        if (restore?.isConnected) restore.focus({preventScroll: true});
+        this._bwhAfterClose?.();
+        this._bwhAfterClose = null;
+      });
+      modal.addEventListener('click', event => {
+        if (event.target.closest('[data-bwh-close]')) return modal.close();
+        if (event.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+      });
+      const row = this.querySelector('[data-bwh-row="reels"]');
+      const prev = this.querySelector('[data-bwh-rail="-1"]');
+      const next = this.querySelector('[data-bwh-rail="1"]');
+      if (row && prev && next) {
+        const sync = () => {
+          prev.disabled = row.scrollLeft < 2;
+          next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+        };
+        [prev, next].forEach(b => {
+          b.onclick = () => row.scrollBy({left: Number(b.dataset.bwhRail) * (row.children[1].offsetLeft - row.children[0].offsetLeft), behavior: bwhMatch('(prefers-reduced-motion: reduce)') ? 'auto' : 'smooth'});
+        });
+        row.addEventListener('scroll', sync, {passive: true});
+        if ('ResizeObserver' in window) this._bwhRail = new ResizeObserver(sync);
+        sync();
+      }
+
+
       this.addEventListener('click', (event) => {
         const tab = event.target.closest ? event.target.closest('[role="tab"]') : null;
         if (tab && this.contains(tab)) {
@@ -1453,6 +1822,35 @@
         if (event.target.classList && (event.target.classList.contains('bwh-player') || event.target.classList.contains('bwh-player__box'))) { this._bwhCloseReel(); return; }
         const link = event.target.closest ? event.target.closest('a[data-bwh-section]') : null;
         if (!link || !this.contains(link)) return;
+        if (event.defaultPrevented) return;
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+          if (link.matches('[data-bwh-dates],[data-bwh-sample],[data-bwh-poster]') && typeof modal.showModal === 'function') {
+            event.preventDefault();
+            event.stopPropagation();
+            this._bwhRestore = link;
+            const item = link.dataset.bwhItem;
+            bwhTrack('bw_home_tn_click', {section: link.dataset.bwhSection, item, position: Number(link.dataset.bwhPosition) || undefined});
+            if (link.hasAttribute('data-bwh-dates')) return this._bwhDates();
+            const sample = link.hasAttribute('data-bwh-sample');
+            return this._bwhProduct(Number(sample ? link.dataset.bwhSample : link.dataset.bwhPoster), sample, link.dataset.bwhFile === 'true');
+          }
+          if (link.hash.startsWith('#bwh-') && link.getAttribute('href').startsWith('#')) {
+            const target = this.querySelector(link.hash);
+            if (target) {
+              event.preventDefault();
+              event.stopPropagation();
+              target.tabIndex = -1;
+              target.focus({preventScroll:true});
+              target.scrollIntoView({block: 'start'});
+            }
+          }
+          if (link.hasAttribute('data-bwh-checkout') || link.closest('.bwh-product')) {
+            // A document navigation retains the query and the selected native product variant.
+            event.preventDefault();
+            event.stopPropagation();
+            location.assign(link.href);
+          }
+        }
         bwhTrackDestination(link);
         bwhTrack('bw_home_tn_click', {
           section: link.dataset.bwhSection,
@@ -1511,8 +1909,7 @@
       if (user && name !== previous) bwhTrack('bw_home_tn_path', { path: name });
     }
 
-    // One nudge per swipe row, the first time the row is half on screen (phone and tablet only,
-    // never with reduced motion). Depth is counted per row and sent once, when the page hides.
+    // Depth is counted per row and sent once, when the page hides.
     _bwhWatch() {
       this._bwhStop();
       if (!('IntersectionObserver' in window)) return;
@@ -1522,11 +1919,6 @@
           const state = this._bwhRows.get(row);
           if (!state || !entry.isIntersecting || entry.intersectionRatio < 0.5) return;
           state.seen = true;
-          if (!state.nudged && bwhMatch(BWH_NARROW) && !bwhMatch(BWH_REDUCED)) {
-            state.nudged = true;
-            row.classList.add('bwh-nudge');
-            window.setTimeout(() => row.classList.remove('bwh-nudge'), 1600);
-          }
           this._bwhDepth(row);
         });
       }, { threshold: [0.5] });
@@ -1722,7 +2114,7 @@
     nodes.push(make('span', 'bwh-letter__note', 'It comes from Yusuf at Walk of Berlin (info@berlinwalk.com). Not there in a minute? Look in Promotions, Updates or Spam.'));
     box.replaceChildren(...nodes);
   }
-  if (window.BW_HOME_TN_TEST_HOOKS === true) window.__bwHomeTnTestHooks = { bwhInboxLink, bwhInboxAssist, bwhMarkup, bwhBlackWeekActive };
+  if (window.BW_HOME_TN_TEST_HOOKS === true) window.__bwHomeTnTestHooks = { bwhInboxLink, bwhInboxAssist, bwhMarkup, bwhBlackWeekActive, bwhSlots, bwhCheckoutUrl };
 
   if (!customElements.get('bw-home-then-now')) {
     customElements.define('bw-home-then-now', BWHomeThenNowElement);
