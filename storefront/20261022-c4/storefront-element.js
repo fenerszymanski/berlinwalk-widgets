@@ -1136,7 +1136,9 @@
       if(response.quote&&pending?.op==='quote'&&pending.quoteRevision===this.quoteRevision)this.quote=response.quote;
       if(pending){clearTimeout(pending.timer);this.pending.delete(response.id);response.ok?pending.resolve(response):pending.reject(Error(typeof response.error==='string'?response.error:response.error?.code||'CART_UNAVAILABLE'));}
       if(pending?.op==='catalog'&&sameCatalogue&&cartSame&&!uncertainMutation&&shownBefore===`${this.error}|${this.uncertain}`){/* nothing new to show */}
-      else if(pending?.op==='quote'&&this.context.mode==='cart'&&this.shadowRoot.querySelector('.quote-area'))this.updateQuoteArea();else this.render();
+      else if(pending?.op==='quote'&&this.context.mode==='cart'&&this.shadowRoot.querySelector('.quote-area'))this.updateQuoteArea();
+      else if(pending?.op==='quote'&&this.drawerGoing&&cartSame&&!uncertainMutation&&shownBefore===`${this.error}|${this.uncertain}`){/* drawer checkout: nothing on the page changes */}
+      else this.render();
       this.signalReady();
     }
     nativeProductRow(row) {
@@ -2688,7 +2690,7 @@
       // 1 Dec 2026 (Yusuf: zoomed into the house print on a phone, "bir anda cart'a gitti"): the two picture zoom views (gallery-zoom.js gz-dialog, the house viewer ys-hviewer) stay open across
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
-      surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">✕</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p><div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
+      surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">✕</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p>${this.cart?.count&&this.context.mode!=='cart'?this.legalBox():''}<div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
       const treeHost=this.treeUI?.host;
       const treeReplacement=surface.content.querySelector('[data-tree-host]');
       const treeFocus=treeHost?.contains(focus)?focus:null;
@@ -2722,6 +2724,7 @@
       const dialog=this.shadowRoot.querySelector('dialog.drawer');
       dialog.addEventListener('close',()=>{this.shadowRoot.querySelector(`[data-action="add"][data-product="${this.lastAddedId||''}"]`)?.focus({preventScroll:true});});
       if(open&&this.revealed)dialog.showModal();
+      this.paintDrawerGoing(dialog);
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
       this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
     }
@@ -2985,6 +2988,49 @@
     // Drawer "Checkout" (Yusuf, 12 Dec 2026: "sepete ekledim al dedim tekrar aynı ekran çıktı"): the drawer marks the tab, and on the cart page the
     // first finished quote decides once. READY with an enabled button: press "Continue to checkout" for the visitor (same handler, same legal box
     // on screen). Anything else (a choice, an error, no country) leaves the cart page as it is. The mark lives 30 s and is used once.
+    // Same day, after Yusuf's iPhone test ("önce şu sayfa geliyor, birkaç saniye sonra otomatik yönlendirme ... sanki bir şeyler bozuk gibi"): the drawer no longer
+    // opens the cart page on the way. It shows the same legal box above its button and does what the cart page did, in place: estimate for the guessed
+    // country, one delivery method picked like a click, then the same checkout request (the page code answers quote and checkout on every store page).
+    // Whatever needs the visitor (no country for a download, a delivery choice, an error, a cart that changed meanwhile) opens the cart page as before,
+    // with the mark above so a READY cart still goes on by itself. Returns true when the drawer takes the click.
+    drawerDirect(link,event) {
+      if(this.drawerGoing)return true;
+      if(event?.metaKey||event?.ctrlKey||event?.shiftKey||event?.altKey||this.context.mode==='cart'||!this.cart?.count||this.busy||this.quoting||this.uncertain||this.getAttribute('shop-bridge-ready')!==CHANNEL)return false;
+      this.guessDestination();
+      if(!this.destinationReady())return false;
+      this.drawerGoing=true;this.selection=null;this.quote=null;this.paintDrawerGoing();
+      this.drawerCheckout(link.href);
+      return true;
+    }
+    // The busy look of the drawer button while its checkout opens; painted again after every render (bw-raw: ys-de.js leaves the words alone).
+    paintDrawerGoing(dialog=this.shadowRoot.querySelector('dialog.drawer')) {
+      const link=this.drawerGoing?dialog?.querySelector('[data-drawer-checkout]'):null;if(!link)return;
+      link.setAttribute('aria-disabled','true');link.style.cssText='opacity:.65;pointer-events:none';
+      link.innerHTML=`<span class="bw-raw" role="status">${this.cartGerman()?'Kasse wird geöffnet…':'Opening checkout…'}</span>`;
+    }
+    async drawerCheckout(cartUrl) {
+      let opened=false;
+      // The button is freed again for a visitor who comes back with the Back button, or when the page never left.
+      const free=()=>{if(!this.drawerGoing)return;this.drawerGoing=false;if(this.isConnected)this.render();};
+      addEventListener('pageshow',event=>{if(event.persisted)free();},{once:true});
+      try{
+        const revision=this.quoteRevision;
+        for(let step=0;step<3;step++){
+          await this.request('quote',{quoteInput:this.quoteInput()});
+          const only=step<2&&this.quote?.state==='CHOOSE_SHIPPING'&&this.quote.choices?.length===1?this.quote.choices[0]:null;
+          if(!only)break;
+          this.selection={carrierId:only.carrierId,code:only.code};this.quote=null;
+        }
+        if(revision===this.quoteRevision&&this.quote?.state==='READY'&&this.quote.signature===this.cart?.signature&&!this.busy&&!this.uncertain){
+          this.measure('checkout',this.cart,this.ysProfiles?.());cartMemoryClear();
+          try{sessionStorage.setItem('bwStoreCheckout',JSON.stringify({at:Date.now(),lang:deCart(this.cartGerman())?'de':'en',digital:this.digitalOnly()}));}catch(e){}
+          await this.request('checkout',{quoteInput:this.quoteInput()});opened=true;
+        }
+      }catch(error){}
+      if(opened){setTimeout(free,12000);return;}   // the checkout page is loading
+      try{sessionStorage.setItem('bwDrawerGo',String(Date.now()));}catch(e){}
+      location.assign(cartUrl);
+    }
     drawerGo() {
       if(this.drawerGoDone||this.context.mode!=='cart')return;
       let at=0;try{at=Number(sessionStorage.getItem('bwDrawerGo'))||0;sessionStorage.removeItem('bwDrawerGo');}catch(e){}
@@ -3002,7 +3048,8 @@
       const category=event.target.closest('[data-category]'),filter=event.target.closest('[data-filter]');
       if(category){this.navigateStore(category.dataset.category,'all',event);return;}
       if(filter){this.navigateStore(this.category,filter.dataset.filter,event);return;}
-      if(event.target.closest?.('[data-drawer-checkout]')){this.measure('pageStep','drawer-checkout');try{sessionStorage.setItem('bwDrawerGo',String(Date.now()));}catch(e){}}
+      const drawerLink=event.target.closest?.('[data-drawer-checkout]');
+      if(drawerLink){this.measure('pageStep','drawer-checkout');if(this.drawerDirect(drawerLink,event))event.preventDefault();else{try{sessionStorage.setItem('bwDrawerGo',String(Date.now()));}catch(e){}}return;}
       const button=event.target.closest('[data-action]');if(!button)return;
       const action=button.dataset.action;
       if(action==='buy-bar'){this.buyBarTap();return;}
