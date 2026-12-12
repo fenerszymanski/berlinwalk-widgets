@@ -768,6 +768,7 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
     if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - floor)); else if (f.top < floor) dy = f.top - floor; else dy = 0;
     if (Math.abs(dy) > 1) window.scrollBy({top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
+  let checkAfterLayout, scheduled = false;
   function paintFlow() {
     if (!flow) return;
     const picked = !!state.lat;
@@ -775,7 +776,7 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
     const tabs = $('tabs'), addr = $('addrrow'); if (tabs) tabs.hidden = !picked; if (addr) addr.hidden = !picked;
     setTab(state.tab || first, false);
     host.dataset.ysMail = state.mailOpen === true ? 'open' : '';
-    if (picked) api.flowSync?.();
+    if (picked) { api.flowSync?.(); checkAfterLayout?.(); }
   }
   if (flow) {
     host.querySelectorAll('[data-ys-tab]').forEach(button => button.addEventListener('click', () => setTab(button.dataset.ysTab)));
@@ -791,16 +792,35 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
       if (open) input.focus();
     });
     const opener = $('mailopen');
-    if (opener && api.plain1928 && typeof IntersectionObserver === 'function') {
+    if (opener && api.plain1928 && !api.mailVisibleSeen) {
       api.mailObserver?.disconnect();
-      // Report once only when the centre is actually reachable, not behind the sticky poster/bar.
-      const observer = api.mailObserver = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.intersectionRatio >= 0.75) || $('mail').hidden) return;
+      // A pinned poster or bottom bar can cover the opener while the browser scrolls.
+      // WebKit may leave the intersection ratio at 1 throughout that movement.
+      const check = () => {
+        if (api.mailVisibleSeen || !opener.isConnected || $('mail')?.hidden || state.mailOpen) return;
         const r = opener.getBoundingClientRect();
-        if (!r.height || !opener.contains(host.getRootNode().elementFromPoint(r.left+r.width/2,r.top+r.height/2))) return;
-        flowCount('mailvisible'); observer.disconnect();
-      }, {threshold:[0.75,1]});
-      observer.observe(opener);
+        const visibleHeight = Math.min(innerHeight,r.bottom)-Math.max(0,r.top);
+        if (!r.height || visibleHeight < r.height*0.75) return;
+        if (!opener.contains(host.getRootNode().elementFromPoint(r.left+r.width/2,r.top+r.height/2))) return;
+        api.mailVisibleSeen = true;
+        flowCount('mailvisible'); api.mailObserver?.disconnect();
+      };
+      if (typeof IntersectionObserver === 'function') {
+        const observer = api.mailObserver = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.intersectionRatio >= 0.75)) check();
+        }, {threshold:[0.75,1]});
+        observer.observe(opener);
+      }
+      // Bounded checks after the address pick. No polling while the shopper is reading.
+      checkAfterLayout = () => {
+        if (api.mailVisibleSeen || scheduled) return;
+        scheduled = true;
+        for (const delay of [100, 450, 1100]) setTimeout(() => {
+          if (delay === 1100) scheduled = false;
+          check();
+        }, delay);
+      };
+      opener.addEventListener('click', check);
     }
     opener?.addEventListener('click', () => {
       if ($('mail').hidden) return;
