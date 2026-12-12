@@ -2767,7 +2767,7 @@
       let cover=false;
       if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear]')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }
