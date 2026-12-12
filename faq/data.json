@@ -15473,5 +15473,35 @@
         "a": "Not soon. The extension from Turmstraße to Jungfernheide is planned for **not before 2030**, Warschauer Straße to Hermannplatz for **not before 2032**, and planning for Alexanderplatz to the Kulturforum was **stopped in 2025** (Senate pages, checked 11 December 2026)."
       }
     ]
+  },
+  "tempelhofer-feld-walk": {
+    "title": "Tempelhofer Feld Walk - FAQ",
+    "subtitle": "Hours, distances and the old airport relics you can still find on the field.",
+    "items": [
+      {
+        "q": "When is Tempelhofer Feld open in winter?",
+        "a": "In **December** and **January** the gates open at **07:30** and close at **17:00**. After closing you can still leave through the turnstiles at **Tempelhofer Damm**, **Columbiadamm**, **Herrfurthstraße**, the **Crash Gate** on Oderstraße and **Leinestraße**. Entry is free."
+      },
+      {
+        "q": "How long is a walk around Tempelhofer Feld?",
+        "a": "The loop around the whole field is about **6 km**. The northern runway is **2,094 m** long and the southern one **1,840 m**. A relaxed walk past the main relics on the north side takes about **90 minutes to two hours** with time to read the boards."
+      },
+      {
+        "q": "What airport relics can you see on Tempelhofer Feld?",
+        "a": "On the north side: the boards for the **1923** first airport, a parachute training tower, a firing range dated **1943**, the service dog kennels and the fire brigade's **Nord 262** training plane. Further east: a **1965** balloon hall, the old weather station (Haus 104) and an ammunition bunker. Between the runways stands the **DVOR beacon TOF**."
+      },
+      {
+        "q": "Can you see the Rosinenbomber from Tempelhofer Feld?",
+        "a": "Do not count on it. The **C-54** that Gail Halvorsen flew back to Tempelhof in **1971** stands on the airport side, not on the field. The airport company shows it on its guided tours."
+      },
+      {
+        "q": "Is there a history trail on Tempelhofer Feld?",
+        "a": "Yes. The official history trail has **20 stops with 27 panels**, set up between **2012** and **2015**. Its boards include the first airport of **1923**, the forced labour camps of the war years and the Columbia-Haus concentration camp near Columbiadamm."
+      },
+      {
+        "q": "Can I fly a drone over Tempelhofer Feld?",
+        "a": "No. Most of the field lies inside restricted airspace, so recreational drone flights are not allowed."
+      }
+    ]
   }
 }

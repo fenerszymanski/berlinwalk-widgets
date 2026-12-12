@@ -12584,6 +12584,37 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_9a438344fce3425dbcbd82a769554e0c~mv2.png",
       "cmsItemId": "fae9e814-11e0-4103-acaf-f5a54f9533eb"
+    },
+    {
+      "slug": "tempelhof-relic-walk",
+      "title": "Tempelhof Relic Walk",
+      "lead": "Tap your gate on the Tempelhofer Feld map, mark when you arrive and when you want to be out on the daylight bar, and get a walking loop past the old airport relics: the DVOR beacon, the fire brigade's plane, the balloon hall and more, ending at a gate you can still leave by.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/tempelhof-relic-walk/",
+      "embedHeight": 1750,
+      "hubCategory": "CultureLandmarks",
+      "type": "Planner",
+      "priority": 28,
+      "tags": [
+        "Tempelhofer Feld",
+        "Tempelhof Airport",
+        "Berlin history",
+        "Neukölln",
+        "walking",
+        "winter",
+        "parks"
+      ],
+      "aliases": [
+        "tempelhofer feld walk",
+        "tempelhof relics",
+        "what to see at tempelhofer feld",
+        "tempelhof runway walk",
+        "tempelhofer feld history trail",
+        "tempelhof field opening hours winter"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_559f96866fd842418f5c31a871cc05fb~mv2.png",
+      "cmsItemId": "90687884-ab5c-4d39-901b-a04856213e69"
     }
   ],
   "hubCategories": [

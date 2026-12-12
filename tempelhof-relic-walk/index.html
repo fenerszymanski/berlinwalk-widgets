@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempelhof Relic Walk</title>
+<meta name="description" content="Pick your gate on Tempelhofer Feld and set the minutes you have. The tool draws a walking loop on the real field plan past the old airport relics and ends at a gate you can still leave by after 17:00.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .rw { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
+  .rw-head { padding: 18px 18px 6px; }
+  .rw-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .rw-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .rw-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
+  .rw-day { padding: 6px 18px 0; }
+  .rw-day h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
+  .rw-day h2 span { font-size: 18px; letter-spacing: 0; text-transform: none; color: #1f2a2e; margin-left: 4px; }
+  svg.day { width: 100%; height: auto; display: block; margin-top: 6px; touch-action: none; cursor: pointer; }
+  svg.day .hdl { cursor: grab; }
+  svg.day .hdl:focus { outline: none; }
+  svg.day .hdl:focus-visible circle { stroke: #1f2a2e; stroke-width: 3; }
+  .rw-day .hint { font-size: 11.5px; color: #4b585c; line-height: 1.45; margin-top: 2px; }
+  .rw-main { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
+  .plan-grid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 14px; align-items: start; }
+  svg.field text.n { stroke: none; }
+  svg.field text { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+  ol.stops { columns: 2 260px; column-gap: 18px; }
+  ol.stops li { break-inside: avoid; }
+  .mapbox { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 10px; min-width: 0; }
+  .mapbox h2, .plan h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  svg.field { width: 100%; height: auto; display: block; border-radius: 10px; background: #e3ecd9; touch-action: manipulation; }
+  svg.field path, svg.field .base { pointer-events: none; }
+  .gate { cursor: pointer; }
+  .gate:focus { outline: none; }
+  .gate:focus-visible circle.ring { stroke: #1f2a2e; stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; font-weight: 700; color: #3c4a50; margin-top: 8px; }
+  .legend i { display: inline-block; vertical-align: middle; margin-right: 5px; }
+  .legend .l-route { width: 22px; border-top: 5px solid #FFE600; box-shadow: 0 0 0 1px #1B5E20; }
+  .legend .l-rel { width: 12px; height: 12px; border-radius: 50%; background: #1B5E20; }
+  .legend .l-off { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #8a978c; }
+  .legend .l-gate { width: 12px; height: 12px; background: #FFE600; border: 2px solid #1f2a2e; transform: rotate(45deg); }
+  .plan { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 14px; min-width: 0; }
+  .sum { border-radius: 12px; background: #1B5E20; color: #fff; padding: 12px 14px; }
+  .sum b { color: #FFE600; }
+  .sum .big { font-size: 26px; font-weight: 800; line-height: 1.1; }
+  .sum p { font-size: 12.5px; line-height: 1.5; margin-top: 4px; }
+  .warn { margin-top: 10px; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; background: #fff6c2; color: #1f2a2e; border: 1px solid #e0cf55; }
+  .warn.hide { display: none; }
+  ol.stops { list-style: none; margin-top: 0; }
+  ol.stops li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid #e6eae3; }
+  ol.stops li:first-child { border-top: 0; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .num.g { background: #FFE600; color: #1f2a2e; border: 2px solid #1f2a2e; }
+  ol.stops h3 { font-size: 13.5px; line-height: 1.3; color: #1f2a2e; }
+  ol.stops h3 span { font-weight: 700; color: #1B5E20; font-size: 12px; margin-left: 4px; }
+  ol.stops p { font-size: 12.5px; line-height: 1.5; color: #3c4a50; margin-top: 2px; }
+  .missed { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #4b585c; }
+  .foot { padding: 4px 18px 16px; font-size: 11.5px; line-height: 1.5; color: #4b585c; }
+  @media (max-width: 720px) {
+      .plan-grid { grid-template-columns: 1fr; }
+    ol.stops { columns: 1; }
+    .rw-head h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="rw" id="rw">
+  <div class="rw-head">
+    <span class="rw-kick">Tempelhofer Feld · winter walk</span>
+    <h1>Tempelhof Relic Walk</h1>
+    <p>Tap the gate you come in by on the map, then mark on the daylight bar when you arrive and when you want to be out. I draw a loop on the real field plan that reaches as many airport relics as fit, and end it at a gate you can still leave through after the 17:00 closing.</p>
+  </div>
+  <div class="rw-day">
+    <h2 id="dayTitle">Your time on the field: <span id="dayOut">13:30 to 15:00</span></h2>
+    <svg class="day" id="day" viewBox="0 0 600 92" role="group" aria-labelledby="dayTitle"></svg>
+    <p class="hint">Tap the bar or drag the two handles to set when you come in and when you want to be out. Grey is after sunset; the gates shut at 17:00.</p>
+  </div>
+  <div class="rw-main">
+    <div class="mapbox">
+      <h2 id="mapTitle">Start: Columbiadamm</h2>
+      <svg class="field" id="field" viewBox="0 0 600 493" role="group" aria-labelledby="mapTitle"></svg>
+      <div class="legend"><span><i class="l-route"></i>Your loop</span><span><i class="l-rel"></i>Relic on the loop</span><span><i class="l-off"></i>Left out this time</span><span><i class="l-gate"></i>Gate with a 24/7 exit</span></div>
+    </div>
+    <div class="plan" aria-live="polite">
+      <h2>Your walk</h2>
+      <div class="plan-grid">
+        <div><div class="sum" id="sum"></div><div class="warn hide" id="warn"></div><p class="missed" id="missed"></p></div>
+        <ol class="stops" id="stops"></ol>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Distances are straight lines across the field plus 15 percent for paths, from OpenStreetMap data. Relics stand behind low fences; you see them from outside. Hours from tempelhoferfeld.de, checked on 12 December 2026.</p>
+</div>
+<script>
+const GEO = {"runwayN":[[[52.47449,13.39185],[52.47484,13.39999],[52.4749,13.40139],[52.47497,13.40287],[52.475,13.40367],[52.47506,13.40501],[52.47515,13.40712],[52.47522,13.4086],[52.47531,13.41052],[52.47539,13.41254],[52.47541,13.41288],[52.47554,13.41578],[52.47561,13.41736],[52.47564,13.41798],[52.47564,13.41816]],[[52.47431,13.3877],[52.4744,13.38979],[52.47449,13.39185]]],"runwayS":[[[52.47076,13.39199],[52.47106,13.40438],[52.47115,13.40786],[52.47118,13.40919],[52.4712,13.41001],[52.47131,13.4147],[52.47134,13.41603],[52.47137,13.41701],[52.4714,13.41844],[52.47142,13.41912],[52.47143,13.4195]],[[52.47071,13.38965],[52.47076,13.39199]]],"taxi":[[[52.47654,13.41665],[52.47676,13.41384],[52.4771,13.41201],[52.47747,13.41089],[52.47774,13.41029],[52.47842,13.40914],[52.4789,13.40816],[52.47918,13.40745],[52.47956,13.40601],[52.47976,13.40456],[52.48021,13.39766]],[[52.47946,13.39337],[52.47897,13.39273],[52.47854,13.39235],[52.47575,13.39029],[52.47525,13.39001],[52.47488,13.3899]],[[52.47071,13.38965],[52.47129,13.38965],[52.47256,13.39025]],[[52.47142,13.41912],[52.47219,13.41843],[52.47279,13.41814],[52.47623,13.41719],[52.47646,13.41694],[52.47654,13.41665]],[[52.47331,13.41636],[52.47411,13.41605],[52.47649,13.41562]],[[52.47161,13.41717],[52.472,13.41799],[52.47231,13.41822],[52.47257,13.41823]],[[52.47378,13.38985],[52.47282,13.39012],[52.47214,13.3905],[52.4714,13.3911],[52.47076,13.39199]],[[52.47134,13.41603],[52.47161,13.41717]],[[52.48021,13.39766],[52.48025,13.39614],[52.48014,13.39526],[52.47987,13.39424],[52.47946,13.39337]],[[52.47137,13.41701],[52.47169,13.41699],[52.47236,13.41673]],[[52.47236,13.41673],[52.47331,13.41636]],[[52.47649,13.41562],[52.47659,13.41561]],[[52.47488,13.3899],[52.4744,13.38979]],[[52.4744,13.38979],[52.47378,13.38985]]],"boundary":[[[52.48258,13.40247],[52.48023,13.40156],[52.48009,13.40126],[52.48031,13.39763]],[[52.48031,13.39763],[52.48033,13.39584],[52.47995,13.39412],[52.4796,13.39335],[52.47894,13.39247],[52.47722,13.39118],[52.47717,13.38925],[52.47692,13.38926],[52.4769,13.38859],[52.4762,13.38865],[52.47616,13.38611]],[[52.47604,13.38633],[52.47603,13.38611],[52.47376,13.38605],[52.4736,13.38646],[52.47166,13.38642],[52.47166,13.38631],[52.47144,13.38639],[52.47144,13.3863],[52.47128,13.38629],[52.47014,13.3898],[52.46927,13.39184],[52.46938,13.39209],[52.46838,13.39371],[52.46699,13.39694],[52.46593,13.40086],[52.46567,13.40357],[52.46563,13.40543],[52.46602,13.40804],[52.46657,13.40997],[52.4662,13.41124],[52.46621,13.41193],[52.46672,13.41658],[52.46919,13.41605],[52.46944,13.4162],[52.47036,13.41754],[52.47078,13.42015],[52.47096,13.42037]],[[52.47096,13.42037],[52.47107,13.42053],[52.47183,13.42028],[52.47209,13.41977],[52.4765,13.41856],[52.47675,13.41824],[52.4778,13.41796],[52.47788,13.41764],[52.47776,13.41642],[52.47849,13.41622],[52.47905,13.41361]],[[52.47905,13.41361],[52.47839,13.41153],[52.47981,13.40921],[52.48103,13.40674],[52.48227,13.40728]]],"canopy":[[52.48036,13.38836],[52.48042,13.38842],[52.48046,13.38846],[52.48051,13.38851],[52.48065,13.38866],[52.48075,13.38876],[52.48085,13.38888],[52.48099,13.38905],[52.48108,13.38917],[52.48112,13.38923],[52.48125,13.3894],[52.48148,13.38976],[52.48157,13.3899],[52.48163,13.38999],[52.48173,13.39018],[52.48181,13.39033],[52.4819,13.3905],[52.48199,13.39067],[52.48209,13.39089],[52.48219,13.39111],[52.48226,13.39128],[52.4823,13.39139],[52.48232,13.39144],[52.48237,13.39155],[52.48241,13.39166],[52.48249,13.3919],[52.48258,13.39216],[52.48265,13.39238],[52.48267,13.39247],[52.4827,13.39255],[52.48272,13.39264],[52.48244,13.39285],[52.48246,13.39293],[52.48235,13.39302],[52.48229,13.39283],[52.48227,13.39275],[52.4822,13.39254],[52.48212,13.39229],[52.48205,13.39208],[52.48197,13.39187],[52.48189,13.39167],[52.48179,13.39144],[52.4817,13.39124],[52.4816,13.39104],[52.48144,13.39073],[52.48136,13.39058],[52.48127,13.39043],[52.48117,13.39026],[52.48106,13.3901],[52.48096,13.38995],[52.48085,13.38979],[52.48077,13.38969],[52.48069,13.38959],[52.48061,13.38949],[52.48053,13.3894],[52.48044,13.3893],[52.48035,13.3892],[52.48022,13.38907],[52.48009,13.38894],[52.48011,13.38887],[52.48016,13.38893],[52.48036,13.38836]]};
+const GATES = [
+  { id: 'columbia', name: 'Columbiadamm', lat: 52.48228, lon: 13.40724, note: 'Main gate on the north side, bus M43.' },
+  { id: 'tdamm', name: 'Tempelhofer Damm', dy: 24, lat: 52.47615, lon: 13.38611, note: 'Main gate on the west side, S and U Tempelhof.' },
+  { id: 'herrfurth', name: 'Herrfurthstraße', lat: 52.47667, lon: 13.41835, note: 'Main gate on the Neukölln side, Oderstraße.' },
+  { id: 'leine', name: 'Leinestraße', dy: 5, lat: 52.47239, lon: 13.41969, note: 'Side gate on Oderstraße, U Leinestraße.' },
+  { id: 'crash', name: 'Crash Gate', dy: 22, lat: 52.47096, lon: 13.42037, note: 'Gate on Oderstraße at the south-east corner.' }
+];
+const RELICS = [
+  { name: 'The first airport', lat: 52.4796, lon: 13.40636, text: 'Two boards for the 1923 airport. Its 104-metre hall stood here until the early 1950s.' },
+  { name: 'Parachute tower', lat: 52.47927, lon: 13.40193, text: 'A steel lattice frame once used for jump training. Fenced, look from the path.' },
+  { name: 'Firing range', lat: 52.47884, lon: 13.40296, text: 'Dated 1943, rebuilt around 1980 for the U.S. Air Force.' },
+  { name: 'Fire brigade plane', lat: 52.47759, lon: 13.40223, text: 'A Nord 262 the fire brigade used for evacuation drills from 1988 to 2008.' },
+  { name: 'Dog kennels', lat: 52.47774, lon: 13.40433, text: 'The stalls where the airport kept its service dogs.' },
+  { name: 'Ammunition bunker', lat: 52.47845, lon: 13.41207, text: 'A reinforced concrete block of about 50 square metres.' },
+  { name: 'Old weather station', lat: 52.47815, lon: 13.41269, text: 'Haus 104, a weather station until 1993, a community venue since 2023.' },
+  { name: 'Balloon hall', lat: 52.47858, lon: 13.41434, text: 'An octagonal hall from 1965 where weather balloons were filled.' },
+  { name: 'Community garden', lat: 52.47447, lon: 13.41689, text: 'Allmende-Kontor, raised beds on the old airfield since 2011.' },
+  { name: 'Windsock', lat: 52.47342, lon: 13.41533, text: 'One of the old wind indicators pilots checked on approach.' },
+  { name: 'DVOR beacon TOF', lat: 52.47303, lon: 13.40588, text: 'About 50 antennas from 1984 to 1986 that gave pilots a radio bearing.' },
+  { name: 'Airport reference point', lat: 52.4736, lon: 13.4017, text: 'The spot that fixed Tempelhof on an aviation chart.' },
+  { name: 'Weather station south', lat: 52.4675, lon: 13.40191, text: 'A Deutscher Wetterdienst site with records from 1948.' }
+];
+const LAT0 = 52.4835, LON0 = 13.3855, KX = 111320 * Math.cos(52.474 * Math.PI / 180), KY = 111320, S = 600 / 2440;
+const SPEED = 75, DWELL = 4, DETOUR = 1.15, SUNSET = 955, CLOSE = 1020;
+const px = (lat, lon) => [((lon - LON0) * KX * S), ((LAT0 - lat) * KY * S)];
+const metres = (a, b) => Math.hypot((a.lon - b.lon) * KX, (a.lat - b.lat) * KY) * DETOUR;
+const walk = (a, b) => metres(a, b) / SPEED;
+const hhmm = (m) => { m = Math.round(m); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+let gateId = 'columbia';
+const $ = (id) => document.getElementById(id);
+const svg = $('field');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+function path(line) { return line.map((p, i) => (i ? 'L' : 'M') + px(p[0], p[1]).map((v) => v.toFixed(1)).join(' ')).join(''); }
+
+function plan(gate, budget) {
+  let left = RELICS.map((r, i) => i);
+  let route = [];
+  let cur = gate, t = 0;
+  const nearestExit = (p) => GATES.reduce((best, g) => (walk(p, g) < walk(p, best) ? g : best), GATES[0]);
+  for (;;) {
+    let pick = -1, pickD = Infinity;
+    for (const i of left) {
+      const r = RELICS[i];
+      const d = walk(cur, r);
+      const need = t + d + DWELL + walk(r, nearestExit(r));
+      if (need <= budget && d < pickD) { pick = i; pickD = d; }
+    }
+    if (pick < 0) break;
+    t += pickD; route = route.concat([{ i: pick, arrive: t }]); t += DWELL;
+    cur = RELICS[pick]; left = left.filter((i) => i !== pick);
+  }
+  const exit = route.length ? nearestExit(cur) : gate;
+  t += route.length ? walk(cur, exit) : 0;
+  let dist = 0, prev = gate;
+  for (const s of route) { dist += metres(prev, RELICS[s.i]); prev = RELICS[s.i]; }
+  if (route.length) dist += metres(prev, exit);
+  return { route, exit, minutes: t, dist, left };
+}
+
+const DAY0 = 450, DAY1 = 1020, DX0 = 24, DX1 = 576;
+const tx = (m) => DX0 + (m - DAY0) / (DAY1 - DAY0) * (DX1 - DX0);
+const tm = (x) => Math.round((DAY0 + (x - DX0) / (DX1 - DX0) * (DAY1 - DAY0)) / 15) * 15;
+const clampT = (m) => Math.max(DAY0, Math.min(DAY1, m));
+let tIn = 810, tOut = 900;
+const day = $('day');
+function dEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || day).appendChild(e); return e; }
+function drawDay() {
+  day.innerHTML = '';
+  dEl('rect', { x: DX0, y: 34, width: DX1 - DX0, height: 18, rx: 9, fill: '#FFF3A6' });
+  dEl('rect', { x: tx(SUNSET), y: 34, width: DX1 - tx(SUNSET), height: 18, fill: '#9aa3a0' });
+  dEl('rect', { x: tx(tIn), y: 34, width: Math.max(2, tx(tOut) - tx(tIn)), height: 18, fill: '#1B5E20', opacity: 0.85 });
+  for (let h = 8; h <= 17; h++) {
+    const x = tx(h * 60);
+    dEl('line', { x1: x, x2: x, y1: 54, y2: 60, stroke: '#4b585c', 'stroke-width': 1.5 });
+    const t = dEl('text', { x, y: 74, 'font-size': 11, 'font-weight': 700, fill: '#3c4a50', 'text-anchor': 'middle' }); t.textContent = h + ':00';
+  }
+  const lab = dEl('text', { x: tx(SUNSET) + 4, y: 28, 'font-size': 11, 'font-weight': 700, fill: '#3c4a50' }); lab.textContent = 'sunset';
+  const cl = dEl('text', { x: DX1, y: 90, 'font-size': 11, 'font-weight': 800, fill: '#1B5E20', 'text-anchor': 'end' }); cl.textContent = 'gates shut 17:00';
+  [['in', tIn], ['out', tOut]].forEach(([which, m]) => {
+    const g = dEl('g', { class: 'hdl', tabindex: 0, role: 'slider', 'aria-label': which === 'in' ? 'Arrival time' : 'Leave time', 'aria-valuemin': DAY0, 'aria-valuemax': DAY1, 'aria-valuenow': m, 'aria-valuetext': hhmm(m) });
+    dEl('circle', { cx: tx(m), cy: 43, r: 12, fill: '#FFE600', stroke: '#1f2a2e', 'stroke-width': 2 }, g);
+    const t = dEl('text', { x: tx(m), y: 47, 'font-size': 9.5, 'font-weight': 800, fill: '#1f2a2e', 'text-anchor': 'middle' }, g); t.textContent = which;
+    const tt = dEl('text', { x: tx(m), y: 20, 'font-size': 12, 'font-weight': 800, fill: '#1f2a2e', 'text-anchor': 'middle' }, g); tt.textContent = hhmm(m);
+    g.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15 }[e.key];
+      if (!step) return; e.preventDefault(); setTime(which, (which === 'in' ? tIn : tOut) + step);
+      const again = [...day.querySelectorAll('.hdl')].find((n) => n.getAttribute('aria-label') === (which === 'in' ? 'Arrival time' : 'Leave time')); if (again) again.focus();
+    });
+  });
+}
+function setTime(which, m) {
+  m = clampT(m);
+  if (which === 'in') tIn = Math.min(m, tOut - 15); else tOut = Math.max(m, tIn + 15);
+  render();
+}
+function svgX(evt) { const r = day.getBoundingClientRect(); return (evt.clientX - r.left) / r.width * 600; }
+let dragging = null;
+day.addEventListener('pointerdown', (e) => {
+  const m = tm(svgX(e));
+  dragging = Math.abs(m - tIn) <= Math.abs(m - tOut) ? 'in' : 'out';
+  day.setPointerCapture(e.pointerId); setTime(dragging, m);
+});
+day.addEventListener('pointermove', (e) => { if (dragging) setTime(dragging, tm(svgX(e))); });
+day.addEventListener('pointerup', () => { dragging = null; });
+day.addEventListener('pointercancel', () => { dragging = null; });
+
+function drawBase() {
+  svg.innerHTML = '';
+  (GEO.boundary || []).forEach((l) => el('path', { d: path(l), fill: 'none', stroke: '#9fb28f', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+  (GEO.taxi || []).forEach((l) => el('path', { d: path(l), fill: 'none', stroke: '#c9cfc4', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  [...GEO.runwayN, ...GEO.runwayS].forEach((l) => el('path', { d: path(l), fill: 'none', stroke: '#6d7770', 'stroke-width': 10, 'stroke-linecap': 'butt' }));
+  if (GEO.canopy) el('path', { d: path(GEO.canopy), fill: 'none', stroke: '#8d6e63', 'stroke-width': 5 });
+
+}
+
+function drawLabels() {
+  const lab = (t, lat, lon, anchor) => { const [x, y] = px(lat, lon); const e = el('text', { x, y, class: 'base', 'font-size': 13, 'font-weight': 700, fill: '#3c4a50', 'text-anchor': anchor || 'start' }); e.textContent = t; };
+  lab('Northern runway 09L/27R', 52.4763, 13.3975);
+  lab('Southern runway 09R/27L', 52.4681, 13.3930);
+  lab('Terminal', 52.4797, 13.3905);
+}
+
+function render() {
+  const start = tIn, mins = tOut - tIn;
+  $('dayOut').textContent = hhmm(tIn) + ' to ' + hhmm(tOut);
+  drawDay();
+  const gate = GATES.find((g) => g.id === gateId);
+  $('mapTitle').textContent = 'Start: ' + gate.name;
+  const usable = mins;
+  const res = plan(gate, usable);
+  drawBase();
+  // route line
+  const pts = [gate, ...res.route.map((s) => RELICS[s.i]), res.exit].map((p) => [p.lat, p.lon]);
+  if (res.route.length) {
+    el('path', { d: path(pts), fill: 'none', stroke: '#1B5E20', 'stroke-width': 8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    el('path', { d: path(pts), fill: 'none', stroke: '#FFE600', 'stroke-width': 4.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  }
+  drawLabels();
+  const order = new Map(res.route.map((s, k) => [s.i, k + 1]));
+  RELICS.forEach((r, i) => {
+    const [x, y] = px(r.lat, r.lon);
+    const on = order.has(i);
+    const g = el('g', {});
+    el('circle', { cx: x, cy: y, r: on ? 10 : 6, fill: on ? '#1B5E20' : '#fff', stroke: on ? '#fff' : '#8a978c', 'stroke-width': 2 }, g);
+    if (on) { const t = el('text', { x, y: y + 4, class: 'n', 'font-size': 11, 'font-weight': 800, fill: '#fff', 'text-anchor': 'middle' }, g); t.textContent = order.get(i); }
+    const title = el('title', {}, g); title.textContent = r.name;
+  });
+  GATES.forEach((gt) => {
+    const [x, y] = px(gt.lat, gt.lon);
+    const sel = gt.id === gateId, ex = gt.id === res.exit.id;
+    const g = el('g', { class: 'gate', tabindex: 0, role: 'button', 'aria-pressed': sel ? 'true' : 'false', 'aria-label': 'Start at ' + gt.name });
+    el('circle', { class: 'ring', cx: x, cy: y, r: 16, fill: 'transparent', stroke: 'transparent' }, g);
+    el('rect', { x: x - 7, y: y - 7, width: 14, height: 14, transform: `rotate(45 ${x} ${y})`, fill: sel ? '#FFE600' : (ex ? '#C5E1A5' : '#fff'), stroke: '#1f2a2e', 'stroke-width': 2 }, g);
+    const t = el('text', { x: x + (x > 520 ? -12 : 12), y: y + (gt.dy || (y < 30 ? 20 : -11)), 'font-size': 13, 'font-weight': 800, fill: '#1f2a2e', 'text-anchor': x > 520 ? 'end' : 'start' }, g);
+    t.textContent = gt.name + (sel ? ' (in)' : ex ? ' (out)' : '');
+    const choose = () => { gateId = gt.id; render(); const again = [...svg.querySelectorAll('.gate')].find((n) => n.getAttribute('aria-label') === 'Start at ' + gt.name); if (again) again.focus(); };
+    g.addEventListener('click', choose);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+  });
+  // plan text
+  const end = start + res.minutes;
+  const n = res.route.length;
+  $('sum').innerHTML = n
+    ? `<div class="big">${n} relic${n > 1 ? 's' : ''}, ${(res.dist / 1000).toFixed(1)} km</div><p>In at <b>${gate.name}</b> at ${hhmm(start)}, out at <b>${res.exit.name}</b> at about <b>${hhmm(end)}</b>.</p>`
+    : `<div class="big">No relic fits</div><p>From ${gate.name} there is not enough time to reach a relic and get back out. Give it more minutes or come in earlier.</p>`;
+  const warn = $('warn');
+  let w = '';
+  if (end > SUNSET) w = 'You finish after sunset. The field has no lights, so give the far side less time or come in earlier.';
+  warn.textContent = w; warn.classList.toggle('hide', !w);
+  const ol = $('stops'); ol.innerHTML = '';
+  const li0 = document.createElement('li'); li0.innerHTML = `<span class="num g">in</span><div><h3>${gate.name}<span>${hhmm(start)}</span></h3><p>${gate.note}</p></div>`; ol.appendChild(li0);
+  res.route.forEach((s, k) => { const r = RELICS[s.i]; const li = document.createElement('li'); li.innerHTML = `<span class="num">${k + 1}</span><div><h3>${r.name}<span>${hhmm(start + s.arrive)}</span></h3><p>${r.text}</p></div>`; ol.appendChild(li); });
+  if (n) { const li = document.createElement('li'); li.innerHTML = `<span class="num g">out</span><div><h3>${res.exit.name}<span>${hhmm(end)}</span></h3><p>${res.exit.note}</p></div>`; ol.appendChild(li); }
+  $('missed').textContent = res.left.length ? 'Left out this time: ' + res.left.map((i) => RELICS[i].name).join(', ') + '.' : 'You reach every relic on my list.';
+}
+render();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
