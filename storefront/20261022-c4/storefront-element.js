@@ -51,7 +51,7 @@
   const asset = value => {
     if (['design2.js','storefront.css'].includes(value)) {
       const home = new URL(value, base);
-      home.searchParams.set('v','home-ux-20261212-v1');
+      home.searchParams.set('v','home-mobile-20261212-v1');
       return home.href;
     }
     if (['tree-configurator.js'].includes(value)) {

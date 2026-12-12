@@ -531,6 +531,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const desktopSrc=asset(media+(holiday?'holiday-20261210-desktop-1120.webp':'hero-desktop.webp?v=3'));
   const next=holiday?christmasDeadlines(now)[0]:null;
   const digitalFirst=holiday&&gifts&&!next;
+  const phoneTitle=digitalFirst?feature.digital:holiday&&de?'Weihnachtsgeschenke aus Berlin':copy.title;
+  const phoneFrame=de?'Ohne Rahmen':holiday?'Frame not included':'Frames not included';
   const day=next?.[de?'de':'en'];
   const dateLine=day?(de?`Deutschland · ${day[1]} bis ${day[0]} bestellen`:`Germany · Order ${day[1]} by ${day[0]}`):'';
   const giftLinks=holiday&&gifts?`<div class="d2-home-gift-links">
@@ -541,11 +543,11 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <figure class="d2-home-photo">
     <picture><source media="(max-width:740px)" srcset="${esc(mobileSrc)}" width="${holiday?700:780}" height="${holiday?300:700}">
      <img src="${esc(desktopSrc)}" alt="${esc(copy.alt)}" width="${holiday?1120:1600}" height="${holiday?700:900}" fetchpriority="high" decoding="async"></picture>
-    <figcaption>${esc(feature.frame)}</figcaption>
+    <figcaption><span class="home-wide">${esc(feature.frame)}</span><span class="home-phone">${esc(phoneFrame)}</span></figcaption>
    </figure>
    <div class="d2-home-copy">
-    <h1>${esc(copy.title)}</h1>
-    <a class="primary" data-d2-hero data-store-home-link="${digitalFirst?'digital-gifts':holiday?'gifts':'posters'}" href="${esc(href)}${digitalFirst?'#xg-email':''}">${esc(digitalFirst?feature.digital:copy.cta)}<span aria-hidden="true">→</span></a>
+    <h1><span class="home-wide">${esc(copy.title)}</span><span class="home-phone">${esc(phoneTitle)}</span></h1>
+    <a class="primary" data-d2-hero data-store-home-link="${digitalFirst?'digital-gifts':holiday?'gifts':'posters'}" href="${esc(href)}${digitalFirst?'#xg-email':''}"><span class="home-action-label">${esc(digitalFirst?feature.digital:copy.cta)}</span><span aria-hidden="true">→</span></a>
     ${giftLinks}
     ${this.d2homePrint(model)}
    </div>
@@ -571,14 +573,34 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <div class="d2-series-grid">${cards.join('')}</div>
   </section>`;
  };
- P.bwShopTrustBar=function(forceDe){
+ P.bwShopTrustBar=function(forceDe,phoneHome=false){
   const de=typeof forceDe==='boolean'?forceDe:this.campaignGerman();
   const items=de
    ?['In Berlin gestaltet · Walk of Berlin','Gratisversand in Deutschland','Klarna, PayPal & Karte']
    :['Designed in Berlin · Walk of Berlin','Free shipping in Germany','Klarna, PayPal & cards'];
   const label=de?'Versand ins Ausland':'International shipping';
   const info=de?'Tassen kosten in der übrigen EU 4,90 € Versand pro Bestellung. Nach Großbritannien und in die USA ist der Tassenversand kostenlos. Weitere Lieferländer und Ausnahmen stehen auf der Produktseite.':'Mugs ship for €4.90 per order to the rest of the EU and free to the UK and US. Check each product for destinations and exceptions.';
-  return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}<li><details><summary>${label}</summary><p>${info} <a href="https://app.berlinwalk.com/store-terms${de?'-de':''}#s5">${de?'Versanddetails':'Shipping details'}</a></p></details></li></ul></div>`;
+  const terms='https://app.berlinwalk.com/store-terms'+(de?'-de':'')+'#s5';
+  if(phoneHome){
+   // Read the same Berlin cutoffs as the gift guide. refreshGiftDates redraws both at rollover.
+   const now=Date.now(),dates=now<Date.parse(GIFT_GUIDE.festiveUntil)?christmasDeadlines(now):[];
+   const summary=dates.length?(de?'Versand & Bestellfristen':'Shipping & Christmas order dates'):(de?'Versand & Zahlung':'Shipping & payment');
+   let calendar='';
+   if(dates.length){
+    const gifts=this.navigation.STORE_MENU_DESIGN2.find(g=>g.id==='gifts');
+    const href=this.d2href(de?gifts.hrefDe:gifts.href);
+    const rows=dates.map(day=>{
+     const [date,group]=day[de?'de':'en'];
+     return `<div><dt>${esc(group[0].toUpperCase()+group.slice(1))}</dt><dd>${esc(date)}</dd></div>`;
+    }).join('');
+    calendar=`<p>${de?'Empfohlene Bestellfristen für Weihnachten in Deutschland':'Suggested order dates for Christmas in Germany'}</p><dl>${rows}</dl>
+     <p><a href="${esc(href)}#xg-delivery" data-store-home-link="delivery">${de?'Zum Geschenkefinder':'See the Christmas gift guide'}</a></p>`;
+   }
+   return `<div class="wrap home-shipping bw-raw"><details><summary>${ZALANDO_ICONS.truck}${summary}</summary>
+    <div><p>${de?'Kostenloser Standardversand in Deutschland.':'Free standard shipping in Germany.'}</p>${calendar}
+     <p>${esc(info)}</p><p><a href="${terms}">${esc(label)}</a></p><p>${esc(items[2])}</p></div></details></div>`;
+  }
+  return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}<li><details><summary>${label}</summary><p>${info} <a href="${terms}">${de?'Versanddetails':'Shipping details'}</a></p></details></li></ul></div>`;
  };
  P.d2homePicks=function(model,render){
   const items=['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>{
@@ -608,16 +630,18 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const de=this.campaignGerman();
   const gifts=this.navigation.STORE_MENU_DESIGN2.find(g=>g.id==='gifts');
   const categories=[
-   ['ys','Personalised','Persönlich',null],
-   ['ed-print-04-spaeti','Posters','Poster',this.storeHref('print')],
-   ['mug-kotti','Mugs','Tassen',MUG_HREF],
-   ['tote-berlin-in-pink','Tote bags','Stoffbeutel','https://www.walkofberlin.com/category/berlin-tote-bags'],
-   ['hoodie-berlin-uhr-sf500','Clothing','Kleidung',this.navigation.clothingHref()],
-   ['wc','Digital gifts','Digitales',(de?gifts.hrefDe:gifts.href)+'#xg-email']
+   ['ys','Personalised','Persönlich',null,de?'design2/home-print-de-160.webp':'design2/home-print-160.webp'],
+   ['ed-print-04-spaeti','Posters','Poster',this.storeHref('print'),'lcp-20261101/everyday-04-spaeti-480.webp'],
+   ['mug-kotti','Mugs','Tassen',MUG_HREF,'https://static.wixstatic.com/media/5a08a3_8dcae7cb8d6d4434affb7152dae84d68~mv2.jpg/v1/fit/w_320,h_320,q_85/file.jpg'],
+   ['tote-berlin-in-pink','Tote bags','Stoffbeutel','https://www.walkofberlin.com/category/berlin-tote-bags','lcp-20261119/tote-bags-20261124/berlin-in-pink-premium-tote-bag--natural-thumb.webp'],
+   ['hoodie-berlin-uhr-sf500','Clothing','Kleidung',this.navigation.clothingHref(),'lcp-20261119/hoodies-20261116/berlin-uhr-sf500-sand-480.webp'],
+   ['wc','Digital gifts','Digitales',(de?gifts.hrefDe:gifts.href)+'#xg-email','lcp-20261119/dl-world-clock-480.webp']
   ];
-  return `<nav class="wrap home-categories bw-raw" aria-label="${de?'Nach Kategorie einkaufen':'Shop by category'}">${categories.map(([id,en,dt,url])=>{
+  return `<nav class="wrap home-categories bw-raw" aria-label="${de?'Nach Kategorie einkaufen':'Shop by category'}">${categories.map(([id,en,dt,url,phone])=>{
    const cover=model.products.find(p=>p.id===id);
-   const inner=(cover?.image?this.d2homeThumb(cover):'')+'<span>'+esc(de?dt:en)+'</span>';
+   const src=phone.startsWith('https:')?phone:asset('assets/'+phone);
+   const thumb=cover?.image?this.d2homeThumb(cover):`<img alt="" width="96" height="96" loading="lazy" src="${esc(src)}">`;
+   const inner=`<picture data-cover="${id}"><source media="(max-width:740px)" srcset="${esc(src)}">${thumb}</picture><span>${esc(de?dt:en)}</span>`;
    return url?`<a href="${esc(this.d2href(url))}">${inner}</a>`:`<button type="button" data-home-personal>${inner}</button>`;
   }).join('')}</nav>`;
  };
@@ -682,6 +706,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);
   const tree=this.d2treeFeature(model);
   const shelves=`${this.d2homeCategories(model)}
+   ${this.bwShopTrustBar(undefined,true)}
    ${this.d2homeBudget(model)}
    <section class="home-personal" aria-labelledby="home-personal-title">
    <h2 tabindex="-1" class="wrap d2-section-title bw-raw" id="home-personal-title">${this.campaignGerman()?'Dein ganz persönliches Berlin':'Make Berlin personal'}</h2>
