@@ -146,8 +146,8 @@ const XMAS_HOODIE_TEXT = Object.freeze({
 const MUG_IDS = Object.freeze(['mug-kotti','mug-mauerpark','mug-wannsee','mug-gaerten-der-welt','mug-brandenburg-gate','mug-tiergarten']);
 const MUG_HREF = 'https://www.walkofberlin.com/category/berlin-mugs';
 const MUG_TEXT = Object.freeze({
-  en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'Berlin panoramas on white ceramic mugs, 325 ml, each with a coloured handle. Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.',more:'All mugs'},
-  de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Berliner Panoramen auf weißen Keramiktassen mit farbigem Henkel und 325 ml Fassungsvermögen. Auf Bestellung gefertigt. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU.',more:'Alle Tassen'}
+  en:{title:'For their morning coffee',homeTitle:'Berlin mugs',text:'325 ml ceramic mugs. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU per order.',more:'All mugs'},
+  de:{title:'Für ihren Morgenkaffee',homeTitle:'Berlin-Tassen',text:'Keramiktassen mit 325 ml. Kostenloser Versand nach Deutschland, Großbritannien und in die USA, 4,90 € in die übrige EU (pro Bestellung).',more:'Alle Tassen'}
 });
 // Your Berlin Tree card picture (4 Dec 2026): the product's own 3:4 example print, English (Anton 1995) or the German one (tree/assets/example.jpg, copied).
 const treeSample=de=>de?'berlin-tree-card-de.jpg':'berlin-tree-card.jpg';
@@ -266,7 +266,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const line=(label,p)=>Number.isFinite(p?.priceCents)?`<span class="d2-price-line"><span class="d2-price-label">${esc(label)}</span> ${this.campaignPrice(p).replace(/^(Ab|From) /,m=>m.toLowerCase())}</span>`:'';
   if(format!=='all')return line(this.d2text(format==='digital'?'Digital file':'Printed poster'),product);
   const [print,file]=isDigital(product)?[twin,product]:[product,twin];
-  return `<span class="d2-price-pair">${line(this.d2text('Poster'),print)}${line(this.d2text('File'),file)}</span>`;
+  return `<span class="d2-price-pair">${line(this.d2text('Poster'),print)}${line('Download',file)}</span>`;
  };
  const posterOptions=P.posterOptions;P.posterOptions=function(product,pack){const html=posterOptions.call(this,product,pack);if(!this.campaignGerman()||product.group!=='apparel')return html;const t=document.createElement('template');t.innerHTML=html;for(const option of t.content.querySelectorAll('[data-poster-option=Color] option'))option.textContent=colorName(option.value,true);return t.innerHTML;};
  P.d2moneyEn=function(currency,value){const code=String(currency||'EUR').toUpperCase();return ({EUR:'€',USD:'$',GBP:'£'}[code]||code+' ')+Number(value).toFixed(2);};   // English prices: euro sign first, like the cart and the poster cards ("€59.90"); 30 Nov 2026 round 2: tees and hoodies said "EUR 59.90"
@@ -328,7 +328,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(!ready&&product.source!=='external'){
    // The loading box reserves the same lines as the finished card (1 Dec 2026: a poster with a twin or a fixed format has the two-line "Poster / File" price, the box had one grey line, +25 px per card row): label words are not prices, every amount stays a grey block.
    const grey='<span class="sk-block sk-price"></span>',line=label=>`<span class="d2-price-line"><span class="d2-price-label">${esc(this.d2text(label))}</span> ${grey}</span>`;
-   price=poster&&format==='all'&&twin?`<span class="d2-price-pair">${line('Poster')}${line('File')}</span>`:poster&&format!=='all'?line(format==='digital'?'Digital file':'Printed poster'):grey;
+   price=poster&&format==='all'&&twin?`<span class="d2-price-pair">${line('Poster')}${line('Download')}</span>`:poster&&format!=='all'?line(format==='digital'?'Digital file':'Printed poster'):grey;
   }
   else if(poster&&(format!=='all'||twin))price=this.d2posterPrice(product,twin,format);
   else if(Number.isFinite(product.priceCents)){
@@ -336,8 +336,12 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    else if(merged)price=this.campaignGerman()?'ab '+new Intl.NumberFormat('de-DE',{style:'currency',currency:product.currency}).format(product.priceCents/100):'From '+this.d2moneyEn(product.currency,product.priceCents/100);
    else price=this.campaignPrice(product);
   }
+  const mug=product.group==='berlin-mugs', paired=poster&&format==='all'&&twin;
+  const mugName=mug?p.name.replace(/(?: Berlin Ceramic Mug| [–-] Berliner Keramiktasse)\s*[-–].*$/i,'').trim():'';
+  const shortName=mug&&mugName!==p.name?(this.campaignGerman()?'Tasse '+mugName:mugName+' mug'):p.name;
+  const summary=mug?'':`<span class="place">${esc(p.place)}</span>${poster&&(format!=='all'||paired)?'':`<span class="type">${esc(type)}</span>`}`;
   const external=product.source==='external'?'d2-external '+(product.id.startsWith('np-')?'d2-paper-cover':product.id.startsWith('gd-')?'d2-green-cover':'d2-dark-cover'):'';
-  return `<article class="${feature?'feature':'card'} d2-card ${external} bw-raw" data-product="${esc(product.id)}" ${apparel&&ready?'data-d2-apparel-ready':''}>${tile}<div class="${feature?'feature-copy':'card-copy'}"><a class="product-name"${href?` href="${esc(href)}"`:''}>${esc(p.name)}</a><span class="place">${esc(p.place)}</span>${poster&&format!=='all'?'':`<span class="type">${esc(type)}</span>`}${this.d2swatches(product,color,ready)}<div class="card-bottom"><span class="price">${price}</span>${href?`<a class="d2-card-link sr-only" href="${esc(href)}">${esc(this.d2text('View design'))}: ${esc(p.name)}</a>`:''}</div></div></article>`;
+  return `<article class="${feature?'feature':'card'} d2-card ${external} bw-raw" data-product="${esc(product.id)}" ${apparel&&ready?'data-d2-apparel-ready':''}>${tile}<div class="${feature?'feature-copy':'card-copy'}"><a class="product-name"${href?` href="${esc(href)}"`:''}>${esc(shortName)}</a>${summary}${this.d2swatches(product,color,ready)}<div class="card-bottom"><span class="price">${price}</span>${href?`<a class="d2-card-link sr-only" href="${esc(href)}">${esc(this.d2text('View design'))}: ${esc(p.name)}</a>`:''}</div></div></article>`;
  };
  P.skeletonCard=function(p,feature=false,format='all'){
   const before=this.d2Loading;
@@ -355,31 +359,34 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   return `<nav class="d2-collections bw-raw" aria-label="${esc(this.d2text('Collections'))}">${links.join('')}</nav>`;
  };
  P.d2personal=function(model){
-  const streetLabel='Find your street';
-  // 1 Dec 2026: the house poster (What These Walls Have Seen) is the third personal card; four cards sit two by two (one column on phones, equal heights).
+  const streetLabel='Find your street',de=this.campaignGerman();
+  // Keep the calendar conditional on the live catalog. The sign follows the aerial prints.
   const products=[['ys',streetLabel],['ys1979',streetLabel],['yshouse','Find your house'],['dein-berlin-2027','Make your calendar']];
   const live=id=>model.products.some(p=>p.id===id&&!p.unavailable&&p.priceCents>0&&p.productUrl);
-  const show1979=live('ys1979'),showHouse=live('yshouse'),count=1+Number(show1979)+Number(showHouse)+Number(model.products.some(p=>p.id==='dein-berlin-2027'));
+  if(live('berlin-street-sign'))products.push(['berlin-street-sign',de?'Schild gestalten':'Design your sign']);
+  const count=products.filter(([id])=>live(id)).length;
   const style=count===4?`<style>
    @media(max-width:740px){:host([design2]) .d2-personal-grid.d2-personal-four{grid-auto-rows:1fr}}
-  </style>`:show1979?`<style>
+  </style>`:count===3?`<style>
    @media(min-width:1100px){:host([design2]) .d2-personal-grid.d2-personal-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
    @media(max-width:740px){:host([design2]) .d2-personal-grid.d2-personal-three{grid-auto-rows:1fr}}
   </style>`:'';
   const cards=products.map(([id,label])=>{
    const p=model.products.find(item=>item.id===id);
-   if(!p||(id==='ys1979'&&!show1979)||(id==='yshouse'&&!showHouse))return '';
+   if(!p||!live(id))return '';
+   const names={ys:de?'Deine Straße um 1928':'Your street in 1928',ys1979:de?'West-Berlin 1979':'West Berlin in 1979',yshouse:de?'Dein Haus im Wandel':'Your house over time','berlin-street-sign':de?'Dein Straßenschild':'Your street sign'};
+   const captions={ys:de?'Deine Adresse damals und heute':'Your address then and now',ys1979:de?'Deine Straße aus der Luft':'Your street from above',yshouse:de?'Ein Haus, vier Aufnahmen':'One house, four images','berlin-street-sign':de?'Dein Name auf Aluminium':'Your name on aluminium'};
    const item=this.d2product(p),href=esc(item.productUrl);
    const img=this.image(id==='dein-berlin-2027'?{...item,image:'design2/calendar-cover.webp?v=1'}:id==='yshouse'?{...item,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:item);   // the 3:4 sample print, not the square card picture
    const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
    return `<article class="d2-personal-card bw-raw" data-product="${esc(id)}">
     <a class="d2-sample" href="${href}"><img src="${esc(img)}"${this.cardSrcset?.(img)||''} alt="${esc(item.alt||item.name)}" width="600" height="600" loading="lazy"></a>
-    <div><h2><a href="${href}">${esc(item.name)}</a></h2>${id==='ys1979'?'':`<p>${esc(item.place)}</p>`}
-     <span class="price">${price}</span><a class="outline" href="${href}">${esc(this.d2text(label))}</a>
+    <div><h2><a href="${href}">${esc(names[id]||item.name)}</a></h2><p>${esc(captions[id]||item.place)}</p>
+     <span class="price">${price}</span><a class="outline" href="${href}">${esc(id==='berlin-street-sign'?label:this.d2text(label))}</a>
     </div>
    </article>`;
   }).join('');
-  return `${style}<section class="wrap d2-personal"><h2 class="sr-only">${esc(this.d2text('Personal Berlin gifts'))}</h2><div class="d2-personal-grid${count===4?' d2-personal-four':show1979?' d2-personal-three':''}">${cards}</div></section>`;
+  return `${style}<section class="wrap d2-personal"><div class="d2-personal-grid${count===4?' d2-personal-four':count===3?' d2-personal-three':''}">${cards}</div></section>`;
  };
  // 4 Dec 2026 (Yusuf: "store ana sayfaya ... bu ürün feature olsun"): Your Berlin Tree as one wide featured card above the four personal cards
  // (picture left, text right; one column on phones). Its own block, so the two-by-two grid and its equal heights stay as they were.
@@ -522,9 +529,13 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const media='assets/design2/';
   const mobileSrc=asset(media+(holiday?'holiday-20261210-mobile-700.webp':'hero-mobile.webp?v=3'));
   const desktopSrc=asset(media+(holiday?'holiday-20261210-desktop-1120.webp':'hero-desktop.webp?v=3'));
+  const next=holiday?christmasDeadlines(now)[0]:null;
+  const digitalFirst=holiday&&gifts&&!next;
+  const day=next?.[de?'de':'en'];
+  const dateLine=day?(de?`Deutschland · ${day[1]} bis ${day[0]} bestellen`:`Germany · Order ${day[1]} by ${day[0]}`):'';
   const giftLinks=holiday&&gifts?`<div class="d2-home-gift-links">
-   ${christmasDeadlines(now).length?`<a href="${esc(href)}#xg-delivery" data-store-home-link="delivery">${esc(feature.delivery)}</a>`:''}
-   <a href="${esc(href)}#xg-email" data-store-home-link="digital-gifts">${esc(feature.digital)}</a>
+   ${next?`<a href="${esc(href)}#xg-delivery" data-store-home-link="delivery">${esc(dateLine)} →</a>`:''}
+   ${digitalFirst?`<a href="${esc(href)}" data-store-home-link="gifts">${esc(copy.cta)}</a>`:`<a href="${esc(href)}#xg-email" data-store-home-link="digital-gifts">${esc(feature.digital)}</a>`}
   </div>`:'';
   return `<section class="wrap d2-home-hero d2-hero${holiday?' d2-hero-holiday':''} bw-raw" data-gift-dates="${holiday?christmasDeadlines(now).length:-1}" lang="${de?'de':'en'}">
    <figure class="d2-home-photo">
@@ -534,7 +545,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    </figure>
    <div class="d2-home-copy">
     <h1>${esc(copy.title)}</h1>
-    <a class="primary" data-d2-hero data-store-home-link="${holiday?'gifts':'posters'}" href="${esc(href)}">${esc(copy.cta)}<span aria-hidden="true">→</span></a>
+    <a class="primary" data-d2-hero data-store-home-link="${digitalFirst?'digital-gifts':holiday?'gifts':'posters'}" href="${esc(href)}${digitalFirst?'#xg-email':''}">${esc(digitalFirst?feature.digital:copy.cta)}<span aria-hidden="true">→</span></a>
     ${giftLinks}
     ${this.d2homePrint(model)}
    </div>
@@ -563,9 +574,11 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.bwShopTrustBar=function(forceDe){
   const de=typeof forceDe==='boolean'?forceDe:this.campaignGerman();
   const items=de
-   ?['In Berlin gestaltet · Walk of Berlin','Kostenloser Versand (DE, EU, UK & USA)','Klarna, PayPal & Karte']
-   :['Designed in Berlin · Walk of Berlin','Free shipping (Germany, EU, UK & US)','Klarna, PayPal & cards'];
-  return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
+   ?['In Berlin gestaltet · Walk of Berlin','Gratisversand in Deutschland','Klarna, PayPal & Karte']
+   :['Designed in Berlin · Walk of Berlin','Free shipping in Germany','Klarna, PayPal & cards'];
+  const label=de?'Versand ins Ausland':'International shipping';
+  const info=de?'Tassen kosten in der übrigen EU 4,90 € Versand pro Bestellung. Nach Großbritannien und in die USA ist der Tassenversand kostenlos. Weitere Lieferländer und Ausnahmen stehen auf der Produktseite.':'Mugs ship for €4.90 per order to the rest of the EU and free to the UK and US. Check each product for destinations and exceptions.';
+  return `<div class="wrap bw-shop-trust bw-raw" data-bw-shop-trust role="note"><ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}<li><details><summary>${label}</summary><p>${info} <a href="https://app.berlinwalk.com/store-terms${de?'-de':''}#s5">${de?'Versanddetails':'Shipping details'}</a></p></details></li></ul></div>`;
  };
  P.d2homePicks=function(model,render){
   const items=['berlin-after-dark','room-to-breathe','berlin-clocks'].flatMap(id=>{
@@ -584,15 +597,97 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    </section>`).join('')}</div>
   </section>`;
  };
+ // Small images from the existing product catalog. Reuse the storefront's sized copies.
+ P.d2homeThumb=function(product){
+  const source=this.thumbnailMedia(this.d2product(product).image);
+  const src=source.startsWith('https://static.wixstatic.com/media/')&&!source.includes('/v1/')
+   ?source+'/v1/fit/w_240,h_240,q_85/file.jpg':source;
+  return `<img alt="" width="96" height="96" loading="lazy" decoding="async" src="${esc(src)}"${(this.cardSrcset?.(src)||'').replace(/sizes="[^"]*"/,'sizes="96px"')}>`;
+ };
+ P.d2homeCategories=function(model){
+  const de=this.campaignGerman();
+  const gifts=this.navigation.STORE_MENU_DESIGN2.find(g=>g.id==='gifts');
+  const categories=[
+   ['ys','Personalised','Persönlich',null],
+   ['ed-print-04-spaeti','Posters','Poster',this.storeHref('print')],
+   ['mug-kotti','Mugs','Tassen',MUG_HREF],
+   ['tote-berlin-in-pink','Tote bags','Stoffbeutel','https://www.walkofberlin.com/category/berlin-tote-bags'],
+   ['hoodie-berlin-uhr-sf500','Clothing','Kleidung',this.navigation.clothingHref()],
+   ['wc','Digital gifts','Digitales',(de?gifts.hrefDe:gifts.href)+'#xg-email']
+  ];
+  return `<nav class="wrap home-categories bw-raw" aria-label="${de?'Nach Kategorie einkaufen':'Shop by category'}">${categories.map(([id,en,dt,url])=>{
+   const cover=model.products.find(p=>p.id===id);
+   const inner=(cover?.image?this.d2homeThumb(cover):'')+'<span>'+esc(de?dt:en)+'</span>';
+   return url?`<a href="${esc(this.d2href(url))}">${inner}</a>`:`<button type="button" data-home-personal>${inner}</button>`;
+  }).join('')}</nav>`;
+ };
+ // A selection per budget, never a hard-coded price. Only show eligible products
+ // in the current currency, with the same starting price as the rest of the shop.
+ P.d2homeBudget=function(model){
+  const de=this.campaignGerman();
+  const choices=[
+   ['ed-digital-04-spaeti','Späti · Download'],['dl-world-clock','World Clock · Download','Weltzeituhr · Download'],
+   ['ed-digital-01-tempelhof','Tempelhof · Download'],['dl-tempelhofer-feld-kites','Kites · Download','Drachen · Download'],
+   ['mug-kotti','Kotti mug','Tasse Kotti'],['mug-mauerpark','Mauerpark mug','Tasse Mauerpark'],
+   ['shirt-tempelhof-classic','Tempelhof T-shirt','Tempelhof T-Shirt'],['mug-wannsee','Wannsee mug','Tasse Wannsee'],
+   ['ys','Your street in 1928','Deine Straße um 1928'],['tote-berlin-in-pink','Berlin in Pink tote','Stoffbeutel Berlin in Pink'],
+   ['wc','World Clock poster','Poster Weltzeituhr'],['ys1979','West Berlin 1979'],
+   ['berlin-tree-poster','Your Berlin Tree','Dein Berliner Baum'],['berlin-street-sign','Your street sign','Dein Straßenschild'],
+   ['hoodie-berlin-uhr-sf500','Berlin-Uhr hoodie','Berlin-Uhr Hoodie'],['hoodie-tempelhof-sf500','Tempelhof hoodie','Tempelhof Hoodie']
+  ];
+  const picks=choices.flatMap(([id,en,dt])=>{
+   const p=model.products.find(p=>p.id===id);
+   if(!p||p.unavailable||p.inStock===false||p.currency!=='EUR'||!p.productUrl||!p.image||!(p.priceCents>0)||p.fulfilment?.cartEligible===false)return [];
+   return [{p,title:de&&dt?dt:en}];
+  });
+  const panels=[10,25,40,Infinity].flatMap(limit=>{
+   const eligible=picks.filter(({p})=>limit===Infinity?p.priceCents>=4000:p.priceCents<limit*100);
+   const sorted=eligible.sort((a,b)=>b.p.priceCents-a.p.priceCents).slice(0,4);
+   if(!sorted.length)return [];
+   const label=limit===Infinity?(de?'Ab 40 €':'€40+'):(de?'Unter '+limit+' €':'Under €'+limit);
+   const cards=sorted.map(({p,title})=>{
+    const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
+    return `<a href="${esc(this.d2product(p).productUrl)}">${this.d2homeThumb(p)}<span>${esc(title)}<strong>${price}</strong></span></a>`;
+   }).join('');
+   return [{limit,label,cards}];
+  });
+  if(!panels.length)return '';
+  const active=panels.some(o=>o.limit===this.homeBudget)?this.homeBudget:panels.find(o=>o.limit===25)?.limit||panels[0].limit;
+  return `<section class="wrap home-budget bw-raw" aria-labelledby="home-budget-title">
+   <h2 class="d2-section-title" id="home-budget-title">${de?'Geschenke nach Budget':'Gifts by budget'}</h2>
+   <div role="group" aria-labelledby="home-budget-title">${panels.map(({label,limit},i)=>`<button type="button" data-budget="${i}" data-limit="${limit}" aria-pressed="${active===limit}">${esc(label)}</button>`).join('')}</div>
+   <div aria-live="polite">${panels.map(({limit,cards},i)=>`<div data-picks="${i}" ${active===limit?'':'hidden'}>${cards}</div>`).join('')}</div>
+   <small>${de?'Auswahl nach Einstiegspreis, ggf. zzgl. Versand.':'Selected gifts by starting price, before any shipping fees.'}</small>
+  </section>`;
+ };
+ // The separate Wix category FAQ only serves English URLs.
+ P.d2homeFaq=function(){
+  if(!this.campaignGerman())return '';
+  const questions=[
+   ['Wird erst nach der Bestellung gedruckt?', 'Ja. Meine Produktionspartner drucken Poster, Kalender, T-Shirts, Hoodies und Stoffbeutel auf Bestellung. Digitale Poster lädst du herunter und druckst sie selbst.'],
+   ['Wohin lieferst du und was kostet der Versand?', 'Ich liefere nach Deutschland, in die übrige EU, nach Großbritannien und in die USA. Der Standardversand ist dort in der Regel kostenlos. Für Tassen zahlst du in den übrigen EU-Ländern 4,90 € pro Bestellung, in Großbritannien und den USA nichts. Den persönlichen Kalender „Dein Berlin 2027“ verschicke ich nicht in die USA. Weitere Ausnahmen findest du beim Produkt und in den Shop-AGB.'],
+   ['Wie lange dauert die Lieferung?', 'Die Produktion ist in der Lieferzeit enthalten. In Deutschland brauchen Standardposter und Kalender meist 3 bis 6 Werktage, Kleidung und Stoffbeutel 5 bis 10. Standardposter brauchen in den meisten anderen EU-Ländern, in Großbritannien und in den USA 3 bis 10 Werktage. Für personalisierte Produkte gelten eigene Zeiten. Schau vor der Bestellung auf die jeweilige Produktseite.'],
+   ['Kann ich meine Bestellung widerrufen?', 'Bei Standardware hast du als Verbraucher 14 Tage ab Erhalt der letzten Ware Zeit für den Widerruf. Die Rücksendung zahlst du. Für individuell angefertigte Produkte gilt das Widerrufsrecht in der Regel nicht. Deine Rechte bei Mängeln bleiben bestehen. Für druckbare Dateien gelten 14 Tage ab Vertragsschluss.'],
+   ['Welche Größen gibt es bei T-Shirts und Hoodies?', 'Unisex-Modelle gibt es von S bis 3XL. Auf der Produktseite findest du die verfügbaren Größen, Farben und Maße. Vergleiche sie mit einem Kleidungsstück, das dir gut passt.'],
+   ['Gibt es einen Geschenkgutschein?', 'Ja, für „Deine Berliner Straße um 1928“ als Poster oder digitale Datei. Du bekommst den Code und eine Karte zum Ausdrucken per E-Mail, meist innerhalb einer Stunde, spätestens 24 Stunden nach der Zahlung. Du kannst ihn bis zum 31. Dezember des dritten Jahres nach dem Kaufjahr einlösen.']
+  ];
+  return `<section class="wrap home-faq bw-raw" lang="de" aria-labelledby="home-faq-title"><h2 class="d2-section-title" id="home-faq-title">Fragen vor der Bestellung</h2>
+   <div>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+   <p><a href="https://app.berlinwalk.com/store-terms-de">Shop-AGB</a> · <a href="https://app.berlinwalk.com/store-withdrawal-de">Widerrufsbelehrung</a></p></section>`;
+ };
  P.d2home=function(model){
   const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);
   const all=model.getCategoryView('print')?.products||[];
   const picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean);
   const posters=[...picked,...all.filter(p=>!picked.includes(p))].slice(0,8);
   const tree=this.d2treeFeature(model);
-  const shelves=`${this.d2posterSeries(model)}
+  const shelves=`${this.d2homeCategories(model)}
+   ${this.d2homeBudget(model)}
+   <section class="home-personal" aria-labelledby="home-personal-title">
+   <h2 tabindex="-1" class="wrap d2-section-title bw-raw" id="home-personal-title">${this.campaignGerman()?'Dein ganz persönliches Berlin':'Make Berlin personal'}</h2>
    ${tree?`<section class="wrap d2-personal d2-home-tree" aria-label="${esc(this.d2text('Your Berlin Tree'))}">${tree}</section>`:''}
-   ${this.d2homePicks(model,render)}${this.d2personal(model)}
+   ${this.d2personal(model)}</section>
+   ${this.d2posterSeries(model)}${this.d2homePicks(model,render)}
    ${this.d2xmas(model)}${this.d2mugs(model)}${this.d2BabyTees(model)}${this.d2clothing(model)}
    <section class="wrap d2-shelf">${this.d2collections()}${this.d2bwShelfLine(posters)}
     <div class="grid category-grid d2-grid">${posters.map(render).join('')}</div>
@@ -600,7 +695,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <section class="wrap d2-shelf"><h2 class="d2-section-title bw-raw">${esc(this.d2text('Explore Berlin'))}</h2>
     ${this.d2languageNote()}<div class="d2-explore">${['trio','gd-trip-planner','gd-landmarks'].map(id=>model.products.find(p=>p.id===id)).filter(Boolean).map(render).join('')}</div>
    </section>
-   <p class="wrap d2-delivery bw-raw">${esc(this.d2text(POSTER_DELIVERY_SHORT))}</p>${this.credits()}`;
+   ${this.d2homeFaq()}${this.credits()}`;
   // With the styles still loading, native lazy loading can discover distant cards as if they were all above the fold.
   // Reserve the existing card layout, then give shelf images their URLs when they approach the viewport.
   const deferred=shelves.replace(/<img\b[^>]*\bloading="lazy"[^>]*>/g,markup=>markup
@@ -815,6 +910,18 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  };
  P.d2closeMenus=function(focus=false){this.shadowRoot.querySelectorAll('[data-d2-group][aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');this.shadowRoot.getElementById(b.getAttribute('aria-controls')).hidden=true;if(focus)b.focus();});};
  P.click=function(event){const el=event.target;
+ if(el.closest?.('[data-home-personal]')){
+  const heading=this.shadowRoot.getElementById('home-personal-title');
+  heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start'});return;
+ }
+ const budget=el.closest?.('[data-budget]');
+ if(budget){
+  const area=budget.closest('.home-budget');
+  this.homeBudget=Number(budget.dataset.limit);
+  for(const button of area.querySelectorAll('[data-budget]'))button.setAttribute('aria-pressed',String(button===budget));
+  for(const panel of area.querySelectorAll('[data-picks]'))panel.hidden=panel.dataset.picks!==budget.dataset.budget;
+  return;
+ }
  const swatch=el.closest?.('[data-d2-color]');
  if(swatch){
   const loading=swatch.closest('.skeleton'),surface=loading||swatch.closest('.surface');

@@ -49,6 +49,11 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if (['design2.js','storefront.css'].includes(value)) {
+      const home = new URL(value, base);
+      home.searchParams.set('v','home-ux-20261212-v1');
+      return home.href;
+    }
     if (['tree-configurator.js'].includes(value)) {
       const treePicksAsset = new URL(value, base);
       treePicksAsset.searchParams.set('v', 'tree-picks-20261211-v1');
@@ -2198,8 +2203,8 @@
       const de = this.cartGerman();
       const digital = !skeleton && this.digitalOnly();
       const metaLine = de
-        ? `${digital ? 'Sofort-Download / E-Mail-Versand' : 'Kostenloser Versand (DE, EU, UK & USA)'} · Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`
-        : `${digital ? 'Digital delivery by email' : 'Free shipping (Germany, EU, UK & US)'} · Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`;
+        ? `${digital ? 'Sofort-Download / E-Mail-Versand' : 'Gratisversand in Deutschland · Tassen in die übrige EU 4,90 € pro Bestellung'} · Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`
+        : `${digital ? 'Digital delivery by email' : 'Free shipping in Germany · Mugs to the rest of the EU €4.90 per order'} · Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>`;
       return `<div class="bw-cart-trust${compact ? ' bw-cart-trust-compact' : ''} bw-raw" data-bw-cart-trust><div class="bw-cart-pay"><strong>${de ? 'Sichere Zahlung' : 'Secure checkout'}</strong><div class="bw-payment-marks">${this.bwPaymentChips(de)}</div></div><p class="bw-cart-meta">${metaLine}</p></div>`;
     }
     lineLegalNotice(line) {

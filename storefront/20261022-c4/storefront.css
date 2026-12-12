@@ -2011,3 +2011,56 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 @media (min-width:361px) and (max-width:740px) {
   :host([design2]) .d2-home-photo picture { aspect-ratio:2.33; }
 }
+
+/* Store home, 12 December 2026. Category pictures, price selections and decision help. */
+:host([design2]) .home-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-block:22px}
+:host([design2]) .home-categories :is(a,button){border:1px solid #d8dcd2;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-width:0;background:#fff;color:var(--green);padding:10px 4px;cursor:pointer;text-decoration:none;font:600 16px/1.3 "Space Grotesk",sans-serif}
+:host([design2]) .home-categories img,:host([design2]) .home-budget img{width:88px;height:88px;object-fit:contain;display:block}
+:host([design2]) :is(.home-budget,.home-categories) :is(a,button):hover{border-color:var(--green);text-decoration:underline;text-underline-offset:3px}
+:host([design2]) :is(.home-budget,.home-categories,.home-faq,.bw-shop-trust) :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+:host([design2]) .home-budget{padding-block:10px 28px}
+:host([design2]) .home-budget [role=group]{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+:host([design2]) .home-budget button{min-height:44px;padding:7px 18px;font:inherit;font-weight:600;background:white;color:var(--green);border:1px solid #aeb9ac;border-radius:30px;cursor:pointer}
+:host([design2]) .home-budget button[aria-pressed=true]{color:white;background:var(--green)}
+:host([design2]) .home-budget [data-picks][hidden]{display:none}
+:host([design2]) .home-budget [data-picks]:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:host([design2]) .home-budget a{min-width:0;padding:12px 8px;display:flex;align-items:center;gap:12px;border:1px solid transparent;text-decoration:none;color:var(--green);background:#edeee6;border-radius:8px;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+:host([design2]) .home-budget strong{display:block;margin-top:5px}
+:host([design2]) .home-budget small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+:host([design2]) #home-personal-title{scroll-margin-top:124px;margin-block:12px 0}
+:host([design2]) .home-personal .d2-personal{padding-block:16px 0}
+:host([design2]) .home-personal .d2-tree-feature{margin-bottom:0}
+:host([design2]) .home-faq{padding-block:28px 44px}
+:host([design2]) .home-faq>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:18px}
+:host([design2]) .home-faq details{background:white;border:1px solid #d8dcd2;padding:0 16px;border-radius:10px}
+:host([design2]) .home-faq summary{font:600 16px/1.4 "Space Grotesk",sans-serif;cursor:pointer;padding:16px 30px 16px 0}
+:host([design2]) .home-faq p{line-height:1.55;margin:10px 0 16px}
+:host([design2]) .bw-shop-trust details{border:0}
+:host([design2]) .bw-shop-trust summary:after{top:50%;transform:translateY(-50%);font-size:17px}
+:host([design2]) .bw-shop-trust summary{font:inherit;min-height:36px;padding:8px 22px 8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+:host([design2]) .bw-shop-trust details p{max-width:70ch;font-size:14px;line-height:1.5;margin:6px 0}
+:host([design2]) .bw-shop-trust li:has(details[open]){flex-basis:100%}
+:host([design2]) .d2-home-gift-links a{font-size:15px}
+:host([design2]) .d2-home-gift-links [data-store-home-link=delivery]{font-weight:600}
+@media(max-width:1000px){
+ :host([design2]) .home-budget [data-picks]:not([hidden]){grid-template-columns:1fr 1fr}
+ :host([design2]) .home-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media(max-width:740px){
+ :host([design2]) .home-categories{padding-block:14px}
+ :host([design2]) .home-categories img{width:64px;height:64px}
+ :host([design2]) .home-categories :is(a,button){font-size:14px;padding:8px 2px;gap:5px}
+ :host([design2]) .home-budget [role=group]{display:grid;grid-template-columns:1fr 1fr}
+ :host([design2]) .home-budget button{font-size:15px;padding-inline:5px}
+ :host([design2]) .home-budget a{flex-direction:column;justify-content:flex-start;text-align:center;padding:10px 6px;font-size:15px;gap:8px}
+ :host([design2]) .home-faq>div{grid-template-columns:1fr}
+ :host([design2]) .d2-home-copy .primary{white-space:normal}
+ :host([design2]) .bw-shop-trust li{font-size:13px}
+}
+@media(max-width:360px){
+ :host([design2]) .home-categories :is(a,button){font-size:12px}
+}
+
+:host([design2]) :is(.home-budget,.home-personal,.home-faq) .d2-section-title{font-family:var(--head);font-weight:400;letter-spacing:0;text-wrap:balance}
+:host([design2]) .home-faq details[open] summary{border-bottom:1px solid var(--line)}
+:host([design2]) .home-personal .d2-personal-grid{grid-auto-rows:auto}
