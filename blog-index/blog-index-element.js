@@ -153,6 +153,27 @@ class BWBlogIndexElement extends HTMLElement {
   }
 
   connectedCallback() {
+    // These two Wix routes share the EN custom element. Skip its feed and
+    // downloads. A cached Wix page can predate the German head embed.
+    const path = location.pathname.replace(/\/+$/, '');
+    if (path === '/de/blog' || path === '/de/blog/categories/leben-in-berlin') {
+      const restoreClicks = () => {
+        const list = document.getElementById('wb-de-journal');
+        if (list) list.style.setProperty('pointer-events', 'auto', 'important');
+      };
+      restoreClicks();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', restoreClicks, { once: true });
+      }
+      if (!window.__wbGermanBlog && !document.getElementById('bw-de-journal-fallback')) {
+        const script = document.createElement('script');
+        script.id = 'bw-de-journal-fallback';
+        script.src = new URL('./de-journal.js', BW_BLOG_INDEX_BASE_URL).href;
+        script.addEventListener('load', restoreClicks, { once: true });
+        document.head.appendChild(script);
+      }
+      return;
+    }
     if (bwBlogIndexCategoryModeOn()) {
       this._bootCategoryMode();
       return;
