@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11T09:50:28.494Z",
+  "updatedAt": "2026-12-12T10:01:29.333Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 498,
-  "toolsTotal": 414,
+  "totalPosts": 499,
+  "toolsTotal": 415,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
+      "slug": "tempelhofer-feld-walk",
+      "path": "/post/tempelhofer-feld-walk",
+      "url": "https://www.berlinwalk.com/post/tempelhofer-feld-walk",
+      "excerpt": "Most people walk a runway and turn round. The old airport left a radio beacon, a fire brigade plane, a balloon hall and a firing range on Tempelhofer Feld. Here is where they stand and how to fit them into a short winter afternoon.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-12T09:58:19.511Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
+      "alt": "A cyclist in a red jacket riding across the old taxiway at sunset, with the white radar tower and the long terminal building of Tempelhof Airport behind him",
+      "relatedToolSlug": "tempelhof-relic-walk"
+    },
+    {
       "title": "West Berlin Trams: Which Bus Lines Still Follow the Old Rails",
       "slug": "west-berlin-trams",
       "path": "/post/west-berlin-trams",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_0f61f0afa1af4cb4b678083fbbea4f3b~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/bierpinsel-bridge.jpg",
       "alt": "Wide view along Joachim-Tiburtius-Brücke facing the cantilevered Bierpinsel tower",
       "relatedToolSlug": "bierpinsel-tower-timeline-map"
-    },
-    {
-      "title": "Grunewald Walks in Berlin: Gates, Dog Zones and Trail Loops",
-      "slug": "grunewald-walks-berlin",
-      "path": "/post/grunewald-walks-berlin",
-      "url": "https://www.berlinwalk.com/post/grunewald-walks-berlin",
-      "excerpt": "Pick the right Grunewald S-Bahn or U-Bahn gate in Berlin AB, navigate the 810-hectare off-leash dog zone, and walk official forest loops.",
-      "category": "Living in Berlin",
-      "categorySlug": "living-in-berlin",
-      "topic": "living-in-berlin",
-      "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-02T22:05:02.266Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_e8d661bb0d954e96970fa7ca3dfc413c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/teufelssee-forest.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_e8d661bb0d954e96970fa7ca3dfc413c~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/teufelssee-forest.jpg",
-      "alt": "Sunlit trees reflected across Teufelssee in Grunewald forest",
-      "relatedToolSlug": "grunewald-trail-gate-finder"
     }
   ],
   "allPosts": [
+    {
+      "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
+      "slug": "tempelhofer-feld-walk",
+      "path": "/post/tempelhofer-feld-walk",
+      "url": "https://www.berlinwalk.com/post/tempelhofer-feld-walk",
+      "excerpt": "Most people walk a runway and turn round. The old airport left a radio beacon, a fire brigade plane, a balloon hall and a firing range on Tempelhofer Feld. Here is where they stand and how to fit them into a short winter afternoon.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-12T09:58:19.511Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
+      "alt": "A cyclist in a red jacket riding across the old taxiway at sunset, with the white radar tower and the long terminal building of Tempelhof Airport behind him",
+      "relatedToolSlug": "tempelhof-relic-walk"
+    },
     {
       "title": "West Berlin Trams: Which Bus Lines Still Follow the Old Rails",
       "slug": "west-berlin-trams",
