@@ -49,9 +49,9 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    if (value === 'street-configurator.js') {
+    if (['street-configurator.js','storefront.css'].includes(value)) {
       const current = new URL(value, base);
-      current.searchParams.set('v','preview-visible-20261212-v1');
+      current.searchParams.set('v','preview-format-20261212-v1');
       return current.href;
     }
     if (['design2.js','store-extras.js'].includes(value)) {
