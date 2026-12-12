@@ -752,18 +752,20 @@
 
   // Slug and title words win over the category, because they name the reader's real intent: a club post filed under
   // Tourist Tips wants the club plan, a Wall post in any category wants the Wall walk. Christmas words count until 24 Dec.
+  // 12 Dec 2026 (Yusuf: "Evet, çıkar", after the 27 Nov - 10 Dec read): the store offers (street-1928, sprueche, posters) and the club
+  // plan left the blog; those posts now show the First-Day plan, the one offer for visitors. Wall posts keep the Wall walk, Christmas
+  // offers run out on their own dates, the baby post keeps its band. The unused entries stay in OFFERS for a quick way back.
   function offerIdFor(post, slugValue) {
     // Slug and title only: the topic label of every food post says "Food & Nightlife", which is not a club post.
     var words = [slugValue === undefined ? slug() : slugValue, post && post.title].join(' ').toLowerCase();
     if (xmasPost(slugValue)) return 'xmas-audio';
     if ((slugValue === undefined ? slug() : slugValue) === 'berlin-with-a-baby') return 'baby-tees';
     var category = post && post.categorySlug || '', topic = post && post.topic || '';
-    if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'club-night';
     if (/berlin[- ]wall|\bthe[- ]wall\b|\bwall[- ](?:trace|remains|trail|memorial|map|museum|in[- ]mitte)|mauerweg|\bmauer\b|death[- ]strip|checkpoint|east[- ]side[- ]gallery|east[- ]vs\.?[- ]west|divided/.test(words)) return 'wall-audio';
+    if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'first-day';
     if (Date.now() <= CHRISTMAS_OFFER_UNTIL && /christmas|\badvent\b|xmas|weihnacht|gl(?:ü|ue)hwein|\bgifts?\b|souvenirs?/.test(words)) return 'gifts';
-    if (category === 'living-in-berlin') return 'street-1928';
-    if (category === 'german-language') return 'sprueche';
-    if (category === 'tourist-tips' && topic === 'food-nightlife') return 'posters';
+    if (category === 'living-in-berlin' || category === 'german-language') return 'first-day';
+    if (category === 'tourist-tips' && topic === 'food-nightlife') return 'first-day';
     if (category === 'tourist-tips' && /^(?:first-day|practical|when-to-visit|free-budget)$/.test(topic)) return 'first-day';
     return 'tour';
   }
