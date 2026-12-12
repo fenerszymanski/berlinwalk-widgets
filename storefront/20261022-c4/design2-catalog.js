@@ -5,15 +5,64 @@ export const SEARCH_SYNONYMS = Object.freeze([
  ['geisterbahnhofe','ghost stations'],['siegessaule','victory column'],['bezirk','district'],['bezirke','districts'],
  ['spati','spaeti','late shop'],['schonhauser','schoenhauser'],['neukolln','neukoelln'],['kopenick','koepenick'],
  ['markthallen','market halls'],['strassenbahn','tram'],['ubahn','u bahn','underground'],['flughafen','airport','tempelhof'],
- ['kalender','calendar'],['zeitung','newspaper'],['geschenk','gift'],['luftbild','aerial','1928'],
- ['geburtstag','birthday'],['hochzeit','wedding'],['foto','photo'],['bahnhof','station'],['grunewald','forest','wald'],
+ ['kalender','calendar'],['zeitung','newspaper'],['geschenk','geschenke','gift','gifts'],['luftbild','aerial','luftbilder'],
+ ['geburtstag','birthday'],['foto','photo'],['bahnhof','station'],['grunewald','forest','wald'],
  ['download','printable','digital','selbstdrucken'],['abend','evening','night'],['courtyard','hinterhof','hof'],['fenster','window']
 ].map(row=>row.map(normaliseSearch)));
+// Help requests should lead to the relevant store page, not to an accidental title match.
+export function searchHelp(query, de = false) {
+  const q = normaliseSearch(query).replace(/^(berlin |store )/,'');
+  const app = 'https://app.berlinwalk.com/store-', lang = de ? '-de' : '';
+  if (/^(gift ?(cards?|vouchers?)|vouchers?|(geschenk)?gutscheine?)( 1928)?$/.test(q)) {
+    return {href:'https://www.walkofberlin.com/'+(de?'de/category/berlin-geschenke':'category/berlin-christmas-gifts')+'#xg-email',
+      title:de?'Geschenkgutscheine per E-Mail':'Gift vouchers by email', label:de?'Zu den Gutscheinen':'See gift vouchers'};
+  }
+  if (/^(versand(kosten|zeit|dauer)?|lieferung|lieferzeiten?|lieferzeit|porto|shipping( costs?| times?)?|delivery( costs?| times?)?)$/.test(q))
+    return {href:app+'terms'+lang+'#s5',title:de?'Versand und Lieferzeiten':'Shipping and delivery times',label:de?'Versanddetails ansehen':'See delivery details'};
+  if (/^(ruckgabe(n)?|rueckgabe(n)?|rucksendung(en)?|retoure(n)?|widerruf|returns?|refunds?)$/.test(q))
+    return {href:app+'withdrawal'+lang,title:de?'Rückgabe und Widerruf':'Returns and cancellation',label:de?'Bedingungen und Formular':'See conditions and form'};
+  if (/^(pay ?pal|klarna|apple pay|google pay|zahlung(sarten|smethoden)?|bezahlung|payments?( methods?)?)$/.test(q))
+    return {href:app+'terms'+lang+'#s4',title:de?'Zahlungsarten siehst du an der Kasse.':'Available payment methods appear at checkout.',label:de?'Informationen zur Zahlung':'Payment details'};
+  return null;
+}
+const searchWords = value => normaliseSearch(value)
+  .replace(/\b(\d{2,3})\s*(?:x\s*|\s+)(\d{2,3})\s*(?:cm\b)?/g,'$1x$2 ')
+  .replace(/\bt ?shirts?\b/g,'tshirt').replace(/\bdoener\b/g,'doner')
+  .replace(/\bkreuzburg\b/g,'kreuzberg').replace(/\bberliner\b/g,'berlin')
+  .replace(/\b(weihnachts|geburtstags|hochzeits|einzugs)geschenk(e)?\b/g,(_,w)=>({weihnachts:'weihnachten',geburtstags:'geburtstag',hochzeits:'hochzeit',einzugs:'einzug'})[w]+' geschenk')
+  .replace(/\b(mein(e|en|em)?|dein(e|en|em)?|zur|zum|fur|fuer|my|your|for|a|the)\b/g,' ')
+  .replace(/\s+/g,' ').trim();
+const exactWords = new Set(('tshirt mug mugs cup cups coffee tasse tassen kaffeetasse kaffeetassen becher kaffeebecher framed unframed rahmen gerahmt gerahmte gerahmter gerahmtes frame poster posters tree trees baum baume geschenk geschenke gift gifts wedding hochzeit').split(' '));
 export function matchesSearch(product,query,{family,translations={}}={}) {
+  if (searchHelp(query)) return false;
+  const raw=normaliseSearch(query), words=searchWords(query);
+  if (!words) return !raw;
+  const id=product.id||'', categories=product.categoryIds||[], street=/^ys(1979)?(-framed|-canvas)?$/.test(id);
+  const house=id==='yshouse', tree=id==='berlin-tree-poster', paper=id.startsWith('np-');
+  if (/^(?:my|your|mein(?:e|en)?|dein(?:e|en)?) (?:street|strasse|haus|house|home|kiez|adresse|address)\b/.test(raw) && !categories.includes('personalised') && !street && !house) return false;
+  const tags=[];
+  if (product.group==='berlin-mugs'||/^mug-/.test(id)) tags.push('coffee mug mugs cup cups tasse tassen kaffeetasse kaffeetassen becher kaffeebecher');
+  if (product.apparelKind==='tote') tags.push('tragetaschen jutebeutel stoffbeutel taschen');
+  if (categories.includes('print')||street||house) tags.push('poster posters');
+  if (categories.includes('personalised')) tags.push('personalisiert personalisierte personalisiertes personalised personalized');
+  if (product.kind==='digital'||product.nativeProductType==='digital') tags.push('instant download sofortdownload');
+  if (street) tags.push('strasse street adresse address kiez luftbild luftbilder aerial photo von oben haus zuhause home einzug new house housewarming');
+  if (house) tags.push('haus hauser house home adresse address kiez einzug new housewarming');
+  if (id==='berlin-street-sign') tags.push('strassenschild strasse street kiez einzug new home housewarming');
+  if (tree) tags.push('baum baume tree geburtsjahr geburt geburtstag birth year birthday baby');
+  if (tree||/-framed$/.test(id)) tags.push('framed frame rahmen gerahmt gerahmte gerahmter gerahmtes');
+  if (id==='np-big-day') tags.push('hochzeit wedding');
+  if (id==='np-first-day') tags.push('einzug new home housewarming');
+  if (paper) tags.push('zeitung newspaper');
+  if (tree||house||paper||id==='ys'||id==='ys1979'||id==='berlin-street-sign'||categories.includes('calendar'))
+    tags.push('berlin geschenk geschenke gift gifts weihnachten christmas');
   const source=[product.name,product.place,product.group,product.typeLine,...(family?.themes||[])];
-  const hay=normaliseSearch([...source,...source.map(s=>translations['design2:'+s]||translations[s]||'')].join(' '));
-  const expanded=[hay,...SEARCH_SYNONYMS.filter(row=>row.some(term=>(' '+hay+' ').includes(' '+term+' '))).flat()].join(' ');
-  return normaliseSearch(query).split(' ').filter(Boolean).every(word=>expanded.includes(word));
+  const hay=searchWords([...source,...source.map(s=>translations['design2:'+s]||translations[s]||''),...tags].join(' '));
+  const terms=new Set(hay.split(' ')), padded=' '+hay+' ';
+  for (const row of SEARCH_SYNONYMS) {
+    if (row.some(t=>padded.includes(' '+t+' '))) for(const t of row) for(const word of t.split(' ')) terms.add(word);
+  }
+  return words.split(' ').every(w=>terms.has(w)||(!exactWords.has(w)&&w.length>2&&!/^\d/.test(w)&&hay.includes(w)));
 }
 export function familyFor(data,id) {return data?.families?.find(f=>f.members.includes(id));}
 export function excludedFamilies(data,family) {return new Set([family?.id,...(data?.bundleContents?.[family?.id]||[])]);}

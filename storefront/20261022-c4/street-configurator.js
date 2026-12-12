@@ -758,7 +758,10 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
   // (the tap is an explicit request, so this one small scroll is fine). Nothing else in the flow scrolls the page.
   function revealMail() {
     const field = host.querySelector('.ys-mail-field'), send = $('mailgo'); if (!field || !send || $('mail').hidden) return;
-    const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])'), limit = (bar ? bar.getBoundingClientRect().top : innerHeight) - 12;
+    // When opening from the first screen the fixed bar appears DURING the scroll.
+    // Reserve room for it and the phone safe area even if the bar is still hidden.
+    const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])');
+    const limit = (bar ? bar.getBoundingClientRect().top : innerHeight - 96) - 12;
     const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.top <= 1 && sr.bottom > 0 ? sr.bottom + 8 : 8;
     const f = field.getBoundingClientRect(), b = send.getBoundingClientRect();
     let dy = b.bottom - limit;
@@ -787,7 +790,25 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
       host.dataset.ysAddr = open ? 'open' : ''; $('addrbtn').setAttribute('aria-expanded', String(open));
       if (open) input.focus();
     });
-    $('mailopen')?.addEventListener('click', () => { state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen'); requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); }); });
+    const opener = $('mailopen');
+    if (opener && api.plain1928 && typeof IntersectionObserver === 'function') {
+      api.mailObserver?.disconnect();
+      // Report once only when the centre is actually reachable, not behind the sticky poster/bar.
+      const observer = api.mailObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.intersectionRatio >= 0.75) || $('mail').hidden) return;
+        const r = opener.getBoundingClientRect();
+        if (!r.height || !opener.contains(host.getRootNode().elementFromPoint(r.left+r.width/2,r.top+r.height/2))) return;
+        flowCount('mailvisible'); observer.disconnect();
+      }, {threshold:[0.75,1]});
+      observer.observe(opener);
+    }
+    opener?.addEventListener('click', () => {
+      if ($('mail').hidden) return;
+      if (!state.mailStartedAt || Date.now()-Date.parse(state.mailStartedAt)>12*3600e3) state.mailStartedAt = new Date().toISOString();
+      state.mailOpen = true; host.dataset.ysMail = 'open'; flowCount('mailopen');
+      if (opener.matches(':focus-visible')) $('mailemail')?.focus({preventScroll:true});
+      requestAnimationFrame(() => { revealMail(); api.flowChanged?.(); });
+    });
     host.addEventListener('focusin', () => api.flowChanged?.());
     // Text tab: the poster has its full size, as on the other tabs (Yusuf, 9 Dec 2026). Only while one of the three print fields has the cursor on a touch screen is it smaller (storefront.css, data-ys-kb),
     // so poster, tab bar and field fit above the keyboard. It comes back 300 ms after the cursor left the fields: a tap on a tab or a button has landed by then, on a page that had not moved.
@@ -1161,7 +1182,7 @@ export function mountConfigurator(host, state, api) {
     $('mail').hidden = ysMounted(state);
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
-    if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // funnel: the preview exists and the mail box is on screen
+    if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // legacy: a preview exists. mailvisible measures a visible mobile opener.
     if (fresh) paintMail('');
     $('caption').textContent = captionFor(state, true);
     paintWords(); ensureFonts();
@@ -1350,10 +1371,15 @@ export function mountConfigurator(host, state, api) {
   mailForm.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
   // One send for both buttons. B (`remind`) sends the sentence that is on screen as its consent text; A sends no consent at all.
   async function sendMail(remind) {
-    if (!readyToCheck(state) || $('mailgo').disabled) return;
+    if ($('mailgo').disabled) return;
+    if (!readyToCheck(state)) {
+      paintMail('error', mailLocale()==='de' ? 'Bitte prüfe die Adresse und die Textfelder deiner Vorschau.' : 'Please check your address and the text on your preview.');
+      api.track?.('mailnotready'); return;
+    }
     const email = $('mailemail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paintMail('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
     const which = remind ? 'remind' : 'picture', q = new URLSearchParams(location.search);
+    api.track?.('mailtry');
     paintMail('busy', 'Sending…', which);
     const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
     const shown = remind ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
@@ -1365,8 +1391,8 @@ export function mountConfigurator(host, state, api) {
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
       const body = await response.json().catch(() => ({}));
       if (response.ok) { paintMail('ok', mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (remind) api.track?.('mailremind'); }
-      else paintMail('error', mailMessage(response.status, '', remind), which);
-    } catch (e) { paintMail('error', mailMessage(0, '', remind), which); }
+      else { api.track?.('mailerror'); paintMail('error', mailMessage(response.status, '', remind), which); }
+    } catch (e) { api.track?.('mailerror'); paintMail('error', mailMessage(0, '', remind), which); }
   }
   mailForm.addEventListener('submit', event => { event.preventDefault(); sendMail(false); });
   $('mailremind')?.addEventListener('click', () => sendMail(true));
