@@ -28,6 +28,9 @@
   var GIFT_IMAGES = BASE + 'storefront/20261022-c4/assets/gift-week-';
   var COUNTER_URL = 'https://app.berlinwalk.com/api/traffic-count';
   var CHRISTMAS_OFFER_UNTIL = Date.parse('2026-12-24T23:59:00+01:00');
+  // Winter (Yusuf, 12 Dec 2026: "Evet, çevir"): the tour card got 0 clicks in 14 days and the walk runs on weekends only, so history
+  // and route posts show the First-Day plan until this date; after it the tour band and booking card come back by themselves.
+  var TOUR_OFFER_BACK_FROM = Date.parse('2027-03-01T00:00:00+01:00');
   var OFFERS = {
     'club-night': { kicker: 'CLUB NIGHT RESCUE PLAN · €4.99', title: 'Turned away at the door? Have tonight’s Plan B ready.', text: 'Seven Berlin club doors, what to bring, the station exit for each, and a Plan B for tonight if the door says no.', cta: 'See the plan', href: 'https://app.berlinwalk.com/products/club-night-rescue-plan', image: OFFER_IMAGES + 'club-night-dj-controller_AdobeStock_519006631.webp', alt: 'A DJ mixer glowing blue and orange in a dark club' },
     'wall-audio': { kicker: 'BERLIN WALL AUDIO WALK · €9.90', title: 'Follow the Wall on foot, with me in your ears.', text: 'From Nordbahnhof to Mauerpark: ten outdoor stops, English audio, MP3s and a PDF route guide. Listen to a sample first.', cta: 'Listen to a sample', href: '/products/death-strip-audio-route', image: OFFER_IMAGES + 'wall-chapel-of-reconciliation-koreng-cc-by-3-de.webp', alt: 'The wooden Chapel of Reconciliation on the former death strip at Bernauer Straße', credit: { text: 'Photo: Ansgar Koreng, CC BY 3.0 DE', href: 'https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg' } },
@@ -767,7 +770,7 @@
     if (category === 'living-in-berlin' || category === 'german-language') return 'first-day';
     if (category === 'tourist-tips' && topic === 'food-nightlife') return 'first-day';
     if (category === 'tourist-tips' && /^(?:first-day|practical|when-to-visit|free-budget)$/.test(topic)) return 'first-day';
-    return 'tour';
+    return Date.now() < TOUR_OFFER_BACK_FROM ? 'first-day' : 'tour';
   }
 
   // First-Day plan only (offer.from): the link carries ?from=blog-mid or ?from=blog-end. The Wix page passes its own URL to the app
