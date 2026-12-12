@@ -1710,8 +1710,29 @@
     var bar = buildLetterBar();
     document.body.appendChild(bar);
     bindLetterBar(bar);
+    yieldToOfferBand(bar);
     var raf = window.requestAnimationFrame || function (fn) { return window.setTimeout(fn, 16); };
-    raf(function () { raf(function () { bar.classList.add('bw-lb-open'); }); });
+    raf(function () { raf(function () { if (!bar.hasAttribute('data-bw-lb-yield')) bar.classList.add('bw-lb-open'); }); });
+  }
+
+  // The closing offer band of a post sits at about 90% scroll depth. This bar opens at 80% and, on a phone, covered the
+  // bottom of the screen there, the band's button included (found 12 Dec 2026). While the band is on screen the bar
+  // slides out of the way and comes back when the band has left. A reader who is typing in the bar keeps it.
+  function yieldToOfferBand(bar) {
+    if (typeof window.IntersectionObserver !== 'function') return;
+    var band = document.querySelector('.bw-c-tourband');
+    if (!band) return;
+    var observer = new window.IntersectionObserver(function (entries) {
+      if (!bar.parentNode) { observer.disconnect(); return; }
+      if (bar.classList.contains('bw-letter-inline')) return;
+      var active = document.activeElement;
+      if (active && bar.contains(active)) return;
+      var away = entries[entries.length - 1].isIntersecting;
+      if (away) bar.setAttribute('data-bw-lb-yield', ''); else bar.removeAttribute('data-bw-lb-yield');
+      bar.inert = away;
+      bar.classList.toggle('bw-lb-open', !away);
+    });
+    observer.observe(band);
   }
 
   function initLetterBar() {
