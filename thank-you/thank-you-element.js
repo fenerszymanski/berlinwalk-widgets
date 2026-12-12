@@ -118,6 +118,10 @@ class BWThankYouElement extends HTMLElement {
       <style>
         body.bw-thank-you-store-active #bw-sticky-cta,
         body.bw-thank-you-store-active #bw-desktop-cta { display: none !important; }
+        /* 12 Dec 2026 (Yusuf: "satın aldıktan sonraki ekranda aşağıda kocaman bir boşluk"): the native Wix order widget is collapsed by page code,
+           but its section kept its editor row height (2191 px on a phone). A store order removes that section; the tour page is unchanged. */
+        body.bw-thank-you-store-active #comp-lywouh7j,
+        body.bw-thank-you-store-active section:has([id^="TPAMultiSection_"]) { display: none !important; }
         bw-thank-you { display: block; width: 100%; }
         .bw-ty-store { background: #FAFAF5; color: #212121; font-family: Montserrat, Arial, sans-serif; padding: 56px 16px 64px; }
         .bw-ty-store * { box-sizing: border-box; }

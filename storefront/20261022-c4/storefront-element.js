@@ -816,10 +816,12 @@
     personalisedShort:'Für dich angefertigt, daher gilt das 14-tägige Widerrufsrecht nicht. Bei fehlerhaften Drucken bleiben deine Rechte bestehen.',
     personalised:['Dieser Druck wird mit dem Kartenpunkt und dem Text hergestellt, die du gewählt hast. Für dieses personalisierte Produkt besteht kein gesetzliches Widerrufsrecht. Deine gesetzlichen Rechte, wenn der Druck mangelhaft ist oder nicht deiner Bestellung entspricht, bleiben unberührt.','Bitte prüfe vor dem Bezahlen den Kartenpunkt, den Titel, die Bezirkszeile und deine persönliche Zeile in deiner Bestellung.'],
     ysDigitalTitle:'Personalisierte digitale Datei',
+    ysDigitalShort:'JPG und PDF per E-Mail innerhalb von 24 Stunden, kein Versand. Dein 14-tägiges Widerrufsrecht bleibt.',
     ysDigital:'Digitale Datei von deinem Ort: ein JPG und ein PDF, per E-Mail innerhalb von 24 Stunden nach der Zahlung. Es wird nichts verschickt. Du darfst die Dateien für deinen erlaubten persönlichen Gebrauch behalten. Dein 14-tägiges Widerrufsrecht als Verbraucher bleibt bestehen.',
     giftTitle:'Digitaler Geschenkgutschein',
     gift:'Es wird kein physisches Produkt verschickt. Code und druckbare Karte kommen per E-Mail, meist innerhalb einer Stunde, spätestens 24 Stunden nach der Zahlung. Solange der Code nicht eingelöst ist, behältst du dein 14-tägiges Widerrufsrecht als Verbraucher.',
     digitalTitle:'Digitales Produkt zum Ausdrucken',
+    digitalShort:'Download-Link nach der Zahlung, kein Versand. Dein 14-tägiges Widerrufsrecht bleibt.',
     digital:'Digitaler Download: Es wird kein physisches Produkt verschickt. Den Download-Link bekommst du nach der Zahlung, er ist 30 Tage gültig. Die heruntergeladenen Dateien darfst du für den erlaubten privaten Gebrauch behalten. Dein 14-tägiges Widerrufsrecht als Verbraucher bleibt bestehen, auch wenn du die Dateien sofort herunterlädst oder nutzt.',
   };
   // Cart line (Yusuf, 29 Oct 2026): the one fact a buyer must see stays visible, the full notice opens under Details. The withdraw button stays as it is.
@@ -861,6 +863,10 @@
   const NOTICE_DIGITAL = 'Digital download: no physical product will be shipped. Your download link is supplied after payment and is valid for 30 days. You can keep the downloaded files for your permitted personal use. You retain the 14-day consumer withdrawal right even if you download or use the files immediately.';
   // Kottbusser Tor V3 only: activate through its exact, resolved presentation/native binding.
   const NOTICE_DIGITAL_CC_BY_SA = "Digital download: no physical product will be shipped. Your download link is supplied after payment and is valid for 30 days. You can keep the downloaded files; the artwork reuse licence is stated below. You retain the 14-day consumer withdrawal right even if you download or use the files immediately.";
+  // Cart line (Yusuf, 12 Dec 2026: "bu kocaman metinin ne işi var burada? collaps yapalım"): digital notices follow the 29 Oct rule,
+  // one short line stays visible and the full notice (and the Kottbusser Tor licence) opens under Details.
+  const NOTICE_DIGITAL_SHORT = 'Download link after payment, nothing is shipped. Your 14-day withdrawal right stays.';
+  const NOTICE_YS_DIGITAL_SHORT = 'JPG and PDF by email within 24 hours, nothing is shipped. Your 14-day withdrawal right stays.';
   const KOTTI_ARTWORK_REUSE = "<p>The source photographs by Gunnar Klack and any copyrightable contributions in this artwork adaptation are offered under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>. You may share and adapt the licensed material, including commercially, under its attribution and ShareAlike terms. No additional restriction is imposed on the rights granted by that licence.</p><p>Sources: <a href=\"https://commons.wikimedia.org/wiki/File:Wohnbebauung-Kottbusser-Tor-Nordbloecke-Neues-Kreuzberger-Zentrum-03-2017a.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">NKZ north blocks, March 2017</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Neues-Kreuzberger-Zentrum-Kottbusser-Tor-Skalitzer-Str-Berlin-Kreuzberg-08-2017a.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">NKZ / Skalitzer Straße, August 2017</a>. The scene and facade were artistically reinterpreted with OpenAI ImageGen, enlarged with Adobe Firefly, and cropped for 50 × 70 cm. Keep the source and change notes in LICENCE_AND_CREDITS.txt. This does not imply endorsement.</p><p>This licence covers only copyright material its licensors have authority to license. It does not grant trademark or personality/privacy rights, or independent rights in separately protected works depicted. Room mockups are outside this artwork licence.</p>";
   const GUARANTEE_ALT = 'EU legal guarantee notice. Minimum two-year legal guarantee protection for goods sold in the European Union. Consumers can claim their rights under the legal guarantee of conformity, for example if goods do not match the description or do not function as intended. Sellers are liable for any lack of conformity which existed when the goods were delivered and which becomes apparent within the legal guarantee period, and must offer free repair or free replacement and, in some cases, a price reduction or full reimbursement. Some countries have a longer legal guarantee period. For more information, see europa.eu/youreurope/guarantees. What to do if you receive non-conforming goods: contact the seller as soon as possible to report the issue and provide proof of purchase.';
   const YS_ID = '8aaf5412-7f21-42c7-acfb-85dd8417d68c';
@@ -2215,17 +2221,17 @@
       if(this.legalGerman()){
         const box=(kind,title,body,more='')=>`<div class="line-legal bw-raw" lang="de" data-line-legal="${kind}"><strong>${esc(title)}</strong><p>${esc(body)}</p>${more}</div>`;
         if(this.gift?.isGiftId(line.productId))return box('gift',NOTICE_DE.giftTitle,NOTICE_DE.gift);
-        if(['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495','64a55858-b960-02d7-53b5-7f6761c19957',YS1979_DIGITAL_ID,YSHOUSE.digitalId,TREE_DIGITAL_ID].includes(line.productId))return box('digital',NOTICE_DE.ysDigitalTitle,NOTICE_DE.ysDigital);
+        if(['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495','64a55858-b960-02d7-53b5-7f6761c19957',YS1979_DIGITAL_ID,YSHOUSE.digitalId,TREE_DIGITAL_ID].includes(line.productId))return box('digital',NOTICE_DE.ysDigitalTitle,NOTICE_DE.ysDigitalShort,`<details class="line-legal-more"><summary>Details</summary><p>${esc(NOTICE_DE.ysDigital)}</p></details>`);
         if(line.productId===YS_ID||(line.customText||[]).some(field=>!['Size','Paper'].includes(field.title)))return box('personalised',NOTICE_DE.personalisedTitle,NOTICE_DE.personalisedShort,`<details class="line-legal-more"><summary>Details</summary>${NOTICE_DE.personalised.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`);
         // The Kottbusser Tor licence notice stays in its reviewed English wording.
-        if(line.shippable===false&&!this.artworkReuseLicence(line.productId))return box('digital',NOTICE_DE.digitalTitle,NOTICE_DE.digital);
+        if(line.shippable===false&&!this.artworkReuseLicence(line.productId))return box('digital',NOTICE_DE.digitalTitle,NOTICE_DE.digitalShort,`<details class="line-legal-more"><summary>Details</summary><p>${esc(NOTICE_DE.digital)}</p></details>`);
       }
       if(this.gift?.isGiftId(line.productId))return `<div class="line-legal" data-line-legal="gift"><strong>Digital gift voucher</strong><p>${esc(NOTICE_GIFT)}</p></div>`;
-      if(['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495','64a55858-b960-02d7-53b5-7f6761c19957',YS1979_DIGITAL_ID,YSHOUSE.digitalId,TREE_DIGITAL_ID].includes(line.productId))return `<div class="line-legal" data-line-legal="digital"><strong>Personalised digital file</strong><p>${esc(NOTICE_YS_DIGITAL)}</p></div>`;
+      if(['9b6fbecf-32e4-27dc-f3e6-9c887fe7f495','64a55858-b960-02d7-53b5-7f6761c19957',YS1979_DIGITAL_ID,YSHOUSE.digitalId,TREE_DIGITAL_ID].includes(line.productId))return `<div class="line-legal" data-line-legal="digital"><strong>Personalised digital file</strong><p>${esc(NOTICE_YS_DIGITAL_SHORT)}</p><details class="line-legal-more"><summary>Details</summary><p>${esc(NOTICE_YS_DIGITAL)}</p></details></div>`;
       if(line.productId===YS_ID||(line.customText||[]).some(field=>!['Size','Paper'].includes(field.title)))return `<div class="line-legal" data-line-legal="personalised"><strong>Personalised physical product</strong><p>${esc(NOTICE_PERSONALISED_SHORT)}</p><details class="line-legal-more"><summary>Details</summary>${NOTICE_PERSONALISED.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`;
       const reuse=line.shippable===false?this.artworkReuseLicence(line.productId):'';
-      if(reuse)return `<div class="line-legal" data-line-legal="digital" data-artwork-reuse-licence="CC-BY-SA-4.0"><strong>Printable digital product</strong><p>${esc(NOTICE_DIGITAL_CC_BY_SA)}</p>${reuse}</div>`;
-      if(line.shippable===false)return `<div class="line-legal" data-line-legal="digital"><strong>Printable digital product</strong><p>${esc(NOTICE_DIGITAL)}</p></div>`;
+      if(reuse)return `<div class="line-legal" data-line-legal="digital" data-artwork-reuse-licence="CC-BY-SA-4.0"><strong>Printable digital product</strong><p>${esc(NOTICE_DIGITAL_SHORT)} Artwork licence: CC BY-SA 4.0.</p><details class="line-legal-more"><summary>Details and licence</summary><p>${esc(NOTICE_DIGITAL_CC_BY_SA)}</p>${reuse}</details></div>`;
+      if(line.shippable===false)return `<div class="line-legal" data-line-legal="digital"><strong>Printable digital product</strong><p>${esc(NOTICE_DIGITAL_SHORT)}</p><details class="line-legal-more"><summary>Details</summary><p>${esc(NOTICE_DIGITAL)}</p></details></div>`;
       return '';
     }
     cartPage() {
@@ -2974,7 +2980,18 @@
         if(revision===this.quoteRevision&&!this.quote)throw Error('QUOTE_UNAVAILABLE');
       }catch(error){
         if(revision===this.quoteRevision){this.quoteError=error.message||'CART_UNAVAILABLE';this.failedKey=key;this.quote=null;this.selection=null;}
-      }finally{this.quoting=false;this.updateQuoteArea();}
+      }finally{this.quoting=false;this.updateQuoteArea();this.drawerGo();}
+    }
+    // Drawer "Checkout" (Yusuf, 12 Dec 2026: "sepete ekledim al dedim tekrar aynı ekran çıktı"): the drawer marks the tab, and on the cart page the
+    // first finished quote decides once. READY with an enabled button: press "Continue to checkout" for the visitor (same handler, same legal box
+    // on screen). Anything else (a choice, an error, no country) leaves the cart page as it is. The mark lives 30 s and is used once.
+    drawerGo() {
+      if(this.drawerGoDone||this.context.mode!=='cart')return;
+      let at=0;try{at=Number(sessionStorage.getItem('bwDrawerGo'))||0;sessionStorage.removeItem('bwDrawerGo');}catch(e){}
+      this.drawerGoDone=true;
+      if(!at||Date.now()-at>30000||this.quoteError||this.quote?.state!=='READY')return;
+      const button=this.shadowRoot.querySelector('.checkout-area [data-action="checkout"]');
+      if(button&&!button.disabled)button.click();
     }
     async click(event) {
       const waiting=event.target.closest?.('[data-action="preview-wait"]');
@@ -2985,7 +3002,7 @@
       const category=event.target.closest('[data-category]'),filter=event.target.closest('[data-filter]');
       if(category){this.navigateStore(category.dataset.category,'all',event);return;}
       if(filter){this.navigateStore(this.category,filter.dataset.filter,event);return;}
-      if(event.target.closest?.('[data-drawer-checkout]'))this.measure('pageStep','drawer-checkout');
+      if(event.target.closest?.('[data-drawer-checkout]')){this.measure('pageStep','drawer-checkout');try{sessionStorage.setItem('bwDrawerGo',String(Date.now()));}catch(e){}}
       const button=event.target.closest('[data-action]');if(!button)return;
       const action=button.dataset.action;
       if(action==='buy-bar'){this.buyBarTap();return;}
