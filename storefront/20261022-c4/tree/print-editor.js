@@ -7,6 +7,12 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   // 11 Dec 2026: the form's own button and the quick one under the print (form="bt-print-form") act as one.
   const purchases=()=>[...gift.elements].filter(element=>element.type==='submit');
   const lockPurchase=locked=>{for(const button of purchases())button.disabled=locked;};
+  // 12 Dec 2026 (Yusuf: "Evet, ekle"): the counter saw only a finished add, so a tap that led nowhere looked like no tap. Steps, once per page load each:
+  // add-tap (either button, also Enter in the name field), add-noname (stopped by the empty or unusable name), add-ignored (the page was not ready),
+  // add-held (the tree was taken meanwhile), add-fail (reservation or cart answer failed). Counting never stops the add.
+  const step=name=>{try{app().track(name);}catch{}};
+  for(const button of purchases())on(button,'click',()=>step('add-tap'));
+  on(gift.elements.name,'invalid',()=>step('add-noname'));
   const option=(label,value)=>new Option(label,value);
   const currency=(locale,amount,code)=>new Intl.NumberFormat(locale,{style:'currency',currency:code||'EUR'}).format(amount);
   let selection,printState,leavesPromise,inCart=false,rendered=false,mailEntry=false,previewTicket=0,selectionTicket=0;
@@ -162,10 +168,10 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   on(gift.elements.occasion,'change',()=>{rendered=false;lockPurchase(true);void drawPreview();});
   on(gift.elements.theme,'change',()=>{rendered=false;lockPurchase(true);void drawPreview();});
   on(gift,'submit',async event=>{
-    event.preventDefault();if(inCart||app().busy()||!selection||!rendered)return;
+    event.preventDefault();if(inCart||app().busy()||!selection||!rendered){step('add-ignored');return;}
     const quick=Boolean(event.submitter?.hasAttribute?.('data-bt-quick'));
-    const selected=chosen();if(!selected)return;
-    let name;try{name=printName(gift.elements.name.value);}catch{$('[data-bt-cart-status]').textContent=t.nameFail;return;}
+    const selected=chosen();if(!selected){step('add-ignored');return;}
+    let name;try{name=printName(gift.elements.name.value);}catch{$('[data-bt-cart-status]').textContent=t.nameFail;step('add-noname');return;}
     const ticket=selectionTicket;
     inCart=true;refreshInventory();
     try{
@@ -177,7 +183,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       const hold=await reserve(selection,linkProof);
       if(ticket!==selectionTicket||scope.signal.aborted)return;
       if(['sold','reserved'].includes(hold?.status)){
-        await onConflict(hold.status);return;
+        step('add-held');await onConflict(hold.status);return;
       }
       const added=await app().add(selected,fields);
       if(!added){
@@ -190,7 +196,7 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
       if(quick)app().track('add-quick');
       const until=reservationDate(settled?.expiresAt);
       if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=until?t.reserveUntil(until):t.cartOK;
-    }catch{if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartFail;}
+    }catch{step('add-fail');if(ticket===selectionTicket)$('[data-bt-cart-status]').textContent=t.cartFail;}
     finally{inCart=false;refreshInventory();}
   });
 
@@ -201,6 +207,9 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   }
   async function open(store,identity,mailTree,table,loaded,proof,conflict,prepared){
     clear();
+    // 12 Dec 2026: an empty-name tap leaves the "name needed" message on the field; a name that arrives with the next search (typed next to the
+    // year) is not typed into this field, so the message stayed and the first tap on Add to cart did nothing. A new result starts clean.
+    gift.elements.name.setCustomValidity?.('');
     const ticket=selectionTicket;
     mailEntry=Boolean(mailTree);linkProof=proof;onConflict=conflict;
     refreshInventory();
