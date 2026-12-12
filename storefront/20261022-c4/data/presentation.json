@@ -15259,5 +15259,28 @@
     "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/u8-weinmeisterstrasse.mp4",
     "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/u8-weinmeisterstrasse-poster.jpg",
     "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/u8-weinmeisterstrasse-thumb.jpg"
+  },
+  {
+    "id": "dl-hochbahn-bauhaus",
+    "name": "Hochbahn Bauhaus Printable Poster",
+    "place": "Hochbahn · Two classes, two colours",
+    "image": "hochbahn-bauhaus-fullart.jpg",
+    "alt": "Bauhaus-style print of two elevated railway cars on a black lattice viaduct on off-white: the left car white above and yellow below, the right car white above and red below, with flat yellow and red circles and bars around them and the HOCHBAHN, BERLIN footer in small black capitals at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The two cars, the viaduct, the circles and the bars are my own interpretation in Bauhaus-style geometry, and the proportions are simplified. It is not an exact drawing of the rolling stock or of a real viaduct.</p><p>History facts: Tagesspiegel, <a href=\"https://www.tagesspiegel.de/berlin/ab-mit-dem-lack-7034797.html\">Ab mit dem Lack</a> (5 February 2011); Arbeitsgemeinschaft Berliner U-Bahn, <a href=\"http://www.berliner-untergrundbahn.de/wg-klpa.html\">Kleinprofil Altbau</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "hochbahn-bauhaus-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "hochbahn-bauhaus-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "76f1bd54-1253-5d1e-03ae-a77d98cc15de"
   }
 ]
