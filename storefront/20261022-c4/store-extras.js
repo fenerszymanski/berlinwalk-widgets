@@ -28,7 +28,7 @@ function reviewsHtml(store,p){const t=s=>esc(store.d2text(s)),id=reviewProduct(s
 export function installExtras(Store){if(!extrasEnabled())return;const P=Store.prototype,render=P.render,disconnect=P.disconnectedCallback;
  P.rwRefreshDelivery=function(){const root=this.shadowRoot,p=this.model?.products.find(p=>p.wixProductId===this.productViewId());if(!p||!routes||!extrasAllowedFor(p))return;const button=root.querySelector('[data-ys-add],[data-cal-add],[data-sg-add],.buy-row'),anchor=button?.matches('.buy-row')?button:button?.closest('.buy-row')||button;if(!anchor)return;let box=root.querySelector('[data-rw-delivery]');if(!box){box=document.createElement('div');box.dataset.rwDelivery='';box.className='bw-raw';anchor.after(box);}const html=deliveryHtml(this,p);if(box.innerHTML!==html)box.innerHTML=html;
  if(STREET.test(p.id)){const digital=selection(this,p).digital;const shipping=this.d2text(digital?'Digital file · nothing is shipped.':'Free shipping to Germany, the EU, the UK and the US. The dated estimate above is for Germany; other destinations are estimated at checkout.');const shippingFaq=root.querySelector('[data-ys-shipping]')?.closest('details')?.querySelector('.details-body > p');if(shippingFaq&&shippingFaq.textContent!==shipping)shippingFaq.textContent=shipping;for(const el of root.querySelectorAll('[data-ys-shipping]')){el.hidden=Boolean(digital);if(el.textContent!==shipping)el.textContent=shipping;}for(const el of root.querySelectorAll('.ys-buy > .delivery,[data-ys-mounted-delivery]'))el.hidden=true;}
- const id=reviewProduct(this,p),section=root.querySelector('.rw-reviews');if(section&&!section.hasAttribute('data-rw-early')&&section.dataset.reviewProduct!==id){section.outerHTML=reviewsHtml(this,p);this.rwFetch(id);this.rwLoadInvite(id);}};
+ const id=reviewProduct(this,p),section=root.querySelector('.rw-reviews');if(section&&!section.hasAttribute('data-rw-early')&&section.dataset.reviewProduct!==id){section.outerHTML=reviewsHtml(this,p);this.rwPaintStars(id);this.rwFetch(id);this.rwLoadInvite(id);}};
  P.rwSyncInviteForm=function(id){const root=this.shadowRoot,sec=root?.querySelector('.rw-reviews[data-review-product]'),f=sec?.querySelector('form[data-rw-review]');if(!f||sec.dataset.reviewProduct!==id)return;
   const r=Number(this.rwPresetRating||(typeof window!=='undefined'?window.__bwReviewInvite?.rating:0)||0);
   if(r>=1&&r<=5&&!f.querySelector('input[name=rating]:checked')){const rad=f.querySelector(`input[name=rating][value="${r}"]`);if(rad){rad.checked=true;for(const b of f.querySelectorAll('.rw-star-btn'))b.dataset.on=Number(b.dataset.star)<=r?'1':'0';const sv=f.querySelector('[data-rw-star-val]');if(sv)sv.textContent=`${r} / 5`;}}
@@ -51,7 +51,44 @@ export function installExtras(Store){if(!extrasEnabled())return;const P=Store.pr
    if(d?.ok&&d.productId===id){this.rwInvite={token:pending.token,firstName:d.firstName||'',orderNumber:d.orderNumber||'',productId:d.productId};this.rwSyncInviteForm(id);}
   }catch{}
  };
- P.rwFetch=async function(id){if(reviewConfig.mode==='off'||!reviewConfig.endpoint||this.rwReviewState?.[id])return;this.rwReviewState??={};this.rwReviewState[id]={loading:true};try{const p=this.model?.products.find(p=>p.wixProductId===id),ids=this.designReviewIds?.(p)||[id];const lists=await Promise.all(ids.map(async productId=>{const r=await fetch(reviewConfig.endpoint+'?action=list&productId='+encodeURIComponent(productId),{credentials:'omit'});if(!r.ok)throw Error();return r.json();}));this.rwReviewState[id]={reviews:mergeDesignReviews(lists)};}catch{this.rwReviewState[id]={error:true};}if(this.isConnected)this.render();};
+ // A slow review response must never replace a customer's active address, preview or mail form.
+ P.rwPaintStars=function(id){
+  const root=this.shadowRoot, approved=this.rwReviewState?.[id]?.reviews||[];
+  const previous=root.querySelector('.rw-stars');
+  if(!approved.length){previous?.remove();return;}
+  const a=previous||document.createElement('a');
+  a.className='rw-stars bw-raw';a.href='#rw-reviews';
+  a.textContent=this.d2text('{average} out of 5 · {count} reviews').replace('{average}',(approved.reduce((n,r)=>n+r.rating,0)/approved.length).toFixed(1)).replace('{count}',approved.length);
+  if(!previous)root.querySelector('.product-title h1')?.after(a);
+ };
+ P.rwPaintList=function(id){
+  if(!this.isConnected||this.context?.mode!=='product'||!reviewsVisible())return;
+  const root=this.shadowRoot, section=root?.querySelector('.surface .rw-reviews[data-review-product]');
+  if(section?.dataset.reviewProduct!==id)return;
+  const p=this.model?.products.find(item=>item.wixProductId===this.productViewId());
+  if(!p||reviewProduct(this,p)!==id)return;
+  const list=section.querySelector('[data-review-list]');
+  if(!list)return;
+  // Reuse the escaped markup of the normal render. Keep the form, open details and invite intact.
+  const tpl=document.createElement('template');tpl.innerHTML=reviewsHtml(this,p);
+  const updated=tpl.content.querySelector('[data-review-list]');
+  if(updated&&list.innerHTML!==updated.innerHTML)list.replaceWith(updated);
+  this.rwPaintStars(id);
+ };
+ P.rwFetch=async function(id){
+  if(reviewConfig.mode==='off'||!reviewConfig.endpoint||this.rwReviewState?.[id])return;
+  this.rwReviewState??={};this.rwReviewState[id]={loading:true};
+  try{
+   const p=this.model?.products.find(p=>p.wixProductId===id),ids=this.designReviewIds?.(p)||[id];
+   const lists=await Promise.all(ids.map(async productId=>{
+    const r=await fetch(reviewConfig.endpoint+'?action=list&productId='+encodeURIComponent(productId),{credentials:'omit'});
+    if(!r.ok)throw Error();
+    return r.json();
+   }));
+   this.rwReviewState[id]={reviews:mergeDesignReviews(lists)};
+  }catch{this.rwReviewState[id]={error:true};}
+  this.rwPaintList(id);
+ };
  // The "Also as ..." blocks of a product (store-extras, 30 Nov 2026): the finished page and the early view in the loading box build them the same way.
  P.rwCrossSections=function(p,products){const out=[];
  const targets=designCards(crossFormats(formats,p,products),products);
@@ -87,8 +124,8 @@ export function installExtras(Store){if(!extrasEnabled())return;const P=Store.pr
  if(!reviewsVisible()){reviewSection?.remove();root.querySelector('.rw-stars')?.remove();}
  else {
   if(shell&&!reviewSection){const t=document.createElement('template');t.innerHTML=reviewsHtml(this,p);const rec=shell.querySelector('.d2-recommendations');shell.insertBefore(t.content,rec||null);}
-  const id=reviewProduct(this,p),approved=this.rwReviewState?.[id]?.reviews||[];
-  if(approved.length&&!root.querySelector('.rw-stars')){const a=document.createElement('a');a.className='rw-stars bw-raw';a.href='#rw-reviews';a.textContent=this.d2text('{average} out of 5 · {count} reviews').replace('{average}',(approved.reduce((n,r)=>n+r.rating,0)/approved.length).toFixed(1)).replace('{count}',approved.length);root.querySelector('.product-title h1')?.after(a);}
+  const id=reviewProduct(this,p);
+  this.rwPaintStars(id);
   this.rwFetch(id);
   this.rwLoadInvite(id);
  }

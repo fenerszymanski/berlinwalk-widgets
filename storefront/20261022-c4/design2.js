@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-friction-20261208-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-focus-20261212-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
