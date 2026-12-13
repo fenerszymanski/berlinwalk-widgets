@@ -64,7 +64,9 @@
       try { window.parent.postMessage(message, '*'); } catch (e) { /* parent unreachable, ignore */ }
       return;
     }
-    message.src = window.location.pathname + window.location.search;
+    // The host matches a substring of the iframe URL. Its path is sufficient.
+    // Keep the entire query and fragment inside the frame.
+    message.src = window.location.pathname;
     var posted = false;
     try {
       if (window.top && window.top !== window) { window.top.postMessage(message, '*'); posted = true; }
