@@ -1,16 +1,18 @@
 const BW_TRIP_PLANNER_HOME_ROOT = (() => {
-  const script = document.currentScript;
-  const src = script && script.src ? script.src : '';
-  if (src.includes('/trip-planner-home/')) {
-    return src.replace(/trip-planner-home\/trip-planner-home-element\.js(?:\?.*)?$/, '');
-  }
-  return 'https://fenerszymanski.github.io/berlinwalk-widgets/';
+  const published = 'https://fenerszymanski.github.io/berlinwalk-widgets/';
+  const src = document.currentScript?.src;
+  if (!src || !/^https?:/.test(src)) return published;
+  const root = new URL('../', src).href;
+  // Accept pinned copies of this distribution and local development servers.
+  if (/^https:\/\/cdn\.jsdelivr\.net\/gh\/fenerszymanski\/berlinwalk-widgets@[a-zA-Z0-9._-]+\/$/.test(root)) return root;
+  if (/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/(?:[a-zA-Z0-9._-]+\/)*$/.test(root)) return root;
+  return published;
 })();
 
 const BW_TRIP_PLANNER_HOME_URL = 'https://www.berlinwalk.com/berlin-trip-planner#planner';
 
 function bwTripPlannerHomeAsset(path) {
-  return `${BW_TRIP_PLANNER_HOME_ROOT}${path}`;
+  return new URL(path, BW_TRIP_PLANNER_HOME_ROOT).href;
 }
 
 class BWTripPlannerHomeElement extends HTMLElement {
@@ -398,7 +400,7 @@ class BWTripPlannerHomeElement extends HTMLElement {
 
       <section class="bw-trip-planner-home" aria-labelledby="bw-trip-planner-home-title">
         <div class="bw-trip-planner-bg" aria-hidden="true">
-          <img src="${heroImage}" alt="Berlin trip planner route cards and map details" loading="lazy">
+          <img data-planner-image="heroImage" alt="Berlin trip planner route cards and map details" loading="lazy">
         </div>
 
         <div class="bw-trip-planner-inner">
@@ -414,19 +416,19 @@ class BWTripPlannerHomeElement extends HTMLElement {
 
           <div class="bw-trip-planner-panel" aria-label="Planner highlights">
             <a class="bw-trip-planner-proof" href="${BW_TRIP_PLANNER_HOME_URL}" target="_top">
-              <span class="bw-trip-planner-proof-image"><img src="${proofIcons.plan}" alt="Daily route rhythm icon" loading="lazy"></span>
+              <span class="bw-trip-planner-proof-image"><img data-planner-image="plan" alt="Daily route rhythm icon" loading="lazy"></span>
               <span class="bw-trip-planner-proof-copy"><strong>1 to 7 days</strong><span>Daily route rhythm</span></span>
             </a>
             <a class="bw-trip-planner-proof" href="${BW_TRIP_PLANNER_HOME_URL}" target="_top">
-              <span class="bw-trip-planner-proof-image"><img src="${proofIcons.weather}" alt="Weather-aware planning icon" loading="lazy"></span>
+              <span class="bw-trip-planner-proof-image"><img data-planner-image="weather" alt="Weather-aware planning icon" loading="lazy"></span>
               <span class="bw-trip-planner-proof-copy"><strong>Weather aware</strong><span>Live or monthly fallback</span></span>
             </a>
             <a class="bw-trip-planner-proof" href="${BW_TRIP_PLANNER_HOME_URL}" target="_top">
-              <span class="bw-trip-planner-proof-image"><img src="${proofIcons.map}" alt="Map-ready route icon" loading="lazy"></span>
+              <span class="bw-trip-planner-proof-image"><img data-planner-image="map" alt="Map-ready route icon" loading="lazy"></span>
               <span class="bw-trip-planner-proof-copy"><strong>Map ready</strong><span>Routes and place links</span></span>
             </a>
             <a class="bw-trip-planner-proof" href="${BW_TRIP_PLANNER_HOME_URL}" target="_top">
-              <span class="bw-trip-planner-proof-image"><img src="${proofIcons.guide}" alt="Local guide route-read icon" loading="lazy"></span>
+              <span class="bw-trip-planner-proof-image"><img data-planner-image="guide" alt="Local guide route-read icon" loading="lazy"></span>
               <span class="bw-trip-planner-proof-copy"><strong>Local guide</strong><span>Yusuf's route read</span></span>
             </a>
             <div class="bw-trip-planner-mini" aria-hidden="true">
@@ -438,6 +440,10 @@ class BWTripPlannerHomeElement extends HTMLElement {
         </div>
       </section>
     `;
+    const images = { heroImage, ...proofIcons };
+    for (const [key, src] of Object.entries(images)) {
+      this.querySelector('[data-planner-image="' + key + '"]').src = src;
+    }
   }
 
   _observeEntrance() {

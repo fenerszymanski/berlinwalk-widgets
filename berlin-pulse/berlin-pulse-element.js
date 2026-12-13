@@ -72,7 +72,7 @@
   }
 
   function randomId(prefix) {
-    const part = Math.random().toString(36).slice(2, 10);
+    const part = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
     return `${prefix}_${Date.now().toString(36)}_${part}`;
   }
 

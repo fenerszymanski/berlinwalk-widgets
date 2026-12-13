@@ -14520,7 +14520,8 @@
   }
 
   function randomTrackingId(prefix) {
-    return prefix + '_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+    return prefix + '_' + token + '_' + Date.now().toString(36);
   }
 
   function checkoutSessionId() {

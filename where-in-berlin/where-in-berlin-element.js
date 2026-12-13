@@ -105,7 +105,7 @@
   }
 
   function randomId(prefix) {
-    return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    return prefix + '_' + Date.now().toString(36) + '_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
   }
 
   function persistentId(key, prefix) {

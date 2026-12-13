@@ -1271,8 +1271,9 @@
           ? 'http://127.0.0.1:5173/api/berlin-split-event'
           : 'https://berlinwalk-content-app.vercel.app/api/berlin-split-event');
       const storage = safeStorage();
-      const sessionId = storageGet('bw_berlin_split_session') || `bs_${Date.now()}_${Math.random().toString(16).slice(2)}`;
-      const visitorId = storageGet('bw_berlin_split_visitor') || `bv_${Math.random().toString(16).slice(2)}_${Date.now()}`;
+      const randomPart = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+      const sessionId = storageGet('bw_berlin_split_session') || `bs_${Date.now()}_${randomPart()}`;
+      const visitorId = storageGet('bw_berlin_split_visitor') || `bv_${randomPart()}_${Date.now()}`;
       storageSet('bw_berlin_split_session', sessionId);
       storageSet('bw_berlin_split_visitor', visitorId);
 

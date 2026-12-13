@@ -148,7 +148,7 @@
     if (parent) parent.appendChild(n);
     return n;
   }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function today() { var d = new Date(); d.setHours(12, 0, 0, 0); return d; }
   function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
   function fmt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }

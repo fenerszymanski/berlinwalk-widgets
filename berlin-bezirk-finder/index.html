@@ -334,16 +334,24 @@
       L.circleMarker(pn.ll, { renderer: canvas, radius: 9, color: '#fff', weight: 3, fillColor: '#8a2b2b', fillOpacity: 1 }).bindTooltip(pn.label, { direction: 'top', offset: [0, -8] }).addTo(pins);
     });
   }
+  function field(tag, text, cls) {
+    var element = document.createElement(tag);
+    if (cls) element.className = cls;
+    element.textContent = text;
+    return element;
+  }
   function pick(code, how, alias) {
     sel = code; var o = byCode[code], bez = G.districts[o.bez], olds = mergedFrom(o.bez);
-    var line = '<span class="big">' + (alias && alias.via ? alias.n + ' is in ' + o.name : o.name) + '</span>';
-    line += 'Bezirk <b>' + bez + '</b>';
-    if (POP[o.bez]) line += ', about ' + POP[o.bez].toLocaleString('en-GB') + ' residents';
-    line += '. ';
-    if (olds.length > 1) line += 'Before 2001 this was the district of <b>' + o.old + '</b>. Today\'s ' + bez + ' was formed from ' + olds.slice(0, -1).join(', ') + ' and ' + olds[olds.length - 1] + '.';
-    else line += 'It kept its borders in the 2001 reform: ' + bez + ' was already a district before.';
-    if (alias && alias.via) line += ' <span style="opacity:.85">(' + alias.via + ')</span>';
-    you.innerHTML = line;
+    you.replaceChildren(field('span', alias && alias.via ? alias.n + ' is in ' + o.name : o.name, 'big'), 'Bezirk ', field('b', bez));
+    if (POP[o.bez]) you.append(', about ' + POP[o.bez].toLocaleString('en-GB') + ' residents');
+    you.append('. ');
+    if (olds.length > 1) you.append('Before 2001 this was the district of ', field('b', o.old), '. Today\'s ' + bez + ' was formed from ' + olds.slice(0, -1).join(', ') + ' and ' + olds[olds.length - 1] + '.');
+    else you.append('It kept its borders in the 2001 reform: ' + bez + ' was already a district before.');
+    if (alias && alias.via) {
+      var via = field('span', '(' + alias.via + ')');
+      via.style.opacity = '.85';
+      you.append(' ', via);
+    }
     paint(); renderVerdict(); declutter();
   }
   var errBox = document.getElementById('errands');
@@ -356,13 +364,23 @@
   function renderVerdict() {
     if (!errand) { verdict.innerHTML = '<p>Pick an errand above. The map then shows whose job it is: your own district, the district where the problem is, any office in the city, or one state office for everyone.</p>'; return; }
     var e = ERRANDS[errand], w = WHO[e.who], o = sel ? byCode[sel] : null, bez = o ? G.districts[o.bez] : null;
-    var h = '<span class="who ' + w[0] + '">' + w[1] + '</span>';
-    var txt = e.text.replace(/\{bez\}/g, bez ? bez : 'your district');
-    h += '<p>' + txt + '</p>';
-    if (e.who === 'res' && !o) h += '<p><b>Find your Ortsteil above</b> to see which district office that is.</p>';
-    if (e.tip) h += '<p>' + e.tip + '</p>';
-    if (e.url) h += '<p><a href="' + e.url + '" target="_blank" rel="noopener">' + e.urlLabel + '</a></p>';
-    verdict.innerHTML = h;
+    var txt = e.text.replace(/\{bez\}/g, bez || 'your district');
+    verdict.replaceChildren(field('span', w[1], 'who ' + w[0]), field('p', txt));
+    if (e.who === 'res' && !o) {
+      var hint = document.createElement('p');
+      hint.append(field('b', 'Find your Ortsteil above'), ' to see which district office that is.');
+      verdict.append(hint);
+    }
+    if (e.tip) verdict.append(field('p', e.tip));
+    if (e.url) {
+      var link = field('a', e.urlLabel);
+      link.href = e.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      var row = document.createElement('p');
+      row.append(link);
+      verdict.append(row);
+    }
   }
   document.getElementById('foot').innerHTML = 'District and Ortsteil borders: <a href="https://gdi.berlin.de/" target="_blank" rel="noopener">Geoportal Berlin</a> (ALKIS, Datenlizenz Deutschland Zero 2.0), simplified for this map. The 23 old districts are drawn from the Ortsteile that made them up. Population: Amt für Statistik Berlin-Brandenburg, Einwohnerregister, 30 June 2026. Who handles what: checked on ' + CHECKED + ' against <a href="https://service.berlin.de/" target="_blank" rel="noopener">service.berlin.de</a>; rules change, so check the service page before you go.';
   var lastW = 0;

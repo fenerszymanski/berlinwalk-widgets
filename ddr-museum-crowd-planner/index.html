@@ -171,7 +171,7 @@
 
       var hr = document.createElement('div');
       hr.className = 'bw-hr' + (h % 3 === 0 ? ' mark' : '');
-      hr.textContent = (h % 3 === 0 || h === 20) ? (h + ':00').replace(/^9/, '9') : '';
+      hr.textContent = (h % 3 === 0 || h === 20) ? h + ':00' : '';
       hoursRow.appendChild(hr);
     });
 

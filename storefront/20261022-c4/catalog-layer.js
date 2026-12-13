@@ -6,7 +6,9 @@ const intersects = (a, b) => a.some(value => b.includes(value));
 const cleanText = value => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 // Cards carry a short introduction. Full native descriptions belong on the product page.
 export function cardSummary(value, maxLength = 240) {
-  const html = String(value ?? '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+  // Extract a text excerpt. Keep whitespace at removed block boundaries so words never join.
+  // The resulting plain text is still escaped at the point where a card is rendered.
+  const html = String(value ?? '').replace(/<!--[\s\S]*?(?:-->|$)|<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, ' ');
   const paragraph = Array.from(html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)).find(entry => cleanText(entry[1]).replace(/&nbsp;|&#160;/gi,'').trim());
   let text = cleanText(paragraph ? paragraph[1] : html.split(/<br\s*\/?>|<\/(?:div|section)>|\n\s*\n/i)[0]);
   const entities = {amp:'&',nbsp:' ',lt:'<',gt:'>',quot:'"',apos:"'",ndash:'–',mdash:'—',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'};

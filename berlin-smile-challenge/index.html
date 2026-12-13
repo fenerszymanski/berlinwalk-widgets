@@ -1014,7 +1014,7 @@
         const key = 'bwSmileSessionId';
         let id = sessionStorage.getItem(key);
         if (!id) {
-          id = `smile-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+          id = `smile-${Date.now().toString(36)}-${Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('')}`;
           sessionStorage.setItem(key, id);
         }
         return id;

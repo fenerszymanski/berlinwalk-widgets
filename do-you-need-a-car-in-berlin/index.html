@@ -260,8 +260,13 @@
     document.getElementById('vbody').textContent=v.body;
     verdictStatus.textContent=v.head+'. '+v.body;
 
-    document.getElementById('carCost').innerHTML=eur(c.carWeek)+'<small>illustrative rental + '+(state.base==='inside'?'central':'outer')+' parking, '+c.travelDays+' travel days</small>';
-    document.getElementById('trCost').innerHTML=eur(c.trWeek)+'<small>'+c.trLabel+', all modes</small>';
+    function displayCost(id, amount, description) {
+      var detail = document.createElement('small');
+      detail.textContent = description;
+      document.getElementById(id).replaceChildren(eur(amount), detail);
+    }
+    displayCost('carCost', c.carWeek, 'illustrative rental + ' + (state.base === 'inside' ? 'central' : 'outer') + ' parking, ' + c.travelDays + ' travel days');
+    displayCost('trCost', c.trWeek, c.trLabel + ', all modes');
 
     // The full-trip comparison remains train versus keeping a car for every travel day.
     var colCar=document.getElementById('colCar'), colTr=document.getElementById('colTr');
@@ -272,12 +277,19 @@
     meters.innerHTML=meterRow('Cost',c.m.Cost[0],c.m.Cost[1])+meterRow('Hassle',c.m.Hassle[0],c.m.Hassle[1])+meterRow('Reach',c.m.Reach[0],c.m.Reach[1]);
 
     var note=document.getElementById('note');
-    if(state.trips==='offrail'){
-      note.innerHTML='<b>For your remote days:</b> confirm the green Umweltzone marking with the rental or car-sharing operator. Many free-floating providers include eligible public parking inside their business area, but return zones and 48-hour restrictions differ. Check the app before ending the trip.';
-    } else if(c.score>=2){
-      note.innerHTML='<b>The illustrative full-trip estimate:</b> keeping one for '+c.travelDays+' travel days adds about <b>'+eur(c.parkPerDay*c.travelDays)+'</b> in assumed '+(state.base==='inside'?'central':'outer')+' parking, on top of rental. Verify your hotel, garage or street rate before booking.';
+    function bold(text) {
+      var element = document.createElement('b');
+      element.textContent = text;
+      return element;
+    }
+    var parking = bold(eur(c.parkPerDay*c.travelDays));
+    var area = state.base === 'inside' ? 'central' : 'outer';
+    if (state.trips === 'offrail') {
+      note.replaceChildren(bold('For your remote days:'), ' confirm the green Umweltzone marking with the rental or car-sharing operator. Many free-floating providers include eligible public parking inside their business area, but return zones and 48-hour restrictions differ. Check the app before ending the trip.');
+    } else if (c.score >= 2) {
+      note.replaceChildren(bold('The illustrative full-trip estimate:'), ' keeping one for ' + c.travelDays + ' travel days adds about ', parking, ' in assumed ' + area + ' parking, on top of rental. Verify your hotel, garage or street rate before booking.');
     } else {
-      note.innerHTML='<b>Why the trains win here:</b> one AB ticket covers the U-Bahn, S-Bahn, trams and buses. The car figure is only an illustration, using about <b>'+eur(c.parkPerDay*c.travelDays)+'</b> in '+(state.base==='inside'?'central':'outer')+' parking across '+c.travelDays+' travel days before fuel or extra fees.';
+      note.replaceChildren(bold('Why the trains win here:'), ' one AB ticket covers the U-Bahn, S-Bahn, trams and buses. The car figure is only an illustration, using about ', parking, ' in ' + area + ' parking across ' + c.travelDays + ' travel days before fuel or extra fees.');
     }
 
     if(window.BWResize) window.BWResize();

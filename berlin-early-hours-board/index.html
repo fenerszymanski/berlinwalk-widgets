@@ -171,7 +171,7 @@
     if(m===60){h+=1;m=0;}
     return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
   }
-  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
   function filterLabel(filter){ return FILTER_LABELS[filter] || FILTER_LABELS.all; }
 

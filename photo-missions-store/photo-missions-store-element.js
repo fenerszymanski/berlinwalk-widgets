@@ -6,10 +6,19 @@
 (() => {
   const TAG = 'bw-photo-missions-store';
   if (customElements.get(TAG)) return;
-  const SRC = document.currentScript && document.currentScript.src;
-  const BASE = SRC ? new URL('./', SRC).href : 'https://fenerszymanski.github.io/berlinwalk-widgets/photo-missions-store/';
-  const ROOT = new URL('../', BASE).href;
-  const Q = SRC && new URL(SRC).search || '';
+  const ROOT = (() => {
+    const published = 'https://fenerszymanski.github.io/berlinwalk-widgets/';
+    const src = document.currentScript?.src;
+    if (!src || !/^https?:/.test(src)) return published;
+    const root = new URL('../', src).href;
+    // Accept pinned copies of this distribution and local development servers.
+    if (/^https:\/\/cdn\.jsdelivr\.net\/gh\/fenerszymanski\/berlinwalk-widgets@[a-zA-Z0-9._-]+\/$/.test(root)) return root;
+    if (/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/(?:[a-zA-Z0-9._-]+\/)*$/.test(root)) return root;
+    return published;
+  })();
+  const BASE = ROOT + 'photo-missions-store/';
+  const scriptURL = document.currentScript?.src;
+  const Q = scriptURL ? new URL(scriptURL).search : '';
   const asset = (name) => BASE + 'assets/' + name + Q;
   const APP = 'https://app.berlinwalk.com';
   const API = APP + '/api/rescue-plan';
@@ -174,7 +183,7 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
       return localStorage.getItem(key) || '';
     } catch (e) { return value || ''; }
   };
-  const makeId = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const makeId = (p) => p + '_' + Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
   const sessionId = stored('bwPhotoMissionsSession') || makeId('pms');
   const visitorId = stored('bwVisitorId') || makeId('vis');
   stored('bwPhotoMissionsSession', sessionId);
@@ -234,8 +243,8 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
 <span class="bwpm-price">${PRICE}</span>
 </div>
 <div class="bwpm-gallery">
-<div class="bwpm-stage"><img src="${asset(g.img)}" alt="${esc(g.alt)}" data-fit="${g.fit}" width="1100" height="755" fetchpriority="high"></div>
-<div class="bwpm-thumbs">${GALLERY.map((s, i) => `<button type="button" data-bwpm-shot="${i}" aria-label="${s.label}" aria-pressed="${i === this._shot}"><img src="${asset(s.img)}" alt="" loading="lazy"></button>`).join('')}</div>
+<div class="bwpm-stage"><img src="${esc(asset(g.img))}" alt="${esc(g.alt)}" data-fit="${g.fit}" width="1100" height="755" fetchpriority="high"></div>
+<div class="bwpm-thumbs">${GALLERY.map((s, i) => `<button type="button" data-bwpm-shot="${i}" aria-label="${s.label}" aria-pressed="${i === this._shot}"><img src="${esc(asset(s.img))}" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="bwpm-buy" id="bwpm-buy">
 <div class="bwpm-facts">${FACTS.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
@@ -246,7 +255,7 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
 <p class="bwpm-status" role="status" aria-live="polite" data-bwpm-status></p>
 </form>
 <p class="bwpm-fine">Secure checkout with Stripe. The PDF opens right after payment and the delivery email follows as a backup. 14-day refund if it feels generic, outdated or unusable. <a href="${APP}/product-terms">Digital Product Terms</a></p>
-<div class="bwpm-maker"><img src="${ROOT}trip-planner-store/assets/yusuf.webp${Q}" alt="Yusuf, the Berlin guide behind Walk of Berlin" width="48" height="48" loading="lazy"><span><strong>Made by Yusuf, a Berlin guide</strong><br>9.8/10 from 28 reviews on FreeTour</span></div>
+<div class="bwpm-maker"><img src="${ROOT}trip-planner-store/assets/yusuf.webp${esc(Q)}" alt="Yusuf, the Berlin guide behind Walk of Berlin" width="48" height="48" loading="lazy"><span><strong>Made by Yusuf, a Berlin guide</strong><br>9.8/10 from 28 reviews on FreeTour</span></div>
 </div>
 </section>
 <section class="bwpm-section" aria-labelledby="bwpm-try"><h2 id="bwpm-try">Play mission 1 right here</h2><p class="bwpm-sub">The first card is free. Try it before you buy the other nine.</p>
@@ -254,7 +263,7 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
 <section class="bwpm-section" aria-labelledby="bwpm-inside"><h2 id="bwpm-inside">Inside the PDF</h2>
 <ul class="bwpm-inside">${INSIDE.map(([t, d]) => `<li><b>${CHECK}${t}</b><span>${d}</span></li>`).join('')}</ul></section>
 <section class="bwpm-section bwpm-split" aria-labelledby="bwpm-faq"><div><h2 id="bwpm-faq">Before you buy</h2>
-<div class="bwpm-maker-big" style="margin-top:22px"><img src="${ROOT}trip-planner-store/assets/yusuf.webp${Q}" alt="" width="96" height="96" loading="lazy"><p>I walk these streets with guests. This PDF is for the day you want Berlin to give you a small challenge, not another list of sights.</p></div></div>
+<div class="bwpm-maker-big" style="margin-top:22px"><img src="${ROOT}trip-planner-store/assets/yusuf.webp${esc(Q)}" alt="" width="96" height="96" loading="lazy"><p>I walk these streets with guests. This PDF is for the day you want Berlin to give you a small challenge, not another list of sights.</p></div></div>
 <div class="bwpm-faq">${FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section class="bwpm-section" aria-labelledby="bwpm-more"><h2 id="bwpm-more">After the hunt</h2>
 <div class="bwpm-more">${MORE.map(([n, p, h, img]) => `<a href="${SITE}${h}"><img src="${img}" alt="" loading="lazy" width="500" height="600"><b>${n}</b><span>${p}</span></a>`).join('')}<a class="bwpm-all" href="${SITE}/category/all-products?tab=guides">All guides →</a></div></section>

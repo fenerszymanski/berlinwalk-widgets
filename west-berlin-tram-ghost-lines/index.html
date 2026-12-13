@@ -204,18 +204,34 @@
     var r = box.querySelector('input[value=' + hits[0].k + ']'); r.checked = true; render(hits[0].k);
   });
   function render(k) {
+    if (ORDER.indexOf(k) === -1) return;
     var info = T[k], ln = D.lines[k]; current = k;
     hi.setAttribute('d', path(ln.path));
     var a = px(ln.path[0]), b = px(ln.path[ln.path.length - 1]);
     endA.setAttribute('cx', a[0]); endA.setAttribute('cy', a[1]); endB.setAttribute('cx', b[0]); endB.setAttribute('cy', b[1]);
     lab.setAttribute('x', Math.max(8, Math.min(W - 52, a[0] + 12))); lab.setAttribute('y', Math.max(22, a[1] - 12)); lab.textContent = k;
     var last = Math.max.apply(null, info.trams.map(function (t) { return t.y; }));
-    var html = '<span class="gone">Rails gone since ' + last + '</span>';
-    html += '<h3>The ' + k + ' runs on the corridor of tram' + (info.trams.length > 1 ? 's ' : ' ') + info.trams.map(function (t) { return t.n; }).join(' and ') + '</h3>';
-    html += '<div class="big">' + (NOW - last) + ' years</div><p>without a tram along ' + info.corridor + '.</p>';
-    info.trams.forEach(function (t) { html += '<p style="margin-top:7px"><b>Tram ' + t.n + ':</b> ' + t.route + '. Last day ' + t.closed + ', replaced by bus ' + t.bus + '.</p>'; });
-    html += '<div class="now"><b>Today:</b> ' + ln.from + ' to ' + ln.to + ', ' + ln.nStops + ' stops on the run I checked. ' + info.note + '</div>';
-    card.innerHTML = html;
+    function field(tag, text, cls) {
+      var element = document.createElement(tag);
+      if (cls) element.className = cls;
+      element.textContent = text;
+      return element;
+    }
+    card.replaceChildren(
+      field('span', 'Rails gone since ' + last, 'gone'),
+      field('h3', 'The ' + k + ' runs on the corridor of tram' + (info.trams.length > 1 ? 's ' : ' ') + info.trams.map(function (t) { return t.n; }).join(' and ')),
+      field('div', (NOW - last) + ' years', 'big'),
+      field('p', 'without a tram along ' + info.corridor + '.')
+    );
+    info.trams.forEach(function (t) {
+      var route = document.createElement('p');
+      route.style.marginTop = '7px';
+      route.append(field('b', 'Tram ' + t.n + ':'), ' ' + t.route + '. Last day ' + t.closed + ', replaced by bus ' + t.bus + '.');
+      card.append(route);
+    });
+    var today = field('div', '', 'now');
+    today.append(field('b', 'Today:'), ' ' + ln.from + ' to ' + ln.to + ', ' + ln.nStops + ' stops on the run I checked. ' + info.note);
+    card.append(today);
     drawTL(info);
     paintYear();
   }

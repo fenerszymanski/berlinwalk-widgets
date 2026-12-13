@@ -1206,10 +1206,18 @@
       var label = team ? (flag(team) + ' ' + team + "'s group matches") : (labelMap[current] || '');
       var finals = rows.filter(function (m) { return m.final; }).length;
       var koFinals = current === 'all' && !team ? koMatches.filter(function (m) { return m.final; }).length : 0;
-      var scoreNote = finals ? ' &middot; <b>' + finals + '</b> group final ' + (finals === 1 ? 'score' : 'scores') : '';
-      if (koFinals) scoreNote += ' &middot; <b>' + koFinals + '</b> knockout final ' + (koFinals === 1 ? 'score' : 'scores');
-      var updated = SCORE_UPDATED ? ' &middot; updated ' + SCORE_UPDATED : '';
-      metaEl.innerHTML = 'Showing <b>' + rows.length + '</b> &middot; ' + label + scoreNote + updated;
+      var count = document.createElement('b');
+      count.textContent = rows.length;
+      metaEl.replaceChildren('Showing ', count, ' · ' + label);
+      function addScores(total, stage) {
+        if (!total) return;
+        var scoreCount = document.createElement('b');
+        scoreCount.textContent = total;
+        metaEl.append(' · ', scoreCount, ' ' + stage + ' final ' + (total === 1 ? 'score' : 'scores'));
+      }
+      addScores(finals, 'group');
+      addScores(koFinals, 'knockout');
+      if (SCORE_UPDATED) metaEl.append(' · updated ' + SCORE_UPDATED);
     }
 
     // Filter buttons

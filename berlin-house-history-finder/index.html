@@ -167,18 +167,31 @@
         : 'As the owner you bring a <b>land register extract</b> no older than six weeks and your ID.');
     return aer + ' ' + acc;
   }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function render() {
     document.getElementById('yr').textContent = state.year;
     document.getElementById('yrcap').textContent = caption(state.year);
     document.getElementById('note').innerHTML = noteFor(state.year);
     var ranked = lanes().map(function (l) { return { l: l, s: score(l, state.year) }; }).sort(function (a, b) { return b.s - a.s; });
     var n = 0;
-    document.getElementById('list').innerHTML = ranked.map(function (r) {
+    document.getElementById('list').replaceChildren(...ranked.map(function (r) {
       var l = r.l, live = r.s > 0, label = live ? ('Try ' + (++n === 1 ? 'first' : n === 2 ? 'second' : n === 3 ? 'third' : 'next')) : 'Does not cover ' + state.year;
-      var cost = /EUR/.test(l.access);
-      return '<li class="hh-item' + (live ? '' : ' off') + '" style="--c:' + l.color + '"><div class="rank">' + label + '</div><h2>' + esc(l.title) + '</h2><p>' + esc(l.finds) + '</p><p class="where">' + esc(l.where) + '</p><span class="tag' + (cost ? ' cost' : '') + '">' + esc(l.access) + '</span>' + (live ? '<div class="move">' + esc(l.move) + '</div>' : '') + '</li>';
-    }).join('');
+      var row = document.createElement('li');
+      row.className = 'hh-item' + (live ? '' : ' off');
+      row.style.setProperty('--c', l.color);
+      function add(tag, text, cls) {
+        var item = document.createElement(tag);
+        if (cls) item.className = cls;
+        item.textContent = text;
+        row.append(item);
+      }
+      add('div', label, 'rank');
+      add('h2', l.title);
+      add('p', l.finds);
+      add('p', l.where, 'where');
+      add('span', l.access, /EUR/.test(l.access) ? 'tag cost' : 'tag');
+      if (live) add('div', l.move, 'move');
+      return row;
+    }));
     draw();
     if (window.__bwRequestEmbedResize) window.__bwRequestEmbedResize();
   }

@@ -380,7 +380,9 @@
       if (team) label = flag(team) + ' ' + team + "'s group games";
       else if (group) label = 'Group ' + group + ' games';
       else label = labelMap[current] || '';
-      metaEl.innerHTML = 'Showing <b>' + rows.length + '</b> &middot; ' + label;
+      var count = document.createElement('b');
+      count.textContent = rows.length;
+      metaEl.replaceChildren('Showing ', count, ' · ' + label);
     }
 
     filtersEl.addEventListener('click', function (e) {

@@ -5,10 +5,19 @@
 (() => {
   const TAG = 'bw-berlin-trip-planner-page';
   if (customElements.get(TAG)) return;
-  const SRC = document.currentScript && document.currentScript.src;
-  const BASE = SRC ? new URL('./', SRC).href : 'https://fenerszymanski.github.io/berlinwalk-widgets/trip-planner-store/';
-  const ROOT = new URL('../', BASE).href;
-  const Q = SRC && new URL(SRC).search || '';
+  const ROOT = (() => {
+    const published = 'https://fenerszymanski.github.io/berlinwalk-widgets/';
+    const src = document.currentScript?.src;
+    if (!src || !/^https?:/.test(src)) return published;
+    const root = new URL('../', src).href;
+    // Accept pinned copies of this distribution and local development servers.
+    if (/^https:\/\/cdn\.jsdelivr\.net\/gh\/fenerszymanski\/berlinwalk-widgets@[a-zA-Z0-9._-]+\/$/.test(root)) return root;
+    if (/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/(?:[a-zA-Z0-9._-]+\/)*$/.test(root)) return root;
+    return published;
+  })();
+  const BASE = ROOT + 'trip-planner-store/';
+  const scriptURL = document.currentScript?.src;
+  const Q = scriptURL ? new URL(scriptURL).search : '';
   const asset = (name) => BASE + 'assets/' + name + Q;
   const V4 = 'https://planner.berlinwalk.com';
   const SITE = 'https://walkofberlin.com';
@@ -236,15 +245,15 @@ ${TAG}{display:block;width:100%;min-width:0;height:auto!important;min-height:0!i
 <span class="bwtp-price" data-bwtp-price>${this._band.price}</span>
 </div>
 <div class="bwtp-gallery">
-<div class="bwtp-stage"><img src="${asset(g.img)}" alt="${esc(g.alt)}" data-fit="${g.fit}" width="992" height="868" fetchpriority="high"></div>
-<div class="bwtp-thumbs">${GALLERY.map((s, i) => `<button type="button" data-bwtp-shot="${i}" aria-label="${s.label}" aria-pressed="${i === this._shot}"><img src="${asset(s.img)}" alt="" loading="lazy"></button>`).join('')}</div>
+<div class="bwtp-stage"><img src="${esc(asset(g.img))}" alt="${esc(g.alt)}" data-fit="${g.fit}" width="992" height="868" fetchpriority="high"></div>
+<div class="bwtp-thumbs">${GALLERY.map((s, i) => `<button type="button" data-bwtp-shot="${i}" aria-label="${s.label}" aria-pressed="${i === this._shot}"><img src="${esc(asset(s.img))}" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="bwtp-buy">
 <span class="bwtp-q" id="bwtp-q">How long is your trip?</span>
 <div class="bwtp-bands" role="radiogroup" aria-labelledby="bwtp-q">${BANDS.map((b) => `<button type="button" class="bwtp-band" role="radio" data-bwtp-band="${b.id}" aria-checked="${b === this._band}" tabindex="${b === this._band ? 0 : -1}"><b>${b.days}</b><span>${b.note}</span><strong>${b.price}</strong></button>`).join('')}</div>
 <a class="bwtp-cta" data-bwtp-buy data-bwtp-main href="${checkout(this._band)}">Buy the ${this._band.days} plan · ${this._band.price}</a>
 <p class="bwtp-fine">One price for the whole trip, not per person. No subscription. Secure checkout with Stripe. After payment you tell me your dates and plans.</p>
-<div class="bwtp-maker"><img src="${asset('yusuf.webp')}" alt="Yusuf, the Berlin guide behind Walk of Berlin" width="48" height="48" loading="lazy"><span><strong>Prepared personally by Yusuf</strong><br>Berlin tour guide · 9.8/10 on FreeTour</span></div>
+<div class="bwtp-maker"><img src="${esc(asset('yusuf.webp'))}" alt="Yusuf, the Berlin guide behind Walk of Berlin" width="48" height="48" loading="lazy"><span><strong>Prepared personally by Yusuf</strong><br>Berlin tour guide · 9.8/10 on FreeTour</span></div>
 </div>
 </section>
 <section class="bwtp-section" aria-labelledby="bwtp-after"><h2 id="bwtp-after">What happens after you pay</h2>
@@ -252,7 +261,7 @@ ${TAG}{display:block;width:100%;min-width:0;height:auto!important;min-height:0!i
 <section class="bwtp-section bwtp-split" aria-labelledby="bwtp-inside">
 <div><h2 id="bwtp-inside">Inside every plan</h2><ul class="bwtp-inside">${INSIDE.map((t) => `<li>${CHECK}<span>${t}</span></li>`).join('')}</ul>
 <a class="bwtp-sample" href="${V4}/examples/trip-planner-v4/complete-plan-v1.html">View a complete sample plan →</a></div>
-<div class="bwtp-formats"><figure><img src="${asset('webplan.webp')}" alt="The private Web plan" loading="lazy" width="992" height="1240"><figcaption>Private Web plan · <span>use it as you move</span></figcaption></figure><figure><img src="${asset('pdf.webp')}" alt="The matching PDF" loading="lazy" width="1000" height="1250"><figcaption>Matching PDF · <span>keep it offline</span></figcaption></figure></div>
+<div class="bwtp-formats"><figure><img src="${esc(asset('webplan.webp'))}" alt="The private Web plan" loading="lazy" width="992" height="1240"><figcaption>Private Web plan · <span>use it as you move</span></figcaption></figure><figure><img src="${esc(asset('pdf.webp'))}" alt="The matching PDF" loading="lazy" width="1000" height="1250"><figcaption>Matching PDF · <span>keep it offline</span></figcaption></figure></div>
 </section>
 <section class="bwtp-section bwtp-split bwtp-faq" aria-labelledby="bwtp-faq"><h2 id="bwtp-faq">Before you buy</h2>
 <div>${FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>

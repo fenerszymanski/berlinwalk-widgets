@@ -422,16 +422,23 @@
       function renderPilot(config) {
         root.classList.remove('bw-c-tiles');
         root.classList.add('bw-engagement-utility');
-        var buttons = pilotConfig.buttons;
-        list.innerHTML = buttons.map(function (button) {
-          return [
-            '<button class="bw-pilot-jump" type="button" data-bw-pilot-section="' + Number(button.sectionIndex) + '">',
-            '<span class="bw-pilot-jump__number">' + String(button.sectionIndex).padStart(2, '0') + '</span>',
-            '<span class="bw-pilot-jump__label">' + escapeHtml(button.label) + '</span>',
-            '<span class="bw-pilot-jump__arrow" aria-hidden="true">↓</span>',
-            '</button>'
-          ].join('');
-        }).join('');
+        list.replaceChildren(...pilotConfig.buttons.map(function (button, index) {
+          var jump = document.createElement('button');
+          jump.className = 'bw-pilot-jump';
+          jump.type = 'button';
+          jump.dataset.bwPilotSection = String(index + 1);
+          function part(name, text) {
+            var span = document.createElement('span');
+            span.className = 'bw-pilot-jump__' + name;
+            span.textContent = text;
+            jump.append(span);
+            return span;
+          }
+          part('number', String(index + 1).padStart(2, '0'));
+          part('label', button.label);
+          part('arrow', '↓').setAttribute('aria-hidden', 'true');
+          return jump;
+        }));
       }
 
       window.addEventListener('message', function (event) {

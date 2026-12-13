@@ -1018,15 +1018,18 @@
       }
 
       function renderNotes(notes) {
-        byId('bwNotes').innerHTML = notes.map(function (note) {
-          return [
-            '<div class="bw-note-card">',
-            '<small>' + note.label + '</small>',
-            '<strong>' + note.title + '</strong>',
-            '<p>' + note.text + '</p>',
-            '</div>'
-          ].join('');
-        }).join('');
+        byId('bwNotes').replaceChildren(...notes.map(function (note) {
+          var card = document.createElement('div');
+          card.className = 'bw-note-card';
+          var label = document.createElement('small');
+          label.textContent = note.label;
+          var title = document.createElement('strong');
+          title.textContent = note.title;
+          var text = document.createElement('p');
+          text.textContent = note.text;
+          card.append(label, title, text);
+          return card;
+        }));
       }
 
       function updateOutputs(s) {

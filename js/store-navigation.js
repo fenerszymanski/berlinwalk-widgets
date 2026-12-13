@@ -151,7 +151,7 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
 export function design2Href(href,german=false) {
   const target=new URL(href,STORE_HOME);
   if(target.hostname==='walkofberlin.com')target.hostname='www.walkofberlin.com';
-  if(german&&target.hostname.endsWith('walkofberlin.com')) {
+  if(german&&target.hostname==='www.walkofberlin.com') {
     if(/^\/(?:category|product-page|cart-page|berlin-trip-planner|products)(?:\/|$)/.test(target.pathname)){target.pathname='/de'+target.pathname;target.searchParams.delete('lang');}
   }
   return target.href;

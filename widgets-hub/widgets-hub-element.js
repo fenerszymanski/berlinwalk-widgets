@@ -913,6 +913,8 @@ class BWWidgetsHubElement extends HTMLElement {
 
   _isVisibleTool(tool) {
     if (!tool || !tool.widgetUrl) return false;
+    const hosted = /^https:\/\/fenerszymanski\.github\.io\/berlinwalk-widgets\/[a-zA-Z0-9-]+\/$/;
+    if (!hosted.test(tool.widgetUrl) && tool.widgetUrl !== 'https://www.berlinwalk.com/products/hidden-berlin-photo-missions') return false;
     const status = String(tool.status || '').toLowerCase();
     return tool.hidden !== true && tool.embedHidden !== true && tool.published !== false && status !== 'draft';
   }
@@ -923,7 +925,6 @@ class BWWidgetsHubElement extends HTMLElement {
     const lead = this._escapeHtml(tool.lead || '');
     const image = this._escapeAttribute(tool.image || '');
     const fallbackLetter = this._escapeHtml((tool.title || tool.slug || 'B').trim().charAt(0).toUpperCase());
-    const previewUrl = this._escapeAttribute(tool.widgetUrl + '?attribution=none');
     const standaloneUrl = this._escapeAttribute(tool.widgetUrl);
     const initialCode = this._escapeHtml(this._buildSnippet(tool, 'standard'));
     const themePills = Object.keys(BW_WIDGETS_THEMES)
@@ -955,7 +956,7 @@ class BWWidgetsHubElement extends HTMLElement {
         </div>
         <div class="bw-preview-panel" hidden data-preview-panel-slug="${slug}">
           <div class="bw-preview-hint">Live preview</div>
-          <div class="bw-preview-frame" data-preview-frame-slug="${slug}" data-preview-url="${previewUrl}" data-preview-title="${this._escapeAttribute(tool.title || '')}"></div>
+          <div class="bw-preview-frame" data-preview-frame-slug="${slug}" data-preview-title="${this._escapeAttribute(tool.title || '')}"></div>
         </div>
         <div class="bw-widget-actions">
           <button class="bw-preview-toggle" type="button" data-preview-slug="${slug}" aria-expanded="false">Preview</button>
@@ -1008,6 +1009,8 @@ class BWWidgetsHubElement extends HTMLElement {
       const previewToggle = ev.target.closest('[data-preview-slug]');
       if (previewToggle) {
         const slug = previewToggle.getAttribute('data-preview-slug');
+        const tool = this._toolBySlug(slug);
+        if (!tool) return;
         const card = previewToggle.closest('.bw-widget-card');
         const section = card && card.closest('.bw-category-section');
         const panel = card && card.querySelector('[data-preview-panel-slug]');
@@ -1034,7 +1037,9 @@ class BWWidgetsHubElement extends HTMLElement {
         if (opening && frameHost && !frameHost.querySelector('iframe')) {
           const frame = document.createElement('iframe');
           frame.setAttribute('data-bw-frame', '');
-          frame.src = frameHost.getAttribute('data-preview-url') || '';
+          const preview = new URL(tool.widgetUrl);
+          preview.searchParams.set('attribution', 'none');
+          frame.src = preview.href;
           frame.title = (frameHost.getAttribute('data-preview-title') || slug) + ' live preview';
           frame.loading = 'eager';
           frame.setAttribute('frameborder', '0');

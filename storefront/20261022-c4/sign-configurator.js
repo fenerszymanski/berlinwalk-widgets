@@ -1,7 +1,7 @@
 // Berlin street sign with your name: product page configurator (27 Nov 2026, not live; release steps in
 // output/production/berlin-sign-20261127/RELEASE_CHECKLIST_TR.md). Same contract as calendar-configurator.js:
 // storefront-element.js renders signBody(), then calls mountSign(host, state, api) with
-// api = {german, busy(), available(), track(step, details), add(fields)}; add() puts the line in the Wix cart with
+// api = {german, photos, busy(), available(), track(step, details), add(fields)}; add() puts the line in the Wix cart with
 // customTextFields = encodeSign(...) (sign-encoding.js). The preview is drawn in the browser with Wobby (sign-preview.js).
 import {SIGN_FIELDS, SIGN_LIMITS as L, SIGN_PRODUCT_ID, encodeSign, decodeSign, normaliseSign, cleanSignText, SignError} from './sign-encoding.js';
 import {drawScene, signLayout, FONT} from './sign-preview.js';
@@ -161,7 +161,7 @@ ${photos.length ? `<div class="bw-thumb-rail"><div class="thumbnails" role="grou
 ${photos.length ? `<div class="sg-dots" role="tablist" aria-label="${t('Product images')}">${[{alt: t('Live preview of your sign')}, ...photos.map((x, i) => ({alt: t('Example image') + ' ' + (i + 1)}))].map((x, i) => `<button type="button" class="sg-dot" data-sg-slide="${i}" aria-label="${x.alt}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
 <div class="sg-views"><button type="button" data-sg-view="wall" aria-pressed="true">${t('On the wall')}</button><button type="button" data-sg-view="close" aria-pressed="false">${t('Close up')}</button><span class="sg-note" data-sg-example hidden>${t('Example name in grey. Type yours.')}</span></div>
 <p class="sg-note" data-sg-preview-note>${t('Illustrated preview')} · ${t('Drawn to scale: 45.7 x 30.5 cm.')}</p>
-${photos.length ? `<p class="sg-photo-note" data-sg-photo-note hidden>${t('Styling example')}</p><script type="application/json" data-sg-photo-list>${JSON.stringify(photos.map(({src, alt}) => ({src, alt}))).replace(/</g, '\\u003c')}</script>` : ''}</div></div></section>
+${photos.length ? `<p class="sg-photo-note" data-sg-photo-note hidden>${t('Styling example')}</p>` : ''}</div></div></section>
 <section class="sg-step"><h2><span class="sg-num">1</span>${t('What is it for?')}</h2><p class="sg-help">${t('Pick one and I fill in an example. You can change every word.')}</p><div class="sg-occasions" role="radiogroup" aria-label="${t('What is it for?')}">${Object.entries(OCCASIONS).map(([k, o]) => `<button type="button" role="radio" aria-checked="false" data-sg-occasion="${k}">${t(o.label)}</button>`).join('')}</div></section>
 <section class="sg-step"><h2><span class="sg-num">2</span>${t('The sign')}</h2>${input('sg-name', 'Name on the sign', 'name', L.name)}<div class="sg-chips"><span>${t('Add a street word')}</span>${STREET_WORDS.map(w => `<button type="button" data-sg-word="${w}">-${w}</button>`).join('')}</div>
 ${input('sg-ortsteil', 'Ortsteil (the small line at the top)', 'ortsteil', L.ortsteil, 'list="sg-ortsteile"')}<datalist id="sg-ortsteile">${ORTSTEILE.map(o => `<option value="${esc(o)}">`).join('')}</datalist><p class="sg-help">${t('Leave it empty for no line.')}</p>
@@ -176,8 +176,8 @@ ${input('sg-ortsteil', 'Ortsteil (the small line at the top)', 'ortsteil', L.ort
 export function mountSign(host, s, api) {
   const german = !!api.german, t = x => signText(x, german), $ = q => host.querySelector(q);
   const photo = $('[data-sg-photo]'), slideButtons = [...host.querySelectorAll('[data-sg-slide]')];
-  let photoList = [];
-  try { photoList = JSON.parse($('[data-sg-photo-list]')?.textContent || '[]'); } catch {}
+  // Use the same catalog entries as the thumbnail rail, without serializing URLs into the DOM.
+  const photoList = api.photos || [];
   let slide = 0;   // 0 = the live preview, 1.. = example photos
   const selectedPhoto = () => slide > 0;
   let disposed = false, frame = 0;

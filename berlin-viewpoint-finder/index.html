@@ -294,7 +294,11 @@
     });
     if (activePri && REC[activePri]) {
       rec.classList.add('is-on');
-      rec.innerHTML = 'For <b>' + pills.querySelector('[data-pri="' + activePri + '"]').textContent.toLowerCase() + '</b>: ' + REC[activePri].text;
+      var priority = document.createElement('b');
+      priority.textContent = pills.querySelector('[data-pri="' + activePri + '"]').textContent.toLowerCase();
+      // Only the prewritten recommendation contains formatting.
+      rec.innerHTML = REC[activePri].text;
+      rec.prepend('For ', priority, ': ');
       selected = REC[activePri].pick;
       renderCard(selected);
     } else {

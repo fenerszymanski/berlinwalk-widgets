@@ -1254,12 +1254,11 @@
         try {
           var existing = storage.getItem(key);
           if (existing) return existing;
-          var value = prefix + '_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-          storage.setItem(key, value);
-          return value;
-        } catch (_) {
-          return prefix + '_' + Date.now().toString(36);
-        }
+        } catch (_) {}
+        var token = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+        var value = prefix + '_' + token + Date.now().toString(36);
+        try { storage.setItem(key, value); } catch (_) {}
+        return value;
       }
 
       function once(fn) {

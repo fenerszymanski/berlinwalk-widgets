@@ -194,7 +194,7 @@
     var yourPts = 'M ' + X(0) + ' ' + Y(0) + ' L ' + X(kneeX) + ' ' + Y(kneeY) + (kneeX < XMAX ? ' L ' + X(XMAX) + ' ' + Y(kneeY) : '');
 
     // The gap you carry yourself.
-    var gap = yourPts.replace('M ', 'M ') + ' L ' + X(XMAX) + ' ' + Y(Math.min(capFull, XMAX)) + (capFull < XMAX ? ' L ' + X(capFull) + ' ' + Y(capFull) : '') + ' L ' + X(0) + ' ' + Y(0) + ' Z';
+    var gap = yourPts + ' L ' + X(XMAX) + ' ' + Y(Math.min(capFull, XMAX)) + (capFull < XMAX ? ' L ' + X(capFull) + ' ' + Y(capFull) : '') + ' L ' + X(0) + ' ' + Y(0) + ' Z';
     chart.appendChild(svg('path', { d: gap, fill: '#1B5E20', 'fill-opacity': .10, stroke: 'none' }));
     chart.appendChild(svg('path', { d: fullPts, fill: 'none', stroke: '#1B5E20', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
     chart.appendChild(svg('path', { d: yourPts, fill: 'none', stroke: '#B8860B', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
