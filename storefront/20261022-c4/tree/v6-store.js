@@ -43,7 +43,6 @@ export function mountV6(host,app){
   const src=new URL('../tree-v6/index.html',import.meta.url);
   const lang=app.german?'de':'en', de=app.german;
   src.searchParams.set('lang',lang);
-  src.searchParams.set('layout','page-1');
   const params=new URLSearchParams(location.search);
   if(['gleisdreieck','tempelhof','britz','welt'].includes(params.get('park')))src.searchParams.set('park',params.get('park'));
   if(['date','proposal','picnic','coffee'].includes(params.get('memory')))src.searchParams.set('memory',params.get('memory'));
@@ -67,51 +66,21 @@ export function mountV6(host,app){
   };
   const timeout=setTimeout(showError,30000);
   fallback.addEventListener('click',()=>classicLink(true),{signal:scope.signal});
-  let raf=0,lastPosition='';
-  const inset=()=>{
-    const bar=app.owner.shadowRoot?.querySelector('.surface .shopbar')||document.querySelector('[data-preview-bar]');
-    const h=bar?.getBoundingClientRect().height||66;
-    return Math.max(12,Math.min(145,Math.round(h)+10));
-  };
   function resize(){
-    raf=0;
-    if(done||!frame.isConnected)return;
     const w=area.clientWidth;
-    const next=height+'px';
-    if(w>0&&frame.style.height!==next)frame.style.height=next;
-    if(w<=850||!ready){lastPosition='';return;}
-    const r=frame.getBoundingClientRect(),edge=inset();
-    // Keep the action clear of the German shop assistant and the initial header gap.
-    const bottom=de&&r.right>window.innerWidth-222&&app.owner.shadowRoot?80:12;
-    const visibleTop=Math.max(edge,Math.ceil(r.top));
-    const size=Math.max(300,Math.min(Math.floor(r.height),window.innerHeight-visibleTop-bottom,1120));
-    const top=Math.max(0,Math.min(Math.round(edge-r.top),Math.floor(r.height)-size));
-    const key=size+'/'+top;
-    if(lastPosition===key)return;
-    lastPosition=key;
-    frame.contentWindow?.postMessage({channel,type:'viewport',top,size},src.origin);
+    const next=w<=850?height+'px':'clamp(670px,85dvh,930px)';
+    if(w>0 && frame.style.height!==next)frame.style.height=next;
   }
-  const schedule=()=>{if(!raf)raf=requestAnimationFrame(resize);};
+  let raf=0;
+  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(resize);};
   const observer=new ResizeObserver(schedule);observer.observe(area);
-  window.addEventListener('scroll',schedule,{signal:scope.signal,passive:true});
-  window.addEventListener('resize',schedule,{signal:scope.signal,passive:true});
-  frame.addEventListener('load',()=>{lastPosition='';schedule();},{signal:scope.signal});
   async function message(e){
     if(done||!frame.contentWindow||e.source!==frame.contentWindow||e.origin!==src.origin||e.data?.channel!==channel)return;
     const {type,input,step}=e.data;
     if(type==='height'&&Number.isFinite(e.data.height)){
       height=Math.max(500,Math.min(4500,Math.ceil(e.data.height)));resize();return;
     }
-    if(type==='reveal'&&ready&&area.clientWidth>850&&Number.isFinite(e.data.y)&&e.data.y>=0&&e.data.y<=height){
-      const rect=frame.getBoundingClientRect(),edge=inset();
-      const center=rect.top+e.data.y-(window.innerHeight+edge)/2;
-      // Keep the entire print beside the confirmation, even at the last field.
-      const offset=Math.max(rect.top-edge,Math.min(center,rect.bottom-window.innerHeight+12));
-      window.scrollBy({top:offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      return;
-    }
     if(type==='ready'){
-      lastPosition='';
       ready=true;clearTimeout(timeout);loader.hidden=true;fallback.hidden=true;
       frame.style.display='block';frame.style.opacity='1';resize();return;
     }
@@ -131,7 +100,7 @@ export function mountV6(host,app){
   frame.slot='tree-v6';
   frame.title=de?'Deinen Berliner Baum gestalten':'Design your Berlin tree';
   frame.referrerPolicy='origin';
-  frame.style.cssText='display:block;width:100%;height:1250px;min-width:0;border:0;opacity:0;background:#faf9f2';
+  frame.style.cssText='display:block;width:100%;height:clamp(670px,85dvh,930px);min-width:0;border:0;opacity:0;background:#faf9f2';
   frame.src=src.href;
   app.owner.appendChild(frame);resize();
   return {host,rebind(next){app=next;if(frame.parentNode!==next.owner)next.owner.appendChild(frame);resize();},

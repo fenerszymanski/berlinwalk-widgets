@@ -84,7 +84,7 @@
     }
     if (['tree-configurator.js','tree-configurator-v6.js'].includes(value)) {
       const treePicksAsset = new URL(value, base);
-      treePicksAsset.searchParams.set('v', value==='tree-configurator-v6.js'?'tree-page-20261213-v1':'tree-picks-20261211-v1');
+      treePicksAsset.searchParams.set('v', value==='tree-configurator-v6.js'?'tree-stories-20261213-v1':'tree-picks-20261211-v1');
       return treePicksAsset.href;
     }
     // 11 Dec 2026 (Yusuf: "Tamam yap"): tree page phone fixes (name next to the year, print shown framed and in a room, price + Add to cart under

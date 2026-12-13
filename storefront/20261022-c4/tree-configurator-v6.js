@@ -1,4 +1,4 @@
-import {mountV6,isV6Page,classicLink} from './tree/v6-store.js?v=tree-page-20261213-v1';
+import {mountV6,isV6Page,classicLink} from './tree/v6-store.js?v=tree-map-20261213-v1';
 import { openRegistry } from './tree/pipeline/snapshot.mjs?v=tree-place-20261211-v1';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs?v=tree-place-20261211-v1';
 import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, printName, treeIdentity, treePersonalisation } from './tree/contract.js?v=tree-place-20261211-v1';
