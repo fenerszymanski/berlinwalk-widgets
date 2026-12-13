@@ -1,15 +1,25 @@
 {
   "featured": {
-    "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
+    "title": "Christmas Markets Near Berlin: Which Day Trip Is Worth the Train",
     "category": "Tourist Tips",
     "readTime": "6 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_a53293c313ba42ec9d036922af43aa54~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-cover-brandenburg-gate-fireworks.jpg",
-    "alt": "Red fireworks bursting over the Brandenburg Gate at midnight on New Year's Eve in Berlin",
-    "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
-    "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
-    "label": "Pick your New Year's Eve midnight"
+    "image": "https://static.wixstatic.com/media/5a08a3_c07e788342fa44b3997b7a338adabc2c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-dresden-striezelmarkt-night.jpg",
+    "alt": "The entrance arch of the Dresden Striezelmarkt lit up at night, with a tall Christmas tree and the Altmarkt buildings behind it",
+    "url": "https://www.walkofberlin.com/post/christmas-markets-near-berlin",
+    "summary": "Pick one Christmas market outside Berlin that is worth the train ride, and check how long the trip takes before you give it your Saturday.",
+    "label": "Pick a Christmas market day trip"
   },
   "miniPosts": [
+    {
+      "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
+      "category": "Tourist Tips",
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_a53293c313ba42ec9d036922af43aa54~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-cover-brandenburg-gate-fireworks.jpg",
+      "alt": "Red fireworks bursting over the Brandenburg Gate at midnight on New Year's Eve in Berlin",
+      "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
+      "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
+      "label": "Pick your New Year's Eve midnight"
+    },
     {
       "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
       "category": "Tourist Tips",
@@ -21,24 +31,14 @@
       "label": "Check what is open at Christmas"
     },
     {
-      "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
+      "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
       "category": "Tourist Tips",
-      "readTime": "5 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
-      "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
-      "url": "https://www.walkofberlin.com/post/berlin-christmas-markets-after-christmas",
-      "summary": "Alexanderplatz and Potsdamer Platz pack up on 26 December. Check which four markets carry on into the new year, and until when, before you set out.",
-      "label": "Find a market open after Christmas"
-    },
-    {
-      "title": "How to Read the Runway Markings at Tempelhofer Feld",
-      "category": "Tourist Tips",
-      "readTime": "4 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_4484b5fda1c44922a9dbedaffb48fcea~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/runway-09l.jpg",
-      "alt": "White runway threshold stripes at Tempelhofer Feld",
-      "url": "https://walkofberlin.com/post/tempelhof-runway-markings",
-      "summary": "At Tempelhofer Feld, walk to one end of the northern runway and read the painted numbers. Turn around to see why the same strip changes from 09L to 27R.",
-      "label": "Read the Tempelhof runway markings"
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
+      "alt": "A cyclist in a red jacket riding across the old taxiway at sunset, with the white radar tower and the long terminal building of Tempelhof Airport behind him",
+      "url": "https://www.walkofberlin.com/post/tempelhofer-feld-walk",
+      "summary": "Walk past the radio beacon, the fire brigade plane, the balloon hall and the old firing range on Tempelhofer Feld in one short winter afternoon.",
+      "label": "Find the Tempelhof airport relics"
     },
     {
       "title": "Victory Column History: What Moved, What Was Added and How to Spot It",
