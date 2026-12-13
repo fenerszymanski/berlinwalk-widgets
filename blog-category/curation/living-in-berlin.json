@@ -584,6 +584,12 @@
       "figure": "2 October 1967",
       "line": "is the day West Berlin's last tram ran, and the M19, M29 and M49 still follow the rails it lost.",
       "tool": "west-berlin-tram-ghost-lines"
+    },
+    "christmas-tree-in-berlin": {
+      "shelf": "wohnung",
+      "figure": "9 to 23 January",
+      "line": "is when BSR takes Christmas trees away, on two dates that depend on your Ortsteil.",
+      "tool": "christmas-tree-pickup-map"
     }
   }
 }

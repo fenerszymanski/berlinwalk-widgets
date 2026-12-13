@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T10:01:33.002Z",
+ "updatedAt": "2026-12-13T09:34:40.067Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "tourist-tips",
  "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
@@ -573,7 +573,7 @@
      "minutes": 7,
      "alt": "The glass barrel-vault roof over the upper cross-city platforms at Berlin Hauptbahnhof, with tracks curving away and travellers on the platform",
      "thumb": "https://static.wixstatic.com/media/5a08a3_972404b73d194988a8ffcbf25619c1dd~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Zoologischer Garten and Ostbahnhof have no long-distance stop until 12 December 2026, and at Hauptbahnhof you now need the lower level rather than the glass hall upstairs.",
+     "line": "The Stadtbahn closure ended on 12 December 2026, and trains cross Berlin on the upper level of Hauptbahnhof again.",
      "tool": "berlin-train-gateways-2026"
     },
     {
