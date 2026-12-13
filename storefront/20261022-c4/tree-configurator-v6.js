@@ -200,6 +200,162 @@ function printDetailsHtml(t,german,lock) {
     </div>
   </section>`;
 }
+// These are examples from the shop renderer, never a customer's saved draft.
+const storiesCopy={
+ de:{
+  headline:'Welchen Moment würdest du einrahmen?',
+  examples:'Vier Beispiele', choose:'Beispiel auswählen', display:'Ansicht des Beispiels',
+  views:['Druck','Im Raum','Alle vier im Film'], zoom:'Beispiel vergrößern', close:'Schließen',
+  note:'Die Beispiele ändern deinen Entwurf oben nicht.',
+  rows:[
+   ['Der Antrag','Tempelhofer Feld','Mila & Max haben hier 2022 Ja gesagt. Unter „Unser Ort“ kannst du auch einen Parkbaum ohne bekanntes Pflanzjahr wählen.','Dunkler Druck mit Pappelblatt und der Widmung „Hier hab ich Ja gesagt ♡“'],
+   ['Die erste Wohnung','Ohlauer Straße','Lina & Leo sind 2019 eingezogen. Die Linie verbindet ihr Zuhause mit der Linde am Maybachufer. Die Hausnummer bleibt auf dem Druck verborgen.','Heller Druck mit Haus, Verbindungslinie und Linde am Maybachufer'],
+   ['Zum Geburtstag','Bergmannstraße','Nora und die Linde haben etwas gemeinsam. Beide sind Jahrgang 1988. Wähle „Jahr“ und gib das Geburtsjahr eines lieben Menschen ein.','Dunkler Druck für Nora mit Lindenblatt und Pflanzjahr 1988'],
+   ['Für Papa','Kreuzberg','Nach dem Sonntagsmarkt immer zur selben Linde. Unter „Karte“ kannst du genau den Baum auswählen, den ihr beide kennt.','Heller Druck für Papa mit der Widmung „Sonntags, nach dem Markt.“']
+  ],
+  how:'So entsteht dein Druck',
+  steps:[
+   ['Baum wählen','Tippe auf der Karte auf einen grünen Punkt, suche nach einem Pflanzjahr oder wähle unter „Unser Ort“ eine Adresse oder einen Park.'],
+   ['Widmung schreiben','Trag Namen und Überschrift ein. Für die Widmung hast du die Wahl zwischen Text und Schreibschrift. Tippe auf das Herz oder eines der elf anderen Symbole.'],
+   ['Vorschau prüfen','Wähle hell oder dunkel und die Sprache des Drucks. Prüfe den Text und den markierten Baum, bevor du den Entwurf bestätigst.']
+  ],
+  back:'Zurück zu meinem Entwurf', faq:'Fragen zum Baumdruck',
+  qa:[
+   ['Was ist im Preis enthalten?','Einen personalisierten Druck auf Premium Matte im Naturholzrahmen, 30 × 40 cm. Karte, Blattillustration und Widmung sind im Preis enthalten. Fine Art findest du in der klassischen Ansicht.'],
+   ['Was zeigt die Karte?','Der Ring markiert deinen Baum. Die Punkte zeigen weitere erfasste Bäume in der Umgebung. Bei einer Adresse in „Unser Ort“ markiert ein Haus euren Ort. Bei einem Park steht der Parkname am Baum.'],
+   ['Ist unser Jahr das Pflanzjahr?','Bei „Jahr“ suchst du nach dem eingetragenen Pflanzjahr. Bei „Unser Ort“ bestimmst du selbst, welches Jahr euch verbindet. Lass es leer, wenn eure Namen im Vordergrund stehen sollen. Ein bekanntes Pflanzjahr steht separat bei der Baumart.'],
+   ['Welche Parks kann ich auswählen?','Unter „Unser Ort“ findest du 12.546 Bäume im Park am Gleisdreieck, auf dem Tempelhofer Feld, im Britzer Garten und in den Gärten der Welt. Für 869 davon ist ein Pflanzjahr verzeichnet.'],
+   ['Wie kommt meine Nachricht auf den Druck?','Tippe deinen Text ein und wähle „Schreibschrift“. Die Vorschau zeigt dir die Schrift und die Symbole. Du brauchst kein Foto deiner Unterschrift. Die Sprache des Drucks kannst du unabhängig von der Website wählen. Dein Text bleibt so, wie du ihn eingibst.'],
+   ['Warum sieht das Bild im Warenkorb anders aus?','Der Warenkorb zeigt ein Beispiel. Gedruckt wird der Entwurf, den du vor dem Hinzufügen in der Vorschau bestätigt hast.'],
+   ['Wie lange bleibt mein Baum reserviert?','Sobald du den Druck in den Warenkorb legst, ist der Baum 48 Stunden für dich reserviert. Nach der Bezahlung ist er für weitere Bestellungen gesperrt.']
+  ],
+  source:'Die Baumdaten stammen aus dem Berliner Baumkataster (Stand 2. Dezember 2026) und für die vier Parks von Grün Berlin GmbH (Stand 13. Dezember 2026). Die Blattillustrationen habe ich mit KI erstellt und mit historischen botanischen Tafeln verglichen. Das Blatt steht für die Gattung deines Baums.',
+  own:'Du kaufst einen gerahmten Druck. Du erwirbst weder Eigentum noch eine Patenschaft oder andere Rechte am Baum. Bitte befestige nichts daran. Walk of Berlin ist unabhängig von der Stadt und den Parkbetreibern.'
+ },
+ en:{
+  headline:'Which moment would you frame?',
+  examples:'Four examples',choose:'Choose an example',display:'Example view',
+  views:['Print','In a room','Watch all four'],zoom:'Enlarge example',close:'Close',
+  note:'Your design above stays just as you left it.',
+  rows:[
+   ['The proposal','Tempelhofer Feld','Mila and Max got engaged here in 2022. In “Our place” you can pick a park tree even when its planting year is unknown.','Dark print with a poplar leaf and the message “Where I said yes ♡”'],
+   ['Our first home','Ohlauer Straße','Lina and Leo moved in together in 2019. The line joins their home to the linden on Maybachufer. Their house number stays off the print.','Cream print showing a home linked to a linden on Maybachufer'],
+   ['A birthday','Bergmannstraße','Nora was born in 1988, the year this linden was planted. Choose “Year” to find a tree that shares someone’s birth year.','Dark print for Nora with a linden leaf and the planting year 1988'],
+   ['For Dad','Kreuzberg','Every Sunday after the market, a stop under the same linden. Choose “Map” to pick the tree you both remember.','Cream print for Dad with the message “Sundays after the market.”']
+  ],
+  how:'How to make your print',
+  steps:[
+   ['Choose a tree','Tap a green dot on the map, search by planting year or choose an address or park in “Our place”.'],
+   ['Write a dedication','Add a name and a heading. Type your message in plain text or choose “Script”. Tap the heart or one of eleven other symbols.'],
+   ['Check the preview','Choose a light or dark background and your print language. Check the wording and the marked tree before you approve your design.']
+  ],
+  back:'Back to my design',faq:'About your print',
+  qa:[
+   ['What’s included in the price?','A personalised 30 × 40 cm Premium Matte print in a natural wood frame. The map, leaf illustration and dedication are included. Fine Art is available in the classic view.'],
+   ['How do I read the map?','The ring marks your tree. The dots show other trees recorded nearby. In “Our place”, a house marks your chosen address. If you choose a park, the park name appears beside the tree.'],
+   ['Is our year the planting year?','“Year” searches for a recorded planting year. In “Our place”, you can add a year that matters to you or leave it blank to put your names at the top. If the planting year is known, it appears separately next to the tree type.'],
+   ['Which parks can I choose from?','“Our place” includes 12,546 trees across Park am Gleisdreieck, Tempelhofer Feld, Britzer Garten and Gärten der Welt. Of these, 869 have a recorded planting year.'],
+   ['How does the handwriting work?','Type your message and choose “Script”. The preview shows the lettering and symbols. You won’t need a photo of your signature. You can set the print language separately from the website language. Your own words stay as you typed them.'],
+   ['Why does the picture in my cart look different?','Your cart shows a sample image. I’ll print the design you approved in the preview before you added it to the cart.'],
+   ['How long is my tree reserved?','Adding your print to the cart reserves the tree for 48 hours. Once your order is paid, that tree is no longer available for another order.']
+  ],
+  source:'Tree records come from the Berlin tree register (2 December 2026) and, for the four parks, Grün Berlin GmbH (13 December 2026). I created the leaf illustrations with AI and checked them against historical botanical plates. Each leaf represents the genus of the selected tree.',
+  own:'You buy a framed print. It gives you no ownership, sponsorship or other rights to the tree. Please leave the tree as you found it. Walk of Berlin is independent of the city and the park operators.'
+ }
+};
+const storyIds=['dark','light','year','map'];
+const storyFile=(lang,file)=>galleryAsset('stories-'+lang+'-'+file);
+const storyCss=`
+.bt-page .story{border-top:1px solid #c9d2c2;margin:44px auto 0;padding-top:32px}
+.story .story-kicker{display:flex;align-items:center;gap:12px;color:#24592f;letter-spacing:.11em;text-transform:uppercase;justify-content:center;font:700 12px/1.5 "Space Grotesk",sans-serif}
+.story .story-kicker:before{content:"";width:26px;height:4px;background:#ffe400}
+.bt-page .story h2{font-size:clamp(34px,4.1vw,54px);max-width:23em;letter-spacing:-.01em;margin:8px 0 24px;text-wrap:balance}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,68px);align-items:center}
+.story-side,.story-stage{min-width:0}
+.story .story-stage{width:100%;margin:auto;max-width:448px}
+.story .story-art{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:#ede8dc}
+.bt-page .story [data-bt-panel]{width:100%;max-width:none;position:absolute;inset:0;display:grid;place-items:center}
+.bt-page .story [data-bt-panel] :is(img,video){height:100%;width:100%;position:absolute;inset:0;object-fit:contain;background:none;border-radius:0}
+.bt-page .story [data-bt-panel].story-paper img{height:92%;width:92%;inset:4%;box-shadow:0 6px 12px #3523112b}
+.bt-page .story .story-zoom{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;display:grid;place-items:center;background:#fffef9;color:#154523;box-shadow:0 2px 6px #0002;border-radius:50%;border:1px solid #c4c6b8;cursor:zoom-in}
+.story .story-toggle{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:12px}
+.bt-page .story-toggle button{flex:1 0 auto;color:#164923;border:1px solid #bac9b6;border-radius:7px;background:transparent;padding:6px 9px;font-size:15px;cursor:pointer}
+.bt-page .story-toggle button[aria-pressed=true]{background:#174724;color:white;border-color:#174724}
+.story-picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bt-page .story-picks button{position:relative;display:flex;align-items:center;padding:11px 9px;gap:12px;border:1px solid #cbd4c3;border-radius:10px;background:transparent;color:#193e20;text-align:left;cursor:pointer;min-width:0}
+.bt-page .story-picks button[aria-pressed=true]{background:#e8efdf;border-color:#1b5e20;box-shadow:inset 0 0 0 1px #1b5e20}
+.story-picks img{width:clamp(38px,4vw,56px);height:auto;flex:none;box-shadow:0 2px 5px #0002}
+.story-picks strong{display:block;color:#194e25;font:400 clamp(18px,1.8vw,23px)/1.08 Wobby,Arial,sans-serif}
+.story-picks small{display:block;color:#475e49;font-size:13px;font-weight:500;line-height:1.28;margin-top:5px}
+.story-picks span{overflow-wrap:anywhere;hyphens:auto}
+.story .story-text{padding:24px 0 8px;min-height:160px}
+.story .story-text p{font-size:clamp(16px,1.4vw,19px);max-width:38ch;text-wrap:pretty}
+.story .story-text h3{margin:0 0 10px}
+.story .story-note{border-top:1px solid #cbd4c3;padding-top:14px;color:#526454;font-size:14px}
+.story dialog{padding:0;border:0;background:transparent;overflow:visible;margin:auto;max-width:96vw;max-height:92dvh}
+.story dialog::backdrop{background:#122217e8}
+.story dialog img{display:block;width:auto;height:auto;max-width:96vw;max-height:90dvh}
+.story dialog button{position:absolute;right:4px;top:4px;width:44px;border:1px solid #ddd;border-radius:50%;background:#fffef9;color:#143a19;cursor:pointer;font-size:24px}
+.bt-page .story-how{margin:48px 0 30px;padding:32px clamp(18px,3vw,40px);background:#123a20;border-radius:14px;color:#fffef9}
+.bt-page .story-how :is(h2,h3){color:#fffef9}
+.story-how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;list-style:none;padding:0;margin:24px 0}
+.story-how li{border-top:1px solid #62806a;padding-top:14px}
+.bt-page .story-how h3{font-size:clamp(23px,2.1vw,29px);line-height:1.13}
+.story-how h3 span{color:#ffe500;margin-right:10px}
+.bt-page .story-how p{margin:0;color:#f8faef;font-size:16px}
+.bt-page .story-back{padding:12px 20px;background:#ffe600;color:#123a20;border:0;border-radius:8px;cursor:pointer}
+.bt-page .story-back:focus-visible{outline-color:white}
+.bt-page .story-faq{margin:40px 0 16px}
+.bt-page .story-faq~details{margin-top:0}
+.bt-page .story-faq~details :is(p,summary){max-width:78ch}
+.bt-page .story-faq~details summary{max-width:none;line-height:1.35;gap:14px}
+@media(min-width:761px) and (max-width:1030px){.story-picks{grid-template-columns:1fr}.story-picks img{width:34px}.bt-page .story-picks button{padding:6px 10px}.story-picks strong,.story-picks small{display:inline}.story-picks small{margin-left:8px}.story .story-text{min-height:0}}
+@media(max-width:760px){
+.bt-page .story{margin-top:22px;padding-top:24px}.story .story-kicker{justify-content:flex-start}.bt-page .story h2{margin-bottom:18px}
+.story-grid{grid-template-columns:1fr;gap:16px}
+.story .story-stage{max-width:min(100%,45svh)}
+.story-picks{gap:7px}
+.bt-page .story-picks button{padding:8px;gap:8px}
+.story-picks img{width:32px}.story-picks small{display:none}
+.story .story-text{padding:18px 0 0;min-height:0}
+.bt-page .story-text h3{font-size:26px}
+.bt-page .story-how{margin:24px 0;padding:24px 18px}.story-how ol{grid-template-columns:1fr;gap:16px;margin:17px 0 22px}
+.bt-page .story-how h3{margin-bottom:6px}.story-back{width:100%}
+.bt-page .story-toggle button{font-size:14px;padding:6px}
+}
+`;
+function storiesHtml(t,lang,lock){
+ const c=storiesCopy[lang],src=file=>storyFile(lang,file);
+ const faq=(label,body)=>`<details class="bt-source"><summary>${label}</summary><p>${body}</p></details>`;
+ return `<style>${storyCss}</style>
+ <section class="bt-gallery story" aria-labelledby="bt-gallery-title">
+ <div class="story-kicker">${c.examples}</div><h2 id="bt-gallery-title">${c.headline}</h2>
+ <div class="story-grid">
+ <div class="story-stage">
+ <div class="story-art">
+ ${storyIds.map((id,i)=>`<div data-bt-panel="${id}" class="story-paper" ${i?'hidden':''}><img data-src="${src(id+'.jpg')}" width="720" height="960" alt="${c.rows[i][3]}"></div>`).join('')}
+ <div data-bt-panel="wall" hidden><img data-src="${src('dark-room.jpg')}" width="1080" height="1440" alt="${c.rows[0][3]} · ${t.room}"></div>
+ <div data-bt-panel="film" id="bt-media-film" hidden><video controls playsinline muted preload="none" width="720" height="960" data-poster="${src('dark-room.jpg')}" data-src="${src('room.mp4')}" aria-label="${c.views[2]}"></video></div>
+ <button type="button" class="story-zoom" aria-label="${c.zoom}" aria-haspopup="dialog" ${lock}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button>
+ </div>
+ <div role="group" class="story-toggle" aria-label="${c.display}">${['print','wall','film'].map((key,i)=>`<button type="button" data-bt-media="${key}" aria-pressed="${i===0}" ${lock}>${i===2?'▶ ':''}${c.views[i]}</button>`).join('')}</div>
+ </div>
+ <div class="story-side">
+ <div role="group" class="story-picks" aria-label="${c.choose}">${c.rows.map(([heading,place],i)=>`<button type="button" data-story="${storyIds[i]}" aria-pressed="${i===0}" ${lock}><img src="${src(storyIds[i]+'.jpg')}" loading="lazy" alt="" width="45" height="60"><span><strong>${heading}</strong><small>${place}</small></span></button>`).join('')}</div>
+ <div aria-live="polite" aria-atomic="true" class="story-text"><h3>${c.rows[0][1]}</h3><p>${c.rows[0][2]}</p></div>
+ <p class="story-note">${c.note}</p>
+ </div></div>
+ <dialog aria-label="${c.zoom}"><img alt=""><button type="button" aria-label="${c.close}" autofocus>×</button></dialog>
+ </section>
+ <section class="story-how" aria-labelledby="bt-how-title"><h2 id="bt-how-title">${c.how}</h2>
+ <ol>${c.steps.map(([title,text],i)=>`<li><h3><span aria-hidden="true">0${i+1}</span>${title}</h3><p>${text}</p></li>`).join('')}</ol>
+ <button type="button" class="story-back" ${lock}>↑ &nbsp;${c.back}</button></section>
+ <h2 class="story-faq">${c.faq}</h2>
+ ${c.qa.map(row=>faq(...row)).join('')}
+ ${faq(t.sourceQuestion,`<span data-bt-date hidden></span>${c.source} <a href="/sources?post=your-berlin-tree" target="_blank" rel="noopener">${t.sourceLink}</a>`)}
+ <details class="bt-source" data-bt-own><summary>${t.ownQ}</summary><p>${c.own} <a href="${t.ownHref}" target="_blank" rel="noopener">${t.ownLink}</a></p></details>`;
+}
+
 export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = '' }) => {
   const language = german ? 'de' : 'en';
   const t = T[language], lock = early ? 'disabled data-bt-start' : '';
@@ -214,6 +370,7 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
     <div role="status" style="position:absolute;inset:30px 12px auto;text-align:center;pointer-events:none">${german?'Deine Baumkarte wird geladen …':'Loading your tree map…'}</div>
     <button type="button" class="text-button" style="margin-top:85px" hidden>${german?'Klassische Ansicht öffnen':'Open classic view'}</button>
     <slot name="tree-v6"></slot>
+    <div hidden data-prepare role="status" style="position:absolute;inset:0;z-index:2;background:#faf9f2ad;cursor:progress;text-align:center;padding-top:clamp(72px,23vh,220px)"><strong style="display:inline-block;padding:12px 20px;border-radius:8px;color:#123a20;background:#fffef9;box-shadow:0 3px 20px #13251316">${german?'Gleich kannst du loslegen …':'Getting your design ready…'}</strong></div>
   </section>`:`<button type="button" class="text-button" data-v6-open>${german?'Zur neuen Baumkarte':'Open the new tree map'}</button>`}
   <div class="bt-top" ${isV6Page()?'style="display:none" hidden':''}><div class="bt-left">
     <div class="bt-search">
@@ -296,13 +453,12 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
   </div>
     <div class="bt-visual">${entryGallery(t,lock,false)}<div class="bt-picks" data-bt-picks role="radiogroup" aria-label="${t.picksTitle}" hidden></div><div class="bt-art"><img data-bt-example fetchpriority="high" src="${galleryAsset('room.jpg')}" width="800" height="1000" alt="${t.wallArt}"><span data-bt-caption>${t.sampleCaption}</span><div class="bt-frame" data-bt-frame data-view="frame"><img class="bt-scene-frame" data-bt-scene="frame" alt="" width="760" height="972" decoding="async"><img class="bt-scene-room" data-bt-scene="room" alt="" width="720" height="960" decoding="async"><div class="bt-zoombox"><canvas data-bt-canvas hidden role="img"></canvas></div></div><div class="bt-views" data-bt-views role="group" aria-label="${t.viewsLabel}"><button type="button" data-bt-view="frame" aria-pressed="true">${t.viewFrame}</button><button type="button" data-bt-view="room" aria-pressed="false">${t.viewRoom}</button></div><p class="bt-status" data-bt-preview-status role="status" hidden></p></div><div class="bt-buy" data-bt-buy data-bw-da-keep-clear><div class="bt-buy-name" data-bt-buy-name></div><div class="bt-buy-row"><p class="bt-buy-price"><strong data-bt-price-quick></strong><span>${t.quickLine}</span></p><button class="bt-primary" type="submit" form="bt-print-form" data-bt-quick disabled>${t.add}</button></div></div></div>
   </div>
-  ${isV6Page()?'':stepsHtml(t)}
+  ${isV6Page()?storiesHtml(t,language,lock):`  ${stepsHtml(t)}
   ${galleryHtml(t,german,lock)}
   ${printDetailsHtml(t,german,lock)}
   <details class="bt-source"><summary>${t.exclusiveQ}</summary><p>${t.exclusiveA}</p></details>
-  ${isV6Page()?`<details class="bt-source"><summary>${german?'Bäume in den vier Parks':'Trees in the four parks'}</summary><p>${german?'Quelle: Grün Berlin GmbH. Bei Bäumen ohne bekanntes Pflanzjahr kannst du in „Unser Ort“ dein eigenes Erinnerungsjahr ergänzen.':'Source: Grün Berlin GmbH. Where no planting year is recorded, you can add your own year in “Our place”.'}</p></details>`:''}
   <details class="bt-source"><summary>${t.sourceQuestion}</summary><p data-bt-date></p><p>${t.sourceAnswer} <a href="/sources?post=your-berlin-tree">${t.sourceLink}</a></p></details>
-  <details class="bt-source" data-bt-own><summary>${t.ownQ}</summary><p>${t.ownA} <a href="${t.ownHref}" target="_blank" rel="noopener">${t.ownLink}</a></p></details>
+  <details class="bt-source" data-bt-own><summary>${t.ownQ}</summary><p>${t.ownA} <a href="${t.ownHref}" target="_blank" rel="noopener">${t.ownLink}</a></p></details>`}
   <details class="bt-gpsr" data-bt-gpsr><summary>${t.gpsrQ}</summary><p>${t.gpsrBody}</p></details>
 </main>`;
 };
@@ -322,6 +478,25 @@ const option = (label,value) => new Option(label,value);
 
 export function mountTree(host, app) {
   const mapEditor=host.querySelector('[data-v6-slot]')?mountV6(host,app):null;
+  // Wix briefly mounts an early copy, then reparents or replaces the store.
+  // Never let a visitor type in a frame that is about to be discarded.
+  function syncEditorAccess(){
+    if(!mapEditor)return;
+    const frame=app.owner.querySelector('iframe[slot="tree-v6"]');
+    const waiting=!app.owner.revealed;
+    if(frame){
+      frame.inert=waiting;
+      frame.style.pointerEvents=waiting?'none':'auto';
+    }
+    const area=host.querySelector('[data-v6-slot]');
+    area.setAttribute('aria-busy',String(waiting));
+    const message=area.querySelector('[data-prepare]');
+    if(message)message.hidden=!waiting;
+    const content=host.querySelector('.story');
+    if(content)content.inert=waiting;
+  }
+  syncEditorAccess();
+
   host.querySelector('[data-v6-open]')?.addEventListener('click',()=>classicLink(false));
   const { config, german } = app;
   const language = german ? 'de' : 'en', t = T[language], startedAt = Date.now();
@@ -380,7 +555,8 @@ export function mountTree(host, app) {
     on(video,'emptied',restart);
     on(video,'abort',restart);
   }
-  keepPlaying(watchVideo);keepPlaying(roomVideo);
+  if(watchVideo)keepPlaying(watchVideo);
+  keepPlaying(roomVideo);
   const entryGalleries=[...host.querySelectorAll('[data-bt-entry-gallery]')];
   for(const entry of entryGalleries) for(const button of entry.querySelectorAll('[data-bt-entry-view]')) {
     on(button,'click',()=>{
@@ -408,14 +584,53 @@ export function mountTree(host, app) {
       loadGalleryImage(activePanel());galleryObserver.disconnect();
     }
   },{rootMargin:'160px'}):null;
+  let storyId='dark',display='print';
+  const storyMode=gallery.classList.contains('story');
+  function chooseExample(view) {
+    display=view;
+    const i=storyIds.indexOf(storyId),c=storiesCopy[language],row=c.rows[i];
+    const wall=gallery.querySelector('[data-bt-panel=wall] img');
+    wall.dataset.src=storyFile(language,storyId+'-room.jpg');
+    wall.alt=row[3]+' · '+t.room;
+    if(view==='wall')wall.src=wall.dataset.src;
+    const panelId=view==='print'?storyId:view;
+    for(const choice of mediaButtons)choice.setAttribute('aria-pressed',String(choice.dataset.btMedia===view));
+    for(const panel of panels)panel.hidden=panel.dataset.btPanel!==panelId;
+    for(const button of gallery.querySelectorAll('[data-story]'))button.setAttribute('aria-pressed',String(view!=='film'&&button.dataset.story===storyId));
+    $('.story-zoom').hidden=view==='film';
+    $('.story-text h3').textContent=view==='film'?c.views[2]:row[1];
+    $('.story-text p').textContent=view==='film'?(german?'Vier Beispiele im Naturholzrahmen, jeweils 30 × 40 cm.':'Four sample prints in a natural wood frame, each 30 × 40 cm.'):row[2];
+    if(view!=='film'){roomVideo.pause();loadGalleryImage(activePanel());}
+  }
+  if(storyMode){
+    const modal=gallery.querySelector('dialog'),large=modal.querySelector('img');
+    for(const item of gallery.querySelectorAll('[data-story]'))on(item,'click',()=>{
+      storyId=item.dataset.story;
+      chooseExample(display==='film'?'print':display);
+    });
+    on($('.story-zoom'),'click',()=>{
+      const img=activePanel().querySelector('img');
+      large.src=img.dataset.src;large.alt=img.alt;modal.showModal();
+    });
+    on(modal,'click',event=>{if(event.target!==large)modal.close();});
+    on($('.story-back'),'click',()=>{
+      const frame=app.owner.querySelector('iframe[slot="tree-v6"]');
+      const area=$('[data-v6-slot]');
+      frame?.focus({preventScroll:true});
+      const offset=area.getBoundingClientRect().top- (innerWidth<=760?115:90);
+      window.scrollBy({top:offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+  }
+
   function selectMedia(id){
+    if(storyMode)return chooseExample(id);
     for(const choice of mediaButtons)choice.setAttribute('aria-pressed',String(choice.dataset.btMedia===id));
     for(const panel of panels)panel.hidden=panel.dataset.btPanel!==id;
   }
   if(galleryObserver)galleryObserver.observe(gallery);else loadGalleryImage(activePanel());
   for(const button of mediaButtons)on(button,'click',()=>{
     selectMedia(button.dataset.btMedia);
-    if(button.dataset.btMedia!=='watch')watchVideo.pause();
+    if(button.dataset.btMedia!=='watch')watchVideo?.pause();
     if(button.dataset.btMedia==='film'){
       if(!roomVideo.hasAttribute('poster'))roomVideo.poster=roomVideo.dataset.poster;
       if(!roomVideo.hasAttribute('src')){
@@ -425,7 +640,7 @@ export function mountTree(host, app) {
       }
       // Selecting the room video is the visitor's play gesture. Native controls remain available for replay.
       roomVideo.play().catch(()=>{});
-    }else{roomVideo.pause();loadGalleryImage(activePanel());}
+    }else{if(!storyMode){roomVideo.pause();loadGalleryImage(activePanel());}}
   });
 
   let registryPromise, generaPromise, list = [], selected = null, active = -1, districtMode = false;
@@ -1039,5 +1254,5 @@ export function mountTree(host, app) {
       }
     }
   })();
-  return {host, rebind(next){app=next;mapEditor?.rebind(next);refreshInventory();}, destroy(){mapEditor?.destroy();scope.abort();galleryObserver?.disconnect();roomVideo.pause();watchVideo.pause();editor?.clear();} };
+  return {host, rebind(next){app=next;mapEditor?.rebind(next);syncEditorAccess();refreshInventory();}, destroy(){mapEditor?.destroy();scope.abort();galleryObserver?.disconnect();roomVideo.pause();watchVideo?.pause();editor?.clear();} };
 }
