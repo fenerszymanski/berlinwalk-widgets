@@ -84,7 +84,7 @@
     }
     if (['tree-configurator.js','tree-configurator-v6.js'].includes(value)) {
       const treePicksAsset = new URL(value, base);
-      treePicksAsset.searchParams.set('v', value==='tree-configurator-v6.js'?'tree-stories-20261213-v1':'tree-picks-20261211-v1');
+      treePicksAsset.searchParams.set('v', value==='tree-configurator-v6.js'?'tree-start-20261213-v2':'tree-picks-20261211-v1');
       return treePicksAsset.href;
     }
     // 11 Dec 2026 (Yusuf: "Tamam yap"): tree page phone fixes (name next to the year, print shown framed and in a room, price + Add to cart under
@@ -949,7 +949,21 @@
     connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);this.load();this.start();}
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
-    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
+    needsTreeEditor() {
+      return /^[/](?:de[/])?product-page[/]your-berlin-tree[/]?$/.test(location.pathname)
+        && new URLSearchParams(location.search).get('classic')!=='1'
+        && !new URLSearchParams(location.hash.slice(1)).has('bt');
+    }
+    // A validated Wix product can arrive while the static catalog is retrying.
+    // The existing 9 + 9 + 18 second read budget must fit inside the guard.
+    treeFilesPending() {
+      if(!this.needsTreeEditor()||this.context?.mode!=='product')return false;
+      const id=this.context.productId,now=performance.now();
+      if(id!=='1ee96867-9969-4bf4-ace5-8807b8b7362d'||!this.catalogue?.products?.some(p=>p.productId===id&&p.visible!==false))return false;
+      // Leave room for the first render acknowledgement if data landed just before a tick.
+      return now-this.connectedAt<44000&&(!this.layer||now-this.treeFilesAt<4000);
+    }
+    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
     disconnectedCallback() {this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
@@ -980,17 +994,22 @@
         if(design2){await (design2.prepareDesign?.() ?? design2.prepare);if(!this.isConnected || mount !== this.mount)return;design2.install(BWStorefront,{asset,esc,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab});this.setAttribute("design2","");}
         const navigation=navigationModule?.STORE_LANDINGS_EXTRA?{...navigationModule,STORE_LANDINGS:Object.freeze(Object.fromEntries(Object.entries({...navigationModule.STORE_LANDINGS,...navigationModule.STORE_LANDINGS_EXTRA}).map(([slug,page])=>[slug,navigationModule.STORE_LANDINGS?.[slug]?{...navigationModule.STORE_LANDINGS[slug],...navigationModule.STORE_LANDINGS_EXTRA[slug]}:page])))}:navigationModule;   // 25 Nov 2026: landings added after the frozen legacy list (Berliner Sprüche); 28 Nov 2026: an entry for a legacy slug is merged field by field over the legacy entry (long text), never replaces it
         Object.assign(this,{layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigation,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,signMod});
+        if(this.needsTreeEditor())this.treeFilesAt=performance.now();
         this.adoptLateData(mount);
         this.ysHouseSwitch?.();
         if(YS_HOUSE_SW.on===true)await this.ensureYsHouse(true).catch(()=>{});   // 1 Dec 2026: a copy Wix swapped in draws the house box from its first render (the module is in the browser's cache by then)
         await this.ensureYs1979(true);
         await treeReady;
+        if(!this.isConnected||mount!==this.mount||this.configuredFailure&&this.needsTreeEditor())return;
+        if(this.needsTreeEditor()&&!this.treeModule){this.fail('CONFIGURATOR_UNAVAILABLE');return;}
         this.measure('adLanding');   // 21 Nov 2026: the utm_content of this landing, counted as an identifier-free aggregate (funnel.js)
         if(!this.isConnected || mount !== this.mount)return;
         this.bfWasActive=this.bfActive();this.campaignWasActive=['wix','audio','newspaper'].some(system=>this.campaign?.active(this.campaignConfig,system));this.campaignTimer=setInterval(()=>{this.campaign?.tick(this.shadowRoot);this.refreshGiftDates?.();const bfNow=this.bfActive();if(bfNow!==this.bfWasActive){this.bfWasActive=bfNow;this.render();this.request('catalog').catch(()=>{});}this.shadowRoot.querySelectorAll('[data-ys-mounted-christmas]').forEach(el=>{el.hidden=!this.ysMod?.ysMounted(this.ys||{})||!this.ysMod?.mountedChristmasOpen();});if(!this.catalogue&&this.snapshotWasUsable!==this.snapshotUsable()){this.snapshotWasUsable=this.snapshotUsable();this.skeletonModel=null;this.render();}const next=this.campaign?.active(this.campaignConfig,'wix')||this.campaign?.active(this.campaignConfig,'audio')||this.campaign?.active(this.campaignConfig,'newspaper');if(this.campaignWasActive&&!next){this.buildModel();this.request('catalog').catch(()=>{});}this.campaignWasActive=next;},1000);
         this.campaignRefresh=setInterval(async()=>{if(!this.isConnected||this.busy||this.uncertain)return;if(this.bfActive())this.request('catalog').catch(()=>{});if(this.giftRefreshClosed())return;try{const response=await fetch(asset('data/gift-week-202611.json'),{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error('CONFIG_UNAVAILABLE');const next=await response.json();if(!this.isConnected||next.id!=='gift-week-202611'||Date.parse(next.end)!==Date.parse('2026-11-08T23:59:00+01:00'))throw Error('CONFIG_INVALID');if(JSON.stringify(next.systems)!==JSON.stringify(this.campaignConfig?.systems)){this.campaignConfig=next;this.skeletonModel=null;this.render();await this.request('catalog');}}catch{if(!this.catalogue){this.priceSnapshot=null;this.skeletonModel=null;this.render();}}},15000);
         if(this.catalogue)this.buildModel();if(!this.model)this.render();await this.start();
-      }catch(error){if(!this.isConnected || mount !== this.mount)return;if(this.retryLoad(error,mount))return;if(!this.layer&&!this.isConfiguredDigitalRoute())releaseNative();this.fail(error.message);}
+      }catch(error){if(!this.isConnected || mount !== this.mount)return;if(this.retryLoad(error,mount))return;
+        if(this.needsTreeEditor())return this.fail(error.message);
+        if(!this.layer&&!this.isConfiguredDigitalRoute())releaseNative();this.fail(error.message);}
     }
     async loadTree() {
       if(!treePath.test(location.pathname))return;
@@ -1151,7 +1170,7 @@
       if(Number.isFinite(response.delivery)){if(response.delivery<=this.delivery)return;if(this.delivery>=0&&response.delivery>this.delivery+1)this.noteLostAnswer();this.delivery=response.delivery;}
       if(response.event==='render-state') {
         clearTimeout(this.readyRetry);
-        if(this.isConfiguredDigitalRoute()&&(!response.ok||response.nativeCollapsed!==true)){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
+        if((!response.ok||response.nativeCollapsed!==true)&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
         for(const [id,pending] of this.pending)if(pending.op==='native-fallback'){clearTimeout(pending.timer);pending.resolve(response);this.pending.delete(id);}
         if(response.ok&&response.nativeCollapsed){clearTimeout(this.watchdog);this.hidden=false;this.revealed=true;this.style.minHeight='';this.style.display='';this.render();this.releaseHomePaint();this.flushEarlyAdd();}
         else {releaseNative();this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
@@ -1254,15 +1273,29 @@
     syncConfiguredGuard() {
       let style=document.getElementById('bw-configured-product-guard');
       if(!style){style=document.createElement('style');style.id='bw-configured-product-guard';style.textContent='html.bw-shop-configured #TPASection_mvaweahn{visibility:hidden!important;max-height:0!important;overflow:hidden!important;animation:none!important}';(document.head||document.documentElement).append(style);}
-      document.documentElement.classList.toggle('bw-shop-configured',this.isConfiguredDigitalRoute());
+      document.documentElement.classList.toggle('bw-shop-configured',this.isConfiguredDigitalRoute()||this.needsTreeEditor());
     }
-    configuredUnavailableBody() {return `<section class="wrap empty configured-unavailable"><h1>Personalisation is temporarily unavailable</h1><p>This file needs the address and map configurator before it can be ordered. Please refresh the page or <a href="https://www.walkofberlin.com/${this.campaignGerman?.()?'de/':''}contact">contact me</a>.</p><button class="outline" data-action="reload-configured">Refresh</button></section>`;}
+    configuredUnavailableBody() {
+      if(this.needsTreeEditor()){
+        const de=location.pathname.startsWith('/de/');
+        return `<section class="wrap empty configured-unavailable" role="alert">
+          <h1>${de?'Die Baumkarte konnte nicht geladen werden.':'The tree map couldn’t load.'}</h1>
+          <p>${de?'Lade die Seite erneut, um deinen Baum auszuwählen.':'Reload the page to choose your tree.'}</p>
+          <button type="button" class="outline" data-action="reload-configured">${de?'Erneut versuchen':'Try again'}</button>
+        </section>`;
+      }
+      return `<section class="wrap empty configured-unavailable"><h1>Personalisation is temporarily unavailable</h1><p>This file needs the address and map configurator before it can be ordered. Please refresh the page or <a href="https://www.walkofberlin.com/${this.campaignGerman?.()?'de/':''}contact">contact me</a>.</p><button class="outline" data-action="reload-configured">Refresh</button></section>`;}
     renderConfiguredFailure() {
       this.hidden=false;this.revealed=true;this.style.display='block';this.style.minHeight='';
       this.shadowRoot.innerHTML='<style>:host{display:block;background:#fafaf5;color:#123d18;font:16px/1.6 system-ui,sans-serif}.configured-unavailable{max-width:800px;margin:auto;padding:48px 24px}h1{font:600 clamp(28px,5vw,44px)/1.2 Georgia,serif}a{color:inherit}button{min-height:44px;padding:10px 20px;background:#fafaf5;color:#123d18;border:1px solid;border-radius:24px;font:inherit}</style>'+this.configuredUnavailableBody();
       this.watchSize(this.shadowRoot.querySelector('section'));
     }
     showConfiguredFailure(message) {
+      if(this.needsTreeEditor()){
+        clearTimeout(this.readyRetry);
+        clearTimeout(this.loadRetryTimer);
+        if(this.treeUI){this.treeUI.destroy();this.treeUI=null;}
+      }
       this.configuredFailure=true;this.setAttribute('data-configured-status',message||'CONFIGURATOR_UNAVAILABLE');clearTimeout(this.watchdog);this.syncConfiguredGuard();this.renderConfiguredFailure();
       if(!this.readySent){this.readySent=true;this.dispatchEvent(new CustomEvent('shop-render-ready',{detail:{channel:CHANNEL,configuredUnavailable:true},bubbles:true,composed:true}));}
     }
@@ -1405,7 +1438,7 @@
     }
     // Every fall back to Wix's own shop is counted (14 Nov 2026): lane 1 path count + consented GA4 event, once per page load.
     reportFallback(reason,waiting) {if(this.fallbackReported||!this.isConnected||reason==='BRIDGE_DISCONNECTED')return;/* 19 Nov 2026: Wix swaps this element once while the page starts; the removed copy's pending reads end as BRIDGE_DISCONNECTED and were counted as step-fallback-error on almost every page load although the storefront was shown. A copy that is no longer in the page shows nothing, so it reports nothing. */this.fallbackReported=true;import(asset('funnel.js')).then(m=>m.fallback?.(reason,waiting)).catch(()=>{});}   // waiting: data-storefront-waiting at that moment (set by armWatchdog just before a timeout), for the detail count of funnel.js
-    fail(message) {if(!this.isConnected)return;clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
+    fail(message) {if(!this.isConnected)return;clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
     productMedia(value) {const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
     cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
@@ -2714,7 +2747,7 @@
       if(!(box.hidden&&this.earlyTextPending()))this.showWhenStyled(box);this.watchSize(box);return true;
     }
     render() {
-      if(this.configuredFailure&&this.isConfiguredDigitalRoute()){this.renderConfiguredFailure();return;}
+      if(this.configuredFailure&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.renderConfiguredFailure();return;}
       this.previewPriceHeights=this.previewPriceHeights||new Map();
       for(const card of this.shadowRoot.querySelectorAll('.skeleton article[data-product]')){const height=card.querySelector('.price')?.getBoundingClientRect().height;if(height>0)this.previewPriceHeights.set(card.dataset.product,Math.max(height,this.previewPriceHeights.get(card.dataset.product)||0));}
       const skeleton=!this.revealed&&!this.hidden?this.renderSkeleton():false;

@@ -1,4 +1,4 @@
-import {mountV6,isV6Page,classicLink} from './tree/v6-store.js?v=tree-map-20261213-v1';
+import {mountV6,isV6Page,classicLink} from './tree/v6-store.js?v=tree-start-20261213-v2';
 import { openRegistry } from './tree/pipeline/snapshot.mjs?v=tree-place-20261211-v1';
 import { describeTree, rankTrees } from './tree/pipeline/matching.mjs?v=tree-place-20261211-v1';
 import { APPROVED_DESIGN, MARKETING_TEXT, MARKETING_VERSION, PROOF, printName, treeIdentity, treePersonalisation } from './tree/contract.js?v=tree-place-20261211-v1';
@@ -477,18 +477,25 @@ const proofFromUrl = () => {
 const option = (label,value) => new Option(label,value);
 
 export function mountTree(host, app) {
-  const mapEditor=host.querySelector('[data-v6-slot]')?mountV6(host,app):null;
+  const slot=host.querySelector('[data-v6-slot]');
+  let mapEditor=null;
   // Wix briefly mounts an early copy, then reparents or replaces the store.
   // Never let a visitor type in a frame that is about to be discarded.
   function syncEditorAccess(){
-    if(!mapEditor)return;
-    const frame=app.owner.querySelector('iframe[slot="tree-v6"]');
+    if(!slot)return;
     const waiting=!app.owner.revealed;
+    // The initial Wix element is replaced. Moving an iframe to the new owner reloads it.
+    if(!mapEditor){
+      slot.querySelector('[role=status]').hidden=waiting;
+      slot.style.minHeight=waiting?'min(85vh, 1050px)':'320px';
+      if(!waiting)mapEditor=mountV6(host,app);
+    }
+    const frame=app.owner.querySelector('iframe[slot="tree-v6"]');
     if(frame){
       frame.inert=waiting;
       frame.style.pointerEvents=waiting?'none':'auto';
     }
-    const area=host.querySelector('[data-v6-slot]');
+    const area=slot;
     area.setAttribute('aria-busy',String(waiting));
     const message=area.querySelector('[data-prepare]');
     if(message)message.hidden=!waiting;
@@ -675,7 +682,7 @@ export function mountTree(host, app) {
   // The district list comes from the register, so read it before the visitor opens the list.
   const warm=()=>{registry().catch(()=>{});};
   on(year,'focus',warm);on(district,'pointerdown',warm);on(district,'focus',warm);
-  setTimeout(()=>{if(!scope.signal.aborted)warm();},1200);
+  if(!slot)setTimeout(()=>{if(!scope.signal.aborted)warm();},1200);
   on(gift.elements.name,'input',()=>{if(gift.elements.name.value.trim())app.track('name');});
   // Phone layout after a direct search (7 Dec 2026, Yusuf: "formun üstünde poster gözüksün, aşağıdaki bilgileri collapse"):
   // one address strip with a change link, the poster, the form; delivery, the tree facts, the email box and the gallery fold
@@ -702,6 +709,7 @@ export function mountTree(host, app) {
   on(phoneQuery,'change',arrange);
   host.addEventListener('toggle',event=>{
     const fold=event.target;
+    if(slot&&fold.open&&fold.querySelector?.('[data-bt-date]'))warm();
     if(!foldScript&&fold.open&&fold.dataset?.btFold&&compact())app.track('collapse-'+fold.dataset.btFold);
   },{capture:true,signal:scope.signal});
   on($('[data-bt-change]'),'click',()=>{
@@ -1220,7 +1228,7 @@ export function mountTree(host, app) {
   const proof=proofFromUrl();
   // An email link may change only the fragment of an already open product page.
   on(window,'hashchange',()=>{if(proofFromUrl()!==proof)location.reload();});
-  if(!proof)registry().catch(()=>{if(!scope.signal.aborted)status.textContent=t.unavailable;});
+  if(!proof&&!slot)registry().catch(()=>{if(!scope.signal.aborted)status.textContent=t.unavailable;});
   if(proof)void (async()=>{
     host.dataset.btSearching='';
     status.textContent=t.wait;
