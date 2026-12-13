@@ -39,7 +39,7 @@ const BW_BLOG_INDEX_TOPIC_TAGS = {
 // itself and every other surface keep the behaviour below, unchanged.
 // `?bwlib=0` is the per-request rollback.
 const BW_BLOG_INDEX_CATEGORY_RE = /^\/blog\/categories\/[^/]+$/;
-const BW_BLOG_INDEX_CATEGORY_SRC = `${new URL('../blog-category/blog-category-element.js', BW_BLOG_INDEX_BASE_URL).href}?v=20260914-aushang-2`;
+const BW_BLOG_INDEX_CATEGORY_SRC = `${new URL('../blog-category/blog-category-element.js', BW_BLOG_INDEX_BASE_URL).href}?v=20261213-portrait`;
 
 function bwBlogIndexCategoryModeOn() {
   try {

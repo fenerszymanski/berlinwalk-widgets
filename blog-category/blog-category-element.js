@@ -186,7 +186,7 @@
       /* closing note */
       '.bw-lib-note{margin-top:40px;border:2px solid var(--ink);background:#fff;display:grid;grid-template-columns:1.3fr 1fr;}',
       '.bw-lib-note .l{padding:26px 28px;border-right:1px solid var(--ink);display:grid;grid-template-columns:108px minmax(0,1fr);gap:20px;align-items:start;}',
-      '.bw-lib-face{width:108px;height:108px;object-fit:cover;display:block;border:1px solid var(--hair);filter:saturate(.9) contrast(1.02);}',
+      '.bw-lib-face{width:108px;height:108px;object-fit:cover;display:block;border:1px solid var(--hair);border-radius:50%;filter:saturate(.9) contrast(1.02);}',
       '.bw-lib-note .l h3{font-size:19px;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink);}',
       '.bw-lib-note .l p{margin:0;max-width:52ch;font-size:15px;color:#2F3729;}',
       '.bw-lib-note .r{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#FBFBF6;}',
