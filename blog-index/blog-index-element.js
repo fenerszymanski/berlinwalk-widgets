@@ -2050,19 +2050,19 @@ class BWBlogIndexElement extends HTMLElement {
         }
         .bw-ci-hero-in { max-width: 880px; margin: 0 auto; text-align: center; }
         .bw-ci-eyebrow { font: 500 14px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .22em; color: var(--lime); margin-bottom: 24px; text-transform: uppercase; }
-        .bw-ci-h1 { font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: clamp(36px, 5.5vw + 2px, 60px); line-height: 1.05; letter-spacing: -.015em; margin-bottom: 20px; color: var(--cream); }
+        .bw-ci-h1 { font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); line-height: 1.05; letter-spacing: -.015em; margin-bottom: 20px; color: var(--cream); }
         .bw-ci-h1 em { font-style: italic; color: var(--yellow); font-weight: 600; font-synthesis: none; }
-        .bw-ci-dek { font: italic 300 18.5px/1.65 Merriweather, Georgia, serif; color: rgba(250, 250, 245, .85); max-width: 620px; margin: 0 auto 30px; }
+        .bw-ci-dek { font: italic 300 1.125rem/1.6 Merriweather, Georgia, serif; color: rgba(250, 250, 245, .85); max-width: 620px; margin: 0 auto 30px; }
         .bw-ci-search { max-width: 560px; margin: 0 auto 26px; display: flex; background: rgba(250, 250, 245, .06); border: 1px solid rgba(250, 250, 245, .22); border-radius: 999px; padding: 6px 6px 6px 22px; align-items: center; gap: 12px; }
-        .bw-ci-search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--cream); font: 500 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; padding: 10px 0; }
-        .bw-ci-search input::placeholder { color: rgba(250, 250, 245, .55); text-transform: uppercase; }
+        .bw-ci-search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--cream); font: 500 1rem/1.25 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; padding: 10px 0; }
+        .bw-ci-search input::placeholder { color: rgba(250, 250, 245, .55); font-size: .8125rem; letter-spacing: .03em; }
         .bw-ci-search-status { font: 500 11.5px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: var(--lightgreen); text-transform: uppercase; margin: -14px 0 22px; min-height: 17px; }
         .bw-ci-search-status a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
-        .bw-ci-search-go { background: var(--yellow); color: var(--deep); font: 800 12px/1 Montserrat, Arial, sans-serif; letter-spacing: .06em; padding: 11px 20px; border-radius: 999px; border: 0; cursor: pointer; flex: 0 0 auto; }
+        .bw-ci-search-go { background: var(--yellow); color: var(--deep); font: 800 .8125rem/1.2 Montserrat, Arial, sans-serif; letter-spacing: .06em; padding: 11px 20px; border-radius: 999px; border: 0; cursor: pointer; flex: 0 0 auto; }
         .bw-ci-topics { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
         /* Chips are anchors, so every colour needs to outrank the generic
            '.bw-ci a' rule (0,1,1) or it silently reverts to dark green. */
-        .bw-ci a.bw-ci-topic-chip { font: 700 11.5px/1 Montserrat, Arial, sans-serif; letter-spacing: .04em; color: var(--lightgreen); border: 1.5px solid rgba(197, 225, 165, .42); padding: 10px 15px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center; }
+        .bw-ci a.bw-ci-topic-chip { font: 700 .8125rem/1.2 Montserrat, Arial, sans-serif; letter-spacing: .04em; color: var(--lightgreen); border: 1.5px solid rgba(197, 225, 165, .42); padding: 10px 15px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center; }
         .bw-ci a.bw-ci-topic-chip.bw-ci-on { background: var(--yellow); border-color: var(--yellow); color: var(--deep); }
 
         /* stat strip */
@@ -2070,9 +2070,9 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-strip-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
         .bw-ci-tile { padding: 24px 26px 22px; border-left: 1px solid var(--rule); min-width: 0; }
         .bw-ci-tile:first-child { border-left: none; }
-        .bw-ci-tl { font: 500 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; color: var(--muted); margin-bottom: 10px; }
-        .bw-ci-tv { font: 800 21px/1.15 Montserrat, Arial, sans-serif; color: var(--deep); margin-bottom: 6px; overflow-wrap: anywhere; }
-        .bw-ci-tn { font: 400 14.5px/1.55 Merriweather, Georgia, serif; color: var(--muted); }
+        .bw-ci-tl { font: 500 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; color: var(--muted); margin-bottom: 10px; }
+        .bw-ci-tv { font: 800 1.125rem/1.25 Montserrat, Arial, sans-serif; color: var(--deep); margin-bottom: 6px; overflow-wrap: anywhere; }
+        .bw-ci-tn { font: 400 0.9375rem/1.5 Merriweather, Georgia, serif; color: var(--muted); }
 
         /* mobile sticky chip row */
         .bw-ci-mobile-toc { display: none; position: sticky; top: 0; z-index: 80; background: var(--cream); border-bottom: 1px solid var(--rule); padding: 10px 0; }
@@ -2103,8 +2103,8 @@ class BWBlogIndexElement extends HTMLElement {
         /* hub sections */
         .bw-ci-hub { min-width: 0; padding-bottom: 24px; scroll-margin-top: 90px; }
         .bw-ci-sec-label {
-          font: 600 13px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .22em; color: var(--muted);
-          margin: 48px 0 22px; display: flex; align-items: center; gap: 14px; text-transform: uppercase;
+          font: 600 1rem/1.35 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; color: var(--deep);
+          margin: 48px 0 22px; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; overflow-wrap: anywhere; text-transform: uppercase;
         }
         .bw-ci-sec-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
         .bw-ci-view-all { font: 700 13px/1 Montserrat, Arial, sans-serif; letter-spacing: .04em; color: var(--green); white-space: nowrap; text-transform: none; }
@@ -2121,11 +2121,11 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-f-img { position: relative; min-height: 340px; display: block; background: var(--rule); }
         .bw-ci-f-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .bw-ci-f-body { padding: 30px 32px 28px; display: flex; flex-direction: column; min-width: 0; }
-        .bw-ci-f-cat { font: 600 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; color: var(--green); margin-bottom: 14px; }
-        .bw-ci-f-title { display: block; font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: 33px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 14px; color: var(--ink); overflow-wrap: anywhere; }
+        .bw-ci-f-cat { font: 600 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; color: var(--green); margin-bottom: 14px; }
+        .bw-ci-f-title { display: block; font-family: Fraunces, Merriweather, Georgia, serif; font-weight: 600; font-size: clamp(1.875rem, 1.6875rem + .75vw, 2.25rem); line-height: 1.16; letter-spacing: -.01em; margin-bottom: 14px; color: var(--ink); overflow-wrap: anywhere; }
         .bw-ci-f-ex { display: block; font: 400 17px/1.7 Merriweather, Georgia, serif; color: #3c443c; margin-bottom: 22px; overflow-wrap: anywhere; }
         .bw-ci-f-cta { display: inline-block; background: var(--yellow); color: var(--deep); font: 800 12.5px/1 Montserrat, Arial, sans-serif; padding: 12px 22px; border-radius: 999px; margin: 0 0 20px; align-self: flex-start; }
-        .bw-ci-f-meta { margin-top: auto; display: flex; align-items: center; gap: 12px; font: 500 12.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+        .bw-ci-f-meta { margin-top: auto; display: flex; align-items: center; gap: 12px; font: 500 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
         .bw-ci-f-meta img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 230, 0, .6); flex: 0 0 auto; }
 
         /* secondary numbered list */
@@ -2133,7 +2133,7 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-second a { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
         .bw-ci-second .bw-ci-n { font: 600 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--green); padding-top: 5px; flex: 0 0 auto; }
         .bw-ci-second .bw-ci-t { display: block; font: 800 15px/1.4 Montserrat, Arial, sans-serif; color: var(--ink); overflow-wrap: anywhere; }
-        .bw-ci-second .bw-ci-m { display: block; font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--muted); margin-top: 7px; }
+        .bw-ci-second .bw-ci-m { display: block; font: 500 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--muted); margin-top: 7px; }
 
         /* rel-card grid */
         .bw-ci-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -2144,14 +2144,14 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-rel-card:hover, .bw-ci-rel-card:focus-visible { border-color: var(--green); transform: translateY(-1px); }
         .bw-ci-im { position: relative; display: block; background: var(--rule); }
         .bw-ci-im img { height: 150px; width: 100%; object-fit: cover; }
-        .bw-ci-date { position: absolute; left: 0; bottom: 0; background: rgba(16, 36, 20, .85); color: var(--cream); font: 500 11.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; padding: 7px 10px; }
+        .bw-ci-date { position: absolute; left: 0; bottom: 0; background: rgba(16, 36, 20, .85); color: var(--cream); font: 500 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; padding: 7px 10px; }
         .bw-ci-rc-in { display: block; padding: 14px 16px 18px; }
-        .bw-ci-rc-cat { display: block; font: 600 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--green); margin-bottom: 8px; }
+        .bw-ci-rc-cat { display: block; font: 600 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--green); margin-bottom: 8px; }
         .bw-ci-rc-title { display: block; font: 800 15px/1.35 Montserrat, Arial, sans-serif; color: var(--ink); overflow-wrap: anywhere; }
 
         /* compact mono link list */
         .bw-ci-compact-link { display: block; border-top: 1px solid var(--rule); padding: 12px 0; min-width: 0; }
-        .bw-ci-compact-link .bw-ci-mini-meta { display: block; font: 600 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: var(--muted); margin-bottom: 5px; overflow-wrap: anywhere; }
+        .bw-ci-compact-link .bw-ci-mini-meta { display: block; font: 600 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: var(--muted); margin-bottom: 5px; overflow-wrap: anywhere; }
         .bw-ci-compact-link b { display: block; font: 700 14px/1.3 Montserrat, Arial, sans-serif; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
 
         /* advice band */
@@ -2166,14 +2166,14 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-start a { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 22px; display: block; min-width: 0; }
         .bw-ci-sn { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--deep); color: var(--yellow); font: 800 13px/1 Montserrat, Arial, sans-serif; text-align: center; margin-bottom: 14px; }
         .bw-ci-st { display: block; font: 800 15.5px/1.35 Montserrat, Arial, sans-serif; color: var(--ink); margin-bottom: 7px; overflow-wrap: anywhere; }
-        .bw-ci-ss { display: block; font: 400 14.5px/1.6 Merriweather, Georgia, serif; color: var(--muted); overflow-wrap: anywhere; }
+        .bw-ci-ss { display: block; font: 400 1rem/1.6 Merriweather, Georgia, serif; color: var(--muted); overflow-wrap: anywhere; }
 
         /* popular numbered */
         .bw-ci-pop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; border-top: 1px solid var(--rule); }
         .bw-ci-pop a { display: flex; gap: 16px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
         .bw-ci-pop .bw-ci-n { font-family: Fraunces, Merriweather, Georgia, serif; font-style: italic; font-weight: 600; font-size: 22px; color: var(--green); min-width: 30px; flex: 0 0 auto; }
         .bw-ci-pop .bw-ci-t { display: block; font: 800 14.5px/1.4 Montserrat, Arial, sans-serif; color: var(--ink); overflow-wrap: anywhere; }
-        .bw-ci-pop .bw-ci-c { display: block; font: 500 11.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--muted); margin-top: 6px; }
+        .bw-ci-pop .bw-ci-c { display: block; font: 500 .75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; color: var(--muted); margin-top: 6px; }
 
         /* tools: widget-frame language */
         .bw-ci-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -2182,14 +2182,14 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: 0 0 auto; }
         .bw-ci-inner { padding: 18px 18px 20px; display: block; }
         .bw-ci-w-title { display: block; font: 900 16.5px/1.25 Montserrat, Arial, sans-serif; color: var(--ink); margin-bottom: 8px; overflow-wrap: anywhere; }
-        .bw-ci-w-sub { display: block; font: 400 14.5px/1.6 Merriweather, Georgia, serif; color: var(--muted); margin-bottom: 14px; overflow-wrap: anywhere; }
+        .bw-ci-w-sub { display: block; font: 400 1rem/1.6 Merriweather, Georgia, serif; color: var(--muted); margin-bottom: 14px; overflow-wrap: anywhere; }
         .bw-ci-w-link { display: block; font: 700 14px/1 Montserrat, Arial, sans-serif; color: var(--green); }
 
         /* every topic band */
         .bw-ci-topicband { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 40px; border-top: 1px solid var(--rule); padding-top: 6px; }
         .bw-ci-topicband a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
         .bw-ci-tt { font: 800 14.5px/1.3 Montserrat, Arial, sans-serif; color: var(--ink); }
-        .bw-ci-tk { font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; color: var(--green); white-space: nowrap; }
+        .bw-ci-tk { font: 500 0.75rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; color: var(--green); text-align: right; overflow-wrap: anywhere; }
 
         /* Full-width tour band. The post redesign paints this in --night, but on
            /blog the Wix site footer is also --night, so the two merged into one
@@ -2206,7 +2206,7 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci-tourband-photo img { display: block; height: 100%; object-fit: cover; object-position: 54% center; width: 100%; }
         .bw-ci-tourband-copy { align-self: center; padding: 48px clamp(28px, 5vw, 64px); }
         .bw-ci-tb-eyebrow { font: 600 13px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; color: var(--lightgreen); margin-bottom: 16px; text-transform: uppercase; }
-        .bw-ci-tourband-copy h2 { color: var(--cream); font: 600 clamp(32px, 3.6vw + 2px, 44px)/1.12 Fraunces, Merriweather, Georgia, serif; margin: 0 0 16px; max-width: 560px; }
+        .bw-ci-tourband-copy h2 { color: var(--cream); font: 600 clamp(1.875rem, 1.6875rem + .75vw, 2.25rem)/1.12 Fraunces, Merriweather, Georgia, serif; margin: 0 0 16px; max-width: 560px; }
         .bw-ci-tb-sub { color: rgba(250, 250, 245, .84); font: 500 14px/1.8 'IBM Plex Mono', ui-monospace, monospace; text-transform: uppercase; }
         .bw-ci-tb-div { border-top: 2px dashed var(--yellow); margin: 24px 0 0; width: 110px; }
         .bw-ci-tb-cta { display: inline-block; background: var(--yellow); color: var(--deep); font: 800 14px/1 Montserrat, Arial, sans-serif; padding: 15px 30px; border-radius: 999px; margin-top: 26px; }
@@ -2228,8 +2228,7 @@ class BWBlogIndexElement extends HTMLElement {
         }
         @media (max-width: 760px) {
           .bw-ci-hero { padding: 44px 22px 40px; }
-          .bw-ci-h1 { font-size: 36px; }
-          .bw-ci-dek { font-size: 16px; }
+          .bw-ci-dek { font-size: 1rem; }
           .bw-ci-search { padding: 6px 6px 6px 18px; }
           .bw-ci-tourband-inner { display: block; min-height: 0; }
           .bw-ci-tourband-photo { height: 230px; min-height: 0; }
@@ -2239,6 +2238,11 @@ class BWBlogIndexElement extends HTMLElement {
           .bw-ci a, .bw-ci button { transition: none !important; }
         }
 
+        @media (max-width: 374px) {
+          .bw-ci-search { flex-wrap: wrap; gap: 6px; padding: 8px; }
+          .bw-ci-search input { flex-basis: 100%; padding-inline: 8px; }
+          .bw-ci-search-go { width: 100%; }
+        }
         /* Wobby step 8 (Yusuf, 25 Nov 2026: headings and titles in the brand face, plain text unchanged). Wobby Regular replaces Fraunces and
            Montserrat ExtraBold on the headline, the feature and band headings and on every post, card, tool and topic title. Mono labels
            (eyebrows, section labels, dates, counts), buttons, chips, excerpts and the advice quote keep their faces. Wobby is about 35 % narrower and
@@ -2252,15 +2256,14 @@ class BWBlogIndexElement extends HTMLElement {
         .bw-ci .bw-ci-st, .bw-ci .bw-ci-w-title, .bw-ci .bw-ci-tt, .bw-ci .bw-ci-rt-title, .bw-ci .bw-ci-rl-title {
           font-family: Wobby, Montserrat, Arial, sans-serif; font-weight: 400; font-style: normal; font-synthesis: none; letter-spacing: 0; text-wrap: pretty;
         }
-        .bw-ci .bw-ci-second .bw-ci-t { font-size: 19px; }
-        .bw-ci .bw-ci-rc-title { font-size: 19px; }
-        .bw-ci .bw-ci-compact-link b { font-size: 18px; }
-        .bw-ci .bw-ci-pop .bw-ci-t { font-size: 18.5px; }
-        .bw-ci .bw-ci-st { font-size: 19.5px; }
-        .bw-ci .bw-ci-w-title { font-size: 21px; }
-        .bw-ci .bw-ci-tt { font-size: 18.5px; }
-        .bw-ci .bw-ci-rt-title { font-size: 18.5px; }
-        .bw-ci .bw-ci-rl-title { font-size: 17.5px; }
+        /* Shared scale for article cards and compact rows, including search results. */
+        .bw-ci .bw-ci-rc-title, .bw-ci .bw-ci-st, .bw-ci .bw-ci-w-title {
+          font-size: 1.5rem; line-height: 1.2; text-wrap: balance;
+        }
+        .bw-ci .bw-ci-second .bw-ci-t, .bw-ci .bw-ci-compact-link b, .bw-ci .bw-ci-pop .bw-ci-t,
+        .bw-ci .bw-ci-tt, .bw-ci .bw-ci-rt-title, .bw-ci .bw-ci-rl-title {
+          font-size: 1.3125rem; line-height: 1.25; overflow-wrap: anywhere;
+        }
       </style>
 
       <section class="bw-ci" aria-labelledby="bw-ci-title">
