@@ -52,7 +52,7 @@
     // Match the catalogue release before older per-product rules can shadow the bindings.
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json'].includes(value)) {
       const current = new URL(value, base);
-      current.searchParams.set('v', value === 'data/de-store.json' ? 'store-de-20261212-v1' : 'hochbahn-digital-20261212-v1');
+      current.searchParams.set('v', value === 'data/de-store.json' ? 'store-de-20261212-v1' : value==='data/presentation.json'?'tree-map-20261213-v1':'hochbahn-digital-20261212-v1');
       return current.href;
     }
     if (['design2.js','street-configurator.js','storefront.css','funnel.js'].includes(value)) {
@@ -82,9 +82,9 @@
       home.searchParams.set('v','home-mobile-20261212-v1');
       return home.href;
     }
-    if (['tree-configurator.js'].includes(value)) {
+    if (['tree-configurator.js','tree-configurator-v6.js'].includes(value)) {
       const treePicksAsset = new URL(value, base);
-      treePicksAsset.searchParams.set('v', 'tree-picks-20261211-v1');
+      treePicksAsset.searchParams.set('v', value==='tree-configurator-v6.js'?'tree-map-20261213-v1':'tree-picks-20261211-v1');
       return treePicksAsset.href;
     }
     // 11 Dec 2026 (Yusuf: "Tamam yap"): tree page phone fixes (name next to the year, print shown framed and in a room, price + Add to cart under
@@ -997,7 +997,7 @@
       try{
         const [config,tree,contract]=await Promise.all([
           dataTools.then(({readStoreJson})=>readStoreJson(asset('data/berlin-tree.json'),{cache:'no-cache'})),
-          import(asset('tree-configurator.js')),
+          import(asset('tree-configurator-v6.js')),
           import(asset('tree/contract.js')),
         ]);
         if(config?.on!==true||!config.products?.poster||!config.registryUrl||!config.mailUrl)return;
@@ -1051,6 +1051,8 @@
       if(!tree||!this.treeModule||this.hidden)return;
       const key=location.href;
       const bridge={
+        owner:this,
+        matchList:()=> (this.cart?.lines||[]).flatMap(line=>(line.customText||[]).filter(f=>f.title==='Tree match').map(f=>f.value)),
         config:this.treeConfig,german:this.treeGerman(),variants:()=>this.treeVariants(),multiPaused:()=>this.bfActive(),   // 10 Dec 2026: the multi-print line under the tree's Add to cart button is hidden while a sale window pauses the saving
         busy:()=>!this.revealed||this.busy||this.uncertain,
         track:step=>this.measure('count','tree-'+step,this.treeContract.TREE_PATH),
@@ -1061,11 +1063,18 @@
         inCart:gisid=>this.cart?.lines?.some(line=>this.treeLineId(line)===gisid.toLowerCase()),
         add:async (variant,fields)=>{
           if(!this.revealed||this.busy||this.uncertain)throw Error('UPDATE_NOT_CONFIRMED');
-          const gisid=this.treeContract.decodeTreeMatch(fields[this.treeContract.TREE_FIELDS.match]).gisid.toLowerCase();
-          if(this.cart?.lines?.some(line=>this.treeLineId(line)===gisid))return false;
+          const key=fields[this.treeContract.TREE_FIELDS.match];
+          const mapped=/^BT3:[A-Za-z0-9_-]{32}$/.test(key);
+          if(mapped){
+            if(variant.productId!=='1ee96867-9969-4bf4-ace5-8807b8b7362d'||variant.choices.Paper!=='Premium Matte'||bridge.matchList().includes(key))return false;
+          }else{
+            const gisid=this.treeContract.decodeTreeMatch(key).gisid.toLowerCase();
+            if(this.cart?.lines?.some(line=>this.treeLineId(line)===gisid))return false;
+          }
           this.busy=true;
           try {
             await this.request('add',{productId:variant.productId,quantity:1,choices:variant.choices,customTextFields:fields});
+            if(mapped&&!bridge.matchList().includes(key))throw Error('UPDATE_NOT_CONFIRMED');
             this.measure('count','tree-add',this.treeContract.TREE_PATH);
             this.shadowRoot.querySelector('dialog.drawer:not([open])')?.showModal();
             return true;
@@ -1955,6 +1964,7 @@
         const details=this.treeCartDetails?.get(match);
         const occasions=de?{wedding:'Hochzeit',together:'Zusammen seit',berlin:'In Berlin seit'}:{wedding:'Wedding',together:'Together since',berlin:'In Berlin since'};
         const extra=[
+          [de?'Gestaltung':'Design',/^BT3:[A-Za-z0-9_-]{32}$/.test(match)?(de?'Persönliche Baumkarte. Das Bild ist ein Beispiel. Gedruckt wird dein bestätigter Entwurf.':'Personalised tree map. The image is a sample. We’ll print the design you approved.'):''],
           [de?'Anlass':'Occasion',occasions[details?.occasion]],
           [de?'Straße':'Street',details?.street],
         ].filter(([,value])=>value).map(([label,value])=>`<p class="meta line-custom"><strong>${label}:</strong> <span>${esc(value)}</span></p>`).join('');

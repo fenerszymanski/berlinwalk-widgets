@@ -13232,34 +13232,6 @@
     "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a framed print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. It comes in a real wood frame, 30 × 40 cm. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
   },
   {
-    "id": "berlin-tree-framed",
-    "wixProductId": "1ee96867-9969-4bf4-ace5-8807b8b7362d",
-    "name": "Your Berlin Tree, Framed Print",
-    "place": "Berlin",
-    "image": "berlin-tree-card.jpg",
-    "alt": "Personalised Berlin tree print with a sweetgum leaf and a map of trees",
-    "typeLine": "PERSONALISED FRAMED PRINT · 30 × 40 CM",
-    "group": "berlin-tree-personalised",
-    "gallery": [
-      {
-        "image": "berlin-tree-room.jpg",
-        "alt": "30 × 40 cm tree print in a natural wood frame"
-      },
-      {
-        "image": "berlin-tree-dark-full.jpg",
-        "alt": "Dark green tree print with Treptower Park"
-      },
-      {
-        "image": "berlin-tree-light-full.jpg",
-        "alt": "Cream tree print with Forster Straße"
-      }
-    ],
-    "roomVideo": "berlin-tree-room.mp4",
-    "roomVideoPoster": "berlin-tree-room.jpg",
-    "enabled": false,
-    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
-  },
-  {
     "id": "berlin-tree-digital",
     "wixProductId": "af75397e-0108-0800-28ca-ed67356534a8",
     "name": "Your Berlin Tree, Digital File",
