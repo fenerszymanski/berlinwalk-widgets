@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Clock Face Finder</title>
+<meta name="description" content="Pick your home city and slide through the day and the year to see which of the 24 faces of the World Clock on Alexanderplatz is yours, what its turning hour ring shows, and when it is an hour off your real local time.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .wc { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
+  .wc-head { padding: 18px 18px 4px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .wc-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .wc-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .box { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px; min-width: 0; }
+  .box h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  svg.dial { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  svg.dial:active { cursor: grabbing; }
+  svg.dial .face { fill: #e9ece4; stroke: #fff; stroke-width: 2; }
+  svg.dial .face.mine { fill: #1B5E20; }
+  svg.dial .face.ber { fill: #c8e6c9; }
+  svg.dial .flab.berl { fill: #1B5E20; }
+  svg.dial .face.mine.ber { fill: #1B5E20; }
+  svg.dial .flab { font-size: 12px; font-weight: 800; fill: #3c4a50; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  svg.dial .flab.mine { fill: #FFE600; }
+  svg.dial .ring { fill: #FFE600; stroke: #1f2a2e; stroke-width: 1.2; }
+  svg.dial .hnum { font-size: 14px; font-weight: 800; fill: #1f2a2e; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  svg.dial .hub { fill: #1B5E20; }
+  svg.dial .hubt { font-size: 11px; font-weight: 800; fill: #fff; text-anchor: middle; dominant-baseline: middle; }
+  svg.dial .pointer { fill: none; stroke: #1f2a2e; stroke-width: 2.5; stroke-linecap: round; }
+  .turn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .turn b { font-size: 16px; font-weight: 800; color: #1B5E20; text-align: center; }
+  .turn button { font: inherit; font-size: 12.5px; font-weight: 800; color: #1B5E20; background: #FFE600; border: 1.5px solid #1B5E20; border-radius: 999px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+  .turn button:hover, .turn button:focus { color: #1B5E20; background: #fff0a0; }
+  .hint { font-size: 11.5px; color: #5d6a6e; margin-top: 6px; line-height: 1.45; text-align: center; }
+  label.lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-top: 12px; }
+  label.lab:first-of-type { margin-top: 0; }
+  label.lab span { font-size: 15px; letter-spacing: 0; text-transform: none; color: #1f2a2e; margin-left: 4px; }
+  select { width: 100%; margin-top: 6px; font: inherit; font-size: 14px; padding: 9px 10px; border: 1.5px solid #b9c4b5; border-radius: 10px; color: #1f2a2e; background: #fff; }
+  select:focus { outline: none; border-color: #1B5E20; box-shadow: 0 0 0 3px rgba(27,94,32,.15); }
+  input[type=range] { width: 100%; margin-top: 6px; accent-color: #1B5E20; height: 28px; cursor: pointer; }
+  .scale { display: flex; justify-content: space-between; font-size: 10.5px; color: #5d6a6e; font-weight: 700; }
+  .res { margin-top: 12px; border-radius: 12px; background: #1B5E20; color: #fff; padding: 13px 14px; }
+  .res .where { font-size: 12px; font-weight: 700; color: #c8e6c9; }
+  .res .big { font-size: 22px; font-weight: 800; line-height: 1.25; margin-top: 3px; }
+  .res .big b { color: #FFE600; }
+  .res p { font-size: 12.5px; line-height: 1.55; margin-top: 6px; }
+  .note { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; background: #fff6c2; color: #1f2a2e; border: 1px solid #e0cf55; }
+  .note b { color: #1B5E20; }
+  .bars { margin-top: 12px; }
+  .bars h3 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 6px; }
+  svg.year { width: 100%; height: auto; display: block; }
+  svg.year rect { cursor: pointer; }
+  svg.year rect:focus { outline: none; stroke: #1f2a2e; stroke-width: 2; }
+  svg.year text { font-size: 12px; font-weight: 700; fill: #5d6a6e; }
+  .names { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: #3c4a50; }
+  .names b { color: #1f2a2e; }
+  .foot { padding: 4px 18px 16px; font-size: 11.5px; line-height: 1.5; color: #4b585c; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wc-head h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="wc">
+  <div class="wc-head">
+    <span class="kick">Alexanderplatz</span>
+    <h1>World Clock Face Finder</h1>
+    <p>Pick your home city. The dial shows the World Clock from above: 24 fixed faces, one per time zone, and the yellow hour ring that turns once a day. Turn the ring, tap a month, and see what your face reads and whether it matches the clock on your phone.</p>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h2>The dial from above</h2>
+      <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="Top view of the World Clock with 24 time zone faces and a turning hour ring"></svg>
+      <div class="turn"><button type="button" id="back" aria-label="Turn the ring back one hour">&#8634; 1 h back</button><b id="timeOut"></b><button type="button" id="fwd" aria-label="Turn the ring forward one hour">1 h on &#8635;</button></div>
+      <div class="hint">Drag the yellow ring round with a finger or the mouse, the way the real one turns through the day. Faces carry their hour offset from UTC; Berlin's face is pale green, yours dark green.</div>
+      <div class="names" id="names"></div>
+    </div>
+    <div class="box">
+      <label class="lab" for="city">Home city</label>
+      <select id="city"></select>
+      <div class="res" id="res" aria-live="polite"></div>
+      <div class="note" id="note"></div>
+      <div class="bars">
+        <h3>Month: <span id="monthOut"></span>. Tap a bar to change it</h3>
+        <svg class="year" id="year" viewBox="0 0 360 74" role="img" aria-label="Twelve bars, one per month, showing how far your face on the clock is from your real local time; tap one to pick that month"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Schematic, not to scale. The faces follow standard time, as the real clock does: its big hour ring never switches to summer time. Names shown are the ones read from photographs and 1997 newspaper reports; most faces carry more. Checked on 14 December 2026.</div>
+</div>
+<script>
+(function () {
+  var CITIES = [
+    ['Berlin', 'Europe/Berlin'], ['London', 'Europe/London'], ['Dublin', 'Europe/Dublin'], ['Lisbon', 'Europe/Lisbon'],
+    ['Paris', 'Europe/Paris'], ['Amsterdam', 'Europe/Amsterdam'], ['Madrid', 'Europe/Madrid'], ['Rome', 'Europe/Rome'],
+    ['Vienna', 'Europe/Vienna'], ['Warsaw', 'Europe/Warsaw'], ['Oslo', 'Europe/Oslo'], ['Stockholm', 'Europe/Stockholm'],
+    ['Bratislava', 'Europe/Bratislava'], ['Athens', 'Europe/Athens'], ['Kyiv', 'Europe/Kyiv'], ['Helsinki', 'Europe/Helsinki'],
+    ['Istanbul', 'Europe/Istanbul'], ['Moscow', 'Europe/Moscow'], ['St. Petersburg', 'Europe/Moscow'], ['Tel Aviv', 'Asia/Jerusalem'],
+    ['Jerusalem', 'Asia/Jerusalem'], ['Cairo', 'Africa/Cairo'], ['Cape Town', 'Africa/Johannesburg'], ['Lagos', 'Africa/Lagos'],
+    ['Nairobi', 'Africa/Nairobi'], ['Dubai', 'Asia/Dubai'], ['Tehran', 'Asia/Tehran'], ['Karachi', 'Asia/Karachi'],
+    ['Delhi', 'Asia/Kolkata'], ['Kathmandu', 'Asia/Kathmandu'], ['Dhaka', 'Asia/Dhaka'], ['Bangkok', 'Asia/Bangkok'],
+    ['Singapore', 'Asia/Singapore'], ['Beijing', 'Asia/Shanghai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Seoul', 'Asia/Seoul'],
+    ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney'], ['Melbourne', 'Australia/Melbourne'], ['Adelaide', 'Australia/Adelaide'],
+    ['Auckland', 'Pacific/Auckland'], ['Wellington', 'Pacific/Auckland'], ['Honolulu', 'Pacific/Honolulu'], ['Anchorage', 'America/Anchorage'],
+    ['Los Angeles', 'America/Los_Angeles'], ['Vancouver', 'America/Vancouver'], ['Denver', 'America/Denver'], ['Chicago', 'America/Chicago'],
+    ['Mexico City', 'America/Mexico_City'], ['New York', 'America/New_York'], ['Toronto', 'America/Toronto'], ['Havana', 'America/Havana'],
+    ['Bogotá', 'America/Bogota'], ['Lima', 'America/Lima'], ['Santiago', 'America/Santiago'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'],
+    ['São Paulo', 'America/Sao_Paulo'], ['St. John\'s', 'America/St_Johns'], ['Reykjavik', 'Atlantic/Reykjavik']
+  ];
+  // Names read on the clock (photographs and December 1997 reports); keyed by face offset.
+  var FACE_NOTES = {
+    '1': 'Berlin\'s face reads, top plate: <b>AMSTERDAM, BERLIN, BRÜSSEL, BUDAPEST, MADRID, PARIS, PRAG, STOCKHOLM, WARSCHAU</b>; lower plate: <b>OSLO, KOPENHAGEN, WIEN, BERN, PRESSBURG, BELGRAD, ROM, TUNIS, KINSHASA</b>. Oslo was added in 1997, and Bratislava became PRESSBURG the same year, over a Slovak protest.',
+    '2': 'In 1997 <b>Kiew</b> moved onto this face, one hour closer to Berlin, after Ukraine left Moscow time. <b>Jerusalem</b>, <b>Tel Aviv</b> and <b>Kapstadt</b> (Cape Town) were added in the same year; Jerusalem and Cape Town had been left off for political reasons.',
+    '3': '<b>Leningrad</b> became <b>ST. PETERSBURG</b> in the 1997 restoration.',
+    '5': '<b>Aschchabad</b> was respelled <b>ASCHGABAT</b> in 1997.',
+    '12': 'The <b>Date Line</b> plates sit here. A delivery van hit them on 2 September 2024; new plates, including <b>WELLINGTON</b>, went up on 21 January 2025.'
+  };
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var dial = document.getElementById('dial');
+  var citySel = document.getElementById('city');
+  var cur = { mins: 750, month: 11 };
+  var NS = 'http://www.w3.org/2000/svg';
+  var C = 200, R_OUT = 190, R_FACE_IN = 128, R_RING_OUT = 124, R_RING_IN = 92;
+
+  CITIES.forEach(function (c, i) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = c[0];
+    citySel.appendChild(o);
+  });
+  citySel.value = '1';
+
+  function offsetMinutes(zone, date) {
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    var p = {};
+    f.formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
+    return Math.round((asUtc - date.getTime()) / 60000);
+  }
+  function standardOffset(zone, year) {
+    var a = offsetMinutes(zone, new Date(Date.UTC(year, 0, 15, 12)));
+    var b = offsetMinutes(zone, new Date(Date.UTC(year, 6, 15, 12)));
+    return Math.min(a, b);
+  }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function pt(r, deg) {
+    var a = (deg - 90) * Math.PI / 180;
+    return [C + r * Math.cos(a), C + r * Math.sin(a)];
+  }
+  function fmt(mins) {
+    mins = ((Math.round(mins) % 1440) + 1440) % 1440;
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function faceLabel(k) {
+    if (k === 0) return 'UTC';
+    if (k === 12) return '±12';
+    return (k > 0 ? '+' : '−') + Math.abs(k);
+  }
+  // Face k (UTC offset, -11..12) sits at angle k*15 degrees; Berlin (+1) at the top-right of north.
+  var faces = {}, flabs = {};
+  for (var k = -11; k <= 12; k++) {
+    var a0 = k * 15 - 7.5, a1 = k * 15 + 7.5;
+    var p0 = pt(R_OUT, a0), p1 = pt(R_OUT, a1), p2 = pt(R_FACE_IN, a1), p3 = pt(R_FACE_IN, a0);
+    faces[k] = el('path', { 'class': 'face' + (k === 1 ? ' ber' : ''), d: 'M' + p0 + 'L' + p1 + 'L' + p2 + 'L' + p3 + 'Z' }, dial);
+    var lp = pt((R_OUT + R_FACE_IN) / 2, k * 15);
+    flabs[k] = el('text', { 'class': 'flab', x: lp[0].toFixed(1), y: lp[1].toFixed(1) }, dial);
+    flabs[k].textContent = k === 1 ? 'BERLIN' : faceLabel(k);
+    if (k === 1) { flabs[k].setAttribute('font-size', '11'); flabs[k].setAttribute('transform', 'rotate(-75 ' + lp[0].toFixed(1) + ' ' + lp[1].toFixed(1) + ')'); }
+  }
+  var ringG = el('g', {}, dial);
+  el('circle', { 'class': 'ring', cx: C, cy: C, r: (R_RING_OUT + R_RING_IN) / 2, fill: 'none', 'stroke-width': R_RING_OUT - R_RING_IN, style: 'stroke:#FFE600' }, ringG);
+  el('circle', { cx: C, cy: C, r: R_RING_OUT, fill: 'none', stroke: '#1f2a2e', 'stroke-width': 1.2 }, ringG);
+  el('circle', { cx: C, cy: C, r: R_RING_IN, fill: 'none', stroke: '#1f2a2e', 'stroke-width': 1.2 }, ringG);
+  var ticksG = el('g', {}, dial);
+  for (var h = 0; h < 24; h++) {
+    var tk = pt(R_RING_OUT, h * 15 + 7.5), tk2 = pt(R_RING_OUT - 7, h * 15 + 7.5);
+    el('line', { x1: tk[0].toFixed(1), y1: tk[1].toFixed(1), x2: tk2[0].toFixed(1), y2: tk2[1].toFixed(1), stroke: '#1f2a2e', 'stroke-width': 1 }, ticksG);
+  }
+  var mark = el('circle', { cx: C, cy: C, r: 13, fill: '#1B5E20' }, dial);
+  var nums = [];
+  for (var h2 = 0; h2 < 24; h2++) { var tt = el('text', { 'class': 'hnum' }, dial); tt.textContent = h2; nums.push(tt); }
+  el('circle', { 'class': 'hub', cx: C, cy: C, r: 52 }, dial);
+  var hubT = el('text', { 'class': 'hubt', x: C, y: C - 8 }, dial);
+  var hubT2 = el('text', { 'class': 'hubt', x: C, y: C + 10, style: 'font-size:16px;fill:#FFE600' }, dial);
+
+  function state() {
+    var year = 2027;
+    var month = cur.month;
+    var berlinMins = cur.mins;
+    var mid = new Date(Date.UTC(year, month, 15, 12));
+    var berOff = offsetMinutes('Europe/Berlin', mid);
+    var utcMins = berlinMins - berOff;
+    var city = CITIES[+citySel.value];
+    var stdOff = standardOffset(city[1], year);
+    var realOff = offsetMinutes(city[1], mid);
+    var face = Math.floor(stdOff / 60);
+    if (face < -11) face += 24;
+    if (face > 12) face -= 24;
+    return { month: month, berlinMins: berlinMins, utcMins: utcMins, city: city, stdOff: stdOff, realOff: realOff, face: face, berOff: berOff, year: year };
+  }
+
+  function render() {
+    var s = state();
+    document.getElementById('timeOut').textContent = fmt(s.berlinMins) + ' in Berlin';
+    document.getElementById('monthOut').textContent = MONTHS[s.month];
+    // The ring number h sits where face k reads (UTC + k): angle = (h - UTC) * 15.
+    var rot = -(s.utcMins / 60) * 15;
+    ticksG.setAttribute('transform', 'rotate(' + rot.toFixed(2) + ' ' + C + ' ' + C + ')');
+    var shownHour = Math.floor((((s.utcMins + s.face * 60) % 1440) + 1440) % 1440 / 60);
+    for (var n = 0; n < 24; n++) {
+      var np = pt((R_RING_OUT + R_RING_IN) / 2, n * 15 + rot);
+      nums[n].setAttribute('x', np[0].toFixed(1)); nums[n].setAttribute('y', np[1].toFixed(1));
+      nums[n].setAttribute('style', n === shownHour ? 'fill:#FFE600' : '');
+      if (n === shownHour) { mark.setAttribute('cx', np[0].toFixed(1)); mark.setAttribute('cy', np[1].toFixed(1)); }
+    }
+    for (var k = -11; k <= 12; k++) {
+      var mine = k === s.face;
+      faces[k].setAttribute('class', 'face' + (k === 1 ? ' ber' : '') + (mine ? ' mine' : ''));
+      flabs[k].setAttribute('class', 'flab' + (k === 1 ? ' berl' : '') + (mine ? ' mine' : ''));
+    }
+    var shown = s.utcMins + s.face * 60;
+    var real = s.utcMins + s.realOff;
+    hubT.textContent = s.city[0].length > 12 ? s.city[0].slice(0, 11) + '.' : s.city[0];
+    hubT2.textContent = fmt(shown);
+
+    var diff = real - shown;
+    var res = document.getElementById('res');
+    var faceTxt = s.face === 1 ? 'Berlin\'s own face' : 'the ' + faceLabel(s.face).replace('−', 'minus ') + ' face' + (s.face === 0 ? '' : ' (UTC' + faceLabel(s.face) + ')');
+    var line;
+    if (diff === 0) line = 'That matches the real time in ' + s.city[0] + '.';
+    else if (diff % 60 === 0) line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>, ' + Math.abs(diff / 60) + ' hour' + (Math.abs(diff) === 60 ? '' : 's') + ' ' + (diff > 0 ? 'ahead of' : 'behind') + ' the ring, because ' + s.city[0] + ' is on summer time and the ring is not.';
+    else line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>: its time zone sits ' + Math.abs(diff) + ' minutes off the full hour, so it falls between two faces. Look for its name on the ' + faceLabel(s.face) + ' face or the ' + faceLabel(s.face === 12 ? -11 : s.face + 1) + ' face next to it.';
+    res.innerHTML = '<div class="where">' + s.city[0] + ' · ' + faceTxt + '</div><div class="big">The ring reads <b>' + fmt(shown) + '</b></div><p>' + line + '</p>';
+
+    var note = document.getElementById('note');
+    var berShown = s.utcMins + 60;
+    if (s.berOff === 120) note.innerHTML = '<b>Summer in Berlin:</b> the BERLIN face reads ' + fmt(berShown) + ', but the real time is ' + fmt(s.berlinMins) + '. The four small clocks on the pillar show the right hour; the big ring stays on winter time all year.';
+    else note.innerHTML = '<b>Winter in Berlin:</b> the BERLIN face and the real time agree (' + fmt(s.berlinMins) + '), from the last Sunday in October to the last Sunday in March.';
+
+    // Year bars: minutes off per month for this city.
+    var yr = document.getElementById('year');
+    while (yr.firstChild) yr.removeChild(yr.firstChild);
+    for (var m = 0; m < 12; m++) {
+      var d = new Date(Date.UTC(s.year, m, 15, 12));
+      var off = offsetMinutes(s.city[1], d) - s.face * 60;
+      var x = 6 + m * 29.5, hgt = off === 0 ? 6 : Math.min(40, Math.abs(off) / 60 * 34);
+      el('rect', { x: x.toFixed(1), y: 2, width: 22, height: 44, rx: 3, fill: m === s.month ? '#fff6c2' : '#f4f5ef', 'data-m': m, tabindex: 0, role: 'button', 'aria-label': MONTHS[m] }, yr);
+      el('rect', { x: x.toFixed(1), y: (46 - hgt).toFixed(1), width: 22, height: hgt.toFixed(1), rx: 3, fill: off === 0 ? '#7CB342' : '#1B5E20', stroke: m === s.month ? '#1f2a2e' : 'none', 'stroke-width': 2, style: 'pointer-events:none' }, yr);
+      var lt = el('text', { x: (x + 11).toFixed(1), y: 60, 'text-anchor': 'middle' }, yr);
+      lt.textContent = MONTHS[m].slice(0, 1);
+      var vt = el('text', { x: (x + 11).toFixed(1), y: 73, 'text-anchor': 'middle', style: 'font-size:10px' }, yr);
+      vt.textContent = off === 0 ? 'ok' : (off > 0 ? '+' : '−') + (Math.abs(off) % 60 === 0 ? Math.abs(off) / 60 + 'h' : Math.abs(off) + 'm');
+    }
+    var names = document.getElementById('names');
+    names.innerHTML = FACE_NOTES[String(s.face)] ? '<b>On this face:</b> ' + FACE_NOTES[String(s.face)] : 'I have not read this face\'s full list from a reliable photograph, so I name no cities here. Walk round to the face the dial shows and read the plates above and below the ring.';
+    if (window.BWResize) window.BWResize();
+  }
+
+  // Drag the ring to change the time.
+  var dragging = false, lastAng = 0;
+  function angleOf(ev) {
+    var r = dial.getBoundingClientRect();
+    var x = (ev.clientX - r.left) / r.width * 400 - C, y = (ev.clientY - r.top) / r.height * 400 - C;
+    return Math.atan2(y, x) * 180 / Math.PI;
+  }
+  dial.addEventListener('pointerdown', function (ev) { dragging = true; lastAng = angleOf(ev); dial.setPointerCapture(ev.pointerId); });
+  dial.addEventListener('pointermove', function (ev) {
+    if (!dragging) return;
+    var a = angleOf(ev), d = a - lastAng;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    lastAng = a;
+    // Turning the ring clockwise moves numbers forward to earlier hours at a fixed face: time goes back.
+    cur.mins = (cur.mins - d * 4 + 1440) % 1440;
+    render();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { dial.addEventListener(t, function () { dragging = false; }); });
+
+  citySel.addEventListener('change', render);
+  document.getElementById('back').addEventListener('click', function () { cur.mins = (Math.round(cur.mins / 5) * 5 - 60 + 1440) % 1440; render(); });
+  document.getElementById('fwd').addEventListener('click', function () { cur.mins = (Math.round(cur.mins / 5) * 5 + 60) % 1440; render(); });
+  var yrSvg = document.getElementById('year');
+  function pickMonth(ev) { var m = ev.target.getAttribute && ev.target.getAttribute('data-m'); if (m !== null && m !== undefined) { cur.month = +m; render(); if (ev.type === 'keydown') { var f = yrSvg.querySelector('rect[tabindex][data-m="' + m + '"]'); if (f) f.focus(); } } }
+  yrSvg.addEventListener('click', pickMonth);
+  yrSvg.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickMonth(ev); } });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
