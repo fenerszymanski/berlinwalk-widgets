@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Berlin Train Gateways 2026</title>
+<title>Berlin Train Gateways</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -176,10 +176,10 @@
 <div class="wrap">
 
   <div class="head">
-    <p class="eyebrow">BerlinWalk · Berlin Tools</p>
-    <h1>Berlin Train Gateways 2026</h1>
-    <p class="lead">Between 14 June and 12 December 2026 the Stadtbahn, the elevated line that carries trains straight across the middle of Berlin, is closed to regional and long-distance trains. Departures moved. Tap a station to see what it does now, and switch the ticket you are holding to see which gateways it actually opens.</p>
-    <p class="update-note" role="note"><b>Update, 13 December 2026:</b> the Stadtbahn closure is over. Regional and long-distance trains cross the city on the upper platforms at Hauptbahnhof again and stop at Ostbahnhof. This map shows the routing from 14 June to 12 December 2026. For your train, check the station and platform in DB Navigator or on <a href="https://www.bahn.de/en" target="_blank" rel="noopener">bahn.de</a>.</p>
+    <p class="eyebrow">Walk of Berlin · Berlin Tools</p>
+    <h1>Berlin Train Gateways</h1>
+    <p class="lead">Berlin Hauptbahnhof is two stations stacked on each other. Trains running east to west across the city use the upper Stadtbahn platforms, and many also call at Ostbahnhof or Spandau. Trains running north to south use the lower tunnel platforms, and many also call at Gesundbrunnen or Südkreuz. Tap a station to see what it does, and switch the ticket you are holding to see which stations it opens.</p>
+    <p class="update-note" role="note"><b>Coming up:</b> from 11 June to 2 September 2027 the S-Bahn is planned not to run between Friedrichstrasse and Tiergarten. Check your exact date on <a href="https://sbahn.berlin/en/" target="_blank" rel="noopener">sbahn.berlin</a>.</p>
   </div>
 
   <div class="modes" role="group" aria-label="Which ticket are you travelling on">
@@ -193,7 +193,7 @@
     </button>
     <button class="mode" type="button" data-mode="dticket" aria-pressed="false">
       Deutschlandticket
-      <small>The 63 euro monthly pass</small>
+      <small>The monthly regional pass</small>
     </button>
   </div>
 
@@ -202,12 +202,12 @@
   <div class="board">
     <div class="board-top">
       <span class="board-title">Berlin rail gateways</span>
-      <span class="board-dates">STADTBAHN CLOSED 14 JUN &rarr; 12 DEC 2026</span>
+      <span class="board-dates">UPPER = EAST-WEST &middot; LOWER = NORTH-SOUTH</span>
     </div>
 
     <p class="swipe-hint">Swipe the map sideways, or use the station buttons below.</p>
     <div class="map-scroll">
-    <svg class="map" viewBox="0 0 900 580" role="img" aria-label="Schematic map of Berlin's rail gateway stations during the 2026 Stadtbahn closure">
+    <svg class="map" viewBox="0 0 900 580" role="img" aria-label="Schematic map of Berlin's long-distance rail stations: the east-west Stadtbahn and the north-south tunnel">
 
       <!-- Hauptbahnhof: one building, two levels. Labels sit either side of the
            tunnel line so the track never paints over the text. -->
@@ -222,20 +222,15 @@
 
       <!-- north-south tunnel: Gesundbrunnen - Hauptbahnhof (lower) - Suedkreuz -->
       <path id="line-ns" d="M 490 100 L 490 362 L 470 490" fill="none" stroke="#7CB342" stroke-width="9" stroke-linecap="round" opacity=".95" />
-      <!-- outer diversion arc: Gesundbrunnen - Lichtenberg - Ostkreuz -->
-      <path id="line-ring" d="M 490 100 Q 730 108 800 168 Q 855 240 815 365" fill="none" stroke="#7CB342" stroke-width="7" stroke-linecap="round" opacity=".8" />
-      <!-- western link: Charlottenburg - Suedkreuz -->
-      <path id="line-west" d="M 200 290 Q 165 430 470 490" fill="none" stroke="#7CB342" stroke-width="7" stroke-linecap="round" opacity=".8" />
-      <!-- Stadtbahn corridor -->
-      <path id="line-sb-open-w" d="M 75 290 L 200 290" fill="none" stroke="#C5E1A5" stroke-width="8" stroke-linecap="round" opacity=".85" />
-      <path id="line-sb-closed" d="M 200 290 L 690 290" fill="none" stroke="#6f7a6b" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 11" opacity=".9" />
+      <!-- Stadtbahn corridor: Spandau - Zoo - Hauptbahnhof (upper) - Ostbahnhof, then on east -->
+      <path id="line-sb" d="M 75 290 L 690 290" fill="none" stroke="#7CB342" stroke-width="9" stroke-linecap="round" opacity=".95" />
       <path id="line-sb-open-e" d="M 690 290 L 815 365" fill="none" stroke="#C5E1A5" stroke-width="7" stroke-linecap="round" opacity=".7" />
 
-      <!-- closure label on the dead corridor -->
-      <g id="closure-flag">
-        <rect x="527" y="196" width="190" height="27" rx="7" fill="#E63946" />
-        <text x="622" y="214" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#fff" letter-spacing="1.2">STADTBAHN CLOSED</text>
-        <line x1="622" y1="223" x2="622" y2="280" stroke="#E63946" stroke-width="2.5" stroke-dasharray="4 4" />
+      <!-- 2027 S-Bahn works between Tiergarten and Friedrichstrasse -->
+      <g id="works-flag">
+        <rect x="300" y="196" width="210" height="27" rx="7" fill="#FFE600" />
+        <text x="405" y="214" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#123D18" letter-spacing="1">S-BAHN GAP SUMMER 2027</text>
+        <line x1="405" y1="223" x2="405" y2="280" stroke="#FFE600" stroke-width="2.5" stroke-dasharray="4 4" />
       </g>
 
       <g id="nodes"></g>
@@ -248,14 +243,13 @@
       <li><span class="swatch" style="background:#FFE600"></span> Use this station</li>
       <li><span class="swatch" style="background:#C5E1A5"></span> Works, but not your main option</li>
       <li><span class="swatch" style="background:#8FA98A"></span> Reachable, but no departure for you</li>
-      <li><span class="swatch" style="background:#3d4a3a;border:2px solid #E63946"></span> Closed to your train</li>
-      <li><span class="swatch" style="background:#E63946"></span> The closed Stadtbahn corridor</li>
+      <li><span class="swatch" style="background:#7CB342"></span> Stadtbahn (east-west) and tunnel (north-south)</li>
     </ul>
   </div>
 
   <div class="panel" id="panel" aria-live="polite"></div>
 
-  <p class="foot">Construction plans move. Check your exact date on <a href="https://www.bahn.de/en" target="_blank" rel="noopener">bahn.de</a> for long-distance trains and on <a href="https://www.vbb.de/unterwegs-im-vbb/baustellen-bei-regional-und-s-bahn/stadtbahnsperrung-2026/" target="_blank" rel="noopener">the VBB closure page</a> for regional ones, and take the departure station printed on your ticket over anything else.</p>
+  <p class="foot">Timetables and construction plans move. Check your exact date on <a href="https://www.bahn.de/en" target="_blank" rel="noopener">bahn.de</a> for long-distance trains and on <a href="https://sbahn.berlin/en/" target="_blank" rel="noopener">sbahn.berlin</a> for the S-Bahn, and take the departure station on your ticket over anything else.</p>
 
 </div>
 
@@ -263,164 +257,114 @@
 (function () {
   var STATIONS = [
     {
-      id: 'hbf-tief', name: 'Hauptbahnhof', sub: 'Lower level, platforms 1 to 8', x: 490, y: 362, pos: 'inbox',
+      id: 'hbf-hoch', name: 'Hauptbahnhof', sub: 'Upper level, the Stadtbahn platforms', x: 490, y: 290, pos: 'inbox',
       big: true,
-      role: { long: 'primary', regional: 'some', dticket: 'some' },
+      role: { long: 'primary', regional: 'primary', dticket: 'primary' },
       status: {
-        long: ['s-open', 'Your most likely departure'],
-        regional: ['s-local', 'A few regional trains only'],
-        dticket: ['s-local', 'Covered for the regional trains that call here']
+        long: ['s-open', 'East-west long-distance trains'],
+        regional: ['s-open', 'RE1 and RE7 cross the city here'],
+        dticket: ['s-open', 'Covered for eligible RE, RB and S-Bahn']
       },
       lines: [
-        ['ICE / IC', 'Most long-distance trains through Berlin use the deep north-south platforms during the closure, not the Stadtbahn level upstairs.'],
-        ['ICE', 'Berlin to Düsseldorf and Köln runs via Südkreuz and this lower level.'],
-        ['RB10', 'Daytime services are cancelled until October. Only a night service, roughly midnight to 04:00, runs from here to Nauen.']
+        ['ICE / EC', 'Trains running east to west across the city stop up here, on the Stadtbahn level under the glass roof.'],
+        ['RE1 / RE7', 'Both lines run through the city again, via Zoologischer Garten, Hauptbahnhof, Friedrichstrasse, Alexanderplatz and Ostbahnhof.'],
+        ['S-Bahn', 'From 11 June to 2 September 2027 the S-Bahn is planned not to run between Friedrichstrasse and Tiergarten, at times as far as Zoologischer Garten and Charlottenburg.']
       ],
-      note: 'Hauptbahnhof is really two stations stacked on top of each other, and in 2026 that difference decides whether you catch your train. The upper platforms run east to west along the Stadtbahn and are the closed ones. The lower platforms run north to south in a tunnel, and that tunnel is doing almost all of the work this summer. Allow extra minutes: it is four levels and a long escalator run from the street to the deep platforms.',
-      reach: 'S3, S5, S7 and S9 stop upstairs. U5 comes in from Alexanderplatz and Unter den Linden. Tram M5, M8 and M10 stop at the north entrance.'
+      note: 'This is the level most visitors picture when they think of Berlin Hauptbahnhof: the glass hall with trains crossing above your head. Since the timetable change on 13 December 2026, regional and long-distance trains use it again. If your train runs east to west across Berlin, this is usually where you board. Check the platform in DB Navigator or on the station boards on the day.',
+      reach: 'S3, S5, S7 and S9 stop on this level. U5 comes in from Alexanderplatz and Unter den Linden. Tram M5 and M8 stop at the north entrance.'
     },
     {
-      id: 'hbf-hoch', name: 'Hauptbahnhof', sub: 'Upper level, the Stadtbahn platforms', x: 490, y: 290, pos: 'inbox',
-      role: { long: 'shut', regional: 'shut', dticket: 'local' },
+      id: 'hbf-tief', name: 'Hauptbahnhof', sub: 'Lower level, the north-south tunnel', x: 490, y: 362, pos: 'inbox',
+      role: { long: 'primary', regional: 'some', dticket: 'some' },
       status: {
-        long: ['s-shut', 'No long-distance trains'],
-        regional: ['s-shut', 'No regional trains'],
-        dticket: ['s-local', 'S-Bahn only, and that still works']
+        long: ['s-open', 'North-south long-distance trains'],
+        regional: ['s-local', 'Some regional trains'],
+        dticket: ['s-local', 'Covered for eligible regional trains that call here']
       },
       lines: [
-        ['CLOSED', 'No regional or long-distance train crosses the city on these platforms until 12 December 2026.'],
-        ['S-Bahn', 'The S-Bahn keeps running the Stadtbahn normally, apart from a handful of construction weekends when replacement buses cover the affected central section between Friedrichstrasse, Hauptbahnhof and Zoologischer Garten.']
+        ['ICE / IC', 'Trains running north to south through Berlin use the deep tunnel platforms. Many of them also stop at Gesundbrunnen in the north or Südkreuz in the south.']
       ],
-      note: 'This is the level most visitors picture when they think of Berlin Hauptbahnhof, the glass hall with trains crossing above your head. Through 2026 those tracks carry S-Bahn trains and nothing else. If your ticket says Hauptbahnhof, go down, not up.',
-      reach: 'You are already here. The lower platforms are the same building, four levels down.'
+      note: 'Hauptbahnhof is really two stations stacked on top of each other. The upper platforms run east to west, the lower ones, called tief, run north to south in a tunnel. Allow extra minutes if your train leaves down here: it is four levels and a long escalator run from the street.',
+      reach: 'You reach it through the same building as the upper level. U5 and the S-Bahn on the upper level are the easiest ways in.'
+    },
+    {
+      id: 'ostbahnhof', name: 'Berlin Ostbahnhof', sub: 'Eastern end of the Stadtbahn', x: 690, y: 290, pos: 'below',
+      role: { long: 'primary', regional: 'primary', dticket: 'primary' },
+      status: {
+        long: ['s-open', 'Long-distance stop again'],
+        regional: ['s-open', 'Through station for RE1 and RE7'],
+        dticket: ['s-open', 'Covered for eligible RE and RB trains']
+      },
+      lines: [
+        ['ICE / EC', 'Long-distance trains stop here again, including the Eurocity trains to Warsaw.'],
+        ['RE1 / RE7', 'Run through the station again on their way across the city.']
+      ],
+      note: 'Ostbahnhof is walking distance from the East Side Gallery, which makes it a good start if you are staying in Friedrichshain. Since 13 December 2026 it is a long-distance stop again, so many trains heading east, including the Eurocity trains to Warsaw, call here.',
+      reach: 'S3, S5, S7 and S9, plus S75 at weekday peak times. No U-Bahn.'
+    },
+    {
+      id: 'spandau', name: 'Berlin-Spandau', sub: 'The western gateway', x: 75, y: 290, pos: 'below',
+      role: { long: 'primary', regional: 'some', dticket: 'some' },
+      status: {
+        long: ['s-open', 'Hamburg ICE trains stop here'],
+        regional: ['s-local', 'Regional trains call here'],
+        dticket: ['s-local', 'Covered for eligible regional trains']
+      },
+      lines: [
+        ['ICE', 'ICE trains towards Hamburg stop at Spandau again.']
+      ],
+      note: 'If you are staying in the far west of Berlin and heading towards Hamburg, Spandau can save you the trip into the centre. Check that your train really calls here before you plan around it.',
+      reach: 'S3 and S9, plus U7 from Kreuzberg and Neukölln.'
     },
     {
       id: 'zoo', name: 'Zoologischer Garten', sub: 'West Berlin’s old main station', x: 320, y: 290, pos: 'below',
-      role: { long: 'shut', regional: 'shut', dticket: 'local' },
+      role: { long: 'some', regional: 'primary', dticket: 'primary' },
       status: {
-        long: ['s-shut', 'No long-distance stop'],
-        regional: ['s-shut', 'No regional trains'],
-        dticket: ['s-local', 'S-Bahn and U-Bahn only']
+        long: ['s-local', 'Only a few long-distance stops'],
+        regional: ['s-open', 'RE1 and RE7 stop here again'],
+        dticket: ['s-open', 'Covered for eligible RE and RB trains']
       },
       lines: [
-        ['CLOSED', 'Zoo loses its long-distance and regional stop for the whole six months.']
+        ['RE1 / RE7', 'Both lines stop here again on their way across the city.'],
+        ['ICE', 'Only a few scheduled ICE trains stop here. Do not assume yours does.']
       ],
-      note: 'Zoo was the main station of West Berlin and it still feels like one, which is exactly why people get caught out. Plenty of hotel staff and older guidebooks will send you here for a train west. During the closure nothing long-distance stops. If you are staying around Kurfürstendamm, your station is Charlottenburg, two S-Bahn stops further west.',
+      note: 'Zoo was the main station of West Berlin and it still feels like one, which is why people get caught out. Plenty of older guidebooks send you here for a train west. For most long-distance trips, Hauptbahnhof or Spandau is the safer bet. Trust the station on your ticket.',
       reach: 'S3, S5, S7, S9, U2 and U9, plus Bus 100 and 200 towards Mitte.'
     },
     {
-      id: 'charlottenburg', name: 'Berlin-Charlottenburg', sub: 'Temporary western gateway', x: 200, y: 290, pos: 'above',
-      role: { long: 'temp', regional: 'primary', dticket: 'primary' },
-      status: {
-        long: ['s-temp', 'Some long-distance trains start here'],
-        regional: ['s-open', 'Western terminus for regional trains'],
-        dticket: ['s-open', 'Fully covered, and useful']
-      },
-      lines: [
-        ['ICE', 'Some trains to North Rhine-Westphalia and Frankfurt am Main start or finish here from 14 June.'],
-        ['RE1 / RE7', 'Both lines start and end here instead of running across the city.'],
-        ['RB14', 'Terminates here.'],
-        ['RB21', 'Runs to and from here instead of Gesundbrunnen.']
-      ],
-      note: 'A quiet suburban station that has been handed a much bigger job for six months. If you are staying in the west of the city, this is usually your fastest way out of Berlin in 2026, and it is far less stressful than fighting through Hauptbahnhof. Get there earlier than you think: it is small, the signage is modest, and the platforms fill up.',
-      reach: 'S3, S5, S7 and S9 stop here, two stops west of Zoologischer Garten. U7 at Wilmersdorfer Strasse is a short walk.'
-    },
-    {
-      id: 'spandau', name: 'Berlin-Spandau', sub: 'The far western exit', x: 75, y: 290, pos: 'below',
-      role: { long: 'partial', regional: 'some', dticket: 'some' },
-      status: {
-        long: ['s-temp', 'Open, but Hamburg trains skip it'],
-        regional: ['s-local', 'Regional trains still call'],
-        dticket: ['s-local', 'Covered for regional trains']
-      },
-      lines: [
-        ['ICE / IC', 'Hamburg trains cannot stop at Spandau during the closure. Do not plan a Hamburg departure from here.'],
-        ['RE / RB', 'Regional services still use the station.']
-      ],
-      note: 'Spandau is normally the sensible western stop for anyone heading towards Hamburg, which makes the 2026 exception genuinely expensive if you miss it. Check the departure station on your booking rather than assuming Spandau still works for your train.',
-      reach: 'S3 and S9, plus U7 from Kreuzberg and Neukölln. Roughly 30 minutes from Zoologischer Garten on the S-Bahn.'
-    },
-    {
-      id: 'gesundbrunnen', name: 'Berlin Gesundbrunnen', sub: 'Northern gateway', x: 490, y: 100, pos: 'above',
-      role: { long: 'primary', regional: 'primary', dticket: 'primary' },
-      status: {
-        long: ['s-open', 'Departures to Poland from 25 August'],
-        regional: ['s-open', 'Diverted regional trains call here'],
-        dticket: ['s-open', 'Fully covered for RE and RB']
-      },
-      lines: [
-        ['EC', 'Eurocity trains between Berlin and Poland run via Gesundbrunnen and Lichtenberg from 25 August.'],
-        ['RE2', 'Diverted this way, then on via Ostkreuz and Schöneweide.'],
-        ['RB21', 'No longer runs here. It uses Charlottenburg instead.']
-      ],
-      note: 'Gesundbrunnen sits on the northern ring and on the north-south tunnel at the same time, which is why so much traffic gets pushed here when the middle of the city is shut. If you are going to Poznań or Warsaw after 25 August, this is your station, not Hauptbahnhof and definitely not Ostbahnhof.',
-      reach: 'S1, S2, S25, S41 and S42 on the Ringbahn, plus U8 straight up from Alexanderplatz and Kottbusser Tor.'
-    },
-    {
-      id: 'lichtenberg', name: 'Berlin-Lichtenberg', sub: 'Eastern gateway', x: 800, y: 168, pos: 'above',
-      role: { long: 'temp', regional: 'some', dticket: 'some' },
-      status: {
-        long: ['s-temp', 'On the Poland diversion'],
-        regional: ['s-local', 'Regional services call here'],
-        dticket: ['s-local', 'Covered for regional trains']
-      },
-      lines: [
-        ['EC', 'Berlin to Poland trains are routed through Lichtenberg from 25 August.']
-      ],
-      note: 'Lichtenberg spent the GDR years as East Berlin’s long-distance station and it is quietly getting some of that role back for half of 2026. It is a plain, functional place with few reasons to arrive early, so time your journey to the departure rather than the atmosphere.',
-      reach: 'S5, S7, S75 and U5, plus several tram lines. Around 15 minutes from Alexanderplatz.'
-    },
-    {
-      id: 'ostkreuz', name: 'Ostkreuz', sub: 'Where the diversions cross', x: 815, y: 365, pos: 'below',
-      role: { long: 'temp', regional: 'primary', dticket: 'primary' },
-      status: {
-        long: ['s-temp', 'Dresden and Rostock trains pass here'],
-        regional: ['s-open', 'Key diversion point'],
-        dticket: ['s-open', 'Fully covered']
-      },
-      lines: [
-        ['IC', 'The Dresden to Berlin to Rostock line is diverted via Ostkreuz.'],
-        ['RE2', 'Runs Gesundbrunnen, Ostkreuz, Schöneweide during the closure.']
-      ],
-      note: 'Ostkreuz is the busiest interchange in the city and it is doing even more than usual this year. Useful if you are staying in Friedrichshain: you can often join a diverted train here rather than travelling across town to Hauptbahnhof first.',
-      reach: 'S3, S5, S7, S75, S8, S85, S41 and S42 all meet here. No U-Bahn.'
-    },
-    {
-      id: 'ostbahnhof', name: 'Berlin Ostbahnhof', sub: 'Eastern terminus only', x: 690, y: 290, pos: 'below',
-      role: { long: 'shut', regional: 'partial', dticket: 'partial' },
-      status: {
-        long: ['s-shut', 'No long-distance stop'],
-        regional: ['s-temp', 'Terminus, not a through station'],
-        dticket: ['s-temp', 'Covered, but trains end here']
-      },
-      lines: [
-        ['CLOSED', 'Ostbahnhof loses its long-distance stop for the whole closure.'],
-        ['RE1 / RE7', 'Start and end here rather than continuing west across the city.']
-      ],
-      note: 'This one catches people out more than any other station, because Ostbahnhof still reads like a main station on a map and it is walking distance from the East Side Gallery. For six months it is an eastern terminus. Trains from Frankfurt an der Oder stop here and go no further, and no ICE calls at all.',
-      reach: 'S3, S5, S7, S75 and S9. Tram M10 from Warschauer Strasse. No U-Bahn.'
-    },
-    {
-      id: 'suedkreuz', name: 'Berlin Südkreuz', sub: 'Southern gateway', x: 470, y: 490, pos: 'below',
+      id: 'gesundbrunnen', name: 'Berlin Gesundbrunnen', sub: 'North of the tunnel', x: 490, y: 100, pos: 'above',
       role: { long: 'primary', regional: 'some', dticket: 'some' },
       status: {
-        long: ['s-open', 'Rhineland departures'],
-        regional: ['s-local', 'Regional services call here'],
-        dticket: ['s-local', 'Covered for regional trains']
+        long: ['s-open', 'Many north-south trains stop here'],
+        regional: ['s-local', 'Regional trains call here'],
+        dticket: ['s-local', 'Covered for eligible regional trains']
       },
       lines: [
-        ['ICE', 'Berlin to Düsseldorf and Köln runs from and to Südkreuz, via the lower level of Hauptbahnhof.'],
-        ['IC / EC', 'Südkreuz is one of the replacement stops for Ostbahnhof and Zoologischer Garten.']
+        ['ICE / IC', 'Many long-distance trains through the north-south tunnel stop here as well as at Hauptbahnhof lower level. Check that yours does.']
       ],
-      note: 'Südkreuz is the southern end of the north-south tunnel, so it stays fully connected while the east-west line is shut. If you are staying in Schöneberg or Kreuzberg and heading for the Rhineland, boarding here rather than at Hauptbahnhof saves a change and usually a crowd.',
-      reach: 'S2, S25, S26, S41, S42, S45 and S46. No U-Bahn, but Bus M46 and 106 reach it.'
+      note: 'Gesundbrunnen sits on the Ringbahn, north of the tunnel. If you are staying in Wedding, Prenzlauer Berg or along the U8, boarding a north-south train that calls here can be easier than crossing town to Hauptbahnhof.',
+      reach: 'S41 and S42 on the Ringbahn, S1, S2 and S25 on the north-south S-Bahn, plus U8 straight up from Alexanderplatz and Kottbusser Tor.'
+    },
+    {
+      id: 'suedkreuz', name: 'Berlin Südkreuz', sub: 'South of the tunnel', x: 470, y: 490, pos: 'below',
+      role: { long: 'primary', regional: 'some', dticket: 'some' },
+      status: {
+        long: ['s-open', 'Many north-south trains stop here'],
+        regional: ['s-local', 'Regional services call here'],
+        dticket: ['s-local', 'Covered for eligible regional trains']
+      },
+      lines: [
+        ['ICE / IC', 'Many long-distance trains through the north-south tunnel stop here as well as at Hauptbahnhof lower level. Check that yours does.']
+      ],
+      note: 'Südkreuz lies south of the tunnel. If you are staying in Schöneberg or Kreuzberg and your train runs north to south and calls here, boarding here rather than at Hauptbahnhof often saves a change and a crowd.',
+      reach: 'S2, S25, S26, S41, S42 and S46. No U-Bahn, but Bus M46 and 106 reach it.'
     }
   ];
 
   var BANNERS = {
-    long: 'You are holding an <b>ICE, IC or EC ticket</b>. The departure station printed on it matters more than usual this year, because Zoologischer Garten and Ostbahnhof have no long-distance stop at all until 12 December.',
-    regional: 'You are taking a <b>regional train</b>. No RE or RB runs between Charlottenburg and Ostbahnhof, so most lines now start or finish at one end of the city and you use the S-Bahn to reach them.',
-    dticket: 'Your <b>63 euro Deutschlandticket</b> covers every S-Bahn, U-Bahn, tram and bus in this map, and every RE and RB out of Berlin. It covers no ICE, IC or EC. Since 14 December 2025 it is not accepted on DB long-distance trains anywhere in Berlin and Brandenburg, so the old trick of riding an IC to Elsterwerda or Cottbus on a regional ticket is gone.'
+    long: 'You are holding an <b>ICE, IC or EC ticket</b>. Since 13 December 2026, east-west trains use the upper level of Hauptbahnhof again and Ostbahnhof is a long-distance stop again, while north-south trains use the lower level. The station on your ticket decides where you go; check the platform in DB Navigator on the day.',
+    regional: 'You are taking a <b>regional train</b>. RE1 and RE7 cross the city on the Stadtbahn again, through Zoologischer Garten, Hauptbahnhof, Friedrichstrasse, Alexanderplatz and Ostbahnhof.',
+    dticket: 'Your <b>Deutschlandticket</b> (63 euros a month, 66.80 euros from 1 January 2027) covers the S-Bahn, U-Bahn, trams and most buses in Berlin and eligible second-class regional trains out of the city. It normally does not cover ICE, IC or EC. Since 14 December 2025 it is not accepted on DB long-distance trains anywhere in Berlin and Brandenburg.'
   };
 
   var COLORS = {
@@ -433,7 +377,7 @@
   };
 
   var mode = 'long';
-  var selected = 'hbf-tief';
+  var selected = 'hbf-hoch';
 
   var nodesG = document.getElementById('nodes');
   var chipsEl = document.getElementById('chips');
