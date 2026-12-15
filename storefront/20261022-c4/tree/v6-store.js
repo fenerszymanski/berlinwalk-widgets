@@ -70,6 +70,9 @@ export function mountV6(host,app){
   };
   const timeout=setTimeout(showError,30000);
   fallback.addEventListener('click',()=>classicLink(true),{signal:scope.signal});
+  // Let the store's existing help launcher step aside when it covers an editor control.
+  area.setAttribute('data-bw-da-keep-clear','');
+  app.owner.deAssistantYieldTick?.();
   let raf=0,lastPosition='';
   const inset=()=>{
     const bar=app.owner.shadowRoot?.querySelector('.surface .shopbar')||document.querySelector('[data-preview-bar]');
@@ -82,8 +85,22 @@ export function mountV6(host,app){
     const w=area.clientWidth;
     const next=height+'px';
     if(w>0&&frame.style.height!==next)frame.style.height=next;
-    if(w<=850||!ready){lastPosition='';return;}
+    if(!ready){lastPosition='';return;}
     const r=frame.getBoundingClientRect(),edge=inset();
+    if(w<=850){
+      // A phone has one outer scroll. A fixed dialog inside the iframe otherwise
+      // centres on the entire form, often hundreds of pixels off the screen.
+      const vv=window.visualViewport;
+      const start=Math.max(r.top,edge,vv?.offsetTop||0);
+      const assistantMargin=de&&window.innerWidth>740&&r.right>window.innerWidth-222?80:8;
+      const end=Math.min(r.bottom,window.innerHeight,(vv?.offsetTop||0)+(vv?.height||window.innerHeight))-assistantMargin;
+      const size=Math.max(0,Math.floor(end-start)),top=Math.max(0,Math.round(start-r.top));
+      const key='mobile/'+size+'/'+top;
+      if(size<1||lastPosition===key)return;
+      lastPosition=key;
+      frame.contentWindow?.postMessage({channel,type:'viewport',top,size,mobile:true},src.origin);
+      return;
+    }
     // Keep the action clear of the German shop assistant and the initial header gap.
     const bottom=de&&r.right>window.innerWidth-222&&app.owner.shadowRoot?80:12;
     const visibleTop=Math.max(edge,Math.ceil(r.top));
@@ -98,6 +115,8 @@ export function mountV6(host,app){
   const observer=new ResizeObserver(schedule);observer.observe(area);
   window.addEventListener('scroll',schedule,{signal:scope.signal,passive:true});
   window.addEventListener('resize',schedule,{signal:scope.signal,passive:true});
+  window.visualViewport?.addEventListener('resize',schedule,{signal:scope.signal,passive:true});
+  window.visualViewport?.addEventListener('scroll',schedule,{signal:scope.signal,passive:true});
   frame.addEventListener('load',()=>{lastPosition='';schedule();},{signal:scope.signal});
   async function message(e){
     if(done||!frame.contentWindow||e.source!==frame.contentWindow||e.origin!==src.origin||e.data?.channel!==channel)return;
@@ -105,8 +124,25 @@ export function mountV6(host,app){
     if(type==='height'&&Number.isFinite(e.data.height)){
       height=Math.max(500,Math.min(4500,Math.ceil(e.data.height)));resize();return;
     }
-    if(type==='reveal'&&ready&&area.clientWidth>850&&Number.isFinite(e.data.y)&&e.data.y>=0&&e.data.y<=height){
+    if(type==='zoom'&&ready&&typeof e.data.open==='boolean'){
+      if(e.data.open&&area.clientWidth<=850){
+        const r=frame.getBoundingClientRect(),edge=inset(),limit=window.innerHeight-10;
+        // Bring the whole artwork into reach even from the first/last part of a long editor.
+        const delta=r.bottom<limit?Math.max(r.top-edge,r.bottom-limit):Math.max(0,r.top-edge);
+        if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+      }
+      lastPosition='';schedule();return;
+    }
+    if(type==='reveal'&&ready&&Number.isFinite(e.data.y)&&e.data.y>=0&&e.data.y<=height){
       const rect=frame.getBoundingClientRect(),edge=inset();
+      if(area.clientWidth<=850){
+        const space=Math.max(165,(window.visualViewport?.height||window.innerHeight)-edge);
+        const center=rect.top+e.data.y-edge-Math.min(space*.43,280);
+        const end=rect.bottom-window.innerHeight+(de&&window.innerWidth>740?80:10);
+        const offset=Math.max(rect.top-edge,e.data.review===true?end:Math.min(center,end));
+        window.scrollBy({top:offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        return;
+      }
       const center=rect.top+e.data.y-(window.innerHeight+edge)/2;
       // Keep the entire print beside the confirmation, even at the last field.
       const offset=Math.max(rect.top-edge,Math.min(center,rect.bottom-window.innerHeight+12));
@@ -138,5 +174,5 @@ export function mountV6(host,app){
   frame.src=src.href;
   app.owner.appendChild(frame);resize();
   return {host,rebind(next){app=next;if(frame.parentNode!==next.owner)next.owner.appendChild(frame);resize();},
-    destroy(){done=true;clearTimeout(timeout);scope.abort();observer.disconnect();cancelAnimationFrame(raf);frame.remove();}};
+    destroy(){done=true;area.removeAttribute('data-bw-da-keep-clear');app.owner.deAssistantYieldTick?.();clearTimeout(timeout);scope.abort();observer.disconnect();cancelAnimationFrame(raf);frame.remove();}};
 }
