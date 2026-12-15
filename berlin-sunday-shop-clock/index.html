@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Sunday Shop Clock</title>
+<meta name="description" content="Pick a day between 20 December and 3 January, slide to a time and choose what you need: the clock draws which kinds of Berlin shop may legally sell it then, from a plain Späti to the station shop.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .sc { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
+  .sc-head { padding: 18px 18px 4px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .sc-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .sc-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
+  .body { padding: 12px; display: grid; gap: 12px; }
+  .box { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px; min-width: 0; }
+  .lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .lab span { font-size: 15px; letter-spacing: 0; text-transform: none; color: #1f2a2e; margin-left: 4px; }
+  .days { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; }
+  .day { font: inherit; border: 1.5px solid #cfd8cb; background: #fff; color: #1f2a2e; border-radius: 8px; padding: 5px 0 6px; cursor: pointer; text-align: center; min-width: 0; }
+  .day .wd { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5d6a6e; }
+  .day .dn { display: block; font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .day .tg { display: block; height: 4px; margin: 3px 6px 0; border-radius: 2px; background: transparent; }
+  .day.t-sun .tg, .day.t-hol .tg, .day.t-box .tg { background: #b0473a; }
+  .day.t-eve .tg { background: linear-gradient(90deg, #1B5E20 58%, #b0473a 58%); }
+  .day.t-shop .tg { background: #e0b800; }
+  .day[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
+  .day[aria-pressed="true"] .wd { color: #c8e6c9; }
+  .day:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: #5d6a6e; font-weight: 700; }
+  .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; }
+  input[type=range] { width: 100%; accent-color: #1B5E20; height: 28px; cursor: pointer; }
+  .scale { display: flex; justify-content: space-between; font-size: 10.5px; color: #5d6a6e; font-weight: 700; }
+  select { width: 100%; font: inherit; font-size: 14px; padding: 9px 10px; border: 1.5px solid #b9c4b5; border-radius: 10px; color: #1f2a2e; background: #fff; }
+  select:focus { outline: none; border-color: #1B5E20; box-shadow: 0 0 0 3px rgba(27,94,32,.15); }
+  svg.tl { width: 100%; height: auto; display: block; }
+  svg.tl .rowbg { fill: #f4f5ef; }
+  svg.tl .rlab { font-size: 12.5px; font-weight: 800; fill: #1f2a2e; }
+  svg.tl .rsub { font-size: 10.5px; font-weight: 600; fill: #5d6a6e; }
+  svg.tl .ax { font-size: 10.5px; font-weight: 700; fill: #5d6a6e; text-anchor: middle; }
+  svg.tl .grid { stroke: #dde3da; stroke-width: 1; }
+  svg.tl .ok { fill: #1B5E20; }
+  svg.tl .part { fill: #8fbf8f; }
+  svg.tl .no { fill: #d6dad1; }
+  svg.tl .dim { opacity: .35; }
+  svg.tl .now { stroke: #1f2a2e; stroke-width: 2.5; }
+  svg.tl .nowcap { fill: #FFE600; stroke: #1f2a2e; stroke-width: 1.2; }
+  svg.tl .nowt { font-size: 11px; font-weight: 800; fill: #1f2a2e; text-anchor: middle; }
+  svg.tl .mark { font-size: 16px; font-weight: 800; text-anchor: middle; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: #5d6a6e; font-weight: 700; }
+  .key i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+  .res { border-radius: 12px; background: #1B5E20; color: #fff; padding: 13px 14px; }
+  .res .where { font-size: 12px; font-weight: 700; color: #c8e6c9; }
+  .res .big { font-size: 19px; font-weight: 800; line-height: 1.3; margin-top: 3px; }
+  .res .big b { color: #FFE600; }
+  .res ul { margin: 8px 0 0 18px; font-size: 13px; line-height: 1.55; }
+  .res li b { color: #FFE600; }
+  .note { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; background: #fff6c2; color: #1f2a2e; border: 1px solid #e0cf55; }
+  .note b { color: #1B5E20; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: 13px; font-weight: 700; border: 1.5px solid #b9c4b5; background: #fff; color: #1f2a2e; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
+  .chip:focus-visible, .step button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
+  svg.hm { width: 100%; height: auto; display: block; cursor: pointer; }
+  svg.hm .dl { font-size: 11.5px; font-weight: 800; fill: #1f2a2e; }
+  svg.hm .dl.hol { fill: #b0473a; }
+  svg.hm .hl { font-size: 10.5px; font-weight: 700; fill: #5d6a6e; text-anchor: middle; }
+  svg.hm .sel { fill: none; stroke: #1f2a2e; stroke-width: 2.5; }
+  svg.hm .rowsel { fill: #FFE600; opacity: .35; }
+  .hmkey { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: 11px; color: #5d6a6e; font-weight: 700; }
+  .hmkey i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 4px; border: 1px solid #dde3da; }
+  .step { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .step b { font-size: 15px; font-weight: 800; color: #1B5E20; min-width: 140px; text-align: center; }
+  .step button { font: inherit; font-size: 12.5px; font-weight: 800; color: #1B5E20; background: #FFE600; border: 1.5px solid #1B5E20; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+  .step button:hover { color: #1B5E20; background: #fff0a0; }
+  .hint { font-size: 11.5px; color: #5d6a6e; margin-top: 6px; text-align: center; }
+  .foot { font-size: 11px; line-height: 1.5; color: #5d6a6e; padding: 0 4px 4px; }
+  @media (max-width: 640px) {
+    .sc-head h1 { font-size: 18px; }
+    .row2 { grid-template-columns: minmax(0, 1fr); }
+    .days { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .day .dn { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="sc">
+  <div class="sc-head">
+    <span class="kick">Walk of Berlin &bull; Living in Berlin</span>
+    <h1>Sunday Shop Clock: who may sell you what, and when</h1>
+    <p>Berlin's shop law sorts shops by what they sell, not by what the sign says. Pick a day over the holidays, slide to a time and choose what you need. The clock shows which kinds of shop may legally sell it then.</p>
+  </div>
+  <div class="body">
+    <div class="box">
+      <span class="lab">I need</span>
+      <div class="chips" id="items" role="group" aria-label="What you need"></div>
+    </div>
+    <div class="box">
+      <span class="lab">How many kinds of shop may sell it, hour by hour</span>
+      <svg class="hm" id="hm" viewBox="0 0 720 420" role="img" aria-label="Grid of days and hours showing how many kinds of shop may sell the chosen item"></svg>
+      <div class="hmkey" id="hmkey"></div>
+      <div class="step">
+        <button type="button" id="dPrev" aria-label="Previous day">&larr; Day</button>
+        <button type="button" id="hPrev" aria-label="One hour earlier">&minus;1 h</button>
+        <b id="timeOut"></b>
+        <button type="button" id="hNext" aria-label="One hour later">+1 h</button>
+        <button type="button" id="dNext" aria-label="Next day">Day &rarr;</button>
+      </div>
+      <p class="hint">Tap any square to open that hour below.</p>
+    </div>
+    <div class="box">
+      <span class="lab">That day, shop by shop <span id="dayName"></span></span>
+      <svg class="tl" id="tl" viewBox="0 0 720 330" role="img" aria-label="Timeline of legal selling windows per shop type"></svg>
+      <div class="key">
+        <span><i style="background:#1B5E20"></i>May sell what you picked</span>
+        <span><i style="background:#8fbf8f"></i>Open, but not for what you picked</span>
+        <span><i style="background:#d6dad1"></i>Must be shut</span>
+      </div>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <p class="foot">These are the windows the law allows, not opening hours: every shop picks its own hours inside them, and many station shops close at night. Based on the Berliner Ladenöffnungsgesetz (&sect;&sect; 3 to 6) and &sect; 7 of the Gaststättengesetz, checked on 15 December 2026.</p>
+</div>
+<script>
+(function () {
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var WDL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  // 20 Dec 2026 (Sun) to 3 Jan 2027 (Sun)
+  var days = [];
+  for (var i = 0; i < 15; i++) {
+    var d = new Date(Date.UTC(2026, 11, 20 + i));
+    var m = d.getUTCMonth(), dd = d.getUTCDate(), wd = d.getUTCDay();
+    var t = 'wk';
+    if (m === 11 && dd === 20) t = 'shop';
+    else if (m === 11 && dd === 24) t = 'eve';
+    else if (m === 11 && dd === 25) t = 'hol';
+    else if (m === 11 && dd === 26) t = 'box';
+    else if (m === 0 && dd === 1) t = 'hol';
+    else if (wd === 0) t = 'sun';
+    days.push({ m: m, d: dd, wd: wd, t: t });
+  }
+  var TYPE_NOTE = {
+    wk: 'An ordinary working day: every shop may open round the clock.',
+    shop: 'The last shopping Sunday of 2026: every shop may open from 13:00 to 20:00.',
+    eve: 'Christmas Eve on a weekday: ordinary shops must shut at 14:00.',
+    hol: 'A public holiday: the Sunday rules apply.',
+    box: 'Second Christmas Day: a holiday, and the bakery exception does not apply. Shops of that kind may only sell newspapers, from 7:00 to 16:00.',
+    sun: 'An ordinary Sunday: ordinary shops must stay shut.'
+  };
+  var ALL = ['beer','bread','milk','cig','paper','flowers','shop'];
+  var FOUR = { bread: 1, milk: 1, paper: 1, flowers: 1 };
+  // each rule returns list of [fromMin, toMin, items[]]
+  function retail(t) {
+    if (t === 'wk') return [[0, 1440, ALL]];
+    if (t === 'eve') return [[0, 840, ALL]];
+    if (t === 'shop') return [[780, 1200, ALL]];
+    return [];
+  }
+  var ROWS = [
+    { id: 'spati', name: 'Plain Späti', sub: 'shop only, no bar licence', win: function (t) { return retail(t); } },
+    { id: 'bar', name: 'Späti with a bar licence', sub: 'seats, drinks served on site', win: function (t) {
+        var r = retail(t);
+        var bar = [[0, 1440, ['beer', 'cig']]];
+        return r.concat(bar);
+      } },
+    { id: 'four', name: 'Bakery, florist, newsagent', sub: 'bread, milk, flowers or papers only', win: function (t) {
+        var four = ['bread', 'milk', 'paper', 'flowers'];
+        if (t === 'wk') return [[0, 1440, four]];
+        if (t === 'eve') return [[0, 840, four]];
+        if (t === 'box') return [[420, 960, ['paper']]];
+        if (t === 'shop') return [[420, 960, four], [780, 1200, four]];
+        return [[420, 960, four]];
+      } },
+    { id: 'super', name: 'Supermarket', sub: 'the full range', win: function (t) { return retail(t); } },
+    { id: 'station', name: 'Station shop', sub: 'travel needs, at the big stations', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper']]]; } },
+    { id: 'petrol', name: 'Petrol station', sub: 'fuel and travel needs', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper']]]; } }
+  ];
+  var state = { day: 6, min: 600, item: 'bread' };
+  var ITEMS = [['bread','Bread or rolls'],['milk','Milk'],['beer','Beer or a soft drink'],['cig','Cigarettes'],['paper','A newspaper'],['flowers','Flowers'],['shop','Pasta or toilet paper']];
+  var itemBox = document.getElementById('items');
+  ITEMS.forEach(function (it) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('data-item', it[0]); b.setAttribute('aria-pressed', 'false'); b.textContent = it[1];
+    b.addEventListener('click', function () { state.item = it[0]; render(); });
+    itemBox.appendChild(b);
+  });
+  function shift(dd, dm) {
+    var t = state.day * 1440 + state.min + dd * 1440 + dm;
+    t = Math.max(0, Math.min(15 * 1440 - 60, t));
+    state.day = Math.floor(t / 1440); state.min = t % 1440; render();
+  }
+  document.getElementById('dPrev').addEventListener('click', function () { shift(-1, 0); });
+  document.getElementById('dNext').addEventListener('click', function () { shift(1, 0); });
+  document.getElementById('hPrev').addEventListener('click', function () { shift(0, -60); });
+  document.getElementById('hNext').addEventListener('click', function () { shift(0, 60); });
+  var hm = document.getElementById('hm');
+  hm.addEventListener('click', function (ev) {
+    var t = ev.target, dI = t.getAttribute && t.getAttribute('data-d'), hI = t.getAttribute && t.getAttribute('data-h');
+    if (dI !== null && dI !== undefined && dI !== '') { state.day = +dI; if (hI !== null && hI !== undefined && hI !== '') state.min = (+hI) * 60; render(); }
+  });
+  var SHADES = ['#ffffff', '#e8f1e2', '#c5e1a5', '#8fbf8f', '#4f8f52', '#2e7031', '#1B5E20'];
+  function drawHeat() {
+    var W = Math.max(300, Math.round(hm.getBoundingClientRect().width || 720));
+    var narrow = W < 560;
+    var LX = narrow ? 52 : 86, X1 = W - 4, cw = (X1 - LX) / 24, ch = narrow ? 20 : 22, top = 18;
+    var H = top + days.length * ch + 4;
+    hm.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    hm.textContent = '';
+    [0, 6, 12, 18].forEach(function (h) { hm.appendChild(el('text', { x: LX + cw * h + cw / 2, y: 12, class: 'hl' }, (h < 10 ? '0' : '') + h + (narrow ? '' : ':00'))); });
+    days.forEach(function (d, di) {
+      var y = top + di * ch;
+      if (di === state.day) hm.appendChild(el('rect', { x: 0, y: y, width: W, height: ch, class: 'rowsel', 'data-d': di }));
+      var lab = narrow ? (WD[d.wd] + ' ' + d.d) : (WD[d.wd] + ' ' + d.d + ' ' + MON[d.m]);
+      hm.appendChild(el('text', { x: 2, y: y + ch / 2 + 4, class: 'dl' + (d.t === 'sun' || d.t === 'hol' || d.t === 'box' ? ' hol' : ''), 'data-d': di }, lab));
+      for (var h = 0; h < 24; h++) {
+        var n = 0;
+        ROWS.forEach(function (r) { if (status(r, d.t, h * 60 + 30, state.item) === 'ok') n++; });
+        var c = el('rect', { x: LX + h * cw + 0.5, y: y + 1, width: cw - 1, height: ch - 2, rx: 2, fill: SHADES[n], stroke: '#dde3da', 'stroke-width': 0.6, 'data-d': di, 'data-h': h });
+        c.appendChild(el('title', {}, WD[d.wd] + ' ' + d.d + ' ' + MON[d.m] + ', ' + h + ':00: ' + n + ' of 6 kinds of shop'));
+        hm.appendChild(c);
+      }
+    });
+    var sh = Math.floor(state.min / 60);
+    hm.appendChild(el('rect', { x: LX + sh * cw - 0.5, y: top + state.day * ch, width: cw + 1, height: ch, rx: 3, class: 'sel' }));
+    document.getElementById('hmkey').innerHTML = 'Kinds of shop: ' + [0, 1, 2, 3, 4, 6].map(function (n) { return '<span><i style="background:' + SHADES[n] + '"></i>' + (n === 6 ? 'all 6' : n) + '</span>'; }).join('');
+  }
+  function hhmm(x) { var h = Math.floor(x / 60), m = x % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function status(row, t, min, item) {
+    var w = row.win(t), open = false, sells = false;
+    w.forEach(function (s) { if (min >= s[0] && min < s[1]) { open = true; if (s[2].indexOf(item) >= 0) sells = true; } });
+    return sells ? 'ok' : (open ? 'part' : 'no');
+  }
+  // Build segment colour for a row over the day at 15-minute resolution, merged.
+  function segments(row, t, item) {
+    var out = [], cur = null;
+    for (var x = 0; x < 1440; x += 15) {
+      var s = status(row, t, x, item);
+      if (cur && cur.s === s) { cur.to = x + 15; } else { cur = { s: s, from: x, to: x + 15 }; out.push(cur); }
+    }
+    return out;
+  }
+  var svg = document.getElementById('tl');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function render() {
+    var d = days[state.day];
+    Array.prototype.forEach.call(itemBox.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-item') === state.item ? 'true' : 'false'); });
+    drawHeat();
+    document.getElementById('dayName').textContent = WDL[d.wd] + ' ' + d.d + ' ' + MON[d.m];
+    document.getElementById('timeOut').textContent = WD[d.wd] + ' ' + d.d + ' ' + MON[d.m] + ', ' + hhmm(state.min);
+    var W = Math.max(300, Math.round(svg.getBoundingClientRect().width || 720));
+    var narrow = W < 560;
+    var X0 = narrow ? 6 : 236, X1 = W - 8, rowH = narrow ? 50 : 44, top = 34;
+    var H = top + ROWS.length * rowH + 8;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.textContent = '';
+    function px(min) { return X0 + (X1 - X0) * min / 1440; }
+    [0, 360, 720, 1080, 1440].forEach(function (h) {
+      svg.appendChild(el('line', { x1: px(h), x2: px(h), y1: top - 4, y2: H - 6, class: 'grid' }));
+      svg.appendChild(el('text', { x: Math.min(Math.max(px(h), X0 + 14), X1 - 14), y: 14, class: 'ax' }, hhmm(h === 1440 ? 0 : h).replace(':00', '') + 'h'));
+    });
+    var okRows = [], partRows = [], bars = [];
+    ROWS.forEach(function (row, i) {
+      var y = top + i * rowH;
+      var st = status(row, d.t, state.min, state.item);
+      if (st === 'ok') okRows.push(row); else if (st === 'part') partRows.push(row);
+      var g = el('g', { class: st === 'ok' ? '' : '' });
+      if (narrow) {
+        g.appendChild(el('text', { x: X0, y: y + 12, class: 'rlab' }, row.name));
+        var barY = y + 18, barH = 20;
+      } else {
+        g.appendChild(el('text', { x: 4, y: y + 17, class: 'rlab' }, row.name));
+        g.appendChild(el('text', { x: 4, y: y + 31, class: 'rsub' }, row.sub));
+        var barY = y + 8, barH = 26;
+      }
+      bars.push([barY, barH]);
+      g.appendChild(el('rect', { x: X0, y: barY, width: X1 - X0, height: barH, rx: 5, class: 'rowbg' }));
+      segments(row, d.t, state.item).forEach(function (s) {
+        g.appendChild(el('rect', { x: px(s.from), y: barY, width: Math.max(1, px(s.to) - px(s.from)), height: barH, class: s.s }));
+      });
+      g.appendChild(el('text', { x: X1 - 10, y: barY + barH / 2 + 5, class: 'mark', fill: st === 'ok' ? '#FFE600' : (st === 'part' ? '#1f2a2e' : '#b0473a') }, st === 'ok' ? '✓' : (st === 'part' ? '–' : '✕')));
+      svg.appendChild(g);
+    });
+    var nx = px(state.min);
+    if (narrow) { bars.forEach(function (b) { svg.appendChild(el('line', { x1: nx, x2: nx, y1: b[0] - 3, y2: b[0] + b[1] + 3, class: 'now' })); }); }
+    else svg.appendChild(el('line', { x1: nx, x2: nx, y1: top - 6, y2: H - 4, class: 'now' }));
+    svg.appendChild(el('rect', { x: Math.min(Math.max(nx - 22, X0), X1 - 44), y: top - 12, width: 44, height: 15, rx: 4, class: 'nowcap' }));
+    svg.appendChild(el('text', { x: Math.min(Math.max(nx, X0 + 22), X1 - 22), y: top - 1, class: 'nowt' }, hhmm(state.min)));
+    var PHR = { beer: 'beer or a soft drink', bread: 'bread or rolls', milk: 'milk', cig: 'cigarettes', paper: 'a newspaper', flowers: 'flowers', shop: 'pasta or toilet paper' };
+    var itemName = PHR[state.item];
+    var res = document.getElementById('res');
+    var head = '<div class="where">' + WDL[d.wd] + ' ' + d.d + ' ' + MON[d.m] + ', ' + hhmm(state.min) + '</div>';
+    if (okRows.length === 0) {
+      res.innerHTML = head + '<div class="big">Nobody may sell you <b>' + itemName + '</b> right now.</div><ul><li>Slide the time or pick another day to see the next window.</li></ul>';
+    } else {
+      var plain = okRows.some(function (r) { return r.id === 'spati'; });
+      res.innerHTML = head + '<div class="big">' + (plain ? 'Any shop that is open may sell you <b>' + itemName + '</b>.' : 'Only <b>' + okRows.length + ' of 6</b> kinds of shop may sell you ' + itemName + '.') + '</div><ul>' +
+        okRows.map(function (r) { return '<li><b>' + r.name + '</b>: ' + r.sub + '</li>'; }).join('') + '</ul>';
+    }
+    var note = TYPE_NOTE[d.t];
+    if (d.t !== 'wk' && d.t !== 'shop' && !(d.t === 'eve' && state.min < 840)) {
+      if (state.item === 'beer' || state.item === 'cig') note += ' A Späti with a bar licence may still sell <b>bottled beer, soft drinks, cigarettes and sweets</b> over the counter, but not the groceries on its shelves.';
+      else if (state.item === 'shop') note += ' The station shops are only allowed travel needs, so do the big shop <b>' + (d.t === 'eve' ? 'before 14:00' : 'the working day before') + '</b>.';
+    }
+    document.getElementById('note').innerHTML = note;
+  }
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
