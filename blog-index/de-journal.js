@@ -28,4 +28,4 @@ if(!window.__wbGermanBlog&&!window.__wbDeRequested&&!document.querySelector("#wo
       }catch{}
     }
   })();
-})("journal","https://fenerszymanski.github.io/berlinwalk-widgets/blog-index/de-app-4afbd8e9f56c8086.js","sha384-4nLeOtYTPFZSVbbRVB+70BGKtELDPOPOUSAkLh6GFXACr10BxpQ9odaqrvGn39f3","https://fenerszymanski.github.io/berlinwalk-widgets/blog-index/");
+})("journal","https://fenerszymanski.github.io/berlinwalk-widgets/blog-index/de-app-06613c02d8ae35bb.js","sha384-xJYr4cpHGBav2Jnl2AHcXQ2AwjXnj4sM67X+6SA9LqsrwjJZzlRX5cWPuJH45qLc","https://fenerszymanski.github.io/berlinwalk-widgets/blog-index/");
