@@ -3,7 +3,10 @@ import {treeVisitor} from './availability.js?v=berlin-tree-20261203-reservation1
 const channel='bw-tree-v6';
 const product='1ee96867-9969-4bf4-ace5-8807b8b7362d';
 const ticket=/^BT3:[A-Za-z0-9_-]{32}$/;
-const steps=new Set(['search','result','another','add-tap','add-held','add-fail']);
+const steps=new Set([
+  'search','result','another','add-tap','add-held','add-fail',
+  'v6-ready','v6-name','v6-message','v6-after-pick','v6-review-tap','v6-review-seen','v6-confirm'
+]);
 export const isV6Page=()=>!new URLSearchParams(location.hash.slice(1)).has('bt') && new URL(location.href).searchParams.get('classic')!=='1';
 export function classicLink(enable) {
   const url=new URL(location.href);

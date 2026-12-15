@@ -56,7 +56,10 @@ export function count(step, base) {
     W.fetch(ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer',
       headers: {'content-type': 'text/plain'}, body: JSON.stringify({v: 1, p: path})}).catch(() => {});
     log.counted.push(path);
-    if (adTag && AD_STEPS.has(step) && !base.startsWith(AD_BASE)) count(step, AD_BASE + adTag);
+    if (adTag && !base.startsWith(AD_BASE) && (AD_STEPS.has(step) ||
+        (base === '/product-page/your-berlin-tree' && TREE_AD_TAGS.has(adTag) && TREE_AD_STEPS.has(step)))) {
+      count(step, AD_BASE + adTag);
+    }
     return true;
   } catch (e) { return false; }
 }
@@ -69,6 +72,14 @@ export function count(step, base) {
 const AD_BASE = '/ad-tag/';
 const AD_SOURCES = new Set(['meta', 'facebook', 'instagram', 'newsletter', 'whatsapp', 'short_link', 'store', 'google', 'blog', 'tool']);
 const AD_STEPS = new Set(['add', 'option', 'size-guide', 'checkout']);
+// Same-document aggregate mirrors for the three Berlin Tree ads only.
+// The editor cannot supply a tag or any free-form segment.
+const TREE_AD_TAGS = new Set(['tree-de-v6-jahr','tree-de-v6-karte','tree-de-v6-ort']);
+const TREE_AD_STEPS = new Set([
+  'tree-search','tree-result','tree-another','tree-add-tap','tree-add-held','tree-add-fail','tree-add',
+  'tree-v6-ready','tree-v6-name','tree-v6-message','tree-v6-after-pick',
+  'tree-v6-review-tap','tree-v6-review-seen','tree-v6-confirm'
+]);
 export function adTagOf(search) {
   try {
     const q = new URLSearchParams(search || '');
