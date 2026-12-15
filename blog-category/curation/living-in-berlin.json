@@ -590,6 +590,12 @@
       "figure": "9 to 23 January",
       "line": "is when BSR takes Christmas trees away, on two dates that depend on your Ortsteil.",
       "tool": "christmas-tree-pickup-map"
+    },
+    "spati-sunday-opening-berlin": {
+      "shelf": "draussen",
+      "figure": "14:00 on 24 December",
+      "line": "is when every Berlin shop must close, and after that a Späti may only sell you a beer if it also holds a bar licence.",
+      "tool": "berlin-sunday-shop-clock"
     }
   }
 }

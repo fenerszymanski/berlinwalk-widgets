@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-15T04:42:07.023Z",
+  "updatedAt": "2026-12-15T09:33:39.221Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 501,
-  "toolsTotal": 417,
+  "totalPosts": 502,
+  "toolsTotal": 418,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Späti Sunday Opening in Berlin: Why Yours Is Open and the Next One Isn't",
+      "slug": "spati-sunday-opening-berlin",
+      "path": "/post/spati-sunday-opening-berlin",
+      "url": "https://www.berlinwalk.com/post/spati-sunday-opening-berlin",
+      "excerpt": "One Späti sells you a beer on Sunday, the next one has its shutter down. The difference is a licence you cannot see from the door. Here is what each may sell, the holiday days to 3 January, and what the new coalition may change.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-15T09:29:45.072Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
+      "alt": "A brightly lit kiosk and Spätkauf on a Berlin street corner at night, with a yellow sign and a street lamp",
+      "relatedToolSlug": "berlin-sunday-shop-clock"
+    },
+    {
       "title": "Alexanderplatz World Clock: Which Cities Are on It and Which Names Changed",
       "slug": "alexanderplatz-world-clock",
       "path": "/post/alexanderplatz-world-clock",
@@ -1987,26 +2004,26 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_697d54b610044d5a80f7f986141ac4ad~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/wall-wide.jpg",
       "alt": "The medieval wall between Waisenstraße and Littenstraße in Berlin-Mitte",
       "relatedToolSlug": "berlin-medieval-wall-walk"
-    },
+    }
+  ],
+  "allPosts": [
     {
-      "title": "Berlin Bauakte: How to Request a Building File and Read the Plans",
-      "slug": "berlin-building-file-bauakte",
-      "path": "/post/berlin-building-file-bauakte",
-      "url": "https://www.berlinwalk.com/post/berlin-building-file-bauakte",
-      "excerpt": "Find out how to ask a Berlin district for a Bauakte, what to prepare as an owner or tenant, and how to orient the drawings you receive.",
+      "title": "Späti Sunday Opening in Berlin: Why Yours Is Open and the Next One Isn't",
+      "slug": "spati-sunday-opening-berlin",
+      "path": "/post/spati-sunday-opening-berlin",
+      "url": "https://www.berlinwalk.com/post/spati-sunday-opening-berlin",
+      "excerpt": "One Späti sells you a beer on Sunday, the next one has its shutter down. The difference is a licence you cannot see from the door. Here is what each may sell, the holiday days to 3 January, and what the new coalition may change.",
       "category": "Living in Berlin",
       "categorySlug": "living-in-berlin",
       "topic": "living-in-berlin",
       "topicLabel": "Living in Berlin",
-      "readTime": "4 min read",
-      "publishedDate": "2026-12-02T22:25:41.350Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_4a2591aa08744539804902fe567c54e4~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/suedstern.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_4a2591aa08744539804902fe567c54e4~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/suedstern.jpg",
-      "alt": "The apartment building above the entrance to Höfe am Südstern in Berlin-Kreuzberg",
-      "relatedToolSlug": "berlin-building-file-guide"
-    }
-  ],
-  "allPosts": [
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-15T09:29:45.072Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
+      "alt": "A brightly lit kiosk and Spätkauf on a Berlin street corner at night, with a yellow sign and a street lamp",
+      "relatedToolSlug": "berlin-sunday-shop-clock"
+    },
     {
       "title": "Alexanderplatz World Clock: Which Cities Are on It and Which Names Changed",
       "slug": "alexanderplatz-world-clock",
