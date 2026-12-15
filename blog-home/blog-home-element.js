@@ -1,7 +1,7 @@
 const BW_BLOG_HOME_DATA_URL = (() => {
   const script = document.currentScript;
   const base = script && script.src ? script.src : window.location.href;
-  return new URL('./data.json?v=20261213-christmas-markets-near-lead', base).href;
+  return new URL('./data.json?v=20261215-alexanderplatz-world-clock-lead', base).href;
 })();
 const BW_BLOG_HOME_FALLBACK = {
   "featured": {

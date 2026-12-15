@@ -1,24 +1,24 @@
 {
   "featured": {
-    "title": "Christmas Markets Near Berlin: Which Day Trip Is Worth the Train",
+    "title": "Alexanderplatz World Clock: Which Cities Are on It and Which Names Changed",
     "category": "Tourist Tips",
     "readTime": "6 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_c07e788342fa44b3997b7a338adabc2c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-dresden-striezelmarkt-night.jpg",
-    "alt": "The entrance arch of the Dresden Striezelmarkt lit up at night, with a tall Christmas tree and the Altmarkt buildings behind it",
-    "url": "https://www.walkofberlin.com/post/christmas-markets-near-berlin",
-    "summary": "Pick one Christmas market outside Berlin that is worth the train ride, and check how long the trip takes before you give it your Saturday.",
-    "label": "Pick a Christmas market day trip"
+    "image": "https://static.wixstatic.com/media/5a08a3_ee308daabc8441fa9d6dc4be09b3762b~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-world-clock-winter-blue-hour.jpg",
+    "alt": "The World Clock on Alexanderplatz lit up at blue hour in winter, with its yellow hour ring and the solar system model on top",
+    "url": "https://www.walkofberlin.com/post/alexanderplatz-world-clock",
+    "summary": "Walk round the World Clock on Alexanderplatz and find your city on it. Check which names changed in 1997 and why the BERLIN face shows the wrong hour in summer.",
+    "label": "Find your city on the World Clock"
   },
   "miniPosts": [
     {
-      "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
+      "title": "Christmas Markets Near Berlin: Which Day Trip Is Worth the Train",
       "category": "Tourist Tips",
       "readTime": "6 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_a53293c313ba42ec9d036922af43aa54~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-cover-brandenburg-gate-fireworks.jpg",
-      "alt": "Red fireworks bursting over the Brandenburg Gate at midnight on New Year's Eve in Berlin",
-      "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
-      "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
-      "label": "Pick your New Year's Eve midnight"
+      "image": "https://static.wixstatic.com/media/5a08a3_c07e788342fa44b3997b7a338adabc2c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-dresden-striezelmarkt-night.jpg",
+      "alt": "The entrance arch of the Dresden Striezelmarkt lit up at night, with a tall Christmas tree and the Altmarkt buildings behind it",
+      "url": "https://www.walkofberlin.com/post/christmas-markets-near-berlin",
+      "summary": "Pick one Christmas market outside Berlin that is worth the train ride, and check how long the trip takes before you give it your Saturday.",
+      "label": "Pick a Christmas market day trip"
     },
     {
       "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
@@ -31,6 +31,16 @@
       "label": "Check what is open at Christmas"
     },
     {
+      "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
+      "category": "Tourist Tips",
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_a53293c313ba42ec9d036922af43aa54~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/00-cover-brandenburg-gate-fireworks.jpg",
+      "alt": "Red fireworks bursting over the Brandenburg Gate at midnight on New Year's Eve in Berlin",
+      "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
+      "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
+      "label": "Pick your New Year's Eve midnight"
+    },
+    {
       "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
       "category": "Tourist Tips",
       "readTime": "6 min read",
@@ -39,16 +49,6 @@
       "url": "https://www.walkofberlin.com/post/tempelhofer-feld-walk",
       "summary": "Walk past the radio beacon, the fire brigade plane, the balloon hall and the old firing range on Tempelhofer Feld in one short winter afternoon.",
       "label": "Find the Tempelhof airport relics"
-    },
-    {
-      "title": "Victory Column History: What Moved, What Was Added and How to Spot It",
-      "category": "Berlin History",
-      "readTime": "6 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_cc4d5e87bf104d1da1224178896935e0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-victory-column-grosser-stern-cover.jpg",
-      "alt": "A bird's eye view of the Victory Column with its gilded statue in the middle of the Großer Stern roundabout, surrounded by the green trees of the Tiergarten",
-      "url": "https://www.walkofberlin.com/post/victory-column-history",
-      "summary": "Stand at the foot of the Victory Column and count the drums. Find the one added in 1939, then picture the column where it first stood, in front of the Reichstag.",
-      "label": "Read the Victory Column layers"
     }
   ],
   "posts": [
