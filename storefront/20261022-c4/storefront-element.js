@@ -2810,6 +2810,15 @@
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
       surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">✕</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p>${this.cart?.count&&this.context.mode!=='cart'?this.legalBox():''}<div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
+      // 16 Dec 2026: My Line runs in an iframe; a full redraw reloads it in the middle of add to cart. While its frame is mounted, refresh only the shop bar, the status line and the cart drawer.
+      const mlLive=this.shadowRoot.querySelector('.surface [data-ml-frame]');
+      if(mlLive?.mlBridge&&this.revealed&&!this.error&&surface.content.querySelector('[data-ml-frame]')){
+        const fresh=s=>surface.content.querySelector(s),live=s=>this.shadowRoot.querySelector('.surface '+s);
+        if(fresh('.shopbar')&&live('.shopbar'))live('.shopbar').replaceWith(fresh('.shopbar'));
+        if(fresh('p.sr-only[role=status]')&&live('p.sr-only[role=status]'))live('p.sr-only[role=status]').textContent=fresh('p.sr-only[role=status]').textContent;
+        if(fresh('dialog.drawer')&&live('dialog.drawer'))live('dialog.drawer').innerHTML=fresh('dialog.drawer').innerHTML;
+        return;
+      }
       const treeHost=this.treeUI?.host;
       const treeReplacement=surface.content.querySelector('[data-tree-host]');
       const treeFocus=treeHost?.contains(focus)?focus:null;
