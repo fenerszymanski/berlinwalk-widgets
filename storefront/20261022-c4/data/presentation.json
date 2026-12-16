@@ -15518,5 +15518,192 @@
         "alt": "Flat view of the Zurückbleiben bitte. Kleistpark mug wrap"
       }
     ]
+  },
+  {
+    "place": "Berlin",
+    "id": "tote-spaeti-nur-kurz",
+    "name": "Späti · Nur kurz. Premium Tote Bag",
+    "wixProductId": "0a2ebedf-205a-4531-a6f8-3f4fe918ef85",
+    "group": "apparel",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "image": "spaeti-gelato.jpg",
+    "alt": "Natural cotton tote with the Späti receipt on the front",
+    "enabled": true,
+    "cardSummary": "A Berlin Späti receipt on the front and a red “Bis gleich!” stamp on the back of a natural cotton tote.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "apparelKind": "tote",
+    "descriptionOverride": true,
+    "description": "<p>A Berlin Späti receipt on the front and a red “Bis gleich!” stamp on the back of a natural cotton tote.</p><p>The front receipt lists a lemonade, crisps, bottle deposit and two hours outside the shop. The last line costs €0.00.</p><p>Natural cotton, 310–400 g/m². The bag measures 38 × 42 cm with 67 cm handles and holds about 10 litres. Hand wash in lukewarm water. Avoid ironing the print.</p>",
+    "descriptionDe": "<p>Vorn ein Berliner Späti-Kassenbon, hinten ein roter „Bis gleich!“-Stempel auf naturfarbener Baumwolle.</p><p>Auf dem Bon stehen eine Limo, Chips, Pfand und zwei Stunden vor dem Späti. Die letzte Position kostet 0,00 €.</p><p>Naturfarbene Baumwolle, 310–400 g/m². Die Tasche misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter. Von Hand in lauwarmem Wasser waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "spaeti-gelato.jpg",
+            "alt": "Natural cotton tote with the Späti receipt on the front",
+            "sha256": "19b4a1b28351e545fa866efc2338a7bad83d17c065268cf136ea396e78ec6bec"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "tote-spaeti-nur-kurz-1.png",
+              "alt": "Front print detail showing the Späti receipt",
+              "sha256": "0225bf4d24f99e829387aac7eb29122d050a5bf988f2a14f7f92af44249acb18"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-spaeti-nur-kurz-2.png",
+              "alt": "Red Bis gleich! stamp on the back of the tote",
+              "sha256": "462c3afabc752ffb2db5da5f4cd72a9690fd9ba3d3e345f072a7df27ce69bb76"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mauerpark",
+    "id": "shirt-mauerpark-seite-b-premium",
+    "name": "Mauerpark · Seite B Premium T-shirt",
+    "wixProductId": "fabe2050-b590-40b3-a107-5137d9a900f2",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "mauerpark-gelato.jpg",
+    "alt": "Black Mauerpark T-shirt with the Seite B vinyl record on the front",
+    "enabled": true,
+    "cardSummary": "A vinyl record turns into the Mauerpark amphitheatre. A black unisex T-shirt with the flea market on Side A and karaoke on Side B, both on the same front print.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "shirt-mauerpark-seite-b-premium-1.png",
+        "alt": "Mauerpark front print detail with the record and amphitheatre",
+        "sha256": "94a0dfd456f2597bdd881020433fda83aff85039e911c5a34611a4ee6296f810"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A vinyl record turns into the Mauerpark amphitheatre. A black unisex T-shirt with the flea market on Side A and karaoke on Side B, both on the same front print.</p><p>Sunday at Mauerpark, from the flea market to the open-air karaoke. The grooves of a record echo the steps of the amphitheatre.</p><p>Bella+Canvas 3001 in black. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Front print only.</p>",
+    "descriptionDe": "<p>Eine Schallplatte wird zum Amphitheater im Mauerpark. Auf dem schwarzen Unisex-T-Shirt teilen sich der Flohmarkt auf Seite A und das Karaoke auf Seite B einen einzigen Frontdruck.</p><p>Sonntag im Mauerpark, vom Flohmarkt zum Karaoke unter freiem Himmel. Die Rillen der Schallplatte folgen den Stufen des Amphitheaters.</p><p>Bella+Canvas 3001 in Schwarz. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Nur vorn bedruckt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "mauerpark-gelato.jpg",
+            "alt": "Black Mauerpark T-shirt with the Seite B vinyl record on the front",
+            "sha256": "90281a4cca6748c6c6399f69be588eb9f8545ea65156d024da469ec18590abdb"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "shirt-mauerpark-seite-b-premium-1.png",
+              "alt": "Mauerpark front print detail with the record and amphitheatre",
+              "sha256": "94a0dfd456f2597bdd881020433fda83aff85039e911c5a34611a4ee6296f810"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Tempelhofer Feld",
+    "id": "mug-tempelhofer-feld-gegenwind",
+    "name": "Tempelhofer Feld · Gegenwind. Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "b23bdba8-e2d6-41ef-89dc-065e6fc340f2",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_623d35b0c3ba4fdab86b93bb35fa83e2~mv2.png",
+    "alt": "White Tempelhofer Feld mug with yellow handle, rim and interior",
+    "enabled": true,
+    "cardSummary": "A windsock, a bicycle and a kite circle the runway at Tempelhofer Feld. A 325 ml ceramic mug with a yellow handle, rim and interior.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_51d343da04fd49e986cc736c6cd29c86~mv2.png",
+        "alt": "Tempelhofer Feld mug, reverse view of the wraparound print",
+        "sha256": "659797abf35de4c41a16830041a208411b7cc514bb67608688724b6cb3136dd1"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_8253a06ae3de4d3f85182603029eea6f~mv2.png",
+        "alt": "Tempelhofer Feld mug, front view of the wraparound print",
+        "sha256": "9bada39f85b25cb9fc4ab4f5fb56280a9597bbafb3286e7dc44ca936df120af2"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_1d100c13596545ab8570042bbbec0eee~mv2.png",
+        "alt": "Complete Tempelhofer Feld print from windsock to kite",
+        "sha256": "c85bb9a30eb3adb1c19959830ef49b9a6958fe3c5bccd9e223a7a2551a7ad93a"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A windsock, a bicycle and a kite circle the runway at Tempelhofer Feld. A 325 ml ceramic mug with a yellow handle, rim and interior.",
+    "mediaCaption": "Turn the mug from the windsock to the terminal and bicycle, then on to a kite in the Berlin wind."
+  },
+  {
+    "place": "Landwehrkanal · After work",
+    "image": "landwehrkanal-feierabend-fullart.jpg",
+    "alt": "A cyclist crosses a bridge above a paddler on Berlin’s Landwehrkanal. The orange evening sun reflects between green trees.",
+    "group": "everyday",
+    "gallery": [
+      {
+        "image": "landwehrkanal-feierabend-fullart.jpg",
+        "alt": "A cyclist crosses a bridge above a paddler on Berlin’s Landwehrkanal. The orange evening sun reflects between green trees."
+      }
+    ],
+    "roomImage": "landwehrkanal-feierabend-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomAlt": "Landwehrkanal Feierabend in a wooden frame above a side table. The frame and decor are for display only.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend-thumb.jpg",
+    "id": "pr-landwehrkanal-feierabend",
+    "name": "Landwehrkanal · Feierabend",
+    "wixProductId": "963dbf53-f03b-449b-b52c-ae75bdacd1e6",
+    "alternativeProductId": "3fd4ce1b-44c0-9c56-3fee-0220c668e177",
+    "typeLine": "PREMIUM MATTE / 200 GSM / UNFRAMED",
+    "sizeImages": {
+      "30x40 cm": "landwehrkanal-feierabend-fullart.jpg"
+    },
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included"
+  },
+  {
+    "place": "Landwehrkanal · After work",
+    "image": "landwehrkanal-feierabend-fullart.jpg",
+    "alt": "A cyclist crosses a bridge above a paddler on Berlin’s Landwehrkanal. The orange evening sun reflects between green trees.",
+    "group": "everyday",
+    "gallery": [
+      {
+        "image": "landwehrkanal-feierabend-fullart.jpg",
+        "alt": "A cyclist crosses a bridge above a paddler on Berlin’s Landwehrkanal. The orange evening sun reflects between green trees."
+      }
+    ],
+    "roomImage": "landwehrkanal-feierabend-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomAlt": "Landwehrkanal Feierabend in a wooden frame above a side table. The frame and decor are for display only.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/landwehrkanal-feierabend-thumb.jpg",
+    "id": "dl-landwehrkanal-feierabend",
+    "name": "Landwehrkanal Feierabend Printable Berlin Poster",
+    "wixProductId": "3fd4ce1b-44c0-9c56-3fee-0220c668e177",
+    "alternativeProductId": "963dbf53-f03b-449b-b52c-ae75bdacd1e6",
+    "typeLine": "DIGITAL DOWNLOAD / 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 pixels at 300 ppi for 30 × 40 cm, and a printing guide. The same file fits 45 × 60 cm and 60 × 80 cm at lower resolution. No physical poster, frame or decor is included.",
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included"
   }
 ]
