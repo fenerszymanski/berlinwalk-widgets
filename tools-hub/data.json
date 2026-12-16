@@ -12709,6 +12709,38 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_f0bafa43f3fc4dd4acbec241450ecd26~mv2.png",
       "cmsItemId": "606d0340-5fed-4421-9b1f-e9a304fb1a2a"
+    },
+    {
+      "slug": "berlin-new-year-open-planner",
+      "title": "Berlin New Year Open-Hours Planner",
+      "lead": "Step through 31 December and 1 January, add the Berlin museums, Christmas markets and sights you want, and see their real opening hours drawn on one timeline next to the shops, the fireworks window and the Brandenburg Gate party. Most of Museum Island shuts at 16:00 on the 31st and opens at noon on the 1st. Checked on 16 December 2026.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-new-year-open-planner/",
+      "embedHeight": 1500,
+      "hubCategory": "Essentials",
+      "type": "Planner",
+      "priority": 3,
+      "tags": [
+        "New Year's Eve",
+        "New Year's Day",
+        "opening hours",
+        "museums",
+        "public holidays",
+        "Christmas markets",
+        "Museum Island"
+      ],
+      "aliases": [
+        "what is open in berlin on new years day",
+        "berlin museums open 1 january",
+        "berlin new years eve museums open",
+        "berlin 31 december opening hours",
+        "silvester berlin öffnungszeiten",
+        "neujahr berlin museen geöffnet",
+        "pergamon museum new years day"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_0222d79f8b964d5ab638b6d9b53011b5~mv2.png",
+      "cmsItemId": "9efcd4be-70e8-4ca6-a81e-b28ae3eccdc2"
     }
   ],
   "hubCategories": [

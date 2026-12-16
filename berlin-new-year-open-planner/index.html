@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin New Year Open-Hours Planner</title>
+<meta name="description" content="Step through 31 December and 1 January in Berlin, add the museums, markets and sights you want, and see their real opening hours drawn on one 38-hour timeline next to the shops, the fireworks window and the Brandenburg Gate party.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .np { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
+  .np-head { padding: 18px 18px 4px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .np-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .np-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .body { padding: 12px; display: grid; gap: 12px; }
+  .box { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px; min-width: 0; }
+  .steps { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .nav { font: inherit; font-size: 13px; font-weight: 800; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .nav:focus-visible, .add:focus-visible, .drop:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
+  .stage { text-align: center; min-width: 0; }
+  .stage .n { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5d6a6e; }
+  .stage .t { font-size: 16px; font-weight: 800; color: #1B5E20; line-height: 1.3; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 5px; }
+  .dots i { width: 22px; height: 4px; border-radius: 2px; background: #d6dad1; }
+  .dots i.on { background: #1B5E20; }
+  .hint { font-size: 12.5px; line-height: 1.55; color: #3c4a50; margin: 10px 2px 8px; }
+  .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 7px; }
+  .add { font: inherit; text-align: left; border: 1.5px solid #cfd8cb; background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; min-width: 0; }
+  .add .nm { font-size: 13px; font-weight: 800; color: #1f2a2e; line-height: 1.3; }
+  .add .hr { font-size: 11.5px; font-weight: 700; color: #1B5E20; grid-column: 1; }
+  .add .hr.shut { color: #9a3b2e; }
+  .add .pl { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; font-weight: 800; color: #1B5E20; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #1B5E20; display: grid; place-items: center; line-height: 1; }
+  .add.in { background: #eef5ea; border-color: #1B5E20; }
+  .add.in .pl { background: #1B5E20; color: #fff; }
+  svg.tl { max-width: 100%; height: auto; display: block; }
+  svg.tl .band { fill: #f4f5ef; }
+  svg.tl .night { fill: #1f2a2e; opacity: .06; }
+  svg.tl .grid { stroke: #dde3da; stroke-width: 1; }
+  svg.tl .mid { stroke: #1f2a2e; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  svg.tl .ax { font-size: 10.5px; font-weight: 700; fill: #5d6a6e; text-anchor: middle; }
+  svg.tl .day { font-size: 11px; font-weight: 800; fill: #1B5E20; }
+  svg.tl .rl { font-size: 12.5px; font-weight: 800; fill: #1f2a2e; }
+  svg.tl .rs { font-size: 10px; font-weight: 600; fill: #5d6a6e; }
+  svg.tl .open { fill: #1B5E20; }
+  svg.tl .tick { fill: #e0b800; }
+  svg.tl .check { fill: #9cc79c; }
+  svg.tl .city { fill: #7CB342; }
+  svg.tl .fire { fill: #E63946; opacity: .8; }
+  svg.tl .shut { fill: #b0473a; font-size: 10.5px; font-weight: 800; }
+  svg.tl .pt { fill: #FFE600; stroke: #1f2a2e; stroke-width: 1.3; }
+  svg.tl .lane { font-size: 11px; font-weight: 700; fill: #3c4a50; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: #5d6a6e; font-weight: 700; }
+  .key i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+  .plan { border-radius: 12px; background: #1B5E20; color: #fff; padding: 13px 14px; }
+  .plan .t { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #c8e6c9; }
+  .plan ul { list-style: none; margin-top: 8px; display: grid; gap: 7px; }
+  .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 13px; line-height: 1.5; }
+  .plan li b { color: #FFE600; }
+  .drop { font: inherit; font-size: 11px; font-weight: 800; color: #1f2a2e; background: #FFE600; border: 0; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .plan .empty { font-size: 13px; line-height: 1.55; color: #e8f2e6; margin-top: 6px; }
+  .move { font-size: 12.5px; line-height: 1.55; color: #3c4a50; padding: 0 2px; }
+  .move b { color: #1B5E20; }
+  .src { font-size: 11px; line-height: 1.5; color: #5d6a6e; padding: 0 2px 4px; }
+  @media (max-width: 560px) {
+    .np-head h1 { font-size: 18px; }
+    .stage .t { font-size: 14px; }
+    .nav { padding: 8px 9px; font-size: 12px; }
+    .cands { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="np">
+  <div class="np-head">
+    <span class="kick">31 Dec to 1 Jan</span>
+    <h1>Berlin New Year open-hours planner</h1>
+    <p>Step through the two days, add the places you want, and they land on one timeline next to the shops, the fireworks window and the party at the Brandenburg Gate. Hours checked on 16 December 2026 on each venue's own page.</p>
+  </div>
+  <div class="body">
+    <div class="box">
+      <div class="steps">
+        <button class="nav" id="prev" type="button">&larr; Back</button>
+        <div class="stage"><div class="n" id="stageNo"></div><div class="t" id="stageTitle"></div><div class="dots" id="dots"></div></div>
+        <button class="nav" id="next" type="button">Next &rarr;</button>
+      </div>
+      <p class="hint" id="stageHint"></p>
+      <div class="cands" id="cands"></div>
+    </div>
+    <div class="box">
+      <svg class="tl" id="tl" role="img" aria-label="Timeline from 31 December 08:00 to 1 January 22:00 with the opening hours of the places in your plan"></svg>
+      <div class="key">
+        <span><i style="background:#1B5E20"></i>open</span>
+        <span><i style="background:#e0b800"></i>ticketed event</span>
+        <span><i style="background:#9cc79c"></i>check the day</span>
+        <span><i style="background:#E63946;opacity:.8"></i>fireworks allowed</span>
+        <span><i style="background:#FFE600;border:1px solid #1f2a2e;transform:rotate(45deg);width:10px"></i>start time</span>
+      </div>
+    </div>
+    <div class="plan" id="plan"></div>
+    <p class="move" id="move"></p>
+    <p class="src">Sources: the holiday pages of the Staatliche Museen zu Berlin, Humboldt Forum, Deutsches Historisches Museum, Stiftung Berliner Mauer, Haus der Geschichte (Tr&auml;nenpalast), Zoo Berlin, Berliner Fernsehturm, Kulturprojekte Berlin (Yeah 27!), the Neujahrslauf organiser and the market operators. Hours can change at short notice, so check the one place your day depends on.</p>
+  </div>
+</div>
+<script>
+(function () {
+  // Hours are counted from 31 December 00:00, so 1 January 12:00 is 36.
+  var X0 = 8, X1 = 46;
+  var STAGES = [
+    { title: '31 December, by day', hint: 'Shops may open as on any working day, but many close early. Six state museums open, most only until 16:00. Pergamon, the Altes Museum and the Bode-Museum stay shut.', day: 31 },
+    { title: 'New Year’s Eve, from dusk', hint: 'Fireworks become legal at 18:00. The party at the Brandenburg Gate needs a free personal ticket and photo ID. Three markets keep going into the night.', day: 31 },
+    { title: '1 January, the holiday', hint: 'Shops are shut, apart from station shops. Every state museum opens at noon. The New Year’s run starts at Pariser Platz at 12:00.', day: 1 }
+  ];
+  var PLACES = [
+    { id: 'neues', st: [0, 2], name: 'Neues Museum', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'ang', st: [0, 2], name: 'Alte Nationalgalerie', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'nng', st: [0, 2], name: 'Neue Nationalgalerie', d31: [[10, 18]], d1: [[36, 42]] },
+    { id: 'gg', st: [0, 2], name: 'Gemäldegalerie', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'hbf', st: [0], name: 'Hamburger Bahnhof', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'pergamon', st: [0, 2], name: 'Pergamonmuseum. Das Panorama', d31: [], d1: [[36, 42]] },
+    { id: 'altes', st: [0, 2], name: 'Altes Museum', d31: [], d1: [[36, 42]] },
+    { id: 'bode', st: [0, 2], name: 'Bode-Museum', d31: [], d1: [[36, 42]] },
+    { id: 'hf', st: [0, 2], name: 'Humboldt Forum', d31: [[10.5, 16]], d1: [[36, 42.5]] },
+    { id: 'dhm', st: [0, 2], name: 'German Historical Museum', d31: [[10, 14]], d1: [[36, 42]] },
+    { id: 'jmb', st: [0, 2], name: 'Jewish Museum', d31: [[10, 18]], d1: [[34, 42]] },
+    { id: 'ddr', st: [0, 2], name: 'DDR Museum', d31: [[9, 16]], d1: [[33, 45]] },
+    { id: 'reich', st: [0, 2], name: 'Reichstag dome', note: 'free, register first', d31: [[8, 16]], d1: [[32, 46]] },
+    { id: 'tv', st: [0, 1, 2], name: 'TV Tower', note: 'evening = dinner event', d31: [[10, 19.5, 'check'], [19.5, 25, 'tick']], d1: [[34, 46, 'check']] },
+    { id: 'zoo', st: [0, 2], name: 'Zoo Berlin', d31: [[9, 16.5]], d1: [[33, 40.5]] },
+    { id: 'mm', st: [0, 2], name: 'Checkpoint Charlie Museum', d31: [[10, 20]], d1: [[34, 44]] },
+    { id: 'topo', st: [0, 2], name: 'Topography of Terror', d31: [], d1: [] },
+    { id: 'tp', st: [0, 2], name: 'Tränenpalast', d31: [], d1: [[34, 42]] },
+    { id: 'wall', st: [0, 2], name: 'Wall Memorial visitor centre', note: 'open-air site 8-22', d31: [], d1: [[36, 42]] },
+    { id: 'nk', st: [0, 2], name: 'Natural History Museum', d31: [], d1: [[34, 42]] },
+    { id: 'tm', st: [0, 2], name: 'Technikmuseum', d31: [], d1: [[37, 42]] },
+    { id: 'gm', st: [1], name: 'Gendarmenmarkt market', note: 'party after 20:00', d31: [[11, 20], [20, 24.5, 'tick']], d1: [] },
+    { id: 'bp', st: [1, 2], name: 'Breitscheidplatz market', note: '1 Jan is its last day', d31: [[11, 20]], d1: [[37, 42]] },
+    { id: 'wb', st: [1, 2], name: 'Wittenbergplatz market', d31: [[11, 27]], d1: [[37, 46]] },
+    { id: 'sp', st: [1, 2], name: 'Schlossplatz winter market', d31: [[11, 22]], d1: [[35, 46]] },
+    { id: 'rr', st: [1, 2], name: 'Rotes Rathaus market', d31: [], d1: [[36, 46]] },
+    { id: 'gate', st: [1], name: 'Brandenburg Gate party', note: 'free ticket + photo ID', d31: [[20, 25, 'tick']], d1: [] },
+    { id: 'so', st: [1, 2], name: 'Staatsoper New Year concert', pts: [17, 40] },
+    { id: 'esg', st: [1, 2], name: 'East Side Gallery', note: 'outdoor, always open', d31: [[8, 24]], d1: [[24, 46]] },
+    { id: 'run', st: [2], name: 'New Year’s run, Pariser Platz', note: '4 km, free', pts: [36] }
+  ];
+  var byId = {};
+  PLACES.forEach(function (p) { byId[p.id] = p; });
+  var stageIndex = 0;
+  var picked = ['neues', 'pergamon'];
+
+  function hh(h) {
+    var d = ((h % 24) + 24) % 24, m = Math.round((d - Math.floor(d)) * 60);
+    return String(Math.floor(d)).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+  function span(list) {
+    if (!list || !list.length) return 'closed';
+    return list.map(function (r) { return hh(r[0]) + '-' + hh(r[1]); }).join(', ');
+  }
+  function hoursOn(p, day) {
+    if (p.pts) {
+      var at = p.pts.filter(function (t) { return day === 31 ? t < 24 : t >= 24; });
+      return at.length ? 'starts ' + at.map(hh).join(', ') : 'not on';
+    }
+    return span(day === 31 ? p.d31 : p.d1);
+  }
+
+  function renderStage() {
+    var s = STAGES[stageIndex];
+    document.getElementById('stageNo').textContent = 'Step ' + (stageIndex + 1) + ' of ' + STAGES.length;
+    document.getElementById('stageTitle').textContent = s.title;
+    document.getElementById('stageHint').textContent = s.hint;
+    document.getElementById('prev').disabled = stageIndex === 0;
+    document.getElementById('next').disabled = stageIndex === STAGES.length - 1;
+    document.getElementById('dots').innerHTML = STAGES.map(function (_, i) { return '<i class="' + (i <= stageIndex ? 'on' : '') + '"></i>'; }).join('');
+    var html = '';
+    PLACES.forEach(function (p) {
+      if (p.st.indexOf(stageIndex) < 0) return;
+      var h = hoursOn(p, s.day);
+      var shut = h === 'closed' || h === 'not on';
+      var inPlan = picked.indexOf(p.id) >= 0;
+      html += '<button class="add' + (inPlan ? ' in' : '') + '" type="button" data-id="' + p.id + '">' +
+        '<span class="nm">' + p.name + '</span><span class="pl">' + (inPlan ? '&#10003;' : '+') + '</span>' +
+        '<span class="hr' + (shut ? ' shut' : '') + '">' + (s.day === 31 ? '31 Dec ' : '1 Jan ') + h + '</span></button>';
+    });
+    document.getElementById('cands').innerHTML = html;
+  }
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderPlot() {
+    var svg = document.getElementById('tl');
+    var W = Math.max(300, Math.round(svg.parentNode.getBoundingClientRect().width - 24) || 700);
+    var narrow = W < 560;
+    // On a phone the label sits on its own line above the bar; on a wide screen it sits left of it.
+    var L = narrow ? 6 : 236, R = 14, top = 40, rh = narrow ? 42 : 32, by = narrow ? 18 : 6, bh = narrow ? 16 : 18;
+    var lanes = [
+      { name: 'Shops: may open all day on 31 Dec', short: 'Shops (31 Dec all day)', bars: [[8, 24, 'check']] },
+      { name: 'Fireworks allowed 18:00 to 07:00', short: 'Fireworks 18:00 to 07:00', bars: [[18, 31, 'fire']] }
+    ];
+    var rows = picked.map(function (id) { return byId[id]; });
+    var H = top + (lanes.length + Math.max(rows.length, 1)) * rh + 26;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.textContent = '';
+    var x = function (h) { return L + (Math.min(Math.max(h, X0), X1) - X0) / (X1 - X0) * (W - L - R); };
+    svg.appendChild(el('rect', { x: x(16), y: top - 6, width: x(32) - x(16), height: H - top - 14, class: 'night' }));
+    var step = narrow ? 8 : 4;
+    for (var h = X0; h <= X1; h += 2) {
+      svg.appendChild(el('line', { x1: x(h), x2: x(h), y1: top - 6, y2: H - 20, class: 'grid' }));
+      if ((h - X0) % step === 0 && h < X1) svg.appendChild(el('text', { x: x(h), y: H - 6, class: 'ax', 'text-anchor': h === X0 ? 'start' : 'middle' }, hh(h)));
+    }
+    svg.appendChild(el('line', { x1: x(24), x2: x(24), y1: 20, y2: H - 20, class: 'mid' }));
+    svg.appendChild(el('text', { x: x(24) - 6, y: 16, class: 'day', 'text-anchor': 'end' }, narrow ? '31 Dec' : 'Thu 31 Dec'));
+    svg.appendChild(el('text', { x: x(24) + 6, y: 16, class: 'day' }, narrow ? '1 Jan, holiday' : 'Fri 1 Jan, holiday'));
+    var y = top;
+    lanes.forEach(function (ln) {
+      svg.appendChild(el('rect', { x: 0, y: y, width: W, height: rh - 4, rx: 6, class: 'band' }));
+      if (narrow) svg.appendChild(el('text', { x: 6, y: y + 12, class: 'lane' }, ln.name));
+      else svg.appendChild(el('text', { x: 8, y: y + 18, class: 'lane' }, ln.short));
+      ln.bars.forEach(function (b) {
+        svg.appendChild(el('rect', { x: x(b[0]), y: y + by, width: x(b[1]) - x(b[0]), height: bh - 4, rx: 4, class: b[2] }));
+      });
+      y += rh;
+    });
+    if (!rows.length) svg.appendChild(el('text', { x: 8, y: y + 18, class: 'rs' }, 'Add a place above to draw its hours here.'));
+    var maxChars = narrow ? 60 : 32;
+    rows.forEach(function (p) {
+      var label = p.name.length > maxChars ? p.name.slice(0, maxChars - 1) + '\u2026' : p.name;
+      svg.appendChild(el('text', { x: narrow ? 6 : 8, y: narrow ? y + 12 : y + 15, class: 'rl' }, label));
+      if (p.note && !narrow) svg.appendChild(el('text', { x: 8, y: y + 27, class: 'rs' }, p.note));
+      if (p.pts) {
+        p.pts.forEach(function (t) {
+          var cx = x(t), cy = y + by + bh / 2 - 2;
+          svg.appendChild(el('polygon', { points: [cx, cy - 7, cx + 7, cy, cx, cy + 7, cx - 7, cy].join(' '), class: 'pt' }));
+          svg.appendChild(el('text', { x: cx + 10, y: cy + 4, class: 'rs' }, 'starts ' + hh(t)));
+        });
+      } else {
+        (p.d31 || []).concat(p.d1 || []).forEach(function (b) {
+          svg.appendChild(el('rect', { x: x(b[0]), y: y + by, width: Math.max(x(b[1]) - x(b[0]), 2), height: bh - 4, rx: 4, class: b[2] || 'open' }));
+        });
+        if (!p.d31.length) svg.appendChild(el('text', { x: x(15), y: y + by + 10, class: 'shut', 'text-anchor': 'middle' }, 'shut on 31 Dec'));
+        if (!p.d1.length) svg.appendChild(el('text', { x: x(36), y: y + by + 10, class: 'shut', 'text-anchor': 'middle' }, 'shut on 1 Jan'));
+      }
+      y += rh;
+    });
+  }
+
+  function verdict(p) {
+    var a = hoursOn(p, 31), b = hoursOn(p, 1);
+    if (p.pts) return '31 Dec: <b>' + a + '</b>. 1 Jan: <b>' + b + '</b>.';
+    if (a === 'closed' && b === 'closed') return 'Shut on both days. Save it for 2 January.';
+    if (a === 'closed') return 'Shut on 31 Dec. Go on <b>1 Jan, ' + b + '</b>.';
+    if (b === 'closed') return '<b>31 Dec, ' + a + '</b>. Shut on 1 Jan.';
+    return '31 Dec <b>' + a + '</b>, 1 Jan <b>' + b + '</b>.';
+  }
+
+  function renderPlan() {
+    var box = document.getElementById('plan');
+    if (!picked.length) {
+      box.innerHTML = '<div class="t">Your two days</div><p class="empty">Nothing added yet. Step through the three parts of the holiday and tap the places you want.</p>';
+    } else {
+      box.innerHTML = '<div class="t">Your two days, ' + picked.length + (picked.length === 1 ? ' place' : ' places') + '</div><ul>' +
+        picked.map(function (id) {
+          var p = byId[id];
+          return '<li><span>' + p.name + ': ' + verdict(p) + '</span><button class="drop" type="button" data-remove="' + id + '">Remove</button></li>';
+        }).join('') + '</ul>';
+    }
+    var shut31 = picked.filter(function (id) { var p = byId[id]; return !p.pts && !p.d31.length; }).length;
+    var move = document.getElementById('move');
+    move.innerHTML = shut31
+      ? '<b>My move:</b> put the places that are shut on 31 December into the afternoon of 1 January, from noon. The morning after is the quietest stretch of the whole year in Mitte.'
+      : '<b>My move:</b> do the museums before 16:00 on the 31st, eat early, and be where you want to stand by 23:00. On the 1st, nothing opens before noon that is worth getting up for.';
+  }
+
+  function renderAll() { renderStage(); renderPlot(); renderPlan(); }
+
+  document.getElementById('prev').addEventListener('click', function () { if (stageIndex > 0) { stageIndex--; renderStage(); } });
+  document.getElementById('next').addEventListener('click', function () { if (stageIndex < STAGES.length - 1) { stageIndex++; renderStage(); } });
+  document.getElementById('cands').addEventListener('click', function (e) {
+    var b = e.target.closest('.add');
+    if (!b) return;
+    var id = b.getAttribute('data-id'), at = picked.indexOf(id);
+    if (at >= 0) picked.splice(at, 1); else picked.push(id);
+    renderAll();
+  });
+  document.getElementById('plan').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (!b) return;
+    var at = picked.indexOf(b.getAttribute('data-remove'));
+    if (at >= 0) picked.splice(at, 1);
+    renderAll();
+  });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderPlot, 120); });
+  renderAll();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

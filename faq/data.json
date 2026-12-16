@@ -15593,5 +15593,35 @@
         "a": "Possibly, but not soon. Die Linke, the Greens and the SPD are discussing a Sunday exception for Spätis in their coalition talks. The agreement is due on **4 January 2027**, and any change would still need a new law from the Abgeordnetenhaus that respects the constitutional protection of Sunday rest."
       }
     ]
+  },
+  "new-years-day-in-berlin": {
+    "title": "New Year's Day in Berlin - FAQ",
+    "subtitle": "What is open on 31 December 2026 and 1 January 2027, checked on 16 December.",
+    "items": [
+      {
+        "q": "Are museums open on New Year's Day in Berlin?",
+        "a": "Yes, from noon. On **1 January 2027** every museum of the Staatliche Museen zu Berlin, including the Pergamonmuseum, the Neues Museum and the Altes Museum, is open from **12:00 to 18:00**. The Humboldt Forum opens **12:00 to 18:30** and the German Historical Museum **12:00 to 18:00**. The Topography of Terror is closed."
+      },
+      {
+        "q": "Which museums are open on New Year's Eve in Berlin?",
+        "a": "Only a few, and mostly until **16:00**: the Neues Museum, Alte Nationalgalerie, James-Simon-Galerie, Gemäldegalerie and Hamburger Bahnhof (10:00 to 16:00) and the Neue Nationalgalerie (10:00 to 18:00). The Pergamonmuseum, Altes Museum and Bode-Museum are **closed on 31 December**."
+      },
+      {
+        "q": "Are shops open on 31 December in Berlin?",
+        "a": "Yes. **31 December** is an ordinary working day, so shops may legally open all day, and there is no 14:00 rule like on Christmas Eve. Many supermarkets still close in the afternoon. On **1 January** ordinary shops are closed and only station shops may open."
+      },
+      {
+        "q": "Do I need a ticket for the Brandenburg Gate New Year's party?",
+        "a": "Yes, but it is free. The party, **Yeah 27!**, needs a **free personalised ticket and photo ID**. It runs from **20:00 to 01:00** on the Platz des 18. März, with the entrance on Yitzhak-Rabin-Straße. Arrive via Hauptbahnhof or Friedrichstraße, not the stations at the Gate."
+      },
+      {
+        "q": "Are Christmas markets open on New Year's Day in Berlin?",
+        "a": "A few. On **1 January** the markets at the **Rotes Rathaus**, on **Schlossplatz** and at **Wittenbergplatz** are open, and **Breitscheidplatz** has its last day from 13:00 to 18:00. Gendarmenmarkt and Potsdamer Platz are already closed."
+      },
+      {
+        "q": "Does public transport run on New Year's Eve in Berlin?",
+        "a": "Yes. U-Bahn and S-Bahn trains run through the night before a public holiday, and on **1 January** the Sunday and holiday timetable applies. Stations near the Brandenburg Gate are best avoided around midnight. Check your exact trip in the BVG app before you leave."
+      }
+    ]
   }
 }
