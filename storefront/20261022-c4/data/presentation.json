@@ -15254,5 +15254,269 @@
       }
     ],
     "wixProductId": "76f1bd54-1253-5d1e-03ae-a77d98cc15de"
+  },
+  {
+    "id": "pr-zurueckbleiben-alexanderplatz",
+    "name": "Zurückbleiben bitte. Alexanderplatz",
+    "place": "U-Bahn · Turquoise",
+    "image": "zurueckbleiben-alexanderplatz-fullart.jpg",
+    "alt": "Minimalist grid of glazed turquoise U-Bahn tiles with the white 'Zurückbleiben bitte.' text and a yellow line across the lower edge.",
+    "typeLine": "PREMIUM MATTE · 200 GSM · UNFRAMED",
+    "wixProductId": "ac249468-9de5-4969-9ec3-fe70b98a97c1",
+    "group": "everyday",
+    "alternativeProductId": "8d167479-5cdc-8384-fe89-c59f3bd2afc1",
+    "sizeImages": {
+      "30x40 cm": "zurueckbleiben-alexanderplatz-fullart.jpg",
+      "50x70 cm": "zurueckbleiben-alexanderplatz-50x70.jpg"
+    },
+    "gallery": [
+      {
+        "image": "zurueckbleiben-alexanderplatz-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Alexanderplatz artwork, without cropping."
+      }
+    ],
+    "roomImage": "zurueckbleiben-alexanderplatz-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Alexanderplatz print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz-thumb.jpg"
+  },
+  {
+    "id": "dl-zurueckbleiben-alexanderplatz",
+    "name": "Zurückbleiben bitte. Alexanderplatz Printable Berlin Poster",
+    "place": "U-Bahn · Turquoise",
+    "image": "zurueckbleiben-alexanderplatz-fullart.jpg",
+    "alt": "Minimalist grid of glazed turquoise U-Bahn tiles with the white 'Zurückbleiben bitte.' text and a yellow line across the lower edge.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "everyday",
+    "alternativeProductId": "ac249468-9de5-4969-9ec3-fe70b98a97c1",
+    "gallery": [
+      {
+        "image": "zurueckbleiben-alexanderplatz-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Alexanderplatz artwork, without cropping."
+      },
+      {
+        "image": "zurueckbleiben-alexanderplatz-30x40.jpg",
+        "alt": "Clean 30 × 40 cm print preview of Zurückbleiben bitte. Alexanderplatz."
+      }
+    ],
+    "roomImage": "zurueckbleiben-alexanderplatz-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Alexanderplatz print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-alexanderplatz-thumb.jpg",
+    "wixProductId": "8d167479-5cdc-8384-fe89-c59f3bd2afc1"
+  },
+  {
+    "id": "mug-zurueckbleiben-alexanderplatz",
+    "name": "Zurückbleiben bitte. Alexanderplatz Ceramic Mug - 325 ml (11 oz)",
+    "typeLine": "11 oz ceramic mug",
+    "place": "Berlin",
+    "wixProductId": "3204f8c0-8537-4721-88a2-dff050aa0e3b",
+    "group": "berlin-mugs",
+    "image": "https://static.wixstatic.com/media/5a08a3_983957e535844ff3a5aba4b25f0bab62~mv2.jpg",
+    "alt": "Zurückbleiben bitte. Alexanderplatz Ceramic Mug with the handle on the left",
+    "cardSummary": "Glazed turquoise U-Bahn wall tiles and a yellow tile safety row with 'Zurückbleiben bitte.' printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a white handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "description": "Glazed turquoise U-Bahn wall tiles and a yellow tile safety row with 'Zurückbleiben bitte.' printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a white handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
+    "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
+    "mediaCaption": "Turn the mug to see the design from both sides.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e5711e7dc7ff4d2dabb3d58109630982~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Alexanderplatz Ceramic Mug with the handle on the right"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_ff997f171f834c0eb3aacf69472da44e~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Alexanderplatz Ceramic Mug seen from the front"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_9365a00c5176412cb0566fb0be8724a8~mv2.jpg",
+        "alt": "Flat view of the Zurückbleiben bitte. Alexanderplatz mug wrap"
+      }
+    ]
+  },
+  {
+    "id": "pr-zurueckbleiben-wittenbergplatz",
+    "name": "Zurückbleiben bitte. Wittenbergplatz",
+    "place": "U-Bahn · Deep Green",
+    "image": "zurueckbleiben-wittenbergplatz-fullart.jpg",
+    "alt": "Minimalist grid of deep green U-Bahn tiles with the white 'Zurückbleiben bitte.' text and a cream hairline.",
+    "typeLine": "PREMIUM MATTE · 200 GSM · UNFRAMED",
+    "wixProductId": "678c8523-6380-49a3-aafd-dab48f9dfe64",
+    "group": "everyday",
+    "alternativeProductId": "0d8ce219-578e-8143-0086-77105e92c322",
+    "sizeImages": {
+      "30x40 cm": "zurueckbleiben-wittenbergplatz-fullart.jpg",
+      "50x70 cm": "zurueckbleiben-wittenbergplatz-50x70.jpg"
+    },
+    "gallery": [
+      {
+        "image": "zurueckbleiben-wittenbergplatz-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Wittenbergplatz artwork, without cropping."
+      }
+    ],
+    "roomImage": "zurueckbleiben-wittenbergplatz-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Wittenbergplatz print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz-thumb.jpg"
+  },
+  {
+    "id": "dl-zurueckbleiben-wittenbergplatz",
+    "name": "Zurückbleiben bitte. Wittenbergplatz Printable Berlin Poster",
+    "place": "U-Bahn · Deep Green",
+    "image": "zurueckbleiben-wittenbergplatz-fullart.jpg",
+    "alt": "Minimalist grid of deep green U-Bahn tiles with the white 'Zurückbleiben bitte.' text and a cream hairline.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "everyday",
+    "alternativeProductId": "678c8523-6380-49a3-aafd-dab48f9dfe64",
+    "gallery": [
+      {
+        "image": "zurueckbleiben-wittenbergplatz-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Wittenbergplatz artwork, without cropping."
+      },
+      {
+        "image": "zurueckbleiben-wittenbergplatz-30x40.jpg",
+        "alt": "Clean 30 × 40 cm print preview of Zurückbleiben bitte. Wittenbergplatz."
+      }
+    ],
+    "roomImage": "zurueckbleiben-wittenbergplatz-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Wittenbergplatz print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-wittenbergplatz-thumb.jpg",
+    "wixProductId": "0d8ce219-578e-8143-0086-77105e92c322"
+  },
+  {
+    "id": "mug-zurueckbleiben-wittenbergplatz",
+    "name": "Zurückbleiben bitte. Wittenbergplatz Ceramic Mug - 325 ml (11 oz)",
+    "typeLine": "11 oz ceramic mug",
+    "place": "Berlin",
+    "wixProductId": "0a83a6d2-d6b8-49d1-9480-d4cce0da9f33",
+    "group": "berlin-mugs",
+    "image": "https://static.wixstatic.com/media/5a08a3_88b23cb261294c1bac7873dfb62adad3~mv2.jpg",
+    "alt": "Zurückbleiben bitte. Wittenbergplatz Ceramic Mug with the handle on the left",
+    "cardSummary": "Deep green U-Bahn wall tiles with 'Zurückbleiben bitte.' and a pale cream hairline printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a white handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "description": "Deep green U-Bahn wall tiles with 'Zurückbleiben bitte.' and a pale cream hairline printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a white handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
+    "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
+    "mediaCaption": "Turn the mug to see the design from both sides.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_d40f92b3f5a54c44bcc2c453faf949bd~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Wittenbergplatz Ceramic Mug with the handle on the right"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_7f532c10f965443c9c7f1154d8fd8927~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Wittenbergplatz Ceramic Mug seen from the front"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1c4cc1bd4c18483eb4245660f3b07905~mv2.jpg",
+        "alt": "Flat view of the Zurückbleiben bitte. Wittenbergplatz mug wrap"
+      }
+    ]
+  },
+  {
+    "id": "pr-zurueckbleiben-kleistpark",
+    "name": "Zurückbleiben bitte. Kleistpark",
+    "place": "U-Bahn · Cream & Yellow",
+    "image": "zurueckbleiben-kleistpark-fullart.jpg",
+    "alt": "Minimalist grid of warm cream U-Bahn tiles with dark 'Zurückbleiben bitte.' lettering above a full row of golden-yellow accent tiles.",
+    "typeLine": "PREMIUM MATTE · 200 GSM · UNFRAMED",
+    "wixProductId": "4a3d2749-510e-49e0-b6d4-8ef7056d7a6a",
+    "group": "everyday",
+    "alternativeProductId": "9d37b821-13a5-43b4-6e31-536c1805ba1a",
+    "sizeImages": {
+      "30x40 cm": "zurueckbleiben-kleistpark-fullart.jpg",
+      "50x70 cm": "zurueckbleiben-kleistpark-50x70.jpg"
+    },
+    "gallery": [
+      {
+        "image": "zurueckbleiben-kleistpark-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Kleistpark artwork, without cropping."
+      }
+    ],
+    "roomImage": "zurueckbleiben-kleistpark-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Kleistpark print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark-thumb.jpg"
+  },
+  {
+    "id": "dl-zurueckbleiben-kleistpark",
+    "name": "Zurückbleiben bitte. Kleistpark Printable Berlin Poster",
+    "place": "U-Bahn · Cream & Yellow",
+    "image": "zurueckbleiben-kleistpark-fullart.jpg",
+    "alt": "Minimalist grid of warm cream U-Bahn tiles with dark 'Zurückbleiben bitte.' lettering above a full row of golden-yellow accent tiles.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "everyday",
+    "alternativeProductId": "4a3d2749-510e-49e0-b6d4-8ef7056d7a6a",
+    "gallery": [
+      {
+        "image": "zurueckbleiben-kleistpark-fullart.jpg",
+        "alt": "The complete Zurückbleiben bitte. Kleistpark artwork, without cropping."
+      },
+      {
+        "image": "zurueckbleiben-kleistpark-30x40.jpg",
+        "alt": "Clean 30 × 40 cm print preview of Zurückbleiben bitte. Kleistpark."
+      }
+    ],
+    "roomImage": "zurueckbleiben-kleistpark-room-photo.jpg",
+    "roomVideoFit": "contain",
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included",
+    "roomAlt": "The Zurückbleiben bitte. Kleistpark print at 30 × 40 cm in an oak frame on a living-room wall. Frame and decor are not included.",
+    "roomVideoUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark.mp4",
+    "roomVideoPosterUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark-poster.jpg",
+    "roomVideoThumbnailUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/storefront/20261022-c4/assets/room/zurueckbleiben-kleistpark-thumb.jpg",
+    "wixProductId": "9d37b821-13a5-43b4-6e31-536c1805ba1a"
+  },
+  {
+    "id": "mug-zurueckbleiben-kleistpark",
+    "name": "Zurückbleiben bitte. Kleistpark Ceramic Mug - 325 ml (11 oz)",
+    "typeLine": "11 oz ceramic mug",
+    "place": "Berlin",
+    "wixProductId": "8af15519-5188-4dd1-9714-3797c28761ab",
+    "group": "berlin-mugs",
+    "image": "https://static.wixstatic.com/media/5a08a3_6bb0d56b82a84d8c9b28e455ec1cef7d~mv2.jpg",
+    "alt": "Zurückbleiben bitte. Kleistpark Ceramic Mug with the handle on the left",
+    "cardSummary": "Warm cream U-Bahn wall tiles and a golden-yellow accent tile band with 'Zurückbleiben bitte.' printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a yellow handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "description": "Warm cream U-Bahn wall tiles and a golden-yellow accent tile band with 'Zurückbleiben bitte.' printed on both sides. White ceramic mug (11 fl oz / 325 ml) with a yellow handle and interior. Free shipping to Germany, the UK and the US; €4.90 elsewhere in the EU.",
+    "descriptionOwn": true,
+    "deliveryNote": "Made to order. Free shipping to Germany, the UK and the US, €4.90 to the rest of the EU.",
+    "mediaCaption": "Turn the mug to see the design from both sides.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_74238d4f4cbc497280d7b168523c0680~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Kleistpark Ceramic Mug with the handle on the right"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_7e3dc87f941e492590527fe98c352ab1~mv2.jpg",
+        "alt": "Zurückbleiben bitte. Kleistpark Ceramic Mug seen from the front"
+      },
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_847c96b0c6b742508d0a26d3499ba559~mv2.jpg",
+        "alt": "Flat view of the Zurückbleiben bitte. Kleistpark mug wrap"
+      }
+    ]
   }
 ]

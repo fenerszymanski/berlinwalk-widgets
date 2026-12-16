@@ -59,7 +59,7 @@
     // Match the catalogue release before older per-product rules can shadow the bindings.
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json'].includes(value)) {
       const current = new URL(value, base);
-      current.searchParams.set('v', value === 'data/de-store.json' ? 'store-de-20261212-v1' : value==='data/presentation.json'?'tree-map-20261213-v1':'hochbahn-digital-20261212-v1');
+      current.searchParams.set('v', 'zurueckbleiben-tiles-20261216-v1');
       return current.href;
     }
     if (['design2.js','street-configurator.js','storefront.css','funnel.js'].includes(value)) {
@@ -118,7 +118,7 @@
     }
     if (value === 'data/sized-media.json') {
       const media = new URL(value, base);
-      media.searchParams.set('v', 'store-cards-20261212-v1');
+      media.searchParams.set('v', 'zurueckbleiben-tiles-20261216-v1');
       return media.href;
     }
     // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): Your Berlin Tree is sold only as a framed print in a natural wood frame. The files this change touched take one key, in front of every older key.
@@ -529,6 +529,9 @@
   // Neutral shimmer block used by the loading skeleton wherever a price, button or line of text will be.
   // room videos: product id (print and its printable twin) -> asset slug; value = how the video is described
   const ROOM_VIDEOS = {
+  "zurueckbleiben-kleistpark": "The Zurückbleiben bitte. Kleistpark print",
+  "zurueckbleiben-wittenbergplatz": "The Zurückbleiben bitte. Wittenbergplatz print",
+  "zurueckbleiben-alexanderplatz": "The Zurückbleiben bitte. Alexanderplatz print",
   "u8-weinmeisterstrasse": "The U8 Weinmeisterstraße print",
   "u8-blue-above-orange": "The U8 Blue Above Orange print",
   "brandenburger-tor-plakat": "Brandenburger Tor poster",
@@ -730,7 +733,7 @@
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
   const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-focus-20261212-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=store-de-20261212-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=zurueckbleiben-tiles-20261216-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});}}}

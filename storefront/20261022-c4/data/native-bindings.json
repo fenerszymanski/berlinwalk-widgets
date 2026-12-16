@@ -3050,5 +3050,74 @@
       "02d24409-01f2-4b00-b24d-d762d74a4fb6",
       "00000000-000000-000000-000000000001"
     ]
+  },
+  {
+    "wixProductId": "ac249468-9de5-4969-9ec3-fe70b98a97c1",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "33ca6348-faae-4671-98d9-0221539b7cf2",
+      "d9fefaa1-eb3b-4f0e-8174-cbe8c4bcb29c"
+    ]
+  },
+  {
+    "wixProductId": "8d167479-5cdc-8384-fe89-c59f3bd2afc1",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6"
+    ]
+  },
+  {
+    "wixProductId": "3204f8c0-8537-4721-88a2-dff050aa0e3b",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "42fd303a-19f0-4b9e-a2bf-51b970cd5ab6"
+    ]
+  },
+  {
+    "wixProductId": "678c8523-6380-49a3-aafd-dab48f9dfe64",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "33ca6348-faae-4671-98d9-0221539b7cf2",
+      "d9fefaa1-eb3b-4f0e-8174-cbe8c4bcb29c"
+    ]
+  },
+  {
+    "wixProductId": "0d8ce219-578e-8143-0086-77105e92c322",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6"
+    ]
+  },
+  {
+    "wixProductId": "0a83a6d2-d6b8-49d1-9480-d4cce0da9f33",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "42fd303a-19f0-4b9e-a2bf-51b970cd5ab6"
+    ]
+  },
+  {
+    "wixProductId": "4a3d2749-510e-49e0-b6d4-8ef7056d7a6a",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "33ca6348-faae-4671-98d9-0221539b7cf2",
+      "d9fefaa1-eb3b-4f0e-8174-cbe8c4bcb29c"
+    ]
+  },
+  {
+    "wixProductId": "9d37b821-13a5-43b4-6e31-536c1805ba1a",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6"
+    ]
+  },
+  {
+    "wixProductId": "8af15519-5188-4dd1-9714-3797c28761ab",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "42fd303a-19f0-4b9e-a2bf-51b970cd5ab6"
+    ]
   }
 ]
