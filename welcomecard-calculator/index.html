@@ -415,7 +415,7 @@
           <div class="bw-toggle-switch"></div>
           <div class="bw-toggle-text">
             <div class="bw-toggle-name">I'll use public transport daily</div>
-            <div class="bw-toggle-sub">Day pass €11.20 × trip length</div>
+            <div class="bw-toggle-sub" id="bw-daypass-label">Day pass €11.20 × trip length</div>
           </div>
         </div>
       </div>
@@ -436,14 +436,17 @@
       var root = document.getElementById('bw-wc-calc');
       if (!root) return;
 
-      // 2026 AB prices for the linked visitor calculator.
+      // AB prices for the linked visitor calculator. The VBB day ticket switches to the 2027 fare on 1 January 2027.
       var PRICES = {
         classic: { 2: 28.50, 3: 39.50, 4: 49.50, 5: 53.50, 6: 58.50 },
         museumIsland: { 3: 62 },
         basic: { 3: 10, 6: 15 },
-        dayPass: 11.20,
+        dayPass: (Date.now() >= Date.parse('2027-01-01T00:00:00+01:00') ? 11.50 : 11.20),
         museumPass3Day: 32
       };
+
+      var dayPassLabel = document.getElementById('bw-daypass-label');
+      if (dayPassLabel) dayPassLabel.textContent = 'Day pass €' + PRICES.dayPass.toFixed(2) + ' × trip length';
 
       var state = {
         days: 3,
