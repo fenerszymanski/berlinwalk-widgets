@@ -5,7 +5,8 @@ const product='1ee96867-9969-4bf4-ace5-8807b8b7362d';
 const ticket=/^BT3:[A-Za-z0-9_-]{32}$/;
 const steps=new Set([
   'search','result','another','add-tap','add-held','add-fail',
-  'v6-ready','v6-name','v6-message','v6-after-pick','v6-review-tap','v6-review-seen','v6-confirm'
+  'v6-ready','v6-name','v6-message','v6-after-pick','v6-review-tap','v6-review-seen','v6-confirm',
+  'v6-map-open','v6-map-query','v6-map-locate','v6-map-tap','v6-map-pick','v6-map-confirm','v6-map-name'
 ]);
 export const isV6Page=()=>!new URLSearchParams(location.hash.slice(1)).has('bt') && new URL(location.href).searchParams.get('classic')!=='1';
 export function classicLink(enable) {

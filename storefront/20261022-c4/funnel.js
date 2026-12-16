@@ -78,7 +78,8 @@ const TREE_AD_TAGS = new Set(['tree-de-v6-jahr','tree-de-v6-karte','tree-de-v6-o
 const TREE_AD_STEPS = new Set([
   'tree-search','tree-result','tree-another','tree-add-tap','tree-add-held','tree-add-fail','tree-add',
   'tree-v6-ready','tree-v6-name','tree-v6-message','tree-v6-after-pick',
-  'tree-v6-review-tap','tree-v6-review-seen','tree-v6-confirm'
+  'tree-v6-review-tap','tree-v6-review-seen','tree-v6-confirm',
+  'tree-v6-map-open','tree-v6-map-query','tree-v6-map-locate','tree-v6-map-tap','tree-v6-map-pick','tree-v6-map-confirm','tree-v6-map-name'
 ]);
 export function adTagOf(search) {
   try {
