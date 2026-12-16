@@ -14,7 +14,7 @@ export function searchHelp(query, de = false) {
   const q = normaliseSearch(query).replace(/^(berlin |store )/,'');
   const app = 'https://app.berlinwalk.com/store-', lang = de ? '-de' : '';
   if (/^(gift ?(cards?|vouchers?)|vouchers?|(geschenk)?gutscheine?)( 1928)?$/.test(q)) {
-    return {href:'https://www.walkofberlin.com/'+(de?'de/category/berlin-geschenke':'category/berlin-christmas-gifts')+'#xg-email',
+    return {href:'https://www.walkofberlin.com/'+(de?'de/category/berlin-geschenke':'category/berlin-gifts')+'#xg-email',
       title:de?'Geschenkgutscheine per E-Mail':'Gift vouchers by email', label:de?'Zu den Gutscheinen':'See gift vouchers'};
   }
   if (/^(versand(kosten|zeit|dauer)?|lieferung|lieferzeiten?|lieferzeit|porto|shipping( costs?| times?)?|delivery( costs?| times?)?)$/.test(q))

@@ -210,7 +210,7 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "id": "gifts",
     "label": "Gifts",
     "de": "Geschenke",
-    "href": "https://www.walkofberlin.com/category/berlin-christmas-gifts",
+    "href": "https://www.walkofberlin.com/category/berlin-gifts",
     "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
     "items": [
       {
@@ -251,7 +251,7 @@ const BW_HEADER_STORE_DESIGN2_EN = [
       {
         "label": "Digital gifts & vouchers",
         "de": "Digitale Geschenke & Gutscheine",
-        "href": "https://www.walkofberlin.com/category/berlin-christmas-gifts#xg-email",
+        "href": "https://www.walkofberlin.com/category/berlin-gifts#xg-email",
         "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke#xg-email"
       }
     ]

@@ -4,7 +4,7 @@ import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
-import {matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=preview-search-20261212-v1';
+import {matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=gifts-evergreen-20261215-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -118,7 +118,7 @@ export function install(Store,{asset,esc,STORE_LOGO,money,editionHref,isDigital,
  ]);
  P.showWhenStyled=function(box){fontsReady.then(()=>{if(this.isConnected)old.showWhenStyled.call(this,box);});};
  P.campaignGerman=function(){return /^\/de(?:\/|$)/.test(location.pathname)||old.campaignGerman.call(this)||(this.skeletonRoute().mode==='cart'&&ysGermanTab())||/\/category\/(?:berlin-poster|berlin-geschenke|berlin-kalender-2027)\/?$/.test(location.pathname);};
- // Christmas gift guide (Yusuf, 17 Nov 2026: "şu sayfayı elden geçirelim, şu an çok kısıtlı kaldı ... gifty ve christmasy look"):
+ // Gift guide (Christmas dress since 17 Nov 2026, everyday page since 15 Dec 2026; Yusuf, 17 Nov 2026: "şu sayfayı elden geçirelim, şu an çok kısıtlı kaldı ... gifty ve christmasy look"):
 // the two gift landings draw four themed shelves instead of one grid (d2giftGuide). Kept here, not in js/store-navigation.js, which may only grow at its end.
 // Christmas hoodies (Yusuf, 26 Nov 2026: "Yeni christmas temalı hoodiler satışta. Hem store ana sayfaya hem de gift sayfasına uygun bir şekilde o ürünleri koyar mısın"):
 // the six Berlin winter hoodies of 26 Nov get their own shelf on the store home page and on the two gift landings, three across on desktop, until the
@@ -158,10 +158,11 @@ const GIFT_GUIDE_SECTIONS = Object.freeze([
   // (still on sale, and a format on the 1928 page), so the shelf stays the one row of five he chose on 27 Nov; six across was too narrow at 1280 px (look check).
   // 4 Dec 2026 (Yusuf: "gift sayfasına ... bu ürün feature olsun"): Your Berlin Tree takes card 2, after the 1928 print; the street sign leaves this shelf
   // (still on sale, in the Gifts menu and in the Similar designs rows), so the shelf stays one row of five.
-  {id:'personal',ids:['ys','berlin-tree-poster','ys1979','yshouse','dein-berlin-2027'],voucher:true,
+  // 15 Dec 2026: the personalised calendar closed on 10 Dec (hidden, its page 301s), which left four cards in the row of five; the street sign is card 5 again, as Yusuf chose on 27 Nov.
+  {id:'personal',ids:['ys','berlin-tree-poster','ys1979','yshouse','berlin-street-sign'],voucher:true,
    en:{title:'Their own Berlin',text:'Made from their address or their places.'},
    de:{title:'Ihr eigenes Berlin',text:'Aus ihrer Adresse oder ihren Orten gemacht.'}},
-  {id:'xmas',offer:true,ids:XMAS_HOODIES,more:'hoodies',en:XMAS_HOODIE_TEXT.en,de:XMAS_HOODIE_TEXT.de},
+  {id:'xmas',festive:true,offer:true,ids:XMAS_HOODIES,more:'hoodies',en:XMAS_HOODIE_TEXT.en,de:XMAS_HOODIE_TEXT.de},
   {id:'mugs',ids:MUG_IDS,more:'mugs',chip:{en:'Mugs',de:'Tassen'},en:MUG_TEXT.en,de:MUG_TEXT.de},   // 28 Nov 2026: after the hoodie shelf; no Black Week line (the mugs are not in that collection)
   {id:'wear',offer:true,ids:['hoodie-tempelhof-sf500','shirt-berlin-in-pink-classic','hoodie-schoenhauser-allee-sf500','shirt-currywurst-classic','hoodie-spaeti-sf500','tote-berlin-in-pink','hoodie-berlin-uhr-sf500','tote-zurueckbleiben-bitte'],more:'clothing',
    en:{title:'Wear Berlin',text:'My Berlin designs on T-shirts, fleece hoodies and tote bags. Free shipping to Germany, the EU, the UK and the US.',more:'All clothing'},
@@ -169,9 +170,9 @@ const GIFT_GUIDE_SECTIONS = Object.freeze([
   {id:'wall',offer:true,ids:['pr-berlin-2027-wall-calendar','ed-print-02-pink','ed-print-01-tempelhof','ed-print-09-teufelsberg','ed-print-04-spaeti','pr-kottbusser-tor','wc','pr-berolina-modernist'],more:'print',
    en:{title:'For their wall',text:'Posters of places they know, printed to order. Frames not included.',more:'All posters'},
    de:{title:'Für ihre Wand',text:'Poster von Orten, die sie kennen, auf Bestellung gedruckt. Ohne Rahmen.',more:'Alle Poster'}},
-  {id:'email',ids:['ys-digital-file','ys1979-digital-file','au-christmas-mitte','trio'],voucher:true,chip:{de:'Per E-Mail'},   // 28 Nov 2026 (Yusuf: "Ekle"): the 1928 voucher card also sits at the end of this shelf, so the menu line "Digital gifts & vouchers" lands on it; the personal shelf keeps its own voucher card
-   en:{title:'Digital gifts & vouchers',text:'These arrive by email, so there is no post to wait for. A street file reaches you within 24 hours, so order it by 23 December. The voucher comes with a printable card. The audio walks are in English.'},
-   de:{title:'Digitale Geschenke & Gutscheine',text:'Diese Geschenke kommen per E-Mail, ganz ohne Postweg. Eine Straßen-Datei kommt innerhalb von 24 Stunden, bestelle sie also bis zum 23. Dezember. Der Gutschein kommt mit einer Karte zum Ausdrucken. Die Audio-Spaziergänge sind auf Englisch.'}}
+  {id:'email',ids:['ys-digital-file','ys1979-digital-file','au-wall','trio'],voucher:true,chip:{de:'Per E-Mail'},   // 28 Nov 2026 (Yusuf: "Ekle"): the 1928 voucher card also sits at the end of this shelf, so the menu line "Digital gifts & vouchers" lands on it; the personal shelf keeps its own voucher card
+   en:{title:'Digital gifts & vouchers',text:'These arrive by email, so there is no post to wait for. A street file reaches you within 24 hours. The voucher comes with a printable card. The audio walks are in English.'},
+   de:{title:'Digitale Geschenke & Gutscheine',text:'Diese Geschenke kommen per E-Mail, ganz ohne Postweg. Eine Straßen-Datei kommt innerhalb von 24 Stunden. Der Gutschein kommt mit einer Karte zum Ausdrucken. Die Audio-Spaziergänge sind auf Englisch.'}}
 ]);
 // Gift guide refresh (24 Nov 2026, Yusuf: "gifts sayfası güncel mi baksana ... Evet, hazırla"): the 1979 family, the tote bags and the two digital street
 // files join the shelves, the clothing and poster shelves follow the last 30 days of product page views, and the one "16 December" line becomes
@@ -195,9 +196,9 @@ const XG_FILES = Object.freeze({
    de:{name:'Deine West-Berliner Straße 1979, digitale Datei',place:'Per E-Mail innerhalb von 24 Stunden',type:'DIGITALE DATEI · JPG + PDF'}}
 });
 const GIFT_GUIDE = Object.freeze({
-  en:{kicker:'Christmas gifts',title:'Berlin gifts for Christmas',text:'I picked these for people and their places in the city: their street in 1928 or 1979, a hoodie or tote bag with their corner of Berlin, a poster for the wall or an audio walk for the holidays.',jump:'Jump to',
+  en:{kicker:'Gift guide',title:'Berlin gifts for people who love the city',text:'I picked these for a birthday, a new flat or a friend who has moved away: their street in 1928 or 1979, a hoodie or tote bag with their corner of Berlin, a poster for the wall or an audio walk.',jump:'Jump to',
       by:'Christmas delivery in Germany: order by',abroad:'Outside Germany, order earlier.',own:'Each product page shows its own date.',email:'Digital gifts and vouchers arrive by email.',late:'Too late for the post? Digital gifts and vouchers still arrive by email.'},
-  de:{kicker:'Weihnachtsgeschenke',title:'Berlin-Geschenke zu Weihnachten',text:'Ich habe sie für Menschen und ihre Orte in der Stadt ausgesucht: ihre Straße im Luftbild von 1928 oder 1979, ein Hoodie oder Stoffbeutel mit ihrer Ecke von Berlin, ein Poster für die Wand oder ein Audio-Spaziergang für die Feiertage.',jump:'Direkt zu',
+  de:{kicker:'Geschenkefinder',title:'Berlin-Geschenke für alle, die die Stadt lieben',text:'Ich habe sie für einen Geburtstag, einen Einzug oder für jemanden ausgesucht, der weggezogen ist: ihre Straße im Luftbild von 1928 oder 1979, ein Hoodie oder Stoffbeutel mit ihrer Ecke von Berlin, ein Poster für die Wand oder ein Audio-Spaziergang.',jump:'Direkt zu',
       by:'Lieferung vor Weihnachten in Deutschland: bestellen bis',abroad:'Ins Ausland bitte früher bestellen.',own:'Jede Produktseite zeigt ihr eigenes Datum.',email:'Digitale Geschenke und Gutscheine kommen per E-Mail.',late:'Zu spät für die Post? Digitale Geschenke und Gutscheine kommen trotzdem per E-Mail.'},
   deadlines:Object.freeze([
     {until:'2026-12-09T00:00:00+01:00',en:['8 December','framed and canvas prints'],de:['8. Dezember','gerahmte Drucke, Leinwände']},
@@ -208,9 +209,17 @@ const GIFT_GUIDE = Object.freeze({
     {until:'2026-12-15T00:00:00+01:00',en:['14 December','street prints'],de:['14. Dezember','Straßen-Drucke']},   // 1928, 1979 and house poster: one text-check day more since 4 Dec 2026
     {until:'2026-12-16T00:00:00+01:00',en:['15 December','posters'],de:['15. Dezember','Poster']}
   ]),
-  festiveUntil:'2026-12-27T00:00:00+01:00',sections:GIFT_GUIDE_SECTIONS
+  // 15 Dec 2026 (Yusuf: "store'daki christmas gifts sayfasını normal berlin gifts'e çevirmenin zamanı geldi"): the two gift landings are the year-round
+  // Berlin gift page again. landingFestive:false takes the Christmas dress off them (snow, order-by strip, candy-cane rules, the Christmas hoodie shelf);
+  // the store home page keeps its own holiday hero and hoodie shelf until festiveUntil. For a season, set landingFestive:true with new dates and copy.
+  festiveUntil:'2026-12-27T00:00:00+01:00',landingFestive:false,sections:GIFT_GUIDE_SECTIONS
 });
-const XG_SLUGS=['berlin-christmas-gifts','berlin-geschenke'];
+// The English landing moved to /category/berlin-gifts (15 Dec 2026); the old Christmas address 301s to it and still draws the same page if it is ever served.
+// Picture tiles of the everyday gift hero (16 Dec 2026), per shelf: photo = a picture file of its own, id = the product whose card picture the tile shows (default: the shelf's first product), en/de = a shorter label than the shelf title.
+const XG_TILES={personal:{photo:'ys-1928-white-cross-gift-shelf.jpg'},wall:{id:'ed-print-02-pink'},email:{id:'au-wall',en:'By email'}};
+const XG_SLUGS=['berlin-gifts','berlin-christmas-gifts','berlin-geschenke'];
+const GIFTS_HREF_EN='https://www.walkofberlin.com/category/berlin-gifts',GIFTS_HREF_DE='https://www.walkofberlin.com/de/category/berlin-geschenke';
+const landingFestive=now=>GIFT_GUIDE.landingFestive&&now<Date.parse(GIFT_GUIDE.festiveUntil);
 const christmasDeadlines=now=>GIFT_GUIDE.deadlines.filter(day=>now<Date.parse(day.until));
 const featuredPrintCopy={
  en:{name:'Your Berlin Street in 1928',cta:'Find your street',frame:'Styling example · Frames not included',delivery:'Christmas delivery dates (Germany)',digital:'Digital gifts & vouchers'},
@@ -236,22 +245,25 @@ const XG_ORN={personal:'M12 3h0a2 2 0 0 1 2 2v1h-4V5a2 2 0 0 1 2-2zm-7 7a7 7 0 1
 // Jump chips live in the shadow root; a capture listener on the document scrolls to the shelf before Wix's router sees the hash link.
 if(!window.__xgJump){window.__xgJump=true;document.addEventListener('click',event=>{const path=event.composedPath?.()||[];const a=path.find(n=>n?.dataset?.xgJump);if(!a)return;const root=a.getRootNode?.();const target=root?.getElementById?.('xg-'+a.dataset.xgJump);if(!target)return;event.preventDefault();event.stopPropagation();target.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},true);}
 P.d2giftGuide=function(page,model,skeleton){
- const de=page.lang==='de',lang=de?'de':'en',g=GIFT_GUIDE,t=g[lang],now=Date.now(),festive=now<Date.parse(g.festiveUntil),dates=christmasDeadlines(now);
+ const de=page.lang==='de',lang=de?'de':'en',g=GIFT_GUIDE,t=g[lang],now=Date.now(),festive=landingFestive(now),dates=christmasDeadlines(now),shelves=g.sections.filter(s=>festive||!s.festive);
  const render=p=>skeleton||this.d2Loading?this.skeletonCard(p):this.card(p);
  const listed=id=>model.products.find(p=>p.wixProductId===id||p.id===id);
  const find=id=>{const file=XG_FILES[id];if(!file)return listed(id);const print=listed(file.from),native=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null)||[]).find(row=>String(row.productPageUrl||'').split(/[?#]/)[0].endsWith('/product-page/'+file.slug)),price=native?.discountedPrice??native?.price;if(!print||!native||native.visible===false||native.inStock===false||!Number.isFinite(price)||price<=0)return null;const l=file[lang];return {...print,id,wixProductId:native.productId,productUrl:'https://www.walkofberlin.com/product-page/'+file.slug,name:l.name,place:l.place,typeLine:l.type,priceCents:Math.round(price*100),requiresOptions:false,priceFrom:false,group:undefined,gallery:undefined};};
- const item=(product,section)=>{const o={...product,...page.cards?.[product.id],...(product.id==='yshouse'?{image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:product.id==='berlin-tree-poster'?this.d2treeCard(product):{})};/* house: the 3:4 sample print (the square card picture is cropped by the 3:4 shelf tile) */try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','xmas-gifts-202611');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
+ const item=(product,section)=>{const o={...product,...page.cards?.[product.id],...(product.id==='yshouse'?{image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:product.id==='berlin-tree-poster'?this.d2treeCard(product):{})};/* house: the 3:4 sample print (the square card picture is cropped by the 3:4 shelf tile) */try{const u=new URL(o.productUrl);u.searchParams.set('utm_source','store');u.searchParams.set('utm_campaign','gift-guide');u.searchParams.set('utm_content','gifts-'+section+'-'+(de?'de':'en'));o.productUrl=u.href;}catch{}return {...o,cardSummary:this.layer.cardSummary(o.cardSummary||o.description),imageFit:section==='wear'||section==='xmas'?'cover':section==='mugs'?'contain':(o.imageFit||'contain'),...(section==='xmas'?xmasPhoto(product):{})};};
  let voucher='';
  if(page.voucher){try{voucher=this.gift?.giftCardHtml?.(this.d2giftOffers(),page.voucher,{assetUrl:asset,printUrl:this.navigation.STORE_PERSONALISED_PRODUCT,redirecting:this.cartRedirect==='gift'})||'';if(skeleton)voucher=voucher.replace(/data-action="gift-add"/g,'data-action="preview-wait" aria-disabled="true" aria-busy="true"');}catch{voucher='';}}
  const offer=blackWeekActive(now)?BLACK_WEEK.copy[lang]:null;
  const offerLine=offer?`<p class="xg-offer bw-raw" data-xg-offer><strong>${esc(offer.name)} ${esc(offer.until)}:</strong> ${esc(offer.title)} ${esc(offer.line)}</p>`:'';
  const more=s=>s.more==='mugs'?this.d2href(MUG_HREF):s.more==='hoodies'?this.navigation.clothingHref('hoodies'):s.more==='clothing'?this.navigation.clothingHref():s.more==='print'?this.navigation.storeHref('print'):'';
- const sections=g.sections.map(s=>{const rows=s.ids.map(find).filter(Boolean);const cards=(s.id==='wear'?designCards(rows,model.products):rows).map(p=>render(item(p,s.id)));if(s.voucher&&voucher)cards.push(voucher);if(!cards.length)return '';const st=s[de?'de':'en'],href=more(s);
+ const sections=shelves.map(s=>{const rows=s.ids.map(find).filter(Boolean);const cards=(s.id==='wear'?designCards(rows,model.products):rows).map(p=>render(item(p,s.id)));if(s.voucher&&voucher)cards.push(voucher);if(!cards.length)return '';const st=s[de?'de':'en'],href=more(s);
   return `<section class="wrap xg-shelf" id="xg-${s.id}" data-xg-section="${s.id}"><div class="xg-head"><svg class="xg-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="${XG_ORN[s.id]||XG_ORN.personal}"/></svg><div><h2 class="bw-raw">${esc(st.title)}</h2><p class="bw-raw">${esc(st.text)}</p></div>${href?`<a class="xg-more bw-raw" href="${esc(href)}">${esc(st.more)} →</a>`:''}</div>${s.offer?offerLine:''}<div class="grid category-grid d2-grid${s.voucher?' d2-gifts-grid':''}">${cards.join('')}</div></section>`;}).join('');
- const jump=g.sections.filter(s=>s.ids.some(find)).map(s=>`<a href="#xg-${s.id}" data-xg-jump="${s.id}">${esc(s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</a>`).join('');
+ const jump=shelves.filter(s=>s.ids.some(find)).map(s=>`<a href="#xg-${s.id}" data-xg-jump="${s.id}">${esc(s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</a>`).join('');
  const strip=festive?`<div class="wrap xg-post bw-raw" id="xg-delivery" role="note">${XG_STAR}<div class="xg-post-copy">${dates.length?`<p><strong>${esc(t.by)}</strong></p><ul class="xg-dates">${dates.map(d=>`<li><b>${esc(d[lang][0])}</b> ${esc(d[lang][1])}</li>`).join('')}</ul><p><span>${esc(t.abroad)}</span> <span class="xg-mail">${esc(t.own)} ${esc(t.email)}</span></p>`:`<p><strong>${esc(t.late)}</strong></p>`}</div></div>`:'';
+ // Everyday hero (16 Dec 2026). Yusuf found the drawn gift box weak, then passed on a fan of prints and on one hero photograph ("tek header görsel yerine başka bir yaklaşım"): the hero's right side is the jump navigation itself, one picture tile per shelf (the 1928 print large, then mugs, clothing, wall, email), each showing a product of that shelf with the same picture file as its card further down (the large tile: the 1928 print as a wrapped gift, a picture from its product page). On a phone the tiles are one row to swipe. The Christmas dress keeps the chips and the gift box.
+ const tiles=festive?'':shelves.map(s=>{const tile=XG_TILES[s.id]||{},p=(tile.id&&find(tile.id))||s.ids.map(find).find(Boolean);if(!p)return '';const o=item(p,s.id),src=tile.photo?this.productMedia(tile.photo):this.image(o);return `<a href="#xg-${s.id}" data-xg-jump="${s.id}">${src?`<img class="xg-tile-${tile.photo?'photo':s.id}" src="${esc(src)}" alt="" width="300" height="400" loading="lazy" decoding="async">`:''}<span>${esc(tile[de?'de':'en']||s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</span></a>`;}).join('');
+ const gift=festive?`<div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div>`:`<nav class="xg-jump xg-tiles bw-raw" aria-label="${esc(t.jump)}">${tiles}</nav>`;
  const longText=page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
- return `<div class="xg${festive?' xg-festive':''}" data-gift-dates="${festive?dates.length:-1}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p><nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav></div><div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div></div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
+ return `<div class="xg${festive?' xg-festive':''}" data-gift-dates="${festive?dates.length:-1}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p>${festive?`<nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav>`:''}</div>${gift}</div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
 };
 const insertLandingTrust=(html,bar)=>html.includes('<section class="wrap shelf">')?html.replace('<section class="wrap shelf">',bar+'<section class="wrap shelf">'):html;
 P.xgGuide=function(){return this.landing?.voucher&&XG_SLUGS.includes(this.skeletonRoute?.().categorySlug)?GIFT_GUIDE:null;};
@@ -288,9 +300,9 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  };
  P.d2groups=function(){return this.navigation.STORE_MENU_DESIGN2.map(g=>({...g,label:this.d2text(g.label),allLabel:this.d2text(g.allLabel||'View all'),href:this.d2href(this.campaignGerman()&&g.hrefDe?g.hrefDe:g.href),items:g.items.map(i=>({...i,label:this.d2text(i.label),href:this.d2href(this.campaignGerman()&&i.hrefDe?i.hrefDe:i.href)}))}));};
  P.langSwitch=function(){const t=document.createElement('template');t.innerHTML=old.langSwitch.call(this);const slug=location.pathname.split('/').filter(Boolean).at(-1),en=t.content.querySelector('[hreflang="en"]'),de=t.content.querySelector('[hreflang="de"]');let target;
- if(slug==='berlin-poster')target=this.navigation.storeHref('print');else if(slug==='berlin-kalender-2027')target=this.navigation.storeHref('calendar');else if(slug==='berlin-geschenke')target='https://www.walkofberlin.com/category/berlin-christmas-gifts';
+ if(slug==='berlin-poster')target=this.navigation.storeHref('print');else if(slug==='berlin-kalender-2027')target=this.navigation.storeHref('calendar');else if(slug==='berlin-geschenke')target=GIFTS_HREF_EN;
  if(target&&en){const u=new URL(target),original=new URL(en.getAttribute('href'),location.origin);for(const [k,v] of original.searchParams)if(k!=='lang'&&k!=='baseline')u.searchParams.set(k,v);en.setAttribute('href',u.href);}
- if(slug==='berlin-christmas-gifts'&&de){const u=new URL(de.getAttribute('href'),location.origin);u.pathname='/de/category/berlin-geschenke';de.setAttribute('href',u.pathname+u.search);}
+ if((slug==='berlin-gifts'||slug==='berlin-christmas-gifts')&&de){const u=new URL(de.getAttribute('href'),location.origin);u.pathname='/de/category/berlin-geschenke';de.setAttribute('href',u.pathname+u.search);}
  const choices=this.posterChoices?.[this.productViewId()];for(const a of t.content.querySelectorAll('a')){const u=new URL(a.getAttribute('href'),location.origin);if(choices?.Size)u.searchParams.set('size',choices.Size);if(choices?.Paper)u.searchParams.set('paper',choices.Paper);if(choices?.Color)u.searchParams.set('color',choices.Color);u.hash=location.hash;a.setAttribute('href',languageUrl(u.href,a.hreflang));}return t.innerHTML;};
 
  P.d2search=function(){return `<form class="d2-search bw-raw" role="search" data-d2-search><label class="sr-only" for="d2-query">${esc(this.d2text('Search the store'))}</label><input id="d2-query" name="q" type="search" maxlength="100" autocomplete="off" placeholder="${esc(this.d2text('Search the store…'))}" value="${esc(new URLSearchParams(location.search).get('q')||'')}"><button type="submit" aria-label="${esc(this.d2text('Search'))}">${esc(this.d2text('Search'))}</button></form>`;};
@@ -513,7 +525,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const guide=this.shadowRoot?.querySelector('.xg');
   const view=hero||guide;
   if(!view||!view.dataset.giftDates)return;
-  const signature=String(now<Date.parse(GIFT_GUIDE.festiveUntil)?christmasDeadlines(now).length:-1);
+  const signature=String((hero?now<Date.parse(GIFT_GUIDE.festiveUntil):landingFestive(now))?christmasDeadlines(now).length:-1);
   if(view.dataset.giftDates!==signature)this.render();
  };
  P.d2homeHero=function(model){
@@ -813,7 +825,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  if(wear)return {href:this.d2href(wear[2]),label:wear[1]};
  if(all(p=>p.group==='apparel'&&(!p.apparelKind||p.apparelKind==='standalone-tee')))return {href:this.d2href('https://walkofberlin.com/category/berlin-t-shirts'),label:'All T-shirts'};
  if(all(p=>p.group==='berlin-mugs'))return {href:this.d2href(MUG_HREF),label:'All mugs'};
- if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?'https://www.walkofberlin.com/de/category/berlin-geschenke':'https://www.walkofberlin.com/category/berlin-christmas-gifts'),label:'All gifts'};
+ if(all(p=>p.id==='ys'||p.group==='ys1928-mounted'||/calendar|gift|newspaper/.test(p.id+' '+p.kind)||p.categoryIds?.some(c=>['calendar','personalised','newspapers'].includes(c))))return {href:this.d2href(this.campaignGerman()?GIFTS_HREF_DE:GIFTS_HREF_EN),label:'All gifts'};
  return {href:this.storeHref('all'),label:'All products'};
  };
  const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse','berlin-tree-poster']);   // 4 Dec 2026: the tree print is bought on its own page too

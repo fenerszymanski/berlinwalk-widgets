@@ -981,6 +981,26 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 .xg-ribbon-h{position:absolute;left:-6%;right:-6%;top:8%;height:7%;background:#c62f3b}
 .xg-bow{position:absolute;left:50%;top:-24%;width:52%;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .xg-hero .xg-star{fill:var(--xg-gold)}
+/* Year-round gift page (16 Dec 2026): without the Christmas dress the hero's right side is the jump navigation as picture tiles, one per shelf (design2.js, "Everyday hero").
+   Desktop: the first tile is tall, the other four form a 2 x 2 block. 741 to 1023 px: the tiles sit under the text as one row of five. Phone: one row to swipe. */
+.xg:not(.xg-festive) .xg-hero{background:radial-gradient(120% 90% at 85% 10%,#24603a 0,var(--xg-green) 55%,#0c2a10 100%)}
+.xg-tiles{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:400px;flex-wrap:nowrap}
+.xg-jump.xg-tiles a{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:#fff;color:#123D18;box-shadow:0 12px 26px rgba(0,0,0,.3);transition:transform .15s ease}
+.xg-jump.xg-tiles a::before{content:none}
+.xg-jump.xg-tiles a:first-child{grid-row:1/3}
+.xg-jump.xg-tiles a:hover,.xg-jump.xg-tiles a:focus-visible{background:#fff;color:#123D18;transform:translateY(-3px)}
+.xg-jump.xg-tiles a:focus-visible{outline:3px solid var(--xg-yellow);outline-offset:2px}
+.xg-tiles img{display:block;flex:1 1 0;min-height:0;width:100%;object-fit:cover}
+.xg-tiles img.xg-tile-wear{object-position:50% 22%}
+.xg-tiles img.xg-tile-mugs{object-fit:contain;background:#fafaf8}
+.xg-tiles img.xg-tile-wall,.xg-tiles img.xg-tile-email{object-position:50% 0}
+.xg:not(.xg-festive) .xg-hero-copy>p{margin-bottom:0}
+.xg-tiles img.xg-tile-photo{object-position:50% 62%}
+.xg-tiles span{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#FAFAF5;border-top:1px solid rgba(18,61,24,.12);font:600 14px/1.2 'Space Grotesk',Arial,sans-serif}
+.xg-tiles span::after{content:'\2193';font-weight:400;opacity:.7}
+@media(min-width:1024px){.xg:not(.xg-festive) .xg-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px}}
+@media(min-width:741px) and (max-width:1023px){.xg:not(.xg-festive) .xg-hero-inner{grid-template-columns:1fr;gap:24px}.xg-tiles{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;height:190px}.xg-jump.xg-tiles a:first-child{grid-row:auto}}
+@media(max-width:740px){.xg:not(.xg-festive) .xg-hero-inner{gap:16px;padding-bottom:26px}.xg-tiles{display:flex;height:auto;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}.xg-tiles::-webkit-scrollbar{display:none}.xg-jump.xg-tiles a{flex:0 0 144px;height:128px;scroll-snap-align:start;box-shadow:0 6px 14px rgba(0,0,0,.28)}.xg-tiles span{padding:8px 9px;font-size:12.5px;white-space:nowrap}.xg-tiles span::after{content:none}}
 .xg-post{display:flex;gap:12px;align-items:flex-start;margin-top:-22px;position:relative;background:var(--xg-cream);border:2px dashed var(--xg-red);border-radius:12px;padding:14px 18px;box-shadow:0 10px 24px rgba(18,61,24,.12);box-sizing:border-box}
 .xg-post .xg-star{flex:0 0 22px;width:22px;height:22px;fill:var(--xg-red);margin-top:1px}
 .xg-post p{margin:0;font:400 15px/1.5 'Space Grotesk',Arial,sans-serif;color:#212121}
