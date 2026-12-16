@@ -15753,5 +15753,102 @@
       }
     ],
     "wixProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc"
+  },
+  {
+    "place": "Maybachufer",
+    "id": "tote-ein-bund-berlin",
+    "name": "Ein Bund Berlin Premium Tote Bag",
+    "wixProductId": "b3c2b661-a6cd-46a5-b636-c780d7413793",
+    "group": "apparel",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "image": "markt-gelato.jpg",
+    "alt": "Natural cotton tote with the Ein Bund Berlin radish design",
+    "enabled": true,
+    "cardSummary": "A bunch of red radishes and the words “Ein Bund Berlin” on a natural cotton tote, inspired by the market stalls on Maybachufer.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "apparelKind": "tote",
+    "descriptionOverride": true,
+    "description": "<p>A bunch of red radishes and the words “Ein Bund Berlin” on a natural cotton tote, inspired by the market stalls on Maybachufer.</p><p>The German word Bund means a bunch, like the radishes sold at a Berlin market. A small Walk of Berlin wordmark sits near the top of the back.</p><p>Natural cotton, 310 to 400 g/m². The bag measures 38 × 42 cm with 67 cm handles and holds about 10 litres. Hand wash in lukewarm water. Avoid ironing the print.</p>",
+    "descriptionDe": "<p>Ein Bund Radieschen und der Schriftzug „Ein Bund Berlin“ auf einer naturfarbenen Baumwolltasche. Inspiriert vom Wochenmarkt am Maybachufer.</p><p>Ein Bund Radieschen vom Markt, ein Stück Berlin für unterwegs. Auf der Rückseite sitzt oben der kleine Schriftzug „Walk of Berlin“.</p><p>Naturfarbene Baumwolle, 310 bis 400 g/m². Die Tasche misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter. Von Hand in lauwarmem Wasser waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "markt-gelato.jpg",
+            "alt": "Natural cotton tote with the Ein Bund Berlin radish design",
+            "sha256": "8526a5c2cc9deed9debf0592e1005dd596585991122e8d051378e0b756dc9bd0"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "tote-ein-bund-berlin-1.png",
+              "alt": "Radishes and lettering inspired by the market on Maybachufer",
+              "sha256": "de6efe47c14dcb3270f3e9516ef242794f92d0b2af4f1ddbe2d0fca842cb86ab"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-ein-bund-berlin-2.png",
+              "alt": "Walk of Berlin lettering on the back of the tote",
+              "sha256": "8829f9ded94949ac048baf3ed0e22fd6abf2c905be428b7f1f18d9a7fa36a6fd"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-nachtbus-0247-premium",
+    "name": "Nachtbus 02:47 Premium T-shirt",
+    "wixProductId": "fac1649f-51d3-43cf-b91c-cf082349499c",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "nachtbus-gelato.jpg",
+    "alt": "Black Nachtbus T-shirt with a yellow double-decker bus",
+    "enabled": true,
+    "cardSummary": "A yellow double-decker under a crescent moon on a black Berlin T-shirt. The destination on the bus reads “Zuhause” — home.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "shirt-nachtbus-0247-premium-1.png",
+        "alt": "Ticket print showing the Berlin TV tower and the 02:47 night bus home",
+        "sha256": "d214acad2bb3c64e52ef76ac8f57ec0386d7401c75f9b6003611f16cf6af1013"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A yellow double-decker under a crescent moon on a black Berlin T-shirt. The destination on the bus reads “Zuhause” — home.</p><p>The front print looks like a ticket for the last stretch home. Below the TV tower, the departure time reads 02:47 and the next stop is Zuhause.</p><p>Bella+Canvas 3001 in black. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Front print only.</p>",
+    "descriptionDe": "<p>Ein gelber Doppeldecker unter der Mondsichel auf einem schwarzen Berliner T-Shirt. Auf der Zielanzeige steht „Zuhause“.</p><p>Der Frontdruck sieht aus wie ein Fahrschein für die letzte Etappe des Heimwegs. Unter dem Fernsehturm steht die Abfahrtszeit 02:47 Uhr. Nächster Halt ist Zuhause.</p><p>Bella+Canvas 3001 in Schwarz. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Nur vorn bedruckt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "nachtbus-gelato.jpg",
+            "alt": "Black Nachtbus T-shirt with a yellow double-decker bus",
+            "sha256": "a2ade9fdd65ca31ab2ad37da9c910cc2af0713a1e53c5fb0b28c2791d142417c"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "shirt-nachtbus-0247-premium-1.png",
+              "alt": "Ticket print showing the Berlin TV tower and the 02:47 night bus home",
+              "sha256": "d214acad2bb3c64e52ef76ac8f57ec0386d7401c75f9b6003611f16cf6af1013"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
