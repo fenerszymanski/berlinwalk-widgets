@@ -27,28 +27,56 @@ function save(){
 for(const ev of ['keydown','pointerdown','input']) document.addEventListener(ev,save)
 const fields=['who','years','stats']
 const stops=['home','work']
+const de=lang==='de'
+const photos=[
+  ['a5-frame','wood.jpg',de?'A5 im Holzrahmen auf dem Schreibtisch':'A5 in a wooden frame on a desk'],
+  ['alu-a4','wall.jpg',de?'A4 auf Alu-Dibond an der Wand':'A4 Alu-Dibond print on the wall'],
+  [null,`sample-${lang}.png`,de?'Beispielstrecke im Detail':'Sample route in detail'],
+  ['a5-frame','u2-a5-frame.png',t.formats['a5-frame'][0]],
+  ['alu-a4','trim-alu-a4.png',t.formats['alu-a4'][0]],
+  ['led','led.png',t.formats.led[0]],
+  ['led','trim-led.png',de?'Leuchtrahmen im Detail':'Light frame in detail']
+].filter(([id])=>!id||id in prices)
+const finishes={'a5-frame':de?'A5 · Holzrahmen':'A5 · Wood frame','alu-a4':'A4 · Alu-Dibond',led:t.formats.led[0]}
+const labels=t.steps.split(',')
 $('myline').innerHTML=`
-<header><strong>${t.brand}</strong><span>${t.product}</span></header>
 <main>
-<nav>${t.steps.split(',').map((x,i)=>`<span>0${i+1} ${x}</span>`).join('')}</nav>
 <button id="back">← ${t.back}</button>
+<div class="heading">
+<div class="kicker">${t.product} · ${de?'Personalisierter Druck':'Personalised print'}</div>
 <h1 tabindex="-1" id="title"></h1>
-
+</div>
 <section id="start">
-<div><p>${t.intro}</p>
+<figure>
+<div class="showcase">
+<div class="thumbs" role="group" aria-label="${de?'Produktbilder':'Product photos'}">
+${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="./${src}" alt=""></button>`).join('')}
+</div>
+<button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="./${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">＋</span></button>
+</div>
+<figcaption aria-live="polite" id="photoLabel">${photos[0][2]}</figcaption>
+</figure>
+<div class="overview">
+<p class="intro">${de?'Wähle zwei Haltestellen und ergänze einen Namen und die Jahre, die dir etwas bedeuten.':'Pick two stops, then add a name and the years that matter to you.'}</p>
+<dl class="pricing">${Object.keys(prices).map(id=>`<div><dt>${finishes[id]}</dt><dd>${price(id)}</dd></div>`).join('')}</dl>
+<div class="shipping">${t.shipping}</div>
+</div>
+<div class="entry">
+<h2>${de?'Wähle deine Haltestellen':'Choose your stops'}</h2>
 <form id="search" autocomplete="off">
 ${stops.map(k=>`<div class="field"><label for="${k}">${t[k]}<small id="${k}Missing">${t.missing}</small></label>
 <input id="${k}" role="combobox" aria-controls="${k}List" aria-expanded="false" aria-autocomplete="list" maxlength="100" placeholder="${t.placeholder}">
 <div class="results" role="listbox" aria-label="${t[k]}" id="${k}List"></div></div>`).join('')}
 <div id="alert" role="alert"></div><button disabled class="primary" id="go">${t.go} →</button></form>
 <p class="fine">${t.schedule}</p></div>
-<figure><figcaption>${t.sample}</figcaption><img src="./sample-${lang}.png" alt="${t.sample}"><details id="gallery"><summary>${lang==='de'?'Formate ansehen':'See finishes'}</summary>
-<p class="fine">${lang==='de'?'Illustrationen mit Beispieldaten. Dekoration nicht enthalten.':'Illustrations with sample data. Room accessories not included.'}</p>
-${available.formats.includes('a5-frame')?'<img loading="lazy" src="./wood.jpg" alt="A5"><img loading="lazy" src="./u2-a5-frame.png" alt="A5">':''}
-${available.formats.includes('alu-a4')?'<img id="wall" loading="lazy" src="./wall.jpg" alt="Alu-Dibond A4"><video id="room" style="width:100%;aspect-ratio:1;object-fit:contain" muted playsinline controls preload="none" poster="./wall.jpg" src="./room.mp4"></video><img loading="lazy" src="./trim-alu-a4.png" alt="A4">':''}
-${available.formats.includes('led')?'<img loading="lazy" src="./led.png" alt="LED"><img loading="lazy" src="./trim-led.png" alt="LED">':''}
-</details></figure>
+<details id="gallery"><summary>${de?'Formate und Lieferung':'Formats and delivery'}${'alu-a4' in prices?(de?' · Video':' · Video'):''}</summary>
+${Object.keys(prices).map(id=>`<p><strong>${t.formats[id][0]} · ${t.formats[id][1]}</strong><br>${t.formats[id][2]}</p>`).join('')}
+<p>${t.delivery}</p>
+${'alu-a4' in prices?`<div class="room"><img id="wall" loading="lazy" src="./wall.jpg" alt="${photos.find(a=>a[0]==='alu-a4')[2]}"><video id="room" aria-label="${de?'A4 an der Wand':'A4 on the wall'}" muted playsinline controls preload="none" poster="./wall.jpg" src="./room.mp4"></video></div>`:''}
+<p class="fine">${de?'Illustrationen mit Beispieldaten. Dekoration nicht enthalten.':'Illustrations with sample data. Room accessories not included.'}</p>
+</details>
 </section>
+<nav aria-label="${de?'Gestaltungsschritte':'Design steps'}">${labels.map((x,i)=>`<span><i>${i+1}</i> ${x}</span>`).join('')}</nav>
 <section id="choose"><p id="pair"></p><div id="cards"></div></section>
 <section id="edit">
 <div class="proof"><button id="zoom"><img id="image" alt="${t.edit}" hidden><span>${t.zoom} ＋</span></button>
@@ -83,8 +111,45 @@ ${Object.keys(prices).map(id=>{
 
 </div>
 </section>
-</main><footer><strong>${t.site}</strong><p>${t.credits} <a target="_top" href="https://walkofberlin.com/sources?post=my-line">Sources</a><p>${t.gpsr}</p></p></footer>
+</main>
+<dialog id="photoView"><button id="closePhoto">${t.close} ×</button><img id="photoDetail" alt=""></dialog>
+<footer><strong>${t.site}</strong><p>${t.credits} <a target="_top" href="https://walkofberlin.com/sources?post=my-line">${de?'Quellen':'Sources'}</a></p><p>${t.gpsr}</p></footer>
 <dialog id="large"><button id="close">${t.close} ×</button><img id="full" alt="${t.edit}"></dialog>`
+const thumbs=Array.from(document.querySelectorAll('.thumbs button'))
+let current=0,touch
+function showPhoto(index){
+  current=(index+photos.length)%photos.length
+  const [,src,alt]=photos[current]
+  $('photo').src='./'+src
+  $('photo').alt=$('photoLabel').textContent=alt
+  thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))
+}
+thumbs.forEach((button,i)=>{
+  button.onclick=()=>showPhoto(i)
+  button.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    showPhoto(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))
+    thumbs[current].focus()
+  }
+})
+$('openPhoto').ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
+$('openPhoto').ontouchend=e=>{
+  if(!touch)return
+  const end=e.changedTouches[0],x=end.clientX-touch.clientX,y=end.clientY-touch.clientY
+  touch=null
+  if(Math.abs(x)>Math.max(40,Math.abs(y)*1.5)){
+    if(e.cancelable)e.preventDefault()
+    showPhoto(current+(x<0?1:-1))
+  }
+}
+$('openPhoto').onclick=()=>{
+  $('photoDetail').src=$('photo').src
+  $('photoDetail').alt=$('photo').alt
+  $('photoView').showModal()
+}
+$('closePhoto').onclick=()=>$('photoView').close()
+$('gallery').ontoggle=()=>{if(!$('gallery').open)$('room')?.pause()}
 const track=step=>{try{window.myLineBridge?.track?.(step)}catch{}}
 let proofRequest,proofBlob
 function invalidate(){
@@ -225,7 +290,12 @@ function screen(step){
   const ids=['start','choose','edit']
   if(step!==3)$(step===1?'search':'choose').insertBefore($('alert'),step===1?$('go'):$('cards'))
   ids.forEach((id,i)=>{$(id).hidden=i+1!==step})
-  document.querySelectorAll('#myline nav span').forEach((el,i)=>el.classList.toggle('active',i+1===step))
+  $('myline').dataset.step=step
+  document.querySelectorAll('#myline nav span').forEach((el,i)=>{
+    el.classList.toggle('active',i+1===step)
+    if(i+1===step)el.setAttribute('aria-current','step')
+    else el.removeAttribute('aria-current')
+  })
   $('title').textContent=t[ids[step-1]]
   $('title').focus({preventScroll:true})
   scrollTo(0,0)

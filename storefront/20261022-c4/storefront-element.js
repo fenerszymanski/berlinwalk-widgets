@@ -49,7 +49,8 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    if (['design2.js','storefront.css'].includes(value)) return new URL(value+'?v=four-20261216-v1',base).href;
+    if (value==='design2.js') return new URL(value+'?v=myline-ui-20261216-v1',base).href;
+    if (value==='storefront.css') return new URL(value+'?v=four-20261216-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
     if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;
 
@@ -1736,10 +1737,10 @@
       const {myLineBridge}=await import(dir+'store-bridge.js');
       await cartSourceState.ready;
       frame.mlBridge=myLineBridge(this,cartSourceState);
-      frame.srcdoc='<html lang="'+(this.treeGerman()?'de':'en')+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js"></script></body></html>';
+      frame.srcdoc='<html lang="'+(this.treeGerman()?'de':'en')+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=myline-ui-20261216-v1"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=myline-ui-20261216-v1"></script></body></html>';
     }
     product() {
-      if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return '<iframe data-ml-frame title="My Line" style="border:0;width:100%;height:92svh"></iframe>';
+      if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return '<style>[data-ml-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{height:calc(100svh - 112px)}}</style><iframe data-ml-frame title="My Line"></iframe>';
 
       const personalizedTree=this.treeBody();if(personalizedTree)return personalizedTree;
       if(this.ysIs1979?.()&&!this.ysMod1979)return '';

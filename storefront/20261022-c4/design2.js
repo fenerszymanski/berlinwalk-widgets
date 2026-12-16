@@ -112,8 +112,8 @@ const links={"pr-zurueckbleiben-alexanderplatz":"mug-zurueckbleiben-alexanderpla
 
 
 const sections=[
- ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
- ['gifts','Gifts & prints','Geschenke & Drucke','For home or on the go','Für zu Hause und unterwegs',['tote-ein-bund-berlin','tote-zurueckbleiben-drei-punkte','mug-berliner-wochenmarkt','pr-landwehrkanal-feierabend','mug-zurueckbleiben-alexanderplatz','mug-berlin-bei-nacht','dl-landwehrkanal-feierabend']],
+ ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','my-line','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
+ ['gifts','Gifts & prints','Geschenke & Drucke','For home or on the go','Für zu Hause und unterwegs',['tote-ein-bund-berlin','my-line','tote-zurueckbleiben-drei-punkte','mug-berliner-wochenmarkt','pr-landwehrkanal-feierabend','mug-zurueckbleiben-alexanderplatz','mug-berlin-bei-nacht','dl-landwehrkanal-feierabend']],
  ['wear','Berlin clothing','Berlin zum Anziehen','T-shirts, hoodies and baby tees','Shirts, Hoodies und Babyshirts',['shirt-nachtbus-0247-premium','shirt-bitte-drei-punkte-classic','hoodie-bitte-drei-punkte-sf500','shirt-mauerpark-seite-b-premium','hoodie-berlin-uhr-sf500','shirt-currywurst-classic']],
  ['explore','Explore Berlin','Berlin entdecken','Audio walks, guides and virtual tours','Audiotouren, Reiseführer und virtuelle Touren',['gd-photo','au-wall','gd-trip-planner','gd-landmarks','gd-medieval-virtual','au-hidden']]
 ]
@@ -131,13 +131,16 @@ const productOk=(p,read)=>{if(!live(p))return false
  const row=read(p),value=row?.discountedPrice??row?.price
  return row?.visible!==false&&row?.inStock===true&&row.currency==='EUR'&&Number.isFinite(value)&&Math.round(value*100)===p.priceCents&&/^https:\/\/(www\.)?walkofberlin\.com\/(de\/)?product-page\/[^/?#]+/.test(p.productUrl)
 }
+// The same physical print belongs on both shelves. Keep its canonical group for cart and recommendation logic.
+const departmentGroup=(p,group)=>group==='gifts'&&p.id==='my-line'&&groups[key(p)]?.[1]==='personal-prints'
+ ?['gifts','prints','physical']:groups[key(p)]
 function departmentItems(products,group,filter,read){
  const definition=sections.find(s=>s[0]===group)
  if(!definition)return []
  const order=definition[5],rank=p=>order.includes(p.id)?order.indexOf(p.id):1e5
  const seen=new Set()
  return products.filter(p=>{
-  const id=key(p),pair=groups[id]
+  const id=key(p),pair=departmentGroup(p,group)
   if(p.id==='au-christmas-mitte'&&!filter||pair?.[0]!==group||filter&&pair[1]!==filter||!productOk(p,read)||seen.has(id))return false
   seen.add(id);return true
  }).sort((a,b)=>rank(a)-rank(b))
@@ -190,7 +193,7 @@ function attach(P,esc,designCards){
    if(/^ys(1979)?-(framed|canvas)$/.test(p.id)&&available.some(parent=>parent.id===p.id.replace(/-(framed|canvas)$/,'')))return false
    return true
   })
-  const sub=new Set(full.map(p=>groups[key(p)][1])),limit=this.fourLimit||8
+  const sub=new Set(full.map(p=>departmentGroup(p,sel)[1])),limit=this.fourLimit||8
   const filters=['',...Object.keys(shelves).filter(k=>sub.has(k))].map(k=>`<button type="button" data-four-shelf="${k}" aria-pressed="${filter===k}">${esc(k?shelves[k][Number(de)]:de?'Alle':'All')}</button>`).join('')
   return `<section class="wrap four-home bw-raw" aria-label="${de?'Sortiment':'Shop by category'}"><div class="four-nav">${buttons}</div><div id="bw-four-panel" ${full.length?'':'hidden'}><div class="four-filters">${filters}</div><div class="grid category-grid d2-grid">${departmentCards(this.d2themeCards({items:active.slice(0,limit)}))}</div>${active.length>limit?'<button type="button" data-four-more>'+ (de?'Mehr anzeigen':'Show more')+'</button>':''}</div></section>`
  }
@@ -450,6 +453,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const twin=poster?model?.getTwin(product):null;
   const typeLine=this.d2text(p.typeLine||'');
   const type=product.apparelKind==='hoodie'?this.cardType(product,model)
+   :product.id==='my-line'?(this.campaignGerman()?'Personalisierter Streckendruck':'Personalised route print')
    :poster?(product.id==='berlin-tree-poster'?displayName(this.campaignGerman()?'Gerahmter Druck':'Framed print'):this.d2text(twin?'Printed / Digital':isDigital(product)?'Digital file':'Printed poster'))
    :this.d2explore(product)?typeLine.replace(/ · ENGLISCH$/,''):typeLine;
   const art={...p,imageFit:product.source==='external'||poster?'contain':p.imageFit};
@@ -494,6 +498,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const products=[['ys',streetLabel],['ys1979',streetLabel],['yshouse','Find your house'],['dein-berlin-2027','Make your calendar']];
   const live=id=>model.products.some(p=>p.id===id&&!p.unavailable&&p.priceCents>0&&p.productUrl);
   if(live('berlin-street-sign'))products.push(['berlin-street-sign',de?'Schild gestalten':'Design your sign']);
+  if(live('my-line'))products.push(['my-line',de?'Strecke gestalten':'Design your route']);
   const count=products.filter(([id])=>live(id)).length;
   const style=count===4?`<style>
    @media(max-width:740px){:host([design2]) .d2-personal-grid.d2-personal-four{grid-auto-rows:1fr}}
@@ -504,15 +509,15 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const cards=products.map(([id,label])=>{
    const p=model.products.find(item=>item.id===id);
    if(!p||!live(id))return '';
-   const names={ys:de?'Deine Straße um 1928':'Your street in 1928',ys1979:de?'West-Berlin 1979':'West Berlin in 1979',yshouse:de?'Dein Haus im Wandel':'Your house over time','berlin-street-sign':de?'Dein Straßenschild':'Your street sign'};
-   const captions={ys:de?'Deine Adresse damals und heute':'Your address then and now',ys1979:de?'Deine Straße aus der Luft':'Your street from above',yshouse:de?'Ein Haus, vier Aufnahmen':'One house, four images','berlin-street-sign':de?'Dein Name auf Aluminium':'Your name on aluminium'};
+   const names={'my-line':'My Line',ys:de?'Deine Straße um 1928':'Your street in 1928',ys1979:de?'West-Berlin 1979':'West Berlin in 1979',yshouse:de?'Dein Haus im Wandel':'Your house over time','berlin-street-sign':de?'Dein Straßenschild':'Your street sign'};
+   const captions={'my-line':de?'Dein Weg durch Berlin als Druck':'Your Berlin route in print',ys:de?'Deine Adresse damals und heute':'Your address then and now',ys1979:de?'Deine Straße aus der Luft':'Your street from above',yshouse:de?'Ein Haus, vier Aufnahmen':'One house, four images','berlin-street-sign':de?'Dein Name auf Aluminium':'Your name on aluminium'};
    const item=this.d2product(p),href=esc(item.productUrl);
    const img=this.image(id==='dein-berlin-2027'?{...item,image:'design2/calendar-cover.webp?v=1'}:id==='yshouse'?{...item,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:item);   // the 3:4 sample print, not the square card picture
    const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
    return `<article class="d2-personal-card bw-raw" data-product="${esc(id)}">
     <a class="d2-sample" href="${href}"><img src="${esc(img)}"${this.cardSrcset?.(img)||''} alt="${esc(item.alt||item.name)}" width="600" height="600" loading="lazy"></a>
     <div><h2><a href="${href}">${esc(names[id]||item.name)}</a></h2><p>${esc(captions[id]||item.place)}</p>
-     <span class="price">${price}</span><a class="outline" href="${href}">${esc(id==='berlin-street-sign'?label:this.d2text(label))}</a>
+     <span class="price">${price}</span><a class="outline" href="${href}">${esc(id==='berlin-street-sign'||id==='my-line'?label:this.d2text(label))}</a>
     </div>
    </article>`;
   }).join('');
@@ -857,7 +862,12 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    return row?.visible!==false&&row?.inStock===true&&row.currency==='EUR'&&p.currency===row.currency&&Number.isFinite(price)&&price>0&&
     Number.isSafeInteger(p.priceCents)&&p.priceCents>0&&/^https:\/\/(?:www\.)?walkofberlin\.com\/(?:de\/)?product-page\/[^/?#]+/.test(p.productUrl);
   };
-  return HOME_THEMES.map(t=>({...t,items:t.ids.map(id=>products.get(id)).filter(eligible)})).filter(t=>t.items.length);
+  const line=model.products.find(p=>p.id==='my-line');
+  return HOME_THEMES.map(t=>{
+   const items=t.ids.map(id=>products.get(id)).filter(eligible);
+   if((t.key==='bahn'||t.key==='mein')&&eligible(line)&&!items.includes(line))items.unshift(line);
+   return {...t,items:items.slice(0,6)};
+  }).filter(t=>t.items.length);
  };
  P.d2themeCards=function(theme){
   return theme.items.map(p=>this.card(p.id==='berlin-tree-poster'?this.d2treeCard(p):
