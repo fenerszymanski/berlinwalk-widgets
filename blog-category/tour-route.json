@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T09:33:44.227Z",
+ "updatedAt": "2026-12-16T09:51:55.559Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "tour-route",
  "categoryId": "f9b304de-4490-4535-b9e9-64b8f2ff63b0",
@@ -195,7 +195,7 @@
      "minutes": 4,
      "alt": "Ancient mosaic of a striding lion in beige and orange on a blue brick background. Decorative patterns above. Historic and vibrant.",
      "thumb": "https://static.wixstatic.com/media/5a08a3_6cde1d163a1e499b882d8c86fe340505~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "The Pergamon Museum in Berlin is completely closed for renovation until at least 4 June 2027.",
+     "line": "The Pergamon Museum in Berlin is closed for renovation until 4 June 2027.",
      "tool": "berlin-museum-closure-timeline"
     },
     {
