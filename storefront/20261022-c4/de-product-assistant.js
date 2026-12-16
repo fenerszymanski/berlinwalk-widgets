@@ -57,21 +57,17 @@ function liveDeliveryNote({ family, format, deliveryRoutes }) {
       const res = estimate(productStub, { format }, deliveryRoutes);
       if (res && !res.expired && !res.digital && !res.unsupported) {
         const range = dateRange(res.earliest, res.latest, true);
-        const xmas = res.christmas
-          ? (format === 'framed' || format === 'canvas'
-              ? 'Richtwert für Weihnachten in Deutschland: Bestellung bis 8. Dezember (Schätzung, keine Garantie).'
-              : 'Richtwert für Weihnachten in Deutschland: Bestellung bis 15. Dezember (Schätzung, keine Garantie).')
-          : 'Eine Lieferung vor Weihnachten wird laut aktueller Laufzeit nicht mehr erwartet (nur unverbindliche Schätzung).';
-        return `Aktuelle Schätzung für Deutschland: ${range}. ${xmas} Versand nach DE ist kostenlos.`;
+        // 16 Dec 2026 (Yusuf: "başka noel izi varsa siteden kaldıralım"): no Christmas sentence after the season.
+        return `Aktuelle Schätzung für Deutschland: ${range} (unverbindliche Schätzung). Versand nach DE ist kostenlos.`;
       }
     } catch {
       // Fall through to deterministic copy
     }
   }
   if (format === 'framed' || format === 'canvas') {
-    return 'Geschätzte Lieferzeit in Deutschland: ca. 5–8 Werktage. Weihnachtsschätzung DE: bis 8. Dezember bestellen (keine Garantie). Kostenloser Versand.';
+    return 'Geschätzte Lieferzeit in Deutschland: ca. 5–8 Werktage (keine Garantie). Kostenloser Versand.';
   }
-  return 'Geschätzte Lieferzeit in Deutschland: ca. 3–5 Werktage. Weihnachtsschätzung DE: bis 15. Dezember bestellen (keine Garantie). Kostenloser Versand.';
+  return 'Geschätzte Lieferzeit in Deutschland: ca. 3–5 Werktage (keine Garantie). Kostenloser Versand.';
 }
 
 export function buildQuickChips({ family, format, deliveryRoutes }) {
@@ -93,7 +89,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
 
   if (family === '1928') {
     return [
-      { id: '1928-delivery', label: 'Lieferzeit & Weihnachten', answerDe: deliveryAnswer },
+      { id: '1928-delivery', label: 'Lieferzeit', answerDe: deliveryAnswer },
       {
         id: '1928-sizes-prices',
         label: 'Größen, Farben & Preise',
@@ -118,7 +114,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         answerDe:
           'Die Mai-1979-Befliegung deckt ganz West-Berlin sowie einen schmalen Streifen von Ost-Berlin direkt an der Mauer (z. B. Pariser Platz) ab. Weiter östlich gibt es kein 1979-Foto – dort passt mein berlinweites 1928-Poster.',
       },
-      { id: '1979-delivery', label: 'Lieferzeit & Weihnachten', answerDe: deliveryAnswer },
+      { id: '1979-delivery', label: 'Lieferzeit', answerDe: deliveryAnswer },
       {
         id: '1979-sizes-themes',
         label: 'Größen, Farbthemes & Preise',
@@ -143,7 +139,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         answerDe:
           'Die 1945-Schadenskarte umfasst ein ca. 13 × 10 km großes Innenstadt-Blatt (grob S-Bahn-Ring außer Ostende um Ostkreuz, plus Westend und ein Randstreifen im Norden/Süden). Außerhalb davon bietet die Seite mein berlinweites 1928-Poster an.',
       },
-      { id: 'house-delivery', label: 'Lieferzeit & Weihnachten', answerDe: deliveryAnswer },
+      { id: 'house-delivery', label: 'Lieferzeit', answerDe: deliveryAnswer },
       {
         id: 'house-prices',
         label: 'Größen, Papier & Preise',
@@ -168,7 +164,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
       answerDe:
         'Jeder Baum kommt nur auf eine einzige Bestellung. Beim Hinzufügen zum Warenkorb oder per E-Mail-Merken ist er 48 Stunden reserviert; nach Kauf verschwindet er aus der Suche.',
     },
-    { id: 'tree-delivery', label: 'Lieferzeit & Weihnachten', answerDe: deliveryAnswer },
+    { id: 'tree-delivery', label: 'Lieferzeit', answerDe: deliveryAnswer },
     {
       id: 'tree-prices',
       label: 'Größe, Rahmen & Preise',

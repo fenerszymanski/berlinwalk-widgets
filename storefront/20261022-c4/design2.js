@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-focus-20261212-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=xmas-off-20261216-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
@@ -903,7 +903,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  // 8 Dec 2026: the mugs pass the same way (one colour, no variants in the live read); their card only links to the mug's page.
  const personalCard=(p,row)=>(PERSONAL_POSTERS.has(p.id)||p.group==='berlin-mugs')&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
  const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
- const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
+ // 16 Dec 2026 (Yusuf: "başka noel izi varsa siteden kaldıralım store işlerinden"): the Christmas Markets audio walk leaves the product page rows (it sat in Explore Berlin on almost every page); it stays on sale in the audio walks listing and on the Christmas-market blog posts.
+ const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.id!=='au-christmas-mitte').filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(recommendations,product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
  // 9 Dec 2026 (Yusuf: too much text everywhere): on a phone the plain 1928 page keeps ONE row of other products, "Looking for a different personalised gift?" (the Similar row); Made to hang together and Explore Berlin leave it.
  const oneRow=['ys','ys1979','yshouse'].includes(product.id)&&!!this.bwFlowActive?.();
  return [['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].filter(([kind])=>!oneRow||kind==='similar').map(([kind,title])=>{
@@ -1595,7 +1596,8 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const isYs=!!root.querySelector(at+'.ys-layout');
   const de=this.campaignGerman();
   const berlinDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const festive=berlinDate<='2026-12-26';
+  // 16 Dec 2026 (Yusuf: "başka noel izi varsa siteden kaldıralım"): the Christmas lines of the delivery card end on 15 Dec, not 26 Dec; after it the rescue row asks "Need it sooner?".
+  const festive=berlinDate<='2026-12-15';
 
   // 1979 framed and canvas in the loading view (30 Nov 2026, second pass): the finished page's card holds the two static mounted-delivery lines, so the box draws the same lines (they need no dates) instead of a grey stand-in sized by width.
   // Phone, plain 1928 page (9 Dec 2026, Yusuf: "too much text everywhere"): ONE line with the delivery estimate directly under the button, then the saving line, then a card of the payment marks and two short lines.

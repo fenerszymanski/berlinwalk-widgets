@@ -27,7 +27,11 @@
   var OFFER_IMAGES = BASE + 'blog-hero/assets/offers/';
   var GIFT_IMAGES = BASE + 'storefront/20261022-c4/assets/gift-week-';
   var COUNTER_URL = 'https://app.berlinwalk.com/api/traffic-count';
-  var CHRISTMAS_OFFER_UNTIL = Date.parse('2026-12-24T23:59:00+01:00');
+  // 16 Dec 2026 (Yusuf: "blogdaki noel kartını da kaldıralım, başka noel izi varsa siteden kaldıralım store işlerinden"): the Christmas gift card
+  // and the Christmas product box on the Christmas posts end today, not on 24 Dec; those posts fall back to their category offer. The Christmas
+  // Markets audio walk (xmas-audio) stays on the nine Christmas-market posts while the markets run (XMAS_UNTIL).
+  var CHRISTMAS_OFFER_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
+  var XMAS_PRODUCTS_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
   // Winter (Yusuf, 12 Dec 2026: "Evet, çevir"): the tour card got 0 clicks in 14 days and the walk runs on weekends only, so history
   // and route posts show the First-Day plan until this date; after it the tour band and booking card come back by themselves.
   var TOUR_OFFER_BACK_FROM = Date.parse('2027-03-01T00:00:00+01:00');
@@ -36,7 +40,7 @@
     'wall-audio': { kicker: 'BERLIN WALL AUDIO WALK · €9.90', title: 'Follow the Wall on foot, with me in your ears.', text: 'From Nordbahnhof to Mauerpark: ten outdoor stops, English audio, MP3s and a PDF route guide. Listen to a sample first.', cta: 'Listen to a sample', href: '/products/death-strip-audio-route', image: OFFER_IMAGES + 'wall-chapel-of-reconciliation-koreng-cc-by-3-de.webp', alt: 'The wooden Chapel of Reconciliation on the former death strip at Bernauer Straße', credit: { text: 'Photo: Ansgar Koreng, CC BY 3.0 DE', href: 'https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg' } },
     'first-day': { kicker: 'FIRST-DAY RESCUE PLAN · €4.99', title: 'Land in Berlin with your first hour already planned.', text: 'Transport, bags, food, one easy first stop and a backup, built for your stay, your group and your landing time.', cta: 'Build my plan', href: '/products/berlin-first-day-rescue-plan', from: true, image: OFFER_IMAGES + 'first-day-tv-tower-s-bahn_AdobeStock_281368074.webp', alt: 'An S-Bahn train crossing a brick viaduct below the TV Tower at dusk' },
     'xmas-audio': { kicker: 'CHRISTMAS MARKETS OF MITTE AUDIO WALK · €9.90', title: 'Walk the Mitte markets with me in your ears.', text: 'From Gendarmenmarkt to the World Clock: twelve English chapters, about 3.3 km, MP3s and a PDF route card with a map. Listen to the first two chapters before you buy.', cta: 'Listen to a sample', href: '/products/christmas-markets-mitte-audio-tour', image: 'https://app.berlinwalk.com/assets/christmas-markets-mitte-audio-tour/photos/french-cathedral-christmas-market-1400.webp', alt: 'The Christmas market at Gendarmenmarkt at dusk, with a lit church tower and a Christmas tree' },
-    gifts: { kicker: 'BERLIN CHRISTMAS GIFTS', title: 'A Berlin gift for someone who loves the city.', text: 'Their street from above in 1928, Berlin posters, hoodies, the 2027 calendar and my audio walks.', cta: 'See the gifts', href: '/gifts', image: GIFT_IMAGES + 'gifts.webp', alt: 'A framed 1928 street print beside gift wrap' },
+    gifts: { kicker: 'BERLIN GIFTS', title: 'A Berlin gift for someone who loves the city.', text: 'Their street from above in 1928, Berlin posters, hoodies, mugs and my audio walks.', cta: 'See the gifts', href: '/category/berlin-gifts', image: GIFT_IMAGES + 'gifts.webp', alt: 'A framed 1928 street print beside gift wrap' },
     'street-1928': { kicker: 'YOUR STREET IN 1928', title: 'See your Berlin street from above, almost a hundred years ago.', text: 'Type your Berlin address and see your street from above in 1928, with the same spot today right below it. A personalised print for your wall.', cta: 'Find my street', href: '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm', image: GIFT_IMAGES + '1928.webp', alt: 'A 1928 street print in a wooden frame on a dark green wall' },
     sprueche: { kicker: 'BERLINER SPRÜCHE', title: 'Wear the German you hear every day in Berlin.', text: 'Zurückbleiben bitte, Mit Karte bitte, Zug fällt aus, Pfand: Berlin sayings on T-shirts, hoodies and tote bags.', cta: 'See the sayings', href: '/category/berliner-sprueche', image: 'https://static.wixstatic.com/media/5a08a3_e9620aafceeb4265a3defe7fc5325b16~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'Someone in a black Zug fällt aus hoodie on a train platform bench' },
     posters: { kicker: 'BERLIN EVERYDAY POSTERS', title: 'The Späti, the Currywurst, the U-Bahn: Berlin for your wall.', text: 'Everyday Berlin as art prints, from the Späti at night to the Currywurst stand. Printed posters or printable downloads.', cta: 'See the posters', href: '/category/berlin-everyday-posters', image: GIFT_IMAGES + 'poster.webp', alt: 'The Späti poster in a wooden frame on a light wall' },
@@ -959,6 +963,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-bw-date-check-card],[data-bw-leadform],[data-bw-tourcta]'), function (node) {
       if (node.style.getPropertyValue('display') !== 'none') node.style.setProperty('display', 'none', 'important');
     });
+    if (Date.now() > XMAS_PRODUCTS_UNTIL) return offerIdFor(post);
     return 'xmas-products-' + state.xmasShip.bucket;
   }
 
@@ -1008,6 +1013,6 @@
     });
     state.observer.observe(document.documentElement, { childList: true, subtree: true });
   }
-  window.BWBlogOffers = { idFor: offerIdFor, offers: OFFERS, xmasPost: xmasPost, readerCountry: readerCountry, xmasShipping: xmasShipping };
+  window.BWBlogOffers = { idFor: offerIdFor, offers: OFFERS, xmasPost: xmasPost, xmasProducts: function () { return Date.now() <= XMAS_PRODUCTS_UNTIL; }, readerCountry: readerCountry, xmasShipping: xmasShipping };
   boot();
 })();
