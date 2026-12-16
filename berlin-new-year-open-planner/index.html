@@ -256,7 +256,8 @@
   function verdict(p) {
     var a = hoursOn(p, 31), b = hoursOn(p, 1);
     if (p.pts) return '31 Dec: <b>' + a + '</b>. 1 Jan: <b>' + b + '</b>.';
-    if (a === 'closed' && b === 'closed') return 'Shut on both days. Save it for 2 January.';
+    if (p.id === 'pergamon-main') return 'Closed for renovation. Partial reopening: <b>4 June 2027</b>. Das Panorama is a separate exhibition.';
+    if (a === 'closed' && b === 'closed') return 'Shut on both days. Check the venue’s calendar for its next opening.';
     if (a === 'closed') return 'Shut on 31 Dec. Go on <b>1 Jan, ' + b + '</b>.';
     if (b === 'closed') return '<b>31 Dec, ' + a + '</b>. Shut on 1 Jan.';
     return '31 Dec <b>' + a + '</b>, 1 Jan <b>' + b + '</b>.';
@@ -273,11 +274,11 @@
           return '<li><span>' + p.name + ': ' + verdict(p) + '</span><button class="drop" type="button" data-remove="' + id + '">Remove</button></li>';
         }).join('') + '</ul>';
     }
-    var shut31 = picked.filter(function (id) { var p = byId[id]; return !p.pts && !p.d31.length; }).length;
+    var shut31 = picked.filter(function (id) { var p = byId[id]; return !p.pts && !p.d31.length && p.d1.length; }).length;
     var move = document.getElementById('move');
     move.innerHTML = shut31
-      ? '<b>My move:</b> put the places that are shut on 31 December into the afternoon of 1 January, from noon. The morning after is the quietest stretch of the whole year in Mitte.'
-      : '<b>My move:</b> do the museums before 16:00 on the 31st, eat early, and be where you want to stand by 23:00. On the 1st, nothing opens before noon that is worth getting up for.';
+      ? '<b>My move:</b> save the places that reopen on 1 January for that afternoon. The morning after is the quietest stretch of the whole year in Mitte.'
+      : '<b>My move:</b> check closing times before visiting a museum on 31 December. On 1 January, many state museums open at noon; check the times for each stop.';
   }
 
   function renderAll() { renderStage(); renderPlot(); renderPlan(); }
