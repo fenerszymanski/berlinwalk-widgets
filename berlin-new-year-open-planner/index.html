@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin New Year Open-Hours Planner</title>
-<meta name="description" content="Step through 31 December and 1 January in Berlin, add the museums, markets and sights you want, and see their real opening hours drawn on one 38-hour timeline next to the shops, the fireworks window and the Brandenburg Gate party.">
+<meta name="description" content="Step through 31 December and 1 January in Berlin, add the museums, markets and sights you want, and see their real opening hours drawn on one 38-hour timeline next to the shops, the Brandenburg Gate party.">
 <link rel="stylesheet" href="../css/brand.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,7 +78,7 @@
   <div class="np-head">
     <span class="kick">31 Dec to 1 Jan</span>
     <h1>Berlin New Year open-hours planner</h1>
-    <p>Step through the two days, add the places you want, and they land on one timeline next to the shops, the fireworks window and the party at the Brandenburg Gate. Hours checked on 16 December 2026 on each venue's own page.</p>
+    <p>Step through the two days, add the places you want, and they land on one timeline next to the shops and the party at the Brandenburg Gate. Hours checked on 16 December 2026 on each venue's own page.</p>
   </div>
   <div class="body">
     <div class="box">
@@ -96,13 +96,12 @@
         <span><i style="background:#1B5E20"></i>open</span>
         <span><i style="background:#e0b800"></i>ticketed event</span>
         <span><i style="background:#9cc79c"></i>check the day</span>
-        <span><i style="background:#E63946;opacity:.8"></i>fireworks allowed</span>
         <span><i style="background:#FFE600;border:1px solid #1f2a2e;transform:rotate(45deg);width:10px"></i>start time</span>
       </div>
     </div>
     <div class="plan" id="plan"></div>
     <p class="move" id="move"></p>
-    <p class="src">Sources: the holiday pages of the Staatliche Museen zu Berlin, Humboldt Forum, Deutsches Historisches Museum, Stiftung Berliner Mauer, Haus der Geschichte (Tr&auml;nenpalast), Zoo Berlin, Berliner Fernsehturm, Kulturprojekte Berlin (Yeah 27!), the Neujahrslauf organiser and the market operators. Hours can change at short notice, so check the one place your day depends on.</p>
+    <p class="src">Sources: the holiday pages of the Staatliche Museen zu Berlin, Humboldt Forum, Deutsches Historisches Museum, Stiftung Berliner Mauer, Haus der Geschichte (Tr&auml;nenpalast), Zoo Berlin, Berliner Fernsehturm, Kulturprojekte Berlin (Yeah 27!), the Neujahrslauf organiser and the market operators. Hours can change at short notice, so check the one place your day depends on. For fireworks, check <a href="https://www.berlin.de/polizei/aufgaben/praevention/artikel.1375537.php" target="_blank" rel="noopener">Berlin Police’s New Year’s Eve guidance</a> and your borough’s rules.</p>
   </div>
 </div>
 <script>
@@ -110,24 +109,26 @@
   // Hours are counted from 31 December 00:00, so 1 January 12:00 is 36.
   var X0 = 8, X1 = 46;
   var STAGES = [
-    { title: '31 December, by day', hint: 'Shops may open as on any working day, but many close early. Six state museums open, most only until 16:00. Pergamon, the Altes Museum and the Bode-Museum stay shut.', day: 31 },
-    { title: 'New Year’s Eve, from dusk', hint: 'Fireworks become legal at 18:00. The party at the Brandenburg Gate needs a free personal ticket and photo ID. Three markets keep going into the night.', day: 31 },
-    { title: '1 January, the holiday', hint: 'Shops are shut, apart from station shops. Every state museum opens at noon. The New Year’s run starts at Pariser Platz at 12:00.', day: 1 }
+    { title: '31 December, by day', hint: 'Shops may open as on any working day, but many close early. Six state museums open, most only until 16:00. Das Panorama, the Altes Museum and the Bode-Museum stay shut. The main Pergamonmuseum is closed for renovation.', day: 31 },
+    { title: 'New Year’s Eve, from dusk', hint: 'Private fireworks rules vary by borough and type. The party at the Brandenburg Gate needs a free personal ticket and photo ID. Several markets keep going into the evening.', day: 31 },
+    { title: '1 January, the holiday', hint: 'Ordinary shops are shut; some station shops open. Many state museums open at noon, but the main Pergamonmuseum is still closed. The New Year’s run starts at Pariser Platz at 12:00.', day: 1 }
   ];
   var PLACES = [
     { id: 'neues', st: [0, 2], name: 'Neues Museum', d31: [[10, 16]], d1: [[36, 42]] },
     { id: 'ang', st: [0, 2], name: 'Alte Nationalgalerie', d31: [[10, 16]], d1: [[36, 42]] },
     { id: 'nng', st: [0, 2], name: 'Neue Nationalgalerie', d31: [[10, 18]], d1: [[36, 42]] },
     { id: 'gg', st: [0, 2], name: 'Gemäldegalerie', d31: [[10, 16]], d1: [[36, 42]] },
-    { id: 'hbf', st: [0], name: 'Hamburger Bahnhof', d31: [[10, 16]], d1: [[36, 42]] },
-    { id: 'pergamon', st: [0, 2], name: 'Pergamonmuseum. Das Panorama', d31: [], d1: [[36, 42]] },
+    { id: 'hbf', st: [0, 2], name: 'Hamburger Bahnhof', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'jsg', st: [0, 2], name: 'James-Simon-Galerie (Genghis Khan)', d31: [[10, 16]], d1: [[36, 42]] },
+    { id: 'pergamon', st: [0, 2], name: 'Das Panorama (separate exhibition)', d31: [], d1: [[36, 42]] },
+    { id: 'pergamon-main', st: [0, 2], name: 'Pergamonmuseum (main building)', note: 'partial reopening 4 June 2027', d31: [], d1: [] },
     { id: 'altes', st: [0, 2], name: 'Altes Museum', d31: [], d1: [[36, 42]] },
     { id: 'bode', st: [0, 2], name: 'Bode-Museum', d31: [], d1: [[36, 42]] },
     { id: 'hf', st: [0, 2], name: 'Humboldt Forum', d31: [[10.5, 16]], d1: [[36, 42.5]] },
     { id: 'dhm', st: [0, 2], name: 'German Historical Museum', d31: [[10, 14]], d1: [[36, 42]] },
     { id: 'jmb', st: [0, 2], name: 'Jewish Museum', d31: [[10, 18]], d1: [[34, 42]] },
     { id: 'ddr', st: [0, 2], name: 'DDR Museum', d31: [[9, 16]], d1: [[33, 45]] },
-    { id: 'reich', st: [0, 2], name: 'Reichstag dome', note: 'free, register first', d31: [[8, 16]], d1: [[32, 46]] },
+    { id: 'reich', st: [0, 2], name: 'Reichstag dome', note: 'free registration; last entry 14:30 on 31 Dec', d31: [[8, 16]], d1: [[32, 46]] },
     { id: 'tv', st: [0, 1, 2], name: 'TV Tower', note: 'evening = dinner event', d31: [[10, 19.5, 'check'], [19.5, 25, 'tick']], d1: [[34, 46, 'check']] },
     { id: 'zoo', st: [0, 2], name: 'Zoo Berlin', d31: [[9, 16.5]], d1: [[33, 40.5]] },
     { id: 'mm', st: [0, 2], name: 'Checkpoint Charlie Museum', d31: [[10, 20]], d1: [[34, 44]] },
@@ -149,7 +150,7 @@
   var byId = {};
   PLACES.forEach(function (p) { byId[p.id] = p; });
   var stageIndex = 0;
-  var picked = ['neues', 'pergamon'];
+  var picked = ['neues', 'pergamon-main'];
 
   function hh(h) {
     var d = ((h % 24) + 24) % 24, m = Math.round((d - Math.floor(d)) * 60);
@@ -202,8 +203,7 @@
     // On a phone the label sits on its own line above the bar; on a wide screen it sits left of it.
     var L = narrow ? 6 : 236, R = 14, top = 40, rh = narrow ? 42 : 32, by = narrow ? 18 : 6, bh = narrow ? 16 : 18;
     var lanes = [
-      { name: 'Shops: may open all day on 31 Dec', short: 'Shops (31 Dec all day)', bars: [[8, 24, 'check']] },
-      { name: 'Fireworks allowed 18:00 to 07:00', short: 'Fireworks 18:00 to 07:00', bars: [[18, 31, 'fire']] }
+      { name: 'Shops: may open all day on 31 Dec', short: 'Shops (31 Dec all day)', bars: [[8, 24, 'check']] }
     ];
     var rows = picked.map(function (id) { return byId[id]; });
     var H = top + (lanes.length + Math.max(rows.length, 1)) * rh + 26;
