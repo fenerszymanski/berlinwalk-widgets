@@ -71,7 +71,7 @@ ${stops.map(k=>`<div class="field"><label for="${k}">${t[k]}<small id="${k}Missi
 <input id="${k}" role="combobox" aria-controls="${k}List" aria-expanded="false" aria-autocomplete="list" maxlength="100" placeholder="${t.placeholder}">
 <div class="results" role="listbox" aria-label="${t[k]}" id="${k}List"></div></div>`).join('')}
 <div id="alert" role="alert"></div><button disabled class="primary" id="go">${t.go} →</button></form>
-<p class="fine">${t.schedule}</p></div>
+</div>
 <details id="gallery"><summary>${de?'Formate und Lieferung':'Formats and delivery'}${'alu-a4' in prices?(de?' · Video':' · Video'):''}</summary>
 ${Object.keys(prices).map(id=>`<p><strong>${t.formats[id][0]} · ${t.formats[id][1]}</strong><br>${t.formats[id][2]}</p>`).join('')}
 <p>${t.delivery}</p>
@@ -114,9 +114,20 @@ ${Object.keys(prices).map(id=>{
 
 </div>
 </section>
+<div id="productInfo">
+<details id="safety">
+<summary>${de?'Produktsicherheit und Anbieter':'Product safety and seller'}</summary>
+<p>${t.gpsr}</p>
+</details>
+<details id="dataNotes">
+<summary>${de?'Quellen':'Sources'} · VBB &amp; © OpenStreetMap</summary>
+<p>${t.schedule}</p>
+<p>${t.credits}</p>
+<a target="_top" href="https://walkofberlin.com/sources?post=my-line">${de?'Quellen und Lizenzen':'Sources and licences'}</a>
+</details>
+</div>
 </main>
 <dialog id="photoView"><button id="closePhoto">${t.close} ×</button><img id="photoDetail" alt=""></dialog>
-<footer><strong>${t.site}</strong><p>${t.credits} <a target="_top" href="https://walkofberlin.com/sources?post=my-line">${de?'Quellen':'Sources'}</a></p><p>${t.gpsr}</p></footer>
 <dialog id="large"><button id="close">${t.close} ×</button><img id="full" alt="${t.edit}"></dialog>`
 // Paint the actual gallery, title and available prices while Wix hydrates.
 // Do not focus, restore a private draft, or accept input on a disposable host.

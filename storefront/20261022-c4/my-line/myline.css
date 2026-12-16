@@ -5,15 +5,15 @@
 [hidden]{display:none!important}
 body{margin:0;background:#fafaf5;color:#2b3128;font:16px/1.5 Space,sans-serif;--green:#123d18;--yellow:#ffe600;--line:#c9ccc2;--muted:#5a6455}
 #myline{max-width:1120px;padding:0 20px;margin:auto;overflow-wrap:anywhere}
-nav,footer{display:flex;align-items:center;justify-content:space-between;color:var(--green)}
-nav,small,footer strong{font:13px/1.5 Plex,monospace}
+nav{display:flex;align-items:center;justify-content:space-between;color:var(--green)}
+nav,small{font:13px/1.5 Plex,monospace}
 nav{margin:24px 0 16px;gap:6px;color:var(--muted);font-size:13px}
 nav span{padding:0 0 7px;border-bottom:4px solid #e2e2da;flex:1}
 nav .active{border-color:var(--green);color:var(--green)}
 main{min-height:60vh}
 h1{font:400 clamp(38px,5vw,62px)/1.1 Wobby,Fraunces;color:var(--green);margin:24px 0 18px;outline:none}
 p{margin:0 0 18px}
-.fine,footer,#warnings, #settings>div p{font-size:14px;color:var(--muted)}
+.fine,#warnings, #settings>div p{font-size:14px;color:var(--muted)}
 button,input{font:inherit;color:var(--green);min-height:46px}
 button{cursor:pointer;font-weight:700}
 button{border:1.5px solid var(--green);background:transparent;border-radius:32px;padding:9px 18px}
@@ -66,8 +66,6 @@ aside p:last-child{margin-bottom:0}
 dialog{background:#fafaf5;border:none;width:min(100%,800px);padding:10px}
 dialog button{position:sticky;top:0;background:#fafaf5;margin-bottom:10px}
 dialog::backdrop{background:#123d18ad}
-footer{display:block;border-top:1px solid var(--line);margin:38px 0;padding-top:20px}
-footer a{color:var(--muted);display:block;padding:10px 0;font-size:13px;min-height:44px;text-underline-offset:3px}
 @media(min-width:901px){
  #myline{padding:0 36px}
  nav{max-width:510px;margin-top:36px}
@@ -101,7 +99,6 @@ input[type=checkbox]:before{content:'';width:20px;height:20px;border:2px solid c
 input[type=checkbox]:checked:before{content:'✓';background:var(--green);border-color:var(--green);color:white}
 input[type=checkbox]:disabled:before{border-color:var(--muted);border-style:dashed}
 input[type=checkbox]:disabled:checked:before{background:var(--muted);border-style:solid}
-footer p{max-width:80ch;text-wrap:balance;margin-top:8px}
 #mini{display:none}
 @media(max-width:900px){
  #myline{max-width:590px}
@@ -188,7 +185,7 @@ dialog button{position:static}
 /* My Line shares the store header outside this frame. */
 #myline{max-width:1280px;padding:28px 32px 0}
 #myline main{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
-#myline[data-step="1"] main{grid-template-areas:"heading" "overview" "steps" "entry" "details"}
+#myline[data-step="1"] main{grid-template-areas:"heading" "overview" "steps" "entry" "details" "info"}
 #start{display:contents}
 .heading{grid-area:heading}
 .kicker,.pricing dt,nav{font:12px/1.45 Plex,monospace;color:var(--muted)}
@@ -204,7 +201,7 @@ nav{grid-area:steps;max-width:none;gap:8px;margin:24px 0 18px;font-size:13px}
 nav span{display:flex;align-items:center;gap:7px;padding:0 0 7px;border-width:2px}
 nav i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8e9df;font:600 13px Space,sans-serif}
 nav .active i{background:var(--green);color:white}
-#myline:not([data-step="1"]) main{grid-template-areas:"steps" "back" "heading" "content"}
+#myline:not([data-step="1"]) main{grid-template-areas:"steps" "back" "heading" "content" "info"}
 #myline:not([data-step="1"]) nav{margin:0 0 10px;max-width:560px}
 #back{grid-area:back;justify-self:start;margin:0 0 8px;padding:0 5px}
 #choose,#edit{grid-area:content;min-width:0;margin-top:8px}
@@ -228,20 +225,30 @@ nav .active i{background:var(--green);color:white}
 #photoLabel{margin:10px 0 0;text-transform:none;font:14px/1.4 Space,sans-serif;color:var(--muted)}
 #photoView{border-radius:8px}
 #photoDetail{max-height:calc(94dvh - 82px);object-fit:contain}
-#gallery{grid-area:details;align-self:start;font-size:15px;color:var(--green);border-block:1px solid var(--line);margin:22px 0 0}
-#gallery summary{padding:14px 0;font-weight:650;cursor:pointer}
+#gallery{grid-area:details;align-self:start;margin:6px 0 0;border-top:1px solid var(--line)}
+#productInfo{grid-area:info;align-self:start;min-width:0;margin:0 0 22px}
+#myline:not([data-step="1"]) #productInfo{margin-top:22px;border-top:1px solid var(--line)}
+#gallery,#productInfo details{font-size:15px;color:var(--green);border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:11px 0;font-weight:650;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;margin:0 4px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+details[open]>summary::after{background-size:100% 2px,0 0}
+summary:focus-visible,#productInfo a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 #gallery[open]{padding-bottom:14px}
-#gallery p{margin:0 0 12px}
+#gallery p,#productInfo p{margin:0 0 12px}
+#productInfo p{max-width:76ch;color:var(--muted);text-wrap:pretty}
+#productInfo a{color:var(--green);text-underline-offset:3px}
+#dataNotes>a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 6px}
 .room{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .room>*{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}
 @media(min-width:901px){
- #myline[data-step="1"] main{grid-template-areas:"media heading" "media overview" "media steps" "media entry" "media details";grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:4%}
+ #myline[data-step="1"] main{grid-template-areas:"media heading" "media overview" "media steps" "media entry" "media details" "media info";grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:4%}
  #start figure{position:sticky;top:18px}
  #photoLabel{padding-left:calc(clamp(62px,5.7vw,85px) + 16px)}
 }
 @media(max-width:900px){
  #myline{padding:16px 18px 0;max-width:650px}
- #myline[data-step="1"] main{grid-template-areas:"media" "heading" "overview" "steps" "entry" "details"}
+ #myline[data-step="1"] main{grid-template-areas:"media" "heading" "overview" "steps" "entry" "details" "info"}
  .showcase{grid-template-columns:clamp(46px,13vw,68px) minmax(0,1fr);gap:12px;max-width:440px;margin:auto}
  .thumbs{gap:7px}
  #photoLabel{margin:6px 0 14px;font-size:13px}
@@ -254,7 +261,6 @@ nav .active i{background:var(--green);color:white}
  .pricing dd{font-size:22px}
  .entry h2{font-size:21px}
  nav{margin:18px 0 15px}
- footer{margin-top:24px}
 }
 @media(max-width:365px){
  #myline{padding:12px 12px 0}

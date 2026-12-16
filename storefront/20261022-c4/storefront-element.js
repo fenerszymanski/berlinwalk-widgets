@@ -1793,7 +1793,7 @@
       frame.mlCanOrder=()=>frame.isConnected&&this.revealed&&!this.hidden&&!this.error&&
         this.context.mode==='product'&&this.productViewId()===LINE_ID&&
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
-      frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=myline-fast-20261216-v1"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=myline-fast-20261216-v1"></script></body></html>';
+      frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=myline-info-20261216-v1"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=myline-info-20261216-v1"></script></body></html>';
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
