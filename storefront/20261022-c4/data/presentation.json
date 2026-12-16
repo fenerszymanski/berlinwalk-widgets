@@ -16065,5 +16065,21 @@
       },
       "providerFirst": true
     }
+  },
+  {
+    "id": "my-line",
+    "wixProductId": "958159e0-f5ce-4614-822f-b8615c664a45",
+    "name": "My Line",
+    "place": "Berlin",
+    "image": "my-line.jpg",
+    "alt": "Berlin route in a wooden frame",
+    "typeLine": "PERSONALISED ROUTE PRINT",
+    "group": "my-line-personalised",
+    "gallery": [
+      {
+        "image": "my-line.jpg",
+        "alt": "Berlin route in a wooden frame"
+      }
+    ]
   }
 ]

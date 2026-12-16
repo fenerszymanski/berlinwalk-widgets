@@ -49,6 +49,8 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;
+
     // 16 Dec 2026 (Yusuf: "Evet, aç"): the 1928 phone flow paints the picture mail form open from the start. The two files this change touched take one key, in front of every older key.
     if (['street-configurator.js', 'storefront.css'].includes(value)) {
       const mailOpenAsset = new URL(value, base);
@@ -760,7 +762,7 @@
   // yet (10 s after the page started, 2.5 s at least) and, when one comes later, the next render and the 1 s campaign timer pick it up (adoptLateData).
   const earlyStart = {}, lateOptional = {};
   const takeEarly = href => {const hit = earlyStart[href]; delete earlyStart[href]; return hit;};
-  const startupHref = path => path === 'data/presentation.json' ? new URL(path, base).href : asset(path);
+  const startupHref = path => asset(path);
   const SIZED_MEDIA_HREF = asset('data/sized-media.json');
   const optionalWait = () => new Promise(resolve => setTimeout(resolve, Math.max(2500, 10000 - (globalThis.performance?.now?.() || 0))));
   const optionalJson = (name, href, init, after) => {
@@ -790,7 +792,7 @@
   const dataTools = importStoreModule(new URL('store-data.js',base).href);
   const getResources = dataTools.then(({shareSuccessful,readStoreJson}) => shareSuccessful(() => Promise.all([
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
-    ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?new URL('data/presentation.json',base).href:asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
+    ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
     importStoreModule(new URL('../../js/store-navigation.js?v=gifts-evergreen-20261215-v1&rev=host-20261212',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
@@ -1725,7 +1727,18 @@
       const option=(item,label,note)=>item===product?`<span class="format-option" aria-current="true"><strong>${label}</strong><span>${esc(note)}</span><span class="format-price">${this.campaignPrice(item)}</span></span>`:`<a class="format-option" href="${esc(editionHref(item.productUrl))}"><strong>${label}</strong><span>${esc(note)}</span><span class="format-price">${this.campaignPrice(item)}</span></a>`;
       return `<div class="format-switch" role="group" aria-label="Format">${option(print,'Printed poster','Printed to order and shipped')}${option(file,'Digital file','Download it and print it yourself')}</div>`;
     }
+    async mountLine(){
+      const frame=this.shadowRoot.querySelector('[data-ml-frame]');
+      if(!frame||frame.mlBridge)return;
+      const dir=new URL('my-line/',base).href;
+      const {myLineBridge}=await import(dir+'store-bridge.js');
+      await cartSourceState.ready;
+      frame.mlBridge=myLineBridge(this,cartSourceState);
+      frame.srcdoc='<html lang="'+(this.treeGerman()?'de':'en')+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js"></script></body></html>';
+    }
     product() {
+      if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return '<iframe data-ml-frame title="My Line" style="border:0;width:100%;height:92svh"></iframe>';
+
       const personalizedTree=this.treeBody();if(personalizedTree)return personalizedTree;
       if(this.ysIs1979?.()&&!this.ysMod1979)return '';
       if(this.ysIsHouse?.()&&!this.ysModHouse){this.ensureYsHouse().then(()=>{if(this.isConnected&&this.ysModHouse)this.render();},()=>this.fail('YSHOUSE_UNAVAILABLE'));return '';}
@@ -2708,6 +2721,8 @@
       return `${this.skeletonBar(model,category==='all'?'all':category)}<section class="wrap intro" lang="${esc(page.lang||'de')}"><h1 class="lead">${esc(page.title)}</h1>${this.introHtml(page.text,page.lang||'de')}</section><section class="wrap shelf"><div class="grid category-grid">${cards.join('')}</div></section>`;
     }
     skeletonProduct(route,model) {
+      if(location.pathname.endsWith('/my-line'))return this.shopbar();
+
       const personalizedTree=this.treeBody(true);if(personalizedTree)return this.shopbar()+personalizedTree;
       const early=this.earlyProductHtml(route);if(early)return this.skeletonBar(model,'all')+early;
       const ysView=this.earlyYsHtml(route);if(ysView)return this.skeletonBar(model,'all')+ysView;
@@ -2830,7 +2845,7 @@
       if(open&&this.revealed)dialog.showModal();
       this.paintDrawerGoing(dialog);
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
-      this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
+      void this.mountLine();this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
     }
     deAssistantContext() {
       const route=this.skeletonRoute();

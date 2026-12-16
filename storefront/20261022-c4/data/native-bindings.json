@@ -3218,5 +3218,13 @@
       "c2c6b083-d945-41f6-b93f-828446f4e03d",
       "f6ce7197-7bf4-476e-a83e-b71707b28539"
     ]
+  },
+  {
+    "wixProductId": "958159e0-f5ce-4614-822f-b8615c664a45",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526"
+    ],
+    "nativeProductType": "physical",
+    "forceNativeCategoryIds": true
   }
 ]

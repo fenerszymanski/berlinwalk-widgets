@@ -20,7 +20,8 @@
           },
           {
             "presentationGroups": [
-              "berlin-tree-personalised"
+              "berlin-tree-personalised",
+              "my-line-personalised"
             ]
           }
         ]
@@ -33,7 +34,8 @@
           "label": "Berlin Everyday",
           "match": {
             "presentationGroups": [
-              "everyday"
+              "everyday",
+              "my-line-personalised"
             ]
           }
         },
@@ -219,7 +221,8 @@
           },
           {
             "presentationGroups": [
-              "berlin-tree-personalised"
+              "berlin-tree-personalised",
+              "my-line-personalised"
             ]
           }
         ]
