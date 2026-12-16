@@ -15705,5 +15705,51 @@
     "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
     "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 pixels at 300 ppi for 30 × 40 cm, and a printing guide. The same file fits 45 × 60 cm and 60 × 80 cm at lower resolution. No physical poster, frame or decor is included.",
     "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included"
+  },
+  {
+    "id": "dl-wittenau-watercolour",
+    "name": "Wittenau Watercolour Printable Poster",
+    "place": "Wittenau · The old village green",
+    "image": "wittenau-watercolour-fullart.jpg",
+    "alt": "Loose ink-and-wash print of the old village green of Wittenau in Berlin: tall leafy green trees, low cream cottages with terracotta roofs and a church with a slim dark spire in the distance, soft green and ochre grass beside a grey road, off-white paper sky, and the WITTENAU, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The green, the trees, the farmhouses, the church and the colours are my own interpretation as a loose ink-and-wash print, and the proportions are simplified. It is not a drawing to scale.</p><p>Place facts: Bezirksamt Reinickendorf von Berlin (berlin.de), <a href=\"https://www.berlin.de/ba-reinickendorf/ueber-den-bezirk/ortsteile/wittenau/artikel.85025.php\">Wittenau</a>, <a href=\"http://www.berlin.de/ba-reinickendorf/ueber-den-bezirk/tourismus/artikel.82885.php\">Kirche und Dorfanger in Wittenau</a> and the brochure <a href=\"https://www.berlin.de/ba-reinickendorf/service/wirtschaft/wirtschaftsfoerderung/tourismus/dorfertour_dorfkerne-in-reinickendorf.pdf\">Dorfkerne in Reinickendorf</a>; Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/Wittenau\">Wittenau</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "wittenau-watercolour-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "wittenau-watercolour-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "09d99895-be23-2dc4-5c9b-a577b8ee9abc"
+  },
+  {
+    "id": "dl-spree-art-deco",
+    "name": "Spree Art Deco Printable Poster",
+    "place": "Spree · The Stadtbahn at night",
+    "image": "spree-art-deco-fullart.jpg",
+    "alt": "Art Deco style night poster of a red-and-yellow S-Bahn train crossing a dark steel truss bridge over the Spree in Berlin, with red-brown brick arches and brick buildings with smokestacks on both banks, a symmetrical gold sunburst in a deep navy sky, the lit train windows reflected in the water, and the SPREE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The train, the bridge, the brick arches, the buildings and the gold sunburst are my own interpretation in the style of a 1920s Art Deco poster, and the proportions are simplified. It does not show one specific bridge and it is not a drawing to scale.</p><p>Place facts: Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/Berliner_Stadtbahn\">Berlin Stadtbahn</a>; S-Bahn Berlin GmbH, <a href=\"https://sbahn.berlin/aktuelles/artikel/happy-birthday-berliner-stadtbahn\">Happy Birthday, Berliner Stadtbahn!</a>; Senatsverwaltung Berlin, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011323\">Denkmaldatenbank, Stadtbahntrasse</a>; <a href=\"https://epilog.de/berliner-stadtbahn.enzyklopaedie-des-eisenbahnwesens.1912\">Enzyklopädie des Eisenbahnwesens, Berliner Stadtbahn</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "spree-art-deco-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "spree-art-deco-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc"
   }
 ]

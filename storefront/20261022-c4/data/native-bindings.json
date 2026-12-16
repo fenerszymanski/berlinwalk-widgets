@@ -3156,5 +3156,21 @@
     "nativeCategoryIds": [
       "02d24409-01f2-4b00-b24d-d762d74a4fb6"
     ]
+  },
+  {
+    "wixProductId": "09d99895-be23-2dc4-5c9b-a577b8ee9abc",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
   }
 ]
