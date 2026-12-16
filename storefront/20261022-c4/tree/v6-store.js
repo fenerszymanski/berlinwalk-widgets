@@ -136,6 +136,12 @@ export function mountV6(host,app){
     if(type==='reveal'&&ready&&Number.isFinite(e.data.y)&&e.data.y>=0&&e.data.y<=height){
       const rect=frame.getBoundingClientRect(),edge=inset();
       if(area.clientWidth<=850){
+        // A new gift step starts at its heading. This also handles a map
+        // choice made far below the fold and dismissal of the numeric keyboard.
+        if(e.data.align==='start'){
+          window.scrollBy({top:rect.top+e.data.y-edge-8,behavior:'instant'});
+          lastPosition='';schedule();return;
+        }
         const space=Math.max(165,(window.visualViewport?.height||window.innerHeight)-edge);
         const center=rect.top+e.data.y-edge-Math.min(space*.43,280);
         const end=rect.bottom-window.innerHeight+(de&&window.innerWidth>740?80:10);
