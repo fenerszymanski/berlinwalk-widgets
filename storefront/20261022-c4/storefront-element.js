@@ -49,6 +49,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
     if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;
 
     // 16 Dec 2026 (Yusuf: "Evet, aç"): the 1928 phone flow paints the picture mail form open from the start. The two files this change touched take one key, in front of every older key.
@@ -2048,11 +2049,15 @@
       if(this.ysMod?.decodeHomes && line.customText?.some(f=>f.title===this.ysMod.HOMES_CONFIG.fields.first)){
         try{const data=this.ysMod.decodeHomes(Object.fromEntries(line.customText.map(f=>[f.title,f.value])));return `<p class="meta line-custom bw-raw"><strong>${esc(data.heading)}</strong></p>`+data.homes.map((h,i)=>`<p class="meta line-custom bw-raw">${i+1}. ${esc(h.title)} · ${esc(h.area)}${h.line?' · '+esc(h.line):''}</p>`).join('');}catch{return '<p class="meta line-custom">Print details need checking.</p>'}
       }
-      const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&/^\d+ months$/.test(item.value)&&(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman())?item.value.replace(' months',' Monate'):item.value)}</span></p>`;
+      let optionLabels=null;
+      // Translate only parsed 1928 rows, keeping the native variant data intact.
+      const germanLabels={Size:'Größe',Paper:'Papier'};
+      const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(optionLabels && Object.hasOwn(optionLabels,item.title) ? optionLabels[item.title] : item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&/^\d+ months$/.test(item.value)&&(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman())?item.value.replace(' months',' Monate'):item.value)}</span></p>`;
       const details=fields.find(f=>f.title==='Print details (set by the map)'),address=fields.find(f=>f.title==='Address or place in Berlin');
       const base=this.ysMod1928, parsed=details&&base?.parsePrintDetails(String(details.value));
       if(!parsed)return fields.map(raw).join('');
       const is1979=this.isYs1979Line(line);
+      if(!is1979&&this.cartGerman?.())optionLabels=germanLabels;
       if(is1979&&!this.ysMod1979&&!this.ysLoad1979){
         this.ensureYs1979(false,true).then(()=>{if(this.isConnected)this.render();},()=>{});
       }
@@ -2239,7 +2244,7 @@
     }
     legalLinks() {if(this.legalGerman())return `<p class="legal-links bw-raw" lang="de"><a href="${LEGAL_DE.terms}" target="_blank" rel="noopener">AGB</a><a href="${LEGAL_DE.withdrawalNotice}" target="_blank" rel="noopener">Widerrufsbelehrungen und Muster-Widerrufsformular</a></p>`;return `<p class="legal-links"><a href="${LEGAL.terms}" target="_blank" rel="noopener">Store Terms</a><a href="${LEGAL.withdrawalNotice}" target="_blank" rel="noopener">Withdrawal notices and model form</a></p>`;}
     withdrawButton() {if(this.legalGerman())return `<p class="withdraw-row bw-raw" lang="de"><a class="outline withdraw-link" data-withdraw href="${LEGAL_DE.withdraw}" target="_blank" rel="noopener">Vertrag widerrufen</a></p>`;return `<p class="withdraw-row"><a class="outline withdraw-link" data-withdraw href="${LEGAL.withdraw}" target="_blank" rel="noopener">Withdraw from contract (Vertrag widerrufen)</a></p>`;}
-    guaranteeNotice() {return `<section class="eu-guarantee" aria-labelledby="eu-guarantee-title"><h3 id="eu-guarantee-title">EU legal guarantee notice</h3><a href="${esc(asset(LEGAL.guaranteeImage))}" target="_blank" rel="noopener"><img src="${esc(asset(LEGAL.guaranteeImage))}" alt="${esc(GUARANTEE_ALT)}" width="884" height="1200" loading="lazy"></a><p class="meta">Official notice under Regulation (EU) 2025/1960, Annex I. <a href="${LEGAL.guaranteeInfo}" target="_blank" rel="noopener">More about legal guarantees</a></p></section>`;}
+    guaranteeNotice() {const image=this.legalGerman()?'assets/eu-legal-guarantee-notice-de.jpg':LEGAL.guaranteeImage;return `<section class="eu-guarantee" aria-labelledby="eu-guarantee-title"><h3 id="eu-guarantee-title">EU legal guarantee notice</h3><a href="${esc(asset(image))}" target="_blank" rel="noopener"><img src="${esc(asset(image))}" alt="${esc(GUARANTEE_ALT)}" width="884" height="1200" loading="lazy"></a><p class="meta">Official notice under Regulation (EU) 2025/1960, Annex I. <a href="${LEGAL.guaranteeInfo}" target="_blank" rel="noopener">More about legal guarantees</a></p></section>`;}
     // The native ID comes from trusted catalogue metadata, never the title, URL or cart line.
     artworkReuseLicence(productId) {
       if(typeof productId!=='string'||!productId)return '';
@@ -2881,7 +2886,7 @@
       let cover=false;
       if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }

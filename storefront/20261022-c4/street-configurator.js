@@ -434,7 +434,7 @@ export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', germa
         </div>
         <input class="ys-hp" data-ys="mailhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="ys-mail-status" data-ys="mailstatus" role="status" aria-live="polite"></p>
-        ${remind ? `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(MAIL_REMIND_CONSENT)} Read the <a href="https://walkofberlin.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>` : ''}
+        ${remind ? `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(MAIL_REMIND_CONSENT)} Read the <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>` : ''}
       </form>`;
 // ---- Three store changes of 29 Nov 2026 (Yusuf: "hadi hepsini yapalım") ----
 // Each one sits behind its own data file, read once per document by storefront-element.js with cache "no-cache": data/mail-1979.json, data/era3.json, data/addfile.json,
@@ -769,10 +769,15 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
     // Reserve room for it and the phone safe area even if the bar is still hidden.
     const bar = host.getRootNode().querySelector?.('.buy-bar:not([hidden])');
     const limit = (bar ? bar.getBoundingClientRect().top : innerHeight - 96) - 12;
-    const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.top <= 1 && sr.bottom > 0 ? sr.bottom + 8 : 8;
-    const f = field.getBoundingClientRect(), b = send.getBoundingClientRect();
+    const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.height && getComputedStyle(stage).position === 'sticky' ? sr.height + 8 : 8;
+    // Aim for the consent line, limited by the field and the sticky poster.
+    const last = $('mailconsenttext') || $('mailremind') || send;
+    const f = field.getBoundingClientRect(), b = last.getBoundingClientRect();
+    // The poster leaves with its sticky container. A field below that container cannot slide underneath it.
+    const wrap = stage?.closest('.bw-flow');
+    const fieldFloor = wrap && f.top >= wrap.getBoundingClientRect().bottom + 8 ? 8 : floor;
     let dy = b.bottom - limit;
-    if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - floor)); else if (f.top < floor) dy = f.top - floor; else dy = 0;
+    if (dy > 0) dy = Math.min(dy, Math.max(0, f.top - fieldFloor)); else if (f.top < fieldFloor) dy = f.top - fieldFloor; else dy = 0;
     if (Math.abs(dy) > 1) window.scrollBy({top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   let checkAfterLayout, scheduled = false;
@@ -958,7 +963,7 @@ export function mountConfigurator(host, state, api) {
         ${trustHtml(true, 'ys-trust-compact')}
       </div>
       ${shareBoxHtml({hidden: !state.lat || state.blank === true, native: shareNativeAvailable()})}
-      ${mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), opener: flow})}
+      ${mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: flow})}
     </div>`;
   // The phone flow's tab bar and address row are added next to the stage after the markup above is written (the markup itself is the same on every page).
   if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', tabsHtml); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', addrHtml); }
