@@ -184,6 +184,7 @@ function attach(P,esc,designCards){
  }
  return [...pool.values()]
  }
+ P.isPersonalPrint=p=>departmentGroup(p,'personal')?.[1]==='personal-prints';
  P.fourSections=function(model){
   if(!model)return ''
   const waiting=!this.catalogue||this.d2Loading
@@ -994,6 +995,9 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  if(this.category==='print'&&format==='digital')products=(model.getCategoryView('print',this.filter)?.products||[]).map(p=>isDigital(p)?p:model.getTwin(p)).filter(p=>p&&isDigital(p));
  if(this.category==='print'&&format==='printed')products=products.filter(p=>!isDigital(p));
  if(digitalPage)products=model.products.filter(p=>isDigital(p)&&!['f06ca073-474d-887d-9e7a-9d110c5ebb31','63dbf359-73aa-4053-049d-f07048f1bc3d'].includes(p.wixProductId));
+ // The home menu promises prints. The unfiltered personalised tab also has newspapers and signs.
+ const personalPrints=!search&&this.category==='personalised'&&q.get('view')==='prints';
+ if(personalPrints)products=products.filter(this.isPersonalPrint);
  if(q.get('view')==='explore')products=model.products.filter(p=>p.categoryIds?.some(c=>['audio','guides'].includes(c)));
  if(q.get('view')==='virtual')products=products.filter(p=>/virtual|night-in/.test(p.id));
  const help=search&&searchHelp(search,de2);
@@ -1002,7 +1006,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
  const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
  products=this.d2sortCards(products,model,cardFormat);const keepSort=u=>{const s=new URLSearchParams(location.search).get('sort');if(s)u.searchParams.set('sort',s);return u;};
- const title=q.get('view')==='explore'?'Explore Berlin':search?'Search results':this.category==='print'?this.navigation.STORE_POSTER_COLLECTIONS.find(collection=>collection.id===this.filter)?.label||'All posters':selected?.title||'Available products';
+ const title=personalPrints?(de2?'Personalisierte Drucke':'Personalised prints')
+  :q.get('view')==='explore'?'Explore Berlin':search?'Search results':this.category==='print'?this.navigation.STORE_POSTER_COLLECTIONS.find(collection=>collection.id===this.filter)?.label||'All posters':selected?.title||'Available products';
  const introPage=!search&&!q.has('tab')&&!q.has('collection')&&!q.get('format')&&!q.get('view')&&!digitalPage?this.navigation.STORE_INTROS?.[this.context?.categorySlug||this.skeletonRoute?.().categorySlug]:null,intro=introPage?`<div class="d2-intro bw-raw" lang="${introPage.lang||'en'}">${this.introHtml(introPage.text,introPage.lang||'en')}</div>`:'';
  const hasOffer=!search&&blackWeekActive()&&products.some(p=>blackWeekEligibleRow(this.d2cardNative(p)));
  const offer=hasOffer?offerLineHtml({de:this.campaignGerman(),esc}):'';

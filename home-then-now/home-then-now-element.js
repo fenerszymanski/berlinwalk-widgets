@@ -1550,6 +1550,7 @@
     // The Wix adapter owns the header portals. Keep their home destinations with the page data.
     get homeNavigation() {
       const de = bwhGerman();
+      const personalPrints = [de ? 'Personalisierte Drucke' : 'Personalised prints', bwhHref(DATA.storeHref + '?tab=personalised&view=prints')];
       const groups = {
         walk: [
           [de ? 'Berlin Then and Now · Termine & Tickets · 15 €' : 'Berlin Then and Now · Dates & tickets · €15', DATA.walk.datesHref],
@@ -1562,8 +1563,8 @@
       };
       if (!de) Object.assign(groups, {
         shop: [
-          ['Gifts & vouchers','/category/berlin-christmas-gifts'], ['Digital gifts','/category/berlin-christmas-gifts#xg-email'],
-          ['Personalised prints','#bwh-personal'], ['Posters','#bwh-posters'], ['Print at home',DATA.postersAllHref + '&format=digital'],
+          ['Gifts & vouchers','/category/berlin-gifts'], ['Digital gifts','/category/berlin-gifts#xg-email'],
+          personalPrints, ['Posters',DATA.postersAllHref], ['Print at home',DATA.postersAllHref + '&format=digital'],
           ['T-shirts','/category/berlin-t-shirts'], ['All products',DATA.storeHref]
         ],
         blog: [
@@ -1572,7 +1573,7 @@
         ],
         tools: [...DATA.tools.map(t => [t.name,bwhHref(t.href)]), ['All free tools',DATA.toolsAllHref]]
       });
-      return {groups, de, url: DATA.walk.datesHref};
+      return {groups, de, personalPrints, url: DATA.walk.datesHref};
     }
 
     showWalkDates(trigger, section, afterClose) {

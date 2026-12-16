@@ -94,7 +94,7 @@
   }
   function installMenu() {
     if (!headerHost?.isConnected || !component?.isConnected || location.pathname !== '/') return;
-    const {groups, de, url} = component.homeNavigation;
+    const {groups, de, personalPrints, url} = component.homeNavigation;
     for (const [node, reset] of restore) if (!node.isConnected) { reset(); restore.delete(node); }
     for (const main of headerHost.querySelectorAll('.bw-header-main')) {
       const burger = main.querySelector('.bw-header-hamburger');
@@ -129,6 +129,31 @@
         if (icon) action.prepend(icon.cloneNode(true));
         main.append(action);
         restore.set(action, () => action.remove());
+      }
+      // The German homepage keeps the full Store menu. Add the same shortcut next
+      // to the existing poster links in both portals, without replacing the groups.
+      if (de && personalPrints) {
+        const toggle = main.querySelector('[aria-controls$="-shop-menu"]');
+        const desktop = document.getElementById(toggle?.getAttribute('aria-controls'));
+        const details = mobile?.querySelector('details[data-bw-menu-group="shop"]');
+        for (const container of [desktop, details]) {
+          // The group heading includes guides and tours. The Audiotouren child stays audio-only.
+          const explore = container?.querySelector('.bw-header-store-group-title[href$="/category/all-products?tab=audio"]');
+          if (explore) {
+            const original = explore.getAttribute('href');
+            explore.href = original.replace('?tab=audio', '?tab=all&view=explore');
+            restore.set(explore, () => explore.setAttribute('href', original));
+          }
+          const posters = container?.querySelector('.bw-header-store-group-title[href$="/category/all-products?tab=print"]');
+          const list = container === desktop ? posters?.parentElement.querySelector('ul') : posters?.parentElement;
+          if (!list || Array.from(list.querySelectorAll('a')).some(a => a.href === personalPrints[1])) continue;
+          const a = link(...personalPrints, container === desktop ? toggle : burger);
+          const row = container === desktop ? document.createElement('li') : a;
+          if (row !== a) row.append(a);
+          if (container === desktop) list.insertBefore(row, list.children[1] || null);
+          else posters.after(row);
+          restore.set(row, () => row.remove());
+        }
       }
       for (const [key, items] of Object.entries(groups)) {
         const trigger = main.querySelector(`[aria-controls$="-${key}-menu"]`);
