@@ -15535,8 +15535,8 @@
     "gallery": [],
     "apparelKind": "tote",
     "descriptionOverride": true,
-    "description": "<p>A Berlin Späti receipt on the front and a red “Bis gleich!” stamp on the back of a natural cotton tote.</p><p>The front receipt lists a lemonade, crisps, bottle deposit and two hours outside the shop. The last line costs €0.00.</p><p>Natural cotton, 310–400 g/m². The bag measures 38 × 42 cm with 67 cm handles and holds about 10 litres. Hand wash in lukewarm water. Avoid ironing the print.</p>",
-    "descriptionDe": "<p>Vorn ein Berliner Späti-Kassenbon, hinten ein roter „Bis gleich!“-Stempel auf naturfarbener Baumwolle.</p><p>Auf dem Bon stehen eine Limo, Chips, Pfand und zwei Stunden vor dem Späti. Die letzte Position kostet 0,00 €.</p><p>Naturfarbene Baumwolle, 310–400 g/m². Die Tasche misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter. Von Hand in lauwarmem Wasser waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A Berlin Späti receipt on the front and a red “Bis gleich!” stamp on the back of a natural cotton tote.</p><p>The front receipt lists a lemonade, crisps, bottle deposit and two hours outside the shop. The last line costs €0.00.</p><p>Natural cotton, 310 to 400 g/m². The bag measures 38 × 42 cm with 67 cm handles and holds about 10 litres. Hand wash in lukewarm water. Avoid ironing the print.</p>",
+    "descriptionDe": "<p>Vorn ein Berliner Späti-Kassenbon, hinten ein roter „Bis gleich!“-Stempel auf naturfarbener Baumwolle.</p><p>Auf dem Bon stehen eine Limo, Chips, Pfand und zwei Stunden vor dem Späti. Die letzte Position kostet 0,00 €.</p><p>Naturfarbene Baumwolle, 310 bis 400 g/m². Die Tasche misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter. Von Hand in lauwarmem Wasser waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
@@ -15677,7 +15677,8 @@
     "sizeImages": {
       "30x40 cm": "landwehrkanal-feierabend-fullart.jpg"
     },
-    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included"
+    "roomCaption": "Styling example · 30 × 40 cm · Frame and decor not included",
+    "visualCreditsHtml": "<p>Original illustration by Walk of Berlin. The room preview shows one way to display the print. Frame and decor are not included.</p>"
   },
   {
     "place": "Landwehrkanal · After work",
@@ -15704,7 +15705,8 @@
     "kind": "digital",
     "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
     "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 pixels at 300 ppi for 30 × 40 cm, and a printing guide. The same file fits 45 × 60 cm and 60 × 80 cm at lower resolution. No physical poster, frame or decor is included.",
-    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included"
+    "roomCaption": "Styling example · 30 × 40 cm · Printable files only · Frame and decor not included",
+    "visualCreditsHtml": "<p>Original illustration by Walk of Berlin. The room preview shows one way to display the print. Frame and decor are not included.</p>"
   },
   {
     "id": "dl-wittenau-watercolour",
