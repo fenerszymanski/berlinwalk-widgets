@@ -750,6 +750,9 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
   // A visit that came with ?flow=2 is a look (Yusuf, QA): its tab and mail-opener steps are never counted, like a forced ?t1 look before; they are listed as skipped for QA. Everybody else (the switch file) is counted.
   const flowForced = (() => { try { return new URLSearchParams(location.search).get('flow') === '2'; } catch (e) { return false; } })();
   const flowCount = step => { if (!flowForced) { api.track?.(step); return; } const log = (window.__bwStoreFunnel = window.__bwStoreFunnel || {counted: [], pixel: [], skipped: []}); log.skipped.push({path: `/step-${step}`, why: 'flow-forced'}); };
+  // 16 Dec 2026 (Yusuf: "Evet, aç"): on the plain 1928 page the picture mail form is open from the start (same field, same two buttons, same consent sentence, same request code); nothing scrolls by itself.
+  // Counter data 10 to 15 Dec: email sends per preview fell from 10.2 % (open form) to 2.4 %, and the closed line was tapped 3 times in 54 sightings. The 1979 page keeps its collapsed line (api.plain1928 is false there).
+  const mailAlwaysOpen = api.plain1928 === true;
   function setTab(name, track = true) {
     if (!tabs.some(([key]) => key === name)) return;
     state.tab = name; host.dataset.ysTab = name;
@@ -779,7 +782,7 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
     host.dataset.ysPicked = picked ? '1' : '';
     const tabs = $('tabs'), addr = $('addrrow'); if (tabs) tabs.hidden = !picked; if (addr) addr.hidden = !picked;
     setTab(state.tab || first, false);
-    host.dataset.ysMail = state.mailOpen === true ? 'open' : '';
+    host.dataset.ysMail = mailAlwaysOpen || state.mailOpen === true ? 'open' : '';
     if (picked) { api.flowSync?.(); checkAfterLayout?.(); }
   }
   if (flow) {
@@ -796,16 +799,18 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
       if (open) input.focus();
     });
     const opener = $('mailopen');
-    if (opener && api.plain1928 && !api.mailVisibleSeen) {
+    // mailvisible (plain 1928 page) reads the email field of the open form: the field, not the one-line opener, is what the shopper has to see now that the form is open from the start (16 Dec 2026).
+    const mailField = host.querySelector('.ys-mail-field');
+    if (mailField && api.plain1928 && !api.mailVisibleSeen) {
       api.mailObserver?.disconnect();
-      // A pinned poster or bottom bar can cover the opener while the browser scrolls.
+      // A pinned poster or bottom bar can cover the field while the browser scrolls.
       // WebKit may leave the intersection ratio at 1 throughout that movement.
       const check = () => {
-        if (api.mailVisibleSeen || !opener.isConnected || $('mail')?.hidden || state.mailOpen) return;
-        const r = opener.getBoundingClientRect();
+        if (api.mailVisibleSeen || !mailField.isConnected || $('mail')?.hidden) return;
+        const r = mailField.getBoundingClientRect();
         const visibleHeight = Math.min(innerHeight,r.bottom)-Math.max(0,r.top);
         if (!r.height || visibleHeight < r.height*0.75) return;
-        if (!opener.contains(host.getRootNode().elementFromPoint(r.left+r.width/2,r.top+r.height/2))) return;
+        if (!mailField.contains(host.getRootNode().elementFromPoint(r.left+r.width/2,r.top+r.height/2))) return;
         api.mailVisibleSeen = true;
         flowCount('mailvisible'); api.mailObserver?.disconnect();
       };
@@ -813,7 +818,7 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
         const observer = api.mailObserver = new IntersectionObserver(entries => {
           if (entries.some(entry => entry.intersectionRatio >= 0.75)) check();
         }, {threshold:[0.75,1]});
-        observer.observe(opener);
+        observer.observe(mailField);
       }
       // Bounded checks after the address pick. No polling while the shopper is reading.
       checkAfterLayout = () => {
@@ -824,7 +829,6 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
           check();
         }, delay);
       };
-      opener.addEventListener('click', check);
     }
     opener?.addEventListener('click', () => {
       if ($('mail').hidden) return;

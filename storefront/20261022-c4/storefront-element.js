@@ -49,6 +49,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
+    // 16 Dec 2026 (Yusuf: "Evet, aç"): the 1928 phone flow paints the picture mail form open from the start. The two files this change touched take one key, in front of every older key.
+    if (['street-configurator.js', 'storefront.css'].includes(value)) {
+      const mailOpenAsset = new URL(value, base);
+      mailOpenAsset.searchParams.set('v', 'ys-mail-open-20261216-v1');
+      return mailOpenAsset.href;
+    }
     // 15 Dec 2026, gift landings back to the year-round Berlin gift page (Yusuf): design2.js carries the new copy, shelves and the /category/berlin-gifts address, storefront.css the yellow ribbon.
     // 16 Dec 2026 (Yusuf: "başka noel izi varsa siteden kaldıralım store işlerinden"): no Christmas lines under the delivery date and in the German assistant.
     if (['store-extras.js', 'de-product-assistant.js', 'design2.js'].includes(value)) {
