@@ -15850,5 +15850,220 @@
         }
       }
     }
+  },
+  {
+    "place": "U-Bahn platform",
+    "id": "tote-zurueckbleiben-drei-punkte",
+    "name": "Zurückbleiben bitte. Drei Punkte Premium Tote Bag",
+    "wixProductId": "ed2b8215-b3ef-41ba-8e20-235adca8e65c",
+    "group": "apparel",
+    "typeLine": "PREMIUM COTTON TOTE BAG · PRINTED FRONT AND BACK",
+    "image": "drei-punkte-tote-gelato.jpg",
+    "alt": "Black cotton tote with the full Zurückbleiben bitte. announcement and three red dots",
+    "enabled": true,
+    "cardSummary": "The words “Zurückbleiben bitte.” run across the front of a black cotton tote, with three red dots above the last word. A small Walk of Berlin wordmark is printed on the back.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU, the UK and the US.",
+    "deliveryDetails": "I have this tote bag made to order by Gelato. Free shipping to Germany, the EU, the UK and the US.",
+    "gallery": [],
+    "apparelKind": "tote",
+    "descriptionOverride": true,
+    "description": "<p>The words “Zurückbleiben bitte.” run across the front of a black cotton tote, with three red dots above the last word. A small Walk of Berlin wordmark is printed on the back.</p><p>The front print is about 22 cm wide. The three dots echo the lights by the train doors.</p><p>Black cotton, 310 to 400 g/m². The bag measures 38 × 42 cm with 67 cm handles and holds about 10 litres. Hand wash in lukewarm water. Avoid ironing the print.</p>",
+    "descriptionDe": "<p>Vorn auf der schwarzen Baumwolltasche steht „Zurückbleiben bitte.“ mit drei roten Punkten über dem letzten Wort. Auf der Rückseite steht klein „Walk of Berlin“.</p><p>Der Aufdruck ist etwa 22 cm breit. Die drei Punkte erinnern an die Lichter an den Zugtüren.</p><p>Schwarze Baumwolle, 310 bis 400 g/m². Die Tasche misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter. Von Hand in lauwarmem Wasser waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "drei-punkte-tote-gelato.jpg",
+            "alt": "Black cotton tote with the full Zurückbleiben bitte. announcement and three red dots",
+            "sha256": "cd418bc220db0d26cbefcb950c99e19f9fc1e5952cc2bfcabae90fb9c315ec25"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "tote-zurueckbleiben-drei-punkte-1.png",
+              "alt": "Three red dots over the final word of the Berlin platform announcement",
+              "sha256": "455f822af417d965cc5691d755256e093057f15ee32578dd9caa504dc3cafc0b"
+            },
+            {
+              "kind": "designDetail",
+              "image": "tote-zurueckbleiben-drei-punkte-2.png",
+              "alt": "Small Walk of Berlin wordmark on the back of the black tote",
+              "sha256": "4e9988461b69b405443b95ae49bd7fe8ceae7c2abba3e349983d21482b02a340"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin platforms",
+    "id": "shirt-bitte-drei-punkte-classic",
+    "name": "bitte. Drei Punkte Classic T-shirt",
+    "wixProductId": "7dd22851-0abd-4e48-b68d-009a9ff6dccd",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "drei-punkte-classic-gelato.jpg",
+    "alt": "Black Classic T-shirt with a small bitte. print on the left chest",
+    "enabled": true,
+    "cardSummary": "Three red dots and a small “bitte.” on the left chest of a black Classic T-shirt. A nod to the last word you hear before the train doors close in Berlin.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "shirt-bitte-drei-punkte-classic-1.png",
+        "alt": "Off-white bitte. lettering and three red dots on black",
+        "sha256": "308c8915820652756aaeb2fd7f178e67da7d20c459dc45adb23fb652f1f5011d"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Three red dots and a small “bitte.” on the left chest of a black Classic T-shirt. A nod to the last word you hear before the train doors close in Berlin.</p><p>The off-white lettering and three red dots measure about 7.6 cm across. The back is plain.</p><p>Gildan 64000 in black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Drei rote Punkte über einem kleinen „bitte.“ auf der linken Brust des schwarzen Classic-T-Shirts. Wer in Berlin Bahn fährt, kennt das letzte Wort der Ansage, bevor sich die Türen schließen.</p><p>Der gebrochen weiße Schriftzug und die drei roten Punkte sind zusammen etwa 7,6 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "drei-punkte-classic-gelato.jpg",
+            "alt": "Black Classic T-shirt with a small bitte. print on the left chest",
+            "sha256": "59ecdf12446398e7ffb974ecf885a39102cc572c287a13037438f7575a10b181"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "shirt-bitte-drei-punkte-classic-1.png",
+              "alt": "Off-white bitte. lettering and three red dots on black",
+              "sha256": "308c8915820652756aaeb2fd7f178e67da7d20c459dc45adb23fb652f1f5011d"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin platforms",
+    "id": "shirt-bitte-drei-punkte-premium",
+    "name": "bitte. Drei Punkte Premium T-shirt",
+    "wixProductId": "290a4ce2-28da-4a26-bf28-c50fea02113a",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "drei-punkte-premium-gelato.jpg",
+    "alt": "Black Premium T-shirt with a small bitte. print on the left chest",
+    "enabled": true,
+    "cardSummary": "Three red dots and a small “bitte.” on the left chest of a black Premium T-shirt. A nod to the last word you hear before the train doors close in Berlin.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "shirt-bitte-drei-punkte-premium-1.png",
+        "alt": "Off-white bitte. lettering and three red dots on black",
+        "sha256": "308c8915820652756aaeb2fd7f178e67da7d20c459dc45adb23fb652f1f5011d"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Three red dots and a small “bitte.” on the left chest of a black Premium T-shirt. A nod to the last word you hear before the train doors close in Berlin.</p><p>The off-white lettering and three red dots measure about 7.6 cm across. The back is plain.</p><p>Bella+Canvas 3001 in black. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Drei rote Punkte über einem kleinen „bitte.“ auf der linken Brust des schwarzen Premium-T-Shirts. Wer in Berlin Bahn fährt, kennt das letzte Wort der Ansage, bevor sich die Türen schließen.</p><p>Der gebrochen weiße Schriftzug und die drei roten Punkte sind zusammen etwa 7,6 cm breit. Die Rückseite bleibt frei.</p><p>Bella+Canvas 3001 in Schwarz. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "drei-punkte-premium-gelato.jpg",
+            "alt": "Black Premium T-shirt with a small bitte. print on the left chest",
+            "sha256": "da0cf6f18f5ba140a1f65ddbbbee8fa1b5214108c44801194c8d835d38274ccf"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "shirt-bitte-drei-punkte-premium-1.png",
+              "alt": "Off-white bitte. lettering and three red dots on black",
+              "sha256": "308c8915820652756aaeb2fd7f178e67da7d20c459dc45adb23fb652f1f5011d"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin platforms",
+    "id": "hoodie-bitte-drei-punkte-sf500",
+    "name": "bitte. Drei Punkte Hoodie",
+    "wixProductId": "b54c482e-d10c-4f17-a8d9-e0a43dc424a0",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "drei-punkte-hoodie-gelato.jpg",
+    "alt": "Black hoodie with a small bitte. print on the left chest",
+    "enabled": true,
+    "cardSummary": "Three red dots and a small “bitte.” on the left chest of a black pullover hoodie. A detail from Berlin’s railway platforms for cooler days.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "drei-punkte-hoodie-w01.jpg",
+        "alt": "Woman wearing the black bitte. Drei Punkte hoodie with three red dots on the left chest. Model visualization.",
+        "sha256": "02586683d155856e65e02e52da24306de052cd0f6e2316e1d478fa22f3625353",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "designDetail",
+        "image": "hoodie-bitte-drei-punkte-sf500-1.png",
+        "alt": "Off-white bitte. lettering and three red dots on black",
+        "sha256": "239a08551b2e2a261cdcb4148e7dd14ec49906969366897da13454907cdad867"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Three red dots and a small “bitte.” on the left chest of a black pullover hoodie. A detail from Berlin’s railway platforms for cooler days.</p><p>The off-white lettering and three red dots measure about 6.6 cm across. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 in black. Classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron or dry clean.</p>",
+    "descriptionDe": "<p>Drei rote Punkte über einem kleinen „bitte.“ auf der linken Brust des schwarzen Hoodies. Wer in Berlin Bahn fährt, kennt das letzte Wort der Ansage, bevor sich die Türen schließen.</p><p>Der gebrochen weiße Schriftzug und die drei roten Punkte sind zusammen etwa 6,6 cm breit. Die Rückseite bleibt frei.</p><h3>Größe und Pflege</h3><p>Gildan SF500 in Schwarz. Klassischer Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Nicht bügeln oder chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "drei-punkte-hoodie-w01.jpg",
+          "alt": "Woman wearing the black bitte. Drei Punkte hoodie with three red dots on the left chest. Model visualization.",
+          "sha256": "02586683d155856e65e02e52da24306de052cd0f6e2316e1d478fa22f3625353",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "drei-punkte-hoodie-gelato.jpg",
+            "alt": "Black hoodie with a small bitte. print on the left chest",
+            "sha256": "b097ac065ddcd5d95b4f62da4d16c9beb27d3e0fbe04c07a78143e9c34fc3cbb"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "hoodie-bitte-drei-punkte-sf500-1.png",
+              "alt": "Off-white bitte. lettering and three red dots on black",
+              "sha256": "239a08551b2e2a261cdcb4148e7dd14ec49906969366897da13454907cdad867"
+            }
+          ],
+          "cardPhoto": "drei-punkte-hoodie-w01.jpg",
+          "productPagePhotos": [
+            "drei-punkte-hoodie-w01.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
   }
 ]
