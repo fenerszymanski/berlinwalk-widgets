@@ -2058,6 +2058,21 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .home-categories img,:host([design2]) .home-budget img{width:88px;height:88px;object-fit:contain;display:block}
 :host([design2]) :is(.home-budget,.home-categories) :is(a,button):hover{border-color:var(--green);text-decoration:underline;text-underline-offset:3px}
 :host([design2]) :is(.home-budget,.home-categories,.home-faq,.bw-shop-trust) :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* Home only. A single set of product cards shares the existing grid. */
+:host([design2]) .home-themes{padding-block:8px 12px}
+:host([design2]) .home-themes #bw-theme-grid[hidden]{display:none}
+:host([design2]) .home-themes #bw-theme-title{margin:0}
+:host([design2]) .home-theme-options{display:flex;flex-wrap:wrap;gap:6px;padding-block:12px}
+:host([design2]) .home-theme-options button{min-height:44px;background:white;color:var(--green,#103e35);font:inherit;font-weight:600;cursor:pointer;border:1px solid currentColor;border-radius:24px;padding:8px 14px}
+:host([design2]) .home-theme-options button[aria-pressed=true]{background:var(--yellow,#ffda44);box-shadow:inset 0 0 0 1px currentColor}
+:host([design2]) .home-theme-options button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:host([design2]) .home-themes .d2-card .card-copy .product-name{overflow-wrap:anywhere;hyphens:auto}
+:host([design2]) .home-themes .d2-color-options{margin-right:0}
+:host([design2]) .home-themes .d2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:740px){
+ :host([design2]) .home-theme-options button{font-size:14px;padding:6px 10px}
+ :host([design2]) .home-themes .d2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 :host([design2]) .home-budget{padding-block:10px 28px}
 :host([design2]) .home-budget [role=group]{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 :host([design2]) .home-budget button{min-height:44px;padding:7px 18px;font:inherit;font-weight:600;background:white;color:var(--green);border:1px solid #aeb9ac;border-radius:30px;cursor:pointer}

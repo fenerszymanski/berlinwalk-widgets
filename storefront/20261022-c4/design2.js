@@ -714,6 +714,51 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <div>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
    <p><a href="https://app.berlinwalk.com/store-terms-de">Shop-AGB</a> · <a href="https://app.berlinwalk.com/store-withdrawal-de">Widerrufsbelehrung</a></p></section>`;
  };
+ // Editorial order only. Resolve stock, price and the product link from the current store.
+ const HOME_THEMES=[
+  {"key":"bahn","en":"Berlin by train","de":"Bahnliebe","ids":["ac249468-9de5-4969-9ec3-fe70b98a97c1","3204f8c0-8537-4721-88a2-dff050aa0e3b","bcd6e352-e848-4202-8039-5965a9e33e9a","cdd7fbf3-2b1d-41de-84b3-d37beee82787","14f414a1-7cae-4004-955c-3ba08f5e677b","3f78879e-09ce-4abc-bca6-83cd8ed96ad0"]},
+  {"key":"imbiss","en":"Späti & street food","de":"Späti & Imbiss","ids":["7f911817-c413-4ab4-b925-b605ac1dc380","976e411d-bb30-44c1-a6f4-9d05f5f59e07","01eb3a93-8d93-41dd-a786-7d730bb2f976","422542a2-7e12-43ad-909a-bd2585508fa4","15fd3eb0-3dae-4a18-bae5-30288670e69c","90896b84-fa3a-42f2-8265-916ac810046b"]},
+  {"key":"feld","en":"Tempelhof & the parks","de":"Feld & Parks","ids":["762393af-4dac-43a8-b2b4-f3d257e9d4f6","ed545698-4cbc-41dc-8f0d-5fb0a335d70d","165ec826-3387-4b65-abb1-39ccd04e3ed5","21f3229c-4672-4a24-bc2a-055c0cb39174","76105947-bdd3-40fb-ab7f-e042501e8a5f","db5d95e1-c762-4da9-81e4-40e8e8b2a3d4"]},
+  {"key":"mein","en":"A place of your own","de":"Dein Berlin","ids":["8aaf5412-7f21-42c7-acfb-85dd8417d68c","923c7a4c-93fe-460a-8e53-1ef546906021","25bc8435-341a-4abf-8341-ca64dfbe1b75","1ee96867-9969-4bf4-ace5-8807b8b7362d","47769d05-a3fa-4e22-8b0b-ae9cd3cc67e3","63dbf359-73aa-4053-049d-f07048f1bc3d"]},
+  {"key":"kiez","en":"Your neighbourhood","de":"Dein Kiez","ids":["dc3c8b2c-852a-48ec-aa3f-fa3ad72686e1","422542a2-7e12-43ad-909a-bd2585508fa4","a54dd446-4abe-4f2f-9ebe-c3ecfc96bc31","69d12671-9896-46eb-acc8-8f398a1938c3","d22a506c-105c-49ef-88f6-2f3dcb8a734c","5ad8b924-c473-24a7-e68b-8b8a3e395b80"]},
+  {"key":"wasser","en":"Lakes & canals","de":"Am Wasser","ids":["4b78ef8c-c2b9-4c8c-a1b2-f70f2e9c0fb9","178ef370-8777-4478-81bf-acbf9b73eb23","b681965b-308b-445f-bb89-b16b08ebb8ca","1507157a-30bb-4ffd-90e5-25426a5e8266","9de4fc5c-cf8f-4560-aa4a-7c003b83776e","92b66616-e550-4fe2-b267-8193d0e63603"]},
+  {"key":"damals","en":"Berlin then & now","de":"Berlin damals und heute","ids":["9afb7ce0-2065-497d-8443-19d1147d687e","33104f0a-c50e-43d7-80cf-46bd31ff3e05","6b99c8cb-512d-4337-9680-e1396ad0c705","37456c3f-6153-4b4f-8f85-e760809bb5e1","6722fada-c4d9-4ac0-ab8a-6e2c6e911823","923c7a4c-93fe-460a-8e53-1ef546906021"]},
+  {"key":"kunst","en":"Berlin by design","de":"Kunst & Architektur","ids":["081d0dfb-3e49-4b27-8cd6-104dd88b695b","d395c2ae-ccf5-454d-a00f-33f1f06a16d5","3d965298-8d5b-42df-83d4-4d39203d7f22","1f7c1449-675e-4fd1-aeb9-32209ff26770","612f4241-e95e-4984-96b8-4ef48d9923ea","5dc473dc-a7ef-4703-befc-9a2926eeb4dd"]},
+  {"key":"familie","en":"Little Berliners","de":"Kleine Berliner","ids":["c25e83ee-a04b-45c3-9915-9dfb5346f29b","14f414a1-7cae-4004-955c-3ba08f5e677b","15fd3eb0-3dae-4a18-bae5-30288670e69c","976e411d-bb30-44c1-a6f4-9d05f5f59e07","21f3229c-4672-4a24-bc2a-055c0cb39174","165ec826-3387-4b65-abb1-39ccd04e3ed5"]},
+  {"key":"besuch","en":"A weekend in Berlin","de":"Berlin am Wochenende","ids":["54584152-d3f1-4197-86e0-1c4c99ba5ccf","d3837204-37f0-48c9-8e1a-7b8982673cb3","b1c7f33c-1070-4ad3-8fa4-42b8b0be058d","eb49d369-615f-4dcb-91d0-fcacae8214ca","69fabc6e-f2fb-e0e9-67dc-cef78cffc44d","8022f602-c244-954d-7744-b56ce8a9a71d"]}
+ ];
+ P.d2themeRows=function(model){
+  if(this.d2Loading||!this.catalogue||!model)return [];
+  const products=new Map(model.products.map(p=>[p.wixProductId,p]));
+  for(const o of this.d2giftOffers()){
+   const href=o.row.productPageUrl;
+   const productUrl=typeof href==='string'&&href.startsWith('/product-page/')?'https://www.walkofberlin.com'+href:href;
+   products.set(o.id,{...o.info,wixProductId:o.id,productUrl,priceCents:Math.round(o.price*100),
+    currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}});
+  }
+  const eligible=p=>{
+   if(!p||p.source!=='wix'||!p.image||p.enabled===false||p.status!=='available'||p.inStock!==true||!p.fulfilment?.cartEligible)return false;
+   const row=this.d2cardNative(p),price=row?.discountedPrice??row?.price;
+   return row?.visible!==false&&row?.inStock===true&&row.currency==='EUR'&&p.currency===row.currency&&Number.isFinite(price)&&price>0&&
+    Number.isSafeInteger(p.priceCents)&&p.priceCents>0&&/^https:\/\/(?:www\.)?walkofberlin\.com\/(?:de\/)?product-page\/[^/?#]+/.test(p.productUrl);
+  };
+  return HOME_THEMES.map(t=>({...t,items:t.ids.map(id=>products.get(id)).filter(eligible)})).filter(t=>t.items.length);
+ };
+ P.d2themeCards=function(theme){
+  return theme.items.map(p=>this.card(p.id==='berlin-tree-poster'?this.d2treeCard(p):
+   p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p)).join('');
+ };
+ P.d2homeThemes=function(model){
+  const themes=this.d2themeRows(model);
+  if(!themes.length)return '';
+  const de=this.campaignGerman(),label=de?'Nach Thema stöbern':'Shop by theme',name=t=>esc(de?t.de:t.en);
+  const selected=themes.find(t=>t.key===this.homeTheme);
+  return `<section class="wrap home-themes" aria-labelledby="bw-theme-title">
+   <h2 class="d2-section-title bw-raw" id="bw-theme-title">${label}</h2>
+   <div class="home-theme-options bw-raw" role="group" aria-labelledby="bw-theme-title">${themes.map(t=>`<button type="button" data-home-theme="${esc(t.key)}" aria-controls="bw-theme-grid" aria-pressed="${t===selected}">${name(t)}</button>`).join('')}</div>
+   <div id="bw-theme-grid" class="grid category-grid d2-grid"${selected?'':' hidden'}>${selected?this.d2themeCards(selected):''}</div>
+  </section>`;
+ };
  P.d2home=function(model){
   const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);
   const all=model.getCategoryView('print')?.products||[];
@@ -722,6 +767,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const tree=this.d2treeFeature(model);
   const shelves=`${this.d2homeCategories(model)}
    ${this.bwShopTrustBar(undefined,true)}
+   ${this.d2homeThemes(model)}
    ${this.d2homeBudget(model)}
    <section class="home-personal" aria-labelledby="home-personal-title">
    <h2 tabindex="-1" class="wrap d2-section-title bw-raw" id="home-personal-title">${this.campaignGerman()?'Dein ganz persönliches Berlin':'Make Berlin personal'}</h2>
@@ -966,6 +1012,18 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  };
  P.d2closeMenus=function(focus=false){this.shadowRoot.querySelectorAll('[data-d2-group][aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');this.shadowRoot.getElementById(b.getAttribute('aria-controls')).hidden=true;if(focus)b.focus();});};
  P.click=function(event){const el=event.target;
+ const option=el.closest?.('[data-home-theme]');
+ if(option){
+  const section=option.closest('.home-themes'),grid=section?.querySelector('#bw-theme-grid');
+  const theme=this.d2themeRows(this.model).find(t=>t.key===option.dataset.homeTheme);
+  if(!grid||!theme)return;
+  const show=option.getAttribute('aria-pressed')!=='true';
+  this.homeTheme=show?theme.key:null;
+  for(const btn of section.querySelectorAll('[data-home-theme]'))btn.setAttribute('aria-pressed',String(show&&btn===option));
+  grid.innerHTML=show?this.d2themeCards(theme):'';
+  grid.hidden=!show;
+  return;
+ }
  if(el.closest?.('[data-home-personal]')){
   const heading=this.shadowRoot.getElementById('home-personal-title');
   heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start'});return;
