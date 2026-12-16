@@ -212,7 +212,9 @@ const GIFT_GUIDE = Object.freeze({
   // 15 Dec 2026 (Yusuf: "store'daki christmas gifts sayfasını normal berlin gifts'e çevirmenin zamanı geldi"): the two gift landings are the year-round
   // Berlin gift page again. landingFestive:false takes the Christmas dress off them (snow, order-by strip, candy-cane rules, the Christmas hoodie shelf);
   // the store home page keeps its own holiday hero and hoodie shelf until festiveUntil. For a season, set landingFestive:true with new dates and copy.
-  festiveUntil:'2026-12-27T00:00:00+01:00',landingFestive:false,sections:GIFT_GUIDE_SECTIONS
+  // 16 Dec 2026 (Yusuf: "mağaza ana sayfasındaki noel bölümünü de şimdi kaldıralım"): homeFestive:false takes the holiday hero, its gift links and the
+  // Christmas hoodie shelf off the store home page now, not on festiveUntil; the evergreen hero (the 1928 print) is back. The hoodies stay on sale in the hoodie listing.
+  festiveUntil:'2026-12-27T00:00:00+01:00',landingFestive:false,homeFestive:false,sections:GIFT_GUIDE_SECTIONS
 });
 // The English landing moved to /category/berlin-gifts (15 Dec 2026); the old Christmas address 301s to it and still draws the same page if it is ever served.
 // Picture tiles of the everyday gift hero (16 Dec 2026), per shelf: photo = a picture file of its own, id = the product whose card picture the tile shows (default: the shelf's first product), en/de = a shorter label than the shelf title.
@@ -220,6 +222,7 @@ const XG_TILES={personal:{photo:'ys-1928-white-cross-gift-shelf.jpg'},wall:{id:'
 const XG_SLUGS=['berlin-gifts','berlin-christmas-gifts','berlin-geschenke'];
 const GIFTS_HREF_EN='https://www.walkofberlin.com/category/berlin-gifts',GIFTS_HREF_DE='https://www.walkofberlin.com/de/category/berlin-geschenke';
 const landingFestive=now=>GIFT_GUIDE.landingFestive&&now<Date.parse(GIFT_GUIDE.festiveUntil);
+const homeFestive=now=>GIFT_GUIDE.homeFestive&&now<Date.parse(GIFT_GUIDE.festiveUntil);
 const christmasDeadlines=now=>GIFT_GUIDE.deadlines.filter(day=>now<Date.parse(day.until));
 const featuredPrintCopy={
  en:{name:'Your Berlin Street in 1928',cta:'Find your street',frame:'Styling example · Frames not included',delivery:'Christmas delivery dates (Germany)',digital:'Digital gifts & vouchers'},
@@ -431,7 +434,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   </article>`;
  };
  P.d2xmas=function(model){
-  if(Date.now()>=Date.parse(GIFT_GUIDE.festiveUntil))return '';
+  if(!homeFestive(Date.now()))return '';
   const products=XMAS_HOODIES.map(id=>model.products.find(p=>p.id===id)).filter(Boolean);
   if(products.length<3)return '';
   const t=XMAS_HOODIE_TEXT[this.campaignGerman()?'de':'en'],href=this.d2href(this.navigation.clothingHref('hoodies'));
@@ -525,12 +528,12 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const guide=this.shadowRoot?.querySelector('.xg');
   const view=hero||guide;
   if(!view||!view.dataset.giftDates)return;
-  const signature=String((hero?now<Date.parse(GIFT_GUIDE.festiveUntil):landingFestive(now))?christmasDeadlines(now).length:-1);
+  const signature=String((hero?homeFestive(now):landingFestive(now))?christmasDeadlines(now).length:-1);
   if(view.dataset.giftDates!==signature)this.render();
  };
  P.d2homeHero=function(model){
   if(blackWeekActive()){if(this.isConnected)armBlackWeekEnd(this);return this.d2blackWeekHero();}
-  const now=Date.now(),holiday=now<Date.parse(GIFT_GUIDE.festiveUntil);
+  const now=Date.now(),holiday=homeFestive(now);
   const de=this.campaignGerman(),feature=featuredPrintCopy[de?'de':'en'];
   const gifts=holiday?this.navigation.STORE_MENU_DESIGN2.find(group=>group.id==='gifts'):null;
   const copy=holiday
@@ -595,7 +598,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const terms='https://app.berlinwalk.com/store-terms'+(de?'-de':'')+'#s5';
   if(phoneHome){
    // Read the same Berlin cutoffs as the gift guide. refreshGiftDates redraws both at rollover.
-   const now=Date.now(),dates=now<Date.parse(GIFT_GUIDE.festiveUntil)?christmasDeadlines(now):[];
+   const now=Date.now(),dates=homeFestive(now)?christmasDeadlines(now):[];
    const summary=dates.length?(de?'Versand & Bestellfristen':'Shipping & Christmas order dates'):(de?'Versand & Zahlung':'Shipping & payment');
    let calendar='';
    if(dates.length){
