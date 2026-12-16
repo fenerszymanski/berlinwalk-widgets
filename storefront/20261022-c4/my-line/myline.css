@@ -1,5 +1,5 @@
-@font-face{font-display:swap;font-family:Fraunces;src:url(./Fraunces-Variable.ttf)}
-@font-face{font-display:swap;font-family:Space;src:url(./SpaceGrotesk-Variable.ttf)}
+@font-face{font-display:swap;font-family:Fraunces;src:url(../fonts/Fraunces-Variable-latin.woff2) format("woff2"),url(./Fraunces-Variable.ttf)}
+@font-face{font-display:swap;font-family:Space;src:url(../fonts/SpaceGrotesk-Variable-latin.woff2) format("woff2"),url(./SpaceGrotesk-Variable.ttf)}
 @font-face{font-display:swap;font-family:Plex;src:url(./IBMPlexMono-SemiBold.ttf)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -78,7 +78,7 @@ footer a{color:var(--muted);display:block;padding:10px 0;font-size:13px;min-heig
  h1{margin-bottom:30px}
 }
 #title:focus{outline:none}
-@font-face{font-display:swap;font-family:Wobby;src:url(./Wobby-Regular.otf)}
+@font-face{font-display:swap;font-family:Wobby;src:url(../../../brand/fonts/wobby/Wobby-Regular.woff2) format("woff2"),url(./Wobby-Regular.otf)}
 #cards small{text-wrap:balance}
 @media(max-width:600px){dialog{max-width:100vw;padding:4px}}
 .primary:disabled{background:#e2e4da;color:#465342}
@@ -265,3 +265,5 @@ nav .active i{background:var(--green);color:white}
  .thumbs{gap:5px}
 }
 @media(max-width:465px){.room{grid-template-columns:1fr}}
+main[inert] #search,main[inert] #gallery{opacity:.55}
+main[inert] #openPhoto span{visibility:hidden}

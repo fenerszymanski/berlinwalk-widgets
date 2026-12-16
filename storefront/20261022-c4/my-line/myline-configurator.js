@@ -1,10 +1,13 @@
 window.myLineBridge=window.frameElement.mlBridge
 const lang=document.documentElement.lang
-const t=await fetch('./texts.'+lang+'.json').then(r=>r.json())
+const frame=window.frameElement
+const boot=frame.mlBoot?.lang===lang?frame.mlBoot:null
+const words=Promise.resolve(boot?.words).then(value=>value||fetch('./texts.'+lang+'.json').then(r=>r.json()))
 const $=id=>document.getElementById(id)
 const key='myline-'+lang, ttl=900000
 const api='https://app.berlinwalk.com/api/'
-const available=await fetch(api+'myline',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store'}).then(r=>r.json()).catch(()=>({}))
+const stock=Promise.resolve(boot?.stock).then(value=>value||fetch(api+'myline',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store'}).then(r=>r.json()).catch(()=>({})))
+const [t,available]=await Promise.all([words,stock])
 if(!available.formats?.length){$('myline').textContent=t.closed}
 else {
 let state={}, expiry, revision=0, timer, url, options=[]
@@ -50,7 +53,7 @@ $('myline').innerHTML=`
 <figure>
 <div class="showcase">
 <div class="thumbs" role="group" aria-label="${de?'Produktbilder':'Product photos'}">
-${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="./${src}" alt=""></button>`).join('')}
+${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="./${src}" alt="" fetchpriority="low"></button>`).join('')}
 </div>
 <button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="./${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">＋</span></button>
 </div>
@@ -115,6 +118,24 @@ ${Object.keys(prices).map(id=>{
 <dialog id="photoView"><button id="closePhoto">${t.close} ×</button><img id="photoDetail" alt=""></dialog>
 <footer><strong>${t.site}</strong><p>${t.credits} <a target="_top" href="https://walkofberlin.com/sources?post=my-line">${de?'Quellen':'Sources'}</a></p><p>${t.gpsr}</p></footer>
 <dialog id="large"><button id="close">${t.close} ×</button><img id="full" alt="${t.edit}"></dialog>`
+// Paint the actual gallery, title and available prices while Wix hydrates.
+// Do not focus, restore a private draft, or accept input on a disposable host.
+if(frame.mlInteractive===false){
+  const main=document.querySelector('main')
+  $('title').textContent=t.start
+  $('myline').dataset.step='1'
+  $('choose').hidden=$('edit').hidden=$('back').hidden=true
+  main.querySelector('nav span').classList.add('active')
+  const heading=main.querySelector('.entry h2'),label=heading.textContent
+  heading.textContent=de?'Haltestellen werden geladen…':'Loading stops…'
+  main.inert=true
+  $('home').disabled=$('work').disabled=true
+  await new Promise(resolve=>{frame.mlActivate=resolve})
+  delete frame.mlActivate
+  main.inert=false
+  heading.textContent=label
+  $('home').disabled=$('work').disabled=false
+}
 const thumbs=Array.from(document.querySelectorAll('.thumbs button'))
 let current=0,touch
 function showPhoto(index){
@@ -152,6 +173,16 @@ $('closePhoto').onclick=()=>$('photoView').close()
 $('gallery').ontoggle=()=>{if(!$('gallery').open)$('room')?.pause()}
 const track=step=>{try{window.myLineBridge?.track?.(step)}catch{}}
 let proofRequest,proofBlob
+// The editor may be ready while Wix still owns the product page. Gate
+// review and freezing on the live product handoff and source attribution.
+let sourceReady=false
+const canOrder=()=>sourceReady&&(!frame.mlCanOrder||frame.mlCanOrder())
+function syncReview(){
+  $('review').disabled=!proofRequest||!canOrder()
+  $('review').textContent=proofRequest&&!canOrder()?t.busy:t.review
+}
+frame.mlEnableOrder=syncReview
+Promise.resolve(frame.mlSourceReady).then(()=>{sourceReady=true;syncReview()})
 function invalidate(){
   proofRequest=null
   $('review').disabled=true
@@ -163,6 +194,7 @@ function invalidate(){
 }
 $('again').onclick=()=>{delete s.lastDesign;delete s.attempt;invalidate();save();draw()}
 $('review').onclick=()=>{
+  if(!canOrder())return
   $('approved').checked=false
   $('add').disabled=true
   $('finalImage').src=url
@@ -193,7 +225,7 @@ async function cart(op,payload={}){
 }
 $('final').oncancel=e=>{if($('final').inert)e.preventDefault()}
 $('add').onclick=async()=>{
-  if(!proofRequest||!$('approved').checked||$('add').disabled)return
+  if(!canOrder()||!proofRequest||!$('approved').checked||$('add').disabled)return
   $('final').inert=true
   $('add').disabled=true
   $('add').textContent=t.busy
@@ -578,7 +610,7 @@ function draw(){
       proofBlob=blob
       $('formats').classList.toggle('previewOnly',layout.sale!==true)
       $('review').hidden=layout.sale!==true
-      $('review').disabled=false
+      syncReview()
       if(layout.sale!==true)$('outcome').textContent=t.closed
       track('preview')
       controls(layout)

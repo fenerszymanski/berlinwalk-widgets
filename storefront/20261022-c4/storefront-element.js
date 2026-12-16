@@ -37,6 +37,23 @@
   })();
   const base = new URL('.', script.src);
   const CHANNEL = 'wob:shop-cart:v1';
+  const LINE_ID='958159e0-f5ce-4614-822f-b8615c664a45';
+  const linePath=()=>/^\/(?:de\/)?product-page\/my-line\/?$/.test(location.pathname);
+  const lineDir=new URL('my-line/',base).href;
+  // Both Wix's initial element and the replacement on hydration use the same
+  // public artwork. Share the in-flight reads only across that brief handoff.
+  let lineBoot;
+  function lineResources(lang){
+    const now=Date.now();
+    if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
+    const words=fetch(lineDir+'texts.'+lang+'.json',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+      .then(r=>r.json()).catch(()=>null);
+    lineBoot={lang,at:now,words,stock};
+    return lineBoot;
+  }
+  const lineFrame='<style>[data-ml-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{height:calc(100svh - 112px)}}</style><iframe data-ml-frame title="My Line"></iframe>';
   const CALENDAR_PRODUCT_ID='d35601ed-3b43-4269-afb9-32e7c3b1e128';
   // Berlin street sign with your name (27 Nov 2026; Wix product 47769d05, page /product-page/berlin-street-sign-with-your-name): sign-configurator.js, loaded on its page and the cart.
   const SIGN_PAGE=/(?:berlin-street-sign|berliner-strassenschild|cart-page)/;
@@ -976,7 +993,7 @@
       this.onCartViewport=()=>{cancelAnimationFrame(this.cartBarFrame);this.cartBarFrame=requestAnimationFrame(()=>{this.syncMobileCheckout();this.syncBarCompact();this.syncBuyBar();});};
     }
     // The stylesheet and data load in parallel. Product/category previews get a bounded 20 s bridge window measured from connection. Cart timing retains its existing behavior; terminal errors still restore the native store.
-    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);this.load();this.start();}
+    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);if(linePath())this.lineLoading();this.load();this.start();}
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
     needsTreeEditor() {
@@ -1730,17 +1747,56 @@
       const option=(item,label,note)=>item===product?`<span class="format-option" aria-current="true"><strong>${label}</strong><span>${esc(note)}</span><span class="format-price">${this.campaignPrice(item)}</span></span>`:`<a class="format-option" href="${esc(editionHref(item.productUrl))}"><strong>${label}</strong><span>${esc(note)}</span><span class="format-price">${this.campaignPrice(item)}</span></a>`;
       return `<div class="format-switch" role="group" aria-label="Format">${option(print,'Printed poster','Printed to order and shipped')}${option(file,'Digital file','Download it and print it yourself')}</div>`;
     }
+    // The route editor needs its own availability check, not the entire Wix
+    // catalogue. Start it as soon as the element connects on this exact URL.
+    lineLoading() {
+      if(!this.isConnected||!linePath()||this.hidden||this.revealed||this.error)return false;
+      const {mode,productId}=this.context||{};
+      if((mode&&mode!=='product')||(productId&&productId!==LINE_ID))return false;
+      let box=this.shadowRoot.querySelector('[data-ml-loading]');
+      if(!box){
+        box=document.createElement('div');
+        box.className='skeleton';
+        box.setAttribute('data-ml-loading','');
+        box.hidden=true;
+        box.innerHTML='<style>[data-ml-head]:empty{height:65px}@media(max-width:740px){[data-ml-head]:empty{height:111px}}</style><div data-ml-head></div>'+lineFrame;
+        this.shadowRoot.append(box);
+        this.showWhenStyled(box);
+        this.watchSize(box);
+        void this.mountLine();
+      }
+      if(this.delivery>0){
+        const editor=box.querySelector('[data-ml-frame]');
+        editor.mlInteractive=true;editor.mlActivate?.();
+      }
+      const top=box.querySelector('[data-ml-head]');
+      if(this.layer&&this.presentation){
+        top.innerHTML=this.shopbar()+this.campaignBanner();
+      }
+      return true;
+    }
     async mountLine(){
       const frame=this.shadowRoot.querySelector('[data-ml-frame]');
-      if(!frame||frame.mlBridge)return;
-      const dir=new URL('my-line/',base).href;
+      if(!frame||frame.mlMounting||frame.mlBridge)return;
+      frame.mlMounting=true;
+      const lang=this.treeGerman()?'de':'en';
+      frame.mlBoot=lineResources(lang);
+      // Both Wix copies carry shop-bridge-ready. Display the initial copy
+      // read-only until the client host mounts, or a live bridge reply arrives.
+      frame.mlInteractive=this.revealed||this.delivery>0||
+        !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
+      const dir=lineDir;
       const {myLineBridge}=await import(dir+'store-bridge.js');
-      await cartSourceState.ready;
+      if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
-      frame.srcdoc='<html lang="'+(this.treeGerman()?'de':'en')+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=myline-ui-20261216-v1"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=myline-ui-20261216-v1"></script></body></html>';
+      frame.mlSourceReady=cartSourceState.ready;
+      frame.mlCanOrder=()=>frame.isConnected&&this.revealed&&!this.hidden&&!this.error&&
+        this.context.mode==='product'&&this.productViewId()===LINE_ID&&
+        this.model?.products.some(p=>p.wixProductId===LINE_ID);
+      frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=myline-fast-20261216-v1"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=myline-fast-20261216-v1"></script></body></html>';
     }
     product() {
-      if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return '<style>[data-ml-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{height:calc(100svh - 112px)}}</style><iframe data-ml-frame title="My Line"></iframe>';
+      if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
 
       const personalizedTree=this.treeBody();if(personalizedTree)return personalizedTree;
       if(this.ysIs1979?.()&&!this.ysMod1979)return '';
@@ -2728,7 +2784,7 @@
       return `${this.skeletonBar(model,category==='all'?'all':category)}<section class="wrap intro" lang="${esc(page.lang||'de')}"><h1 class="lead">${esc(page.title)}</h1>${this.introHtml(page.text,page.lang||'de')}</section><section class="wrap shelf"><div class="grid category-grid">${cards.join('')}</div></section>`;
     }
     skeletonProduct(route,model) {
-      if(location.pathname.endsWith('/my-line'))return this.shopbar();
+      if(linePath())return this.shopbar();
 
       const personalizedTree=this.treeBody(true);if(personalizedTree)return this.shopbar()+personalizedTree;
       const early=this.earlyProductHtml(route);if(early)return this.skeletonBar(model,'all')+early;
@@ -2797,6 +2853,7 @@
       if(this.configuredFailure&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.renderConfiguredFailure();return;}
       this.previewPriceHeights=this.previewPriceHeights||new Map();
       for(const card of this.shadowRoot.querySelectorAll('.skeleton article[data-product]')){const height=card.querySelector('.price')?.getBoundingClientRect().height;if(height>0)this.previewPriceHeights.set(card.dataset.product,Math.max(height,this.previewPriceHeights.get(card.dataset.product)||0));}
+      if(linePath()&&this.lineLoading())return;
       const skeleton=!this.revealed&&!this.hidden?this.renderSkeleton():false;
       // Listings need no hidden second product tree while the bridge is loading.
       if(skeleton&&this.design2Installed&&this.context.mode==='shop')return;
@@ -2839,7 +2896,24 @@
       const sameRoom=playingRoom&&nextRoom&&playingRoom.getAttribute('src')===nextRoom.getAttribute('src');
       const resumeRoom=sameRoom&&!playingRoom.paused;
       if(sameRoom){nextRoom.removeAttribute('src');nextRoom.removeAttribute('autoplay');}
+      // Reparenting an iframe reloads its document in Safari. Leave the live
+      // editor in place while replacing only its surrounding header and drawer.
+      const lineBox=this.revealed&&!this.error&&surface.content.querySelector('[data-ml-frame]')&&
+        this.shadowRoot.querySelector('[data-ml-loading]');
+      if(lineBox){
+        const editor=lineBox.querySelector('[data-ml-frame]');
+        const templateFrame=surface.content.querySelector('[data-ml-frame]');
+        for(const node of [...lineBox.childNodes])if(node!==editor)node.remove();
+        const nodes=[...templateFrame.parentNode.childNodes],at=nodes.indexOf(templateFrame);
+        editor.before(...nodes.slice(0,at));
+        editor.after(...nodes.slice(at+1));
+        lineBox.className='surface';
+        lineBox.removeAttribute('data-ml-loading');
+        lineBox.hidden=false;
+        editor.mlInteractive=true;editor.mlActivate?.();editor.mlEnableOrder?.();
+      }
       const oldNodes=[...this.shadowRoot.childNodes];
+      if(lineBox)oldNodes.splice(oldNodes.indexOf(lineBox),1);
       for(const card of surface.content.querySelectorAll('article[data-product]')){const h=this.previewPriceHeights.get(card.dataset.product),price=card.querySelector('.price');if(h&&price)price.style.minHeight=h+'px';}
       if(sameRoom){
         sheet.after(surface.content);
@@ -2852,7 +2926,7 @@
         }
       }
       for(const node of oldNodes)if(node!==sheet&&node!==keep&&!node.classList?.contains('buy-bar')&&!(node.matches?.('dialog.gz-dialog,dialog.ys-hviewer')))node.remove();
-      if(!sameRoom)sheet.after(surface.content);
+      if(!sameRoom&&!lineBox)sheet.after(surface.content);
       treeFocus?.focus({preventScroll:true});this.campaign?.tick(this.shadowRoot);
       const storeTabs=this.shadowRoot.querySelector('.shopbar .tabs'),activeTab=storeTabs?.querySelector('[aria-current]');if(activeTab&&storeTabs.scrollWidth>storeTabs.clientWidth)storeTabs.scrollLeft=Math.max(0,activeTab.offsetLeft-8);
       if(keep&&keep.hidden)this.showWhenStyled(keep);
