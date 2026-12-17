@@ -67,8 +67,8 @@
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=zurueckbleiben-mugs-20261217-v1',base).href;
-    if (value==='design2.js') return new URL(value+'?v=yusuf-story-20261217-v1',base).href;
-    if (value==='storefront.css') return new URL(value+'?v=yusuf-story-20261217-v1',base).href;
+    if (value==='design2.js') return new URL(value+'?v=category-story-20261217-v1',base).href;
+    if (value==='storefront.css') return new URL(value+'?v=category-story-20261217-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
     if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;
 

@@ -302,6 +302,49 @@ function attach(P,esc,designCards){
   }
   return true;
  };
+ // Compare motifs and experiences, not unverified claims about other sellers.
+ function cityDifference(store,ix,de,find){
+  const t=(en,ger)=>de?ger:en;
+  const [id,heading,accent,other,rows,eyebrow,title,story,name,details,action]=[
+   ['ys',t('A view of Berlin.','Ein Blick auf Berlin.'),t('The view you remember.','Dein Blick nach Hause.'),t('Postcard Berlin','Postkartenberlin'),
+    de?[['Dein Hinterhof','Ein Schlossgarten'],['Dein Arbeitsweg','Die Stadtrundfahrt'],['Dein Straßenname','Unter den Linden'],['Deine eigene Zeile','Grüße aus Berlin']]:
+       [['Your courtyard','A palace garden'],['Your commute','A sightseeing route'],['Your street name','Unter den Linden'],['Your own words','Greetings from Berlin']],
+    t('Personalised prints','Persönliche Drucke'),t('Can you find your courtyard?','Erkennst du deinen Hinterhof?'),
+    t('You could pick out that courtyard from a thousand others. Find your address in a 1928 aerial photograph and see the same spot today, at the same scale.',
+      'Da unten habt ihr Fahrradfahren gelernt. Such deine Straße auf einem Luftbild von 1928. Direkt darunter siehst du denselben Ort heute, im gleichen Maßstab.'),
+    t('Your street in 1928','Deine Straße 1928'),t('Two aerial views · Your own caption','Zwei Luftbilder · Dein Wunschtext'),t('Find my street','Straße suchen')],
+   ['shirt-nachtbus-0247-premium',t('A city on a shirt.','Ein Shirt aus Berlin.'),t('A night you remember.','Eine Nacht, die bleibt.'),t('Souvenir tees','Souvenirshirts'),
+    de?[['Der Nachtbus um 02:47','Die Skyline'],['Dein Späti im Regen','Das Brandenburger Tor'],['„Zurückbleiben bitte“','„I love Berlin“'],['Auf Bestellung bedruckt','Von der Stange']]:
+       [['The 02:47 night bus','The skyline'],['Your Späti in the rain','Brandenburg Gate'],['“Zurückbleiben bitte”','“I love Berlin”'],['Printed to order','Off the rack']],
+    t('Berlin after midnight','Berlin nach Mitternacht'),t('Next stop, home.','Der letzte Bus nach Hause.'),
+    t('The U-Bahn has stopped running. A yellow double-decker turns the corner. Look closely at the destination sign on this shirt. It says “Zuhause”.',
+      'Die U-Bahn ist schon weg. Dann biegt der gelbe Doppeldecker um die Ecke. Auf dem Shirt fährt er genau dahin, wo du jetzt hinwillst. Am Bus steht „Zuhause“.'),
+    t('Nachtbus 02:47','Nachtbus 02:47'),t('Premium tee · 100% combed cotton · Unisex · S–3XL','Premium-Shirt · 100 % gekämmte Baumwolle · Unisex · S–3XL'),t('See the T-shirt','Zum T-Shirt')],
+   ['mug-zurueckbleiben-kleistpark',t('A gift from Berlin.','Ein Geschenk aus Berlin.'),t('A place you shared.','Ein Ort, der euch verbindet.'),t('Classic souvenirs','Souvenirs'),
+    de?[['Eure U-Bahn-Station','Der ganze Netzplan'],['Fliesen vom Kleistpark','Der Fernsehturm'],['Eure erste Adresse','Eine berühmte Straße'],['„Zurückbleiben bitte“','„I love Berlin“']]:
+       [['Your stop together','The whole train map'],['Kleistpark tiles','The TV Tower'],['Your first address','A famous street'],['“Zurückbleiben bitte”','“I love Berlin”']],
+    t('A little piece of the U7','Ein Stück U7'),t('Coffee at Kleistpark?','Kaffee am Kleistpark?'),
+    t('You always met at the same exit. Now you live in different cities. One strip of yellow across those cream tiles and you’re both back on the platform.',
+      'Ihr habt euch immer am selben Ausgang getroffen. Heute wohnt ihr in verschiedenen Städten. Ein gelber Streifen auf cremefarbenen Fliesen und ihr steht wieder zusammen am Bahnsteig.'),
+    t('Kleistpark mug','Tasse Kleistpark'),t('325 ml ceramic · Printed on both sides','325 ml · Keramik · Beidseitig bedruckt'),t('See the mug','Zur Tasse')],
+   ['gd-photo',t('The sights on a map.','Die Stadt auf der Karte.'),t('The details you notice.','Die Details, die du entdeckst.'),t('Sightseeing tour','Stadtrundfahrt'),
+    de?[['Dein eigenes Tempo','Fester Zeitplan'],['Spuren im Straßenbild','Sehenswürdigkeiten'],['Dein Blick durchs Objektiv','Blick durchs Busfenster'],['Zeit für einen Umweg','Weiter zum nächsten Halt']]:
+       [['Your own pace','A fixed timetable'],['Clues in the street','Famous landmarks'],['Through your lens','Through a bus window'],['Time for a detour','On to the next stop']],
+    t('Hidden Berlin','Verstecktes Berlin'),t('What’s missing from this station?','Was fehlt diesem Bahnhof?'),
+    t('Stand under the arch at Anhalter Bahnhof. Where are the trains? Take out your camera and follow the clues all the way to Alexanderplatz.',
+      'Stell dich unter das Portal am Anhalter Bahnhof. Wo sind die Züge geblieben? Hol die Kamera raus und folge den Hinweisen bis zum Alexanderplatz.'),
+    t('Hidden Berlin Photo Missions','Fotosuche durch Berlin'),t('10 stops · Self-guided · PDF in English','10 Stationen · Auf eigene Faust · PDF auf Englisch'),t('See the photo hunt','Zur Fotosuche')]
+  ][ix];
+  const item=find(id);
+  const photo=item?.id==='gd-photo'?'<img alt="" width="96" height="96" loading="lazy" decoding="async" src="'+esc(asset('assets/design2/explore/clean-gd-photo-20261114.webp'))+'">':item?store.d2homeThumb(item):'';
+  const feature=item?'<a class="ci-feature" href="'+esc(cityProductUrl(store,item))+'">'+photo+
+   '<div><strong>'+esc(name)+'</strong><span>'+esc(details)+'</span><span class="ci-cta">'+esc(action)+' <span aria-hidden="true">→</span></span></div></a>':'';
+  return '<section class="ci-diff ci-contrast bw-raw" lang="'+(de?'de':'en')+'" aria-labelledby="ci-contrast-title">'+
+   '<div class="ci-chart"><h2 id="ci-contrast-title">'+esc(heading)+'<br><em>'+esc(accent)+'</em></h2>'+
+   '<table aria-labelledby="ci-contrast-title"><thead><tr><th scope="col">Walk of Berlin</th><th scope="col">'+esc(other)+'</th></tr></thead><tbody>'+
+   rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table></div>'+
+   '<div class="ci-detail"><b>'+esc(eyebrow)+'</b><h2>'+esc(title)+'</h2><p>'+esc(story)+'</p>'+feature+'</div></section>';
+ }
  P.cityHome=function(model){
   const de=this.campaignGerman(),t=(en,ger)=>de?ger:en;
   const ix=cityKeys.indexOf(department()),ready=cityReady(this);
@@ -323,6 +366,7 @@ function attach(P,esc,designCards){
    return `<div class="ci-page ci-${cityKeys[ix]}" data-city-page="${cityKeys[ix]}">
     <section class="ci-cover bw-raw"><div><b><a href="${cityUrl(-1,de)}">${t('Store','Shop')}</a> / ${cityTitle(ix,de)}</b><h1>${page[0]}<br><em>${page[1]}</em></h1><p>${page[2]}</p>${cityJump('ci-browse',page[3])}</div><figure>${cityImg(page[5],true)}</figure></section>
     <section class="ci-section" id="ci-browse"><h2 tabindex="-1" class="bw-raw">${page[4]}</h2><div class="ci-results">${cityGrid(this,ix,model)}</div></section>
+    ${cityDifference(this,ix,de,find)}
     <section class="ci-spot bw-raw"><figure>${cityImg(page[6])}</figure><div><b>${page[7]}</b><h2>${page[8]}</h2><p>${page[9]}</p>${page[10]}</div></section>
     ${pairs}${ix===1?membership:''}${related}</div>${tail}`;
   }

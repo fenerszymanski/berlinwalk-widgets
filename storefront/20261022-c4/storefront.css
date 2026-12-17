@@ -2352,3 +2352,33 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .ci-page .d2-color-options{margin-inline:0}
 :host([design2]) .ci-main.d2-home-hero h1{padding-inline-end:.14em}
 :host([design2]) .ci-page .ci-results .d2-card .card-copy .product-name{font-family:Wobby,sans-serif;font-weight:400;font-size:clamp(20px,1.8vw,32px);line-height:1.13;overflow-wrap:anywhere;hyphens:auto}
+/* A product story beside each department comparison. */
+.ci-page .ci-contrast{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.ci-contrast .ci-chart{min-width:0;padding:clamp(20px,2.4vw,48px) clamp(14px,2vw,40px)}
+.ci-contrast .ci-chart :is(th,td){text-wrap:pretty}
+.ci-contrast .ci-detail{min-width:0}
+.ci-contrast .ci-detail>b{color:#356246}
+:host([design2]) .ci-page .ci-contrast .ci-detail p{max-width:44ch;margin-bottom:1.05em}
+:host([design2]) .ci-page .ci-feature{display:flex;align-items:center;gap:clamp(14px,1.5vw,25px);text-decoration:none;color:inherit;border-top:1px solid #cbd4c8;padding-top:clamp(16px,1.65vw,32px)}
+.ci-feature img{width:clamp(84px,9vw,162px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;flex-shrink:0;background:#f4efe4}
+.ci-feature>div{min-width:0;display:grid;justify-items:start;gap:.22em}
+.ci-feature strong{font-size:clamp(17px,1.47vw,26px);line-height:1.2}
+.ci-feature>div>span:first-of-type{font-size:clamp(14px,1.13vw,20px);color:#395342;line-height:1.35}
+:host([design2]) .ci-page .ci-feature .ci-cta{margin-top:.55em;font-size:clamp(16px,1.27vw,22px);padding:.65em 1em;text-align:left}
+:host([design2]) .ci-page .ci-feature:hover .ci-cta{background:#ffef70}
+.ci-feature:focus-visible{outline:3px solid var(--pine);outline-offset:4px}
+@media(max-width:950px){
+ .ci-contrast .ci-chart :is(td,th){padding:12px 8px}
+ .ci-contrast .ci-chart th{font-size:11px;letter-spacing:.035em}
+ .ci-contrast .ci-chart h2 em{max-width:100%}
+}
+@media(max-width:740px){
+ .ci-contrast .ci-chart{padding:5.5vw 3vw}
+ :host([design2]) .ci-page .ci-contrast .ci-chart h2{font-size:clamp(23px,6.65vw,37px)}
+ .ci-feature img{width:26%}
+ .ci-contrast .ci-detail{padding-top:1vw}
+}
+@media(max-width:355px){
+ :host([design2]) .ci-page .ci-feature .ci-cta{padding-inline:.65em;font-size:15px;gap:.35em}
+ .ci-contrast .ci-chart td:first-child{hyphens:manual}
+}
