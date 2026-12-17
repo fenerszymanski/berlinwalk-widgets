@@ -338,8 +338,11 @@ function attach(P,esc,designCards){
    </section>
    <div class="ci-page ci-home">
    <section id="ci-collection" class="ci-section ci-cats bw-raw"><h2 tabindex="-1">${t('Which Berlin is yours?','Welches Berlin ist deins?')}</h2><div class="ci-tiles">${cityCards(-1,de)}</div></section>
-   <section class="ci-yusuf bw-raw">${cityImg('yusuf')}<div><b>${t('Behind Walk of Berlin','Hinter Walk of Berlin')}</b><h2>${t('A city of personal stories.','Eine Stadt voller Geschichten.')}</h2><p>${t('I’m Yusuf. On my walks, I look for the small details that make a place feel like yours.','Ich bin Yusuf. Auf meinen Spaziergängen suche ich die kleinen Details, die einen Ort zu deinem machen.')}</p>
-   <details><summary>${t('Meet Yusuf','Über Yusuf')} →</summary><p>${t('When I lead a walk through Berlin, I bring old photographs. Sometimes we stop at an ordinary corner and try to find the building in the picture. That’s the idea behind my 1928 prints.','Auf meinen Berlin-Touren habe ich alte Fotos dabei. Manchmal bleiben wir an einer ganz normalen Ecke stehen und suchen das Haus auf dem Bild. Diese Idee steckt in meinen Drucken von 1928.')}</p></details></div></section>
+   <section class="ci-yusuf bw-raw">${cityImg('yusuf')}<div><b>${t('Behind Walk of Berlin','Hinter Walk of Berlin')}</b>
+   <h2>${t('That’s my street!','Das ist doch meine Straße!')}</h2>
+   <p>${t('I’m Yusuf. I bring old photographs on my walks through Berlin. Sometimes we stop at a corner, look up and try to match the windows in the picture to the ones above us.','Ich bin Yusuf. Auf meine Berlin-Touren nehme ich alte Fotos mit. Manchmal bleiben wir an einer Ecke stehen, schauen hoch und suchen die Fenster vom Foto an der Fassade vor uns.')}</p>
+   <p>${t('I wanted you to have that moment at home. So I started making prints from aerial photographs of Berlin taken in 1928.','Diesen Moment wollte ich zu dir nach Hause bringen. So entstanden meine Drucke aus Berliner Luftbildern von 1928.')}</p>
+   <p><strong>${t('A thousand rooftops, and your eyes go straight to one.','Tausend Dächer. Und dein Blick fällt auf genau eins.')}</strong></p></div></section>
    <section class="ci-diff bw-raw"><div class="ci-chart"><h2>${t('The Berlin everyone knows.','Das Berlin, das alle kennen.')}<br><em>${t('The Berlin you know.','Das Berlin, das du kennst.')}</em></h2>
    <table><thead><tr><th scope="col">${t('Your Berlin','Dein Berlin')}</th><th scope="col">${t('Postcard Berlin','Postkartenberlin')}</th></tr></thead><tbody>${landmarks.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')}</tbody></table></div>
    <div><b>${t('Life in Berlin','Berliner Alltag')}</b><h2>${t('Which stop feels like home?','Wo steigst du zu Hause aus?')}</h2>
