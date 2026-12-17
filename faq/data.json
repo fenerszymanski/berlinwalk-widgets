@@ -15623,5 +15623,35 @@
         "a": "Yes. U-Bahn and S-Bahn trains run through the night before a public holiday, and on **1 January** the Sunday and holiday timetable applies. Stations near the Brandenburg Gate are best avoided around midnight. Check your exact trip in the BVG app before you leave."
       }
     ]
+  },
+  "steinstuecken-berlin": {
+    "title": "Steinstücken - FAQ",
+    "subtitle": "The former West Berlin exclave in Wannsee, and how to visit it today.",
+    "items": [
+      {
+        "q": "Where is Steinstücken?",
+        "a": "Steinstücken is a small part of **Wannsee** in the district of Steglitz-Zehlendorf, right on the border with **Potsdam-Babelsberg**, south of the Teltowkanal. It is reached by **bus 118** from S Wannsee."
+      },
+      {
+        "q": "Why was Steinstücken an exclave?",
+        "a": "It was a detached piece of land belonging to Wannsee, so it came into Berlin in **1920** and into the **American sector** in 1945. It lay out in the fields of the Soviet zone, which later became the GDR, so from 1945 to 1989 it was a piece of West Berlin with East German land all around it."
+      },
+      {
+        "q": "How did people get into Steinstücken during the Cold War?",
+        "a": "From **1952** residents used a GDR-controlled track from Kohlhasenbrück with a pass. From **September 1961** three US military policemen were stationed there and swapped by **helicopter**. After the land swap of **1972**, a corridor road, **Bernhard-Beyer-Straße**, opened on **30 August 1972** with the Wall on both sides."
+      },
+      {
+        "q": "What is the helicopter memorial in Steinstücken?",
+        "a": "Two upright **helicopter rotor blades** stand at the corner of **Teltower Straße and Am Landeplatz**, on the meadow where US Army helicopters landed. The plaque gives **31 December 1976** as the day the landing site closed."
+      },
+      {
+        "q": "How do I get to Steinstücken by public transport?",
+        "a": "Take **bus 118** from **S Wannsee** to the stop **Steinstücken**, about **16 minutes**. The stop is in fare zone **B**, so an AB ticket or a Deutschlandticket is enough. S Griebnitzsee on the S7 is a short walk away but in **zone C**."
+      },
+      {
+        "q": "Were there other West Berlin exclaves?",
+        "a": "Yes, around a dozen pieces of land, mostly fields, meadows and allotments. **Erlengrund** and **Fichtewiese** in Spandau were connected to West Berlin in **1988**, and **Eiskeller** at the edge of the Spandau forest is now a nature reserve with a signed walk. Steinstücken was the only inhabited one with a real village."
+      }
+    ]
   }
 }
