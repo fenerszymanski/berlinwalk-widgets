@@ -2213,3 +2213,141 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .four-pair img{width:70px;height:78px}
 :host([design2]) .four-pair b{font-size:17px}
 }
+/* Shop home and department pages. Product, search and cart layouts stay independent. */
+:host([design2]) :is(.ci-main,.ci-page){--pine:#072f1e;--gold:#ffe500;--paper:#f9f6ec;--edge:4.1%;color:var(--pine);background:var(--paper);font:400 clamp(16px,1.35vw,22px)/1.44 'Space Grotesk',sans-serif;min-width:0}
+:host([design2]) :is(.ci-page,.ci-main) :is(h1,h2,h3,p,figure){margin:0;padding:0;max-width:none;text-align:left}
+:host([design2]) :is(.ci-page,.ci-main) :is(h1,h2,h3){font:400 clamp(34px,4.2vw,78px)/1.08 Wobby,sans-serif;letter-spacing:normal;color:inherit;text-transform:none;text-wrap:balance}
+:host([design2]) :is(.ci-main,.ci-page) :is(h1,h2) em{display:inline-block;font:inherit;transform:skewX(-9deg);color:var(--gold)}
+:host([design2]) :is(.ci-page,.ci-main) :is(.ci-section,.ci-sets,.ci-results){scroll-margin-top:125px}
+:host([design2]) :is(.ci-page,.ci-main) .ci-cta{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;background:var(--gold);color:var(--pine);font:700 clamp(16px,1.55vw,26px)/1.16 'Space Grotesk',sans-serif;padding:.75em 1.14em;border:0;border-radius:4px;text-decoration:none;cursor:pointer;min-height:44px}
+:host([design2]) :is(.ci-page,.ci-main) .ci-cta:hover{background:#ffef70}
+:host([design2]) .ci-main.d2-home-hero{position:relative;display:flex;align-items:center;isolation:isolate;aspect-ratio:2.543;padding:1.1vw 0 0 5.85%;margin:0;width:100%;max-width:none;color:var(--paper);background:#14211f}
+.ci-main picture,.ci-main picture img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+:host([design2]) .ci-main.d2-home-hero h1{font-size:clamp(42px,6.25vw,124px);line-height:1.01;text-shadow:0 2px 9px #0009}
+:host([design2]) .ci-main.d2-home-hero .ci-cta{margin-top:1.85vw;font-size:clamp(16px,1.75vw,30px)}
+.ci-page :is(.ci-section,.ci-diff,.ci-sets,.ci-member){padding:4vw var(--edge)}
+.ci-page .ci-cats{padding-block:2.2vw 3vw}
+.ci-page .ci-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25vw;margin-top:1.9vw}
+:host([design2]) .ci-tiles a{display:block;text-decoration:none;color:inherit}
+.ci-tiles a>div{aspect-ratio:1.055;overflow:hidden;background:#ece9df}
+.ci-tiles img,.ci-yusuf img,.ci-pair img{display:block;object-fit:cover;width:100%;height:100%}
+.ci-tiles img{transition:transform .28s}
+.ci-tiles a:hover img{transform:scale(1.035)}
+.ci-tiles img[src*="/print.webp"]{object-position:center 73%}
+.ci-tiles strong{display:block;font:400 clamp(18px,2.02vw,36px)/1.1 Wobby,sans-serif;margin-top:.5em}
+.ci-tiles small{display:block;margin-top:.35em}
+.ci-tiles span{font-family:Arial,sans-serif;font-size:.8em}
+.ci-yusuf,.ci-diff,.ci-spot,.ci-cover{display:grid;grid-template-columns:55% minmax(0,1fr);gap:4.5vw;align-items:center}
+.ci-yusuf{padding:1.6vw 2.8%;background:#073320;color:var(--paper)}
+.ci-yusuf img{height:18vw;object-position:50% 31%}
+.ci-page :is(.ci-cover,.ci-yusuf,.ci-spot,.ci-diff,.ci-member) b{font:700 clamp(13px,1.08vw,20px)/1.25 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.ci-yusuf b,.ci-yusuf summary,.ci-night b{color:var(--gold)}
+:host([design2]) .ci-page .ci-yusuf h2{font-size:clamp(26px,2.91vw,60px);margin:1vw 0}
+:host([design2]) .ci-page .ci-yusuf p{max-width:35ch;font-size:clamp(16px,1.54vw,29px);line-height:1.34}
+.ci-yusuf summary,.ci-sets button,.ci-page [data-ci-more]{background:none;border:none;padding:.2em 0;cursor:pointer;font:700 clamp(16px,1.48vw,25px)/1.2 'Space Grotesk',sans-serif;text-decoration:underline;text-underline-offset:.25em}
+.ci-yusuf summary{list-style:none;margin:.5em 0}
+.ci-yusuf summary::-webkit-details-marker{display:none}
+.ci-page .ci-diff{grid-template-columns:1.14fr 1fr;gap:5%;background:#fffdf8}
+.ci-chart{background:#f4efe4;padding:3.2vw 2.25vw}
+:host([design2]) .ci-page .ci-diff h2{font-size:clamp(30px,3.75vw,65px);margin:.32em 0}
+:host([design2]) .ci-page .ci-chart h2{text-align:center;font-size:clamp(23px,2.67vw,51px);line-height:1.16;margin:0 0 2vw}
+:host([design2]) .ci-chart h2 em{color:#256041}
+.ci-chart table{width:100%;table-layout:fixed;border-spacing:0;border-radius:7px;overflow:hidden;text-align:left;background:white}
+.ci-chart :is(th,td){padding:1.14vw 1.05vw;overflow-wrap:anywhere;hyphens:auto;text-align:left}
+.ci-chart th{font:700 clamp(11px,1.04vw,20px)/1.3 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.07em;background:var(--pine);color:white}
+.ci-chart th:first-child{width:53%}
+.ci-chart th+th{background:#e3ddcf;color:#4b4d43}
+.ci-chart td{font-weight:700;font-size:clamp(14px,1.38vw,26px);line-height:1.28}
+.ci-chart tr+tr td{border-top:1px solid #e6e2d9}
+.ci-chart td+td{background:#eeeae0;color:#57564d;font-weight:400;font-size:clamp(13px,1.27vw,24px)}
+:host([design2]) .ci-page :is(.ci-diff,.ci-cover,.ci-spot,.ci-sets) p{max-width:41ch;margin-bottom:1.25em;line-height:1.5}
+:host([design2]) .ci-page .ci-sets p{max-width:none;margin:.6em 0;font-size:.93em}
+.ci-sets{background:#e8ecdf}
+.ci-top,.ci-member,.ci-pair>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ci-sets button{color:var(--pine);white-space:nowrap;min-height:44px}
+.ci-pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.45vw;margin-top:2vw}
+.ci-pairs:not(.open) .ci-pair:nth-child(n+4){display:none}
+.ci-pair{background:#fff;padding:1.3vw}
+:host([design2]) .ci-page .ci-pair h3{font-size:clamp(19px,2vw,36px)}
+.ci-pair>div:first-child span{background:var(--gold);font-size:.77em;font-weight:700;padding:.38em .54em;white-space:nowrap}
+.ci-pair>div:nth-child(2){margin-block:1vw}
+:host([design2]) .ci-pair a{min-width:0;flex:1;text-align:center;align-self:start;color:var(--pine);text-decoration:none;font-size:clamp(13px,1.1vw,21px);line-height:1.28;overflow-wrap:anywhere}
+.ci-pair a:hover strong{text-decoration:underline}
+.ci-pair small{display:block;margin-top:.3em}
+.ci-pair img{aspect-ratio:1;height:auto;object-fit:contain;margin-bottom:.45em}
+.ci-page .ci-member{background:var(--gold);padding-block:3.4vw}
+:host([design2]) .ci-page .ci-member h2{font-size:clamp(28px,3.2vw,60px);margin:.28em 0}
+:host([design2]) .ci-page .ci-member p{max-width:60vw;font-size:.92em}
+:host([design2]) .ci-page .ci-member a.ci-cta{color:var(--paper);background:var(--pine)}
+.ci-page .ci-spot,.ci-page .ci-cover{align-items:stretch;grid-template-columns:1fr 1fr;gap:0;min-height:31vw;background:#e5e9d8}
+.ci-page .ci-cover{grid-template-columns:48% 52%;min-height:36vw;background:#113e2b;color:var(--paper)}
+.ci-explore .ci-cover{background:#14394a}
+.ci-gifts .ci-cover{background:#0a4542}
+.ci-clothing .ci-cover{background:#171e20}
+.ci-page .ci-night{background:#10241e;color:var(--paper)}
+.ci-page :is(.ci-cover,.ci-spot)>div{align-self:center;min-width:0;padding:4.3vw 8.5%}
+:host([design2]) .ci-page .ci-cover h1{font-size:clamp(40px,5.68vw,110px);line-height:1.01;margin:.42em 0 .28em}
+:host([design2]) .ci-page .ci-spot h2{font-size:clamp(30px,3.8vw,72px);margin:.35em 0}
+:host([design2]) .ci-cover b a{color:inherit;text-decoration:underline}
+.ci-page figure{position:relative;min-width:0}
+.ci-page figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ci-page figure img[src*="/mugs."]{object-position:50% 64%}
+.ci-gifts .ci-spot img{object-position:50% 69%}
+.ci-night img{object-position:50% 20%}
+.ci-related .ci-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ci-related .ci-tiles a>div{aspect-ratio:1.65}
+.ci-clothing .ci-sets{display:grid;grid-template-columns:1fr 1.2fr;column-gap:5%;align-items:end}
+.ci-clothing .ci-sets p{align-self:start}
+.ci-clothing .ci-pairs{grid-column:2;grid-row:1/3;grid-template-columns:1fr;margin:0}
+.ci-clothing .ci-pair img{height:15vw}
+.ci-page .ci-filters{display:flex;flex-wrap:wrap;gap:8px;margin:1.5em 0}
+.ci-page .ci-filters button{appearance:none;padding:.55em .92em;background:none;border:1px solid #9fa99a;border-radius:4px;cursor:pointer;color:var(--pine);font:600 clamp(14px,1.18vw,22px)/1.3 'Space Grotesk',sans-serif;min-height:42px}
+.ci-page .ci-filters button:is(:hover,[aria-pressed=true]){background:var(--pine);color:white}
+.ci-page .ci-filters small{font-weight:400;margin-left:.32em}
+.ci-page [data-ci-more]{display:block;margin:2em auto 0;color:var(--pine)}
+:host([design2]) .ci-page .home-themes{padding-block:4vw}
+:host([design2]) .ci-page .home-themes h2{margin-bottom:1.6vw}
+:host([design2]) .ci-page .ci-results .d2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+:host([design2]) .ci-page .ci-results .card h3,:host([design2]) .ci-page .home-themes .card h3{font-size:clamp(20px,1.8vw,32px)}
+@media(max-width:1000px){
+ .ci-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ci-pair{padding:2vw}
+ .ci-chart{padding:3vw 1.7vw}
+ .ci-page .ci-diff{gap:3%}
+}
+@media(max-width:740px){
+ :host([design2]) .ci-main.d2-home-hero{aspect-ratio:1.23;padding:0 0 8.6vw 4.5%;align-items:end}
+ :host([design2]) .ci-main.d2-home-hero h1{font-size:9.65vw;line-height:1.05}
+ :host([design2]) .ci-main.d2-home-hero .ci-cta{font-size:clamp(15px,3.85vw,21px);margin-top:4.65vw}
+ .ci-page :is(.ci-section,.ci-sets,.ci-member,.ci-diff){padding-block:8vw}
+ .ci-page .ci-cats{padding-block:5vw 8vw}
+ .ci-page .ci-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 2.8vw;margin-top:4vw}
+ .ci-tiles strong{font-size:clamp(16px,4.4vw,25px);overflow-wrap:anywhere}
+ .ci-page .ci-yusuf,.ci-page .ci-diff,.ci-page .ci-spot,.ci-page .ci-cover,.ci-page .ci-member,.ci-clothing .ci-sets{display:flex;flex-direction:column;gap:5vw;align-items:stretch}
+ .ci-page .ci-spot,.ci-page .ci-cover{gap:0}
+ .ci-page figure{aspect-ratio:1.58;order:-1}
+ .ci-page :is(.ci-cover,.ci-spot)>div{padding:6.5vw var(--edge) 8vw}
+ :host([design2]) .ci-page .ci-cover h1{font-size:11.2vw}
+ :host([design2]) :is(.ci-main,.ci-page) .ci-cta{width:fit-content}
+ .ci-yusuf{padding:4vw 4vw 7vw}
+ .ci-yusuf img{height:38vw}
+ .ci-yusuf>div{padding-inline:4vw}
+ .ci-chart{padding:5vw 3vw}
+ :host([design2]) .ci-page .ci-chart h2{font-size:6.2vw;margin-bottom:4vw}
+ .ci-chart :is(th,td){padding:3.5vw 1.9vw}
+ .ci-chart th{font-size:clamp(10px,2.75vw,15px)}
+ .ci-pairs{grid-template-columns:1fr;gap:16px}
+ .ci-pair{padding:4vw}
+ .ci-pair img{max-height:34vw}
+ .ci-clothing .ci-pair img{height:34vw}
+ .ci-top button{font-size:15px}
+ :host([design2]) .ci-page .ci-member p{max-width:none}
+ :host([design2]) .ci-page .ci-results .d2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :host([design2]) .ci-page .home-themes{padding-block:9vw}
+ .ci-related .ci-tiles a>div{aspect-ratio:1.32}
+ :host([design2]) .ci-related .ci-tiles a{display:flex;align-items:center;gap:1em}
+ .ci-related .ci-tiles a>div{width:28%}
+ .ci-page .ci-related .ci-tiles{grid-template-columns:1fr}
+}
+:host([design2]) .ci-page .d2-color-options{margin-inline:0}
+:host([design2]) .ci-main.d2-home-hero h1{padding-inline-end:.14em}
