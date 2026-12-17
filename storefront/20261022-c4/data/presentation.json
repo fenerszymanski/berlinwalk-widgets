@@ -2059,7 +2059,15 @@
         "image": "alexanderplatz-behrens-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm."
       }
-    ]
+    ],
+    "alternativeProductId": "ce32eb7f-0641-44d8-8922-9f05b806e705",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e8eb7638f18a47b38ce0d68a935c0527~mv2.jpg",
+    "roomAlt": "Alexanderplatz Behrens Blocks Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a8d947167d404c46b741ec46cf423148/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a8d947167d404c46b741ec46cf423148f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e8eb7638f18a47b38ce0d68a935c0527~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-alexanderplatz-tram",
@@ -2082,7 +2090,15 @@
         "image": "alexanderplatz-tram-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm."
       }
-    ]
+    ],
+    "alternativeProductId": "0535daed-804f-4d0f-899c-1b887e0b854f",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_3df1398d74be45c595c05ac46ab88c1a~mv2.jpg",
+    "roomAlt": "Alexanderplatz Tram Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_684ff6ac84544b7f8c2288025d16c783/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_684ff6ac84544b7f8c2288025d16c783f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3df1398d74be45c595c05ac46ab88c1a~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-karl-marx-allee-wide-band",
@@ -2105,7 +2121,15 @@
         "image": "karl-marx-allee-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm."
       }
-    ]
+    ],
+    "alternativeProductId": "e4c51c89-656a-44e8-b0f0-ad80189f3fcd",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5013db04d27a4cb3a4dd1232871a51a5~mv2.jpg",
+    "roomAlt": "Karl-Marx-Allee Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_22428d7b64274551ac04a28417fd9fa7/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_22428d7b64274551ac04a28417fd9fa7f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5013db04d27a4cb3a4dd1232871a51a5~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "ys-framed",
@@ -2218,7 +2242,15 @@
         "image": "haus-des-lehrers-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm."
       }
-    ]
+    ],
+    "alternativeProductId": "7436fe09-9b1d-4e21-b000-857dd95fdf0e",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_f8249af273fd4a17ad4acd4abf7a05a2~mv2.jpg",
+    "roomAlt": "Haus des Lehrers Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_4bd9b859a9fc406c8572ba8644d52f58/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_4bd9b859a9fc406c8572ba8644d52f58f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_f8249af273fd4a17ad4acd4abf7a05a2~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-cafe-achteck-lamplight",
@@ -2272,7 +2304,15 @@
         "image": "clayallee-outpost-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm."
       }
-    ]
+    ],
+    "alternativeProductId": "579aab27-3fb6-48fa-af7f-d2017738a42a",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c6a2b6ede9ef49df968debdf29dcd7d9~mv2.jpg",
+    "roomAlt": "Clayallee Outpost Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a10aed6fa6ec4059a3addb61db276659/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a10aed6fa6ec4059a3addb61db276659f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c6a2b6ede9ef49df968debdf29dcd7d9~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-red-castle-alexanderplatz",
@@ -2295,7 +2335,15 @@
         "image": "red-castle-30x40.jpg",
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
-    ]
+    ],
+    "alternativeProductId": "ec5fe38a-6e02-420d-a075-1a0e3528b8c6",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_341d4eadda934da9bdb05091225d8b9e~mv2.jpg",
+    "roomAlt": "Red Castle Alexanderplatz Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e608e9530ecc4565b4f8fcc9d3d85299/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_e608e9530ecc4565b4f8fcc9d3d85299f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_341d4eadda934da9bdb05091225d8b9e~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "place": "Historic Berlin · On the Spree",
@@ -3108,7 +3156,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "aa559932-8166-dfa1-0bf1-98971df5373d"
+    "wixProductId": "aa559932-8166-dfa1-0bf1-98971df5373d",
+    "alternativeProductId": "d47bfe40-4503-4891-b562-4c9e390a7d99",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d990d9f1de364547bce2f1e7d35ec4e6~mv2.jpg",
+    "roomAlt": "Spichernstraße Crossing Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_338be0869d0d469489269b983a236b55/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_338be0869d0d469489269b983a236b55f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d990d9f1de364547bce2f1e7d35ec4e6~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-wedding-fields",
@@ -4388,7 +4444,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "690ab195-e08f-80d1-31e8-eb73b33e0758"
+    "wixProductId": "690ab195-e08f-80d1-31e8-eb73b33e0758",
+    "alternativeProductId": "82796a33-88f6-4ebd-afe9-597ade9dd692",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_740896b9d12d43df8a32b9da8ff83b89~mv2.jpg",
+    "roomAlt": "Arkonaplatz Morning Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b1667da6276f4d7c80ef81c9a51d96de/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b1667da6276f4d7c80ef81c9a51d96def000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_740896b9d12d43df8a32b9da8ff83b89~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-tegel-runway",
@@ -4411,7 +4475,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "e25e176e-e5b5-0dba-242a-2b3a78a58719"
+    "wixProductId": "e25e176e-e5b5-0dba-242a-2b3a78a58719",
+    "alternativeProductId": "b3bb9582-d2df-4c1c-a32a-b714e3f8f829",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c716568191584b37bb0acfb7d3df6105~mv2.jpg",
+    "roomAlt": "Tegel Runway Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ef00cf709e0c4ef887772b3da3b1f2a3/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ef00cf709e0c4ef887772b3da3b1f2a3f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c716568191584b37bb0acfb7d3df6105~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "hoodie-berlin-in-pink-sf500",
@@ -8232,7 +8304,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "d4539af9-3a96-a0e3-5cbd-97f7bf5146c5"
+    "wixProductId": "d4539af9-3a96-a0e3-5cbd-97f7bf5146c5",
+    "alternativeProductId": "1cc907aa-e7dc-4ada-9d8a-91c5fed7bd28",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4b314813e2034f0f9a3423e317ed9d4f~mv2.jpg",
+    "roomAlt": "Titania-Palast Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8bbbdd8f86f341cf95c5e1b582ae86c1/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8bbbdd8f86f341cf95c5e1b582ae86c1f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4b314813e2034f0f9a3423e317ed9d4f~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-hufeisensiedlung-horseshoe",
@@ -8283,7 +8363,11 @@
     "roomCaption": "Room preview · Frame and decor are for illustration only.",
     "roomVideoFit": "contain",
     "visualCreditsHtml": "<p>Original AI-assisted illustration for Walk of Berlin. The scene is fictional. The room image and video show the same artwork in an illustrative setting.</p>",
-    "wixProductId": "483bac55-ff62-556b-09d2-e50c9a33749d"
+    "wixProductId": "483bac55-ff62-556b-09d2-e50c9a33749d",
+    "alternativeProductId": "6c07dbc4-859c-4f7c-b093-bf9a3f3f7acb",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_70113d1540bb456093b33998667b20fa/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_70113d1540bb456093b33998667b20faf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3930f8500cfe412eaa2f8ff03aad1ab1~mv2.jpg"
   },
   {
     "id": "hoodie-berlin-brutalism-sf500",
@@ -9879,7 +9963,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "1c6b96ce-d0dc-89a1-ca8e-21c85bb0e53e"
+    "wixProductId": "1c6b96ce-d0dc-89a1-ca8e-21c85bb0e53e",
+    "alternativeProductId": "5640104f-5470-4564-a7f3-c643b60755b4",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_aa9896a5d14b4942acde5b45f0bdd9bd~mv2.jpg",
+    "roomAlt": "Staaken Village Church Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a8939433eab148759ef2a54b62324d39/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a8939433eab148759ef2a54b62324d39f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_aa9896a5d14b4942acde5b45f0bdd9bd~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-breite-strasse-market",
@@ -9902,7 +9994,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "6cdf500f-6367-381f-faf1-6ab67c216e3e"
+    "wixProductId": "6cdf500f-6367-381f-faf1-6ab67c216e3e",
+    "alternativeProductId": "f667e6fc-a081-45ed-a95a-ad2c254ac319",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d15ff5f22fb54b1494136efc3b7c33ea~mv2.jpg",
+    "roomAlt": "Breite Straße Christmas Market Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a499031d9a45450493858868a20935bc/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a499031d9a45450493858868a20935bcf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d15ff5f22fb54b1494136efc3b7c33ea~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-shell-haus-travertine",
@@ -9925,7 +10025,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "d19175a9-aeb2-2463-9c91-155264c58f94"
+    "wixProductId": "d19175a9-aeb2-2463-9c91-155264c58f94",
+    "alternativeProductId": "e0ff4f2e-7fa5-4f92-aae1-acfd7a157300",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_792ff851fe5242a1804a44bd8b3b103b~mv2.jpg",
+    "roomAlt": "Shell-Haus Travertine Rhythm Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7646920857e143159f56fe616246b291/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_7646920857e143159f56fe616246b291f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_792ff851fe5242a1804a44bd8b3b103b~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-tiergarten-young-trees",
@@ -9948,7 +10056,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "1b022358-bcd0-3745-c986-1f03cdd3b0da"
+    "wixProductId": "1b022358-bcd0-3745-c986-1f03cdd3b0da",
+    "alternativeProductId": "98af02cd-a20f-44d3-af9e-e12138ba38ea",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_190c85f6da784a3cab052191bfcd8767~mv2.jpg",
+    "roomAlt": "Tiergarten Young Trees Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8229d3f222f44e5abd5ad1c55a35d847/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8229d3f222f44e5abd5ad1c55a35d847f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_190c85f6da784a3cab052191bfcd8767~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "pr-wittenbergplatz-grenander-hall",
@@ -11318,7 +11434,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "77d4a24b-a6ab-9481-e6ff-ca015fe6192d"
+    "wixProductId": "77d4a24b-a6ab-9481-e6ff-ca015fe6192d",
+    "alternativeProductId": "e9df55a0-7537-47a4-a2a4-d5cd99f70f64",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4eb70f1a750b41bebee8b826eb9455c2~mv2.jpg",
+    "roomAlt": "Ostbahnhof Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f4545693e25a4e01a206856e3395e545/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f4545693e25a4e01a206856e3395e545f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4eb70f1a750b41bebee8b826eb9455c2~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-tempelhofer-feld-kites",
@@ -11341,7 +11465,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "8df4e292-d1af-5841-ae3a-aaf48bee4779"
+    "wixProductId": "8df4e292-d1af-5841-ae3a-aaf48bee4779",
+    "alternativeProductId": "b1ca40f2-01bb-4910-a27c-ac4fd591bb9f",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_44556aa322d847e284ebf945473497d1~mv2.jpg",
+    "roomAlt": "Tempelhofer Feld Kites Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f3443a10378c4671b62e4e2c8a4b2503/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f3443a10378c4671b62e4e2c8a4b2503f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_44556aa322d847e284ebf945473497d1~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-yorckbruecken-bridge-row",
@@ -11364,7 +11496,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "cc308541-6743-9407-15a2-edad27318ffd"
+    "wixProductId": "cc308541-6743-9407-15a2-edad27318ffd",
+    "alternativeProductId": "71951676-5b2e-44fc-9d68-88dd51b04aa7",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2d0d47e7b786429787a1a00c3f329d4f~mv2.jpg",
+    "roomAlt": "Yorckbrücken Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_036946a7fb80402bbc4d36ce808ad26f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_036946a7fb80402bbc4d36ce808ad26ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2d0d47e7b786429787a1a00c3f329d4f~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "pr-cafe-achteck-lamplight",
@@ -11443,7 +11583,15 @@
         "image": "berlin-winter-20261126/umlauftank-2-print-preview.jpg",
         "alt": "Complete Umlauftank 2 artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "3d7f82ce-9862-4455-918b-4b5fd27f4825",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_dba79c43d1fc4832971a929fd22bc52a~mv2.jpg",
+    "roomAlt": "Umlauftank 2 Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ee33e0adb5974bdc87b8e6610f9bcb78/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ee33e0adb5974bdc87b8e6610f9bcb78f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_dba79c43d1fc4832971a929fd22bc52a~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-heidelberger-platz-winter-2026",
@@ -11464,7 +11612,15 @@
         "image": "berlin-winter-20261126/heidelberger-platz-print-preview.jpg",
         "alt": "Complete Heidelberger Platz artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "a60259fa-d09d-4fcb-bcad-a7979f6a82cf",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_cfca260998ff46f8910692ba07b24f92~mv2.jpg",
+    "roomAlt": "Heidelberger Platz Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fab4cb7cb7f46c3b4dc631f6369bac1/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0fab4cb7cb7f46c3b4dc631f6369bac1f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_cfca260998ff46f8910692ba07b24f92~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-jannowitzbruecke-winter-2026",
@@ -11485,7 +11641,15 @@
         "image": "berlin-winter-20261126/jannowitzbruecke-print-preview.jpg",
         "alt": "Complete Jannowitzbrücke artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "63703d9b-c54a-4b3b-8541-ec20a7c43d76",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_f858bd3359a44503b5f6a91915879b02~mv2.jpg",
+    "roomAlt": "Jannowitzbrücke Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5e6699f79b134edeaa3a2c051e357149/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5e6699f79b134edeaa3a2c051e357149f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_f858bd3359a44503b5f6a91915879b02~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-palast-der-republik-winter-2026",
@@ -11506,7 +11670,15 @@
         "image": "berlin-winter-20261126/palast-der-republik-print-preview.jpg",
         "alt": "Complete Palast der Republik artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "276e4950-7075-46ef-bc78-2879d8a9079d",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_7e726ced6e184cc09fab20f4d46f4872~mv2.jpg",
+    "roomAlt": "Palast der Republik Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_4bc476aad7254659b01d845cf8f723f5/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_4bc476aad7254659b01d845cf8f723f5f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_7e726ced6e184cc09fab20f4d46f4872~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-neptunbrunnen-on-ice-winter-2026",
@@ -11527,7 +11699,15 @@
         "image": "berlin-winter-20261126/neptunbrunnen-on-ice-print-preview.jpg",
         "alt": "Complete Neptunbrunnen on Ice artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "f4ee4074-5b48-4fcc-a2f2-f7aca6ecbd33",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_7f9d14bbf5f3403388b3a8785c9986dd~mv2.jpg",
+    "roomAlt": "Neptunbrunnen on Ice Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9320081dde6d4fae91ef9e9a306f1bae/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_9320081dde6d4fae91ef9e9a306f1baef000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_7f9d14bbf5f3403388b3a8785c9986dd~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-berlin-christmas-ornaments-winter-2026",
@@ -11548,7 +11728,15 @@
         "image": "berlin-winter-20261126/berlin-christmas-ornaments-print-preview.jpg",
         "alt": "Complete Berlin Christmas Ornaments artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "4534302a-af06-4e54-b386-07d8c4937a9a",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_acfe8dd2138f402994489e9d6aea073c~mv2.jpg",
+    "roomAlt": "Berlin Christmas Ornaments Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8f2211b493104c18a0d1a5740c3203d3/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8f2211b493104c18a0d1a5740c3203d3f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_acfe8dd2138f402994489e9d6aea073c~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-berlin-lebkuchen-winter-2026",
@@ -11569,7 +11757,15 @@
         "image": "berlin-winter-20261126/berlin-lebkuchen-print-preview.jpg",
         "alt": "Complete Berlin Lebkuchen artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "643dd91a-2341-425d-a79f-61d07ae0f241",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_1f1a5608deb74b34aa4e09440bf3dd40~mv2.jpg",
+    "roomAlt": "Berlin Lebkuchen Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_37e929fb9f4b4c1a8669ef4b23b651c8/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_37e929fb9f4b4c1a8669ef4b23b651c8f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_1f1a5608deb74b34aa4e09440bf3dd40~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "hoodie-neptunbrunnen-on-ice-sf500",
@@ -12084,7 +12280,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "28159971-ea62-eb7b-3fa2-d8d6ded8837e"
+    "wixProductId": "28159971-ea62-eb7b-3fa2-d8d6ded8837e",
+    "alternativeProductId": "2d1b4b63-be82-4af5-b038-f62347bd1d0e",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b91e568dd9744adfb37f03099a23f517~mv2.jpg",
+    "roomAlt": "Schlossplatz Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5cb3531adf3346cd9be98547a83f8a5f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5cb3531adf3346cd9be98547a83f8a5ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b91e568dd9744adfb37f03099a23f517~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-twenty-four-windows-winter-2026",
@@ -12105,7 +12309,15 @@
         "image": "berlin-christmas-pair-20261126/twenty-four-windows-print-preview.jpg",
         "alt": "Complete Twenty-Four Windows artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "cf293c9d-fc6c-4db4-8138-3dcb6db6726d",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b8ee0fa9fce24511bf83ea89674c16e1~mv2.jpg",
+    "roomAlt": "Twenty-Four Windows Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_401861ce6e5f4ce69ed40df69d72d15a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_401861ce6e5f4ce69ed40df69d72d15af000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b8ee0fa9fce24511bf83ea89674c16e1~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-wrapped-corner-shop-winter-2026",
@@ -12126,7 +12338,15 @@
         "image": "berlin-christmas-pair-20261126/wrapped-corner-shop-print-preview.jpg",
         "alt": "Complete The Wrapped Corner Shop artwork shown on a neutral paper border."
       }
-    ]
+    ],
+    "alternativeProductId": "bc86ef1b-4698-4808-b169-a021862cbef9",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_a81bc127553d4b02b0c66efc8622a920~mv2.jpg",
+    "roomAlt": "The Wrapped Corner Shop Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7b55e0221c034a33868831f8c0fa2116/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_7b55e0221c034a33868831f8c0fa2116f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_a81bc127553d4b02b0c66efc8622a920~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-berlin-bear-in-the-marsh",
@@ -12149,7 +12369,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "8ee6f556-55e6-6c46-8035-98eab94f526f"
+    "wixProductId": "8ee6f556-55e6-6c46-8035-98eab94f526f",
+    "alternativeProductId": "80ce23c0-1954-4d14-a7f3-1025d194e31b",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e82bbaf426d34a2eba840c860c43a095~mv2.jpg",
+    "roomAlt": "Berlin Bear in the Marsh Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f5128fe95e7641ee98b3fdd6a03abbf4/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f5128fe95e7641ee98b3fdd6a03abbf4f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e82bbaf426d34a2eba840c860c43a095~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-hauptbahnhof-winter-light",
@@ -12172,7 +12400,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "9b6730fb-aa0f-9b20-b820-c9501d37f4f8"
+    "wixProductId": "9b6730fb-aa0f-9b20-b820-c9501d37f4f8",
+    "alternativeProductId": "61b85397-4ddf-4264-a6ae-cde773a21591",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_94c5b456a57c441cb0f89ad72d047b6d~mv2.jpg",
+    "roomAlt": "Hauptbahnhof Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5b739b08b4dc4aa29a731bdc54b4a418/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5b739b08b4dc4aa29a731bdc54b4a418f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_94c5b456a57c441cb0f89ad72d047b6d~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "mug-kotti",
@@ -13277,7 +13513,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "a1b5950b-1849-e3a7-4078-7eae09e1ddfe"
+    "wixProductId": "a1b5950b-1849-e3a7-4078-7eae09e1ddfe",
+    "alternativeProductId": "70c0b901-6532-46bf-bdf5-993b6fe26d83",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e558feb14d104bd9abc0cd5b2a089267~mv2.jpg",
+    "roomAlt": "Gendarmenmarkt Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b6f82d8738b143b29bca39ca6f8f8da6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b6f82d8738b143b29bca39ca6f8f8da6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e558feb14d104bd9abc0cd5b2a089267~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-nikolaiviertel-linocut",
@@ -13300,7 +13544,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "0b3e173f-b8b6-4873-07e4-a257f78af882"
+    "wixProductId": "0b3e173f-b8b6-4873-07e4-a257f78af882",
+    "alternativeProductId": "0da39c52-77b8-4cad-8fa4-92ead1bae5f7",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_9bcccd52a8b14eeab802c85446f371ad~mv2.jpg",
+    "roomAlt": "Nikolaiviertel Linocut Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_3a4aeb60550549ef9e9a92dcf0221ca6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_3a4aeb60550549ef9e9a92dcf0221ca6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_9bcccd52a8b14eeab802c85446f371ad~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-nikolaiviertel-bauhaus",
@@ -13323,7 +13575,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "4f2d9d97-1eed-5869-8c3c-471409eaa2f5"
+    "wixProductId": "4f2d9d97-1eed-5869-8c3c-471409eaa2f5",
+    "alternativeProductId": "328d947d-3059-4b31-b867-86d0aedd202d",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_495ac0c4add0421f989f3ffb760808f2~mv2.jpg",
+    "roomAlt": "Nikolaiviertel Bauhaus Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_1a28324d4c214204883f48dc8636ddbc/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_1a28324d4c214204883f48dc8636ddbcf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_495ac0c4add0421f989f3ffb760808f2~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-gesundbrunnen-linocut",
@@ -13346,7 +13606,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "05afa86e-6862-fbde-4035-3abc3f4f9902"
+    "wixProductId": "05afa86e-6862-fbde-4035-3abc3f4f9902",
+    "alternativeProductId": "66f0ccde-5423-42fe-afa3-6d7d90a1bced",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2e6b4a2bb6f7430cb9353f916c09c405~mv2.jpg",
+    "roomAlt": "Gesundbrunnen Linocut Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_421d3ee261ae48218774c67d093dc26f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_421d3ee261ae48218774c67d093dc26ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2e6b4a2bb6f7430cb9353f916c09c405~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-britzer-garten-map",
@@ -13369,7 +13637,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "787bc5f1-8dbe-09c7-7c64-6c8614b11001"
+    "wixProductId": "787bc5f1-8dbe-09c7-7c64-6c8614b11001",
+    "alternativeProductId": "3d54c716-bc24-484c-8141-25de7259b061",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_88cd9d320a234836976d725f5133dd4b~mv2.jpg",
+    "roomAlt": "Britzer Garten Map Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9739d18c6f5e4264b4f6ad4e05a9535c/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_9739d18c6f5e4264b4f6ad4e05a9535cf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_88cd9d320a234836976d725f5133dd4b~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "berlin-tree-poster",
@@ -15317,7 +15593,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "2b65c7f1-e2aa-0cd9-e672-02340df5a8af"
+    "wixProductId": "2b65c7f1-e2aa-0cd9-e672-02340df5a8af",
+    "alternativeProductId": "5cd95f39-229f-4627-8f72-e2ca0ad4cccb",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_51884e1e731148f0bfe85c2e14ccc550~mv2.jpg",
+    "roomAlt": "Gleisdreieck Linocut Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_d74a853fded24d9fa1303dc6e6f52136/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_d74a853fded24d9fa1303dc6e6f52136f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_51884e1e731148f0bfe85c2e14ccc550~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-suedstern-midcentury",
@@ -15340,7 +15624,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "cf246e8e-f5a6-10fc-0c07-659ea901d0d7"
+    "wixProductId": "cf246e8e-f5a6-10fc-0c07-659ea901d0d7",
+    "alternativeProductId": "4d1c044b-409d-4b69-902d-4d326024fb94",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_34d4ae0b33604935bae37d71a2d015aa~mv2.jpg",
+    "roomAlt": "Südstern Mid-Century Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e2aac4084af84945b82a033539bc37dd/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_e2aac4084af84945b82a033539bc37ddf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_34d4ae0b33604935bae37d71a2d015aa~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "pr-u8-blue-above-orange",
@@ -15421,7 +15713,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "76f1bd54-1253-5d1e-03ae-a77d98cc15de"
+    "wixProductId": "76f1bd54-1253-5d1e-03ae-a77d98cc15de",
+    "alternativeProductId": "d0402411-0fff-41f5-b25f-d363b59dcc86",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4cba7a32e6684c7db04c4637591b8b03~mv2.jpg",
+    "roomAlt": "Hochbahn Bauhaus Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ffc572af35e74a8eb784ac5ab9b26da6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ffc572af35e74a8eb784ac5ab9b26da6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4cba7a32e6684c7db04c4637591b8b03~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "pr-zurueckbleiben-alexanderplatz",
@@ -15897,7 +16197,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "09d99895-be23-2dc4-5c9b-a577b8ee9abc"
+    "wixProductId": "09d99895-be23-2dc4-5c9b-a577b8ee9abc",
+    "alternativeProductId": "9872da5b-f8dc-4151-8455-2f721e31b7ec",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d6c9299091264fbd8d6c7e8a288ebf17~mv2.jpg",
+    "roomAlt": "Wittenau Watercolour Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_08c78f6aeb8a41c6a2764bd6d12e17e6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_08c78f6aeb8a41c6a2764bd6d12e17e6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d6c9299091264fbd8d6c7e8a288ebf17~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "id": "dl-spree-art-deco",
@@ -15920,7 +16228,15 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc"
+    "wixProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc",
+    "alternativeProductId": "aa38dda6-bca6-4ce2-94c7-034b4b4c6141",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_cc2e907a01894cb98d53678d58590101~mv2.jpg",
+    "roomAlt": "Spree Art Deco Berlin Art Print displayed in a living room",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8b18bf4a2cab4f3c8ca6a9f4de32fcff/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8b18bf4a2cab4f3c8ca6a9f4de32fcfff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_cc2e907a01894cb98d53678d58590101~mv2.jpg",
+    "roomVideoFit": "cover"
   },
   {
     "place": "Maybachufer",
@@ -16263,5 +16579,1519 @@
         "alt": "Berlin route in a wooden frame"
       }
     ]
+  },
+  {
+    "place": "Mitte · The two that stayed",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_173f5cf444f14a339c45f27cc481abcd~mv2.jpg",
+    "alt": "Textured illustration of Alexanderplatz with the two long Behrens office blocks, cream facades with window bands, a deep-blue sky, a terracotta square and the World Clock in front. The complete Alexanderplatz Berlin footer is visible.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e8eb7638f18a47b38ce0d68a935c0527~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a8d947167d404c46b741ec46cf423148/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a8d947167d404c46b741ec46cf423148f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e8eb7638f18a47b38ce0d68a935c0527~mv2.jpg",
+    "roomAlt": "Alexanderplatz Behrens Blocks Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_173f5cf444f14a339c45f27cc481abcd~mv2.jpg",
+        "alt": "Textured illustration of Alexanderplatz with the two long Behrens office blocks, cream facades with window bands, a deep-blue sky, a terracotta square and the World Clock in front. The complete Alexanderplatz Berlin footer is visible."
+      }
+    ],
+    "id": "pr-alexanderplatz-behrens-blocks",
+    "name": "Alexanderplatz Behrens Blocks Art Print",
+    "wixProductId": "ce32eb7f-0641-44d8-8922-9f05b806e705",
+    "alternativeProductId": "15fc3a07-27bd-2013-839f-9751c8d01d93",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual references: my own photographs of Alexanderplatz, taken in August 2026. The buildings, colours, sky and paving were artistically reinterpreted; this is not a reproduction of a photograph. No endorsement is implied.</p>"
+  },
+  {
+    "place": "Mitte · The tram returns",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_5628e93acd6f4a15b899390853919131~mv2.jpg",
+    "alt": "Textured illustration of a yellow articulated tram crossing violet-blue paving with curved rings on Alexanderplatz, seen from above, with warm lit windows and a stone facade strip at the top. The complete Alexanderplatz Berlin footer is visible.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_3df1398d74be45c595c05ac46ab88c1a~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_684ff6ac84544b7f8c2288025d16c783/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_684ff6ac84544b7f8c2288025d16c783f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3df1398d74be45c595c05ac46ab88c1a~mv2.jpg",
+    "roomAlt": "Alexanderplatz Tram Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_5628e93acd6f4a15b899390853919131~mv2.jpg",
+        "alt": "Textured illustration of a yellow articulated tram crossing violet-blue paving with curved rings on Alexanderplatz, seen from above, with warm lit windows and a stone facade strip at the top. The complete Alexanderplatz Berlin footer is visible."
+      }
+    ],
+    "id": "pr-alexanderplatz-tram",
+    "name": "Alexanderplatz Tram Art Print",
+    "wixProductId": "0535daed-804f-4d0f-899c-1b887e0b854f",
+    "alternativeProductId": "48be1058-a606-6961-e9fa-4d3d92a72713",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual references: my own photographs of Alexanderplatz, taken in August 2026. The tram, paving, colours and facade were artistically reinterpreted; this is not a reproduction of a photograph. No endorsement is implied.</p>"
+  },
+  {
+    "place": "Arkonaplatz · Morning under plane trees",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_1d163540ccd847c3853d5aab42fc188e~mv2.jpg",
+    "alt": "Painted morning view under plane trees at Arkonaplatz, with a sandy path, tenement fronts and the Arkonaplatz, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_740896b9d12d43df8a32b9da8ff83b89~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b1667da6276f4d7c80ef81c9a51d96de/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b1667da6276f4d7c80ef81c9a51d96def000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_740896b9d12d43df8a32b9da8ff83b89~mv2.jpg",
+    "roomAlt": "Arkonaplatz Morning Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1d163540ccd847c3853d5aab42fc188e~mv2.jpg",
+        "alt": "Painted morning view under plane trees at Arkonaplatz, with a sandy path, tenement fronts and the Arkonaplatz, Berlin footer."
+      }
+    ],
+    "id": "pr-arkonaplatz-morning",
+    "name": "Arkonaplatz Morning Art Print",
+    "wixProductId": "82796a33-88f6-4ebd-afe9-597ade9dd692",
+    "alternativeProductId": "690ab195-e08f-80d1-31e8-eb73b33e0758",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Place and history references: the checked research for my story about Berlin's street plan of 1862, including Kauperts, Arkonaplatz, and Felix Bentlin, Buildings and Cities, 2023, doi:10.5334/bc.242.</p><p>I interpreted the small green square as a painted morning view. The viewpoint, individual windows and roofs, fence, play equipment and light are imagined details. The poster is not a document of a specific building row or the current play equipment. No source photograph is reproduced in the artwork.</p>"
+  },
+  {
+    "place": "Berlin Altbau · Apartment viewing",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_de94cca2363241f693c10aff9be8b928~mv2.jpg",
+    "alt": "Colour illustration of a long apartment-viewing queue outside a sunlit Berlin Altbau, with a seated man reading his papers and a woman beside a bicycle.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_3930f8500cfe412eaa2f8ff03aad1ab1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_70113d1540bb456093b33998667b20fa/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_70113d1540bb456093b33998667b20faf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_3930f8500cfe412eaa2f8ff03aad1ab1~mv2.jpg",
+    "roomAlt": "Berlin Apartment Queue Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_de94cca2363241f693c10aff9be8b928~mv2.jpg",
+        "alt": "Colour illustration of a long apartment-viewing queue outside a sunlit Berlin Altbau, with a seated man reading his papers and a woman beside a bicycle."
+      }
+    ],
+    "id": "pr-berlin-apartment-queue",
+    "name": "Berlin Apartment Queue Art Print",
+    "wixProductId": "6c07dbc4-859c-4f7c-b093-bf9a3f3f7acb",
+    "alternativeProductId": "483bac55-ff62-556b-09d2-e50c9a33749d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Original AI-assisted illustration for Walk of Berlin. The scene is fictional. The room image and video show the same artwork in an illustrative setting.</p>"
+  },
+  {
+    "place": "Berlin-Cölln · The bear in the marsh",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_649143ebc6fa4bb69a64b24e6f6e9415~mv2.jpg",
+    "alt": "Top-down screen print of a walking bear formed by petrol-blue water channels, golden reeds, sand and dark peat patches, with the BERLIN-CÖLLN, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e82bbaf426d34a2eba840c860c43a095~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f5128fe95e7641ee98b3fdd6a03abbf4/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f5128fe95e7641ee98b3fdd6a03abbf4f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e82bbaf426d34a2eba840c860c43a095~mv2.jpg",
+    "roomAlt": "Berlin Bear in the Marsh Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_649143ebc6fa4bb69a64b24e6f6e9415~mv2.jpg",
+        "alt": "Top-down screen print of a walking bear formed by petrol-blue water channels, golden reeds, sand and dark peat patches, with the BERLIN-CÖLLN, BERLIN footer."
+      }
+    ],
+    "id": "pr-berlin-bear-in-the-marsh",
+    "name": "Berlin Bear in the Marsh Art Print",
+    "wixProductId": "80ce23c0-1954-4d14-a7f3-1025d194e31b",
+    "alternativeProductId": "8ee6f556-55e6-6c46-8035-98eab94f526f",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The bear, the water channels and the colours are my own interpretation and do not follow a geological legend.</p><p>Place facts: Berlin Senate, <a href=\"https://www.berlin.de/geschichte/8476760-3689745-die-mittelalterliche-handelsstadt.html\">Die mittelalterliche Handelsstadt</a> and <a href=\"https://www.berlin.de/kunst-und-kultur-mitte/geschichte/erinnerungskultur/berlin-mitte-codes/artikel.1295500.php\">Südliche Spreeinsel und Inselbrücke</a>; Abgeordnetenhaus Berlin, <a href=\"https://www.parlament-berlin.de/media/download/480\">Berlin und die Geschichte seiner Verfassung</a>; Berlin Umweltatlas, <a href=\"https://www.berlin.de/umweltatlas/boden/geologische-skizze/2007/zusammenfassung/\">Geologische Skizze</a> (open data, dl-de-zero-2.0), as a background for the wet valley ground.</p>"
+  },
+  {
+    "place": "Berlin",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_3deba6b16b614563bade0477abed85ff~mv2.jpg",
+    "alt": "Berlin Christmas Ornaments Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_acfe8dd2138f402994489e9d6aea073c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8f2211b493104c18a0d1a5740c3203d3/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8f2211b493104c18a0d1a5740c3203d3f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_acfe8dd2138f402994489e9d6aea073c~mv2.jpg",
+    "roomAlt": "Berlin Christmas Ornaments Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_3deba6b16b614563bade0477abed85ff~mv2.jpg",
+        "alt": "Berlin Christmas Ornaments Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-berlin-christmas-ornaments",
+    "name": "Berlin Christmas Ornaments Art Print",
+    "wixProductId": "4534302a-af06-4e54-b386-07d8c4937a9a",
+    "alternativeProductId": "d61cd54b-af7a-e10e-731c-fb71ebba9b82",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_9a456cd6f52848ae9b520e78d03afd7e~mv2.jpg",
+    "alt": "Berlin Lebkuchen Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_1f1a5608deb74b34aa4e09440bf3dd40~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_37e929fb9f4b4c1a8669ef4b23b651c8/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_37e929fb9f4b4c1a8669ef4b23b651c8f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_1f1a5608deb74b34aa4e09440bf3dd40~mv2.jpg",
+    "roomAlt": "Berlin Lebkuchen Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_9a456cd6f52848ae9b520e78d03afd7e~mv2.jpg",
+        "alt": "Berlin Lebkuchen Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-berlin-lebkuchen",
+    "name": "Berlin Lebkuchen Art Print",
+    "wixProductId": "643dd91a-2341-425d-a79f-61d07ae0f241",
+    "alternativeProductId": "8fa21ca6-39a9-146c-209a-0cb7de8e0853",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Breite Straße · The market before the move",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_3bcec5ad7a774937b4c9ad02f07baadc~mv2.jpg",
+    "alt": "Painted winter evening on Breite Straße with a long row of facades, low market stalls under awnings, lit windows, lanterns, snow and a Breite Strasse, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d15ff5f22fb54b1494136efc3b7c33ea~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a499031d9a45450493858868a20935bc/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a499031d9a45450493858868a20935bcf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d15ff5f22fb54b1494136efc3b7c33ea~mv2.jpg",
+    "roomAlt": "Breite Straße Christmas Market Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_3bcec5ad7a774937b4c9ad02f07baadc~mv2.jpg",
+        "alt": "Painted winter evening on Breite Straße with a long row of facades, low market stalls under awnings, lit windows, lanterns, snow and a Breite Strasse, Berlin footer."
+      }
+    ],
+    "id": "pr-breite-strasse-market",
+    "name": "Breite Straße Christmas Market Art Print",
+    "wixProductId": "f667e6fc-a081-45ed-a95a-ad2c254ac319",
+    "alternativeProductId": "6cdf500f-6367-381f-faf1-6ab67c216e3e",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: Jutta Schneider, Berlinische Monatsschrift 12/1999; Zentrum für Berlin-Studien at the Zentral- und Landesbibliothek Berlin; Denkmalliste Berlin for the Ribbeck House.</p><p>Visual reference: Johann Samuel Ludwig Halle after Johann David Schubert, Der Berlinsche Christmarkt in der Breiten Strasse, 1796, Staatliche Museen zu Berlin, Kupferstichkabinett, 172-94, photo Volker-H. Schneider, <a href=\"https://id.smb.museum/object/1020847\">museum record</a>, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">Public Domain Mark 1.0</a>.</p><p>I turned the wide engraving into an upright painted evening. The snow, lanterns, lit windows, colours and figures are imagined, the crowd is reduced, and the facade and palace proportions are simplified. The artwork is not a measured reconstruction of the street.</p>"
+  },
+  {
+    "place": "Britzer Garten · The three lakes",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_95a8034cd9d0497cbc75f64faaa72e5c~mv2.jpg",
+    "alt": "Drawn map of the Britzer Garten in Berlin from above: a large deep-blue lake with a small island and a curled western arm, two smaller lakes to the north-east and south, green lawns, groups of trees and thin tan paths on cream paper, with the BRITZER GARTEN, BERLIN footer in the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_88cd9d320a234836976d725f5133dd4b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9739d18c6f5e4264b4f6ad4e05a9535c/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_9739d18c6f5e4264b4f6ad4e05a9535cf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_88cd9d320a234836976d725f5133dd4b~mv2.jpg",
+    "roomAlt": "Britzer Garten Map Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_95a8034cd9d0497cbc75f64faaa72e5c~mv2.jpg",
+        "alt": "Drawn map of the Britzer Garten in Berlin from above: a large deep-blue lake with a small island and a curled western arm, two smaller lakes to the north-east and south, green lawns, groups of trees and thin tan paths on cream paper, with the BRITZER GARTEN, BERLIN footer in the lower left."
+      }
+    ],
+    "id": "pr-britzer-garten-map",
+    "name": "Britzer Garten Map Art Print",
+    "wixProductId": "3d54c716-bc24-484c-8141-25de7259b061",
+    "alternativeProductId": "787bc5f1-8dbe-09c7-7c64-6c8614b11001",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Place reference: Geoportal Berlin / Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen, <a href=\"https://gdi.berlin.de/geonetwork/srv/api/records/6067c376-47e9-49d7-8d17-d3e56c0b8dd0\">Digitale farbige TrueOrthophotos 2026</a> (truedop_2026), <a href=\"https://www.govdata.de/dl-de/zero-2-0\">Datenlizenz Deutschland Zero 2.0</a>. The lake outlines were also compared with © OpenStreetMap contributors, <a href=\"https://www.openstreetmap.org/copyright\">Open Database Licence</a> (<a href=\"https://www.openstreetmap.org/relation/415787\">Hauptsee</a> and <a href=\"https://www.openstreetmap.org/relation/19376753\">Britzer Garten</a>).</p><p>I drew the shores, the island, the paths, the meadows, the hills and the tree groups as a simplified map from above. It is not a survey or a navigation map. No third-party photograph is reproduced.</p><p>Place facts: Deutsche Bundesgartenschau-Gesellschaft, <a href=\"https://www.bundesgartenschau.de/buga-iga/buga-berlin-1985\">BUGA Berlin 1985</a>; Bezirksamt Neukölln, <a href=\"https://www.berlin.de/ba-neukoelln/ueber-den-bezirk/sehenswertes/artikel.104470.php\">Britzer Garten</a> and <a href=\"https://www.berlin.de/ba-neukoelln/_assets/bilder/stadtentwicklungsamt/stadtplanung/britz-seine-geschichte-und-denkmale.pdf\">Britz, seine Geschichte und Denkmale</a>.</p>"
+  },
+  {
+    "place": "Dahlem · Summer at the Outpost",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_ee1e5a2b974648acab5290899a28a2dd~mv2.jpg",
+    "alt": "Painterly illustration of a long, low cinema building with a narrow band of windows, tall flagpoles with plain cream and coral flags against a blue sky, and a summer crowd on the forecourt. The footer reads Clayallee, Berlin.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c6a2b6ede9ef49df968debdf29dcd7d9~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a10aed6fa6ec4059a3addb61db276659/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a10aed6fa6ec4059a3addb61db276659f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c6a2b6ede9ef49df968debdf29dcd7d9~mv2.jpg",
+    "roomAlt": "Clayallee Outpost Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_ee1e5a2b974648acab5290899a28a2dd~mv2.jpg",
+        "alt": "Painterly illustration of a long, low cinema building with a narrow band of windows, tall flagpoles with plain cream and coral flags against a blue sky, and a summer crowd on the forecourt. The footer reads Clayallee, Berlin."
+      }
+    ],
+    "id": "pr-clayallee-outpost",
+    "name": "Clayallee Outpost Art Print",
+    "wixProductId": "579aab27-3fb6-48fa-af7f-d2017738a42a",
+    "alternativeProductId": "5f2d63f9-ecef-7fd3-ed24-e6931d88be22",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual reference: US Army Signal Corps film President John F. Kennedy Visits Berlin, Germany, 26 June 1963, National Archives (111-LC-47012), public domain. The building, crowd, flags and colours were artistically reinterpreted; this is not a reproduction of a film frame. No endorsement is implied.</p>"
+  },
+  {
+    "place": "Gendarmenmarkt · Winter at the Konzerthaus",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_61c1b4acd74049aaac81f78d90e1c444~mv2.jpg",
+    "alt": "Winter gouache of Gendarmenmarkt in Berlin at dusk: the Konzerthaus with its columned portico and snowy steps in the middle, the domed tower of the German Dom on the left and of the French Dom on the right, a snow-covered tree and a monument in front, and the GENDARMENMARKT, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e558feb14d104bd9abc0cd5b2a089267~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_b6f82d8738b143b29bca39ca6f8f8da6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_b6f82d8738b143b29bca39ca6f8f8da6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e558feb14d104bd9abc0cd5b2a089267~mv2.jpg",
+    "roomAlt": "Gendarmenmarkt Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_61c1b4acd74049aaac81f78d90e1c444~mv2.jpg",
+        "alt": "Winter gouache of Gendarmenmarkt in Berlin at dusk: the Konzerthaus with its columned portico and snowy steps in the middle, the domed tower of the German Dom on the left and of the French Dom on the right, a snow-covered tree and a monument in front, and the GENDARMENMARKT, BERLIN footer."
+      }
+    ],
+    "id": "pr-gendarmenmarkt-winter-konzerthaus",
+    "name": "Gendarmenmarkt Art Print",
+    "wixProductId": "70c0b901-6532-46bf-bdf5-993b6fe26d83",
+    "alternativeProductId": "a1b5950b-1849-e3a7-4078-7eae09e1ddfe",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic reference (form only): Pixelect, <a href=\"https://commons.wikimedia.org/wiki/File:Gendarmenmarkt_Berlin_nach_der_Renovierung_2025.jpg\">Gendarmenmarkt Berlin nach der Renovierung 2025.jpg</a>, 14 March 2025, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>. Changes: reinterpreted as a winter gouache; the three buildings are moved closer together for the composition, and the snow, the light, the windows and the foreground tree are my interpretation. This is not a reproduction of the photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin, Denkmaldatenbank, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065014\">Gendarmenmarkt ensemble</a>, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065015\">Schauspielhaus</a>, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065016\">Deutscher Dom</a> and <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065017\">Französischer Dom</a>; Konzerthaus Berlin, <a href=\"https://www.konzerthaus.de/de/konzerthaus/geschichte\">Geschichte des Konzerthauses</a>.</p>"
+  },
+  {
+    "place": "Gesundbrunnen · The spring house in the gable",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_b9734e8fc02f4d82a5d26a8fe0e2a636~mv2.jpg",
+    "alt": "Linocut-style print of the Luisenhaus in Berlin-Gesundbrunnen: a multi-storey corner house with gabled rooflines, pointed windows, a small pavilion in an arched niche and horizontal brick bands in black, cream and dark green under a green sky with wind streaks, with the GESUNDBRUNNEN, BERLIN footer in the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2e6b4a2bb6f7430cb9353f916c09c405~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_421d3ee261ae48218774c67d093dc26f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_421d3ee261ae48218774c67d093dc26ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2e6b4a2bb6f7430cb9353f916c09c405~mv2.jpg",
+    "roomAlt": "Gesundbrunnen Linocut Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_b9734e8fc02f4d82a5d26a8fe0e2a636~mv2.jpg",
+        "alt": "Linocut-style print of the Luisenhaus in Berlin-Gesundbrunnen: a multi-storey corner house with gabled rooflines, pointed windows, a small pavilion in an arched niche and horizontal brick bands in black, cream and dark green under a green sky with wind streaks, with the GESUNDBRUNNEN, BERLIN footer in the lower left."
+      }
+    ],
+    "id": "pr-gesundbrunnen-linocut",
+    "name": "Gesundbrunnen Linocut Art Print",
+    "wixProductId": "66f0ccde-5423-42fe-afa3-6d7d90a1bced",
+    "alternativeProductId": "05afa86e-6862-fbde-4035-3abc3f4f9902",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references (form only): Babewyn, <a href=\"https://commons.wikimedia.org/wiki/File:Badstr-38_luisenhaus_2023-09-17.png\">Badstr-38 luisenhaus 2023-09-17.png</a>, 17 September 2023, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; unknown author, <a href=\"https://commons.wikimedia.org/wiki/File:Gesundbrunnen_Luisenhaus_Teilabbruch_1906_01.jpg\">Gesundbrunnen Luisenhaus Teilabbruch 1906 01.jpg</a>, 1906, Wikimedia Commons, public domain. Changes: reinterpreted as a linocut-style print; the wavy gable, the pavilion in its arched niche, the pointed windows, the brick bands, the sweeping cuts for the Panke and the black, cream and forest green inks are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin, Denkmaldatenbank, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09030171\">Luisenhaus</a>; Bezirksamt Mitte, <a href=\"https://www.berlin.de/ba-mitte/ueber-den-bezirk/ortsteile/gesundbrunnen\">Ortsteil Gesundbrunnen</a>.</p>"
+  },
+  {
+    "place": "Gleisdreieck · Two levels through the trees",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_88b0d0370c394b43bd84a3319d51e243~mv2.jpg",
+    "alt": "Linocut-style print of the Gleisdreieck station in Berlin: a yellow train on an elevated riveted steel truss above a glass-roofed brick station hall with a curved platform, framed by dark tree leaves and shrubs, in black ink on cream paper with yellow as the only accent colour, with the GLEISDREIECK, BERLIN footer in the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_51884e1e731148f0bfe85c2e14ccc550~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_d74a853fded24d9fa1303dc6e6f52136/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_d74a853fded24d9fa1303dc6e6f52136f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_51884e1e731148f0bfe85c2e14ccc550~mv2.jpg",
+    "roomAlt": "Gleisdreieck Linocut Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_88b0d0370c394b43bd84a3319d51e243~mv2.jpg",
+        "alt": "Linocut-style print of the Gleisdreieck station in Berlin: a yellow train on an elevated riveted steel truss above a glass-roofed brick station hall with a curved platform, framed by dark tree leaves and shrubs, in black ink on cream paper with yellow as the only accent colour, with the GLEISDREIECK, BERLIN footer in the lower left."
+      }
+    ],
+    "id": "pr-gleisdreieck-linocut",
+    "name": "Gleisdreieck Linocut Art Print",
+    "wixProductId": "5cd95f39-229f-4627-8f72-e2ca0ad4cccb",
+    "alternativeProductId": "2b65c7f1-e2aa-0cd9-e672-02340df5a8af",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references (form only): Jörg Zägel, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin,_Kreuzberg,_Gleisdreieck.jpg\">Berlin, Kreuzberg, Gleisdreieck.jpg</a>, 2012, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>; Waldemar Titzenthaler, <a href=\"https://commons.wikimedia.org/wiki/File:Gleisdreieck,_Berlin_1902.jpg\">Gleisdreieck, Berlin 1902.jpg</a>, 1902, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a>; unknown author, <a href=\"https://commons.wikimedia.org/wiki/File:Gleisdreieck,_1901.jpg\">Gleisdreieck, 1901.jpg</a>, 1901, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a>; Leonhard Lenz, <a href=\"https://commons.wikimedia.org/wiki/File:Park_am_Gleisdreieck_west_2024-03-07_08.jpg\">Park am Gleisdreieck west 2024-03-07 08.jpg</a>, 2024, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>; Membeth, <a href=\"https://commons.wikimedia.org/wiki/File:Hochbahn.U12.Gleispark.1.jpg\">Hochbahn.U12.Gleispark.1.jpg</a>, 2015, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>. Changes: reinterpreted as a linocut-style print; the two station levels, the riveted upper truss with its yellow train, the brick arches, the glass-roofed station hall and the park trees are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: <a href=\"https://en.wikipedia.org/wiki/Gleisdreieck_(Berlin_U-Bahn)\">Gleisdreieck (Berlin U-Bahn)</a>, Wikipedia; <a href=\"https://de.wikipedia.org/wiki/Bahnhof_Berlin_Gleisdreieck\">U-Bahnhof Gleisdreieck</a>, Wikipedia (German); Grün Berlin, <a href=\"https://www.berlin.de/ba-friedrichshain-kreuzberg/\">Park am Gleisdreieck</a>.</p>"
+  },
+  {
+    "place": "Hauptbahnhof · Winter light at Humboldthafen",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_b327a714e9b144a8a170a792a045f1c0~mv2.jpg",
+    "alt": "Gouache-style winter view of Berlin Hauptbahnhof from Humboldthafen: the low curved glass hall, a red train on the viaduct and the two office bridges reflected in the harbour, with the HAUPTBAHNHOF, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_94c5b456a57c441cb0f89ad72d047b6d~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5b739b08b4dc4aa29a731bdc54b4a418/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5b739b08b4dc4aa29a731bdc54b4a418f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_94c5b456a57c441cb0f89ad72d047b6d~mv2.jpg",
+    "roomAlt": "Hauptbahnhof Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_b327a714e9b144a8a170a792a045f1c0~mv2.jpg",
+        "alt": "Gouache-style winter view of Berlin Hauptbahnhof from Humboldthafen: the low curved glass hall, a red train on the viaduct and the two office bridges reflected in the harbour, with the HAUPTBAHNHOF, BERLIN footer."
+      }
+    ],
+    "id": "pr-hauptbahnhof-winter-light",
+    "name": "Hauptbahnhof Art Print",
+    "wixProductId": "61b85397-4ddf-4264-a6ae-cde773a21591",
+    "alternativeProductId": "9b6730fb-aa0f-9b20-b820-c9501d37f4f8",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references (form only): Ansgar Koreng, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof,_Ostseite,_170430,_ako.jpg\">Berlin Hauptbahnhof, Ostseite, 170430, ako.jpg</a>, 30 April 2017, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Ansgar Koreng, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_und_Humboldthafen,_170402,_ako.jpg\">Berlin Hauptbahnhof und Humboldthafen, 170402, ako.jpg</a>, 2 April 2017, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/\">CC BY-SA 3.0 DE</a>; DimiTalen, <a href=\"https://commons.wikimedia.org/wiki/File:View_of_Berlin_Hauptbahnhof_from_Moltkebr%C3%BCcke,_Berlin,_2017.jpg\">View of Berlin Hauptbahnhof from Moltkebrücke, Berlin, 2017.jpg</a>, 2017, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>. Changes: reinterpreted as a gouache-style winter view; the glass hall, the viaduct, the office bridges and the harbour basin are arranged for the composition, and the light, reflection, window grid, shore plants and train position are artistic interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: gmp Architekten, <a href=\"https://www.gmp.de/de/projekte/463/hauptbahnhof-berlin\">Hauptbahnhof Berlin</a>; Deutsche Bahn, <a href=\"https://www.deutschebahn.com/de/presse/presse-regional/pr-berlin-de/hintergrund/Berlin-Hauptbahnhof-Markantes-Eingangstor-zur-Stadt-8860186\">Berlin Hauptbahnhof background note</a>.</p>"
+  },
+  {
+    "place": "Mitte · Tower and dome",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_f628a881a84d4e188e2db97f09372505~mv2.jpg",
+    "alt": "Textured illustration of the Haus des Lehrers tower with its glass facade and a band of plain colour blocks, the domed congress hall on the right, under a wide blue sky above a warm orange square. The footer reads Haus des Lehrers, Berlin.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_f8249af273fd4a17ad4acd4abf7a05a2~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_4bd9b859a9fc406c8572ba8644d52f58/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_4bd9b859a9fc406c8572ba8644d52f58f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_f8249af273fd4a17ad4acd4abf7a05a2~mv2.jpg",
+    "roomAlt": "Haus des Lehrers Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_f628a881a84d4e188e2db97f09372505~mv2.jpg",
+        "alt": "Textured illustration of the Haus des Lehrers tower with its glass facade and a band of plain colour blocks, the domed congress hall on the right, under a wide blue sky above a warm orange square. The footer reads Haus des Lehrers, Berlin."
+      }
+    ],
+    "id": "pr-haus-des-lehrers",
+    "name": "Haus des Lehrers Art Print",
+    "wixProductId": "7436fe09-9b1d-4e21-b000-857dd95fdf0e",
+    "alternativeProductId": "223eeefa-e954-5cf8-8172-d14fcb4705fd",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual references: my own photographs of the Haus des Lehrers, taken in November 2026. The buildings, colours, sky and square were artistically reinterpreted; this is not a reproduction of a photograph. The colour band is plain colour blocks and does not reproduce the artwork on the building. No endorsement is implied.</p>"
+  },
+  {
+    "place": "Wilmersdorf",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_2379a3e8cef6421a8af6b2a4c82408be~mv2.jpg",
+    "alt": "Heidelberger Platz Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_cfca260998ff46f8910692ba07b24f92~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_0fab4cb7cb7f46c3b4dc631f6369bac1/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_0fab4cb7cb7f46c3b4dc631f6369bac1f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_cfca260998ff46f8910692ba07b24f92~mv2.jpg",
+    "roomAlt": "Heidelberger Platz Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2379a3e8cef6421a8af6b2a4c82408be~mv2.jpg",
+        "alt": "Heidelberger Platz Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-heidelberger-platz",
+    "name": "Heidelberger Platz Art Print",
+    "wixProductId": "a60259fa-d09d-4fcb-bcad-a7979f6a82cf",
+    "alternativeProductId": "98cae17e-2ca4-2a63-02e6-02f4862fc06d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Berlin-Wilmersdorf_-_U-Bahnhof_Heidelberger_Platz.jpg\">T meltzer, Berlin-Wilmersdorf – U-Bahnhof Heidelberger Platz.jpg</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). The platform vaults and lighting were adapted for the illustration and a train was added. Copyrightable contributions to the adaptation are available under CC BY-SA 4.0.</p>"
+  },
+  {
+    "place": "Hochbahn · Two classes, two colours",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_66accd4ee1c34a18b55fc1eef2fea6be~mv2.jpg",
+    "alt": "Bauhaus-style print of two elevated railway cars on a black lattice viaduct on off-white: the left car white above and yellow below, the right car white above and red below, with flat yellow and red circles and bars around them and the HOCHBAHN, BERLIN footer in small black capitals at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4cba7a32e6684c7db04c4637591b8b03~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ffc572af35e74a8eb784ac5ab9b26da6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ffc572af35e74a8eb784ac5ab9b26da6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4cba7a32e6684c7db04c4637591b8b03~mv2.jpg",
+    "roomAlt": "Hochbahn Bauhaus Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_66accd4ee1c34a18b55fc1eef2fea6be~mv2.jpg",
+        "alt": "Bauhaus-style print of two elevated railway cars on a black lattice viaduct on off-white: the left car white above and yellow below, the right car white above and red below, with flat yellow and red circles and bars around them and the HOCHBAHN, BERLIN footer in small black capitals at the lower left."
+      }
+    ],
+    "id": "pr-hochbahn-bauhaus",
+    "name": "Hochbahn Bauhaus Art Print",
+    "wixProductId": "d0402411-0fff-41f5-b25f-d363b59dcc86",
+    "alternativeProductId": "76f1bd54-1253-5d1e-03ae-a77d98cc15de",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The two cars, the viaduct, the circles and the bars are my own interpretation in Bauhaus-style geometry, and the proportions are simplified. It is not an exact drawing of the rolling stock or of a real viaduct.</p><p>History facts: Tagesspiegel, <a href=\"https://www.tagesspiegel.de/berlin/ab-mit-dem-lack-7034797.html\">Ab mit dem Lack</a> (5 February 2011); Arbeitsgemeinschaft Berliner U-Bahn, <a href=\"http://www.berliner-untergrundbahn.de/wg-klpa.html\">Kleinprofil Altbau</a>.</p>"
+  },
+  {
+    "place": "Mitte",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_ca7edb7c04d342e193405644e42a96a0~mv2.jpg",
+    "alt": "Jannowitzbrücke Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_f858bd3359a44503b5f6a91915879b02~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5e6699f79b134edeaa3a2c051e357149/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5e6699f79b134edeaa3a2c051e357149f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_f858bd3359a44503b5f6a91915879b02~mv2.jpg",
+    "roomAlt": "Jannowitzbrücke Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_ca7edb7c04d342e193405644e42a96a0~mv2.jpg",
+        "alt": "Jannowitzbrücke Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-jannowitzbruecke",
+    "name": "Jannowitzbrücke Art Print",
+    "wixProductId": "63703d9b-c54a-4b3b-8541-ec20a7c43d76",
+    "alternativeProductId": "8785ffc0-266c-51e2-90ed-f1812fff39d2",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain · The wide band",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_fc203d0d960f417493a56904d639a9f8~mv2.jpg",
+    "alt": "Textured aerial-style illustration of Karl-Marx-Allee, with a wide orange avenue, cream building footprints, cobalt shadows, green trees and pink courtyards. The complete Karl-Marx-Allee Berlin footer is visible.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5013db04d27a4cb3a4dd1232871a51a5~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_22428d7b64274551ac04a28417fd9fa7/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_22428d7b64274551ac04a28417fd9fa7f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5013db04d27a4cb3a4dd1232871a51a5~mv2.jpg",
+    "roomAlt": "Karl-Marx-Allee Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_fc203d0d960f417493a56904d639a9f8~mv2.jpg",
+        "alt": "Textured aerial-style illustration of Karl-Marx-Allee, with a wide orange avenue, cream building footprints, cobalt shadows, green trees and pink courtyards. The complete Karl-Marx-Allee Berlin footer is visible."
+      }
+    ],
+    "id": "pr-karl-marx-allee-wide-band",
+    "name": "Karl-Marx-Allee Art Print",
+    "wixProductId": "e4c51c89-656a-44e8-b0f0-ad80189f3fcd",
+    "alternativeProductId": "f0ee1b68-5332-e31e-18a1-dfb0015fbe48",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Geographical reference: Geoportal Berlin / Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen, <a href=\"https://gdi.berlin.de/services/wms/truedop_2026\">TrueOrthophotos 2026</a>, <a href=\"https://www.govdata.de/dl-de/zero-2-0\">Datenlizenz Deutschland Zero 2.0</a>. The street layout, building footprints, courtyards and trees were artistically simplified; the orange road and cobalt shadows are graphic choices, not historical boundaries. This is not a measured map.</p>"
+  },
+  {
+    "place": "Mitte",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_59dd0bf3608f4571b33883ff5eae9592~mv2.jpg",
+    "alt": "Neptunbrunnen on Ice Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_7f9d14bbf5f3403388b3a8785c9986dd~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9320081dde6d4fae91ef9e9a306f1bae/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_9320081dde6d4fae91ef9e9a306f1baef000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_7f9d14bbf5f3403388b3a8785c9986dd~mv2.jpg",
+    "roomAlt": "Neptunbrunnen on Ice Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_59dd0bf3608f4571b33883ff5eae9592~mv2.jpg",
+        "alt": "Neptunbrunnen on Ice Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-neptunbrunnen-on-ice",
+    "name": "Neptunbrunnen on Ice Art Print",
+    "wixProductId": "f4ee4074-5b48-4fcc-a2f2-f7aca6ecbd33",
+    "alternativeProductId": "3670efb9-ec6e-9cc8-e32b-85c11349f5a8",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Berlin_2008_4.JPG\">Angela Monika Arnold, Weihnachtsmarkt Berlin 2008 4.JPG</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>). The fountain geometry was adapted and the night, ice and skater were composed for this illustration. Copyrightable contributions to the adaptation are available under CC BY-SA 3.0.</p>"
+  },
+  {
+    "place": "Nikolaiviertel · Spires as triangles",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_0fa4e7b80f9847c7bb3643ce6ffb280a~mv2.jpg",
+    "alt": "Bauhaus-style print of the Nikolaiviertel in Berlin: two identical blue triangular spires on one red church block, black stepped-gable houses beside them and a red sun at upper right on cream, with the NIKOLAIVIERTEL, BERLIN footer in the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_495ac0c4add0421f989f3ffb760808f2~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_1a28324d4c214204883f48dc8636ddbc/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_1a28324d4c214204883f48dc8636ddbcf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_495ac0c4add0421f989f3ffb760808f2~mv2.jpg",
+    "roomAlt": "Nikolaiviertel Bauhaus Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_0fa4e7b80f9847c7bb3643ce6ffb280a~mv2.jpg",
+        "alt": "Bauhaus-style print of the Nikolaiviertel in Berlin: two identical blue triangular spires on one red church block, black stepped-gable houses beside them and a red sun at upper right on cream, with the NIKOLAIVIERTEL, BERLIN footer in the lower left."
+      }
+    ],
+    "id": "pr-nikolaiviertel-bauhaus",
+    "name": "Nikolaiviertel Bauhaus Art Print",
+    "wixProductId": "328d947d-3059-4b31-b867-86d0aedd202d",
+    "alternativeProductId": "4f2d9d97-1eed-5869-8c3c-471409eaa2f5",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references (form only): HerrAdams, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin,_Nikolaikirche,_T%C3%BCrme_2014-07.jpg\">Berlin, Nikolaikirche, Türme 2014-07.jpg</a>, 3 July 2014, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Gerd Eichmann, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin-Nikolaiviertel-04-2017-gje.jpg\">Berlin-Nikolaiviertel-04-2017-gje.jpg</a>, 1 August 2017, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Orderinchaos, <a href=\"https://commons.wikimedia.org/wiki/File:Nikolaiviertel_Knoblauchhaus_museum.jpg\">Nikolaiviertel Knoblauchhaus museum.jpg</a>, 8 May 2015, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. Changes: reinterpreted as Bauhaus-style flat geometry; the two triangular spires on one block, the stepped houses, the windows and the red sun are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin, Denkmaldatenbank, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011266\">Nikolaiviertel</a>, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011267\">Nikolaikirche</a> and <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011272\">Knoblauchhaus</a>; Berlin Senate, <a href=\"https://www.berlin.de/sen/stadtentwicklung/quartiersentwicklung/staedtebaufoerderung/lebendige-zentren/gebiete/nikolaiviertel-1286520.php\">Nikolaiviertel</a>.</p>"
+  },
+  {
+    "place": "Nikolaiviertel · Two spires, one church",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_e32a945b86654b97aa76cdc1f6e7dc9b~mv2.jpg",
+    "alt": "Linocut-style print of the Nikolaiviertel in Berlin: black stepped-gable houses frame a church with two slender spires under a vermilion sky with cream chisel marks, with the NIKOLAIVIERTEL, BERLIN footer in the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_9bcccd52a8b14eeab802c85446f371ad~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_3a4aeb60550549ef9e9a92dcf0221ca6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_3a4aeb60550549ef9e9a92dcf0221ca6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_9bcccd52a8b14eeab802c85446f371ad~mv2.jpg",
+    "roomAlt": "Nikolaiviertel Linocut Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e32a945b86654b97aa76cdc1f6e7dc9b~mv2.jpg",
+        "alt": "Linocut-style print of the Nikolaiviertel in Berlin: black stepped-gable houses frame a church with two slender spires under a vermilion sky with cream chisel marks, with the NIKOLAIVIERTEL, BERLIN footer in the lower left."
+      }
+    ],
+    "id": "pr-nikolaiviertel-linocut",
+    "name": "Nikolaiviertel Linocut Art Print",
+    "wixProductId": "0da39c52-77b8-4cad-8fa4-92ead1bae5f7",
+    "alternativeProductId": "0b3e173f-b8b6-4873-07e4-a257f78af882",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references (form only): HerrAdams, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin,_Nikolaikirche,_T%C3%BCrme_2014-07.jpg\">Berlin, Nikolaikirche, Türme 2014-07.jpg</a>, 3 July 2014, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Gerd Eichmann, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin-Nikolaiviertel-04-2017-gje.jpg\">Berlin-Nikolaiviertel-04-2017-gje.jpg</a>, 1 August 2017, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Orderinchaos, <a href=\"https://commons.wikimedia.org/wiki/File:Nikolaiviertel_Knoblauchhaus_museum.jpg\">Nikolaiviertel Knoblauchhaus museum.jpg</a>, 8 May 2015, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. Changes: reinterpreted as a linocut-style print; the gables, the two spires on one church block, the vermilion sky and the cream chisel marks are arranged for the composition and are my interpretation. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin, Denkmaldatenbank, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011266\">Nikolaiviertel</a>, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011267\">Nikolaikirche</a> and <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011272\">Knoblauchhaus</a>; Berlin Senate, <a href=\"https://www.berlin.de/sen/stadtentwicklung/quartiersentwicklung/staedtebaufoerderung/lebendige-zentren/gebiete/nikolaiviertel-1286520.php\">Nikolaiviertel</a>.</p>"
+  },
+  {
+    "place": "Ostbahnhof · Seven arches behind glass",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_8913a67d481e410b9893449cd189aafa~mv2.jpg",
+    "alt": "Layered screen print of the glass front of Berlin Ostbahnhof on Stralauer Platz, in orange and teal tones, with seven faint round-headed arches of the old entrance showing through above it and the OSTBAHNHOF, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4eb70f1a750b41bebee8b826eb9455c2~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f4545693e25a4e01a206856e3395e545/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f4545693e25a4e01a206856e3395e545f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4eb70f1a750b41bebee8b826eb9455c2~mv2.jpg",
+    "roomAlt": "Ostbahnhof Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_8913a67d481e410b9893449cd189aafa~mv2.jpg",
+        "alt": "Layered screen print of the glass front of Berlin Ostbahnhof on Stralauer Platz, in orange and teal tones, with seven faint round-headed arches of the old entrance showing through above it and the OSTBAHNHOF, BERLIN footer."
+      }
+    ],
+    "id": "pr-ostbahnhof-seven-arches",
+    "name": "Ostbahnhof Art Print",
+    "wixProductId": "e9df55a0-7537-47a4-a2a4-d5cd99f70f64",
+    "alternativeProductId": "77d4a24b-a6ab-9481-e6ff-ca015fe6192d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references: Gerd Danigel, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Ostbahnhof_1977.jpg\">Berlin Ostbahnhof 1977.jpg</a>, 1977, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Tony Webster, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Ostbahnhof_Train_Station_(54182706650).jpg\">Berlin Ostbahnhof Train Station</a>, 21 September 2014, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>. Changes: reinterpreted as a layered screen print; the old entrance front is shown as a faint layer over today's glass front, and the scale, alignment, colours and light were artistically adapted. This is not a reproduction of either photograph. No endorsement is implied.</p><p>Place facts: Berliner Zeitung (15 June 2018), stadtschnellbahn-berlin.de, Chronik der Mauer and Deutsche Bahn on the 2006 opening of the Hauptbahnhof.</p>"
+  },
+  {
+    "place": "Mitte",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_82488400ddd34f0da3b3f9ecd7dc3306~mv2.jpg",
+    "alt": "Palast der Republik Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_7e726ced6e184cc09fab20f4d46f4872~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_4bc476aad7254659b01d845cf8f723f5/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_4bc476aad7254659b01d845cf8f723f5f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_7e726ced6e184cc09fab20f4d46f4872~mv2.jpg",
+    "roomAlt": "Palast der Republik Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_82488400ddd34f0da3b3f9ecd7dc3306~mv2.jpg",
+        "alt": "Palast der Republik Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-palast-der-republik",
+    "name": "Palast der Republik Art Print",
+    "wixProductId": "276e4950-7075-46ef-bc78-2879d8a9079d",
+    "alternativeProductId": "32880d41-c5ed-4aea-e363-dcc8ee7a9305",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Alexanderplatz · The lost Red Castle",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_bcfb5e96596d4864b3490dcfa4da7a73~mv2.jpg",
+    "alt": "Imagined painted view of the lost Red Castle at Alexanderplatz, with a red facade, green roof and textured sky. The footer reads Alexanderplatz, Berlin.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_341d4eadda934da9bdb05091225d8b9e~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e608e9530ecc4565b4f8fcc9d3d85299/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_e608e9530ecc4565b4f8fcc9d3d85299f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_341d4eadda934da9bdb05091225d8b9e~mv2.jpg",
+    "roomAlt": "Red Castle Alexanderplatz Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_bcfb5e96596d4864b3490dcfa4da7a73~mv2.jpg",
+        "alt": "Imagined painted view of the lost Red Castle at Alexanderplatz, with a red facade, green roof and textured sky. The footer reads Alexanderplatz, Berlin."
+      }
+    ],
+    "id": "pr-red-castle-alexanderplatz",
+    "name": "Red Castle Alexanderplatz Art Print",
+    "wixProductId": "ec5fe38a-6e02-420d-a075-1a0e3528b8c6",
+    "alternativeProductId": "f585b76c-981f-f7ef-13b2-bfb44c266cf0",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual reference: an Alexanderplatz postcard from around 1900, photographer unknown, public domain, via Wikimedia Commons (Berlin-Mitte Postkarte 012.jpg). The building was artistically reinterpreted in a simplified, imagined painted view. This is not a reproduction of the postcard or a measured reconstruction. No endorsement is implied.</p><p>Historical references: the checked research for my Alexanderplatz story, including Berliner Zeitung (2018), anderes.Berlin (2016) and the June 1953 aerial photograph.</p>"
+  },
+  {
+    "place": "Schlossplatz · Three layers, one square",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_aa26caa123be4e6e9806237c2e58f745~mv2.jpg",
+    "alt": "Layered screen print of Schlossplatz in dark petrol green, bronze and stone tones: the old palace portal and dome, the flat bronze glass front of the Palast der Republik and the rebuilt west front of the palace in one view, with the SCHLOSSPLATZ, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b91e568dd9744adfb37f03099a23f517~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5cb3531adf3346cd9be98547a83f8a5f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5cb3531adf3346cd9be98547a83f8a5ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b91e568dd9744adfb37f03099a23f517~mv2.jpg",
+    "roomAlt": "Schlossplatz Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_aa26caa123be4e6e9806237c2e58f745~mv2.jpg",
+        "alt": "Layered screen print of Schlossplatz in dark petrol green, bronze and stone tones: the old palace portal and dome, the flat bronze glass front of the Palast der Republik and the rebuilt west front of the palace in one view, with the SCHLOSSPLATZ, BERLIN footer."
+      }
+    ],
+    "id": "pr-schlossplatz-three-layers",
+    "name": "Schlossplatz Art Print",
+    "wixProductId": "2d1b4b63-be82-4af5-b038-f62347bd1d0e",
+    "alternativeProductId": "28159971-ea62-eb7b-3fa2-d8d6ded8837e",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references: abbilder, <a href=\"https://commons.wikimedia.org/wiki/File:Humboldtforum_und_Schlo%C3%9Fbr%C3%BCcke.jpg\">Humboldtforum und Schloßbrücke.jpg</a>, 4 July 2022, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>; Königlich Preußische Messbildanstalt, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin-Mitte-Ehemaliges_Berliner_Schloss-ZI-0136-06-Th176313.jpg\">Berlin-Mitte-Ehemaliges Berliner Schloss-ZI-0136-06-Th176313.jpg</a>, about 1890 to 1894, ZI-Photothek, Wikimedia Commons, <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">Public Domain Mark 1.0</a>; Istvan, <a href=\"https://commons.wikimedia.org/wiki/File:Palast_der_Republik_DDR_1977.jpg\">Palast der Republik DDR 1977.jpg</a>, 1977, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>. Changes: reinterpreted as a layered screen print; the old palace portal, the Palast der Republik glass band and the present west front are laid over one facade, and the scale, layer positions, window rhythm, glass grid and colours were artistically adapted. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Humboldt Forum, <a href=\"https://www.humboldtforum.org/en/programm/feature/history-of-the-site-74591/\">history of the site</a> and <a href=\"https://www.humboldtforum.org/en/building-site/reconstruction/\">reconstruction</a>.</p>"
+  },
+  {
+    "place": "Shell-Haus · Travertine rhythm",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_319e877aa2da45d4a9eef6602e1fc81e~mv2.jpg",
+    "alt": "Screen-print close view of the rounded Shell-Haus facade with pale travertine, dark window bands, coral shadows and a Shell-Haus, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_792ff851fe5242a1804a44bd8b3b103b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7646920857e143159f56fe616246b291/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_7646920857e143159f56fe616246b291f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_792ff851fe5242a1804a44bd8b3b103b~mv2.jpg",
+    "roomAlt": "Shell-Haus Travertine Rhythm Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_319e877aa2da45d4a9eef6602e1fc81e~mv2.jpg",
+        "alt": "Screen-print close view of the rounded Shell-Haus facade with pale travertine, dark window bands, coral shadows and a Shell-Haus, Berlin footer."
+      }
+    ],
+    "id": "pr-shell-haus-travertine",
+    "name": "Shell-Haus Travertine Rhythm Art Print",
+    "wixProductId": "e0ff4f2e-7fa5-4f92-aae1-acfd7a157300",
+    "alternativeProductId": "d19175a9-aeb2-2463-9c91-155264c58f94",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: Landesdenkmalamt Berlin, Denkmaldatenbank entry 09050287 (Shell-Haus); visitBerlin, Shell-Haus; Ingenieurbauführer Berlin 2020, entry 79.</p><p>Architectural reference: Matthias Süßen, Shell-HausBerlinmsu-2023-0I9A-8433-.jpg, 15 July 2023, Wikimedia Commons, <a href=\"https://commons.wikimedia.org/wiki/File:Shell-HausBerlinmsu-2023-0I9A-8433-.jpg\">original photograph</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.</p><p>I interpreted the facade as a close screen-print view. The rounded corners and the pale stone against dark window bands follow the geometry of the photograph; the window divisions, storey heights, stone joints, recess depths and step spacing are simplified, and the coral shadows are imagined. The artwork does not document the building.</p>"
+  },
+  {
+    "place": "Spichernstraße · The crossing below",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_671fc7ea8c134be78542b4557177fd3f~mv2.jpg",
+    "alt": "Textured cutaway of Spichernstraße with a dark city silhouette, a yellow train on the upper level and a lower tunnel beneath. The footer reads Spichernstrasse, Berlin.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d990d9f1de364547bce2f1e7d35ec4e6~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_338be0869d0d469489269b983a236b55/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_338be0869d0d469489269b983a236b55f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d990d9f1de364547bce2f1e7d35ec4e6~mv2.jpg",
+    "roomAlt": "Spichernstraße Crossing Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_671fc7ea8c134be78542b4557177fd3f~mv2.jpg",
+        "alt": "Textured cutaway of Spichernstraße with a dark city silhouette, a yellow train on the upper level and a lower tunnel beneath. The footer reads Spichernstrasse, Berlin."
+      }
+    ],
+    "id": "pr-spichernstrasse-crossing",
+    "name": "Spichernstraße Crossing Art Print",
+    "wixProductId": "d47bfe40-4503-4891-b562-4c9e390a7d99",
+    "alternativeProductId": "aa559932-8166-dfa1-0bf1-98971df5373d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Visual reference: my own side-view diagram for my Spichernstraße story, by Yusuf Ucuz / Walk of Berlin. Line positions in that diagram were informed by © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). The poster interprets the layer order with simplified buildings, passengers and a yellow train. Depths, platform shapes, vehicles and tunnel dimensions are not to scale.</p><p>Station references: the checked research for my Spichernstraße story, including Bezirksamt Charlottenburg-Wilmersdorf and UrbanRail. The upper and lower platforms opened in different years.</p>"
+  },
+  {
+    "place": "Spree · The Stadtbahn at night",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_ace8ae9168eb42329be45c9737d5d204~mv2.jpg",
+    "alt": "Art Deco style night poster of a red-and-yellow S-Bahn train crossing a dark steel truss bridge over the Spree in Berlin, with red-brown brick arches and brick buildings with smokestacks on both banks, a symmetrical gold sunburst in a deep navy sky, the lit train windows reflected in the water, and the SPREE, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_cc2e907a01894cb98d53678d58590101~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8b18bf4a2cab4f3c8ca6a9f4de32fcff/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8b18bf4a2cab4f3c8ca6a9f4de32fcfff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_cc2e907a01894cb98d53678d58590101~mv2.jpg",
+    "roomAlt": "Spree Art Deco Berlin Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_ace8ae9168eb42329be45c9737d5d204~mv2.jpg",
+        "alt": "Art Deco style night poster of a red-and-yellow S-Bahn train crossing a dark steel truss bridge over the Spree in Berlin, with red-brown brick arches and brick buildings with smokestacks on both banks, a symmetrical gold sunburst in a deep navy sky, the lit train windows reflected in the water, and the SPREE, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-spree-art-deco",
+    "name": "Spree Art Deco Berlin Art Print",
+    "wixProductId": "aa38dda6-bca6-4ce2-94c7-034b4b4c6141",
+    "alternativeProductId": "61937fcc-1eff-3f6e-d5f9-7336dc87d3cc",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The train, the bridge, the brick arches, the buildings and the gold sunburst are my own interpretation in the style of a 1920s Art Deco poster, and the proportions are simplified. It does not show one specific bridge and it is not a drawing to scale.</p><p>Place facts: Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/Berliner_Stadtbahn\">Berlin Stadtbahn</a>; S-Bahn Berlin GmbH, <a href=\"https://sbahn.berlin/aktuelles/artikel/happy-birthday-berliner-stadtbahn\">Happy Birthday, Berliner Stadtbahn!</a>; Senatsverwaltung Berlin, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09011323\">Denkmaldatenbank, Stadtbahntrasse</a>; <a href=\"https://epilog.de/berliner-stadtbahn.enzyklopaedie-des-eisenbahnwesens.1912\">Enzyklopädie des Eisenbahnwesens, Berliner Stadtbahn</a>.</p>"
+  },
+  {
+    "place": "Alt-Staaken · Winter light at the church",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_89ba7c375fa04b6ea98991488ac0e4fa~mv2.jpg",
+    "alt": "Painted winter view of the white village church of Alt-Staaken, with red tiled roofs, a small wooden roof turret, low sun, blue shadows on snow and a Staaken, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_aa9896a5d14b4942acde5b45f0bdd9bd~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a8939433eab148759ef2a54b62324d39/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a8939433eab148759ef2a54b62324d39f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_aa9896a5d14b4942acde5b45f0bdd9bd~mv2.jpg",
+    "roomAlt": "Staaken Village Church Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_89ba7c375fa04b6ea98991488ac0e4fa~mv2.jpg",
+        "alt": "Painted winter view of the white village church of Alt-Staaken, with red tiled roofs, a small wooden roof turret, low sun, blue shadows on snow and a Staaken, Berlin footer."
+      }
+    ],
+    "id": "pr-staaken-church",
+    "name": "Staaken Village Church Art Print",
+    "wixProductId": "5640104f-5470-4564-a7f3-c643b60755b4",
+    "alternativeProductId": "1c6b96ce-d0dc-89a1-ca8e-21c85bb0e53e",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: Bezirksamt Spandau, history of the district; Zitadelle Spandau, 100 Jahre Bezirk Spandau; the Berliner Mauerweg route texts on berlin.de.</p><p>Architectural reference: Doris Antony, Berlin Alt Staaken church.jpg, 8 March 2011, Wikimedia Commons, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Alt_Staaken_church.jpg\">original photograph</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.</p><p>I interpreted the church as a painted winter view. The snow, sunlight, shadows, street width, nearby houses and branches are imagined. The memorials and inscribed stones in the photograph are left out, and window and stone details are simplified. The artwork does not document the site.</p>"
+  },
+  {
+    "place": "Südstern · The church on the square",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_1fe910e2d3464237bbd76cfe8e33d671~mv2.jpg",
+    "alt": "Print in the style of a 1950s travel poster of the Kirche am Südstern in Berlin: a tall slender church tower with a steep dark spire and a long nave in warm grey-yellow stone, standing on a round traffic island among green trees under a blue sky that fades to cream at the horizon, with a dark curved road in the foreground and the SÜDSTERN, BERLIN footer in cream letters at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_34d4ae0b33604935bae37d71a2d015aa~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e2aac4084af84945b82a033539bc37dd/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_e2aac4084af84945b82a033539bc37ddf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_34d4ae0b33604935bae37d71a2d015aa~mv2.jpg",
+    "roomAlt": "Südstern Mid-Century Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1fe910e2d3464237bbd76cfe8e33d671~mv2.jpg",
+        "alt": "Print in the style of a 1950s travel poster of the Kirche am Südstern in Berlin: a tall slender church tower with a steep dark spire and a long nave in warm grey-yellow stone, standing on a round traffic island among green trees under a blue sky that fades to cream at the horizon, with a dark curved road in the foreground and the SÜDSTERN, BERLIN footer in cream letters at the lower left."
+      }
+    ],
+    "id": "pr-suedstern-midcentury",
+    "name": "Südstern Mid-Century Art Print",
+    "wixProductId": "4d1c044b-409d-4b69-902d-4d326024fb94",
+    "alternativeProductId": "cf246e8e-f5a6-10fc-0c07-659ea901d0d7",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The church, the round island, the trees, the road and the colours are my own interpretation in the style of a 1950s travel poster, and the proportions are simplified. It is not a drawing to scale.</p><p>Place facts: Berlin place and street directory (Kauperts), <a href=\"https://berlin.kauperts.de/Strassen/Suedstern-10961-Berlin\">Südstern</a> and <a href=\"https://berlin.kauperts.de/Strassen/Gneisenaustrasse-10961-Berlin\">Gneisenaustraße</a>; Wikipedia (German), <a href=\"https://de.wikipedia.org/wiki/S%C3%BCdstern_(Berlin)\">Südstern (Berlin)</a> and <a href=\"https://de.wikipedia.org/wiki/Kirche_am_S%C3%BCdstern\">Kirche am Südstern</a>; Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/S%C3%BCdstern_(Berlin_U-Bahn)\">Südstern (Berlin U-Bahn)</a>.</p>"
+  },
+  {
+    "place": "Tegel · Hands that built a runway",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_59f64896315a43028829b3cb4e14dd01~mv2.jpg",
+    "alt": "Painted reconstruction of women sweeping gravel and pushing a wheelbarrow during the 1948 Tegel runway work, with a propeller aircraft above and the Tegel, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c716568191584b37bb0acfb7d3df6105~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ef00cf709e0c4ef887772b3da3b1f2a3/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ef00cf709e0c4ef887772b3da3b1f2a3f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c716568191584b37bb0acfb7d3df6105~mv2.jpg",
+    "roomAlt": "Tegel Runway Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_59f64896315a43028829b3cb4e14dd01~mv2.jpg",
+        "alt": "Painted reconstruction of women sweeping gravel and pushing a wheelbarrow during the 1948 Tegel runway work, with a propeller aircraft above and the Tegel, Berlin footer."
+      }
+    ],
+    "id": "pr-tegel-runway",
+    "name": "Tegel Runway Art Print",
+    "wixProductId": "b3bb9582-d2df-4c1c-a32a-b714e3f8f829",
+    "alternativeProductId": "e25e176e-e5b5-0dba-242a-2b3a78a58719",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: the checked research for my Tegel story, including BER's Tegel airport history and the Berlin Senate's 2009 study of the site.</p><p>Visual reference studies: United States Army Signal Corps, German workers using broom to sweep fine gravel into asphalt, 28 September 1948, USACE archive 369; German women clearing portion of strip at Tegel, Berlin, 14 September 1948, USACE archive 354. Both photographs are public domain.</p><p>I interpreted this work as a painted reconstruction. The arrangement of people, wheelbarrow load, tree line, sky and passing propeller aircraft are imagined details. The photographs do not document this exact scene or an aircraft passing at that moment. No source photograph is reproduced in the artwork.</p>"
+  },
+  {
+    "place": "Tempelhofer Feld · Kites at golden hour",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_ba6ccc49c7904c5887f7d406f03d0374~mv2.jpg",
+    "alt": "Gouache view from the edge of a runway at Tempelhofer Feld in the evening, with a dark asphalt strip crossing the frame, two kites in an apricot sky, small figures, a Nord 262 aircraft far off on the meadow and the TEMPELHOFER FELD, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_44556aa322d847e284ebf945473497d1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_f3443a10378c4671b62e4e2c8a4b2503/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_f3443a10378c4671b62e4e2c8a4b2503f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_44556aa322d847e284ebf945473497d1~mv2.jpg",
+    "roomAlt": "Tempelhofer Feld Kites Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_ba6ccc49c7904c5887f7d406f03d0374~mv2.jpg",
+        "alt": "Gouache view from the edge of a runway at Tempelhofer Feld in the evening, with a dark asphalt strip crossing the frame, two kites in an apricot sky, small figures, a Nord 262 aircraft far off on the meadow and the TEMPELHOFER FELD, BERLIN footer."
+      }
+    ],
+    "id": "pr-tempelhofer-feld-kites",
+    "name": "Tempelhofer Feld Kites Art Print",
+    "wixProductId": "b1ca40f2-01bb-4910-a27c-ac4fd591bb9f",
+    "alternativeProductId": "8df4e292-d1af-5841-ae3a-aaf48bee4779",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references: Karlunun, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Tempelhofer_Feld_noerdl_Bahn_85_P1050855_20200801.jpg\">Berlin Tempelhofer Feld noerdl Bahn 85 P1050855 20200801.jpg</a>, 1 August 2020, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Orderinchaos, <a href=\"https://commons.wikimedia.org/wiki/File:Tempelhof_E_plane_on_feld.jpg\">Tempelhof E plane on feld.jpg</a>, 15 May 2015, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Kevin M, <a href=\"https://commons.wikimedia.org/wiki/File:Drachen_auf_dem_Tempelhofer_Feld.jpg\">Drachen auf dem Tempelhofer Feld.jpg</a>, 8 October 2016, <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a>; all Wikimedia Commons. Changes: reinterpreted as a gouache painting; the kite fabrics are drawn as flat colour blocks, and the runway markings, horizon, figures, light and meadow were artistically adapted. This is not a reproduction of any photograph. No endorsement is implied.</p><p>Place facts: Grün Berlin (tempelhoferfeld.de), visitBerlin and the Berlin Senate's Tempelhofer Feld pages.</p>"
+  },
+  {
+    "place": "Tiergarten · The young trees",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_8b2356a59ac94e738129a2f6aac52ec4~mv2.jpg",
+    "alt": "Painted scene of rows of young saplings in open ground with small anonymous planting figures, a far tree line, the Victory Column in the distance and a Tiergarten, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_190c85f6da784a3cab052191bfcd8767~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8229d3f222f44e5abd5ad1c55a35d847/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8229d3f222f44e5abd5ad1c55a35d847f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_190c85f6da784a3cab052191bfcd8767~mv2.jpg",
+    "roomAlt": "Tiergarten Young Trees Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_8b2356a59ac94e738129a2f6aac52ec4~mv2.jpg",
+        "alt": "Painted scene of rows of young saplings in open ground with small anonymous planting figures, a far tree line, the Victory Column in the distance and a Tiergarten, Berlin footer."
+      }
+    ],
+    "id": "pr-tiergarten-young-trees",
+    "name": "Tiergarten Young Trees Art Print",
+    "wixProductId": "98af02cd-a20f-44d3-af9e-e12138ba38ea",
+    "alternativeProductId": "1b022358-bcd0-3745-c986-1f03cdd3b0da",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: Bezirksamt Mitte von Berlin, press release 128/2019 on the 70th anniversary of the replanting of the Tiergarten; Bezirksamt Mitte, monuments page for the Baumdank-Denkmal; Landesdenkmalamt Berlin, Denkmaldatenbank entry 09046318; Berliner Zeitung, 5 September 2017.</p><p>Visual reference for the Victory Column: Ivan Chumak, Twilight Traffic at Berlin's Victory Column, video 39889197, Pexels, <a href=\"https://www.pexels.com/video/twilight-traffic-at-berlin-s-victory-column-39889197/\">video page</a>, <a href=\"https://www.pexels.com/license/\">Pexels License</a>.</p><p>I interpreted the replanting as a painted scene. The saplings, people, stakes, bare earth, viewpoint and far tree line are imagined, the people are anonymous, and the sapling heights and column proportions are simplified. The artwork does not document a specific day or plot.</p>"
+  },
+  {
+    "place": "Titania-Palast · Sun on the corner",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_463328cf1d92404890f5cf827ce17bf4~mv2.jpg",
+    "alt": "Painted daytime view of the Titania-Palast corner, with a sand-coloured facade, banded tower, blue shadows, leafy tree and Titania-Palast, Berlin footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4b314813e2034f0f9a3423e317ed9d4f~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8bbbdd8f86f341cf95c5e1b582ae86c1/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8bbbdd8f86f341cf95c5e1b582ae86c1f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4b314813e2034f0f9a3423e317ed9d4f~mv2.jpg",
+    "roomAlt": "Titania-Palast Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_463328cf1d92404890f5cf827ce17bf4~mv2.jpg",
+        "alt": "Painted daytime view of the Titania-Palast corner, with a sand-coloured facade, banded tower, blue shadows, leafy tree and Titania-Palast, Berlin footer."
+      }
+    ],
+    "id": "pr-titania-palast-corner",
+    "name": "Titania-Palast Art Print",
+    "wixProductId": "1cc907aa-e7dc-4ada-9d8a-91c5fed7bd28",
+    "alternativeProductId": "d4539af9-3a96-a0e3-5cbd-97f7bf5146c5",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>History references: Landesdenkmalamt Berlin, Titania-Palast; the Free University chronicle for 1945 to 1948; and the Berlinale yearbook for 1951.</p><p>Architectural and colour reference: Muns, 120929-Steglitz-Titania-Palast.JPG, 29 September 2012, Wikimedia Commons, <a href=\"https://commons.wikimedia.org/wiki/File:120929-Steglitz-Titania-Palast.JPG\">original photograph</a>, <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a>.</p><p>I interpreted the facade as a painted daytime view. The viewpoint, tree, sunlight, shadows, window proportions and tower bands are simplified or imagined. The artwork does not document the whole facade or the current cinema entrance. It has no affiliation with the cinema, the Free University or the Berlinale.</p>"
+  },
+  {
+    "place": "Berlin",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_e2a9e664006645db8722e4e2761ba7a8~mv2.jpg",
+    "alt": "Twenty-Four Windows Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b8ee0fa9fce24511bf83ea89674c16e1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_401861ce6e5f4ce69ed40df69d72d15a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_401861ce6e5f4ce69ed40df69d72d15af000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b8ee0fa9fce24511bf83ea89674c16e1~mv2.jpg",
+    "roomAlt": "Twenty-Four Windows Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_e2a9e664006645db8722e4e2761ba7a8~mv2.jpg",
+        "alt": "Twenty-Four Windows Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-twenty-four-windows",
+    "name": "Twenty-Four Windows Art Print",
+    "wixProductId": "cf293c9d-fc6c-4db4-8138-3dcb6db6726d",
+    "alternativeProductId": "390f42f2-03e6-670a-7018-861ba3382b94",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg",
+    "group": "landmarks",
+    "image": "https://static.wixstatic.com/media/5a08a3_48edd6a5e35245e18657da5f61e3067d~mv2.jpg",
+    "alt": "Umlauftank 2 Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_dba79c43d1fc4832971a929fd22bc52a~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_ee33e0adb5974bdc87b8e6610f9bcb78/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_ee33e0adb5974bdc87b8e6610f9bcb78f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_dba79c43d1fc4832971a929fd22bc52a~mv2.jpg",
+    "roomAlt": "Umlauftank 2 Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_48edd6a5e35245e18657da5f61e3067d~mv2.jpg",
+        "alt": "Umlauftank 2 Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-umlauftank-2",
+    "name": "Umlauftank 2 Art Print",
+    "wixProductId": "3d7f82ce-9862-4455-918b-4b5fd27f4825",
+    "alternativeProductId": "dce0ae82-59de-3672-4fb2-d16375ad6aef",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Umlaufkanal_berlin_2.jpg\">Dreas, Umlaufkanal berlin 2.jpg</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). The architecture was reinterpreted as an illustration, with adapted colour, composition and water imagery. Copyrightable contributions to the adaptation are available under CC BY-SA 4.0.</p>"
+  },
+  {
+    "place": "Wittenau · The old village green",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_b7a9d75a29754b8f8a58686eb31359ff~mv2.jpg",
+    "alt": "Loose ink-and-wash print of the old village green of Wittenau in Berlin: tall leafy green trees, low cream cottages with terracotta roofs and a church with a slim dark spire in the distance, soft green and ochre grass beside a grey road, off-white paper sky, and the WITTENAU, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d6c9299091264fbd8d6c7e8a288ebf17~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_08c78f6aeb8a41c6a2764bd6d12e17e6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_08c78f6aeb8a41c6a2764bd6d12e17e6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d6c9299091264fbd8d6c7e8a288ebf17~mv2.jpg",
+    "roomAlt": "Wittenau Watercolour Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_b7a9d75a29754b8f8a58686eb31359ff~mv2.jpg",
+        "alt": "Loose ink-and-wash print of the old village green of Wittenau in Berlin: tall leafy green trees, low cream cottages with terracotta roofs and a church with a slim dark spire in the distance, soft green and ochre grass beside a grey road, off-white paper sky, and the WITTENAU, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-wittenau-watercolour",
+    "name": "Wittenau Watercolour Art Print",
+    "wixProductId": "9872da5b-f8dc-4151-8455-2f721e31b7ec",
+    "alternativeProductId": "09d99895-be23-2dc4-5c9b-a577b8ee9abc",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The green, the trees, the farmhouses, the church and the colours are my own interpretation as a loose ink-and-wash print, and the proportions are simplified. It is not a drawing to scale.</p><p>Place facts: Bezirksamt Reinickendorf von Berlin (berlin.de), <a href=\"https://www.berlin.de/ba-reinickendorf/ueber-den-bezirk/ortsteile/wittenau/artikel.85025.php\">Wittenau</a>, <a href=\"http://www.berlin.de/ba-reinickendorf/ueber-den-bezirk/tourismus/artikel.82885.php\">Kirche und Dorfanger in Wittenau</a> and the brochure <a href=\"https://www.berlin.de/ba-reinickendorf/service/wirtschaft/wirtschaftsfoerderung/tourismus/dorfertour_dorfkerne-in-reinickendorf.pdf\">Dorfkerne in Reinickendorf</a>; Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/Wittenau\">Wittenau</a>.</p>"
+  },
+  {
+    "place": "Berlin",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_d37afd68085a4c5083ac434ddeb9d3a2~mv2.jpg",
+    "alt": "The Wrapped Corner Shop Art Print on a warm cream passepartout",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_a81bc127553d4b02b0c66efc8622a920~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7b55e0221c034a33868831f8c0fa2116/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_7b55e0221c034a33868831f8c0fa2116f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_a81bc127553d4b02b0c66efc8622a920~mv2.jpg",
+    "roomAlt": "The Wrapped Corner Shop Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_d37afd68085a4c5083ac434ddeb9d3a2~mv2.jpg",
+        "alt": "The Wrapped Corner Shop Art Print on a warm cream passepartout"
+      }
+    ],
+    "id": "pr-wrapped-corner-shop",
+    "name": "The Wrapped Corner Shop Art Print",
+    "wixProductId": "bc86ef1b-4698-4808-b169-a021862cbef9",
+    "alternativeProductId": "52a1be10-4383-f2c5-6be8-7eac2fe5c11f",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed. This 4:5 artwork is printed with a subtle warm cream passepartout border inside the 30 × 40 cm or 45 × 60 cm sheet so the full image stays intact with no cropping.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    }
+  },
+  {
+    "place": "Yorckbrücken · Under the bridge row",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_c39faef4a6bf4a8594f454a4e4556e00~mv2.jpg",
+    "alt": "Gouache view along Yorckstraße in Schöneberg from the middle of the road, under a row of railway bridges with riveted plate girders, brick walls, slim columns at the kerb, two cyclists and the YORCKBRÜCKEN, BERLIN footer.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_2d0d47e7b786429787a1a00c3f329d4f~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_036946a7fb80402bbc4d36ce808ad26f/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_036946a7fb80402bbc4d36ce808ad26ff000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_2d0d47e7b786429787a1a00c3f329d4f~mv2.jpg",
+    "roomAlt": "Yorckbrücken Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_c39faef4a6bf4a8594f454a4e4556e00~mv2.jpg",
+        "alt": "Gouache view along Yorckstraße in Schöneberg from the middle of the road, under a row of railway bridges with riveted plate girders, brick walls, slim columns at the kerb, two cyclists and the YORCKBRÜCKEN, BERLIN footer."
+      }
+    ],
+    "id": "pr-yorckbruecken-bridge-row",
+    "name": "Yorckbrücken Art Print",
+    "wixProductId": "71951676-5b2e-44fc-9d68-88dd51b04aa7",
+    "alternativeProductId": "cc308541-6743-9407-15a2-edad27318ffd",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g matte paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Photographic references: Michael.F.H.Barth, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Sch%C3%B6neberg_Yorckbr%C3%BCcken_%28S02_0447%29.jpg\">Berlin Schöneberg Yorckbrücken (S02 0447).jpg</a>, 1 May 2024, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Flocci Nivis, <a href=\"https://commons.wikimedia.org/wiki/File:20220807_Yorckbr%C3%BCcken_02.jpg\">20220807 Yorckbrücken 02.jpg</a>, 7 August 2022, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; both Wikimedia Commons. Monument record: Landesdenkmalamt Berlin, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09066749\">Yorckbrücken, 09066749</a>. Changes: reinterpreted as a gouache painting; the number and spacing of the spans, the column ornament, the skyline and the cyclists were artistically adapted, and traffic, signs and wall writing were left out. This is not a reproduction of either photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin and the Geschichtsparcours Yorckbrücken of the Bezirksamt Tempelhof-Schöneberg.</p>"
   }
 ]
