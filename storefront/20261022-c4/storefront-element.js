@@ -3218,6 +3218,23 @@
       link.setAttribute('aria-disabled','true');link.style.cssText='opacity:.65;pointer-events:none';
       link.innerHTML=`<span class="bw-raw" role="status">${this.cartGerman()?'Kasse wird geöffnet…':'Opening checkout…'}</span>`;
     }
+    // Presentation only. Keep the existing checkout marker even if the public catalogue image is unavailable.
+    // No cart IDs, customisations, recipients, addresses or member information in this summary.
+    rememberCheckout() {
+      try {
+        const marker={at:Date.now(),lang:deCart(this.cartGerman())?'de':'en',digital:this.digitalOnly()};
+        try {
+          const lines=this.cart.lines, product=this.model.products.find(p=>p.wixProductId===lines[0].productId);
+          marker.count=this.cart.count;
+          if(lines.length===1&&product){
+            const heading=this.shadowRoot?.querySelector('dialog.drawer[open] .cart-line h3, .cart-page.cart-mode .cart-line h3');
+            marker.title=heading?.textContent?.trim()||product.name;
+            marker.picture=this.image(product);
+          }
+        } catch {}
+        sessionStorage.setItem('bwStoreCheckout',JSON.stringify(marker));
+      } catch {}
+    }
     async drawerCheckout(cartUrl) {
       let opened=false;
       // The button is freed again for a visitor who comes back with the Back button, or when the page never left.
@@ -3233,7 +3250,7 @@
         }
         if(revision===this.quoteRevision&&this.quote?.state==='READY'&&this.quote.signature===this.cart?.signature&&!this.busy&&!this.uncertain){
           this.measure('checkout',this.cart,this.ysProfiles?.());cartMemoryClear();
-          try{sessionStorage.setItem('bwStoreCheckout',JSON.stringify({at:Date.now(),lang:deCart(this.cartGerman())?'de':'en',digital:this.digitalOnly()}));}catch(e){}
+          this.rememberCheckout();
           await this.request('checkout',{quoteInput:this.quoteInput()});opened=true;
         }
       }catch(error){}
@@ -3298,7 +3315,7 @@
         if(action==='add'){await this.request('add',{productId:button.dataset.product,quantity:Number(button.dataset.quantity)||1});this.lastAddedId=button.dataset.product;this.measure('added',this.model.products.find(p=>p.wixProductId===button.dataset.product),Number(button.dataset.quantity)||1);this.notice='Added to your cart';this.render();const dialog=this.shadowRoot.querySelector('dialog.drawer');if(this.revealed){dialog.showModal();dialog.querySelector('[data-action="close-drawer"]').focus();}}
         if(action==='minus'||action==='plus'){const line=this.cart?.lines.find(line=>line.lineItemId===button.dataset.line);if(line)await this.request('update',{lineItemId:line.lineItemId,quantity:line.quantity+(action==='plus'?1:-1)});}
         if(action==='remove')await this.request('remove',{lineItemId:button.dataset.line});
-        if(action==='checkout'&&this.quote?.state==='READY'){this.measure('checkout',this.cart,this.ysProfiles?.());cartMemoryClear();try{sessionStorage.setItem('bwStoreCheckout',JSON.stringify({at:Date.now(),lang:deCart(this.cartGerman())?'de':'en',digital:this.digitalOnly()}));}catch(e){}await this.request('checkout',{quoteInput:this.quoteInput()});}
+        if(action==='checkout'&&this.quote?.state==='READY'){this.measure('checkout',this.cart,this.ysProfiles?.());cartMemoryClear();this.rememberCheckout();await this.request('checkout',{quoteInput:this.quoteInput()});}
       }catch(error){this.error=error.message;}finally{this.busy=false;this.render();}
     }
   }
