@@ -333,7 +333,7 @@ function attach(P,esc,designCards){
     t('Hidden Berlin','Verstecktes Berlin'),t('What’s missing from this station?','Was fehlt diesem Bahnhof?'),
     t('Stand under the arch at Anhalter Bahnhof. Where are the trains? Take out your camera and follow the clues all the way to Alexanderplatz.',
       'Stell dich unter das Portal am Anhalter Bahnhof. Wo sind die Züge geblieben? Hol die Kamera raus und folge den Hinweisen bis zum Alexanderplatz.'),
-    t('Hidden Berlin Photo Missions','Fotosuche durch Berlin'),t('10 stops · Self-guided · PDF in English','10 Stationen · Auf eigene Faust · PDF auf Englisch'),t('See the photo hunt','Zur Fotosuche')]
+    t('Hidden Berlin Photo Missions','Fotosuche durch Berlin'),t('10 stops · Self-guided · PDF in English','10 Stationen · Auf eigene Faust · PDF auf Englisch'),t('See the photo hunt','Zur Fotosuche (EN)')]
   ][ix];
   const item=find(id);
   const photo=item?.id==='gd-photo'?'<img alt="" width="96" height="96" loading="lazy" decoding="async" src="'+esc(asset('assets/design2/explore/clean-gd-photo-20261114.webp'))+'">':item?store.d2homeThumb(item):'';
@@ -645,7 +645,11 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.d2moneyEn=function(currency,value){const code=String(currency||'EUR').toUpperCase();return ({EUR:'€',USD:'$',GBP:'£'}[code]||code+' ')+Number(value).toFixed(2);};   // English prices: euro sign first, like the cart and the poster cards ("€59.90"); 30 Nov 2026 round 2: tees and hoodies said "EUR 59.90"
  P.d2hoodiePrice=function(p,value=p.priceCents/100){return this.campaignGerman()?new Intl.NumberFormat('de-DE',{style:'currency',currency:p.currency}).format(value):this.d2moneyEn(p.currency,value);};
  P.d2text=function(en){return displayName(this.campaignGerman()?(QUALITY_TEXT[en]||DESIGN2_TEXT[en]||translations?.['design2:'+en]||translations?.[en]||en):en);};
- P.d2href=function(href){return this.navigation.design2Href(href,this.campaignGerman());};
+ P.d2href=function(href){
+  const url=this.navigation.design2Href(href,this.campaignGerman());
+  // This English photo guide only mounts at its canonical product path.
+  return url.replace(/^https:\/\/www\.walkofberlin\.com\/de(\/products\/hidden-berlin-photo-missions)(?=[/?#]|$)/,'https://www.walkofberlin.com$1');
+ };
  P.storeHref=function(...args){return this.d2href(old.storeHref.apply(this,args));};
  P.d2explore=function(p){return p.source==='external'&&p.categoryIds?.some(c=>['audio','guides'].includes(c));};
  P.d2languageNote=function(){return this.campaignGerman()?`<p class="d2-language-note bw-raw">${esc(this.d2text('All in English'))}</p>`:'';};
