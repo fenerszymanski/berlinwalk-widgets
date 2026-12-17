@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:51:52.449Z",
+ "updatedAt": "2026-12-17T09:42:03.445Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "living-in-berlin",
  "categoryId": "00af1018-ef7b-465a-93b6-916187609da4",
@@ -8,28 +8,28 @@
  "shelfMode": "curated",
  "shelfLegend": "By the part of life it hits",
  "shelfLegendSub": "Four shelves, because that is how the questions actually arrive",
- "totalPosts": 101,
- "toolCount": 98,
+ "totalPosts": 102,
+ "toolCount": 99,
  "lead": {
-  "title": "Späti Sunday Opening in Berlin: Why Yours Is Open and the Next One Isn't",
-  "slug": "spati-sunday-opening-berlin",
-  "path": "/post/spati-sunday-opening-berlin",
-  "excerpt": "One Späti sells you a beer on Sunday, the next one has its shutter down. The difference is a licence you cannot see from the door. Here is what each may sell, the holiday days to 3 January, and what the new coalition may change.",
+  "title": "Steinstücken: How to Visit Berlin's Old Exclave and What Is Left to See",
+  "slug": "steinstuecken-berlin",
+  "path": "/post/steinstuecken-berlin",
+  "excerpt": "Steinstücken was West Berlin surrounded by the GDR. The police raid, the helicopter, the walled corridor road, what is left today and how to get there on bus 118.",
   "minutes": 6,
   "readTime": "6 min read",
-  "publishedDate": "2026-12-15T09:29:45.072Z",
-  "alt": "A brightly lit kiosk and Spätkauf on a Berlin street corner at night, with a yellow sign and a street lamp",
-  "lead": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "thumb": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-  "square": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "publishedDate": "2026-12-17T09:37:39.224Z",
+  "alt": "A grey East German watchtower rises above bushes at the edge of Steinstücken in 1987, seen from the West Berlin side.",
+  "lead": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_1400,h_620,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "thumb": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+  "square": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_184,h_184,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
   "shelf": "draussen",
   "topic": "living-in-berlin",
-  "figure": "14:00 on 24 December",
-  "line": "is when every Berlin shop must close, and after that a Späti may only sell you a beer if it also holds a bar licence.",
+  "figure": "16 minutes",
+  "line": "on bus 118 from S Wannsee take you to Steinst&uuml;cken, the Wannsee village that was West Berlin with East Germany all around it until 1989.",
   "term": "",
   "gloss": "",
   "termCta": "",
-  "tool": "berlin-sunday-shop-clock"
+  "tool": "steinstuecken-access-timeline"
  },
  "glossary": [
   {
@@ -843,6 +843,17 @@
    "title": "Draussen",
    "lead": "Weekends, water and forest inside the ticket",
    "posts": [
+    {
+     "title": "Steinstücken: How to Visit Berlin's Old Exclave and What Is Left to See",
+     "slug": "steinstuecken-berlin",
+     "path": "/post/steinstuecken-berlin",
+     "minutes": 6,
+     "alt": "A grey East German watchtower rises above bushes at the edge of Steinstücken in 1987, seen from the West Berlin side.",
+     "thumb": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+     "line": "on bus 118 from S Wannsee take you to Steinst&uuml;cken, the Wannsee village that was West Berlin with East Germany all around it until 1989.",
+     "figure": "16 minutes",
+     "tool": "steinstuecken-access-timeline"
+    },
     {
      "title": "Späti Sunday Opening in Berlin: Why Yours Is Open and the Next One Isn't",
      "slug": "spati-sunday-opening-berlin",

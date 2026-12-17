@@ -596,6 +596,12 @@
       "figure": "14:00 on 24 December",
       "line": "is when every Berlin shop must close, and after that a Späti may only sell you a beer if it also holds a bar licence.",
       "tool": "berlin-sunday-shop-clock"
+    },
+    "steinstuecken-berlin": {
+      "shelf": "draussen",
+      "figure": "16 minutes",
+      "line": "on bus 118 from S Wannsee take you to Steinst&uuml;cken, the Wannsee village that was West Berlin with East Germany all around it until 1989.",
+      "tool": "steinstuecken-access-timeline"
     }
   }
 }

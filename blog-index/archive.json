@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-17T04:34:42.184Z",
+  "updatedAt": "2026-12-17T09:41:57.502Z",
   "source": "Wix Blog API",
-  "totalPosts": 503,
+  "totalPosts": 504,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Steinstücken: How to Visit Berlin's Old Exclave and What Is Left to See",
+      "slug": "steinstuecken-berlin",
+      "path": "/post/steinstuecken-berlin",
+      "url": "https://www.berlinwalk.com/post/steinstuecken-berlin",
+      "excerpt": "Steinstücken was West Berlin surrounded by the GDR. The police raid, the helicopter, the walled corridor road, what is left today and how to get there on bus 118.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-17T09:37:39.224Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-steinstuecken-watchtower-1987.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-steinstuecken-watchtower-1987.jpg",
+      "alt": "A grey East German watchtower rises above bushes at the edge of Steinstücken in 1987, seen from the West Berlin side.",
+      "relatedToolSlug": "steinstuecken-access-timeline"
+    },
     {
       "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
       "slug": "new-years-day-in-berlin",
