@@ -26,6 +26,7 @@ export function routeFor(product,selection={},config){
   if(config.posterflowEnabled&&!selection.homes&&((format==='poster'&&['Classic Matte','Premium Matte','Premium Semi-Gloss','Classic Semi-Gloss'].includes(paper))||(format==='framed'&&size==='30x40'&&paper==='Premium Matte'&&['Black','White','Natural wood'].includes(selection.Frame||'Black'))))return format==='poster'?'posterflow-poster':'posterflow-frame';
   return format==='poster'?'gelato-poster':'gelato-mounted';
  }
+ if(product.printProvider==='Posterflow')return 'posterflow-poster';
  if(product.nativeProductType==='physical'||/PRINT|CANVAS|FRAMED/i.test(product.typeLine||''))return 'gelato-poster';
  return undefined;
 }

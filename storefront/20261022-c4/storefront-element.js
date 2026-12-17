@@ -649,7 +649,7 @@
     'osman-kalin':{file:'osman-kalin-reel',credits:'osman-kalin-treehouse',length:'0:49',label:'East Berlin, west of the Wall',ai:'The voice is AI-generated.'},
     'tram-map':{file:'tram-map-reel',credits:'west-berlin-tram',length:'0:36',label:"Berlin's tram map still shows the Wall",ai:'The voice is AI-generated.'},
     'world-clock':{file:'world-clock-reel',credits:'world-clock',length:'1:09',label:"East Berlin's clock showed New York time",ai:'The cover picture is AI-made and the voice is AI-generated.'}};
-  const roomSlug = product => {const id=String(product?.id||''),slug=ROOM_IDS[id]||id.replace(/^(pr|dl)-/,'').replace(/^ed-(print|digital)-/,'ed-');return ROOM_VIDEOS[slug]&&/^(pr-|dl-|ed-print-|ed-digital-|bu$|gs$|wc$|wt$|tv$|tm$|bp$|ok$|ca$)/.test(id)?slug:'';};
+  const roomSlug = product => {const id=String(product?.id||''),slug=ROOM_IDS[id]||id.replace(/^(pr|dl)-/,'').replace(/^ed-(print|digital)-/,'ed-');return (ROOM_VIDEOS[slug]||product?.roomVideoUrl)&&/^(pr-|dl-|ed-print-|ed-digital-|bu$|gs$|wc$|wt$|tv$|tm$|bp$|ok$|ca$)/.test(id)?slug:'';};
   const sk = cls => `<span class="sk-block ${cls}"></span>`;
   // Loading skeleton only: product page slug (the keys of PRODUCT_SLUGS in the page code) -> native product id, so the bundled poster of the product being opened can be drawn before the bridge answers. An unknown slug just gets a neutral skeleton.
   const SKELETON_PRODUCTS = Object.fromEntries(Object.entries({
@@ -769,7 +769,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=xmas-off-20261216-v1','store-data.js','delivery-engine.mjs?v=house-cv-20261130-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=xmas-off-20261216-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=drei-punkte-20261216-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
@@ -1638,7 +1638,7 @@
     roomVideo(product) {
       const slug=roomSlug(product),still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       const fitClass=product.roomVideoFit==='cover'?' fill':product.roomVideoFit==='contain'?' contain':'';
-      return `<video class="room${fitClass}" src="${esc(product.roomVideoUrl?url(product.roomVideoUrl):asset('assets/room/'+slug+'.mp4'))}" poster="${esc(product.roomVideoPosterUrl?url(product.roomVideoPosterUrl):asset('assets/room/'+slug+'-poster.jpg'))}" ${still?'controls':'autoplay loop'} muted playsinline preload="metadata" aria-label="${esc(ROOM_VIDEOS[slug])} in a living room. Styling example, frame not included."></video>`;
+      return `<video class="room${fitClass}" src="${esc(product.roomVideoUrl?url(product.roomVideoUrl):asset('assets/room/'+slug+'.mp4'))}" poster="${esc(product.roomVideoPosterUrl?url(product.roomVideoPosterUrl):asset('assets/room/'+slug+'-poster.jpg'))}" ${still?'controls':'autoplay loop'} muted playsinline preload="metadata" aria-label="${esc(ROOM_VIDEOS[slug]||product.name||product.title||'Berlin poster')} in a living room. Styling example, frame not included."></video>`;
     }
 
     posterPack(product,native) {

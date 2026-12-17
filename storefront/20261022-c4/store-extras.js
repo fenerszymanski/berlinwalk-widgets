@@ -1,6 +1,6 @@
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {designCards,designName,qualityOf,mergeDesignReviews} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {berlinParts,estimate,dateRange,crossFormats,extrasAllowedFor,RELEASE_1928_AT} from './delivery-engine.mjs?v=house-cv-20261130-v1';
+import {berlinParts,estimate,dateRange,crossFormats,extrasAllowedFor,RELEASE_1928_AT} from './delivery-engine.mjs?v=posterflow-de-20261217-v1';
 export const STORE_EXTRAS=true;
 export const extrasEnabled=()=>STORE_EXTRAS||new URLSearchParams(location.search).get('storeExtras')==='1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
