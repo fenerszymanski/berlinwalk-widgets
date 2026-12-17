@@ -99,7 +99,7 @@
   </div>
   <p class="foot">Dates and hours from the organisers' listings on berlin.de and visitBerlin, checked on <span id="checked"></span>. Where no hours are published for a holiday, the list shows the normal hours for that weekday and says so. Check the organiser's page on the morning you go.</p>
 </div>
-<script src="data.js"></script>
+<script src="data.js?v=20261217"></script>
 <script>
 (function () {
   var D = window.BACM, days = D.days, places = D.places;
@@ -212,7 +212,7 @@
     var trailOpen = open.some(function (o) { return o.p.trail; });
     document.getElementById("count").textContent = (markets === 0 ? "No Christmas market is open on " + d.short : markets + (markets === 1 ? " market is" : " markets are") + " open on " + d.short) + (trailOpen ? ", plus the Christmas Garden light trail." : ".");
     document.getElementById("open").innerHTML = open.map(function (o) {
-      return "<li><b><span class=\"num\">" + (places.indexOf(o.p) + 1) + "</span>" + esc(o.p.full) + (o.s.last ? " &middot; last day" : "") + "</b><span class=\"hrs" + (o.s.warn ? " warn" : "") + "\">" + esc(o.s.hrs) + "</span>" + (o.s.note ? " <span class=\"sub\">" + esc(o.s.note) + "</span>" : "") + "<br><span class=\"sub\">" + esc(o.p.station) + ". " + esc(o.p.fee) + "</span></li>";
+      return "<li><b><span class=\"num\">" + (places.indexOf(o.p) + 1) + "</span>" + esc(o.p.full) + (o.s.last ? " &middot; last day" : "") + "</b><span class=\"hrs" + (o.s.warn ? " warn" : "") + "\">" + esc(o.s.hrs) + "</span>" + (o.s.note ? " <span class=\"sub\">" + esc(o.s.note) + "</span>" : "") + "<br><span class=\"sub\">" + esc(o.p.station) + ". " + esc((o.p.feeByDay || {})[d.iso] || o.p.fee) + "</span></li>";
     }).join("") || "<li class=\"sub\">Nothing on the list is open on this day.</li>";
     document.getElementById("shut").innerHTML = shut.map(function (o) { return "<li><b><span class=\"num\">" + (places.indexOf(o.p) + 1) + "</span>" + esc(o.p.full) + "</b>" + esc(o.s.why) + "</li>"; }).join("");
     document.getElementById("shutsum").textContent = "Closed or already over (" + shut.length + ")";
