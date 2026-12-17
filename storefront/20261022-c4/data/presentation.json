@@ -18093,5 +18093,51 @@
       }
     },
     "visualCreditsHtml": "<p>Photographic references: Michael.F.H.Barth, <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_Sch%C3%B6neberg_Yorckbr%C3%BCcken_%28S02_0447%29.jpg\">Berlin Schöneberg Yorckbrücken (S02 0447).jpg</a>, 1 May 2024, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; Flocci Nivis, <a href=\"https://commons.wikimedia.org/wiki/File:20220807_Yorckbr%C3%BCcken_02.jpg\">20220807 Yorckbrücken 02.jpg</a>, 7 August 2022, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; both Wikimedia Commons. Monument record: Landesdenkmalamt Berlin, <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09066749\">Yorckbrücken, 09066749</a>. Changes: reinterpreted as a gouache painting; the number and spacing of the spans, the column ornament, the skyline and the cyclists were artistically adapted, and traffic, signs and wall writing were left out. This is not a reproduction of either photograph. No endorsement is implied.</p><p>Place facts: Landesdenkmalamt Berlin and the Geschichtsparcours Yorckbrücken of the Bezirksamt Tempelhof-Schöneberg.</p>"
+  },
+  {
+    "id": "dl-anhalter-bahnhof-etching",
+    "name": "Anhalter Bahnhof Etching Printable Poster",
+    "place": "Anhalter Bahnhof · The main hall around 1900",
+    "image": "anhalter-bahnhof-etching-fullart.jpg",
+    "alt": "Etching-style print of the main train hall of Anhalter Bahnhof around 1900: a huge arched iron-and-glass roof over converging tracks, two steam locomotives with carriages at the platforms, travellers in period dress, drifting smoke and shafts of light, dark sepia linework on cream paper, and the ANHALTER BAHNHOF, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The hall, the trains and the travellers are my own interpretation as an etching-style print, and the proportions are simplified. It is not an exact drawing of a real train, platform or year.</p><p>Place facts: <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09031114\">Berlin Denkmaldatenbank, Portikus des Anhalter Bahnhofs</a>; <a href=\"https://industriekultur.berlin/ort/anhalter-bahnhof\">Berliner Zentrum Industriekultur, Anhalter Bahnhof</a>; <a href=\"https://www.gedenktafeln-in-berlin.de/gedenktafeln/detail/anhalter-bahnhof/3335\">Gedenktafeln in Berlin, Anhalter Bahnhof</a>; Berliner Zeitung, <a href=\"https://www.berliner-zeitung.de/article/anhalter-bahnhof-prunkvolles-tor-in-den-sueden-1389106\">Anhalter Bahnhof: Prunkvolles Tor in den Süden</a> (15 March 2018).</p>",
+    "sizeImages": {
+      "30x40 cm": "anhalter-bahnhof-etching-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "anhalter-bahnhof-etching-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "712a8a84-d6d2-4742-911c-ba1ebfb06add"
+  },
+  {
+    "id": "dl-ostkreuz-ligne-claire",
+    "name": "Ostkreuz Ligne Claire Printable Poster",
+    "place": "Ostkreuz · A station on two levels",
+    "image": "ostkreuz-ligne-claire-fullart.jpg",
+    "alt": "Ligne claire print of a city station in thin black outlines and flat colour: raised platforms with glass canopies, red-and-yellow S-Bahn trains, small figures in muted coats, brick and cream apartment blocks with red roofs under a pale blue-grey sky, and the OSTKREUZ, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The station, its platforms and the trains are my own interpretation as a ligne claire drawing, and the proportions are simplified. It is not an exact drawing of a real train, platform or year.</p><p>Place facts: <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09095164\">Berlin Denkmaldatenbank, Ostkreuz</a>; Wikipedia (English), <a href=\"https://en.wikipedia.org/wiki/Berlin_Ostkreuz_station\">Berlin Ostkreuz station</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "ostkreuz-ligne-claire-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "ostkreuz-ligne-claire-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "9f856ad0-79f0-4f4a-8612-0f3c10277619"
   }
 ]
