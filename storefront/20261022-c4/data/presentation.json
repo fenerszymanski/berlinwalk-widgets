@@ -18151,5 +18151,322 @@
       }
     ],
     "wixProductId": "9f856ad0-79f0-4f4a-8612-0f3c10277619"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-einsteigen-bitte-premium",
+    "name": "Einsteigen, bitte. Premium T-shirt",
+    "wixProductId": "8a9d3a45-42cf-4094-b147-707d822ef13b",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT AND BACK PRINT",
+    "image": "alltag-ein-0.jpg",
+    "alt": "Einsteigen, bitte. Premium T-shirt · Front",
+    "enabled": true,
+    "cardSummary": "The doors open. For a second, nobody moves. Then you hear it.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "garmentPreview",
+        "image": "alltag-ein-1.jpg",
+        "alt": "Einsteigen, bitte. Premium T-shirt · Back",
+        "sha256": "36b7fc4c1742f4bb9465fe892ceb9bdfda8020cae9a3f80c9f71430f96fe5546"
+      },
+      {
+        "kind": "designDetail",
+        "image": "alltag-ein-2.png",
+        "alt": "Einsteigen, bitte. Premium T-shirt · Small off-white bitte. lettering below three red dots",
+        "sha256": "7d30759e15900c23ff6fcf5d499ad08831b263c55599cece5cd53e22b5df0a1d"
+      },
+      {
+        "kind": "designDetail",
+        "image": "alltag-ein-3.png",
+        "alt": "Einsteigen, bitte. Premium T-shirt · Einsteigen, bitte. in off-white with three red dots",
+        "sha256": "2397f6e615299439e9de1f41ea6d361385c999bbb60cc27079bc9ff354cb95c5"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The doors open. For a second, nobody moves. Then you hear it.</p><p>A small “bitte.” on the left chest, “Einsteigen, bitte.” across the back and three red lights above the last word.</p><p>Bella+Canvas 3001 in black. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Türen gehen auf. Einen Augenblick lang rührt sich niemand. Dann kommt die Ansage.</p><p>Ein kleines „bitte.“ links auf der Brust, „Einsteigen, bitte.“ auf dem Rücken und drei rote Lichter über dem letzten Wort.</p><p>Bella+Canvas 3001 in Schwarz. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "alltag-ein-0.jpg",
+            "alt": "Einsteigen, bitte. Premium T-shirt · Front",
+            "sha256": "ae4934f84c3ac1f6111f54daa94cd93ec36a53eca42ad463f29fa9da52961f11"
+          },
+          "gallery": [
+            {
+              "kind": "garmentPreview",
+              "image": "alltag-ein-1.jpg",
+              "alt": "Einsteigen, bitte. Premium T-shirt · Back",
+              "sha256": "36b7fc4c1742f4bb9465fe892ceb9bdfda8020cae9a3f80c9f71430f96fe5546"
+            },
+            {
+              "kind": "designDetail",
+              "image": "alltag-ein-2.png",
+              "alt": "Einsteigen, bitte. Premium T-shirt · Small off-white bitte. lettering below three red dots",
+              "sha256": "7d30759e15900c23ff6fcf5d499ad08831b263c55599cece5cd53e22b5df0a1d"
+            },
+            {
+              "kind": "designDetail",
+              "image": "alltag-ein-3.png",
+              "alt": "Einsteigen, bitte. Premium T-shirt · Einsteigen, bitte. in off-white with three red dots",
+              "sha256": "2397f6e615299439e9de1f41ea6d361385c999bbb60cc27079bc9ff354cb95c5"
+            }
+          ]
+        }
+      }
+    },
+    "apparelKind": "standalone-tee",
+    "doublePrint": true
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-weiterfahren-bitte-sf500",
+    "name": "Weiterfahren, bitte. Hoodie",
+    "wixProductId": "00e17065-3111-4ffd-add0-03f82a9d2b97",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 FLEECE HOODIE · FRONT AND BACK PRINT",
+    "image": "alltag-weiter-0.jpg",
+    "alt": "Weiterfahren, bitte. Hoodie · Front",
+    "enabled": true,
+    "cardSummary": "One more stop together. You can always walk back.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "alltag-weiter-4.jpg",
+        "alt": "Man wearing the black Weiterfahren, bitte. hoodie, seen from the back. Model visualization.",
+        "sha256": "0b5e88e2e5170bd389d20a3850eb23b80edb16b75b2b986c33a4721d809a52e7",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "garmentPreview",
+        "image": "alltag-weiter-1.jpg",
+        "alt": "Weiterfahren, bitte. Hoodie · Back",
+        "sha256": "bd0bcd98c2819f90aa451b4768823918b65be60b912ce996ea1297ef532ac28c"
+      },
+      {
+        "kind": "designDetail",
+        "image": "alltag-weiter-2.png",
+        "alt": "Weiterfahren, bitte. Hoodie · Small off-white bitte. lettering below three red dots",
+        "sha256": "fafdfd06521b765a08c15b99a2808f1e2256cf08329fa388df5b94d9a1e4fb1f"
+      },
+      {
+        "kind": "designDetail",
+        "image": "alltag-weiter-3.png",
+        "alt": "Weiterfahren, bitte. Hoodie · Weiterfahren, bitte. in off-white with three red dots",
+        "sha256": "446cae491f777c9b23ab6144fc7106074b1c504889742267caad7b4c784cbc53"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>One more stop together. You can always walk back.</p><p>A small “bitte.” on the left chest and “Weiterfahren, bitte.” below the hood, each with three red lights.</p><h3>Size and care</h3><p>Gildan SF500 in black. Classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print.</p>",
+    "descriptionDe": "<p>Noch eine Station zusammen. Zurück kannst du immer noch laufen.</p><p>Links auf der Brust steht klein „bitte.“, unter der Kapuze „Weiterfahren, bitte.“. Über beiden Schriftzügen leuchten drei rote Punkte.</p><h3>Größe und Pflege</h3><p>Gildan SF500 in Schwarz. Klassischer Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "alltag-weiter-4.jpg",
+          "alt": "Man wearing the black Weiterfahren, bitte. hoodie, seen from the back. Model visualization.",
+          "sha256": "0b5e88e2e5170bd389d20a3850eb23b80edb16b75b2b986c33a4721d809a52e7",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "alltag-weiter-0.jpg",
+            "alt": "Weiterfahren, bitte. Hoodie · Front",
+            "sha256": "01232ca3d83736a5fb682cbcce619f513bb4d77e83c6a63888a75c3484c19426"
+          },
+          "gallery": [
+            {
+              "kind": "garmentPreview",
+              "image": "alltag-weiter-1.jpg",
+              "alt": "Weiterfahren, bitte. Hoodie · Back",
+              "sha256": "bd0bcd98c2819f90aa451b4768823918b65be60b912ce996ea1297ef532ac28c"
+            },
+            {
+              "kind": "designDetail",
+              "image": "alltag-weiter-2.png",
+              "alt": "Weiterfahren, bitte. Hoodie · Small off-white bitte. lettering below three red dots",
+              "sha256": "fafdfd06521b765a08c15b99a2808f1e2256cf08329fa388df5b94d9a1e4fb1f"
+            },
+            {
+              "kind": "designDetail",
+              "image": "alltag-weiter-3.png",
+              "alt": "Weiterfahren, bitte. Hoodie · Weiterfahren, bitte. in off-white with three red dots",
+              "sha256": "446cae491f777c9b23ab6144fc7106074b1c504889742267caad7b4c784cbc53"
+            }
+          ],
+          "cardPhoto": "alltag-weiter-4.jpg",
+          "productPagePhotos": [
+            "alltag-weiter-4.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "doublePrint": true
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ringbahn-einmal-rum-premium",
+    "name": "Ringbahn · Einmal rum. Premium T-shirt",
+    "wixProductId": "5343daf6-43c8-4a22-82e8-3b112060fccf",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "alltag-ring-0.jpg",
+    "alt": "Ringbahn · Einmal rum. Premium T-shirt · Front",
+    "enabled": true,
+    "cardSummary": "Missed your stop? Stay on long enough and it comes round again.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "alltag-ring-1.png",
+        "alt": "Ringbahn · Einmal rum. Premium T-shirt · Two arrows circle “Einmal rum.” on the front, one for the S41 and one for the S42. Plain back.",
+        "sha256": "6f052523d111fdd670333825438c95f7da2b23f5e18bcffef03cdb255b512357"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Missed your stop? Stay on long enough and it comes round again.</p><p>Two arrows circle “Einmal rum.” on the front, one for the S41 and one for the S42. Plain back.</p><p>Bella+Canvas 3001 in dark grey. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Station verpasst? Bleib einfach sitzen, sie kommt wieder.</p><p>Zwei Pfeile kreisen vorn um „Einmal rum.“. Einer für die S41, einer für die S42. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Dunkelgrau. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Dark Grey",
+      "sharedGallery": [],
+      "colors": {
+        "Dark Grey": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "alltag-ring-0.jpg",
+            "alt": "Ringbahn · Einmal rum. Premium T-shirt · Front",
+            "sha256": "f0c4e3a34df6b8d19da41a15c8e922f93f9411e2c6213f3cecff3456769513d9"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "alltag-ring-1.png",
+              "alt": "Ringbahn · Einmal rum. Premium T-shirt · Two arrows circle “Einmal rum.” on the front, one for the S41 and one for the S42. Plain back.",
+              "sha256": "6f052523d111fdd670333825438c95f7da2b23f5e18bcffef03cdb255b512357"
+            }
+          ]
+        }
+      }
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-after-dark-spaeti-premium",
+    "name": "Berlin After Dark · Späti Premium T-shirt",
+    "wixProductId": "129626b1-ccf6-4b86-bf40-b5ec8f13aab4",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "alltag-nacht-0.jpg",
+    "alt": "Berlin After Dark · Späti Premium T-shirt · Front",
+    "enabled": true,
+    "cardSummary": "The street is quiet. A little further down, the Späti is still lit up.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "alltag-nacht-1.png",
+        "alt": "Berlin After Dark · Späti Premium T-shirt · A crescent moon, bright shelves and an open door on the front. Plain back.",
+        "sha256": "c022be4ace64deb987f7efd3e68c235721290ea9a6fea360f92fa980e8bfafb2"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The street is quiet. A little further down, the Späti is still lit up.</p><p>A crescent moon, bright shelves and an open door on the front. Plain back.</p><p>Bella+Canvas 3001 in black. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Straße ist still. Ein paar Häuser weiter brennt im Späti noch Licht.</p><p>Ein Halbmond, helle Regale und eine offene Tür auf der Vorderseite. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Schwarz. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "alltag-nacht-0.jpg",
+            "alt": "Berlin After Dark · Späti Premium T-shirt · Front",
+            "sha256": "0a38b2a11c0d8118035f728b1522a6ffee0da4dcc11b46f5b37319fa9dc1864a"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "alltag-nacht-1.png",
+              "alt": "Berlin After Dark · Späti Premium T-shirt · A crescent moon, bright shelves and an open door on the front. Plain back.",
+              "sha256": "c022be4ace64deb987f7efd3e68c235721290ea9a6fea360f92fa980e8bfafb2"
+            }
+          ]
+        }
+      }
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-mein-kiez-vorderhaus-hinterhof-premium",
+    "name": "Mein Kiez · Vorderhaus Hinterhof Premium T-shirt",
+    "wixProductId": "5fe7b0c6-be39-4524-9d44-7ccb099ded9f",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "alltag-kiez-0.jpg",
+    "alt": "Mein Kiez · Vorderhaus Hinterhof Premium T-shirt · Front",
+    "enabled": true,
+    "cardSummary": "Through the front door, past the bikes, across the courtyard. You know the way home in the dark.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "designDetail",
+        "image": "alltag-kiez-1.png",
+        "alt": "Mein Kiez · Vorderhaus Hinterhof Premium T-shirt · Three Berlin façades in green and brick red on the front. Plain back.",
+        "sha256": "7788dd9f024fa7bf4dabb49a3efd2e47ad2f5e95d0310826d6f595c0a323f310"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Through the front door, past the bikes, across the courtyard. You know the way home in the dark.</p><p>Three Berlin façades in green and brick red on the front. Plain back.</p><p>Bella+Canvas 3001 in white. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Durch die Haustür, an den Fahrrädern vorbei, einmal über den Hof. Diesen Weg kennst du auch im Dunkeln.</p><p>Drei Berliner Fassaden in Grün und Ziegelrot auf der Vorderseite. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Weiß. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "White",
+      "sharedGallery": [],
+      "colors": {
+        "White": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "alltag-kiez-0.jpg",
+            "alt": "Mein Kiez · Vorderhaus Hinterhof Premium T-shirt · Front",
+            "sha256": "e409fd71243b1238cf299bdbea33cb2c7e363a38c6922af762eb264997be4398"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "alltag-kiez-1.png",
+              "alt": "Mein Kiez · Vorderhaus Hinterhof Premium T-shirt · Three Berlin façades in green and brick red on the front. Plain back.",
+              "sha256": "7788dd9f024fa7bf4dabb49a3efd2e47ad2f5e95d0310826d6f595c0a323f310"
+            }
+          ]
+        }
+      }
+    },
+    "apparelKind": "standalone-tee"
   }
 ]
