@@ -238,6 +238,65 @@ function attach(P,esc,designCards){
   ['shirt-berlin-after-dark-spaeti-premium','Berlin After Dark · Späti','nacht-0'],
   ['shirt-mein-kiez-vorderhaus-hinterhof-premium','Mein Kiez','kiez-0']
  ];
+ // Separate the monthly editorial pick from the nightly 30-day view order.
+ const ringId='shirt-ringbahn-einmal-rum-premium';
+ function ringFeature(store,find,de){
+  const p=find(ringId);if(!p)return '';
+  const t=(en,ger)=>de?ger:en;
+  const url=cityProductUrl(store,p);
+  return '<section class="rb-month bw-raw" data-month="'+ringId+'"><div class="rb-copy"><b>'+t('Design of the month','Design des Monats')+'</b>'+
+   '<h2>Ringbahn. <em>Einmal rum.</em></h2><p>'+t('You meant to ride two stops. Then your favourite song came on. By the time the album ends, you’re back where you started.','Du wolltest nur zwei Stationen fahren. Dann kam dein Lieblingslied. Als das Album zu Ende ist, bist du wieder da, wo du eingestiegen bist.')+'</p>'+
+   '<div>'+cityLink(url,t('Shop the Ringbahn tee','Zum Ringbahn-Shirt'))+'<strong>'+cityFmt(p.priceCents,de)+'</strong></div></div>'+
+   '<figure><img src="'+esc(asset('assets/alltag-ring-0.jpg'))+'" alt="'+t('Charcoal T-shirt with the orange and yellow S41 and S42 loops','Anthrazitfarbenes T-Shirt mit den orangefarbenen und gelben Schleifen der S41 und S42')+'" loading="lazy" decoding="async"></figure></section>';
+ }
+ function byViews(rows){
+  if(listingOrder?.popularWindow?.basis!=='views'||listingOrder.popularWindow.viewDays!==30||listingOrder.popularWindow.counter!=='OK')return [];
+  const byId=new Map(rows.map(p=>[p.wixProductId,p]));
+  return listingOrder.popular.map(k=>byId.get(k)).filter(p=>p&&p.source==='wix'&&p.fulfilment?.cartEligible);
+ }
+ function pickedTile(store,p,de,kind){
+  const t=(en,ger)=>de?ger:en;
+  const station=bhStops.find(n=>p.id.endsWith('-zurueckbleiben-'+n.toLowerCase()));
+  const labels={ys:t('Your street in 1928','Deine Straße 1928'),ys1979:t('West Berlin in 1979','West-Berlin 1979'),'berlin-tree-poster':t('Your Berlin Tree','Dein Berliner Baum'),'my-line':'My Line',[ringId]:'Ringbahn · Einmal rum.'};
+  const label=station?station+' · '+(p.id.startsWith('mug-')?t('Mug','Tasse'):p.id.startsWith('dl-')?t('Digital poster','Digitales Poster'):t('Art print','Kunstdruck')):labels[p.id]||store.d2product(p).name;
+  const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',[ringId]:'alltag-ring-0.jpg'};
+  const src=cover[p.id]?asset('assets/'+cover[p.id]):store.productMedia(p.cardPhoto?.image||p.image);
+  const pic=bhPhotos[p.id]?bhPhoto(p.id):'<img alt="" decoding="async" loading="lazy" src="'+esc(src)+'">';
+  const price=(p.id.startsWith('pr-')||['ys','ys1979','my-line'].includes(p.id)?t('From ','Ab '):'')+cityFmt(p.priceCents,de);
+  return '<a data-'+kind+'="'+esc(p.id)+'" href="'+esc(cityProductUrl(store,p))+'"><div class="'+(p.group==='apparel'?'rb-garment':'')+'">'+pic+'</div><strong>'+esc(label)+' <span aria-hidden="true">↗</span></strong><small class="price">'+price+'</small></a>';
+ }
+ function trending(store,rows,de){
+  const top=byViews(rows).slice(0,4);if(top.length!==4)return '';
+  return '<section class="ci-section rb-trends bw-raw"><div><h2>'+(de?'Gerade beliebt':'Trending now')+'</h2><small>'+(de?'Meistangesehen in den letzten 30 Tagen':'Most viewed in the last 30 days')+'</small></div><div class="ci-tiles">'+top.map(p=>pickedTile(store,p,de,'trending')).join('')+'</div></section>';
+ }
+ // Only use same-origin navigation, no visitor IDs, storage or extra requests.
+ function emptySuggestions(store,model){
+  const rows=model.products.filter(p=>p.fulfilment?.cartEligible&&productOk(p,r=>store.d2cardNative(r)));
+  const byId=new Map(rows.map(p=>[p.id,p]));
+  let stop,group,previous;
+  try{
+   const ref=new URL(document.referrer);
+   if(ref.origin===location.origin){
+    const path=u=>u.pathname.replace(/^\/de\//,'/').replace(/\/$/,'');
+    if(path(ref)==='/category/all-products'){
+     stop=ref.searchParams.get('bahnliebe');group=ref.searchParams.get('department');
+    }else if(path(ref).startsWith('/product-page/')){
+     previous=rows.find(p=>path(new URL(p.productUrl))===path(ref));
+     if(previous){group=({wear:'clothing',personal:'posters'})[groups[key(previous)]?.[0]]||groups[key(previous)]?.[0];stop=previous.id.split('-zurueckbleiben-')[1];}
+    }
+   }
+  }catch{}
+  const slug=bhStops.map(n=>n.toLowerCase()).includes(stop)?stop:'';
+  const station=slug||'alexanderplatz';
+  const picks=[ringId,'mug-zurueckbleiben-'+station,'dl-zurueckbleiben-'+station];
+  const index=cityKeys.indexOf(group);
+  const preferences=slug||index<0?picks:index===1?[ringId,...bhDrop.map(r=>r[0])]:cityPriority[index];
+  return [...new Set([...preferences,...picks,...byViews(rows).map(p=>p.id)])].filter(id=>id!==previous?.id&&byId.has(id)).slice(0,3).map(id=>byId.get(id));
+ }
+ P.rbEmpty=function(model){
+  const de=this.cartGerman(),list=emptySuggestions(this,model);
+  return list.length?'<div class="rb-empty bw-raw"><h2>'+(de?'Für dich ausgesucht':'Picks for you')+'</h2><div class="ci-tiles">'+list.map(p=>pickedTile(this,p,de,'suggestion')).join('')+'</div></div>':'';
+ };
  function bhGarments(find,store,de,campaign=false){
   return bhDrop.slice(0,campaign?3:5).map(([id,title,photo])=>{
    const p=find(id);if(!p)return '';
@@ -486,6 +545,7 @@ function attach(P,esc,designCards){
    return `<div class="ci-page ci-${cityKeys[ix]}" data-city-page="${cityKeys[ix]}">
     <section class="ci-cover bw-raw"><div><b><a href="${cityUrl(-1,de)}">${t('Store','Shop')}</a> / ${cityTitle(ix,de)}</b><h1>${page[0]}<br><em>${page[1]}</em></h1><p>${page[2]}</p>${cityJump('ci-browse',page[3])}</div><figure>${cityImg(page[5],true)}</figure></section>
     <section class="ci-section" id="ci-browse"><h2 tabindex="-1" class="bw-raw">${page[4]}</h2><div class="ci-results">${cityGrid(this,ix,model)}</div></section>
+    ${ix===1?ringFeature(this,find,de):''}
     ${cityDifference(this,ix,de,find)}
     <section class="ci-spot bw-raw"><figure>${cityImg(page[6])}</figure><div><b>${page[7]}</b><h2>${page[8]}</h2><p>${page[9]}</p>${page[10]}</div></section>
     ${pairs}${ix===1?membership:''}${related}</div>${tail}`;
@@ -502,6 +562,7 @@ function attach(P,esc,designCards){
    </section>
    <div class="ci-page ci-home">
    <section id="ci-collection" class="ci-section ci-cats bw-raw"><h2 tabindex="-1">${t('Which Berlin is yours?','Welches Berlin ist deins?')}</h2><div class="ci-tiles">${cityCards(-1,de)}</div></section>
+   ${trending(this,rows,de)}
    <section class="ci-yusuf bw-raw">${cityImg('yusuf')}<div><b>${t('Behind Walk of Berlin','Hinter Walk of Berlin')}</b>
    <h2>${t('That’s my street!','Das ist doch meine Straße!')}</h2>
    <p>${t('I’m Yusuf. I bring old photographs on my walks through Berlin. Sometimes we stop at a corner, look up and try to match the windows in the picture to the ones above us.','Ich bin Yusuf. Auf meine Berlin-Touren nehme ich alte Fotos mit. Manchmal bleiben wir an einer Ecke stehen, schauen hoch und suchen die Fenster vom Foto an der Fassade vor uns.')}</p>
@@ -513,6 +574,7 @@ function attach(P,esc,designCards){
    <p>${t('You can spot the TV Tower from across the city. But sometimes all it takes to feel at home is a glimpse of the tiles at your station.','Den Fernsehturm erkennst du schon von Weitem. Aber manchmal reicht ein Blick auf die Fliesen an deiner Station, und du fühlst dich zu Hause.')}</p>
    <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p><a data-bh-start class="ci-cta" href="${bhUrl(de,0)}">${t('Choose your stop','Station wählen')} →</a></div></section>
    ${bhShelf(this,de,find,personal||homePendingLabel(de))}
+   ${ringFeature(this,find,de)}
    ${pairs}
    <section class="ci-spot ci-night bw-raw"><figure>${cityImg('night')}</figure><div><b>${t('Berlin after dark','Berlin bei Nacht')}</b><h2>${t('One last stop.','Noch ein Stopp.')}</h2>
    <p>${t('It’s 00:47. The pavement is still wet, the Späti is still open, and your friends are on the bench outside.','Es ist 00:47 Uhr. Das Pflaster ist noch nass, der Späti hat noch auf und deine Freunde sitzen draußen auf der Bank.')}</p>

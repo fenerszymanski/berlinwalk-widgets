@@ -2464,3 +2464,57 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 .bh-shelf .bh-latest strong,.bh-clothes strong{display:flex;align-items:baseline;gap:.22em;text-wrap:balance}
 .bh-shelf .bh-latest strong span,.bh-clothes strong span{flex:none;font:normal .72em/1 Arial,sans-serif}
 .bh-shelf .bh-latest strong span{margin-left:auto}
+
+/* Ringbahn editorial and view-based selection */
+.ci-page .rb-month{display:grid;grid-template-columns:1fr 1fr;background:#182e29;color:#fffaf0;align-items:stretch}
+.rb-month .rb-copy{padding:4.5vw var(--edge);align-self:center}
+.rb-copy b{font:700 clamp(13px,1.1vw,20px)/1.2 'Space Grotesk',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#ffdf36}
+:host([design2]) .ci-page .rb-month h2{color:inherit;font-size:clamp(43px,5vw,86px);line-height:1;margin:.3em 0}
+.rb-month em{color:#ffdc38;display:block}
+.ci-page .rb-month p{margin:0 0 1.4em;font-size:clamp(16px,1.42vw,25px);max-width:38ch;line-height:1.42}
+.rb-copy>div{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.rb-copy strong{font:700 clamp(18px,1.5vw,26px)/1.15 'Space Grotesk',sans-serif}
+.rb-month figure{margin:0;position:relative;overflow:hidden;background:#f7f3e8}
+.rb-month img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-6deg) scale(.91)}
+.ci-page .rb-trends{background:#f1eddf}
+.rb-trends>div:first-child{display:flex;align-items:baseline;gap:.45em 1.5em;flex-wrap:wrap}
+.rb-trends>div:first-child small{font-size:clamp(14px,1.25vw,20px)}
+:is(.rb-trends,.rb-empty) .rb-garment img{object-fit:contain;mix-blend-mode:multiply}
+:is(.rb-trends,.rb-empty) .rb-garment{background:#e8e5da}
+:host([design2]) :is(.rb-trends,.rb-empty) .price{font:500 clamp(15px,1.34vw,23px)/1.3 'Space Grotesk',sans-serif;color:inherit}
+:host([design2]) .empty>.primary{margin-top:0}
+.rb-empty{grid-column:1/-1;width:100%;margin:0 auto;text-align:left;padding:0 18px}
+:host([design2]) .rb-empty h2{font:400 36px/1.1 Wobby,sans-serif;margin:0 0 18px}
+.rb-empty .ci-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rb-empty strong{font-size:clamp(20px,2vw,26px)}
+.cart-sk-unknown .rb-empty{visibility:hidden}
+@media(max-width:740px){
+ .ci-page .rb-month{display:flex;flex-direction:column-reverse}
+ .rb-month figure{width:100%;aspect-ratio:1.75}
+ .rb-month .rb-copy{padding:7vw var(--edge) 8vw;width:100%}
+ .rb-copy>div{gap:.7em}
+ :host([design2]) .ci-page .rb-month h2{font-size:clamp(34px,10.5vw,54px)}
+ .rb-empty{margin-top:0}
+ .rb-empty .ci-tiles{grid-template-columns:1fr;gap:12px}
+ :host([design2]) .rb-empty .ci-tiles a{display:grid;grid-template-columns:29% 1fr;align-items:center;column-gap:16px;border-top:1px solid #c9cabb;padding-top:12px}
+ .rb-empty .ci-tiles a>div{grid-row:1/3}
+ .rb-empty .ci-tiles strong{align-self:end;margin-top:0;font-size:22px}
+ .rb-empty .ci-tiles small{align-self:start}
+}
+:host([design2]) .ci-page .rb-month .rb-copy{padding:4vw max(4vw,var(--edge))}
+:host([design2]) .ci-page .rb-month .rb-copy>div{padding-top:1.35em}
+
+:host([design2]) :is(.rb-empty,.rb-trends) .ci-tiles strong{position:relative;padding-right:1em}
+:is(.rb-empty,.rb-trends) .ci-tiles strong span{position:absolute;right:0;top:.1em}
+@media(max-width:740px){
+ :host([design2]) .ci-page .rb-month .rb-copy{padding:7vw var(--edge)}
+ :host([design2]) .ci-page .rb-month figure{aspect-ratio:1.46}
+
+}
+:host([design2]) .ci-page .rb-month figure{overflow:hidden;isolation:isolate;min-height:26vw}
+.rb-month figure:before,.rb-month figure:after{content:'';position:absolute;top:15%;bottom:15%;width:32%;border:clamp(7px,1vw,22px) solid #fbca30;border-radius:100vw}
+.rb-month figure:before{left:-22%;box-shadow:0 0 0 .58vw #f7f3e8,0 0 0 1.56vw #ed623a}
+.rb-month figure:after{right:-22%;box-shadow:0 0 0 .58vw #f7f3e8,0 0 0 1.56vw #ed623a;z-index:-1}
+:host([design2]) .rb-month figure img{z-index:1;object-fit:contain}
+:host([design2]) .empty .grid:has(.rb-empty){display:block;width:100%;margin-top:32px}
+@media(min-width:741px) and (max-width:1050px){.rb-month figure:before,.rb-month figure:after{display:none}}

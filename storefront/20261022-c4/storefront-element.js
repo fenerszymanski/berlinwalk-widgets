@@ -67,8 +67,8 @@
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=alltag-20261218-v1',base).href;
-    if (value==='design2.js') return new URL(value+'?v=bahnliebe-20261218-v1',base).href;
-    if (value==='storefront.css') return new URL(value+'?v=bahnliebe-20261218-v1',base).href;
+    if (value==='design2.js') return new URL(value+'?v=ringbahn-20261218-v1',base).href;
+    if (value==='storefront.css') return new URL(value+'?v=ringbahn-20261218-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
     if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;
 
@@ -83,7 +83,7 @@
     if (['store-extras.js', 'de-product-assistant.js', 'design2.js'].includes(value)) {
       const xmasOffAsset = new URL(value, base);
       xmasOffAsset.searchParams.set('v', 'xmas-off-20261216-v1');
-      if (value === 'design2.js') xmasOffAsset.searchParams.set('rev', 'bahnliebe-20261218-v1');
+      if (value === 'design2.js') xmasOffAsset.searchParams.set('rev', 'ringbahn-20261218-v1');
       return xmasOffAsset.href;
     }
     if (['design2.js', 'storefront.css'].includes(value)) {
@@ -2420,7 +2420,7 @@
     cartPage() {
       if(!this.cart&&this.cartReadState!=='error')return `<section class="wrap empty" role="status"><h1>${this.cartGerman()?'Warenkorb wird geladen…':'Loading your cart…'}</h1></section>`;
       if(!this.cart)return `<section class="wrap empty"><h1>Your cart could not be read.</h1><p>The original cart remains available.</p><button class="primary" data-action="native-fallback">Open original cart</button></section>`;
-      if(!this.cart.count)return `<section class="wrap empty"><h1>Your cart is empty.</h1><p>Explore Berlin prints, or listen to a city walk.</p><a class="primary" href="${esc(this.storeHref())}">Browse the shop</a><div class="grid">${this.model.products.filter(p=>p.fulfilment.cartEligible).slice(0,3).map(p=>this.card(p)).join('')}</div></section>`;
+      if(!this.cart.count)return `<section class="wrap empty"><h1>Your cart is empty.</h1><p>Explore Berlin prints, or listen to a city walk.</p><a class="primary" href="${esc(this.storeHref())}">Browse the shop</a><div class="grid">${this.rbEmpty?this.rbEmpty(this.model):this.model.products.filter(p=>p.fulfilment.cartEligible).slice(0,3).map(p=>this.card(p)).join('')}</div></section>`;
       this.guessDestination();
       const form=this.cart.hasShippableItems===null?'<p>Delivery requirements have not been confirmed. Continue in the original cart.</p><button class="outline" data-action="native-fallback">Open original cart</button>':this.addressForm();
       return `<section class="wrap cart-page cart-mode${this.mobileCartClass()}"><h1>Your cart <span class="meta">(${this.cart.count} ${this.cart.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${this.lines()}<details class="promo"><summary>Promo code</summary><div class="details-body"><span>You can enter a promo code in checkout.</span>${this.cart.coupon?.kind==='multi'?' <span>A code you enter there replaces the multi-print saving.</span>':''}</div></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong data-cart-subtotal>${esc(textMoney(this.shownSubtotal()))}</strong></div>${form}<p class="sr-only" role="status" aria-live="polite" data-quote-status></p><div class="quote-area">${this.quoteArea()}</div>${this.cartTrustHtml()}${this.withdrawButton()}</aside></div></section>`;
@@ -2811,7 +2811,7 @@
     skeletonCart(model) {
       const bar=this.skeletonBar(model,'all'),stored=cartMemoryRead(),unknown=!stored,memory=stored||{count:0,groups:[]};
       // A cart that is not known (first visit, new tab) draws the EMPTY cart page's own markup with its words and pictures hidden and grey blocks in their place (30 Nov 2026, second pass): the most common case, an empty cart, then never moves, and the heading sits where the empty page has it.
-      if(!memory.count){const keptModel=this.model;let cards='';try{this.model=model;const t=document.createElement('template');t.innerHTML=model.products.filter(p=>p.fulfilment.cartEligible).slice(0,3).map(p=>this.card(p)).join('');for(const price of t.content.querySelectorAll('.price'))price.innerHTML=sk('sk-price');for(const image of t.content.querySelectorAll('img[src]')){image.dataset.earlySrc=image.getAttribute('src');image.removeAttribute('src');image.removeAttribute('srcset');}cards=t.innerHTML;}catch{cards='';}finally{this.model=keptModel;}return `${bar}<section class="wrap empty${unknown?' cart-sk-unknown':''}"${unknown?' aria-busy="true"':''}><h1>${unknown?(this.campaignGerman()?'Dein Warenkorb':'Your cart'):'Your cart is empty.'}</h1><p>Explore Berlin prints, or listen to a city walk.</p><a class="primary" href="${esc(this.storeHref())}">Browse the shop</a><div class="grid">${cards}</div></section>`;}
+      if(!memory.count){const keptModel=this.model;let cards='';try{this.model=model;const t=document.createElement('template');t.innerHTML=this.rbEmpty?this.rbEmpty(model):model.products.filter(p=>p.fulfilment.cartEligible).slice(0,3).map(p=>this.card(p)).join('');for(const price of t.content.querySelectorAll('.price'))price.innerHTML=sk('sk-price');for(const image of t.content.querySelectorAll('img[src]')){image.dataset.earlySrc=image.getAttribute('src');image.removeAttribute('src');image.removeAttribute('srcset');}cards=t.innerHTML;}catch{cards='';}finally{this.model=keptModel;}return `${bar}<section class="wrap empty${unknown?' cart-sk-unknown':''}"${unknown?' aria-busy="true"':''}><h1>${unknown?(this.campaignGerman()?'Dein Warenkorb':'Your cart'):'Your cart is empty.'}</h1><p>Explore Berlin prints, or listen to a city walk.</p><a class="primary" href="${esc(this.storeHref())}">Browse the shop</a><div class="grid">${cards}</div></section>`;}
       const line=kind=>`<article class="cart-line" data-sk-kind="${kind}"><div class="line-image"></div><div class="line-main"><h3>${sk('sk-line sk-w60 sk-heading')}</h3>${sk('sk-line sk-w40')}<div class="line-bottom">${sk('sk-qty')}<span class="price">${sk('sk-price')}</span></div></div></article>`;
       const groups=memory.groups.map(([kind,lines])=>`<section class="cart-group"><h2>${CART_GROUP_LABELS[kind]}</h2>${Array.from({length:lines},()=>line(kind)).join('')}</section>`).join('');
       const ships=memory.groups.some(([kind])=>kind===0||kind===3),mobile=!!globalThis.matchMedia?.('(max-width:740px)').matches;
