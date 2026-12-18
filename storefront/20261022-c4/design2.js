@@ -10,6 +10,9 @@ import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
 import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=apparel-photos-20261212-v1';
 import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzzle-notify-20261202-v1';
+// 19 Dec 2026 (Yusuf: "bu store'daki soru işaretleri neler? düzeltmeliyiz nerede varsa"): the north-east arrow after the tile and product titles is
+// drawn, not typed. Neither Wobby nor Arial has the U+2197 glyph, so a browser without a fallback font showed a boxed "?" after every label.
+const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let recommendations,translations,exploreImages,listingOrder=null;
 // Personalised aerial pages (1928, 1979, house poster), 30 Nov 2026, Yusuf: the folded options block had an older, longer label. One word per language, change it here.
 export const MORE_OPTIONS_LABEL=Object.freeze({en:'Customise',de:'Anpassen'});
@@ -194,7 +197,7 @@ function attach(P,esc,designCards){
  const cityCards=(ix,de)=>cityCover.map((key,i)=>{
   if(i===ix)return '';
   const label=ix<0?[['Posters & personal prints','Poster & eigene Motive'],['Berlin clothing','Berlin zum Anziehen'],['Berlin gifts','Berlin verschenken'],['Explore Berlin','Berlin entdecken']][i][Number(de)]:cityTitle(i,de);
-  return '<a data-city-link="'+cityKeys[i]+'" href="'+cityUrl(i,de)+'"><div>'+cityImg(key)+'</div><strong>'+label+' <span aria-hidden="true">↗</span></strong></a>';
+  return '<a data-city-link="'+cityKeys[i]+'" href="'+cityUrl(i,de)+'"><div>'+cityImg(key)+'</div><strong>'+label+' <span aria-hidden="true">'+NE_ARROW_SVG()+'</span></strong></a>';
  }).join('');
  const cityLink=(url,label)=>'<a class="ci-cta" href="'+esc(url)+'">'+esc(label)+' <span aria-hidden="true">→</span></a>';
  const cityJump=(target,label)=>'<button type="button" class="ci-cta" data-ci-jump="'+target+'">'+esc(label)+' <span aria-hidden="true">→</span></button>';
@@ -263,7 +266,7 @@ function attach(P,esc,designCards){
   const src=cover[p.id]?asset('assets/'+cover[p.id]):store.productMedia(p.cardPhoto?.image||p.image);
   const pic=bhPhotos[p.id]?bhPhoto(p.id):'<img alt="" decoding="async" loading="lazy" src="'+esc(src)+'">';
   const price=(p.id.startsWith('pr-')||['ys','ys1979','my-line'].includes(p.id)?t('From ','Ab '):'')+cityFmt(p.priceCents,de);
-  return '<a data-'+kind+'="'+esc(p.id)+'" href="'+esc(cityProductUrl(store,p))+'"><div class="'+(p.group==='apparel'?'rb-garment':'')+'">'+pic+'</div><strong>'+esc(label)+' <span aria-hidden="true">↗</span></strong><small class="price">'+price+'</small></a>';
+  return '<a data-'+kind+'="'+esc(p.id)+'" href="'+esc(cityProductUrl(store,p))+'"><div class="'+(p.group==='apparel'?'rb-garment':'')+'">'+pic+'</div><strong>'+esc(label)+' <span aria-hidden="true">'+NE_ARROW_SVG()+'</span></strong><small class="price">'+price+'</small></a>';
  }
  function trending(store,rows,de){
   const top=byViews(rows).slice(0,4);if(top.length!==4)return '';
@@ -303,7 +306,7 @@ function attach(P,esc,designCards){
    const format=id.startsWith('hoodie-')?'Hoodie':de?'Premium-Shirt':'Premium T-shirt';
    const image='<img loading="lazy" decoding="async" alt="" src="'+esc(asset('assets/alltag-'+photo+'.jpg'))+'">';
    const price=cityFmt(p.priceCents,de);
-   return '<a '+(campaign?'data-bh-wear':'data-new')+'="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+image+'</div><strong>'+esc(title)+'<span aria-hidden="true"> ↗</span></strong><small>'+format+(campaign?'':' · '+price)+'</small>'+(campaign?'<b>'+price+'</b>':'')+'</a>';
+   return '<a '+(campaign?'data-bh-wear':'data-new')+'="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+image+'</div><strong>'+esc(title)+'<span aria-hidden="true"> '+NE_ARROW_SVG()+'</span></strong><small>'+format+(campaign?'':' · '+price)+'</small>'+(campaign?'<b>'+price+'</b>':'')+'</a>';
   }).join('');
  }
  function bhShelf(store,de,find,personal){
@@ -336,7 +339,7 @@ function attach(P,esc,designCards){
   const formats=[['mug',t('Station mug','Bahnhofstasse'),t('Ceramic · 325 ml','Keramik · 325 ml')],['pr',t('Art print','Kunstdruck'),t('Unframed · 2 sizes','Ohne Rahmen · 2 Größen')],['dl',t('Digital poster','Digitales Poster'),t('JPEG download','JPEG zum Download')]];
   const cards=formats.map(([kind,title,detail])=>{
    const p=get(kind);if(!p)return '';
-   return '<a data-bh-item="'+kind+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+bhPhoto(p.id,'eager')+'</div><strong>'+title+' ↗</strong><small>'+detail+'</small><b>'+(kind==='pr'?t('From ','Ab '):'')+cityFmt(p.priceCents,de)+'</b></a>';
+   return '<a data-bh-item="'+kind+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+bhPhoto(p.id,'eager')+'</div><strong>'+title+' '+NE_ARROW_SVG('.55em')+'</strong><small>'+detail+'</small><b>'+(kind==='pr'?t('From ','Ab '):'')+cityFmt(p.priceCents,de)+'</b></a>';
   }).join('');
   const wear=bhGarments(id=>rows.find(p=>p.id===id),store,de,true);
   const clothes=wear?'<section class="bh-collection bh-clothes"><h2>'+t('Wear your Berlin commute','Bahnliebe zum Anziehen')+'</h2><div class="bh-products">'+wear+'</div></section>':'';

@@ -67,7 +67,9 @@
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=muehlendamm-digital-20261218-v1',base).href;
-    if (value==='design2.js'||value==='store-extras.js') return new URL(value+'?v=reviews-20261218-v1',base).href;
+    // 19 Dec 2026 (Yusuf: "soru işaretleri ... düzeltmeliyiz nerede varsa"): the ↗ and ▶ marks are drawn as SVG (no glyph in Wobby or Arial, a boxed "?" in some browsers).
+    if (['design2.js','editorial-helpers.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=ne-arrow-20261219-v1',base).href;
+    if (value==='store-extras.js') return new URL(value+'?v=reviews-20261218-v1',base).href;
     if (value==='storefront.css') return new URL(value+'?v=ringbahn-20261218-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
     if(['data/categories.json','data/native-bindings.json','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=ml-20261216',base).href;

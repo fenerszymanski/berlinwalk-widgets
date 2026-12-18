@@ -338,7 +338,7 @@ function storiesHtml(t,lang,lock){
  <div data-bt-panel="film" id="bt-media-film" hidden><video controls playsinline muted preload="none" width="720" height="960" data-poster="${src('dark-room.jpg')}" data-src="${src('room.mp4')}" aria-label="${c.views[2]}"></video></div>
  <button type="button" class="story-zoom" aria-label="${c.zoom}" aria-haspopup="dialog" ${lock}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button>
  </div>
- <div role="group" class="story-toggle" aria-label="${c.display}">${['print','wall','film'].map((key,i)=>`<button type="button" data-bt-media="${key}" aria-pressed="${i===0}" ${lock}>${i===2?'▶ ':''}${c.views[i]}</button>`).join('')}</div>
+ <div role="group" class="story-toggle" aria-label="${c.display}">${['print','wall','film'].map((key,i)=>`<button type="button" data-bt-media="${key}" aria-pressed="${i===0}" ${lock}>${i===2?'<svg viewBox="0 0 10 10" width=".7em" height=".7em" aria-hidden="true" focusable="false"><path d="M2 1 9 5 2 9Z" fill="currentColor"/></svg> ':''}${c.views[i]}</button>`).join('')}</div>
  </div>
  <div class="story-side">
  <div role="group" class="story-picks" aria-label="${c.choose}">${c.rows.map(([heading,place],i)=>`<button type="button" data-story="${storyIds[i]}" aria-pressed="${i===0}" ${lock}><img src="${src(storyIds[i]+'.jpg')}" loading="lazy" alt="" width="45" height="60"><span><strong>${heading}</strong><small>${place}</small></span></button>`).join('')}</div>
