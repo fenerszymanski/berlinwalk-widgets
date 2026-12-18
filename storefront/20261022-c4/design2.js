@@ -210,12 +210,128 @@ function attach(P,esc,designCards){
   [1,3,'wittenberg-kleistpark'],[1,4,'wittenbergplatz'],[0,3,'alex-kleistpark']
  ];
  const citySetProducts=['mug-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-wittenbergplatz','pr-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-kleistpark','pr-zurueckbleiben-wittenbergplatz','pr-zurueckbleiben-kleistpark','shirt-spaeti-premium','shirt-mit-karte-bitte-premium'];
- function cityPairs(store,rows,index,de){
+ // Native inventory and prices come from cityRows. Only the photography is curated.
+ const bhPhotos={
+  "pr-zurueckbleiben-alexanderplatz": "https://static.wixstatic.com/media/5a08a3_a41af45c79c74dcd95da4d6b0d648897~mv2.jpg",
+  "dl-zurueckbleiben-alexanderplatz": "https://static.wixstatic.com/media/5a08a3_78b045c52b794027bd5c166bb8a2abd1~mv2.jpg",
+  "mug-zurueckbleiben-alexanderplatz": "https://static.wixstatic.com/media/5a08a3_51eac50179694d1fa769e5941d134031~mv2.jpg",
+  "pr-zurueckbleiben-wittenbergplatz": "https://static.wixstatic.com/media/5a08a3_cd1e1f4434d5461aa1f1668721c44474~mv2.jpg",
+  "dl-zurueckbleiben-wittenbergplatz": "https://static.wixstatic.com/media/5a08a3_ceda4a2ab24d4161b6fb26a746b8b98e~mv2.jpg",
+  "mug-zurueckbleiben-wittenbergplatz": "https://static.wixstatic.com/media/5a08a3_7bf93131806f4de8b3caefd32481269d~mv2.jpg",
+  "pr-zurueckbleiben-kleistpark": "https://static.wixstatic.com/media/5a08a3_4223e73233f945a5be73730c6c990ede~mv2.jpg",
+  "dl-zurueckbleiben-kleistpark": "https://static.wixstatic.com/media/5a08a3_5596190cb3fc4eec9bc9baf5ea996a13~mv2.jpg",
+  "mug-zurueckbleiben-kleistpark": "https://static.wixstatic.com/media/5a08a3_f6854b660c71426daa2d7787957299bc~mv2.jpg",
+  "tote-spaeti-nur-kurz": "https://static.wixstatic.com/media/5a08a3_4d2ad34d563449ada4835809e54cf9a0~mv2.png",
+  "shirt-mauerpark-seite-b-premium": "https://static.wixstatic.com/media/5a08a3_07c74d88bcb5445bb3854a4a189e778d~mv2.png",
+  "mug-tempelhofer-feld-gegenwind": "https://static.wixstatic.com/media/5a08a3_623d35b0c3ba4fdab86b93bb35fa83e2~mv2.png",
+  "pr-landwehrkanal-feierabend": "https://static.wixstatic.com/media/5a08a3_5f8b82a1671044108d57c0be2b884ff0~mv2.jpg"
+};
+ const bhStops=['Alexanderplatz','Kleistpark','Wittenbergplatz'];
+ const bhId=n=>bhStops[n].toLowerCase();
+ const bhUrl=(de,n)=>cityUrl(-1,de)+'?bahnliebe='+bhId(n);
+ const bhPhoto=(key,mode='lazy')=>'<img alt="" loading="'+mode+'" decoding="async" src="'+esc(bhPhotos[key])+'/v1/fit/w_720,h_780,q_87/file.jpg">';
+ // Keep the new collection in one place. The first three designs share the station theme.
+ const bhDrop=[
+  ['shirt-einsteigen-bitte-premium','Einsteigen, bitte.','ein-1'],
+  ['hoodie-weiterfahren-bitte-sf500','Weiterfahren, bitte.','weiter-1'],
+  ['shirt-ringbahn-einmal-rum-premium','Ringbahn · Einmal rum.','ring-0'],
+  ['shirt-berlin-after-dark-spaeti-premium','Berlin After Dark · Späti','nacht-0'],
+  ['shirt-mein-kiez-vorderhaus-hinterhof-premium','Mein Kiez','kiez-0']
+ ];
+ function bhGarments(find,store,de,campaign=false){
+  return bhDrop.slice(0,campaign?3:5).map(([id,title,photo])=>{
+   const p=find(id);if(!p)return '';
+   const format=id.startsWith('hoodie-')?'Hoodie':de?'Premium-Shirt':'Premium T-shirt';
+   const image='<img loading="lazy" decoding="async" alt="" src="'+esc(asset('assets/alltag-'+photo+'.jpg'))+'">';
+   const price=cityFmt(p.priceCents,de);
+   return '<a '+(campaign?'data-bh-wear':'data-new')+'="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+image+'</div><strong>'+esc(title)+'<span aria-hidden="true"> ↗</span></strong><small>'+format+(campaign?'':' · '+price)+'</small>'+(campaign?'<b>'+price+'</b>':'')+'</a>';
+  }).join('');
+ }
+ function bhShelf(store,de,find,personal){
+  const t=(a,b)=>de?b:a;
+  const latest=bhGarments(find,store,de);
+  const previous=[
+   ['shirt-mauerpark-seite-b-premium','Mauerpark · Seite B',t('Premium T-shirt','Premium-Shirt')],
+   ['pr-landwehrkanal-feierabend','Landwehrkanal · Feierabend',t('Art print','Kunstdruck')],
+   ['tote-spaeti-nur-kurz','Späti · Nur kurz.',t('Tote bag','Stofftasche')],
+   ['mug-tempelhofer-feld-gegenwind','Tempelhofer Feld · Gegenwind',t('Ceramic mug','Keramiktasse')]
+  ].map(([id,title,format])=>{
+   const p=find(id);if(!p)return '';
+   const price=(id.startsWith('pr-')?t('from ','ab '):'')+cityFmt(p.priceCents,de);
+   return '<a data-recent="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+bhPhoto(id)+'</div><strong>'+title+'</strong><small>'+format+' · '+price+'</small></a>';
+  }).join('');
+  const fresh=(latest?'<div class="ci-tiles bh-latest">'+latest+'</div>':'')+(previous?'<details class="bh-more" '+(latest?'':'open')+'><summary>'+t('More recent arrivals','Weitere Neuheiten')+'</summary><div class="ci-tiles">'+previous+'</div></details>':'');
+  const showNew=!!fresh&&!store.bhPersonal;
+  const switcher=(key,txt,selected)=>'<button type="button" aria-controls="bh-'+key+'" data-bh-switch="'+key+'" aria-pressed="'+selected+'">'+txt+'</button>';
+  return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+'</div></section>';
+ }
+ function bhPage(store,rows,de,n,ready){
+  const t=(a,b)=>de?b:a,name=bhStops[n],slug=bhId(n);
+  const get=kind=>rows.find(p=>p.id===kind+'-zurueckbleiben-'+slug);
+  const story=[
+   t('Turquoise tiles, one yellow stripe. You know it’s Alex before you read the sign.','Türkise Fliesen, ein gelber Streifen. Du weißt schon vor dem Stationsschild, dass du am Alex bist.'),
+   t('Cream tiles, a stripe of yellow. You’re already reaching for your keys.','Cremefarbene Fliesen, ein gelber Streifen. Schon greifst du nach deinem Schlüssel.'),
+   t('Deep green tiles. The train pulls in and you look for the person you came to meet.','Dunkelgrüne Fliesen. Die Bahn fährt ein und du suchst schon nach dem Menschen, der auf dich wartet.')
+  ][n];
+  const options=bhStops.map((s,i)=>'<a data-bh-stop="'+i+'" href="'+esc(bhUrl(de,i))+'" '+(n===i?'aria-current="page"':'')+'><i aria-hidden="true"></i>'+s+'</a>').join('');
+  const formats=[['mug',t('Station mug','Bahnhofstasse'),t('Ceramic · 325 ml','Keramik · 325 ml')],['pr',t('Art print','Kunstdruck'),t('Unframed · 2 sizes','Ohne Rahmen · 2 Größen')],['dl',t('Digital poster','Digitales Poster'),t('JPEG download','JPEG zum Download')]];
+  const cards=formats.map(([kind,title,detail])=>{
+   const p=get(kind);if(!p)return '';
+   return '<a data-bh-item="'+kind+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+bhPhoto(p.id,'eager')+'</div><strong>'+title+' ↗</strong><small>'+detail+'</small><b>'+(kind==='pr'?t('From ','Ab '):'')+cityFmt(p.priceCents,de)+'</b></a>';
+  }).join('');
+  const wear=bhGarments(id=>rows.find(p=>p.id===id),store,de,true);
+  const clothes=wear?'<section class="bh-collection bh-clothes"><h2>'+t('Wear your Berlin commute','Bahnliebe zum Anziehen')+'</h2><div class="bh-products">'+wear+'</div></section>':'';
+  const line=rows.find(p=>p.id==='my-line');
+  const bundles=ready?cityPairs(store,rows,2,de,n):'';
+  return '<div class="ci-page bw-raw bh-page" data-city-page="bahnliebe" data-station="'+n+'">'+
+   '<header class="bh-head"><div><a href="'+cityUrl(-1,de)+'">← '+t('Store','Shop')+'</a> / Bahnliebe</div><h1>'+t('Which stop feels like home?','Wo steigst du zu Hause aus?')+'</h1></header>'+
+   '<nav aria-label="'+t('Choose a station','Station wählen')+'">'+options+'</nav>'+
+   '<section class="bh-collection"><div class="bh-story"><div><h2>'+name+'</h2><p>'+story+'</p></div><div class="bh-action"><button type="button" data-bh-share="'+n+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>'+t('Share this stop','Station teilen')+'</button><output aria-live="polite"></output></div></div>'+
+   '<div class="bh-products">'+(ready?(cards||'<p>'+t('No products available for this stop.','Für diese Station sind gerade keine Produkte verfügbar.')+'</p>'):homePendingLabel(de))+'</div></section>'+
+   clothes+bundles+(line?'<aside class="bh-line"><div><h2>'+t('Your stop isn’t here?','Deine Station fehlt?')+'</h2><p>'+t('Turn your own Berlin route into a My Line poster.','Mach aus deiner eigenen Strecke ein My Line Poster.')+'</p></div>'+cityLink(cityProductUrl(store,line),t('Create my route','Meine Strecke gestalten'))+'</aside>':'')+'</div>';
+ }
+ async function bhShare(button,de){
+  const n=Number(button.dataset.bhShare),url=bhUrl(de,n),title=bhStops[n]+' · Bahnliebe',status=button.nextElementSibling;
+  status.textContent='';
+  try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);status.textContent=de?'Link kopiert':'Link copied'}
+  catch{const input=document.createElement('input');input.readOnly=true;input.setAttribute('aria-label',de?'Link zur Station':'Station link');input.value=url;status.replaceChildren(input);input.select()}
+ }
+ function bhClick(store,el,event){
+  const button=el.closest?.('[data-bh-switch],[data-bh-share],[data-bh-stop],[data-bh-start]');
+  if(!button)return false;
+  if(button.matches('a')){
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return true;
+   event.preventDefault();
+   const n=button.dataset.bhStop;
+   if(n==null){location.assign(button.href);return true}
+   if(button.hasAttribute('aria-current'))return true;
+   const page=button.closest('.bh-page'),de=store.campaignGerman(),ready=cityReady(store);
+   const html=bhPage(store,ready?cityRows(store,store.model):[],de,+n,ready);
+   const url=new URL(location.href);url.searchParams.set('bahnliebe',bhId(+n));
+   history.replaceState(history.state,'',url);
+   const parent=page.parentNode;page.outerHTML=html;
+   parent.querySelector('[data-bh-stop][aria-current]')?.focus({preventScroll:true});
+   const lang=store.shadowRoot.querySelectorAll('.lang-switch a[href]');
+   for(const a of lang){const href=new URL(a.href);href.searchParams.set('bahnliebe',bhId(+n));a.href=href}
+   return true;
+  }
+  if(button.hasAttribute('data-bh-share')){bhShare(button,store.campaignGerman());return true}
+  const section=button.closest('.bh-shelf');
+  store.bhPersonal=button.dataset.bhSwitch==='own';
+  for(const node of section.querySelectorAll('[data-bh-switch]')){
+   node.setAttribute('aria-pressed',String(node===button));
+   section.querySelector('#'+node.getAttribute('aria-controls')).hidden=node!==button;
+  }
+  return true;
+ }
+
+ function cityPairs(store,rows,index,de,station=-1){
   if(index===3)return '';
   const t=(en,ger)=>de?ger:en;
   const labels=['Alexanderplatz','Wittenbergplatz','Alexanderplatz','Kleistpark','Wittenbergplatz','Kleistpark','Späti','Mit Karte bitte'];
   const products=citySetProducts.map(id=>rows.find(p=>p.id===id));
-  const order=index<0?[0,1,2,3,4,5,6]:[[3,5,1],[2],[0,1,4,3,5,6]][index];
+  const order=station>=0?[[3,0,6],[1,6,4],[5,4,0]][station]:index<0?[0,1,2,3,4,5,6]:[[3,5,1],[2],[0,1,4,3,5,6]][index];
   const focus=new URLSearchParams(location.search).get('sets');
   const first=order.findIndex(i=>citySets[i][2]===focus);
   if(first>0)order.unshift(order.splice(first,1)[0]);
@@ -279,7 +395,8 @@ function attach(P,esc,designCards){
   const filters=views.map(({k,cards})=>'<button type="button" data-ci-filter="'+k+'" aria-pressed="'+(k===selected.k)+'">'+esc(k?shelves[k][Number(de)]:t('All','Alle'))+' <small>'+cards.length+'</small></button>').join('');
   return '<div class="ci-filters" role="group" aria-label="'+t('Filter products','Produkte filtern')+'">'+filters+'</div><div class="grid category-grid d2-grid">'+departmentCards(store.d2themeCards({items:selected.cards.slice(0,limit)}))+'</div>'+(selected.cards.length>limit?'<button type="button" data-ci-more>'+t('Show more','Mehr anzeigen')+' ('+(selected.cards.length-limit)+')</button>':'');
  }
- P.cityClick=function(el){
+ P.cityClick=function(el,event){
+  if(bhClick(this,el,event))return true;
   const button=el.closest?.('[data-ci-jump],[data-ci-filter],[data-ci-more],[data-ci-sets]');
   if(!button)return false;
   const root=this.shadowRoot;
@@ -356,6 +473,9 @@ function attach(P,esc,designCards){
   const membership=tee?.priceCents===3990?'<section class="ci-member"><div><b>'+t('Members · Nachtbus 02:47','Für Mitglieder · Nachtbus 02:47')+'</b><h2>'+t('First order? Save €3.99 on the Nachtbus tee','Erste Bestellung? 3,99 € Rabatt aufs Nachtbus-Shirt')+'</h2><p>'+t('For one black Nachtbus 02:47 Premium T-shirt. Sign in with a verified account at checkout to get your code. Cannot be combined with other offers.','Für ein schwarzes Nachtbus 02:47 Premium-T-Shirt. Melde dich an der Kasse mit deinem bestätigten Konto an, um deinen Code zu erhalten. Nicht kombinierbar.')+'</p></div>'+cta(tee.id,t('See the T-shirt','Zum T-Shirt'))+'</section>':'';
   const tail=this.bwShopTrustBar()+this.bwShopTrustBar(undefined,true)+this.d2homeFaq()+this.credits();
   const related='<section class="ci-section ci-related"><h2>'+t('More of your Berlin','Mehr von deinem Berlin')+'</h2><div class="ci-tiles">'+cityCards(ix,de)+'</div></section>';
+  const bhParam=new URLSearchParams(location.search).get('bahnliebe');
+  const stop=bhStops.findIndex(name=>name.toLowerCase()===bhParam);
+  if(ix<0&&stop>=0)return bhPage(this,rows,de,stop,ready)+tail;
   if(ix>=0){
    const page=[
     [t('The street you','Die Straße, die du'),t('still remember.','nie vergisst.'),t('The first flat. The route to work. A tree you passed every morning. Choose a Berlin print that starts with your story.','Die erste Wohnung. Dein Weg zur Arbeit. Der Baum, an dem du jeden Morgen vorbeikamst. Gestalte ein Berlin-Poster mit deiner Geschichte.'),t('Browse prints','Poster entdecken'),t('Find your place','Finde deinen Ort'),'green','line','My Line',t('Two stops, one story.','Zwei Stationen, eine Geschichte.'),t('Home to work, or your place to theirs. Turn the stops along a familiar journey into a print.','Der Weg ins Büro oder zu einem Lieblingsmenschen. Gestalte ein Poster mit den Stationen deiner Strecke.'),cta('my-line',t('Create My Line','My Line gestalten'))],
@@ -391,8 +511,8 @@ function attach(P,esc,designCards){
    <table><thead><tr><th scope="col">${t('Your Berlin','Dein Berlin')}</th><th scope="col">${t('Postcard Berlin','Postkartenberlin')}</th></tr></thead><tbody>${landmarks.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')}</tbody></table></div>
    <div><b>${t('Life in Berlin','Berliner Alltag')}</b><h2>${t('Which stop feels like home?','Wo steigst du zu Hause aus?')}</h2>
    <p>${t('You can spot the TV Tower from across the city. But sometimes all it takes to feel at home is a glimpse of the tiles at your station.','Den Fernsehturm erkennst du schon von Weitem. Aber manchmal reicht ein Blick auf die Fliesen an deiner Station, und du fühlst dich zu Hause.')}</p>
-   <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p>${cityJump('ci-personal',t('Find your Berlin','Finde dein Berlin'))}</div></section>
-   <section class="ci-section ci-personal bw-raw" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">${t('Make Berlin personal','Dein ganz persönliches Berlin')}</h2><div class="ci-tiles">${personal||homePendingLabel(de)}</div></section>
+   <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p><a data-bh-start class="ci-cta" href="${bhUrl(de,0)}">${t('Choose your stop','Station wählen')} →</a></div></section>
+   ${bhShelf(this,de,find,personal||homePendingLabel(de))}
    ${pairs}
    <section class="ci-spot ci-night bw-raw"><figure>${cityImg('night')}</figure><div><b>${t('Berlin after dark','Berlin bei Nacht')}</b><h2>${t('One last stop.','Noch ein Stopp.')}</h2>
    <p>${t('It’s 00:47. The pavement is still wet, the Späti is still open, and your friends are on the bench outside.','Es ist 00:47 Uhr. Das Pflaster ist noch nass, der Späti hat noch auf und deine Freunde sitzen draußen auf der Bank.')}</p>
@@ -1396,7 +1516,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  };
  P.d2closeMenus=function(focus=false){this.shadowRoot.querySelectorAll('[data-d2-group][aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');this.shadowRoot.getElementById(b.getAttribute('aria-controls')).hidden=true;if(focus)b.focus();});};
  P.click=function(event){const el=event.target;
- if(this.cityClick(el)||this.fourClick(el))return;
+ if(this.cityClick(el,event)||this.fourClick(el))return;
  const option=el.closest?.('[data-home-theme]');
  if(option){
   const section=option.closest('.home-themes'),grid=section?.querySelector('#bw-theme-grid');
@@ -1412,6 +1532,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   return;
  }
  if(el.closest?.('[data-home-personal]')){
+  this.shadowRoot.querySelector('[data-bh-switch=own]')?.click();
   const heading=this.shadowRoot.getElementById('home-personal-title');
   heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start'});return;
  }
