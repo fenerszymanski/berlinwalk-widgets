@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=xmas-off-20261216-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=reviews-20261218-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
@@ -780,7 +780,7 @@ const rwConsumeHash=()=>{try{const h=String(location.hash||'');if(!h.startsWith(
 rwConsumeHash();
 const rwHashOpen=host=>{rwConsumeHash();if(host.__rwHashDone||host.d2Loading||!host.catalogue||location.hash!=='#rw-reviews')return;host.__rwHashDone=true;let stop=false;const cancel=()=>{stop=true;};for(const type of ['wheel','touchstart','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});
  [350,1100,2200,3600,5200,7500].forEach(delay=>setTimeout(()=>{if(stop)return;try{const acc=host.shadowRoot?.querySelector('details.bw-acc-reviews');if(acc){const top=acc.getBoundingClientRect().top,cover=rwTopCover(host);if(!acc.open||top<cover-2||top>cover+70)rwOpenReviews(host,false,true);}}catch{}},delay));};
-if(!window.__rwJump){window.__rwJump=true;document.addEventListener('click',event=>{const path=event.composedPath?.()||[];const a=path.find(n=>n?.tagName==='A'&&n.getAttribute?.('href')==='#rw-reviews');if(!a)return;const host=a.getRootNode?.()?.host;if(!host||!rwOpenReviews(host,true))return;event.preventDefault();event.stopPropagation();},true);}
+if(!window.__rwJump){window.__rwJump=true;document.addEventListener('click',event=>{const path=event.composedPath?.()||[];const a=path.find(n=>n?.tagName==='A'&&n.getAttribute?.('href')==='#rw-reviews');if(!a)return;const host=a.getRootNode?.()?.host;if(!host||!rwOpenReviews(host,true,a.dataset.writeReview==="1"))return;event.preventDefault();event.stopPropagation();},true);}
 // Christmas gift guide (17 Nov 2026): themed shelves, a dated post line and festive styling for the two gift landings.
 const XG_BOW='<svg class="xg-bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C44 14 14 6 10 22s24 26 50 18" fill="#E63946"/><path d="M60 40c16-26 46-34 50-18s-24 26-50 18" fill="#c62f3b"/><path d="M60 40l-22 34 12-2 6 8 4-40zM60 40l22 34-12-2-6 8-4-40z" fill="#E63946"/><circle cx="60" cy="40" r="9" fill="#a8222d"/></svg>';
 const XG_STAR='<svg class="xg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.9 7.4.3-5.8 4.6 2 7.2L12 16.3l-6.2 4.2 2-7.2L2 8.7l7.4-.3z"/></svg>';
