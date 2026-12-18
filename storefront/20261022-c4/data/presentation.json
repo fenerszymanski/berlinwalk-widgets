@@ -18468,5 +18468,28 @@
       }
     },
     "apparelKind": "standalone-tee"
+  },
+  {
+    "id": "dl-muehlendamm-mills-map",
+    "name": "Mühlendamm Mills Map Printable Poster",
+    "place": "Mühlendamm · The mills around 1650",
+    "image": "muehlendamm-mills-map-fullart.jpg",
+    "alt": "Illustrated bird's-eye map in the style of an old map showing the Mühlendamm around 1650: a broad earth-and-timber dam across the Spree with half-timbered mill houses and mill wheels, steep-roofed houses on both banks, a tall brick church with one pointed spire, small boats on the river, in ink line work with soft muted colour washes, and the MÜHLENDAMM, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The mill houses, the wheels, the weir and the two banks are my own interpretation as an illustrated bird's-eye map in the style of an old map, and the proportions are simplified. It is not an exact survey of the mills, the weir or the year.</p><p>Place facts: <a href=\"https://berlin.kauperts.de/strassen/muehlendamm-10178-berlin/\">Berlin Kauperts, Mühlendamm (10178)</a>; <a href=\"https://www.berlin.de/en/attractions-and-sights/3561348-3104052-muehlendamm.en.html\">berlin.de, Mühlendamm</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "muehlendamm-mills-map-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "muehlendamm-mills-map-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "f747c618-d591-495d-8ff2-ffb1d35fc49e"
   }
 ]

@@ -66,7 +66,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DE_ASSISTANT_SLUG_RE = /^\/de\/product-page\/(?:your-berlin-(?:street|homes)-in-1928-(?:personalised-aerial-print(?:-30-x-40-cm)?|framed-print|canvas-print|digital-file)|your-west-berlin-street-in-1979-(?:personalised-aerial-print|framed-print|canvas-print|digital-file)|what-these-walls-have-seen-(?:personalised-house-print|digital-file)|your-berlin-tree(?:-framed-print|-digital-file)?)\/?$/i;
   const asset = value => {
-    if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=alltag-20261218-v1',base).href;
+    if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=muehlendamm-digital-20261218-v1',base).href;
     if (value==='design2.js'||value==='store-extras.js') return new URL(value+'?v=reviews-20261218-v1',base).href;
     if (value==='storefront.css') return new URL(value+'?v=ringbahn-20261218-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
@@ -92,11 +92,11 @@
       if (value === 'design2.js') giftsAsset.searchParams.set('rev', 'store-data-20261212');
       return giftsAsset.href;
     }
-    if (value === 'data/categories.json') return new URL(value+'?v=alltag-20261218-v1', base).href;
+    if (value === 'data/categories.json') return new URL(value+'?v=muehlendamm-digital-20261218-v1', base).href;
     // Match the catalogue release before older per-product rules can shadow the bindings.
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json'].includes(value)) {
       const current = new URL(value, base);
-      current.searchParams.set('v', 'alltag-20261218-v1');
+      current.searchParams.set('v', 'muehlendamm-digital-20261218-v1');
       return current.href;
     }
     if (['design2.js','street-configurator.js','storefront.css','funnel.js'].includes(value)) {
@@ -155,7 +155,7 @@
     }
     if (value === 'data/sized-media.json') {
       const media = new URL(value, base);
-      media.searchParams.set('v', 'alltag-20261218-v1');
+      media.searchParams.set('v', 'muehlendamm-digital-20261218-v1');
       return media.href;
     }
     // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): Your Berlin Tree is sold only as a framed print in a natural wood frame. The files this change touched take one key, in front of every older key.
@@ -771,7 +771,7 @@
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
   const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=reviews-20261218-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-multi-words-20261201-v1','aerial-source.js'];
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=alltag-20261218-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=muehlendamm-digital-20261218-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});}}}
