@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-18T07:14:05.778Z",
+  "updatedAt": "2026-12-18T07:31:22.638Z",
   "source": "Wix Blog API",
-  "totalPosts": 504,
+  "totalPosts": 505,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "The Palace That Was Switched Off: Where It Happened, Episode 11",
+      "slug": "where-it-happened-palast-der-republik",
+      "path": "/post/where-it-happened-palast-der-republik",
+      "url": "https://www.berlinwalk.com/post/where-it-happened-palast-der-republik",
+      "excerpt": "Episode 11 of Where It Happened: the Palace of the Republic on the Spree island. The blast that cleared the old palace in 1950, Erichs Lampenladen with its parliament, bowling alley and thirteen places to eat, the night vote of August 1990, the asbestos closure, the Volkspalast years, the demolition and the argument that still follows the Humboldt Forum.",
+      "category": "Where It Happened",
+      "categorySlug": "where-it-happened",
+      "topic": "route-stories",
+      "topicLabel": "Tour Route Stories",
+      "readTime": "13 min read",
+      "publishedDate": "2026-12-18T07:23:00.821Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_f8c3aba398ee437bad6f4bda4af70c6c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-palast-1986-1600.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_f8c3aba398ee437bad6f4bda4af70c6c~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-palast-1986-1600.jpg",
+      "alt": "The Palace of the Republic in East Berlin in 1986, a long building with bronze-coloured glass on Marx-Engels-Platz, under a clear sky",
+      "relatedToolSlug": ""
+    },
     {
       "title": "Steinstücken: How to Visit Berlin's Old Exclave and What Is Left to See",
       "slug": "steinstuecken-berlin",
