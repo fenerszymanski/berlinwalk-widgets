@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadtbahn Arch Walk</title>
+<meta name="description" content="Walk the brick S-Bahn viaduct from Alexanderplatz to Hackescher Markt and the Spree stop by stop on a real street map: where the old moat ran, which arches you can walk into, which trains run overhead and how far you have walked.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .aw { border-radius: 16px; border: 1px solid #e0d3c6; background: #f7f2ec; overflow: hidden; }
+  .aw-head { padding: 18px 18px 4px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .aw-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .aw-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .layers { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 18px 0; }
+  .layers span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5d6a6e; align-self: center; margin-right: 2px; }
+  .layers button { font: inherit; font-size: 12px; font-weight: 700; color: #3c4a50; background: #fff; border: 1.5px solid #cdbfb1; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .layers button[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
+  .layers button:focus-visible, .nav:focus-visible, .dots button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
+  .stage { padding: 10px 12px 0; }
+  canvas { width: 100%; display: block; border-radius: 12px; background: #eef1ea; border: 1px solid #dde3da; touch-action: manipulation; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; font-weight: 700; color: #3c4a50; padding: 7px 4px 0; }
+  .legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+  .wrap { padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .box { background: #fff; border: 1px solid #e3dad0; border-radius: 14px; padding: 12px; min-width: 0; }
+  .stepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .nav { font: inherit; font-size: 13px; font-weight: 800; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .nav.go { background: #1B5E20; color: #fff; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .dots { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .dots button { font: inherit; font-size: 12px; font-weight: 800; width: 30px; height: 30px; color: #5d6a6e; background: #fff; border: 1.5px solid #cdbfb1; border-radius: 50%; cursor: pointer; }
+  .dots button.done { background: #FFE600; border-color: #1f2a2e; color: #1f2a2e; }
+  .dots button.on { background: #1B5E20; border-color: #1B5E20; color: #fff; }
+  .meter { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .meter div { background: #f7f2ec; border-radius: 10px; padding: 8px 10px; }
+  .meter b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #1B5E20; line-height: 1.1; }
+  .meter small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5d6a6e; }
+  .bar { height: 8px; background: #efe6dc; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #FFE600; border-right: 2px solid #1f2a2e; transition: width .3s; }
+  .panel .num { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a4b2a; }
+  .panel h2 { font-family: 'Merriweather', Georgia, serif; font-size: 17px; line-height: 1.35; color: #1B5E20; margin-top: 3px; }
+  .panel .side { display: inline-block; font-size: 11px; font-weight: 800; color: #123D18; background: #C5E1A5; border-radius: 999px; padding: 3px 9px; margin-top: 6px; }
+  .panel p { font-size: 13px; line-height: 1.6; color: #2f3b40; margin-top: 8px; }
+  .panel ul { margin: 8px 0 0 18px; font-size: 13px; line-height: 1.55; color: #2f3b40; }
+  .panel .look { border-left: 3px solid #8a4b2a; padding-left: 10px; }
+  .sheet { list-style: none; margin-top: 10px; border-top: 1px solid #efe6dc; }
+  .sheet li { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 8px; font-size: 12.5px; line-height: 1.4; padding: 6px 0; border-bottom: 1px solid #f3ece4; color: #2f3b40; cursor: pointer; }
+  .sheet li b { font-size: 11px; color: #8a4b2a; }
+  .sheet li span:last-child { font-weight: 800; color: #1B5E20; }
+  .sheet li.cur { background: #fffbd6; }
+  .foot { font-size: 11px; line-height: 1.5; color: #6b777b; padding: 0 18px 14px; }
+</style>
+</head>
+<body>
+<div class="aw">
+  <div class="aw-head">
+    <span class="kick">Walk under the S-Bahn</span>
+    <h1>Stadtbahn Arch Walk: Alexanderplatz to the Spree</h1>
+    <p>Step along the brick viaduct one stop at a time. The map follows the real line of the tracks, and the panel tells you which side of the arches to walk on, what to look at and how far you have come.</p>
+  </div>
+  <div class="layers" role="group" aria-label="Map layers">
+    <span>Show</span>
+    <button type="button" data-layer="moat" aria-pressed="true">Old moat line</button>
+    <button type="button" data-layer="arches" aria-pressed="true">Arches you can walk into</button>
+    <button type="button" data-layer="streets" aria-pressed="true">Street names</button>
+    <button type="button" data-layer="trains" aria-pressed="false">Trains overhead</button>
+  </div>
+  <div class="stage">
+    <canvas id="map" aria-label="Map of the S-Bahn viaduct between Alexanderplatz and the Spree with numbered walk stops" role="img"></canvas>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:#9c4a2c"></i>Brick viaduct</span>
+      <span><i style="background:#9ec6e3"></i>Filled moat (Königsgraben)</span>
+      <span><i style="background:#FFE600;border:1px solid #1f2a2e"></i>Your walk so far</span>
+      <span><i style="background:#7fb4d8"></i>Spree</span>
+      <span><i style="background:#8a4b2a;width:10px;height:10px;border-radius:5px 5px 1px 1px"></i>Arch you can walk into</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="box">
+      <div class="stepper">
+        <button type="button" class="nav" id="prev" aria-label="Previous stop">Back</button>
+        <div class="dots" id="dots" role="group" aria-label="Walk stops"></div>
+        <button type="button" class="nav go" id="next" aria-label="Next stop">Next</button>
+      </div>
+      <div class="meter">
+        <div><b id="mWalked">0 m</b><small>Walked so far</small></div>
+        <div><b id="mTime">0 min</b><small>At an easy pace</small></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <p style="font-size:12px;line-height:1.5;color:#5d6a6e;margin-top:8px" id="totalNote"></p>
+      <ol class="sheet" id="sheet"></ol>
+    </div>
+    <div class="box panel" id="panel" aria-live="polite"></div>
+  </div>
+  <p class="foot">Street and track geometry: © OpenStreetMap contributors (ODbL), read 18 December 2026. Distances follow the viaduct and are rounded; your route on the pavement will be a little longer. Businesses in the arches change: the names here were checked on 18 December 2026.</p>
+</div>
+<script>
+(function () {
+  var STOPS = [
+    { off: 1, title: "Start at S+U Alexanderplatz", side: "Dircksenstraße side",
+      text: "Leave the station on the Dircksenstraße side and stand under the tracks. This is the Stadtbahn, the brick viaduct that has carried trains across the centre since city services began on 7 February 1882.",
+      look: "The street is named after Ernst Dircksen, the engineer who led the construction of the line." },
+    { off: 1, title: "Rochstraße crossing", side: "Keep the arches on your left",
+      text: "Here you are walking along the old edge of the fortified town. From Jannowitzbrücke to Hackescher Markt the viaduct was laid on the bed of the Königsgraben, a moat of the old city fortifications that was filled in for the railway.",
+      look: "Look along the tracks: they bend because the moat bent. A straight line would have meant buying and pulling down far more houses." },
+    { off: 1, title: "Arch 143, Dircksenstraße", side: "Inside the arches",
+      text: "The arches are numbered, and the number is part of the address. Arch 143 holds Das Lemke, a brewery restaurant where you sit under the brick vault itself.",
+      look: "Watch the ceiling when a train passes overhead. You hear it before you see anything move.",
+      arch: true },
+    { off: -1, title: "Hackescher Markt station", side: "Up on the viaduct",
+      text: "The station opened in 1882 as Börse, after the stock exchange nearby. In GDR times it was Marx-Engels-Platz, and it has been Hackescher Markt since 1992. Johannes Vollmer designed it, and it is one of the few Stadtbahn stations that still has its original brick hall.",
+      look: "Look up at the brick front for the round windows and terracotta rosettes." },
+    { off: 1, title: "Am Zwirngraben", side: "South side of the station",
+      text: "A twine mill stood on this lane until it was pulled down in 1877 for the railway, and the lane once had the narrowest house of old Berlin, two metres wide. Today the station arches are a row of restaurants and bars with tables outside in summer.",
+      list: ["Restauration 1840, German cooking", "Barist, pizza and Italian", "Vivolo, bar and restaurant", "Kilkenny Irish Pub", "BBQ Kitchen"],
+      arch: true },
+    { off: -1, title: "Towards the Spree", side: "Under the viaduct, then the river",
+      text: "West of the station the arches carry on with more bars and cafés in the numbered arches, until the line reaches the Spree. From the riverbank on Burgstraße you watch the trains cross towards Museum Island and Friedrichstraße.",
+      look: "This is the best place to see the viaduct from the side: brick piers, the bridge and the river.",
+      arch: true }
+  ];
+  var TRAINS = "S3, S5, S7 and S9 stop at Hackescher Markt. Regional and long-distance trains run on their own pair of tracks beside them and pass the station without stopping.";
+
+  var canvas = document.getElementById("map");
+  var ctx = canvas.getContext("2d");
+  var layers = { moat: true, arches: true, streets: true, trains: false };
+  var currentStep = 0;
+  var data = null;
+  var view = { x0: 90, x1: 1110, y0: 160, y1: 460 };
+
+  function fmtMin(m) { var min = Math.max(1, Math.round(m / 75)); return m < 1 ? "0 min" : "about " + min + " min"; }
+
+  function pointAt(s) {
+    var c = data.cum, l = data.line;
+    for (var i = 1; i < c.length; i++) {
+      if (c[i] >= s) { var u = (s - c[i - 1]) / ((c[i] - c[i - 1]) || 1); return [l[i - 1][0] + u * (l[i][0] - l[i - 1][0]), l[i - 1][1] + u * (l[i][1] - l[i - 1][1])]; }
+    }
+    return l[l.length - 1];
+  }
+  function sub(a, b) {
+    var out = [pointAt(a)];
+    for (var i = 0; i < data.cum.length; i++) if (data.cum[i] > a && data.cum[i] < b) out.push(data.line[i]);
+    out.push(pointAt(b));
+    return out;
+  }
+
+  var W = 0, H = 0, k = 1;
+  function tx(p) { return [(p[0] - view.x0) * k, H - (p[1] - view.y0) * k]; }
+  function path(pts) { ctx.beginPath(); pts.forEach(function (p, i) { var q = tx(p); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); }
+
+  function resize() {
+    var w = canvas.clientWidth || 600;
+    view = w < 600 ? { x0: 150, x1: 1000, y0: 150, y1: 470 } : { x0: 90, x1: 1110, y0: 160, y1: 460 };
+    var ratio = (view.y1 - view.y0) / (view.x1 - view.x0);
+    var h = Math.max(230, Math.round(w * ratio));
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = w; H = h;
+    k = Math.min(W / (view.x1 - view.x0), H / (view.y1 - view.y0));
+    var spareY = H - (view.y1 - view.y0) * k;
+    H = H - spareY / 2;
+    draw();
+  }
+
+  function label(text, p, opts) {
+    opts = opts || {};
+    var q = tx(p);
+    ctx.save();
+    ctx.translate(q[0], q[1]);
+    if (opts.angle) ctx.rotate(opts.angle);
+    ctx.font = (opts.weight || "700") + " " + (opts.size || 11) + "px Montserrat, sans-serif";
+    ctx.textAlign = opts.align || "center";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 5; ctx.strokeStyle = opts.halo || "#eef1ea"; ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = opts.color || "#3c4a50"; ctx.fillText(text, 0, 0);
+    ctx.restore();
+  }
+
+  function mk(i) { var q = tx(data.stops[i].on), d = (W < 600 ? 22 : 30) * STOPS[i].off; return [q[0], q[1] + d, q[0], q[1]]; }
+  function draw() {
+    if (!data) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#eef1ea"; ctx.fillRect(0, 0, W, canvas.height);
+    // water
+    data.water.forEach(function (w) { path(w.p); ctx.strokeStyle = "#7fb4d8"; ctx.lineWidth = w.n === "Spree" ? 34 * k : 14 * k; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(); });
+    // streets
+    data.streets.forEach(function (s) { path(s.p); ctx.strokeStyle = "#b8beb2"; ctx.lineWidth = Math.max(5, 11 * k); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(); });
+    data.streets.forEach(function (s) { path(s.p); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(3, 8 * k); ctx.stroke(); });
+    // stations
+    data.stations.forEach(function (b) { path(b.p); ctx.closePath(); ctx.fillStyle = "rgba(156,74,44,.25)"; ctx.fill(); ctx.strokeStyle = "#9c4a2c"; ctx.lineWidth = 1.5; ctx.stroke(); });
+    // moat band
+    var stationS = data.stops[3].s;
+    if (layers.moat) { path(sub(0, stationS)); ctx.strokeStyle = "rgba(127,180,216,.75)"; ctx.lineWidth = Math.max(16, 32 * k); ctx.lineCap = "butt"; ctx.stroke(); }
+    // viaduct
+    path(data.line); ctx.strokeStyle = "#9c4a2c"; ctx.lineWidth = Math.max(7, 13 * k); ctx.lineCap = "butt"; ctx.stroke();
+    ctx.setLineDash([2, Math.max(4, 9 * k)]); path(data.line); ctx.strokeStyle = "#f1d9c6"; ctx.lineWidth = Math.max(2, 5 * k); ctx.stroke(); ctx.setLineDash([]);
+    // walked
+    var a = data.stops[0].s, b = data.stops[currentStep].s;
+    if (b > a) { path(sub(a, b)); ctx.strokeStyle = "#1f2a2e"; ctx.lineWidth = Math.max(8, 16 * k); ctx.lineCap = "round"; ctx.stroke(); path(sub(a, b)); ctx.strokeStyle = "#FFE600"; ctx.lineWidth = Math.max(5, 11 * k); ctx.stroke(); }
+    // labels
+    var small = W < 600, fs = small ? 10 : 12;
+    if (layers.streets) {
+      if (small) {
+        label("Dircksenstraße", [690, 445], { angle: 0.1, size: fs });
+        label("Spree", [205, 190], { size: fs + 1, weight: "800", color: "#123a5a", halo: "#ffffff", align: "left" });
+        label("Alexanderplatz", [990, 395], { size: fs, weight: "800", color: "#6e2a1d", align: "right" });
+        label("Hackescher Markt", [520, 175], { size: fs, weight: "800", color: "#6e2a1d" });
+      } else {
+        label("Dircksenstraße", [720, 425], { angle: 0.1, size: fs });
+        label("Am Zwirngraben", [380, 265], { size: fs - 1 });
+        label("Burgstraße", [175, 345], { size: fs - 1 });
+        label("Spree", [130, 200], { size: fs + 1, weight: "800", color: "#123a5a", halo: "#ffffff" });
+        label("Alexanderplatz", [1000, 215], { size: fs, weight: "800", color: "#6e2a1d" });
+        label("Hackescher Markt", [560, 185], { size: fs, weight: "800", color: "#6e2a1d" });
+      }
+    }
+    if (layers.moat && !small) label("line of the filled Königsgraben", [905, 365], { size: 11, color: "#123a5a", halo: "#ffffff", angle: 0.3 });
+    if (layers.trains) {
+      var m = mk(3), py = m[1] - (small ? 26 : 32);
+      ctx.strokeStyle = "#1B5E20"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(m[0], m[1] - 10); ctx.lineTo(m[0], py + 9); ctx.stroke();
+      ctx.font = "800 11px Montserrat, sans-serif"; var txt = "S3  S5  S7  S9", tw = ctx.measureText(txt).width + 16;
+      ctx.fillStyle = "#1B5E20"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(m[0] - tw / 2, py - 9, tw, 18, 9); else ctx.rect(m[0] - tw / 2, py - 9, tw, 18); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(txt, m[0], py + 4);
+    }
+    // stops
+    data.stops.forEach(function (s, i) {
+      var m = mk(i), r = (W < 600 ? 9 : 11) + (i === currentStep ? 2 : 0);
+      ctx.strokeStyle = "#1f2a2e"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(m[2], m[3]); ctx.lineTo(m[0], m[1]); ctx.stroke();
+      ctx.beginPath(); ctx.arc(m[2], m[3], 3, 0, Math.PI * 2); ctx.fillStyle = "#1f2a2e"; ctx.fill();
+      ctx.beginPath(); ctx.arc(m[0], m[1], r, 0, Math.PI * 2);
+      ctx.fillStyle = i === currentStep ? "#1B5E20" : (i < currentStep ? "#FFE600" : "#ffffff"); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#1f2a2e"; ctx.stroke();
+      ctx.fillStyle = i === currentStep ? "#ffffff" : "#1f2a2e"; ctx.font = "800 " + (W < 600 ? 10 : 12) + "px Montserrat, sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(i + 1), m[0], m[1] + 4);
+      if (layers.arches && STOPS[i].arch) { var ax = m[0] + r + 7, ay = m[1] - 2; ctx.fillStyle = "#8a4b2a"; ctx.beginPath(); ctx.arc(ax, ay, 5, Math.PI, 0); ctx.lineTo(ax + 5, ay + 7); ctx.lineTo(ax - 5, ay + 7); ctx.closePath(); ctx.fill(); }
+    });
+  }
+
+  function render() {
+    var st = STOPS[currentStep], s0 = data.stops[0].s, sNow = data.stops[currentStep].s;
+    var walked = Math.round((sNow - s0) / 10) * 10;
+    var total = Math.round((data.stops[data.stops.length - 1].s - s0) / 10) * 10;
+    document.getElementById("mWalked").textContent = walked + " m";
+    document.getElementById("mTime").textContent = fmtMin(walked);
+    document.getElementById("barFill").style.width = (total ? (walked / total) * 100 : 0) + "%";
+    document.getElementById("totalNote").textContent = "The whole walk is about " + total + " m along the viaduct, " + fmtMin(total) + " without stops.";
+    var html = '<div class="num">Stop ' + (currentStep + 1) + " of " + STOPS.length + "</div><h2>" + st.title + '</h2><span class="side">' + st.side + "</span><p>" + st.text + "</p>";
+    if (st.list) html += "<ul>" + st.list.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (st.look) html += '<p class="look">' + st.look + "</p>";
+    if (layers.trains && currentStep === 3) html += '<p class="look">' + TRAINS + "</p>";
+    document.getElementById("panel").innerHTML = html;
+    document.getElementById("sheet").innerHTML = data.stops.map(function (x, i) { return '<li data-i="' + i + '" class="' + (i === currentStep ? "cur" : "") + '"><b>' + (i + 1) + "</b><span>" + STOPS[i].title + "</span><span>" + Math.round((x.s - s0) / 10) * 10 + " m</span></li>"; }).join("");
+    document.getElementById("prev").disabled = currentStep === 0;
+    document.getElementById("next").disabled = currentStep === STOPS.length - 1;
+    Array.prototype.forEach.call(document.querySelectorAll("#dots button"), function (b, i) {
+      b.className = i === currentStep ? "on" : (i < currentStep ? "done" : "");
+      b.setAttribute("aria-current", i === currentStep ? "step" : "false");
+    });
+    draw();
+  }
+
+  function go(i) { currentStep = Math.max(0, Math.min(STOPS.length - 1, i)); render(); }
+
+  var dots = document.getElementById("dots");
+  STOPS.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Stop " + (i + 1) + ": " + s.title); b.addEventListener("click", function () { go(i); }); dots.appendChild(b); });
+  document.getElementById("prev").addEventListener("click", function () { go(currentStep - 1); });
+  document.getElementById("next").addEventListener("click", function () { go(currentStep + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-layer]"), function (b) {
+    b.addEventListener("click", function () { var key = b.getAttribute("data-layer"); layers[key] = !layers[key]; b.setAttribute("aria-pressed", String(layers[key])); render(); });
+  });
+  document.getElementById("sheet").addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) go(+li.getAttribute("data-i")); });
+  canvas.addEventListener("click", function (e) {
+    var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 26;
+    data.stops.forEach(function (s, i) { var q = mk(i), d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0) go(best);
+  });
+
+  fetch("data.json?v=20261218").then(function (r) { return r.json(); }).then(function (d) {
+    data = d; resize(); render();
+    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(resize, 120); });
+  });
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

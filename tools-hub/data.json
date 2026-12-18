@@ -12773,6 +12773,38 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_7d17f99d45e945be8a1e7da04cd3fd19~mv2.png",
       "cmsItemId": "a82c3db1-07e2-432b-91db-704343a277d5"
+    },
+    {
+      "slug": "stadtbahn-arch-walk",
+      "title": "Stadtbahn Arch Walk",
+      "lead": "Walk the brick S-Bahn viaduct from Alexanderplatz to Hackescher Markt and the Spree stop by stop on a real street map: where the filled moat ran, which arches you can walk into, which trains run overhead and how far you have come.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/stadtbahn-arch-walk/",
+      "embedHeight": 1350,
+      "hubCategory": "CultureLandmarks",
+      "type": "Map",
+      "priority": 3,
+      "tags": [
+        "S-Bahn",
+        "Stadtbahn",
+        "Hackescher Markt",
+        "Alexanderplatz",
+        "viaduct",
+        "arches",
+        "walk"
+      ],
+      "aliases": [
+        "s-bahn arches berlin",
+        "stadtbahnbögen",
+        "s-bahnbögen hackescher markt",
+        "stadtbahn viaduct",
+        "hackescher markt arches",
+        "alexanderplatz to hackescher markt walk",
+        "königsgraben"
+      ],
+      "iconStatus": "live-wix-media",
+      "image": "https://static.wixstatic.com/media/5a08a3_9e5b52ec50fa4aa1a2054dc226786830~mv2.png",
+      "cmsItemId": "debc67ef-9658-409c-9c9e-7d28fe5f3da4"
     }
   ],
   "hubCategories": [
