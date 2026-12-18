@@ -1,0 +1,2851 @@
+{
+ "id": "E11-palast-der-republik",
+ "slug": "palast-der-republik",
+ "title": "The Palace That Was Switched Off",
+ "episodeUri": "spotify:episode:3h9MMJaqkx2c5JNMCmkcUF",
+ "audioUrl": "https://anchor.fm/s/1186f4668/podcast/play/130581121/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2Fc5a2bdd5-6c82-72fb-4d7d-abbf9b3d72a2.mp3",
+ "audioBytes": 20924249,
+ "cover": "img/cover-360.jpg",
+ "show": {
+  "title": "Where It Happened",
+  "artist": "Walk of Berlin",
+  "spotifyUrl": "https://open.spotify.com/show/4hd8BvMRs7dwdogXr3mzzG",
+  "rssUrl": "https://anchor.fm/s/1186f4668/podcast/rss"
+ },
+ "duration": 1251.92,
+ "chapters": [
+  {
+   "title": "The vote at thirteen minutes to three",
+   "t": 0
+  },
+  {
+   "title": "The palace that was blown up",
+   "t": 64
+  },
+  {
+   "title": "A palace for the people",
+   "t": 114
+  },
+  {
+   "title": "Opening day",
+   "t": 225
+  },
+  {
+   "title": "Inside the palace",
+   "t": 266
+  },
+  {
+   "title": "Erich's lamp shop",
+   "t": 311
+  },
+  {
+   "title": "Where history was made",
+   "t": 351
+  },
+  {
+   "title": "The asbestos",
+   "t": 407
+  },
+  {
+   "title": "Closed",
+   "t": 472
+  },
+  {
+   "title": "Down to the steel",
+   "t": 556
+  },
+  {
+   "title": "A new palace for the square",
+   "t": 601
+  },
+  {
+   "title": "The Volkspalast",
+   "t": 693
+  },
+  {
+   "title": "Demolition",
+   "t": 741
+  },
+  {
+   "title": "Was it the asbestos?",
+   "t": 837
+  },
+  {
+   "title": "Two sides of the argument",
+   "t": 904
+  },
+  {
+   "title": "The Humboldt Forum",
+   "t": 1027
+  },
+  {
+   "title": "Where to stand today",
+   "t": 1199
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0.3,
+   "t1": 3.82,
+   "text": "Shortly before three in the morning on 23 August 1990,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 3.9,
+   "t1": 8.86,
+   "text": "the Volkskammer finished a vote about the country's future.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 9.18,
+   "t1": 13.9,
+   "text": "It was the first and last freely elected parliament of the GDR,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 13.98,
+   "t1": 18.22,
+   "text": "and it decided that East Germany would join the Federal Republic under",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 18.3,
+   "t1": 23.9,
+   "text": "Article 23 of the Basic Law, with effect from 3 October 1990.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 24.54,
+   "t1": 27.9,
+   "text": "The result was read out at thirteen minutes to three.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 28.54,
+   "t1": 35.02,
+   "text": "There were 294 votes in favour, 62 against and seven abstentions,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 35.1,
+   "t1": 39.22,
+   "text": "and 363 of the 400 members were present.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 39.58,
+   "t1": 43.1,
+   "text": "The vote took place in the building this story is about,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 43.18,
+   "t1": 44.86,
+   "text": "the Palace of the Republic,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 44.9,
+   "t1": 47.9,
+   "text": "on the Spree island in the middle of Berlin.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 48.38,
+   "t1": 49.98,
+   "text": "Less than four weeks later,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 50.06,
+   "t1": 54.7,
+   "text": "on 19 September 1990, the palace was closed.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 54.78,
+   "t1": 60.94,
+   "text": "In roughly thirty-five years it had been planned, raised, used and emptied,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 61.02,
+   "t1": 64.3,
+   "text": "and then it was taken down piece by piece.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 64.82,
+   "t1": 68.38,
+   "text": "The ground under the palace had been cleared long before.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 68.66,
+   "t1": 72.02,
+   "text": "The Berlin Stadtschloss had been a ruin since the war,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 72.18,
+   "t1": 75.7,
+   "text": "and on 7 September 1950 the leadership of the",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 75.78,
+   "t1": 80.5,
+   "text": "GDR had what remained blown up. Walter Ulbricht,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 80.66,
+   "t1": 84.58,
+   "text": "general secretary of the Central Committee of the Socialist Unity Party,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 84.66,
+   "t1": 87.14,
+   "text": "had announced in July that the palace grounds",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 87.22,
+   "t1": 90.22,
+   "text": "were to become a large demonstration square.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 90.58,
+   "t1": 93.06,
+   "text": "The state saw the palace as the embodiment",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 93.14,
+   "t1": 95.78,
+   "text": "of Prussian militarism and imperialism.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 96.42,
+   "t1": 100.5,
+   "text": "Only a few parts survived the blast, such as the balcony portal,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 100.58,
+   "t1": 103.78,
+   "text": "from which Karl Liebknecht had spoken in 1918.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 104.5,
+   "t1": 108.74,
+   "text": "From 1951 the square was called Marx-Engels-Platz.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 109.3,
+   "t1": 111.78,
+   "text": "The new name shows what the leadership wanted",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 111.9,
+   "t1": 113.62,
+   "text": "this ground to stand for.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 114.14,
+   "t1": 119.1,
+   "text": "Twenty-three years after the blast, the party decided to build here again.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 119.42,
+   "t1": 124.22,
+   "text": "In late March 1973 the Politbüro of the SED,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 124.26,
+   "t1": 126.06,
+   "text": "the leading body of the party,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 126.14,
+   "t1": 128.62,
+   "text": "decided to put a palace on the site.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 128.94,
+   "t1": 133.34,
+   "text": "The Bundestag's history page gives 27 March as the day,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 133.42,
+   "t1": 136.38,
+   "text": "and the Bundesarchiv gives the end of March,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 136.5,
+   "t1": 139.1,
+   "text": "so this story says late March.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 139.42,
+   "t1": 143.02,
+   "text": "A decision of the Council of Ministers of the GDR followed on",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 143.1,
+   "t1": 148.06,
+   "text": "11 April 1973, according to the German Historical Museum.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 148.7,
+   "t1": 151.58,
+   "text": "The new building was planned as more than a parliament.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 151.9,
+   "t1": 154.3,
+   "text": "It was to have a public side as well,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 154.38,
+   "t1": 159.1,
+   "text": "a palace of the people with restaurants, theatres and a great hall,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 159.26,
+   "t1": 161.98,
+   "text": "under one roof with the seat of the Volkskammer.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 162.54,
+   "t1": 167.66,
+   "text": "The Bundestag's history page calls this the public Volkspalast concept,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 167.7,
+   "t1": 170.46,
+   "text": "a name that would come back decades later.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 170.98,
+   "t1": 176.66,
+   "text": "On 2 November 1973, Erich Honecker laid the foundation stone.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 176.9,
+   "t1": 181.22,
+   "text": "The Bundestag and the German Historical Museum both record that date.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 181.94,
+   "t1": 184.74,
+   "text": "From the start, the state security service,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 184.78,
+   "t1": 188.22,
+   "text": "the Stasi, kept the construction site under watch.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 188.5,
+   "t1": 192.34,
+   "text": "The Bundesarchiv notes that the secret police monitored the construction",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 192.42,
+   "t1": 197.18,
+   "text": "workers and the site, and that it wired and bugged the palace.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 197.46,
+   "t1": 199.78,
+   "text": "It ran that watch under an operation called",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 199.94,
+   "t1": 203.22,
+   "text": "Metropole and set up two listening rooms.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 203.54,
+   "t1": 206.26,
+   "text": "The steel frame went up over the following year.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 206.74,
+   "t1": 212.98,
+   "text": "On 18 November 1974 the topping-out ceremony, the Richtfest, was held,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 213.06,
+   "t1": 216.58,
+   "text": "and the Bundesarchiv places the completion of the steel shell in",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 216.82,
+   "t1": 221.06,
+   "text": "November 1974 as well. The interior work followed,",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 221.1,
+   "t1": 225.22,
+   "text": "and it went on until the opening in April 1976.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 225.74,
+   "t1": 230.06,
+   "text": "The building opened on 23 April 1976,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 230.22,
+   "t1": 234.86,
+   "text": "after a construction period of 32 months, according to the Bundesarchiv.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 235.5,
+   "t1": 238.46,
+   "text": "The German Historical Museum says the general public",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 238.62,
+   "t1": 240.94,
+   "text": "could come in from 25 April.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 241.58,
+   "t1": 246.54,
+   "text": "Its chief architect was Heinz Graffunder, whom the Bundestag describes as one",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 246.62,
+   "t1": 249.66,
+   "text": "of the most prominent architects of the GDR,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 249.78,
+   "t1": 253.34,
+   "text": "and Erhardt Gißke was given overall charge of the project.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 253.98,
+   "t1": 258.06,
+   "text": "Graffunder worked with a large collective of GDR architects,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 258.26,
+   "t1": 260.86,
+   "text": "according to the entwicklungsstadt article on the building.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 261.42,
+   "t1": 265.74,
+   "text": "The Volkskammer met in one part of the building until 1990.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 266.26,
+   "t1": 270.02,
+   "text": "Inside, the palace was built for much more than parliament.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 270.5,
+   "t1": 275.42,
+   "text": "The plenary hall of the Volkskammer had 787 seats.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 275.7,
+   "t1": 280.02,
+   "text": "The great hall, the Großer Saal, hosted state celebrations,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 280.14,
+   "t1": 283.38,
+   "text": "congresses and the party congresses of the SED.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 283.94,
+   "t1": 286.5,
+   "text": "There were theatres and a bowling alley,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 286.62,
+   "t1": 289.06,
+   "text": "and thirteen places to eat and drink.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 289.7,
+   "t1": 291.78,
+   "text": "During sessions of the Volkskammer,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 291.86,
+   "t1": 295.54,
+   "text": "the public could only use the leisure parts on the Spree side,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 295.62,
+   "t1": 296.98,
+   "text": "such as the bowling alley,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 297.02,
+   "t1": 299.7,
+   "text": "a youth club and a beer and wine bar,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 299.78,
+   "t1": 301.94,
+   "text": "according to the Bundestag's history page.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 302.58,
+   "t1": 305.86,
+   "text": "So on a session day, the deputies sat in one part",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 305.9,
+   "t1": 308.66,
+   "text": "of the building while the rooms on the river side stayed",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 308.74,
+   "t1": 311.38,
+   "text": "open to anyone who came in off the square.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 311.9,
+   "t1": 318.78,
+   "text": "The GDR's official reports gave 485 million East German marks after completion,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 319.02,
+   "t1": 321.1,
+   "text": "according to the Bundestag's history page.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 321.74,
+   "t1": 325.26,
+   "text": "An internal list by a minister, Wolfgang Junker,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 325.34,
+   "t1": 328.7,
+   "text": "put the building costs at about 800 million marks.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 329.34,
+   "t1": 331.82,
+   "text": "The palace soon picked up a nickname,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 331.9,
+   "t1": 335.74,
+   "text": "Erichs Lampenladen, which means Erich's lamp shop.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 336.38,
+   "t1": 340.06,
+   "text": "The page says the name came from more than 1,000 ball",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 340.14,
+   "t1": 343.02,
+   "text": "lamps that gave the building its striking look.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 343.66,
+   "t1": 346.3,
+   "text": "That tied the lamps to Erich Honecker,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 346.38,
+   "t1": 350.94,
+   "text": "the party leader who had laid the foundation stone in 1973.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 351.46,
+   "t1": 354.58,
+   "text": "The palace was not only a place for an evening out.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 354.82,
+   "t1": 356.9,
+   "text": "In the last year of the GDR it",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 356.98,
+   "t1": 359.46,
+   "text": "was also where history was made.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 359.78,
+   "t1": 364.18,
+   "text": "On the evening of 7 October 1989 the state marked its",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 364.34,
+   "t1": 367.62,
+   "text": "fortieth anniversary with a ceremony in the palace,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 367.66,
+   "t1": 371.62,
+   "text": "and the Soviet leader Mikhail Gorbachev was among the guests.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 371.94,
+   "t1": 377.62,
+   "text": "Outside, according to the Tagesspiegel, about 2,000 people protested,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 377.74,
+   "t1": 380.5,
+   "text": "and some of them called out to him for help.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 380.62,
+   "t1": 384.5,
+   "text": "Eleven days later Erich Honecker stepped down.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 384.58,
+   "t1": 391.14,
+   "text": "On 18 March 1990 East Germans chose the only freely elected Volkskammer.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 391.22,
+   "t1": 395.38,
+   "text": "In May the two German governments signed a treaty on currency,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 395.7,
+   "t1": 397.62,
+   "text": "economic and social union,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 397.7,
+   "t1": 402.66,
+   "text": "and the Volkskammer ratified it on 21 June. Two months later,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 402.74,
+   "t1": 406.82,
+   "text": "the same chamber voted on the country's future in this building.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 407.34,
+   "t1": 409.66,
+   "text": "The material that would close the building had",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 409.78,
+   "t1": 412.34,
+   "text": "been part of its construction from the start.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 412.62,
+   "t1": 418.38,
+   "text": "From May 1974 crews sprayed asbestos onto the steel for corrosion and",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 418.46,
+   "t1": 421.9,
+   "text": "fire protection, according to the German Historical Museum.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 422.46,
+   "t1": 424.7,
+   "text": "The Bundesarchiv links the spraying to a",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 424.86,
+   "t1": 429.3,
+   "text": "near fire at Alexanderplatz in October 1972.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 429.66,
+   "t1": 433.1,
+   "text": "The palace opened two years after the spraying began,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 433.18,
+   "t1": 436.14,
+   "text": "and for fourteen years it was in daily use.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 436.7,
+   "t1": 438.78,
+   "text": "Visitors walked under its lights,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 438.86,
+   "t1": 441.74,
+   "text": "sat in its restaurants and watched its shows,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 441.82,
+   "t1": 444.86,
+   "text": "with the sprayed steel hidden above and around them.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 445.5,
+   "t1": 449.82,
+   "text": "So when did the spray become the reason to shut the doors,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 449.9,
+   "t1": 451.42,
+   "text": "and who made that call?",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 452.54,
+   "t1": 456.3,
+   "text": "Quick break. I'm Yusuf, and this is Walk of Berlin.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 456.7,
+   "t1": 458.62,
+   "text": "If you enjoy stories like this one,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 458.7,
+   "t1": 460.06,
+   "text": "come and walk one with me.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 460.3,
+   "t1": 462.34,
+   "text": "My walk, Berlin Then and Now,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 462.46,
+   "t1": 466.06,
+   "text": "goes from the World Clock on Alexanderplatz to Hackescher Markt,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 466.14,
+   "t1": 468.54,
+   "text": "with an archive photo at every stop.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 468.58,
+   "t1": 471.18,
+   "text": "You'll find it at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]",
+   "display": "You'll find it at walkofberlin.com."
+  },
+  {
+   "t0": 472.34,
+   "t1": 474.82,
+   "text": "The closure came on 19 September 1990,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 474.9,
+   "t1": 478.58,
+   "text": "and the reason given was asbestos.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 479.14,
+   "t1": 482.22,
+   "text": "The palace had been open for fourteen years.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 482.58,
+   "t1": 485.62,
+   "text": "The sources disagree about who gave the order.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 486.1,
+   "t1": 489.62,
+   "text": "The German Historical Museum timeline says the Volkskammer",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 489.7,
+   "t1": 491.46,
+   "text": "closed the palace on that day.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 492.02,
+   "t1": 496.1,
+   "text": "The Bundestag's history page names the district hygiene inspectorate of",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 496.18,
+   "t1": 498.9,
+   "text": "Berlin as the body that ordered the closure,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 498.98,
+   "t1": 502.58,
+   "text": "and says the GDR Council of Ministers decided it.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 502.9,
+   "t1": 505.3,
+   "text": "Either way, the timing is plain.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 505.78,
+   "t1": 509.7,
+   "text": "Fourteen days later the GDR no longer existed,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 509.74,
+   "t1": 512.82,
+   "text": "and the closed palace on the Spree island passed,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 512.9,
+   "t1": 514.98,
+   "text": "with everything else the state had owned,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 515.1,
+   "t1": 517.62,
+   "text": "into the hands of a united Germany.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 518.14,
+   "t1": 521.26,
+   "text": "After the closure the building stood empty while",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 521.34,
+   "t1": 523.74,
+   "text": "the argument about its future began.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 524.06,
+   "t1": 530.22,
+   "text": "On 21 November 1997 the PDS politicians Gregor Gysi and Frederik",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 530.3,
+   "t1": 535.94,
+   "text": "Over unfurled a banner from the roof, reading Stoppt den Palast Abriß,",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 536.14,
+   "t1": 540.06,
+   "text": "against the demolition work and for asbestos removal,",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 540.1,
+   "t1": 542.54,
+   "text": "the German Historical Museum records.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 542.86,
+   "t1": 545.82,
+   "text": "That protest shows that the question of what to do with",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 545.9,
+   "t1": 549.5,
+   "text": "the palace was open well before the decision that ended it.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 549.82,
+   "t1": 553.42,
+   "text": "It also shows that some people were defending the building years",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 553.5,
+   "t1": 556.14,
+   "text": "after the state that had built it had gone.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 556.66,
+   "t1": 561.94,
+   "text": "Removing the asbestos took years. The German Historical Museum dates",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 562.02,
+   "t1": 565.86,
+   "text": "the start of the clean-up to November 1998.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 565.94,
+   "t1": 570.74,
+   "text": "A Berliner Zeitung article of February 2006 says the work ran",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 570.9,
+   "t1": 573.94,
+   "text": "years late and cost twice the planned sum.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 574.5,
+   "t1": 578.02,
+   "text": "The Berlin state's political education portal says the building",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 578.1,
+   "t1": 581.54,
+   "text": "was stripped until only the steel frame remained.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 582.18,
+   "t1": 584.82,
+   "text": "That is what the clean-up meant in practice.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 585.38,
+   "t1": 587.62,
+   "text": "The plenary hall, the great hall,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 587.66,
+   "t1": 591.54,
+   "text": "the restaurants and the bowling alley were taken out with the poison.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 592.1,
+   "t1": 594.98,
+   "text": "What was left on the square was a dark shell of",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 595.06,
+   "t1": 598.42,
+   "text": "steel and glass, still the size of the palace,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 598.5,
+   "t1": 601.3,
+   "text": "with almost nothing of the palace inside it.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 601.82,
+   "t1": 605.34,
+   "text": "In the summer of 2002 the Bundestag voted to",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 605.46,
+   "t1": 608.62,
+   "text": "rebuild the Berlin Palace on the same ground,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 608.7,
+   "t1": 611.86,
+   "text": "and the new building was to house the Humboldt Forum.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 612.22,
+   "t1": 615.9,
+   "text": "The German History in Documents and Images database gives 4",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 615.9,
+   "t1": 620.22,
+   "text": "July 2002 as the day of the decision.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 620.26,
+   "t1": 625.58,
+   "text": "The Berlin state's political education portal says the asbestos-free shell of the",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 625.66,
+   "t1": 629.7,
+   "text": "Palace of the Republic was to give way to the Humboldt Forum.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 630.06,
+   "t1": 633.42,
+   "text": "So the decision was not only about the asbestos.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 633.66,
+   "t1": 637.02,
+   "text": "The Bundestag chose a rebuilt palace for the site,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 637.1,
+   "t1": 640.18,
+   "text": "and the building that stood there had to make room for it.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 640.46,
+   "t1": 643.26,
+   "text": "That is the plan that the later votes followed.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 643.78,
+   "t1": 649.34,
+   "text": "In November 2003 the Bundestag voted for the demolition of the palace.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 649.62,
+   "t1": 653.22,
+   "text": "The Bundesarchiv gives 2003 as the year,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 653.34,
+   "t1": 657.54,
+   "text": "and the committee recommendation behind the vote, dated 12 November 2003,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 657.58,
+   "t1": 661.78,
+   "text": "asked the federal government to put the demolition out",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 661.86,
+   "t1": 664.18,
+   "text": "to tender and to lay out a garden",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 664.26,
+   "t1": 666.78,
+   "text": "on the site until the new building came.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 667.06,
+   "t1": 670.1,
+   "text": "The Bundestag's own history page names 19 January",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 670.18,
+   "t1": 674.66,
+   "text": "2006 as the day it decided to demolish,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 674.74,
+   "t1": 676.74,
+   "text": "which is when it confirmed the plan and",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 676.9,
+   "t1": 679.42,
+   "text": "turned down the last motions against it.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 679.78,
+   "t1": 684.26,
+   "text": "So by the end of 2003 the order of events was set.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 684.5,
+   "t1": 686.9,
+   "text": "The new palace had been chosen first,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 686.98,
+   "t1": 689.14,
+   "text": "and the old one would have to make room.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 689.7,
+   "t1": 693.38,
+   "text": "But the empty shell was not quite finished with the city yet.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 693.9,
+   "t1": 697.26,
+   "text": "From 2003 the emptied shell found a new",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 697.42,
+   "t1": 700.62,
+   "text": "use as the Volkspalast, the people's palace.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 701.26,
+   "t1": 705.5,
+   "text": "The name went back to the 1973 plan for a public side,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 705.62,
+   "t1": 708.86,
+   "text": "which the Bundestag calls the Volkspalast concept.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 709.5,
+   "t1": 712.3,
+   "text": "A Berliner Zeitung article of 10 February 2006",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 712.38,
+   "t1": 717.26,
+   "text": "says that cultural use began in 2003,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 717.34,
+   "t1": 719.9,
+   "text": "and that by the end of 2005 about",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 720.06,
+   "t1": 725.18,
+   "text": "900 events had drawn more than 650,000 visitors.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 725.5,
+   "t1": 729.02,
+   "text": "Temporary cultural programmes filled the building with events.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 729.66,
+   "t1": 732.78,
+   "text": "The palace had become a place for the public again,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 732.86,
+   "t1": 734.9,
+   "text": "but only for the time it had left.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 735.18,
+   "t1": 737.74,
+   "text": "The demolition was already decided,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 737.78,
+   "t1": 741.18,
+   "text": "and the Volkspalast was a temporary use from the start.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 741.7,
+   "t1": 747.18,
+   "text": "On 19 January 2006 the Bundestag turned down motions to",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 747.22,
+   "t1": 750.34,
+   "text": "delay the demolition or to keep the building.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 750.66,
+   "t1": 753.7,
+   "text": "The Greens and the Left had tabled those motions,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 753.9,
+   "t1": 756.02,
+   "text": "according to Bundestag records of the time.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 756.66,
+   "t1": 759.38,
+   "text": "The Bundestag's history page gives the same date",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 759.46,
+   "t1": 761.86,
+   "text": "for its decision to demolish the building,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 761.94,
+   "t1": 764.34,
+   "text": "so the vote did two things at once.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 764.74,
+   "t1": 769.74,
+   "text": "It confirmed the demolition, and it rejected the motions to stop it.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 770.18,
+   "t1": 772.58,
+   "text": "For the people who wanted the palace kept,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 772.74,
+   "t1": 775.22,
+   "text": "that was the end of the argument in parliament.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 775.78,
+   "t1": 779.42,
+   "text": "For the Volkspalast programme, it was the end of the road.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 779.7,
+   "t1": 782.1,
+   "text": "The machines arrived that same year,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 782.26,
+   "t1": 786.34,
+   "text": "and by the end of 2008 the last remains were gone.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 786.86,
+   "t1": 791.34,
+   "text": "Demolition ran from 2006 until the end of 2008,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 791.58,
+   "t1": 793.26,
+   "text": "according to the Bundesarchiv.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 793.74,
+   "t1": 797.98,
+   "text": "When the demolition machines reached Berlin-Mitte in 2006,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 798.06,
+   "t1": 800.86,
+   "text": "the building had been gutted and had stood empty for",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 800.94,
+   "t1": 804.22,
+   "text": "a long time, according to the entwicklungsstadt article.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 804.78,
+   "t1": 808.3,
+   "text": "The German History in Documents and Images database puts",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 808.38,
+   "t1": 813.9,
+   "text": "the demolition between January 2006 and December 2008.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 813.94,
+   "t1": 816.78,
+   "text": "A Bundestag photo caption dates the removal of",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 816.86,
+   "t1": 821.22,
+   "text": "the last remains to Monday, 1 December 2008.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 821.5,
+   "t1": 824.14,
+   "text": "The Berliner Zeitung says the demolition was put",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 824.22,
+   "t1": 826.46,
+   "text": "out to tender in 2005.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 826.94,
+   "t1": 830.94,
+   "text": "By the end of 2008 the Palace of the Republic was gone.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 831.5,
+   "t1": 833.82,
+   "text": "The start and end dates differ by a few",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 833.9,
+   "t1": 837.1,
+   "text": "weeks between the sources, but the years agree.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 837.62,
+   "t1": 839.46,
+   "text": "Put the dates side by side.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 839.54,
+   "t1": 843.54,
+   "text": "Asbestos closed the palace in 1990.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 843.62,
+   "t1": 848.14,
+   "text": "In 2002 the Bundestag chose to rebuild the old palace as the",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 848.18,
+   "t1": 852.9,
+   "text": "Humboldt Forum, in 2003 it voted for demolition,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 853.02,
+   "t1": 857.74,
+   "text": "and in January 2006 it refused the motions to stop it.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 858.02,
+   "t1": 861.86,
+   "text": "The 2002 vote was about what should stand on the square,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 861.94,
+   "t1": 865.3,
+   "text": "not about asbestos. The sources do not show,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 865.38,
+   "t1": 867.94,
+   "text": "in any detail, how the cost of cleaning the",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 868.02,
+   "t1": 871.06,
+   "text": "frame was weighed against tearing the building down.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 871.3,
+   "t1": 875.78,
+   "text": "Even the body that ordered the 1990 closure is disputed, so the",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 875.86,
+   "t1": 880.1,
+   "text": "chain of decisions is harder to read than the dates suggest.",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 880.22,
+   "t1": 883.78,
+   "text": "So was asbestos really the reason for the demolition,",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 883.94,
+   "t1": 886.58,
+   "text": "or was it the argument that worked best?",
+   "kind": "story",
+   "para": 18,
+   "part": "p18"
+  },
+  {
+   "t0": 887.7,
+   "t1": 891.22,
+   "text": "Yusuf again, one more thing before the story goes on.",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 891.46,
+   "t1": 893.3,
+   "text": "If you can't join me in person,",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 893.42,
+   "t1": 895.86,
+   "text": "my audio walks take you along the Berlin Wall at",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 895.94,
+   "t1": 899.14,
+   "text": "Bernauer Straße and through the medieval old town,",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 899.22,
+   "t1": 901.38,
+   "text": "at your own pace, on your phone.",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 901.42,
+   "t1": 903.62,
+   "text": "They're at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 19,
+   "part": "[[SPOT-B]]",
+   "display": "They're at walkofberlin.com."
+  },
+  {
+   "t0": 904.78,
+   "t1": 908.54,
+   "text": "The architect Wolf-Rüdiger Eisentraut was part of a team",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 908.58,
+   "t1": 911.74,
+   "text": "of architects under Heinz Graffunder on the palace.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 912.46,
+   "t1": 916.14,
+   "text": "In a dpa report from 6 May 2024,",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 916.22,
+   "t1": 919.82,
+   "text": "carried by Nordkurier, he told the Berliner Zeitung that",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 919.9,
+   "t1": 923.9,
+   "text": "the demolition was a cultural and environmental mistake.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 924.22,
+   "t1": 928.14,
+   "text": "He said that asbestos was not a reason to demolish the building,",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 928.26,
+   "t1": 931.02,
+   "text": "but that it offered a convenient argument.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 931.34,
+   "t1": 935.9,
+   "text": "He also said that the whole structure could have been made asbestos-free,",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 935.94,
+   "t1": 939.94,
+   "text": "and that the demolition had been politically intended from the start.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 940.3,
+   "t1": 943.9,
+   "text": "Those are his claims, and the article does not test them.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 944.42,
+   "t1": 947.86,
+   "text": "The people who backed the demolition had their own reasons,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 947.98,
+   "t1": 951.26,
+   "text": "and they deserve to be heard as fairly as the critics.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 951.54,
+   "t1": 956.18,
+   "text": "The asbestos was real, and it led to the closure in 1990.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 956.26,
+   "t1": 960.5,
+   "text": "The Bundestag had decided in 2002, by a majority,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 960.58,
+   "t1": 963.94,
+   "text": "to rebuild the old palace as the Humboldt Forum,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 964.02,
+   "t1": 967.86,
+   "text": "and that decision was in place long before the 2006 vote.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 968.34,
+   "t1": 971.3,
+   "text": "For its supporters, the new building brought back the",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 971.58,
+   "t1": 974.1,
+   "text": "historic centre of the city around the square.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 974.58,
+   "t1": 977.46,
+   "text": "Whether those reasons outweighed the case for keeping the",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 977.54,
+   "t1": 980.94,
+   "text": "palace is a judgement people still disagree about.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 981.22,
+   "t1": 983.7,
+   "text": "This story will not settle it for you.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 983.74,
+   "t1": 986.58,
+   "text": "It can only put both sides next to each other.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 987.1,
+   "t1": 991.9,
+   "text": "For many former GDR citizens, the demolition was a painful sign",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 991.98,
+   "t1": 995.58,
+   "text": "of how the Federal Republic dealt with the GDR's legacy.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 996.22,
+   "t1": 1000.78,
+   "text": "A 2026 article on the Berlin state's political education portal,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1000.98,
+   "t1": 1005.5,
+   "text": "dated 23 April 2026, describes that view,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1005.7,
+   "t1": 1007.5,
+   "text": "without naming the people who hold it.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1008.22,
+   "t1": 1011.1,
+   "text": "The building was also used by many people,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1011.18,
+   "t1": 1013.66,
+   "text": "not only by the parliament and the party,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1013.74,
+   "t1": 1017.58,
+   "text": "and the Volkspalast years show how wide that use was.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1017.9,
+   "t1": 1021.54,
+   "text": "The article does not say how many people share that view.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1021.82,
+   "t1": 1024.46,
+   "text": "The debate about the palace is still open,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1024.54,
+   "t1": 1026.94,
+   "text": "and it is worth hearing both sides.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1027.46,
+   "t1": 1030.58,
+   "text": "On the same ground now stands the Humboldt Forum.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1031.06,
+   "t1": 1033.62,
+   "text": "It opened digitally on 16 December 2020,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1033.74,
+   "t1": 1036.74,
+   "text": "and the first parts of the building opened",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1036.78,
+   "t1": 1040.66,
+   "text": "to visitors in person on 20 July 2021.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1041.14,
+   "t1": 1044.1,
+   "text": "Its home is the rebuilt Berlin Palace,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1044.18,
+   "t1": 1047.94,
+   "text": "which a 2026 state portal calls a Nachbau,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1047.98,
+   "t1": 1050.42,
+   "text": "a reconstruction, of the old palace.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1051.14,
+   "t1": 1054.98,
+   "text": "Three of its outer walls carry copies of the baroque facades,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1055.06,
+   "t1": 1059.02,
+   "text": "the same facades the Bundestag voted for in 2002.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1059.3,
+   "t1": 1063.78,
+   "text": "According to the Bundesarchiv, the palace of the 1970s stood on the",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1063.86,
+   "t1": 1068.1,
+   "text": "former site of the Stadtschloss that was blown up in 1950.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1068.18,
+   "t1": 1072.02,
+   "text": "So this ground has carried three buildings: the old palace,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1072.06,
+   "t1": 1075.38,
+   "text": "the Palace of the Republic and the reconstruction.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1075.7,
+   "t1": 1078.5,
+   "text": "Standing on it, you see only the newest.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1078.54,
+   "t1": 1082.42,
+   "text": "The palace in between is in the history you can find inside.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1082.94,
+   "t1": 1084.78,
+   "text": "Inside the Humboldt Forum,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1084.82,
+   "t1": 1088.14,
+   "text": "the story of the Palace of the Republic is told in part.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1088.62,
+   "t1": 1092.62,
+   "text": "A Humboldt Forum event page, now listed as past,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1092.7,
+   "t1": 1095.74,
+   "text": "promised the palace's legendary ceiling lights,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1095.82,
+   "t1": 1100.26,
+   "text": "and its photo caption refers to original lamps from the palace.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1100.54,
+   "t1": 1103.98,
+   "text": "The caption credits the photograph to the Stadtmuseum Berlin.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1104.46,
+   "t1": 1105.82,
+   "text": "That event is over,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1105.9,
+   "t1": 1109.74,
+   "text": "so check the museum's current programme before you go looking for them.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1109.98,
+   "t1": 1112.14,
+   "text": "The lamps link back to the nickname,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1112.26,
+   "t1": 1114.46,
+   "text": "which came from the lighting of the palace.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1114.7,
+   "t1": 1117.42,
+   "text": "Knowing the history changes what you notice when",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1117.5,
+   "t1": 1118.94,
+   "text": "you walk through the building.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1119.46,
+   "t1": 1122.98,
+   "text": "Outside, very little on the square recalls the Palace of",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1123.02,
+   "t1": 1127.54,
+   "text": "the Republic directly. The entwicklungsstadt article says almost",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1127.7,
+   "t1": 1130.5,
+   "text": "nothing on the Schlossplatz now points to it.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1130.82,
+   "t1": 1134.58,
+   "text": "The palace of the 1970s was built on the same site that",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1134.62,
+   "t1": 1138.98,
+   "text": "the 1950 blast had cleared, according to the Bundesarchiv,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1139.06,
+   "t1": 1142.18,
+   "text": "and the rebuilt palace now covers that site again.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1142.82,
+   "t1": 1144.26,
+   "text": "So the place to look for the",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1144.34,
+   "t1": 1146.9,
+   "text": "palace is not on the paving stones.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1147.38,
+   "t1": 1150.42,
+   "text": "If you want to find it, go inside, and look for",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1150.5,
+   "t1": 1153.94,
+   "text": "what the museum still shows about the building that stood here.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1154.5,
+   "t1": 1157.22,
+   "text": "The ground is the same, but the palace standing on",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1157.3,
+   "t1": 1160.42,
+   "text": "it now is not the one that was taken down.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1160.94,
+   "t1": 1164.14,
+   "text": "A short walk away is the Marx-Engels-Forum,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1164.22,
+   "t1": 1167.38,
+   "text": "the site of the bronze figures of Marx and Engels.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1167.66,
+   "t1": 1174.3,
+   "text": "A 2022 notice from the state heritage office, dated 27 July 2022,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1174.38,
+   "t1": 1178.06,
+   "text": "says the group sits on a central axis between the former site",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1178.14,
+   "t1": 1181.26,
+   "text": "of the Palace of the Republic and the TV Tower,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1181.34,
+   "t1": 1184.46,
+   "text": "facing the tower. The same notice said the group",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1184.54,
+   "t1": 1187.5,
+   "text": "was about to return to its original site,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1187.58,
+   "t1": 1190.66,
+   "text": "so check where the figures stand before you go.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1191.02,
+   "t1": 1193.42,
+   "text": "Standing near the group gives you a second view",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1193.46,
+   "t1": 1196.38,
+   "text": "of the same ground. The palace is the part",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1196.46,
+   "t1": 1198.94,
+   "text": "of that line you can no longer stand in.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1199.46,
+   "t1": 1201.7,
+   "text": "If you want one place to stand,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1201.78,
+   "t1": 1205.62,
+   "text": "go to the Schlossplatz in front of the Humboldt Forum's facade.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1205.94,
+   "t1": 1207.78,
+   "text": "Stand where the palace stood,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1207.86,
+   "t1": 1210.02,
+   "text": "and look at the building you see now.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1210.34,
+   "t1": 1213.94,
+   "text": "Then remember the lamps that gave the palace its nickname,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1214.02,
+   "t1": 1216.1,
+   "text": "the parliament in the plenary hall,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1216.14,
+   "t1": 1218.9,
+   "text": "and the steel frame that was left at the end.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1219.22,
+   "t1": 1222.1,
+   "text": "Think about the people who came for the bowling alley and the",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1222.18,
+   "t1": 1224.66,
+   "text": "beer and wine bar on the Spree side,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1224.7,
+   "t1": 1228.74,
+   "text": "the part of the palace open to the public during parliamentary sessions.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1229.06,
+   "t1": 1233.14,
+   "text": "What is left today is a rebuilt palace on the same ground,",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1233.22,
+   "t1": 1235.14,
+   "text": "and a debate about what the Palace of",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1235.18,
+   "t1": 1238.02,
+   "text": "the Republic meant that is still going on.",
+   "kind": "story",
+   "para": 27,
+   "part": "p26"
+  },
+  {
+   "t0": 1239.22,
+   "t1": 1240.7,
+   "text": "That's this week's story.",
+   "kind": "spot",
+   "para": 28,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1240.9,
+   "t1": 1244.02,
+   "text": "I'm Yusuf, and if you want to stand where it happened,",
+   "kind": "spot",
+   "para": 28,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1244.1,
+   "t1": 1247.9,
+   "text": "my walks and audio walks are at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 28,
+   "part": "[[SPOT-C]]",
+   "display": "my walks and audio walks are at walkofberlin.com."
+  },
+  {
+   "t0": 1248.18,
+   "t1": 1250.42,
+   "text": "Next week, another Berlin story.",
+   "kind": "spot",
+   "para": 28,
+   "part": "[[SPOT-C]]"
+  }
+ ]
+}
