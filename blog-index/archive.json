@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-18T07:31:22.638Z",
+  "updatedAt": "2026-12-18T10:09:51.412Z",
   "source": "Wix Blog API",
-  "totalPosts": 505,
+  "totalPosts": 506,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "S-Bahn Arches Berlin: Walking Under the Viaduct From Alexanderplatz to Hackescher Markt",
+      "slug": "s-bahn-arches-berlin",
+      "path": "/post/s-bahn-arches-berlin",
+      "url": "https://www.berlinwalk.com/post/s-bahn-arches-berlin",
+      "excerpt": "The brick S-Bahn arches from Alexanderplatz to Hackescher Markt sit on a filled-in moat. Why the line curves, what is in the arches and which side to walk.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "5 min read",
+      "publishedDate": "2026-12-18T10:05:16.310Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_ba9b9e83062a4e8b8bf4e720455bd5cc~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-arches-beer-garden-hackescher-markt.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_ba9b9e83062a4e8b8bf4e720455bd5cc~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-arches-beer-garden-hackescher-markt.jpg",
+      "alt": "Cafe tables under striped umbrellas in front of the red brick arches of Hackescher Markt station, with the TV tower rising behind it under a blue sky.",
+      "relatedToolSlug": "stadtbahn-arch-walk"
+    },
     {
       "title": "The Palace That Was Switched Off: Where It Happened, Episode 11",
       "slug": "where-it-happened-palast-der-republik",
