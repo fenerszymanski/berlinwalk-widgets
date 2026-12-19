@@ -20183,5 +20183,28 @@
       "providerFirst": true
     },
     "apparelKind": "standalone-tee"
+  },
+  {
+    "id": "dl-dennewitzstrasse-blueprint",
+    "name": "Dennewitzstrasse Blueprint Printable Poster",
+    "place": "Dennewitzstrasse 2 · A section through the house",
+    "image": "dennewitzstrasse-blueprint-fullart.jpg",
+    "alt": "Architect-style blueprint section in thin white line work on dark Prussian blue: a multi-storey gabled house with chimney, stairs, doors and windows, a train on an elevated track with a closed arched bridge beside it, a steel truss bridge and bare trees at the right, and the DENNEWITZSTRASSE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The house, the passage, the two bridges and the train are my own interpretation as an architect-style blueprint section, and the proportions are simplified. It is not a measured drawing of the real building.</p><p>Place facts: <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09050371\">Berlin Denkmaldatenbank, Mietshaus Dennewitzstrasse 2</a>; mitteNdran, <a href=\"https://www.mittendran.de/strassen-im-kiez-nochmals-die-dennewitzstrasse/\">Straßen im Kiez: Nochmals in die Dennewitzstraße</a>; mitteNdran, <a href=\"https://www.mittendran.de/die-u-bahn-entlastungsstrecke-ueber-kurfuerstenstrasse/\">Die U-Bahn-Entlastungsstrecke über Kurfürstenstraße</a>; <a href=\"http://www.berliner-untergrundbahn.de/st-102.html\">berliner-untergrundbahn.de, Die Entlastungsstrecke</a>; <a href=\"https://mitvergnuegen.com/2023/berlin-hakt-nach-gleisdreieckpark-u-bahn-durch-haus/\">mitvergnügen, Hausdurchfahrt Dennewitzstraße 2, 2023</a>; <a href=\"https://kreuzberger-chronik.de/bibliothek/2016/april/strasse.html\">Kreuzberger Chronik, Die Tunnelhäuser in der Dennewitzstraße</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "dennewitzstrasse-blueprint-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "dennewitzstrasse-blueprint-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "b8fc3587-d968-48f4-b675-71ab253ee434"
   }
 ]
