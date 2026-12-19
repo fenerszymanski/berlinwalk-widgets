@@ -276,6 +276,12 @@ function attach(P,esc,designCards){
   const byId=new Map(rows.map(p=>[p.wixProductId,p]));
   return listingOrder.popular.map(k=>byId.get(k)).filter(p=>p&&p.source==='wix'&&p.fulfilment?.cartEligible);
  }
+ function tilePrice(store,p,de){
+  const print=p.categoryIds?.includes('print')&&p.requiresOptions;
+  if((print||p.id==='berlin-tree-poster')&&store.d2cardNative(p)?.listingPricePending)return de?'Optionen ansehen':'View options';
+  const from=print||p.id.startsWith('pr-')||['ys','ys1979','my-line','berlin-tree-poster'].includes(p.id);
+  return (from?(de?'Ab ':'From '):'')+cityFmt(p.priceCents,de);
+ }
  function pickedTile(store,p,de,kind){
   const t=(en,ger)=>de?ger:en;
   const station=bhStops.find(n=>p.id.endsWith('-zurueckbleiben-'+n.toLowerCase()));
@@ -284,7 +290,7 @@ function attach(P,esc,designCards){
   const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',[ringId]:'alltag-ring-0.jpg'};
   const src=cover[p.id]?asset('assets/'+cover[p.id]):store.productMedia(p.cardPhoto?.image||p.image);
   const pic=bhPhotos[p.id]?bhPhoto(p.id):'<img alt="" decoding="async" loading="lazy" src="'+esc(src)+'">';
-  const price=(p.id.startsWith('pr-')||['ys','ys1979','my-line'].includes(p.id)?t('From ','Ab '):'')+cityFmt(p.priceCents,de);
+  const price=tilePrice(store,p,de);
   return '<a data-'+kind+'="'+esc(p.id)+'" href="'+esc(cityProductUrl(store,p))+'"><div class="'+(p.group==='apparel'?'rb-garment':'')+'">'+pic+'</div><strong>'+esc(label)+' <span aria-hidden="true">'+NE_ARROW_SVG()+'</span></strong><small class="price">'+price+'</small></a>';
  }
  function trending(store,rows,de){
@@ -602,7 +608,7 @@ function attach(P,esc,designCards){
   const landmarks=de?[['Deine erste Wohnung','Brandenburger Tor'],['Dein täglicher Arbeitsweg','Stadtrundfahrt'],['Dein Lieblingsspäti','Fernsehturm'],['Dein Kiez','Berliner Skyline'],['Deine Geschichte','Eine Sehenswürdigkeit']]:[['Your first apartment','Brandenburg Gate'],['Your daily commute','The sightseeing bus'],['Your favourite Späti','The TV Tower'],['Your neighbourhood','The city skyline'],['Your own story','A famous landmark']];
   const personal=[['ys','green',t('Your street in 1928','Deine Straße 1928')],['my-line','line','My Line'],['berlin-tree-poster','tree',t('Your Berlin Tree','Dein Berliner Baum')],['berlin-street-sign','sign',t('Your street sign','Dein Straßenschild')]].map(([id,img,label])=>{
    const p=find(id);if(!p)return '';
-   return '<a data-city-product="'+id+'" href="'+esc(cityProductUrl(this,p))+'"><div>'+cityImg(img)+'</div><strong>'+label+'</strong><small>'+cityFmt(p.priceCents,de)+'</small></a>';
+   return '<a data-city-product="'+id+'" href="'+esc(cityProductUrl(this,p))+'"><div>'+cityImg(img)+'</div><strong>'+label+'</strong><small>'+tilePrice(this,p,de)+'</small></a>';
   }).join('');
   // 19 Dec 2026: the theme chips sit right under the categories and start closed, so they work as a second menu and do not push the page down.
   if(this.homeTheme===undefined)this.homeTheme=null;
@@ -912,7 +918,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.shopbar=function(){const groups=this.d2groups(),product=this.skeletonRoute().mode!=='shop';return `${product?'':this.siteStrip()}<aside class="shopbar d2-bar bw-raw"><div class="wrap d2-bar-row"><a class="shopbar-home" aria-label="${esc(this.d2text('Store home'))}" href="${esc(this.storeHref())}">${STORE_LOGO}</a><button type="button" class="d2-browse" aria-expanded="false" aria-controls="d2-groups" data-d2-browse>${esc(this.d2text('Browse categories'))}</button><nav class="d2-groups${this.campaignGerman()?' d2-groups-de':''}" id="d2-groups" aria-label="${esc(this.d2text('Store categories'))}">${groups.map(g=>`<div class="d2-group"><button type="button" aria-expanded="false" aria-controls="d2-menu-${g.id}" data-d2-group="${g.id}">${g.id==='explore'?`<span class="d2-explore-wide">${esc(g.label)}</span><span class="d2-explore-compact">${esc(this.d2text('Explore'))}</span>`:esc(g.label)}</button><div class="d2-menu" id="d2-menu-${g.id}" hidden>${this.campaignGerman()&&g.id==='explore'?`<small class="d2-menu-note">${esc(this.d2text('All in English'))}</small>`:''}<a class="d2-all ci-menu" data-city-link="${esc(g.id)}" href="${esc(cityUrl(cityKeys.indexOf(g.id),this.campaignGerman()))}">${esc(g.label)} →</a><a href="${esc(g.href)}">${esc(g.allLabel)}</a>${g.items.map(i=>`<a href="${esc(i.href)}">${esc(i.label)}</a>`).join('')}</div></div>`).join('')}</nav><div class="d2-bar-search ${product?'d2-compact-search':''}">${this.d2search()}</div><button type="button" class="d2-search-toggle" data-d2-search-toggle aria-expanded="false" aria-label="${esc(this.d2text('Search the store'))}"><img src="${esc(asset('assets/design2/search.svg?v=1'))}" width="20" height="20" alt=""></button>${this.langSwitch()}<a class="cart-link" href="${esc(cartPageUrl(this.campaignGerman()))}"><span>${esc(this.d2text('Cart'))} (<span class="d2-cart-count">${this.cart?this.cart.count:'—'}</span>)</span></a></div></aside>`;};
  P.skeletonBar=function(){return this.shopbar();};
  P.d2cardNative=function(product){
-  return (this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null))?.find(row=>row.productId===product.wixProductId);
+  const row=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null))?.find(row=>row.productId===product.wixProductId);
+  return this.listingRow(row);
  };
  P.d2swatches=function(product,color,enabled){
   const colors=apparelCardColors(product,this.d2cardNative(product));

@@ -70,7 +70,7 @@
   const asset = value => {
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
-    if(value==='design2.js')return new URL(value+'?v=bc-capsule-20261219-v1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=listing-prices-20261219-v1',base).href;
     if(value==='storefront.css')return new URL(value+'?v=home-entry-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
     if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
@@ -126,7 +126,7 @@
       current.searchParams.set('v','review-focus-20261212-v1');
       return current.href;
     }
-    if(value==='design2.js')return new URL(value+'?v=bc-capsule-20261219-v1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=listing-prices-20261219-v1',base).href;
     if(value==='storefront.css')return new URL(value+'?v=home-entry-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js'].includes(value)) {
       const current = new URL(value, base);
@@ -837,7 +837,7 @@
     optionalJson('gift',asset('data/gift-week-202611.json'),{cache:'no-store'}),
     optionalJson('bf',asset('data/black-friday-202611.json'),{cache:'no-store'}),
     optionalJson('price',asset('data/price-snapshot-202611.json')),
-    // 18 Nov 2026 (Yusuf: "Bunu yapalım evet"): prices from our own catalogue copy while the Velo bridge is still silent (~7-8 s on phones). Loading view only; the first Velo answer replaces every number.
+    // 18 Nov 2026 (Yusuf: "Bunu yapalım evet"): prices from our own catalogue copy while the Velo bridge is still silent (~7-8 s on phones). The live catalogue takes precedence. See listingRow for missing variant detail.
     optionalJson('catalog',asset('data/catalog-snapshot.json')),
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js')).catch(()=>null):Promise.resolve(null),   // a failed design 2 load falls back to the current store
@@ -1046,7 +1046,9 @@
     }
     // Optional files that were still on their way when the box was first drawn (optionalJson): when one arrives, it is taken over here; the 1 s campaign timer and the next render show it.
     adoptLateData(mount) {
-      for(const [key,name] of [['priceSnapshot','price'],['catalogSnapshot','catalog'],['campaignConfig','gift'],['bfConfig','bf']])if(!this[key])lateOptional[name]?.then(value=>{if(value&&this.isConnected&&mount===this.mount&&!this[key]){this[key]=value;this.skeletonModel=null;if(!this.catalogue&&!this.revealed&&!this.hidden)this.render();}});
+      for(const [key,name] of [['priceSnapshot','price'],['catalogSnapshot','catalog'],['campaignConfig','gift'],['bfConfig','bf']])if(!this[key])lateOptional[name]?.then(value=>{if(value&&this.isConnected&&mount===this.mount&&!this[key]){this[key]=value;this.skeletonModel=null;
+        if(name==='catalog'&&this.model&&this.context?.mode==='shop'&&!this.hidden)this.buildModel();
+        else if(!this.catalogue&&!this.revealed&&!this.hidden)this.render();}});
     }
     async load(mount = this.mount) {
       const treeReady=this.loadTree().then(()=>{
@@ -1262,11 +1264,45 @@
       this.signalReady();
     }
     nativeProductRow(row) {
+      row=this.listingRow(row);
       const binding=this.bindings.find(item=>item.wixProductId===row.productId);
       return {id:row.productId,name:row.name,productType:binding?.nativeProductType,collectionIds:binding?.forceNativeCategoryIds?binding.nativeCategoryIds:row.collectionIds?.length?row.collectionIds:binding?.nativeCategoryIds,
         visible:true,stock:{inStock:row.inStock},priceData:{price:row.price,discountedPrice:row.discountedPrice,currency:row.currency},productPageUrl:url(row.productPageUrl),
         description:row.description,additionalInfoSections:row.additionalInfoSections,
         media:{mainMedia:{image:{url:row.mainMedia}}},productOptions:row.requiresOptions||row.directAddAllowed!==true?[{name:'Native options'}]:[]};
+    }
+    // The Wix minimum includes hidden and sold-out variants. Product pages supply
+    // live variants. Other listings may only have a product total, so supplement
+    // those from a matching, fresh Wix copy, for display only. Never change the
+    // bridge rows, populate the option picker, or send a price with a cart action.
+    listingRow(row) {
+      if(!row?.requiresOptions||row.visible===false||row.inStock!==true)return row;
+      const tree=row.productId==='1ee96867-9969-4bf4-ace5-8807b8b7362d';
+      let variants=row.variants,checkMinimum=false;
+      if(!Array.isArray(variants)||!variants.length){
+        if(this.catalogSnapshotUsable()){
+          if(this.listingCopy!==this.catalogSnapshot){
+            this.listingIndex=new Map(this.catalogSnapshot.products.map(p=>[p.productId,p]));
+            this.listingCopy=this.catalogSnapshot;
+          }
+          const copy=this.listingIndex.get(row.productId);
+          if(copy?.visible===true&&copy.inStock===true&&copy.currency===row.currency){
+            variants=copy.variants;
+            // The live listing can already exclude hidden options from its base.
+            // A differing copy may only confirm that price, never replace it.
+            checkMinimum=copy.price!==row.price||(copy.discountedPrice??copy.price)!==(row.discountedPrice??row.price);
+          }
+        }
+        if(!Array.isArray(variants)||!variants.length)return tree||row.posterOptions?{...row,listingPricePending:true}:row;
+      }
+      const prices=variants.filter(v=>v.visible===true&&v.inStock===true&&(!tree||
+        (v.choices?.Frame==='Natural wood'&&v.choices.Size==='30 x 40 cm'&&['Premium Matte','Fine Art'].includes(v.choices.Paper))))
+        .map(v=>v.discountedPrice??v.price).filter(n=>Number.isFinite(n)&&n>=0);
+      if(checkMinimum)return Math.min(...prices)===(row.discountedPrice??row.price)?row:
+        tree||row.posterOptions?{...row,listingPricePending:true}:row;
+      if(!prices.length)return {...row,inStock:false};
+      const minimum=Math.min(...prices);
+      return minimum===(row.discountedPrice??row.price)?row:{...row,discountedPrice:minimum};
     }
     unavailableProduct(id=this.context.productId) {
       if(!this.layer||!this.presentation||!this.bindings||PRODUCT_VIEW_ALIASES[id])return null;
@@ -1286,7 +1322,7 @@
         products.sort((a,b)=>this.presentation.findIndex(item=>item.id===a.id)-this.presentation.findIndex(item=>item.id===b.id));
         for(const product of products){if(this.isFreeExternal(product))continue;const c=this.campaign,ref=c?.entry(this.campaignConfig,product);if(product.source==='external'&&ref&&c.active(this.campaignConfig,c.systemOf(product))){product.priceCents=c.saleCents(Math.round(ref.price*100));}if(ref&&(product.source==='wix'?this.campaignNativeOn(product.wixProductId):c.active(this.campaignConfig,c.systemOf(product)))){const target=new URL(product.productUrl);target.searchParams.set('utm_source','store');target.searchParams.set('utm_campaign','gift-week-202611');target.searchParams.set('utm_content','store-card-'+product.id);product.productUrl=target.href;}}
         this.model=this.layer.createCatalogModel(products,this.definitions);
-        for(const product of this.model.products){const native=this.catalogue.products.find(row=>row.productId===product.wixProductId);product.priceLabel=this.isFreeExternal(product)?(this.campaignGerman()?'Kostenlos':'Free'):money(native?native.currency:product.currency,native?(native.discountedPrice??native.price):product.priceCents/100);if(!this.isFreeExternal(product)&&(((product.wixProductId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||native?.posterOptions)&&native?.requiresOptions)||product.priceFrom))product.priceLabel='From '+product.priceLabel;}
+        for(const product of this.model.products){const native=this.catalogue.products.find(row=>row.productId===product.wixProductId);product.priceLabel=this.isFreeExternal(product)?(this.campaignGerman()?'Kostenlos':'Free'):money(native?native.currency:product.currency,product.priceCents/100);if(!this.isFreeExternal(product)&&(((product.wixProductId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||native?.posterOptions)&&native?.requiresOptions)||product.priceFrom))product.priceLabel='From '+product.priceLabel;}
         if(this.productAlias()){if(!this.model.products.some(p=>p.wixProductId===this.productViewId())||!this.ysEntryAvailable()){this.showConfiguredFailure('CONFIGURATOR_UNAVAILABLE');return;}this.configuredFailure=false;}
         this.applyContextCategory();this.render();this.signalReady();this.checkSnapshotPrices();
       }catch(error){this.fail(error.message);}
@@ -1547,11 +1583,8 @@
       const c=this.campaign,ref=c?.entry(this.campaignConfig,product),enabled=!!(ref&&(product.source==='wix'?this.campaignNativeOn(product.wixProductId):c.active(this.campaignConfig,c.systemOf(product))));
       const regular=choices?c?.reference(this.campaignConfig,product.wixProductId,choices):ref?.price;
       if(ref&&Date.now()>=Date.parse(this.campaignConfig.end)&&Date.now()<Date.parse(this.campaignConfig.end)+7200000){/* only while Wix may still hold the sale price after the end (12 Nov 2026: unlimited, it kept showing 34,90 after the 1928 price fell to 29,90) */const original=choices?ref.variants?.find(v=>Object.keys(v.choices).every(k=>v.choices[k]===choices[k]))?.price:ref.originalPrice??ref.price;if(Number.isFinite(original))amount=original;}
-      if(amount===undefined&&['berlin-tree-poster','berlin-tree-framed'].includes(product.id)){
-        const stock=this.catalogue?.products?.find(row=>row.productId===product.wixProductId)?.variants||[];
-        const prices=stock.filter(row=>row.visible===true&&row.inStock===true&&(!row.choices?.Frame||row.choices.Frame==='Natural wood')).map(row=>row.discountedPrice??row.price).filter(Number.isFinite);
-        if(prices.length)amount=Math.min(...prices);
-      }
+      if(amount===undefined&&!choices&&product.categoryIds?.includes('print')&&this.d2cardNative?.(product)?.listingPricePending)
+        return this.campaignGerman()?'Optionen ansehen':'View options';
       if(amount===undefined)amount=product.priceCents/100;
       return c?c.priceHtml({amount,regular,lowest30:choices?regular:ref?.lowest30,currency:product.currency,de:this.campaignGerman(),enabled,from:!choices&&((product.requiresOptions&&product.source==='wix')||product.priceFrom)}):esc(product.priceLabel);
     }
@@ -2695,7 +2728,7 @@
     // The shared catalogue layer groups and orders the shelves. Its commercial fields are placeholders that only satisfy its validation; nothing from them is ever drawn.
     snapshotUsable() {return this.giftSnapshotUsable()||this.catalogSnapshotUsable();}
     snapshotRows() {return this.giftSnapshotUsable()?this.priceSnapshot.products:this.catalogSnapshotUsable()?this.catalogSnapshot.products:null;}
-    // Our own catalogue copy is drawn only in the loading view (buy buttons locked) and never during a sale window, whose prices follow their own rules.
+    // The copy can render a locked preview or supply missing variant detail on cards. Sales follow their own rules.
     catalogSnapshotFresh() {
       const s=this.catalogSnapshot,now=Date.now(),at=Date.parse(s?.generatedAt);
       return !!s&&s.schema===2&&s.kind==='catalog-snapshot'&&Array.isArray(s.products)&&Number.isFinite(at)&&at<=now+300000&&now-at<=CATALOG_SNAPSHOT_MAX_AGE;
