@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=symbols-20261219-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=all-pages-20261130-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-multi-10pct-20261210-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=category-words-20261219-v1';
 import {matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=gifts-evergreen-20261215-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -44,7 +44,11 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 export const prepareDesign=shareSuccessful(async ()=>{
  const files=['recommendations.json','de-store.json','explore-images.json'];
- const data=files.map(file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'clubs-20261219-v2':'tree-shelves-20261204-v1'),import.meta.url)));
+ // English category browsing does not require the German product dictionary.
+ // Keep it for search, products, cart, German-only landings and all German URLs.
+ const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
+  &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
+ const data=files.map(file=>englishListing&&file==='de-store.json'?{}:earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'clubs-20261219-v2':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();

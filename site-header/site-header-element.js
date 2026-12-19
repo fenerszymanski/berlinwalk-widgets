@@ -270,7 +270,7 @@ const BW_HEADER_STORE_DESIGN2_EN = [
       },
       {
         "label": "Trip Planner",
-        "de": "Reiseplaner",
+        "de": "Reiseplaner (Englisch)",
         "href": "https://www.walkofberlin.com/berlin-trip-planner"
       },
       {
@@ -443,8 +443,8 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=audio"
       },
       {
-        "label": "Reiseplaner",
-        "de": "Reiseplaner",
+        "label": "Reiseplaner (Englisch)",
+        "de": "Reiseplaner (Englisch)",
         "href": "https://www.walkofberlin.com/de/berlin-trip-planner"
       },
       {
@@ -556,6 +556,12 @@ const bwHeaderGermanHref = href => {
 if(BW_HEADER_STORE_DESIGN2)BW_HEADER_LINKS.home=bwHeaderGermanHref(BW_HEADER_LINKS.home);
 const BW_HEADER_MENU_GROUPS = BW_HEADER_STORE_DESIGN2?['shop','walk','blog','tools'].map(key=>{
  const group=BW_HEADER_LEGACY_GROUPS.find(g=>g.key===key);
+ // German journal categories are topic filters, not translated Wix category slugs.
+ if(BW_HEADER_GERMAN&&key==='blog'){
+   const hub='https://www.walkofberlin.com/de/blog';
+   const topics=[['alltag','Alltag im Kiez'],['wohnen','Wohnen & Umzug'],['aemter','Ämter & Dokumente'],['verkehr','Verkehr'],['familie','Familie & Gesundheit'],['kultur','Kultur & Ausflüge'],['stadt','Berlin verstehen']];
+   return {...group,items:[{label:'Alle Beiträge',href:hub},...topics.map(([id,label])=>({label,href:hub+'?thema='+id}))]};
+ }
  return {...group,label:key==='shop'?'Store':BW_HEADER_GERMAN?(BW_HEADER_DE[group.label]||group.label):group.label,
  items:key==='shop'?group.items:group.items.map(i=>({...i,href:bwHeaderGermanHref(i.href),label:BW_HEADER_GERMAN?(BW_HEADER_DE[i.label]||i.label):i.label}))};
 }):BW_HEADER_LEGACY_GROUPS;
@@ -572,6 +578,9 @@ const bwHeaderMobileItems = group => group.items.map(item=>item.items?`<section 
 
 const BW_HEADER_INSTANCES = new Set();
 let BW_HEADER_ACTIVE_INSTANCE = null;
+// Wix may replace the server header just as a visitor opens a section.
+// Hand the open state to the replacement only within this document and URL.
+let pendingMobileMenu = null;
 let BW_HEADER_RECONCILE_FRAME = 0;
 let BW_HEADER_INSTANCE_SEQUENCE = 0;
 let BW_HEADER_SCROLL_LOCK_OWNER = null;
@@ -772,11 +781,32 @@ class BWHeaderElement extends HTMLElement {
     this._setupDropdown();
     this.querySelector('.bw-header-tour-link')?.addEventListener('click', event => bwHeaderNavigateTourLink(event, event.currentTarget));
     this._setupViewportMode();
+    const previousMenu=pendingMobileMenu;
+    pendingMobileMenu=null;
+    if(previousMenu && previousMenu.page===location.href && performance.now()-previousMenu.at<3000 &&
+       this._mobileMode && this._mobileOverlay){
+      this._setMobileOpen(true);
+      const overlay=this._mobileOverlay;
+      for(const section of overlay.querySelectorAll('details[data-bw-menu-group]')){
+        if(section.dataset.bwMenuGroup===previousMenu.group)section.open=true;
+      }
+      overlay.scrollTop=previousMenu.offset;
+      const focus=[...overlay.querySelectorAll('a,summary')].find(n=>previousMenu.focus &&
+        (n.href||n.parentElement.dataset.bwMenuGroup)===previousMenu.focus);
+      focus?.focus({preventScroll:true});
+    }
     this.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>bwHeaderNavigateLink(e,a)));
   }
 
   _deactivateRuntime() {
     if (!this._runtimeActive) return;
+    const mobile=this._mobileOverlay;
+    if(mobile?.classList.contains('bw-header-mobile-open')){
+      const active=mobile.contains(document.activeElement)?document.activeElement:null;
+      pendingMobileMenu={page:location.href,at:performance.now(),offset:mobile.scrollTop,
+        group:mobile.querySelector('details[open]')?.dataset.bwMenuGroup,
+        focus:active?.href||active?.parentElement?.dataset.bwMenuGroup};
+    }
     this._runtimeActive = false;
     if (this._setMobileOpen) this._setMobileOpen(false);
     if (this._scrollTargets && this._scrollHandler) {

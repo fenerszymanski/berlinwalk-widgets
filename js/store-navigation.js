@@ -144,7 +144,7 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
   ]},
   {id:'explore',label:'Explore Berlin',de:'Berlin entdecken',noteDe:'Alle auf Englisch',href:storeHref('audio'),items:[
     {label:'Audio walks',de:'Audiotouren',href:storeHref('audio')},
-    {label:'Trip Planner',de:'Reiseplaner',href:'https://walkofberlin.com/berlin-trip-planner'},
+    {label:'Trip Planner',de:'Reiseplaner (Englisch)',href:'https://walkofberlin.com/berlin-trip-planner'},
     {label:'Guides & photo missions',de:'Guides & Foto-Missionen',href:storeHref('guides')},
     {label:'Virtual tours & Night In',de:'Virtuelle Touren & Night In',href:storeHref('guides')+'&view=virtual'}
   ]}
@@ -180,3 +180,28 @@ export const STORE_INTROS = Object.freeze({
   'berlin-t-shirts':{lang:'en',text:"My Berlin T-shirts carry my own designs of the city: lines Berliners hear every day, like Mit Karte bitte, Zug fällt aus and Zurückbleiben bitte, and places like the Späti on the corner, Tempelhof, Teufelsberg, Schönhauser Allee and Berlin in Pink. Each design comes as a Classic or a Premium unisex T-shirt in S to 3XL, with the material for each colour on the product page. Every shirt is printed to order and ships to Germany, the UK, the US and the rest of the EU. The sayings are also on hoodies in my Berliner Sprüche collection."},
   'berlin-tote-bags':{lang:'en',text:"I put Berlin on these cotton tote bags: a lap of the Ringbahn, flea-market finds from Boxhagener Platz, the old runways at Tempelhofer Feld and the Fernsehturm, among others. Each design comes in its own colour, natural or black. I have the bags printed to order."}
 });
+
+// Both the first view and the live catalogue consume these records. Keep product
+// selection, ordering, format, pricing and links on the original records.
+const INTRO_DE=Object.freeze({
+  'berlin-mugs':'Dreh die Tasse ein Stück weiter und folge der gelben U-Bahn über die Oberbaumbrücke, den Marktständen oder der Biegung des Landwehrkanals. Ich lasse die Panoramen auf weiße Keramiktassen mit farbigem Henkel und farbiger Innenseite drucken. Jede Tasse fasst 325 ml und wird erst auf Bestellung bedruckt. Der Versand nach Deutschland, Großbritannien und in die USA ist kostenlos. In die übrigen EU-Länder kostet er 4,90 €.',
+  'berlin-hoodies':'Auf meinen Hoodies findest du Berliner Alltagssätze wie „Zurückbleiben bitte“, „Mit Karte bitte“ und „Zug fällt aus“. Andere Motive zeigen den Späti um die Ecke, Tempelhof, den Teufelsberg oder das Brandenburger Tor. Die Unisex-Hoodies gibt es in S bis 3XL. Die Materialangaben zur jeweiligen Farbe stehen auf der Produktseite. Ich lasse jeden Hoodie auf Bestellung bedrucken und nach Deutschland, Großbritannien, in die USA und in die übrige EU verschicken. In der Kollektion Berliner Sprüche findest du die Sätze auch auf T-Shirts.',
+  'berlin-t-shirts':'„Mit Karte bitte“, „Zug fällt aus“, „Zurückbleiben bitte“. Diese Sätze hörst du in Berlin jeden Tag. Für meine T-Shirts habe ich auch den Späti um die Ecke, Tempelhof, den Teufelsberg, die Schönhauser Allee und Berlin in Pink gestaltet. Du kannst zwischen Classic und Premium wählen, beide unisex in S bis 3XL. Das Material für jede Farbe steht auf der Produktseite. Jedes Shirt wird auf Bestellung bedruckt. Der Versand geht nach Deutschland, Großbritannien, in die USA und in die übrige EU. In der Kollektion Berliner Sprüche gibt es die Sätze auch auf Hoodies.',
+  'berlin-tote-bags':'Auf meine Baumwollbeutel habe ich unter anderem eine Runde mit der Ringbahn, Flohmarktfunde vom Boxhagener Platz, die alten Startbahnen auf dem Tempelhofer Feld und den Fernsehturm gezeichnet. Je nach Motiv ist der Stoff naturfarben oder schwarz. Ich lasse die Beutel auf Bestellung bedrucken.'
+});
+const UB_DE={
+  lang:'de',title:'Berliner U-Bahn-Poster mit Bahnhöfen und Linien',
+  text:'Am Kottbusser Tor fährt die gelbe U-Bahn vor den geschwungenen Balkonen des Neuen Kreuzberger Zentrums vorbei. Am Schlesischen Tor stehst du unter dem Viadukt und siehst weiter hinten den Bahnhofsturm. Auf dem Gleisdreieck-Poster ist der Zug auf der Stahlbrücke ganz nah. Ein anderes Motiv zeigt Kleinprofil und Großprofil im selben Maßstab. Das Geisterbahnhöfe-Poster erzählt von den nach dem 13. August 1961 geschlossenen Stationen unter Ost-Berlin. Auf dem Straßenbahnplan lässt sich noch heute der Verlauf der alten Grenze erahnen.\n\nDrei Motive zeigen Bahnhofsgebäude. In Dahlem-Dorf ist es das Reetdach der U3, am Nollendorfplatz die offene Stahlkuppel und am Wittenbergplatz die Halle mit dem grünen Dach. Auch die S-Bahn ist dabei, mit der langen Kurve auf den Backsteinbögen am Hackeschen Markt und dem Durchgang unter den Bögen am Savignyplatz.\n\nIch lasse die Poster auf Bestellung drucken und ohne Rahmen verschicken. Alle gibt es in 30 x 40 cm und 50 x 70 cm, den Straßenbahnplan und die Geisterbahnhöfe zusätzlich in 45 x 60 cm. Jedes Motiv kannst du auch als Datei zum Selbstdrucken kaufen. Ich würde mit dem Bahnhof anfangen, den du selbst oft nutzt, und die Maße vorher an deiner Wand ausprobieren.'
+};
+export function localizeCategories(nav,pathname,search=''){
+  if(!pathname.startsWith('/de/')&&new URLSearchParams(search).get('lang')!=='de')return nav;
+  const landings={...nav.STORE_LANDINGS};
+  const u='berlin-u-bahn-poster';
+  landings[u]={...landings[u],...UB_DE};
+  const gifts=landings['berlin-geschenke'];
+  for(const key of ['berlin-gifts','berlin-christmas-gifts']){
+    if(gifts&&landings[key])landings[key]={...landings[key],lang:'de',title:gifts.title,text:gifts.text,more:gifts.more,voucher:gifts.voucher};
+  }
+  const intros=Object.fromEntries(Object.entries(INTRO_DE).map(([key,text])=>[key,{lang:'de',text}]));
+  return {...nav,STORE_INTROS:{...nav.STORE_INTROS,...intros},STORE_LANDINGS:landings};
+}

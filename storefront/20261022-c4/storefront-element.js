@@ -68,9 +68,10 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if(value==='ys-de.js')return new URL(value+'?v=category-words-20261219-v1',base).href;
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
-    if(value==='design2.js')return new URL(value+'?v=category-details-20261219-v1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=category-entry-20261219-v2',base).href;
     if(value==='storefront.css')return new URL(value+'?v=category-details-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
     if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
@@ -126,7 +127,7 @@
       current.searchParams.set('v','review-focus-20261212-v1');
       return current.href;
     }
-    if(value==='design2.js')return new URL(value+'?v=category-details-20261219-v1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=category-entry-20261219-v2',base).href;
     if(value==='storefront.css')return new URL(value+'?v=category-details-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js'].includes(value)) {
       const current = new URL(value, base);
@@ -784,12 +785,20 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=category-words-20261219-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=release-20261219-v1'];
+  // The November discounts and their price override have ended. Keep the live catalog and its prices.
+  const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
+  const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
+    && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=clubs-20261219-v2','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
-    if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});}}}
+    if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if(englishListing&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});
+        // The separate Wix translation observer uses a clone of this response.
+        if(spec.startsWith('data/de-store.json')&&!globalThis.__bwStoreWords){
+          globalThis.__bwStoreWords=early[href].then(r=>r.ok?r.clone().json():null).catch(()=>null);
+        }}}}
   } catch {}
   // 30 Nov 2026 (all-pages2 start, point D). getResources below used to ask for its own modules and data files only after store-data.js had arrived: a second wave, 0.23 s after the first on a fast line and
   // seconds later behind a jammed one. They are asked for now, at the addresses asset() gives (so every ?v= key stays where it is). A module is preloaded; a data file is fetched once and handed to its one
@@ -810,8 +819,8 @@
     for (const name of ['catalog-layer.js', 'editorial-helpers.js', 'street-configurator.js', 'funnel.js', 'gift.js', 'gift-week.js', 'black-friday.js', ...(design2Enabled ? ['design2.js'] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = asset(name); document.head.append(link);}
     const startEarly = (href, init, limit) => {if (earlyStart[href]) return; earlyStart[href] = fetch(href, {...init, signal: AbortSignal.timeout(limit)}); earlyStart[href].catch(() => {});};
     for (const path of ['data/categories.json', 'data/presentation.json', 'data/native-bindings.json', 'data/external-products.json']) startEarly(startupHref(path), path === 'data/presentation.json' ? {cache: 'no-cache'} : undefined, 9000);
-    for (const path of ['data/gift-week-202611.json', 'data/black-friday-202611.json']) startEarly(asset(path), {cache: 'no-store'}, 25000);
-    for (const path of ['data/price-snapshot-202611.json', 'data/catalog-snapshot.json']) startEarly(asset(path), undefined, 25000);
+    if(!novemberOver)for (const path of ['data/gift-week-202611.json', 'data/black-friday-202611.json']) startEarly(asset(path), {cache: 'no-store'}, 25000);
+    for (const path of ['data/price-snapshot-202611.json', 'data/catalog-snapshot.json']) if(!novemberOver||path==='data/catalog-snapshot.json')startEarly(asset(path), undefined, 25000);
     if (!legacyGiftPresentation()) startEarly(SIZED_MEDIA_HREF, undefined, 25000);
   } catch {}
   async function importStoreModule(href) {
@@ -830,13 +839,13 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=gifts-evergreen-20261215-v1&rev=host-20261212',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=category-entry-20261219-v2',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
-    optionalJson('gift',asset('data/gift-week-202611.json'),{cache:'no-store'}),
-    optionalJson('bf',asset('data/black-friday-202611.json'),{cache:'no-store'}),
-    optionalJson('price',asset('data/price-snapshot-202611.json')),
+    novemberOver?null:optionalJson('gift',asset('data/gift-week-202611.json'),{cache:'no-store'}),
+    novemberOver?null:optionalJson('bf',asset('data/black-friday-202611.json'),{cache:'no-store'}),
+    novemberOver?null:optionalJson('price',asset('data/price-snapshot-202611.json')),
     // 18 Nov 2026 (Yusuf: "Bunu yapalım evet"): prices from our own catalogue copy while the Velo bridge is still silent (~7-8 s on phones). The live catalogue takes precedence. See listingRow for missing variant detail.
     optionalJson('catalog',asset('data/catalog-snapshot.json')),
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
@@ -1057,7 +1066,8 @@
       try {const [layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigationModule,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,design2,,signMod]=await (await getResources)();
         if(!this.isConnected || mount !== this.mount)return;
         if(design2){await (design2.prepareDesign?.() ?? design2.prepare);if(!this.isConnected || mount !== this.mount)return;design2.install(BWStorefront,{asset,esc,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab});this.setAttribute("design2","");}
-        const navigation=navigationModule?.STORE_LANDINGS_EXTRA?{...navigationModule,STORE_LANDINGS:Object.freeze(Object.fromEntries(Object.entries({...navigationModule.STORE_LANDINGS,...navigationModule.STORE_LANDINGS_EXTRA}).map(([slug,page])=>[slug,navigationModule.STORE_LANDINGS?.[slug]?{...navigationModule.STORE_LANDINGS[slug],...navigationModule.STORE_LANDINGS_EXTRA[slug]}:page])))}:navigationModule;   // 25 Nov 2026: landings added after the frozen legacy list (Berliner Sprüche); 28 Nov 2026: an entry for a legacy slug is merged field by field over the legacy entry (long text), never replaces it
+        const mergedNavigation=navigationModule?.STORE_LANDINGS_EXTRA?{...navigationModule,STORE_LANDINGS:Object.freeze(Object.fromEntries(Object.entries({...navigationModule.STORE_LANDINGS,...navigationModule.STORE_LANDINGS_EXTRA}).map(([slug,page])=>[slug,navigationModule.STORE_LANDINGS?.[slug]?{...navigationModule.STORE_LANDINGS[slug],...navigationModule.STORE_LANDINGS_EXTRA[slug]}:page])))}:navigationModule;   // 25 Nov 2026: landings added after the frozen legacy list (Berliner Sprüche); 28 Nov 2026: an entry for a legacy slug is merged field by field over the legacy entry (long text), never replaces it
+        const navigation=navigationModule.localizeCategories?.(mergedNavigation,location.pathname,location.search)||mergedNavigation;
         Object.assign(this,{layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigation,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,signMod});
         if(this.needsTreeEditor())this.treeFilesAt=performance.now();
         this.adoptLateData(mount);
@@ -1563,7 +1573,7 @@
     campaignGerman() {return this.landing?.lang==='de'||this.navigation?.STORE_LANDINGS?.[this.skeletonRoute().categorySlug]?.lang==='de'||new URLSearchParams(location.search).get('lang')==='de';}
     bfActive() {return this.bf?.bfActive(this.bfConfig)||false;}
     // The gift-week file can only switch a running campaign off; one day after its end nothing reads it any more (it was fetched with no-store every 15 s for as long as a page stayed open).
-    giftRefreshClosed() {const end=Date.parse(this.campaignConfig?.end);return Number.isFinite(end)&&Date.now()>=end+86400000;}
+    giftRefreshClosed() {if(Date.now()>=Date.parse('2026-12-02T00:00:00+01:00'))return true;const end=Date.parse(this.campaignConfig?.end);return Number.isFinite(end)&&Date.now()>=end+86400000;}
     campaignNativeOn(id) {const row=(this.catalogue?.products||(!this.catalogue?this.snapshotRows()||[]:[]))?.find(p=>p.productId===id),c=this.campaignConfig;return !!(c?.products?.[id]&&Date.now()>=Date.parse(c.start)&&Date.now()<Date.parse(c.end)&&row&&Math.round(row.discountedPrice*100)===Math.round(c.products[id].sale*100)&&Math.round(row.price*100)===Math.round(c.products[id].sale*100));}
     isFreeExternal(product) {return product.source==='external'&&product.approvedForShop===true&&product.priceCents===0;}
     campaignPrice(product,amount,choices) {
