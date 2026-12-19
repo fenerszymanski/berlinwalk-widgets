@@ -612,9 +612,10 @@ function attach(P,esc,designCards){
   }).join('');
   // 19 Dec 2026: the theme chips sit right under the categories and start closed, so they work as a second menu and do not push the page down.
   if(this.homeTheme===undefined)this.homeTheme=null;
+  // 19 Dec 2026 (Yusuf: "hero başlığı ne sattığımızı söylesin"): the heading names the three product groups; the old line was "Everyone has their own Berlin. Discover yours."
   return `<section class="ci-main d2-home-hero bw-raw" data-city-page="home">
    <picture><source media="(max-width:740px)" srcset="${esc(asset('assets/city-1217/mobile.webp'))}">${cityImg('hero',true)}</picture>
-   <div><h1>${t('Everyone has','Jeder hat sein')}<br>${t('their own Berlin.','eigenes Berlin.')}<br><em>${t('Discover yours.','Entdecke deins.')}</em></h1>${cityJump('ci-collection',t('Shop the collection','Kollektion entdecken'))}</div>
+   <div><h1>${t('Posters, clothing','Poster, Kleidung')}<br>${t('and gifts','und Geschenke')}<br><em>${t('for your Berlin.','für dein Berlin.')}</em></h1>${cityJump('ci-collection',t('Shop the collection','Kollektion entdecken'))}</div>
    </section>
    <div class="ci-page ci-home">
    <section id="ci-collection" class="ci-section ci-cats bw-raw"><h2 tabindex="-1">${t('Which Berlin is yours?','Welches Berlin ist deins?')}</h2><div class="ci-tiles">${cityCards(-1,de)}</div></section>
