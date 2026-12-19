@@ -2632,3 +2632,17 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  :host([design2]) .ci-home .home-themes{padding:0 var(--edge) 8vw}
  :host([design2]) .ci-home .home-themes #bw-theme-grid{margin-top:5vw}
 }
+/* 19 Dec 2026 (Yusuf: "eski sloganı tutalım, yeni yazdığımız alt kısımda açıklama olarak kalsın"; stock tram photo): the line under the slogan says what the store sells;
+   a soft shade keeps the white text readable on the brighter real photo. */
+:host([design2]) .ci-main.d2-home-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b1513d9 0%,#0b1513a6 32%,#0b151340 55%,#0b151300 72%)}
+:host([design2]) .ci-main.d2-home-hero .ci-sub{margin:.8vw 0 0;font:500 clamp(16px,1.6vw,28px)/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--paper);text-shadow:0 1px 6px #000a;max-width:32em;text-wrap:balance}
+:host([design2]) .ci-main.d2-home-hero .ci-sub + .ci-cta{margin-top:1.5vw}
+@media(min-width:741px){
+ :host([design2]) .ci-main.d2-home-hero h1{font-size:min(clamp(42px,6.25vw,124px),calc(var(--bw-hero-h)*.15))}
+ :host([design2]) .ci-main.d2-home-hero .ci-sub{font-size:min(clamp(16px,1.6vw,28px),calc(var(--bw-hero-h)*.052))}
+}
+@media(max-width:740px){
+ :host([design2]) .ci-main.d2-home-hero::after{background:linear-gradient(20deg,#0b1513f2 0%,#0b1513d0 45%,#0b151370 72%,#0b151300 94%)}
+ :host([design2]) .ci-main.d2-home-hero .ci-sub{margin-top:2.4vw;font-size:clamp(14px,3.9vw,18px)}
+ :host([design2]) .ci-main.d2-home-hero .ci-sub + .ci-cta{margin-top:3.6vw}
+}
