@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=symbols-20261219-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-zero-20261219-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=category-words-20261219-v1';
@@ -48,7 +48,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  // Keep it for search, products, cart, German-only landings and all German URLs.
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
- const data=files.map(file=>englishListing&&file==='de-store.json'?{}:earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'bezirke-20261219-v1':'tree-shelves-20261204-v1'),import.meta.url)));
+ const data=files.map(file=>englishListing&&file==='de-store.json'?{}:earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'review-zero-20261219-v1':'tree-shelves-20261204-v1'),import.meta.url)));
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
 });
 export const prepare=prepareDesign();
