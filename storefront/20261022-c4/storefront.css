@@ -2071,19 +2071,38 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) :is(.home-budget,.home-categories) :is(a,button):hover{border-color:var(--green);text-decoration:underline;text-underline-offset:3px}
 :host([design2]) :is(.home-budget,.home-categories,.home-faq,.bw-shop-trust) :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 /* Home only. A single set of product cards shares the existing grid. */
-:host([design2]) .home-themes{padding-block:8px 12px}
-:host([design2]) .home-themes #bw-theme-grid[hidden]{display:none}
-:host([design2]) .home-themes #bw-theme-title{margin:0}
-:host([design2]) .home-theme-options{display:flex;flex-wrap:wrap;gap:6px;padding-block:12px}
-:host([design2]) .home-theme-options button{min-height:44px;background:white;color:var(--green,#103e35);font:inherit;font-weight:600;cursor:pointer;border:1px solid currentColor;border-radius:24px;padding:8px 14px}
-:host([design2]) .home-theme-options button[aria-pressed=true]{background:var(--yellow,#ffda44);box-shadow:inset 0 0 0 1px currentColor}
-:host([design2]) .home-theme-options button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-:host([design2]) .home-themes .d2-card .card-copy .product-name{overflow-wrap:anywhere;hyphens:auto}
+:host([design2]) .home-themes{padding-block:8px 12px;scroll-margin-top:116px}
+:host([design2]) .home-themes [hidden]{display:none}
+:host([design2]) .home-themes #bw-theme-title{margin:0;min-width:0;text-wrap:balance}
+:host([design2]) .home-theme-head,:host([design2]) .home-theme-summary,:host([design2]) .home-theme-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+:host([design2]) .home-theme-head{flex-wrap:nowrap}
+:host([design2]) .home-theme-head .d2-sort select{color:var(--green);font-weight:600;background-color:white}
+:host([design2]) .home-theme-options{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+:host([design2]) .home-theme-options button,:host([design2]) .home-themes [data-theme-more]{min-height:44px;background:white;color:var(--green,#103e35);font:600 clamp(15px,1.15vw,19px)/1.2 'Space Grotesk',sans-serif;cursor:pointer;border:1px solid currentColor;border-radius:24px;padding:8px 16px}
+:host([design2]) .home-theme-options button[aria-pressed=true]{background:var(--yellow,#ffe600);color:var(--green);box-shadow:inset 0 0 0 1px currentColor}
+:host([design2]) .home-themes :is(button,select):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+:host([design2]) .home-theme-summary{margin-top:8px;border-bottom:1px solid #d6dacd;font-size:15px}
+:host([design2]) .home-theme-actions{justify-content:center;gap:12px 24px;padding-top:24px}
+:host([design2]) .home-themes :is([data-theme-reset],[data-theme-top]){background:none;border:none;color:var(--green);min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0 2px;font:600 15px/1.3 'Space Grotesk',sans-serif;cursor:pointer}
+:host([design2]) .home-themes [data-theme-more]{color:white;background:var(--green);border-color:var(--green);padding-inline:24px}
+:host([design2]) .home-themes .d2-card .card-copy :is(.product-name,.place,.type){overflow-wrap:anywhere;hyphens:auto}
 :host([design2]) .home-themes .d2-color-options{margin-right:0}
+/* A single format has a longer translated label than the Poster / Download pair. */
+:host([design2]) .home-themes .price>.d2-price-line,:host([design2]) .home-themes .price>.d2-price-line>.d2-price-label{display:block}
 :host([design2]) .home-themes .d2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(hover:hover){
+ :host([design2]) .home-theme-options button[aria-pressed=false]:hover{background:#edf4e6}
+ :host([design2]) .home-themes [data-theme-more]:hover{background:#123d18}
+}
+@media(max-width:1110px){
+ :host([design2]) .home-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:740px){
- :host([design2]) .home-theme-options button{font-size:14px;padding:6px 10px}
+ :host([design2]) .home-theme-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ :host([design2]) .home-theme-options button{font-size:14px;padding:6px}
  :host([design2]) .home-themes .d2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :host([design2]) .home-theme-summary,:host([design2]) .home-themes [data-theme-reset]{font-size:14px}
+ :host([design2]) .home-theme-actions{gap:4px 14px}
 }
 :host([design2]) .home-budget{padding-block:10px 28px}
 :host([design2]) .home-budget [role=group]{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}

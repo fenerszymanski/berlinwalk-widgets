@@ -138,3 +138,127 @@ export function nativeRecommendationEligible(row,{trustedBridge=false}={}) {
   ? (trustedBridge&&row.posterOptions===true)||row.variants?.some(v=>v.visible===true&&v.inStock===true&&Number.isFinite(v.price)&&v.price>=0)===true
   : row.directAddAllowed===true;
 }
+
+// Store home. Tag artwork, not sale SKUs, mutable descriptions or translated titles.
+// A word in a saying (e.g. "Ich verstehe nur Bahnhof") need not depict a station.
+// The first few picks order the preview only. Every matching offer stays reachable.
+const shortArtwork = {
+  wc:'world-clock', bu:'berlin-uhr', wt:'wasserturm', gs:'ghost-stations', tv:'tv-tower',
+  tm:'berlin-tram-map', bp:'bierpinsel', ok:'osman-kalin-treehouse', ca:'cafe-achteck',
+};
+export function themeArtwork(id) {
+  if(Object.hasOwn(shortArtwork,id))return shortArtwork[id];
+  return id.replace(/^ed-(?:digital|print)-\d+-|^(?:pr|dl|shirt|hoodie|mug|tote|baby-tee)-/,'')
+    .replace(/-(?:sf500|classic|premium|plakat|cubist|winter-2026)$/,'')
+    .replace(/^(ys(?:1979)?)-(?:framed|canvas)$/,'$1');
+}
+const topic=(key,en,de,first,art)=>({key,en,de,first:first.split(' '),art:new Set(art.trim().split(/\s+/))});
+export const HOME_THEMES=[
+  topic('bahn','Trains & buses','Bahn & Bus',
+    'my-line mug-zurueckbleiben-alexanderplatz shirt-nachtbus-0247-premium pr-gleisdreieck tote-ringbahn-in-or-out-red baby-tee-u-bahn',
+    `my-line zurueckbleiben-alexanderplatz zurueckbleiben-wittenbergplatz zurueckbleiben-kleistpark
+    zurueckbleiben-bitte zurueckbleiben-drei-punkte bitte-drei-punkte einsteigen-bitte weiterfahren-bitte zug-faellt-aus
+    u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
+    nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
+    u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching hauptbahnhof-winter-light
+    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor
+    hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
+    schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco`),
+  topic('imbiss','Spätis & snacks','Späti & Imbiss',
+    'shirt-doner-bear-eating-classic ed-print-04-spaeti tote-ein-bund-berlin mug-berliner-wochenmarkt baby-tee-kreuzberg-currywurst hoodie-currywurst-sf500',
+    `currywurst kreuzberg-currywurst doner-bear-queue doner-bear-eating spaeti berlin-after-dark-spaeti spaeti-nur-kurz
+    spaeti-social-club ein-bund-berlin berliner-wochenmarkt berlin-market-halls berlin-lebkuchen wegbier
+    mit-allem-bitte-vintage mit-allem-bitte-watercolour fuer-hier-oder-zum-mitnehmen-vintage fuer-hier-oder-zum-mitnehmen-watercolour`),
+  topic('kiez','Neighbourhoods','Kieze & Bezirke',
+    'pr-berlin-twelve-districts shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
+    `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
+    steglitz-zehlendorf tempelhof-schoeneberg neukoelln treptow-koepenick marzahn-hellersdorf lichtenberg reinickendorf
+    berlin-street-sign mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
+    kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
+    westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
+    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut
+    karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
+    havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
+    schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see`),
+  topic('natur','Parks & waterways','Parks & Wasser',
+    'ed-print-14-strandbad-wannsee tote-tempelhofer-feld shirt-mueggelsee-kayak-classic mug-landwehrkanal berlin-tree-poster baby-tee-mauerpark',
+    `tempelhof tempelhof-wind-club tempelhofer-feld tempelhofer-feld-gegenwind tempelhofer-feld-kites tiergarten
+    tiergarten-young-trees grunewald teufelsberg landwehrkanal landwehrkanal-feierabend feierabend-am-kanal
+    sommerabend-am-kanal wannsee wannsee-sailing strandbad-wannsee rummelsburger-bucht rummelsburg-heron pfaueninsel
+    havel-kingfisher havel-sunset tegeler-see mueggelsee-kayak mueggelsee-pier mueggelturm berlin-spree spree-art-deco
+    britzer-garten-map humboldthain gaerten-der-welt mauerpark mauerpark-seite-b rundlauf-im-park maerchenbrunnen
+    lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh`),
+  topic('alltag','Everyday Berlin','Alltag & Sprüche',
+    'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
+    `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
+    ach-so-vintage ach-so-watercolour alsooo-vintage alsooo-watercolour doch-doch-vintage doch-doch-watercolour
+    na-ja-vintage na-ja-watercolour nur-bar-vintage nur-bar-watercolour ich-habe-einen-termin-vintage ich-habe-einen-termin-watercolour
+    meine-hobbys-sind-lesen-und-schwimmen-vintage meine-hobbys-sind-lesen-und-schwimmen-watercolour
+    alles-in-butter-watercolour da-steppt-der-baer-watercolour das-ist-mir-wurst-watercolour die-nase-voll-watercolour
+    du-hast-einen-vogel-watercolour ich-glaub-mein-schwein-pfeift-watercolour ich-verstehe-nur-bahnhof-watercolour
+    schwein-gehabt-watercolour tomaten-auf-den-augen-watercolour fuer-hier-oder-zum-mitnehmen-vintage
+    fuer-hier-oder-zum-mitnehmen-watercolour mit-allem-bitte-vintage mit-allem-bitte-watercolour
+    berlin-balcony-gardening-club berlin-couch-transport-club berlin-leergut-orchestra schlange-stehen-racing-team
+    5-og-ohne-aufzug altbau-alpine-club berlin-apartment-queue a-window-in-berlin window courtyard berliner-tueren
+    berlin-0417 berlin-bei-nacht berliner-gehweg zwischen-den-steinen up-close berlin-gaslaterne berlin-litfass street-lights
+    pink berlin-in-pink cafe-achteck cafe-achteck-lamplight gift-bundle-santa-bear berlin-christmas-ornaments
+    twenty-four-windows wrapped-corner-shop spaeti`),
+  topic('geschichte','Sights & history','Orte & Geschichte',
+    'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
+    `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar
+    berlin-2027-printable-calendar berlin-landmarks-set-of-5 berlin-icons-set-of-3 berlin-east-west berliner-mauer
+    berliner-mauer-cyclist east-side-gallery checkpoint-charlie ghost-stations berlin-tram-map berlin-colln-1652
+    berlin-colln-1652-bauhaus muehlendamm-mills-map palast-der-republik red-castle-alexanderplatz schlossplatz-three-layers
+    brandenburg-gate brandenburger-tor brandenburger-tor-berlin berlin-368-m fernsehturm fernsehturm-sleigh tv-tower
+    oberbaumbruecke reichstag siegessaeule berliner-dom rotes-rathaus schloss-charlottenburg gedaechtniskirche
+    world-clock berlin-uhr wasserturm museumsinsel neues-museum bode-museum haus-der-kulturen-der-welt neue-nationalgalerie
+    philharmonie haus-des-lehrers olympiastadion gendarmenmarkt-winter-konzerthaus neptunbrunnen-on-ice marienkirche-cargo-bike
+    bierpinsel berlin-bierpinsel berolina-modernist berlin-brutalism berlin-bear berlin-bear-map berlin-bear-map-black
+    teufelsberg berlin-market-halls breite-strasse-market clayallee-outpost alexanderplatz-behrens-blocks dennewitzstrasse-blueprint
+    hufeisensiedlung hufeisensiedlung-horseshoe leipziger-platz-octagon osman-kalin-treehouse shell-haus-travertine
+    tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde`),
+];
+
+export const HOME_TYPES=[
+  ['personal','Personalised','Personalisiert'],['prints','Posters','Poster'],['files','Downloads','Downloads'],
+  ['tees','T-shirts','T-Shirts'],['hoodies','Hoodies','Hoodies'],['baby','Baby T-shirts','Babyshirts'],
+  ['mugs','Mugs','Tassen'],['totes','Tote bags','Stoffbeutel'],['calendar','Calendars','Kalender'],['vouchers','Gift vouchers','Gutscheine'],
+];
+export function homeType(p){
+  if(p.id==='gift-ys-poster'||p.id==='gift-ys-digital')return 'vouchers';
+  if(p.categoryIds?.includes('personalised'))return 'personal';
+  if(p.nativeProductType==='digital')return 'files';
+  if(p.categoryIds?.includes('calendar'))return 'calendar';
+  if(p.categoryIds?.includes('print'))return 'prints';
+  if(p.group==='berlin-mugs')return 'mugs';
+  if(p.apparelKind==='tote')return 'totes';
+  if(p.apparelKind==='baby-tee')return 'baby';
+  if(p.apparelKind==='hoodie')return 'hoodies';
+  if(p.categoryIds?.includes('clothing'))return 'tees';
+  return '';
+}
+
+// Input is the shop's verified, available pool. Keep shirt qualities grouped and
+// offer the file separately when shoppers explicitly ask for downloads.
+export function homeThemeView(products, selected, type) {
+  const byWix=new Map(products.map(p=>[p.wixProductId,p]));
+  const getTwin=p=>byWix.get(p.alternativeProductId)||null;
+  const byId=new Set(products.map(p=>p.id));
+  const rows=products.filter(p=>!(/^ys(1979)?-(framed|canvas)$/.test(p.id)&&byId.has(p.id.split('-')[0])))
+    .map(p=>({p,kind:homeType(p),art:themeArtwork(p.id)}));
+  const topic=HOME_THEMES.find(t=>t.key===selected);
+  const scope=topic?rows.filter(r=>topic.art.has(r.art)):rows;
+  // A saved choice can sell out or arrive before stock does. Keep it visible
+  // with a reset, never substitute another product type for an empty result.
+  const kind=HOME_TYPES.some(([k])=>k===type)?type:'';
+  const types=HOME_TYPES.filter(([k])=>k===kind||scope.some(r=>r.kind===k));
+  const matches=r=>kind?r.kind===kind:!(r.kind==='files'&&getTwin(r.p)?.nativeProductType==='physical');
+  const pool=rows.filter(matches);
+  const themes=HOME_THEMES.filter(t=>t===topic||pool.some(r=>t.art.has(r.art)));
+  const items=topic||kind?scope.filter(matches).map(r=>r.p):[];
+  if(topic){
+    const rank=p=>{const i=topic.first.indexOf(p.id);return i<0?topic.first.length:i;};
+    items.sort((a,b)=>rank(a)-rank(b));
+  }
+  return {themes,types,selected:topic?.key||null,type:kind,items,model:{products,getTwin,themeResults:true}};
+}

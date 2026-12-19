@@ -4,7 +4,7 @@ import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=category-words-20261219-v1';
-import {matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=gifts-evergreen-20261215-v1';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=theme-filters-20261219-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -128,7 +128,7 @@ export function install(Store,{asset,esc,STORE_LOGO,money,editionHref,isDigital,
  // home selection across that brief swap, never products or prices.
  let pendingHome;
  const rememberHome=store=>{
-  pendingHome={url:location.href,until:Date.now()+30000,group:store.fourGroup,theme:store.homeTheme};
+  pendingHome={url:location.href,until:Date.now()+30000,group:store.fourGroup,theme:store.homeTheme,type:store.homeType};
  };
  const homePendingLabel=de=>'<p class="home-await bw-raw" role="status">'+(de?'Produkte werden geladen…':'Loading products…')+'</p>';
  const cityKeys=['posters','clothing','gifts','explore'];
@@ -236,6 +236,13 @@ function attach(P,esc,designCards){
   return items(store,model).filter(p=>productOk(p,read));
  };
  const cityReady=store=>store.catalogue&&!store.d2Loading;
+ P.d2themeProducts=function(model){
+  // Use the same live Wix checks as the department pages, including their
+  // voucher offers. A disabled edition cannot become a design representative.
+  const eligible=items(this,model).filter(p=>p.source==='wix'&&p.fulfilment?.cartEligible===true&&
+   (p.approvedForShop===true||p.id==='gift-ys-poster'||p.id==='gift-ys-digital')&&productOk(p,r=>this.d2cardNative(r)));
+  return designCards(eligible,eligible);
+ };
  const cityFmt=(cents,de)=>new Intl.NumberFormat(de?'de-DE':'en-IE',{style:'currency',currency:'EUR'}).format(cents/100);
  const cityProductUrl=(store,p)=>store.d2href(evergreen(p.productUrl));
  const citySets=[
@@ -977,6 +984,13 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const ready=!this.d2Loading&&(!apparel||(product.priceCents>0&&/^https:\/\/[^/]+\/(?:de\/)?product-page\/[^/?#]+/.test(product.productUrl)));
   const color=apparelCardSelection(product,apparelSelections.get(product.id),this.d2cardNative(product));
   const p=this.d2product(ready&&product.apparelKind!=='baby-tee'?apparelCardProduct(product,color):product);
+  if(model?.themeResults){
+   // Compact translated catalogue names only on these cards. Keep canonical
+   // product titles, the translation lookup and the product page untouched.
+   const cleanName=s=>s?.replace(/\s*\u2014\s*|\s+\u2013\s+/g,', ');
+   p.name=cleanName(p.name.replace(/\.? (?:(?:Berlin )?Ceramic Mug|Keramiktasse) [\u2013-] 325 ml(?: \(11 oz\))?$/i,this.campaignGerman()?' Tasse':' mug'));
+   p.place=cleanName(p.place);
+  }
   const href=apparel&&!ready?'':editionHref(p.productUrl);
   const twin=poster?model?.getTwin(product):null;
   const typeLine=this.d2text(p.typeLine||'');
@@ -1362,66 +1376,156 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
    <div>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
    <p><a href="https://app.berlinwalk.com/store-terms-de">Shop-AGB</a> · <a href="https://app.berlinwalk.com/store-withdrawal-de">Widerrufsbelehrung</a></p></section>`;
  };
- // Editorial order only. Resolve stock, price and the product link from the current store.
- const HOME_THEMES=[
-  {"key":"bahn","en":"Berlin by train","de":"Bahnliebe","ids":["ac249468-9de5-4969-9ec3-fe70b98a97c1","3204f8c0-8537-4721-88a2-dff050aa0e3b","bcd6e352-e848-4202-8039-5965a9e33e9a","cdd7fbf3-2b1d-41de-84b3-d37beee82787","14f414a1-7cae-4004-955c-3ba08f5e677b","3f78879e-09ce-4abc-bca6-83cd8ed96ad0"]},
-  {"key":"imbiss","en":"Späti & street food","de":"Späti & Imbiss","ids":["7f911817-c413-4ab4-b925-b605ac1dc380","976e411d-bb30-44c1-a6f4-9d05f5f59e07","01eb3a93-8d93-41dd-a786-7d730bb2f976","422542a2-7e12-43ad-909a-bd2585508fa4","15fd3eb0-3dae-4a18-bae5-30288670e69c","90896b84-fa3a-42f2-8265-916ac810046b"]},
-  {"key":"feld","en":"Tempelhof & the parks","de":"Feld & Parks","ids":["762393af-4dac-43a8-b2b4-f3d257e9d4f6","ed545698-4cbc-41dc-8f0d-5fb0a335d70d","165ec826-3387-4b65-abb1-39ccd04e3ed5","21f3229c-4672-4a24-bc2a-055c0cb39174","76105947-bdd3-40fb-ab7f-e042501e8a5f","db5d95e1-c762-4da9-81e4-40e8e8b2a3d4"]},
-  {"key":"mein","en":"A place of your own","de":"Dein Berlin","ids":["8aaf5412-7f21-42c7-acfb-85dd8417d68c","923c7a4c-93fe-460a-8e53-1ef546906021","25bc8435-341a-4abf-8341-ca64dfbe1b75","1ee96867-9969-4bf4-ace5-8807b8b7362d","47769d05-a3fa-4e22-8b0b-ae9cd3cc67e3","63dbf359-73aa-4053-049d-f07048f1bc3d"]},
-  {"key":"kiez","en":"Your neighbourhood","de":"Dein Kiez","ids":["dc3c8b2c-852a-48ec-aa3f-fa3ad72686e1","422542a2-7e12-43ad-909a-bd2585508fa4","a54dd446-4abe-4f2f-9ebe-c3ecfc96bc31","69d12671-9896-46eb-acc8-8f398a1938c3","d22a506c-105c-49ef-88f6-2f3dcb8a734c","5ad8b924-c473-24a7-e68b-8b8a3e395b80"]},
-  {"key":"wasser","en":"Lakes & canals","de":"Am Wasser","ids":["4b78ef8c-c2b9-4c8c-a1b2-f70f2e9c0fb9","178ef370-8777-4478-81bf-acbf9b73eb23","b681965b-308b-445f-bb89-b16b08ebb8ca","1507157a-30bb-4ffd-90e5-25426a5e8266","9de4fc5c-cf8f-4560-aa4a-7c003b83776e","92b66616-e550-4fe2-b267-8193d0e63603"]},
-  {"key":"damals","en":"Berlin then & now","de":"Berlin damals und heute","ids":["9afb7ce0-2065-497d-8443-19d1147d687e","33104f0a-c50e-43d7-80cf-46bd31ff3e05","6b99c8cb-512d-4337-9680-e1396ad0c705","37456c3f-6153-4b4f-8f85-e760809bb5e1","6722fada-c4d9-4ac0-ab8a-6e2c6e911823","923c7a4c-93fe-460a-8e53-1ef546906021"]},
-  {"key":"kunst","en":"Berlin by design","de":"Kunst & Architektur","ids":["081d0dfb-3e49-4b27-8cd6-104dd88b695b","d395c2ae-ccf5-454d-a00f-33f1f06a16d5","3d965298-8d5b-42df-83d4-4d39203d7f22","1f7c1449-675e-4fd1-aeb9-32209ff26770","612f4241-e95e-4984-96b8-4ef48d9923ea","5dc473dc-a7ef-4703-befc-9a2926eeb4dd"]},
-  {"key":"familie","en":"Little Berliners","de":"Kleine Berliner","ids":["c25e83ee-a04b-45c3-9915-9dfb5346f29b","14f414a1-7cae-4004-955c-3ba08f5e677b","15fd3eb0-3dae-4a18-bae5-30288670e69c","976e411d-bb30-44c1-a6f4-9d05f5f59e07","21f3229c-4672-4a24-bc2a-055c0cb39174","165ec826-3387-4b65-abb1-39ccd04e3ed5"]},
-  {"key":"besuch","en":"A weekend in Berlin","de":"Berlin am Wochenende","ids":["54584152-d3f1-4197-86e0-1c4c99ba5ccf","d3837204-37f0-48c9-8e1a-7b8982673cb3","b1c7f33c-1070-4ad3-8fa4-42b8b0be058d","eb49d369-615f-4dcb-91d0-fcacae8214ca","69fabc6e-f2fb-e0e9-67dc-cef78cffc44d","8022f602-c244-954d-7744-b56ce8a9a71d"]}
- ];
- P.d2themeRows=function(model){
-  if(this.d2Loading||!this.catalogue||!model)return [];
-  const products=new Map(model.products.map(p=>[p.wixProductId,p]));
-  for(const o of this.d2giftOffers()){
-   const href=o.row.productPageUrl;
-   const productUrl=typeof href==='string'&&href.startsWith('/product-page/')?'https://www.walkofberlin.com'+href:href;
-   products.set(o.id,{...o.info,wixProductId:o.id,productUrl,priceCents:Math.round(o.price*100),
-    currency:o.row.currency,source:'wix',inStock:true,status:'available',action:'view',fulfilment:{cartEligible:true}});
+ // Shop by theme. Keep only the choice and the page size across Wix remounts.
+ const themePreview=6,themeStep=12;
+ P.d2themeView=function(model){
+  if(!this.catalogue||this.d2Loading||!model){
+   return {waiting:true,themes:HOME_THEMES,types:HOME_TYPES,selected:this.homeTheme,type:this.homeType,items:[]};
   }
-  const eligible=p=>{
-   if(!p||p.source!=='wix'||!p.image||p.enabled===false||p.status!=='available'||p.inStock!==true||!p.fulfilment?.cartEligible)return false;
-   const row=this.d2cardNative(p),price=row?.discountedPrice??row?.price;
-   return row?.visible!==false&&row?.inStock===true&&row.currency==='EUR'&&p.currency===row.currency&&Number.isFinite(price)&&price>0&&
-    Number.isSafeInteger(p.priceCents)&&p.priceCents>0&&/^https:\/\/(?:www\.)?walkofberlin\.com\/(?:de\/)?product-page\/[^/?#]+/.test(p.productUrl);
-  };
-  const line=model.products.find(p=>p.id==='my-line');
-  return HOME_THEMES.map(t=>{
-   const items=t.ids.map(id=>products.get(id)).filter(eligible);
-   if((t.key==='bahn'||t.key==='mein')&&eligible(line)&&!items.includes(line))items.unshift(line);
-   return {...t,items:items.slice(0,6)};
-  }).filter(t=>t.items.length);
+  return homeThemeView(this.d2themeProducts(model),this.homeTheme,this.homeType);
  };
  P.d2themeCards=function(theme){
+  const format=theme.type==='files'?'digital':theme.type==='prints'?'printed':'all';
   return theme.items.map(p=>this.card(p.id==='berlin-tree-poster'?this.d2treeCard(p):
-   p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p)).join('');
+   p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p,
+   false,format,theme.model)).join('');
  };
- P.d2homeThemes=function(model){
-  const waiting=!this.catalogue||this.d2Loading;
-  const themes=waiting?HOME_THEMES:this.d2themeRows(model);
-  if(!themes.length)return '';
-  const de=this.campaignGerman(),label=de?'Nach Thema stöbern':'Shop by theme',name=t=>esc(de?t.de:t.en);
-  const selected=themes.find(t=>t.key===this.homeTheme);
+ function themeCount(shown,total,de){
+  if(!total)return de?'Keine passenden Produkte':'No matching products';
+  if(shown===total)return total+' '+(de?(total===1?'Produkt':'Produkte'):(total===1?'product':'products'));
+  return de?`${shown} von ${total} Produkten`:`${shown} of ${total} products`;
+ }
+ const themeMore=(n,de)=>de?`${n} weitere anzeigen`:`Show ${n} more`;
+ P.d2homeThemes=function(model,view=this.d2themeView(model)){
+  const {waiting,themes,types,selected,type,items}=view;
+  if(!themes.length&&!selected&&!type)return '';
+  const de=this.campaignGerman(),label=de?'Nach Thema stöbern':'Shop by theme',open=!!(selected||type);
+  const total=items.length,shown=Math.min(total,this.homeLimit||themePreview),more=Math.min(themeStep,total-shown);
+  const cards=waiting?'':this.d2themeCards({...view,items:items.slice(0,shown)});
   return `<section class="wrap home-themes" aria-labelledby="bw-theme-title">
-   <h2 class="d2-section-title bw-raw" id="bw-theme-title">${label}</h2>
-   <div class="home-theme-options bw-raw" role="group" aria-labelledby="bw-theme-title">${themes.map(t=>`<button type="button" data-home-theme="${esc(t.key)}" aria-controls="bw-theme-grid" aria-pressed="${t===selected}">${name(t)}</button>`).join('')}</div>
-   <div id="bw-theme-grid" class="grid category-grid d2-grid"${selected?'':' hidden'}>${selected?(waiting?homePendingLabel(de):this.d2themeCards(selected)):''}</div>
+   <div class="home-theme-head bw-raw"><h2 class="d2-section-title" id="bw-theme-title" tabindex="-1">${label}</h2>
+    <label class="d2-sort"><select data-home-type aria-label="${de?'Produktart':'Product type'}" aria-controls="bw-theme-grid">
+     <option value="">${de?'Alle Produkte':'All products'}</option>
+     ${types.map(([key,en,dt])=>`<option value="${key}"${type===key?' selected':''}>${esc(de?dt:en)}</option>`).join('')}
+    </select></label>
+   </div>
+   <div class="home-theme-options bw-raw" role="group" aria-labelledby="bw-theme-title">${themes.map(t=>`<button type="button" data-home-theme="${t.key}" aria-controls="bw-theme-grid" aria-pressed="${t.key===selected}">${esc(de?t.de:t.en)}</button>`).join('')}</div>
+   <div class="home-theme-summary bw-raw"${open?'':' hidden'}>
+    <span role="status" aria-atomic="true">${open?(waiting?(de?'Produkte werden geladen…':'Loading products…'):themeCount(shown,total,de)):''}</span>
+    <button type="button" data-theme-reset>${de?'Filter löschen':'Clear filters'}</button>
+   </div>
+   <div id="bw-theme-grid" class="grid category-grid d2-grid"${shown?'':' hidden'}>${cards}</div>
+   <div class="home-theme-actions bw-raw"${shown?'':' hidden'}>
+    <button type="button" data-theme-more aria-controls="bw-theme-grid"${more?'':' hidden'}>${themeMore(more,de)}</button>
+    <button type="button" data-theme-top>${de?'Zurück zu den Filtern':'Back to filters'}</button>
+   </div>
   </section>`;
  };
+ function homeSelection(url,store){
+  for(const [key,value] of [['theme',store.homeTheme],['productType',store.homeType]]){
+   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+  }
+  return url;
+ }
+ function rememberThemePage(store,cardId){
+  // Wix replaces history.state on reload. Retain the filter keys, number of
+  // open cards and last visited card in this tab, never product or price data.
+  try{sessionStorage.setItem('bwHomeThemePage',JSON.stringify([store.homeTheme,store.homeType,store.homeLimit,cardId]));}catch{}
+ }
+ P.d2saveTheme=function(){
+  // Keep the filters shareable. Leave the Wix history state intact and do
+  // not rewrite the URL on every expansion of the grid.
+  const url=homeSelection(new URL(location.href),this);
+  try{sessionStorage.removeItem('bwHomeThemePage');}catch{}
+  try{if(url.href!==location.href)history.replaceState(history.state,'',url);}catch{}
+  for(const a of this.shadowRoot.querySelectorAll('.lang-switch a[href]')){
+   a.href=homeSelection(new URL(a.href),this).href;
+  }
+  if(!this.revealed)rememberHome(this);
+ };
+ P.d2filterTheme=function(button){
+  const section=button.closest('.home-themes');
+  if(!section)return;
+  this.homePositioned=true;
+  if(button.hasAttribute('data-theme-top')){
+   const target=section.querySelector('[data-home-theme][aria-pressed=true]')||section.querySelector('[data-home-type]');
+   target.focus({preventScroll:true});section.scrollIntoView({block:'start'});return;
+  }
+  if(button.hasAttribute('data-theme-more')){
+   const grid=section.querySelector('#bw-theme-grid'),view=this.d2themeView(this.model),start=grid.childElementCount;
+   const total=view.items.length,end=Math.min(total,start+themeStep),de=this.campaignGerman();
+   if(view.waiting||end<=start)return;
+   grid.insertAdjacentHTML('beforeend',this.d2themeCards({...view,items:view.items.slice(start,end)}));
+   this.homeLimit=end;
+   rememberThemePage(this);
+   section.querySelector('[role=status]').textContent=themeCount(end,total,de);
+   button.hidden=end===total;
+   if(!button.hidden)button.textContent=themeMore(Math.min(themeStep,total-end),de);
+   grid.children[start]?.querySelector('a[href]')?.focus({preventScroll:true});
+   return;
+  }
+  const select=button.hasAttribute('data-home-type'),reset=button.hasAttribute('data-theme-reset');
+  if(reset){this.homeTheme=null;this.homeType='';}
+  else if(select)this.homeType=button.value;
+  else this.homeTheme=this.homeTheme===button.dataset.homeTheme?null:button.dataset.homeTheme;
+  this.homeLimit=themePreview;
+  this.d2saveTheme();
+  const temp=document.createElement('template');
+  temp.innerHTML=this.d2homeThemes(this.model);
+  const next=temp.content.firstElementChild;
+  if(!next){section.remove();return;}
+  // Keep the live region mounted, so assistive technology hears count changes.
+  const summary=section.querySelector('.home-theme-summary');
+  for(const part of ['.home-theme-head','.home-theme-options','#bw-theme-grid','.home-theme-actions']){
+   const current=section.querySelector(part),replacement=next.querySelector(part);
+   if(select&&part==='.home-theme-head'&&current.querySelector('select').length===replacement.querySelector('select').length)continue;
+   current.replaceWith(replacement);
+  }
+  summary.hidden=next.querySelector('.home-theme-summary').hidden;
+  summary.querySelector('[role=status]').textContent=next.querySelector('[role=status]').textContent;
+  const focus=reset?'#bw-theme-title':select?'[data-home-type]':'[data-home-theme="'+button.dataset.homeTheme+'"]';
+  section.querySelector(focus)?.focus({preventScroll:true});
+  // A tap at the bottom of the screen must show what changed below the chips.
+  if(!summary.hidden&&summary.getBoundingClientRect().bottom>innerHeight-100)section.scrollIntoView({block:'start'});
+ };
+ P.d2positionHome=function(){
+  if(this.homePositioned||!this.revealed||!this.catalogue||this.d2Loading||(!this.homeTheme&&!this.homeType))return;
+  this.homePositioned=true;
+  if(location.hash||new URLSearchParams(location.search).has('sets'))return;
+  const route=location.href,back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  requestAnimationFrame(()=>{
+   if(!this.isConnected||location.href!==route)return;
+   const section=this.shadowRoot.querySelector('.surface:not([hidden]) .home-themes');
+   if(!section)return;
+   const card=back&&this.homeReturnCard&&[...section.querySelectorAll('article')].find(a=>a.dataset.product===this.homeReturnCard);
+   if(card){
+    // Native restoration may have run against a shorter Wix loading screen.
+    const rect=card.getBoundingClientRect();
+    if(rect.top>innerHeight-100||rect.bottom<180)card.scrollIntoView({block:'center',behavior:'instant'});
+   }else if(section.getBoundingClientRect().top>innerHeight/2)section.scrollIntoView({block:'start',behavior:'instant'});
+  });
+ };
  P.d2home=function(model){
-  if(model&&/^\/(?:de\/)?category\/all-products\/?$/.test(location.pathname))return this.cityHome(model);
+  const qHome=new URLSearchParams(location.search);
+  this.homeTheme=HOME_THEMES.find(t=>t.key===qHome.get('theme'))?.key||null;
+  this.homeType=HOME_TYPES.find(([key])=>key===qHome.get('productType'))?.[0]||'';
+  this.homeLimit=themePreview;
+  this.homeReturnCard=null;
   if(pendingHome){
    if(pendingHome.url===location.href&&Date.now()<pendingHome.until){
     this.fourGroup=pendingHome.group;
-    this.homeTheme=pendingHome.theme;
+    this.homeTheme=pendingHome.theme;this.homeType=pendingHome.type;
    }
    if(this.revealed||pendingHome.url!==location.href||Date.now()>=pendingHome.until)pendingHome=null;
   }
+  if(this.homeTheme||this.homeType)try{
+   const [key,type,limit,id]=JSON.parse(sessionStorage.getItem('bwHomeThemePage')||'[]');
+   if(key===this.homeTheme&&type===this.homeType&&Number.isSafeInteger(limit)&&limit>=themePreview){
+    this.homeLimit=limit;
+    if(typeof id==='string')this.homeReturnCard=id;
+   }
+  }catch{}
+  if(model&&/^\/(?:de\/)?category\/all-products\/?$/.test(location.pathname))return this.cityHome(model);
   const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);
   const all=model.getCategoryView('print')?.products||[];
   const picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean);
@@ -1482,7 +1586,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const key=card=>{const ids=members(card);if(sort==='price'){const twin=format==='all'?model.getTwin?.(card):null,prices=[card.priceCents,twin?.priceCents].filter(Number.isFinite);return prices.length?Math.min(...prices):Infinity;}if(!listingOrder)return 0;if(sort==='newest'){const d=ids.map(id=>listingOrder.created[id]||'').sort().pop()||'';return d?-Date.parse(d+'T00:00:00Z'):-Infinity;}const r=ids.map(id=>listingOrder.popular.indexOf(id)).filter(i=>i>=0);return r.length?Math.min(...r):Infinity;};
   return cards.map((card,i)=>({card,i,k:key(card)})).sort((a,b)=>(a.k===b.k?0:a.k<b.k?-1:1)||a.i-b.i).map(x=>x.card);};
  P.d2sortBar=function(count){const de=this.campaignGerman(),now=this.d2sortValue();return `<div class="d2-sortbar bw-raw"><span class="d2-count">${count} ${de?(count===1?'Produkt':'Produkte'):(count===1?'product':'products')}</span><label class="d2-sort"><span>${de?'Sortieren':'Sort by'}</span><select data-d2-sort aria-label="${de?'Produkte sortieren':'Sort products'}">${D2_SORTS.map(([id,en,dt])=>`<option value="${id}" ${id===now?'selected':''}>${esc(de?dt:en)}</option>`).join('')}</select></label></div>`;};
- P.change=function(event){const f=event.target;if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);this.render();this.shadowRoot.querySelector('[data-d2-sort]')?.focus({preventScroll:true});return;}return old.change.call(this,event);};
+ P.change=function(event){const f=event.target;if(f?.matches?.('[data-home-type]'))return this.d2filterTheme(f);if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);this.render();this.shadowRoot.querySelector('[data-d2-sort]')?.focus({preventScroll:true});return;}return old.change.call(this,event);};
  // 27 Nov 2026 (Yusuf: "bu sayfada 1928 ve 1979 yok"): the personalised 1928 and 1979 files are options of their configurator pages, not
  // model products, so the digital files page opens with one card each, priced from the live Wix catalogue (Black Friday label included).
  P.d2fileCards=function(){
@@ -1703,6 +1807,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  const target=new URL(href,location.href),local=['walkofberlin.com','www.walkofberlin.com',location.hostname].includes(target.hostname);
  if(!local||!/^\/(?:de\/)?(?:category|product-page)\//.test(target.pathname))return false;
  event.preventDefault();event.stopImmediatePropagation();
+ const source=anchor?.closest('#bw-theme-grid article[data-product]');
+ if(source)rememberThemePage(this,source.dataset.product);
  const menu=event.target?.closest?.('.d2-group')?.querySelector('[data-d2-group]');
  if(menu)this.measure('design2Step','menu-'+menu.dataset.d2Group);
  this.d2closeMenus();
@@ -1721,20 +1827,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.d2closeMenus=function(focus=false){this.shadowRoot.querySelectorAll('[data-d2-group][aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');this.shadowRoot.getElementById(b.getAttribute('aria-controls')).hidden=true;if(focus)b.focus();});};
  P.click=function(event){const el=event.target;
  if(this.cityClick(el,event)||this.fourClick(el))return;
- const option=el.closest?.('[data-home-theme]');
- if(option){
-  const section=option.closest('.home-themes'),grid=section?.querySelector('#bw-theme-grid');
-  const waiting=!this.catalogue||this.d2Loading;
-  const theme=(waiting?HOME_THEMES:this.d2themeRows(this.model)).find(t=>t.key===option.dataset.homeTheme);
-  if(!grid||!theme)return;
-  const show=option.getAttribute('aria-pressed')!=='true';
-  this.homeTheme=show?theme.key:null;
-  for(const btn of section.querySelectorAll('[data-home-theme]'))btn.setAttribute('aria-pressed',String(show&&btn===option));
-  if(!this.revealed)rememberHome(this);
-  grid.innerHTML=show?(waiting?homePendingLabel(this.campaignGerman()):this.d2themeCards(theme)):'';
-  grid.hidden=!show;
-  return;
- }
+ const option=el.closest?.('[data-home-theme],[data-theme-more],[data-theme-reset],[data-theme-top]');
+ if(option)return this.d2filterTheme(option);
  if(el.closest?.('[data-home-personal]')){
   this.shadowRoot.querySelector('[data-bh-switch=own]')?.click();
   const heading=this.shadowRoot.getElementById('home-personal-title');
@@ -1760,7 +1854,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   for(const card of surface.querySelectorAll('article[data-product]')){
    if(card.dataset.product!==product.id)continue;
    const active=card.contains(this.shadowRoot.activeElement),template=document.createElement('template'),feature=card.classList.contains('feature');
-   template.innerHTML=loading?this.skeletonCard(product,feature):this.card(product,feature);
+   const themed=card.closest('#bw-theme-grid')?this.d2themeView(model).model:undefined;
+   template.innerHTML=loading?this.skeletonCard(product,feature):this.card(product,feature,'all',themed);
    const next=template.content.firstElementChild;
    card.replaceWith(next);
    if(active)[...next.querySelectorAll('[data-d2-color]')].find(b=>b.dataset.d2Color===color)?.focus({preventScroll:true});
@@ -2732,6 +2827,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    requestAnimationFrame(()=>this.shadowRoot.getElementById('ci-sets')?.scrollIntoView({block:'start'}));
   }
   if(!sets)this.cityJumped=null;
+  this.d2positionHome();
   this.bwCalmProductLayout?.();
   this.restoreEarlyRows?.();
   if(group){
