@@ -13,6 +13,10 @@ import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzz
 // 19 Dec 2026 (Yusuf: "bu store'daki soru işaretleri neler? düzeltmeliyiz nerede varsa"): the north-east arrow after the tile and product titles is
 // drawn, not typed. Neither Wobby nor Arial has the U+2197 glyph, so a browser without a fallback font showed a boxed "?" after every label.
 const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
+import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=release-20261219-v1';
+import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
+const STORE_BASE_URL=import.meta.url;   // the station list sits next to this module (data/rail-stations.json)
 let recommendations,translations,exploreImages,listingOrder=null;
 // Personalised aerial pages (1928, 1979, house poster), 30 Nov 2026, Yusuf: the folded options block had an older, longer label. One word per language, change it here.
 export const MORE_OPTIONS_LABEL=Object.freeze({en:'Customise',de:'Anpassen'});
@@ -325,7 +329,7 @@ function attach(P,esc,designCards){
   const fresh=(latest?'<div class="ci-tiles bh-latest">'+latest+'</div>':'')+(previous?'<details class="bh-more" '+(latest?'':'open')+'><summary>'+t('More recent arrivals','Weitere Neuheiten')+'</summary><div class="ci-tiles">'+previous+'</div></details>':'');
   const showNew=!!fresh&&!store.bhPersonal;
   const switcher=(key,txt,selected)=>'<button type="button" aria-controls="bh-'+key+'" data-bh-switch="'+key+'" aria-pressed="'+selected+'">'+txt+'</button>';
-  return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+'</div></section>';
+  return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+newHomeEntryHtml(esc,cityUrl(-1,de)+'?'+NEW_HOME_PARAM+'=1',de)+'</div></section>';
  }
  function bhPage(store,rows,de,n,ready){
   const t=(a,b)=>de?b:a,name=bhStops[n],slug=bhId(n);
@@ -347,10 +351,20 @@ function attach(P,esc,designCards){
   const bundles=ready?cityPairs(store,rows,2,de,n):'';
   return '<div class="ci-page bw-raw bh-page" data-city-page="bahnliebe" data-station="'+n+'">'+
    '<header class="bh-head"><div><a href="'+cityUrl(-1,de)+'">← '+t('Store','Shop')+'</a> / Bahnliebe</div><h1>'+t('Which stop feels like home?','Wo steigst du zu Hause aus?')+'</h1></header>'+
-   '<nav aria-label="'+t('Choose a station','Station wählen')+'">'+options+'</nav>'+
+   '<nav aria-label="'+t('Choose a station','Station wählen')+'">'+options+'</nav>'+requestHtml(esc,de)+
    '<section class="bh-collection"><div class="bh-story"><div><h2>'+name+'</h2><p>'+story+'</p></div><div class="bh-action"><button type="button" data-bh-share="'+n+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>'+t('Share this stop','Station teilen')+'</button><output aria-live="polite"></output></div></div>'+
    '<div class="bh-products">'+(ready?(cards||'<p>'+t('No products available for this stop.','Für diese Station sind gerade keine Produkte verfügbar.')+'</p>'):homePendingLabel(de))+'</div></section>'+
-   clothes+bundles+(line?'<aside class="bh-line"><div><h2>'+t('Your stop isn’t here?','Deine Station fehlt?')+'</h2><p>'+t('Turn your own Berlin route into a My Line poster.','Mach aus deiner eigenen Strecke ein My Line Poster.')+'</p></div>'+cityLink(cityProductUrl(store,line),t('Create my route','Meine Strecke gestalten'))+'</aside>':'')+'</div>';
+   clothes+bundles+(line?'<aside class="bh-line"><div><h2>'+t('Want your own route?','Lieber deine eigene Strecke?')+'</h2><p>'+t('Turn your own Berlin route into a My Line poster.','Mach aus deiner eigenen Strecke ein My Line Poster.')+'</p></div>'+cityLink(cityProductUrl(store,line),t('Create my route','Meine Strecke gestalten'))+'</aside>':'')+'</div>';
+ }
+ // "New home in Berlin" (19 Dec 2026, local candidate): the collection view on /category/all-products?newhome=1. Content and counting rules: new-home.js.
+ function nhPage(store,rows,de,ready){
+  const img=(p,id)=>{
+   const item=store.d2product(p);
+   const src=store.image(id==='yshouse'?{...item,image:de?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:item);
+   return '<img src="'+esc(src)+'"'+(store.cardSrcset?.(src)||'')+' alt="'+esc(item.alt||item.name)+'" width="600" height="600" loading="lazy" decoding="async">';
+  };
+  if(ready)store.measure('count','view',NEW_HOME_BASE);
+  return newHomeHtml({esc,de,rows:ready?rows:[],ready,waiting:homePendingLabel(de),home:cityUrl(-1,de),fmt:c=>cityFmt(c,de),url:p=>cityProductUrl(store,p),img});
  }
  async function bhShare(button,de){
   const n=Number(button.dataset.bhShare),url=bhUrl(de,n),title=bhStops[n]+' · Bahnliebe',status=button.nextElementSibling;
@@ -360,8 +374,15 @@ function attach(P,esc,designCards){
   catch{const input=document.createElement('input');input.readOnly=true;input.setAttribute('aria-label',de?'Link zur Station':'Station link');input.value=url;status.replaceChildren(input);input.select()}
  }
  function bhClick(store,el,event){
-  const button=el.closest?.('[data-bh-switch],[data-bh-share],[data-bh-stop],[data-bh-start]');
+  const button=el.closest?.('[data-bh-switch],[data-bh-share],[data-bh-stop],[data-bh-start],[data-bh-request-open]');
   if(!button)return false;
+  if(button.hasAttribute('data-bh-request-open')){
+   // 19 Dec 2026: "Your station isn't here yet?" The panel is wired on the first click (station-request.js); a later click opens or closes it.
+   const root=button.closest('[data-bh-request]');
+   root.__bhRequest??=mountRequest(root.parentNode,{de:store.campaignGerman(),esc,base:STORE_BASE_URL,count:(slug,base)=>store.measure('count',slug,base)});
+   root.__bhRequest?.toggle();
+   return true;
+  }
   if(button.matches('a')){
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return true;
    event.preventDefault();
@@ -458,6 +479,8 @@ function attach(P,esc,designCards){
   return '<div class="ci-filters" role="group" aria-label="'+t('Filter products','Produkte filtern')+'">'+filters+'</div><div class="grid category-grid d2-grid">'+departmentCards(store.d2themeCards({items:selected.cards.slice(0,limit)}))+'</div>'+(selected.cards.length>limit?'<button type="button" data-ci-more>'+t('Show more','Mehr anzeigen')+' ('+(selected.cards.length-limit)+')</button>':'');
  }
  P.cityClick=function(el,event){
+  const counted=el.closest?.('[data-nh-count]');   // New home in Berlin: one identifier-free count per link kind (new-home.js); the click itself carries on
+  if(counted)this.measure('count',counted.dataset.nhCount,NEW_HOME_BASE);
   if(bhClick(this,el,event))return true;
   const button=el.closest?.('[data-ci-jump],[data-ci-filter],[data-ci-more],[data-ci-sets]');
   if(!button)return false;
@@ -538,6 +561,7 @@ function attach(P,esc,designCards){
   const bhParam=new URLSearchParams(location.search).get('bahnliebe');
   const stop=bhStops.findIndex(name=>name.toLowerCase()===bhParam);
   if(ix<0&&stop>=0)return bhPage(this,rows,de,stop,ready)+tail;
+  if(ix<0&&isNewHomeView(location.search))return nhPage(this,rows,de,ready)+tail;
   if(ix>=0){
    const page=[
     [t('The street you','Die Straße, die du'),t('still remember.','nie vergisst.'),t('The first flat. The route to work. A tree you passed every morning. Choose a Berlin print that starts with your story.','Die erste Wohnung. Dein Weg zur Arbeit. Der Baum, an dem du jeden Morgen vorbeikamst. Gestalte ein Berlin-Poster mit deiner Geschichte.'),t('Browse prints','Poster entdecken'),t('Find your place','Finde deinen Ort'),'green','line','My Line',t('Two stops, one story.','Zwei Stationen, eine Geschichte.'),t('Home to work, or your place to theirs. Turn the stops along a familiar journey into a print.','Der Weg ins Büro oder zu einem Lieblingsmenschen. Gestalte ein Poster mit den Stationen deiner Strecke.'),cta('my-line',t('Create My Line','My Line gestalten'))],
@@ -564,6 +588,7 @@ function attach(P,esc,designCards){
    <div><h1>${t('Everyone has','Jeder hat sein')}<br>${t('their own Berlin.','eigenes Berlin.')}<br><em>${t('Discover yours.','Entdecke deins.')}</em></h1>${cityJump('ci-collection',t('Shop the collection','Kollektion entdecken'))}</div>
    </section>
    <div class="ci-page ci-home">
+   ${this.bwProofHtml?.('home',de)||''}
    <section id="ci-collection" class="ci-section ci-cats bw-raw"><h2 tabindex="-1">${t('Which Berlin is yours?','Welches Berlin ist deins?')}</h2><div class="ci-tiles">${cityCards(-1,de)}</div></section>
    ${trending(this,rows,de)}
    <section class="ci-yusuf bw-raw">${cityImg('yusuf')}<div><b>${t('Behind Walk of Berlin','Hinter Walk of Berlin')}</b>
@@ -1753,6 +1778,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
     // The loading placeholder has one picture and no buttons yet; keep the phone's dot row so the title does not move when the pictures arrive.
     const dots=document.createElement('div');dots.className='bw-dots bw-raw';dots.setAttribute('aria-hidden','true');stage.after(dots);
    }
+   if(buttons.length)installMediaLabel(gallery,product,de,stage);   // 19 Dec 2026: "Product visualisation" / "Photo of a real print" under the picture (media-label.js)
    return;
   }
 
@@ -1802,6 +1828,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    if(motion)animateGallerySlide(live?stage:photoView,from,i,slides.length);
   };
   if(this.bwPersonalSlide?.productId===productId&&this.bwPersonalSlide.index)selectSlide(this.bwPersonalSlide.index);
+  installMediaLabel(gallery,product,de,photoView);
   if(!gallery.dataset.bwYsBound){
    gallery.dataset.bwYsBound='1';
    gallery.addEventListener('click',e=>{
@@ -2294,16 +2321,50 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    else this.bwCalmArrange(target);
   }
  };
+
+ // 19 Dec 2026 (trust proof, local preview): the only real proof I can show today, as numbers with their source.
+ // 35 guest reviews of my earlier Berlin walks (data of https://www.walkofberlin.com/_functions/listReviews, read 19 Dec 2026, 32 first posted on FreeTour.com and 3 sent to me directly),
+ // average 4.9714, shown as 4.97 (never rounded up). They are reviews of my walks, not of a product, and the line says so. No product reviews exist yet (0 approved on 19 Dec), so none are shown.
+ // The press line is the one real article: Entwicklungsstadt Berlin, 9 Nov 2026, about the free 1928 street tool. The numbers below are the fallback; the page reads the same endpoint the
+ // /reviews page reads and shows its live count and average, so the claim cannot drift from the page it links to. No link to freetour.com anywhere.
+ const BW_PROOF={count:35,average:4.97,asOf:'2026-12-19',reviews:'https://www.walkofberlin.com/reviews',list:'/_functions/listReviews',press:'https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/'};
+ let bwProofLive=null,bwProofFetch=null;
+ const bwProofAvg=(value,de)=>{const text=Number(value).toFixed(2);return de?text.replace('.',','):text;};
+ P.bwProofHtml=function(kind,de){
+  const live=bwProofLive||BW_PROOF,avg=bwProofAvg(live.average,de),count=String(live.count);
+  const stats=`<span data-bw-proof-avg>${avg}</span> / 5`;
+  const n=`<span data-bw-proof-count>${count}</span>`;
+  const star='<span class="bw-proof-star" aria-hidden="true">★</span>';
+  if(!bwProofLive&&!bwProofFetch)setTimeout(()=>{try{this.bwProofRefresh();}catch{}},0);
+  if(kind==='pdp')return `<p class="bw-proof bw-raw" data-bw-proof="pdp"><a href="${BW_PROOF.reviews}" target="_blank" rel="noopener">${star} ${de?`${stats} aus ${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${stats} from ${n} guest reviews of my earlier Berlin walks`}</a></p>`;
+  return `<section class="bw-proof bw-proof-home bw-raw" data-bw-proof="home" aria-label="${de?'Bewertungen und Presse':'Reviews and press'}"><a class="bw-proof-cell" href="${BW_PROOF.reviews}" target="_blank" rel="noopener"><b>${star} ${stats}</b><span>${de?`${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${n} guest reviews of my earlier Berlin walks`}</span><i>${de?'Bewertungen lesen':'Read the reviews'}</i></a><a class="bw-proof-cell" href="${BW_PROOF.press}" target="_blank" rel="noopener noreferrer"><b>Entwicklungsstadt Berlin</b><span>${de?'Artikel zu meinem Straßentool von 1928, 9. November 2026':'German article on my 1928 street tool, 9 November 2026'}</span><i>${de?'Artikel lesen':'Read the article'}</i></a></section>`;
+ };
+ P.bwProofApply=function(){
+  const root=this.shadowRoot;if(!root)return;
+  const live=bwProofLive||BW_PROOF,de=this.campaignGerman?.(),avg=bwProofAvg(live.average,de),count=String(live.count);
+  for(const node of root.querySelectorAll('[data-bw-proof-avg]'))if(node.textContent!==avg)node.textContent=avg;
+  for(const node of root.querySelectorAll('[data-bw-proof-count]'))if(node.textContent!==count)node.textContent=count;
+ };
+ P.bwProofRefresh=function(){
+  if(typeof fetch!=='function'||typeof document==='undefined')return;
+  if(!bwProofFetch){
+   const read=data=>{const list=Array.isArray(data?.reviews)?data.reviews:Array.isArray(data)?data:null,ratings=(list||[]).map(item=>Number(item?.rating));if(!ratings.length||ratings.some(value=>!(value>=1&&value<=5)))return;bwProofLive={count:ratings.length,average:Math.round(ratings.reduce((sum,value)=>sum+value,0)/ratings.length*100)/100};};
+   let cached=null;try{cached=JSON.parse(sessionStorage.getItem('bwProofReviews')||'null');}catch{}
+   if(cached&&Date.now()-cached.at<3600000&&cached.count>=1&&cached.average>=1&&cached.average<=5){bwProofLive={count:cached.count,average:cached.average};bwProofFetch=Promise.resolve();}
+   else bwProofFetch=fetch(BW_PROOF.list,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout?.(6000)}).then(response=>response.ok?response.json():null).then(read).then(()=>{if(bwProofLive){try{sessionStorage.setItem('bwProofReviews',JSON.stringify({at:Date.now(),...bwProofLive}));}catch{}}}).catch(()=>{});
+  }
+  return bwProofFetch.then(()=>this.bwProofApply());
+ };
  P.bwMakerStripHtml=function(product,de){
   const is1928=Boolean(product&&(product.id==='ys'||product.group==='ys1928-mounted'||/^ys(?:-(?:framed|canvas))?$/.test(product.id||'')||product.id==='file-your-berlin-street-in-1928-digital-file'))&&!this.ysIs1979?.()&&!this.ysIsHouse?.();
   const alt=de?'Yusuf, der Berliner Stadtführer hinter Walk of Berlin':'Yusuf, the Berlin guide behind Walk of Berlin';
   const copy=de
    ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
-   :'<strong>Made in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
+   :'<strong>Designed in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
   // In the compact layout, keep the maker, contact and reviews in one block.
   if(this.bwFlowActive?.()){
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
-   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Made in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
+   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Designed in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }
   const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Bekannt aus <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> („Wie sah Berlin 1928 aus?“)':'Featured in <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> (German feature on the 1928 street print)'}</p>`:'';
   return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
@@ -2522,6 +2583,12 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    const makerHolder=document.createElement('template');
    makerHolder.innerHTML=this.bwMakerStripHtml(product,de);
    rightCol.append(makerHolder.content);
+  }
+  // 19 Dec 2026: one line under the price, in the box and on the page alike (fixed text, so the box and the page keep one height).
+  if(!titleEl.querySelector('[data-bw-proof]')){
+   const proofHolder=document.createElement('template');
+   proofHolder.innerHTML=this.bwProofHtml?.('pdp',de)||'';
+   titleEl.append(proofHolder.content);
   }
   if(isYs&&!rightCol.querySelector('[data-bw-steps]')){
    const stepsHolder=document.createElement('template');

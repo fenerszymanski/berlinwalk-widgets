@@ -75,7 +75,7 @@ const T = {
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
     secureCheckout:'Secure checkout',
     physicalTrust:'Free shipping (Germany, EU, UK & US) · Faulty prints replaced free.',
-    makerTitle:'Made in Berlin by me, Yusuf',
+    makerTitle:'Designed in Berlin by me, Yusuf',
     makerSub:'Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a>',
     gpsrQ:'Seller & product safety (GPSR)',
     gpsrBody:'Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints.',

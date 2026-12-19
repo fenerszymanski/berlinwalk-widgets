@@ -134,6 +134,16 @@ class BWReviewsElement extends HTMLElement {
           text-transform: uppercase;
         }
 
+        .bw-reviews-verify {
+          border-top: 1px solid #DCE8C8;
+          color: #4E5A4E;
+          font-size: 14px;
+          line-height: 1.55;
+          margin: 20px 0 0;
+          padding-top: 16px;
+          text-wrap: pretty;
+        }
+
         .bw-reviews-grid {
           display: grid;
           gap: 20px;
@@ -386,6 +396,7 @@ class BWReviewsElement extends HTMLElement {
         <div class="bw-reviews-summary-stars" aria-label="${avg} out of 5 stars">${this._starString(avg)}</div>
         <div class="bw-reviews-summary-count">${populationLabel}</div>
         ${sampleLabel ? `<div class="bw-reviews-summary-sample">${sampleLabel}</div>` : ''}
+        ${this._verificationNote(reviews, total)}
       </div>
     `;
 
@@ -430,7 +441,8 @@ class BWReviewsElement extends HTMLElement {
     if (r.source && r.source !== 'direct') {
       const safeSource = this._escapeHtml(r.source);
       const sourceUrl = this._safeSourceUrl(r.sourceUrl);
-      if (sourceUrl) {
+      // Project rule (24 Nov 2026): no link to freetour.com anywhere, the platform name stays plain text.
+      if (sourceUrl && !this._isFreeTourUrl(sourceUrl)) {
         const safeUrl = this._escapeHtml(sourceUrl);
         sourceLine = `<p class="bw-review-source">Originally posted on <a href="${safeUrl}" target="_blank" rel="noopener">${safeSource}</a></p>`;
       } else {
@@ -527,6 +539,37 @@ class BWReviewsElement extends HTMLElement {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  _isFreeTourUrl(value) {
+    try {
+      const host = new URL(String(value), window.location.href).hostname.toLowerCase();
+      return host === 'freetour.com' || host.endsWith('.freetour.com');
+    } catch (error) {
+      return true;
+    }
+  }
+
+  // How the reviews were collected (19 Dec 2026, Yusuf): German on /de/ paths, English otherwise. The two numbers are counted from the loaded list
+  // (35 on 19 Dec: 32 first posted on FreeTour.com, 3 sent directly); when the list is not complete the split is left out rather than guessed.
+  _verificationNote(reviews, total) {
+    if (!reviews.length) return '';
+    const de = /^\/de(\/|$)/.test(window.location.pathname);
+    const isFreeTour = (r) => /freetour/i.test(String(r.source || ''));
+    const fromFreeTour = reviews.filter(isFreeTour).length;
+    const direct = reviews.length - fromFreeTour;
+    const complete = !total || reviews.length >= total;
+    let text;
+    if (complete && fromFreeTour > 0 && direct > 0) {
+      text = de
+        ? `Diese Bewertungen stammen von Gästen meiner früheren Rundgänge: ${fromFreeTour} wurden zuerst auf FreeTour.com veröffentlicht, ${direct} habe ich direkt erhalten. Ich zeige sie unverändert. Ob jede Person tatsächlich an einem Rundgang teilgenommen hat, kann ich selbst nicht prüfen.`
+        : `These reviews come from guests of my earlier walks: ${fromFreeTour} were first posted on FreeTour.com, ${direct} were sent to me directly. I show them unedited. I cannot check myself whether every reviewer took part in a walk.`;
+    } else {
+      text = de
+        ? 'Diese Bewertungen stammen von Gästen meiner früheren Rundgänge. Ich zeige sie unverändert. Ob jede Person tatsächlich an einem Rundgang teilgenommen hat, kann ich selbst nicht prüfen.'
+        : 'These reviews come from guests of my earlier walks. I show them unedited. I cannot check myself whether every reviewer took part in a walk.';
+    }
+    return `<p class="bw-reviews-verify" data-verify lang="${de ? 'de' : 'en'}">${this._escapeHtml(text)}</p>`;
   }
 
   _safeSourceUrl(value) {

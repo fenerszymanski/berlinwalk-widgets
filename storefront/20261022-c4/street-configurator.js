@@ -1,6 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=symbols-20261219-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
+import {mountCopyRow} from './one-more-copy.js?v=release-20261219-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
 // A missing or unreadable file turns the second design off (ATLAS_OPTIONS = null); the 1928 sheet never depends on it.
@@ -529,6 +530,7 @@ export function syncAddFile(host, state, api, places, visible = () => true, colo
       state.addFile = event.target.checked; state.addFileKey = addFileKey(state, colour);
       if (state.addFile) api.track?.('addfile-on');
       host.querySelectorAll('.ys-addfile input').forEach(box => { box.checked = state.addFile === true; });
+      api.copyRow?.paint();   // one-more-copy: with the file ticked the row hides (3 items would be the 15 % tier), unticked it returns
     });
     el.insertBefore(row, before && before.parentNode === el ? before : null);
   }
@@ -868,6 +870,7 @@ export function flowScrollToPoster(host, $) {
 
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
+  api.copyRow?.dispose(); api.copyRow = null;   // a remount on the same host must not leave the old row's click handler behind
   api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
   api.homesCleanup?.();
   if(isHomes(state)&&['framed','canvas'].includes(state.format))state.format='poster';
@@ -1015,7 +1018,8 @@ export function mountConfigurator(host, state, api) {
   // Size and paper: the price, caption and button follow the choice; Wix still charges its own variant price.
   const optSummary = text => { $('optsummary').textContent = text; };
   $('options').addEventListener('toggle', () => { state.optionsOpen = $('options').open; });
-  function paintVariant() {
+  function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
+  function paintVariantCore() {
     if ((!api.digital && ysDigital(state)) || (ysMounted(state) && !api[state.format])) state.format = 'poster';
     const mounted=ysMounted(state),canvas=mounted&&state.format==='canvas',framed=mounted&&!canvas;
     const kind=mounted?'poster':ysDigital(state)?'digital':'poster';
@@ -1230,8 +1234,17 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; });
     const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
     paintConfirm();
+    api.copyRow?.paint();
   };
   api.refresh = refreshButton;
+  // "One more copy" (19 Dec 2026): the row under the saving line, shown once both of my photos of THIS spot are in (copyPreview), poster only (one-more-copy.js copyEligible).
+  let copyPreview = false;
+  api.copyRow = mountCopyRow(host, {
+    state, german: () => mailLocale() === 'de', unit: () => currentPrice({...state, format: 'poster'}),
+    gate: () => ({format: state.format || 'poster', homes: 1, lat: state.lat, previewShown: copyPreview, blank: state.blank, paused: api.copyOk?.() === false, addFile: addFileWanted(state, api)}),
+    track: step => api.track?.(step), busy: () => api.busy(), relabel: () => paintVariant(),
+    start: () => { api.copyClicking = true; try { host.getRootNode().querySelector?.('[data-ys-add]')?.click(); } finally { api.copyClicking = false; } },
+  });
 
   function showPoint(fresh) {
     if (!state.lat) return;
@@ -1245,6 +1258,7 @@ export function mountConfigurator(host, state, api) {
     $('caption').textContent = captionFor(state, true);
     paintWords(); ensureFonts();
     api.cancelPhotos?.();
+    copyPreview = false; api.copyRow?.paint();   // the row waits for this spot's two photos
     const mine = state.token = (state.token || 0) + 1;
     const valid = () => state.token === mine && host.isConnected;
     const loaded = new Set();
@@ -1257,6 +1271,7 @@ export function mountConfigurator(host, state, api) {
       loaded.add(layer);
       if (loaded.size === layers.length) {
         api.track?.('preview');
+        copyPreview = true; api.copyRow?.paint();
         if (fromFinder) api.track?.('finder-preview');
         eraRefresh();   // desktop demand test: only once my own two photos are in
       }
@@ -1403,9 +1418,10 @@ export function mountConfigurator(host, state, api) {
   host.addEventListener('click', event => {
     const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); eraRefresh(); return; }
-    if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); realAdd()?.click(); return; }
+    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); eraRefresh(); api.copyRow?.paint(); return; }
+    if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); api.copyClicking = true; try { realAdd()?.click(); } finally { api.copyClicking = false; } return; }
     if (!readyToCheck(state)) return;
+    if (!api.copyClicking && state.copyIntent && !t.matches('[data-ys-yes]')) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add
     api.track?.('addtap');
     if (state.seen === true) { if (t.matches('[data-ys-quickadd]')) realAdd()?.click(); return; }
     event.stopPropagation();

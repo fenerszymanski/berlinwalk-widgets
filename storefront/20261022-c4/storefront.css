@@ -1643,6 +1643,16 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
    (a) one muted line under the Add to cart button, (b) a full-width button under the preview that opens the texts, (c) the yellow "Your words" tag with a 13 px font and a tap area of at least 32 px. */
 .ys-multi-line{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .ys-multi-line[hidden]{display:none}
+/* One more copy (19 Dec 2026): one line and two outline buttons under the saving line, after the preview. */
+.ys-copy{display:grid;gap:8px;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+.ys-copy[hidden]{display:none}
+@media(max-width:740px){.ys-copy{scroll-margin-bottom:96px}}   /* a scroll to the row or its buttons stops above the fixed bottom buy bar (about 60 px high) */
+.ys-copy p{margin:0}
+.ys-copy-line{font-size:13px;line-height:1.45;color:var(--ink)}
+.ys-copy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ys-copy-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 6px;border:1.5px solid var(--green);border-radius:30px;background:transparent;color:var(--green);font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance;cursor:pointer}
+.ys-copy-btn:hover,.ys-copy-btn[aria-pressed=true]{background:var(--panel)}
+
 .ys-edit-text{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0;padding:10px 16px;border:1.5px solid var(--green);border-radius:999px;background:transparent;color:var(--green);font:600 16px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;text-align:center;cursor:pointer}
 .ys-edit-text:hover{background:var(--panel)}
 .ys-edit-text:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -2518,3 +2528,78 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .rb-month figure img{z-index:1;object-fit:contain}
 :host([design2]) .empty .grid:has(.rb-empty){display:block;width:100%;margin-top:32px}
 @media(min-width:741px) and (max-width:1050px){.rb-month figure:before,.rb-month figure:after{display:none}}
+
+/* 19 Dec 2026, trust proof (local preview): one line under the price on every product page, two cells under the home hero. Real numbers only, each with its source (design2.js BW_PROOF). */
+:host([design2][data-bw-pdp="c"]) .product-title .bw-proof{width:100%;margin:8px 0 0;padding:0;font-size:13px;line-height:1.45;color:#36573b;overflow-wrap:break-word;text-wrap:balance}
+:host([design2][data-bw-pdp="c"]) .product-title .bw-proof a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+:host([design2][data-bw-pdp="c"]) .product-title .bw-proof a:hover{color:#1b5e20}
+.bw-proof-star{color:#c98a00;font-size:1.05em;line-height:1}
+:host([design2]) .ci-page .bw-proof-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25vw;padding:1.6vw var(--edge) 0}
+:host([design2]) .ci-page .bw-proof-cell{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(16px,1.8vw,32px);row-gap:2px;align-items:center;min-width:0;padding:16px 20px;border:1px solid rgba(7,47,30,.28);border-radius:6px;background:#fff;color:var(--pine);text-decoration:none;overflow-wrap:break-word}
+:host([design2]) .ci-page .bw-proof-cell:hover{border-color:rgba(7,47,30,.6)}
+:host([design2]) .ci-page .bw-proof-cell b{grid-row:1/3;max-width:11em;font:400 clamp(22px,1.9vw,32px)/1.1 Wobby,sans-serif;letter-spacing:normal;text-transform:none}
+:host([design2]) .ci-page .bw-proof-cell>span{grid-column:2;grid-row:1;align-self:end;font-size:clamp(14px,1.05vw,18px);line-height:1.4;text-wrap:balance}
+:host([design2]) .ci-page .bw-proof-cell i{grid-column:2;grid-row:2;align-self:start;font-style:normal;font-size:clamp(13px,.95vw,16px);font-weight:600;color:#1b5e20;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:740px){:host([design2]) .ci-page .bw-proof-home{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px var(--edge) 0}:host([design2]) .ci-page .bw-proof-cell{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;padding:14px 16px}:host([design2]) .ci-page .bw-proof-cell b,:host([design2]) .ci-page .bw-proof-cell>span,:host([design2]) .ci-page .bw-proof-cell i{grid-column:1;grid-row:auto;max-width:none}:host([design2]) .ci-page .bw-proof-cell b{font-size:24px}:host([design2]) .ci-page .bw-proof-cell>span{font-size:14px}}
+
+/* 19 Dec 2026, local candidate: station request line on Bahnliebe, New home in Berlin, gallery media labels. */
+:host([design2]) .bh-request{padding:1.2vw var(--edge) 0;font-size:clamp(16px,1.2vw,19px)}
+:host([design2]) .bh-request>p{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .7em;margin:0;color:var(--pine)}
+:host([design2]) .bh-request [data-bh-request-open]{background:none;border:0;padding:.55em 0;min-height:44px;color:var(--pine);font:700 1em/1.2 'Space Grotesk',sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+:host([design2]) .bh-request-panel{margin-top:.6em;padding:16px;background:#fffdf6;border:1px solid #b7c3b8;border-radius:5px;max-width:640px}
+:host([design2]) .bh-request-panel[hidden]{display:none}
+:host([design2]) .bh-request-panel label{display:block;font-weight:700;margin-bottom:.4em}
+:host([design2]) .bh-request-panel input[type=search]{width:100%;min-height:48px;padding:.5em .8em;border:1px solid #6d8a7c;border-radius:4px;font:400 16px/1.3 'Space Grotesk',sans-serif;background:#fff;color:var(--pine)}
+.bh-request-list{list-style:none;margin:.5em 0 0;padding:0;max-height:300px;overflow:auto}
+.bh-request-list:empty{display:none}
+.bh-request-list button{display:flex;justify-content:space-between;gap:1em;width:100%;min-height:44px;align-items:center;padding:.4em .7em;text-align:left;background:transparent;border:0;border-bottom:1px solid #d9dfd3;color:var(--pine);font:500 16px/1.3 'Space Grotesk',sans-serif;cursor:pointer}
+.bh-request-list button[aria-pressed=true]{background:var(--pine);color:#fff}
+.bh-request-list small{font-size:13px;opacity:.75;white-space:nowrap}
+.bh-request-status{min-height:1.4em;margin:.5em 0 0;font-size:14px}
+.bh-request-send{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;margin-top:.6em}
+.bh-request-send output{flex:1 1 100%;font-weight:700}
+.bh-request-send output:empty{display:none}
+:host([design2]) .bh-request-send button{min-height:44px;padding:.5em 1.1em;border-radius:4px;font:600 16px/1.2 'Space Grotesk',sans-serif;cursor:pointer;border:1px solid var(--pine);background:var(--gold);color:var(--pine)}
+:host([design2]) .bh-request-send button[disabled]{opacity:.45;cursor:default}
+:host([design2]) .bh-request-send .bh-request-close{background:transparent}
+.bh-request-source{margin:.8em 0 0;font-size:12px;opacity:.7}
+.bh-request-thanks{margin:0;font-weight:700;color:var(--pine)}
+.bh-request-thanks:focus{outline:none}
+.bh-request [hidden]{display:none!important}
+@media(max-width:740px){:host([design2]) .bh-request{padding-top:12px}:host([design2]) .bh-request-panel{padding:12px}}
+
+:host([design2]) .nh-entry{grid-column:1/-1;margin:.4em 0 0;font-weight:700}
+:host([design2]) .nh-entry a{color:var(--pine);text-underline-offset:.2em;display:inline-block;min-height:44px;padding:.5em 0}
+:host([design2]) .nh-intro p{max-width:62ch}
+.nh-occasions ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}
+.nh-occasions li{background:#fffdf6;border:1px solid #b7c3b8;border-radius:5px;padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.4em}
+:host([design2]) .nh-occasions h3{margin:0;font:400 clamp(24px,2.2vw,38px)/1.1 Wobby,sans-serif;color:var(--pine)}
+.nh-occasions p{margin:0;flex:1}
+:host([design2]) .nh-occasions a{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;color:var(--pine);font-weight:700;text-underline-offset:.2em}
+.nh-lead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2vw;align-items:center;color:inherit;text-decoration:none;background:#fffdf6;border:1px solid #b7c3b8;border-radius:5px;overflow:hidden}
+.nh-lead>div{aspect-ratio:1;background:#eeeae0;overflow:hidden}
+.nh-lead img{display:block;width:100%;height:100%;object-fit:cover}
+.nh-lead>span{display:flex;flex-direction:column;gap:.45em;padding:1.4em 1.6em 1.4em 0}
+.nh-lead b{font-size:.8em;letter-spacing:.08em;text-transform:uppercase}
+.nh-lead strong{font:400 clamp(30px,3.4vw,58px)/1.05 Wobby,sans-serif}
+.nh-lead em{font-style:normal;font-weight:700}
+.nh-lead u{font-weight:700;text-underline-offset:.2em}
+.nh-products>h2{margin:1.6em 0 0}
+.nh-products .bh-products{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:1vw}
+.nh-products .bh-products a>div img{object-fit:cover}
+.nh-agents h2{margin:0 0 .3em}
+.nh-agents p{max-width:62ch;margin:0}
+:host([design2]) .nh-agents .ci-cta{white-space:nowrap}
+.nh-wait{padding:3vw var(--edge)}
+@media(max-width:740px){
+.nh-occasions ul{grid-template-columns:1fr;gap:10px}
+.nh-lead{grid-template-columns:1fr;gap:0}
+.nh-lead>span{padding:14px 16px 18px}
+.nh-products .bh-products{grid-template-columns:1fr}
+:host([design2]) .nh-agents .ci-cta{margin-top:1em;display:inline-block}
+}
+@media(min-width:741px) and (max-width:1100px){.nh-products .bh-products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+:host([design2]) .bw-media-tag{margin:6px 0 0;padding:0 2px;font:500 12px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#4a5b52;letter-spacing:.01em}
+@media(max-width:740px){:host([design2]) .bw-media-tag{padding:0 16px}}
+:host([design2]) .bw-media-tag[data-bw-media=real]{color:#0f5a3a;font-weight:700}

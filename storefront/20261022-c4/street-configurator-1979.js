@@ -1,6 +1,7 @@
 // May 1979 West Berlin imagery and coverage, with the V4 Atlas Omurgası layout and 4-theme set.
 import {boxFromWmsUrl, loadAerialPhoto} from './aerial-source.js';
 import {loadOldPhoto, loadFrame, EMPTY_LIMIT} from './aerial-1979.js';
+import {mountCopyRow} from './one-more-copy.js?v=release-20261219-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 
 export const PRINT_OPTIONS_1979 = await fetch(new URL('./print-options-1979.json', import.meta.url)).then(r => {
   if (!r.ok) throw Error('PRINT_OPTIONS_1979_UNAVAILABLE');
@@ -400,7 +401,7 @@ export function createYs1979(base, profile) {
 
   function mountConfigurator(host, state, api) {
     api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
-    api.homesCleanup?.(); api.cleanup1979?.();
+    api.homesCleanup?.(); api.cleanup1979?.(); api.copyRow?.dispose(); api.copyRow = null;
     if (state.homesCount) state.homesCount = 0;
     if (!['digital', 'framed', 'canvas'].includes(state.format) || !api[state.format]) state.format = 'poster';
     const L = YS_LIMITS, de = isGerman();
@@ -545,7 +546,8 @@ export function createYs1979(base, profile) {
     const quickFormats = [...host.querySelectorAll('[data-ys-quick-format]')];
     const optSummary = text => { $('optsummary').textContent = text; };
     $('options').addEventListener('toggle', () => { state.optionsOpen = $('options').open; });
-    function paintVariant() {
+    function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
+    function paintVariantCore() {
       if (!api.digital && ysDigital(state)) state.format = 'poster';
       const mounted = ysMounted(state), framed = state.format === 'framed', canvas = state.format === 'canvas';
       const kind = ysDigital(state) ? 'digital' : 'poster';
@@ -783,8 +785,17 @@ export function createYs1979(base, profile) {
       paintCover();
       paintMailBox(); paintAddFile();
       api.refreshBuyBar?.();
+      api.copyRow?.paint();
     };
     api.refresh = refreshButton;
+    // "One more copy" (19 Dec 2026): the row under the saving line, shown once both of my photos of THIS spot are in and the old photo is a real one (copyPreview and cover ok), poster only.
+    let copyPreview = false;
+    api.copyRow = mountCopyRow(host, {
+      state, german: () => isGerman(), unit: () => currentPrice({...state, format: 'poster'}),
+      gate: () => ({format: state.format || 'poster', homes: 1, lat: state.lat, previewShown: copyPreview && state.cover === 'ok', blank: false, paused: api.copyOk?.() === false, addFile: addFileWanted(state, api)}),
+      track: step => api.track?.(step), busy: () => api.busy(), relabel: () => paintVariant(),
+      start: () => { api.copyClicking = true; try { realAdd()?.click(); } finally { api.copyClicking = false; } },
+    });
     const mailVisible = () => api.sw?.mail1979 === true && !!state.lat && state.cover === 'ok' && !recActive(state) && !ysMounted(state);
     function paintMailBox() {
       const box = $('mail'); if (!box) return;
@@ -826,6 +837,7 @@ export function createYs1979(base, profile) {
       $('caption').textContent = captionFor(state, true);
       paintWords(); ensureFonts();
       api.cancelPhotos?.();
+      copyPreview = false; api.copyRow?.paint();   // the row waits for this spot's photos
       const mine = state.token = (state.token || 0) + 1;
       const valid = () => state.token === mine && host.isConnected;
       const loaded = new Set(), only = ysLayout(state) === '1928-only', layers = only ? ['archive'] : ['archive', 'today'];
@@ -836,7 +848,7 @@ export function createYs1979(base, profile) {
       const both = layer => {
         if (!valid()) return;
         capturePhoto(layer); loaded.add(layer);
-        if (loaded.size === layers.length && state.cover === 'ok') api.track?.('preview');
+        if (loaded.size === layers.length && state.cover === 'ok') { api.track?.('preview'); copyPreview = true; api.copyRow?.paint(); }
       };
       const cancel = [loadOldPhoto({slot: $('photo-1928'), box: oldBox(state.lat, state.lon, only, ysDesign1979(state)), valid, track: step => api.track?.(step), status: setStatus,
         text: T().photo, result: onOldPhoto, loaded: () => both('archive'), alternative: () => alternativeFrame(oldBox(state.lat, state.lon, only, ysDesign1979(state)))})];
@@ -1056,12 +1068,13 @@ export function createYs1979(base, profile) {
       const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-jump]'); if (!t) return;
       if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
       if (!readyToAdd(state) || api.busy()) { event.stopPropagation(); return; }
+      if (!api.copyClicking && state.copyIntent) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add
       api.track?.('addtap');
       if (t.matches('[data-ys-quickadd]')) realAdd()?.click();
     });
     const onCardClick = event => { if (event.composedPath().some(node => node?.matches?.('[data-ys-to1928]'))) api.track?.('ys79-to-1928'); };
     window.addEventListener('click', onCardClick, true);
-    api.cleanup1979 = () => window.removeEventListener('click', onCardClick, true);
+    api.cleanup1979 = () => { window.removeEventListener('click', onCardClick, true); api.copyRow?.dispose(); };
     async function restorePreview(context) {
       const quiet = () => { api.track?.('restorefail'); api.restoreNote = 'I could not reopen your saved preview. The link may be older than 30 days, so search your address to start again.'; if (host.isConnected && !state.lat) setNote(api.restoreNote); };
       try {

@@ -68,10 +68,13 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
-    if (['design2.js','store-extras.js','street-configurator.js','street-configurator-1979.js','homes-configurator.js','calendar-configurator.js','storefront.css'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
+    // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
+    // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
+    if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
+    if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=muehlendamm-digital-20261218-v1',base).href;
     // 19 Dec 2026 (Yusuf: "soru işaretleri ... düzeltmeliyiz nerede varsa"): the ↗ and ▶ marks are drawn as SVG (no glyph in Wobby or Arial, a boxed "?" in some browsers).
-    if (['editorial-helpers.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=ne-arrow-20261219-v1',base).href;
+    if (value==='editorial-helpers.js') return new URL(value+'?v=ne-arrow-20261219-v1',base).href;
     if (value==='store-extras.js') return new URL(value+'?v=reviews-20261218-v1',base).href;
     if (value==='storefront.css') return new URL(value+'?v=ringbahn-20261218-v1',base).href;
     if (['street-configurator.js','design2.js','data/product-exit-popup.json'].includes(value)) return new URL(value+'?v=ys-audit-fixes-20261216-v1',base).href;
@@ -774,8 +777,8 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=ys-multi-10pct-20261210-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=release-20261219-v1'];
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=muehlendamm-digital-20261218-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
@@ -1843,7 +1846,7 @@
       }
       const lifestyle=product.roomImage&&this.view==='room';const extra=/^g\d+$/.test(this.view||'')?product.gallery?.[+this.view.slice(1)]||null:null;
       const modelCaption = item => apparel && item?.modelColor
-        ? (this.campaignGerman() ? 'Model-Foto · '+(item.modelColorDe||item.modelColor) : 'Model photo · '+item.modelColor)
+        ? (this.campaignGerman() ? 'Produktvisualisierung · '+(item.modelColorDe||item.modelColor) : 'Product visualisation · '+item.modelColor)   // 19 Dec 2026: a generated model image is not a photo
         : '';
       const teeVideo=colorMedia?.video||null;const room=roomSlug(product),view=room&&(this.view!=='wall'||product.id==='bu')?this.view:teeVideo&&this.view==='video'?'video':'poster',wall=view==='wall',video=view==='video',digital=isDigital(product);
       const apparelVideoThumb=teeVideo?`<button class="thumb play" data-action="video" aria-label="${this.campaignGerman()?'Video abspielen':'Play the video'}" aria-pressed="${video}"><img src="${esc(this.thumbnailMedia(teeVideo.thumb))}" alt="" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></button>`:'';
@@ -1957,12 +1960,12 @@
     // The cart page is where the delivery country and postal code are entered and the quote is made, which the native checkout call needs (the bridge refuses a checkout
     // without a READY quote), so there is no safe shortcut past it. The funnel count for the add has already fired. If the add result is uncertain, or the page does not
     // navigate within 4 s, the side cart opens as before.
-    afterYsAdd(gift=false) {
+    afterYsAdd(gift=false,intent='') {
       const openDrawer=()=>{const dialog=this.shadowRoot.querySelector('dialog.drawer');if(this.revealed&&dialog&&!dialog.open){dialog.showModal();dialog.querySelector('[data-action="close-drawer"]')?.focus();}};
       if(!this.revealed||this.uncertain||this.error){openDrawer();return;}
       this.cartRedirect=gift?'gift':true;if(gift)this.render();else this.mountYs();
       clearTimeout(this.cartRedirectTimer);
-      this.cartRedirectTimer=setTimeout(()=>{try{location.assign(cartPageUrl(this.campaignGerman()));}catch(e){}},300);
+      this.cartRedirectTimer=setTimeout(()=>{try{location.assign(intent==='other'?this.ysCopyOtherHref():cartPageUrl(this.campaignGerman()));}catch(e){}},300);   // "Another address" (one-more-copy.js): the print is in the cart, the same page opens again with an empty search and the same options
       setTimeout(()=>{if(!this.isConnected||!this.cartRedirect)return;this.cartRedirect=false;this.render();openDrawer();},4500);
     }
     // Funnel measurement (funnel.js); a failure there never touches the shop.
@@ -2008,6 +2011,7 @@
       this.ysApi.multiPaused=this.bfActive();
       this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
       this.ysApi.finderPreview=finderPreview;
+      this.ysApi.copyOk=()=>!this.bfActive()&&this.cart?.coupon?.kind!=='other';   // "one more copy" row (19 Dec 2026): the saving is paused in a sale window and not given next to another code
       this.ysApi.price1928=p1979?this.ys1928MinPrice():null;
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
       this.ysApplySpotLink();
@@ -2152,6 +2156,14 @@
       for(const k of ['colour','layout','design'])if(/^[a-z0-9-]{1,24}$/.test(data[k]||''))q.set(k,data[k]);
       if(data.lang==='de'||this.cartGerman())q.set('lang','de');
       return YS_MULTI_PAGE+'?'+q.toString();
+    }
+    // "Another address" of the one-more-copy row (19 Dec 2026): this page again with the options of the print that was just added, the way the cart link "+ Add another address" presets them (more=1, option values only, no address or text in the URL).
+    ysCopyOtherHref() {
+      const s=this.ys||{},mod=this.ysMod,q=new URLSearchParams({more:'1',f:'poster'});
+      try{const size=Object.keys(YS_MULTI_SIZES).find(k=>YS_MULTI_SIZES[k]===mod.ysSize(s));if(size)q.set('size',size);const paper=mod.ysPaper(s)?.name;if(typeof paper==='string'&&paper.length<40)q.set('paper',paper);}catch(e){}
+      for(const [k,v] of [['layout',s.layout],['colour',s.colour],['design',s.design]])if(/^[a-z0-9-]{1,24}$/.test(v||''))q.set(k,v);
+      if(this.campaignGerman())q.set('lang','de');
+      return location.pathname+'?'+q.toString();
     }
     ysHomesHref() {const data=this.ysLineData(this.ysMultiLines().at(-1));return YS_MULTI_PAGE+'?homes=2'+(data.lang==='de'||this.cartGerman()?'&lang=de':'');}
     // Under the eligible lines in the cart page and the side cart (10 Dec 2026: 1928, 1979, house and tree prints and files). The progress sentence and the note show for any of them; the two 1928 links only while a 1928 line is in the cart.
@@ -2960,6 +2972,7 @@
       }
       this.deAssistantYieldTick();
     }
+    // 19 Dec 2026 (Yusuf: the button covered the end of the "30 x 40 cm" size field on a phone): the 1928/1979/house pages' own fields and buttons (.ys-layout select, input, textarea, button, summary) keep it clear too, phone only.
     // 7 Dec 2026 (Yusuf: "almanca asistan düğmesinin posteri örtmesini de düzelt"): on a phone the closed launcher steps aside while it
     // would sit on the tree poster, a 1928/1979/house/homes sheet or its quick Add to cart (or any [data-bw-da-keep-clear] box) and comes back once the poster has scrolled past.
     deAssistantYield() {
@@ -2968,7 +2981,7 @@
       let cover=false;
       if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t,.ys-layout :is(select,input:not([type=hidden]),textarea,button,summary)')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }
@@ -3307,7 +3320,7 @@
       try {
         if(action==='refresh')await this.request('get');
         if(action==='gift-add'){const offer=this.gift?.giftGateOpen()?this.giftOffersAll().find(item=>item.kind===button.dataset.giftKind):null;if(!offer)throw Error('CART_ITEMS_UNAVAILABLE');await this.request('add',{productId:offer.id,quantity:1});this.measure('added',{wixProductId:offer.id,name:offer.info.name,priceCents:Math.round(offer.price*100),currency:offer.row.currency},1);this.lastAddedId=offer.id;this.notice='Added to your cart';this.render();this.afterYsAdd(true);}
-        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;await this.request('add',digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)});this.lastAddedId=id;let fileFailed=false;if(fileId){try{await this.request('add',{productId:fileId,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)});}catch(error){fileFailed=true;}}try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(this.ysApi.digitalPrice*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(this.ysApi.variantPrice(this.ys)*100)},1);this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';this.render();this.afterYsAdd();}
+        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';await this.request('add',digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:copies,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)});this.lastAddedId=id;let fileFailed=false;if(fileId){try{await this.request('add',{productId:fileId,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)});}catch(error){fileFailed=true;}}try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(this.ysApi.digitalPrice*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(this.ysApi.variantPrice(this.ys)*100)},copies);this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';if(this.ys)this.ys.copyIntent=null;this.render();this.afterYsAdd(false,intent);}
 
         if(action==='poster-add'){
           const product=this.model.products.find(p=>p.wixProductId===button.dataset.product);
