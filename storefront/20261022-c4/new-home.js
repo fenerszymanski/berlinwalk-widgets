@@ -7,6 +7,8 @@
 // "The 1928 photographs cover almost all of Berlin"), no delivery date, no offer, no seasonal wording.
 // The intro text was approved by Yusuf on 19 Dec 2026 ("Evet, yayına al"): the flag is on and the yellow draft ribbon is gone.
 export const NEW_HOME_APPROVED = true;
+// 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa"): the arrow after a tile name is drawn, like design2.js NE_ARROW_SVG; Wobby and Arial have no ↗ glyph.
+const NH_ARROW = '<svg viewBox="0 0 12 12" width=".55em" height=".55em" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const NEW_HOME_PARAM = 'newhome';
 export const NEW_HOME_BASE = '/newhome';   // counter paths: /newhome/step-<name> (view, entry, p-<product>, agent-mail), same contract as every other step
 export const NEW_HOME_AGENT_EMAIL = 'info@walkofberlin.com';
@@ -73,7 +75,7 @@ export function newHomeHtml(ctx) {
     const p = find(id); if (!p) return '';
     const price = (FROM.has(id) ? t.from : '') + ctx.fmt(p.priceCents);
     if (lead) return '<a class="nh-lead" data-nh-lead data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><span><b>' + esc(t.leadKicker) + '</b><strong>' + esc(t.leadName) + '</strong><small>' + esc(t.leadText) + '</small><em>' + esc(price) + '</em><u>' + esc(t.leadCta) + ' →</u></span></a>';
-    return '<a data-nh-item="' + esc(id) + '" data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><strong>' + esc(t.names[id]) + ' ↗</strong><small>' + esc(t.captions[id]) + '</small><b>' + esc(price) + '</b></a>';
+    return '<a data-nh-item="' + esc(id) + '" data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><strong>' + esc(t.names[id]) + ' ' + NH_ARROW + '</strong><small>' + esc(t.captions[id]) + '</small><b>' + esc(price) + '</b></a>';
   };
   const target = {first: 'ys', together: 'my-line', leaving: 'berlin-tree-poster'};
   const occasions = t.occasions.map(([key, title, line, cta]) => {

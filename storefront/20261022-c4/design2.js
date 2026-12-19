@@ -2334,7 +2334,8 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const live=bwProofLive||BW_PROOF,avg=bwProofAvg(live.average,de),count=String(live.count);
   const stats=`<span data-bw-proof-avg>${avg}</span> / 5`;
   const n=`<span data-bw-proof-count>${count}</span>`;
-  const star='<span class="bw-proof-star" aria-hidden="true">★</span>';
+  // 19 Dec 2026 (Yusuf: "sepet sayfasını da kontrol et"): the star is drawn; Space Grotesk and Arial have no ★ glyph, a boxed "?" in some browsers.
+  const star='<span class="bw-proof-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M12 2.8l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.5l-5.8 3.15 1.2-6.5L2.6 9.6l6.55-.85z" fill="currentColor"/></svg></span>';
   if(!bwProofLive&&!bwProofFetch)setTimeout(()=>{try{this.bwProofRefresh();}catch{}},0);
   if(kind==='pdp')return `<p class="bw-proof bw-raw" data-bw-proof="pdp"><a href="${BW_PROOF.reviews}" target="_blank" rel="noopener">${star} ${de?`${stats} aus ${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${stats} from ${n} guest reviews of my earlier Berlin walks`}</a></p>`;
   return `<section class="bw-proof bw-proof-home bw-raw" data-bw-proof="home" aria-label="${de?'Bewertungen und Presse':'Reviews and press'}"><a class="bw-proof-cell" href="${BW_PROOF.reviews}" target="_blank" rel="noopener"><b>${star} ${stats}</b><span>${de?`${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${n} guest reviews of my earlier Berlin walks`}</span><i>${de?'Bewertungen lesen':'Read the reviews'}</i></a><a class="bw-proof-cell" href="${BW_PROOF.press}" target="_blank" rel="noopener noreferrer"><b>Entwicklungsstadt Berlin</b><span>${de?'Artikel zu meinem Straßentool von 1928, 9. November 2026':'German article on my 1928 street tool, 9 November 2026'}</span><i>${de?'Artikel lesen':'Read the article'}</i></a></section>`;
