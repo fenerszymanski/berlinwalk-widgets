@@ -149,15 +149,30 @@ const productOk=(p,read)=>{if(!live(p))return false
  return row?.visible!==false&&row?.inStock===true&&row.currency==='EUR'&&Number.isFinite(value)&&Math.round(value*100)===p.priceCents&&/^https:\/\/(www\.)?walkofberlin\.com\/(de\/)?product-page\/[^/?#]+/.test(p.productUrl)
 }
 // The same physical print belongs on both shelves. Keep its canonical group for cart and recommendation logic.
-const departmentGroup=(p,group)=>group==='gifts'&&p.id==='my-line'&&groups[key(p)]?.[1]==='personal-prints'
+// Use the shop's current clothing filters, including products released after
+// the editorial map was written. An unknown filter returns the whole category,
+// so never read its rows unless the catalogue confirmed the requested filter.
+function clothingGroups(model){
+ const wear=new Map();
+ for(const [filter,shelf] of [['t-shirts','tees'],['hoodies','hoodies'],['baby-tee','baby']]){
+  const view=model.getCategoryView?.('clothing',filter);
+  if(view?.selectedFilterId!==filter)continue;
+  for(const p of view.products){
+   if(p.source!=='wix'||!p.wixProductId||p.approvedForShop!==true||p.nativeProductType==='digital'||!p.fulfilment?.cartEligible)continue;
+   if(!wear.has(key(p)))wear.set(key(p),['wear',shelf,'physical']);
+  }
+ }
+ return wear;
+}
+const departmentGroup=(p,group,wear)=>group==='wear'?wear?.get(key(p)):group==='gifts'&&p.id==='my-line'&&groups[key(p)]?.[1]==='personal-prints'
  ?['gifts','prints','physical']:groups[key(p)]
-function departmentItems(products,group,filter,read){
+function departmentItems(products,group,filter,read,wear){
  const definition=sections.find(s=>s[0]===group)
  if(!definition)return []
  const order=definition[5],rank=p=>order.includes(p.id)?order.indexOf(p.id):1e5
  const seen=new Set()
  return products.filter(p=>{
-  const id=key(p),pair=departmentGroup(p,group)
+  const id=key(p),pair=departmentGroup(p,group,wear)
   if(p.id==='au-christmas-mitte'&&!filter||pair?.[0]!==group||filter&&pair[1]!==filter||!productOk(p,read)||seen.has(id))return false
   seen.add(id);return true
  }).sort((a,b)=>rank(a)-rank(b))
@@ -450,9 +465,10 @@ function attach(P,esc,designCards){
   const de=store.campaignGerman(),t=(en,ger)=>de?ger:en;
   if(!cityReady(store))return homePendingLabel(de);
   const read=p=>store.d2cardNative(p),pool=items(store,model),seen=new Set(),mapped=new Map();
+  const wear=index===1?clothingGroups(model):null;
   for(const g of cityGroups[index]){
-   for(const p of departmentItems(pool,g,'',read)){
-    const shelf=departmentGroup(p,g)?.[1];
+   for(const p of departmentItems(pool,g,'',read,wear)){
+    const shelf=departmentGroup(p,g,wear)?.[1];
     if(!cityShelves[index].includes(shelf)||seen.has(key(p)))continue;
     seen.add(key(p));mapped.set(p,shelf);
    }
@@ -470,6 +486,12 @@ function attach(P,esc,designCards){
   const views=['',...cityShelves[index]].map(k=>{
    const available=all.filter(p=>!k||mapped.get(p)===k);
    const cards=designCards(available,available).filter(p=>k||!((mapped.get(p)==='files'&&seen.has(key(model.getTwin?.(p)||{})))||(/^ys(1979)?-(framed|canvas)$/.test(p.id)&&available.some(parent=>parent.id===p.id.replace(/-(framed|canvas)$/,'')))));
+   // Reuse the listing's creation dates. Keep same-day editions beside each
+   // other and include a new arrival immediately, before the nightly date feed.
+   if(wear){
+    const alphabetical=cards.sort((a,b)=>a.name.localeCompare(b.name,'de'));
+    return {k,cards:store.d2sortCards(alphabetical,model,'all','newest')};
+   }
    return {k,cards};
   }).filter(o=>o.cards.length);
   const selected=views.find(v=>v.k===store.cityFilter)||views[0];
@@ -615,23 +637,24 @@ function attach(P,esc,designCards){
   if(!model)return ''
   const waiting=!this.catalogue||this.d2Loading
   const de=this.campaignGerman(),read=p=>this.d2cardNative(p),all=waiting?model.products:items(this,model),sel=this.fourGroup,filter=this.fourShelf||''
+  const wear=waiting?null:clothingGroups(model)
   const buttons=sections.map(([g,en,dt,sub,ds,order])=>{
    // The category artwork is editorial. Offers are still built from the live rows below.
-   const cover=waiting?order.map(id=>all.find(p=>p.id===id&&p.image)).find(Boolean):departmentItems(all,g,'',read)[0]
+   const cover=waiting?order.map(id=>all.find(p=>p.id===id&&p.image)).find(Boolean):departmentItems(all,g,'',read,wear)[0]
    if(!cover&&!waiting)return ''
    return `<button type="button" class="four-link" data-four="${g}" aria-controls="bw-four-panel" aria-expanded="${sel===g}">${cover?this.d2homeThumb(cover):'<i aria-hidden="true"></i>'}<span><b>${esc(de?dt:en)}</b><small>${esc(de?ds:sub)}</small></span><span aria-hidden="true">${sel===g?'−':'+'}</span></button>`
   }).join('')
   if(!buttons)return ''
   const start=`<section class="wrap four-home bw-raw" aria-label="${de?'Sortiment':'Shop by category'}"><div class="four-nav">${buttons}</div>`
   if(waiting)return `${start}<div id="bw-four-panel" data-home-wait ${sel?'':'hidden'}>${sel?homePendingLabel(de):''}</div></section>`
-  const full=departmentItems(all,sel,'',read),available=departmentItems(all,sel,filter,read),ids=new Set(available.map(key))
+  const full=departmentItems(all,sel,'',read,wear),available=departmentItems(all,sel,filter,read,wear),ids=new Set(available.map(key))
   const active=designCards(available,available).filter(p=>{
    if(filter)return true
    if(groups[key(p)]?.[1]==='files'&&ids.has(key(model.getTwin?.(p)||{})))return false
    if(/^ys(1979)?-(framed|canvas)$/.test(p.id)&&available.some(parent=>parent.id===p.id.replace(/-(framed|canvas)$/,'')))return false
    return true
   })
-  const sub=new Set(full.map(p=>departmentGroup(p,sel)[1])),limit=this.fourLimit||8
+  const sub=new Set(full.map(p=>departmentGroup(p,sel,wear)[1])),limit=this.fourLimit||8
   const filters=['',...Object.keys(shelves).filter(k=>sub.has(k))].map(k=>`<button type="button" data-four-shelf="${k}" aria-pressed="${filter===k}">${esc(k?shelves[k][Number(de)]:de?'Alle':'All')}</button>`).join('')
   return `${start}<div id="bw-four-panel" ${full.length?'':'hidden'}><div class="four-filters">${filters}</div><div class="grid category-grid d2-grid">${departmentCards(this.d2themeCards({items:active.slice(0,limit)}))}</div>${active.length>limit?'<button type="button" data-four-more>'+ (de?'Mehr anzeigen':'Show more')+'</button>':''}</div></section>`
  }
@@ -1403,7 +1426,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  // Lowest price uses the cheapest format the card offers; a product missing from the data file counts as newest.
  const D2_SORTS=[['popular','Most popular','Beliebteste'],['newest','Newest','Neueste'],['price','Lowest price','Preis aufsteigend']];
  P.d2sortValue=function(){const s=new URLSearchParams(location.search).get('sort');return D2_SORTS.some(([id])=>id===s)?s:'popular';};
- P.d2sortCards=function(cards,model,format='all'){const sort=this.d2sortValue(),all=model.products||[];
+ P.d2sortCards=function(cards,model,format='all',sort=this.d2sortValue()){const all=model.products||[];
   const members=card=>{const ids=new Set([card.wixProductId]);const twin=model.getTwin?.(card);if(twin)ids.add(twin.wixProductId);if(qualityOf(card)){const name=designName(card);for(const p of all)if(qualityOf(p)&&designName(p)===name)ids.add(p.wixProductId);}ids.delete(undefined);return [...ids];};
   const key=card=>{const ids=members(card);if(sort==='price'){const twin=format==='all'?model.getTwin?.(card):null,prices=[card.priceCents,twin?.priceCents].filter(Number.isFinite);return prices.length?Math.min(...prices):Infinity;}if(!listingOrder)return 0;if(sort==='newest'){const d=ids.map(id=>listingOrder.created[id]||'').sort().pop()||'';return d?-Date.parse(d+'T00:00:00Z'):-Infinity;}const r=ids.map(id=>listingOrder.popular.indexOf(id)).filter(i=>i>=0);return r.length?Math.min(...r):Infinity;};
   return cards.map((card,i)=>({card,i,k:key(card)})).sort((a,b)=>(a.k===b.k?0:a.k<b.k?-1:1)||a.i-b.i).map(x=>x.card);};
