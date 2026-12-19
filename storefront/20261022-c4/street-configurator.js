@@ -1,5 +1,5 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-multi-words-20261201-v1';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=symbols-20261219-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
@@ -397,7 +397,7 @@ export const MAIL_REMIND_UNTIL = Date.parse('2026-12-20T23:59:59.999+01:00');
 export const mailRemindOpen = (now = Date.now()) => now <= MAIL_REMIND_UNTIL;
 // The button under the preview (1 Dec 2026): the three print texts sit inside Customise, which stays closed after an address pick (orders with a personal line fell from 12 of 23 to 1 of 9 after the page moved them there on 22 Nov).
 // The icon is its own span so a screen reader skips it; the text is one text node, which ys-de.js translates.
-export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
+export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>Change the text on the print</span>';
 // The language the page is showing, from the very test ys-de.js uses to translate it: ?lang=de, or a /de/ path (the press short link /deine-strasse-1928 lands on the
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');

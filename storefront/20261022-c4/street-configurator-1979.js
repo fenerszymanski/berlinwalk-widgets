@@ -257,7 +257,7 @@ export const DESIGN_TEXT_1979 = Object.freeze({
   de: Object.freeze({label: 'Design', atlas: 'Atlas', classic: 'Klassisch (wie 1928)', hint: 'Klassisch: dasselbe Design wie der 1928-Druck, passend daneben.'}),
 });
 // The button under the preview (1 Dec 2026), same words as the 1928 page (street-configurator.js): the print texts sit inside Customise, which stays closed after an address pick. The text node goes through ys-de.js.
-const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
+const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>Change the text on the print</span>';
 const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 

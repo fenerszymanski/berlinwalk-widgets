@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,checkedText} from './homes-encoding.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The button under the preview (1 Dec 2026), same words as street-configurator.js: the print texts are in Customise, which a phone visitor does not open by itself once the homes are picked.
-const EDIT_TEXT_HTML='<span class="ys-edit-icon" aria-hidden="true">✎</span> <span>Change the text on the print</span>';
+const EDIT_TEXT_HTML='<span class="ys-edit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>Change the text on the print</span>';
 const SEARCH_HINT_HTML='Any home, yours now or from years ago. <span class="ys-note-free">The preview is free.</span>';
 export const isHomes=s=>[2,3].includes(Number(s.homesCount));
 export function homesReady(s) {
@@ -41,7 +41,7 @@ export function mountHomes(host,state,api,H) {
     let error='';try{encodeHomes({homes:state.homes.slice(0,count),heading:state.heading,colour:state.colour||'sepia'})}catch{error='Check the text and character limits.'}
     const ready=homesReady(state),btn=host.querySelector('[data-ys-add]');if(btn){btn.disabled=!ready||api.busy();btn.textContent=`Add to cart · €${price().toFixed(2)}`}
     host.querySelector('[data-ys-why]').textContent=ready?'':(state.homes.slice(0,count).some(h=>h.coverage==='blank')?'There is no 1928 aerial photo for this spot':state.homes.slice(0,count).some(h=>!h.lat)?'Add the next home to continue.':error||'Checking the aerial photos…');
-    host.querySelectorAll('[data-home-tab]').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===active));b.querySelector('span').textContent=state.homes[i]?.coverage==='ok'?' ✓':state.homes[i]?.coverage==='blank'?' !':''});
+    host.querySelectorAll('[data-home-tab]').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===active));b.querySelector('span').innerHTML=state.homes[i]?.coverage==='ok'?' <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':state.homes[i]?.coverage==='blank'?' !':''});
     host.querySelectorAll('[data-homes-format]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.homesFormat===(state.format||'poster'))));
     host.querySelectorAll('[data-homes-size]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.homesSize===H.ysSize(state))));
     host.querySelectorAll('[data-homes-colour]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.homesColour===(state.colour||'sepia'))));

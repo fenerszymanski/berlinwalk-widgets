@@ -1,6 +1,8 @@
 window.myLineBridge=window.frameElement.mlBridge
 const lang=document.documentElement.lang
 const frame=window.frameElement
+// 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (the My Line fonts have no fullwidth plus).
+const ML_PLUS='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 const boot=frame.mlBoot?.lang===lang?frame.mlBoot:null
 const words=Promise.resolve(boot?.words).then(value=>value||fetch('./texts.'+lang+'.json').then(r=>r.json()))
 const $=id=>document.getElementById(id)
@@ -55,7 +57,7 @@ $('myline').innerHTML=`
 <div class="thumbs" role="group" aria-label="${de?'Produktbilder':'Product photos'}">
 ${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="./${src}" alt="" fetchpriority="low"></button>`).join('')}
 </div>
-<button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="./${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">＋</span></button>
+<button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="./${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">${ML_PLUS}</span></button>
 </div>
 <figcaption aria-live="polite" id="photoLabel">${photos[0][2]}</figcaption>
 </figure>
@@ -82,10 +84,10 @@ ${'alu-a4' in prices?`<div class="room"><img id="wall" loading="lazy" src="./wal
 <nav aria-label="${de?'Gestaltungsschritte':'Design steps'}">${labels.map((x,i)=>`<span><i>${i+1}</i> ${x}</span>`).join('')}</nav>
 <section id="choose"><p id="pair"></p><div id="cards"></div></section>
 <section id="edit">
-<div class="proof"><button id="zoom"><img id="image" alt="${t.edit}" hidden><span>${t.zoom} ＋</span></button>
+<div class="proof"><button id="zoom"><img id="image" alt="${t.edit}" hidden><span>${t.zoom} ${ML_PLUS}</span></button>
 <div role="status" id="status"></div>
 </div>
-<button id="mini" aria-hidden="true" tabindex="-1"><img alt=""><span>${t.zoom} ＋</span></button>
+<button id="mini" aria-hidden="true" tabindex="-1"><img alt=""><span>${t.zoom} ${ML_PLUS}</span></button>
 <div class="controls">
 <div role="alert" id="fieldError"></div>
 ${fields.map((k,i)=>`<label for="${k}">${t[k]}<small id="${k}Count"></small></label><input id="${k}" autocomplete="off" maxlength="${[50,24,90][i]}">`).join('')}
