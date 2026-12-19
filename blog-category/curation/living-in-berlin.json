@@ -602,6 +602,12 @@
       "figure": "16 minutes",
       "line": "on bus 118 from S Wannsee take you to Steinst&uuml;cken, the Wannsee village that was West Berlin with East Germany all around it until 1989.",
       "tool": "steinstuecken-access-timeline"
+    },
+    "berlin-street-name-changes": {
+      "shelf": "wohnung",
+      "figure": "69",
+      "line": "streets and squares were renamed in East Berlin in May 1951 alone, and three more Berlin streets got new names in 2025 and 2026.",
+      "tool": "berlin-street-name-timeline"
     }
   }
 }
