@@ -1,15 +1,25 @@
 {
   "featured": {
-    "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
+    "title": "S-Bahn Arches Berlin: Walking Under the Viaduct From Alexanderplatz to Hackescher Markt",
     "category": "Tourist Tips",
-    "readTime": "6 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-    "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
-    "url": "https://www.walkofberlin.com/post/new-years-day-in-berlin",
-    "summary": "Check which museums and markets open on 31 December and 1 January, then build a two-day plan that does not run into shut doors.",
-    "label": "Plan New Year's Day in Berlin"
+    "readTime": "5 min read",
+    "image": "https://static.wixstatic.com/media/5a08a3_ba9b9e83062a4e8b8bf4e720455bd5cc~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-arches-beer-garden-hackescher-markt.jpg",
+    "alt": "Cafe tables under striped umbrellas in front of the red brick arches of Hackescher Markt station, with the TV tower rising behind it under a blue sky.",
+    "url": "https://www.walkofberlin.com/post/s-bahn-arches-berlin",
+    "summary": "Walk under the brick S-Bahn arches from Alexanderplatz to Hackescher Markt. See why the line curves, what fills the arches and which side of the viaduct to take.",
+    "label": "Walk under the S-Bahn arches"
   },
   "miniPosts": [
+    {
+      "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
+      "category": "Tourist Tips",
+      "readTime": "6 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
+      "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
+      "url": "https://www.walkofberlin.com/post/new-years-day-in-berlin",
+      "summary": "Check which museums and markets open on 31 December and 1 January, then build a two-day plan that does not run into shut doors.",
+      "label": "Plan New Year's Day in Berlin"
+    },
     {
       "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
       "category": "Tourist Tips",
@@ -29,16 +39,6 @@
       "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
       "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
       "label": "Pick your New Year's Eve midnight"
-    },
-    {
-      "title": "Alexanderplatz World Clock: Which Cities Are on It and Which Names Changed",
-      "category": "Tourist Tips",
-      "readTime": "6 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_ee308daabc8441fa9d6dc4be09b3762b~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-world-clock-winter-blue-hour.jpg",
-      "alt": "The World Clock on Alexanderplatz lit up at blue hour in winter, with its yellow hour ring and the solar system model on top",
-      "url": "https://www.walkofberlin.com/post/alexanderplatz-world-clock",
-      "summary": "Walk round the World Clock on Alexanderplatz and find your city on it. Check which names changed in 1997 and why the BERLIN face shows the wrong hour in summer.",
-      "label": "Find your city on the World Clock"
     },
     {
       "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
