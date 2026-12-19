@@ -2646,3 +2646,6 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  :host([design2]) .ci-main.d2-home-hero .ci-sub{margin-top:2.4vw;font-size:clamp(14px,3.9vw,18px)}
  :host([design2]) .ci-main.d2-home-hero .ci-sub + .ci-cta{margin-top:3.6vw}
 }
+/* 19 Dec 2026 (Yusuf: "sepetteki member benefits çubuğunu da düzelt"): the Member benefits bar (embed dd7c685b) sits in the empty cart's 800 px column like the picks under it,
+   and its open text reads left-aligned (18 px inset like the .rb-empty list) instead of inheriting the centred cart text. */
+.empty>#wob-benefits{max-width:800px;margin-inline:auto;padding-inline:18px;text-align:left}
