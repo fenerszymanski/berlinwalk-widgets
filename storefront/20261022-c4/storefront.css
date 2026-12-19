@@ -2603,3 +2603,32 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2]) .bw-media-tag{margin:6px 0 0;padding:0 2px;font:500 12px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#4a5b52;letter-spacing:.01em}
 @media(max-width:740px){:host([design2]) .bw-media-tag{padding:0 16px}}
 :host([design2]) .bw-media-tag[data-bw-media=real]{color:#0f5a3a;font-weight:700}
+
+/* 19 Dec 2026 (Yusuf: "hepsini tek seferde düzelt"): store home entry.
+   1) Site strip above the store bar on the store home and listing pages: Walk of Berlin wordmark to the site home, plus the tour and the blog. It scrolls away; the bar stays sticky.
+   2) Theme chips sit right under the four categories, closed, in the same column as the categories.
+   3) Desktop: the hero gives room so the category names are on the first screen; the name sits above its picture. */
+.bw-site-strip{position:relative;z-index:31;background:#f1efe3;border-bottom:1px solid var(--line);font:600 14px/1 'Space Grotesk','Space Grotesk Fallback',sans-serif}
+.bw-site-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px}
+:host([design2]) .bw-site-strip a{display:inline-flex;align-items:center;min-height:34px;color:var(--green);text-decoration:none}
+:host([design2]) .bw-site-strip a:hover{text-decoration:underline}
+.bw-site-strip img{display:block;height:19px;width:auto;max-width:none}
+.bw-site-strip span{display:flex;gap:22px}
+:host([design2]) .ci-home .home-themes{max-width:none;margin:0;padding:0 var(--edge) 2.6vw}
+:host([design2]) .ci-home .home-themes h2{font:700 clamp(17px,1.35vw,22px)/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;margin:0;transform:none}
+:host([design2]) .ci-home .home-themes .home-theme-options{padding-block:10px 0}
+:host([design2]) .ci-home .home-themes #bw-theme-grid{margin-top:1.6vw}
+@media(min-width:741px){
+ :host([design2]) .ci-main.d2-home-hero{--bw-hero-h:min(39.33vw,max(360px,calc(100vh - 400px)));aspect-ratio:auto;height:var(--bw-hero-h)}
+ :host([design2]) .ci-main.d2-home-hero h1{font-size:min(clamp(42px,6.25vw,124px),calc(var(--bw-hero-h)*.165))}
+ :host([design2]) .ci-cats .ci-tiles a{display:flex;flex-direction:column-reverse}
+ .ci-cats .ci-tiles strong{margin:0 0 .5em}
+}
+@media(max-width:740px){
+ .bw-site-strip .wrap{min-height:36px;padding-inline:16px}
+ :host([design2]) .bw-site-strip a{min-height:36px}
+ .bw-site-strip img{height:17px}
+ .bw-site-strip span{gap:18px}
+ :host([design2]) .ci-home .home-themes{padding:0 var(--edge) 8vw}
+ :host([design2]) .ci-home .home-themes #bw-theme-grid{margin-top:5vw}
+}

@@ -26,9 +26,9 @@ const BW_HEADER_TOUR_FACTS = ['about 2.5 hours', 'max 10 people', '€15']
   .join(' · ');
 const BW_HEADER_LINKS = {
   home: 'https://www.walkofberlin.com/',
-  allTours: 'https://walkofberlin.com/all-tours',
-  guidedTours: 'https://walkofberlin.com/berlin-then-and-now',
-  virtualTourCategory: 'https://walkofberlin.com/all-tours#tour-virtual',
+  allTours: 'https://www.walkofberlin.com/all-tours',
+  guidedTours: 'https://www.walkofberlin.com/berlin-then-and-now',
+  virtualTourCategory: 'https://www.walkofberlin.com/all-tours#tour-virtual',
   privateTour: 'https://www.walkofberlin.com/private-tour',
   route: 'https://www.walkofberlin.com/berlin-walking-tour-route',
   guide: 'https://www.walkofberlin.com/the-guide',
@@ -545,7 +545,7 @@ const BW_HEADER_DE = {
  'Berlin Then and Now':'Berlin damals und heute','All tours':'Alle Touren','Private tours':'Private Touren','Virtual tours':'Virtuelle Touren',
  'Meeting point':'Treffpunkt','The route':'Die Route','Meet Yusuf':'Yusuf kennenlernen','Reviews':'Bewertungen'
 };
-const BW_HEADER_DESIGN2_HOME = 'https://walkofberlin.com'+(BW_HEADER_GERMAN?'/de':'')+'/category/all-products';
+const BW_HEADER_DESIGN2_HOME = 'https://www.walkofberlin.com'+(BW_HEADER_GERMAN?'/de':'')+'/category/all-products';
 const bwHeaderGermanHref = href => {
  const u=new URL(href);
  if(!BW_HEADER_GERMAN||!/(^|\.)walkofberlin\.com$/.test(u.hostname))return u.href;

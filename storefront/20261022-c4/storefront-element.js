@@ -70,7 +70,7 @@
   const asset = value => {
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
-    if(value==='design2.js')return new URL(value+'?v=store-alt-20261219-v1',base).href;
+    if(value==='design2.js'||value==='storefront.css')return new URL(value+'?v=home-entry-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
     if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=store-alt-20261219-v1',base).href;
@@ -125,7 +125,7 @@
       current.searchParams.set('v','review-focus-20261212-v1');
       return current.href;
     }
-    if(value==='design2.js')return new URL(value+'?v=store-alt-20261219-v1',base).href;
+    if(value==='design2.js'||value==='storefront.css')return new URL(value+'?v=home-entry-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js'].includes(value)) {
       const current = new URL(value, base);
       current.searchParams.set('v','preview-search-20261212-v1');
