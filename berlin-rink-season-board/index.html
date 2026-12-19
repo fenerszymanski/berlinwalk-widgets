@@ -81,6 +81,7 @@
     <p>Six public ice rinks, plotted where they really are, with each one's season laid out from October to March. Pick a date, mark the days you are free, and every rink lists the sessions you could actually make in the next seven days.</p>
   </div>
 
+  <p class="rk-foot" id="rkHoliday" hidden><strong>Christmas and New Year:</strong> Published holiday hours and closures are included in the cards. On 24 December, only Erika-Heß (outdoor) and Lankwitz list public skating, both 12:00–16:00.</p>
   <div class="rk-pick">
     <label for="rkDate">Skating on</label>
     <input id="rkDate" type="date" min="2026-10-01" max="2027-03-31">
@@ -98,7 +99,7 @@
     <div class="rk-map">
       <p class="rk-cap">Where they are (S-Bahn Ring for orientation)</p>
       <svg id="rkMap" viewBox="0 0 360 300" role="img" aria-label="Map of six Berlin ice rinks around the S-Bahn Ring"></svg>
-      <div class="rk-key"><span><i class="k-open"></i>Season announced, open</span><span><i class="k-likely"></i>Expected, date not confirmed</span><span><i class="k-none"></i>Not announced yet</span></div>
+      <div class="rk-key"><span><i class="k-open"></i>Open on selected date</span><span><i class="k-likely"></i>Expected, date not confirmed</span><span><i class="k-none"></i>Closed or not announced</span></div>
     </div>
     <div class="rk-season">
       <p class="rk-cap">Season, October to March</p>
@@ -107,7 +108,7 @@
   </div>
 
   <ul class="rk-cards" id="rkCards"></ul>
-  <p class="rk-foot">Dates and prices from the operators and berlin.de, checked on 8 December 2026. Holiday hours and some end dates differ from the regular week or are not published yet, so check the rink's page before a long trip across town.</p>
+  <p class="rk-foot">Regular schedules and prices checked on 8 December 2026; holiday exceptions checked on 19 December 2026. Verify times and ticket availability before you go: <a href="https://www.form-dienstleistungen.de/oeffentliches-eislaufen-oeffnungszeiten-laufzeiten.html" target="_blank" rel="noopener">Sportforum</a>, <a href="https://winterquartier-berlin.de/eisbahn/" target="_blank" rel="noopener">Winterquartier</a>, <a href="https://www.berlin.de/ba-charlottenburg-wilmersdorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1753640.php" target="_blank" rel="noopener">Horst-Dohm</a>, <a href="https://www.eisbahn-lankwitz.de/zeiten-preise" target="_blank" rel="noopener">Lankwitz</a>, <a href="https://www.berlin.de/special/sport-und-fitness/eisbahn/8003000-9146115-eisstadion-neukoelln.html" target="_blank" rel="noopener">Neukölln</a>, <a href="https://www.eisbahn-mitte.de/oeffnungszeiten" target="_blank" rel="noopener">Erika-Heß</a>.</p>
 </div>
 
 <script>
@@ -139,6 +140,17 @@
       price: 'Adults 7 euros, reduced 6, children 4. Skate hire on site, cash only.',
       days: { 1: ['09:00-13:00'], 2: ['09:00-13:00'], 3: ['09:00-13:00', '17:00-20:15'], 4: ['09:00-13:00', '17:00-20:15'], 5: ['10:00-20:15'], 6: ['12:00-22:00'], 0: ['10:00-19:00'] } }
   ];
+  // Date-specific operator schedules override weekly hours. Empty arrays are closures.
+  var HOLIDAY = {
+    sportforum: {"2026-12-24":[],"2026-12-25":[],"2026-12-26":["15:00-17:00 (hall opening; tickets online)"],"2026-12-31":[],"2027-01-01":["15:00-17:00 (hall opening; tickets online)"]},
+    winterquartier: {"2026-12-23":["10:00-20:00 (timed tickets)"],"2026-12-24":[],"2026-12-25":["10:00-20:00 (timed tickets)"],"2026-12-26":["10:00-20:00 (timed tickets; no ice disco)"],"2026-12-27":["10:00-20:00 (timed tickets)"],"2026-12-28":["10:00-20:00 (timed tickets)"],"2026-12-29":["10:00-20:00 (timed tickets)"],"2026-12-30":["10:00-20:00 (timed tickets)"],"2026-12-31":["10:00-16:00 (timed tickets)"],"2027-01-01":["12:00-20:00 (timed tickets)"],"2027-01-02":["10:00-24:00 (timed tickets)"]},
+    horstdohm: {"2026-12-24":[],"2026-12-25":["10:00-18:00"],"2026-12-26":["10:00-18:00"],"2026-12-27":["10:00-18:00"],"2026-12-28":["09:00-22:00"],"2026-12-29":["09:00-22:00"],"2026-12-30":["09:00-22:00"],"2026-12-31":["12:00-17:00"],"2027-01-01":["12:00-17:00"],"2027-01-02":["09:00-22:00"],"2027-01-03":["10:00-18:00"]},
+    lankwitz: {"2026-12-23":["10:00-18:00"],"2026-12-24":["12:00-16:00"],"2026-12-25":["12:00-18:00"],"2026-12-26":["12:00-21:00"],"2026-12-28":["10:00-18:00"],"2026-12-29":["10:00-18:00"],"2026-12-30":["10:00-18:00"],"2026-12-31":["10:00-16:00"],"2027-01-01":["12:00-18:00"]},
+    neukoelln: {"2026-12-24":[],"2026-12-25":["09:00-13:00","14:00-17:00"],"2026-12-26":["09:00-13:00","14:00-17:00"],"2026-12-31":[],"2027-01-01":["14:00-17:00"]},
+    erikahess: {"2026-12-23":["09:00-20:00"],"2026-12-24":["12:00-16:00"],"2026-12-25":["12:00-22:00"],"2026-12-26":["12:00-22:00"],"2026-12-28":["09:00-20:00"],"2026-12-29":["09:00-20:00"],"2026-12-30":["09:00-20:00"],"2026-12-31":["12:00-16:00"],"2027-01-01":["12:00-20:00"]}
+  };
+  function holidayHours(r, day) { return HOLIDAY[r.id][day]; }
+  function isHolidayWindow(day) { return day >= '2026-12-23' && day <= '2027-01-03'; }
   var RING = [[52.5487,13.3884],[52.5492,13.4146],[52.5446,13.4271],[52.5402,13.4384],[52.5291,13.4552],[52.5236,13.4649],[52.5136,13.4752],[52.5031,13.4693],[52.4935,13.4613],[52.4728,13.4555],[52.4693,13.4428],[52.4675,13.4316],[52.4709,13.3858],[52.4753,13.3654],[52.4795,13.3519],[52.4782,13.3428],[52.4776,13.3290],[52.4802,13.3121],[52.4886,13.3004],[52.4963,13.2906],[52.5013,13.2834],[52.5076,13.2833],[52.5185,13.2846],[52.5306,13.2996],[52.5344,13.3291],[52.5361,13.3436],[52.5426,13.3664],[52.5487,13.3884]];
   var ALEX = [52.5219, 13.4132];
   var WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -159,9 +171,9 @@
     var rows = [];
     for (var n = 0; n < 7; n++) {
       var day = plusDays(iso, n), wd = weekday(day);
-      if (!freeDays.has(wd)) continue;
+      if (!freeDays.has(wd) && !(n === 0 && isHolidayWindow(day))) continue;
       var st = stateFor(r, day);
-      var slots = (r.days[wd] || []).filter(function (x) { return !eveningOnly || endHour(x) > 18 || /evening/.test(x); });
+      var slots = (holidayHours(r, day) || r.days[wd] || []).filter(function (x) { return !eveningOnly || endHour(x) > 18 || /evening/.test(x); });
       rows.push({ day: day, wd: wd, st: st, slots: slots });
     }
     return rows;
@@ -188,6 +200,8 @@
       if (iso < r.open) return { k: 'none', label: 'From ' + nice(r.open) };
       var end = r.close || r.likelyClose;
       if (end && iso > end) return { k: r.close ? 'over' : 'likely', label: r.close ? 'Season over' : 'End not announced' };
+      var holiday = holidayHours(r, iso);
+      if (holiday) return holiday.length ? { k: 'open', label: 'Open' } : { k: 'over', label: 'Closed for holiday' };
       if (r.mondayShut && weekday(iso) === 1) return { k: 'over', label: 'Shut on Mondays' };
       return { k: 'open', label: 'Open' };
     }
@@ -300,12 +314,14 @@
   function render() {
     var iso = clampDay(dateEl.value || berlinToday());
     if (dateEl.value !== iso) dateEl.value = iso;
+    var holiday = isHolidayWindow(iso);
+    document.getElementById('rkHoliday').hidden = !holiday && !isHolidayWindow(plusDays(iso, 6));
     var openN = 0, likelyN = 0;
     RINKS.forEach(function (r) { var k = stateFor(r, iso).k; if (k === 'open') openN++; else if (k === 'likely') likelyN++; });
     sayEl.innerHTML = '<b>' + WEEK[weekday(iso)] + ' ' + nice(iso) + ':</b> ' +
-      (openN ? openN + ' of 6 rinks have an announced season running' : 'no rink has an announced season running yet') +
+      (holiday ? openN + ' of 6 rinks are listed as open for public skating' : (openN ? openN + ' of 6 rinks are listed as open' : 'no rink is listed as open')) +
       (likelyN ? ', ' + likelyN + ' more are expected but not confirmed.' : '.') +
-      ' The cards show the next seven days on the days you marked.';
+      (holiday ? ' The cards include the selected date and any other days you marked in the next seven days.' : ' The cards show the next seven days on the days you marked.');
     drawMap(iso); drawSeason(iso); drawCards(iso);
   }
 
