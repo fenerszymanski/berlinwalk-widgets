@@ -12805,6 +12805,40 @@
       "iconStatus": "live-wix-media",
       "image": "https://static.wixstatic.com/media/5a08a3_9e5b52ec50fa4aa1a2054dc226786830~mv2.png",
       "cmsItemId": "debc67ef-9658-409c-9c9e-7d28fe5f3da4"
+    },
+    {
+      "slug": "berlin-street-name-timeline",
+      "title": "Berlin Street Name Time Slider",
+      "lead": "Type a Berlin street name from an old letter, map or family document and see what the street is called today, or drag across the years from 1900 to now and watch 26 street and square names change, wave by wave.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-street-name-timeline/",
+      "embedHeight": 1500,
+      "hubCategory": "CultureLandmarks",
+      "type": "Guide",
+      "priority": 3,
+      "tags": [
+        "street names",
+        "renamed streets",
+        "Berlin history",
+        "East Berlin",
+        "Kauperts",
+        "old address"
+      ],
+      "aliases": [
+        "berlin street name changes",
+        "berlin renamed streets",
+        "old street names berlin",
+        "straßenumbenennung berlin",
+        "alte straßennamen berlin",
+        "stalinallee",
+        "wilhelm-pieck-straße",
+        "mohrenstraße",
+        "what was my street called"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_0ad633b02f2143d7b10bf7f4e2a2e2b6~mv2.png",
+      "iconStatus": "live-wix-media",
+      "cmsItemId": "a849edd4-64d3-45f7-971c-4dc78c58c6b6",
+      "relatedBlog": "/post/historical-aerial-photos-berlin"
     }
   ],
   "hubCategories": [

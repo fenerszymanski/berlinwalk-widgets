@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Street Name Time Slider</title>
+<meta name="description" content="Drag the year from 1900 to today and watch 26 Berlin street and square names change on a timeline: the 1933 names, the 1945 clean-up, East Berlin's socialist names, the 1990s returns and the new names since 2008.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .sn { border-radius: 16px; border: 1px solid #d6dccf; background: #f6f6f0; overflow: hidden; }
+  .sn-head { padding: 18px 18px 8px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .sn-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .sn-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .ctrl { margin: 10px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px 14px; }
+  .yearrow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .year { font-family: 'Merriweather', Georgia, serif; font-size: 34px; font-weight: 700; color: #1B5E20; line-height: 1; }
+  .era { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; color: #123D18; background: #C5E1A5; }
+  input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: #1B5E20; height: 28px; cursor: pointer; }
+  input[type=range]:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; border-radius: 6px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: #66757a; font-weight: 700; }
+  .quick, .side { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .quick button, .side button { font: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+  .quick button[aria-pressed=true], .side button[aria-pressed=true] { background: #1B5E20; color: #fff; }
+  .quick button:focus-visible, .side button:focus-visible, .row:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
+  .side-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; align-self: center; margin-right: 4px; }
+  .summary { margin: 12px 12px 0; font-size: 14px; line-height: 1.55; color: #1f2a2e; background: #fffbe0; border-left: 4px solid #FFE600; border-radius: 8px; padding: 10px 12px; }
+  .summary strong { color: #123D18; }
+  .chart { margin: 12px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 8px 10px 10px; }
+  .axis { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 60%); gap: 10px; font-size: 10px; font-weight: 700; color: #66757a; padding: 4px 4px 6px; }
+  .axis-scale { position: relative; height: 14px; }
+  .axis-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .axis-scale span.first { transform: none; }
+  .axis-scale span.last { transform: translateX(-100%); }
+  .row { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 60%); gap: 10px; align-items: center; padding: 6px 4px; border-top: 1px solid #eef1ec; cursor: pointer; border-radius: 8px; }
+  .row:hover { background: #f4f8f1; }
+  .row.sel { background: #eef6e6; }
+  .lab { min-width: 0; }
+  .now { font-size: 13.5px; font-weight: 800; color: #1f2a2e; line-height: 1.25; overflow-wrap: anywhere; }
+  .row.changed .now { color: #123D18; }
+  .row.changed .now::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #E63946; margin-right: 6px; vertical-align: 1px; }
+  .row.none .now { color: #8a969a; font-weight: 600; font-style: italic; }
+  .today { font-size: 11px; color: #5d6b70; margin-top: 2px; overflow-wrap: anywhere; }
+  .bar { width: 100%; height: 22px; display: block; }
+  @media (max-width: 560px) {
+    .axis, .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .axis-name { display: none; }
+    .sn-head h1 { font-size: 19px; }
+    .year { font-size: 30px; }
+  }
+  .find { display: block; font-size: 12px; font-weight: 800; color: #2f3b40; }
+  .find input { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 600; color: #1f2a2e; border: 1.5px solid #1B5E20; border-radius: 10px; padding: 9px 11px; background: #fff; }
+  .find input:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
+  .hits { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; min-height: 4px; }
+  .hits button { font: inherit; font-size: 12px; font-weight: 700; border: 0; background: #FFE600; color: #123D18; border-radius: 8px; padding: 6px 10px; cursor: pointer; text-align: left; }
+  .hits button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 1px; }
+  .hits .none { font-size: 12.5px; color: #5d6b70; }
+  .hint { font-size: 12px; color: #4b5a60; margin: 2px 2px 8px; }
+  #plot { display: block; width: 100%; cursor: crosshair; touch-action: pan-y; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 10px 16px 0; font-size: 12px; color: #2f3b40; }
+  .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .detail { margin: 12px; background: #fff; border: 1.5px solid #1B5E20; border-radius: 14px; padding: 14px; }
+  .detail h2 { font-family: 'Merriweather', Georgia, serif; font-size: 17px; color: #1B5E20; line-height: 1.3; }
+  .detail .area { font-size: 11.5px; font-weight: 700; color: #5d6b70; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+  .chain { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+  .chain li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13.5px; }
+  .chain b { font-size: 12px; color: #fff; background: #1B5E20; border-radius: 6px; padding: 2px 0; text-align: center; }
+  .chain li.cur span { font-weight: 800; }
+  .chain i { font-style: normal; font-size: 11px; color: #5d6b70; margin-left: 6px; }
+  .detail p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 10px; }
+  .tip { margin: 0 12px 14px; font-size: 12.5px; line-height: 1.6; color: #3c4a50; }
+  .tip strong { color: #1B5E20; }
+  .src { margin: 0 12px 14px; font-size: 11.5px; color: #4b5a60; }
+</style>
+</head>
+<body>
+<div class="sn" id="app">
+  <div class="sn-head">
+    <span class="kick">Walk of Berlin · Street names</span>
+    <h1>Berlin Street Name Time Slider</h1>
+    <p>Found an old street name on a letter, a map or a family document? Type it below. Or drag across the timeline: every row shows what the sign on that street said in the year you pick, and a red dot means that name has since gone from the map.</p>
+  </div>
+  <div class="ctrl">
+    <label class="find" for="find">Type a name from an old letter, map or sign, or today's name
+      <input type="text" id="find" placeholder="e.g. Stalinallee or Dimitroffstraße" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="hits" id="hits" aria-live="polite"></div>
+    <div class="yearrow">
+      <div class="year" id="year" aria-live="polite">1953</div>
+      <div class="era" id="era">Cold War names</div>
+    </div>
+    <div class="quick" id="quick"></div>
+    <div class="side" id="side"><span class="side-label">Show</span></div>
+  </div>
+  <div class="summary" id="summary"></div>
+  <div class="chart" id="chart">
+    <p class="hint">Tap or drag across the timeline to move the year. Each bar is one street; each colour is a name and when it went up.</p>
+    <canvas id="plot" role="img" aria-label="Timeline of Berlin street names from 1900 to today"></canvas>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="detail" id="detail"></div>
+  <p class="tip"><strong>Your street is not on the list?</strong> Look it up in Kauperts' Berlin street directory and read the line Frühere Namen. Check your house number too: sometimes only one stretch of a street was renamed.</p>
+  <p class="src" id="src"></p>
+</div>
+<script>
+(function () {
+  var FROM = 1900, TO = 2026;
+  var ERAS = [
+    { key: 'older', label: 'Named before 1933', color: '#B8C0BA', ink: '#212121' },
+    { key: 'nazi', label: 'Named 1933 to 1944', color: '#E63946', ink: '#ffffff' },
+    { key: 'postwar', label: 'Post-war clean-up, 1945 to 1948', color: '#7CB342', ink: '#123D18' },
+    { key: 'east', label: 'East Berlin, 1949 to 1989', color: '#1B5E20', ink: '#ffffff' },
+    { key: 'west', label: 'West Berlin, 1949 to 1989', color: '#C5E1A5', ink: '#123D18' },
+    { key: 'nineties', label: 'After reunification, 1990s', color: '#FFE600', ink: '#123D18' },
+    { key: 'new', label: 'New names since 2000', color: '#2E7D8C', ink: '#ffffff' }
+  ];
+  var ERA = {}; ERAS.forEach(function (e) { ERA[e.key] = e; });
+  var QUICK = [1928, 1938, 1953, 1975, 1989, 2026];
+  var SIDES = [['all', 'All 26'], ['east', 'East'], ['west', 'West']];
+  var TICKS = [1900, 1933, 1945, 1961, 1990, 2026];
+  var state = { year: 1953, side: 'all', sel: 'torstrasse' };
+  var data = null, layout = null;
+  var canvas = document.getElementById('plot');
+  var ctx = canvas.getContext('2d');
+
+  function eraFor(start, side) {
+    if (start < 1933) return 'older';
+    if (start < 1945) return 'nazi';
+    if (start < 1949) return 'postwar';
+    if (start < 1990) return side === 'east' ? 'east' : 'west';
+    if (start < 2000) return 'nineties';
+    return 'new';
+  }
+  function periodLabel(y) {
+    if (y < 1933) return 'Empire and Weimar names';
+    if (y < 1945) return 'Nazi-era names';
+    if (y < 1949) return 'Post-war clean-up';
+    if (y < 1990) return 'Cold War names';
+    if (y < 2000) return 'Reunification returns';
+    return 'New names';
+  }
+  function nameAt(s, y) { var cur = null; s.names.forEach(function (n) { if (n[1] <= y) cur = n; }); return cur; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fold(t) { return String(t).toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/str\.?$/, 'strasse').replace(/[^a-z0-9]/g, ''); }
+
+  function visible() {
+    return data.streets.filter(function (s) {
+      if (state.side === 'all') return true;
+      if (state.side === 'east') return s.side === 'east' || s.side === 'border';
+      return s.side === 'west' || s.side === 'border';
+    });
+  }
+
+  function draw() {
+    var list = visible();
+    var w = canvas.parentNode.clientWidth - 20;
+    var narrow = w < 560;
+    var labelW = narrow ? 0 : Math.round(w * 0.38);
+    var rowH = narrow ? 54 : 30, top = 22;
+    var h = top + list.length * rowH + 6;
+    var dpr = window.devicePixelRatio || 1;
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var x0 = labelW + (narrow ? 2 : 10), x1 = w - 4;
+    function X(y) { return x0 + (Math.max(FROM, Math.min(TO + 1, y)) - FROM) / (TO + 1 - FROM) * (x1 - x0); }
+    layout = { x0: x0, x1: x1, X: X, top: top, rowH: rowH, list: list, narrow: narrow };
+
+    ctx.font = '700 11px Montserrat, -apple-system, sans-serif';
+    ctx.fillStyle = '#4b5a60'; ctx.textBaseline = 'alphabetic';
+    var ticks = narrow ? [1900, 1945, 1990, 2026] : TICKS;
+    ticks.forEach(function (t, i) {
+      ctx.textAlign = i === 0 ? 'left' : (i === ticks.length - 1 ? 'right' : 'center');
+      ctx.fillText(String(t), X(t), 12);
+      ctx.fillStyle = '#eef1ec'; ctx.fillRect(Math.round(X(t)), top - 4, 1, h - top); ctx.fillStyle = '#4b5a60';
+    });
+
+    list.forEach(function (s, r) {
+      var y0 = top + r * rowH;
+      if (s.id === state.sel) { ctx.fillStyle = '#eef6e6'; ctx.fillRect(0, y0, w, rowH); }
+      var cur = nameAt(s, state.year);
+      var label = cur ? cur[0] : 'Not named yet';
+      var changed = cur && cur[0] !== s.today;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      var by = narrow ? y0 + 42 : y0 + rowH / 2;
+      var ly = narrow ? y0 + 10 : y0 + rowH / 2;
+      var lx = 2;
+      if (changed) { ctx.fillStyle = '#E63946'; ctx.beginPath(); ctx.arc(lx + 4, ly, 4, 0, Math.PI * 2); ctx.fill(); lx += 13; }
+      ctx.font = (cur ? '800 ' : 'italic 600 ') + '12.5px Montserrat, -apple-system, sans-serif';
+      ctx.fillStyle = cur ? (changed ? '#123D18' : '#1f2a2e') : '#5d6b70';
+      var maxW = narrow ? w - lx - 4 : labelW - lx - 4;
+      var text = label;
+      while (ctx.measureText(text).width > maxW && text.length > 4) text = text.slice(0, -2) + '…';
+      ctx.fillText(text, lx, ly);
+      if (narrow) {
+        ctx.font = '600 11px Montserrat, -apple-system, sans-serif'; ctx.fillStyle = '#4b5a60';
+        var sub = !cur ? 'today ' + s.today : (changed ? 'today ' + s.today : 'same name today');
+        while (ctx.measureText(sub).width > w - 8 && sub.length > 4) sub = sub.slice(0, -2) + '…';
+        ctx.fillText(sub, 2, y0 + 25);
+      }
+      s.names.forEach(function (n, i) {
+        var a = X(Math.max(FROM, n[1])), b = X(i + 1 < s.names.length ? s.names[i + 1][1] : TO + 1);
+        ctx.fillStyle = ERA[eraFor(n[1], s.side)].color;
+        ctx.fillRect(a, by - 6, Math.max(2, b - a - 1), 12);
+      });
+    });
+    var cx = X(state.year + 0.5);
+    ctx.fillStyle = '#212121';
+    if (narrow) list.forEach(function (s, r) { var by2 = top + r * rowH + 42; ctx.fillRect(cx - 1.5, by2 - 10, 3, 20); });
+    else ctx.fillRect(cx - 1.5, top - 4, 3, h - top + 2);
+    ctx.beginPath(); ctx.moveTo(cx - 6, top - 10); ctx.lineTo(cx + 6, top - 10); ctx.lineTo(cx, top - 3); ctx.fill();
+  }
+
+  function render() {
+    var y = state.year;
+    document.getElementById('year').textContent = y;
+    document.getElementById('era').textContent = periodLabel(y);
+    Array.prototype.forEach.call(document.querySelectorAll('#quick button'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.y === y)); });
+    Array.prototype.forEach.call(document.querySelectorAll('#side button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === state.side)); });
+    var list = visible(), changed = 0, named = 0;
+    list.forEach(function (s) { var n = nameAt(s, y); if (n) { named++; if (n[0] !== s.today) changed++; } });
+    var sum = document.getElementById('summary');
+    if (y >= 2026) sum.innerHTML = 'This is today\'s map. Drag back in time on the timeline and watch how many of these signs said something else.';
+    else sum.innerHTML = 'In <strong>' + y + '</strong>, <strong>' + changed + ' of ' + named + '</strong> of these streets and squares carried a name you will not find on today\'s map.';
+    draw();
+    renderDetail();
+  }
+
+  function renderDetail() {
+    var s = data.streets.filter(function (t) { return t.id === state.sel; })[0] || data.streets[0];
+    var cur = nameAt(s, state.year);
+    var items = s.names.map(function (n, i) {
+      var isCur = cur && cur[1] === n[1] && cur[0] === n[0];
+      var yearTxt = (i === 0 && n[1] <= FROM) ? 'before' : n[1];
+      return '<li' + (isCur ? ' class="cur"' : '') + '><b>' + yearTxt + '</b><span>' + esc(n[0]) + (isCur ? '<i>in ' + state.year + '</i>' : '') + '</span></li>';
+    }).join('');
+    document.getElementById('detail').innerHTML = '<h2>' + esc(s.today) + '</h2><div class="area">' + esc(s.area) + '</div><ul class="chain">' + items + '</ul><p>' + esc(s.note) + '</p>';
+  }
+
+  function setYear(y) { state.year = Math.max(FROM, Math.min(TO, Math.round(y))); render(); }
+
+  function findHits(q) {
+    var f = fold(q), out = [];
+    if (f.length < 3) return out;
+    data.streets.forEach(function (s) {
+      s.names.forEach(function (n, i) {
+        if (fold(n[0]).indexOf(f) !== -1 || n[0].split(' / ').some(function (part) { return fold(part).indexOf(f) !== -1; })) out.push({ s: s, n: n, i: i });
+      });
+    });
+    return out.slice(0, 8);
+  }
+  function showHits() {
+    var q = document.getElementById('find').value, box = document.getElementById('hits');
+    if (q.trim().length < 3) { box.innerHTML = ''; return; }
+    var hits = findHits(q);
+    if (!hits.length) { box.innerHTML = '<span class="none">Not in this list of 26. Try Kauperts, below, for every Berlin street.</span>'; return; }
+    box.innerHTML = hits.map(function (h, k) {
+      var txt = h.n[0] === h.s.today ? h.n[0] + ' (still the name today)' : h.n[0] + ' (from ' + (h.n[1] <= FROM ? 'before 1900' : h.n[1]) + ') is today ' + h.s.today;
+      return '<button type="button" data-k="' + k + '">' + esc(txt) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var h = hits[+b.dataset.k];
+        state.sel = h.s.id;
+        if (state.side !== 'all' && visible().indexOf(h.s) === -1) state.side = 'all';
+        setYear(Math.max(FROM, h.n[1]));
+      });
+    });
+  }
+
+  function pointer(e) {
+    if (!layout) return;
+    var r = canvas.getBoundingClientRect();
+    var px = e.clientX - r.left, py = e.clientY - r.top;
+    if (px >= layout.x0 - 4) {
+      var y = FROM + (px - layout.x0) / (layout.x1 - layout.x0) * (TO + 1 - FROM);
+      state.year = Math.max(FROM, Math.min(TO, Math.floor(y)));
+    }
+    var row = Math.floor((py - layout.top) / layout.rowH);
+    if (row >= 0 && row < layout.list.length && e.type !== 'pointermove') state.sel = layout.list[row].id;
+    render();
+  }
+
+  function init(d) {
+    data = d;
+    var q = document.getElementById('quick');
+    QUICK.forEach(function (y) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.y = y; b.textContent = y === 2026 ? 'Today' : y;
+      b.addEventListener('click', function () { setYear(y); }); q.appendChild(b);
+    });
+    var sd = document.getElementById('side');
+    SIDES.forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.s = p[0]; b.textContent = p[1];
+      b.addEventListener('click', function () { state.side = p[0]; render(); }); sd.appendChild(b);
+    });
+    document.getElementById('legend').innerHTML = ERAS.map(function (e) { return '<span><i style="background:' + e.color + '"></i>' + e.label + '</span>'; }).join('');
+    document.getElementById('src').textContent = 'Dates from the Berlin borough offices, the Amtsblatt für Berlin and Kauperts Straßenführer, checked on ' + d.checked + '. The black marker is the year you picked.';
+    document.getElementById('find').addEventListener('input', showHits);
+    var dragging = false;
+    canvas.addEventListener('pointerdown', function (e) { dragging = true; pointer(e); });
+    canvas.addEventListener('pointermove', function (e) { if (dragging) pointer(e); });
+    window.addEventListener('pointerup', function () { dragging = false; });
+    canvas.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); setYear(state.year + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setYear(state.year - 1); }
+    });
+    canvas.tabIndex = 0;
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 80); });
+    render();
+  }
+
+  fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(init).catch(function () {
+    document.getElementById('summary').textContent = 'The street list did not load. Reload the page to try again.';
+  });
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

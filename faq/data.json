@@ -15683,5 +15683,35 @@
         "a": "From the Dircksenstraße side of S+U Alexanderplatz to Hackescher Markt station is about **450 m**, and on to the Spree about **750 m** in total. That is about **10 minutes** at an easy pace, flat and on pavement all the way."
       }
     ]
+  },
+  "berlin-street-name-changes": {
+    "title": "Berlin Street Name Changes - FAQ",
+    "subtitle": "Why Berlin renames streets, how to find an old name, and what to do when your street changes.",
+    "items": [
+      {
+        "q": "Why does Berlin rename so many streets?",
+        "a": "Because the city changed country several times. Street names were changed after **1933**, again from **1945 to 1951**, separately in East and West Berlin during the Cold War, in the **1990s** after reunification, and since **2008** to replace names linked to colonial rule and to honour more women."
+      },
+      {
+        "q": "How do I find the old name of a Berlin street?",
+        "a": "Look the street up in the **Kauperts** Berlin street directory and read the line **Frühere Namen** (former names) with its dates. Then check your house number, because many renamings only touched one stretch of a street."
+      },
+      {
+        "q": "What was Torstraße called before?",
+        "a": "It was two streets, **Lothringer Straße** and **Elsasser Straße**, from 1873. They were joined as **Wilhelm-Pieck-Straße** in **1951**, and the street has been **Torstraße** since **25 July 1994**."
+      },
+      {
+        "q": "What was Karl-Marx-Allee called before?",
+        "a": "The stretch from Alexanderplatz to Frankfurter Tor was **Große Frankfurter Straße** and part of **Frankfurter Allee**. It became **Stalinallee** in **December 1949** and has been **Karl-Marx-Allee** since **13 November 1961**."
+      },
+      {
+        "q": "When was Mohrenstraße renamed?",
+        "a": "The new signs for **Anton-Wilhelm-Amo-Straße** went up on **23 August 2025**, the day after a court cleared the change. The old name had been on the street since the early 1700s."
+      },
+      {
+        "q": "Do I need a new ID card if my street is renamed?",
+        "a": "No new card, but the address on your **Personalausweis** has to be updated at the **Bürgeramt**, and that is free. Your registration is changed automatically. You have to tell your bank, employer, insurance and other contacts yourself."
+      }
+    ]
   }
 }
