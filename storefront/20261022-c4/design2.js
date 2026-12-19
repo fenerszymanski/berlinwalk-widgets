@@ -533,7 +533,29 @@ function attach(P,esc,designCards){
   return true;
  };
  // Compare motifs and experiences, not unverified claims about other sellers.
- function cityDifference(store,ix,de,find){
+ function cityTeeComparison(de,products){
+  const t=(en,ger)=>de?ger:en;
+  const price=q=>{
+   const values=products.filter(p=>qualityOf(p)===q&&Number.isSafeInteger(p.priceCents)&&p.priceCents>0).map(p=>p.priceCents);
+   if(!values.length)return '';
+   const lowest=Math.min(...values);
+   return ' · '+(Math.max(...values)>lowest?t('from ','ab '):'')+cityFmt(lowest,de);
+  };
+  const features=de?[
+   ['Ringgesponnene Baumwolle','Gekämmte, ringgesponnene Airlume-Baumwolle'],
+   ['Gerader Unisex-Schnitt ohne Seitennähte','Leicht taillierter Unisex-Schnitt mit Seitennähten'],
+   ['S bis 3XL','S bis 2XL, bei vielen Motiven bis 3XL']
+  ]:[
+   ['Ring-spun cotton','Combed, ring-spun Airlume cotton'],
+   ['Straight unisex fit without side seams','Shaped unisex fit with side seams'],
+   ['S to 3XL','S to 2XL, with 3XL on many designs']
+  ];
+  return '<table class="ci-tee-specs"><caption>'+t('Which T-shirt fits you?','Welches T-Shirt passt zu dir?')+'</caption>'+
+   '<thead><tr><th scope="col">Classic'+esc(price('classic'))+'</th><th scope="col">Premium'+esc(price('premium'))+'</th></tr></thead>'+
+   '<tbody>'+features.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table>'+
+   '<small class="ci-blends">'+t('Some colours use a cotton blend. Check the fabric and sizes on the product page.','Einige Farben haben einen Baumwollmix. Material und Größen findest du beim jeweiligen Motiv.')+'</small>';
+ }
+ function cityDifference(store,ix,de,find,products){
   const t=(en,ger)=>de?ger:en;
   const [id,heading,accent,other,rows,eyebrow,title,story,name,details,action]=[
    ['ys',t('A view of Berlin.','Ein Blick auf Berlin.'),t('The view you remember.','Dein Blick nach Hause.'),t('Postcard Berlin','Postkartenberlin'),
@@ -572,7 +594,10 @@ function attach(P,esc,designCards){
   return '<section class="ci-diff ci-contrast bw-raw" lang="'+(de?'de':'en')+'" aria-labelledby="ci-contrast-title">'+
    '<div class="ci-chart"><h2 id="ci-contrast-title">'+esc(heading)+'<br><em>'+esc(accent)+'</em></h2>'+
    '<table aria-labelledby="ci-contrast-title"><thead><tr><th scope="col">Walk of Berlin</th><th scope="col">'+esc(other)+'</th></tr></thead><tbody>'+
-   rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table></div>'+
+   rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table>'+
+   (ix===1?cityTeeComparison(de,products):'')+
+   '<div class="ci-purpose"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21S2 14 2 7.8C2 2 9 1 12 6c3-5 10-4 10 1.8C22 14 12 21 12 21Z"/></svg><span>'+
+   t('Your purchase helps us research Berlin’s stories and share them with everyone for free.','Dein Einkauf hilft uns, Berlins Geschichten zu recherchieren und kostenlos mit dir zu teilen.')+'</span></div></div>'+
    '<div class="ci-detail"><b>'+esc(eyebrow)+'</b><h2>'+esc(title)+'</h2><p>'+esc(story)+'</p>'+feature+'</div></section>';
  }
  P.cityHome=function(model){
@@ -601,7 +626,7 @@ function attach(P,esc,designCards){
     <section class="ci-cover bw-raw"><div><b><a href="${cityUrl(-1,de)}">${t('Store','Shop')}</a> / ${cityTitle(ix,de)}</b><h1>${page[0]}<br><em>${page[1]}</em></h1><p>${page[2]}</p>${cityJump('ci-browse',page[3])}</div><figure>${cityImg(page[5],true)}</figure></section>
     <section class="ci-section" id="ci-browse"><h2 tabindex="-1" class="bw-raw">${page[4]}</h2><div class="ci-results">${cityGrid(this,ix,model)}</div></section>
     ${ix===1?ringFeature(this,find,de):''}
-    ${cityDifference(this,ix,de,find)}
+    ${cityDifference(this,ix,de,find,rows)}
     <section class="ci-spot bw-raw"><figure>${cityImg(page[6])}</figure><div><b>${page[7]}</b><h2>${page[8]}</h2><p>${page[9]}</p>${page[10]}</div></section>
     ${pairs}${ix===1?membership:''}${related}</div>${tail}`;
   }
