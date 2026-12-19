@@ -22166,5 +22166,2720 @@
       "providerFirst": true
     },
     "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-juliusturm-premium",
+    "name": "Juliusturm Premium T-shirt",
+    "wixProductId": "34b35afb-83b1-4c30-b665-066da2421df1",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-1a-premium-true-royal-garmentPreview.jpg",
+    "alt": "Juliusturm Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "The red tower of Spandau Citadel doubles in the water below the battlements.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-1a-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The red tower of Spandau Citadel doubles in the water below the battlements."
+      },
+      {
+        "image": "bezirk-1a-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Juliusturm Premium T-shirt in True Royal in Spandau (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The red tower of Spandau Citadel doubles in the water below the battlements.</p><p>Front print inspired by Spandau, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der rote Juliusturm der Zitadelle Spandau spiegelt sich im Wasser.</p><p>Frontdruck aus der Berlin-Serie für Spandau. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-1a-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The red tower of Spandau Citadel doubles in the water below the battlements."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-1a-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Juliusturm Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1a-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Juliusturm Premium T-shirt in True Royal in Spandau (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-1a-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1a-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-1a-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Juliusturm Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1a-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Juliusturm Premium T-shirt in Black in Spandau (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-1a-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1a-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-havel-kingfisher-classic",
+    "name": "Havel Kingfisher Classic T-shirt",
+    "wixProductId": "90a5bb5f-66f7-4429-a470-7fc6fb072ab2",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-1b-classic-natural-garmentPreview.jpg",
+    "alt": "Havel Kingfisher Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A kingfisher dives into the Havel beneath arched varsity lettering.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-1b-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A kingfisher dives into the Havel beneath arched varsity lettering."
+      },
+      {
+        "image": "bezirk-1b-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Havel Kingfisher Classic T-shirt in Natural in Spandau (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M03",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A kingfisher dives into the Havel beneath arched varsity lettering.</p><p>Front print inspired by Spandau, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Unter dem geschwungenen Havel-Schriftzug taucht ein Eisvogel ins Wasser.</p><p>Frontdruck aus der Berlin-Serie für Spandau. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-1b-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A kingfisher dives into the Havel beneath arched varsity lettering."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-1b-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Kingfisher Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1b-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Kingfisher Classic T-shirt in Natural in Spandau (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-1b-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1b-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-1b-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Kingfisher Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1b-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Kingfisher Classic T-shirt in Navy in Spandau (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-1b-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1b-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-1b-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Kingfisher Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1b-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Kingfisher Classic T-shirt in Black in Spandau (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-1b-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1b-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-havel-sunset-classic",
+    "name": "Havel Sunset Classic T-shirt",
+    "wixProductId": "80025488-c040-426b-a62c-790bac37641d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-1c-classic-natural-garmentPreview.jpg",
+    "alt": "Havel Sunset Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "An empty rowing boat waits among the reeds as the sun drops over the Havel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-1c-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "An empty rowing boat waits among the reeds as the sun drops over the Havel."
+      },
+      {
+        "image": "bezirk-1c-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Havel Sunset Classic T-shirt in Natural in Spandau (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An empty rowing boat waits among the reeds as the sun drops over the Havel.</p><p>Front print inspired by Spandau, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Ruderboot liegt im Schilf, während die Sonne über der Havel untergeht.</p><p>Frontdruck aus der Berlin-Serie für Spandau. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-1c-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "An empty rowing boat waits among the reeds as the sun drops over the Havel."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-1c-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Sunset Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1c-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Sunset Classic T-shirt in Natural in Spandau (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-1c-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1c-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-1c-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Sunset Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1c-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Sunset Classic T-shirt in Navy in Spandau (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M06",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-1c-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1c-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-1c-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Sunset Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1c-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Sunset Classic T-shirt in Black in Spandau (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-1c-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1c-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-havel-sunset-premium",
+    "name": "Havel Sunset Premium T-shirt",
+    "wixProductId": "033cb22a-a2de-4bd8-9fa9-03727c0fa8db",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-1c-premium-true-royal-garmentPreview.jpg",
+    "alt": "Havel Sunset Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "An empty rowing boat waits among the reeds as the sun drops over the Havel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-1c-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "An empty rowing boat waits among the reeds as the sun drops over the Havel."
+      },
+      {
+        "image": "bezirk-1c-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Havel Sunset Premium T-shirt in True Royal in Spandau (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An empty rowing boat waits among the reeds as the sun drops over the Havel.</p><p>Front print inspired by Spandau, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Ruderboot liegt im Schilf, während die Sonne über der Havel untergeht.</p><p>Frontdruck aus der Berlin-Serie für Spandau. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-1c-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "An empty rowing boat waits among the reeds as the sun drops over the Havel."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-1c-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Sunset Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1c-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Sunset Premium T-shirt in True Royal in Spandau (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-1c-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1c-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-1c-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Havel Sunset Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-1c-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Havel Sunset Premium T-shirt in Black in Spandau (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-1c-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-1c-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-bierpinsel-classic",
+    "name": "Bierpinsel Classic T-shirt",
+    "wixProductId": "f98f7073-ec88-410a-b9d4-789d6c07c2ab",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2a-classic-natural-garmentPreview.jpg",
+    "alt": "Bierpinsel Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2a-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+      },
+      {
+        "image": "bezirk-2a-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Bierpinsel Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein gelber Bus fährt auf der Schloßstraße unter der roten Krone des Bierpinsels vorbei.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2a-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-2a-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2a-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Bierpinsel Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-2a-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2a-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-2a-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2a-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Bierpinsel Classic T-shirt in Navy in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2a-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2a-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2a-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2a-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Bierpinsel Classic T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2a-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2a-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-bierpinsel-premium",
+    "name": "Bierpinsel Premium T-shirt",
+    "wixProductId": "54cfdf95-65fc-4d93-9256-755ef5180495",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2a-premium-true-royal-garmentPreview.jpg",
+    "alt": "Bierpinsel Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2a-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+      },
+      {
+        "image": "bezirk-2a-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Bierpinsel Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M03",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein gelber Bus fährt auf der Schloßstraße unter der roten Krone des Bierpinsels vorbei.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2a-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-2a-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2a-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Bierpinsel Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2a-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2a-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2a-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2a-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Bierpinsel Premium T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2a-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2a-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-wannsee-sailing-classic",
+    "name": "Wannsee Sailing Classic T-shirt",
+    "wixProductId": "9ac534a3-33cf-4333-a977-a788797ae2fb",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2b-classic-natural-garmentPreview.jpg",
+    "alt": "Wannsee Sailing Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A white sail catches the wind on the Wannsee inside a golden ring.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2b-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A white sail catches the wind on the Wannsee inside a golden ring."
+      },
+      {
+        "image": "bezirk-2b-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Wannsee Sailing Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W04",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A white sail catches the wind on the Wannsee inside a golden ring.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein weißes Segel fängt auf dem Wannsee den Wind ein, eingerahmt von einem goldenen Kreis.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2b-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A white sail catches the wind on the Wannsee inside a golden ring."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-2b-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wannsee Sailing Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2b-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wannsee Sailing Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-2b-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2b-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-2b-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wannsee Sailing Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2b-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wannsee Sailing Classic T-shirt in Navy in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2b-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2b-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2b-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wannsee Sailing Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2b-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wannsee Sailing Classic T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2b-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2b-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-wannsee-sailing-premium",
+    "name": "Wannsee Sailing Premium T-shirt",
+    "wixProductId": "c2d545b0-6be9-44cf-812b-aeaf2fcdf357",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2b-premium-true-royal-garmentPreview.jpg",
+    "alt": "Wannsee Sailing Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A white sail catches the wind on the Wannsee inside a golden ring.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2b-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A white sail catches the wind on the Wannsee inside a golden ring."
+      },
+      {
+        "image": "bezirk-2b-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Wannsee Sailing Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A white sail catches the wind on the Wannsee inside a golden ring.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein weißes Segel fängt auf dem Wannsee den Wind ein, eingerahmt von einem goldenen Kreis.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2b-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A white sail catches the wind on the Wannsee inside a golden ring."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-2b-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wannsee Sailing Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2b-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wannsee Sailing Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2b-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2b-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2b-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wannsee Sailing Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2b-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wannsee Sailing Premium T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2b-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2b-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-strandbad-wannsee-classic",
+    "name": "Strandbad Wannsee Classic T-shirt",
+    "wixProductId": "fab68913-4e65-490a-a37c-4a53b7ffe22d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2c-classic-natural-garmentPreview.jpg",
+    "alt": "Strandbad Wannsee Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A striped wicker chair faces the sailboats at Strandbad Wannsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2c-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A striped wicker chair faces the sailboats at Strandbad Wannsee."
+      },
+      {
+        "image": "bezirk-2c-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Strandbad Wannsee Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M06",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A striped wicker chair faces the sailboats at Strandbad Wannsee.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein gestreifter Strandkorb mit Blick auf die Segelboote am Strandbad Wannsee.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2c-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A striped wicker chair faces the sailboats at Strandbad Wannsee."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-2c-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Strandbad Wannsee Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2c-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Strandbad Wannsee Classic T-shirt in Natural in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M06",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-2c-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2c-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-2c-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Strandbad Wannsee Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2c-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Strandbad Wannsee Classic T-shirt in Navy in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W07",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2c-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2c-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2c-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Strandbad Wannsee Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2c-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Strandbad Wannsee Classic T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2c-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2c-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-strandbad-wannsee-premium",
+    "name": "Strandbad Wannsee Premium T-shirt",
+    "wixProductId": "e50006ba-0c84-4300-a7b4-164e4bae59f2",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-2c-premium-true-royal-garmentPreview.jpg",
+    "alt": "Strandbad Wannsee Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A striped wicker chair faces the sailboats at Strandbad Wannsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-2c-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A striped wicker chair faces the sailboats at Strandbad Wannsee."
+      },
+      {
+        "image": "bezirk-2c-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Strandbad Wannsee Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A striped wicker chair faces the sailboats at Strandbad Wannsee.</p><p>Front print inspired by Steglitz-Zehlendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein gestreifter Strandkorb mit Blick auf die Segelboote am Strandbad Wannsee.</p><p>Frontdruck aus der Berlin-Serie für Steglitz-Zehlendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-2c-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A striped wicker chair faces the sailboats at Strandbad Wannsee."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-2c-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Strandbad Wannsee Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2c-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Strandbad Wannsee Premium T-shirt in True Royal in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-2c-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2c-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-2c-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Strandbad Wannsee Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-2c-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Strandbad Wannsee Premium T-shirt in Black in Steglitz-Zehlendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-2c-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-2c-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-mueggelsee-kayak-classic",
+    "name": "Müggelsee Kayak Classic T-shirt",
+    "wixProductId": "f97f2741-8f4f-47ab-a43a-fee9e73391e4",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-3b-classic-natural-garmentPreview.jpg",
+    "alt": "Müggelsee Kayak Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "An orange paddle cuts through the blue wake of a kayak on Müggelsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-3b-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "An orange paddle cuts through the blue wake of a kayak on Müggelsee."
+      },
+      {
+        "image": "bezirk-3b-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Müggelsee Kayak Classic T-shirt in Natural in Treptow-Köpenick (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An orange paddle cuts through the blue wake of a kayak on Müggelsee.</p><p>Front print inspired by Treptow-Köpenick, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein orangefarbenes Paddel zieht eine Spur durch das Blau des Müggelsees.</p><p>Frontdruck aus der Berlin-Serie für Treptow-Köpenick. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-3b-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "An orange paddle cuts through the blue wake of a kayak on Müggelsee."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-3b-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Kayak Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3b-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Kayak Classic T-shirt in Natural in Treptow-Köpenick (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-3b-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3b-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-3b-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Kayak Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3b-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Kayak Classic T-shirt in Navy in Treptow-Köpenick (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-3b-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3b-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-3b-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Kayak Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3b-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Kayak Classic T-shirt in Black in Treptow-Köpenick (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-3b-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3b-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-mueggelsee-kayak-premium",
+    "name": "Müggelsee Kayak Premium T-shirt",
+    "wixProductId": "f9ae1aaf-ffca-49c5-9ec8-5e439352de18",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-3b-premium-true-royal-garmentPreview.jpg",
+    "alt": "Müggelsee Kayak Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "An orange paddle cuts through the blue wake of a kayak on Müggelsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-3b-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "An orange paddle cuts through the blue wake of a kayak on Müggelsee."
+      },
+      {
+        "image": "bezirk-3b-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Müggelsee Kayak Premium T-shirt in True Royal in Treptow-Köpenick (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M06",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An orange paddle cuts through the blue wake of a kayak on Müggelsee.</p><p>Front print inspired by Treptow-Köpenick, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein orangefarbenes Paddel zieht eine Spur durch das Blau des Müggelsees.</p><p>Frontdruck aus der Berlin-Serie für Treptow-Köpenick. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-3b-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "An orange paddle cuts through the blue wake of a kayak on Müggelsee."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-3b-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Kayak Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3b-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Kayak Premium T-shirt in True Royal in Treptow-Köpenick (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M06",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-3b-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3b-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-3b-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Kayak Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3b-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Kayak Premium T-shirt in Black in Treptow-Köpenick (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-3b-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3b-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-mueggelsee-pier-classic",
+    "name": "Müggelsee Pier Classic T-shirt",
+    "wixProductId": "73736e83-46fc-47d1-bddf-37437db5e146",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-3c-classic-natural-garmentPreview.jpg",
+    "alt": "Müggelsee Pier Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-3c-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee."
+      },
+      {
+        "image": "bezirk-3c-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Müggelsee Pier Classic T-shirt in Natural in Treptow-Köpenick (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee.</p><p>Front print inspired by Treptow-Köpenick, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Fahrräder am Ende eines Holzstegs, im Müggelsee spiegelt sich der Abendhimmel.</p><p>Frontdruck aus der Berlin-Serie für Treptow-Köpenick. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-3c-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-3c-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Pier Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3c-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Pier Classic T-shirt in Natural in Treptow-Köpenick (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W07",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-3c-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3c-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-3c-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Pier Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3c-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Pier Classic T-shirt in Navy in Treptow-Köpenick (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-3c-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3c-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-3c-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Pier Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3c-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Pier Classic T-shirt in Black in Treptow-Köpenick (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-3c-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3c-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-mueggelsee-pier-premium",
+    "name": "Müggelsee Pier Premium T-shirt",
+    "wixProductId": "069b53b7-0944-41b8-b0f6-105752e6ea0e",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-3c-premium-true-royal-garmentPreview.jpg",
+    "alt": "Müggelsee Pier Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-3c-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee."
+      },
+      {
+        "image": "bezirk-3c-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Müggelsee Pier Premium T-shirt in True Royal in Treptow-Köpenick (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee.</p><p>Front print inspired by Treptow-Köpenick, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Fahrräder am Ende eines Holzstegs, im Müggelsee spiegelt sich der Abendhimmel.</p><p>Frontdruck aus der Berlin-Serie für Treptow-Köpenick. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-3c-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two bicycles at the end of a wooden jetty, with the evening sky reflected in Müggelsee."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-3c-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Pier Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3c-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Pier Premium T-shirt in True Royal in Treptow-Köpenick (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-3c-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3c-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-3c-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Müggelsee Pier Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-3c-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Müggelsee Pier Premium T-shirt in Black in Treptow-Köpenick (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-3c-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-3c-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-schloss-friedrichsfelde-classic",
+    "name": "Schloss Friedrichsfelde Classic T-shirt",
+    "wixProductId": "316c6f6d-271d-49d9-94d8-c891c4f11010",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4a-classic-natural-garmentPreview.jpg",
+    "alt": "Schloss Friedrichsfelde Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4a-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+      },
+      {
+        "image": "bezirk-4a-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Schloss Friedrichsfelde Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwischen Blumenbeeten führt ein Weg zur hellen Fassade von Schloss Friedrichsfelde.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4a-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-4a-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4a-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Friedrichsfelde Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-4a-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4a-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-4a-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4a-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Friedrichsfelde Classic T-shirt in Navy in Lichtenberg (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4a-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4a-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4a-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4a-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Friedrichsfelde Classic T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4a-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4a-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-schloss-friedrichsfelde-premium",
+    "name": "Schloss Friedrichsfelde Premium T-shirt",
+    "wixProductId": "f459d233-fc95-444f-9761-f1265e537fc3",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4a-premium-true-royal-garmentPreview.jpg",
+    "alt": "Schloss Friedrichsfelde Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4a-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+      },
+      {
+        "image": "bezirk-4a-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Schloss Friedrichsfelde Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwischen Blumenbeeten führt ein Weg zur hellen Fassade von Schloss Friedrichsfelde.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4a-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-4a-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4a-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Friedrichsfelde Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4a-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4a-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4a-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4a-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Friedrichsfelde Premium T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4a-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4a-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-rummelsburg-heron-classic",
+    "name": "Rummelsburg Heron Classic T-shirt",
+    "wixProductId": "29c67ca7-6402-4f63-af68-a135f916e887",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4b-classic-natural-garmentPreview.jpg",
+    "alt": "Rummelsburg Heron Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A heron stands still among the reeds as ripples spread across Rummelsburger See.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4b-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A heron stands still among the reeds as ripples spread across Rummelsburger See."
+      },
+      {
+        "image": "bezirk-4b-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Rummelsburg Heron Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A heron stands still among the reeds as ripples spread across Rummelsburger See.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Reiher steht im Schilf, auf dem Rummelsburger See ziehen die Wellen Kreise.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4b-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A heron stands still among the reeds as ripples spread across Rummelsburger See."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-4b-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rummelsburg Heron Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4b-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rummelsburg Heron Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-4b-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4b-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-4b-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rummelsburg Heron Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4b-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rummelsburg Heron Classic T-shirt in Navy in Lichtenberg (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4b-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4b-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4b-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rummelsburg Heron Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4b-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rummelsburg Heron Classic T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4b-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4b-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-rummelsburg-heron-premium",
+    "name": "Rummelsburg Heron Premium T-shirt",
+    "wixProductId": "ad3b0db0-f634-4464-a606-a69b5789b8c6",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4b-premium-true-royal-garmentPreview.jpg",
+    "alt": "Rummelsburg Heron Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A heron stands still among the reeds as ripples spread across Rummelsburger See.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4b-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A heron stands still among the reeds as ripples spread across Rummelsburger See."
+      },
+      {
+        "image": "bezirk-4b-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Rummelsburg Heron Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A heron stands still among the reeds as ripples spread across Rummelsburger See.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Reiher steht im Schilf, auf dem Rummelsburger See ziehen die Wellen Kreise.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4b-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A heron stands still among the reeds as ripples spread across Rummelsburger See."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-4b-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rummelsburg Heron Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4b-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rummelsburg Heron Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W07",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4b-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4b-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4b-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rummelsburg Heron Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4b-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rummelsburg Heron Premium T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4b-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4b-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-lichtenberg-balcony-classic",
+    "name": "Lichtenberg Balcony Classic T-shirt",
+    "wixProductId": "d3eaccc8-4992-43e7-94be-5c3a75ea56ea",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4c-classic-natural-garmentPreview.jpg",
+    "alt": "Lichtenberg Balcony Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4c-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg."
+      },
+      {
+        "image": "bezirk-4c-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Lichtenberg Balcony Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A cat watches the last light of the day from a glowing apartment window in Lichtenberg.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am erleuchteten Fenster eines Lichtenberger Plattenbaus schaut eine Katze in den Abend.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4c-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-4c-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4c-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Lichtenberg Balcony Classic T-shirt in Natural in Lichtenberg (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-4c-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4c-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-4c-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4c-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Lichtenberg Balcony Classic T-shirt in Navy in Lichtenberg (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4c-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4c-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4c-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4c-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Lichtenberg Balcony Classic T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4c-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4c-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-lichtenberg-balcony-premium",
+    "name": "Lichtenberg Balcony Premium T-shirt",
+    "wixProductId": "9a4744fd-b0e2-4d07-844c-21e3dacfbb4b",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-4c-premium-true-royal-garmentPreview.jpg",
+    "alt": "Lichtenberg Balcony Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-4c-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg."
+      },
+      {
+        "image": "bezirk-4c-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Lichtenberg Balcony Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A cat watches the last light of the day from a glowing apartment window in Lichtenberg.</p><p>Front print inspired by Lichtenberg, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am erleuchteten Fenster eines Lichtenberger Plattenbaus schaut eine Katze in den Abend.</p><p>Frontdruck aus der Berlin-Serie für Lichtenberg. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-4c-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-4c-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4c-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Lichtenberg Balcony Premium T-shirt in True Royal in Lichtenberg (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-4c-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4c-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-4c-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-4c-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Lichtenberg Balcony Premium T-shirt in Black in Lichtenberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-4c-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-4c-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-borsigtor-classic",
+    "name": "Borsigtor Classic T-shirt",
+    "wixProductId": "04cd6fd0-859b-43b7-a2da-258a3d6949de",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-5a-classic-natural-garmentPreview.jpg",
+    "alt": "Borsigtor Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-5a-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel."
+      },
+      {
+        "image": "bezirk-5a-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Borsigtor Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The red brick towers of the Borsigtor frame a glimpse of industrial Tegel.</p><p>Front print inspired by Reinickendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die roten Backsteintürme des Borsigtors rahmen den Blick auf das alte Werksgelände in Tegel.</p><p>Frontdruck aus der Berlin-Serie für Reinickendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-5a-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-5a-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Borsigtor Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5a-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Borsigtor Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-5a-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5a-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-5a-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Borsigtor Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5a-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Borsigtor Classic T-shirt in Navy in Reinickendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-5a-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5a-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-5a-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Borsigtor Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5a-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Borsigtor Classic T-shirt in Black in Reinickendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-5a-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5a-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-tegel-takeoff-classic",
+    "name": "Tegel Takeoff Classic T-shirt",
+    "wixProductId": "4579a5e2-321f-408b-b3f5-6dc5d78a74a8",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-5b-classic-natural-garmentPreview.jpg",
+    "alt": "Tegel Takeoff Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-5b-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+      },
+      {
+        "image": "bezirk-5b-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Tegel Takeoff Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M05",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.</p><p>Front print inspired by Reinickendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Jet steigt aus einem Sechseck auf, das an das alte Terminal in Tegel erinnert.</p><p>Frontdruck aus der Berlin-Serie für Reinickendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-5b-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-5b-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5b-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegel Takeoff Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-5b-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5b-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-5b-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5b-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegel Takeoff Classic T-shirt in Navy in Reinickendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-5b-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5b-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-5b-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5b-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegel Takeoff Classic T-shirt in Black in Reinickendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-5b-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5b-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-tegel-takeoff-premium",
+    "name": "Tegel Takeoff Premium T-shirt",
+    "wixProductId": "b8f8d79b-4624-440a-b988-f06048c649db",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-5b-premium-true-royal-garmentPreview.jpg",
+    "alt": "Tegel Takeoff Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-5b-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+      },
+      {
+        "image": "bezirk-5b-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Tegel Takeoff Premium T-shirt in True Royal in Reinickendorf (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.</p><p>Front print inspired by Reinickendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Jet steigt aus einem Sechseck auf, das an das alte Terminal in Tegel erinnert.</p><p>Frontdruck aus der Berlin-Serie für Reinickendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-5b-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-5b-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5b-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegel Takeoff Premium T-shirt in True Royal in Reinickendorf (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-5b-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5b-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-5b-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5b-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegel Takeoff Premium T-shirt in Black in Reinickendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-5b-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5b-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-tegeler-see-classic",
+    "name": "Tegeler See Classic T-shirt",
+    "wixProductId": "52c9991f-8257-41a7-93c0-f056fa409ae9",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-5c-classic-natural-garmentPreview.jpg",
+    "alt": "Tegeler See Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A lone paddler crosses Tegeler See under the pines at sunset.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-5c-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A lone paddler crosses Tegeler See under the pines at sunset."
+      },
+      {
+        "image": "bezirk-5c-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Tegeler See Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A lone paddler crosses Tegeler See under the pines at sunset.</p><p>Front print inspired by Reinickendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Im Licht der Abendsonne gleitet ein Paddler unter den Kiefern über den Tegeler See.</p><p>Frontdruck aus der Berlin-Serie für Reinickendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk-5c-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A lone paddler crosses Tegeler See under the pines at sunset."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk-5c-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegeler See Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5c-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegeler See Classic T-shirt in Natural in Reinickendorf (AI model visualization).",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "bezirk-5c-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5c-classic-natural-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "bezirk-5c-classic-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegeler See Classic T-shirt in Navy",
+            "color": "Navy"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5c-classic-navy-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegeler See Classic T-shirt in Navy in Reinickendorf (AI model visualization).",
+              "color": "Navy",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            }
+          ],
+          "cardPhoto": "bezirk-5c-classic-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5c-classic-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-5c-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegeler See Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5c-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegeler See Classic T-shirt in Black in Reinickendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-5c-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5c-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-tegeler-see-premium",
+    "name": "Tegeler See Premium T-shirt",
+    "wixProductId": "e917d5ce-c6f0-4d57-9033-0a102bac2531",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk-5c-premium-true-royal-garmentPreview.jpg",
+    "alt": "Tegeler See Premium T-shirt in True Royal",
+    "enabled": true,
+    "cardSummary": "A lone paddler crosses Tegeler See under the pines at sunset.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk-5c-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A lone paddler crosses Tegeler See under the pines at sunset."
+      },
+      {
+        "image": "bezirk-5c-premium-true-royal-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Tegeler See Premium T-shirt in True Royal in Reinickendorf (AI model visualization).",
+        "color": "True Royal",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "True Royal",
+        "modelColorDe": "Königsblau"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A lone paddler crosses Tegeler See under the pines at sunset.</p><p>Front print inspired by Reinickendorf, Berlin. Plain back. The print colours are adapted to the shirt colour.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Im Licht der Abendsonne gleitet ein Paddler unter den Kiefern über den Tegeler See.</p><p>Frontdruck aus der Berlin-Serie für Reinickendorf. Die Rückseite bleibt frei. Die Druckfarben sind auf die Stofffarbe abgestimmt.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "True Royal",
+      "sharedGallery": [
+        {
+          "image": "bezirk-5c-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A lone paddler crosses Tegeler See under the pines at sunset."
+        }
+      ],
+      "colors": {
+        "True Royal": {
+          "lead": {
+            "image": "bezirk-5c-premium-true-royal-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegeler See Premium T-shirt in True Royal",
+            "color": "True Royal"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5c-premium-true-royal-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegeler See Premium T-shirt in True Royal in Reinickendorf (AI model visualization).",
+              "color": "True Royal",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "True Royal",
+              "modelColorDe": "Königsblau"
+            }
+          ],
+          "cardPhoto": "bezirk-5c-premium-true-royal-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5c-premium-true-royal-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "bezirk-5c-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegeler See Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "bezirk-5c-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Tegeler See Premium T-shirt in Black in Reinickendorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "bezirk-5c-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bezirk-5c-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]

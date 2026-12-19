@@ -71,11 +71,11 @@
     if(value==='ys-de.js')return new URL(value+'?v=category-words-20261219-v1',base).href;
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
-    if(value==='design2.js')return new URL(value+'?v=category-entry-20261219-v2',base).href;
+    if(value==='design2.js')return new URL(value+'?v=bezirke-20261219-v1',base).href;
     if(value==='storefront.css')return new URL(value+'?v=category-details-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
     if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
-    if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=clubs-20261219-v2',base).href;
+    if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=bezirke-20261219-v1',base).href;
     // 19 Dec 2026 (Yusuf: "soru işaretleri ... düzeltmeliyiz nerede varsa"): the ↗ and ▶ marks are drawn as SVG (no glyph in Wobby or Arial, a boxed "?" in some browsers).
     if (value==='editorial-helpers.js') return new URL(value+'?v=ne-arrow-20261219-v1',base).href;
     if (value==='store-extras.js') return new URL(value+'?v=reviews-20261218-v1',base).href;
@@ -103,11 +103,11 @@
       if (value === 'design2.js') giftsAsset.searchParams.set('rev', 'store-data-20261212');
       return giftsAsset.href;
     }
-    if (value === 'data/categories.json') return new URL(value+'?v=clubs-20261219-v2', base).href;
+    if (value === 'data/categories.json') return new URL(value+'?v=bezirke-20261219-v1', base).href;
     // Match the catalogue release before older per-product rules can shadow the bindings.
     if (['data/presentation.json', 'data/native-bindings.json', 'data/de-store.json'].includes(value)) {
       const current = new URL(value, base);
-      current.searchParams.set('v', 'clubs-20261219-v2');
+      current.searchParams.set('v', 'bezirke-20261219-v1');
       return current.href;
     }
     if (['design2.js','street-configurator.js','storefront.css','funnel.js'].includes(value)) {
@@ -127,7 +127,7 @@
       current.searchParams.set('v','review-focus-20261212-v1');
       return current.href;
     }
-    if(value==='design2.js')return new URL(value+'?v=category-entry-20261219-v2',base).href;
+    if(value==='design2.js')return new URL(value+'?v=bezirke-20261219-v1',base).href;
     if(value==='storefront.css')return new URL(value+'?v=category-details-20261219-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js'].includes(value)) {
       const current = new URL(value, base);
@@ -168,7 +168,7 @@
     }
     if (value === 'data/sized-media.json') {
       const media = new URL(value, base);
-      media.searchParams.set('v', 'clubs-20261219-v2');
+      media.searchParams.set('v', 'bezirke-20261219-v1');
       return media.href;
     }
     // 10 Dec 2026 (owner decision, Yusuf: "Evet, hazırla"): Your Berlin Tree is sold only as a framed print in a natural wood frame. The files this change touched take one key, in front of every older key.
@@ -785,13 +785,13 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=all-pages-20261130-v1','ys-de.js?v=category-words-20261219-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=symbols-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=category-words-20261219-v1','design2-catalog.js?v=gifts-evergreen-20261215-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=release-20261219-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=clubs-20261219-v2','data/explore-images.json?v=u8-digital-20261128-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=bezirke-20261219-v1','data/explore-images.json?v=u8-digital-20261128-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if(englishListing&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});
