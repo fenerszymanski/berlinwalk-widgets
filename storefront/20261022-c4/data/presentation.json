@@ -18491,5 +18491,1697 @@
       }
     ],
     "wixProductId": "f747c618-d591-495d-8ff2-ffb1d35fc49e"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-fuer-hier-oder-zum-mitnehmen-vintage-classic",
+    "name": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt",
+    "wixProductId": "745793a0-b90a-4982-85df-f7609a851d9f",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c1-gelato.jpg",
+    "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "The coffee is ready. So is the question you rehearsed on the way in. One cup stays by the window. The other makes a run for it.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_238303d829d2425c921b079325f5c729~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "17afa62853e47567a0374ea565fe6d7d6583df3a6be6c4f30bc522cb2156785b",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_e9846f18039443799fbaf0476ee0fd9c~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "262b1ffebbb0c6579e966bfd3386cdaeac67d1f48cc6dc84e1497f40bc9d3c4e",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_35ae6f77469d494da1494e4018f95d0c~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "a316b23d34fc3f4eb1a0803a3a5f7d11214b545288649256a7650744e4a6c309"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_234db037f6794ef5b24981c0735e8075~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Front print detail",
+        "sha256": "5fc325d5745b3b029a2488039512526465c90c6c6427607eda92b87495809765"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The coffee is ready. So is the question you rehearsed on the way in. One cup stays by the window. The other makes a run for it.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der Kaffee ist fertig. Jetzt kommt die Frage, die du auf dem Hinweg geübt hast. Eine Tasse bleibt am Fenster. Die andere nimmt die Beine in die Hand.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c1-gelato.jpg",
+            "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Black · Front",
+            "sha256": "736a20e0e5438d2368ce3cafa1907bdfe1943b9e7d53caa010d467a0d3784575"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_238303d829d2425c921b079325f5c729~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "17afa62853e47567a0374ea565fe6d7d6583df3a6be6c4f30bc522cb2156785b",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_e9846f18039443799fbaf0476ee0fd9c~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "262b1ffebbb0c6579e966bfd3386cdaeac67d1f48cc6dc84e1497f40bc9d3c4e",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_35ae6f77469d494da1494e4018f95d0c~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "a316b23d34fc3f4eb1a0803a3a5f7d11214b545288649256a7650744e4a6c309"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_234db037f6794ef5b24981c0735e8075~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Vintage Classic T-shirt · Front print detail",
+              "sha256": "5fc325d5745b3b029a2488039512526465c90c6c6427607eda92b87495809765"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-mit-allem-bitte-vintage-classic",
+    "name": "Mit allem, bitte. Vintage Classic T-shirt",
+    "wixProductId": "e78cfb66-a0f3-4adf-aa77-36c718bc12d3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c2-gelato.jpg",
+    "alt": "Mit allem, bitte. Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_ddd135af8b5245d6ade17fdf2fbae108~mv2.jpg",
+        "alt": "Mit allem, bitte. Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "3c86f9cdcd4d7ea5be20d3594a33701abc60e4002f4d0bf9a9851d62834ef3dc",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_abb3188719bc439daf77871e4caa4798~mv2.jpg",
+        "alt": "Mit allem, bitte. Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "1325babb3123c4d7eebf276cb6b67181e70bfdc1c6c1ab905a5c189b284e72b8",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_9d2833460a0a44e991cf180e34ea7478~mv2.jpg",
+        "alt": "Mit allem, bitte. Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "c970f3556fa7f0dd4e6a12bf4b10f1bb9390f6b3e18d97ff54c12729acca5a30"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_e99753d329d747bcb27586f9aa116119~mv2.jpg",
+        "alt": "Mit allem, bitte. Vintage Classic T-shirt · Front print detail",
+        "sha256": "f0d244d17c8f33230bf09893bfb10adc1180360ceebae5c79712f97a5a02b3dc"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>An der Dönertheke reichen drei Wörter für die ganze Bestellung. Eine gestreifte Markise rahmt den kleinen Berliner Laden ein.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c2-gelato.jpg",
+            "alt": "Mit allem, bitte. Vintage Classic T-shirt · Black · Front",
+            "sha256": "6395116d888d7a44014e4f05a606b4bc568999666ee9ca09f60aaff0280c40c8"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_ddd135af8b5245d6ade17fdf2fbae108~mv2.jpg",
+              "alt": "Mit allem, bitte. Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "3c86f9cdcd4d7ea5be20d3594a33701abc60e4002f4d0bf9a9851d62834ef3dc",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_abb3188719bc439daf77871e4caa4798~mv2.jpg",
+              "alt": "Mit allem, bitte. Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "1325babb3123c4d7eebf276cb6b67181e70bfdc1c6c1ab905a5c189b284e72b8",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_9d2833460a0a44e991cf180e34ea7478~mv2.jpg",
+              "alt": "Mit allem, bitte. Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "c970f3556fa7f0dd4e6a12bf4b10f1bb9390f6b3e18d97ff54c12729acca5a30"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_e99753d329d747bcb27586f9aa116119~mv2.jpg",
+              "alt": "Mit allem, bitte. Vintage Classic T-shirt · Front print detail",
+              "sha256": "f0d244d17c8f33230bf09893bfb10adc1180360ceebae5c79712f97a5a02b3dc"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-nur-bar-vintage-classic",
+    "name": "Nur bar. Vintage Classic T-shirt",
+    "wixProductId": "26937c31-fad1-469d-9368-af1c6bf9a522",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c3-gelato.jpg",
+    "alt": "Nur bar. Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "The two words you spot just after you take out your card. A vintage till and a handful of coins tell the rest.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b83527047e694a0faa1ad20da911c5c7~mv2.jpg",
+        "alt": "Nur bar. Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "0d91d1308dd3b6c2976acfaf15c0bf3d1843cd6e417c19772837c32f7b10ff60",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_fd788c6caa5f4932aba308bee1a8e2b2~mv2.jpg",
+        "alt": "Nur bar. Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "c7b7cf544c30483c946e592db6f790821098925c79a0c4f4d9dcf5663fabb935",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_4372022066cd4c36b1a06e043b5cf093~mv2.jpg",
+        "alt": "Nur bar. Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "f52b206e0ecf8e96a313c1c31134ddc2a281746cd6d7357c7662b67da439df77"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_2d78e31a9b7d4eef938b70173dccf0f4~mv2.jpg",
+        "alt": "Nur bar. Vintage Classic T-shirt · Front print detail",
+        "sha256": "0f583f9550aedc0f38c966af94b7baadd4c4d0ae68537c2cca3eca0ad1b87754"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The two words you spot just after you take out your card. A vintage till and a handful of coins tell the rest.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Wörter, die du erst siehst, wenn die Karte schon in der Hand liegt. Den Rest erzählen eine alte Kasse und ein paar Münzen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c3-gelato.jpg",
+            "alt": "Nur bar. Vintage Classic T-shirt · Black · Front",
+            "sha256": "8316bb30ce9328a5950851efd2b37cb99c2c37a0a5da994052f7694fdccb5615"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b83527047e694a0faa1ad20da911c5c7~mv2.jpg",
+              "alt": "Nur bar. Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "0d91d1308dd3b6c2976acfaf15c0bf3d1843cd6e417c19772837c32f7b10ff60",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_fd788c6caa5f4932aba308bee1a8e2b2~mv2.jpg",
+              "alt": "Nur bar. Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "c7b7cf544c30483c946e592db6f790821098925c79a0c4f4d9dcf5663fabb935",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_4372022066cd4c36b1a06e043b5cf093~mv2.jpg",
+              "alt": "Nur bar. Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "f52b206e0ecf8e96a313c1c31134ddc2a281746cd6d7357c7662b67da439df77"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_2d78e31a9b7d4eef938b70173dccf0f4~mv2.jpg",
+              "alt": "Nur bar. Vintage Classic T-shirt · Front print detail",
+              "sha256": "0f583f9550aedc0f38c966af94b7baadd4c4d0ae68537c2cca3eca0ad1b87754"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ich-habe-einen-termin-vintage-classic",
+    "name": "Ich habe einen Termin. Vintage Classic T-shirt",
+    "wixProductId": "8455cb2b-fd28-4da8-af6a-f8211acaaa84",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c4-gelato.jpg",
+    "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "You waited weeks for this appointment. Now you have one minute to get up those stairs. The clock is watching.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_bd8652bc79c14bb69e944fb585fae8b7~mv2.jpg",
+        "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "742c2909e2d269af4f5820379041d5517f576e9d0de1c56404a38816a4e41843",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_c241e3e53aa6477dbfe5e3b842579dcd~mv2.jpg",
+        "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "d76fcd8208dc38dcb7e2164dd6b5a1c033abc1f8f5ddaca255708b76f366870d",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6a64c480720646ec9cb27cf45ef8d0c5~mv2.jpg",
+        "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "5fe000c27ba4e53a0f446f598aa9f7d7fbdb5b20f441f5478987e2d89166162d"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_4859dee34a52418daa0f81350cbe4b7c~mv2.jpg",
+        "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Front print detail",
+        "sha256": "f6534f9d681b8f409ae62823fdd8942020b176604b64fc03e353b1d641e809de"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>You waited weeks for this appointment. Now you have one minute to get up those stairs. The clock is watching.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wochenlang auf den Termin gewartet. Jetzt bleibt eine Minute für die Treppe. Die Uhr schaut zu.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c4-gelato.jpg",
+            "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Black · Front",
+            "sha256": "3170152eed39c4caf37e10f5911ea62eaaacba1f665dee781d15ed8329aacc3a"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_bd8652bc79c14bb69e944fb585fae8b7~mv2.jpg",
+              "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "742c2909e2d269af4f5820379041d5517f576e9d0de1c56404a38816a4e41843",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_c241e3e53aa6477dbfe5e3b842579dcd~mv2.jpg",
+              "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "d76fcd8208dc38dcb7e2164dd6b5a1c033abc1f8f5ddaca255708b76f366870d",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6a64c480720646ec9cb27cf45ef8d0c5~mv2.jpg",
+              "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "5fe000c27ba4e53a0f446f598aa9f7d7fbdb5b20f441f5478987e2d89166162d"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_4859dee34a52418daa0f81350cbe4b7c~mv2.jpg",
+              "alt": "Ich habe einen Termin. Vintage Classic T-shirt · Front print detail",
+              "sha256": "f6534f9d681b8f409ae62823fdd8942020b176604b64fc03e353b1d641e809de"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-meine-hobbys-sind-lesen-und-schwimmen-vintage-classic",
+    "name": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt",
+    "wixProductId": "0547af1c-947e-422b-9b57-b493a6474dea",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c5-gelato.jpg",
+    "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_f2391f21275942c9b00a467ff252d334~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "f099ef818382b56503beabb3449a2d501841c02fd95b1ba85e3355a44fb8ed2b",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_1a8d94c31402486094d08c20d7c94c62~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "1af47610e89d03362ee1a12313a44b0391b8f1dad2de6f8e4e8449049d2a13e0",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_f387c86955c44810a12f324dc6a0fdb9~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "40b82589c4f1957ae817f93e720e6fabf53cf5d344379b14b8443024e5d2fdba"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_0b748ea74dd0462c9a5cebe99ed13da4~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Front print detail",
+        "sha256": "a062a436c14300462f5596608c6818da4209f41fb019629ea3a0de369afdd4cd"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Noch die Vorstellungsrunde im Deutschkurs im Kopf? Ein aufgeschlagenes Buch und ein Sprungbrett bringen beide Lieblingshobbys zusammen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c5-gelato.jpg",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Black · Front",
+            "sha256": "c8388963cd919444ba947c2cbfd5ef9e4eaa32e459e800905434be8169738825"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_f2391f21275942c9b00a467ff252d334~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "f099ef818382b56503beabb3449a2d501841c02fd95b1ba85e3355a44fb8ed2b",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_1a8d94c31402486094d08c20d7c94c62~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "1af47610e89d03362ee1a12313a44b0391b8f1dad2de6f8e4e8449049d2a13e0",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_f387c86955c44810a12f324dc6a0fdb9~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "40b82589c4f1957ae817f93e720e6fabf53cf5d344379b14b8443024e5d2fdba"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_0b748ea74dd0462c9a5cebe99ed13da4~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Classic T-shirt · Front print detail",
+              "sha256": "a062a436c14300462f5596608c6818da4209f41fb019629ea3a0de369afdd4cd"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ach-so-vintage-classic",
+    "name": "Ach so! Vintage Classic T-shirt",
+    "wixProductId": "da999ae2-fa32-4906-83e5-21654f4220e4",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c6-gelato.jpg",
+    "alt": "Ach so! Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_373478d9eb2d47cd8715f417500f8146~mv2.jpg",
+        "alt": "Ach so! Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "505578c99f466c80336a5e937ee4b7b6c03be1b218aaddea7752dd4a0a96fef1",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_5181d902209c48c4a9f602c170414d5d~mv2.jpg",
+        "alt": "Ach so! Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "c0804ab0d4283b5d1c145a2bb4e5d47a6d4a987826aee911023112d583a04660",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_9f7ae81f5ac74673962595dabfea1e99~mv2.jpg",
+        "alt": "Ach so! Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "852a564cd2e0e99f590c4b46754b27226f2c878bd706426a7b66ab91090387cc"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_6b2feb8779724c9e93af66acf4b24635~mv2.jpg",
+        "alt": "Ach so! Vintage Classic T-shirt · Front print detail",
+        "sha256": "449f3a546d1351caff303ce9adc207d99ad88ed5296ca7a0f776045495533580"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Dieser kurze Moment, in dem der Satz endlich Sinn ergibt. Auf dem Vintage-Motiv geht ein Licht auf.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c6-gelato.jpg",
+            "alt": "Ach so! Vintage Classic T-shirt · Black · Front",
+            "sha256": "3ed3713a924187a2a2cd9c7860bc14f59991a0ad9b8fa64b38f22d3b97b931c6"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_373478d9eb2d47cd8715f417500f8146~mv2.jpg",
+              "alt": "Ach so! Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "505578c99f466c80336a5e937ee4b7b6c03be1b218aaddea7752dd4a0a96fef1",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_5181d902209c48c4a9f602c170414d5d~mv2.jpg",
+              "alt": "Ach so! Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "c0804ab0d4283b5d1c145a2bb4e5d47a6d4a987826aee911023112d583a04660",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_9f7ae81f5ac74673962595dabfea1e99~mv2.jpg",
+              "alt": "Ach so! Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "852a564cd2e0e99f590c4b46754b27226f2c878bd706426a7b66ab91090387cc"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_6b2feb8779724c9e93af66acf4b24635~mv2.jpg",
+              "alt": "Ach so! Vintage Classic T-shirt · Front print detail",
+              "sha256": "449f3a546d1351caff303ce9adc207d99ad88ed5296ca7a0f776045495533580"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-doch-doch-vintage-classic",
+    "name": "Doch, DOCH! Vintage Classic T-shirt",
+    "wixProductId": "bcefdd19-8af3-49ac-b97e-cd3d612dbaa1",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c7-gelato.jpg",
+    "alt": "Doch, DOCH! Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "One megaphone would have made the point. The second one settles it. A very short German argument in poster form.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_a9bce848b49940418dba14a7c709f7f8~mv2.jpg",
+        "alt": "Doch, DOCH! Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "1b22b9e26c52a0b0322112f422b8abbd17f201a3915e765580e637957e6dfd67",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_2f2b68f5c87b472eaf794cc1e862cc62~mv2.jpg",
+        "alt": "Doch, DOCH! Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "2c7f46d06501e445f36efde0df45aa813d9c3c22cd44d987e6dd2e9c7b517377",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_19af8ea8b6be48e68b210d1728eb7591~mv2.jpg",
+        "alt": "Doch, DOCH! Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "e5da447702b1efcf2f216c4e0c3bf6325ceb46bc3d07df2047075e0cdd9e6bff"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_2cdd962d36764277976966cd605c450e~mv2.jpg",
+        "alt": "Doch, DOCH! Vintage Classic T-shirt · Front print detail",
+        "sha256": "ecf220faa307a7a6285b856671892846e69d27ede1c7a1ca610612f4465cae20"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One megaphone would have made the point. The second one settles it. A very short German argument in poster form.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Megafon hätte gereicht. Das zweite hat das letzte Wort. Ein sehr kurzer deutscher Streit als Plakat.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c7-gelato.jpg",
+            "alt": "Doch, DOCH! Vintage Classic T-shirt · Black · Front",
+            "sha256": "e452be6d932d8aa49d9dcb6e49f733ca06a123db9e89f334170e03f60f7f5589"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_a9bce848b49940418dba14a7c709f7f8~mv2.jpg",
+              "alt": "Doch, DOCH! Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "1b22b9e26c52a0b0322112f422b8abbd17f201a3915e765580e637957e6dfd67",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_2f2b68f5c87b472eaf794cc1e862cc62~mv2.jpg",
+              "alt": "Doch, DOCH! Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "2c7f46d06501e445f36efde0df45aa813d9c3c22cd44d987e6dd2e9c7b517377",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_19af8ea8b6be48e68b210d1728eb7591~mv2.jpg",
+              "alt": "Doch, DOCH! Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "e5da447702b1efcf2f216c4e0c3bf6325ceb46bc3d07df2047075e0cdd9e6bff"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_2cdd962d36764277976966cd605c450e~mv2.jpg",
+              "alt": "Doch, DOCH! Vintage Classic T-shirt · Front print detail",
+              "sha256": "ecf220faa307a7a6285b856671892846e69d27ede1c7a1ca610612f4465cae20"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-na-ja-vintage-classic",
+    "name": "Na ja. Vintage Classic T-shirt",
+    "wixProductId": "3beaaed5-6194-4d34-b1dc-ba603c1841d3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c8-gelato.jpg",
+    "alt": "Na ja. Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_a46eb7fdc2624080a9d83d71084eb4c5~mv2.jpg",
+        "alt": "Na ja. Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "f22f2f382d8373b65ad075762850b8a647d2bd2f10833d7058db111982bcf4fc",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_078b0a74bf58449581edaad386a3ba3e~mv2.jpg",
+        "alt": "Na ja. Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "912f0725f3487e28738dffe8b0cd52c9ec890ee5ff8148d9f2af4f60d9705dfa",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_2b22cef1b18044ecab371acee8b548e7~mv2.jpg",
+        "alt": "Na ja. Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "e79a524873b60510f0603da735dd48fd27bfbc050dc8bcc52b0f269df2253725"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_1d571ef67d8741a39d7004c3ebca6436~mv2.jpg",
+        "alt": "Na ja. Vintage Classic T-shirt · Front print detail",
+        "sha256": "1e9c03b0703aef6d5948f95d705d3b7da748cd164c18a74a26c2c9e53a9bf7e2"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Katze hat ihren Kaffee schon getrunken. Überzeugt ist sie immer noch nicht. Ein trockenes Urteil aus dem Berliner Café.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c8-gelato.jpg",
+            "alt": "Na ja. Vintage Classic T-shirt · Black · Front",
+            "sha256": "60a87420abfee90650d677a7e077e4f7900b2c5d99c551973823d289cd691ebd"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_a46eb7fdc2624080a9d83d71084eb4c5~mv2.jpg",
+              "alt": "Na ja. Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "f22f2f382d8373b65ad075762850b8a647d2bd2f10833d7058db111982bcf4fc",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_078b0a74bf58449581edaad386a3ba3e~mv2.jpg",
+              "alt": "Na ja. Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "912f0725f3487e28738dffe8b0cd52c9ec890ee5ff8148d9f2af4f60d9705dfa",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_2b22cef1b18044ecab371acee8b548e7~mv2.jpg",
+              "alt": "Na ja. Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "e79a524873b60510f0603da735dd48fd27bfbc050dc8bcc52b0f269df2253725"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_1d571ef67d8741a39d7004c3ebca6436~mv2.jpg",
+              "alt": "Na ja. Vintage Classic T-shirt · Front print detail",
+              "sha256": "1e9c03b0703aef6d5948f95d705d3b7da748cd164c18a74a26c2c9e53a9bf7e2"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-alsooo-vintage-classic",
+    "name": "Alsooo… Vintage Classic T-shirt",
+    "wixProductId": "984c9108-08e0-4822-86c3-994296fe5cc1",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-c9-gelato.jpg",
+    "alt": "Alsooo… Vintage Classic T-shirt · Black · Front",
+    "enabled": true,
+    "cardSummary": "A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6c58ab00296f429dbe1872ef115373da~mv2.jpg",
+        "alt": "Alsooo… Vintage Classic T-shirt · Street look · AI model visualization",
+        "sha256": "cb5e121da2c08bb2e477e78924157e130468ec6afa84d70b20997727f6a3955e",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_c64c8960fe27442ba20d7863566449b8~mv2.jpg",
+        "alt": "Alsooo… Vintage Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "13a819ca0dc03f3e8fdbd359f4dd02d7c7cbd39e3cc38a9a0a4433cb86c096c9",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_c753407c97a743a2a0b3a71401285a3a~mv2.jpg",
+        "alt": "Alsooo… Vintage Classic T-shirt · Front view · product visualization",
+        "sha256": "8bd0f53abe96c8c6fd05fab9dff652ecf680d1fb990b2e29171899c8710f96ba"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_3d5201710dfa48b2b6b0b6598f062a58~mv2.jpg",
+        "alt": "Alsooo… Vintage Classic T-shirt · Front print detail",
+        "sha256": "c83bf5e9e522c6e22ac7dac01a53996d566e94d1c86e0fd7e2bb13b678b4f648"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Black. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Dackel macht sich am Brandenburger Tor lang. Das erste Wort der Geschichte zieht sich gleich mit.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Schwarz. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-c9-gelato.jpg",
+            "alt": "Alsooo… Vintage Classic T-shirt · Black · Front",
+            "sha256": "707cd36f2eecb459598ebf2a0a7ad07a31a813f0678e73c27a950f475aa02d9c"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6c58ab00296f429dbe1872ef115373da~mv2.jpg",
+              "alt": "Alsooo… Vintage Classic T-shirt · Street look · AI model visualization",
+              "sha256": "cb5e121da2c08bb2e477e78924157e130468ec6afa84d70b20997727f6a3955e",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_c64c8960fe27442ba20d7863566449b8~mv2.jpg",
+              "alt": "Alsooo… Vintage Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "13a819ca0dc03f3e8fdbd359f4dd02d7c7cbd39e3cc38a9a0a4433cb86c096c9",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_c753407c97a743a2a0b3a71401285a3a~mv2.jpg",
+              "alt": "Alsooo… Vintage Classic T-shirt · Front view · product visualization",
+              "sha256": "8bd0f53abe96c8c6fd05fab9dff652ecf680d1fb990b2e29171899c8710f96ba"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_3d5201710dfa48b2b6b0b6598f062a58~mv2.jpg",
+              "alt": "Alsooo… Vintage Classic T-shirt · Front print detail",
+              "sha256": "c83bf5e9e522c6e22ac7dac01a53996d566e94d1c86e0fd7e2bb13b678b4f648"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-fuer-hier-oder-zum-mitnehmen-watercolour-classic",
+    "name": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt",
+    "wixProductId": "daea8edc-55ad-425d-aa58-f9215ed269bf",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e1-gelato.jpg",
+    "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_2315ba60318b4204be6dcade119b5b76~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "70e43f27afed76e1a698bc901073a87720c114628e292f2b44e930cb08cdb595",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_21087fac7588453080dcc2c7bf74346b~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "7e04619e34590a1bd0773f2bef9d3f2305f64555d6d80da99d090cf2d2061e2d",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6c37adedecfe407fb344ea6fd9c9eb5e~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "f1830ae8afe7e9d31daaa7b0e262b2d0067d976b2a63747cbf994a1e128bed81"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_6bff1a2613ef4cbcacc001f2dc83ef18~mv2.jpg",
+        "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Front print detail",
+        "sha256": "2273270b1cfbd1ebd28ed76ba25983fedb2f58d374fa2afb89916131c85bd503"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Becher, eine Entscheidung. Ein Aquarell für die paar Sekunden, in denen du überlegst, ob du dich noch hinsetzen kannst.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e1-gelato.jpg",
+            "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "303e5ea03278ff9d0854c91d4d5c9db779fb674e0cd584f2e5839486e6d30cc6"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_2315ba60318b4204be6dcade119b5b76~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "70e43f27afed76e1a698bc901073a87720c114628e292f2b44e930cb08cdb595",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_21087fac7588453080dcc2c7bf74346b~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "7e04619e34590a1bd0773f2bef9d3f2305f64555d6d80da99d090cf2d2061e2d",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6c37adedecfe407fb344ea6fd9c9eb5e~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "f1830ae8afe7e9d31daaa7b0e262b2d0067d976b2a63747cbf994a1e128bed81"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_6bff1a2613ef4cbcacc001f2dc83ef18~mv2.jpg",
+              "alt": "Für hier oder zum Mitnehmen? Watercolour Classic T-shirt · Front print detail",
+              "sha256": "2273270b1cfbd1ebd28ed76ba25983fedb2f58d374fa2afb89916131c85bd503"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-mit-allem-bitte-watercolour-classic",
+    "name": "Mit allem, bitte. Watercolour Classic T-shirt",
+    "wixProductId": "9e32bac9-4b52-4494-9be5-f1eb64e13239",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e2-gelato.jpg",
+    "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b5469462c32844dc9f6f36bcc6f9c08b~mv2.jpg",
+        "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "f957db6b89dcd9e98502ea9dc18b7b4171c074a9dc9554cb959834f5f2ca02c0",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_64362fa73181482f9ea7f9d677a38eab~mv2.jpg",
+        "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "6183273e3263d0eb8f3bf8501c9527ffd48b597f9be69155cf90d12e2797693f",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_8ec76a9a6a534520890710dc96fd896a~mv2.jpg",
+        "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "6a51766331b7701af1157da4a40b72b9d77a9b56de1d5150fae78bd0bda5e84d"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_dc3b03bd386e4d31b5cea4d7e2d6bdc4~mv2.jpg",
+        "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Front print detail",
+        "sha256": "c41874dcf21006054d0aba5ac1366329845de935febf0bcc9705969b4ef0412f"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Döner mit allem, kurz vor dem ersten Bissen. In diesem Aquarell macht sich der Salat schon selbstständig.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e2-gelato.jpg",
+            "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "87696c8beb878b3293bc140287c4cc8a915571dcf898710632b7c35a30ebb079"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b5469462c32844dc9f6f36bcc6f9c08b~mv2.jpg",
+              "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "f957db6b89dcd9e98502ea9dc18b7b4171c074a9dc9554cb959834f5f2ca02c0",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_64362fa73181482f9ea7f9d677a38eab~mv2.jpg",
+              "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "6183273e3263d0eb8f3bf8501c9527ffd48b597f9be69155cf90d12e2797693f",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_8ec76a9a6a534520890710dc96fd896a~mv2.jpg",
+              "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "6a51766331b7701af1157da4a40b72b9d77a9b56de1d5150fae78bd0bda5e84d"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_dc3b03bd386e4d31b5cea4d7e2d6bdc4~mv2.jpg",
+              "alt": "Mit allem, bitte. Watercolour Classic T-shirt · Front print detail",
+              "sha256": "c41874dcf21006054d0aba5ac1366329845de935febf0bcc9705969b4ef0412f"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-nur-bar-watercolour-classic",
+    "name": "Nur bar. Watercolour Classic T-shirt",
+    "wixProductId": "51a2f3a6-e78d-4791-a65b-cb1be110f57a",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e3-gelato.jpg",
+    "alt": "Nur bar. Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_e0fffff14c51493caea89b8c4d744e01~mv2.jpg",
+        "alt": "Nur bar. Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "00ba1595c338d8af53194f4504c3088f1b589473202c167e51497c735028508b",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_79983961b7fa48d7a50c0dc0f88da940~mv2.jpg",
+        "alt": "Nur bar. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "265be1889b283a70d8f1372db85831049d7cdaff539771f5d836034f135bb4a5",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_cf0b4cfa4fd54777b748979b19d1b448~mv2.jpg",
+        "alt": "Nur bar. Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "29ec37cd176fc8be0a2b2c55de4a1b6ee6be0169ff8e5515d766e1fd456bfab0"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_9310eeca4eb34234b9fc2c794c7f6abd~mv2.jpg",
+        "alt": "Nur bar. Watercolour Classic T-shirt · Front print detail",
+        "sha256": "a3c0b8b15840dc877e95b26889afdd9c134f54545174f6dcce719bb8013f0305"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die letzte Münze wechselt den Besitzer. Ein Berliner Kassenmoment in Rosa und Blau.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e3-gelato.jpg",
+            "alt": "Nur bar. Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "0d7a35fd882b40bbbe0ebf9f4accd18b2f24603896514994f2f2c0816b0233bf"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_e0fffff14c51493caea89b8c4d744e01~mv2.jpg",
+              "alt": "Nur bar. Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "00ba1595c338d8af53194f4504c3088f1b589473202c167e51497c735028508b",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_79983961b7fa48d7a50c0dc0f88da940~mv2.jpg",
+              "alt": "Nur bar. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "265be1889b283a70d8f1372db85831049d7cdaff539771f5d836034f135bb4a5",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_cf0b4cfa4fd54777b748979b19d1b448~mv2.jpg",
+              "alt": "Nur bar. Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "29ec37cd176fc8be0a2b2c55de4a1b6ee6be0169ff8e5515d766e1fd456bfab0"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_9310eeca4eb34234b9fc2c794c7f6abd~mv2.jpg",
+              "alt": "Nur bar. Watercolour Classic T-shirt · Front print detail",
+              "sha256": "a3c0b8b15840dc877e95b26889afdd9c134f54545174f6dcce719bb8013f0305"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ich-habe-einen-termin-watercolour-classic",
+    "name": "Ich habe einen Termin. Watercolour Classic T-shirt",
+    "wixProductId": "fed08034-9caf-4188-947a-9d457167ffdb",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e4-gelato.jpg",
+    "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b7befa25c5be4b2a92c64c5e513bcd1a~mv2.jpg",
+        "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "5551e1f2eb556125672d50ec8b11669972367d3d0b0a796e757fd3c04a08532e",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6e84b6a77e94426095c4b0eca0316512~mv2.jpg",
+        "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "63f8febc186e97a9dd44ed87c7d6039773281f7782a3dd504bc9e212b718c303",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_9f05a18bb5784b9b81240c4182ac1e08~mv2.jpg",
+        "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "31458d0231f3858d3bdcd0eeb64054216f3e42aa23386d04153d29dacae79a4f"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_d71aa1f3a4ad4122bdf6156003ad8466~mv2.jpg",
+        "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Front print detail",
+        "sha256": "183b8e6b51374ab04211691b62d8bc0b1aaaa5a2f03781b22f5e6deed0855997"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Du hast einen Termin. Der leere Stuhl und die Uhr in diesem Aquarell lassen ahnen, dass es noch etwas dauern könnte.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e4-gelato.jpg",
+            "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "a62537a1a20b4f407e0eba207eb958006d7e78b1efef0e96875b65bfd433d72c"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b7befa25c5be4b2a92c64c5e513bcd1a~mv2.jpg",
+              "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "5551e1f2eb556125672d50ec8b11669972367d3d0b0a796e757fd3c04a08532e",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6e84b6a77e94426095c4b0eca0316512~mv2.jpg",
+              "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "63f8febc186e97a9dd44ed87c7d6039773281f7782a3dd504bc9e212b718c303",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_9f05a18bb5784b9b81240c4182ac1e08~mv2.jpg",
+              "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "31458d0231f3858d3bdcd0eeb64054216f3e42aa23386d04153d29dacae79a4f"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_d71aa1f3a4ad4122bdf6156003ad8466~mv2.jpg",
+              "alt": "Ich habe einen Termin. Watercolour Classic T-shirt · Front print detail",
+              "sha256": "183b8e6b51374ab04211691b62d8bc0b1aaaa5a2f03781b22f5e6deed0855997"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-meine-hobbys-sind-lesen-und-schwimmen-watercolour-classic",
+    "name": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt",
+    "wixProductId": "0a7a3643-2dfb-456b-aecb-53d6622c436d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e5-gelato.jpg",
+    "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6b72e4882c384f909702a82f105e2d7c~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "aaa4bee3bbfff19d507b3dccf9da7be7fc2f87638fa5e10abb2fb2ccc78c6481",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_75fed7630c4747fca79a869123725017~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "c051174d1cdd6c60733fc5d3f902cdf8a9606d02b038db27b0dd8672a2c5c98f",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_9a438eb46d7f4793b008e7021c02adb0~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "266ac0f53b7597b8cacd22a4f5b720cfef6346aa2b82fcc29e9a401c09ab685b"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_0e577f38c69d4d9691d8a972b9ef8a68~mv2.jpg",
+        "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Front print detail",
+        "sha256": "ce274280cfa00ea5f7253c1f19d8598588dd4f41fcdc0f97d087634c5cf6cb76"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Vorstellungsrunde im Deutschkurs, wörtlich genommen. Zwischen den Buchseiten taucht ein kleines Schwimmbad in Aquarellfarben auf.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e5-gelato.jpg",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "3b812df4803bc8a25d4a48a419e2b751122796f0d04296bd1a297adc8c1576fd"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6b72e4882c384f909702a82f105e2d7c~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "aaa4bee3bbfff19d507b3dccf9da7be7fc2f87638fa5e10abb2fb2ccc78c6481",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_75fed7630c4747fca79a869123725017~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "c051174d1cdd6c60733fc5d3f902cdf8a9606d02b038db27b0dd8672a2c5c98f",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_9a438eb46d7f4793b008e7021c02adb0~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "266ac0f53b7597b8cacd22a4f5b720cfef6346aa2b82fcc29e9a401c09ab685b"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_0e577f38c69d4d9691d8a972b9ef8a68~mv2.jpg",
+              "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Classic T-shirt · Front print detail",
+              "sha256": "ce274280cfa00ea5f7253c1f19d8598588dd4f41fcdc0f97d087634c5cf6cb76"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ach-so-watercolour-classic",
+    "name": "Ach so! Watercolour Classic T-shirt",
+    "wixProductId": "d6f439ad-5195-4257-91a9-a8d1b78bb211",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e6-gelato.jpg",
+    "alt": "Ach so! Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_080f47df57744d9dba0b4d31c4e4c689~mv2.jpg",
+        "alt": "Ach so! Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "12067f4f25d1cce96bb04cbc0727096f22175729c6673b1981f37ae19cf90cb6",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_4040ac118f734a779b14ae28d0048abd~mv2.jpg",
+        "alt": "Ach so! Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "e6678935f67c5faa652716268581dcb46c868c3f9c410c66b6d3b2c89535ea73",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_1b4f91f42e944b7dbf4b7bc6a09469e7~mv2.jpg",
+        "alt": "Ach so! Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "7cf2ddf5bd61533835576e358e5b007dda1b6bbb9f3c25290fd88068f3eb0ae8"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_a162913129a14907a784054e17ff8cc2~mv2.jpg",
+        "alt": "Ach so! Watercolour Classic T-shirt · Front print detail",
+        "sha256": "f2726a3f5fdf3c6f7d3055a8c4e7bfcf8baf02bfd70cbcb46f03789fa8d67443"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Silben und plötzlich ist alles klar. Aus einer blauen Silhouette sprießen Blumen in lockeren Aquarellstrichen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e6-gelato.jpg",
+            "alt": "Ach so! Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "b407694f25647f718bf299244d55bc947d4dac8c5e456910f6322c51287da51d"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_080f47df57744d9dba0b4d31c4e4c689~mv2.jpg",
+              "alt": "Ach so! Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "12067f4f25d1cce96bb04cbc0727096f22175729c6673b1981f37ae19cf90cb6",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_4040ac118f734a779b14ae28d0048abd~mv2.jpg",
+              "alt": "Ach so! Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "e6678935f67c5faa652716268581dcb46c868c3f9c410c66b6d3b2c89535ea73",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_1b4f91f42e944b7dbf4b7bc6a09469e7~mv2.jpg",
+              "alt": "Ach so! Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "7cf2ddf5bd61533835576e358e5b007dda1b6bbb9f3c25290fd88068f3eb0ae8"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_a162913129a14907a784054e17ff8cc2~mv2.jpg",
+              "alt": "Ach so! Watercolour Classic T-shirt · Front print detail",
+              "sha256": "f2726a3f5fdf3c6f7d3055a8c4e7bfcf8baf02bfd70cbcb46f03789fa8d67443"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-doch-doch-watercolour-classic",
+    "name": "Doch, DOCH! Watercolour Classic T-shirt",
+    "wixProductId": "c845bff1-4a06-4873-bdc9-881c5fb36217",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e7-gelato.jpg",
+    "alt": "Doch, DOCH! Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_6c1d5b1d1f5a4ecf825a8b9ed4775951~mv2.jpg",
+        "alt": "Doch, DOCH! Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "5354e9e806e3ca1672f13755038b7d09d1742ff7533f9d75a04808f78ba60b66",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_ec1e2d765f004842b866a048761ebc59~mv2.jpg",
+        "alt": "Doch, DOCH! Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "73d97c87cdd50833356082942b59fbbe7d15eb6bbfa51023a4963b506bbad568",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_0e1bae4749e445f28cca78cb32eec995~mv2.jpg",
+        "alt": "Doch, DOCH! Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "05f4a5250b0ad546c67aa6504ef6600c3c294c1827d8ae7c961d6de7428d19d6"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_96ba9107995a4b6099ced21a1fe5d085~mv2.jpg",
+        "alt": "Doch, DOCH! Watercolour Classic T-shirt · Front print detail",
+        "sha256": "ca03028734c1418c10b8e2ccf94c61b4945837816cb6ffd22cb4f5f3ba1fbc3d"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Gesichter, ein Wort und doppelt so viel Nachdruck. Ein ganzes Gespräch in wenigen Aquarellstrichen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e7-gelato.jpg",
+            "alt": "Doch, DOCH! Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "05ca8d14122a42887dc06fd585c12f1ff345bfc36bbe75db1e5f5fe296297033"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_6c1d5b1d1f5a4ecf825a8b9ed4775951~mv2.jpg",
+              "alt": "Doch, DOCH! Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "5354e9e806e3ca1672f13755038b7d09d1742ff7533f9d75a04808f78ba60b66",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_ec1e2d765f004842b866a048761ebc59~mv2.jpg",
+              "alt": "Doch, DOCH! Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "73d97c87cdd50833356082942b59fbbe7d15eb6bbfa51023a4963b506bbad568",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_0e1bae4749e445f28cca78cb32eec995~mv2.jpg",
+              "alt": "Doch, DOCH! Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "05f4a5250b0ad546c67aa6504ef6600c3c294c1827d8ae7c961d6de7428d19d6"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_96ba9107995a4b6099ced21a1fe5d085~mv2.jpg",
+              "alt": "Doch, DOCH! Watercolour Classic T-shirt · Front print detail",
+              "sha256": "ca03028734c1418c10b8e2ccf94c61b4945837816cb6ffd22cb4f5f3ba1fbc3d"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-na-ja-watercolour-classic",
+    "name": "Na ja. Watercolour Classic T-shirt",
+    "wixProductId": "4006257a-03b8-4a65-966f-b241ae592691",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e8-gelato.jpg",
+    "alt": "Na ja. Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_8727d032989d4fbab4149f5e3b84c7ec~mv2.jpg",
+        "alt": "Na ja. Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "d54b5a387eae96e7e97c226734f217beedeb512987bddb06f3d906095e8c5a9c",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_cca6c7f5f684476b9b2859a764aeda9a~mv2.jpg",
+        "alt": "Na ja. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "f6ab28011c412264a8aa8124ff78352c60bd8ca8dfd1f6889e8f2f22c766d1d4",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_e1cdfb06ef3c445281b42b3c63c2c0fe~mv2.jpg",
+        "alt": "Na ja. Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "ed15ef06dc176fce00a6a5a43c84a64e9523bc60015651aeed34ccac992534cd"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_0448d48303ee4705bbd0af24faa231b4~mv2.jpg",
+        "alt": "Na ja. Watercolour Classic T-shirt · Front print detail",
+        "sha256": "4114a89e06b1becb1809e47bc1015af16cac793814e0ea3803ccf01420f32dbb"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Irgendwo zwischen Ja und Nein hält ein kleines Mobile die Balance. Zwei kurze Wörter lassen alles offen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e8-gelato.jpg",
+            "alt": "Na ja. Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "6a045b06a3d14eba27fb983ce28e7c28717f1c4b0accaac84d6d0678bc2622d0"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_8727d032989d4fbab4149f5e3b84c7ec~mv2.jpg",
+              "alt": "Na ja. Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "d54b5a387eae96e7e97c226734f217beedeb512987bddb06f3d906095e8c5a9c",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_cca6c7f5f684476b9b2859a764aeda9a~mv2.jpg",
+              "alt": "Na ja. Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "f6ab28011c412264a8aa8124ff78352c60bd8ca8dfd1f6889e8f2f22c766d1d4",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_e1cdfb06ef3c445281b42b3c63c2c0fe~mv2.jpg",
+              "alt": "Na ja. Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "ed15ef06dc176fce00a6a5a43c84a64e9523bc60015651aeed34ccac992534cd"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_0448d48303ee4705bbd0af24faa231b4~mv2.jpg",
+              "alt": "Na ja. Watercolour Classic T-shirt · Front print detail",
+              "sha256": "4114a89e06b1becb1809e47bc1015af16cac793814e0ea3803ccf01420f32dbb"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-alsooo-watercolour-classic",
+    "name": "Alsooo… Watercolour Classic T-shirt",
+    "wixProductId": "b65611a3-e88d-42c4-87b6-22cf6ccde13f",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "deutsch-e9-gelato.jpg",
+    "alt": "Alsooo… Watercolour Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_f64aa4792b334d319e474f3f164f18e8~mv2.jpg",
+        "alt": "Alsooo… Watercolour Classic T-shirt · Street look · AI model visualization",
+        "sha256": "e7d0f1305343a1a0ab1cf79a0ba7ccedd426cf81df8026955f63ca50e8e9a5f7",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_3c08cba98ce6495fa65b34f332c3f713~mv2.jpg",
+        "alt": "Alsooo… Watercolour Classic T-shirt · Studio fit · AI model visualization",
+        "sha256": "dc88d0b17aa02817c7eda055093660626e6e88943bfc63592c2b1abd229c3348",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "productVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_1fa35e4f895e4fb6a3b1b34e9a686b2e~mv2.jpg",
+        "alt": "Alsooo… Watercolour Classic T-shirt · Front view · product visualization",
+        "sha256": "52ae71da4a6cfecdc33d7385f9c0091fca8ee4f6da1ef4765b43d69aceaf39b9"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_49fc6d23bb51441cbd28d42c081eb48e~mv2.jpg",
+        "alt": "Alsooo… Watercolour Classic T-shirt · Front print detail",
+        "sha256": "3add3113764f202e8c13ed835cb4198ca2de6e0a6da6093847e4c845efef8c76"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der lange Anlauf zu einer kurzen Geschichte. Blätter und geschwungene Linien folgen dem lang gezogenen letzten Vokal.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "deutsch-e9-gelato.jpg",
+            "alt": "Alsooo… Watercolour Classic T-shirt · Natural · Front",
+            "sha256": "4b80bf29ffe373986f3427f1329381bab03bb1e688bf7f57d5d55371da7f075f"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_f64aa4792b334d319e474f3f164f18e8~mv2.jpg",
+              "alt": "Alsooo… Watercolour Classic T-shirt · Street look · AI model visualization",
+              "sha256": "e7d0f1305343a1a0ab1cf79a0ba7ccedd426cf81df8026955f63ca50e8e9a5f7",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_3c08cba98ce6495fa65b34f332c3f713~mv2.jpg",
+              "alt": "Alsooo… Watercolour Classic T-shirt · Studio fit · AI model visualization",
+              "sha256": "dc88d0b17aa02817c7eda055093660626e6e88943bfc63592c2b1abd229c3348",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "productVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_1fa35e4f895e4fb6a3b1b34e9a686b2e~mv2.jpg",
+              "alt": "Alsooo… Watercolour Classic T-shirt · Front view · product visualization",
+              "sha256": "52ae71da4a6cfecdc33d7385f9c0091fca8ee4f6da1ef4765b43d69aceaf39b9"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_49fc6d23bb51441cbd28d42c081eb48e~mv2.jpg",
+              "alt": "Alsooo… Watercolour Classic T-shirt · Front print detail",
+              "sha256": "3add3113764f202e8c13ed835cb4198ca2de6e0a6da6093847e4c845efef8c76"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
   }
 ]
