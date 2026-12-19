@@ -20854,5 +20854,1317 @@
       "providerFirst": true
     },
     "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-altbau-alpine-club-classic",
+    "name": "Altbau Alpine Club Classic T-shirt",
+    "wixProductId": "4a750f30-72a9-4117-bfe9-455d5bc533bc",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k1-gelato.jpg",
+    "alt": "Altbau Alpine Club Classic T-shirt · RS Sport Grey · Front",
+    "enabled": true,
+    "cardSummary": "The last flight of stairs feels like a summit when your backpack is full of groceries.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_40f821b25e6f46dfa272c7ef2b8a6f0f~mv2.jpg",
+        "alt": "Altbau Alpine Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "0a1c85b2e16bd2c81921fb55fddb243f3c1da3724af858049010f4f542214af7",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_f55cbb3d2d7649b595bbfee6d200dc48~mv2.jpg",
+        "alt": "Altbau Alpine Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "815288087bfeded00b564b470221221b7c200fa26c782e172f2029f7f316bee5",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_6753bacaac2948839843b0a77956f6fb~mv2.jpg",
+        "alt": "Altbau Alpine Club Classic T-shirt · Front print detail",
+        "sha256": "bb64e61bec8a4a777bcaa1cc5407a2257ffeba400f4c4de10645e5310b421db3"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The last flight of stairs feels like a summit when your backpack is full of groceries.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in RS Sport Grey. 90% cotton, 10% polyester, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Mit dem Einkauf auf dem Rücken wird die letzte Treppe zur Gipfeletappe.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Sportgrau. 90 % Baumwolle, 10 % Polyester. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "RS Sport Grey",
+      "sharedGallery": [],
+      "colors": {
+        "RS Sport Grey": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k1-gelato.jpg",
+            "alt": "Altbau Alpine Club Classic T-shirt · RS Sport Grey · Front",
+            "sha256": "0eb61d1e7fe2eb02f77a619760eb4ae1fce88cb4c9eddf9a57c1bd4bb0351efe"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_40f821b25e6f46dfa272c7ef2b8a6f0f~mv2.jpg",
+              "alt": "Altbau Alpine Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "0a1c85b2e16bd2c81921fb55fddb243f3c1da3724af858049010f4f542214af7",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_f55cbb3d2d7649b595bbfee6d200dc48~mv2.jpg",
+              "alt": "Altbau Alpine Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "815288087bfeded00b564b470221221b7c200fa26c782e172f2029f7f316bee5",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_6753bacaac2948839843b0a77956f6fb~mv2.jpg",
+              "alt": "Altbau Alpine Club Classic T-shirt · Front print detail",
+              "sha256": "bb64e61bec8a4a777bcaa1cc5407a2257ffeba400f4c4de10645e5310b421db3"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ringbahn-sleeping-club-classic",
+    "name": "Ringbahn Sleeping Club Classic T-shirt",
+    "wixProductId": "b924c364-1f35-4c1b-ab96-3d1483a132c2",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k2-gelato.jpg",
+    "alt": "Ringbahn Sleeping Club Classic T-shirt · Military Green · Front",
+    "enabled": true,
+    "cardSummary": "A sleepy bear takes one more lap around Berlin on the Ringbahn.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_7c41b1920f7543f8bcf5ea9dbcaf709e~mv2.jpg",
+        "alt": "Ringbahn Sleeping Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "212129a97154f998fce03dbf35f7fae569b20ac35b63574d5fbfd93278459ff1",
+        "modelColor": "Military Green",
+        "modelColorDe": "Militärgrün"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_cab212a5d6bd40d48abc70ab0c6dc2e7~mv2.jpg",
+        "alt": "Ringbahn Sleeping Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "5b4557b576a0a47b1244f306df149f91c89711002aa8d278dcd76c98b7485ec4",
+        "modelColor": "Military Green",
+        "modelColorDe": "Militärgrün"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_073bc55b21a9472098dbc159e3d8e983~mv2.jpg",
+        "alt": "Ringbahn Sleeping Club Classic T-shirt · Front print detail",
+        "sha256": "1725ecfd71cec9b7c9a2d0171e2e6916ddcafefa856c8cd1ef0d731514f0ace2"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A sleepy bear takes one more lap around Berlin on the Ringbahn.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Military Green. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein müder Bär dreht noch eine Runde mit der Ringbahn.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Militärgrün. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Military Green",
+      "sharedGallery": [],
+      "colors": {
+        "Military Green": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k2-gelato.jpg",
+            "alt": "Ringbahn Sleeping Club Classic T-shirt · Military Green · Front",
+            "sha256": "7c9ae0a2afe2b1ba18a65c7ac595d1dac0c04026c29aa92e5655009a1c6eabd3"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_7c41b1920f7543f8bcf5ea9dbcaf709e~mv2.jpg",
+              "alt": "Ringbahn Sleeping Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "212129a97154f998fce03dbf35f7fae569b20ac35b63574d5fbfd93278459ff1",
+              "modelColor": "Military Green",
+              "modelColorDe": "Militärgrün"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_cab212a5d6bd40d48abc70ab0c6dc2e7~mv2.jpg",
+              "alt": "Ringbahn Sleeping Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "5b4557b576a0a47b1244f306df149f91c89711002aa8d278dcd76c98b7485ec4",
+              "modelColor": "Military Green",
+              "modelColorDe": "Militärgrün"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_073bc55b21a9472098dbc159e3d8e983~mv2.jpg",
+              "alt": "Ringbahn Sleeping Club Classic T-shirt · Front print detail",
+              "sha256": "1725ecfd71cec9b7c9a2d0171e2e6916ddcafefa856c8cd1ef0d731514f0ace2"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-leergut-orchestra-classic",
+    "name": "Berlin Leergut Orchestra Classic T-shirt",
+    "wixProductId": "b9482019-4b62-4e33-bf9a-4535f1d8fd89",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k3-gelato.jpg",
+    "alt": "Berlin Leergut Orchestra Classic T-shirt · Maroon · Front",
+    "enabled": true,
+    "cardSummary": "Three empty bottles play their last concert before the return machine.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_ba2ab8e2895a4b73932e706d3c6ac76a~mv2.jpg",
+        "alt": "Berlin Leergut Orchestra Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "bcd4c3510443e29be2e3a39a0b7b8b2e26bd89d2322c71b21abc40a3b10e9b8e",
+        "modelColor": "Maroon",
+        "modelColorDe": "Bordeaux"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_758c4348cd874556948d6d6e61b57d9b~mv2.jpg",
+        "alt": "Berlin Leergut Orchestra Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "5ba3077945d73ddcb689b88bc02522ac2f4c0365446243f578f1ee47e0193e79",
+        "modelColor": "Maroon",
+        "modelColorDe": "Bordeaux"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_cc573376b3d94a58be1976403908a361~mv2.jpg",
+        "alt": "Berlin Leergut Orchestra Classic T-shirt · Front print detail",
+        "sha256": "9853f617e3560fec1a7b1c66289c55339d774e1af7056b8420a9c54ad4106643"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Three empty bottles play their last concert before the return machine.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Maroon. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Drei leere Flaschen geben vor dem Pfandautomaten ihr letztes Konzert.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Bordeaux. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Maroon",
+      "sharedGallery": [],
+      "colors": {
+        "Maroon": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k3-gelato.jpg",
+            "alt": "Berlin Leergut Orchestra Classic T-shirt · Maroon · Front",
+            "sha256": "32fa2fbea66531c5bf252956109312a0330d6aacf7190c86eca2e33c34a8cd87"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_ba2ab8e2895a4b73932e706d3c6ac76a~mv2.jpg",
+              "alt": "Berlin Leergut Orchestra Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "bcd4c3510443e29be2e3a39a0b7b8b2e26bd89d2322c71b21abc40a3b10e9b8e",
+              "modelColor": "Maroon",
+              "modelColorDe": "Bordeaux"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_758c4348cd874556948d6d6e61b57d9b~mv2.jpg",
+              "alt": "Berlin Leergut Orchestra Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "5ba3077945d73ddcb689b88bc02522ac2f4c0365446243f578f1ee47e0193e79",
+              "modelColor": "Maroon",
+              "modelColorDe": "Bordeaux"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_cc573376b3d94a58be1976403908a361~mv2.jpg",
+              "alt": "Berlin Leergut Orchestra Classic T-shirt · Front print detail",
+              "sha256": "9853f617e3560fec1a7b1c66289c55339d774e1af7056b8420a9c54ad4106643"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-tempelhof-wind-club-classic",
+    "name": "Tempelhof Wind Club Classic T-shirt",
+    "wixProductId": "abe17036-73be-46e1-a9d6-7c44d1d2c99e",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k4-gelato.jpg",
+    "alt": "Tempelhof Wind Club Classic T-shirt · RS Sport Grey · Front",
+    "enabled": true,
+    "cardSummary": "A cyclist faces the headwind on Tempelhofer Feld. The scarf tells you how it is going.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_fcac8e84c3d94177b59b359863b536bb~mv2.jpg",
+        "alt": "Tempelhof Wind Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "19abbcc2ccb4416b36f9f232296cde909c24019a719e963a5f0b398480a943be",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_0fe431d4c7fd49c584f35a0f67ee3c74~mv2.jpg",
+        "alt": "Tempelhof Wind Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "99b2fcc667508ad97ee90f8eb41a97a462254d9169671482c8e0ca151a104eaf",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_facf74257f564cfe8d731c098e47858e~mv2.jpg",
+        "alt": "Tempelhof Wind Club Classic T-shirt · Front print detail",
+        "sha256": "56dbe6c94a80a1dc95eaf8a27ea3cdfcc1aae6a46ce8bf883c945069854f8784"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A cyclist faces the headwind on Tempelhofer Feld. The scarf tells you how it is going.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in RS Sport Grey. 90% cotton, 10% polyester, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Gegenwind auf dem Tempelhofer Feld. Der Schal verrät, wie es läuft.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Sportgrau. 90 % Baumwolle, 10 % Polyester. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "RS Sport Grey",
+      "sharedGallery": [],
+      "colors": {
+        "RS Sport Grey": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k4-gelato.jpg",
+            "alt": "Tempelhof Wind Club Classic T-shirt · RS Sport Grey · Front",
+            "sha256": "b9f50182e4898c35e70adffa07b4f8db092d5e3ff2e1ab945eef2f186239fdb6"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_fcac8e84c3d94177b59b359863b536bb~mv2.jpg",
+              "alt": "Tempelhof Wind Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "19abbcc2ccb4416b36f9f232296cde909c24019a719e963a5f0b398480a943be",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_0fe431d4c7fd49c584f35a0f67ee3c74~mv2.jpg",
+              "alt": "Tempelhof Wind Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "99b2fcc667508ad97ee90f8eb41a97a462254d9169671482c8e0ca151a104eaf",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_facf74257f564cfe8d731c098e47858e~mv2.jpg",
+              "alt": "Tempelhof Wind Club Classic T-shirt · Front print detail",
+              "sha256": "56dbe6c94a80a1dc95eaf8a27ea3cdfcc1aae6a46ce8bf883c945069854f8784"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-spaeti-social-club-classic",
+    "name": "Späti Social Club Classic T-shirt",
+    "wixProductId": "542bc09c-3891-4e79-9a13-12b8e50b3508",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k5-gelato.jpg",
+    "alt": "Späti Social Club Classic T-shirt · Navy · Front",
+    "enabled": true,
+    "cardSummary": "Two plastic chairs and a crate make a fine clubhouse outside a Berlin Späti.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_7f8680b291ec43b1a4c1eac66097b7ed~mv2.jpg",
+        "alt": "Späti Social Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "4319c3eaae1ddea747a625a44ddc5081b5a3586206392b12aad41b7861062af5",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_7c56e17be7e943608e51a2fc9742cc01~mv2.jpg",
+        "alt": "Späti Social Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "da3a9ae0112f8807450ae7eec52bcbf5f4e7e85378a9846cff74d8ed594a9543",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_36169234d0d04cf1a5cd2da30f4647c3~mv2.jpg",
+        "alt": "Späti Social Club Classic T-shirt · Front print detail",
+        "sha256": "a13d9d8eebc8a6f84c00f42ad564bb0c181ed72ea82be5e0fc9cfffd21ff4b63"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two plastic chairs and a crate make a fine clubhouse outside a Berlin Späti.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Navy. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Plastikstühle und eine Kiste ergeben ein prima Vereinsheim vor dem Späti.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Marineblau. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Navy",
+      "sharedGallery": [],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k5-gelato.jpg",
+            "alt": "Späti Social Club Classic T-shirt · Navy · Front",
+            "sha256": "b3903bd531666827620c65fbfe9ec939915846d720fefe2ac124c85d85066405"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_7f8680b291ec43b1a4c1eac66097b7ed~mv2.jpg",
+              "alt": "Späti Social Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "4319c3eaae1ddea747a625a44ddc5081b5a3586206392b12aad41b7861062af5",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_7c56e17be7e943608e51a2fc9742cc01~mv2.jpg",
+              "alt": "Späti Social Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "da3a9ae0112f8807450ae7eec52bcbf5f4e7e85378a9846cff74d8ed594a9543",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_36169234d0d04cf1a5cd2da30f4647c3~mv2.jpg",
+              "alt": "Späti Social Club Classic T-shirt · Front print detail",
+              "sha256": "a13d9d8eebc8a6f84c00f42ad564bb0c181ed72ea82be5e0fc9cfffd21ff4b63"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-balcony-gardening-club-classic",
+    "name": "Berlin Balcony Gardening Club Classic T-shirt",
+    "wixProductId": "305a374d-a9c3-427f-b0c1-ca1e29dfe4df",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k6-gelato.jpg",
+    "alt": "Berlin Balcony Gardening Club Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A whole garden squeezes onto one Berlin balcony.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_93427820608c48cebfd0c4b2a7aad500~mv2.jpg",
+        "alt": "Berlin Balcony Gardening Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "0f614ea256a71c1d6dbbfd8ae99930c0d01f2b19af63c37253790aa9dd4c416c",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b43dfb5c8db3427f930c036e7c0e4b34~mv2.jpg",
+        "alt": "Berlin Balcony Gardening Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "f4c678aa62db072bed70b93fd4e12b044a7b307cf9c1d601d40023dad8b6f07e",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_b198febc0883411e8755fb040c17248f~mv2.jpg",
+        "alt": "Berlin Balcony Gardening Club Classic T-shirt · Front print detail",
+        "sha256": "669e4ccf8688d29fff5a2adfc4b5b93ab1374c996c74c9cbb3dbedf90e1bc2ab"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A whole garden squeezes onto one Berlin balcony.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein ganzer Garten auf einem Berliner Balkon.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k6-gelato.jpg",
+            "alt": "Berlin Balcony Gardening Club Classic T-shirt · Natural · Front",
+            "sha256": "4f6fec2c715dc06011ca199a0b1c26645d512e455b20915dec27339ba36375c3"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_93427820608c48cebfd0c4b2a7aad500~mv2.jpg",
+              "alt": "Berlin Balcony Gardening Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "0f614ea256a71c1d6dbbfd8ae99930c0d01f2b19af63c37253790aa9dd4c416c",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b43dfb5c8db3427f930c036e7c0e4b34~mv2.jpg",
+              "alt": "Berlin Balcony Gardening Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "f4c678aa62db072bed70b93fd4e12b044a7b307cf9c1d601d40023dad8b6f07e",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_b198febc0883411e8755fb040c17248f~mv2.jpg",
+              "alt": "Berlin Balcony Gardening Club Classic T-shirt · Front print detail",
+              "sha256": "669e4ccf8688d29fff5a2adfc4b5b93ab1374c996c74c9cbb3dbedf90e1bc2ab"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-schlange-stehen-racing-team-classic",
+    "name": "Schlange Stehen Racing Team Classic T-shirt",
+    "wixProductId": "8a010bad-1162-4d59-91c8-6d0814f6cc00",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k7-gelato.jpg",
+    "alt": "Schlange Stehen Racing Team Classic T-shirt · RS Sport Grey · Front",
+    "enabled": true,
+    "cardSummary": "Even the fastest racing drivers have to wait their turn.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_f9ce89de348942ebb48409aa050d635a~mv2.jpg",
+        "alt": "Schlange Stehen Racing Team Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "b8d5810370e82c139d4f2124c7a5f965a8c664cf41c8f3dfadc17d63d127e19a",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_57ef3fe8d8e840ae8e45372eb75266dd~mv2.jpg",
+        "alt": "Schlange Stehen Racing Team Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "e931dfbc061f96ccc63c4f27f6b700f8cd085a73b7588452c7cb7c1f579ef88e",
+        "modelColor": "RS Sport Grey",
+        "modelColorDe": "Sportgrau"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_114c7f18d3fd4794ba702de3049d4c28~mv2.jpg",
+        "alt": "Schlange Stehen Racing Team Classic T-shirt · Front print detail",
+        "sha256": "1832201d2d07a17f9325abaaa5d18c0dadc310f62c66d22e81e2b77ba4e989be"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Even the fastest racing drivers have to wait their turn.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in RS Sport Grey. 90% cotton, 10% polyester, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Auch die schnellsten Rennfahrer müssen Schlange stehen.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Sportgrau. 90 % Baumwolle, 10 % Polyester. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "RS Sport Grey",
+      "sharedGallery": [],
+      "colors": {
+        "RS Sport Grey": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k7-gelato.jpg",
+            "alt": "Schlange Stehen Racing Team Classic T-shirt · RS Sport Grey · Front",
+            "sha256": "017469467b7da0289a43fdca7c5568f1452f014260302d46738ee90ab8eb15df"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_f9ce89de348942ebb48409aa050d635a~mv2.jpg",
+              "alt": "Schlange Stehen Racing Team Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "b8d5810370e82c139d4f2124c7a5f965a8c664cf41c8f3dfadc17d63d127e19a",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_57ef3fe8d8e840ae8e45372eb75266dd~mv2.jpg",
+              "alt": "Schlange Stehen Racing Team Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "e931dfbc061f96ccc63c4f27f6b700f8cd085a73b7588452c7cb7c1f579ef88e",
+              "modelColor": "RS Sport Grey",
+              "modelColorDe": "Sportgrau"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_114c7f18d3fd4794ba702de3049d4c28~mv2.jpg",
+              "alt": "Schlange Stehen Racing Team Classic T-shirt · Front print detail",
+              "sha256": "1832201d2d07a17f9325abaaa5d18c0dadc310f62c66d22e81e2b77ba4e989be"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-couch-transport-club-classic",
+    "name": "Berlin Couch Transport Club Classic T-shirt",
+    "wixProductId": "db435742-9734-4c55-a805-0e4ab05de967",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-k8-gelato.jpg",
+    "alt": "Berlin Couch Transport Club Classic T-shirt · Navy · Front",
+    "enabled": true,
+    "cardSummary": "Two cyclists move a sofa across Berlin. That counts as a team sport.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_511104082fb64da9bc4d67ac6d88781e~mv2.jpg",
+        "alt": "Berlin Couch Transport Club Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "7bfa7a86f4947f2567f2d261774bd0f0130bd4abba4541d62559986c21f4feab",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_118b0f9e1ed542fc97cab0f0721769b4~mv2.jpg",
+        "alt": "Berlin Couch Transport Club Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "270ee929604bc1eb1bb9071b66731f206711cf9f03d533202514b111cf590903",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_8975338bea674b83bddee970c94d50fb~mv2.jpg",
+        "alt": "Berlin Couch Transport Club Classic T-shirt · Front print detail",
+        "sha256": "82e8eebb9b50420a2309f196257346d54b4f41274bae7b402c780092b886989e"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two cyclists move a sofa across Berlin. That counts as a team sport.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Navy. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Radfahrer transportieren ein Sofa durch Berlin. Das zählt als Mannschaftssport.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Marineblau. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Navy",
+      "sharedGallery": [],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-k8-gelato.jpg",
+            "alt": "Berlin Couch Transport Club Classic T-shirt · Navy · Front",
+            "sha256": "666c01d95c10b8e10f4fab174b1bcdcd9039d782d56abae11a69a8d4f8aadd58"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_511104082fb64da9bc4d67ac6d88781e~mv2.jpg",
+              "alt": "Berlin Couch Transport Club Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "7bfa7a86f4947f2567f2d261774bd0f0130bd4abba4541d62559986c21f4feab",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_118b0f9e1ed542fc97cab0f0721769b4~mv2.jpg",
+              "alt": "Berlin Couch Transport Club Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "270ee929604bc1eb1bb9071b66731f206711cf9f03d533202514b111cf590903",
+              "modelColor": "Navy",
+              "modelColorDe": "Marineblau"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_8975338bea674b83bddee970c94d50fb~mv2.jpg",
+              "alt": "Berlin Couch Transport Club Classic T-shirt · Front print detail",
+              "sha256": "82e8eebb9b50420a2309f196257346d54b4f41274bae7b402c780092b886989e"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ich-verstehe-nur-bahnhof-watercolour-classic",
+    "name": "Ich verstehe nur Bahnhof. Classic T-shirt",
+    "wixProductId": "1bebf94f-750f-42bf-8509-e0a9ff665719",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d1-gelato.jpg",
+    "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A commuter train runs through a station inside a head. The German phrase means you did not understand a word.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_40e72988643d4307a7a4bf45138c6c1f~mv2.jpg",
+        "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "59ac651055e6bed1b3caa06b482112ecd3b12d4b3bd21ef84711851af694d821",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b3fc2c054ca94181aa9446838e8d6535~mv2.jpg",
+        "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "4da9a8a0df64653906356b77e06320663932352a69adbbc15c55b62b8ac15c19",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_e89a045ecd3b4945ab5d8cc29d3f5e4b~mv2.jpg",
+        "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Front print detail",
+        "sha256": "99cc6db99a288855c1a944047bbe8f20b84b6585f006b41a464aae8947572e13"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A commuter train runs through a station inside a head. The German phrase means you did not understand a word.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wenn man kein Wort versteht, fährt in diesem Aquarell die Bahn durch den Kopf.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d1-gelato.jpg",
+            "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Natural · Front",
+            "sha256": "a3e72b854a75dbef40c6196b70416afbb6851c0e7bfd3bbbf71380e3cfedca0b"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_40e72988643d4307a7a4bf45138c6c1f~mv2.jpg",
+              "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "59ac651055e6bed1b3caa06b482112ecd3b12d4b3bd21ef84711851af694d821",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b3fc2c054ca94181aa9446838e8d6535~mv2.jpg",
+              "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "4da9a8a0df64653906356b77e06320663932352a69adbbc15c55b62b8ac15c19",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_e89a045ecd3b4945ab5d8cc29d3f5e4b~mv2.jpg",
+              "alt": "Ich verstehe nur Bahnhof. Classic T-shirt · Front print detail",
+              "sha256": "99cc6db99a288855c1a944047bbe8f20b84b6585f006b41a464aae8947572e13"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-das-ist-mir-wurst-watercolour-classic",
+    "name": "Das ist mir Wurst. Classic T-shirt",
+    "wixProductId": "e9248906-5213-4f8b-b69f-a859373f699a",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d2-gelato.jpg",
+    "alt": "Das ist mir Wurst. Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_4fe8051d62ca405390d8cfffae937f9a~mv2.jpg",
+        "alt": "Das ist mir Wurst. Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "172c537ad2117153dc7813640fb750391abe6db3bcb5cf85efa75265d2434503",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_0a5381bfcf414edb8463d10560aa470b~mv2.jpg",
+        "alt": "Das ist mir Wurst. Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "efa399a92f1cae7359656fc9f5cc028517e47a1e05a51e53c52a71effbb91cc3",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_1a770e7be9014587a5ce3463b12fe54a~mv2.jpg",
+        "alt": "Das ist mir Wurst. Classic T-shirt · Front print detail",
+        "sha256": "d6f2c5dfa0e66db4065bcef02ff3864158fb9c2ecbda31b7ba7170c1f982ddde"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Einer Wurst im Liegestuhl an der Spree ist heute alles egal.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d2-gelato.jpg",
+            "alt": "Das ist mir Wurst. Classic T-shirt · Natural · Front",
+            "sha256": "7400e766d6f7f86b7debf3b48cf230bbe7a136b0f7a3e4cd77bf69733c083f0f"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_4fe8051d62ca405390d8cfffae937f9a~mv2.jpg",
+              "alt": "Das ist mir Wurst. Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "172c537ad2117153dc7813640fb750391abe6db3bcb5cf85efa75265d2434503",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_0a5381bfcf414edb8463d10560aa470b~mv2.jpg",
+              "alt": "Das ist mir Wurst. Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "efa399a92f1cae7359656fc9f5cc028517e47a1e05a51e53c52a71effbb91cc3",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_1a770e7be9014587a5ce3463b12fe54a~mv2.jpg",
+              "alt": "Das ist mir Wurst. Classic T-shirt · Front print detail",
+              "sha256": "d6f2c5dfa0e66db4065bcef02ff3864158fb9c2ecbda31b7ba7170c1f982ddde"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-ich-glaub-mein-schwein-pfeift-watercolour-classic",
+    "name": "Ich glaub, mein Schwein pfeift! Classic T-shirt",
+    "wixProductId": "a4e18c6c-bd85-44d1-8b19-eec08f189d1b",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d3-gelato.jpg",
+    "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A whistling pig takes a German expression of disbelief literally.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_0d456ae6b3f540fa8a961a09bdfe4003~mv2.jpg",
+        "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "12e9211ae1547a313faf9db9bc1614e3d591adc7dc2c354f76bf1405c631c0e8",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_79348fd0ac76409580e18ccd9f2418bb~mv2.jpg",
+        "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "3252d6de0c7832d3b414e31f156552174a6db32135baba7881ca656972718848",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_d1d5ab05954c4af29f1c6a0e22d7d25a~mv2.jpg",
+        "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Front print detail",
+        "sha256": "8af441f670fee159e7b70ade592f2afb4181f6f9c6c42c495fe9281150f81d40"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A whistling pig takes a German expression of disbelief literally.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein pfeifendes Schwein nimmt den Ausruf des Erstaunens wörtlich.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d3-gelato.jpg",
+            "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Natural · Front",
+            "sha256": "2fbcb52b4d181281015d8af3d4f3102daa5b5ea28ddf8ca611e6bd51bcf73cd9"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_0d456ae6b3f540fa8a961a09bdfe4003~mv2.jpg",
+              "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "12e9211ae1547a313faf9db9bc1614e3d591adc7dc2c354f76bf1405c631c0e8",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_79348fd0ac76409580e18ccd9f2418bb~mv2.jpg",
+              "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "3252d6de0c7832d3b414e31f156552174a6db32135baba7881ca656972718848",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_d1d5ab05954c4af29f1c6a0e22d7d25a~mv2.jpg",
+              "alt": "Ich glaub, mein Schwein pfeift! Classic T-shirt · Front print detail",
+              "sha256": "8af441f670fee159e7b70ade592f2afb4181f6f9c6c42c495fe9281150f81d40"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-tomaten-auf-den-augen-watercolour-classic",
+    "name": "Tomaten auf den Augen. Classic T-shirt",
+    "wixProductId": "de9d5859-f23c-424f-ad80-3373d9067147",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d4-gelato.jpg",
+    "alt": "Tomaten auf den Augen. Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "Tomato sunglasses explain how someone could miss the obvious.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_65203ba6ea4c42a3b12764763018cbc0~mv2.jpg",
+        "alt": "Tomaten auf den Augen. Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "66c5afe69aec2981e50a9c7ba95824ae78abb1fa06046c97466ab63cb3053614",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_d3744409bdc0427d9bb30d8bfdb5139b~mv2.jpg",
+        "alt": "Tomaten auf den Augen. Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "88b52ba32e8d76088f73fb106f8575367d9b9021fbae6ee10463476a34d9dead",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_b5ed4c8425ec4a74ad31a0455bb9f462~mv2.jpg",
+        "alt": "Tomaten auf den Augen. Classic T-shirt · Front print detail",
+        "sha256": "ff229f4e3ce22663108172c739379ed0168b22d1225a71740ab9b5ec4fb0a17a"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Tomato sunglasses explain how someone could miss the obvious.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Mit zwei Tomaten als Brillengläsern übersieht man sogar das Offensichtliche.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d4-gelato.jpg",
+            "alt": "Tomaten auf den Augen. Classic T-shirt · Natural · Front",
+            "sha256": "389cb4cee8c09657e0d3805ad964732801c8fc1cbadbb6f01e094aa85404d852"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_65203ba6ea4c42a3b12764763018cbc0~mv2.jpg",
+              "alt": "Tomaten auf den Augen. Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "66c5afe69aec2981e50a9c7ba95824ae78abb1fa06046c97466ab63cb3053614",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_d3744409bdc0427d9bb30d8bfdb5139b~mv2.jpg",
+              "alt": "Tomaten auf den Augen. Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "88b52ba32e8d76088f73fb106f8575367d9b9021fbae6ee10463476a34d9dead",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_b5ed4c8425ec4a74ad31a0455bb9f462~mv2.jpg",
+              "alt": "Tomaten auf den Augen. Classic T-shirt · Front print detail",
+              "sha256": "ff229f4e3ce22663108172c739379ed0168b22d1225a71740ab9b5ec4fb0a17a"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-da-steppt-der-baer-watercolour-classic",
+    "name": "Da steppt der Bär! Classic T-shirt",
+    "wixProductId": "127e4028-0c72-4acc-95f6-e97be8a156bc",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d5-gelato.jpg",
+    "alt": "Da steppt der Bär! Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A Berlin bear in tap shoes brings a German party saying to life.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b94f2db9c5764247889a0a50fc415ce6~mv2.jpg",
+        "alt": "Da steppt der Bär! Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "84aa6e6262992583661f7a35c6466b40e7cfd193338b98729fad916356cc4a6a",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b928a8087d0847d7b957dd9f8051f514~mv2.jpg",
+        "alt": "Da steppt der Bär! Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "8d78e1cd5bed7182904da41157cd0e9442946ae5bdcb4c6c453a4bfa43b86430",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_9ee8297c38ef405098f9c2405cc44e14~mv2.jpg",
+        "alt": "Da steppt der Bär! Classic T-shirt · Front print detail",
+        "sha256": "70a139beeeb31e5c285ad7c5d7a2405c55a127ef9e5bde7216d7f9ddc2698cab"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A Berlin bear in tap shoes brings a German party saying to life.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Berliner Bär in Steppschuhen zeigt, wo die Party steigt.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d5-gelato.jpg",
+            "alt": "Da steppt der Bär! Classic T-shirt · Natural · Front",
+            "sha256": "ebaeefdc6bba6ee86eb84ae4f9244006b5d6ea1a2b36453b181c4730a256d0ae"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b94f2db9c5764247889a0a50fc415ce6~mv2.jpg",
+              "alt": "Da steppt der Bär! Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "84aa6e6262992583661f7a35c6466b40e7cfd193338b98729fad916356cc4a6a",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b928a8087d0847d7b957dd9f8051f514~mv2.jpg",
+              "alt": "Da steppt der Bär! Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "8d78e1cd5bed7182904da41157cd0e9442946ae5bdcb4c6c453a4bfa43b86430",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_9ee8297c38ef405098f9c2405cc44e14~mv2.jpg",
+              "alt": "Da steppt der Bär! Classic T-shirt · Front print detail",
+              "sha256": "70a139beeeb31e5c285ad7c5d7a2405c55a127ef9e5bde7216d7f9ddc2698cab"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-schwein-gehabt-watercolour-classic",
+    "name": "Schwein gehabt! Classic T-shirt",
+    "wixProductId": "369b8212-7b43-4442-a5cf-05bc2ad8daf7",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d6-gelato.jpg",
+    "alt": "Schwein gehabt! Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_7dce0ab4c4b241058d44bb31d497b614~mv2.jpg",
+        "alt": "Schwein gehabt! Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "4bb1f9dcd236c4308b0e50213b224e7b37b680610aa6ce81fd31cf35b499d6f7",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_64d5a439164a460791619450e6fafedd~mv2.jpg",
+        "alt": "Schwein gehabt! Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "294b34bb8f2345fdcf9c5f51aff4858db8e8c41af9a05c23af805e5dfd387d2c",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_767905d712b34d6899161a0891ccad44~mv2.jpg",
+        "alt": "Schwein gehabt! Classic T-shirt · Front print detail",
+        "sha256": "ef974635c808a6145c0f99f53edd6ea59034a1adbafa4a1d8c4a1a28229dab7c"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Ferkel mit vierblättrigem Kleeblatt hat gleich doppelt Glück.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d6-gelato.jpg",
+            "alt": "Schwein gehabt! Classic T-shirt · Natural · Front",
+            "sha256": "d683819a584b74d0821f7447cbeb4de80e5cdb0a097368a1b50e89275dd5d751"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_7dce0ab4c4b241058d44bb31d497b614~mv2.jpg",
+              "alt": "Schwein gehabt! Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "4bb1f9dcd236c4308b0e50213b224e7b37b680610aa6ce81fd31cf35b499d6f7",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_64d5a439164a460791619450e6fafedd~mv2.jpg",
+              "alt": "Schwein gehabt! Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "294b34bb8f2345fdcf9c5f51aff4858db8e8c41af9a05c23af805e5dfd387d2c",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_767905d712b34d6899161a0891ccad44~mv2.jpg",
+              "alt": "Schwein gehabt! Classic T-shirt · Front print detail",
+              "sha256": "ef974635c808a6145c0f99f53edd6ea59034a1adbafa4a1d8c4a1a28229dab7c"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-die-nase-voll-watercolour-classic",
+    "name": "Die Nase voll. Classic T-shirt",
+    "wixProductId": "08fd591f-98db-4c7f-a7fc-f265244fc26e",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d7-gelato.jpg",
+    "alt": "Die Nase voll. Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A nose piled high with letters and a ringing clock says it all. Enough is enough.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_0bfd3ba0609d417a85f5d71d68eb5e98~mv2.jpg",
+        "alt": "Die Nase voll. Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "08face03c8ef0e4d4c845a444d6d39869afc5333f7b5f0f9e4e90443a6206e22",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_b5865ecb756345c3a687560ae9d68e69~mv2.jpg",
+        "alt": "Die Nase voll. Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "8a21f122dc546fe2251ae4f77f5140174403111dd8d2954e4dcf48f4d94451d9",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_624dc58e5fa142e8b09427e629464d63~mv2.jpg",
+        "alt": "Die Nase voll. Classic T-shirt · Front print detail",
+        "sha256": "382f1d483a946640333fd315e021fe5d40a81ccc56cbd95c748314742d3077bc"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A nose piled high with letters and a ringing clock says it all. Enough is enough.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wenn sich die Post und der Wecker auf der Nase stapeln, reicht es langsam.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d7-gelato.jpg",
+            "alt": "Die Nase voll. Classic T-shirt · Natural · Front",
+            "sha256": "761c4d46f5835db63a867939c82ff42bfd936604977874995a9a9bc11f597753"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_0bfd3ba0609d417a85f5d71d68eb5e98~mv2.jpg",
+              "alt": "Die Nase voll. Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "08face03c8ef0e4d4c845a444d6d39869afc5333f7b5f0f9e4e90443a6206e22",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_b5865ecb756345c3a687560ae9d68e69~mv2.jpg",
+              "alt": "Die Nase voll. Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "8a21f122dc546fe2251ae4f77f5140174403111dd8d2954e4dcf48f4d94451d9",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_624dc58e5fa142e8b09427e629464d63~mv2.jpg",
+              "alt": "Die Nase voll. Classic T-shirt · Front print detail",
+              "sha256": "382f1d483a946640333fd315e021fe5d40a81ccc56cbd95c748314742d3077bc"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-alles-in-butter-watercolour-classic",
+    "name": "Alles in Butter. Classic T-shirt",
+    "wixProductId": "43de0f3e-1fab-4afd-b080-dc831b706dcf",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "clubs-deyim-d8-gelato.jpg",
+    "alt": "Alles in Butter. Classic T-shirt · Natural · Front",
+    "enabled": true,
+    "cardSummary": "A miniature Berlin in a block of butter illustrates a German way of saying everything is fine.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_fd1371423c624b018a934eeb32dcb84b~mv2.jpg",
+        "alt": "Alles in Butter. Classic T-shirt · Street look · AI couple visualization",
+        "sha256": "2eebb2621d77d8d5edd37db84b1f53277bb54e209e7f91cf75b7158ccddab1a1",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "aiModelVisualization",
+        "image": "https://static.wixstatic.com/media/5a08a3_2b0efcc886f340babdd8ff32c47b36d1~mv2.jpg",
+        "alt": "Alles in Butter. Classic T-shirt · Studio fit · AI couple visualization",
+        "sha256": "325a4c29df7c48b27aa3cc7eaa1ca0ac68676e134e463d66dcce3fd10afca0ea",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_78c6638b3a004541a762b1ed781d71ca~mv2.jpg",
+        "alt": "Alles in Butter. Classic T-shirt · Front print detail",
+        "sha256": "a23e741ed542781693d4f2142ab8afc2495805dfd6be083abd3decc5420ecf7b"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A miniature Berlin in a block of butter illustrates a German way of saying everything is fine.</p><p>The front print is about 25 cm wide. The back is plain.</p><p>Gildan 64000 in Natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Berlin auf einem Stück Butter. Hier ist alles in bester Ordnung.</p><p>Der Aufdruck auf der Vorderseite ist etwa 25 cm breit. Die Rückseite bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle. Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "clubs-deyim-d8-gelato.jpg",
+            "alt": "Alles in Butter. Classic T-shirt · Natural · Front",
+            "sha256": "5caedd9ba9bf7f1cf38823d8aecb3af431c3aa4b418b65788a3ac5d39727a89d"
+          },
+          "gallery": [
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_fd1371423c624b018a934eeb32dcb84b~mv2.jpg",
+              "alt": "Alles in Butter. Classic T-shirt · Street look · AI couple visualization",
+              "sha256": "2eebb2621d77d8d5edd37db84b1f53277bb54e209e7f91cf75b7158ccddab1a1",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "aiModelVisualization",
+              "image": "https://static.wixstatic.com/media/5a08a3_2b0efcc886f340babdd8ff32c47b36d1~mv2.jpg",
+              "alt": "Alles in Butter. Classic T-shirt · Studio fit · AI couple visualization",
+              "sha256": "325a4c29df7c48b27aa3cc7eaa1ca0ac68676e134e463d66dcce3fd10afca0ea",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            },
+            {
+              "kind": "designDetail",
+              "image": "https://static.wixstatic.com/media/5a08a3_78c6638b3a004541a762b1ed781d71ca~mv2.jpg",
+              "alt": "Alles in Butter. Classic T-shirt · Front print detail",
+              "sha256": "a23e741ed542781693d4f2142ab8afc2495805dfd6be083abd3decc5420ecf7b"
+            }
+          ]
+        }
+      },
+      "providerFirst": true
+    },
+    "apparelKind": "standalone-tee"
   }
 ]
