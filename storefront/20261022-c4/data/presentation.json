@@ -20206,5 +20206,571 @@
       }
     ],
     "wixProductId": "b8fc3587-d968-48f4-b675-71ab253ee434"
+  },
+  {
+    "place": "Landwehrkanal · Berlin",
+    "id": "shirt-sommerabend-am-kanal-premium",
+    "name": "Sommerabend am Kanal Premium T-shirt",
+    "wixProductId": "6d77daa8-cb78-45a4-ac00-8e8cf7e97bac",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-b2-premium-gelato.jpg",
+    "alt": "Natural Premium T-shirt with the Sommerabend am Kanal woodblock illustration on the front",
+    "enabled": true,
+    "cardSummary": "Willow branches, a brick bridge and late sun on the Landwehrkanal, printed in three woodblock inks.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-b2-premium-w04.jpg",
+        "alt": "Woman wearing the natural Sommerabend am Kanal Premium T-shirt by the Landwehrkanal. Model visualization.",
+        "sha256": "654af020ee02e57aaf3b3c3480a76494f1d4cee837e7f8afb5521e1e3d373175",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-b2-premium-detail.jpg",
+        "alt": "Close-up of the Sommerabend am Kanal willow tree, brick bridge and bicycle illustration on natural cotton",
+        "sha256": "54a09f52e70ef10549da332c5fda11183d25ac8fb13c865d6600fefa364d903a"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>One of the best hours in Berlin costs nothing: parking a bike by the Landwehrkanal wall, sitting under the willows and watching the evening light hit the water. Illustrated in three restrained screenprint colours on warm natural cotton so it wears like an everyday piece, not a souvenir.</p><p>Single-sided front print, about 16.6 × 26.4 cm in terracotta, canal teal and deep forest ink. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine der besten Stunden in Berlin kostet nichts: Fahrrad an die Kanalmauer lehnen, unter die Weiden setzen und warten, bis das Abendlicht ins Wasser fällt. In drei ruhigen Druckfarben auf warmer Naturbaumwolle umgesetzt, als ganz normales Lieblingsteil statt als Souvenir.</p><p>Einseitiger Frontdruck, etwa 16,6 × 26,4 cm in Terrakotta, Kanalblau und tiefem Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-b2-premium-w04.jpg",
+          "alt": "Woman wearing the natural Sommerabend am Kanal Premium T-shirt by the Landwehrkanal. Model visualization.",
+          "sha256": "654af020ee02e57aaf3b3c3480a76494f1d4cee837e7f8afb5521e1e3d373175",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-b2-premium-gelato.jpg",
+            "alt": "Natural Premium T-shirt with the Sommerabend am Kanal woodblock illustration on the front",
+            "sha256": "b0fa26e1b1506217a2258fea0e2e47413061a330383cbfd5c04e47f6e0ddd4f5"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-b2-premium-detail.jpg",
+              "alt": "Close-up of the Sommerabend am Kanal willow tree, brick bridge and bicycle illustration on natural cotton",
+              "sha256": "54a09f52e70ef10549da332c5fda11183d25ac8fb13c865d6600fefa364d903a"
+            }
+          ],
+          "cardPhoto": "bc-b2-premium-w04.jpg",
+          "productPagePhotos": [
+            "bc-b2-premium-w04.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Altbau",
+    "id": "shirt-5-og-ohne-aufzug-premium",
+    "name": "5. OG Ohne Aufzug Premium T-shirt",
+    "wixProductId": "d13095bd-bb8f-49b2-84ae-3a7abd7d03c5",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c1-premium-gelato.jpg",
+    "alt": "Natural Premium T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
+    "enabled": true,
+    "cardSummary": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c1-premium-m04.jpg",
+        "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
+        "sha256": "73828aff37046e0bf82bb501bda1614ab4bc208db345b8637750e619679bd626",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c1-premium-detail.jpg",
+        "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
+        "sha256": "e1c6295ac220ef8a430b6c038feabd0508898b83594e5f423a9163a50043c328"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 14.9 × 24.9 cm in dark forest green with subtle warm accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 14,9 × 24,9 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c1-premium-m04.jpg",
+          "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
+          "sha256": "73828aff37046e0bf82bb501bda1614ab4bc208db345b8637750e619679bd626",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c1-premium-gelato.jpg",
+            "alt": "Natural Premium T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
+            "sha256": "96684677a8e371a05faa496bf908e35d9d09fa08a2d7f7a6b3a03e2d44a85fcf"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c1-premium-detail.jpg",
+              "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
+              "sha256": "e1c6295ac220ef8a430b6c038feabd0508898b83594e5f423a9163a50043c328"
+            }
+          ],
+          "cardPhoto": "bc-c1-premium-m04.jpg",
+          "productPagePhotos": [
+            "bc-c1-premium-m04.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Parks",
+    "id": "shirt-14-grad-in-berlin-classic",
+    "name": "14°C in Berlin Classic T-shirt",
+    "wixProductId": "84e23427-022b-4c01-9c92-3f6534f593ce",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c2-classic-gelato.jpg",
+    "alt": "Natural Classic T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
+    "enabled": true,
+    "cardSummary": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c2-classic-w06.jpg",
+        "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
+        "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c2-classic-detail.jpg",
+        "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
+        "sha256": "75203194adb3265fa4a4d46e01770e19799f6fb91f71fdb143f51a4ef5c48b73"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 19.2 × 23.9 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 19,2 × 23,9 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c2-classic-w06.jpg",
+          "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
+          "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c2-classic-gelato.jpg",
+            "alt": "Natural Classic T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
+            "sha256": "e85b7b5ff63b37d7024cd4be808871c49bb08a0c3bebe3eb3a728aa4b3b8cc4e"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c2-classic-detail.jpg",
+              "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
+              "sha256": "75203194adb3265fa4a4d46e01770e19799f6fb91f71fdb143f51a4ef5c48b73"
+            }
+          ],
+          "cardPhoto": "bc-c2-classic-w06.jpg",
+          "productPagePhotos": [
+            "bc-c2-classic-w06.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Parks",
+    "id": "shirt-14-grad-in-berlin-premium",
+    "name": "14°C in Berlin Premium T-shirt",
+    "wixProductId": "2594a992-6226-4d0a-b56a-d1c8b677f853",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c2-premium-gelato.jpg",
+    "alt": "Natural Premium T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
+    "enabled": true,
+    "cardSummary": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c2-premium-w06.jpg",
+        "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
+        "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c2-premium-detail.jpg",
+        "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
+        "sha256": "a6e04ea2d3b502694a453cb01d7ba09aa2623722c8d4cef80f43cffa1639de9e"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 19.2 × 23.9 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 19,2 × 23,9 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c2-premium-w06.jpg",
+          "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
+          "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c2-premium-gelato.jpg",
+            "alt": "Natural Premium T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
+            "sha256": "1dce2b5ad3f681354832b12dd817ffbb2eb2cc1277c10da41c519fad2f90d709"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c2-premium-detail.jpg",
+              "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
+              "sha256": "a6e04ea2d3b502694a453cb01d7ba09aa2623722c8d4cef80f43cffa1639de9e"
+            }
+          ],
+          "cardPhoto": "bc-c2-premium-w06.jpg",
+          "productPagePhotos": [
+            "bc-c2-premium-w06.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Sunday",
+    "id": "shirt-sonntag-alles-zu-classic",
+    "name": "Sonntag · Alles zu. Classic T-shirt",
+    "wixProductId": "c20a1929-c64b-4660-9108-60b1b05b5be3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c3-classic-gelato.jpg",
+    "alt": "Natural Classic T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
+    "enabled": true,
+    "cardSummary": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c3-classic-m01.jpg",
+        "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
+        "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c3-classic-detail.jpg",
+        "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
+        "sha256": "887b800487ee09dbdb56b06935b0ec7c3d65b0f4f0c6afe57357cecca8e97e38"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 18.2 × 25.1 cm in deep forest green with warm amber accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 18,2 × 25,1 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c3-classic-m01.jpg",
+          "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
+          "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c3-classic-gelato.jpg",
+            "alt": "Natural Classic T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
+            "sha256": "ae689fb08b8a75b53c0c2815b2d796b95edc41cdbc6d96adfbafbc150f1a9cb4"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c3-classic-detail.jpg",
+              "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
+              "sha256": "887b800487ee09dbdb56b06935b0ec7c3d65b0f4f0c6afe57357cecca8e97e38"
+            }
+          ],
+          "cardPhoto": "bc-c3-classic-m01.jpg",
+          "productPagePhotos": [
+            "bc-c3-classic-m01.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Sunday",
+    "id": "shirt-sonntag-alles-zu-premium",
+    "name": "Sonntag · Alles zu. Premium T-shirt",
+    "wixProductId": "6219b48d-5057-4209-b29b-898ebf8d8c21",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c3-premium-gelato.jpg",
+    "alt": "Natural Premium T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
+    "enabled": true,
+    "cardSummary": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c3-premium-m01.jpg",
+        "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
+        "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c3-premium-detail.jpg",
+        "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
+        "sha256": "4a59353b656946aa22f2549d86b4c7e717bc475f05708dccc5c82376f9b274f3"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 18.2 × 25.1 cm in deep forest green with warm amber accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 18,2 × 25,1 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c3-premium-m01.jpg",
+          "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
+          "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c3-premium-gelato.jpg",
+            "alt": "Natural Premium T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
+            "sha256": "6b98fddd36d0716198aeed9c90bebe4268e04f3e0eb14c51c5d7ad4c1ff8e8f2"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c3-premium-detail.jpg",
+              "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
+              "sha256": "4a59353b656946aa22f2549d86b4c7e717bc475f05708dccc5c82376f9b274f3"
+            }
+          ],
+          "cardPhoto": "bc-c3-premium-m01.jpg",
+          "productPagePhotos": [
+            "bc-c3-premium-m01.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Everyday",
+    "id": "hoodie-berlin-dresscode-sf500",
+    "name": "Berlin Dresscode Hoodie",
+    "wixProductId": "f6421752-a9c2-4bea-b2fe-2a76a264d22a",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 FLEECE HOODIE · BACK PRINT",
+    "image": "bc-b1-hoodie-gelato.jpg",
+    "alt": "Black pullover hoodie with the Berlin Dresscode five essentials print on the back",
+    "enabled": true,
+    "cardSummary": "Five all-black Berlin essentials on heavy black fleece, from midnight asphalt to summer. Single-sided back print.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-b1-hoodie-w01.jpg",
+        "alt": "Woman wearing the black Berlin Dresscode Hoodie showing the back print in a Berlin courtyard. Model visualization.",
+        "sha256": "4c871a5739099b4e793481ac358d57e5e89c3c3555174cdd0cea4ad9c31694b9",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-b1-hoodie-detail.jpg",
+        "alt": "Close-up of the Berlin Dresscode back print showing coat, boots, sunglasses, headphones and tote bag on black fleece",
+        "sha256": "641a4b2df9e050b7998327accfd2f11a40fe3db11c18fb045e8bdb369dc9aaec"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "backPrint": true,
+    "descriptionOverride": true,
+    "description": "<p>Walk into any Berlin café, train or courtyard and you see the same colour palette all year round. This back print lays out the five everyday pieces (coat, boots, sunglasses, headphones and a black tote with a single yellow key tag) above the five Berlin seasons that all somehow call for black: Nacht, Asphalt, Club, Regen, Sommer.</p><p>Single-sided back print, about 19.4 × 25.8 cm placed cleanly below the hood. Crisp off-white linework with one yellow key-tag accent. Plain front.</p><h3>Size and care</h3><p>Gildan SF500 in black. Classic fit with a brushed interior, 285 g/m². 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Egal ob U-Bahn, Hinterhof oder Spätsommer: In Berlin bleibt die Farbpalette das ganze Jahr über erstaunlich konstant. Der Rückendruck zeigt die fünf Klassiker (Mantel, Boots, Sonnenbrille, Kopfhörer und schwarzer Beutel mit einem einzigen gelben Schlüsselanhänger) über den fünf Berliner Jahreszeiten: Nacht, Asphalt, Club, Regen, Sommer.</p><p>Einseitiger Rückendruck, etwa 19,4 × 25,8 cm sauber unter der Kapuze platziert. Klare cremeweiße Linien mit einem gelben Schlüsselanhänger als Akzent. Die Vorderseite bleibt frei.</p><h3>Größe und Pflege</h3><p>Gildan SF500 in Schwarz. Klassischer Schnitt, innen angeraut, 285 g/m². 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln und nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-b1-hoodie-w01.jpg",
+          "alt": "Woman wearing the black Berlin Dresscode Hoodie showing the back print in a Berlin courtyard. Model visualization.",
+          "sha256": "4c871a5739099b4e793481ac358d57e5e89c3c3555174cdd0cea4ad9c31694b9",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-b1-hoodie-gelato.jpg",
+            "alt": "Black pullover hoodie with the Berlin Dresscode five essentials print on the back",
+            "sha256": "a7c22246cf2d992bcd45ea59af222f9425ee9183fb7031d8191bf383340a00d6"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-b1-hoodie-detail.jpg",
+              "alt": "Close-up of the Berlin Dresscode back print showing coat, boots, sunglasses, headphones and tote bag on black fleece",
+              "sha256": "641a4b2df9e050b7998327accfd2f11a40fe3db11c18fb045e8bdb369dc9aaec"
+            }
+          ],
+          "cardPhoto": "bc-b1-hoodie-w01.jpg",
+          "productPagePhotos": [
+            "bc-b1-hoodie-w01.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin S-Bahn Viaduct",
+    "id": "hoodie-nachtfahrt-berlin-sf500",
+    "name": "Nachtfahrt Berlin Hoodie",
+    "wixProductId": "1e77cb47-f1a6-4dc6-aecf-01a19517b495",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 FLEECE HOODIE · BACK PRINT",
+    "image": "bc-b3-hoodie-gelato.jpg",
+    "alt": "Black pullover hoodie with the Nachtfahrt Berlin cyclist and S-Bahn arch print on the back",
+    "enabled": true,
+    "cardSummary": "Riding home after midnight under a riveted Berlin S-Bahn arch. Single-sided back print.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-b3-hoodie-m03.jpg",
+        "alt": "Man wearing the black Nachtfahrt Berlin Hoodie showing the back print under a riveted S-Bahn arch. Model visualization.",
+        "sha256": "0054c2c4eb669c6faef9ce79ab5ad3df26e4d4c2d044e4550a6c39636774754b",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-b3-hoodie-detail.jpg",
+        "alt": "Close-up of the Nachtfahrt Berlin cyclist under an S-Bahn arch illustration on black fabric",
+        "sha256": "4202ea7dc462ab737d8fb15afe31f68071d9d97f95e00ecc1e49821bc9292303"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "backPrint": true,
+    "descriptionOverride": true,
+    "description": "<p>Anyone who cycles in Berlin knows the quiet stretch home after midnight: riveted iron S-Bahn viaducts, wet cobblestones and a single yellow headlight cutting across the road. Crisp screenprint-style linework on the back, leaving the front clean and minimal.</p><p>Single-sided back print, about 17.0 × 27.7 cm placed cleanly below the hood. Off-white woodcut linework with a warm amber headlight beam. Plain front.</p><h3>Size and care</h3><p>Gildan SF500 in black. Classic fit with a brushed interior, 285 g/m². 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Wer in Berlin Fahrrad fährt, kennt genau diesen Moment auf dem Heimweg: genietete S-Bahn-Brücken, nasses Kopfsteinpflaster und der gelbe Lichtkegel auf der Straße. Scharfer Rückendruck auf schwerem schwarzem Stoff, die Vorderseite bleibt ganz ruhig.</p><p>Einseitiger Rückendruck, etwa 17,0 × 27,7 cm sauber unter der Kapuze platziert. Cremeweißer Holzschnittstil mit warmgelbem Lichtkegel. Die Vorderseite bleibt frei.</p><h3>Größe und Pflege</h3><p>Gildan SF500 in Schwarz. Klassischer Schnitt, innen angeraut, 285 g/m². 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln und nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-b3-hoodie-m03.jpg",
+          "alt": "Man wearing the black Nachtfahrt Berlin Hoodie showing the back print under a riveted S-Bahn arch. Model visualization.",
+          "sha256": "0054c2c4eb669c6faef9ce79ab5ad3df26e4d4c2d044e4550a6c39636774754b",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-b3-hoodie-gelato.jpg",
+            "alt": "Black pullover hoodie with the Nachtfahrt Berlin cyclist and S-Bahn arch print on the back",
+            "sha256": "acf51b93b499db3ca3395fc8587ddcbd07b4a05c82321db30c7f6d0919130060"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-b3-hoodie-detail.jpg",
+              "alt": "Close-up of the Nachtfahrt Berlin cyclist under an S-Bahn arch illustration on black fabric",
+              "sha256": "4202ea7dc462ab737d8fb15afe31f68071d9d97f95e00ecc1e49821bc9292303"
+            }
+          ],
+          "cardPhoto": "bc-b3-hoodie-m03.jpg",
+          "productPagePhotos": [
+            "bc-b3-hoodie-m03.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
   }
 ]
