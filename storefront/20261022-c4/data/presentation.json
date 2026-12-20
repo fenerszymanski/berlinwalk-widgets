@@ -25000,5 +25000,51 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-brandenburg-gate-christmas-night-pastel",
+    "name": "Brandenburg Gate Christmas Night Pastel Printable Poster",
+    "place": "Brandenburg Gate · A Christmas night",
+    "image": "brandenburg-gate-christmas-night-pastel-fullart.jpg",
+    "alt": "Chalk pastel style night scene on dark blue paper: the Brandenburg Gate lit warm from below with the Quadriga on top, families and children carrying wrapped presents and shopping bags across wet cobblestones, light snow falling, and the BRANDENBURGER TOR, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork runs to the edges. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The people, the presents and the weather are my own imagination of a Christmas scene at the Brandenburg Gate, with present-day winter clothes. It is a mood, not a record of 1989.</p><p>Place facts: <a href=\"https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132367/22-dezember-1989/\">Bundeszentrale für politische Bildung, Deutschland Chronik, 22 December 1989</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/brandenburger-tor-endlich-wieder-offen-403832\">Bundesregierung, Brandenburger Tor endlich wieder offen</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/rede-kohl-dresden-433570\">Bundesregierung, Kohl in Dresden</a>; <a href=\"https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132275/19-20-dez-1989/\">Bundeszentrale für politische Bildung, Deutschland Chronik, 19/20 December 1989</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/visazwang-fuer-bundesbuerger-entfaellt-374776\">Bundesregierung, Visazwang für Bundesbürger entfällt</a>; <a href=\"http://www.landesarchiv-berlin-chronik.de/anzeige_datum_rechts.php?tag=22&monat=12&jahr=1989\">Landesarchiv Berlin, Berlin-Chronik, 22 December 1989</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "brandenburg-gate-christmas-night-pastel-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "brandenburg-gate-christmas-night-pastel-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "413c5dea-5680-4244-9093-4ca56d111180"
+  },
+  {
+    "id": "dl-brandenburg-gate-christmas-watercolour",
+    "name": "Brandenburg Gate Christmas Watercolour Printable Poster",
+    "place": "Brandenburg Gate · A Christmas evening",
+    "image": "brandenburg-gate-christmas-watercolour-fullart.jpg",
+    "alt": "Ink and watercolour style evening scene: the Brandenburg Gate lit warm under an overcast sky, people in winter coats with wrapped presents and an embracing couple on wet cobblestones, an unpainted white paper border around the picture, and the BRANDENBURGER TOR, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork, including its unpainted white paper border, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The people, the presents and the weather are my own imagination of a Christmas scene at the Brandenburg Gate, with present-day winter clothes. It is a mood, not a record of 1989.</p><p>Place facts: <a href=\"https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132367/22-dezember-1989/\">Bundeszentrale für politische Bildung, Deutschland Chronik, 22 December 1989</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/brandenburger-tor-endlich-wieder-offen-403832\">Bundesregierung, Brandenburger Tor endlich wieder offen</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/rede-kohl-dresden-433570\">Bundesregierung, Kohl in Dresden</a>; <a href=\"https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132275/19-20-dez-1989/\">Bundeszentrale für politische Bildung, Deutschland Chronik, 19/20 December 1989</a>; <a href=\"https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/visazwang-fuer-bundesbuerger-entfaellt-374776\">Bundesregierung, Visazwang für Bundesbürger entfällt</a>; <a href=\"http://www.landesarchiv-berlin-chronik.de/anzeige_datum_rechts.php?tag=22&monat=12&jahr=1989\">Landesarchiv Berlin, Berlin-Chronik, 22 December 1989</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "brandenburg-gate-christmas-watercolour-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "brandenburg-gate-christmas-watercolour-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "3677e041-318f-48a8-8a0c-a42bfa2f7818"
   }
 ]

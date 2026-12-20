@@ -209,7 +209,7 @@ export const HOME_THEMES=[
     berlin-2027-printable-calendar berlin-landmarks-set-of-5 berlin-icons-set-of-3 berlin-east-west berliner-mauer
     berliner-mauer-cyclist east-side-gallery checkpoint-charlie ghost-stations berlin-tram-map berlin-colln-1652
     berlin-colln-1652-bauhaus muehlendamm-mills-map palast-der-republik red-castle-alexanderplatz schlossplatz-three-layers
-    brandenburg-gate brandenburger-tor brandenburger-tor-berlin berlin-368-m fernsehturm fernsehturm-sleigh tv-tower
+    brandenburg-gate brandenburger-tor brandenburger-tor-berlin brandenburg-gate-christmas-night-pastel brandenburg-gate-christmas-watercolour berlin-368-m fernsehturm fernsehturm-sleigh tv-tower
     oberbaumbruecke reichstag siegessaeule berliner-dom rotes-rathaus schloss-charlottenburg gedaechtniskirche
     world-clock berlin-uhr wasserturm museumsinsel neues-museum bode-museum haus-der-kulturen-der-welt neue-nationalgalerie
     philharmonie haus-des-lehrers olympiastadion gendarmenmarkt-winter-konzerthaus neptunbrunnen-on-ice marienkirche-cargo-bike
