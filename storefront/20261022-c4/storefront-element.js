@@ -75,7 +75,7 @@
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
     if(value==='design2.js')return new URL(value+'?v=juliusturm-20261219-v1',base).href;
-    if(value==='storefront.css')return new URL(value+'?v=theme-filters-20261219-v1',base).href;
+    if (['storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js'].includes(value)) return new URL(value+'?v=ys-offers-20261220-v1',base).href;
     if (['design2.js','storefront.css','street-configurator.js','street-configurator-1979.js','one-more-copy.js','tree-configurator-v6.js'].includes(value)) return new URL(value+'?v=release-20261219-v1',base).href;
     if (['store-extras.js','homes-configurator.js','calendar-configurator.js'].includes(value)) return new URL(value+'?v=symbols-20261219-v1',base).href;
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json','data/categories.json'].includes(value))return new URL(value+'?v=juliusturm-20261219-v1',base).href;
@@ -789,7 +789,7 @@
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
   const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-zero-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=category-words-20261219-v1','design2-catalog.js?v=theme-filters-20261219-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=ys-offers-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
@@ -2066,7 +2066,7 @@
       this.ysApi.multiPaused=this.bfActive();
       this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
       this.ysApi.finderPreview=finderPreview;
-      this.ysApi.copyOk=()=>!this.bfActive()&&this.cart?.coupon?.kind!=='other';   // "one more copy" row (19 Dec 2026): the saving is paused in a sale window and not given next to another code
+      this.ysApi.copyOk=()=>!this.bfActive()&&this.cart?.coupon?.kind!=='other'&&(this.ysIs1979?.()||this.ysMultiCount()===0);   // "one more copy" row (19 Dec 2026): the saving is paused in a sale window and not given next to another code
       this.ysApi.price1928=p1979?this.ys1928MinPrice():null;
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
       this.ysApplySpotLink();

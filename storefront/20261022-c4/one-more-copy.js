@@ -33,14 +33,19 @@ const TEXT = Object.freeze({
   },
 });
 export const copyText = german => TEXT[german ? 'de' : 'en'];
-export function copyLine(unitEuros, german = false) {
+export function copyLine(unitEuros, german = false, gift = false) {
   const a = copyAmounts(unitEuros); if (!a) return '';
+  if (gift) {
+    const price = money(a.after, german), before = money(a.total, german);
+    return german ? `Ein Exemplar für dich, eins für deine Eltern. Zwei Drucke für ${price} statt ${before}.`
+      : `One for you, one for your parents. Two prints for ${price} instead of ${before}.`;
+  }
   return copyText(german).line(money(a.after, german), money(a.total, german));
 }
-// The add buttons while "Same address again" is chosen: the real price of what goes into the cart, before the saving the cart takes off.
-export function copyAddLabel(kind, unitEuros, german = false) {
+// The 1928 confirmation offers show the same discounted subtotal on the selection and on the button.
+export function copyAddLabel(kind, unitEuros, german = false, discounted = false) {
   const a = copyAmounts(unitEuros); if (!a) return '';
-  return copyText(german)[kind === 'yes' ? 'yes' : 'add'](money(a.total, german));
+  return copyText(german)[kind === 'yes' ? 'yes' : 'add'](money(discounted ? a.after : a.total, german));
 }
 
 // Who gets the row. Poster only: the multi-print rule counts the unframed poster and the digital file, never framed or canvas (ys1928Multi.web.js MULTI_PRODUCT_IDS; the cart note says so),
@@ -75,8 +80,8 @@ export function mountCopyRow(host, ctx) {
     const german = ctx.german(), on = ctx.state.copyIntent?.kind === 'same' && intentValid();
     if (!on) return false;
     const price = ctx.unit();
-    host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b => { b.textContent = copyAddLabel('add', price, german); });
-    host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = copyAddLabel('yes', price, german); });
+    host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b => { b.textContent = copyAddLabel('add', price, german, ctx.offerChoices); });
+    host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = copyAddLabel('yes', price, german, ctx.offerChoices); });
     return true;
   };
   const paint = () => {
@@ -85,7 +90,7 @@ export function mountCopyRow(host, ctx) {
     if (!show) { if (row) row.hidden = true; if (ctx.state.copyIntent && !intentValid()) { ctx.state.copyIntent = null; ctx.relabel?.(); } return; }
     if (!place()) return;
     const german = ctx.german(), t = copyText(german);
-    const line = copyLine(ctx.unit(), german);
+    const line = copyLine(ctx.unit(), german, ctx.offerChoices);
     const lineEl = row.querySelector('[data-ys-copy-line]'); if (lineEl.textContent !== line) lineEl.textContent = line;
     const same = row.querySelector('[data-ys-copy-same]'), other = row.querySelector('[data-ys-copy-other]');
     if (same.textContent !== t.same) same.textContent = t.same; if (other.textContent !== t.other) other.textContent = t.other;

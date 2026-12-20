@@ -1,7 +1,7 @@
 // May 1979 West Berlin imagery and coverage, with the V4 Atlas Omurgası layout and 4-theme set.
 import {boxFromWmsUrl, loadAerialPhoto} from './aerial-source.js';
 import {loadOldPhoto, loadFrame, EMPTY_LIMIT} from './aerial-1979.js';
-import {mountCopyRow} from './one-more-copy.js?v=release-20261219-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
+import {mountCopyRow} from './one-more-copy.js?v=ys-offers-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 
 export const PRINT_OPTIONS_1979 = await fetch(new URL('./print-options-1979.json', import.meta.url)).then(r => {
   if (!r.ok) throw Error('PRINT_OPTIONS_1979_UNAVAILABLE');

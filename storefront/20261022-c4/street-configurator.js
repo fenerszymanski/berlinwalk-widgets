@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=symbols-20261219-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
-import {mountCopyRow} from './one-more-copy.js?v=release-20261219-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
+import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=ys-offers-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
 // A missing or unreadable file turns the second design off (ATLAS_OPTIONS = null); the 1928 sheet never depends on it.
@@ -538,6 +538,57 @@ export function syncAddFile(host, state, api, places, visible = () => true, colo
   if (!api.addFileSeen && visible()) { api.addFileSeen = true; api.track?.('addfile-shown'); }
   return true;
 }
+// Merchandise subtotals for exactly two eligible items. The cart still applies the existing tier.
+export function posterChoices(price, digital) {
+  const pair = copyAmounts(price), file = toCents(digital);
+  if (!pair || !file) return null;
+  const combined = pair.unit + file;
+  return {single: pair.unit, file: combined - Math.round(combined * COPY_OFF), same: pair.after};
+}
+export function syncPosterChoices(panel, state, api, prices, german, repaint) {
+  let group = panel.querySelector('[data-ys-offers]');
+  if (!group) {
+    group = document.createElement('div');
+    group.className = 'ys-offers bw-raw';
+    group.dataset.ysOffers = '';
+    group.setAttribute('role', 'radiogroup');
+    group.setAttribute('aria-label', german ? 'Deine Auswahl' : 'Choose your print');
+    const names = german ? {single:'1 Poster', file:'Poster + JPG und PDF', same:'2 gleiche Poster'}
+      : {single:'1 poster', file:'Poster + JPG and PDF', same:'2 identical posters'};
+    group.innerHTML = '<small data-ys-reset role="status" hidden></small>' + Object.entries(names).map(([id, title]) =>
+      `<label><input type="radio" name="ys-offer" value="${id}"><span>${title}</span><strong></strong></label>`).join('') +
+      `<small>${german ? 'Beide Kombinationen enthalten 10 % Rabatt.' : 'Both bundles include 10% off.'}</small>` +
+      `<b>${german ? 'Ist das Luftbild von 1928 oben zu sehen?' : 'Can you see the 1928 aerial photo at the top?'}</b>`;
+    panel.insertBefore(group, panel.querySelector('.ys-confirm-row'));
+    group.addEventListener('change', event => {
+      const radio = event.target;
+      if (!radio.checked || !Object.hasOwn(prices, radio.value)) return;
+      state.offerReset = false;
+      state.copyIntent = radio.value === 'same' ? {kind:'same'} : null;
+      state.addFile = radio.value === 'file';
+      state.addFileKey = addFileKey(state);
+      if (state.addFile) api.track?.('addfile-on');
+      if (state.copyIntent) api.track?.('copy-same');
+      repaint();
+    });
+  }
+  const notice = group.querySelector('[data-ys-reset]');
+  notice.hidden = !state.offerReset;
+  if (state.offerReset) notice.textContent = german ? 'Dein Motiv hat sich geändert. Bitte wähle die Kombination erneut.' : 'Your design changed. Please select your bundle again.';
+  const choice = addFileWanted(state, api) ? 'file' : state.copyIntent?.kind === 'same' ? 'same' : 'single';
+  group.querySelectorAll('input').forEach(input => {
+    input.checked = input.value === choice;
+    const label = input.parentElement.querySelector('strong'), text = money(prices[input.value], german);
+    if (label.textContent !== text) label.textContent = text;
+  });
+  const button = panel.querySelector('[data-ys-yes]');
+  const total = money(prices[choice], german);
+  const yes = choice === 'same' ? (german ? 'Ja, 2 in den Warenkorb' : 'Yes, add 2 to cart') : (german ? 'Ja, in den Warenkorb' : 'Yes, add to cart');
+  const text = yes + ' · ' + total;
+  if (button.textContent !== text) button.textContent = text;
+  if (!api.addFileSeen) { api.addFileSeen = true; api.track?.('addfile-shown'); }
+}
+
 // ---- "Send this to someone who lived here" (25 Nov 2026) ----
 // One secondary action under the Add to cart button once a preview is showing: the visitor sends the SAME spot to a parent, a neighbour, an old flatmate. The link
 // is the clean short path plus the spot in the address FRAGMENT (the 1979 page's spot link, read once by storefront-element.js): a fragment goes to no server, pixel
@@ -1018,7 +1069,7 @@ export function mountConfigurator(host, state, api) {
   // Size and paper: the price, caption and button follow the choice; Wix still charges its own variant price.
   const optSummary = text => { $('optsummary').textContent = text; };
   $('options').addEventListener('toggle', () => { state.optionsOpen = $('options').open; });
-  function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
+  function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); if (state.confirming) paintAddFile(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
   function paintVariantCore() {
     if ((!api.digital && ysDigital(state)) || (ysMounted(state) && !api[state.format])) state.format = 'poster';
     const mounted=ysMounted(state),canvas=mounted&&state.format==='canvas',framed=mounted&&!canvas;
@@ -1123,6 +1174,7 @@ export function mountConfigurator(host, state, api) {
     const previous = state.format || 'poster';
     if (format === previous || api.busy()) return;
     if (!ysDigital(state)) state.lastPrintFormat = previous;
+    resetPosterOffer();
     state.format = format;
     state.confirming = null;
     if (['digital','framed','canvas'].includes(format)) api.track?.(format);
@@ -1199,6 +1251,7 @@ export function mountConfigurator(host, state, api) {
     if(!state.lat)$('example').querySelector('img').src=atlas?optionImage28('atlas-'+ysColour(state),ysLayout(state)):ysColour(state)==='sepia'&&ysLayout(state)==='then-now'?api.sample:new URL(`./assets/options/${ysColour(state)}-${ysLayout(state)}${new URLSearchParams(location.search).get('lang')==='de'?'-de':''}.jpg`,import.meta.url).href;
     if(state.lat)paintWords();
     eraGrade();
+    if (state.confirming && state.addFile && !addFileWanted(state, api)) { resetPosterOffer(); paintVariant(); }
   }
   host.querySelectorAll('[data-ys-layout]').forEach(b=>b.addEventListener('click',()=>{if(state.layout===b.dataset.ysLayout)return;state.layout=b.dataset.ysLayout;state.seen=false;state.confirming=null;api.track?.('layout-'+state.layout);paintOptions();if(state.lat)showPoint(true);}));
   host.querySelectorAll('[data-ys-colour]').forEach(b=>b.addEventListener('click',()=>{if(state.colour===b.dataset.ysColour)return;state.colour=b.dataset.ysColour;api.track?.('colour-'+state.colour);paintOptions();}));
@@ -1240,12 +1293,17 @@ export function mountConfigurator(host, state, api) {
   // "One more copy" (19 Dec 2026): the row under the saving line, shown once both of my photos of THIS spot are in (copyPreview), poster only (one-more-copy.js copyEligible).
   let copyPreview = false;
   api.copyRow = mountCopyRow(host, {
-    state, german: () => mailLocale() === 'de', unit: () => currentPrice({...state, format: 'poster'}),
+    state, offerChoices: true, german: () => mailLocale() === 'de', unit: () => currentPrice({...state, format: 'poster'}),
     gate: () => ({format: state.format || 'poster', homes: 1, lat: state.lat, previewShown: copyPreview, blank: state.blank, paused: api.copyOk?.() === false, addFile: addFileWanted(state, api)}),
     track: step => api.track?.(step), busy: () => api.busy(), relabel: () => paintVariant(),
-    start: () => { api.copyClicking = true; try { host.getRootNode().querySelector?.('[data-ys-add]')?.click(); } finally { api.copyClicking = false; } },
+    start: () => { state.offerReset = false; api.copyClicking = true; try { host.getRootNode().querySelector?.('[data-ys-add]')?.click(); } finally { api.copyClicking = false; } },
   });
 
+  function resetPosterOffer() {
+    if (state.addFile || state.copyIntent?.kind === 'same') state.offerReset = true;
+    state.addFile = false;
+    state.copyIntent = null;
+  }
   function showPoint(fresh) {
     if (!state.lat) return;
     eraCheckSpot();
@@ -1254,7 +1312,7 @@ export function mountConfigurator(host, state, api) {
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
     if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // legacy: a preview exists. mailvisible measures a visible mobile opener.
-    if (fresh) paintMail('');
+    if (fresh) { resetPosterOffer(); paintVariantCore(); paintMail(''); }
     $('caption').textContent = captionFor(state, true);
     paintWords(); ensureFonts();
     api.cancelPhotos?.();
@@ -1271,7 +1329,7 @@ export function mountConfigurator(host, state, api) {
       loaded.add(layer);
       if (loaded.size === layers.length) {
         api.track?.('preview');
-        copyPreview = true; api.copyRow?.paint();
+        copyPreview = true; api.copyRow?.paint(); if (state.confirming) paintAddFile();
         if (fromFinder) api.track?.('finder-preview');
         eraRefresh();   // desktop demand test: only once my own two photos are in
       }
@@ -1418,16 +1476,25 @@ export function mountConfigurator(host, state, api) {
   host.addEventListener('click', event => {
     const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); eraRefresh(); api.copyRow?.paint(); return; }
+    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); resetPosterOffer(); paintVariant(); eraRefresh(); api.copyRow?.paint(); return; }
     if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); api.copyClicking = true; try { realAdd()?.click(); } finally { api.copyClicking = false; } return; }
     if (!readyToCheck(state)) return;
-    if (!api.copyClicking && state.copyIntent && !t.matches('[data-ys-yes]')) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add
+    if (!api.copyClicking && state.copyIntent && !(state.confirming && state.copyIntent.kind === 'same') && !t.matches('[data-ys-yes]')) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add
     api.track?.('addtap');
     if (state.seen === true) { if (t.matches('[data-ys-quickadd]')) realAdd()?.click(); return; }
     event.stopPropagation();
     state.confirming = t.matches('[data-ys-quickadd]') ? 'quick' : 'form'; paintConfirm();
     const panel = host.querySelector(`[data-ys-confirm="${state.confirming}"]`);
-    if (panel.getBoundingClientRect().bottom > innerHeight - 16) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    const stage = host.querySelector('.ys-stage');
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    if (panel.querySelector('[data-ys-offers]') && stage && getComputedStyle(stage).position === 'sticky') {
+      // The copy shortcut sits below Add. When it folds away the first option can slide behind the pinned photo.
+      requestAnimationFrame(() => {
+        if (!panel.isConnected || panel.hidden) return;
+        const top = stage.getBoundingClientRect().height + 10, box = panel.getBoundingClientRect();
+        if (box.top < top || box.bottom > innerHeight - 14) window.scrollBy({top: box.top - top, behavior});
+      });
+    } else if (panel.getBoundingClientRect().bottom > innerHeight - 16) panel.scrollIntoView({behavior, block: 'nearest'});
     panel.querySelector('[data-ys-yes]').focus({preventScroll: true});
   });
   // ---- "Keep this picture": success and error states under the poster ----
@@ -1585,6 +1652,22 @@ export function mountConfigurator(host, state, api) {
   api.eraCleanup = () => { window.removeEventListener('click', onEraClick, true); eraDrop(); };
   function paintAddFile() {   // the "also add the digital file" row in every confirm panel (the 1928 add step is the panel the add buttons open)
     const panels = [...host.querySelectorAll('[data-ys-confirm]')];
+    const active = panels.find(p => !p.hidden);
+    const other = state.copyIntent?.kind === 'other';
+    const choices = active && !other && !state.blank && copyPreview && (state.format || 'poster') === 'poster' &&
+      api.copyOk?.() === true && addFileOffered(state, api) && posterChoices(currentPrice(state), api.digitalPrice);
+    for (const p of panels) if (!choices || p !== active) p.querySelector('[data-ys-offers]')?.remove();
+    if (choices || other) {
+      host.querySelectorAll('.ys-addfile').forEach(el => el.remove());
+      if (other) { state.addFile = false; return; }
+      const german = mailLocale() === 'de';
+      syncPosterChoices(active, state, api, choices, german, paintVariant);
+      if (addFileWanted(state, api)) {
+        const label = (german ? 'In den Warenkorb' : 'Add to cart') + ' · ' + money(choices.file, german);
+        host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b => { if (b.textContent !== label) b.textContent = label; });
+      }
+      return;
+    }
     syncAddFile(host, state, api, panels.map(el => ({el, before: el.querySelector('.ys-confirm-row')})), () => panels.some(panel => !panel.hidden));
   }
   // The design row follows data/atlas-1928.json (api.sw, filled in after the first paint). Switched off while a design is chosen: back to the 1928 design and the photos of its box.
