@@ -2508,9 +2508,8 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 .bh-shelf .bh-latest{grid-template-columns:repeat(5,minmax(0,1fr))}
 .bh-shelf .bh-latest strong{font-size:clamp(20px,1.76vw,36px)}
 .bh-shelf .bh-latest small{font-size:clamp(14px,1.09vw,21px)}
-.bh-shelf .bh-more{margin-top:1.55em}
-.bh-shelf .bh-more summary{width:fit-content;cursor:pointer;font-weight:650;line-height:1.5;padding:.65em 0}
-.bh-more summary:hover{text-decoration:underline}
+.bh-shelf .bh-more{display:flex;align-items:center;gap:.5em;width:fit-content;margin-top:1.55em;padding:.65em 0;font-weight:650;line-height:1.5;color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.bh-shelf .bh-more:hover{text-decoration-thickness:2px}
 .bh-shelf [data-recent]:not([data-recent^="pr-"]) img{object-fit:contain;mix-blend-mode:multiply;padding:5%}
 @media(max-width:740px){
  .bh-shelf .bh-latest{grid-template-columns:repeat(2,minmax(0,1fr))}

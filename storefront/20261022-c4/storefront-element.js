@@ -74,6 +74,7 @@
 
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
+    if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=arrivals-20261220-v1',base).href;
     // 20 Dec 2026: design2.js counts the station, set and department views of the store page (d2LandingCount).
     if(value==='design2.js')return new URL(value+'?v=landing-count-20261220-v2',base).href;
     if(value==='design2.js'||value==='data/de-store.json')return new URL(value+'?v=brandenburger-tor-alt-20261220-v1',base).href;

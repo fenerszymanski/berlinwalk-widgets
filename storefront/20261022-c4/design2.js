@@ -357,17 +357,9 @@ function attach(P,esc,designCards){
  function bhShelf(store,de,find,personal){
   const t=(a,b)=>de?b:a;
   const latest=bhGarments(find,store,de);
-  const previous=[
-   ['shirt-mauerpark-seite-b-premium','Mauerpark · Seite B',t('Premium T-shirt','Premium-Shirt')],
-   ['pr-landwehrkanal-feierabend','Landwehrkanal · Feierabend',t('Art print','Kunstdruck')],
-   ['tote-spaeti-nur-kurz','Späti · Nur kurz.',t('Tote bag','Stofftasche')],
-   ['mug-tempelhofer-feld-gegenwind','Tempelhofer Feld · Gegenwind',t('Ceramic mug','Keramiktasse')]
-  ].map(([id,title,format])=>{
-   const p=find(id);if(!p)return '';
-   const price=(id.startsWith('pr-')?t('from ','ab '):'')+cityFmt(p.priceCents,de);
-   return '<a data-recent="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div>'+bhPhoto(id)+'</div><strong>'+title+'</strong><small>'+format+' · '+price+'</small></a>';
-  }).join('');
-  const fresh=(latest?'<div class="ci-tiles bh-latest">'+latest+'</div>':'')+(previous?'<details class="bh-more" '+(latest?'':'open')+'><summary>'+t('More recent arrivals','Weitere Neuheiten')+'</summary><div class="ci-tiles">'+previous+'</div></details>':'');
+  const more=new URL(store.d2href(store.navigation.clothingHref()));
+  more.searchParams.set('sort','newest');
+  const fresh=latest?'<div class="ci-tiles bh-latest">'+latest+'</div><a class="bh-more" href="'+esc(more.href)+'">'+t('More recent arrivals','Weitere Neuheiten')+' '+NE_ARROW_SVG('.8em')+'</a>':'';
   const showNew=!!fresh&&!store.bhPersonal;
   const switcher=(key,txt,selected)=>'<button type="button" aria-controls="bh-'+key+'" data-bh-switch="'+key+'" aria-pressed="'+selected+'">'+txt+'</button>';
   return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+newHomeEntryHtml(esc,cityUrl(-1,de)+'?'+NEW_HOME_PARAM+'=1',de)+'</div></section>';
