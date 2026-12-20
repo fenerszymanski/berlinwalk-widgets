@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Show Night Finder</title>
+<meta name="description" content="Pick an evening between late December and the end of January and see which Berlin shows are on that night, plotted by how much German you need and the cheapest seat: Friedrichstadt-Palast, Chamaeleon, Wintergarten, the Roncalli Christmas circus, Tipi and Bar jeder Vernunft.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .sf { border-radius: 16px; border: 1px solid #d6dccf; background: #f6f6f0; overflow: hidden; }
+  .sf-head { padding: 18px 18px 6px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .sf-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .sf-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .ctrl { margin: 10px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+  .ctrl label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; display: flex; flex-direction: column; gap: 6px; }
+  .ctrl input[type=date] { font: inherit; font-size: 16px; font-weight: 700; color: #1B5E20; border: 1.5px solid #1B5E20; border-radius: 10px; padding: 7px 10px; background: #fff; min-height: 44px; }
+  .ctrl input[type=date]:focus-visible, .ctrl input[type=checkbox]:focus-visible, .item:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
+  .ctrl .check { flex-direction: row; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; color: #1f2a2e; cursor: pointer; min-height: 44px; }
+  .ctrl input[type=checkbox] { width: 20px; height: 20px; accent-color: #1B5E20; }
+  .dayline { flex: 1 1 220px; font-size: 13px; line-height: 1.5; color: #3c4a50; }
+  .dayline strong { color: #123D18; }
+  .plot { margin: 12px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 8px 8px 6px; }
+  .plot canvas { display: block; width: 100%; height: 340px; cursor: pointer; touch-action: manipulation; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #4b5a60; padding: 4px 6px 2px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .list { margin: 12px 12px 0; display: grid; gap: 8px; }
+  .item { background: #fff; border: 1px solid #dde3da; border-left: 5px solid #C5E1A5; border-radius: 12px; padding: 11px 13px; cursor: pointer; }
+  .item.sel { border-left-color: #1B5E20; background: #f4f8f1; }
+  .item.off { opacity: .55; cursor: default; }
+  .item h3 { font-size: 14.5px; line-height: 1.35; color: #123D18; }
+  .item h3 span { font-weight: 600; color: #4b5a60; font-size: 12.5px; }
+  .item p { font-size: 12.5px; line-height: 1.55; color: #3c4a50; margin-top: 4px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 5px; }
+  .t0 { background: #1B5E20; color: #fff; }
+  .t1 { background: #FFE600; color: #123D18; }
+  .t2 { background: #e3e7e1; color: #3c4a50; }
+  .note { margin: 12px 12px 14px; font-size: 12px; line-height: 1.55; color: #4b5a60; background: #fffbe0; border-left: 4px solid #FFE600; border-radius: 8px; padding: 9px 11px; }
+  .note strong { color: #123D18; }
+  .empty { font-size: 13px; color: #3c4a50; background: #fff; border: 1px dashed #c9d2c6; border-radius: 12px; padding: 12px; }
+  @media (max-width: 520px) {
+    .sf-head h1 { font-size: 18.5px; }
+    .plot canvas { height: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="sf" id="app">
+  <div class="sf-head">
+    <span class="kick">Berlin Show Night Finder</span>
+    <h1>Which Berlin show is on your night, and how much German does it need?</h1>
+    <p>Pick an evening between 20 December and 31 January. Every show playing that night lands on the chart: left means you need no German at all, lower means a cheaper seat. Tap a dot or a card for times, length and the station.</p>
+  </div>
+  <div class="ctrl">
+    <label for="day">Your evening
+      <input type="date" id="day" min="2026-12-20" max="2027-01-31" value="2026-12-27">
+    </label>
+    <label class="check" for="wordless"><input type="checkbox" id="wordless"> Only shows with no German needed</label>
+    <div class="dayline" id="dayline" aria-live="polite"></div>
+  </div>
+  <div class="plot">
+    <canvas id="chart" role="img" aria-label="Chart of the shows playing on the chosen evening, by German needed and cheapest seat"></canvas>
+    <div class="legend">
+      <span><i style="background:#1B5E20"></i>No German needed</span>
+      <span><i style="background:#d4b800"></i>Some German helps</span>
+      <span><i style="background:#8a989c"></i>A lot of German</span>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="note"><strong>Checked on 20 December 2026.</strong> Prices are the cheapest and dearest regular seat on each venue's own site, before booking fees; the Palast prices change with demand. Show days are the usual pattern, so open the venue calendar before you book. Blue Man Group left Berlin on 31 August 2025, so older lists that send you to Potsdamer Platz for it are out of date.</div>
+</div>
+
+<script>
+(function () {
+  // German level: 0 none, 1 some, 2 a lot. Days: 0 Sun ... 6 Sat. Dates are inclusive, Europe/Berlin.
+  var SHOWS = [
+    { id: 'palast', tag: 'Palast', name: 'BLINDED by DELIGHT', venue: 'Friedrichstadt-Palast', from: '2026-12-01', to: '2027-07-03', german: 0, low: 19.8, high: 199.9,
+      days: function (d) { var w = d.getDay(); if (w === 1) return false; if (iso(d) === '2027-01-01') return false; if (d.getMonth() === 0) return w === 2 || w === 4 || w === 6 || w === 0; return true; },
+      times: '19:30, weekend matinees 15:30', length: 'about 2.5 hours with a 30-minute interval', station: 'U Oranienburger Tor (U6)',
+      line: 'The big revue: a huge stage, no story you need to follow, songs in German and English. Nobody under 6 is let in.' },
+    { id: 'kintsugi', tag: 'Chamäleon', name: 'Kintsugi', venue: 'Chamäleon, Hackesche Höfe', from: '2026-12-01', to: '2027-01-17', german: 0, low: 39, high: 74,
+      days: function (d) { return d.getDay() !== 1; },
+      times: '20:00 on weeknights, Sat 17:00 and 20:45, Sun 18:00', length: '110 minutes with an interval', station: 'S Hackescher Markt or U Weinmeisterstraße (U8)',
+      line: 'Contemporary circus without a single spoken line, in a small old ballroom. Recommended from 12.' },
+    { id: 'northofnow', tag: 'Chamäleon', name: 'North of Now', venue: 'Chamäleon, Hackesche Höfe', from: '2027-01-26', to: '2027-05-16', german: 0, low: 24, high: 62,
+      days: function (d) { return d.getDay() !== 1; },
+      times: '20:00 Tue to Fri, Sat 17:00, Sun 18:00', length: '105 minutes with an interval', station: 'S Hackescher Markt or U Weinmeisterstraße (U8)',
+      line: 'The next wordless show in the same room, cheaper in its first preview weeks. Recommended from 12.' },
+    { id: 'disco', tag: 'Wintergarten', name: 'DISCO', venue: 'Wintergarten Varieté', from: '2026-12-01', to: '2027-03-28', german: 0, low: 69, high: 99,
+      days: function (d) { var w = d.getDay(); return w !== 1 && w !== 2; },
+      times: 'Wed to Sat 20:00, Sun 13:00 and 18:00', length: 'about 2 hours with an interval', station: 'U Kurfürstenstraße (U1, U3)',
+      line: 'Acrobats and a disco soundtrack under a starry ceiling. Show and three-course dinner from EUR 149. Recommended from 14.' },
+    { id: 'roncalli', tag: 'Roncalli', name: 'Roncalli Weihnachtscircus', venue: 'Tempodrom', from: '2026-12-17', to: '2027-01-03', german: 0, low: 37.6, high: 105.9,
+      days: function (d) { return iso(d) !== '2026-12-31'; },
+      times: 'usually 15:00 and 19:00, 1 January at 13:00', length: 'about 2.5 hours with an interval', station: 'S Anhalter Bahnhof',
+      line: 'The Christmas circus in the tent-shaped hall: acrobats, clowns and a live band. The one pick that works with children.' },
+    { id: 'tipi-servus', tag: 'Tipi', name: 'Servus Peter: Oh là là Mireille', venue: 'Tipi am Kanzleramt', from: '2026-12-22', to: '2026-12-30', german: 1, low: 27.9, high: 62.9,
+      days: function () { return true; },
+      times: '20:00, Sundays 19:00', length: 'check the listing', station: 'U Bundestag (U5)',
+      line: 'Chanson cabaret in a big circus tent next to the Chancellery. The songs carry it; the jokes between them are German.' },
+    { id: 'tipi-neujahr', tag: 'Tipi', name: 'Die Neujahrsshow', venue: 'Tipi am Kanzleramt', from: '2027-01-02', to: '2027-01-07', german: 2, low: 22.9, high: 57.9,
+      days: function () { return true; },
+      times: '20:00, Sundays 19:00', length: 'check the listing', station: 'U Bundestag (U5)',
+      line: 'Political song cabaret. Great if you understand German, a long night if you do not.' },
+    { id: 'tipi-puppen', tag: 'Tipi', name: 'Puppen Gucken', venue: 'Tipi am Kanzleramt', from: '2027-01-13', to: '2027-01-16', german: 2, low: 17.9, high: 52.9,
+      days: function () { return true; },
+      times: '20:00', length: 'check the listing', station: 'U Bundestag (U5)',
+      line: 'Puppet comedy for grown-ups, and the comedy is in the German dialogue.' },
+    { id: 'tipi-intergalactic', tag: 'Tipi', name: 'Intergalactic Interruption', venue: 'Tipi am Kanzleramt', from: '2027-01-21', to: '2027-01-24', german: 1, low: 22.9, high: 57.9,
+      days: function () { return true; },
+      times: '20:00, Sunday 19:00', length: 'check the listing', station: 'U Bundestag (U5)',
+      line: 'A music show where the songs do most of the work. The Tipi pick for January if you do not speak German.' },
+    { id: 'tipi-bruder', tag: 'Tipi', name: 'BRUDERLIEBE', venue: 'Tipi am Kanzleramt', from: '2027-01-28', to: '2027-01-31', german: 2, low: 17.9, high: 52.9,
+      days: function () { return true; },
+      times: '20:00, Sunday 19:00', length: 'check the listing', station: 'U Bundestag (U5)',
+      line: 'Comedy duo. You need German for this one.' },
+    { id: 'bjv-fischer', tag: 'Bar jeder V.', name: 'Tim Fischer: Chansons', venue: 'Bar jeder Vernunft', from: '2026-12-17', to: '2027-01-09', german: 1, low: 22.9, high: 57.9,
+      days: function () { return true; },
+      times: '20:00, Sundays 19:00, 31 December 19:00', length: 'check the listing', station: 'U Spichernstraße (U3, U9)',
+      line: 'German chanson in a 1912 mirror tent. The voice and the room carry you, the lyrics are German.' },
+    { id: 'bjv-bettwurst', tag: 'Bar jeder V.', name: 'Die Bettwurst: Das Musical', venue: 'Bar jeder Vernunft', from: '2027-01-13', to: '2027-01-24', german: 2, low: 27.9, high: 62.9,
+      days: function () { return true; },
+      times: '20:00, Sundays 19:00', length: 'check the listing', station: 'U Spichernstraße (U3, U9)',
+      line: 'A cult Berlin film turned into a musical, all in German. From 14.' },
+    { id: 'bjv-airlettes', tag: 'Bar jeder V.', name: 'The Airlettes', venue: 'Bar jeder Vernunft', from: '2027-01-27', to: '2027-02-07', german: 1, low: 17.9, high: 52.9,
+      days: function () { return true; },
+      times: '20:00, Sundays 19:00', length: 'check the listing', station: 'U Spichernstraße (U3, U9)',
+      line: 'Close-harmony swing and pop. You can enjoy it without following every word.' }
+  ];
+  var COLORS = ['#1B5E20', '#d4b800', '#8a989c'];
+  var LEVEL = ['No German needed', 'Some German helps', 'A lot of German'];
+  var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  var dayInput = document.getElementById('day');
+  var wordless = document.getElementById('wordless');
+  var dayline = document.getElementById('dayline');
+  var list = document.getElementById('list');
+  var canvas = document.getElementById('chart');
+  var ctx = canvas.getContext('2d');
+  var selected = null;
+  var hits = [];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function euro(v) { return 'EUR ' + (v % 1 ? v.toFixed(2) : String(v)); }
+
+  (function setDefault() {
+    var now = new Date();
+    var t = iso(now);
+    if (t >= dayInput.min && t <= dayInput.max) dayInput.value = t;
+  })();
+
+  function playing(show, d) {
+    var s = iso(d);
+    return s >= show.from && s <= show.to && show.days(d);
+  }
+
+  function state() {
+    var d = parse(dayInput.value || '2026-12-27');
+    var rows = SHOWS.map(function (s) { return { show: s, on: playing(s, d) }; });
+    if (wordless.checked) rows = rows.filter(function (r) { return r.show.german === 0; });
+    rows = rows.filter(function (r) { return r.on || (r.show.from <= dayInput.max && r.show.to >= dayInput.min); });
+    rows.sort(function (a, b) {
+      if (a.on !== b.on) return a.on ? -1 : 1;
+      if (a.show.german !== b.show.german) return a.show.german - b.show.german;
+      return a.show.low - b.show.low;
+    });
+    return { d: d, rows: rows };
+  }
+
+  function yFor(price, top, h) {
+    var max = Math.log(220), min = Math.log(15);
+    var t = (Math.log(price) - min) / (max - min);
+    return top + h - t * h;
+  }
+
+  function draw(st) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var left = 62, right = 8, top = 14, bottom = 44;
+    var pw = w - left - right, ph = h - top - bottom;
+    var colW = pw / 3;
+
+    ctx.font = '600 10.5px Montserrat, sans-serif';
+    ctx.fillStyle = '#66757a';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    [20, 40, 70, 100, 150, 200].forEach(function (v) {
+      var y = yFor(v, top, ph);
+      ctx.strokeStyle = '#eef1ec'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(w - right, y); ctx.stroke();
+      ctx.fillText('€' + v, left - 8, y);
+    });
+    for (var c = 0; c < 3; c++) {
+      ctx.fillStyle = c === 0 ? 'rgba(197,225,165,.22)' : 'rgba(0,0,0,0)';
+      ctx.fillRect(left + c * colW, top, colW, ph);
+      ctx.fillStyle = COLORS[c];
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '800 10.5px Montserrat, sans-serif';
+      if (w < 520) {
+        ctx.fillText(['NO', 'SOME', 'A LOT OF'][c], left + c * colW + colW / 2, top + ph + 10);
+        ctx.fillText('GERMAN', left + c * colW + colW / 2, top + ph + 24);
+      } else {
+        ctx.fillText(LEVEL[c].toUpperCase(), left + c * colW + colW / 2, top + ph + 12);
+      }
+    }
+    ctx.save();
+    ctx.translate(11, top + ph / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#66757a'; ctx.textAlign = 'center'; ctx.font = '700 10px Montserrat, sans-serif';
+    ctx.fillText('CHEAPEST SEAT', 0, 0);
+    ctx.restore();
+
+    hits = [];
+    var placed = [];
+    var perCol = [[], [], []];
+    st.rows.forEach(function (r) { if (r.on) perCol[r.show.german] = perCol[r.show.german].concat([r]); });
+    perCol.forEach(function (rows, c) {
+      rows.slice().sort(function (a, b) { return b.show.low - a.show.low; }).forEach(function (r, i) {
+        var x = left + c * colW + 14 + (i % 2) * 16;
+        var y = yFor(r.show.low, top, ph);
+        var rad = selected === r.show.id ? 10 : 7;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS[c]; ctx.fill();
+        if (selected === r.show.id) { ctx.strokeStyle = '#FFE600'; ctx.lineWidth = 3; ctx.stroke(); }
+        ctx.font = '700 11px Montserrat, sans-serif';
+        var text = r.show.tag;
+        var tw = ctx.measureText(text).width;
+        var lx = x + 14, ly = y;
+        var guard = 0;
+        while (guard < 12 && placed.some(function (b) { return lx < b.x2 && lx + tw > b.x1 && Math.abs(ly - b.y) < 14; })) { ly += 14; guard++; }
+        if (ly > top + ph - 4) ly = top + ph - 4;
+        placed = placed.concat([{ x1: lx, x2: lx + tw, y: ly }]);
+        if (Math.abs(ly - y) > 2) { ctx.strokeStyle = '#c9d2c6'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.lineTo(lx - 2, ly); ctx.stroke(); }
+        ctx.fillStyle = '#123D18'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, lx, ly);
+        hits = hits.concat([{ x: x, y: y, r: 18, id: r.show.id, on: true }]);
+      });
+    });
+  }
+
+  function render() {
+    var st = state();
+    var on = st.rows.filter(function (r) { return r.on; });
+    var d = st.d;
+    var label = WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()];
+    if (!on.length) {
+      dayline.innerHTML = '<strong>' + label + ':</strong> nothing on this list plays tonight. Try the evening before or after.';
+    } else {
+      var free = on.filter(function (r) { return r.show.german === 0; }).length;
+      dayline.innerHTML = '<strong>' + label + ':</strong> ' + on.length + (on.length === 1 ? ' show' : ' shows') + ' on, ' + free + ' of them with no German needed.';
+    }
+    if (selected && !on.some(function (r) { return r.show.id === selected; })) selected = on.length ? on[0].show.id : null;
+    if (!selected && on.length) selected = on[0].show.id;
+    draw(st);
+    list.innerHTML = '';
+    if (!st.rows.length) { list.innerHTML = '<div class="empty">No shows match. Untick the filter to see the cabaret nights too.</div>'; return; }
+    st.rows.forEach(function (r) {
+      var s = r.show;
+      var el = document.createElement('div');
+      el.className = 'item' + (r.on ? '' : ' off') + (selected === s.id ? ' sel' : '');
+      el.tabIndex = r.on ? 0 : -1;
+      el.setAttribute('data-id', s.id);
+      var inRun = iso(st.d) >= s.from && iso(st.d) <= s.to;
+      var when = r.on ? s.times : (inRun ? 'No show on this date; it plays on other days of its run (' + nice(s.from) + ' to ' + nice(s.to) + ').' : 'Not on this evening: it runs ' + nice(s.from) + ' to ' + nice(s.to) + '.');
+      el.innerHTML = '<h3>' + s.name + ' <span>' + s.venue + '</span></h3>' +
+        '<p><span class="tag t' + s.german + '">' + LEVEL[s.german] + '</span>' + euro(s.low) + ' to ' + euro(s.high) + '</p>' +
+        '<p>' + s.line + '</p>' +
+        (selected === s.id && r.on ? '<p><strong>Times:</strong> ' + s.times + '. <strong>Length:</strong> ' + s.length + '. <strong>Station:</strong> ' + s.station + '.</p>' : '<p>' + when + '</p>');
+      if (r.on) {
+        el.addEventListener('click', function () { selected = s.id; render(); });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = s.id; render(); } });
+      }
+      list.appendChild(el);
+    });
+  }
+
+  function nice(s) { var d = parse(s); return d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3); }
+
+  canvas.addEventListener('click', function (e) {
+    var b = canvas.getBoundingClientRect();
+    var x = e.clientX - b.left, y = e.clientY - b.top;
+    var best = null, bd = 1e9;
+    hits.forEach(function (h) { if (!h.on) return; var dd = Math.hypot(h.x - x, h.y - y); if (dd < h.r && dd < bd) { bd = dd; best = h; } });
+    if (best) { selected = best.id; render(); }
+  });
+  dayInput.addEventListener('change', render);
+  dayInput.addEventListener('input', render);
+  wordless.addEventListener('change', render);
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

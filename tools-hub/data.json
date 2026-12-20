@@ -12839,6 +12839,41 @@
       "iconStatus": "live-wix-media",
       "cmsItemId": "a849edd4-64d3-45f7-971c-4dc78c58c6b6",
       "relatedBlog": "/post/berlin-street-name-changes"
+    },
+    {
+      "slug": "berlin-show-night-finder",
+      "title": "Berlin Show Night Finder",
+      "lead": "Pick an evening between late December and the end of January and see which Berlin shows are on that night, plotted by how much German you need and the cheapest seat: Friedrichstadt-Palast, Chamäleon, Wintergarten, the Roncalli Christmas circus, the Tipi and the Bar jeder Vernunft.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-show-night-finder/",
+      "embedHeight": 1500,
+      "hubCategory": "EventsSports",
+      "type": "Planner",
+      "priority": 3,
+      "tags": [
+        "shows",
+        "Friedrichstadt-Palast",
+        "Chamäleon",
+        "Wintergarten",
+        "cabaret",
+        "evening",
+        "no German"
+      ],
+      "aliases": [
+        "shows in berlin",
+        "berlin shows without german",
+        "friedrichstadt-palast tickets",
+        "chamaeleon berlin",
+        "wintergarten variete",
+        "roncalli weihnachtscircus berlin",
+        "blue man group berlin",
+        "berlin cabaret english",
+        "what to do in berlin in the evening"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_36090084e1bd4a629c2757746cbc584c~mv2.png",
+      "iconStatus": "live-wix-media",
+      "relatedBlog": "/post/shows-in-berlin",
+      "cmsItemId": "986cc9a8-3e9b-48d2-8a21-18b909c10ae5"
     }
   ],
   "hubCategories": [

@@ -6530,5 +6530,18 @@
       "**If your street is renamed:** the register updates itself, but the address on your **Personalausweis** needs a free Bürgeramt visit, and you tell your bank and insurers yourself.",
       "**My move:** look up your own street on Kauperts tonight and see which wave its name came from."
     ]
+  },
+  "shows-in-berlin": {
+    "title": "Shows in Berlin - Quick Summary",
+    "icon": "🎭",
+    "kicker": "WALK OF BERLIN • TOURIST TIPS",
+    "items": [
+      "**No German needed:** Friedrichstadt-Palast, the Chamäleon, the Wintergarten and the Roncalli Christmas circus at the Tempodrom.",
+      "**Cheapest seat:** the Friedrichstadt-Palast from **EUR 19.80**, with prices that rise with demand. The Chamäleon starts at **EUR 39**, and **EUR 24** for North of Now from **26 January**.",
+      "**Dinner and show:** the Wintergarten's DISCO, show only from **EUR 69**, with a three-course dinner from **EUR 149**.",
+      "**With children:** the Roncalli Weihnachtscircus, **17 December to 3 January**, no regular show on **31 December**. The Palast lets nobody under **6** in.",
+      "**Changed:** Blue Man Group left Berlin on **31 August 2025**. Lists that still send you to Potsdamer Platz for it are out of date.",
+      "**My move:** one evening and no German? Book the Chamäleon in the Hackesche Höfe; if it is dark that night, take a cheap seat at the Palast."
+    ]
   }
 }
