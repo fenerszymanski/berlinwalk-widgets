@@ -2814,6 +2814,18 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  const prevRw=P.rwRefreshDelivery;
  if(prevRw){P.rwRefreshDelivery=function(){prevRw.apply(this,arguments);if(this.dataset.bwPdp==='c'){this.bwSyncDeliveryCard?.();this.bwSyncYsControls?.();}};}
 
+ // 20 Dec 2026 (Yusuf: "Kalan işleri de hallet"; output/store/bahnliebe-next-20261218/olcum/HUNI_TR.md): the page counter keeps no query string, so the station
+ // (?bahnliebe=), set (?sets=) and department (?department=) views of the store page were not countable. Each view is now counted once per page load as a step
+ // under the store page, the way step-checkout already is (funnel.js count: same privacy skips, no identifier). Known values only, anything else is not counted;
+ // "-de" marks the German page.
+ P.d2LandingCount=function(){
+  const here=location.pathname.replace(/^\/de(?=\/|$)/,'').replace(/\/+$/,'').toLowerCase();
+  if(here!=='/category/all-products')return;
+  const q=new URLSearchParams(location.search),de=this.campaignGerman?.()?'-de':'';
+  const known=[['bahnliebe',bhStops.map(s=>s.toLowerCase())],['sets',['all',...citySets.map(s=>s[2])]],['department',cityKeys]];
+  for(const [key,values] of known){const v=q.get(key);if(v&&values.includes(v))this.measure('count',key+'-'+v+de,'/category/all-products');}
+ };
+
  const prevCalmRender=P.render;
  P.render=function(){
   const route=location.href;
@@ -2821,6 +2833,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const group=this.d2RenderedRoute===route?this.shadowRoot.querySelector('[data-d2-group][aria-expanded="true"]')?.dataset.d2Group:null;
   const res=prevCalmRender.apply(this,arguments);
   this.d2RenderedRoute=route;
+  try{this.d2LandingCount();}catch(e){}
   const sets=new URLSearchParams(location.search).get('sets');
   if(sets&&this.catalogue&&!this.d2Loading&&this.cityJumped!==route&&this.shadowRoot.getElementById('ci-sets')){
    this.cityJumped=route;
