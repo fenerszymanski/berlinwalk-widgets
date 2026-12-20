@@ -249,6 +249,7 @@ function attach(P,esc,designCards){
   [0,1,'alex-wittenberg'],[3,5,'kleistpark'],[6,7,'spaeti'],[0,2,'alexanderplatz'],
   [1,3,'wittenberg-kleistpark'],[1,4,'wittenbergplatz'],[0,3,'alex-kleistpark']
  ];
+ P.d2landingSets=['all',...citySets.map(s=>s[2])];   // the set values d2LandingCount counts (20 Dec 2026)
  const citySetProducts=['mug-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-wittenbergplatz','pr-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-kleistpark','pr-zurueckbleiben-wittenbergplatz','pr-zurueckbleiben-kleistpark','shirt-spaeti-premium','shirt-mit-karte-bitte-premium'];
  // Native inventory and prices come from cityRows. Only the photography is curated.
  const bhPhotos={
@@ -268,6 +269,7 @@ function attach(P,esc,designCards){
 };
  const bhStops=['Alexanderplatz','Kleistpark','Wittenbergplatz'];
  const bhId=n=>bhStops[n].toLowerCase();
+ P.d2landingStops=bhStops.map(s=>s.toLowerCase());   // the station values d2LandingCount counts (20 Dec 2026)
  const bhUrl=(de,n)=>cityUrl(-1,de)+'?bahnliebe='+bhId(n);
  const bhPhoto=(key,mode='lazy')=>'<img alt="" loading="'+mode+'" decoding="async" src="'+esc(bhPhotos[key])+'/v1/fit/w_720,h_780,q_87/file.jpg">';
  // Keep the new collection in one place. The first three designs share the station theme.
@@ -2822,7 +2824,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const here=location.pathname.replace(/^\/de(?=\/|$)/,'').replace(/\/+$/,'').toLowerCase();
   if(here!=='/category/all-products')return;
   const q=new URLSearchParams(location.search),de=this.campaignGerman?.()?'-de':'';
-  const known=[['bahnliebe',bhStops.map(s=>s.toLowerCase())],['sets',['all',...citySets.map(s=>s[2])]],['department',cityKeys]];
+  const known=[['bahnliebe',this.d2landingStops||[]],['sets',this.d2landingSets||[]],['department',cityKeys]];   // attach() puts the station and set lists on the prototype
   for(const [key,values] of known){const v=q.get(key);if(v&&values.includes(v))this.measure('count',key+'-'+v+de,'/category/all-products');}
  };
 
