@@ -42,7 +42,8 @@ export function copyLine(unitEuros, german = false, gift = false) {
   }
   return copyText(german).line(money(a.after, german), money(a.total, german));
 }
-// The 1928 confirmation offers show the same discounted subtotal on the selection and on the button.
+// The add buttons show the same discounted subtotal as the row line and the cart (1928 confirmation offers since 20 Dec 04:55; 1979 too since Yusuf, 20 Dec 2026:
+// "Göster tabi"). The row only shows while the cart will give exactly that saving: no sale window, no other code, no other multi-print item in the cart (copyOk).
 export function copyAddLabel(kind, unitEuros, german = false, discounted = false) {
   const a = copyAmounts(unitEuros); if (!a) return '';
   return copyText(german)[kind === 'yes' ? 'yes' : 'add'](money(discounted ? a.after : a.total, german));
@@ -80,8 +81,8 @@ export function mountCopyRow(host, ctx) {
     const german = ctx.german(), on = ctx.state.copyIntent?.kind === 'same' && intentValid();
     if (!on) return false;
     const price = ctx.unit();
-    host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b => { b.textContent = copyAddLabel('add', price, german, ctx.offerChoices); });
-    host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = copyAddLabel('yes', price, german, ctx.offerChoices); });
+    host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b => { b.textContent = copyAddLabel('add', price, german, true); });
+    host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = copyAddLabel('yes', price, german, true); });
     return true;
   };
   const paint = () => {

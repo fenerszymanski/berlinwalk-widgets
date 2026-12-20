@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=symbols-20261219-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
-import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=ys-offers-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
+import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
 // A missing or unreadable file turns the second design off (ATLAS_OPTIONS = null); the 1928 sheet never depends on it.
