@@ -120,7 +120,7 @@ export function syncStoreSeo(store){
   set('meta[property="og:title"]','meta',{property:'og:title'},title,'content');
  }
 }
-export function install(Store,{asset,esc,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab}) {
+export function install(Store,{asset,esc,BW_CHECK_SVG="",BW_CLOSE_SVG="",STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab}) {
  if(Store.prototype.design2Installed)return;
  const P=Store.prototype,old=Object.fromEntries(['shopbar','langSwitch','card','shop','product','skeletonBar','skeletonCard','skeletonShop','skeletonProduct','render','input','click','change','storeHref','connectedCallback','disconnectedCallback','ensureLink','applyContextCategory','navigateStore','signalReady','showWhenStyled','campaignGerman','landingView'].map(k=>[k,P[k]]));
  P.design2Installed=true;
@@ -567,6 +567,11 @@ function attach(P,esc,designCards){
    '<tbody>'+features.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table>'+
    '<small class="ci-blends">'+t('Some colours use a cotton blend. Check the fabric and sizes on the product page.','Einige Farben haben einen Baumwollmix. Material und Größen findest du beim jeweiligen Motiv.')+'</small>';
  }
+ function cityComparison(left,right,rows){
+  const cell=(icon,label)=>'<td><span>'+icon+'<span>'+esc(label)+'</span></span></td>';
+  return '<table class="ci-compare" aria-labelledby="ci-contrast-title"><thead><tr><th scope="col">'+esc(left)+'</th><th scope="col">'+esc(right)+'</th></tr></thead><tbody>'+
+   rows.map(([a,b])=>'<tr>'+cell(BW_CHECK_SVG,a)+cell(BW_CLOSE_SVG,b)+'</tr>').join('')+'</tbody></table>';
+ }
  function cityDifference(store,ix,de,find,products){
   const t=(en,ger)=>de?ger:en;
   const [id,heading,accent,other,rows,eyebrow,title,story,name,details,action]=[
@@ -605,8 +610,7 @@ function attach(P,esc,designCards){
    '<div><strong>'+esc(name)+'</strong><span>'+esc(details)+'</span><span class="ci-cta">'+esc(action)+' <span aria-hidden="true">→</span></span></div></a>':'';
   return '<section class="ci-diff ci-contrast bw-raw" lang="'+(de?'de':'en')+'" aria-labelledby="ci-contrast-title">'+
    '<div class="ci-chart"><h2 id="ci-contrast-title">'+esc(heading)+'<br><em>'+esc(accent)+'</em></h2>'+
-   '<table aria-labelledby="ci-contrast-title"><thead><tr><th scope="col">Walk of Berlin</th><th scope="col">'+esc(other)+'</th></tr></thead><tbody>'+
-   rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table>'+
+   cityComparison('Walk of Berlin',other,rows)+
    (ix===1?cityTeeComparison(de,products):'')+
    '<div class="ci-purpose"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21S2 14 2 7.8C2 2 9 1 12 6c3-5 10-4 10 1.8C22 14 12 21 12 21Z"/></svg><span>'+
    t('Your purchase helps us research Berlin’s stories and share them with everyone for free.','Dein Einkauf hilft uns, Berlins Geschichten zu recherchieren und kostenlos mit dir zu teilen.')+'</span></div></div>'+
@@ -665,8 +669,8 @@ function attach(P,esc,designCards){
    <p>${t('I’m Yusuf. I bring old photographs on my walks through Berlin. Sometimes we stop at a corner, look up and try to match the windows in the picture to the ones above us.','Ich bin Yusuf. Auf meine Berlin-Touren nehme ich alte Fotos mit. Manchmal bleiben wir an einer Ecke stehen, schauen hoch und suchen die Fenster vom Foto an der Fassade vor uns.')}</p>
    <p>${t('I wanted you to have that moment at home. So I started making prints from aerial photographs of Berlin taken in 1928.','Diesen Moment wollte ich zu dir nach Hause bringen. So entstanden meine Drucke aus Berliner Luftbildern von 1928.')}</p>
    <p><strong>${t('A thousand rooftops, and your eyes go straight to one.','Tausend Dächer. Und dein Blick fällt auf genau eins.')}</strong></p></div></section>
-   <section class="ci-diff bw-raw"><div class="ci-chart"><h2>${t('The Berlin everyone knows.','Das Berlin, das alle kennen.')}<br><em>${t('The Berlin you know.','Das Berlin, das du kennst.')}</em></h2>
-   <table><thead><tr><th scope="col">${t('Your Berlin','Dein Berlin')}</th><th scope="col">${t('Postcard Berlin','Postkartenberlin')}</th></tr></thead><tbody>${landmarks.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')}</tbody></table></div>
+   <section class="ci-diff bw-raw" lang="${de?'de':'en'}"><div class="ci-chart"><h2 id="ci-contrast-title">${t('The Berlin everyone knows.','Das Berlin, das alle kennen.')}<br><em>${t('The Berlin you know.','Das Berlin, das du kennst.')}</em></h2>
+   ${cityComparison(t('Your Berlin','Dein Berlin'),t('Postcard Berlin','Postkartenberlin'),landmarks)}</div>
    <div><b>${t('Life in Berlin','Berliner Alltag')}</b><h2>${t('Which stop feels like home?','Wo steigst du zu Hause aus?')}</h2>
    <p>${t('You can spot the TV Tower from across the city. But sometimes all it takes to feel at home is a glimpse of the tiles at your station.','Den Fernsehturm erkennst du schon von Weitem. Aber manchmal reicht ein Blick auf die Fliesen an deiner Station, und du fühlst dich zu Hause.')}</p>
    <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p><a data-bh-start class="ci-cta" href="${bhUrl(de,0)}">${t('Choose your stop','Station wählen')} →</a></div></section>

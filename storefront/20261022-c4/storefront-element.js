@@ -74,7 +74,7 @@
 
     // 19 Dec 2026 release (trust strip, "one more copy" row, station request, New home in Berlin, media labels, maker line, assistant button, store text): every file this release changed
     // takes ONE key, in front of every older key. The modules design2.js imports (station-request.js, new-home.js, media-label.js, data/rail-stations.json), the early module list and the one-more-copy.js imports of both street configurators carry the same key in their own strings.
-    if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=arrivals-20261220-v1',base).href;
+    if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=comparison-20261220-v1',base).href;
     // 20 Dec 2026: design2.js counts the station, set and department views of the store page (d2LandingCount).
     if(value==='design2.js')return new URL(value+'?v=landing-count-20261220-v2',base).href;
     if(value==='design2.js'||value==='data/de-store.json')return new URL(value+'?v=brandenburger-tor-alt-20261220-v1',base).href;
@@ -1075,7 +1075,7 @@
       });
       try {const [layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigationModule,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,design2,,signMod]=await (await getResources)();
         if(!this.isConnected || mount !== this.mount)return;
-        if(design2){await (design2.prepareDesign?.() ?? design2.prepare);if(!this.isConnected || mount !== this.mount)return;design2.install(BWStorefront,{asset,esc,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab});this.setAttribute("design2","");}
+        if(design2){await (design2.prepareDesign?.() ?? design2.prepare);if(!this.isConnected || mount !== this.mount)return;design2.install(BWStorefront,{asset,esc,BW_CHECK_SVG,BW_CLOSE_SVG,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab});this.setAttribute("design2","");}
         const mergedNavigation=navigationModule?.STORE_LANDINGS_EXTRA?{...navigationModule,STORE_LANDINGS:Object.freeze(Object.fromEntries(Object.entries({...navigationModule.STORE_LANDINGS,...navigationModule.STORE_LANDINGS_EXTRA}).map(([slug,page])=>[slug,navigationModule.STORE_LANDINGS?.[slug]?{...navigationModule.STORE_LANDINGS[slug],...navigationModule.STORE_LANDINGS_EXTRA[slug]}:page])))}:navigationModule;   // 25 Nov 2026: landings added after the frozen legacy list (Berliner Sprüche); 28 Nov 2026: an entry for a legacy slug is merged field by field over the legacy entry (long text), never replaces it
         const navigation=navigationModule.localizeCategories?.(mergedNavigation,location.pathname,location.search)||mergedNavigation;
         Object.assign(this,{layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigation,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,signMod});
