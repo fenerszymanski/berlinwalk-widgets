@@ -39,6 +39,10 @@
   .t1 { background: #FFE600; color: #123D18; }
   .t2 { background: #e3e7e1; color: #3c4a50; }
   .note { margin: 12px 12px 14px; font-size: 12px; line-height: 1.55; color: #4b5a60; background: #fffbe0; border-left: 4px solid #FFE600; border-radius: 8px; padding: 9px 11px; }
+  .holiday { margin: 12px 12px 0; background: #fffbe0; border: 1px solid #e6dc98; border-radius: 12px; padding: 11px 13px; font-size: 13px; line-height: 1.55; }
+  .holiday h2 { font-size: 15px; color: #123D18; }
+  .holiday p { margin-top: 6px; }
+  .holiday a { color: #1B5E20; text-decoration: underline; font-weight: 700; }
   .note strong { color: #123D18; }
   .empty { font-size: 13px; color: #3c4a50; background: #fff; border: 1px dashed #c9d2c6; border-radius: 12px; padding: 12px; }
   @media (max-width: 520px) {
@@ -52,15 +56,16 @@
   <div class="sf-head">
     <span class="kick">Berlin Show Night Finder</span>
     <h1>Which Berlin show is on your night, and how much German does it need?</h1>
-    <p>Pick an evening between 20 December and 31 January. Every show playing that night lands on the chart: left means you need no German at all, lower means a cheaper seat. Tap a dot or a card for times, length and the station.</p>
+    <p>Pick an evening between 20 December and 31 January. Regular shows in this guide are plotted on the chart: left means you need no German at all, lower means a cheaper seat. Tap a dot or a card for times, length and the station. Special holiday programmes appear separately.</p>
   </div>
   <div class="ctrl">
     <label for="day">Your evening
       <input type="date" id="day" min="2026-12-20" max="2027-01-31" value="2026-12-27">
     </label>
-    <label class="check" for="wordless"><input type="checkbox" id="wordless"> Only shows with no German needed</label>
+    <label class="check" for="wordless"><input type="checkbox" id="wordless"> Only regular shows with no German needed</label>
     <div class="dayline" id="dayline" aria-live="polite"></div>
   </div>
+  <section id="holiday" class="holiday" aria-label="Special holiday programmes" hidden></section>
   <div class="plot">
     <canvas id="chart" role="img" aria-label="Chart of the shows playing on the chosen evening, by German needed and cheapest seat"></canvas>
     <div class="legend">
@@ -90,12 +95,12 @@
       times: '20:00 Tue to Fri, Sat 17:00, Sun 18:00', length: '105 minutes with an interval', station: 'S Hackescher Markt or U Weinmeisterstraße (U8)',
       line: 'The next wordless show in the same room, cheaper in its first preview weeks. Recommended from 12.' },
     { id: 'disco', tag: 'Wintergarten', name: 'DISCO', venue: 'Wintergarten Varieté', from: '2026-12-01', to: '2027-03-28', german: 0, low: 69, high: 99,
-      days: function (d) { var w = d.getDay(); return w !== 1 && w !== 2; },
+      days: function (d) { var w = d.getDay(); return w !== 1 && w !== 2 && iso(d) !== '2026-12-31'; },
       times: 'Wed to Sat 20:00, Sun 13:00 and 18:00', length: 'about 2 hours with an interval', station: 'U Kurfürstenstraße (U1, U3)',
       line: 'Acrobats and a disco soundtrack under a starry ceiling. Show and three-course dinner from EUR 149. Recommended from 14.' },
     { id: 'roncalli', tag: 'Roncalli', name: 'Roncalli Weihnachtscircus', venue: 'Tempodrom', from: '2026-12-17', to: '2027-01-03', german: 0, low: 37.6, high: 105.9,
       days: function (d) { return iso(d) !== '2026-12-31'; },
-      times: 'usually 15:00 and 19:00, 1 January at 13:00', length: 'about 2.5 hours with an interval', station: 'S Anhalter Bahnhof',
+      times: 'usually 15:00 and 19:00', timesByDate: { '2027-01-01': '13:00' }, length: 'about 2.5 hours with an interval', station: 'S Anhalter Bahnhof',
       line: 'The Christmas circus in the tent-shaped hall: acrobats, clowns and a live band. The one pick that works with children.' },
     { id: 'tipi-servus', tag: 'Tipi', name: 'Servus Peter: Oh là là Mireille', venue: 'Tipi am Kanzleramt', from: '2026-12-22', to: '2026-12-30', german: 1, low: 27.9, high: 62.9,
       days: function () { return true; },
@@ -139,6 +144,7 @@
   var wordless = document.getElementById('wordless');
   var dayline = document.getElementById('dayline');
   var list = document.getElementById('list');
+  var holiday = document.getElementById('holiday');
   var canvas = document.getElementById('chart');
   var ctx = canvas.getContext('2d');
   var selected = null;
@@ -163,6 +169,7 @@
   function state() {
     var d = parse(dayInput.value || '2026-12-27');
     var rows = SHOWS.map(function (s) { return { show: s, on: playing(s, d) }; });
+    if (iso(d) === '2026-12-31') rows = rows.filter(function (r) { return r.show.id !== 'disco' && r.show.id !== 'roncalli'; });
     if (wordless.checked) rows = rows.filter(function (r) { return r.show.german === 0; });
     rows = rows.filter(function (r) { return r.on || (r.show.from <= dayInput.max && r.show.to >= dayInput.min); });
     rows.sort(function (a, b) {
@@ -245,10 +252,26 @@
     });
   }
 
+  function renderHoliday(d) {
+    var date = iso(d);
+    var eve = date === '2026-12-31';
+    var newYear = date === '2027-01-01';
+    holiday.hidden = !eve && !newYear;
+    holiday.innerHTML = '';
+    if (holiday.hidden) return;
+    var dso = 'https://www.dso-berlin.de/de/konzert/roncalli-silvester-neujahr-tempodrom-berlin-31-12-2026-und-01-01-2027/';
+    var gala = 'https://wintergarten-berlin.de/shows-und-tickets/silvester-gala/';
+    holiday.innerHTML = '<h2>' + (eve ? 'New Year’s Eve specials' : 'New Year’s Day special') + '</h2>' +
+      '<p><strong>Roncalli + Deutsches Symphonie-Orchester Berlin, Tempodrom:</strong> ' + (eve ? '15:00 and 19:00' : '18:00') +
+      '. Circus with a live symphony orchestra, separate from the regular Christmas circus. <a href="' + dso + '" target="_blank" rel="noopener noreferrer">Check DSO tickets</a>.</p>' +
+      (eve ? '<p><strong>Wintergarten DISCO New Year’s Eve Gala:</strong> 21:00, show and dinner advertised from €208.50. The venue lists a waitlist, not a regular DISCO performance. <a href="' + gala + '" target="_blank" rel="noopener noreferrer">Check the venue’s waitlist</a>.</p>' : '');
+  }
+
   function render() {
     var st = state();
     var on = st.rows.filter(function (r) { return r.on; });
     var d = st.d;
+    renderHoliday(d);
     var label = WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()];
     if (!on.length) {
       dayline.innerHTML = '<strong>' + label + ':</strong> nothing on this list plays tonight. Try the evening before or after.';
@@ -268,11 +291,12 @@
       el.tabIndex = r.on ? 0 : -1;
       el.setAttribute('data-id', s.id);
       var inRun = iso(st.d) >= s.from && iso(st.d) <= s.to;
-      var when = r.on ? s.times : (inRun ? 'No show on this date; it plays on other days of its run (' + nice(s.from) + ' to ' + nice(s.to) + ').' : 'Not on this evening: it runs ' + nice(s.from) + ' to ' + nice(s.to) + '.');
+      var times = (s.timesByDate && s.timesByDate[iso(d)]) || s.times;
+      var when = r.on ? times : (inRun ? 'No show on this date; it plays on other days of its run (' + nice(s.from) + ' to ' + nice(s.to) + ').' : 'Not on this evening: it runs ' + nice(s.from) + ' to ' + nice(s.to) + '.');
       el.innerHTML = '<h3>' + s.name + ' <span>' + s.venue + '</span></h3>' +
         '<p><span class="tag t' + s.german + '">' + LEVEL[s.german] + '</span>' + euro(s.low) + ' to ' + euro(s.high) + '</p>' +
         '<p>' + s.line + '</p>' +
-        (selected === s.id && r.on ? '<p><strong>Times:</strong> ' + s.times + '. <strong>Length:</strong> ' + s.length + '. <strong>Station:</strong> ' + s.station + '.</p>' : '<p>' + when + '</p>');
+        (selected === s.id && r.on ? '<p><strong>Times:</strong> ' + times + '. <strong>Length:</strong> ' + s.length + '. <strong>Station:</strong> ' + s.station + '.</p>' : '<p>' + when + '</p>');
       if (r.on) {
         el.addEventListener('click', function () { selected = s.id; render(); });
         el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = s.id; render(); } });
