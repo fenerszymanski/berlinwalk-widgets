@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-zero-20261219-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=category-words-20261219-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=de-caption-fallback-20261220-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=brandenburger-tor-digital-20261220-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -53,7 +53,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'brandenburger-tor-digital-20261220-v1':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'u8-digital-20261128-v1':file==='de-store.json'?'brandenburger-tor-alt-20261220-v1':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);

@@ -698,9 +698,11 @@ function sweep(root) {
 }
 // The rest of the shop's English text (product stories, notes, image descriptions) lives in data/de-store.json, built from a crawl
 // of every German store page (11 Nov 2026). Names, credits and links are not in it and stay as written.
+// If preloading fails, revalidate the current list. A second version key
+// here could restore old captions from the browser cache after a release.
 let storeDe = null;
 const loadStoreDe = () => storeDe || (storeDe = Promise.resolve(globalThis.__bwStoreWords)
-  .then(words => words || fetch(new URL('data/de-store.json?v=clubs-20261219-v2',import.meta.url)).then(r=>r.ok?r.json():{}))
+  .then(words => words || fetch(new URL('data/de-store.json',import.meta.url),{cache:'no-cache'}).then(r=>r.ok?r.json():{}))
   .then(map => { for (const [k, v] of Object.entries(map || {})) { if (!v) continue; const attr = k.match(/^@(?:aria-label|alt|placeholder|title): ([\s\S]*)$/); if (attr) { if (!ATTRS.has(attr[1])) ATTRS.set(attr[1], v); } else if (!TEXT.has(k)) TEXT.set(k, v); } })
   .catch(() => {}));
 // Wix can replace the element while the page settles, so the watch rebinds to whichever shadow root is current.
