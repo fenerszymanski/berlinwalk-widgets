@@ -5,11 +5,9 @@ if (customElements.get('bw-site-header')?.navigationVersion === BW_HEADER_NAV_VE
 
 const BW_HEADER_SCRIPT_URL = (document.currentScript && document.currentScript.src) || 'https://fenerszymanski.github.io/berlinwalk-widgets/site-header/site-header-element.js';
 // Walk of Berlin wordmark (A15a, live 2 October 2026). The old berlinwalk-wordmark-*
-// files stay in assets/ untouched. The "formerly berlinwalk.com" line is HTML text in
-// IBM Plex Mono SemiBold, the same font file the blog pages load as BWPlexMono.
+// files stay in assets/ untouched.
 const BW_HEADER_LOGO_URL = new URL('../assets/walkofberlin-wordmark-green.png', BW_HEADER_SCRIPT_URL).href;
 const BW_HEADER_LOGO_ON_GREEN_URL = new URL('../assets/walkofberlin-wordmark-yellow.png', BW_HEADER_SCRIPT_URL).href;
-const BW_HEADER_MONO_URL = new URL('../brand/fonts/editorial-v2/IBMPlexMono-SemiBold.woff2', BW_HEADER_SCRIPT_URL).href;
 // Menu font: Wobby, the brand headline face (Yusuf, 25 Nov 2026: "ana menu itemleri (bold olabilir) alt menu itemleri regular olabilir").
 // Top-level items are Wobby Bold 700, dropdown and mobile sub-items Wobby Regular 400; both are real faces (font-synthesis:none, no faux bold).
 // Regular is the Wix-hosted site font every other Wobby heading on the site already loads (shared cache). Bold has no Wix address, so it is
@@ -1193,14 +1191,6 @@ class BWHeaderElement extends HTMLElement {
     if(checkout)this._preservedCommerceForm=checkout;
     this.innerHTML = `
       <style>
-        @font-face {
-          font-family: BWPlexMono;
-          font-style: normal;
-          font-weight: 600;
-          font-display: swap;
-          src: url(${BW_HEADER_MONO_URL}) format('woff2');
-        }
-
         bw-site-header, bw-site-header-desktop-align, bw-site-header-clothing, bw-site-header-store-polish, bw-site-header-store-nav, bw-site-header-clothing-page, bw-site-header-walking-tours, bw-site-header-west-berlin, bw-site-header-menu-size {
           display: block;
           width: 100%;
@@ -1318,18 +1308,6 @@ class BWHeaderElement extends HTMLElement {
           height: 36px;
           transition: height 200ms ease;
           width: auto;
-        }
-
-        .bw-header-formerly {
-          color: #1B5E20;
-          display: block;
-          font-family: BWPlexMono, monospace;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.04em;
-          line-height: 1;
-          margin-top: 4px;
-          white-space: nowrap;
         }
 
         .bw-header-nav {
@@ -1663,11 +1641,6 @@ class BWHeaderElement extends HTMLElement {
           height: 28px;
         }
 
-        .bw-header-shrunk .bw-header-formerly {
-          font-size: 9px;
-          margin-top: 3px;
-        }
-
         .bw-header-shrunk .bw-header-book {
           min-height: 38px;
           padding: 10px 18px;
@@ -1907,10 +1880,6 @@ class BWHeaderElement extends HTMLElement {
             max-width: min(200px, calc(100vw - 160px));
             width: auto !important;
           }
-          .bw-header-formerly {
-            font-size: 9px;
-            margin-top: 3px;
-          }
           .bw-header-cta {
             display: flex !important;
             flex: 0 0 auto;
@@ -1938,7 +1907,6 @@ class BWHeaderElement extends HTMLElement {
           <div class="bw-header-inner bw-header-main">
             <a class="bw-header-logo" href="${BW_HEADER_LINKS.home}" aria-label="Walk of Berlin home">
               <img src="${BW_HEADER_LOGO_URL}" alt="Walk of Berlin" width="900" height="142" loading="eager" decoding="async">
-              <span class="bw-header-formerly">formerly berlinwalk.com</span>
             </a>
 
             <nav class="bw-header-nav" aria-label="Primary" data-bw-unified-menu="${BW_HEADER_NAV_VERSION}">
