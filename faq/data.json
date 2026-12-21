@@ -15743,5 +15743,35 @@
         "a": "Most shows end between **22:00 and 22:45**, when trains still run normally. On **Friday and Saturday** the U-Bahn runs all night, and on other nights night buses replace the U-Bahn after about 00:30."
       }
     ]
+  },
+  "hinterhaus-berlin": {
+    "title": "Hinterhaus Berlin - FAQ",
+    "subtitle": "What the parts of a Berlin block mean in a listing, and what they do to light, stairs and rent.",
+    "items": [
+      {
+        "q": "What does SF mean in a Berlin flat listing?",
+        "a": "**SF** stands for **Seitenflügel**, the side wing. It runs back from the front house along one edge of the plot and looks across the courtyard, often at a firewall or at another wing."
+      },
+      {
+        "q": "What is the difference between Vorderhaus and Hinterhaus?",
+        "a": "The **Vorderhaus** (VH) is the front house on the street. The **Hinterhaus** (HH) is the rear building, reached through the gateway and the courtyard. Both usually share one street number."
+      },
+      {
+        "q": "Is a Gartenhaus the same as a Hinterhaus?",
+        "a": "Often, yes. In listings **Gartenhaus** is mostly a friendlier word for a rear building or cross building. It does not promise a garden, so ask for the site plan and look out of the windows."
+      },
+      {
+        "q": "Does a Hinterhaus flat lower the rent in the Berlin Mietspiegel?",
+        "a": "It can. The **Mietspiegel 2026** checklist lists a flat in a **side wing or cross building in a densely built block** as a minus in group 4, the building. Group 4 only moves the rent if its minus points outnumber its plus points, and then by **20 percent** of the gap between the middle and the lower value."
+      },
+      {
+        "q": "Why are Berlin courtyards so small?",
+        "a": "Because the rules were written for fire engines, not for light. The **1853** code asked for a yard of **5.34 by 5.34 metres**, enough for a fire pump to turn. Later codes raised it to **60 m²** in **1887** and **80 m²** in **1897**."
+      },
+      {
+        "q": "How do I make sure parcels reach a flat in the Hinterhaus?",
+        "a": "Put your name on the bell and the mailbox at the street gate, and add the part of the block to every address, for example **Hinterhaus, 2. Hof, Aufgang B**. Front and rear usually share the same house number."
+      }
+    ]
   }
 }

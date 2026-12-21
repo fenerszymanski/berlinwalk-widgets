@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Courtyard Light and Wing Check</title>
+<meta name="description" content="Pick the part of a Berlin tenement block from a flat listing (Vorderhaus, Seitenflügel, Quergebäude, Hinterhaus), the floor and the building rules it went up under, and see how much sky and sun the window gets across the courtyard, plus how the wing counts in the Berlin Mietspiegel 2026.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .cl { border-radius: 16px; border: 1px solid #d6dccf; background: #f6f6f0; overflow: hidden; padding-bottom: 14px; }
+  .cl-head { padding: 18px 18px 6px; }
+  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .cl-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
+  .cl-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; margin: 10px 12px 0; }
+  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px 14px; min-width: 0; }
+  fieldset { border: 0; margin-bottom: 12px; }
+  legend { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; margin-bottom: 6px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span { display: inline-block; font-size: 12px; font-weight: 700; border: 1.5px solid #1B5E20; color: #1B5E20; background: #fff; border-radius: 999px; padding: 6px 11px; }
+  .seg input:checked + span { background: #1B5E20; color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid #FFE600; outline-offset: 2px; }
+  .listing { font-size: 13px; line-height: 1.5; background: #fffbe0; border-left: 4px solid #FFE600; border-radius: 8px; padding: 9px 11px; color: #1f2a2e; }
+  .listing code { font-family: 'IBM Plex Mono', Menlo, monospace; font-weight: 700; color: #123D18; background: #FFE600; border-radius: 4px; padding: 1px 5px; }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-title { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; margin: 2px 0 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #4b5a60; margin-top: 6px; }
+  .legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid #E0B400; vertical-align: middle; margin-right: 5px; }
+  .legend i.lg-g { border-top: 2px dashed #9aa3a0; }
+  .legend i.lg-k { border-top: 2px solid #123D18; }
+  .verdict { margin-top: 10px; font-size: 14px; line-height: 1.55; }
+  .verdict strong { color: #123D18; }
+  .suns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .sun { border-radius: 10px; padding: 7px 8px; font-size: 11.5px; line-height: 1.35; border: 1px solid #dde3da; }
+  .sun b { display: block; font-size: 12.5px; }
+  .sun.ok { background: #eef6e6; border-color: #7CB342; }
+  .sun.no { background: #f3f3f3; color: #4b5a60; }
+  .ms { margin: 12px 12px 0; }
+  .ms h2 { font-family: 'Merriweather', Georgia, serif; font-size: 16px; color: #1B5E20; margin-bottom: 4px; }
+  .ms p.note { font-size: 12.5px; line-height: 1.55; color: #3c4a50; margin-bottom: 8px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } .suns { grid-template-columns: minmax(0, 1fr); } .tally { grid-template-columns: minmax(0, 1fr); } .score { text-align: left; } }
+  .col h3 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+  .col.minus h3 { color: #8a2b2b; }
+  .col.plus h3 { color: #1B5E20; }
+  .chk { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; padding: 5px 0; border-top: 1px solid #eef1ec; cursor: pointer; }
+  .chk input { margin-top: 3px; accent-color: #1B5E20; width: 16px; height: 16px; flex: none; }
+  .chk i { display: block; font-style: normal; font-size: 11px; color: #66757a; }
+  .tally { margin-top: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+  .score { font-family: 'Merriweather', Georgia, serif; font-size: 26px; font-weight: 700; color: #1B5E20; min-width: 74px; text-align: center; }
+  .tally p { font-size: 13px; line-height: 1.5; }
+  .src { margin: 12px 14px 0; font-size: 11px; line-height: 1.5; color: #66757a; }
+</style>
+</head>
+<body>
+<div class="cl">
+  <div class="cl-head">
+    <span class="kick">Walk of Berlin · Flat hunting</span>
+    <h1>Courtyard light and wing check</h1>
+    <p>The listing says <strong>SF, 2. OG</strong> or <strong>Hinterhaus, EG</strong>. Pick the part of the block, the floor and the building rules the house went up under. The drawing shows how much of the sky the opposite wall takes away, and whether the noon sun can reach the window in December, March and June. Below, the wing counts in the Mietspiegel checklist.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <fieldset>
+        <legend>Which part of the block</legend>
+        <div class="seg" id="part">
+          <label><input type="radio" name="part" value="vhs"><span>VH, street side</span></label>
+          <label><input type="radio" name="part" value="vhy"><span>VH, yard side</span></label>
+          <label><input type="radio" name="part" value="sf" checked><span>SF side wing</span></label>
+          <label><input type="radio" name="part" value="qg"><span>QG / HH rear</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Floor</legend>
+        <div class="seg" id="floor">
+          <label><input type="radio" name="floor" value="0"><span>EG / Hochparterre</span></label>
+          <label><input type="radio" name="floor" value="1" checked><span>1. OG</span></label>
+          <label><input type="radio" name="floor" value="2"><span>2. OG</span></label>
+          <label><input type="radio" name="floor" value="3"><span>3. OG</span></label>
+          <label><input type="radio" name="floor" value="4"><span>4. OG</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Built under (the yard it had to leave)</legend>
+        <div class="seg" id="era">
+          <label><input type="radio" name="era" value="1853" checked><span>before 1887</span></label>
+          <label><input type="radio" name="era" value="1887"><span>1887 to 1897</span></label>
+          <label><input type="radio" name="era" value="1897"><span>1897 to 1925</span></label>
+        </div>
+      </fieldset>
+      <div class="listing" id="listing"></div>
+      <div class="svg-title" style="margin-top:12px">Plan of the block</div>
+      <svg id="plan" viewBox="0 0 360 150" role="img" aria-label="Plan of a Berlin tenement block with the chosen part highlighted"></svg>
+    </div>
+
+    <div class="card">
+      <div class="svg-title">Section through the window</div>
+      <svg id="section" viewBox="0 0 300 230" role="img" aria-label="Section showing the window, the opposite wall and the noon sun angles"></svg>
+      <div class="legend"><span><i class="lg-y"></i>noon sun clears the wall</span><span><i class="lg-g"></i>noon sun blocked</span><span><i class="lg-k"></i>line to the top of the wall</span></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="suns" id="suns"></div>
+    </div>
+  </div>
+
+  <div class="ms card">
+    <h2>How the wing counts in the Mietspiegel 2026</h2>
+    <p class="note">The rent index checklist (Orientierungshilfe, Merkmalgruppe 4: building) lists "Lage im Seitenflügel oder Quergebäude bei verdichteter Bebauung" as a minus. Tick what is true for your house. If minuses outnumber pluses, group 4 moves the rent 20 percent of the way from the table's middle value down to its lower value; more pluses move it 20 percent of the way up. The four other groups (bath, kitchen, flat, surroundings) count the same way.</p>
+    <div class="cols">
+      <div class="col minus" id="minus"><h3>Minus (wohnwertmindernd)</h3></div>
+      <div class="col plus" id="plus"><h3>Plus (wohnwerterhöhend)</h3></div>
+    </div>
+    <div class="tally"><div class="score" id="score">0</div><p id="tallyText"></p></div>
+  </div>
+
+  <p class="src">Model, not a survey of your house: storeys of 3.4 m, a raised ground floor, the opposite wall at the 22 m eaves cap of 1887, the narrowest yard each rule allowed (5.34 m square from 1853, a 6 m side and 60 m² from 1887, 80 m² from 1897), a 20 m street in front, noon sun for Berlin at 52.5° north on the solstices and the equinox. Checklist wording: Berliner Mietspiegel 2026, published 28 May 2026. Checked on 21 December 2026.</p>
+</div>
+
+<script>
+(function () {
+  var STOREY = 3.4, BASE = 1.0, SILL = 1.5, WALL = 22;
+  var YARD = { '1853': 5.34, '1887': 6.0, '1897': 8.94 };
+  var YARD_TEXT = { '1853': 'a yard 5.34 m square, the 1853 minimum (room for a fire pump to turn)', '1887': 'a yard of 60 m² with one side at least 6 m, the 1887 minimum', '1897': 'a yard of 80 m², the 1897 minimum' };
+  var SUN = [ { k: '21 Dec', m: 'late December', a: 14.0 }, { k: '21 Mar', m: 'the March equinox', a: 37.5 }, { k: '21 Jun', m: 'midsummer', a: 60.9 } ];
+  var PART = {
+    vhs: { code: 'VH', name: 'Vorderhaus, street side', open: 20, note: 'Your window looks across the street, not into the yard.' },
+    vhy: { code: 'VH', name: 'Vorderhaus, yard side', open: null, note: 'Back rooms of the front house look into the first yard.' },
+    sf: { code: 'SF', name: 'Seitenflügel (side wing)', open: null, note: 'The side wing looks across the yard at the neighbour\'s firewall or the other wing.' },
+    qg: { code: 'QG / HH', name: 'Quergebäude or Hinterhaus (rear)', open: null, note: 'The rear building looks back across the yard at the front house.' }
+  };
+  var FLOORS = ['EG', '1. OG', '2. OG', '3. OG', '4. OG'];
+  var MINUS = [
+    { id: 'wing', t: 'Flat in a side wing or cross building, densely built', d: 'Lage im Seitenflügel oder Quergebäude bei verdichteter Bebauung' },
+    { id: 'stair', t: 'Stairwell and entrance mostly in poor condition', d: 'Treppenhaus und Eingangsbereich überwiegend in schlechtem Zustand' },
+    { id: 'cellar', t: 'No storage room outside the flat, no lockable cellar', d: 'Kein Abstellraum außerhalb der Wohnung' },
+    { id: 'open', t: 'Front door open to anyone at all times', d: 'Jederzeit von außen frei zugänglicher Hauseingang' },
+    { id: 'repair', t: 'Poor upkeep: damp walls, big plaster damage, roof damage', d: 'Schlechter Instandhaltungszustand' },
+    { id: 'buzz', t: 'No intercom with electric door opener', d: 'Keine Gegen-/Wechselsprechanlage mit elektrischem Türöffner' }
+  ];
+  var PLUS = [
+    { id: 'bike', t: 'Lockable, easy bike room or bike stands on the plot', d: 'Abschließbarer Fahrradabstellraum' },
+    { id: 'rooms', t: 'Extra shared rooms nearby, such as a drying room', d: 'Zusätzliche nutzbare Räume außerhalb der Wohnung' },
+    { id: 'hall', t: 'Representative or well renovated entrance and stairwell', d: 'Repräsentativer Eingangsbereich und Treppenhaus' },
+    { id: 'kept', t: 'Building part in above-average repair (new facade, roof)', d: 'Überdurchschnittlich guter Instandhaltungszustand' },
+    { id: 'video', t: 'Video intercom with electric door opener', d: 'Gegensprechanlage mit Videokontakt' },
+    { id: 'lift', t: 'Lift in a house with fewer than five upper floors', d: 'Personenaufzug bei weniger als fünf Obergeschossen' },
+    { id: 'step', t: 'At most one step into the house and to the flat', d: 'Schwellenarmer Zugang' }
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  function val(name) { var c = document.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : null; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function rad(d) { return d * Math.PI / 180; }
+
+  function drawPlan(part) {
+    var svg = document.getElementById('plan'); svg.innerHTML = '';
+    var on = '#1B5E20', off = '#C5E1A5', yard = '#f1efe4';
+    el('rect', { x: 0, y: 128, width: 360, height: 22, fill: '#dfe3dc' }, svg);
+    el('text', { x: 180, y: 143, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#4b5a60' }, svg, 'STREET');
+    el('rect', { x: 110, y: 22, width: 140, height: 84, fill: yard, stroke: '#cfd5c8' }, svg);
+    el('text', { x: 180, y: 68, 'text-anchor': 'middle', 'font-size': 12, fill: '#66757a' }, svg, 'Hof (yard)');
+    var vh = part === 'vhs' || part === 'vhy';
+    el('rect', { x: 60, y: 106, width: 240, height: 22, fill: vh ? on : off, rx: 2 }, svg);
+    el('text', { x: 180, y: 121, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: vh ? '#fff' : '#123D18' }, svg, 'VH Vorderhaus');
+    el('rect', { x: 60, y: 22, width: 50, height: 84, fill: part === 'sf' ? on : off, rx: 2 }, svg);
+    el('text', { x: 85, y: 68, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: part === 'sf' ? '#fff' : '#123D18' }, svg, 'SF');
+    el('rect', { x: 250, y: 22, width: 50, height: 84, fill: '#e6e8e2', rx: 2 }, svg);
+    el('text', { x: 275, y: 68, 'text-anchor': 'middle', 'font-size': 11, fill: '#3c4a50' }, svg, 'firewall');
+    el('rect', { x: 60, y: 0, width: 240, height: 22, fill: part === 'qg' ? on : off, rx: 2 }, svg);
+    el('text', { x: 180, y: 15, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: part === 'qg' ? '#fff' : '#123D18' }, svg, 'QG Quergebäude / HH');
+    var wx = { vhs: [240, 128, 0, 1], vhy: [240, 106, 0, -1], sf: [110, 40, 1, 0], qg: [230, 22, 0, 1] }[part];
+    el('circle', { cx: wx[0], cy: wx[1], r: 6, fill: '#FFE600', stroke: '#123D18', 'stroke-width': 2 }, svg);
+    el('line', { x1: wx[0], y1: wx[1], x2: wx[0] + wx[2] * 30, y2: wx[1] + wx[3] * 18, stroke: '#123D18', 'stroke-width': 2, 'stroke-dasharray': '3 3' }, svg);
+  }
+
+  function drawSection(gap, h, block) {
+    var svg = document.getElementById('section'); svg.innerHTML = '';
+    var scale = 200 / 24, ground = 215, left = 60;
+    var wallX = left + Math.min(gap, 24) * scale;
+    function y(m) { return ground - m * scale; }
+    el('rect', { x: 0, y: ground, width: 300, height: 15, fill: '#dfe3dc' }, svg);
+    el('rect', { x: left - 34, y: y(WALL), width: 34, height: WALL * scale, fill: '#C5E1A5' }, svg);
+    el('rect', { x: wallX, y: y(WALL), width: 34, height: WALL * scale, fill: '#cfd5c8' }, svg);
+    for (var f = 0; f < 5; f++) {
+      var fy = y(BASE + f * STOREY);
+      el('line', { x1: left - 34, y1: fy, x2: left, y2: fy, stroke: '#7CB342', 'stroke-width': 1 }, svg);
+      el('line', { x1: wallX, y1: fy, x2: wallX + 34, y2: fy, stroke: '#b7beb0', 'stroke-width': 1 }, svg);
+    }
+    el('rect', { x: left - 6, y: y(h) - 7, width: 6, height: 14, fill: '#FFE600', stroke: '#123D18', 'stroke-width': 1.5 }, svg);
+    el('line', { x1: left, y1: y(h), x2: wallX, y2: y(WALL), stroke: '#123D18', 'stroke-width': 1.5 }, svg);
+    var len = 230;
+    SUN.forEach(function (s, i) {
+      var ok = s.a > block;
+      var x2 = left + len * Math.cos(rad(s.a)), y2 = y(h) - len * Math.sin(rad(s.a));
+      el('line', { x1: left, y1: y(h), x2: x2, y2: y2, stroke: ok ? '#E0B400' : '#9aa3a0', 'stroke-width': ok ? 2.5 : 1.2, 'stroke-dasharray': ok ? '' : '4 4' }, svg);
+    });
+    el('text', { x: left + (wallX - left) / 2, y: ground - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#4b5a60' }, svg, gap.toFixed(gap % 1 ? 2 : 0) + ' m');
+    el('text', { x: 296, y: y(WALL) + 14, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: '#4b5a60' }, svg, 'wall 22 m');
+  }
+
+  function render() {
+    var part = val('part'), floor = +val('floor'), era = val('era');
+    var p = PART[part];
+    var gap = p.open || YARD[era];
+    var h = BASE + floor * STOREY + SILL;
+    var block = Math.max(0, deg(Math.atan((WALL - h) / gap)));
+    var sky = Math.round((90 - block) / 90 * 100);
+    drawPlan(part); drawSection(gap, h, block);
+    document.getElementById('listing').innerHTML = 'In a listing: <code>' + p.code + ', ' + FLOORS[floor] + '</code> ' + p.name + '. ' + p.note +
+      (p.open ? ' The yard rule does not matter for these rooms.' : ' Modelled with ' + YARD_TEXT[era] + '.');
+    var sunsOk = SUN.filter(function (s) { return s.a > block; });
+    var line = 'The opposite wall rises to <strong>' + block.toFixed(0) + '°</strong> above the window sill, so the window keeps about <strong>' + sky + ' %</strong> of its sky arc. ';
+    if (!sunsOk.length) line += 'Even in June the noon sun cannot clear that wall: daylight here is reflected light.';
+    else if (sunsOk.length === 3) line += 'The noon sun clears the wall all year, if the window faces south.';
+    else line += 'The noon sun clears it from about ' + sunsOk[0].m + ' on, and only if the window faces south. In December it stays behind the wall.';
+    document.getElementById('verdict').innerHTML = line;
+    var box = document.getElementById('suns'); box.innerHTML = '';
+    SUN.forEach(function (s) {
+      var ok = s.a > block, d = document.createElement('div');
+      d.className = 'sun ' + (ok ? 'ok' : 'no');
+      d.innerHTML = '<b>' + s.k + '</b>' + (ok ? 'Sun over the wall at noon' : 'Sun behind the wall');
+      box.appendChild(d);
+    });
+    var wing = document.getElementById('c-wing');
+    if (wing && !wing.dataset.touched) wing.checked = (part === 'sf' || part === 'qg');
+    tally();
+  }
+
+  function tally() {
+    var m = MINUS.filter(function (x) { return document.getElementById('c-' + x.id).checked; }).length;
+    var pl = PLUS.filter(function (x) { return document.getElementById('c-' + x.id).checked; }).length;
+    var s = pl > m ? 20 : (m > pl ? -20 : 0);
+    var sc = document.getElementById('score');
+    sc.textContent = (s > 0 ? '+' : '') + s + ' %';
+    sc.style.color = s < 0 ? '#8a2b2b' : '#1B5E20';
+    var t = document.getElementById('tallyText');
+    t.innerHTML = '<strong>' + m + ' minus, ' + pl + ' plus.</strong> ' +
+      (s < 0 ? 'Group 4 pulls the rent 20 % of the way from the middle value towards the lower value of your Mietspiegel field.' :
+       s > 0 ? 'Group 4 pushes the rent 20 % of the way from the middle value towards the upper value of your Mietspiegel field.' :
+       'A tie: group 4 leaves the rent at the middle value. One more plus or minus tips it.');
+  }
+
+  function buildList(list, holder) {
+    list.forEach(function (x) {
+      var l = document.createElement('label'); l.className = 'chk';
+      l.innerHTML = '<input type="checkbox" id="c-' + x.id + '"><span>' + x.t + '<i>' + x.d + '</i></span>';
+      holder.appendChild(l);
+      l.querySelector('input').addEventListener('change', function (e) { if (x.id === 'wing') e.target.dataset.touched = '1'; tally(); });
+    });
+  }
+  buildList(MINUS, document.getElementById('minus'));
+  buildList(PLUS, document.getElementById('plus'));
+  document.querySelectorAll('input[type=radio]').forEach(function (r) { r.addEventListener('change', render); });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
