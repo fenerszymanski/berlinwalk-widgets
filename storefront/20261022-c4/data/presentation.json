@@ -25046,5 +25046,944 @@
       }
     ],
     "wixProductId": "3677e041-318f-48a8-8a0c-a42bfa2f7818"
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-brandenburger-tor-classic",
+    "name": "Brandenburger Tor Classic T-shirt",
+    "wixProductId": "f5da101c-4b2e-4148-b458-3cd8ccd0683a",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-01-classic-black-garmentPreview.jpg",
+    "alt": "Brandenburger Tor Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The Quadriga crowns the gate above a close view of its columns.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The Quadriga crowns the gate above a close view of its columns."
+      },
+      {
+        "image": "landmark-01-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Brandenburger Tor Classic T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The Quadriga crowns the gate above a close view of its columns.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Quadriga thront über den Säulen des Brandenburger Tors.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The Quadriga crowns the gate above a close view of its columns."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-01-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Brandenburger Tor Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-01-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Brandenburger Tor Classic T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-01-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-01-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-brandenburger-tor-premium",
+    "name": "Brandenburger Tor Premium T-shirt",
+    "wixProductId": "86319194-a1eb-4078-b625-163966ae35c5",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-01-premium-black-garmentPreview.jpg",
+    "alt": "Brandenburger Tor Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The Quadriga crowns the gate above a close view of its columns.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-01-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The Quadriga crowns the gate above a close view of its columns."
+      },
+      {
+        "image": "landmark-01-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Brandenburger Tor Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The Quadriga crowns the gate above a close view of its columns.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Quadriga thront über den Säulen des Brandenburger Tors.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-01-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The Quadriga crowns the gate above a close view of its columns."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-01-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Brandenburger Tor Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-01-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Brandenburger Tor Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-01-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-01-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-reichstag-classic",
+    "name": "Reichstag Classic T-shirt",
+    "wixProductId": "82660c19-736f-431a-bdb1-cb53b4475c2d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-02-classic-black-garmentPreview.jpg",
+    "alt": "Reichstag Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The glass dome rises behind the stone pediment of the Reichstag.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+      },
+      {
+        "image": "landmark-02-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Reichstag Classic T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The glass dome rises behind the stone pediment of the Reichstag.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Hinter dem steinernen Giebel des Reichstags erhebt sich die Glaskuppel.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-02-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Reichstag Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-02-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Reichstag Classic T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-02-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-02-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-reichstag-premium",
+    "name": "Reichstag Premium T-shirt",
+    "wixProductId": "fe1d6d3c-55d0-497d-b6cd-d7b0f8e64f72",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-02-premium-black-garmentPreview.jpg",
+    "alt": "Reichstag Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The glass dome rises behind the stone pediment of the Reichstag.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-02-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+      },
+      {
+        "image": "landmark-02-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Reichstag Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The glass dome rises behind the stone pediment of the Reichstag.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Hinter dem steinernen Giebel des Reichstags erhebt sich die Glaskuppel.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-02-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-02-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Reichstag Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-02-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Reichstag Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-02-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-02-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-fernsehturm-classic",
+    "name": "Fernsehturm Classic T-shirt",
+    "wixProductId": "971034fe-6264-4ffe-9be0-7b15e2066032",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-03-classic-black-garmentPreview.jpg",
+    "alt": "Fernsehturm Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+      },
+      {
+        "image": "landmark-03-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Fernsehturm Classic T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The steel sphere of the Fernsehturm catches the light above Alexanderplatz.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über dem Alexanderplatz fängt die Stahlkugel des Fernsehturms das Licht ein.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-03-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Fernsehturm Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-03-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Fernsehturm Classic T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-03-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-03-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-fernsehturm-premium",
+    "name": "Fernsehturm Premium T-shirt",
+    "wixProductId": "626309b8-9f7b-4050-977c-1fd00588c671",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-03-premium-black-garmentPreview.jpg",
+    "alt": "Fernsehturm Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-03-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+      },
+      {
+        "image": "landmark-03-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Fernsehturm Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The steel sphere of the Fernsehturm catches the light above Alexanderplatz.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über dem Alexanderplatz fängt die Stahlkugel des Fernsehturms das Licht ein.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-03-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-03-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Fernsehturm Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-03-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Fernsehturm Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-03-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-03-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-berliner-mauer-classic",
+    "name": "Berliner Mauer Classic T-shirt",
+    "wixProductId": "b65e706b-70c4-4122-a0c4-543f58d5c1ea",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-04-classic-black-garmentPreview.jpg",
+    "alt": "Berliner Mauer Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A watchtower stands behind a line of concrete panels along the Berlin Wall.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+      },
+      {
+        "image": "landmark-04-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berliner Mauer Classic T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A watchtower stands behind a line of concrete panels along the Berlin Wall.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Hinter den Betonplatten der Berliner Mauer steht ein Wachturm.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-04-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berliner Mauer Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-04-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berliner Mauer Classic T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-04-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-04-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-berliner-mauer-premium",
+    "name": "Berliner Mauer Premium T-shirt",
+    "wixProductId": "0e72601d-143d-47c1-b532-da98f1ed1088",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-04-premium-black-garmentPreview.jpg",
+    "alt": "Berliner Mauer Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A watchtower stands behind a line of concrete panels along the Berlin Wall.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-04-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+      },
+      {
+        "image": "landmark-04-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berliner Mauer Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A watchtower stands behind a line of concrete panels along the Berlin Wall.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Hinter den Betonplatten der Berliner Mauer steht ein Wachturm.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-04-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-04-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berliner Mauer Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-04-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berliner Mauer Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-04-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-04-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "shirt-checkpoint-charlie-classic",
+    "name": "Checkpoint Charlie Classic T-shirt",
+    "wixProductId": "408c4b61-d366-4b62-a42f-6822f4e910b8",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-05-classic-black-garmentPreview.jpg",
+    "alt": "Checkpoint Charlie Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Sandbags line the front of the white guardhouse on Friedrichstraße.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-05-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+      },
+      {
+        "image": "landmark-05-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Checkpoint Charlie Classic T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Sandbags line the front of the white guardhouse on Friedrichstraße.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Sandsäcke liegen vor dem weißen Kontrollhäuschen an der Friedrichstraße.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-05-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-05-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Checkpoint Charlie Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-05-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Checkpoint Charlie Classic T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-05-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-05-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "shirt-checkpoint-charlie-premium",
+    "name": "Checkpoint Charlie Premium T-shirt",
+    "wixProductId": "c47a6084-8fa3-4022-bce9-d5acabaa3f33",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-05-premium-black-garmentPreview.jpg",
+    "alt": "Checkpoint Charlie Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Sandbags line the front of the white guardhouse on Friedrichstraße.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-05-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+      },
+      {
+        "image": "landmark-05-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Checkpoint Charlie Premium T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Sandbags line the front of the white guardhouse on Friedrichstraße.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Sandsäcke liegen vor dem weißen Kontrollhäuschen an der Friedrichstraße.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-05-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-05-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Checkpoint Charlie Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-05-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Checkpoint Charlie Premium T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-05-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-05-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "shirt-schloss-charlottenburg-classic",
+    "name": "Schloss Charlottenburg Classic T-shirt",
+    "wixProductId": "f8274bc3-58d9-4a92-923a-0ac0910fa2e3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-06-classic-black-garmentPreview.jpg",
+    "alt": "Schloss Charlottenburg Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The palace dome rises above the courtyard at Schloss Charlottenburg.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-06-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The palace dome rises above the courtyard at Schloss Charlottenburg."
+      },
+      {
+        "image": "landmark-06-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Schloss Charlottenburg Classic T-shirt in Black in Charlottenburg-Wilmersdorf (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The palace dome rises above the courtyard at Schloss Charlottenburg.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Schlosskuppel überragt den Ehrenhof von Schloss Charlottenburg.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-06-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The palace dome rises above the courtyard at Schloss Charlottenburg."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-06-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Charlottenburg Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-06-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Schloss Charlottenburg Classic T-shirt in Black in Charlottenburg-Wilmersdorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-06-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-06-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-siegessaeule-premium",
+    "name": "Siegessäule Premium T-shirt",
+    "wixProductId": "bdf52fa7-dbaf-4aac-b9f7-07691c1caaa1",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-07-premium-black-garmentPreview.jpg",
+    "alt": "Siegessäule Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The wings of the figure on the Siegessäule spread above the Großer Stern.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-07-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The wings of the figure on the Siegessäule spread above the Großer Stern."
+      },
+      {
+        "image": "landmark-07-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Siegessäule Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The wings of the figure on the Siegessäule spread above the Großer Stern.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über dem Großen Stern breitet die Viktoria auf der Siegessäule ihre Flügel aus.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-07-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The wings of the figure on the Siegessäule spread above the Großer Stern."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-07-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Siegessäule Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-07-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Siegessäule Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-07-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-07-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "shirt-gedaechtniskirche-classic",
+    "name": "Gedächtniskirche Classic T-shirt",
+    "wixProductId": "72c58130-a6c9-435a-a7f8-1079d1eeb441",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-08-classic-black-garmentPreview.jpg",
+    "alt": "Gedächtniskirche Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The broken spire of the Gedächtniskirche cuts into the red sky.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-08-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The broken spire of the Gedächtniskirche cuts into the red sky."
+      },
+      {
+        "image": "landmark-08-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Gedächtniskirche Classic T-shirt in Black in Charlottenburg-Wilmersdorf (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M03",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The broken spire of the Gedächtniskirche cuts into the red sky.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der beschädigte Turm der Gedächtniskirche ragt in den roten Himmel.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-08-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The broken spire of the Gedächtniskirche cuts into the red sky."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-08-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Gedächtniskirche Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-08-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Gedächtniskirche Classic T-shirt in Black in Charlottenburg-Wilmersdorf (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-08-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-08-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
