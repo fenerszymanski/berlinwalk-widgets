@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-21T04:34:44.783Z",
+  "updatedAt": "2026-12-21T12:48:06.291Z",
   "source": "Wix Blog API",
-  "totalPosts": 508,
+  "totalPosts": 509,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Hinterhaus Berlin: What VH, SF and HH in a Flat Listing Mean for Light and Rent",
+      "slug": "hinterhaus-berlin",
+      "path": "/post/hinterhaus-berlin",
+      "url": "https://www.berlinwalk.com/post/hinterhaus-berlin",
+      "excerpt": "Hinterhaus Berlin flats explained: what VH, SF, QG and HH mean in a listing, how much light a courtyard flat gets and how the wing counts in the Mietspiegel.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-21T09:44:35.755Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_57f5df467afc45dd9bc4e58030069c78~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-kulmerstrasse-20a-rear-building.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_57f5df467afc45dd9bc4e58030069c78~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-kulmerstrasse-20a-rear-building.jpg",
+      "alt": "A symmetrical six-storey rear building in yellow and red brick, seen across a courtyard with a bare tree on the left.",
+      "relatedToolSlug": "berlin-courtyard-light-check"
+    },
     {
       "title": "Shows in Berlin: Which Evening Works If You Don't Speak German",
       "slug": "shows-in-berlin",

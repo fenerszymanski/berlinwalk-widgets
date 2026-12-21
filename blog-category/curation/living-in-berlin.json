@@ -608,6 +608,15 @@
       "figure": "69",
       "line": "streets and squares were renamed in East Berlin in May 1951 alone, and three more Berlin streets got new names in 2025 and 2026.",
       "tool": "berlin-street-name-timeline"
+    },
+    "hinterhaus-berlin": {
+      "shelf": "wohnung",
+      "figure": "5.34 m",
+      "line": "was all the courtyard an 1853 block had to leave, which is why a first-floor side-wing flat never sees the December sun.",
+      "term": "Seitenflügel",
+      "gloss": "The side wing behind the front house. In a listing it is SF, and the Mietspiegel 2026 checklist counts a flat in a side wing or cross building of a dense block as a minus.",
+      "termCta": "How much sun your window gets",
+      "tool": "berlin-courtyard-light-check"
     }
   }
 }
