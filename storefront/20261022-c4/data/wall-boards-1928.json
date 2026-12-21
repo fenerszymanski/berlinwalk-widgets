@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "aluminium": {
+    "wixProductId": "7729e0cc-689f-46e9-b007-8dff80105a09",
+    "prices": {
+      "30 x 40 cm": 89.9,
+      "45 x 60 cm": 119.9
+    }
+  },
+  "acrylic": {
+    "wixProductId": "aa27c641-bd23-467d-985b-727db81903bc",
+    "prices": {
+      "30 x 40 cm": 109.9,
+      "45 x 60 cm": 149.9
+    }
+  }
+}

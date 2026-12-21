@@ -23,6 +23,7 @@ export function routeFor(product,selection={},config){
  if(product.id==='berlin-street-sign'||product.wixProductId==='47769d05-a3fa-4e22-8b0b-ae9cd3cc67e3')return 'gelato-metal';
  if(product.id==='dein-berlin-2027'||/calendar/i.test(product.typeLine||''))return 'gelato-calendar';
  if(personal){const format=selection.format||(/canvas/.test(product.id)?'canvas':/framed/.test(product.id)?'framed':'poster'),paper=selection.Paper||'Premium Matte',size=String(selection.Size||'30x40').replace(/\s|cm/g,'').replace('×','x');
+  if(product.id==='ys'&&(format==='aluminium'||format==='acrylic'))return (selection.wallBoardsEnabled||config.wallBoardsEnabled)?(format==='aluminium'?'gelato-metal':'gelato-acrylic'):undefined;
   if(config.posterflowEnabled&&!selection.homes&&((format==='poster'&&['Classic Matte','Premium Matte','Premium Semi-Gloss','Classic Semi-Gloss'].includes(paper))||(format==='framed'&&size==='30x40'&&paper==='Premium Matte'&&['Black','White','Natural wood'].includes(selection.Frame||'Black'))))return format==='poster'?'posterflow-poster':'posterflow-frame';
   return format==='poster'?'gelato-poster':'gelato-mounted';
  }
@@ -52,7 +53,7 @@ export function estimate(product,selection,config,now=new Date()){
  const latest=r.productionShippingCalendarDays?deliveryDay(addCalendarDays(quotedApproval,phase[1]),r.bufferBusinessDays):addBusinessDays(start,approval+phase[1]+r.bufferBusinessDays);
  const c=config.christmas,gelato=route.startsWith('gelato'),processing=addBusinessDays(start,approval),limit=gelato?c.gelatoLatestArrival:c.posterflowLatestArrival;
  // Framed and canvas prints carry their own published order-by date (page text and gift guide), whichever provider makes them.
- const mounted=route==='gelato-mounted'||route==='posterflow-frame';
+ const mounted=route==='gelato-mounted'||route==='posterflow-frame'||route==='gelato-acrylic'||(route==='gelato-metal'&&product.id==='ys');
  const christmas=Number(date.slice(0,4))===c.year&&latest<=limit&&(!gelato||processing<=c.gelatoOrderBy)&&(product.id!=='dein-berlin-2027'||date<='2026-12-10')&&(!mounted||!c.mountedOrderBy||date<=c.mountedOrderBy);
  return {route,earliest,latest,personal,christmas,approval,provider:r.provider};
 }

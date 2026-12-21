@@ -629,10 +629,25 @@ const MOUNTED_TEXT = {
   "Natural wood frame": "Naturholzrahmen",
   "Premium Matte paper": "Premium-Matte-Papier",
   "Fine Art paper": "Fine-Art-Papier",
-  "The Poster option is unframed. Framed includes a wooden frame with acrylic glass and a hanging kit. Canvas is stretched over a 2 cm wooden frame and ready to hang.": "Die Option Poster kommt ohne Rahmen. Gerahmt enthält einen Holzrahmen mit Acrylglas und Aufhänger. Die Leinwand ist über einen 2 cm Holzrahmen gespannt und fertig zum Aufhängen."
+  "The Poster option is unframed. Framed includes a wooden frame with acrylic glass and a hanging kit. Canvas is stretched over a 2 cm wooden frame and ready to hang.": "Die Option Poster kommt ohne Rahmen. Gerahmt enthält einen Holzrahmen mit Acrylglas und Aufhänger. Die Leinwand ist über einen 2 cm Holzrahmen gespannt und fertig zum Aufhängen.",
+  "Alu-Dibond": "Alu-Dibond",
+  "Acrylic": "Acrylglas",
+  "Alu-Dibond print": "Alu-Dibond-Druck",
+  "Acrylic glass print": "Acrylglas-Druck",
+  "Printed directly on 3 mm white-coated aluminium composite (Alu-Dibond), matte finish. Hanging hardware included; exact type varies by local printing partner.": "Direkt auf 3 mm weiß beschichtetes Aluminium-Verbundmaterial (Alu-Dibond) gedruckt, matte Oberfläche. Aufhängung inklusive; die genaue Ausführung hängt vom lokalen Druckpartner ab.",
+  "Printed behind 4 mm clear acrylic glass for extra depth. Pre-drilled corners with a complimentary 4-screw standoff kit included.": "Hinter 4 mm klarem Acrylglas für mehr Tiefe gedruckt. Vorgebohrte Ecken mit kostenlosem 4-Schrauben-Abstandshalter-Set inklusive.",
+  "Free delivery to Germany, the EU, the UK and the US. Exact days at checkout. Each print is made to order after I check your spot.": "Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA. Die genauen Tage siehst du an der Kasse. Jeder Druck wird erst gefertigt, nachdem ich deinen Ausschnitt geprüft habe.",
+  "Delivery estimate shown above": "Lieferzeitraum siehe oben",
+  "Example view. Schematic illustration; your print shows the address you choose.": "Beispielansicht. Schematische Darstellung; dein Druck zeigt die Adresse, die du auswählst.",
+  "Illustrated Alu-Dibond print front": "Schematische Vorschau des Alu-Dibond-Drucks von vorn",
+  "Illustrated Alu-Dibond print with a 3 mm edge": "Schematische Vorschau des Alu-Dibond-Drucks mit 3 mm Kante",
+  "Illustrated acrylic glass print front": "Schematische Vorschau des Acrylglas-Drucks von vorn",
+  "Illustrated acrylic glass print with a 4 mm edge": "Schematische Vorschau des Acrylglas-Drucks mit 4 mm Kante",
+  "Your Berlin Street in 1928, Alu-Dibond print": "Deine Berliner Straße um 1928, Alu-Dibond-Druck",
+  "Your Berlin Street in 1928, Acrylic glass print": "Deine Berliner Straße um 1928, Acrylglas-Druck"
 };
 for(const [en,de] of Object.entries(MOUNTED_TEXT)){TEXT.set(en,de);ATTRS.set(en,de);}
-PATTERNS.unshift([/^(?:Framed print|Canvas print|30 x 40 cm|45 x 60 cm) · .*(?:frame|paper|€|cm).*$/, value=>value.split(' · ').map(part=>TEXT.get(part)||part).join(' · ')]);
+PATTERNS.unshift([/^(?:Framed print|Canvas print|Alu-Dibond print|Acrylic glass print|30 x 40 cm|45 x 60 cm) · .*(?:frame|paper|€|cm).*$/, value=>value.split(' · ').map(part=>TEXT.get(part)||part).join(' · ')]);
 // German shop home and category pages (/de/..., 11 Nov 2026): shop words and short card lines. Product names stay; products in English say so.
 for (const [en, de] of [
   ['Berlin posters, personalised prints, personal newspapers, audio walks and guides.', 'Berlin-Poster, personalisierte Drucke, persönliche Zeitungen, Audio-Spaziergänge und Reiseführer.'],

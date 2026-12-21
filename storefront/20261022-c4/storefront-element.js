@@ -69,6 +69,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 21 Dec 2026: Gelato wall boards (Alu-Dibond & Acrylic, switch OFF in data/wall-boards-1928.json).
+    if(['street-configurator.js','storefront.css','ys-de.js','store-extras.js','delivery-engine.mjs','design2.js'].includes(value))return new URL(value+'?v=wall-boards-20261221-v1',base).href;
     // 21 Dec 2026: 3-paper ladder (Matte, Semi-Gloss, Museum-Quality Matte) + DE Museum Gelato delivery wording.
     if(['street-configurator.js','street-configurator-1979.js','street-configurator-house.js','homes-configurator.js','de-product-assistant.js','ys-de.js','design2.js'].includes(value))return new URL(value+'?v=ys-paper-ladder-20261221-v1',base).href;
     if(['design2.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/sized-media.json','data/de-store.json'].includes(value))return new URL(value+'?v=landmarks-black-20261221-v2',base).href;
@@ -406,6 +408,8 @@
   // Three data-file switches of 29 Nov 2026 (data/mail-1979.json, data/era3.json, data/addfile.json, each {"on": true}), read once per document with cache "no-cache".
   // Missing, unreadable or anything but true = off. The designers get the answer as api.sw and repaint through api.swPaint().
   const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, flow1979: false, flowHouse: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
+  const YS_WALL_SW = {enabled: false, cfg: null};   // 21 Dec 2026: wall boards switch (data/wall-boards-1928.json)
+  let ysWallSwAsked = false;
   // Search count line (30 Nov 2026, Yusuf: "ikisine de her yere koyalim"): "Over 8,300 addresses searched so far." under the search box of the 1928 and 1979 pages (and, above 50, the sheets ordered).
   // Switch data/search-count.json (missing, unreadable or anything but true = off, no request is made), read once per document with cache "no-cache", then ONE plain GET of the floored numbers
   // from the content app (the server holds the gates: 1979 stays hidden below 100 searches, sold below 51). No answer within 4 s, an error or null: nothing is shown, nothing is retried.
@@ -1107,7 +1111,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-zero-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=ys-paper-ladder-20261221-v1','design2-catalog.js?v=brandenburger-tor-digital-20261220-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=wall-boards-20261221-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=wall-boards-20261221-v1','design2-catalog.js?v=brandenburger-tor-digital-20261220-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-paper-ladder-20261221-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1834,16 +1838,19 @@
       // Fetched early for the loading view only: a failure there is not a failure of the page (the context asks again, and fails properly, once Wix has answered).
       return early&&!this.ysIs1979()?this.ysLoad1979.catch(()=>{}):this.ysLoad1979;
     }
-    productAlias() {return this.context.mode==='product'?PRODUCT_VIEW_ALIASES[this.context.productId]||null:null;}
+    productAlias() {if(this.context.mode!=='product')return null;if(PRODUCT_VIEW_ALIASES[this.context.productId])return PRODUCT_VIEW_ALIASES[this.context.productId];if(YS_WALL_SW.enabled===true){for(const fmt of ['aluminium','acrylic']){const id=YS_WALL_SW.cfg?.[fmt]?.wixProductId;if(id&&id===this.context.productId)return {productId:'8aaf5412-7f21-42c7-acfb-85dd8417d68c',format:fmt};}}return null;}
     productViewId() {return this.productAlias()?.productId||this.context.productId;}
-    ysEntryAvailable() {const f=this.productAlias()?.format;return f==='digital'?!!this.ysDigitalNative():['framed','canvas'].includes(f)?!!this.ysMountedNative(f):true;}
+    ysWallBoardId(format) {return YS_WALL_SW.enabled===true?(YS_WALL_SW.cfg?.[format]?.wixProductId||null):null;}
+    ysWallIds() {return YS_WALL_SW.enabled===true?{aluminium:YS_WALL_SW.cfg?.aluminium?.wixProductId||null,acrylic:YS_WALL_SW.cfg?.acrylic?.wixProductId||null}:null;}
+    ysEntryAvailable() {const f=this.productAlias()?.format;return f==='digital'?!!this.ysDigitalNative():['framed','canvas','aluminium','acrylic'].includes(f)?!!this.ysMountedNative(f):true;}
     ysMountedNative(format) {
-      const id=format==='framed'?this.ysMod?.YS_FRAMED_ID:this.ysMod?.YS_CANVAS_ID;
+      const id=format==='framed'?this.ysMod?.YS_FRAMED_ID:format==='canvas'?this.ysMod?.YS_CANVAS_ID:(format==='aluminium'||format==='acrylic')?this.ysWallBoardId(format):null;
+      if(!id)return null;
       const native=this.catalogue?.products?.find(row=>row.productId===id),price=native?.discountedPrice??native?.price;
       return native&&native.inStock===true&&Number.isFinite(price)&&price>=0?native:null;
     }
     ysVariant(state) {
-      const id=this.ysMod.ysProductId(state),native=this.catalogue?.products?.find(row=>row.productId===id),choices=this.ysMod.ysChoices(state);
+      const id=this.ysMod.ysProductId(state,this.ysWallIds()),native=this.catalogue?.products?.find(row=>row.productId===id),choices=this.ysMod.ysChoices(state);
       return (native?.variants||[]).find(row=>row.visible===true&&row.inStock===true&&Number.isFinite(row.price)&&Object.keys(row.choices||{}).length===Object.keys(choices).length&&Object.keys(choices).every(key=>row.choices[key]===choices[key]));
     }
     // 27 Nov 2026: the Homes file price came from a fixed 24.9; it follows Wix now (Black Friday half price), 24.9 only as fallback.
@@ -2364,7 +2371,7 @@
       this.ysApi=this.ysApi||{busy:()=>this.busy||this.uncertain,track:step=>{try{this.funnel?.houseStep?.(step,YSHOUSE);}catch(e){}}};
       this.ysApi.variants=!!this.catalogue?.products?.find(row=>row.productId===this.ysMod.YS_PRODUCT_ID)?.requiresOptions;
       const digital=this.ysDigitalNative();this.ysApi.digital=!!digital;this.ysApi.digitalPrice=digital?.price??null;
-      this.ysApi.framed=false;this.ysApi.canvas=false;
+      this.ysApi.framed=false;this.ysApi.canvas=false;this.ysApi.aluminium=false;this.ysApi.acrylic=false;this.ysApi.wallBoardsEnabled=false;
       this.ysApi.dry=!!YSHOUSE.dry;   // (not written as a comparison: the publisher's secret scan read "api...=...===true" as a key, 1979 incident of 22 Nov)
       this.ysApi.variantPrice=state=>this.ysVariant(state)?.price??this.ysMod.ysPrice(state);
       this.ysApi.priceHtml=(amount,state)=>{const id=this.ysMod.ysProductId(state),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
@@ -2421,12 +2428,19 @@
       this.ysApi.addressListEnabled=!p1979;
       this.ysApi.sw=YS_SW;this.ysApi.searchCount=YS_COUNT;this.ysApi.plain1928=!p1979&&!this.productAlias()&&!(Number(this.ys?.homesCount)>1);   // 29 Nov 2026 switches; plain1928 = the plain single-home 1928 page (desktop era panel)
       this.ysSwitches();
+      if(!p1979)this.ysWallBoardsSwitch();
       this.ysApi.addressListGerman=this.campaignGerman();
       this.ysApi.variants=!!this.catalogue?.products?.find(row=>row.productId===this.ysMod.YS_PRODUCT_ID)?.requiresOptions;
       const digital=this.ysDigitalNative();this.ysApi.digital=!!digital;this.ysApi.digitalPrice=Number(this.ys.homesCount)>1?this.ysHomesDigitalPrice():(digital?.price??null);
       this.ysApi.framed=!!this.ysMountedNative('framed');this.ysApi.canvas=!!this.ysMountedNative('canvas');
+      const wallOn=!p1979&&YS_WALL_SW.enabled===true;
+      this.ysApi.wallBoardsEnabled=wallOn;
+      this.ysApi.aluminium=wallOn&&!!this.ysMountedNative('aluminium');
+      this.ysApi.acrylic=wallOn&&!!this.ysMountedNative('acrylic');
+      this.ysApi.wallBoardIds=wallOn?this.ysWallIds():null;
+      this.ysApi.wallBoardPrices=wallOn?{aluminium:YS_WALL_SW.cfg?.aluminium?.prices||null,acrylic:YS_WALL_SW.cfg?.acrylic?.prices||null}:null;
       this.ysApi.variantPrice=state=>{if(Number(state.homesCount)>1)return this.ysMod.ysPrice(state);return this.ysVariant(state)?.price??(this.ysMod.ysMounted(state)?null:this.ysMod.ysPrice(state));};
-      this.ysApi.priceHtml=(amount,state)=>{if(Number(state.homesCount)>1)return money('EUR',amount);const id=this.ysMod.ysProductId(state),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
+      this.ysApi.priceHtml=(amount,state)=>{if(Number(state.homesCount)>1)return money('EUR',amount);const id=this.ysMod.ysProductId(state,this.ysWallIds()),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
       this.ysApi.remount=()=>this.render();
       this.ysApi.multiPaused=this.bfActive();
       this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
@@ -2487,6 +2501,16 @@
         for(const store of new Set([this,document.querySelector('bw-storefront')])){for(const api of [store?.ysApi1928,store?.ysApi1979]){try{api?.swPaint?.();}catch(e){}}}
       });
     }
+    ysWallBoardsSwitch() {
+      if(ysWallSwAsked)return;
+      ysWallSwAsked=true;
+      dataTools.then(({readStoreJson})=>readStoreJson(asset('data/wall-boards-1928.json'),{cache:'no-cache'})).then(file=>{
+        const on=file?.enabled===true;
+        const changed=on&&YS_WALL_SW.enabled!==true;
+        YS_WALL_SW.enabled=on;YS_WALL_SW.cfg=on?{enabled:true,aluminium:file.aluminium||null,acrylic:file.acrylic||null}:null;
+        if(changed){try{for(const store of new Set([this,document.querySelector('bw-storefront')])){if(!store?.ysIs1979?.()&&!store?.ysIsHouse?.()&&store?.context?.mode==='product'&&store?.ysMod?.YS_PRODUCT_ID&&store.productViewId?.()===store.ysMod.YS_PRODUCT_ID)store.render();}}catch(e){}}
+      },()=>{YS_WALL_SW.enabled=false;YS_WALL_SW.cfg=null;});
+    }
     // The digital file to add next to the print (the confirm-step box of 29 Nov 2026, street-configurator.js addFileWanted): its product id, or '' when the box is not ticked or cannot be offered.
     ysAddFileId() {
       try{const m=this.ysMod;return m?.addFileWanted?.(this.ys,this.ysApi)?m.ysProductId({...this.ys,format:'digital'}):'';}catch(e){return '';}
@@ -2502,10 +2526,12 @@
     ysLineSpec(line,product) {
       if(this.signMod&&line.productId===this.signMod.SIGN_ID)return this.signMod.signSummary(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),this.cartGerman());
       if(line.productId===CALENDAR_PRODUCT_ID)return this.calendarMod?this.calendarMod.calendarSummary(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),this.cartGerman()):'';
+      const aluId=this.ysWallBoardId?.('aluminium'),acrId=this.ysWallBoardId?.('acrylic');
+      const alu=!!aluId&&line.productId===aluId,acr=!!acrId&&line.productId===acrId;
       const framed=line.productId===this.ysMod?.YS_FRAMED_ID||line.productId===YS1979.framedId,canvas=line.productId===this.ysMod?.YS_CANVAS_ID||line.productId===YS1979.canvasId;
-      if(!framed&&!canvas)return product?.typeLine||line.itemType||'';
+      if(!framed&&!canvas&&!alu&&!acr)return product?.typeLine||line.itemType||'';
       const choices=Object.fromEntries((line.customText||[]).filter(f=>['Size','Frame','Paper'].includes(f.title)).map(f=>[f.title,f.value]));
-      return [framed?'Framed print':'Canvas print',choices.Size,...(framed?[choices.Frame&&choices.Frame+' frame',choices.Paper&&choices.Paper+' paper']:[])].filter(Boolean).join(' · ');
+      return [framed?'Framed print':canvas?'Canvas print':alu?'Alu-Dibond print':'Acrylic glass print',choices.Size,...(framed?[choices.Frame&&choices.Frame+' frame',choices.Paper&&choices.Paper+' paper']:[])].filter(Boolean).join(' · ');
     }
     // House poster cart line (30 Nov 2026): the map text ("Map point ...//Title:X|Area:Y//Line:Z//Lang:de//Res:D1//Ref:...") is never shown raw. DISPLAY ONLY; what goes to Wix is unchanged. The cart page does not load the house module, so this reads the three visible parts itself.
     isHouseLine(line) {return !!YSHOUSE.posterId&&(line.productId===YSHOUSE.posterId||line.productId===YSHOUSE.digitalId);}
@@ -2545,7 +2571,7 @@
       const base=this.ysMod1928, parsed=details&&base?.parsePrintDetails(String(details.value));
       if(!parsed)return fields.map(raw).join('');
       const is1979=this.isYs1979Line(line);
-      const isMountedLine=line.productId===base?.YS_FRAMED_ID||line.productId===base?.YS_CANVAS_ID||(typeof YS1979!=='undefined'&&(line.productId===YS1979.framedId||line.productId===YS1979.canvasId));
+      const isMountedLine=line.productId===base?.YS_FRAMED_ID||line.productId===base?.YS_CANVAS_ID||(!!this.ysWallBoardId?.('aluminium')&&line.productId===this.ysWallBoardId('aluminium'))||(!!this.ysWallBoardId?.('acrylic')&&line.productId===this.ysWallBoardId('acrylic'))||(typeof YS1979!=='undefined'&&(line.productId===YS1979.framedId||line.productId===YS1979.canvasId));
       if(!is1979&&this.cartGerman?.())optionLabels=germanLabels;
       if(is1979&&!this.ysMod1979&&!this.ysLoad1979){
         this.ensureYs1979(false,true).then(()=>{if(this.isConnected)this.render();},()=>{});
@@ -2601,7 +2627,7 @@
     // the cart takes the saving off by itself (coupons + backend). Poster and digital file only (framed and canvas do not count, so the line is hidden there, as the box is), nothing while a sale window pauses the saving.
     ysMultiLineHtml() {
       if(this.bfActive())return '';
-      const mounted=this.ys?this.ysMod?.ysMounted?.(this.ys)===true:['framed','canvas'].includes(this.productAlias()?.format);
+      const mounted=this.ys?this.ysMod?.ysMounted?.(this.ys)===true:['framed','canvas'].includes(this.productAlias()?.format)||['aluminium','acrylic'].includes(this.productAlias()?.format);
       return `<p class="ys-multi-line" data-ys-multi-line${mounted?' hidden':''}>2 prints 10% off · 3 or more 15%. Taken off in the cart.</p>`;
     }
     ysMultiHtml() {
@@ -3760,7 +3786,7 @@
       try {
         if(action==='refresh')await this.request('get');
         if(action==='gift-add'){const offer=this.gift?.giftGateOpen()?this.giftOffersAll().find(item=>item.kind===button.dataset.giftKind):null;if(!offer)throw Error('CART_ITEMS_UNAVAILABLE');await this.request('add',{productId:offer.id,quantity:1});this.measure('added',{wixProductId:offer.id,name:offer.info.name,priceCents:Math.round(offer.price*100),currency:offer.row.currency},1);this.lastAddedId=offer.id;this.notice='Added to your cart';this.render();this.afterYsAdd(true);}
-        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';await this.request('add',digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:copies,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)});this.lastAddedId=id;let fileFailed=false;if(fileId){try{await this.request('add',{productId:fileId,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)});}catch(error){fileFailed=true;}}try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(this.ysApi.digitalPrice*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(this.ysApi.variantPrice(this.ys)*100)},copies);this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';if(this.ys)this.ys.copyIntent=null;this.render();this.afterYsAdd(false,intent);}
+        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys,this.ysWallIds()),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';await this.request('add',digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:copies,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)});this.lastAddedId=id;let fileFailed=false;if(fileId){try{await this.request('add',{productId:fileId,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)});}catch(error){fileFailed=true;}}try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(this.ysApi.digitalPrice*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(this.ysApi.variantPrice(this.ys)*100)},copies);this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';if(this.ys)this.ys.copyIntent=null;this.render();this.afterYsAdd(false,intent);}
 
         if(action==='poster-add'){
           const product=this.model.products.find(p=>p.wixProductId===button.dataset.product);

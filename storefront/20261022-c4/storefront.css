@@ -572,6 +572,8 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 .ys-stage[data-format="framed"][data-frame="Natural wood"]{--frame-colour:#be9869}
 .ys-stage[data-format="framed"] .ys-sheet{outline:calc(79.2cqw * var(--frame-ratio,.04)) solid var(--frame-colour);box-shadow:0 12px 24px #123d1826}
 .ys-stage[data-format="canvas"] .ys-sheet{box-shadow:6px 0 0 var(--print-bg,#fff),7px 1px 0 #b8b7b0,10px 10px 18px #123d1826}
+.ys-stage[data-format="aluminium"] .ys-sheet{box-shadow:2px 0 0 #d5d7da,3px 0 0 #26292e,4px 0 0 #d5d7da,8px 10px 18px #123d1824}
+.ys-stage[data-format="acrylic"] .ys-sheet{box-shadow:0 0 0 2px #dce7ea,3px 0 0 #bdd1d8,4px 1px 0 #95b1bb,10px 12px 22px #123d182b}
 .ys-mockups{padding:12px 0}
 .ys-mockups p{font-size:13px;color:var(--muted)}
 .ys-mockups [data-ys-picture]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1573,6 +1575,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-format,:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-variant{margin:0 0 8px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-format>.ys-label,:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-variant>.ys-label:not([data-ys="paperlabel"]){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-formats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-formats[data-ys-formats="6"],:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-formats[data-ys-formats="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-formats .ys-size{align-items:center;justify-content:center;min-height:44px;padding:6px 4px;font-size:13px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-variant .ys-sizes{margin:0;gap:6px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .ys-variant .ys-size{min-height:44px;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;font-size:14px}
@@ -1586,13 +1589,14 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count [role=radiogroup]{gap:6px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count button{min-height:44px;padding:6px 4px;font-size:13px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-panel .homes-count p{display:none}
-:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="digital"] .bw-panel [data-ys="variant"],:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="digital"] .bw-panel .bw-paperline,:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="canvas"] .bw-panel .bw-paperline{display:none}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="digital"] .bw-panel [data-ys="variant"],:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="digital"] .bw-panel .bw-paperline,:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="canvas"] .bw-panel .bw-paperline,:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="aluminium"] .bw-panel .bw-paperline,:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-fmt="acrylic"] .bw-panel .bw-paperline{display:none}
 /* design2's own selects and the Customise fold are replaced by the panels */
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .buy-box .ys-optform{display:none}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .buy-box{margin:0;padding:10px 16px 0;width:100%}
 /* the mail line and the share row. 16 Dec 2026: the plain 1928 page paints the mail form open from the start (data-ys-mail="open" always), so the cream "Email my free preview" pill under the add button is no longer keyed on a closed form: it looks as before and a tap on it takes the shopper to the open form */
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .buy-row:has(.bw-preview-link){flex-wrap:wrap;row-gap:4px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"]:not([data-ys-fmt="canvas"]):not([data-ys-fmt="framed"]) .buy-row .bw-preview-link{display:flex;align-items:center;justify-content:center;flex:0 0 100%;gap:8px;min-height:44px;background:var(--cream,#faf9f5);border:1px solid var(--line,#d8d8d0);border-radius:24px;text-decoration:none;font-size:14px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"]:is([data-ys-fmt="aluminium"],[data-ys-fmt="acrylic"]) .buy-row .bw-preview-link{display:none}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .buy-row .bw-preview-link::before{content:'';width:17px;height:13px;border:1.5px solid currentColor;border-radius:3px;box-sizing:border-box;background:linear-gradient(34deg,transparent 45%,currentColor 46% 55%,transparent 56%) left top/52% 7px no-repeat,linear-gradient(-34deg,transparent 45%,currentColor 46% 55%,transparent 56%) right top/52% 7px no-repeat}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .buy-row .bw-preview-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"] .ys-visual{display:flex;flex-direction:column}
