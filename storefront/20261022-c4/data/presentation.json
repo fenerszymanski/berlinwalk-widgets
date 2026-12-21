@@ -25985,5 +25985,222 @@
         }
       }
     }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "shirt-oberbaumbruecke-classic",
+    "name": "Oberbaumbrücke Classic T-shirt",
+    "wixProductId": "4f7f5ff8-b50c-4386-b0fb-41ef8596a58a",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-09-classic-black-garmentPreview.jpg",
+    "alt": "Oberbaumbrücke Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-09-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain."
+      },
+      {
+        "image": "landmark-09-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Oberbaumbrücke Classic T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die beiden Backsteintürme der Oberbaumbrücke markieren den Übergang zwischen Kreuzberg und Friedrichshain.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-09-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-09-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Oberbaumbrücke Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-09-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Oberbaumbrücke Classic T-shirt in Black in Friedrichshain-Kreuzberg (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-09-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-09-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-rotes-rathaus-classic",
+    "name": "Rotes Rathaus Classic T-shirt",
+    "wixProductId": "913a5946-94b3-4424-9030-32b9d14de174",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-10-classic-black-garmentPreview.jpg",
+    "alt": "Rotes Rathaus Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The clock tower of the Rotes Rathaus stands above rows of arched windows.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-10-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+      },
+      {
+        "image": "landmark-10-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Rotes Rathaus Classic T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The clock tower of the Rotes Rathaus stands above rows of arched windows.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über den Bogenfenstern des Roten Rathauses erhebt sich der Uhrturm.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-10-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-10-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rotes Rathaus Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-10-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rotes Rathaus Classic T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-10-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-10-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-rotes-rathaus-premium",
+    "name": "Rotes Rathaus Premium T-shirt",
+    "wixProductId": "34e9d64e-1411-46a6-924d-563ef6e02c91",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "landmark-10-premium-black-garmentPreview.jpg",
+    "alt": "Rotes Rathaus Premium T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The clock tower of the Rotes Rathaus stands above rows of arched windows.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "landmark-10-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+      },
+      {
+        "image": "landmark-10-premium-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Rotes Rathaus Premium T-shirt in Black in Mitte (AI model visualization).",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The clock tower of the Rotes Rathaus stands above rows of arched windows.</p><p>Red, black and cream front print on a black T-shirt. Plain back.</p><p>Bella+Canvas 3001. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über den Bogenfenstern des Roten Rathauses erhebt sich der Uhrturm.</p><p>Frontdruck in Rot, Schwarz und Creme auf einem schwarzen T-Shirt. Unbedruckte Rückseite.</p><p>Bella+Canvas 3001. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "landmark-10-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "landmark-10-premium-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rotes Rathaus Premium T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "landmark-10-premium-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rotes Rathaus Premium T-shirt in Black in Mitte (AI model visualization).",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "landmark-10-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "landmark-10-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
