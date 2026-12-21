@@ -1134,7 +1134,17 @@
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
-      if(name==='shop-catalogue') {this.catalogue=json(value);this.buildModel();}
+      if(name==='shop-catalogue') {
+        const next=json(value);
+        // The same reply arrives via both the request and a Wix attribute.
+        // Match the raw signature used in receive(), before variant filling.
+        if(this.context?.mode==='product'&&/^(?:\/de)?\/product-page\/[^/]+-t-shirt(?:-\d+)?\/?$/i.test(location.pathname)){
+          if(this.model&&this.catalogue&&this.catalogueSig&&
+             JSON.stringify([next,this.context,this.bfActive(),this.campaignConfig?.systems])===this.catalogueSig)return;
+          this.catalogueSig=null;
+        }
+        this.catalogue=next;this.buildModel();
+      }
       if(name==='shop-cart-response')this.receive(json(value));
       if(name==='shop-bridge-ready')this.start();
     }
@@ -1428,11 +1438,15 @@
     }
     buildModel() {
       if(!this.layer||!Array.isArray(this.catalogue?.products))return;
+      this.shirtPreviewModel=null;
       try{this.bf?.bfFillVariants?.(this.bfConfig,this.catalogue,this.catalogSnapshot);}catch{} // 27 Nov 2026: 1928 poster BF price (black-friday.js)
       try {
         const rows=this.catalogue.products.filter(row=>(row.productId!==CALENDAR_PRODUCT_ID||(row.visible!==false&&(CALENDAR_LISTED||this.context?.productId===CALENDAR_PRODUCT_ID||/dein-berlin-2027-personalised-wall-calendar/.test(location.pathname))))&&(!PRODUCT_VIEW_ALIASES[row.productId]||['framed','canvas'].includes(PRODUCT_VIEW_ALIASES[row.productId].format))&&!this.gift?.isGiftId(row.productId)).map(row=>this.nativeProductRow(row));
         const products=[...this.layer.adaptWixProducts(rows,this.presentation),...this.layer.adaptExternalProducts(this.external)];
-        products.sort((a,b)=>this.presentation.findIndex(item=>item.id===a.id)-this.presentation.findIndex(item=>item.id===b.id));
+        // Match findIndex, including duplicates and products outside presentation.
+        const ranks=new Map();
+        this.presentation.forEach((item,i)=>{if(!ranks.has(item.id))ranks.set(item.id,i);});
+        products.sort((a,b)=>(ranks.get(a.id)??-1)-(ranks.get(b.id)??-1));
         for(const product of products){if(this.isFreeExternal(product))continue;const c=this.campaign,ref=c?.entry(this.campaignConfig,product);if(product.source==='external'&&ref&&c.active(this.campaignConfig,c.systemOf(product))){product.priceCents=c.saleCents(Math.round(ref.price*100));}if(ref&&(product.source==='wix'?this.campaignNativeOn(product.wixProductId):c.active(this.campaignConfig,c.systemOf(product)))){const target=new URL(product.productUrl);target.searchParams.set('utm_source','store');target.searchParams.set('utm_campaign','gift-week-202611');target.searchParams.set('utm_content','store-card-'+product.id);product.productUrl=target.href;}}
         this.model=this.layer.createCatalogModel(products,this.definitions);
         for(const product of this.model.products){const native=this.catalogue.products.find(row=>row.productId===product.wixProductId);product.priceLabel=this.isFreeExternal(product)?(this.campaignGerman()?'Kostenlos':'Free'):money(native?native.currency:product.currency,product.priceCents/100);if(!this.isFreeExternal(product)&&(((product.wixProductId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||native?.posterOptions)&&native?.requiresOptions)||product.priceFrom))product.priceLabel='From '+product.priceLabel;}
@@ -2900,12 +2914,29 @@
     previewModel() {
       if(this.catalogue)return this.model;
       if(!this.snapshotUsable())return null;
-      return this.snapshotModel(this.snapshotRows());
+      const source=this.snapshotRows();
+      // The first T-shirt render and each size choice ask for this same
+      // read-only preview several times. Recheck freshness on every lookup.
+      // Keep choices on the element, never treat a preview as a live model.
+      if(!source||this.campaignConfig||this.bfConfig||source!==this.catalogSnapshot?.products||
+         this.context?.mode!=='product'||!this.context.productId||
+         !/^(?:\/de)?\/product-page\/[^/]+-t-shirt(?:-\d+)?\/?$/i.test(location.pathname))
+        return this.snapshotModel(source);
+      const key=[this.mount,location.pathname,this.context.productId,this.catalogSnapshot,source,
+        this.catalogSnapshot.generatedAt,this.layer,this.presentation,this.bindings,this.external,this.definitions,this.gift];
+      const cached=this.shirtPreviewModel;
+      if(cached&&key.every((entry,i)=>cached.key[i]===entry))return cached.model;
+      const model=this.snapshotModel(source);
+      this.shirtPreviewModel={key,model};
+      return model;
     }
     snapshotModel(source) {
       const rows=source.filter(p=>p.visible&&(!PRODUCT_VIEW_ALIASES[p.productId]||['framed','canvas'].includes(PRODUCT_VIEW_ALIASES[p.productId].format))&&!this.gift?.isGiftId(p.productId)).map(row=>this.nativeProductRow(row));
       const products=[...this.layer.adaptWixProducts(rows,this.presentation),...this.layer.adaptExternalProducts(this.external)];
-      products.sort((a,b)=>this.presentation.findIndex(item=>item.id===a.id)-this.presentation.findIndex(item=>item.id===b.id));
+      // Match findIndex, including duplicates and products outside presentation.
+      const ranks=new Map();
+      this.presentation.forEach((item,i)=>{if(!ranks.has(item.id))ranks.set(item.id,i);});
+      products.sort((a,b)=>(ranks.get(a.id)??-1)-(ranks.get(b.id)??-1));
       for(const p of products){if(this.isFreeExternal(p))continue;const ref=this.campaign.entry(this.campaignConfig,p);if(p.source==='external'&&ref&&this.campaign.active(this.campaignConfig,this.campaign.systemOf(p)))p.priceCents=this.campaign.saleCents(Math.round(ref.price*100));}
       return this.layer.createCatalogModel(products,this.definitions);
     }
