@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-zero-20261219-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-capture-20261221-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-paper-ladder-20261221-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=brandenburger-tor-digital-20261220-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';

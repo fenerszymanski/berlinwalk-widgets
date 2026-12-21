@@ -441,7 +441,7 @@ const ZOOM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5"
 // Everything a house page needs from the street module (base = street-configurator.js) is taken from the object the storefront hands over, like the 1979 module does.
 // profile: the ids and addresses of this product. PLACEHOLDERS until step 7 (Wix products): while they are null every "add to cart" is a dry run.
 export function createYsHouse(base, profile) {
-  const {clean, inBerlin, utm33, fromUtm33, wmsUrl, euro, YS_SIZES, YS_PAPERS, ysSize, ysPaper, ysPrice, ysDigital, fromPhoton, placeLines, addressLabel, areaFrom, trustHtml, EDIT_TEXT_HTML} = base;
+  const {clean, inBerlin, utm33, fromUtm33, wmsUrl, euro, YS_SIZES, YS_PAPERS, ysSize, ysPaper, ysPaperLabel, ysPrice, ysDigital, fromPhoton, placeLines, addressLabel, areaFrom, trustHtml, EDIT_TEXT_HTML} = base;
   const {FLOW_TABS_HOUSE, FLOW_ADDR_HTML, flowTabsHtml, wireFlow, flowScrollToPoster} = base;
   const T = () => textFor(isGerman());
   const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer: fine)')?.matches ? 0 : 1];
@@ -566,7 +566,7 @@ export function createYsHouse(base, profile) {
             <span class="ys-label" id="ys-size-l">Size</span>
             <div class="ys-sizes" role="radiogroup" aria-labelledby="ys-size-l">${YS_SIZES.map(z => `<button type="button" role="radio" class="ys-size" data-ys-size="${esc(z)}" aria-checked="${z === ysSize(state)}">${esc(z)}<small data-ys-sizeprice="${esc(z)}"></small></button>`).join('')}</div>
             <label class="ys-label" for="ys-paper">Paper</label>
-            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${esc(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${esc(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${esc(ysPaperLabel(p, de))}</option>`).join('')}</select>
             <p class="ys-hint" data-ys="papernote">${esc(ysPaper(state).note || '')}</p>
           </div>
         </div>
@@ -605,13 +605,14 @@ export function createYsHouse(base, profile) {
       if (flow) host.dataset.ysFmt = ysDigital(state) ? 'digital' : 'poster';   // the phone flow's Size panel hides what the digital file has no use for (storefront.css)
       const optSummary = text => { $('optsummary').textContent = text; };
       host.querySelectorAll('[data-ys-format]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysFormat === (state.format || 'poster'))));
+      const isMuseumPoster = !ysDigital(state) && ysPaper(state).name === 'Museum-Quality Matte';
       if (hasQuickFormats) {
         quickFormats.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.ysQuickFormat === 'digital') === ysDigital(state))));
         $('quickprintsize').textContent = ysSize(state);
-        $('quickdelivery').textContent = ysDigital(state) ? 'Sent by email within 24 hours' : 'Delivery in Germany in 3 to 5 working days';
+        $('quickdelivery').textContent = ysDigital(state) ? 'Sent by email within 24 hours' : isMuseumPoster ? 'Delivery in Germany in 5 to 8 working days' : 'Delivery in Germany in 3 to 5 working days';
       }
       $('options').hidden = !api.variants || ysDigital(state); $('variant').hidden = $('options').hidden;
-      const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = ysDigital(state) ? 'Prints cleanly at 30 x 40 cm too. Nothing is shipped, so it works anywhere.' : 'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.';
+      const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = ysDigital(state) ? 'Prints cleanly at 30 x 40 cm too. Nothing is shipped, so it works anywhere.' : isMuseumPoster ? 'Arrives in 5 to 8 working days in Germany, 5 to 10 elsewhere. Frame not included.' : 'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.';
       const root = host.getRootNode().querySelectorAll ? host.getRootNode() : host, kind = ysDigital(state) ? 'digital' : 'poster';
       root.querySelectorAll('[data-ys-legal]').forEach(el => { el.hidden = el.dataset.ysLegal !== kind; });
       root.querySelectorAll('[data-ys-shipping]').forEach(el => { el.hidden = ysDigital(state); });
@@ -626,14 +627,14 @@ export function createYsHouse(base, profile) {
       } else if (!api.variants) {
         optSummary('Printed poster'); addButtons.forEach(b => { b.textContent = 'Add to cart'; });
       } else {
-        const paper = ysPaper(state), amount = currentPrice(state);
+        const paper = ysPaper(state), paperLabel = ysPaperLabel(paper, de), amount = currentPrice(state);
         host.querySelectorAll('[data-ys-size]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysSize === ysSize(state))));
         host.querySelectorAll('[data-ys-sizeprice]').forEach(el => { el.textContent = euro(currentPrice({...state, size: el.dataset.ysSizeprice})); });
         $('papernote').textContent = paper.note;
-        optSummary(`${ysSize(state)} · ${paper.name} · ${euro(amount)}`); showPrice(priceEl, amount);
-        const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paper.name}`;
+        optSummary(`${ysSize(state)} · ${paperLabel} · ${euro(amount)}`); showPrice(priceEl, amount);
+        const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paperLabel}`;
         addButtons.forEach(b => { b.textContent = `Add to cart · ${euro(amount)}`; });
-        $('quickspec').textContent = `${ysSize(state)} · ${paper.name}`;
+        $('quickspec').textContent = `${ysSize(state)} · ${paperLabel}`;
       }
       $('caption').textContent = captionFor(state, !!state.lat);
     }

@@ -220,6 +220,10 @@ const TEXT = new Map(Object.entries({
   'A bigger size or another paper: the recipient pays only the difference at checkout. Code and printable card by email, normally within the hour and no later than 24 hours. Valid until 31 December of the third year after purchase.': 'Größeres Format oder anderes Papier: Die beschenkte Person zahlt nur die Differenz. Code und druckbare Karte kommen per E-Mail, meist innerhalb einer Stunde, spätestens nach 24 Stunden. Gültig bis zum 31. Dezember des dritten Jahres nach dem Kauf.',
   'Secure card checkout': 'Sichere Kartenzahlung', '+ more cards': '+ weitere Karten',
   'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.': 'Kommt in Deutschland in 3 bis 5 Werktagen, anderswo in 4 bis 9. Ohne Rahmen.',
+  'Arrives in 5 to 8 working days in Germany, 5 to 10 elsewhere. Frame not included.': 'Kommt in Deutschland in 5 bis 8 Werktagen, anderswo in 5 bis 10. Ohne Rahmen.',
+  'Uncoated matte paper, crisp white finish.': 'Ungestrichenes mattes Papier, klarer Weißton.',
+  'Satin paper with a soft sheen.': 'Seidenmattes Papier mit sanftem Glanz.',
+  '250 g archival matte paper, warm off-white.': 'Archivfestes mattes Papier, 250 g, warm-weiß.',
   'Free delivery to Germany, the EU, the UK and the US. Usually 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.': 'Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA. Meist 3 bis 5 Werktage in Deutschland, anderswo 4 bis 9. Ohne Rahmen.',
   'Made for you, so no returns for a change of mind. Faulty prints replaced free.': 'Für dich angefertigt, daher kein Widerruf. Fehlerhafte Drucke werden kostenlos ersetzt.',
   'Digital file: you keep the 14-day withdrawal right.': 'Digitale Datei: Du behältst das 14-tägige Widerrufsrecht.', 'Terms': 'Bedingungen',
@@ -231,6 +235,7 @@ const TEXT = new Map(Object.entries({
   'Questions': 'Fragen', 'Something else? Write to': 'Noch etwas? Schreib an', '. I reply within a day.': '. Ich antworte innerhalb eines Tages.',
   'Which paper should I pick?': 'Welches Papier soll ich nehmen?',
   'Classic Matte (170 g) is the lightest and cheapest, Premium Matte (200 g) is smoother and whiter, Museum-Quality Matte (250 g) is archival and warm off-white. The semi-gloss papers have a soft sheen. For an old photograph I like matte best.': 'Classic Matte (170 g) ist am leichtesten und günstigsten, Premium Matte (200 g) glatter und weißer, Museum-Quality Matte (250 g) archivfest und warm-weiß. Die Semi-Gloss-Papiere glänzen leicht. Für ein altes Foto mag ich matt am liebsten.',
+  'Matte is crisp white, uncoated paper. Semi-Gloss has a soft satin sheen. Museum-Quality Matte is heavy 250 g warm off-white archival paper. For an old photograph I like matte best.': 'Matt ist klares, ungestrichenes weißes Papier. Seidenmatt hat einen sanften Glanz. Museum-Quality Matte ist festes, archivfestes 250-g-Papier in Warm-Weiß. Für ein altes Foto mag ich Matt am liebsten.',
   'Is a frame included?': 'Ist ein Rahmen dabei?',
   'What if the 1928 photo is blank at my spot?': 'Was, wenn das Foto von 1928 an meiner Stelle leer ist?', "The 1928 survey did not cover every corner of today's Berlin. The preview shows exactly what I print: if the top photo is blank, pick a place nearby.": 'Die Befliegung von 1928 deckte nicht jede Ecke des heutigen Berlins ab. Die Vorschau zeigt genau, was ich drucke. Ist das obere Foto leer, wähle einen Ort in der Nähe.',
   'Can I change the text after I order?': 'Kann ich den Text nach der Bestellung ändern?', 'Yes, until it goes to print. Write to me with your order number and the new text.': 'Ja, bis es in den Druck geht. Schreib mir deine Bestellnummer und den neuen Text.',
@@ -241,6 +246,7 @@ const TEXT = new Map(Object.entries({
   'The Store Terms and the Withdrawal notices are linked on this page.': 'Die AGB und die Widerrufsbelehrungen sind auf dieser Seite verlinkt.',
   'Withdrawal notice, terms and legal information': 'Widerrufsbelehrung, AGB und rechtliche Informationen',
 }));
+TEXT.set('The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany (5 to 8 for Museum-Quality Matte), 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU, nach UK und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland (5 bis 8 bei Museum-Quality Matte), 4 bis 7 in die meisten EU-Länder, nach UK und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
 TEXT.set('The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU, nach UK und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder, nach UK und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
 TEXT.set('Printed poster: made to order from your address and printed for you. Free delivery to Germany (usually 3 to 5 working days), most of the EU, the United Kingdom and the United States (4 to 7), and Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania (6 to 9).', 'Gedrucktes Poster: wird nach deiner Adresse für dich angefertigt. Kostenloser Versand nach Deutschland (meist 3 bis 5 Werktage), in die meisten EU-Länder, nach UK und in die USA (4 bis 7) sowie nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien (6 bis 9).');
 // Standard poster copy (5 Nov 2026). Berolina keeps its existing page unchanged.
@@ -582,6 +588,7 @@ for (const [en, de] of [
 ]) if (!TEXT.has(en)) TEXT.set(en, de);
 // 11 Kasım 2026: yeni biçimlerin bütün görünür metin ve etiketleri.
 const MOUNTED_TEXT = {
+  "Smooth matte paper, bright white finish.": "Glattes mattes Papier, heller Weißton.",
   "200 g matte paper, smooth and white. My pick.": "Mattes Papier, 200 g, glatt und weiß. Meine Wahl.",
   "Poster": "Poster",
   "Framed": "Gerahmt",

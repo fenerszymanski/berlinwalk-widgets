@@ -1,5 +1,5 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=symbols-20261219-v1';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-paper-ladder-20261221-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
 import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
@@ -375,7 +375,7 @@ export function spotFromPreview(preview) {
   const area = clean(preview?.area, YS_LIMITS.area);
   return {lat, lon, title, area, address: clean([title, area].filter(Boolean).join(', '), YS_LIMITS.address),
     format: preview?.format === 'digital' ? 'digital' : 'poster', size: ({'30x40': YS_SIZES[0], '45x60': YS_SIZES[1]})[preview?.size] || '',
-    paper: preview?.format !== 'digital' && YS_PAPERS.some(p => p.name === preview?.paper) ? preview.paper : '', layout:ysLayout(preview||{}),design:preview?.design==='atlas'&&ATLAS_OPTIONS?'atlas':undefined,colour:ysColour({colour:preview?.colour,design:preview?.design==='atlas'?'atlas':undefined})};
+    paper: preview?.format !== 'digital' && Object.hasOwn(YS_PAPER_ALIASES, preview?.paper) ? normalizePaper(preview.paper) : '', layout:ysLayout(preview||{}),design:preview?.design==='atlas'&&ATLAS_OPTIONS?'atlas':undefined,colour:ysColour({colour:preview?.colour,design:preview?.design==='atlas'?'atlas':undefined})};
 }
 // What the preview-mail endpoint takes as `preview` (the server rounds and re-validates it; a house number is stripped there too).
 export const mailPreview = state => ({lat: Number(state.lat), lon: Number(state.lon), title: clean(state.title, YS_LIMITS.title).toUpperCase(), area: clean(state.area, YS_LIMITS.area),layout:ysLayout(state),colour:ysColour(state),...(ysDesign(state)==='atlas'?{design:'atlas'}:{}),
@@ -682,28 +682,42 @@ function refWithFirst(ref, first, room) {
 export const YS_SIZES = Object.freeze(['30 x 40 cm', '45 x 60 cm']);
 export {refWithFirst};   // declared as a plain function inside buildCustomText's text above
 export const YS_PAPERS = Object.freeze([
-  {name: 'Premium Matte', note: '200 g matte paper, smooth and white. My pick.', price: [34.90, 47.90]},
-  {name: 'Classic Matte', note: '170 g matte paper, a little lighter.', price: [29.90, 44.90]},
-  {name: 'Museum-Quality Matte', note: '250 g archival paper, warm off-white.', price: [49.90, 69.90]},
-  {name: 'Premium Semi-Gloss', note: '200 g paper with a soft sheen.', price: [34.90, 47.90]},
-  {name: 'Classic Semi-Gloss', note: '170 g paper with a soft sheen, a little lighter.', price: [29.90, 44.90]},
+  {name: 'Classic Matte', label: 'Matte', labelDe: 'Matt', note: 'Uncoated matte paper, crisp white finish.', price: [29.90, 44.90]},
+  {name: 'Classic Semi-Gloss', label: 'Semi-Gloss', labelDe: 'Seidenmatt', note: 'Satin paper with a soft sheen.', price: [29.90, 44.90]},
+  {name: 'Museum-Quality Matte', label: 'Museum-Quality Matte', labelDe: 'Museum-Quality Matte', note: '250 g archival matte paper, warm off-white.', price: [49.90, 69.90]},
 ]);
+// Retired Premium poster twins and short UI labels resolve to the active Classic Wix variant names and prices.
+export const YS_PAPER_ALIASES = Object.freeze({
+  'Classic Matte': 'Classic Matte',
+  'Classic Semi-Gloss': 'Classic Semi-Gloss',
+  'Museum-Quality Matte': 'Museum-Quality Matte',
+  'Premium Matte': 'Classic Matte',
+  'Premium Semi-Gloss': 'Classic Semi-Gloss',
+  'Matte': 'Classic Matte',
+  'Semi-Gloss': 'Classic Semi-Gloss',
+});
+export const normalizePaper = name => Object.hasOwn(YS_PAPER_ALIASES, name) ? YS_PAPER_ALIASES[name] : YS_DEFAULT_PAPER;
+export const ysPaperLabel = (paper, german = false) => {
+  const entry = typeof paper === 'string' ? YS_PAPERS.find(p => p.name === normalizePaper(paper)) : paper;
+  if (!entry) return String(paper || '');
+  return german ? (entry.labelDe || entry.label || entry.name) : (entry.label || entry.name);
+};
 export const YS_FRAMED_ID = '33c1b670-fadc-4bcf-a1a5-82cc14b668ea';
 export const YS_CANVAS_ID = '6cf293bb-ae66-4cc0-a028-e6c08a15b325';
 export const YS_FRAMES = Object.freeze(['Black', 'White', 'Natural wood']);
 export const ysMounted = state => !isHomes(state) && ['framed','canvas'].includes(state.format);
 export const ysFrame = state => YS_FRAMES.includes(state.frame) ? state.frame : 'Black';
 export const YS_FRAMED_PAPERS = Object.freeze([
-  {name:'Premium Matte',note:'200 g matte paper, smooth and white. My pick.'},
+  {name:'Premium Matte',note:'Smooth matte paper, bright white finish.'},
   {name:'Fine Art',note:'Fine Art paper, printed with 12 inks for deeper tones.'}
 ]);
 const sizeKey = state => ysMounted(state) ? state.format+'Size' : 'size';
 export const ysSize = state => (YS_SIZES.includes(state[sizeKey(state)]) ? state[sizeKey(state)] : YS_SIZES[0]);
 // The page opens on the cheapest poster, 30 x 40 Classic Matte (Yusuf, 26 Oct 2026: "default printed seçili ürün bence en ucuz olanı olmalı").
 const YS_DEFAULT_PAPER = 'Classic Matte';
-export const ysPaper = state => ysMounted(state) && state.format==='framed' ? YS_FRAMED_PAPERS.find(p=>p.name===state.framedPaper)||YS_FRAMED_PAPERS[0] : YS_PAPERS.find(p => p.name === state.paper) || YS_PAPERS.find(p => p.name === YS_DEFAULT_PAPER);
+export const ysPaper = state => ysMounted(state) && state.format==='framed' ? YS_FRAMED_PAPERS.find(p=>p.name===state.framedPaper)||YS_FRAMED_PAPERS[0] : YS_PAPERS.find(p => p.name === normalizePaper(state.paper)) || YS_PAPERS.find(p => p.name === YS_DEFAULT_PAPER);
 // Homes prices did not change on 12 Nov 2026 (single-poster prices fell for the Posterflow route), so they keep their own table.
-const HOMES_PRICES = Object.freeze({'Premium Matte': [59.90, 74.90], 'Classic Matte': [54.90, 69.90], 'Museum-Quality Matte': [69.90, 89.90], 'Premium Semi-Gloss': [59.90, 74.90], 'Classic Semi-Gloss': [54.90, 69.90]});
+const HOMES_PRICES = Object.freeze({'Classic Matte': [54.90, 69.90], 'Classic Semi-Gloss': [54.90, 69.90], 'Museum-Quality Matte': [69.90, 89.90]});
 export const ysPrice = state => isHomes(state) ? HOMES_PRICES[ysPaper(state).name][YS_SIZES.indexOf(ysSize(state))] : ysPaper(state).price[YS_SIZES.indexOf(ysSize(state))];
 export const ysChoices = state => ysMounted(state) ? state.format==='canvas' ? {Size:ysSize(state)} : {Size:ysSize(state),Frame:ysFrame(state),Paper:ysPaper(state).name} : ({Size: ysSize(state), Paper: ysPaper(state).name});
 export const euro = n => `€${n.toFixed(2)}`;
@@ -721,6 +735,7 @@ export const mountedChristmasOpen = (now=Date.now()) => now < Date.parse('2026-1
 export const FRAMED_SPEC = 'Wooden frame with acrylic glass. Hanging kit included.';
 export const CANVAS_SPEC = 'On canvas, stretched over a 2 cm wooden frame. Ready to hang.';
 const POSTER_DELIVERY = 'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.';
+export const POSTER_DELIVERY_MUSEUM = 'Arrives in 5 to 8 working days in Germany, 5 to 10 elsewhere. Frame not included.';
 const captionFor = (state, live) => live && ysLayout(state)==='1928-only' ? 'Your home in 1928. One large aerial photograph, with your building marked.' : (ysDigital(state) ? (live ? CAPTION_LIVE.replace('Your poster, SIZE', 'Your digital file') : 'Example file. Search an address to see your home, then add your own words.') : (live ? CAPTION_LIVE : CAPTION_EXAMPLE).replace('SIZE', ysSize(state)));
 // Everything the print needs except the buyer's "yes, I see the 1928 photo": the add buttons are live from here on (25 Oct 2026).
 export function readyToCheck(state) {
@@ -928,7 +943,7 @@ export function mountConfigurator(host, state, api) {
   if(isHomes(state)&&['framed','canvas'].includes(state.format))state.format='poster';
   // The Homes print exists in the 1928 design only (7 Dec 2026): an Atlas choice is dropped here and its colour goes to the 1928 twin. Without this the Homes sheet looked up an Atlas colour in the 1928 palette and the page fell over.
   if(isHomes(state)){state.design=undefined;state.colour=resolveClassicColour28(state.colour);}
-  if(isHomes(state))return mountHomes(host,state,api,{PRINT_OPTIONS,gradePixels,utm33,fromUtm33,wmsUrl,loadAerialImage,inBerlin,fromPhoton,addressLabel,titleFrom,areaFrom,YS_SIZES,YS_PAPERS,ysSize,ysPaper,ysPrice});
+  if(isHomes(state))return mountHomes(host,state,api,{PRINT_OPTIONS,gradePixels,utm33,fromUtm33,wmsUrl,loadAerialImage,inBerlin,fromPhoton,addressLabel,titleFrom,areaFrom,YS_SIZES,YS_PAPERS,ysSize,ysPaper,ysPaperLabel,ysPrice});
   const L = YS_LIMITS;
   // Second design (7 Dec 2026): the row shows only when data/atlas-1928.json is on and the palette file loaded. A design in the state (link, preview mail) while the answer says off falls back to the 1928 design;
   // before the answer is in (api.sw.known) the wish is kept so a link with ?design=atlas still lands on it.
@@ -1059,7 +1074,7 @@ export function mountConfigurator(host, state, api) {
             <div class="ys-sizes" role="radiogroup" aria-labelledby="ys-size-l">${YS_SIZES.map(z => `<button type="button" role="radio" class="ys-size" data-ys-size="${esc(z)}" aria-checked="${z === ysSize(state)}">${esc(z)}<small data-ys-sizeprice="${esc(z)}"></small></button>`).join('')}</div>
             <div data-ys="framechoices" hidden><span class="ys-label" id="ys-frame-l">Frame</span><div class="ys-frames" role="radiogroup" aria-labelledby="ys-frame-l">${YS_FRAMES.map((name,i)=>`<button type="button" role="radio" class="ys-frame" data-ys-frame="${name}" aria-checked="${ysFrame(state)===name}"><span class="ys-frame-dot" style="--frame-colour:${['#242522','#efeee9','#be9869'][i]}" aria-hidden="true"></span><span>${name}</span></button>`).join('')}</div></div>
             <label class="ys-label" for="ys-paper" data-ys="paperlabel">Paper</label>
-            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${esc(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${esc(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${esc(ysPaperLabel(p, mailLocale()==='de'))}</option>`).join('')}</select>
             <p class="ys-hint" data-ys="papernote"></p>
           </div>
         </div>
@@ -1097,7 +1112,8 @@ export function mountConfigurator(host, state, api) {
     const stage=host.querySelector('.ys-stage');stage.dataset.format=mounted?state.format:'poster';stage.dataset.frame=ysFrame(state);
     stage.style.setProperty('--frame-ratio',String(12/(ysSize(state)===YS_SIZES[1]?450:300)));
     const papers=framed?YS_FRAMED_PAPERS:YS_PAPERS;
-    if($('paper').dataset.kind!==(framed?'framed':'poster')){$('paper').innerHTML=papers.map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join('');$('paper').dataset.kind=framed?'framed':'poster';}
+    const isDe=mailLocale()==='de';
+    if($('paper').dataset.kind!==(framed?'framed':'poster')){$('paper').innerHTML=papers.map(p=>`<option value="${esc(p.name)}">${esc(framed?p.name:ysPaperLabel(p,isDe))}</option>`).join('');$('paper').dataset.kind=framed?'framed':'poster';}
     $('paper').value=ysPaper(state).name;$('paper').hidden=canvas;$('paperlabel').hidden=canvas;$('papernote').hidden=canvas;$('framechoices').hidden=!framed;
     host.querySelector('.ys-options-t').textContent=canvas?'Size':framed?'Size, frame and paper':'Size and paper';
     if(mounted){$('options').open=true;state.optionsOpen=true;}
@@ -1118,6 +1134,7 @@ export function mountConfigurator(host, state, api) {
        // the digital product is not in the catalogue: poster only
     $('options').hidden = (!api.variants&&!mounted) || ysDigital(state);   // only the poster has sizes and papers; the format choice sits above the box
     host.querySelectorAll('[data-ys-format]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysFormat === (state.format||'poster'))));
+    const isMuseumPoster = !mounted && !ysDigital(state) && ysPaper(state).name === 'Museum-Quality Matte';
     if (hasQuickFormats) {
       const format = printFormat();
       const printKind = {poster: 'Poster', framed: 'Framed print', canvas: 'Canvas print'};
@@ -1125,11 +1142,11 @@ export function mountConfigurator(host, state, api) {
       $('quickprintkind').textContent = printKind[format];
       $('quickprintsize').textContent = ysSize({...state, format});
       $('quickdelivery').textContent = ysDigital(state) ? 'Sent by email within 24 hours'
-        : mounted ? 'Delivery in Germany in 5 to 8 working days'
+        : (mounted || isMuseumPoster) ? 'Delivery in Germany in 5 to 8 working days'
         : 'Delivery in Germany in 3 to 5 working days';
     }
     $('variant').hidden = (!api.variants&&!mounted) || ysDigital(state);
-    const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = mounted ? MOUNTED_DELIVERY : ysDigital(state) ? DIGITAL_DELIVERY : POSTER_DELIVERY;
+    const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = mounted ? MOUNTED_DELIVERY : ysDigital(state) ? DIGITAL_DELIVERY : isMuseumPoster ? POSTER_DELIVERY_MUSEUM : POSTER_DELIVERY;
     (host.getRootNode().querySelectorAll ? host.getRootNode() : host).querySelectorAll('[data-ys-legal]').forEach(el => { el.hidden = el.dataset.ysLegal !== kind || (mounted&&el.hasAttribute('data-ys-poster-only'));  });
     host.querySelector('[data-ys-jump]').textContent = ysDigital(state) ? 'Change format or text' : mounted ? 'Change options or text' : 'Change size, paper or text';
     if (ysDigital(state)) {
@@ -1160,16 +1177,16 @@ export function mountConfigurator(host, state, api) {
       return;
     }
     if (!api.variants) { optSummary('Printed poster'); $('caption').textContent = captionFor(state, !!state.lat); return; }   // the picker shows only once the Wix product has its size x paper variants
-    const i = YS_SIZES.indexOf(ysSize(state)), paper = ysPaper(state);
+    const i = YS_SIZES.indexOf(ysSize(state)), paper = ysPaper(state), paperLabel = ysPaperLabel(paper, isDe);
     host.querySelectorAll('[data-ys-size]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysSize === ysSize(state))));
     host.querySelectorAll('[data-ys-sizeprice]').forEach(el => { el.textContent = euro(currentPrice({...state,size:el.dataset.ysSizeprice})); });
     $('papernote').textContent = paper.note;
-    optSummary(`${ysSize(state)} · ${paper.name} · ${euro(currentPrice(state))}`);
+    optSummary(`${ysSize(state)} · ${paperLabel} · ${euro(currentPrice(state))}`);
     const price = host.querySelector('.product-title .price'); showPrice(price,currentPrice(state));
-    const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paper.name}`;
+    const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paperLabel}`;
     const add = host.querySelector('[data-ys-add]'); if (add) add.textContent = `Add to cart · ${euro(currentPrice(state))}`;
     host.querySelector('[data-ys-quickadd]').textContent = `Add to cart · ${euro(currentPrice(state))}`;
-    $('quickspec').textContent = `${ysSize(state)} · ${paper.name}`;
+    $('quickspec').textContent = `${ysSize(state)} · ${paperLabel}`;
     host.querySelectorAll('[data-ys-yes]').forEach(b => { b.textContent = `Yes, add to cart · ${euro(currentPrice(state))}`; });
     $('caption').textContent = captionFor(state, !!state.lat);
   }

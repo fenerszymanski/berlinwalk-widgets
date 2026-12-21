@@ -94,7 +94,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         id: '1928-sizes-prices',
         label: 'Größen, Farben & Preise',
         answerDe:
-          'Poster (30 × 40 cm / 45 × 60 cm): 29,90 €–69,90 € (Classic, Premium, Museum-Quality).\nGerahmt (Schwarz, Weiß, Naturholz): 69,90 €–139,90 €.\nLeinwand (2 cm Holzrahmen): 69,90 € / 94,90 €.\nDigital (JPG + PDF, 300 ppi): 14,90 €.\nFarbthemes: Sepia, Schwarzweiß, Creme, Blau, Dunkel.',
+          'Poster (30 × 40 cm / 45 × 60 cm): 29,90 € (Matt, Seidenmatt) oder 49,90 € (Museum-Quality Matte) bei 30 × 40 cm; 44,90 € / 69,90 € bei 45 × 60 cm.\nGerahmt (Schwarz, Weiß, Naturholz): 69,90 €–139,90 €.\nLeinwand (2 cm Holzrahmen): 69,90 € / 94,90 €.\nDigital (JPG + PDF, 300 ppi): 14,90 €.\nFarbthemes: Sepia, Schwarzweiß, Creme, Blau, Dunkel.',
       },
       {
         id: '1928-multi',
@@ -144,7 +144,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         id: 'house-prices',
         label: 'Größen, Papier & Preise',
         answerDe:
-          'Poster 30 × 40 cm: 29,90 € (Classic), 34,90 € (Premium), 49,90 € (Museum-Quality).\nPoster 45 × 60 cm: 44,90 € / 47,90 € / 69,90 €.\nDigitale Datei (JPG + PDF): 14,90 €.\nDas Design ist fest, eine Farbauswahl gibt es nicht.',
+          'Poster 30 × 40 cm: 29,90 € (Matt, Seidenmatt), 49,90 € (Museum-Quality Matte).\nPoster 45 × 60 cm: 44,90 € (Matt, Seidenmatt), 69,90 € (Museum-Quality Matte).\nDigitale Datei (JPG + PDF): 14,90 €.\nDas Design ist fest, eine Farbauswahl gibt es nicht.',
       },
       ...commonTail,
     ];

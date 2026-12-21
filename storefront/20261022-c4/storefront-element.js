@@ -69,6 +69,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 21 Dec 2026: 3-paper ladder (Matte, Semi-Gloss, Museum-Quality Matte) + DE Museum Gelato delivery wording.
+    if(['street-configurator.js','street-configurator-1979.js','street-configurator-house.js','homes-configurator.js','de-product-assistant.js','ys-de.js','design2.js'].includes(value))return new URL(value+'?v=ys-paper-ladder-20261221-v1',base).href;
     if(['design2.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/sized-media.json','data/de-store.json'].includes(value))return new URL(value+'?v=landmarks-black-20261221-v2',base).href;
     // 21 Dec 2026: 1928 preview card site line + via=ysmail-<code1..8> source label.
     if(['cart-source.js','street-configurator.js','storefront.css'].includes(value))return new URL(value+'?v=ys-preview-share-20261221-v1',base).href;
@@ -1105,8 +1107,8 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-zero-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=ys-capture-20261221-v1','design2-catalog.js?v=brandenburger-tor-digital-20261220-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=symbols-20261219-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=review-zero-20261219-v1','store-data.js','delivery-engine.mjs?v=posterflow-de-20261217-v1','apparel-card-colors.js?v=bezirke-20261219-v1','ys-de.js?v=ys-paper-ladder-20261221-v1','design2-catalog.js?v=brandenburger-tor-digital-20261220-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=release-20261219-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-paper-ladder-20261221-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
@@ -1277,11 +1279,11 @@
   };
   const YS_FAQ = [
 ["Can I put more than one home on the print?", "Yes, two or three. Each home gets its 1928 photo and today's photo at the same scale, with its street, district and your own words. The heading at the bottom is yours too."],
-    ['Which paper should I pick?', 'Classic Matte (170 g) is the lightest and cheapest, Premium Matte (200 g) is smoother and whiter, Museum-Quality Matte (250 g) is archival and warm off-white. The semi-gloss papers have a soft sheen. For an old photograph I like matte best.'],
+    ['Which paper should I pick?', 'Matte is crisp white, uncoated paper. Semi-Gloss has a soft satin sheen. Museum-Quality Matte is heavy 250 g warm off-white archival paper. For an old photograph I like matte best.'],
     ['Is a frame included?', 'The Poster option is unframed. Framed includes a wooden frame with acrylic glass and a hanging kit. Canvas is stretched over a 2 cm wooden frame and ready to hang.'],
     ['What if the 1928 photo is blank at my spot?', 'The 1928 survey did not cover every corner of today\'s Berlin. The preview shows exactly what I print: if the top photo is blank, pick a place nearby.'],
     ['Can I change the text after I order?', 'Yes, until it goes to print. Write to me with your order number and the new text.'],
-    ['Where do you deliver, and how long does it take?', 'The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.'],
+    ['Where do you deliver, and how long does it take?', 'The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany (5 to 8 for Museum-Quality Matte), 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.'],
     ['Can I return it?', 'The poster is made for you, so there are no returns for a change of mind. If it arrives misprinted or damaged, I reprint it free. The digital file keeps the 14-day withdrawal right.'],
   ];
   // Reuse the reviewed 1928 physical-delivery wording; email delivery is specific
@@ -2543,6 +2545,7 @@
       const base=this.ysMod1928, parsed=details&&base?.parsePrintDetails(String(details.value));
       if(!parsed)return fields.map(raw).join('');
       const is1979=this.isYs1979Line(line);
+      const isMountedLine=line.productId===base?.YS_FRAMED_ID||line.productId===base?.YS_CANVAS_ID||(typeof YS1979!=='undefined'&&(line.productId===YS1979.framedId||line.productId===YS1979.canvasId));
       if(!is1979&&this.cartGerman?.())optionLabels=germanLabels;
       if(is1979&&!this.ysMod1979&&!this.ysLoad1979){
         this.ensureYs1979(false,true).then(()=>{if(this.isConnected)this.render();},()=>{});
@@ -2551,8 +2554,9 @@
       const coords=base.coordsText(parsed.lat,parsed.lon);
       const names=optionModule?.optionNames(parsed,false);
       const row=(label,value,mine=true)=>`<p class="meta line-custom"><strong>${label}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;   // mine: the customer's own text, never translated
+      const displayField=item=>{if(!isMountedLine&&item.title==='Paper'&&base?.ysPaperLabel&&Object.hasOwn(base.YS_PAPER_ALIASES||{},item.value))return row(optionLabels?.Paper||'Paper',base.ysPaperLabel(item.value,this.cartGerman?.()),false);return raw(item);};
       const place=[parsed.title,parsed.area].filter(Boolean).join(' · ');
-      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+(names?(parsed.design&&names.design?row('Design',names.design,false):'')+row('Layout',names.layout,false)+row('Colour',names.colour,false):'')+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(raw).join('');
+      return (address?row('Your address',address.value):'')+row('On the print',`${place} · ${coords}`)+(names?(parsed.design&&names.design?row('Design',names.design,false):'')+row('Layout',names.layout,false)+row('Colour',names.colour,false):'')+(parsed.line?row('Your words',parsed.line):'')+fields.filter(f=>f!==details&&f!==address).map(displayField).join('');
     }
     // ---- 1928 multi-buy: count, titles, progress line, "+ Add another address" (9 Nov 2026) ----
     ysMultiLines() {return (this.cart?.lines||[]).filter(line=>YS_1928_IDS.includes(line.productId));}   // the 1928 lines only: titles, "+ Add another address" and the Homes print belong to the 1928 page
@@ -2570,7 +2574,7 @@
       const line=this.ysMultiLines().at(-1),data=this.ysLineData(line),q=new URLSearchParams({more:'1'}),format=YS_MULTI_DIGITAL.includes(line?.productId)?'digital':'poster';
       q.set('f',format);
       let kept=null;try{kept=JSON.parse(sessionStorage.getItem('bwYsLastChoice')||'null');}catch(e){}
-      if(format==='poster'&&kept&&kept.f==='poster'&&Date.now()-Number(kept.at)<864e5){const size=Object.keys(YS_MULTI_SIZES).find(k=>YS_MULTI_SIZES[k]===kept.size);if(size)q.set('size',size);if(typeof kept.paper==='string'&&kept.paper.length<40)q.set('paper',kept.paper);}
+      if(format==='poster'&&kept&&kept.f==='poster'&&Date.now()-Number(kept.at)<864e5){const size=Object.keys(YS_MULTI_SIZES).find(k=>YS_MULTI_SIZES[k]===kept.size);if(size)q.set('size',size);if(typeof kept.paper==='string'&&kept.paper.length<40)q.set('paper',this.ysMod?.normalizePaper?this.ysMod.normalizePaper(kept.paper):kept.paper);}
       for(const k of ['colour','layout','design'])if(/^[a-z0-9-]{1,24}$/.test(data[k]||''))q.set(k,data[k]);
       if(data.lang==='de'||this.cartGerman())q.set('lang','de');
       return YS_MULTI_PAGE+'?'+q.toString();
@@ -2616,7 +2620,7 @@
       if(q.get('more')!=='1')return;
       const f=q.get('f');if(f==='digital'&&this.ysDigitalNative())this.ys.format='digital';else if(f==='poster')this.ys.format='poster';
       const size=YS_MULTI_SIZES[q.get('size')];if(size)this.ys.size=size;
-      const paper=q.get('paper');if(paper&&(this.ysMod.YS_PAPERS||[]).some(p=>p.name===paper))this.ys.paper=paper;
+      const paper=q.get('paper');if(paper&&((this.ysMod.YS_PAPERS||[]).some(p=>p.name===paper)||Object.hasOwn(this.ysMod.YS_PAPER_ALIASES||{},paper)))this.ys.paper=this.ysMod.normalizePaper?this.ysMod.normalizePaper(paper):paper;
       for(const k of ['layout','colour','design']){const v=q.get(k);if(v&&/^[a-z0-9-]{1,24}$/.test(v))this.ys[k]=v;}
       this.ysFocusUntil=Date.now()+8000;
     }

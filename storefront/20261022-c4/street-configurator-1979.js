@@ -63,6 +63,7 @@ const SEARCH_HINT_HTML = 'Any home, yours now or from years ago. <span class="ys
 const DIGITAL_SPEC = 'Digital file · JPG + PDF · 45 x 60 cm at 300 ppi';
 const DIGITAL_DELIVERY = 'Prints cleanly at 30 x 40 cm too. Nothing is shipped, so it works anywhere.';
 const POSTER_DELIVERY = 'Arrives in 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.';
+const POSTER_DELIVERY_MUSEUM = 'Arrives in 5 to 8 working days in Germany, 5 to 10 elsewhere. Frame not included.';
 
 // ---- Allied places (26 Nov 2026, Yusuf: "Evet, ekle"). Veterans coming from the "Where did you serve?" Facebook series type a barracks name, and the address
 // services find nothing for it ("Andrews Barracks", "RAF Gatow": 0 results in Photon and Nominatim, tested 26 Nov). These rows answer first, from this fixed list.
@@ -263,7 +264,7 @@ const verbOf = german => textFor(german).verbs[globalThis.matchMedia?.('(pointer
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 export function createYs1979(base, profile) {
-  const {ysLayout, ysSize, ysPaper, ysPrice, ysDigital, readyToCheck, clean, inBerlin, utm33, fromUtm33, urlToday, gradePixels,
+  const {ysLayout, ysSize, ysPaper, ysPaperLabel, ysPrice, ysDigital, readyToCheck, clean, inBerlin, utm33, fromUtm33, urlToday, gradePixels,
     titleFrom, areaFrom, fromPhoton, placeLines, addressLabel, euro, YS_LIMITS, YS_SIZES, YS_PAPERS, ysMounted, ysFrame, YS_FRAMES, YS_FRAMED_PAPERS, MOUNTED_DELIVERY, FRAMED_SPEC, CANVAS_SPEC, mountedChristmasOpen} = base;
   const {FLOW_TABS, FLOW_ADDR_HTML, MAIL_OPENER_HTML, flowTabsHtml, wireFlow, flowScrollToPoster} = base;
   const L1979 = YS_LIMITS;
@@ -534,7 +535,7 @@ export function createYs1979(base, profile) {
               <div class="ys-frames" role="radiogroup" aria-labelledby="ys-frame-l">${YS_FRAMES.map((name, i) => `<button type="button" role="radio" class="ys-frame" data-ys-frame="${name}" aria-checked="${ysFrame(state) === name}"><span class="ys-frame-dot" style="--frame-colour:${['#242522', '#efeee9', '#b78961'][i]}"></span><span>${name}</span></button>`).join('')}</div>
             </div>
             <label class="ys-label" for="ys-paper" data-ys="paperlabel">Paper</label>
-            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${escape(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${escape(p.name)}</option>`).join('')}</select>
+            <select id="ys-paper" data-ys="paper">${YS_PAPERS.map(p => `<option value="${escape(p.name)}" ${p.name === ysPaper(state).name ? 'selected' : ''}>${escape(ysPaperLabel(p, isGerman()))}</option>`).join('')}</select>
             <p class="ys-hint" data-ys="papernote"></p>
           </div>
         </div>
@@ -559,7 +560,7 @@ export function createYs1979(base, profile) {
       stage.style.setProperty('--frame-ratio', String(12 / (ysSize(state) === YS_SIZES[1] ? 450 : 300)));
       const picker = $('paper'), paperKind = framed ? 'framed' : 'poster';
       if (picker.dataset.kind !== paperKind) {
-        picker.innerHTML = (framed ? YS_FRAMED_PAPERS : YS_PAPERS).map(p => `<option value="${escape(p.name)}">${escape(p.name)}</option>`).join('');
+        picker.innerHTML = (framed ? YS_FRAMED_PAPERS : YS_PAPERS).map(p => `<option value="${escape(p.name)}">${escape(framed ? p.name : ysPaperLabel(p, isGerman()))}</option>`).join('');
         picker.dataset.kind = paperKind;
       }
       picker.value = ysPaper(state).name;
@@ -572,16 +573,17 @@ export function createYs1979(base, profile) {
       host.querySelectorAll('[data-ys-frame]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysFrame === ysFrame(state))));
 
       host.querySelectorAll('[data-ys-format]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysFormat === (state.format || 'poster'))));
+      const isMuseumPoster = !mounted && !ysDigital(state) && ysPaper(state).name === 'Museum-Quality Matte';
       if (hasQuickFormats) {
         quickFormats.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.ysQuickFormat === 'digital') === ysDigital(state))));
         const physical = ysDigital(state) ? state.lastPrintFormat || 'poster' : state.format;
         $('quickprintkind').textContent = formatLabel[physical];
         $('quickprintsize').textContent = ysSize({...state, format: physical});
-        $('quickdelivery').textContent = ysDigital(state) ? 'Sent by email within 24 hours' : mounted ? 'Delivery in Germany in 5 to 8 working days' : 'Delivery in Germany in 3 to 5 working days';
+        $('quickdelivery').textContent = ysDigital(state) ? 'Sent by email within 24 hours' : (mounted || isMuseumPoster) ? 'Delivery in Germany in 5 to 8 working days' : 'Delivery in Germany in 3 to 5 working days';
       }
       $('options').hidden = (!api.variants && !mounted) || ysDigital(state);
       $('variant').hidden = $('options').hidden;
-      const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = mounted ? MOUNTED_DELIVERY : ysDigital(state) ? DIGITAL_DELIVERY : POSTER_DELIVERY;
+      const delivery = host.querySelector('.ys-buy .delivery'); if (delivery) delivery.textContent = mounted ? MOUNTED_DELIVERY : ysDigital(state) ? DIGITAL_DELIVERY : isMuseumPoster ? POSTER_DELIVERY_MUSEUM : POSTER_DELIVERY;
       const root = host.getRootNode().querySelectorAll ? host.getRootNode() : host;
       root.querySelectorAll('[data-ys-legal]').forEach(el => { el.hidden = el.dataset.ysLegal !== kind; });
       root.querySelectorAll('[data-ys-shipping]').forEach(el => { el.hidden = mounted || ysDigital(state); });
@@ -623,16 +625,16 @@ export function createYs1979(base, profile) {
         return;
       }
       if (!api.variants) { optSummary('Printed poster'); $('caption').textContent = captionFor(state, !!state.lat); return; }
-      const paper = ysPaper(state);
+      const paper = ysPaper(state), paperLabel = ysPaperLabel(paper, isGerman());
       host.querySelectorAll('[data-ys-size]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ysSize === ysSize(state))));
       host.querySelectorAll('[data-ys-sizeprice]').forEach(el => { el.textContent = euro(currentPrice({...state, size: el.dataset.ysSizeprice})); });
       $('papernote').textContent = paper.note;
-      optSummary(`${ysSize(state)} · ${paper.name} · ${euro(currentPrice(state))}`);
+      optSummary(`${ysSize(state)} · ${paperLabel} · ${euro(currentPrice(state))}`);
       showPrice(host.querySelector('.product-title .price'), currentPrice(state));
-      const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paper.name}`;
+      const spec = host.querySelector('.ys-buy .spec'); if (spec) spec.textContent = `Personalised print · ${ysSize(state)} · ${paperLabel}`;
       const add = host.querySelector('[data-ys-add]'); if (add) add.textContent = `Add to cart · ${euro(currentPrice(state))}`;
       host.querySelector('[data-ys-quickadd]').textContent = `Add to cart · ${euro(currentPrice(state))}`;
-      $('quickspec').textContent = `${ysSize(state)} · ${paper.name}`;
+      $('quickspec').textContent = `${ysSize(state)} · ${paperLabel}`;
       $('caption').textContent = captionFor(state, !!state.lat);
     }
     host.querySelectorAll('[data-ys-size]').forEach(b => b.addEventListener('click', () => { state[ysMounted(state) ? state.format + 'Size' : 'size'] = b.dataset.ysSize; paintVariant(); refreshButton(); }));
