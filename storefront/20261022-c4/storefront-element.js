@@ -1116,7 +1116,20 @@
       // Leave room for the first render acknowledgement if data landed just before a tick.
       return now-this.connectedAt<44000&&(!this.layer||now-this.treeFilesAt<4000);
     }
-    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
+    // A cold Wix catalogue can fall back to per-batch reads and arrive after
+    // 20 seconds. Keep the selected shirt on screen only while a matching
+    // preview is usable and the cart has already answered. No write can use
+    // this preview. flushEarlyAdd still requires live variants and render-state.
+    waitingForShirtCatalogue() {
+      if(!this.isConnected||this.revealed||this.hidden||this.watchdogFired||this.catalogue||!this.snapshotShown||
+         this.context?.mode!=='product'||!this.context.productId||this.cartReadState!=='ready'||
+         !/^(?:\/de)?\/product-page\/[^/]+-t-shirt(?:-\d+)?\/?$/i.test(location.pathname))return false;
+      const elapsed=performance.now()-this.connectedAt;
+      if(!(elapsed>=0&&elapsed<32000))return false;
+      const button=this.shadowRoot?.querySelector('.skeleton:not([hidden]) [data-early] .buy-box [data-action="early-add"]');
+      return button?.dataset.product===this.context.productId;
+    }
+    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
     disconnectedCallback() {this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
@@ -1306,7 +1319,16 @@
       if(this.getAttribute('shop-bridge-ready')!==CHANNEL)return Promise.reject(Error('BRIDGE_NOT_READY'));
       const id=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
       return new Promise((resolve,reject)=>{
-        const timer=setTimeout(()=>{this.pending.delete(id);if(['add','update','remove','checkout'].includes(op))this.uncertain=true;reject(Error('UPDATE_NOT_CONFIRMED'));},20000);
+        const expire=()=>{this.pending.delete(id);if(['add','update','remove','checkout'].includes(op))this.uncertain=true;reject(Error('UPDATE_NOT_CONFIRMED'));};
+        const timer=setTimeout(()=>{
+          // Leave this one read in flight. A second id would start another
+          // catalogue and another cart read while the first one is finishing.
+          if(op==='catalog'&&this.pending.has(id)&&this.waitingForShirtCatalogue?.()){
+            this.pending.get(id).timer=setTimeout(expire,13000);
+            return;
+          }
+          expire();
+        },20000);
         this.pending.set(id,{resolve,reject,timer,op,quoteRevision:this.quoteRevision});
         const detail={channel:CHANNEL,id,op,...fields};
         if(op==='add'&&typeof fields.src!=='string'&&typeof this.cartSrcFor==='function'){const src=this.cartSrcFor();if(src)detail.src=src;}
