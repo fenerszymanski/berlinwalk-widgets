@@ -638,11 +638,11 @@ const MOUNTED_TEXT = {
   "Printed behind 4 mm clear acrylic glass for extra depth. Pre-drilled corners with a complimentary 4-screw standoff kit included.": "Hinter 4 mm klarem Acrylglas für mehr Tiefe gedruckt. Vorgebohrte Ecken mit kostenlosem 4-Schrauben-Abstandshalter-Set inklusive.",
   "Free delivery to Germany, the EU, the UK and the US. Exact days at checkout. Each print is made to order after I check your spot.": "Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA. Die genauen Tage siehst du an der Kasse. Jeder Druck wird erst gefertigt, nachdem ich deinen Ausschnitt geprüft habe.",
   "Delivery estimate shown above": "Lieferzeitraum siehe oben",
-  "Example view. Schematic illustration; your print shows the address you choose.": "Beispielansicht. Schematische Darstellung; dein Druck zeigt die Adresse, die du auswählst.",
-  "Illustrated Alu-Dibond print front": "Schematische Vorschau des Alu-Dibond-Drucks von vorn",
-  "Illustrated Alu-Dibond print with a 3 mm edge": "Schematische Vorschau des Alu-Dibond-Drucks mit 3 mm Kante",
-  "Illustrated acrylic glass print front": "Schematische Vorschau des Acrylglas-Drucks von vorn",
-  "Illustrated acrylic glass print with a 4 mm edge": "Schematische Vorschau des Acrylglas-Drucks mit 4 mm Kante",
+  "Example view. Your print shows the address you choose.": "Beispielansicht. Dein Druck zeigt deine gewählte Adresse.",
+  "Alu-Dibond print front": "Alu-Dibond-Druck von vorn",
+  "Alu-Dibond print with a 3 mm edge": "Alu-Dibond-Druck mit 3 mm Kante",
+  "Acrylic glass print front": "Acrylglas-Druck von vorn",
+  "Acrylic glass print with a 4 mm edge": "Acrylglas-Druck mit 4 mm Kante",
   "Your Berlin Street in 1928, Alu-Dibond print": "Deine Berliner Straße um 1928, Alu-Dibond-Druck",
   "Your Berlin Street in 1928, Acrylic glass print": "Deine Berliner Straße um 1928, Acrylglas-Druck"
 };
