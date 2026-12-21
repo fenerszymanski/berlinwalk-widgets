@@ -782,6 +782,76 @@
   const LCP_MEDIA = {"ys-sample-de.jpg":{"width":1200,"height":1600,"versions":[[480,"lcp-20261101/ys-sample-de-480.webp"],[800,"lcp-20261101/ys-sample-de-800.webp"],[1200,"lcp-20261101/ys-sample-de-1200.webp"]]},"ys-sample.jpg":{"width":1200,"height":1600,"versions":[[480,"lcp-20261101/ys-sample-480.webp"],[800,"lcp-20261101/ys-sample-800.webp"],[1200,"lcp-20261101/ys-sample-1200.webp"]]},"everyday-02-pink.jpg":{"width":750,"height":1000,"versions":[[480,"lcp-20261101/everyday-02-pink-480.webp"],[750,"lcp-20261101/everyday-02-pink-750.webp"]]},"everyday-04-spaeti.jpg":{"width":750,"height":1000,"versions":[[480,"lcp-20261101/everyday-04-spaeti-480.webp"],[750,"lcp-20261101/everyday-04-spaeti-750.webp"]]},"everyday-09-teufelsberg.jpg":{"width":750,"height":1000,"versions":[[480,"lcp-20261101/everyday-09-teufelsberg-480.webp"],[750,"lcp-20261101/everyday-09-teufelsberg-750.webp"]]},"everyday-10-currywurst.jpg":{"width":750,"height":1000,"versions":[[480,"lcp-20261101/everyday-10-currywurst-480.webp"],[750,"lcp-20261101/everyday-10-currywurst-750.webp"]]},"np-birthday.jpg":{"width":900,"height":1273,"versions":[[480,"lcp-20261101/np-birthday-480.webp"],[800,"lcp-20261101/np-birthday-800.webp"]]},"np-big-day.jpg":{"width":900,"height":1273,"versions":[[480,"lcp-20261101/np-big-day-480.webp"],[800,"lcp-20261101/np-big-day-800.webp"]]},"np-birthday-de.jpg":{"width":900,"height":1273,"versions":[[480,"lcp-20261101/np-birthday-de-480.webp"],[800,"lcp-20261101/np-birthday-de-800.webp"]]},"np-big-day-de.jpg":{"width":900,"height":1273,"versions":[[480,"lcp-20261101/np-big-day-de-480.webp"],[800,"lcp-20261101/np-big-day-de-800.webp"]]}};
   const THUMB_MEDIA = {"everyday-02-pink-room.png":"lcp-20261101/everyday-02-pink-room-thumb.webp","everyday-04-spaeti-room.png":"lcp-20261101/everyday-04-spaeti-room-thumb.webp","everyday-09-teufelsberg-room.png":"lcp-20261101/everyday-09-teufelsberg-room-thumb.webp","everyday-10-currywurst-room.png":"lcp-20261101/everyday-10-currywurst-room-thumb.webp","audio-phone-headphones-v1.png":"lcp-20261101/audio-phone-headphones-card.webp"};
   const mediaInfo = source => {try {const u=new URL(source,base),prefix=new URL('assets/',base).href;if(!u.href.startsWith(prefix))return null;const file=u.href.slice(prefix.length).split('?')[0];return LCP_MEDIA[file]||Object.values(LCP_MEDIA).find(v=>v.versions.some(r=>r[1]===file))||null;}catch{return null;}};
+  // On phones, use verified 800 px copies of the exact garment previews.
+  // Match the URL and the colour before requesting a photo. Other colour
+  // choices, large displays and the zoom viewer retain the original sources.
+  const phoneShirtPreview = () => {
+    if(typeof matchMedia!=='function'||!matchMedia('(max-width:740px)').matches)return;
+    const match=location.pathname.match(/^\/(?:de\/)?product-page\/([^/]+-t-shirt)\/?$/i);
+    if(!match)return;
+    const previews={
+      "sommerabend-am-kanal-premium-t-shirt":[
+            "Natural",
+            "bc-b2-premium-gelato.jpg"
+      ],
+      "juliusturm-classic-t-shirt":[
+            "Natural",
+            "bezirk-1a-classic-natural-garmentPreview.jpg"
+      ],
+      "bierpinsel-classic-t-shirt":[
+            "Natural",
+            "bezirk-2a-classic-natural-garmentPreview.jpg"
+      ],
+      "tempelhof-wind-club-classic-t-shirt":[
+            "RS Sport Grey",
+            "clubs-deyim-k4-gelato.jpg"
+      ],
+      "mueggelsee-kayak-classic-t-shirt":[
+            "Natural",
+            "bezirk-3b-classic-natural-garmentPreview.jpg"
+      ],
+      "lichtenberg-balcony-classic-t-shirt":[
+            "Natural",
+            "bezirk-4c-classic-natural-garmentPreview.jpg"
+      ],
+      "tegel-takeoff-classic-t-shirt":[
+            "Natural",
+            "bezirk-5b-classic-natural-garmentPreview.jpg"
+      ],
+      "altbau-alpine-club-classic-t-shirt":[
+            "RS Sport Grey",
+            "clubs-deyim-k1-gelato.jpg"
+      ],
+      "ich-verstehe-nur-bahnhof-watercolour-classic-t-shirt":[
+            "Natural",
+            "clubs-deyim-d1-gelato.jpg"
+      ],
+      "ich-habe-einen-termin-vintage-classic-t-shirt":[
+            "Black",
+            "deutsch-c4-gelato.jpg"
+      ],
+      "ringbahn-sleeping-club-classic-t-shirt":[
+            "Military Green",
+            "clubs-deyim-k2-gelato.jpg"
+      ],
+      "nur-bar-vintage-classic-t-shirt":[
+            "Black",
+            "deutsch-c3-gelato.jpg"
+      ],
+      "fuer-hier-oder-zum-mitnehmen-vintage-classic-t-shirt":[
+            "Black",
+            "deutsch-c1-gelato.jpg"
+      ]
+};
+    const row=previews[match[1]],params=new URLSearchParams(location.search);
+    if(!row||params.get('design')==='0'||params.get('color')!==row[0])return;
+    const file=row[1],small='lcp-20261119/'+file.slice(0,-4)+'-800.webp';
+    LCP_MEDIA[file]={width:1000,height:1000,versions:[[800,small]]};
+    const hint=document.createElement('link');
+    hint.rel='preload';hint.as='image';hint.fetchPriority='high';
+    hint.href=asset('assets/'+small);document.head.append(hint);
+  };
+  try {phoneShirtPreview();} catch {}
   // Card pictures (30 Nov 2026): poster, baby-tee and mug cards showed the print originals (up to 13.5 MB) in 260 px tiles. data/sized-media.json "cards" lists 480 / 800 px WebP copies
   // for them; they are used only by card and recommendation tiles (imageAttrs kind 'card'), never by product pages, zoom or the buy flow. A Wix-hosted original is keyed 'wix/<id>.<ext>'.
   const CARD_MEDIA = {};
