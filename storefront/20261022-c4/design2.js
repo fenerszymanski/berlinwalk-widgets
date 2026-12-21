@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designRepresentat
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-zero-20261219-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=de-caption-fallback-20261220-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-capture-20261221-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=brandenburger-tor-digital-20261220-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -2393,13 +2393,14 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   // The house page's "Found: ..." line (is the ring on your house?) ends the wrapper, below the delivery lines (there is no room for it between the poster and the add button on a phone).
   const zoom=q('[data-ys-zoom]');if(zoom)stage.append(zoom);
   const nocover=q('[data-ys="nocover"]'),found=q('[data-ys="found"]');
+  const mailBox=this.bwFlowKind?.()==='1928'?q('[data-ys="mail"]'):null;
   // The German help button steps aside while it would sit on a panel, the tab bar or the buy box (deAssistantYield reads this attribute; the buy box carries the add button, the delivery and saving lines and the card) and comes back once they have scrolled past.
   for(const el of [tabs,...panels.children,buyBox,q('.ys-search-slot'),q('[data-ys="mail"]'),nocover])el?.setAttribute('data-bw-da-keep-clear','');   // the search field (Change address) and the mail form too
-  flow.append(...[addr,stage,nocover,tabs,panels,buyBox,found].filter(Boolean));
-  // Keep the original form and its two distinct consent choices together. Only its opener
-  // moves, so the first screen can offer a free copy without hiding the purchase button.
+  // 21 Dec 2026 candidate: on plain 1928 the mail step is the first action directly under the preview, before tabs and buy box.
+  flow.append(...[addr,stage,nocover,mailBox,tabs,panels,buyBox,found].filter(Boolean));
+  // Keep the original form and its distinct consent choices together. Only 1979 keeps the collapsed opener pill in buyRow.
   const opener=q('[data-ys="mailopen"]'),buyRow=buyBox.querySelector('.buy-row');
-  if(opener&&buyRow&&this.bwFlowKind?.()==='1928'){
+  if(opener&&buyRow&&this.bwFlowKind?.()==='1928'&&!mailBox){
    opener.classList.add('bw-raw','bw-preview-link');
    opener.textContent=this.campaignGerman()?'Vorschau kostenlos per E-Mail':'Email my free preview';
    buyRow.append(opener);

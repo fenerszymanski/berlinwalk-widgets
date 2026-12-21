@@ -423,14 +423,15 @@ export const mailMessage = (status, marketing, remind = false) => {
 // sentence. A is the solid button and the form's own submit (first in the DOM, so Enter in the email field sends A); B is a plain outline button of the same size, a
 // second choice of equal weight. Never ticked, never pre-selected. `remind` false leaves B and its sentence out (after 20 Dec 23:59 Berlin).
 export const MAIL_OPENER_HTML = '<button type="button" class="ys-mail-open" data-ys="mailopen">Email me this picture</button>';   // the phone flow's one-line opener of the box (the 1979 page adds it after its own markup is written)
-export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false} = {}) => `<form class="ys-mail" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
-        ${opener ? MAIL_OPENER_HTML + '\n        ' : ''}<p class="ys-mail-t">${german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`}</p>
+const MAIL_ICON_SVG = '<svg class="ys-mail-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false, primary = false} = {}) => `<form class="ys-mail${primary ? ' ys-mail-primary' : ''}" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
+        ${opener && !primary ? MAIL_OPENER_HTML + '\n        ' : ''}<p class="ys-mail-t">${primary ? `<span class="ys-mail-head">${MAIL_ICON_SVG}<strong>Send me my street in 1928</strong></span><span class="ys-mail-sub">I email you this 1928 preview and a link back to your spot, free. Nothing else follows.</span>` : (german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`)}</p>
         <div class="ys-mail-field">
           <label class="ys-mail-l" for="ys-mail-email">Your email</label>
           <input id="ys-mail-email" data-ys="mailemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="you@example.com" required>
         </div>
         <div class="ys-mail-actions">
-          <button type="submit" class="ys-mail-send" data-ys="mailgo">Send me the picture</button>
+          <button type="submit" class="ys-mail-send" data-ys="mailgo">${primary ? 'Send me my street in 1928' : 'Send me the picture'}</button>
           ${remind ? '<button type="button" class="ys-mail-remind" data-ys="mailremind" aria-describedby="ys-mail-consent">Send it and remind me once before Christmas</button>' : ''}
         </div>
         <input class="ys-hp" data-ys="mailhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1016,8 +1017,9 @@ export function mountConfigurator(host, state, api) {
         ${confirmHtml('quick')}
         ${trustHtml(true, 'ys-trust-compact')}
       </div>
+      ${api.plain1928 ? mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: false, primary: true}) : ''}
       ${shareBoxHtml({hidden: !state.lat || state.blank === true, native: shareNativeAvailable()})}
-      ${mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: flow})}
+      ${api.plain1928 ? '' : mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: flow})}
     </div>`;
   // The phone flow's tab bar and address row are added next to the stage after the markup above is written (the markup itself is the same on every page).
   if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', tabsHtml); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', addrHtml); }
@@ -1299,6 +1301,9 @@ export function mountConfigurator(host, state, api) {
     start: () => { state.offerReset = false; api.copyClicking = true; try { host.getRootNode().querySelector?.('[data-ys-add]')?.click(); } finally { api.copyClicking = false; } },
   });
 
+  const mailPrimary = api.plain1928 === true;
+  const mailSendLabel = mailPrimary ? 'Send me my street in 1928' : 'Send me the picture';
+  let checkMailFormSeen = null;
   function resetPosterOffer() {
     if (state.addFile || state.copyIntent?.kind === 'same') state.offerReset = true;
     state.addFile = false;
@@ -1313,6 +1318,7 @@ export function mountConfigurator(host, state, api) {
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
     if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // legacy: a preview exists. mailvisible measures a visible mobile opener.
     if (fresh) { resetPosterOffer(); paintVariantCore(); paintMail(''); }
+    checkMailFormSeen?.();
     $('caption').textContent = captionFor(state, true);
     paintWords(); ensureFonts();
     api.cancelPhotos?.();
@@ -1504,11 +1510,35 @@ export function mountConfigurator(host, state, api) {
   function paintMail(kind, text = '', which = 'picture') {
     const status = $('mailstatus'); status.textContent = text; status.dataset.kind = kind || '';
     const busy = kind === 'busy', sent = kind === 'ok';
-    $('mailgo').disabled = busy; $('mailgo').textContent = busy && which === 'picture' ? 'Sending…' : (sent && which === 'picture' ? 'Send again' : 'Send me the picture');
+    $('mailgo').disabled = busy; $('mailgo').textContent = busy && which === 'picture' ? 'Sending…' : (sent && which === 'picture' ? 'Send again' : mailSendLabel);
     const remind = $('mailremind');
     if (remind) { remind.disabled = busy; remind.textContent = busy && which === 'remind' ? 'Sending…' : (sent && which === 'remind' ? 'Send again with reminder' : 'Send it and remind me once before Christmas'); }
   }
   const mailForm = $('mail');
+  if (mailPrimary && mailForm && !api.mailFormSeen) {
+    const seenTarget = mailForm.querySelector('.ys-mail-field') || mailForm;
+    api.mailFormObserver?.disconnect();
+    const checkSeen = () => {
+      if (api.mailFormSeen || !seenTarget.isConnected || mailForm.hidden) return;
+      const r = seenTarget.getBoundingClientRect();
+      const visibleHeight = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
+      if (!r.height || visibleHeight < r.height * 0.75) return;
+      if (!seenTarget.contains(host.getRootNode().elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) return;
+      api.mailFormSeen = true;
+      api.track?.('mailform-seen');
+      api.mailFormObserver?.disconnect();
+    };
+    if (typeof IntersectionObserver === 'function') {
+      const obs = api.mailFormObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.intersectionRatio >= 0.75)) checkSeen();
+      }, {threshold: [0.75, 1]});
+      obs.observe(seenTarget);
+    }
+    checkMailFormSeen = () => {
+      if (api.mailFormSeen) return;
+      for (const delay of [100, 450, 1100]) setTimeout(checkSeen, delay);
+    };
+  }
   mailForm.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
   // One send for both buttons. B (`remind`) sends the sentence that is on screen as its consent text; A sends no consent at all.
   async function sendMail(remind) {
@@ -1521,6 +1551,7 @@ export function mountConfigurator(host, state, api) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paintMail('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
     const which = remind ? 'remind' : 'picture', q = new URLSearchParams(location.search);
     api.track?.('mailtry');
+    if (mailPrimary) api.track?.('mailform-submit');
     paintMail('busy', 'Sending…', which);
     const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
     const shown = remind ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
@@ -1531,7 +1562,7 @@ export function mountConfigurator(host, state, api) {
         website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
       const body = await response.json().catch(() => ({}));
-      if (response.ok) { paintMail('ok', mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (remind) api.track?.('mailremind'); }
+      if (response.ok) { paintMail('ok', mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (mailPrimary) api.track?.('mailform-accepted'); if (remind) api.track?.('mailremind'); }
       else { api.track?.('mailerror'); paintMail('error', mailMessage(response.status, '', remind), which); }
     } catch (e) { api.track?.('mailerror'); paintMail('error', mailMessage(0, '', remind), which); }
   }
