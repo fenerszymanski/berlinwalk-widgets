@@ -110,6 +110,8 @@ h2>.sk-heading{width:55%}
 .ys-parea{font-size:40px;fill:#1B5E20}
 .ys-pcoords{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:30px;fill:#6E6E69}
 .ys-pline{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:500;font-size:42px;fill:#212121}
+.ys-psite{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:18px;letter-spacing:1.5px;fill:var(--print-grey,#6E6E69);opacity:.65;text-anchor:middle}
+.ys-sheet-v4 .ys-type-v4 .ys-psite-v4{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:18px;letter-spacing:1.5px;fill:var(--print-grey,#6E6E69);opacity:.65;text-anchor:end}
 .ys-caption{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
 .ys-form{display:grid;gap:12px;margin-bottom:6px}
 .ys-form label,.ys-label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--green)}
@@ -1187,6 +1189,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 .ys-rec-band{left:0;right:0;bottom:0;padding:max(6px,calc(var(--u)*18)) max(8px,calc(var(--u)*30));background:rgba(27,94,32,.95);font-size:max(12px,calc(var(--u)*42));font-weight:600;line-height:1.25;text-align:center;text-wrap:balance}
 .ys-rec-tag[hidden],.ys-rec-band[hidden],.ys-choice-row[hidden]{display:none}
 .ys-sheet[data-rec] .ys-ptitle,.ys-sheet[data-rec] .ys-parea,.ys-sheet[data-rec] .ys-pcoords,.ys-sheet[data-rec] .ys-pline{visibility:hidden}
+.ys-sheet[data-rec] .ys-psite{visibility:hidden}
 .ys-sheet[data-rec] .ys-words-tag{display:none!important}
 .ys-fields[data-rec]{display:none!important}
 

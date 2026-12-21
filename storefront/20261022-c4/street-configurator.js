@@ -307,7 +307,7 @@ const SOURCE_HOSTS = [[/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)(facebook\
 export function sourceLabel(search = '', referrer = '', via = '') {
   const q = new URLSearchParams(search || ''), tidy = v => String(v || '').toLowerCase().replace(/[^a-z0-9_.-]+/g, '').slice(0, 24);
   // A link made by "Send this to someone who lived here" carries `via=share` in its FRAGMENT (storefront-element.js reads it once and hands it over as `via`); it wins over the referrer, which a chat app does not send anyway.
-  if (via === 'share') return 'share';
+  if (via === 'share' || /^ysmail-[a-z0-9]{1,8}$/.test(via)) return via;
   let host = ''; try { host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { host = ''; }
   const known = SOURCE_HOSTS.find(([re]) => re.test(host))?.[1] || '';
   if (q.get('utm_source')) return tidy(q.get('utm_source'));
@@ -973,6 +973,7 @@ export function mountConfigurator(host, state, api) {
             <text class="ys-parea" data-ys="parea" x="${TX.cx}" y="${TX.area}"></text>
             <text class="ys-pcoords" data-ys="pcoords" x="${TX.cx}" y="${TX.coords}"></text>
             <text class="ys-pline" data-ys="pline" x="${TX.cx}" y="${TX.line}"></text>
+            <text class="ys-psite" data-ys="psite" x="${TX.cx}" y="2315">walkofberlin.com/1928</text>
           </svg>
           <svg class="ys-type ys-type-v4" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print" aria-hidden="true">
             <g class="ys-v4-spine">
@@ -998,6 +999,7 @@ export function mountConfigurator(host, state, api) {
             <text class="ys-ptitle" data-ys="vptitle" x="408" y="${GRID_V4.tx.title}"></text>
             <text class="ys-parea" data-ys="vparea" x="408" y="${GRID_V4.tx.area}"></text>
             <text class="ys-pline" data-ys="vpline" x="408" y="${GRID_V4.tx.line}"></text>
+            <text class="ys-psite ys-psite-v4" data-ys="vpsite" x="1680" y="2315">walkofberlin.com/1928</text>
           </svg>
           <button type="button" class="ys-words-tag" data-ys="wordstag" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Your words</span></button>
         </div>

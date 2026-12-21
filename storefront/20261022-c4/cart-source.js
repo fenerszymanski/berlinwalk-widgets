@@ -23,7 +23,7 @@ export function adRef(search = '') {
 }
 export function sourceLabel(search = '', referrer = '', via = '') {
   const q = new URLSearchParams(search || ''), tidy = v => String(v || '').toLowerCase().replace(/[^a-z0-9_.-]+/g, '').slice(0, 24);
-  if (via === 'share') return 'share';
+  if (via === 'share' || /^ysmail-[a-z0-9]{1,8}$/.test(via)) return via;
   let host = ''; try { host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { host = ''; }
   const known = SOURCE_HOSTS.find(([re]) => re.test(host))?.[1] || '';
   if (q.get('utm_source')) return tidy(q.get('utm_source'));

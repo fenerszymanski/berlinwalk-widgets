@@ -27,7 +27,8 @@
     const found = {point: fragment.get('ys') || '', title: fragment.get('t') || '', area: fragment.get('a') || '', address: fragment.get('q') || ''};
     // `via=share` (25 Nov 2026, "Send this to someone who lived here"): the one value that is accepted; it is handed to street-configurator.js as window.__bwYsVia (read once at its load,
     // labels the landing source "share") and, like the spot, leaves the address at once. Nothing is stored.
-    const via = fragment.get('via') === 'share' ? 'share' : '';
+    const rawVia = fragment.get('via') || '';
+    const via = rawVia === 'share' || /^ysmail-[a-z0-9]{1,8}$/.test(rawVia) ? rawVia : '';
     for (const key of ['ys', 't', 'a', 'q', 'via']) fragment.delete(key);
     const remaining = fragment.toString();
     try { history.replaceState(history.state, '', location.pathname + location.search + (remaining ? '#' + remaining : '')); } catch {}
@@ -68,6 +69,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 21 Dec 2026: 1928 preview card site line + via=ysmail-<code1..8> source label.
+    if(['cart-source.js','street-configurator.js','storefront.css'].includes(value))return new URL(value+'?v=ys-preview-share-20261221-v1',base).href;
     // 21 Dec 2026 candidate (ys-capture-20261221-v1): mail step becomes the first action under the 1928 preview (before tabs and buy box).
     if(['street-configurator.js','storefront.css','design2.js','ys-de.js'].includes(value))return new URL(value+'?v=ys-capture-20261221-v1',base).href;
     if(value==='ys-de.js')return new URL(value+'?v=de-caption-fallback-20261220-v1',base).href;
