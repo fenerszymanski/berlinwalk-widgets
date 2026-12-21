@@ -898,6 +898,16 @@
   };
   try {
     for (const name of ['catalog-layer.js', 'editorial-helpers.js', 'street-configurator.js', 'funnel.js', 'gift.js', 'gift-week.js', 'black-friday.js', ...(design2Enabled ? ['design2.js'] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = asset(name); document.head.append(link);}
+    // The mobile loader can begin this public, revalidated read during
+    // script download. Use it once, only on the exact current asset URL.
+    // A preload link alone makes WebKit fetch this JSON a second time.
+    const firstPresentation = typeof script === 'object' && script?.__wobPresentation;
+    if (firstPresentation) {
+      delete script.__wobPresentation;
+      if (firstPresentation.url === startupHref('data/presentation.json') && firstPresentation.read instanceof Promise) {
+        earlyStart[firstPresentation.url] = firstPresentation.read;
+      }
+    }
     const startEarly = (href, init, limit) => {if (earlyStart[href]) return; earlyStart[href] = fetch(href, {...init, signal: AbortSignal.timeout(limit)}); earlyStart[href].catch(() => {});};
     for (const path of ['data/categories.json', 'data/presentation.json', 'data/native-bindings.json', 'data/external-products.json']) startEarly(startupHref(path), path === 'data/presentation.json' ? {cache: 'no-cache'} : undefined, 9000);
     if(!novemberOver)for (const path of ['data/gift-week-202611.json', 'data/black-friday-202611.json']) startEarly(asset(path), {cache: 'no-store'}, 25000);
