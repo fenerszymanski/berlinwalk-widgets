@@ -20,44 +20,48 @@
     "badgeDe": "Audiotouren"
   },
   "au-wall": {
-    "image": "design2/explore/clean-au-wall-20261114.webp",
-    "width": 1000,
-    "height": 750,
-    "alt": "Berlin Wall remnant with exposed rebar and a chipped opening",
-    "altDe": "Berliner Mauerrest mit freiliegender Bewehrung und ausgebrochener Öffnung",
+    "image": "design2/explore/guide-au-wall-20261221.webp",
+    "width": 724,
+    "height": 543,
+    "alt": "Berlin Wall audio walk on a phone beside headphones",
+    "altDe": "Audiotour zur Berliner Mauer auf einem Smartphone mit Kopfhörern",
     "badge": "audio",
-    "badgeEn": "Audio walks",
-    "badgeDe": "Audiotouren"
+    "badgeEn": "10 stops",
+    "badgeDe": "10 Stationen",
+    "guide": true
   },
   "au-hidden": {
-    "image": "design2/explore/clean-au-hidden-20261114.webp",
-    "width": 1000,
-    "height": 750,
-    "alt": "Hackescher Markt in Berlin",
-    "altDe": "Hackescher Markt in Berlin",
+    "image": "design2/explore/guide-au-hidden-20261221.webp",
+    "width": 724,
+    "height": 543,
+    "alt": "Hidden Berlin audio walk with Anhalter Bahnhof on a phone and green headphones",
+    "altDe": "Audiotour Hidden Berlin mit Anhalter Bahnhof auf dem Smartphone und grünen Kopfhörern",
     "badge": "audio",
-    "badgeEn": "Audio walks",
-    "badgeDe": "Audiotouren"
+    "badgeEn": "14 chapters",
+    "badgeDe": "14 Kapitel",
+    "guide": true
   },
   "au-medieval": {
-    "image": "design2/explore/clean-au-medieval-20261114.webp",
-    "width": 1000,
-    "height": 750,
-    "alt": "St Mary’s Church in Berlin",
-    "altDe": "Marienkirche in Berlin",
+    "image": "design2/explore/guide-au-medieval-20261221.webp",
+    "width": 724,
+    "height": 543,
+    "alt": "Medieval Berlin audio walk with the twin spires of the Nikolaikirche and headphones",
+    "altDe": "Audiotour durch das mittelalterliche Berlin mit den Türmen der Nikolaikirche und Kopfhörern",
     "badge": "audio",
-    "badgeEn": "Audio walks",
-    "badgeDe": "Audiotouren"
+    "badgeEn": "17 chapters",
+    "badgeDe": "17 Kapitel",
+    "guide": true
   },
   "gd-rescue": {
-    "image": "design2/explore/clean-gd-rescue-20261114.webp",
-    "width": 1000,
-    "height": 750,
-    "alt": "Friedrichstraße station in Berlin",
-    "altDe": "Bahnhof Friedrichstraße in Berlin",
+    "image": "design2/explore/guide-gd-rescue-20261221.webp",
+    "width": 724,
+    "height": 543,
+    "alt": "Berlin arrival guide illustrated by a tablet with an S-Bahn train and route map",
+    "altDe": "Berliner Ankunftsplan als Illustration mit S-Bahn und Routenkarte auf dem Tablet",
     "badge": "plan",
-    "badgeEn": "Trip plan",
-    "badgeDe": "Reiseplan"
+    "badgeEn": "First hour",
+    "badgeDe": "Erste Stunde",
+    "guide": true
   },
   "gd-club-night": {
     "image": "design2/explore/clean-gd-club-night-20261126.webp",

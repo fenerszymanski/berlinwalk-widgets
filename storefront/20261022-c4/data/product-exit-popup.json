@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "product-exit-popup-202611",
-  "revision": "ys-audit-fixes-20261216-v1",
+  "revision": "tee-first-20261221-v1",
   "enabled": true,
   "campaignId": "gift-week-202611",
   "start": "2026-11-01T20:00:00+01:00",
   "end": "2026-11-08T23:59:00+01:00",
-  "module": "https://fenerszymanski.github.io/berlinwalk-widgets/js/product-exit-popup.js?v=ys-audit-fixes-20261216-v1",
+  "module": "https://fenerszymanski.github.io/berlinwalk-widgets/js/product-exit-popup.js?v=tee-first-20261221-v1",
   "pages": {
     "/product-page/gleisdreieck-berlin-art-print": {
       "group": "poster",
@@ -787,6 +787,701 @@
       "system": null,
       "lang": "de",
       "action": "gifts"
+    },
+    "/product-page/rotes-rathaus-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "34e9d64e-1411-46a6-924d-563ef6e02c91"
+    },
+    "/product-page/rotes-rathaus-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "913a5946-94b3-4424-9030-32b9d14de174"
+    },
+    "/product-page/oberbaumbruecke-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4f7f5ff8-b50c-4386-b0fb-41ef8596a58a"
+    },
+    "/product-page/gedaechtniskirche-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "72c58130-a6c9-435a-a7f8-1079d1eeb441"
+    },
+    "/product-page/siegessaeule-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "bdf52fa7-dbaf-4aac-b9f7-07691c1caaa1"
+    },
+    "/product-page/checkpoint-charlie-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "408c4b61-d366-4b62-a42f-6822f4e910b8"
+    },
+    "/product-page/schloss-charlottenburg-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f8274bc3-58d9-4a92-923a-0ac0910fa2e3"
+    },
+    "/product-page/checkpoint-charlie-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c47a6084-8fa3-4022-bce9-d5acabaa3f33"
+    },
+    "/product-page/berliner-mauer-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0e72601d-143d-47c1-b532-da98f1ed1088"
+    },
+    "/product-page/fernsehturm-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "971034fe-6264-4ffe-9be0-7b15e2066032"
+    },
+    "/product-page/berliner-mauer-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b65e706b-70c4-4122-a0c4-543f58d5c1ea"
+    },
+    "/product-page/fernsehturm-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "626309b8-9f7b-4050-977c-1fd00588c671"
+    },
+    "/product-page/reichstag-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "82660c19-736f-431a-bdb1-cb53b4475c2d"
+    },
+    "/product-page/reichstag-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fe1d6d3c-55d0-497d-b6cd-d7b0f8e64f72"
+    },
+    "/product-page/brandenburger-tor-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "86319194-a1eb-4078-b625-163966ae35c5"
+    },
+    "/product-page/brandenburger-tor-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f5da101c-4b2e-4148-b458-3cd8ccd0683a"
+    },
+    "/product-page/juliusturm-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "10f1cfae-ec43-4219-b7d0-dc849823ea96"
+    },
+    "/product-page/mueggelsee-kayak-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f9ae1aaf-ffca-49c5-9ec8-5e439352de18"
+    },
+    "/product-page/mueggelsee-kayak-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f97f2741-8f4f-47ab-a43a-fee9e73391e4"
+    },
+    "/product-page/lichtenberg-balcony-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "9a4744fd-b0e2-4d07-844c-21e3dacfbb4b"
+    },
+    "/product-page/rummelsburg-heron-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ad3b0db0-f634-4464-a606-a69b5789b8c6"
+    },
+    "/product-page/rummelsburg-heron-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "29c67ca7-6402-4f63-af68-a135f916e887"
+    },
+    "/product-page/schloss-friedrichsfelde-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f459d233-fc95-444f-9761-f1265e537fc3"
+    },
+    "/product-page/schloss-friedrichsfelde-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "316c6f6d-271d-49d9-94d8-c891c4f11010"
+    },
+    "/product-page/mueggelsee-pier-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "069b53b7-0944-41b8-b0f6-105752e6ea0e"
+    },
+    "/product-page/mueggelsee-pier-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "73736e83-46fc-47d1-bddf-37437db5e146"
+    },
+    "/product-page/wannsee-sailing-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c2d545b0-6be9-44cf-812b-aeaf2fcdf357"
+    },
+    "/product-page/bierpinsel-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "54cfdf95-65fc-4d93-9256-755ef5180495"
+    },
+    "/product-page/borsigtor-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "04cd6fd0-859b-43b7-a2da-258a3d6949de"
+    },
+    "/product-page/lichtenberg-balcony-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d3eaccc8-4992-43e7-94be-5c3a75ea56ea"
+    },
+    "/product-page/wannsee-sailing-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "9ac534a3-33cf-4333-a977-a788797ae2fb"
+    },
+    "/product-page/bierpinsel-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f98f7073-ec88-410a-b9d4-789d6c07c2ab"
+    },
+    "/product-page/tegeler-see-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e917d5ce-c6f0-4d57-9033-0a102bac2531"
+    },
+    "/product-page/tegeler-see-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "52c9991f-8257-41a7-93c0-f056fa409ae9"
+    },
+    "/product-page/tegel-takeoff-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b8f8d79b-4624-440a-b988-f06048c649db"
+    },
+    "/product-page/tegel-takeoff-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4579a5e2-321f-408b-b3f5-6dc5d78a74a8"
+    },
+    "/product-page/strandbad-wannsee-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e50006ba-0c84-4300-a7b4-164e4bae59f2"
+    },
+    "/product-page/havel-sunset-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "033cb22a-a2de-4bd8-9fa9-03727c0fa8db"
+    },
+    "/product-page/strandbad-wannsee-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fab68913-4e65-490a-a37c-4a53b7ffe22d"
+    },
+    "/product-page/havel-sunset-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "80025488-c040-426b-a62c-790bac37641d"
+    },
+    "/product-page/havel-kingfisher-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "90a5bb5f-66f7-4429-a470-7fc6fb072ab2"
+    },
+    "/product-page/juliusturm-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "34b35afb-83b1-4c30-b665-066da2421df1"
+    },
+    "/product-page/ich-glaub-mein-schwein-pfeift-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "a4e18c6c-bd85-44d1-8b19-eec08f189d1b"
+    },
+    "/product-page/berlin-balcony-gardening-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "305a374d-a9c3-427f-b0c1-ca1e29dfe4df"
+    },
+    "/product-page/da-steppt-der-baer-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "127e4028-0c72-4acc-95f6-e97be8a156bc"
+    },
+    "/product-page/schwein-gehabt-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "369b8212-7b43-4442-a5cf-05bc2ad8daf7"
+    },
+    "/product-page/du-hast-einen-vogel-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fe9342c7-5c14-426a-bfaa-e1c8e5966ab6"
+    },
+    "/product-page/ich-verstehe-nur-bahnhof-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "1bebf94f-750f-42bf-8509-e0a9ff665719"
+    },
+    "/product-page/altbau-alpine-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4a750f30-72a9-4117-bfe9-455d5bc533bc"
+    },
+    "/product-page/spaeti-social-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "542bc09c-3891-4e79-9a13-12b8e50b3508"
+    },
+    "/product-page/berlin-couch-transport-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "db435742-9734-4c55-a805-0e4ab05de967"
+    },
+    "/product-page/tomaten-auf-den-augen-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "de9d5859-f23c-424f-ad80-3373d9067147"
+    },
+    "/product-page/alles-in-butter-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "43de0f3e-1fab-4afd-b080-dc831b706dcf"
+    },
+    "/product-page/die-nase-voll-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "08fd591f-98db-4c7f-a7fc-f265244fc26e"
+    },
+    "/product-page/das-ist-mir-wurst-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e9248906-5213-4f8b-b69f-a859373f699a"
+    },
+    "/product-page/tempelhof-wind-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "abe17036-73be-46e1-a9d6-7c44d1d2c99e"
+    },
+    "/product-page/berlin-leergut-orchestra-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b9482019-4b62-4e33-bf9a-4535f1d8fd89"
+    },
+    "/product-page/schlange-stehen-racing-team-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "8a010bad-1162-4d59-91c8-6d0814f6cc00"
+    },
+    "/product-page/ringbahn-sleeping-club-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b924c364-1f35-4c1b-ab96-3d1483a132c2"
+    },
+    "/product-page/doch-doch-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "bcefdd19-8af3-49ac-b97e-cd3d612dbaa1"
+    },
+    "/product-page/na-ja-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "3beaaed5-6194-4d34-b1dc-ba603c1841d3"
+    },
+    "/product-page/meine-hobbys-sind-lesen-und-schwimmen-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0547af1c-947e-422b-9b57-b493a6474dea"
+    },
+    "/product-page/ich-habe-einen-termin-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "8455cb2b-fd28-4da8-af6a-f8211acaaa84"
+    },
+    "/product-page/mit-allem-bitte-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e78cfb66-a0f3-4adf-aa77-36c718bc12d3"
+    },
+    "/product-page/nur-bar-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "26937c31-fad1-469d-9368-af1c6bf9a522"
+    },
+    "/product-page/alsooo-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "984c9108-08e0-4822-86c3-994296fe5cc1"
+    },
+    "/product-page/ach-so-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "da999ae2-fa32-4906-83e5-21654f4220e4"
+    },
+    "/product-page/alsooo-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b65611a3-e88d-42c4-87b6-22cf6ccde13f"
+    },
+    "/product-page/na-ja-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4006257a-03b8-4a65-966f-b241ae592691"
+    },
+    "/product-page/doch-doch-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c845bff1-4a06-4873-bdc9-881c5fb36217"
+    },
+    "/product-page/ach-so-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d6f439ad-5195-4257-91a9-a8d1b78bb211"
+    },
+    "/product-page/meine-hobbys-sind-lesen-und-schwimmen-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0a7a3643-2dfb-456b-aecb-53d6622c436d"
+    },
+    "/product-page/ich-habe-einen-termin-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fed08034-9caf-4188-947a-9d457167ffdb"
+    },
+    "/product-page/nur-bar-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "51a2f3a6-e78d-4791-a65b-cb1be110f57a"
+    },
+    "/product-page/mit-allem-bitte-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "9e32bac9-4b52-4494-9be5-f1eb64e13239"
+    },
+    "/product-page/fuer-hier-oder-zum-mitnehmen-watercolour-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "daea8edc-55ad-425d-aa58-f9215ed269bf"
+    },
+    "/product-page/fuer-hier-oder-zum-mitnehmen-vintage-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "745793a0-b90a-4982-85df-f7609a851d9f"
+    },
+    "/product-page/sonntag-alles-zu-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6219b48d-5057-4209-b29b-898ebf8d8c21"
+    },
+    "/product-page/sonntag-alles-zu-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c20a1929-c64b-4660-9108-60b1b05b5be3"
+    },
+    "/product-page/14-grad-in-berlin-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2594a992-6226-4d0a-b56a-d1c8b677f853"
+    },
+    "/product-page/14-grad-in-berlin-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "84e23427-022b-4c01-9c92-3f6534f593ce"
+    },
+    "/product-page/5-og-ohne-aufzug-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d13095bd-bb8f-49b2-84ae-3a7abd7d03c5"
+    },
+    "/product-page/sommerabend-am-kanal-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6d77daa8-cb78-45a4-ac00-8e8cf7e97bac"
+    },
+    "/product-page/ringbahn-einmal-rum-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "5343daf6-43c8-4a22-82e8-3b112060fccf"
+    },
+    "/product-page/mein-kiez-vorderhaus-hinterhof-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "5fe7b0c6-be39-4524-9d44-7ccb099ded9f"
+    },
+    "/product-page/berlin-after-dark-spaeti-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "129626b1-ccf6-4b86-bf40-b5ec8f13aab4"
+    },
+    "/product-page/einsteigen-bitte-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "8a9d3a45-42cf-4094-b147-707d822ef13b"
+    },
+    "/product-page/bitte-drei-punkte-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "290a4ce2-28da-4a26-bf28-c50fea02113a"
+    },
+    "/product-page/bitte-drei-punkte-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "7dd22851-0abd-4e48-b68d-009a9ff6dccd"
+    },
+    "/product-page/nachtbus-0247-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fac1649f-51d3-43cf-b91c-cf082349499c"
+    },
+    "/product-page/mauerpark-seite-b-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fabe2050-b590-40b3-a107-5137d9a900f2"
+    },
+    "/product-page/neptunbrunnen-on-ice-classic-unisex-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2c0932d2-1233-43de-a591-9386224ab038"
+    },
+    "/product-page/landwehr-canal-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "1507157a-30bb-4ffd-90e5-25426a5e8266"
+    },
+    "/product-page/peacock-island-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "67c6d0cc-082c-436f-b0f2-78819591d087"
+    },
+    "/product-page/east-side-gallery-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2143a977-3655-4197-b705-e963c8ed5307"
+    },
+    "/product-page/kreuzberg-currywurst-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "15fd3eb0-3dae-4a18-bae5-30288670e69c"
+    },
+    "/product-page/tv-tower-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "5dc473dc-a7ef-4703-befc-9a2926eeb4dd"
+    },
+    "/product-page/u-bahn-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c25e83ee-a04b-45c3-9915-9dfb5346f29b"
+    },
+    "/product-page/brandenburg-gate-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "bba9bfd6-3390-420f-9cf9-a4efa9b6567c"
+    },
+    "/product-page/oberbaum-bridge-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2a58b56a-8bff-4a75-9636-6741ee131e93"
+    },
+    "/product-page/sp%C3%A4ti-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "def81afd-f596-4f69-bd84-90cf502538e4"
+    },
+    "/product-page/mauerpark-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "66b61948-bcf2-4525-a406-08362d33d0a2"
+    },
+    "/product-page/ku-damm-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "53dabbb9-e79d-457c-bdd6-aad7fc336e7f"
+    },
+    "/product-page/prenzlauer-berg-water-tower-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fee98b98-a8f8-4cb6-be44-415225a66d9b"
+    },
+    "/product-page/tempelhofer-feld-bear-baby-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "21f3229c-4672-4a24-bc2a-055c0cb39174"
+    },
+    "/product-page/doner-bear-eating-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ba835f1d-8021-4b18-b9f0-2f77627a7614"
+    },
+    "/product-page/zu-verschenken-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c1fd75c0-2988-43bd-852c-50143cdc6f15"
+    },
+    "/product-page/pfand-you-deserve-better-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4ad91cfb-2480-4332-ac26-f083d71de734"
+    },
+    "/product-page/mit-karte-bitte-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c47cf4e3-5078-49c0-9b26-139fd4f94ca4"
+    },
+    "/product-page/pfand-you-deserve-better-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "07e2a2e4-84d9-4853-9521-f06339691506"
+    },
+    "/product-page/doner-bear-eating-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "7f911817-c413-4ab4-b925-b605ac1dc380"
+    },
+    "/product-page/doner-bear-queue-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "1fbed459-34aa-47b6-a5c1-21db62dd61f8"
+    },
+    "/product-page/zu-verschenken-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "78a2b015-49e6-4d46-a4a2-9137198f33f1"
+    },
+    "/product-page/mit-karte-bitte-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4050130b-5e00-4cb2-99f5-90181cca1806"
+    },
+    "/product-page/doner-bear-queue-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "a1de38e7-acec-4602-9292-9681a015ab09"
+    },
+    "/product-page/zug-faellt-aus-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f059a071-1f86-4d8f-be41-b2b422f0069e"
+    },
+    "/product-page/zurueckbleiben-bitte-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "16c4555b-2fcd-4a48-a57c-c9f56d4cea7b"
+    },
+    "/product-page/zurueckbleiben-bitte-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "14f414a1-7cae-4004-955c-3ba08f5e677b"
+    },
+    "/product-page/zug-faellt-aus-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0e2862e7-d9b0-4f5e-9ac4-7484009add6a"
+    },
+    "/product-page/marzahn-premium-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "73efcc9b-5fb1-4bba-a941-9d699d8f9367"
+    },
+    "/product-page/sp%C3%A4ti-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "90896b84-fa3a-42f2-8265-916ac810046b"
+    },
+    "/product-page/currywurst-premium-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "37cd2f1e-c627-4af0-aac3-bff452e3533e"
+    },
+    "/product-page/marzahn-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "27c518e0-e7e8-4ed8-9257-d88bcf28813e"
+    },
+    "/product-page/currywurst-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "976e411d-bb30-44c1-a6f4-9d05f5f59e07"
+    },
+    "/product-page/sp%C3%A4ti-premium-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "eb5cc59f-6c39-496a-a6fe-35ec69362082"
+    },
+    "/product-page/a-window-in-berlin-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "7a3d7ddc-6736-4995-85eb-fa66072fb805"
+    },
+    "/product-page/a-window-in-berlin-premium-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "553fe9ff-f874-4722-8985-471bd39e4e77"
+    },
+    "/product-page/sch%C3%B6nhauser-allee-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "31ff8ee9-d597-4003-98ad-2cd9b1bc60ec"
+    },
+    "/product-page/sch%C3%B6nhauser-allee-premium-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "19352c6a-0eb8-4fef-8078-5c5de1eb081f"
+    },
+    "/product-page/berolina-modernist-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6f180d70-366b-4831-8a09-5236520a1051"
+    },
+    "/product-page/berolina-modernist-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "059318ae-d56c-4a21-9180-1bdc9d306462"
+    },
+    "/product-page/tempelhof-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "165ec826-3387-4b65-abb1-39ccd04e3ed5"
+    },
+    "/product-page/tempelhof-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6f269552-6848-4219-b767-9d5926c964c0"
+    },
+    "/product-page/berlin-uhr-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b4356876-c51f-4612-93da-044bcc8b12d7"
+    },
+    "/product-page/berlin-in-pink-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b19ee674-2ef2-4313-96a6-8b185e90fc4c"
+    },
+    "/product-page/berlin-in-pink-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b72387c5-8740-4ed7-bc4c-475eaf622cdc"
+    },
+    "/product-page/teufelsberg-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "40a73ce4-ea61-4c12-bd58-1e9d953afbb2"
+    },
+    "/product-page/teufelsberg-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "331eb848-e3d1-4eee-bb52-f26d15bb9061"
+    },
+    "/product-page/berlin-uhr-classic-t-shirt-1": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2215895d-8b46-4617-8b95-79ebd1b34e32"
     }
   },
   "copy": {
@@ -980,6 +1675,18 @@
         "Finde dein Berlin-Geschenk",
         "Vergleiche persönliche Zeitungen, Poster und Audio-Geschenke in meiner Auswahl.",
         "Geschenkauswahl ansehen"
+      ]
+    },
+    "tee15": {
+      "en": [
+        "First order? Save 15%",
+        "Sign in or register at checkout. With a verified email, you’ll automatically save 15% on the lowest-priced T-shirt. One per first order. No other discounts apply.",
+        "Choose my size"
+      ],
+      "de": [
+        "Erste Bestellung? 15 % sparen",
+        "An der Kasse anmelden oder registrieren und die E-Mail-Adresse bestätigen. Bei deiner ersten Bestellung erhältst du automatisch 15 % Rabatt auf das günstigste T-Shirt. Nicht kombinierbar.",
+        "Größe wählen"
       ]
     }
   }

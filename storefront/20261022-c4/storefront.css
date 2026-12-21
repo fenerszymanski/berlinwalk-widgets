@@ -953,6 +953,12 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 /* Store discovery polish: real photograph categories and actual garment colour previews. */
 :host([design2]) .d2-kind-badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;max-width:calc(100% - 24px);padding:7px 10px;border-radius:5px;background:#fafaf5;color:#123d18;font:600 13px/1.2 'Space Grotesk',sans-serif;box-shadow:0 1px 8px #0002}
 :host([design2]) .d2-kind-badge svg{flex:none}
+:host([design2]) .tile.d2-guide-photo{border-radius:8px;isolation:isolate;overflow:hidden}
+:host([design2]) .d2-guide-photo .d2-kind-badge{left:9px;bottom:9px;background:#fffcf2;color:#123d18;box-shadow:0 1px 5px #12241522;font-size:12px;padding:6px 9px;border-radius:20px;gap:5px}
+:host([design2]) .d2-guide-photo .d2-kind-badge svg{width:15px;height:15px}
+:host([design2]) [data-d2-recommendations="explore"] .d2-language-note + .grid .d2-guide-photo .d2-language-badge{display:none}
+:host([design2]) .d2-guide-photo[href*="hidden-berlin-audio-route"] .d2-kind-badge{left:auto;right:9px}
+@media(max-width:740px){:host([design2]) .d2-guide-photo .d2-kind-badge{left:5px;bottom:5px;font-size:11px;padding:4px 7px;gap:4px}:host([design2]) .d2-guide-photo .d2-kind-badge svg{width:13px;height:13px}}
 :host([design2]) .d2-color-options{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:8px -5px 0}
 :host([design2]) .d2-color-swatch{display:inline-grid;place-items:center;width:34px;height:36px;padding:5px;border:0;border-radius:0;background:transparent;cursor:pointer;color:#123d18}
 :host([design2]) .d2-color-swatch span{width:22px;height:22px;box-sizing:border-box;background:var(--swatch);border:1px solid #18281a55;box-shadow:0 0 0 2px #fafaf5}
