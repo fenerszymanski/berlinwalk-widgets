@@ -173,7 +173,7 @@ export const HOME_THEMES=[
     zurueckbleiben-bitte zurueckbleiben-drei-punkte bitte-drei-punkte einsteigen-bitte weiterfahren-bitte zug-faellt-aus
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
     nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
-    u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching hauptbahnhof-winter-light
+    u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
     ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco`),

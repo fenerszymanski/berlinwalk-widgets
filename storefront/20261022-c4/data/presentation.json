@@ -26234,5 +26234,28 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-lehrter-stadtbahnhof-deco",
+    "name": "Lehrter Stadtbahnhof Art Deco Printable Poster",
+    "place": "Lehrter Stadtbahnhof · A station that is gone",
+    "image": "lehrter-stadtbahnhof-deco-fullart.jpg",
+    "alt": "Art Deco railway poster style picture of the old Lehrter Stadtbahnhof in evening light: a red and cream train under the arched hall, a glazed end wall behind it, a figure in a long coat walking away along the platform, and the LEHRTER STADTBAHNHOF, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork runs to the edges. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in the style of a 1930s railway poster, not an original period poster and not a measured record of the building.</p><p>Place facts: <a href=\"https://www.tagesspiegel.de/berlin/nichts-bleibt-vom-lehrter-stadtbahnhof-906976.html\">Tagesspiegel, Nichts bleibt vom Lehrter Stadtbahnhof, 2 July 2002</a>; <a href=\"https://www.stadtschnellbahn-berlin.de/bahnhof/bahnhof.php?bhf=293\">stadtschnellbahn-berlin.de, station page</a>; <a href=\"https://sbahn.berlin/aktuelles/artikel/wiedervereinigung-auf-der-strecke\">S-Bahn Berlin, Wiedervereinigung auf der Strecke</a>; <a href=\"https://www.khd-research.net/Bahn/Reports/DB_Hauptbahnhof_Berlin_2005.pdf\">khd-research, DB report on Berlin Hauptbahnhof, 2005</a>; <a href=\"https://commons.wikimedia.org/wiki/File:1987-09-02_West-Berlin_Moabit_Lehrter_Stadtbahnhof.jpg\">Lothar Weber, photo description on Wikimedia Commons, 1987</a>; <a href=\"https://www.bahnfotokiste.de/berlin/lehrterbf/index.html\">bahnfotokiste.de, Lehrter Stadtbahnhof</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "lehrter-stadtbahnhof-deco-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "lehrter-stadtbahnhof-deco-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "b5207d0e-0589-4a0e-aea1-9212a10a872b"
   }
 ]
