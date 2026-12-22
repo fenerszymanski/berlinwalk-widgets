@@ -97,5 +97,112 @@
     "Format and total price"
   ],
   "again": "Make another print",
-  "gpsr": "Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href=\"mailto:info@walkofberlin.com\">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints."
+  "gpsr": "Responsible seller (EU GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Germany · <a href=\"mailto:info@walkofberlin.com\">info@walkofberlin.com</a> · +49 1522 8483662. Decorative wall print made to order; keep away from open flames and direct moisture, and use wall fixings suited to your wall type for framed prints.",
+  "purposeLegend": "What is the print for?",
+  "purposes": {
+    "love": "For the two of us",
+    "own": "Your own occasion",
+    "work": "My way to work"
+  },
+  "workIntro": "Pick two stops, then add a name and the years that matter to you.",
+  "loveSampleAlt": "Sample print: the route between two homes",
+  "ownSampleAlt": "Sample print: a route with its own title",
+  "exampleNames": "Example names. Add yours to see your print.",
+  "exampleTitle": "Example title. Add yours to see your print.",
+  "momentInvalid": "That stop is not on this route. Pick another one.",
+  "ideas": "Quick ideas",
+  "forLove": {
+    "start": "Your place or mine?",
+    "intro": "I draw the Berlin route between your two homes as a print. The one you take today, or the one from back when it all started.",
+    "home": "Near your home",
+    "work": "Near your partner's home",
+    "hint": "You live together? Take the route from the time when you still had two flats.",
+    "choose": "Which way is yours?",
+    "a": "Name at the start",
+    "b": "Name at the other end",
+    "years": "Since when? (optional)",
+    "yearsPh": "since 2019",
+    "stats": "One sentence (optional)",
+    "statsPh": "One line between us.",
+    "moment": "Your stop (optional)",
+    "momentNone": "No stop marked",
+    "momentHint": "I mark it with a heart.",
+    "caption": "What happened there?",
+    "captionPh": "first kiss",
+    "momentNeeded": "Add a few words for this stop.",
+    "required": "Add both names.",
+    "needs": "Add both names to continue.",
+    "exampleNote": "Example names. Add yours to see your print.",
+    "sightHint": "Tick places that belong to the two of you.",
+    "items": [
+      "Direction and stops",
+      "Names, date and sentence",
+      "Format and total price"
+    ],
+    "lockHome": "Start",
+    "lockWork": "End",
+    "lockMoment": "Your stop",
+    "fit": "The text doesn’t fit. Shorten a name, the sentence or the stop caption, or pick another route.",
+    "glyph": "This font can’t display one of those characters. Check the names, the sentence and the stop caption, or use a simple hyphen."
+  },
+  "forOwn": {
+    "start": "A route that means something to you",
+    "intro": "Sundays at Grandma's, the first flat, the way to the stadium. Tell me what the route stands for and I draw it.",
+    "home": "Start",
+    "work": "Destination",
+    "choose": "Which way do you go?",
+    "who": "What is this route for?",
+    "whoPh": "Sundays at Grandma's",
+    "endA": "Word at the start (optional)",
+    "endB": "Word at the end (optional)",
+    "endAPh": "ME",
+    "endBPh": "GRANDMA",
+    "years": "Date or years (optional)",
+    "yearsPh": "since 2019",
+    "stats": "One sentence (optional)",
+    "statsPh": "Cake at three, always.",
+    "moment": "Your stop (optional)",
+    "momentNone": "No stop marked",
+    "momentHint": "I mark it with a star.",
+    "caption": "What happened there?",
+    "captionPh": "keys in hand",
+    "momentNeeded": "Add a few words for this stop.",
+    "required": "Give the route a title.",
+    "needs": "Add a title to continue.",
+    "exampleNote": "Example title. Add yours to see your print.",
+    "sightHint": "Tick the landmarks you'd like on your print.",
+    "items": [
+      "Direction and stops",
+      "Title, date and sentence",
+      "Format and total price"
+    ],
+    "lockHome": "Start",
+    "lockWork": "Destination",
+    "lockMoment": "Marked stop",
+    "ideaList": [
+      [
+        "Sundays at Grandma's",
+        "ME",
+        "GRANDMA"
+      ],
+      [
+        "First flat",
+        "PARENTS",
+        "MY PLACE"
+      ],
+      [
+        "Way to school",
+        "HOME",
+        "SCHOOL"
+      ],
+      [
+        "Home game",
+        "HOME",
+        "STADIUM"
+      ]
+    ],
+    "fit": "The text doesn’t fit. Shorten the title, an end word, the sentence or the stop caption, or pick another route.",
+    "glyph": "This font can’t display one of those characters. Check the title, the end words, the sentence and the stop caption, or use a simple hyphen.",
+    "sampleShort": "My route"
+  }
 }

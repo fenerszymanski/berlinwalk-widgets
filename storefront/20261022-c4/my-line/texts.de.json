@@ -97,5 +97,112 @@
     "Format und Gesamtpreis"
   ],
   "again": "Weiteren Druck gestalten",
-  "gpsr": "Verantwortlicher Anbieter (GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Deutschland · <a href=\"mailto:info@walkofberlin.com\">info@walkofberlin.com</a> · +49 1522 8483662. Dekorativer Druck, auf Bestellung gefertigt; von offenen Flammen und direkter Feuchtigkeit fernhalten und bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden."
+  "gpsr": "Verantwortlicher Anbieter (GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Deutschland · <a href=\"mailto:info@walkofberlin.com\">info@walkofberlin.com</a> · +49 1522 8483662. Dekorativer Druck, auf Bestellung gefertigt; von offenen Flammen und direkter Feuchtigkeit fernhalten und bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden.",
+  "purposeLegend": "Wofür ist der Druck?",
+  "purposes": {
+    "love": "Für uns zwei",
+    "own": "Eigener Anlass",
+    "work": "Mein Arbeitsweg"
+  },
+  "workIntro": "Wähle zwei Haltestellen und ergänze einen Namen und die Jahre, die dir etwas bedeuten.",
+  "loveSampleAlt": "Beispieldruck: die Strecke zwischen zwei Wohnungen",
+  "ownSampleAlt": "Beispieldruck: eine Strecke mit eigenem Titel",
+  "exampleNames": "Beispielnamen. Trage deine ein, dann siehst du deinen Druck.",
+  "exampleTitle": "Beispieltitel. Trage deinen ein, dann siehst du deinen Druck.",
+  "momentInvalid": "Diese Haltestelle liegt nicht auf der Strecke. Wähle eine andere.",
+  "ideas": "Ideen zum Antippen",
+  "forLove": {
+    "start": "Zu dir oder zu mir?",
+    "intro": "Ich zeichne die Berliner Strecke zwischen euren beiden Wohnungen als Druck. Die von heute oder die von damals, als alles anfing.",
+    "home": "Bei dir zu Hause",
+    "work": "Beim Lieblingsmenschen",
+    "hint": "Ihr wohnt zusammen? Nehmt die Strecke aus der Zeit mit zwei Wohnungen.",
+    "choose": "Welcher Weg ist eurer?",
+    "a": "Name am Start",
+    "b": "Name am Ziel",
+    "years": "Seit wann? (optional)",
+    "yearsPh": "seit 2019",
+    "stats": "Ein Satz (optional)",
+    "statsPh": "Nur eine Linie zwischen uns.",
+    "moment": "Eure Haltestelle (optional)",
+    "momentNone": "Keine markieren",
+    "momentHint": "Ich markiere sie mit einem Herz.",
+    "caption": "Was war dort?",
+    "captionPh": "erster Kuss",
+    "momentNeeded": "Schreib ein paar Worte zu dieser Haltestelle.",
+    "required": "Trage beide Namen ein.",
+    "needs": "Trage beide Namen ein, dann geht es weiter.",
+    "exampleNote": "Beispielnamen. Trage eure ein, dann seht ihr euren Druck.",
+    "sightHint": "Häkchen setzen für Orte, die zu euch gehören.",
+    "items": [
+      "Fahrtrichtung und Stationen",
+      "Namen, Datum und Satz",
+      "Format und Gesamtpreis"
+    ],
+    "lockHome": "Start",
+    "lockWork": "Ziel",
+    "lockMoment": "Eure Haltestelle",
+    "fit": "Der Text passt nicht auf den Druck. Kürze einen Namen, den Satz oder die Worte zur Haltestelle, oder wähle eine andere Route.",
+    "glyph": "Dieses Zeichen fehlt in der Schrift. Prüfe die Namen, den Satz und die Worte zur Haltestelle, oder nimm einen kurzen Bindestrich."
+  },
+  "forOwn": {
+    "start": "Eine Strecke, die dir etwas bedeutet",
+    "intro": "Sonntags bei Oma, die erste eigene Wohnung, der Weg ins Stadion. Sag mir, wofür die Strecke steht, und ich zeichne sie.",
+    "home": "Start",
+    "work": "Ziel",
+    "choose": "Welche Route nimmst du?",
+    "who": "Wofür steht die Strecke?",
+    "whoPh": "Sonntags bei Oma",
+    "endA": "Wort am Start (optional)",
+    "endB": "Wort am Ziel (optional)",
+    "endAPh": "ICH",
+    "endBPh": "OMA",
+    "years": "Datum oder Jahre (optional)",
+    "yearsPh": "seit 2019",
+    "stats": "Ein Satz (optional)",
+    "statsPh": "Kuchen um drei, immer.",
+    "moment": "Deine Haltestelle (optional)",
+    "momentNone": "Keine markieren",
+    "momentHint": "Ich markiere sie mit einem Stern.",
+    "caption": "Was war dort?",
+    "captionPh": "Schlüssel abgeholt",
+    "momentNeeded": "Schreib ein paar Worte zu dieser Haltestelle.",
+    "required": "Gib der Strecke einen Titel.",
+    "needs": "Gib der Strecke einen Titel, dann geht es weiter.",
+    "exampleNote": "Beispieltitel. Trage deinen ein, dann siehst du deinen Druck.",
+    "sightHint": "Ein Häkchen zeigt, was auf deinem Druck zu sehen ist.",
+    "items": [
+      "Fahrtrichtung und Stationen",
+      "Titel, Datum und Satz",
+      "Format und Gesamtpreis"
+    ],
+    "lockHome": "Start",
+    "lockWork": "Ziel",
+    "lockMoment": "Markierter Halt",
+    "ideaList": [
+      [
+        "Sonntags bei Oma",
+        "ICH",
+        "OMA"
+      ],
+      [
+        "Erste eigene Wohnung",
+        "ELTERN",
+        "MEINE WOHNUNG"
+      ],
+      [
+        "Schulweg",
+        "ZUHAUSE",
+        "SCHULE"
+      ],
+      [
+        "Heimspiel",
+        "ZUHAUSE",
+        "STADION"
+      ]
+    ],
+    "fit": "Der Text passt nicht auf den Druck. Kürze den Titel, ein Wort am Start oder Ziel, den Satz oder die Worte zur Haltestelle, oder wähle eine andere Route.",
+    "glyph": "Dieses Zeichen fehlt in der Schrift. Prüfe den Titel, die Wörter am Start und Ziel, den Satz und die Worte zur Haltestelle, oder nimm einen kurzen Bindestrich.",
+    "sampleShort": "Meine Strecke"
+  }
 }

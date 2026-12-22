@@ -185,7 +185,7 @@ dialog button{position:static}
 /* My Line shares the store header outside this frame. */
 #myline{max-width:1280px;padding:28px 32px 0}
 #myline main{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
-#myline[data-step="1"] main{grid-template-areas:"heading" "overview" "steps" "entry" "details" "info"}
+#myline[data-step="1"] main{grid-template-areas:"purpose" "heading" "overview" "steps" "entry" "details" "info"}
 #start{display:contents}
 .heading{grid-area:heading}
 .kicker,.pricing dt,nav{font:12px/1.45 Plex,monospace;color:var(--muted)}
@@ -242,13 +242,13 @@ summary:focus-visible,#productInfo a:focus-visible{outline:2px solid var(--green
 .room{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .room>*{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}
 @media(min-width:901px){
- #myline[data-step="1"] main{grid-template-areas:"media heading" "media overview" "media steps" "media entry" "media details" "media info";grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:4%}
+ #myline[data-step="1"] main{grid-template-areas:"media purpose" "media heading" "media overview" "media steps" "media entry" "media details" "media info";grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:4%}
  #start figure{position:sticky;top:18px}
  #photoLabel{padding-left:calc(clamp(62px,5.7vw,85px) + 16px)}
 }
 @media(max-width:900px){
  #myline{padding:16px 18px 0;max-width:650px}
- #myline[data-step="1"] main{grid-template-areas:"media" "heading" "overview" "steps" "entry" "details" "info"}
+ #myline[data-step="1"] main{grid-template-areas:"purpose" "media" "heading" "overview" "steps" "entry" "details" "info"}
  .showcase{grid-template-columns:clamp(46px,13vw,68px) minmax(0,1fr);gap:12px;max-width:440px;margin:auto}
  .thumbs{gap:7px}
  #photoLabel{margin:6px 0 14px;font-size:13px}
@@ -273,3 +273,34 @@ summary:focus-visible,#productInfo a:focus-visible{outline:2px solid var(--green
 @media(max-width:465px){.room{grid-template-columns:1fr}}
 main[inert] #search,main[inert] #gallery{opacity:.55}
 main[inert] #openPhoto span{visibility:hidden}
+
+/* Three purposes (21 Dec 2026): the purpose switch, the hints, the marked stop, the quick ideas. */
+#purpose{grid-area:purpose;min-width:0;margin:0 0 14px;padding:0;border:0}
+#purpose legend{padding:0 0 7px;font:12px/1.45 Plex,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pcard{position:relative;display:grid;place-items:start center;align-content:start;min-height:74px;margin:0;padding:12px 6px 9px;text-align:center;font:650 14px/1.25 Space,sans-serif;color:var(--green);background:white;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcard:hover{border-color:var(--green)}
+.pcard input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.pcard span{text-wrap:balance}
+.pcard span:before{content:"";display:block;width:14px;height:14px;margin:0 auto 6px;border:2px solid currentColor;border-radius:50%}
+.pcard:has(:checked){background:var(--green);border-color:var(--green);color:#fafaf5;box-shadow:0 3px 10px #123d1830}
+.pcard:has(:checked) span:before{background:var(--yellow);border-color:var(--yellow);box-shadow:inset 0 0 0 3px var(--green)}
+.pcard:has(:focus-visible){outline:3px solid #1b5e20;outline-offset:3px}
+.controls #purpose{margin:0 0 16px}
+.hint{margin:6px 0 0;font:14px/1.45 Space,sans-serif;color:var(--muted)}
+#stopHint{margin:2px 0 6px;padding-left:28px}
+.stopname{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:13px/1.4 Plex,monospace;color:var(--muted)}
+.stopname:before{content:"";flex:none;width:7px;height:7px;border:2.5px solid var(--green);border-radius:50%;background:var(--yellow)}
+.stopname:empty{display:none}
+#fields label{margin-top:15px}
+#fields>label:first-child{margin-top:4px}
+select{display:block;width:100%;min-height:48px;padding:12px 40px 12px 14px;font:inherit;color:var(--green);background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23123d18' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/20px no-repeat;border:1px solid #848e80;border-radius:6px;appearance:none;cursor:pointer;text-overflow:ellipsis}
+#momentBox{margin-top:2px}
+.inplace:not(:empty){margin-top:8px;padding:10px 12px;border-radius:8px;color:#733313;background:#f8eedf;font-size:14px}
+.ideasRow{margin:10px 0 2px}
+.ideasLabel{display:block;margin-bottom:6px;font:13px/1.4 Plex,monospace;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas button{min-height:44px;padding:7px 14px;font-size:14px;font-weight:600;background:white;border-color:#9ca496}
+#sampleNote{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#f1f5ea;color:var(--green);font-size:14px;line-height:1.4}
+@media(min-width:901px){#purpose{margin-bottom:24px}}
+@media(max-width:365px){.pcard{font-size:13px;padding:8px 4px}}
