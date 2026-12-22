@@ -15,6 +15,83 @@
 (function () {
   'use strict';
 
+  // BW-DE-LETTER:START
+  // German posts (/de/post/...; Yusuf, 22 Dec 2026: "Evet hepsini yap ve yayına al"): one signup box for my German letter "Berlin damals und
+  // heute" after the paragraph at about half of the text. Nothing else of this file runs there. The press of the button is the consent, the
+  // sentence under it is compared word for word by the server (api/_lib/blog-letter.js); a confirm click in the email starts the letter.
+  var DE_LETTER_VERSION = 'blog-letter-de-v1-2026-12-22';
+  var DE_LETTER_TEXT = 'Mit dem Knopf bestellst du meinen Brief „Berlin damals und heute“ (etwa alle zwei Wochen) und gelegentlich Angebote aus meinem Laden und zu meinen Touren per E-Mail. Du bestätigst das in der ersten E-Mail und kannst dich jederzeit abmelden. Mehr in der Datenschutzerklärung.';
+  var DE_LETTER_JOINED = 'bwLetterDeJoined';
+  function dePost() { return /^\/de\/post\/[^/]+/.test(location.pathname); }
+  function deLetterPoint(body) {
+    var prose = Array.prototype.filter.call(body.querySelectorAll('p'), function (p) { return String(p.textContent || '').trim().length > 80 && !(p.closest && p.closest('li,figure,blockquote,table')); });
+    if (prose.length < 4) return null;
+    var total = prose.reduce(function (sum, p) { return sum + p.textContent.length; }, 0), read = 0;
+    for (var i = 0; i < prose.length - 1; i++) { read += prose[i].textContent.length; if (read >= total * 0.45) return prose[i]; }
+    return null;
+  }
+  function deLetterCount(action) {
+    try {
+      if (location.hostname !== 'www.walkofberlin.com' || window.top !== window.self || navigator.webdriver === true || navigator.globalPrivacyControl === true || /[?&]bwqa=1(?:&|$)/.test(location.search)) return;
+      if (window.localStorage.getItem('bwTrafficCountOptOut') === '1') return;
+    } catch (err) {}
+    try { fetch('https://app.berlinwalk.com/api/traffic-count', { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ v: 1, p: '/blog-offer/de-post-letter/step-mid-' + action }) }).catch(function () {}); } catch (err) {}
+  }
+  function buildDeLetter() {
+    var box = document.createElement('section'), startedAt = new Date().toISOString();
+    box.setAttribute('data-bw-de-letter', location.pathname);
+    box.setAttribute('aria-label', 'Berlin damals und heute, mein Brief');
+    var cut = DE_LETTER_TEXT.lastIndexOf('Datenschutzerklärung');
+    box.innerHTML = '<style>[data-bw-de-letter]{clear:both;box-sizing:border-box;margin:32px 0;padding:22px 20px;border:2px solid #1B5E20;border-radius:14px;background:#fff;color:#212121;font-family:Montserrat,Arial,sans-serif;text-align:left;hyphens:none}[data-bw-de-letter] *{box-sizing:border-box}[data-bw-de-letter] .k{margin:0 0 6px;font:800 12px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1B5E20}[data-bw-de-letter] .t{margin:0 0 14px;font:500 16px/1.5 Montserrat,Arial,sans-serif;color:#212121}[data-bw-de-letter] .r{display:flex;flex-wrap:wrap;gap:8px}[data-bw-de-letter] input[type=email]{flex:1 1 200px;min-width:0;height:46px;padding:0 12px;border:1px solid #7a897a;border-radius:10px;background:#fff;color:#212121;font:400 16px/1.2 Montserrat,Arial,sans-serif}[data-bw-de-letter] .b{flex:0 0 auto;height:46px;padding:0 20px;border:0;border-radius:999px;background:#FFE600;color:#123D18;font:800 15px/1 Montserrat,Arial,sans-serif;cursor:pointer}[data-bw-de-letter] .b[disabled]{opacity:.6;cursor:default}[data-bw-de-letter] input:focus-visible,[data-bw-de-letter] .b:focus-visible{outline:3px solid #1B5E20;outline-offset:2px}[data-bw-de-letter] .c{margin:12px 0 0;font:400 12.5px/1.5 Montserrat,Arial,sans-serif;color:#4a554a}[data-bw-de-letter] .c a,[data-bw-de-letter] .c a:hover{color:#1B5E20!important;font:inherit!important;text-decoration:underline!important}[data-bw-de-letter] .m{margin:10px 0 0;font:600 14px/1.45 Montserrat,Arial,sans-serif;color:#1B5E20}[data-bw-de-letter] .m:empty{display:none}[data-bw-de-letter] .m.e{color:#b3261e}[data-bw-de-letter] .h{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}@media (max-width:480px){[data-bw-de-letter] .b{width:100%}}</style>' +
+      '<div class="k">Berlin damals und heute</div><div class="t">Mein Brief per E-Mail: ein Berliner Ort, was dort früher war und was du heute noch davon siehst.</div>' +
+      '<form novalidate><div class="r"><input type="email" name="email" autocomplete="email" required placeholder="Deine E-Mail-Adresse" aria-label="Deine E-Mail-Adresse"><button type="submit" class="b">Brief bestellen</button></div>' +
+      '<label class="h" aria-hidden="true">Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<div class="m" role="status" aria-live="polite"></div><div class="c">' + escapeHtml(DE_LETTER_TEXT.slice(0, cut)) + '<a href="/de/privacy-policy" target="_blank" rel="noopener">Datenschutzerklärung</a>.</div></form>';
+    var form = box.querySelector('form'), msg = box.querySelector('.m'), button = box.querySelector('.b');
+    function say(text, error) { msg.className = error ? 'm e' : 'm'; msg.textContent = text; }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = String(form.email.value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Diese E-Mail-Adresse stimmt so nicht. Schau noch einmal drauf.', true); return; }
+      button.disabled = true; say('Wird gesendet.');
+      fetch('https://app.berlinwalk.com/api/download-lead?action=submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        assetId: 'blog-letter-de', email: email, consent: true, consentVersion: DE_LETTER_VERSION, consentText: DE_LETTER_TEXT,
+        sourceSlug: location.pathname.split('/').filter(Boolean).pop().slice(0, 90), sourceUrl: location.origin + location.pathname, placement: 'de_post_letter_inline',
+        website: String(form.website.value || ''), startedAt: startedAt, submittedAt: new Date().toISOString()
+      }) }).then(function (r) { if (!r.ok) throw new Error('submit ' + r.status); return r.json(); }).then(function () {
+        try { window.localStorage.setItem(DE_LETTER_JOINED, String(Date.now())); } catch (err) {}
+        deLetterCount('click');
+        form.innerHTML = '<div class="m" role="status"></div>';
+        form.firstChild.textContent = 'Fast fertig. Ich habe dir an ' + email + ' geschrieben. Drücke in dieser E-Mail auf „Ja, Brief bekommen“. Nichts da? Schau im Spam-Ordner nach.';
+      }).catch(function () { button.disabled = false; say('Das hat nicht geklappt. Versuch es gleich noch einmal.', true); });
+    });
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) { if (entries.some(function (e) { return e.isIntersecting && e.intersectionRatio >= 0.5; })) { seen.disconnect(); deLetterCount('seen'); } }, { threshold: [0.5] });
+      seen.observe(box);
+    }
+    return box;
+  }
+  function placeDeLetter() {
+    var old = document.querySelector('[data-bw-de-letter]');
+    if (!dePost()) { if (old) old.remove(); return; }
+    if (old && old.getAttribute('data-bw-de-letter') === location.pathname) return;
+    if (old) old.remove();
+    try { if (window.localStorage.getItem(DE_LETTER_JOINED)) return; } catch (err) {}
+    var body = document.querySelector('[data-hook="post-description"]'), after = body && deLetterPoint(body);
+    if (!after || !after.parentNode) return;
+    var kept = placeDeLetter.box && placeDeLetter.box.getAttribute('data-bw-de-letter') === location.pathname ? placeDeLetter.box : (placeDeLetter.box = buildDeLetter());
+    after.parentNode.insertBefore(kept, after.nextSibling);
+  }
+  if (dePost()) {
+    if (window.__bwDeLetterActive) return;
+    window.__bwDeLetterActive = true;
+    // Wix may redraw the article while it starts; the same box node goes back with what the reader typed. After 30 s once every 3 s.
+    [0, 600, 1500, 3000, 6000, 10000, 16000, 24000].forEach(function (delay) { window.setTimeout(placeDeLetter, delay); });
+    window.setInterval(placeDeLetter, 3000);
+    return;
+  }
+  // BW-DE-LETTER:END
+
   var DISABLED = window.BW_DISABLE_BLOG_BOOKING === true || /[?&]bwBlogBooking=0(?:&|$)/.test(location.search);
   var PREVIEW_ENABLED = window.BW_ENABLE_BLOG_BOOKING === true || /[?&]bwBlogBooking=1(?:&|$)/.test(location.search);
   var ENABLED = !DISABLED && (location.pathname.indexOf('/post/') === 0 || PREVIEW_ENABLED);
@@ -107,6 +184,24 @@
   }
   function isTouristPost() {
     return hasPostCategory('tourist-tips');
+  }
+  // Readers in Germany (Yusuf, 22 Dec 2026: "Evet hepsini yap ve yayına al"): nobody here plans an arrival, so the trip-date form gives way
+  // to the weekly letter form on every post. js/blog-redesign-c-inject.js says on <html data-bw-local-offer="<path>|letter|card"> whether
+  // the post shows a store card; without a card the letter form takes the card's place, with a card it stays at 80 % of the text. The
+  // country is the browser's time zone, read in the page and sent nowhere. berlin-with-a-baby keeps its no-card rule of 29 Nov.
+  var LOCAL_WAIT_MS = 9000;
+  var localSince = 0;
+  function localReader() {
+    if (currentSlug() === 'berlin-with-a-baby') return false;
+    try { return /^Europe\/(?:Berlin|Busingen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (err) { return false; }
+  }
+  function localOffer() {
+    var value = document.documentElement.getAttribute('data-bw-local-offer') || '';
+    var cut = value.lastIndexOf('|');
+    return cut > 0 && value.slice(0, cut) === location.pathname ? value.slice(cut + 1) : '';
+  }
+  function letterPoint(body) {
+    return (localReader() && localOffer() === 'letter' && findBookingInsertionPoint(body)) || findLateLeadPoint(body);
   }
   function refreshBlogTopics() {
     if (blogTopicsRequested) return;
@@ -1228,14 +1323,22 @@
     }
     return null;
   }
-  function injectResidentLetter(body) {
-    document.documentElement.setAttribute('data-bw-resident-post', currentSlug());
-    [BOOKING_MARKER, DATE_CHECK_MARKER, EAST_WEST_MARKER].forEach(function (marker) {
+  function dropSurfaces(markers) {
+    markers.forEach(function (marker) {
       queryAll('[' + marker + ']').forEach(function (node) {
         if (node._bwDateCheckMeasurement) node._bwDateCheckMeasurement.dispose();
         if (node.parentNode) node.parentNode.removeChild(node);
       });
     });
+  }
+  function injectResidentLetter(body) {
+    document.documentElement.setAttribute('data-bw-resident-post', currentSlug());
+    dropSurfaces([BOOKING_MARKER, DATE_CHECK_MARKER, EAST_WEST_MARKER]);
+    return injectLetterForm(body);
+  }
+  function injectLetterForm(body) {
+    // Wait for the card decision so the form is placed once; without an answer it goes to the usual late place.
+    if (localReader() && !localOffer() && Date.now() - localSince < LOCAL_WAIT_MS) return false;
     var existing = document.getElementById(LETTER_BAR_ID);
     if (storageGet(LETTER_JOINED_KEY) && !existing) return true;
     if (existing && !existing.hasAttribute(RESIDENT_MARKER)) {
@@ -1256,7 +1359,7 @@
         bindLetterBar(node);
         return node;
       },
-      find: function () { return findLateLeadPoint(body); }
+      find: function () { return letterPoint(body); }
     });
     if (card) syncSurfaceGutters(card, body, true);
     return !!card;
@@ -1277,7 +1380,9 @@
       build: buildBookingCard,
       find: function () { return bookingPoint; }
     });
-    var dateCard = placeSurface('date', body, {
+    var local = localReader();
+    if (local) dropSurfaces([DATE_CHECK_MARKER]);
+    var dateCard = local ? null : placeSurface('date', body, {
       existing: removeDuplicateSurfaces(DATE_CHECK_MARKER),
       build: function () { return buildDateCheckCard(currentSlug()); },
       find: function () { return findLateLeadPoint(body); }
@@ -1293,7 +1398,8 @@
     if (booking) syncSurfaceGutters(booking, body, false);
     if (dateCard) syncSurfaceGutters(dateCard, body, true);
     try { injectEastWestCard(body); } catch (err) { /* never block the other surfaces */ }
-    if (booking && dateCard) {
+    var letter = local && injectLetterForm(body);
+    if (booking && (dateCard || letter)) {
       retries = 0;
       return true;
     }
@@ -1414,7 +1520,7 @@
       '#bw-letter-bar .bw-lb-msg{margin:6px 0 0;font-size:12.5px;color:#1B5E20}',
       '#bw-letter-bar .bw-lb-msg.bw-lb-err{color:#b3261e}',
       '#bw-letter-bar .bw-lb-close{position:absolute;top:6px;right:8px;width:32px;height:32px;padding:0;border:0;background:transparent;font-size:22px;line-height:1;color:#4a554a;cursor:pointer}',
-      '#bw-letter-bar.bw-letter-inline{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:none;margin:24px 0;transform:none;transition:none;z-index:auto;box-shadow:none;padding:20px}',
+      '#bw-letter-bar.bw-letter-inline{clear:both;position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:none;margin:24px 0;transform:none;transition:none;z-index:auto;box-shadow:none;padding:20px}',
       '#bw-letter-bar.bw-letter-inline .bw-lb-k{margin:0 0 7px!important;font:800 12px/1.4 Montserrat,Arial,sans-serif!important;color:#1B5E20!important}',
       '#bw-letter-bar.bw-letter-inline .bw-lb-t{margin:0 0 14px!important;font:500 16px/1.5 Montserrat,Arial,sans-serif!important;color:#212121!important}',
       '#bw-letter-bar.bw-letter-inline .bw-lb-msg{margin:8px 0 0!important;font:500 13px/1.4 Montserrat,Arial,sans-serif!important}'
@@ -1675,8 +1781,8 @@
           assetVersion: LETTER_ASSET_VERSION,
           sourceSlug: currentSlug(),
           sourceUrl: window.location.href,
-          placement: 'post_letter_bar',
-          variant: 'letter_bar',
+          placement: localReader() && bar.hasAttribute(RESIDENT_MARKER) ? 'post_letter_local' : 'post_letter_bar',
+          variant: localReader() && bar.hasAttribute(RESIDENT_MARKER) ? 'letter_local' : 'letter_bar',
           analyticsConsentAtSubmit: false,
           screenWidth: Number(window.innerWidth || 0),
           screenHeight: Number(window.innerHeight || 0),
@@ -1692,6 +1798,7 @@
         // reports that the request was taken. The confirmation email is what
         // actually subscribes the reader.
         storageSet(LETTER_JOINED_KEY, Date.now());
+        try { window.dispatchEvent(new CustomEvent('bwLetterSent')); } catch (err) {}
         form.innerHTML = '<p class="bw-lb-t" style="margin:0"><strong>One click left.</strong> ' + bwInboxAssistHtml(email, 'I just emailed {email}. Tap the button in that email and the next letter reaches you on Monday morning.', false) + '</p>';
         // Long enough to tap the mailbox button; the bar still closes itself.
         if (!bar.hasAttribute(RESIDENT_MARKER)) window.setTimeout(function () { closeLetterBar(bar, false); }, 60000);
@@ -1704,7 +1811,7 @@
   }
 
   function showLetterBar() {
-    if (isResidentPost()) return;
+    if (isResidentPost() || localReader()) return;
     if (document.getElementById(LETTER_BAR_ID) || !document.body) return;
     letterBarStyles();
     var bar = buildLetterBar();
@@ -1736,7 +1843,7 @@
   }
 
   function initLetterBar() {
-    if (isResidentPost()) return;
+    if (isResidentPost() || localReader()) return;
     if (letterBarStarted || !isSurfacePath()) return;
     if (/[?&]bwLetterBar=0(?:&|$)/.test(location.search)) return;
     if (letterBarSuppressed(Date.now())) return;
@@ -1764,6 +1871,7 @@
 
   function boot() {
     refreshBlogTopics();
+    localSince = Date.now();
     retries = 0;
     scheduleInject(0);
     startObserver();
@@ -1783,6 +1891,9 @@
       findDateCheckInsertionPoint: findDateCheckInsertionPoint,
       findLateLeadPoint: findLateLeadPoint,
       findBookingInsertionPoint: findBookingInsertionPoint,
+      letterPoint: letterPoint,
+      localReader: localReader,
+      localOffer: localOffer,
       letterBarSuppressed: letterBarSuppressed,
       buildLetterBar: buildLetterBar,
       letterConsentText: LETTER_CONSENT_TEXT,
@@ -1806,6 +1917,8 @@
   } else {
     boot();
   }
+
+  window.addEventListener('bwLocalOffer', function () { if (isSurfacePath() && !DISABLED) scheduleInject(0); });
 
   window.setInterval(function () {
     if (location.pathname === lastPath) return;

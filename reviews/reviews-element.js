@@ -144,6 +144,20 @@ class BWReviewsElement extends HTMLElement {
           text-wrap: pretty;
         }
 
+        .bw-reviews-press {
+          border-top: 1px solid #DCE8C8;
+          color: #4E5A4E;
+          font-size: 14px;
+          line-height: 1.55;
+          grid-column: 1 / -1;
+          margin: 40px 0 0;
+          padding-top: 20px;
+          text-align: center;
+          text-wrap: pretty;
+        }
+
+        .bw-reviews-press a { color: #1B5E20; font-weight: 600; }
+
         .bw-reviews-grid {
           display: grid;
           gap: 20px;
@@ -340,6 +354,7 @@ class BWReviewsElement extends HTMLElement {
           <div data-list aria-busy="true">
             ${this._renderSkeleton()}
           </div>
+          ${this._pressNote()}
         </div>
       </section>
     `;
@@ -570,6 +585,15 @@ class BWReviewsElement extends HTMLElement {
         : 'These reviews come from guests of my earlier walks. I show them unedited. I cannot check myself whether every reviewer took part in a walk.';
     }
     return `<p class="bw-reviews-verify" data-verify lang="${de ? 'de' : 'en'}">${this._escapeHtml(text)}</p>`;
+  }
+
+  // 22 Dec 2026 (Yusuf): the shop names this article without a link; the source is linked here.
+  _pressNote() {
+    const de = /^\/de(\/|$)/.test(window.location.pathname);
+    const link = '<a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer" lang="de">Wie sah Berlin 1928 aus?</a>';
+    return de
+      ? `<p class="bw-reviews-press" data-press lang="de">Presse: ${link} Artikel zu meinem kostenlosen Straßentool von 1928, Entwicklungsstadt Berlin, 9. November 2026. Der vollständige Text ist nur mit Abo lesbar.</p>`
+      : `<p class="bw-reviews-press" data-press lang="en">Press: ${link} German article on my free 1928 street tool, Entwicklungsstadt Berlin, 9 November 2026. The full text needs a subscription.</p>`;
   }
 
   _safeSourceUrl(value) {

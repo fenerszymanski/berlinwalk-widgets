@@ -82,6 +82,7 @@
   const asset = value => {
     // 22 Dec 2026: Lehrter Stadtbahnhof digital reel poster (data rows, German texts, theme list).
     // 22 Dec 2026: Halbe Treppe digital reel poster (data rows, German texts, theme list).
+    if(value==='design2.js')return new URL(value+'?v=proof-links-20261222-v1',base).href;   // 22 Dec 2026: press card and 1928 press line without the outside link, reviews in the same tab
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=halbe-treppe-digital-20261222-v1',base).href;
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=lehrter-digital-20261222-v1',base).href;
     // 22 Dec 2026: Our Home in Berlin joins the store product model (data rows, German texts, design2 lists and its helpers).

@@ -2857,19 +2857,25 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
  // average 4.9714, shown as 4.97 (never rounded up). They are reviews of my walks, not of a product, and the line says so. No product reviews exist yet (0 approved on 19 Dec), so none are shown.
  // The press line is the one real article: Entwicklungsstadt Berlin, 9 Nov 2026, about the free 1928 street tool. The numbers below are the fallback; the page reads the same endpoint the
  // /reviews page reads and shows its live count and average, so the claim cannot drift from the page it links to. No link to freetour.com anywhere.
- const BW_PROOF={count:35,average:4.97,asOf:'2026-12-19',reviews:'https://www.walkofberlin.com/reviews',list:'/_functions/listReviews',press:'https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/'};
+ // 22 Dec 2026 (Yusuf: "evet, dördünü de yap ve yayınla"): the article sits behind a paywall and is in German, so the shop no longer sends a buyer there. The card names the outlet and
+ // opens my own 1928 print, the reviews open in the same tab, and the source link lives at the foot of /reviews (reviews/reviews-element.js).
+ const BW_PROOF={count:35,average:4.97,asOf:'2026-12-19',reviews:'https://www.walkofberlin.com/reviews',list:'/_functions/listReviews',reviewsDe:'https://www.walkofberlin.com/de/reviews',street:'https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm'};
  let bwProofLive=null,bwProofFetch=null;
  const bwProofAvg=(value,de)=>{const text=Number(value).toFixed(2);return de?text.replace('.',','):text;};
  P.bwProofHtml=function(kind,de){
   const live=bwProofLive||BW_PROOF,avg=bwProofAvg(live.average,de),count=String(live.count);
   const stats=`<span data-bw-proof-avg>${avg}</span> / 5`;
   const n=`<span data-bw-proof-count>${count}</span>`;
+  const reviews=de?BW_PROOF.reviewsDe:BW_PROOF.reviews,street=this.d2href?.(BW_PROOF.street)||BW_PROOF.street;
   // 19 Dec 2026 (Yusuf: "sepet sayfasını da kontrol et"): the star is drawn; Space Grotesk and Arial have no ★ glyph, a boxed "?" in some browsers.
   const star='<span class="bw-proof-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M12 2.8l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.5l-5.8 3.15 1.2-6.5L2.6 9.6l6.55-.85z" fill="currentColor"/></svg></span>';
   if(!bwProofLive&&!bwProofFetch)setTimeout(()=>{try{this.bwProofRefresh();}catch{}},0);
-  if(kind==='pdp')return `<p class="bw-proof bw-raw" data-bw-proof="pdp"><a href="${BW_PROOF.reviews}" target="_blank" rel="noopener">${star} ${de?`${stats} aus ${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${stats} from ${n} guest reviews of my earlier Berlin walks`}</a></p>`;
-  return `<section class="bw-proof bw-proof-home bw-raw" data-bw-proof="home" aria-label="${de?'Bewertungen und Presse':'Reviews and press'}"><a class="bw-proof-cell" href="${BW_PROOF.reviews}" target="_blank" rel="noopener"><b>${star} ${stats}</b><span>${de?`${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${n} guest reviews of my earlier Berlin walks`}</span><i>${de?'Bewertungen lesen':'Read the reviews'}</i></a><a class="bw-proof-cell" href="${BW_PROOF.press}" target="_blank" rel="noopener noreferrer"><b>Entwicklungsstadt Berlin</b><span>${de?'Artikel zu meinem Straßentool von 1928, 9. November 2026':'German article on my 1928 street tool, 9 November 2026'}</span><i>${de?'Artikel lesen':'Read the article'}</i></a></section>`;
+  if(kind==='pdp')return `<p class="bw-proof bw-raw" data-bw-proof="pdp"><a href="${reviews}">${star} ${de?`${stats} aus ${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${stats} from ${n} guest reviews of my earlier Berlin walks`}</a></p>`;
+  return `<section class="bw-proof bw-proof-home bw-raw" data-bw-proof="home" aria-label="${de?'Bewertungen und Presse':'Reviews and press'}"><a class="bw-proof-cell" href="${reviews}"><b>${star} ${stats}</b><span>${de?`${n} Gästebewertungen meiner früheren Berlin-Rundgänge`:`${n} guest reviews of my earlier Berlin walks`}</span><i>${de?'Bewertungen lesen':'Read the reviews'}</i></a><a class="bw-proof-cell" href="${street}"><b>Entwicklungsstadt Berlin</b><span>${de?'Artikel zu meinem Straßentool von 1928, 9. November 2026':'German article on my 1928 street tool, 9 November 2026'}</span><i>${de?'Deine Straße 1928 ansehen':'See your street in 1928'}</i></a></section>`;
  };
+ // A design in progress is not kept across a page change (tested 22 Dec 2026: address picked on the 1928 page, /reviews, Back: empty form). So once the buyer has typed anything, the reviews open beside the page.
+ P.bwProofHasDraft=function(){return [...(this.shadowRoot?.querySelectorAll('input,textarea')||[])].some(e=>e.name!=='d2-query'&&e.id!=='d2-query'&&!/^(radio|checkbox|hidden|number|submit|button)$/.test(e.type)&&String(e.value||'').trim());};
+ P.bwProofGuard=function(link){link?.addEventListener('click',()=>{if(this.bwProofHasDraft()){link.target='_blank';link.rel='noopener';}else{link.removeAttribute('target');link.removeAttribute('rel');}});};
  P.bwProofApply=function(){
   const root=this.shadowRoot;if(!root)return;
   const live=bwProofLive||BW_PROOF,de=this.campaignGerman?.(),avg=bwProofAvg(live.average,de),count=String(live.count);
@@ -2897,7 +2903,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
    return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Designed in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }
-  const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Bekannt aus <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> („Wie sah Berlin 1928 aus?“)':'Featured in <a href="https://www.entwicklungsstadt.de/wie-sah-berlin-1928-aus-neues-tool-zeigt-historische-luftbilder-der-eigenen-strasse/" target="_blank" rel="noopener noreferrer">Entwicklungsstadt Berlin</a> (German feature on the 1928 street print)'}</p>`:'';
+  const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Entwicklungsstadt Berlin, 9. November 2026: Artikel zu meinem kostenlosen Straßentool von 1928':'Entwicklungsstadt Berlin, 9 November 2026: German article on my free 1928 street tool'}</p>`:'';
   return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
  };
  P.bwOrderStepsHtml=function(de){
@@ -3120,6 +3126,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    const proofHolder=document.createElement('template');
    proofHolder.innerHTML=this.bwProofHtml?.('pdp',de)||'';
    titleEl.append(proofHolder.content);
+   this.bwProofGuard?.(titleEl.querySelector('[data-bw-proof] a'));
   }
   if(isYs&&!rightCol.querySelector('[data-bw-steps]')){
    const stepsHolder=document.createElement('template');

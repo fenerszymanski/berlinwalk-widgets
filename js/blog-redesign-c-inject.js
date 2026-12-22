@@ -8,6 +8,7 @@
   var BASE = 'https://fenerszymanski.github.io/berlinwalk-widgets/';
   var ARCHIVE_URL = BASE + 'blog-index/archive.json?v=blog-redesign-c-20260823';
   var TOOLS_URL = BASE + 'tools-hub/data.json?v=blog-redesign-c-20260823';
+  var LOCAL_OFFERS_URL = BASE + 'blog-index/local-offers.json?v=1';
   var HERO_HIGHLIGHTS_URL = BASE + 'blog-hero/data.json?v=blog-redesign-c-20260823-qa1';
   // Berlin Then and Now, the paid walking tour (Wix service 145cb27e).
   var BOOKING_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now';
@@ -35,7 +36,14 @@
   // Winter (Yusuf, 12 Dec 2026: "Evet, çevir"): the tour card got 0 clicks in 14 days and the walk runs on weekends only, so history
   // and route posts show the First-Day plan until this date; after it the tour band and booking card come back by themselves.
   var TOUR_OFFER_BACK_FROM = Date.parse('2027-03-01T00:00:00+01:00');
+  // Readers in Germany (Yusuf, 22 Dec 2026: "Evet hepsini yap ve yayına al", after the audit of 591 posts): 28 % of blog readers sit in
+  // Germany and saw an arrival plan. They now see the store product that shows the subject of the post (blog-index/local-offers.json,
+  // cards + post slug -> card); a post that is not listed there shows the weekly letter form instead of a card, and no closing band.
+  // Everyone else keeps the First-Day plan. Club posts lead to the Berghain Bouncer game for every reader. The country is the browser's
+  // time zone, read in the page and sent nowhere. Read the numbers with scripts/blog-offer-report.mjs (ids de-* and bouncer).
+  var LETTER = 'de-letter';
   var OFFERS = {
+    bouncer: { kicker: 'THE BERGHAIN BOUNCER · ONLINE GAME', title: 'Would you get past the door tonight?', text: 'Pick your outfit, answer the bouncer and see if you get in. It takes about two minutes on your phone.', cta: 'Face the bouncer', href: '/games/berghain-bouncer', image: BASE + 'berlin-bouncer/assets/optimized/berghain_exterior.webp', alt: 'The entrance of a Berlin techno club in the game at night' },
     'club-night': { kicker: 'CLUB NIGHT RESCUE PLAN · €4.99', title: 'Turned away at the door? Have tonight’s Plan B ready.', text: 'Seven Berlin club doors, what to bring, the station exit for each, and a Plan B for tonight if the door says no.', cta: 'See the plan', href: 'https://app.berlinwalk.com/products/club-night-rescue-plan', image: OFFER_IMAGES + 'club-night-dj-controller_AdobeStock_519006631.webp', alt: 'A DJ mixer glowing blue and orange in a dark club' },
     'wall-audio': { kicker: 'BERLIN WALL AUDIO WALK · €9.90', title: 'Follow the Wall on foot, with me in your ears.', text: 'From Nordbahnhof to Mauerpark: ten outdoor stops, English audio, MP3s and a PDF route guide. Listen to a sample first.', cta: 'Listen to a sample', href: '/products/death-strip-audio-route', image: OFFER_IMAGES + 'wall-chapel-of-reconciliation-koreng-cc-by-3-de.webp', alt: 'The wooden Chapel of Reconciliation on the former death strip at Bernauer Straße', credit: { text: 'Photo: Ansgar Koreng, CC BY 3.0 DE', href: 'https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg' } },
     'first-day': { kicker: 'FIRST-DAY RESCUE PLAN · €4.99', title: 'Land in Berlin with your first hour already planned.', text: 'Transport, bags, food, one easy first stop and a backup, built for your stay, your group and your landing time.', cta: 'Build my plan', href: '/products/berlin-first-day-rescue-plan', from: true, image: OFFER_IMAGES + 'first-day-tv-tower-s-bahn_AdobeStock_281368074.webp', alt: 'An S-Bahn train crossing a brick viaduct below the TV Tower at dusk' },
@@ -66,6 +74,9 @@
   ];
   var EU_NAMES = { AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', HR: 'Croatia', CY: 'Cyprus', CZ: 'the Czech Republic', DK: 'Denmark', EE: 'Estonia', FI: 'Finland', FR: 'France', GR: 'Greece', HU: 'Hungary', IE: 'Ireland', IT: 'Italy', LV: 'Latvia', LT: 'Lithuania', LU: 'Luxembourg', MT: 'Malta', NL: 'the Netherlands', PL: 'Poland', PT: 'Portugal', RO: 'Romania', SK: 'Slovakia', SI: 'Slovenia', ES: 'Spain', SE: 'Sweden' };
   var ZONE_COUNTRY = { 'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE', 'Europe/Sofia': 'BG', 'Europe/Zagreb': 'HR', 'Asia/Nicosia': 'CY', 'Europe/Nicosia': 'CY', 'Europe/Prague': 'CZ', 'Europe/Copenhagen': 'DK', 'Europe/Tallinn': 'EE', 'Europe/Helsinki': 'FI', 'Europe/Paris': 'FR', 'Europe/Athens': 'GR', 'Europe/Budapest': 'HU', 'Europe/Dublin': 'IE', 'Europe/Rome': 'IT', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Luxembourg': 'LU', 'Europe/Malta': 'MT', 'Europe/Amsterdam': 'NL', 'Europe/Warsaw': 'PL', 'Europe/Lisbon': 'PT', 'Europe/Bucharest': 'RO', 'Europe/Bratislava': 'SK', 'Europe/Ljubljana': 'SI', 'Europe/Madrid': 'ES', 'Europe/Stockholm': 'SE', 'Europe/London': 'GB', 'Europe/Berlin': 'DE', 'Europe/Zurich': 'CH', 'Europe/Oslo': 'NO', 'Europe/Istanbul': 'TR' };
+  function inGermany() {
+    try { return /^Europe\/(?:Berlin|Busingen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (error) { return false; }
+  }
   function noCardPost() { return NO_CARD_POSTS[slug()] === true; }
   function xmasPost(slugValue) { return Date.now() <= XMAS_UNTIL && XMAS_POSTS[slugValue === undefined ? slug() : slugValue] === true; }
   // A phone keeps its home language in Berlin, so a Berlin time zone defers to the language's region; any other zone wins over
@@ -95,7 +106,7 @@
     }).join('');
     return '<div class="bw-c-xmas-kicker">TAKE BERLIN’S CHRISTMAS HOME</div><strong class="bw-c-xmas-title">The market mug goes back for the Pfand. These stay with you.</strong><div class="bw-c-xmas-geo">' + escapeHtml(ship.line) + '</div><div class="bw-c-xmas-grid">' + tiles + '</div><a class="bw-c-xmas-all" href="/category/berlin-christmas-gifts"' + offerAttrs(id, 'mid') + '>See all my Christmas gifts <span aria-hidden="true">→</span></a>';
   }
-  var state = { archive: null, tools: null, heroHighlights: null, timer: null, observer: null, until: 0, adviceObserver: null, adviceBody: null, adviceScheduled: false, rendering: false };
+  var state = { archive: null, tools: null, heroHighlights: null, local: null, timer: null, observer: null, until: 0, adviceObserver: null, adviceBody: null, adviceScheduled: false, rendering: false };
 
   function enabled() {
     try {
@@ -172,9 +183,10 @@
     state.dataPromise = Promise.all([
       fetch(ARCHIVE_URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }),
       fetch(TOOLS_URL, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }),
-      fetch(HERO_HIGHLIGHTS_URL, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      fetch(HERO_HIGHLIGHTS_URL, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }),
+      inGermany() ? fetch(LOCAL_OFFERS_URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : null
     ]).then(function (result) {
-      state.archive = result[0]; state.tools = result[1]; state.heroHighlights = result[2] || {}; state.dataSettled = true; schedule(0); return result;
+      state.archive = result[0]; state.tools = result[1]; state.heroHighlights = result[2] || {}; state.local = result[3]; state.dataSettled = true; schedule(0); return result;
     }).catch(function () { state.dataSettled = true; schedule(0); return null; });
     return state.dataPromise;
   }
@@ -264,6 +276,7 @@
       'html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-card-credit a{color:#5C665A!important;}',
       'html[data-bw-redesign="1"] .bw-c-end .bw-c-offer-desc{color:rgba(250,250,245,.82);font:400 16px/1.6 Montserrat,Arial,sans-serif;margin:0;max-width:560px;}',
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-tourband-photo{position:relative;}',
+      'html[data-bw-redesign="1"] .bw-c-offer-fit{background:#F3F0E6;}html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-fit img{box-sizing:border-box!important;object-fit:contain!important;padding:12px!important;}html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-fit img{box-sizing:border-box;left:0;object-fit:contain!important;object-position:center!important;padding:28px;position:absolute;top:0;}',
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-credit{bottom:0;left:0;margin:0;position:absolute;}',
       'html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-credit a{background:rgba(16,36,20,.74);color:#FAFAF5!important;display:block;font:500 10.5px/1.3 Montserrat,Arial,sans-serif;padding:6px 9px;text-decoration:none!important;}',
       'html[data-bw-no-cards="1"][data-bw-redesign="1"] [data-bw-date-check-card].bw-c-date-card,html[data-bw-no-cards="1"] [data-bw-date-check-card],html[data-bw-no-cards="1"] [data-bw-blog-booking]{display:none!important;}',
@@ -282,6 +295,7 @@
       'html[data-bw-redesign="1"] .bw-c-xmas-card a.bw-c-xmas-all{align-items:center;background:#FFE600;border-radius:999px;color:#123D18!important;display:inline-flex;font:800 13px/1 Montserrat,Arial,sans-serif!important;gap:6px;margin-top:16px;padding:13px 20px;text-decoration:none!important;}',
       'html[data-bw-redesign="1"] .bw-c-xmas-card a.bw-c-xmas-all:hover,html[data-bw-redesign="1"] .bw-c-xmas-card a.bw-c-xmas-all:focus-visible{background:#C5E1A5;}',
       '@media (max-width:600px){html[data-bw-redesign="1"] .bw-c-xmas-card{padding:20px 16px 16px;}html[data-bw-redesign="1"] .bw-c-xmas-card .bw-c-xmas-grid{grid-template-columns:repeat(2,minmax(0,1fr));}html[data-bw-redesign="1"] .bw-c-xmas-card .bw-c-xmas-title{font-size:22px!important;}}',
+      '@media (max-width:700px){html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-fit{height:330px;}html[data-bw-redesign="1"] .bw-c-offerband .bw-c-offer-fit img{padding:20px;}}@media (max-width:600px){html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-card-media.bw-c-offer-fit{height:270px;}}',
       '@media (max-width:600px){html[data-bw-redesign="1"] .bw-c-offer-card a.bw-c-offer-card-link{grid-template-columns:1fr;}html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-card-media{height:180px;min-height:0;}html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-card-copy{padding:20px;}html[data-bw-redesign="1"] .bw-c-offer-card .bw-c-offer-card-title{font-size:23px!important;}}'
     ].join(''); document.head.appendChild(style);
     if (!state.bleedListener) { state.bleedListener = true; addEventListener('resize', function () { document.querySelectorAll('.bw-c-stage,.bw-c-end').forEach(fitStage); document.querySelectorAll('.bw-c-page').forEach(fitPage); }, { passive: true }); }
@@ -769,12 +783,40 @@
     if ((slugValue === undefined ? slug() : slugValue) === 'berlin-with-a-baby') return 'baby-tees';
     var category = post && post.categorySlug || '', topic = post && post.topic || '';
     if (/berlin[- ]wall|\bthe[- ]wall\b|\bwall[- ](?:trace|remains|trail|memorial|map|museum|in[- ]mitte)|mauerweg|\bmauer\b|death[- ]strip|checkpoint|east[- ]side[- ]gallery|east[- ]vs\.?[- ]west|divided/.test(words)) return 'wall-audio';
-    if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'first-day';
+    if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'bouncer';
     if (Date.now() <= CHRISTMAS_OFFER_UNTIL && /christmas|\badvent\b|xmas|weihnacht|gl(?:ü|ue)hwein|\bgifts?\b|souvenirs?/.test(words)) return 'gifts';
     if (category === 'living-in-berlin' || category === 'german-language') return 'first-day';
     if (category === 'tourist-tips' && topic === 'food-nightlife') return 'first-day';
     if (category === 'tourist-tips' && /^(?:first-day|practical|when-to-visit|free-budget)$/.test(topic)) return 'first-day';
     return Date.now() < TOUR_OFFER_BACK_FROM ? 'first-day' : 'tour';
+  }
+
+  // What this reader sees: offerIdFor for the world, and for a reader in Germany the store card of the post, or the letter form.
+  // Christmas posts, club posts, the baby post and the tour (from 1 March 2027) stay the same for everyone.
+  function offerFor(post) {
+    var id = offerIdFor(post);
+    if ((id !== 'first-day' && id !== 'wall-audio' && id !== 'gifts') || !inGermany()) return id;
+    if (!state.dataSettled) return 'pending';
+    if (!state.local || !state.local.posts || !state.local.cards) return id;
+    var key = Object.prototype.hasOwnProperty.call(state.local.posts, slug()) ? state.local.posts[slug()] : '', localId = 'de-' + key, card = state.local.cards[key];
+    if (!key || (!card && !OFFERS[key])) return LETTER;
+    if (!OFFERS[localId]) OFFERS[localId] = card ? { kicker: card.kicker, title: card.title, text: card.text, cta: card.cta, href: card.href, alt: card.alt, fit: true, image: 'https://static.wixstatic.com/media/' + card.media + '/v1/fit/w_640,h_800,q_82/' + card.media.replace(/~mv2\.(\w+)$/, '.$1') } : OFFERS[key];
+    return localId;
+  }
+  function noCard(id) { return id === LETTER || id === 'pending'; }
+  // js/lead-form-direct-inject.js places the letter form and waits for this: in the card's place on a post without a card, else at 80 %.
+  function announceLocalOffer(id) {
+    if (!inGermany() || id === 'pending') return;
+    var value = location.pathname + '|' + (id === LETTER ? 'letter' : 'card');
+    if (document.documentElement.getAttribute('data-bw-local-offer') === value) return;
+    document.documentElement.setAttribute('data-bw-local-offer', value);
+    try { window.dispatchEvent(new CustomEvent('bwLocalOffer')); } catch (error) {}
+  }
+  function watchLetter(id) {
+    var form = inGermany() && document.querySelector('[data-bw-resident-letter]');
+    if (!form) return;
+    state.letterSlot = id === LETTER ? 'mid' : 'end';
+    watchOffer(form, LETTER, state.letterSlot);
   }
 
   // First-Day plan only (offer.from): the link carries ?from=blog-mid or ?from=blog-end. The Wix page passes its own URL to the app
@@ -789,26 +831,27 @@
 
   function bandHtml(id) {
     var offer = OFFERS[id];
+    if (noCard(id)) return '<div class="bw-c-noband" data-bw-offer="' + id + '" hidden></div>';
     if (!offer) return tourBandHtml();
     var credit = offer.credit ? '<figcaption class="bw-c-offer-credit"><a href="' + escapeHtml(offer.credit.href) + '" target="_blank" rel="noopener">' + escapeHtml(offer.credit.text) + '</a></figcaption>' : '';
-    return '<div class="bw-c-tourband bw-c-offerband" data-bw-offer="' + id + '"><div class="bw-c-tourband-inner"><figure class="bw-c-tourband-photo"><img src="' + escapeHtml(offer.image) + '" alt="' + escapeHtml(offer.alt) + '" loading="lazy" decoding="async">' + credit + '</figure><div class="bw-c-tourband-copy"><p class="bw-c-end-kicker">' + escapeHtml(offer.kicker) + '</p><h2>' + escapeHtml(offer.title) + '</h2><p class="bw-c-offer-desc">' + escapeHtml(offer.text) + '</p><div class="bw-c-tourband-div"></div><a class="bw-c-book" href="' + escapeHtml(offerHref(offer, 'end')) + '"' + offerAttrs(id, 'end') + '>' + escapeHtml(offer.cta) + '</a></div></div></div>';
+    return '<div class="bw-c-tourband bw-c-offerband" data-bw-offer="' + id + '"><div class="bw-c-tourband-inner"><figure class="bw-c-tourband-photo' + (offer.fit ? ' bw-c-offer-fit' : '') + '"><img src="' + escapeHtml(offer.image) + '" alt="' + escapeHtml(offer.alt) + '" loading="lazy" decoding="async">' + credit + '</figure><div class="bw-c-tourband-copy"><p class="bw-c-end-kicker">' + escapeHtml(offer.kicker) + '</p><h2>' + escapeHtml(offer.title) + '</h2><p class="bw-c-offer-desc">' + escapeHtml(offer.text) + '</p><div class="bw-c-tourband-div"></div><a class="bw-c-book" href="' + escapeHtml(offerHref(offer, 'end')) + '"' + offerAttrs(id, 'end') + '>' + escapeHtml(offer.cta) + '</a></div></div></div>';
   }
 
   // The archive arrives after the first paint, so a band drawn from the slug alone is swapped in place once the category is
   // known. Only the band changes: rebuilding the whole end module would reload the FAQ iframe.
   function syncBand(node, id) {
-    var band = node && node.querySelector('.bw-c-tourband');
+    var band = node && node.querySelector('.bw-c-tourband,.bw-c-noband');
     if (!band) return;
     if (band.getAttribute('data-bw-offer') !== id) {
       var holder = document.createElement('div'); holder.innerHTML = bandHtml(id);
-      band.replaceWith(holder.firstChild); band = node.querySelector('.bw-c-tourband');
+      band.replaceWith(holder.firstChild); band = node.querySelector('.bw-c-tourband,.bw-c-noband');
     }
-    watchOffer(band, id, 'end');
+    if (!noCard(id)) watchOffer(band, id, 'end');
   }
 
   function midCardHtml(id) {
     var offer = OFFERS[id];
-    return '<a class="bw-c-offer-card-link" href="' + escapeHtml(offerHref(offer, 'mid')) + '"' + offerAttrs(id, 'mid') + '><span class="bw-c-offer-card-media"><img src="' + escapeHtml(offer.image) + '" alt="' + escapeHtml(offer.alt) + '" loading="lazy" decoding="async"></span><span class="bw-c-offer-card-copy"><span class="bw-c-offer-card-kicker">' + escapeHtml(offer.kicker) + '</span><strong class="bw-c-offer-card-title">' + escapeHtml(offer.title) + '</strong><span class="bw-c-offer-card-text">' + escapeHtml(offer.text) + '</span><span class="bw-c-offer-card-cta">' + escapeHtml(offer.cta) + ' <span aria-hidden="true">→</span></span></span></a>' +
+    return '<a class="bw-c-offer-card-link" href="' + escapeHtml(offerHref(offer, 'mid')) + '"' + offerAttrs(id, 'mid') + '><span class="bw-c-offer-card-media' + (offer.fit ? ' bw-c-offer-fit' : '') + '"><img src="' + escapeHtml(offer.image) + '" alt="' + escapeHtml(offer.alt) + '" loading="lazy" decoding="async"></span><span class="bw-c-offer-card-copy"><span class="bw-c-offer-card-kicker">' + escapeHtml(offer.kicker) + '</span><strong class="bw-c-offer-card-title">' + escapeHtml(offer.title) + '</strong><span class="bw-c-offer-card-text">' + escapeHtml(offer.text) + '</span><span class="bw-c-offer-card-cta">' + escapeHtml(offer.cta) + ' <span aria-hidden="true">→</span></span></span></a>' +
       (offer.credit ? '<span class="bw-c-offer-card-credit"><a href="' + escapeHtml(offer.credit.href) + '" target="_blank" rel="noopener">' + escapeHtml(offer.credit.text) + '</a></span>' : '');
   }
 
@@ -819,6 +862,11 @@
     var bookings = body.querySelectorAll('[data-bw-blog-booking]');
     var xmasId = /^xmas-products-/.test(id);
     if (noCardPost()) { if (card) card.remove(); return; }
+    if (noCard(id)) {
+      if (card) card.remove();
+      Array.prototype.forEach.call(bookings, function (node) { if (node.getAttribute('data-bw-c-offer-replaced') !== '1') node.setAttribute('data-bw-c-offer-replaced', '1'); });
+      return;
+    }
     if (!OFFERS[id] && !xmasId) {
       if (card) card.remove();
       Array.prototype.forEach.call(document.querySelectorAll('[data-bw-c-offer-replaced]'), function (node) { node.removeAttribute('data-bw-c-offer-replaced'); });
@@ -890,6 +938,8 @@
   function listenOfferClicks() {
     if (state.offerClicks) return;
     state.offerClicks = true;
+    // The letter form tells when a reader sent it (no address in the event); counted like a click on a card.
+    window.addEventListener('bwLetterSent', function () { if (inGermany() && state.letterSlot) countOffer(LETTER, state.letterSlot, 'click'); });
     document.addEventListener('click', function (event) {
       var link = event.target && event.target.closest && event.target.closest('a[href]');
       if (!link) return;
@@ -921,7 +971,7 @@
     // between the empty shell and the loaded content the whole time. A module
     // that is already in the right place and already owns the FAQ host is done.
     if (old && old.isConnected && anchor.nextElementSibling === old && (!faqHost || faqHost.parentElement === currentSlot)) {
-      syncBand(old, offerIdFor(post));
+      syncBand(old, offerFor(post));
       unlockEndHeights(old);
       return;
     }
@@ -936,7 +986,7 @@
     var node = document.createElement('section'); node.className = 'bw-c-end'; node.setAttribute('data-bw-redesign-end', '1');
     var cards = post ? related(post).map(function (item) { return '<a href="' + escapeHtml(item.path || '/post/' + item.slug) + '">' + (item.thumb || item.image ? '<img src="' + escapeHtml(item.thumb || item.image) + '" alt="' + escapeHtml(item.alt || '') + '">' : '') + '<div class="bw-c-related-copy"><span class="bw-c-related-kicker">' + escapeHtml(item.category || 'Guide') + '</span><strong>' + escapeHtml(item.title) + '</strong></div></a>'; }).join('') : '';
     var shareUrl = encodeURIComponent(location.href.split('#')[0]), title = encodeURIComponent(document.title);
-    var offerId = offerIdFor(post);
+    var offerId = offerFor(post);
     node.innerHTML = bandHtml(offerId) + '<div class="bw-c-bottom">' + (cards ? '<p class="bw-c-section-label">RELATED GUIDES</p><div class="bw-c-related">' + cards + '</div>' : '') + (faqHost ? '<p class="bw-c-section-label">QUESTIONS PEOPLE ACTUALLY ASK</p><div class="bw-c-faq-slot"></div>' : '') + '<div class="bw-c-share"><span class="bw-c-share-label">SHARE THIS GUIDE</span><a target="_blank" rel="noopener" href="https://wa.me/?text=' + shareUrl + '">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + shareUrl + '">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + shareUrl + '&text=' + title + '">X</a><button type="button" data-bw-c-copy>Copy link</button></div></div>';
     node.addEventListener('click', function (event) { if (!event.target.matches('[data-bw-c-copy]')) return; copyArticleLink(event.target, event.target.closest('.bw-c-share')); }); var pageNode = body.closest('.bw-c-page'); (pageNode || body).after(node); fitStage(node);
     var faqSlot = node.querySelector('.bw-c-faq-slot');
@@ -950,10 +1000,10 @@
     if (noCardPost()) {
       document.documentElement.setAttribute('data-bw-no-cards', '1');
       Array.prototype.forEach.call(document.querySelectorAll('[data-bw-date-check-card],[data-bw-blog-booking]'), function (node) { if (node.style.getPropertyValue('display') !== 'none') node.style.setProperty('display', 'none', 'important'); });
-      return offerIdFor(post);
+      return offerFor(post);
     }
     document.documentElement.removeAttribute('data-bw-no-cards');
-    if (!xmasPost()) { document.documentElement.removeAttribute('data-bw-xmas-post'); return offerIdFor(post); }
+    if (!xmasPost()) { document.documentElement.removeAttribute('data-bw-xmas-post'); return offerFor(post); }
     document.documentElement.setAttribute('data-bw-xmas-post', '1');
     if (!state.xmasShip) {
       var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) {}
@@ -963,13 +1013,13 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-bw-date-check-card],[data-bw-leadform],[data-bw-tourcta]'), function (node) {
       if (node.style.getPropertyValue('display') !== 'none') node.style.setProperty('display', 'none', 'important');
     });
-    if (Date.now() > XMAS_PRODUCTS_UNTIL) return offerIdFor(post);
+    if (Date.now() > XMAS_PRODUCTS_UNTIL) return offerFor(post);
     return 'xmas-products-' + state.xmasShip.bucket;
   }
 
   function paint() {
     document.documentElement.setAttribute('data-bw-redesign', '1'); injectStyle(); var body = findBody(), title = findTitle(); if (!body || !title) return;
-    markBody(body); var post = postMeta(), heroNode = hero(title, post, body); cover(heroNode, post); var items = headings(body); toc(items, body, post, toolFor(post)); fitInlineSurfaces(body); midOffer(body, items, xmasMidId(post)); listenOfferClicks(); keepQuickSummaryInBody(); retagFaq(); hideNativeShare(); endModule(body, post);
+    markBody(body); var post = postMeta(), heroNode = hero(title, post, body); cover(heroNode, post); var items = headings(body); toc(items, body, post, toolFor(post)); fitInlineSurfaces(body); var midId = xmasMidId(post); midOffer(body, items, midId); announceLocalOffer(midId); watchLetter(midId); listenOfferClicks(); keepQuickSummaryInBody(); retagFaq(); hideNativeShare(); endModule(body, post);
     // Change the commercial band only, preserving the FAQ iframe and related guides.
     if (window.BWGiftWeek202611) window.BWGiftWeek202611.scan();
   }
@@ -1013,6 +1063,6 @@
     });
     state.observer.observe(document.documentElement, { childList: true, subtree: true });
   }
-  window.BWBlogOffers = { idFor: offerIdFor, offers: OFFERS, xmasPost: xmasPost, xmasProducts: function () { return Date.now() <= XMAS_PRODUCTS_UNTIL; }, readerCountry: readerCountry, xmasShipping: xmasShipping };
+  window.BWBlogOffers = { idFor: offerIdFor, forReader: offerFor, setLocal: function (data) { state.local = data; state.dataSettled = true; }, inGermany: inGermany, offers: OFFERS, xmasPost: xmasPost, xmasProducts: function () { return Date.now() <= XMAS_PRODUCTS_UNTIL; }, readerCountry: readerCountry, xmasShipping: xmasShipping };
   boot();
 })();
