@@ -1,6 +1,6 @@
 {
   "build": "arrival-card-v2-scope-refresh",
-  "generatedAt": "2026-12-22T00:28:16.024Z",
+  "generatedAt": "2026-12-22T09:32:25.728Z",
   "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
   "postPaths": [
     "/post/2-days-in-berlin-itinerary",
@@ -117,6 +117,7 @@
     "/post/berlin-weekly-markets",
     "/post/berlin-with-kids",
     "/post/berlin-with-parents",
+    "/post/berlinale-tickets",
     "/post/berliner-dom-tickets",
     "/post/berliner-unterwelten",
     "/post/best-christmas-markets-berlin-2026",
@@ -516,6 +517,7 @@
     "/tools/berlin-winter-feels-like-grid",
     "/tools/berlin-world-heritage-time-check",
     "/tools/berlin-zone-ticket-decoder",
+    "/tools/berlinale-sale-day-planner",
     "/tools/berliner-dom-visit-planner",
     "/tools/berliner-unterwelten-tour-board",
     "/tools/best-month-to-visit-berlin",

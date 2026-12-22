@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-21T12:48:06.291Z",
+  "updatedAt": "2026-12-22T09:32:15.137Z",
   "source": "Wix Blog API",
-  "totalPosts": 509,
+  "totalPosts": 510,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "Berlinale Tickets: How to See a Festival Film Without a Badge",
+      "slug": "berlinale-tickets",
+      "path": "/post/berlinale-tickets",
+      "url": "https://www.berlinwalk.com/post/berlinale-tickets",
+      "excerpt": "When Berlinale tickets go on sale in February 2027, what they cost last time, which cinemas to pick, and what to do when a film sells out in minutes.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-22T09:30:22.937Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_919261dbc395425493d1bcc91e6ab6b7~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlinale-palast-bear-at-night.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_919261dbc395425493d1bcc91e6ab6b7~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlinale-palast-bear-at-night.jpg",
+      "alt": "The Berlinale Palast at night with the illuminated Berlinale bear and the name of the building in large letters above the entrance.",
+      "relatedToolSlug": "berlinale-sale-day-planner"
+    },
     {
       "title": "Hinterhaus Berlin: What VH, SF and HH in a Flat Listing Mean for Light and Rent",
       "slug": "hinterhaus-berlin",
