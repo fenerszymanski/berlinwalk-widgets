@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=wall-boards-live-20261221-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=review-note-20261222-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=product-places-20261222-v1';
