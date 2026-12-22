@@ -1,7 +1,11 @@
 // Card previews only. Native variant stock and the existing cart resolver remain authoritative.
 export const COLOR_SWATCHES=Object.freeze({
  'ring spun sports grey':['#A9ACAB','Sportgrau'],
- White:['#FFFFFF','Weiß'],Natural:['#EFE6CF','Natur'],'Ice Grey':['#D9DDDC','Eisgrau'],'RS Sport Grey':['#A9ACAB','Sportgrau'],Ash:['#D2D3CF','Aschgrau'],Sand:['#CDBA94','Sand'],'Heather Dust':['#D9D1BC','Meliertes Beige'],Black:['#202020','Schwarz'],Charcoal:['#4B4F4E','Anthrazit'],'Dark Grey':['#414344','Dunkelgrau'],'Military Green':['#626A4D','Militärgrün'],'True Royal':['#00337F','Königsblau'],Navy:['#252D3F','Marineblau'],Maroon:['#5B1E2A','Weinrot'],'Forest Green':['#234232','Waldgrün']
+ White:['#FFFFFF','Weiß'],Natural:['#EFE6CF','Natur'],'Ice Grey':['#D9DDDC','Eisgrau'],'RS Sport Grey':['#A9ACAB','Sportgrau'],Ash:['#D2D3CF','Aschgrau'],Sand:['#CDBA94','Sand'],'Heather Dust':['#D9D1BC','Meliertes Beige'],Black:['#202020','Schwarz'],Charcoal:['#4B4F4E','Anthrazit'],'Dark Grey':['#414344','Dunkelgrau'],'Military Green':['#626A4D','Militärgrün'],'True Royal':['#00337F','Königsblau'],Navy:['#252D3F','Marineblau'],Maroon:['#5B1E2A','Weinrot'],'Forest Green':['#234232','Waldgrün'],
+ // 21 Dec 2026: these colours were on sale without a dot on the card, so 17 garments showed fewer colours than they have. Hex values read from the garment photos.
+ Asphalt:['#6B6763','Asphaltgrau'],'Dark Heather':['#4F5054','Dunkelgrau meliert'],Paragon:['#857985','Mauvegrau'],Cement:['#B3A696','Zement'],
+ Red:['#CE0231','Rot'],Daisy:['#F0C53B','Sonnengelb'],Mustard:['#B58837','Senfgelb'],Cocoa:['#5F3527','Kakaobraun'],'Dark Chocolate':['#342A28','Dunkelbraun'],
+ 'Heather Navy':['#4A5567','Marineblau meliert'],'Deep Teal':['#015879','Petrol'],Sky:['#64B4D5','Himmelblau'],'Light Blue':['#91ACC7','Hellblau'],'Stone Blue':['#708598','Steinblau'],Forest:['#182F27','Dunkelgrün'],'Heather Mint':['#8FB09D','Mint meliert'],Pistachio:['#9AB372','Pistazie']
 });
 export function apparelCardColors(product,native){
  if(product?.group!=='apparel'||product.apparelMedia?.version!==1)return [];

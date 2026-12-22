@@ -221,7 +221,7 @@ export const HOME_THEMES=[
 
 export const HOME_TYPES=[
   ['personal','Personalised','Personalisiert'],['prints','Posters','Poster'],['files','Downloads','Downloads'],
-  ['tees','T-shirts','T-Shirts'],['hoodies','Hoodies','Hoodies'],['baby','Baby T-shirts','Babyshirts'],
+  ['tees','T-shirts','T-Shirts'],['hoodies','Hoodies','Hoodies'],['baby','Baby T-shirts','Baby-T‑Shirts'],
   ['mugs','Mugs','Tassen'],['totes','Tote bags','Stoffbeutel'],['calendar','Calendars','Kalender'],['vouchers','Gift vouchers','Gutscheine'],
 ];
 export function homeType(p){

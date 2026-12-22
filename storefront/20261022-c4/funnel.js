@@ -285,7 +285,9 @@ export function snapshotCheck(match) {
 
 // Design 2 navigation: aggregate counter only. No query or pixel events.
 export function design2Step(step) {
- if(!['hero','menu-posters','menu-gifts','menu-explore','search','search-empty','recommendation-similar','recommendation-hang-together','recommendation-explore','second-item'].includes(step))return;
+ if(!['hero','menu-posters','menu-gifts','menu-explore','search','search-empty','recommendation-similar','recommendation-hang-together','recommendation-explore','second-item'].includes(step)
+  // 21 Dec 2026: which filters and sort orders of the product lists are used. The kind of filter only, never the chosen value.
+  &&!/^(?:sort-(?:popular|newest|price)|filter-(?:open|clear|none|type|theme|color|size|district|format))$/.test(step))return;
  const lang=/^\/de(?:\/|$)/.test(W.location?.pathname||'')||/\/category\/(?:berlin-poster|berlin-geschenke|berlin-kalender-2027)\/?$/.test(W.location?.pathname||'')||new URLSearchParams(W.location?.search||'').get('lang')==='de'?'de':'en';
  count('design2-'+step+'-'+lang,STORE_PATH);
 }

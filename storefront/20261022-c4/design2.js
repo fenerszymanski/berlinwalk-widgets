@@ -1,10 +1,11 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
-import {qualityOf,designKey,displayName,designName,designCards,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
+import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=wall-boards-live-20261221-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
-import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=bezirke-20261219-v1';
+import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=list-filters-20261221-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=wall-boards-live-20261221-v1';
-import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=brandenburger-tor-digital-20261220-v1';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=list-filters-20261221-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -38,6 +39,8 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
 // Sort data for store listings (Yusuf, 17 Nov 2026). Built by scripts/store-listing-order.mjs; a missing file keeps the curated order.
 // Selections survive Wix replacing the loading element within the same document.
 const apparelSelections=new Map();
+// Garments whose colour dot was tapped while a colour filter is on: the tap wins over the filter for that card.
+const filterColorTaps=new Set();
 const HOME_APPAREL=['shirt-berlin-in-pink','shirt-berlin-uhr','hoodie-tempelhof','hoodie-teufelsberg'];
 // storefront-element.js asks for these files as soon as it runs; take that answer where there is one (each answer is used once).
 function earlyJson(url) {
@@ -142,13 +145,13 @@ const links={"pr-zurueckbleiben-alexanderplatz":"mug-zurueckbleiben-alexanderpla
 const sections=[
  ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','my-line','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
  ['gifts','Gifts & prints','Geschenke & Drucke','For home or on the go','Für zu Hause und unterwegs',['tote-ein-bund-berlin','my-line','tote-zurueckbleiben-drei-punkte','mug-berliner-wochenmarkt','pr-landwehrkanal-feierabend','mug-zurueckbleiben-alexanderplatz','mug-berlin-bei-nacht','dl-landwehrkanal-feierabend']],
- ['wear','Berlin clothing','Berlin zum Anziehen','T-shirts, hoodies and baby tees','Shirts, Hoodies und Babyshirts',['shirt-nachtbus-0247-premium','shirt-bitte-drei-punkte-classic','hoodie-bitte-drei-punkte-sf500','shirt-mauerpark-seite-b-premium','hoodie-berlin-uhr-sf500','shirt-currywurst-classic']],
+ ['wear','Berlin clothing','Berlin zum Anziehen','T-shirts, hoodies and baby tees','Shirts, Hoodies und Baby-T‑Shirts',['shirt-nachtbus-0247-premium','shirt-bitte-drei-punkte-classic','hoodie-bitte-drei-punkte-sf500','shirt-mauerpark-seite-b-premium','hoodie-berlin-uhr-sf500','shirt-currywurst-classic']],
  ['explore','Explore Berlin','Berlin entdecken','Audio walks, guides and virtual tours','Audiotouren, Reiseführer und virtuelle Touren',['gd-photo','au-wall','gd-trip-planner','gd-landmarks','gd-medieval-virtual','au-hidden']]
 ]
 const shelves={
  'personal-prints':['Personalised prints','Persönliche Drucke'],papers:['Newspapers','Zeitungen'],'gift-cards':['Vouchers','Gutscheine'],signs:['Street signs','Straßenschilder'],
  prints:['Art prints','Kunstdrucke'],mugs:['Mugs','Tassen'],totes:['Tote bags','Stofftaschen'],files:['Printable posters','Poster zum Ausdrucken'],calendars:['Calendars','Kalender'],
- tees:['T-shirts','T-Shirts'],hoodies:['Hoodies','Hoodies'],baby:['Baby tees','Babyshirts'],
+ tees:['T-shirts','T-Shirts'],hoodies:['Hoodies','Hoodies'],baby:['Baby tees','Baby-T‑Shirts'],
  audio:['Audio walks','Audiotouren'],guides:['Guides','Reiseführer'],virtual:['Virtual tours','Virtuelle Touren'],planning:['Trip planner','Reiseplaner'],missions:['Photo missions','Fotomissionen']
 }
 const key=p=>p.wixProductId||('ext:'+p.externalSourceKey)
@@ -914,7 +917,7 @@ P.xgGuide=function(){return this.landing?.voucher&&XG_SLUGS.includes(this.skelet
 P.landingView=function(){if(this.xgGuide()){const t=document.createElement('template');t.innerHTML=this.d2giftGuide(this.landing,this.model||this.skeletonModel,false);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]:not([href^="#"])'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;}
  const html=insertLandingTrust(old.landingView.call(this),this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())),t=document.createElement('template');t.innerHTML=html;if(this.landing?.voucher)t.content.querySelector('.category-grid')?.classList.add('d2-gifts-grid');const sortGrid=this.landing?.category&&!this.landing.productIds&&!this.landing.voucher?t.content.querySelector('.category-grid'):null;if(sortGrid)this.d2sortLanding(sortGrid,this.model||this.skeletonModel);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;};
  // 30 Nov 2026 (audit LP-1 / CR-2): the poster landing is sorted and carries the sort bar on the finished page, so the loading box draws the same list. One block for both.
- P.d2sortLanding=function(grid,model){const cards=[...grid.children].filter(c=>c.dataset.product),byId=new Map(cards.map(c=>[c.dataset.product,c])),ps=cards.map(c=>model.products.find(p=>p.id===c.dataset.product)).filter(Boolean);if(ps.length===cards.length&&ps.length>1){for(const p of this.d2sortCards(ps,model))grid.append(byId.get(p.id));grid.insertAdjacentHTML('beforebegin',this.d2sortBar(ps.length));}};
+ P.d2sortLanding=function(grid,model){const cards=[...grid.children].filter(c=>c.dataset.product),byId=new Map(cards.map(c=>[c.dataset.product,c])),ps=cards.map(c=>model.products.find(p=>p.id===c.dataset.product)).filter(Boolean);if(ps.length===cards.length&&ps.length>1){const sorted=this.d2sortCards(ps,model),tools=this.d2tools(sorted,model,{use:FILTERS_FOR[this.landing.category]||[]});for(const p of sorted){const card=byId.get(p.id);card.hidden=tools.card(p.id,'<article ')!=='<article ';grid.append(card);}grid.dataset.d2Filtered='';grid.insertAdjacentHTML('beforebegin',tools.bar);grid.insertAdjacentHTML('afterend',tools.tail);}};
  P.d2sortLandingHtml=function(html,model){if(!(this.landing?.category&&!this.landing.productIds&&!this.landing.voucher))return html;const t=document.createElement('template');t.innerHTML=html;const grid=t.content.querySelector('.category-grid');if(grid)this.d2sortLanding(grid,model);return t.innerHTML;};
  // The gift voucher card in the loading box: the offers come from the catalogue copy (the live read does not exist yet). The buy buttons stay locked.
  P.d2giftOffers=function(){if(this.catalogue)return this.giftOffersAll();const rows=this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null);if(!rows||!this.gift||!this.presentation)return [];return this.gift.giftOffers({products:rows},this.presentation,money).map(o=>({...o,campaignHtml:this.campaignPrice({source:'wix',wixProductId:o.id,currency:o.row.currency,priceCents:Math.round(o.price*100)},o.price)}));};
@@ -973,13 +976,13 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.card=function(product,feature=false,format='all',model=this.model||this.skeletonModel){
   const merged=!!qualityOf(product);
   if(merged){
-   product=designRepresentative(product,model?.products||[product]);
+   product=this.d2filterMember(designRepresentative(product,model?.products||[product]),model);
    product={...product,name:designName(product),typeLine:'UNISEX T-SHIRT · CLASSIC / PREMIUM'};
   }
   if(this.context.mode==='cart')return old.card.call(this,this.d2product(product),feature);
   const apparel=product.group==='apparel',poster=product.categoryIds?.includes('print');
   const ready=!this.d2Loading&&(!apparel||(product.priceCents>0&&/^https:\/\/[^/]+\/(?:de\/)?product-page\/[^/?#]+/.test(product.productUrl)));
-  const color=apparelCardSelection(product,apparelSelections.get(product.id),this.d2cardNative(product));
+  const color=apparelCardSelection(product,this.d2filterColor(product)||apparelSelections.get(product.id),this.d2cardNative(product));
   let p=this.d2product(ready&&product.apparelKind!=='baby-tee'?apparelCardProduct(product,color):product);
   // Keep the selected colour and the same destination on the photo, title and CTA, including a swatch redraw.
   if(ready&&apparel&&p.id.startsWith('shirt-')&&this.campaignGerman()&&globalThis.location?.search?.includes('motiv=')){
@@ -1577,7 +1580,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   },{rootMargin:'320px'});
   images.forEach(image=>this.homeImageObserver.observe(image));
  };
- P.d2clothingFilters=function(){return `<p class="bw-raw">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`).join('')}</nav>`;};
+ P.d2clothingFilters=function(tabs={}){const chosen=this.d2list?readSelection(location.search,this.d2list):{};return `<p class="bw-raw d2-clothing-lead">${esc(this.d2text('Berlin designs on T-shirts and hoodies. Choose a garment, then pick your colour and size.'))}</p><nav class="d2-formats bw-raw" data-clothing-filters aria-label="${esc(this.d2text('Garment'))}">${[['all','All'],['t-shirts','T-shirts'],['hoodies','Hoodies'],['baby-tee','Baby T-shirts']].map(([id,label])=>`<a href="${esc(this.d2href(this.navigation.clothingHref(id)))}" data-clothing-tab="${id}" ${this.filter===id?'aria-current="page"':''}>${esc(this.d2text(label))}${tabs[id]?` <small>${countFor(tabs[id],chosen)}</small>`:''}</a>`).join('')}</nav>`;};
  // Store listing sort (Yusuf, 17 Nov 2026: Most popular default, Newest, Cheapest). A card stands for its
  // printed/digital twin and every colour/quality member of the same design, so it ranks by its best member.
  // Lowest price uses the cheapest format the card offers; a product missing from the data file counts as newest.
@@ -1587,17 +1590,252 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const members=card=>{const ids=new Set([card.wixProductId]);const twin=model.getTwin?.(card);if(twin)ids.add(twin.wixProductId);if(qualityOf(card)){const name=designName(card);for(const p of all)if(qualityOf(p)&&designName(p)===name)ids.add(p.wixProductId);}ids.delete(undefined);return [...ids];};
   const key=card=>{const ids=members(card);if(sort==='price'){const twin=format==='all'?model.getTwin?.(card):null,prices=[card.priceCents,twin?.priceCents].filter(Number.isFinite);return prices.length?Math.min(...prices):Infinity;}if(!listingOrder)return 0;if(sort==='newest'){const d=ids.map(id=>listingOrder.created[id]||'').sort().pop()||'';return d?-Date.parse(d+'T00:00:00Z'):-Infinity;}const r=ids.map(id=>listingOrder.popular.indexOf(id)).filter(i=>i>=0);return r.length?Math.min(...r):Infinity;};
   return cards.map((card,i)=>({card,i,k:key(card)})).sort((a,b)=>(a.k===b.k?0:a.k<b.k?-1:1)||a.i-b.i).map(x=>x.card);};
- P.d2sortBar=function(count){const de=this.campaignGerman(),now=this.d2sortValue();return `<div class="d2-sortbar bw-raw"><span class="d2-count">${count} ${de?(count===1?'Produkt':'Produkte'):(count===1?'product':'products')}</span><label class="d2-sort"><span>${de?'Sortieren':'Sort by'}</span><select data-d2-sort aria-label="${de?'Produkte sortieren':'Sort products'}">${D2_SORTS.map(([id,en,dt])=>`<option value="${id}" ${id===now?'selected':''}>${esc(de?dt:en)}</option>`).join('')}</select></label></div>`;};
- P.change=function(event){const f=event.target;if(f?.matches?.('[data-home-type]'))return this.d2filterTheme(f);if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);this.render();this.shadowRoot.querySelector('[data-d2-sort]')?.focus({preventScroll:true});return;}return old.change.call(this,event);};
+ P.d2sortBar=function(count,{shown=count,sort=true}={}){const de=this.campaignGerman(),now=this.d2sortValue();return `<div class="d2-sortbar bw-raw"><span class="d2-count" role="status">${countText(shown,count,de)}</span>${sort?`<label class="d2-sort"><span>${de?'Sortieren':'Sort by'}</span><select data-d2-sort aria-label="${de?'Produkte sortieren':'Sort products'}">${D2_SORTS.map(([id,en,dt])=>`<option value="${id}" ${id===now?'selected':''}>${esc(de?dt:en)}</option>`).join('')}</select></label>`:''}</div>`;};
+ P.change=function(event){const f=event.target;if(f?.matches?.('[data-home-type]'))return this.d2filterTheme(f);if(f?.matches?.('[data-d2-filter]'))return this.d2pickFilter(f);if(f?.matches?.('[data-d2-format]'))return this.d2pickFormat(f);if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);this.render();this.shadowRoot.querySelector('[data-d2-sort]')?.focus({preventScroll:true});return;}return old.change.call(this,event);};
+ // Filters on the product lists (21 Dec 2026, Yusuf: "ürünler listelenirken olan filtrelemeleri geliştirelim"). listing-filters.js counts
+ // and draws. Here: what a card stands for, the taps, and the drawn cards. A card is hidden, never taken out, so a choice answers at once
+ // and every product link stays in the page. The address holds the choice; Wix's own history entry is only replaced, as the sort does.
+ const FILTERS_FOR={clothing:['theme','color','district'],apparel:['theme','color','district'],hoodies:['theme','color','district'],'berlin-baby-t-shirts':['theme','district'],'tote-bags':['theme','color','district'],'berlin-mugs':['theme','color','district'],print:['theme','size','district']};
+ const filterWidth=()=>window.matchMedia?.('(max-width:740px)'),filterSheet=()=>!!filterWidth()?.matches;
+ const filterCards=new WeakMap();
+ // While the page loads, Wix puts a fresh element in place of this one. A filter that is open then opens again in the new one.
+ let loadingFilter=null;
+ // Sizes and mug colours are only in my own hourly catalogue copy: the live list reads carry no variants.
+ P.d2filterVariants=function(p,key){
+  const source=this.catalogSnapshot?.products;
+  if(!Array.isArray(source))return [];
+  if(this.d2variantRows?.source!==source)this.d2variantRows={source,rows:new Map(source.map(row=>[row.productId,row]))};
+  return (this.d2variantRows.rows.get(p.wixProductId)?.variants||[]).filter(v=>v.visible!==false&&v.inStock!==false).map(v=>v.choices?.[key]);
+ };
+ P.d2filterCards=function(cards,model,format='all'){
+  const source=this.catalogSnapshot?.products;
+  let known=filterCards.get(model);
+  if(!known||known.source!==source)filterCards.set(model,known={source,map:new Map()});
+  const from={
+   sizes:p=>isDigital(p)?[]:this.d2filterVariants(p,'Size'),
+   colors:p=>p.group==='berlin-mugs'?this.d2filterVariants(p,'Color'):apparelCardColors(p,this.d2cardNative(p)),
+   districts:p=>Object.keys(boroughRanks[p.wixProductId]||{}).map(id=>boroughs[id-1]?.slug)};
+  return cards.map(card=>{
+   const key=card.id+'|'+format;
+   if(!known.map.has(key)){
+    const twin=format==='all'&&!qualityOf(card)?model.getTwin?.(card):null;
+    const members=qualityOf(card)?designMembers(card,model.products):twin?[card,twin]:[card];
+    known.map.set(key,{id:card.id,ids:members.map(p=>p.id),values:cardValues(members.length?members:[card],from)});
+   }
+   return known.map.get(key);
+  });
+ };
+ // Everything a list needs around its cards. `extra` are cards without a store product (the 1928 and 1979 files).
+ P.d2tools=function(cards,model,{use=[],format='all',sort=true,formats=null,extra=[],tabs=null}={}){
+  const list=this.d2list=buildFilterList([...extra,...this.d2filterCards(cards,model,format)],{use,districts:boroughs,format:formats,search:location.search});
+  list.cardFormat=format;list.tabs=tabs;
+  const selected=readSelection(location.search,list),view=filterView(list,selected),shown=new Set(view.shown.map(c=>c.id)),de=this.campaignGerman();
+  list.colors=(selected.color||[]).join();
+  return {bar:view.total>1?filterBarHtml(list,selected,view,{de,esc,close:BW_CLOSE_SVG,sortBar:this.d2sortBar(view.total,{shown:view.shown.length,sort})}):'',
+   tail:filterTailHtml(list,view,{de}),
+   card:(id,html)=>shown.has(id)?html:html.replace('<article ','<article hidden ')};
+ };
+ P.d2filterFamilies=function(){return this.context?.mode==='shop'&&this.d2list?.facets.some(f=>f.key==='color')?(new URLSearchParams(location.search).get('color')||'').split(',').filter(Boolean):[];};
+ // Some shirts have a colour only in the other quality. With that colour chosen, the card shows the quality that has it.
+ P.d2filterMember=function(product,model){
+  const families=this.d2filterFamilies();
+  if(!families.length)return product;
+  const has=p=>apparelCardColors(p,this.d2cardNative(p)).some(c=>families.includes(colorFamily(c)));
+  return has(product)?product:designMembers(product,model?.products||[]).find(has)||product;
+ };
+ P.d2filterColor=function(product){
+  const families=product.group==='apparel'&&!filterColorTaps.has(product.id)?this.d2filterFamilies():[];
+  if(!families.length)return null;
+  const colors=apparelCardColors(product,this.d2cardNative(product)).filter(c=>families.includes(colorFamily(c)));
+  return [apparelSelections.get(product.id),product.apparelMedia?.defaultColor,colors[0]].find(c=>colors.includes(c))||null;
+ };
+ P.d2filterRoots=function(){return [...this.shadowRoot.querySelectorAll('.surface,.skeleton')].filter(root=>root.querySelector('[data-d2-tools]'));};
+ P.d2applyFilters=function(){
+  const list=this.d2list;
+  if(!list)return;
+  const de=this.campaignGerman(),selected=readSelection(location.search,list),view=filterView(list,selected);
+  const shown=new Set(view.shown.flatMap(c=>c.ids)),colors=(selected.color||[]).join(),recolor=colors!==list.colors;
+  list.colors=colors;
+  const text=(node,value)=>{if(node&&node.textContent!==String(value))node.textContent=value;};
+  const badge=(node,n)=>{text(node,n);if(node)node.hidden=!n;};
+  for(const root of this.d2filterRoots()){
+   const model=root.classList.contains('skeleton')?this.skeletonModel:this.model,grid=root.querySelector('[data-d2-filtered]'),all=s=>root.querySelectorAll(s),one=s=>root.querySelector(s);
+   for(let card of [...grid?.children||[]]){
+    const id=card.dataset.product;
+    if(recolor&&model&&card.querySelector('[data-d2-color]')){
+     const product=model.products.find(p=>p.id===id),temp=document.createElement('template');
+     if(product){
+      temp.innerHTML=root.classList.contains('skeleton')?this.skeletonCard(product,false,list.cardFormat):this.card(product,false,list.cardFormat,model);
+      const next=temp.content.firstElementChild,on=c=>c.dataset.product+c.querySelector('[data-d2-color][aria-pressed=true]')?.dataset.d2Color;
+      if(on(next)!==on(card)){card.replaceWith(next);card=next;}
+     }
+    }
+    card.hidden=!shown.has(id);
+   }
+   text(one('.d2-count'),countText(view.shown.length,view.total,de));
+   for(const input of all('[data-d2-filter]')){
+    const n=view.counts[input.name]?.[input.value]??0,add=n?view.adds[input.name]?.[input.value]:undefined;
+    input.checked=!!selected[input.name]?.includes(input.value);
+    input.disabled=!n&&!input.checked;
+    text(input.closest('label').querySelector('small'),optionCount(n,add));
+    input.setAttribute('aria-label',optionName(input.dataset.name,n,de,add));
+   }
+   for(const input of all('[data-d2-format]'))text(input.closest('label').querySelector('small'),formatCount(view,input.value,de));
+   for(const button of all('[data-d2-facet]')){const key=button.dataset.d2Facet;badge(button.querySelector('.d2-filter-badge'),key==='format'?Number(list.format.value!=='all'):key?selected[key]?.length||0:view.active);}
+   const applied=one('[data-d2-applied]');
+   applied.innerHTML=appliedHtml(list,selected,{de,esc,close:BW_CLOSE_SVG});applied.hidden=!view.active;
+   one('.d2-filter-foot [data-d2-filter-clear]').hidden=!view.active;
+   text(one('.d2-filter-show'),showText(view.shown.length,de));
+   // Behind the open sheet the count of the page is silent, so the sheet says it itself.
+   if(filterSheet()&&one('dialog.d2-filter').open)text(one('.d2-filter-status'),countText(view.shown.length,view.total,de));
+   one('[data-d2-filter-none]').hidden=view.shown.length>0;
+   for(const [id,tab] of Object.entries(list.tabs||{}))text(one('[data-clothing-tab="'+id+'"] small'),countFor(tab,selected));
+  }
+  this.d2carryFilters();
+  if(!view.shown.length)this.measure?.('design2Step','filter-none');
+ };
+ // Hoodies after T-shirts, the German page after the English one: the choice comes along.
+ P.d2carryFilters=function(){
+  const now=new URLSearchParams(location.search);
+  for(const a of this.shadowRoot.querySelectorAll('.d2-listing .d2-collections a[href],[data-clothing-filters] a[href],.lang-switch a[href]')){
+   const u=new URL(a.getAttribute('href'),location.origin);
+   for(const key of CARRIED_KEYS){if(now.get(key))u.searchParams.set(key,now.get(key));else u.searchParams.delete(key);}
+   if(u.href!==new URL(a.getAttribute('href'),location.origin).href)a.setAttribute('href',u.href);
+  }
+ };
+ P.d2setFilters=function(selected,format,keys=this.d2list.facets.map(f=>f.key)){
+  const url=writeSelection(new URL(location.href),selected,keys),redraw=format!==undefined&&this.d2list?.format&&format!==this.d2list.format.value;
+  if(redraw){if(format==='all')url.searchParams.delete('format');else url.searchParams.set('format',format);}
+  try{if(url.href!==location.href)history.replaceState({...history.state},'',url);}catch{}
+  // Printed and digital are different products with their own prices, so that choice draws the list again.
+  if(redraw)this.render();else this.d2applyFilters();
+ };
+ P.d2pickFilter=function(input){
+  const selected=readSelection(location.search,this.d2list),values=new Set(selected[input.name]||[]);
+  if(input.checked)values.add(input.value);else values.delete(input.value);
+  selected[input.name]=[...values];
+  const open=this.d2filterOpen;
+  if(open?.box.contains(input)){open.focus=[input.name,input.value];open.scroll=open.box.querySelector('.d2-filter-body').scrollTop;}
+  if(input.name==='color')filterColorTaps.clear();
+  if(input.checked)this.measure?.('design2Step','filter-'+input.name);
+  this.d2setFilters(selected);
+ };
+ P.d2pickFormat=function(input){this.measure?.('design2Step','filter-format');this.d2setFilters(readSelection(location.search,this.d2list),input.value);};
+ P.d2dropFilter=function(button){
+  const clear=button.hasAttribute('data-d2-filter-clear'),root=button.closest('.surface,.skeleton'),inBox=button.closest('dialog');
+  const chips=[...root.querySelectorAll('[data-d2-drop]')],at=chips.indexOf(button),selected=clear?{}:readSelection(location.search,this.d2list),key=button.dataset.d2Drop;
+  if(clear)this.measure?.('design2Step','filter-clear');
+  else if(key!=='format')selected[key]=selected[key].filter(v=>v!==button.value);
+  if(clear||key==='color')filterColorTaps.clear();
+  this.d2setFilters(selected,clear||key==='format'?'all':undefined,clear?FILTER_KEYS:undefined);
+  const now=this.d2filterRoots().at(-1);
+  if(!now)return;
+  const next=inBox?now.querySelector('.d2-filter-show'):now.querySelectorAll('[data-d2-drop]')[at]||now.querySelector('[data-d2-drop]')||now.querySelector('[data-d2-facet]');
+  next?.focus({preventScroll:true});
+  if(!inBox)this.d2showListTop(now);
+ };
+ // After a choice far down the page the list is shorter. Go back to its first card instead of leaving the shopper under it.
+ P.d2showListTop=function(root){const tools=root.querySelector('[data-d2-tools]');if(tools&&tools.getBoundingClientRect().top<0)tools.scrollIntoView({block:'start',behavior:'instant'});};
+ P.d2openFilter=function(key,trigger,restore=null){
+  const root=trigger?.closest('.surface,.skeleton')||this.d2filterRoots().at(-1),tools=root?.querySelector('[data-d2-tools]'),box=tools?.querySelector('dialog.d2-filter');
+  if(!box)return;
+  const sheet=filterSheet(),before=this.d2filterOpen;
+  if(box.open){
+   if(!sheet&&before?.key===key){box.close();return;}
+   before?.clean();box.close();
+  }
+  this.d2closeMenus();
+  if(!sheet&&!key){tools.scrollIntoView({block:'start',behavior:'instant'});tools.querySelector('[data-d2-facet]')?.focus({preventScroll:true});return;}
+  const button=tools.querySelector('[data-d2-facet="'+key+'"]');
+  if(!sheet&&!button)return;
+  for(const group of box.querySelectorAll('[data-d2-facet-box]'))group.hidden=!sheet&&group.dataset.d2FacetBox!==key;
+  const outside=event=>{const path=event.composedPath();if(!path.includes(box)&&!path.some(n=>n.matches?.('[data-d2-facet]')))box.close();};
+  const start=restore?.start??location.search,width=filterWidth(),turned=()=>box.close();
+  // Only the Tab key counts as leaving: Safari also moves the focus on a click, and would close the panel before the button's own click.
+  let tabbed=false;
+  const leave=event=>{const to=event.relatedTarget;if(tabbed&&box.open&&to&&!box.contains(to))box.close();tabbed=false;};
+  const pageScroll=document.body.style.overflow;
+  let cleaned=false;
+  const clean=()=>{
+   if(cleaned)return;cleaned=true;
+   window.removeEventListener('pointerdown',outside);box.removeEventListener('focusout',leave);width?.removeEventListener?.('change',turned);
+   button?.setAttribute('aria-expanded','false');
+   if(sheet)document.body.style.overflow=pageScroll;
+  };
+  this.d2filterOpen={key,start,box,clean,scroll:restore?.scroll,focus:restore?.focus,path:location.pathname,until:Date.now()+30000};
+  loadingFilter=this.revealed?null:this.d2filterOpen;
+  button?.setAttribute('aria-expanded','true');
+  box.onclose=()=>{
+   // The close event comes late: by now another filter can have opened the same panel.
+   if(box.open||this.d2filterOpen?.box!==box)return;
+   clean();
+   this.d2filterOpen=loadingFilter=null;
+   // Closing with a key or a button gives the focus back. A tap elsewhere on the page keeps its own.
+   const focus=this.shadowRoot.activeElement;
+   if(!focus||box.contains(focus))(trigger?.isConnected&&!trigger.hidden?trigger:button)?.focus({preventScroll:true});
+   if(sheet&&start!==location.search)this.d2showListTop(root);
+  };
+  box.onkeydown=event=>{tabbed=event.key==='Tab';if(event.key==='Escape'&&!sheet){event.preventDefault();event.stopPropagation();box.close();}};
+  box.onclick=event=>{if(sheet&&event.target===box)box.close();};
+  // A phone turned on its side changes the sheet into a dropdown: close it instead of drawing one as the other.
+  width?.addEventListener?.('change',turned);
+  if(sheet){box.style.left=box.style.top='';box.querySelector('.d2-filter-body').style.maxHeight='';document.body.style.overflow='hidden';box.showModal();}
+  else{
+   box.show();
+   box.style.left=Math.max(0,Math.min(button.offsetLeft,tools.clientWidth-box.offsetWidth))+'px';
+   box.style.top=button.offsetTop+button.offsetHeight+8+'px';
+   window.addEventListener('pointerdown',outside);box.addEventListener('focusout',leave);
+  }
+  const body=box.querySelector('.d2-filter-body'),group=key&&box.querySelector('[data-d2-facet-box="'+key+'"]');
+  if(!sheet){
+   // Keep the whole dropdown in the window: first a shorter list inside it, and where even that has no room the page moves up.
+   const frame=box.offsetHeight-body.offsetHeight,room=()=>innerHeight-box.getBoundingClientRect().top-frame-16;
+   body.style.maxHeight='';
+   const wanted=Math.min(body.offsetHeight,300);
+   const short=Math.min(wanted-room(),tools.getBoundingClientRect().top-100);
+   if(!restore&&short>0)scrollBy({top:short,behavior:'instant'});
+   if(body.offsetHeight>room())body.style.maxHeight=Math.max(140,room())+'px';
+  }
+  body.scrollTop=restore?.scroll!=null?restore.scroll:sheet&&group?group.getBoundingClientRect().top-body.getBoundingClientRect().top-4:0;
+  const wanted=restore?.focus&&[...box.querySelectorAll('input')].find(i=>i.name===restore.focus[0]&&i.value===restore.focus[1]);
+  (wanted||(group||box).querySelector('input:not(:disabled)')||box.querySelector('button'))?.focus({preventScroll:true});
+  if(!restore)this.measure?.('design2Step','filter-open');
+ };
+ // A redraw (new stock, the format choice) makes new nodes. An open filter stays open, at the same place.
+ P.d2keepFilter=function(){
+  const open=this.d2filterOpen;
+  if(!open?.box.open)return null;
+  const focus=this.shadowRoot.activeElement;
+  return {key:open.key,path:open.path,start:open.start,box:open.box,scroll:open.box.querySelector('.d2-filter-body').scrollTop,focus:focus?.matches?.('.d2-filter input')?[focus.name,focus.value]:null};
+ };
+ P.d2filterReady=function(keep){
+  this.d2pillWatch?.disconnect();this.d2pillWatch=null;
+  // The row of garments or collections scrolls sideways on phones: the open one stays in view.
+  for(const nav of this.shadowRoot.querySelectorAll('.d2-listing :is(.d2-collections,.d2-formats)')){const on=nav.querySelector('[aria-current]');if(on?.previousElementSibling&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=on.offsetLeft-nav.offsetLeft-16;}
+  const roots=this.d2filterRoots();
+  // The panel of the page before is gone: take its listeners and the page lock with it.
+  if(this.d2filterOpen&&!this.d2filterOpen.box.isConnected){this.d2filterOpen.clean();this.d2filterOpen=null;}
+  if(!roots.length)return;
+  this.d2carryFilters();
+  if(!keep&&loadingFilter&&this.isConnected&&!loadingFilter.box.isConnected){
+   if(loadingFilter.path===location.pathname&&Date.now()<loadingFilter.until)keep=loadingFilter;
+   loadingFilter.clean();loadingFilter=null;
+  }
+  // Back to another list closes the panel.
+  if(keep&&!keep.box.isConnected&&keep.path===location.pathname)this.d2openFilter(keep.key,null,keep);
+  if(!globalThis.IntersectionObserver)return;
+  this.d2pillWatch=new IntersectionObserver(entries=>{for(const e of entries){const pill=e.target.closest('.surface,.skeleton')?.querySelector('.d2-filter-pill');if(pill)pill.hidden=e.isIntersecting||e.boundingClientRect.top>0;}});
+  for(const root of roots)this.d2pillWatch.observe(root.querySelector('[data-d2-tools]'));
+ };
  // 27 Nov 2026 (Yusuf: "bu sayfada 1928 ve 1979 yok"): the personalised 1928 and 1979 files are options of their configurator pages, not
  // model products, so the digital files page opens with one card each, priced from the live Wix catalogue (Black Friday label included).
  P.d2fileCards=function(){
   const de=this.campaignGerman();
   return [['your-berlin-street-in-1928-digital-file','Your Berlin Street in 1928, Digital File','Deine Berliner Straße um 1928, digitale Datei',de?'lcp-20261101/ys-sample-de-800.webp':'lcp-20261101/ys-sample-800.webp','Your address · c. 1928 and today','Deine Adresse · um 1928 und heute'],
    ['your-west-berlin-street-in-1979-digital-file','Your West Berlin Street in 1979, Digital File','Deine West-Berliner Straße 1979, digitale Datei','ys1979-sample.jpg','Your West Berlin address · 1979 and today','Deine West-Berliner Adresse · 1979 und heute']]
-   .map(([slug,en,deName,img,placeEn,placeDe])=>{const n=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null))?.find(p=>p.slug===slug),id=n?.productId,amount=n?.discountedPrice??n?.price;if(!n||n.visible===false||!Number.isFinite(amount))return '';
+   .map(([slug,en,deName,img,placeEn,placeDe])=>{const n=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null))?.find(p=>p.slug===slug),id=n?.productId,amount=n?.discountedPrice??n?.price;if(!n||n.visible===false||!Number.isFinite(amount))return null;
     const href=this.d2href('https://www.walkofberlin.com/product-page/'+slug),name=de?deName:en;
-    return `<article class="card d2-card bw-raw" data-product="file-${esc(slug)}"><a class="tile" href="${esc(href)}"><img class="tile-photo" src="${esc(asset('assets/'+img))}"${this.cardSrcset?.(asset('assets/'+img))||''} alt="${esc(name)}" decoding="async" loading="lazy"></a><div class="card-copy"><a class="product-name" href="${esc(href)}">${esc(name)}</a><span class="place">${esc(de?placeDe:placeEn)}</span><span class="type">${esc(de?'Digitale Datei':'Digital file')}</span><div class="card-bottom"><span class="price">${this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,null)}</span><a class="d2-card-link sr-only" href="${esc(href)}">${esc((de?'Motiv ansehen: ':'View design: ')+name)}</a></div></div></article>`;}).join('');
+    return {id:'file-'+slug,html:`<article class="card d2-card bw-raw" data-product="file-${esc(slug)}"><a class="tile" href="${esc(href)}"><img class="tile-photo" src="${esc(asset('assets/'+img))}"${this.cardSrcset?.(asset('assets/'+img))||''} alt="${esc(name)}" decoding="async" loading="lazy"></a><div class="card-copy"><a class="product-name" href="${esc(href)}">${esc(name)}</a><span class="place">${esc(de?placeDe:placeEn)}</span><span class="type">${esc(de?'Digitale Datei':'Digital file')}</span><div class="card-bottom"><span class="price">${this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,null)}</span><a class="d2-card-link sr-only" href="${esc(href)}">${esc((de?'Motiv ansehen: ':'View design: ')+name)}</a></div></div></article>`};}).filter(Boolean);
  };
  const largeListingCss=`@media(max-width:1024px){
 /* Keep every item within the Wix page height on long All Products lists. */
@@ -1663,13 +1901,16 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   const title=area?area.name:(de?'In welchem Bezirk wohnst du?':'Which Berlin district do you call home?');
   const intro=area?area.story[de?0:1]:(de?'Wähle deinen Bezirk oder schau dich in allen zwölf um.':'Choose your district or explore all twelve.');
   const rows=area?model.products.filter(p=>boroughRanks[p.wixProductId]?.[area.id]!=null).sort((a,b)=>boroughRanks[a.wixProductId][area.id]-boroughRanks[b.wixProductId][area.id]):[];
-  const items=designCards(rows,rows);
+  // A poster card already carries its download ("Poster ... Download ..."), so the file does not get a second card on the same page.
+  const printed=new Set(rows.filter(p=>!isDigital(p)).map(p=>p.wixProductId));
+  const items=designCards(rows,rows).filter(p=>!(isDigital(p)&&printed.has(p.alternativeProductId)));
   if(de&&area&&search.includes('motiv=')){
    const wanted=new URLSearchParams(search).get('motiv');
    const i=items.findIndex(p=>p.group==='apparel'&&p.id.startsWith('shirt-')&&p.id===wanted);
    if(i>0)items.unshift(...items.splice(i,1));
   }
-  const grid=area?`<div class="grid category-grid d2-grid" data-bezirk="${area.slug}">${items.map(p=>this.d2Loading?this.skeletonCard(p,false,'all'):this.card(p,false,'all',model)).join('')}</div>`:'';
+  const tools=area?this.d2tools(items,model,{use:['type','theme'],sort:false}):null;
+  const grid=area?`${tools.bar}<div class="grid category-grid d2-grid" data-d2-filtered data-bezirk="${area.slug}">${items.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,'all'):this.card(p,false,'all',model))).join('')}</div>${tools.tail}`:'';
   return `<section class="wrap d2-listing"><style>
   .wob-bz{background:#f4f6ed;border:1px solid #d5e0cc;padding:clamp(16px,3vw,36px);border-radius:18px;margin:12px 0 24px;color:#103e27}
   .wob-bz h1{margin:8px 0;overflow-wrap:anywhere;line-height:1.04;font-size:clamp(31px,5vw,60px)}
@@ -1704,15 +1945,22 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  else if(search){const matched=model.products.filter(p=>matchesSearch(p,search,{family:familyFor(recommendations,p.id),translations})),ids=new Set(matched.map(p=>{if(p.apparelKind==='hoodie')return p.id;if(qualityOf(p))return designRepresentative(p,model.products).id;if(p.apparelKind==='hoodie')return p.id;const family=familyFor(recommendations,p.id),representative=family?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p&&!isDigital(p));return representative?.id||p.id;}));products=model.products.filter(p=>ids.has(p.id));}
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
  const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
- products=this.d2sortCards(products,model,cardFormat);const keepSort=u=>{const s=new URLSearchParams(location.search).get('sort');if(s)u.searchParams.set('sort',s);return u;};
+ products=this.d2sortCards(products,model,cardFormat);
+ // Which filters this list offers. The garment tabs carry the number of cards their page would show with the current choice.
+ const use=search?['type','theme','color','district']:q.get('view')?[]:digitalPage?['theme','district']:FILTERS_FOR[this.category]||[];
+ const printList=this.category==='print'&&!search&&!digitalPage&&!q.get('view')?selected?.products||[]:null;
+ const formats=printList?.length?{value:cardFormat,cards:{all:this.d2filterCards(printList,model),printed:this.d2filterCards(printList.filter(p=>!isDigital(p)),model,'printed'),digital:this.d2filterCards(printList.map(p=>isDigital(p)?p:model.getTwin(p)).filter(p=>p&&isDigital(p)),model,'digital')}}:null;
+ const tabs=this.category==='clothing'&&!search?Object.fromEntries(['all','t-shirts','hoodies','baby-tee'].map(id=>[id,this.d2filterCards(clothingCards(model.getCategoryView('clothing',id)?.products||[],model.products),model)])):null;
+ const files=digitalPage&&!this.d2Loading?this.d2fileCards():[];
+ const tools=this.d2tools(products,model,{use,format:cardFormat,formats,tabs,extra:files.map(f=>({id:f.id,ids:[f.id],values:{theme:['geschichte']}}))});
  const title=personalPrints?(de2?'Personalisierte Drucke':'Personalised prints')
   :q.get('view')==='explore'?'Explore Berlin':search?'Search results':this.category==='print'?this.navigation.STORE_POSTER_COLLECTIONS.find(collection=>collection.id===this.filter)?.label||'All posters':selected?.title||'Available products';
  const introPage=!search&&!q.has('tab')&&!q.has('collection')&&!q.get('format')&&!q.get('view')&&!digitalPage?this.navigation.STORE_INTROS?.[this.context?.categorySlug||this.skeletonRoute?.().categorySlug]:null,intro=introPage?`<div class="d2-intro bw-raw" lang="${introPage.lang||'en'}">${this.introHtml(introPage.text,introPage.lang||'en')}</div>`:'';
  const hasOffer=!search&&blackWeekActive()&&products.some(p=>blackWeekEligibleRow(this.d2cardNative(p)));
  const offer=hasOffer?offerLineHtml({de:this.campaignGerman(),esc}):'';
  if(offer&&this.isConnected)armBlackWeekEnd(this);
- return `<section class="wrap d2-listing"><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${intro}${this.bwShopTrustBar(de2)}${!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:''}${digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:''}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters():''}${this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<p class="bw-raw d2-query">${esc(search)}</p>`:''}${this.category==='print'&&!search&&!digitalPage?this.d2collections()+`<nav class="d2-formats bw-raw" aria-label="${esc(this.d2text('Format'))}">${[['all','All'],['printed','Printed'],['digital','Digital']].map(([id,label])=>{const u=keepSort(new URL(this.storeHref('print',this.filter)));if(id!=='all')u.searchParams.set('format',id);return `<a href="${esc(u.href)}" ${format===id?'aria-current="page"':''}>${esc(this.d2text(label))}</a>`;}).join('')}</nav>`:''}${products.length>1?this.d2sortBar(products.length):''}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid">${digitalPage&&!this.d2Loading?this.d2fileCards():''}${products.map(p=>this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model)).join('')}</div>${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length?`<div class="d2-empty bw-raw"><h2>${esc(this.d2text('No results found.'))}</h2><p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}</section>`;};
- P.shop=function(){if(this.routeError)return old.shop.call(this);const model=this.model||this.skeletonModel;if(this.landing)return this.landingView();const q=new URLSearchParams(location.search);return this.category==='all'&&!q.get('q')&&!q.get('view')?this.d2home(model):this.d2listing(model);};
+ return `<section class="wrap d2-listing"><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${intro}${this.bwShopTrustBar(de2)}${!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:''}${digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:''}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters(tabs):''}${this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<p class="bw-raw d2-query">${esc(search)}</p>`:''}${this.category==='print'&&!search&&!digitalPage?this.d2collections():''}${tools.bar}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid" data-d2-filtered>${files.map(f=>tools.card(f.id,f.html)).join('')}${products.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model))).join('')}</div>${tools.tail}${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length?`<div class="d2-empty bw-raw"><h2>${esc(this.d2text('No results found.'))}</h2><p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}</section>`;};
+ P.shop=function(){this.d2list=null;if(this.routeError)return old.shop.call(this);const model=this.model||this.skeletonModel;if(this.landing)return this.landingView();const q=new URLSearchParams(location.search);return this.category==='all'&&!q.get('q')&&!q.get('view')?this.d2home(model):this.d2listing(model);};
  P.skeletonShop=function(route,model){const routeState=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});const saved={category:this.category,filter:this.filter,landing:this.landing,d2Loading:this.d2Loading};this.category=routeState.category||'all';this.filter=routeState.filter||'all';const q=new URLSearchParams(location.search);this.landing=!q.has('tab')&&!q.has('collection')?this.navigation.STORE_LANDINGS?.[route.categorySlug]||null:null;this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{const body=this.xgGuide()?this.d2giftGuide(this.landing,model,true):this.landing?this.d2sortLandingHtml(old.skeletonShop.call(this,route,model).replace(/^.*?<\/aside>/s,''),model):this.shop();return this.skeletonBar(model,this.category)+(this.landing&&!this.xgGuide()?insertLandingTrust(body,this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())):body);}finally{Object.assign(this,saved);}};
  P.skeletonProduct=function(route,model){const tree=this.treeBody(true);if(tree)return this.shopbar()+tree;const html=old.skeletonProduct.call(this,route,model),special=route.productId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||route.productId==='923c7a4c-93fe-460a-8e53-1ef546906021'||route.productId==='d35601ed-3b43-4269-afb9-32e7c3b1e128';return special?html:html.replace('<div class="wrap">','<div class="wrap d2-standard">');};
  P.d2rowTarget=function(cards,kind){
@@ -1877,6 +2125,12 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  P.d2closeMenus=function(focus=false){this.shadowRoot.querySelectorAll('[data-d2-group][aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');this.shadowRoot.getElementById(b.getAttribute('aria-controls')).hidden=true;if(focus)b.focus();});};
  P.click=function(event){const el=event.target;
  if(this.cityClick(el,event)||this.fourClick(el))return;
+ const facet=el.closest?.('[data-d2-facet]');
+ if(facet)return this.d2openFilter(facet.dataset.d2Facet,facet);
+ const filterClose=el.closest?.('[data-d2-filter-close]');
+ if(filterClose)return filterClose.closest('dialog').close();
+ const filterDrop=el.closest?.('[data-d2-drop],[data-d2-filter-clear]');
+ if(filterDrop)return this.d2dropFilter(filterDrop);
  const option=el.closest?.('[data-home-theme],[data-theme-more],[data-theme-reset],[data-theme-top]');
  if(option)return this.d2filterTheme(option);
  if(el.closest?.('[data-home-personal]')){
@@ -1900,7 +2154,7 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(swatch.disabled||!product||!apparelCardColors(product,this.d2cardNative(product)).includes(color))return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  apparelSelections.set(product.id,color);
+  apparelSelections.set(product.id,color);filterColorTaps.add(product.id);
   for(const card of surface.querySelectorAll('article[data-product]')){
    if(card.dataset.product!==product.id)continue;
    const active=card.contains(this.shadowRoot.activeElement),template=document.createElement('template'),feature=card.classList.contains('feature');
@@ -1917,12 +2171,12 @@ if(el.closest?.('[data-d2-hero]'))this.measure('design2Step','hero');const rec=e
  const search=el.closest?.('[data-d2-search-toggle]');if(search){const on=search.getAttribute('aria-expanded')!=='true';search.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-bar-search').classList.toggle('d2-open',on);if(on)this.shadowRoot.querySelector('#d2-query')?.focus();return;}
  const a=el.closest?.('a[href]');if(a&&this.d2navigate(a.href,event))return;
  this.d2closeMenus();return old.click.call(this,event);};
- P.render=function(){if(this.catalogue)this.d2Loading=false;old.render.call(this);this.d2treeMoreWatch();this.loadHomeShelfImages();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
+ P.render=function(){if(this.catalogue)this.d2Loading=false;const openFilter=this.d2keepFilter();old.render.call(this);this.d2treeMoreWatch();this.d2filterReady(openFilter);this.loadHomeShelfImages();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
  if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;this.measure('homeLink',a.href,a.dataset.storeHomeLink);const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
 for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child,.breadcrumb > span:first-child')){crumb.classList.add('bw-raw');crumb.textContent='Store';}if(this.d2Outside&&!this.d2OutsideAttached){window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;}if(this.campaignGerman())translateDesign2(this.shadowRoot,translations);for(const el of this.shadowRoot.querySelectorAll('.product-title h1,.breadcrumb,.cart-line h3')){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.textContent=displayName(node.textContent);}if(!this.d2Bound){this.d2Bound=true;this.d2Key=event=>{if(event.key==='Escape'){this.d2closeMenus(true);const browse=this.shadowRoot.querySelector('[data-d2-browse]');if(browse?.getAttribute('aria-expanded')==='true'){browse.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-groups')?.classList.remove('d2-open');browse.focus();}const search=this.shadowRoot.querySelector('[data-d2-search-toggle]');if(search?.getAttribute('aria-expanded')==='true'){search.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-bar-search')?.classList.remove('d2-open');search.focus();}}
  const trigger=event.target.closest?.('[data-d2-group]');if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')trigger.click();const links=this.shadowRoot.getElementById(trigger.getAttribute('aria-controls')).querySelectorAll('a');(event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();}
  const link=event.target.closest?.('.d2-menu a');if(link&&['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const links=[...link.parentElement.querySelectorAll('a')],i=links.indexOf(link);links[event.key==='Home'?0:event.key==='End'?links.length-1:(i+(event.key==='ArrowDown'?1:-1)+links.length)%links.length]?.focus();}};this.shadowRoot.addEventListener('keydown',this.d2Key);this.shadowRoot.addEventListener('focusout',event=>{if(event.relatedTarget&&!event.relatedTarget.closest?.('.d2-group')&&!this.d2PointerLink)this.d2closeMenus();});this.shadowRoot.addEventListener('pointerdown',event=>{this.d2PointerLink=!!event.target.closest?.('.d2-menu a');});this.shadowRoot.addEventListener('pointerup',()=>setTimeout(()=>{this.d2PointerLink=false;},0));this.d2Outside=e=>{if(!e.composedPath().includes(this))this.d2closeMenus();};window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;this.shadowRoot.addEventListener('focusin',event=>{if(event.target.closest?.('[data-d2-search]'))wantWords();});this.shadowRoot.addEventListener('submit',event=>{if(!event.target.matches('[data-d2-search]'))return;event.preventDefault();const value=event.target.querySelector('input').value.trim().slice(0,100);const u=new URL(this.storeHref());if(value)u.searchParams.set('q',value);this.measure('design2Step','search');const found=searchHelp(value)||this.model?.products.some(p=>matchesSearch(p,value,{family:familyFor(recommendations,p.id),translations}));if(value&&found===false)this.measure('design2Step','search-empty');if(!this.d2navigate(u.href,event))location.assign(u.href);});}};
- P.disconnectedCallback=function(){window.removeEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=false;return old.disconnectedCallback.call(this);};
+ P.disconnectedCallback=function(){this.d2pillWatch?.disconnect();this.d2pillWatch=null;this.d2filterOpen?.clean();this.d2filterOpen=null;window.removeEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=false;return old.disconnectedCallback.call(this);};
  installExtras(Store);
  installQuality(Store,{esc});
  installGalleryZoom(Store);

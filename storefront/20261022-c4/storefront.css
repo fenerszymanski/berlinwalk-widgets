@@ -1078,6 +1078,81 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-sort{display:flex;align-items:center;gap:10px;font-size:14px}
 :host([design2]) .d2-sort select{min-height:44px;padding:8px 40px 8px 14px;border:1px solid #aeb7a8;border-radius:24px;background-color:#fafaf5;font-size:14px}
 :host([design2]) .d2-sort select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Filters on the product lists (21 Dec 2026, listing-filters.js). One panel: a dropdown under its button on wide screens, a sheet from the bottom on phones. */
+:host([design2]) .d2-card[hidden],:host([design2]) .d2-tools [hidden],:host([design2]) .d2-filter-none[hidden],:host([design2]) .d2-filter-pill[hidden]{display:none}
+:host([design2]) .d2-tools{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:0 0 18px;scroll-margin-top:100px}
+:host([design2]) .d2-tools .d2-facets{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0}
+:host([design2]) .d2-tools .d2-sortbar{flex:0 1 auto;margin:0;gap:12px 20px}
+:host([design2]) .d2-tools .d2-sort select{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:500;color:var(--green)}
+:host([design2]) .d2-facet,:host([design2]) .d2-applied button,:host([design2]) .d2-filter-reset{font:500 14px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer}
+:host([design2]) .d2-facet{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px 8px 16px;border:1px solid #aeb7a8;border-radius:24px;background:#fafaf5;white-space:nowrap}
+:host([design2]) .d2-facet svg{flex:none}
+:host([design2]) .d2-facet[aria-expanded=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+:host([design2]) .d2-facet[aria-expanded=true] svg{transform:rotate(180deg)}
+:host([design2]) .d2-filter-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--yellow,#ffe600);color:#123d18;font:700 12px/1 'Space Grotesk','Space Grotesk Fallback',sans-serif;font-variant-numeric:tabular-nums}
+:host([design2]) .d2-filter-badge[hidden]{display:none}
+:host([design2]) .d2-applied{display:flex;flex:1 0 100%;flex-wrap:wrap;align-items:center;gap:8px}
+:host([design2]) .d2-applied button:not(.d2-filter-reset){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px 6px 14px;border:1px solid var(--green);border-radius:24px;background:#edf4e6}
+:host([design2]) .d2-applied svg{width:12px;height:12px;flex:none}
+:host([design2]) .d2-filter-reset{min-height:44px;padding:6px 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+:host([design2]) .d2-filter-dot{display:inline-block;flex:none;width:16px;height:16px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(32,40,30,.35)}
+:host([design2]) dialog.d2-filter{position:absolute;inset:auto;z-index:20;margin:0;padding:0;border:1px solid #aeb7a8;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 44px rgba(24,38,22,.18);width:max-content;min-width:260px;max-width:min(440px,100%)}
+:host([design2]) dialog.d2-filter[open]{display:flex;flex-direction:column}
+:host([design2]) .d2-filter-head{display:none}
+:host([design2]) .d2-filter-body{padding:14px 16px 6px;overflow:auto;overscroll-behavior:contain;max-height:min(420px,60vh)}
+:host([design2]) .d2-filter fieldset{margin:0;padding:0;border:0;min-width:0}
+:host([design2]) .d2-filter legend{float:left;width:100%;padding:0;margin:0 0 8px;font:700 15px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green)}
+:host([design2]) .d2-filter-options{clear:both;display:flex;flex-direction:column}
+:host([design2]) .d2-filter-option{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;line-height:1.3;cursor:pointer}
+:host([design2]) .d2-filter-option input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--green)}
+:host([design2]) .d2-filter-option span{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;overflow-wrap:anywhere}
+:host([design2]) .d2-filter-option .d2-filter-dot{align-self:center}
+:host([design2]) .d2-filter-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:host([design2]) .d2-filter-option small{margin-left:auto;flex:none;white-space:nowrap;padding-left:16px;font-size:13px;color:#4a5a47;font-variant-numeric:tabular-nums}
+:host([design2]) .d2-filter-option:has(input:disabled){cursor:default;color:#6a7466}
+:host([design2]) .d2-filter-option:has(input:disabled) .d2-filter-dot{opacity:.45}
+:host([design2]) .d2-filter-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:10px 16px 14px;border-top:1px solid #e1e6db}
+:host([design2]) .d2-filter-show{min-height:46px;padding:10px 20px;border:0;border-radius:24px;background:var(--green);color:#fff;font:600 15px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;cursor:pointer}
+:host([design2]) .d2-filter-pill{position:sticky;bottom:18px;z-index:12;display:flex;align-items:center;gap:8px;width:max-content;min-height:48px;margin:20px auto 0;padding:10px 20px;border:0;border-radius:26px;background:var(--green);color:#fff;font:600 15px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;box-shadow:0 8px 24px rgba(24,38,22,.3);cursor:pointer}
+:host([design2]) :is(.d2-facet,.d2-applied button,.d2-filter-reset,.d2-filter-show,.d2-filter-pill,.d2-filter-head button,.d2-filter-option input):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+:host([design2]) .d2-filter-none{padding:36px 0 48px}
+:host([design2]) .d2-filter-none p{margin:0 0 18px}
+:host([design2]) .d2-formats a small{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+@media(hover:hover){
+ :host([design2]) .d2-facet:hover{background:#edf4e6}
+ :host([design2]) .d2-filter-option:hover:not(:has(input:disabled)) span{text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:740px){
+ :host([design2]) .d2-listing .d2-clothing-lead{display:none}
+ :host([design2]) .d2-listing :is(.d2-collections,.d2-formats),:host([design2]) .d2-tools .d2-facets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px 32px;scroll-padding-inline:16px 32px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+ :host([design2]) .d2-listing :is(.d2-collections,.d2-formats)::-webkit-scrollbar,:host([design2]) .d2-tools .d2-facets::-webkit-scrollbar{display:none}
+ :host([design2]) .d2-listing :is(.d2-collections,.d2-formats) a{flex:none;white-space:nowrap}
+ :host([design2]) .d2-listing .d2-formats{margin-bottom:14px}
+ :host([design2]) .d2-listing .d2-formats a{padding-inline:14px}
+ :host([design2]) .d2-tools{gap:10px;scroll-margin-top:118px}
+ :host([design2]) .d2-tools .d2-facets{flex:0 0 calc(100% + 32px);padding-block:7px;margin-block:-4px}
+ :host([design2]) .d2-facet{padding-inline:14px 12px;font-size:15px}
+ :host([design2]) .d2-tools .d2-sortbar{flex:1 0 100%;flex-wrap:nowrap}
+ :host([design2]) .d2-tools .d2-sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ :host([design2]) dialog.d2-filter{position:fixed;inset:auto 0 0;width:100%;min-width:0;max-width:none;max-height:85vh;max-height:85dvh;border:0;border-radius:18px 18px 0 0}
+ :host([design2]) dialog.d2-filter::backdrop{background:rgba(20,28,18,.5)}
+ :host([design2]) .d2-filter-head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 16px;border-bottom:1px solid #e1e6db}
+ :host([design2]) .d2-filter-head strong{font-size:18px;color:var(--green)}
+ :host([design2]) .d2-filter-head button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--green);cursor:pointer}
+ :host([design2]) .d2-filter-body{flex:1;max-height:none;padding:16px}
+ :host([design2]) .d2-filter fieldset+fieldset{margin-top:22px;padding-top:18px;border-top:1px solid #e1e6db}
+ :host([design2]) .d2-filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ :host([design2]) [data-d2-facet-box=district] .d2-filter-options{grid-template-columns:1fr}
+ :host([design2]) .d2-filter-option{gap:10px}
+ :host([design2]) .d2-filter-option small{padding-left:6px}
+ :host([design2]) .d2-filter-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ :host([design2]) .d2-filter-foot .d2-filter-show{flex:1}
+}
+@media(max-width:359px){:host([design2]) .d2-filter-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+ @media(max-width:740px){:host([design2]) dialog.d2-filter[open]{animation:d2-sheet .22s ease-out}}
+}
+@keyframes d2-sheet{from{transform:translateY(24px);opacity:.4}}
 
 /* The seasonal image has its own light backdrop instead of the poster thumbnail. */
 :host([design2]) .d2-hero-holiday picture{background:#f1e7d9}
