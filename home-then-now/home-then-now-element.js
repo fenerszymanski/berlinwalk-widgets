@@ -361,7 +361,7 @@
         "lead": "See your Berlin address from above in 1928 and today.",
         "cta": {
           "text": "Find your street in 1928",
-          "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm"
+          "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm?more=1"
         },
         "visual": {
           "type": "pair"
@@ -1016,7 +1016,7 @@
             ${s.note ? `<p class="bwh-bw-note">${bwhEsc(s.note)}</p>` : ''}
             <p class="bwh-lead bwh-hero__lead">${bwhEsc(s.lead)}</p>
             <div class="bwh-hero__ctas">
-              <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(bwhHref(s.cta.href))}" data-bwh-section="hero" data-bwh-item="slide-${bwhEsc(s.key)}"${s.key === 'tour' ? ' data-bwh-dates aria-haspopup="dialog"' : ['tree', '1928'].includes(s.key) ? ` data-bwh-sample="${s.key === 'tree' ? 1 : 0}" aria-haspopup="dialog"` : ''} data-bwh-position="${i + 1}">${bwhEsc(s.cta.text)}${s.theme ? '' : bwhIcon('arrow')}</a>
+              <a class="bwh-btn bwh-btn--yellow" href="${bwhEsc(bwhHref(s.cta.href))}" data-bwh-section="hero" data-bwh-item="slide-${bwhEsc(s.key)}"${s.key === 'tour' ? ' data-bwh-dates aria-haspopup="dialog"' : ''} data-bwh-position="${i + 1}">${bwhEsc(s.cta.text)}${s.theme ? '' : bwhIcon('arrow')}</a>
               ${cta2}
             </div>
             ${bwhNote(s.key, d, de)}
