@@ -408,23 +408,23 @@
 
       <div class="bw-result" id="bw-result">
         <div class="bw-result-head">
-          <span class="bw-result-tag">Our pick for you</span>
+          <span class="bw-result-tag">My pick for you</span>
           <span class="bw-result-pick" id="bw-pick">Pick options above</span>
         </div>
         <div class="bw-result-body">
-          <p id="bw-why">Choose a trip length and what you need. We'll match it to the best option for Berlin in 2026.</p>
+          <p id="bw-why">Choose a trip length and what you need. I'll match it to the best option for Berlin in 2027.</p>
           <div class="bw-stats" id="bw-stats" style="display:none;">
             <div class="bw-stat">
               <span class="bw-stat-lbl">Typical cost</span>
-              <span class="bw-stat-val" id="bw-cost">—</span>
+              <span class="bw-stat-val" id="bw-cost">-</span>
             </div>
             <div class="bw-stat">
               <span class="bw-stat-lbl">Setup time</span>
-              <span class="bw-stat-val" id="bw-setup">—</span>
+              <span class="bw-stat-val" id="bw-setup">-</span>
             </div>
             <div class="bw-stat">
               <span class="bw-stat-lbl">German number</span>
-              <span class="bw-stat-val" id="bw-num">—</span>
+              <span class="bw-stat-val" id="bw-num">-</span>
             </div>
           </div>
           <div id="bw-prov-wrap" style="display:none;">
@@ -452,7 +452,7 @@
               <span class="bw-opt-name">Travel eSIM</span>
               <span class="bw-opt-net">Airalo · Saily · Holafly · Nomad</span>
             </td>
-            <td data-label="Typical cost"><span class="bw-cost">€4–€18</span><br><span class="bw-opt-net">1–5 GB</span></td>
+            <td data-label="Typical cost"><span class="bw-cost">from €4</span><br><span class="bw-opt-net">1–5 GB</span></td>
             <td data-label="Setup">5 min online</td>
             <td data-label="German #"><span class="bw-no">No</span></td>
             <td data-label="Best for">Short trips, smooth arrival</td>
@@ -462,7 +462,7 @@
               <span class="bw-opt-name">German prepaid SIM</span>
               <span class="bw-opt-net">Aldi Talk · Lidl Connect · CallYa · Congstar</span>
             </td>
-            <td data-label="Typical cost"><span class="bw-cost">€9–€15</span><br><span class="bw-opt-net">per 4 weeks · 10–25 GB</span></td>
+            <td data-label="Typical cost"><span class="bw-cost">€9–€10</span><br><span class="bw-opt-net">per 4 weeks · 25 GB</span></td>
             <td data-label="Setup">15–60 min (ID verify)</td>
             <td data-label="German #"><span class="bw-yes">Yes</span></td>
             <td data-label="Best for">2+ week stays, calls to Germany</td>
@@ -492,7 +492,7 @@
     </div>
 
     <div class="bw-footer">
-      <strong>Note:</strong> Prices and plans verified May 2026. 5G is live across Telekom, Vodafone, and O2 in Berlin. EU roaming is included in every German prepaid plan by law.
+      <strong>Note:</strong> Prices and plans checked December 2026. 5G is live across Telekom, Vodafone, and O2 in Berlin. EU roaming is included in every German prepaid plan by law.
     </div>
   </div>
 
@@ -507,15 +507,15 @@
       esim: {
         name: 'Travel eSIM',
         why: 'For a short Berlin trip, a travel eSIM is the path of least resistance. Buy online the night before, scan a QR code, land at BER with Google Maps already working. No kiosk queue, no German paperwork, and roughly half the price of an airport SIM.',
-        cost: '€4–€15',
+        cost: 'from about €4',
         setup: '5 min',
         number: 'No',
         providers: ['Airalo', 'Saily', 'Holafly', 'Nomad']
       },
       esim_heavy: {
         name: 'Travel eSIM (unlimited)',
-        why: 'If you stream, tether, or work from the road, a fair-use-cap-free unlimited eSIM (Holafly) is the cleanest option. Pricier than the gigabyte plans, but no anxiety about going over.',
-        cost: '€6–€9 / day',
+        why: 'If you stream, tether, or work from the road, an unlimited eSIM (Holafly) is the simplest option. It has a fair use policy that can slow you down for a day after very heavy use.',
+        cost: 'about €4 / day or less',
         setup: '5 min',
         number: 'No',
         providers: ['Holafly Unlimited', 'Airalo 10 GB+', 'Saily 10 GB+']
@@ -523,7 +523,7 @@
       prepaid: {
         name: 'German prepaid SIM',
         why: 'For 2 weeks or more, a supermarket prepaid SIM is cheaper per gigabyte and gives you a real German number for restaurant bookings, doctor visits, and ride apps. EU roaming is included by law, so it doubles as your travel SIM if you keep moving.',
-        cost: '€9–€15 / 4 wks',
+        cost: '€9–€10 / 4 wks',
         setup: '15–60 min',
         number: 'Yes',
         providers: ['Aldi Talk', 'Lidl Connect', 'Vodafone CallYa', 'Congstar']
@@ -531,7 +531,7 @@
       prepaid_long: {
         name: 'German prepaid SIM',
         why: 'For a month or longer, this is the obvious answer. Cheap per gigabyte, German phone number, top-up monthly. Lidl Connect and Aldi Talk are the value picks. Congstar is the coverage pick if you also travel outside Berlin.',
-        cost: '€9–€15 / month',
+        cost: '€9–€10 / 4 wks',
         setup: '15–60 min',
         number: 'Yes',
         providers: ['Lidl Connect', 'Aldi Talk', 'Congstar', 'Vodafone CallYa']
@@ -568,7 +568,7 @@
 
       if (!p) {
         pickEl.textContent = 'Pick options above';
-        whyEl.textContent = 'Choose a trip length and what you need. We will match it to the best option for Berlin in 2026.';
+        whyEl.textContent = 'Choose a trip length and what you need. I will match it to the best option for Berlin in 2027.';
         statsEl.style.display = 'none';
         provWrap.style.display = 'none';
         return;

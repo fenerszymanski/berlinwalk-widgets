@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Public Holiday Checker | BerlinWalk</title>
-  <meta name="description" content="Check whether your Berlin travel dates hit a 2026 public holiday, and see what closes, what stays open, and how to plan around it.">
+  <title>Berlin Public Holiday Checker | Walk of Berlin</title>
+  <meta name="description" content="Check whether your Berlin travel dates hit a 2027 public holiday, and see what closes, what stays open, and how to plan around it.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
@@ -402,9 +402,9 @@
 
   <section class="bw-wrap" aria-labelledby="bw-holiday-title">
     <header class="bw-head">
-      <p class="bw-kicker">BerlinWalk travel tool</p>
+      <p class="bw-kicker">Walk of Berlin travel tool</p>
       <h2 class="bw-title" id="bw-holiday-title">Berlin Public Holiday Checker</h2>
-      <p class="bw-sub">Enter your 2026 Berlin dates and see whether a public holiday changes shopping, museums, transport or first-day plans.</p>
+      <p class="bw-sub">Enter your 2027 Berlin dates and see whether a public holiday changes shopping, museums, transport or first-day plans.</p>
     </header>
 
     <div class="bw-body">
@@ -413,11 +413,11 @@
           <div class="bw-grid">
             <label>
               <span class="bw-label">Arrival date</span>
-              <input type="date" id="bw-start" min="2026-01-01" max="2026-12-31">
+              <input type="date" id="bw-start" min="2027-01-01" max="2027-12-31">
             </label>
             <label>
               <span class="bw-label">Departure date</span>
-              <input type="date" id="bw-end" min="2026-01-01" max="2026-12-31">
+              <input type="date" id="bw-end" min="2027-01-01" max="2027-12-31">
             </label>
           </div>
 
@@ -432,13 +432,13 @@
           </label>
 
           <div class="bw-presets" aria-label="Example dates">
-            <button type="button" data-preset-start="2026-04-03" data-preset-end="2026-04-06">Easter weekend</button>
-            <button type="button" data-preset-start="2026-05-01" data-preset-end="2026-05-03">May 1 weekend</button>
-            <button type="button" data-preset-start="2026-05-14" data-preset-end="2026-05-17">Ascension break</button>
-            <button type="button" data-preset-start="2026-12-24" data-preset-end="2026-12-27">Christmas trip</button>
+            <button type="button" data-preset-start="2027-03-26" data-preset-end="2027-03-29">Easter weekend</button>
+            <button type="button" data-preset-start="2027-05-01" data-preset-end="2027-05-03">May 1 weekend</button>
+            <button type="button" data-preset-start="2027-05-06" data-preset-end="2027-05-09">Ascension break</button>
+            <button type="button" data-preset-start="2027-12-24" data-preset-end="2027-12-27">Christmas trip</button>
           </div>
 
-          <p class="bw-note">This tool uses Berlin's official 2026 public holiday list. Always check the exact opening page for a museum, restaurant or shop before a special trip.</p>
+          <p class="bw-note">This tool uses Berlin's official 2027 public holiday list. Always check the exact opening page for a museum, restaurant or shop before a special trip.</p>
         </div>
       </section>
 
@@ -451,8 +451,8 @@
         <div class="bw-impact" id="bw-impact"></div>
       </section>
 
-      <section class="bw-calendar" aria-label="Berlin public holidays 2026">
-        <h3>Berlin public holidays in 2026</h3>
+      <section class="bw-calendar" aria-label="Berlin public holidays 2027">
+        <h3>Berlin public holidays in 2027</h3>
         <div class="bw-holiday-list" id="bw-holiday-list"></div>
       </section>
     </div>
@@ -461,16 +461,16 @@
   <script>
     (function () {
       const holidays = [
-        { date: '2026-01-01', label: "New Year's Day", tip: 'Shops close; museums and restaurants vary.' },
-        { date: '2026-03-08', label: "International Women's Day", tip: 'Berlin-only holiday; in 2026 it falls on Sunday.' },
-        { date: '2026-04-03', label: 'Good Friday', tip: 'Quiet holiday; shops close, nightlife may be calmer.' },
-        { date: '2026-04-06', label: 'Easter Monday', tip: 'Shops close; plan food and museums ahead.' },
-        { date: '2026-05-01', label: 'Labour Day', tip: 'Shops close; demonstrations and street events are common.' },
-        { date: '2026-05-14', label: 'Ascension Day', tip: 'Public holiday; parks, brunch and walks work well.' },
-        { date: '2026-05-25', label: 'Whit Monday', tip: 'Shops close; check museums individually.' },
-        { date: '2026-10-03', label: 'German Unity Day', tip: 'National holiday; in 2026 it falls on Saturday.' },
-        { date: '2026-12-25', label: 'Christmas Day', tip: 'Major closure day; transport runs with holiday patterns.' },
-        { date: '2026-12-26', label: 'Boxing Day', tip: 'Second Christmas holiday; shops stay closed.' }
+        { date: '2027-01-01', label: "New Year's Day", tip: 'Shops close; museums and restaurants vary.' },
+        { date: '2027-03-08', label: "International Women's Day", tip: 'Berlin-only holiday; in 2027 it falls on Monday, so it makes a three-day weekend.' },
+        { date: '2027-03-26', label: 'Good Friday', tip: 'Quiet holiday; shops close, nightlife may be calmer.' },
+        { date: '2027-03-29', label: 'Easter Monday', tip: 'Shops close; plan food and museums ahead.' },
+        { date: '2027-05-01', label: 'Labour Day', tip: 'Shops close; demonstrations and street events are common.' },
+        { date: '2027-05-06', label: 'Ascension Day', tip: 'Public holiday; parks, brunch and walks work well.' },
+        { date: '2027-05-17', label: 'Whit Monday', tip: 'Shops close; check museums individually.' },
+        { date: '2027-10-03', label: 'German Unity Day', tip: 'National holiday; in 2027 it falls on Sunday.' },
+        { date: '2027-12-25', label: 'Christmas Day', tip: 'Major closure day; transport runs with holiday patterns.' },
+        { date: '2027-12-26', label: 'Boxing Day', tip: 'Second Christmas holiday; shops stay closed.' }
       ];
 
       const startInput = document.getElementById('bw-start');
@@ -495,10 +495,10 @@
           month: '2-digit',
           day: '2-digit'
         }).format(now);
-        const base = berlin.startsWith('2026-') ? berlin : '2026-05-01';
+        const base = berlin.startsWith('2027-') ? berlin : '2027-05-01';
         const end = new Date(toDate(base).getTime() + 3 * 86400000).toISOString().slice(0, 10);
         startInput.value = base;
-        endInput.value = end > '2026-12-31' ? '2026-12-31' : end;
+        endInput.value = end > '2027-12-31' ? '2027-12-31' : end;
       }
 
       function impacts(matches, concern) {
@@ -553,7 +553,7 @@
         ].map((text) => `<span class="bw-chip">${text}</span>`).join('');
         alertEl.innerHTML = `<p class="bw-alert ${hasHoliday ? 'warn' : 'ok'}">${hasHoliday
           ? 'Do not treat this like a normal shopping day. Build the day around outdoor sights, food backups, transport checks and pre-booked museums.'
-          : "You still need to watch Sundays and Monday museum closures, but your range does not hit one of Berlin's 2026 public holidays."}</p>`;
+          : "You still need to watch Sundays and Monday museum closures, but your range does not hit one of Berlin's 2027 public holidays."}</p>`;
         impactEl.innerHTML = impacts(matches, concernInput.value).slice(0, 5).map(([label, text]) => `
           <div class="bw-impact-card"><strong>${label}</strong><span>${text}</span></div>
         `).join('');
