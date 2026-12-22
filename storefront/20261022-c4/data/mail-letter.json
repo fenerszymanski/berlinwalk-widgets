@@ -1,5 +1,5 @@
 {
   "schema": 1,
   "name": "1928 and 1979 pages: the mail box with two buttons, the picture + letter and the picture only. Set on to true to show it. The content app assets street-letter-en and street-letter-de must be live first. Off or missing = the single picture button.",
-  "on": false
+  "on": true
 }
