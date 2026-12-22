@@ -141,7 +141,7 @@
       {
         "name": "Your street in 1928",
         "line": "Free preview · From €29.90",
-        "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
+        "href": "https://www.walkofberlin.com/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm?more=1",
         "img": "assets/door-1928.webp"
       },
       {
@@ -1132,7 +1132,7 @@
 
   function bwhDoor(x, i) {
     return `
-        <a class="bwh-door bwh-lift" href="${bwhEsc(bwhHref(x.href))}" data-bwh-section="shop"${i < 2 ? ` data-bwh-sample="${i}" aria-haspopup="dialog"` : ''} data-bwh-item="${bwhEsc(x.name)}" data-bwh-position="${i + 1}">
+        <a class="bwh-door bwh-lift" href="${bwhEsc(bwhHref(x.href))}" data-bwh-section="shop" data-bwh-item="${bwhEsc(x.name)}" data-bwh-position="${i + 1}">
           <img src="${bwhEsc(bwhSrc(x.img))}" alt="" width="600" height="420" loading="lazy" decoding="async">
           <span class="bwh-door__name">${bwhEsc(x.name)}${bwhIcon('arrow')}</span>
           <span class="bwh-door__line">${bwhEsc(x.line)}</span>
