@@ -2571,10 +2571,10 @@
       let optionLabels=null;
       // Translate only parsed 1928 rows, keeping the native variant data intact.
       const germanLabels={Size:'Größe',Paper:'Papier'};
-      const fields=line.customText||[],raw=item=>`<p class="meta line-custom"><strong>${esc(optionLabels && Object.hasOwn(optionLabels,item.title) ? optionLabels[item.title] : item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&/^\d+ months$/.test(item.value)&&(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman())?item.value.replace(' months',' Monate'):item.value)}</span></p>`;
+      const fields=line.customText||[],raw=(item,known=this.cartGerman?.()?this.optionDe?.(item):null)=>known?`<p class="meta line-custom"><strong>${esc(known.title)}:</strong> <span class="bw-raw">${esc(known.value)}</span></p>`:`<p class="meta line-custom"><strong>${esc(optionLabels && Object.hasOwn(optionLabels,item.title) ? optionLabels[item.title] : item.title)}:</strong> <span class="bw-raw">${esc(item.title==='Size'&&/^\d+ months$/.test(item.value)&&(/^\/de(?:\/|$)/.test(location.pathname)||this.cartGerman())?item.value.replace(' months',' Monate'):item.value)}</span></p>`;
       const details=fields.find(f=>f.title==='Print details (set by the map)'),address=fields.find(f=>f.title==='Address or place in Berlin');
       const base=this.ysMod1928, parsed=details&&base?.parsePrintDetails(String(details.value));
-      if(!parsed)return fields.map(raw).join('');
+      if(!parsed)return fields.map(item=>raw(item)).join('');
       const is1979=this.isYs1979Line(line);
       const isMountedLine=line.productId===base?.YS_FRAMED_ID||line.productId===base?.YS_CANVAS_ID||(!!this.ysWallBoardId?.('aluminium')&&line.productId===this.ysWallBoardId('aluminium'))||(!!this.ysWallBoardId?.('acrylic')&&line.productId===this.ysWallBoardId('acrylic'))||(typeof YS1979!=='undefined'&&(line.productId===YS1979.framedId||line.productId===YS1979.canvasId));
       if(!is1979&&this.cartGerman?.())optionLabels=germanLabels;

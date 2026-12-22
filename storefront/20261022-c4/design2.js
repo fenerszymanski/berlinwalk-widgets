@@ -17,6 +17,11 @@ const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" he
 import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
 import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=release-20261219-v1';
 import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
+const OPTION_TITLES_DE=Object.freeze({Size:'Größe',Color:'Farbe',Paper:'Papier',Frame:'Rahmen',Format:'Format'}),OPTION_VALUES_DE=Object.freeze({
+ Color:{'Ceramic Red':'Rot','Ceramic Yellow':'Gelb','Ceramic Green':'Grün','Ceramic Blue':'Blau','Ceramic Pink':'Rosa','Ceramic Black':'Schwarz'},
+ Size:{'White 11oz Ceramic Mug':'Weiße Keramiktasse, 325 ml'},Frame:{Black:'Schwarz',White:'Weiß','Natural wood':'Naturholz'},
+ Format:{'Wood frame A5':'Holzrahmen A5','Light frame':'Leuchtrahmen'}
+});
 const STORE_BASE_URL=import.meta.url;   // the station list sits next to this module (data/rail-stations.json)
 let recommendations,translations,exploreImages,listingOrder=null;
 // 19 Dec 2026 (Yusuf: "Başla", first-visit weight): English product and cart pages no longer wait for the German word list (data/de-store.json, 135 KB packed, 1 MB).
@@ -926,6 +931,13 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
   if(format!=='all')return line(this.d2text(format==='digital'?'Digital file':'Printed poster'),product);
   const [print,file]=isDigital(product)?[twin,product]:[product,twin];
   return `<span class="d2-price-pair">${line(this.d2text('Poster'),print)}${line('Download',file)}</span>`;
+ };
+ // 22 Dec 2026: a chosen option in the German cart reads German ("Farbe: Sportgrau"). DISPLAY ONLY, the cart data keeps the Wix words. Only the option names Wix adds are
+ // touched, never a text the buyer typed; a value without a German word stays as it is (paper names read the same as in the menu they were chosen from).
+ P.optionDe=function({title,value}={}){
+  if(!Object.hasOwn(OPTION_TITLES_DE,title))return null;
+  const text=String(value??''),words=OPTION_VALUES_DE[title]||{};
+  return {title:OPTION_TITLES_DE[title],value:title==='Color'&&!Object.hasOwn(words,text)?colorName(text,true):Object.hasOwn(words,text)?words[text]:title==='Size'?text.replace(/^(\d+) months$/,'$1 Monate'):text};
  };
  const posterOptions=P.posterOptions;P.posterOptions=function(product,pack){const html=posterOptions.call(this,product,pack);if(!this.campaignGerman()||product.group!=='apparel')return html;const t=document.createElement('template');t.innerHTML=html;for(const option of t.content.querySelectorAll('[data-poster-option=Color] option'))option.textContent=colorName(option.value,true);return t.innerHTML;};
  P.d2moneyEn=function(currency,value){const code=String(currency||'EUR').toUpperCase();return ({EUR:'€',USD:'$',GBP:'£'}[code]||code+' ')+Number(value).toFixed(2);};   // English prices: euro sign first, like the cart and the poster cards ("€59.90"); 30 Nov 2026 round 2: tees and hoodies said "EUR 59.90"
