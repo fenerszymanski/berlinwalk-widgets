@@ -232,6 +232,16 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "href": "https://www.walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print"
       },
       {
+        "label": "Our Home in Berlin",
+        "de": "Unser Zuhause in Berlin",
+        "href": "https://www.walkofberlin.com/product-page/our-home-in-berlin-personalised-map-print"
+      },
+      {
+        "label": "My Line: your Berlin route",
+        "de": "My Line: deine Berliner Strecke",
+        "href": "https://www.walkofberlin.com/product-page/my-line"
+      },
+      {
         "label": "Your name on a street sign",
         "de": "Dein Name als Straßenschild",
         "href": "https://www.walkofberlin.com/product-page/berlin-street-sign-with-your-name"
@@ -404,6 +414,16 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Dein Haus, 1928 bis heute",
         "de": "Dein Haus, 1928 bis heute",
         "href": "https://www.walkofberlin.com/de/product-page/what-these-walls-have-seen-personalised-house-print"
+      },
+      {
+        "label": "Unser Zuhause in Berlin",
+        "de": "Unser Zuhause in Berlin",
+        "href": "https://www.walkofberlin.com/de/product-page/our-home-in-berlin-personalised-map-print"
+      },
+      {
+        "label": "My Line: deine Berliner Strecke",
+        "de": "My Line: deine Berliner Strecke",
+        "href": "https://www.walkofberlin.com/de/product-page/my-line"
       },
       {
         "label": "Dein Name als Straßenschild",

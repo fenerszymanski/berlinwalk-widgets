@@ -137,6 +137,9 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
     {label:'Your West Berlin street in 1979',de:'Deine West-Berliner Straße 1979',href:'https://walkofberlin.com/product-page/your-west-berlin-street-in-1979-personalised-aerial-print'},
     // 1 Dec 2026 (Yusuf: "mağazaya ve ilgili ürünler kısımlarına ve menülere koyabiliriz"): the house poster joins the Gifts menu after 1979 (seven items).
     {label:'Your house, 1928 to today',de:'Dein Haus, 1928 bis heute',href:'https://walkofberlin.com/product-page/what-these-walls-have-seen-personalised-house-print'},
+    // 22 Dec 2026 (Yusuf: "kendi ilgili yerlerine koyar mısın"): the two new personalised prints join the Gifts menu (ten items).
+    {label:'Our Home in Berlin',de:'Unser Zuhause in Berlin',href:'https://walkofberlin.com/product-page/our-home-in-berlin-personalised-map-print'},
+    {label:'My Line: your Berlin route',de:'My Line: deine Berliner Strecke',href:'https://walkofberlin.com/product-page/my-line'},
     {label:'Your name on a street sign',de:'Dein Name als Straßenschild',href:'https://walkofberlin.com/product-page/berlin-street-sign-with-your-name'},
     {label:'2027 Calendars',de:'Kalender 2027',href:storeHref('calendar')},
     {label:'Berlin Mugs',de:'Berlin-Tassen',href:'https://walkofberlin.com/category/berlin-mugs'},

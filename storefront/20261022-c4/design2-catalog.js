@@ -51,10 +51,12 @@ export function matchesSearch(product,query,{family,translations={}}={}) {
   if (id==='berlin-street-sign') tags.push('strassenschild strasse street kiez einzug new home housewarming');
   if (tree) tags.push('baum baume tree geburtsjahr geburt geburtstag birth year birthday baby');
   if (tree||/-framed$/.test(id)) tags.push('framed frame rahmen gerahmt gerahmte gerahmter gerahmtes');
+  if (id==='my-line') tags.push('strecke route weg karte map paar parchen couple liebe love beziehung fernbeziehung jahrestag anniversary valentinstag valentine zuhause home');
+  if (id==='yszuhause') tags.push('karte map stadtplan paar parchen couple zuhause');
   if (id==='np-big-day') tags.push('hochzeit wedding');
   if (id==='np-first-day') tags.push('einzug new home housewarming');
   if (paper) tags.push('zeitung newspaper');
-  if (tree||house||paper||id==='ys'||id==='ys1979'||id==='berlin-street-sign'||categories.includes('calendar'))
+  if (tree||house||paper||id==='my-line'||id==='ys'||id==='ys1979'||id==='berlin-street-sign'||categories.includes('calendar'))
     tags.push('berlin geschenk geschenke gift gifts weihnachten christmas');
   const source=[product.name,product.place,product.group,product.typeLine,...(family?.themes||[])];
   const hay=searchWords([...source,...source.map(s=>translations['design2:'+s]||translations[s]||''),...tags].join(' '));
@@ -75,7 +77,7 @@ export function withHomePrint(data,products) {
     const anchor=f.id==='yshouse'?'ys':'yshouse';
     return f.similarOnly?.includes(anchor)?{...f,similar:after(f.similar,anchor),similarOnly:after(f.similarOnly,anchor)}:f;
   });
-  const own=['ys','berlin-tree-poster','ys1979','yshouse','berlin-street-sign'];
+  const own=['ys','my-line','berlin-tree-poster','ys1979','yshouse','berlin-street-sign'];
   return {...data,families:[...families,{id,members:[id],themes:[],eligibleMembers:[],exploreMembers:[],similar:own,hangTogether:[],explore:[],similarOnly:own}]};
 }
 export function excludedFamilies(data,family) {return new Set([family?.id,...(data?.bundleContents?.[family?.id]||[])]);}
@@ -183,7 +185,7 @@ export const HOME_THEMES=[
     spaeti-social-club ein-bund-berlin berliner-wochenmarkt berlin-market-halls berlin-lebkuchen wegbier
     mit-allem-bitte-vintage mit-allem-bitte-watercolour fuer-hier-oder-zum-mitnehmen-vintage fuer-hier-oder-zum-mitnehmen-watercolour`),
   topic('kiez','Neighbourhoods','Kieze & Bezirke',
-    'pr-berlin-twelve-districts shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
+    'pr-berlin-twelve-districts yszuhause shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
     `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
     steglitz-zehlendorf tempelhof-schoeneberg neukoelln treptow-koepenick marzahn-hellersdorf lichtenberg reinickendorf
     berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor

@@ -3,9 +3,9 @@ import {qualityOf,designKey,displayName,designName,designCards,designMembers,des
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=wall-boards-live-20261221-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
-import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=halbe-treppe-digital-20261222-v1';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=product-places-20261222-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=our-home-20261222-v1';
-import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=halbe-treppe-digital-20261222-v1';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=product-places-20261222-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -61,7 +61,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'halbe-treppe-digital-20261222-v1':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'product-places-20261222-v1':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -148,7 +148,7 @@ const links={"pr-zurueckbleiben-alexanderplatz":"mug-zurueckbleiben-alexanderpla
 
 
 const sections=[
- ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','my-line','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse','yszuhause']],
+ ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','my-line','yszuhause','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
  ['gifts','Gifts & prints','Geschenke & Drucke','For home or on the go','Für zu Hause und unterwegs',['tote-ein-bund-berlin','my-line','tote-zurueckbleiben-drei-punkte','mug-berliner-wochenmarkt','pr-landwehrkanal-feierabend','mug-zurueckbleiben-alexanderplatz','mug-berlin-bei-nacht','dl-landwehrkanal-feierabend']],
  ['wear','Berlin clothing','Berlin zum Anziehen','T-shirts, hoodies and baby tees','Shirts, Hoodies und Baby-T‑Shirts',['shirt-nachtbus-0247-premium','shirt-bitte-drei-punkte-classic','hoodie-bitte-drei-punkte-sf500','shirt-mauerpark-seite-b-premium','hoodie-berlin-uhr-sf500','shirt-currywurst-classic']],
  ['explore','Explore Berlin','Berlin entdecken','Audio walks, guides and virtual tours','Audiotouren, Reiseführer und virtuelle Touren',['gd-photo','au-wall','gd-trip-planner','gd-landmarks','gd-medieval-virtual','au-hidden']]
@@ -288,6 +288,10 @@ function attach(P,esc,designCards){
   ['shirt-berlin-after-dark-spaeti-premium','Berlin After Dark · Späti','nacht-0'],
   ['shirt-mein-kiez-vorderhaus-hinterhof-premium','Mein Kiez','kiez-0']
  ];
+ const bhNewPrints=[
+  ['my-line','line','My Line','My Line','Personalised route print','Persönlicher Streckendruck'],
+  ['yszuhause','home-map-*','Our Home in Berlin','Unser Zuhause in Berlin','Personalised map print','Persönlicher Kartendruck']
+ ];
  // Separate the monthly editorial pick from the nightly 30-day view order.
  const ringId='shirt-ringbahn-einmal-rum-premium';
  function ringFeature(store,find,de){
@@ -307,15 +311,15 @@ function attach(P,esc,designCards){
  function tilePrice(store,p,de){
   const print=p.categoryIds?.includes('print')&&p.requiresOptions;
   if((print||p.id==='berlin-tree-poster')&&store.d2cardNative(p)?.listingPricePending)return de?'Optionen ansehen':'View options';
-  const from=print||p.id.startsWith('pr-')||['ys','ys1979','my-line','berlin-tree-poster'].includes(p.id);
+  const from=print||p.id.startsWith('pr-')||['ys','ys1979','yshouse','yszuhause','my-line','berlin-tree-poster'].includes(p.id);
   return (from?(de?'Ab ':'From '):'')+cityFmt(p.priceCents,de);
  }
  function pickedTile(store,p,de,kind){
   const t=(en,ger)=>de?ger:en;
   const station=bhStops.find(n=>p.id.endsWith('-zurueckbleiben-'+n.toLowerCase()));
-  const labels={ys:t('Your street in 1928','Deine Straße 1928'),ys1979:t('West Berlin in 1979','West-Berlin 1979'),'berlin-tree-poster':t('Your Berlin Tree','Dein Berliner Baum'),'my-line':'My Line',[ringId]:'Ringbahn · Einmal rum.'};
+  const labels={ys:t('Your street in 1928','Deine Straße 1928'),ys1979:t('West Berlin in 1979','West-Berlin 1979'),'berlin-tree-poster':t('Your Berlin Tree','Dein Berliner Baum'),'my-line':'My Line',yszuhause:t('Our Home in Berlin','Unser Zuhause in Berlin'),[ringId]:'Ringbahn · Einmal rum.'};
   const label=station?station+' · '+(p.id.startsWith('mug-')?t('Mug','Tasse'):p.id.startsWith('dl-')?t('Digital poster','Digitales Poster'):t('Art print','Kunstdruck')):labels[p.id]||store.d2product(p).name;
-  const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',[ringId]:'alltag-ring-0.jpg'};
+  const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',yszuhause:'city-1217/home-map-'+(de?'de':'en')+'.webp',[ringId]:'alltag-ring-0.jpg'};
   const src=cover[p.id]?asset('assets/'+cover[p.id]):store.productMedia(p.cardPhoto?.image||p.image);
   const pic=bhPhotos[p.id]?bhPhoto(p.id):'<img alt="" decoding="async" loading="lazy" src="'+esc(src)+'">';
   const price=tilePrice(store,p,de);
@@ -353,8 +357,8 @@ function attach(P,esc,designCards){
   const de=this.cartGerman(),list=emptySuggestions(this,model);
   return list.length?'<div class="rb-empty bw-raw"><h2>'+(de?'Für dich ausgesucht':'Picks for you')+'</h2><div class="ci-tiles">'+list.map(p=>pickedTile(this,p,de,'suggestion')).join('')+'</div></div>':'';
  };
- function bhGarments(find,store,de,campaign=false){
-  return bhDrop.slice(0,campaign?3:5).map(([id,title,photo])=>{
+ function bhGarments(find,store,de,campaign=false,limit=5){
+  return bhDrop.slice(0,campaign?3:limit).map(([id,title,photo])=>{
    const p=find(id);if(!p)return '';
    const format=id.startsWith('hoodie-')?'Hoodie':de?'Premium-Shirt':'Premium T-shirt';
    const image='<img loading="lazy" decoding="async" alt="" src="'+esc(asset('assets/alltag-'+photo+'.jpg'))+'">';
@@ -364,13 +368,18 @@ function attach(P,esc,designCards){
  }
  function bhShelf(store,de,find,personal){
   const t=(a,b)=>de?b:a;
-  const latest=bhGarments(find,store,de);
+  // 22 Dec 2026 (Yusuf did not find them in the store): the row opens on New arrivals, so the two newest personalised prints lead it and three garments follow (five cards, as before).
+  const prints=bhNewPrints.map(([id,cover,en,ger,kind,art])=>{
+   const p=find(id);if(!p)return '';
+   return '<a data-new="'+id+'" href="'+esc(cityProductUrl(store,p))+'"><div><img loading="lazy" decoding="async" alt="" style="object-fit:cover;mix-blend-mode:normal;padding:0" src="'+esc(asset('assets/city-1217/'+cover.replace('*',de?'de':'en')+'.webp'))+'"></div><strong>'+esc(t(en,ger))+'<span aria-hidden="true"> '+NE_ARROW_SVG()+'</span></strong><small>'+t(kind,art)+' · '+tilePrice(store,p,de)+'</small></a>';
+  }).filter(Boolean);
+  const latest=prints.join('')+bhGarments(find,store,de,false,5-prints.length);
   const more=new URL(store.d2href(store.navigation.clothingHref()));
   more.searchParams.set('sort','newest');
   const fresh=latest?'<div class="ci-tiles bh-latest">'+latest+'</div><a class="bh-more" href="'+esc(more.href)+'">'+t('More recent arrivals','Weitere Neuheiten')+' '+NE_ARROW_SVG('.8em')+'</a>':'';
   const showNew=!!fresh&&!store.bhPersonal;
   const switcher=(key,txt,selected)=>'<button type="button" aria-controls="bh-'+key+'" data-bh-switch="'+key+'" aria-pressed="'+selected+'">'+txt+'</button>';
-  return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+newHomeEntryHtml(esc,cityUrl(-1,de)+'?'+NEW_HOME_PARAM+'=1',de)+'</div></section>';
+  return '<section class="ci-section ci-personal bw-raw bh-shelf" id="ci-personal"><h2 id="home-personal-title" tabindex="-1">'+(fresh?switcher('new',t('New arrivals','Neu im Shop'),showNew):'')+switcher('own',t('Make Berlin personal','Dein persönliches Berlin'),!showNew)+'</h2><div id="bh-new" '+(showNew?'':'hidden')+'>'+fresh+'</div><style>@media(min-width:741px){:host([design2]) #bh-own{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><div class="ci-tiles" id="bh-own" '+(showNew?'hidden':'')+'>'+personal+newHomeEntryHtml(esc,cityUrl(-1,de)+'?'+NEW_HOME_PARAM+'=1',de)+'</div></section>';
  }
  function bhPage(store,rows,de,n,ready){
   const t=(a,b)=>de?b:a,name=bhStops[n],slug=bhId(n);
@@ -482,9 +491,10 @@ function attach(P,esc,designCards){
   ['mugs','totes','personal-prints','signs','papers','gift-cards','calendars','prints'],['audio','guides','missions','virtual','planning']
  ];
  const cityPriority=[
-  ['ys','my-line','berlin-tree-poster','berlin-street-sign','pr-tempelhof','pr-schoenhauser-allee','ed-print-04-spaeti','ys1979'],
+  // 22 Dec 2026 (Yusuf: "kendi ilgili yerlerine koyar mısın"): Our Home in Berlin stands beside My Line on the poster and gift pages.
+  ['ys','my-line','yszuhause','berlin-tree-poster','berlin-street-sign','pr-tempelhof','pr-schoenhauser-allee','ed-print-04-spaeti','ys1979'],
   ['shirt-spaeti-premium','shirt-zurueckbleiben-bitte-classic','shirt-nachtbus-0247-premium','hoodie-bitte-drei-punkte-sf500','shirt-mit-karte-bitte-premium','shirt-bitte-drei-punkte-classic'],
-  ['mug-zurueckbleiben-alexanderplatz','tote-ein-bund-berlin','mug-zurueckbleiben-wittenbergplatz','mug-zurueckbleiben-kleistpark','tote-zurueckbleiben-drei-punkte','my-line'],
+  ['mug-zurueckbleiben-alexanderplatz','my-line','yszuhause','tote-ein-bund-berlin','mug-zurueckbleiben-wittenbergplatz','mug-zurueckbleiben-kleistpark','tote-zurueckbleiben-drei-punkte'],
   ['au-hidden','gd-photo','gd-wall-virtual','gd-landmarks','au-wall','au-medieval','gd-trip-planner','gd-medieval-virtual']
  ];
  function cityGrid(store,index,model){
@@ -654,7 +664,7 @@ function attach(P,esc,designCards){
     ${pairs}${ix===1?membership:''}${related}</div>${tail}`;
   }
   const landmarks=de?[['Deine erste Wohnung','Brandenburger Tor'],['Dein täglicher Arbeitsweg','Stadtrundfahrt'],['Dein Lieblingsspäti','Fernsehturm'],['Dein Kiez','Berliner Skyline'],['Deine Geschichte','Eine Sehenswürdigkeit']]:[['Your first apartment','Brandenburg Gate'],['Your daily commute','The sightseeing bus'],['Your favourite Späti','The TV Tower'],['Your neighbourhood','The city skyline'],['Your own story','A famous landmark']];
-  const personal=[['ys','green',t('Your street in 1928','Deine Straße 1928')],['my-line','line','My Line'],['berlin-tree-poster','tree',t('Your Berlin Tree','Dein Berliner Baum')],['berlin-street-sign','sign',t('Your street sign','Dein Straßenschild')]].map(([id,img,label])=>{
+  const personal=[['ys','green',t('Your street in 1928','Deine Straße 1928')],['my-line','line','My Line'],['yszuhause','home-map-'+(de?'de':'en'),t('Our Home in Berlin','Unser Zuhause in Berlin')],['berlin-tree-poster','tree',t('Your Berlin Tree','Dein Berliner Baum')],['yshouse','house-'+(de?'de':'en'),t('Your house, 1928 to today','Dein Haus, 1928 bis heute')],['berlin-street-sign','sign',t('Your street sign','Dein Straßenschild')]].map(([id,img,label])=>{
    const p=find(id);if(!p)return '';
    return '<a data-city-product="'+id+'" href="'+esc(cityProductUrl(this,p))+'"><div>'+cityImg(img)+'</div><strong>'+label+'</strong><small>'+tilePrice(this,p,de)+'</small></a>';
   }).join('');
@@ -808,7 +818,8 @@ const GIFT_GUIDE_SECTIONS = Object.freeze([
   // 4 Dec 2026 (Yusuf: "gift sayfasına ... bu ürün feature olsun"): Your Berlin Tree takes card 2, after the 1928 print; the street sign leaves this shelf
   // (still on sale, in the Gifts menu and in the Similar designs rows), so the shelf stays one row of five.
   // 15 Dec 2026: the personalised calendar closed on 10 Dec (hidden, its page 301s), which left four cards in the row of five; the street sign is card 5 again, as Yusuf chose on 27 Nov.
-  {id:'personal',ids:['ys','berlin-tree-poster','ys1979','yshouse','berlin-street-sign'],voucher:true,
+  // 22 Dec 2026 (Yusuf: "kendi ilgili yerlerine koyar mısın"): My Line joins as card 3 and the framed 1928 print returns, so with Our Home (added beside the house poster below) the shelf is two rows of four.
+  {id:'personal',ids:['ys','berlin-tree-poster','my-line','ys1979','yshouse','berlin-street-sign','ys-framed'],voucher:true,
    en:{title:'Their own Berlin',text:'Made from their address or their places.'},
    de:{title:'Ihr eigenes Berlin',text:'Aus ihrer Adresse oder ihren Orten gemacht.'}},
   {id:'xmas',festive:true,offer:true,ids:XMAS_HOODIES,more:'hoodies',en:XMAS_HOODIE_TEXT.en,de:XMAS_HOODIE_TEXT.de},
@@ -907,9 +918,9 @@ P.d2giftGuide=function(page,model,skeleton){
  const offer=blackWeekActive(now)?BLACK_WEEK.copy[lang]:null;
  const offerLine=offer?`<p class="xg-offer bw-raw" data-xg-offer><strong>${esc(offer.name)} ${esc(offer.until)}:</strong> ${esc(offer.title)} ${esc(offer.line)}</p>`:'';
  const more=s=>s.more==='mugs'?this.d2href(MUG_HREF):s.more==='hoodies'?this.navigation.clothingHref('hoodies'):s.more==='clothing'?this.navigation.clothingHref():s.more==='print'?this.navigation.storeHref('print'):'';
- // Our Home in Berlin (22 Dec 2026) stands next to the house poster once it is on sale; with six cards the desktop shelf goes three across, so none stands alone.
- const sections=shelves.map(s=>{const rows=s.ids.flatMap(id=>id==='yshouse'?[id,'yszuhause']:[id]).map(find).filter(Boolean);const six=s.id==='personal'&&rows.length===6?'<style>@media(min-width:1101px){:host([design2]) .xg-shelf[data-xg-section="personal"] .d2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>':'';const cards=(s.id==='wear'?designCards(rows,model.products):rows).map(p=>render(item(p,s.id)));if(s.voucher&&voucher)cards.push(voucher);if(!cards.length)return '';const st=s[de?'de':'en'],href=more(s);
-  return `<section class="wrap xg-shelf" id="xg-${s.id}" data-xg-section="${s.id}"><div class="xg-head"><svg class="xg-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="${XG_ORN[s.id]||XG_ORN.personal}"/></svg><div><h2 class="bw-raw">${esc(st.title)}</h2><p class="bw-raw">${esc(st.text)}</p></div>${href?`<a class="xg-more bw-raw" href="${esc(href)}">${esc(st.more)} →</a>`:''}</div>${s.offer?offerLine:''}${six}<div class="grid category-grid d2-grid${s.voucher?' d2-gifts-grid':''}">${cards.join('')}</div></section>`;}).join('');
+ // Our Home in Berlin (22 Dec 2026) stands next to the house poster once it is on sale; with eight cards the desktop shelf goes four across, so none stands alone.
+ const sections=shelves.map(s=>{const rows=s.ids.flatMap(id=>id==='yshouse'?[id,'yszuhause']:[id]).map(find).filter(Boolean);const wide=s.id==='personal'&&rows.length>6?'<style>@media(min-width:1101px){:host([design2]) .xg-shelf[data-xg-section="personal"] .d2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>':'';const cards=(s.id==='wear'?designCards(rows,model.products):rows).map(p=>render(item(p,s.id)));if(s.voucher&&voucher)cards.push(voucher);if(!cards.length)return '';const st=s[de?'de':'en'],href=more(s);
+  return `<section class="wrap xg-shelf" id="xg-${s.id}" data-xg-section="${s.id}"><div class="xg-head"><svg class="xg-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="${XG_ORN[s.id]||XG_ORN.personal}"/></svg><div><h2 class="bw-raw">${esc(st.title)}</h2><p class="bw-raw">${esc(st.text)}</p></div>${href?`<a class="xg-more bw-raw" href="${esc(href)}">${esc(st.more)} →</a>`:''}</div>${s.offer?offerLine:''}${wide}<div class="grid category-grid d2-grid${s.voucher?' d2-gifts-grid':''}">${cards.join('')}</div></section>`;}).join('');
  const jump=shelves.filter(s=>s.ids.some(find)).map(s=>`<a href="#xg-${s.id}" data-xg-jump="${s.id}">${esc(s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</a>`).join('');
  const strip=festive?`<div class="wrap xg-post bw-raw" id="xg-delivery" role="note">${XG_STAR}<div class="xg-post-copy">${dates.length?`<p><strong>${esc(t.by)}</strong></p><ul class="xg-dates">${dates.map(d=>`<li><b>${esc(d[lang][0])}</b> ${esc(d[lang][1])}</li>`).join('')}</ul><p><span>${esc(t.abroad)}</span> <span class="xg-mail">${esc(t.own)} ${esc(t.email)}</span></p>`:`<p><strong>${esc(t.late)}</strong></p>`}</div></div>`:'';
  // Everyday hero (16 Dec 2026). Yusuf found the drawn gift box weak, then passed on a fan of prints and on one hero photograph ("tek header görsel yerine başka bir yaklaşım"): the hero's right side is the jump navigation itself, one picture tile per shelf (the 1928 print large, then mugs, clothing, wall, email), each showing a product of that shelf with the same picture file as its card further down (the large tile: the 1928 print as a wrapped gift, a picture from its product page). On a phone the tiles are one row to swipe; the pictures are not lazy, because a lazy picture in the swipe row stays blank until its tile is swiped into view. The Christmas dress keeps the chips and the gift box.
@@ -1960,6 +1971,8 @@ P.landingView=function(){if(this.xgGuide()){const t=document.createElement('temp
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
  const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
  products=this.d2sortCards(products,model,cardFormat);
+ // 22 Dec 2026: on the Personalised tab the framed and canvas formats of the 1928 and 1979 prints follow the products themselves (the formats are also a choice on those pages).
+ if(this.category==='personalised'&&!search&&!['newest','price'].includes(q.get('sort'))){const mounted=p=>/^ys(1979)?-(framed|canvas)$/.test(p.id);products=[...products.filter(p=>!mounted(p)),...products.filter(mounted)];}
  // Which filters this list offers. The garment tabs carry the number of cards their page would show with the current choice.
  const use=search?['type','theme','color','district']:q.get('view')?[]:digitalPage?['theme','district']:FILTERS_FOR[this.category]||[];
  const printList=this.category==='print'&&!search&&!digitalPage&&!q.get('view')?selected?.products||[]:null;
