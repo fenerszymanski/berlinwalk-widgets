@@ -26257,5 +26257,28 @@
       }
     ],
     "wixProductId": "b5207d0e-0589-4a0e-aea1-9212a10a872b"
+  },
+  {
+    "id": "dl-halbe-treppe-paper",
+    "name": "Halbe Treppe Paper Collage Printable Poster",
+    "place": "Halbe Treppe · The toilet on the stairs",
+    "image": "halbe-treppe-paper-fullart.jpg",
+    "alt": "Cut-paper collage of a Berlin tenement courtyard at dusk: rows of windows, wide stair windows half a floor off with a narrow lit window beside each, a person reading a paper in one of them, and the HALBE TREPPE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork runs to the edges. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is a cut-paper collage picture of a courtyard I invented, not a real address and not a measured record of any building.</p><p>Place facts: <a href=\"https://www.berliner-mieterverein.de/magazin/online/mm1012/aussenklo-stilles-oertchen-auf-halber-treppe-101218.htm\">Berliner Mieterverein, Stilles Örtchen halbe Treppe, Außenklo</a>; <a href=\"https://klausk.berlin/wp-content/uploads/2015/12/pub2004.pdf\">Klaus Kürvers, Wie und für wen wurde am Helmholtzplatz gebaut?</a>; <a href=\"https://api-depositonce.tu-berlin.de/server/api/core/bitstreams/e1d7000d-8000-4095-ac5e-8169e675536e/content\">Christine Schempp, TU Berlin dissertation on old-building renovation in Berlin-Mitte</a>; <a href=\"https://www.kms-sonne.de/karlson-5/wann-ist-ein-bad-ein-bad\">kms-sonne.de, Wann ist ein Bad ein Bad?</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "halbe-treppe-paper-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "halbe-treppe-paper-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "59f09787-bd8c-4696-b206-b0736ebbde49"
   }
 ]

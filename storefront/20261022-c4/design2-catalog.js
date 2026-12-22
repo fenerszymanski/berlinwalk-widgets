@@ -215,7 +215,7 @@ export const HOME_THEMES=[
     5-og-ohne-aufzug altbau-alpine-club berlin-apartment-queue a-window-in-berlin window courtyard berliner-tueren
     berlin-0417 berlin-bei-nacht berliner-gehweg zwischen-den-steinen up-close berlin-gaslaterne berlin-litfass street-lights
     pink berlin-in-pink cafe-achteck cafe-achteck-lamplight gift-bundle-santa-bear berlin-christmas-ornaments
-    twenty-four-windows wrapped-corner-shop spaeti`),
+    twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar
