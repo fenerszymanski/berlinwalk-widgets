@@ -576,6 +576,35 @@
 
     }
     
+    /* Email box (mail-box.js). Every rule needs .has-mailbox, which is set only when the box is switched on. */
+    .has-mailbox #result-container { justify-content: flex-start; min-height: 0; overflow-y: auto; padding: 10px 14px 16px; }
+    .has-mailbox #result-container > * { flex-shrink: 0; }
+    .has-mailbox .result-title { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.04; margin: 0 0 6px; }
+    .has-mailbox .result-persona { font-size: 12px; line-height: 1.2; margin: 0 0 6px; }
+    .has-mailbox .result-msg { font-size: 14px; line-height: 1.3; margin: 0 0 6px; }
+    .has-mailbox .result-score { margin: 0 0 6px; }
+    .has-mailbox .backup-choice { margin-bottom: 8px; width: 100%; }
+    .has-mailbox .backup-choice p { font-size: 13px; margin-bottom: 6px; }
+    .has-mailbox .action-row { flex-shrink: 0; margin-bottom: 8px; }
+    .has-mailbox .restart-btn { min-height: 44px; padding: 8px 14px; }
+    .mail-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; margin: 0 auto 16px; max-width: 360px; padding: 9px 12px; width: 100%; }
+    .mail-box-title { color: var(--bw-white); font-size: 16px; line-height: 1.25; margin: 0 0 4px; }
+    .mail-box-sub { color: #D5DBE0; font-size: 12px; line-height: 1.3; margin: 0 0 6px; }
+    .mail-box-input { background: #fff; border: 2px solid #fff; border-radius: 8px; color: #111; font: inherit; font-size: 16px; min-height: 44px; padding: 8px 10px; width: 100%; }
+    .mail-box-trap { height: 1px; left: -9999px; position: absolute; width: 1px; }
+    .mail-box-btn { border: 2px solid var(--bw-yellow); border-radius: 8px; cursor: pointer; display: block; font: inherit; font-size: 13px; font-weight: 800; line-height: 1.2; margin-top: 6px; min-height: 46px; padding: 6px 8px; width: 100%; }
+    .mail-box-letter { background: var(--bw-yellow); color: var(--bw-green-dark); }
+    .mail-box-card { background: transparent; color: var(--bw-white); }
+    .mail-box-btn:disabled { cursor: wait; opacity: 0.6; }
+    .mail-box-input:focus-visible, .mail-box-btn:focus-visible, .mail-box a:focus-visible { outline: 3px solid var(--bw-yellow); outline-offset: 2px; }
+    .mail-box-consent { color: #C3CBD1; font-size: 11px; line-height: 1.35; margin: 6px 0 0; }
+    .mail-box a { color: var(--bw-yellow); }
+    .mail-box-status { font-size: 13px; font-weight: 700; line-height: 1.4; margin: 8px 0 0; }
+    .mail-box-status:empty { display: none; }
+    .mail-box[data-state="error"] .mail-box-status { color: #FFD6DA; }
+    .mail-box[data-state^="sent"] .mail-box-fields { display: none; }
+    .mail-box[data-state^="sent"] .mail-box-status { color: var(--bw-lime); font-size: 14px; }
+
     /* Force hide brand.js auto-injected footer badge in standalone view */
     .bw-attr-badge { display: none !important; }
   </style>
@@ -1252,6 +1281,7 @@
       runRandom = seededRandom(`${activeChallengeSeed}:${runIndex}`);
       runStartedAt = Date.now();
       runResultRecorded = false;
+      if (window.BWBouncerMailBox) window.BWBouncerMailBox.reset();
       runTrackingEligible = Boolean(trackingEndpoint());
       currentQuestionMeta = {};
       currentResultPersona = null;
@@ -1671,6 +1701,7 @@
       window.currentEnding = endingKey;
 
       setClubGuideNextStep(endingKey === 'success' || endingKey === 'vip');
+      if (window.BWBouncerMailBox) window.BWBouncerMailBox.result(endingKey === 'success' || endingKey === 'vip');
       fetchGlobalStats(endingKey === 'success' || endingKey === 'vip', runCompletionReason);
       window.setTimeout(() => titleEl.focus({ preventScroll: true }), 0);
     }
@@ -1882,8 +1913,15 @@
       document.getElementById('progress-fill').style.width = Math.min(pct, 100) + '%';
     }
     
+    // For mail-box.js (same frame).
+    window.bwBouncerIsQa = isQaRun;
+    window.bwBouncerParentOrigin = () => (allowedParentOrigin(parentOriginFromReferrer()) ? parentOriginFromReferrer() : '');
+
     // Init
     loadData();
+    const mailBoxScript = document.createElement('script');
+    mailBoxScript.src = 'mail-box.js?v=bouncer-mail-20261222';
+    document.body.appendChild(mailBoxScript);
   </script>
 </body>
 </html>

@@ -396,6 +396,64 @@ export const MAIL_REMIND_TEXT_EN = `${MAIL_REMIND_CONSENT} Read the Privacy Poli
 // Button B leaves the page after 20 Dec 2026 23:59 Berlin (CET); the server closes it at the same moment for pages that stay open in a tab.
 export const MAIL_REMIND_UNTIL = Date.parse('2026-12-20T23:59:59.999+01:00');
 export const mailRemindOpen = (now = Date.now()) => now <= MAIL_REMIND_UNTIL;
+// "Picture + letter" door (21 Dec 2026, data/mail-letter.json {"on": true}; OFF = the single picture button of today). The box on the 1928 and the 1979 page has two buttons of the same
+// size: the first, solid, is the picture and the letter (English: Walk of Berlin Weekly, German: "Berlin damals und heute"), the second, outlined, is the picture only. Nothing is ticked or
+// pre-selected, there is no countdown and no guilt wording. Enter in the email field sends the picture only: the first button is type="button", the second is the form's own submit.
+// The sentence under the buttons is what the server stores for the first button, word for word, so it must stay equal to the registry text of the content app (street-letter.js) and the
+// versions below. The German page draws German words directly (no ys-de.js dictionary): the sentence on screen IS the German consent.
+export const MAIL_LETTER = Object.freeze({consentMethod: 'letter_button_with_doi_in_first_email', versions: Object.freeze({en: 'street-letter-en-v1-2026-12-21', de: 'street-letter-de-v1-2026-12-21'})});
+export const MAIL_LETTER_TEXT = Object.freeze({
+  en: Object.freeze({
+    heading: year => `Send me my street in ${year}`, sub: 'I email you this preview, free. You decide if anything follows.',
+    letter: 'Send the picture + my weekly Berlin letter', picture: 'Send only the picture',
+    consent: 'With the first button you also get Walk of Berlin Weekly, my Monday letter about Berlin, and occasional offers from my store and my tours by email. You confirm this in the first email and can unsubscribe at any time. More in the',
+    privacy: 'Privacy Policy', sending: 'Sending…', again: 'Send again',
+    ok: 'Sent. Check your inbox in a minute (and the spam folder).',
+    pending: 'Sent. Open the email and confirm the letter with one click. Only then will you get it.',
+    failed: 'Your picture is on its way. I could not start the letter just now. Press the first button again later if you still want it.',
+    badEmail: 'Please enter a valid email address.', notReady: 'Please check your address and the text on your preview.',
+    400: 'That did not work. Check the email address and that a spot is picked, then try again.', 429: 'Too many tries from here. Please wait a few minutes and try again.',
+    other: 'I could not send it just now. Please try again in a minute, or write to info@walkofberlin.com.'}),
+  de: Object.freeze({
+    heading: year => `Schick mir meine Straße von ${year}`, sub: 'Ich schicke dir diese Vorschau kostenlos per E-Mail. Du entscheidest, ob danach noch etwas kommt.',
+    letter: 'Bild schicken + Brief „Berlin damals und heute“', picture: 'Nur das Bild schicken',
+    consent: 'Mit dem ersten Knopf bekommst du außerdem per E-Mail meinen Brief „Berlin damals und heute“ (etwa alle zwei Wochen) und gelegentlich Angebote aus meinem Laden und zu meinen Touren. Du bestätigst das in der ersten E-Mail und kannst dich jederzeit abmelden. Mehr in der',
+    privacy: 'Datenschutzerklärung', sending: 'Wird gesendet…', again: 'Noch einmal senden',
+    ok: 'Gesendet. Schau gleich in dein Postfach (und in den Spam-Ordner).',
+    pending: 'Gesendet. Öffne die E-Mail und bestätige den Brief mit einem Klick. Erst dann bekommst du ihn.',
+    failed: 'Dein Bild ist unterwegs. Den Brief konnte ich gerade nicht starten. Drücke später noch einmal den ersten Knopf, wenn du ihn noch willst.',
+    badEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.', notReady: 'Bitte prüfe die Adresse und die Textfelder deiner Vorschau.',
+    400: 'Das hat nicht geklappt. Prüfe die E-Mail-Adresse und dass ein Ort gewählt ist, und versuche es noch einmal.', 429: 'Zu viele Versuche. Warte bitte ein paar Minuten.',
+    other: 'Das hat gerade nicht geklappt. Versuche es gleich noch einmal oder schreibe an info@walkofberlin.com.'}),
+});
+// The two presses of the box. The form's own submit is the picture only (so Enter in the email field sends the picture only: the letter button is type="button" and never the form's default
+// button); the letter button is found at the click, because a box drawn before the switch answered gets it later.
+export function wireMailPress(form, {picture, letter}) {
+  form.addEventListener('submit', event => { event.preventDefault(); picture(); });
+  form.addEventListener('click', event => { if (event.target.closest?.('[data-ys="mailletter"]')) { event.preventDefault(); letter(); } });
+}
+// The consent sentence as the visitor reads it (sentence + the link text + the full stop): what the box sends as consentText.
+export const mailLetterConsentText = german => { const t = MAIL_LETTER_TEXT[german ? 'de' : 'en']; return `${t.consent} ${t.privacy}.`; };
+export const mailLetterVersion = shown => shown === mailLetterConsentText(false) ? MAIL_LETTER.versions.en : shown === mailLetterConsentText(true) ? MAIL_LETTER.versions.de : '';
+const mailLetterWords = german => MAIL_LETTER_TEXT[german ? 'de' : 'en'];
+// The three parts of the box that change when the door is open: the heading with its line, the two buttons, the consent sentence. The same functions draw a box that is born with the
+// door open (mailBoxHtml({letter: true})) and repaint a box that was drawn before data/mail-letter.json answered (mailLetterApply).
+export const mailLetterHeadHtml = ({primary = false, year = '1928', german = false} = {}) => { const t = mailLetterWords(german);
+  return primary ? `<span class="ys-mail-head">${MAIL_ICON_SVG}<strong>${esc(t.heading(year))}</strong></span><span class="ys-mail-sub">${esc(t.sub)}</span>` : `<strong>${esc(t.heading(year))}</strong> ${esc(t.sub)}`; };
+export const mailLetterActionsHtml = ({german = false} = {}) => { const t = mailLetterWords(german);
+  return `<button type="button" class="ys-mail-send" data-ys="mailletter" aria-describedby="ys-mail-consent">${esc(t.letter)}</button>
+          <button type="submit" class="ys-mail-remind" data-ys="mailgo">${esc(t.picture)}</button>`; };
+export const mailLetterConsentHtml = ({german = false} = {}) => { const t = mailLetterWords(german);
+  return `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(t.consent)} <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">${esc(t.privacy)}</a>.</p>`; };
+// Repaint an existing box (the typed address stays): used once the switch file has answered. A box that already has the door open is left alone.
+export function mailLetterApply(form, {primary = false, year = '1928', german = false} = {}) {
+  if (!form || form.dataset.letter === '1') return false;
+  const head = form.querySelector('.ys-mail-t'), actions = form.querySelector('.ys-mail-actions'), status = form.querySelector('[data-ys="mailstatus"]');
+  if (!head || !actions || !status) return false;
+  head.innerHTML = mailLetterHeadHtml({primary, year, german}); actions.innerHTML = mailLetterActionsHtml({german});
+  form.querySelector('[data-ys="mailconsenttext"]')?.remove(); status.insertAdjacentHTML('afterend', mailLetterConsentHtml({german}));
+  form.dataset.letter = '1'; return true;
+}
 // The button under the preview (1 Dec 2026): the three print texts sit inside Customise, which stays closed after an address pick (orders with a personal line fell from 12 of 23 to 1 of 9 after the page moved them there on 22 Nov).
 // The icon is its own span so a screen reader skips it; the text is one text node, which ys-de.js translates.
 export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>Change the text on the print</span>';
@@ -403,10 +461,15 @@ export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true"><sv
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');
 // The body of one send. `shown` is the consent sentence exactly as it is on screen (English, or German after ys-de.js translated it); the version follows it.
-export const mailRequest = ({remind, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId, firstSrc = ''}) => ({
-  ...(remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : assetId ? {assetId} : MAIL_ASSET_A),
-  email, consent: !!remind, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey, ...(cleanFirstSrc(firstSrc) ? {firstSrc: cleanFirstSrc(firstSrc)} : {})});
-export const mailMessage = (status, marketing, remind = false) => {
+export const mailRequest = ({remind, letter = false, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId, firstSrc = ''}) => ({
+  ...(letter ? {assetId: assetId || MAIL_ASSET_A.assetId, consentVersion: mailLetterVersion(shown), consentMethod: MAIL_LETTER.consentMethod, consentText: shown} : remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : assetId ? {assetId} : MAIL_ASSET_A),
+  email, consent: !!remind || !!letter, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey, ...(cleanFirstSrc(firstSrc) ? {firstSrc: cleanFirstSrc(firstSrc)} : {})});
+export const mailMessage = (status, marketing, remind = false, letter = false, german = false) => {
+  if (letter) {   // the first button of the picture + letter box: its own words, in the language of the consent that was on screen
+    const t = mailLetterWords(german);
+    if (status === 200) return marketing === 'failed' ? t.failed : marketing === 'pending' || marketing === 'already_confirmed' ? t.pending : t.ok;
+    return t[status] || t.other;
+  }
   if (status === 200) {
     if (!remind) return 'Sent. Check your inbox in a minute (and the spam folder).';
     return marketing === 'pending' ? 'Sent. Open the email and press “Yes, remind me” to switch the reminder on.'
@@ -424,19 +487,19 @@ export const mailMessage = (status, marketing, remind = false) => {
 // second choice of equal weight. Never ticked, never pre-selected. `remind` false leaves B and its sentence out (after 20 Dec 23:59 Berlin).
 export const MAIL_OPENER_HTML = '<button type="button" class="ys-mail-open" data-ys="mailopen">Email me this picture</button>';   // the phone flow's one-line opener of the box (the 1979 page adds it after its own markup is written)
 const MAIL_ICON_SVG = '<svg class="ys-mail-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false, primary = false} = {}) => `<form class="ys-mail${primary ? ' ys-mail-primary' : ''}" data-ys="mail" novalidate ${hidden ? 'hidden' : ''}>
-        ${opener && !primary ? MAIL_OPENER_HTML + '\n        ' : ''}<p class="ys-mail-t">${primary ? `<span class="ys-mail-head">${MAIL_ICON_SVG}<strong>Send me my street in 1928</strong></span><span class="ys-mail-sub">I email you this 1928 preview and a link back to your spot, free. Nothing else follows.</span>` : (german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`)}</p>
+export const mailBoxHtml = ({hidden = false, remind = true, year = '1928', german = false, opener = false, primary = false, letter = false} = {}) => `<form class="ys-mail${primary ? ' ys-mail-primary' : ''}" data-ys="mail"${letter ? ' data-letter="1"' : ''} novalidate ${hidden ? 'hidden' : ''}>
+        ${opener && !primary ? MAIL_OPENER_HTML + '\n        ' : ''}<p class="ys-mail-t">${letter ? mailLetterHeadHtml({primary, year, german}) : primary ? `<span class="ys-mail-head">${MAIL_ICON_SVG}<strong>Send me my street in 1928</strong></span><span class="ys-mail-sub">I email you this 1928 preview and a link back to your spot, free. Nothing else follows.</span>` : (german && year === '1979' ? `<strong>${MAIL_1979_DE.title}</strong> ${MAIL_1979_DE.text}` : `<strong>Keep this picture</strong> I email you this picture of your street in ${year}, free, with a link back to your preview and the print options.`)}</p>
         <div class="ys-mail-field">
           <label class="ys-mail-l" for="ys-mail-email">Your email</label>
           <input id="ys-mail-email" data-ys="mailemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="you@example.com" required>
         </div>
         <div class="ys-mail-actions">
-          <button type="submit" class="ys-mail-send" data-ys="mailgo">${primary ? 'Send me my street in 1928' : 'Send me the picture'}</button>
-          ${remind ? '<button type="button" class="ys-mail-remind" data-ys="mailremind" aria-describedby="ys-mail-consent">Send it and remind me once before Christmas</button>' : ''}
+          ${letter ? mailLetterActionsHtml({german}) : `<button type="submit" class="ys-mail-send" data-ys="mailgo">${primary ? 'Send me my street in 1928' : 'Send me the picture'}</button>
+          ${remind ? '<button type="button" class="ys-mail-remind" data-ys="mailremind" aria-describedby="ys-mail-consent">Send it and remind me once before Christmas</button>' : ''}`}
         </div>
         <input class="ys-hp" data-ys="mailhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="ys-mail-status" data-ys="mailstatus" role="status" aria-live="polite"></p>
-        ${remind ? `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(MAIL_REMIND_CONSENT)} Read the <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>` : ''}
+        ${letter ? mailLetterConsentHtml({german}) : remind ? `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(MAIL_REMIND_CONSENT)} Read the <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>` : ''}
       </form>`;
 // ---- Three store changes of 29 Nov 2026 (Yusuf: "hadi hepsini yapalım") ----
 // Each one sits behind its own data file, read once per document by storefront-element.js with cache "no-cache": data/mail-1979.json, data/era3.json, data/addfile.json,
@@ -1039,7 +1102,7 @@ export function mountConfigurator(host, state, api) {
         ${confirmHtml('quick')}
         ${trustHtml(true, 'ys-trust-compact')}
       </div>
-      ${api.plain1928 ? mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: false, primary: true}) : ''}
+      ${api.plain1928 ? mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: false, primary: true, letter: api.sw?.letter === true}) : ''}
       ${shareBoxHtml({hidden: !state.lat || state.blank === true, native: shareNativeAvailable()})}
       ${api.plain1928 ? '' : mailBoxHtml({hidden: !state.lat, remind: mailRemindOpen(), german: mailLocale() === "de", opener: flow})}
     </div>`;
@@ -1536,6 +1599,13 @@ export function mountConfigurator(host, state, api) {
   function paintMail(kind, text = '', which = 'picture') {
     const status = $('mailstatus'); status.textContent = text; status.dataset.kind = kind || '';
     const busy = kind === 'busy', sent = kind === 'ok';
+    const letterBox = $('mail')?.dataset.letter === '1';
+    if (letterBox) {   // two buttons, one label each; only the pressed one says "Sending…", nothing else changes
+      const t = mailLetterWords(mailLocale() === 'de');
+      $('mailgo').disabled = busy; $('mailletter').disabled = busy;
+      $('mailgo').textContent = busy && which === 'picture' ? t.sending : t.picture; $('mailletter').textContent = busy && which === 'letter' ? t.sending : t.letter;
+      return;
+    }
     $('mailgo').disabled = busy; $('mailgo').textContent = busy && which === 'picture' ? 'Sending…' : (sent && which === 'picture' ? 'Send again' : mailSendLabel);
     const remind = $('mailremind');
     if (remind) { remind.disabled = busy; remind.textContent = busy && which === 'remind' ? 'Sending…' : (sent && which === 'remind' ? 'Send again with reminder' : 'Send it and remind me once before Christmas'); }
@@ -1567,33 +1637,39 @@ export function mountConfigurator(host, state, api) {
   }
   mailForm.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
   // One send for both buttons. B (`remind`) sends the sentence that is on screen as its consent text; A sends no consent at all.
-  async function sendMail(remind) {
+  // `remind` true = the old reminder button (closed 20 Dec); `letter` true = the first button of the picture + letter box. Both false = the picture only (the form's own submit, so Enter in the email field).
+  async function sendMail(remind, letter = false) {
     if ($('mailgo').disabled) return;
+    const german = mailLocale() === 'de', words = mailLetterWords(german), letterBox = $('mail')?.dataset.letter === '1';
     if (!readyToCheck(state)) {
-      paintMail('error', mailLocale()==='de' ? 'Bitte prüfe die Adresse und die Textfelder deiner Vorschau.' : 'Please check your address and the text on your preview.');
+      paintMail('error', letterBox ? words.notReady : german ? 'Bitte prüfe die Adresse und die Textfelder deiner Vorschau.' : 'Please check your address and the text on your preview.');
       api.track?.('mailnotready'); return;
     }
     const email = $('mailemail').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paintMail('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
-    const which = remind ? 'remind' : 'picture', q = new URLSearchParams(location.search);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paintMail('error', letterBox ? words.badEmail : 'Please enter a valid email address.'); $('mailemail').focus(); return; }
+    const which = letter ? 'letter' : remind ? 'remind' : 'picture', q = new URLSearchParams(location.search);
     api.track?.('mailtry');
     if (mailPrimary) api.track?.('mailform-submit');
-    paintMail('busy', 'Sending…', which);
+    if (letter) api.track?.('mailletter-try');
+    paintMail('busy', letterBox ? words.sending : 'Sending…', which);
     const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
-    const shown = remind ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    const shown = remind || letter ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
     try {
       const response = await fetch(MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(mailRequest({
-        remind, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(),
+        remind, letter, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(),
         utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
         website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
       const body = await response.json().catch(() => ({}));
-      if (response.ok) { paintMail('ok', mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (mailPrimary) api.track?.('mailform-accepted'); if (remind) api.track?.('mailremind'); }
-      else { api.track?.('mailerror'); paintMail('error', mailMessage(response.status, '', remind), which); }
-    } catch (e) { api.track?.('mailerror'); paintMail('error', mailMessage(0, '', remind), which); }
+      if (response.ok) { paintMail('ok', letterBox ? mailMessage(200, letter ? body.marketing : '', false, letter, german) : mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (mailPrimary) api.track?.('mailform-accepted'); if (remind) api.track?.('mailremind'); if (letter && body.marketing !== 'failed') api.track?.('mailletter-ok'); }
+      else { api.track?.('mailerror'); paintMail('error', letterBox ? mailMessage(response.status, '', false, letter, german) : mailMessage(response.status, '', remind), which); }
+    } catch (e) { api.track?.('mailerror'); paintMail('error', letterBox ? mailMessage(0, '', false, letter, german) : mailMessage(0, '', remind), which); }
   }
-  mailForm.addEventListener('submit', event => { event.preventDefault(); sendMail(false); });
+  wireMailPress(mailForm, {picture: () => sendMail(false), letter: () => sendMail(false, true)});
   $('mailremind')?.addEventListener('click', () => sendMail(true));
+  // data/mail-letter.json answered "on": repaint the box that was drawn before the answer (the typed address stays).
+  const paintMailLetter = () => { if (api.sw?.letter === true && mailPrimary) mailLetterApply(mailForm, {primary: true, year: '1928', german: mailLocale() === 'de'}); };
+  paintMailLetter();
   // ---- "Send this to someone who lived here": native sheet on a phone, else WhatsApp, Email and Copy link. Counts (consent-free path counts, no id): share-shown once the block is on screen,
   // share-send plus share-native / share-whatsapp / share-email / share-copy when a visitor actually sends or copies. The link is built from the state at the moment of the tap. ----
   const shareGerman = () => mailLocale() === 'de';
@@ -1736,7 +1812,7 @@ export function mountConfigurator(host, state, api) {
     paintOptions();
     if (changed && state.lat) showPoint(true);
   };
-  api.swPaint = () => { if (!host.isConnected) return; paintDesignRow(); paintAddFile(); eraRefresh(); };
+  api.swPaint = () => { if (!host.isConnected) return; paintDesignRow(); paintAddFile(); eraRefresh(); paintMailLetter(); };
   const emailedToken = !state.lat && !api.restoreDone ? takePreviewToken() : '';
   if (!state.lat && !api.restoreDone && (emailedToken || api.finderPreview)) {
     api.restoreDone = true;

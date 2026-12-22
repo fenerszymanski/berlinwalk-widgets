@@ -73,6 +73,8 @@
     if(value==='design2.js')return new URL(value+'?v=my-line-love-20261222-v1',base).href;
     // 21 Dec 2026: filters on the product lists (listing-filters.js), all garment colours on the cards.
     if(['design2.js','storefront.css','funnel.js'].includes(value))return new URL(value+'?v=list-filters-20261221-v1',base).href;
+    // 21 Dec 2026: the "picture + letter" door of the 1928 and 1979 mail boxes (data/mail-letter.json {"on": true}; missing or not true = the single picture button of today).
+    if(['street-configurator.js','street-configurator-1979.js','data/mail-letter.json'].includes(value))return new URL(value+'?v=ys-letter-door-20261221-v1',base).href;
     // 21 Dec 2026 (Brief 8): approved wall-board pictures, non-schematic captions, direct-URL/cart switch loading, reviewProduct guard.
     if(['street-configurator.js','ys-de.js','store-extras.js','design2.js'].includes(value))return new URL(value+'?v=wall-boards-live-20261221-v1',base).href;
     if(['design2.js','storefront.css','data/sized-media.json'].includes(value))return new URL(value+'?v=guide-cards-20261221-v1',base).href;
@@ -414,7 +416,7 @@
   })();
   // Three data-file switches of 29 Nov 2026 (data/mail-1979.json, data/era3.json, data/addfile.json, each {"on": true}), read once per document with cache "no-cache".
   // Missing, unreadable or anything but true = off. The designers get the answer as api.sw and repaint through api.swPaint().
-  const YS_SW = {mail1979: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, flow1979: false, flowHouse: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
+  const YS_SW = {mail1979: false, letter: false, era3: false, addfile: false, classic1979: false, atlas1928: false, flow: false, flow1979: false, flowHouse: false, known: false};   // classic1979 / atlas1928 (7 Dec 2026): the Design row of the 1979 and 1928 pages (data/classic-1979.json, data/atlas-1928.json)
   const YS_WALL_SW = {enabled: false, cfg: null};   // 21 Dec 2026: wall boards switch (data/wall-boards-1928.json)
   let ysWallSwAsked = false;
   // Search count line (30 Nov 2026, Yusuf: "ikisine de her yere koyalim"): "Over 8,300 addresses searched so far." under the search box of the 1928 and 1979 pages (and, above 50, the sheets ordered).
@@ -2503,8 +2505,8 @@
       ysSwAsked=true;
       const read=name=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/'+name+'.json'),{cache:'no-cache'})).then(file=>file?.on===true,()=>false);
       const readFlow=()=>dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>({flow:file?.on===true,flow1979:file?.y1979===true,flowHouse:file?.house===true}),()=>({flow:false,flow1979:false,flowHouse:false}));
-      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928'),readFlow()]).then(([mail1979,era3,addfile,classic1979,atlas1928,flows])=>{
-        Object.assign(YS_SW,{mail1979,era3,addfile,classic1979,atlas1928,...flows,known:true});
+      Promise.all([read('mail-1979'),read('era3'),read('addfile'),read('classic-1979'),read('atlas-1928'),readFlow(),read('mail-letter')]).then(([mail1979,era3,addfile,classic1979,atlas1928,flows,letter])=>{
+        Object.assign(YS_SW,{mail1979,letter,era3,addfile,classic1979,atlas1928,...flows,known:true});
         // The phone flow (data/ys-flow.json) turned on while a page is already drawn the old way: draw it again once, in the new layout (a visitor who came with ?flow=2 never gets here).
         try{for(const store of new Set([this,document.querySelector('bw-storefront')])){if((flows.flow||flows.flow1979||flows.flowHouse)&&store?.ysFlowOn?.()&&store.bwFlowActive?.()&&store.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))store.render();}}catch(e){}
         for(const store of new Set([this,document.querySelector('bw-storefront')])){for(const api of [store?.ysApi1928,store?.ysApi1979]){try{api?.swPaint?.();}catch(e){}}}

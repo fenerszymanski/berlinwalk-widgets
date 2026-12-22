@@ -2,13 +2,33 @@ const SCRIPT_URL = document.currentScript && document.currentScript.src ? docume
 const BASE_URL = SCRIPT_URL 
   ? new URL('../', SCRIPT_URL).toString() 
   : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-const ASSET_BUILD = 'bouncer-backup-20261206';
+const ASSET_BUILD = 'bouncer-mail-20261222';
 const GAMES_PREVIEW_BUILD = 'games-preview-rail-cta-contrast-20261019';
 const BOUNCER_CONTEXT_MESSAGE = 'bw-berghain-bouncer-context';
 const BOUNCER_READY_MESSAGE = 'bw-berghain-bouncer-ready';
 const BOUNCER_VISIBLE_MESSAGE = 'bw-berghain-bouncer-visible';
 const BOUNCER_TRACK_MESSAGE = 'bw-berghain-bouncer-track';
 const BOUNCER_RESULT_MESSAGE = 'bw-berghain-bouncer-result';
+// Email box counters (22 Dec 2026): the game frame names a step, this page counts it on the cookie-free page counter, once per page load.
+// Same skip rules as the store funnel counter. The body is only the path: no address, no identifier.
+const BOUNCER_COUNT_MESSAGE = 'bw-berghain-bouncer-count';
+const BOUNCER_COUNT_ENDPOINT = 'https://app.berlinwalk.com/api/traffic-count';
+const BOUNCER_COUNT_HOSTS = new Set(['www.walkofberlin.com', 'www.berlinwalk.com']);
+const BOUNCER_COUNT_STEPS = new Set(['mailbox-seen', 'mailletter-try', 'mailletter-ok', 'mailcard-try', 'mailcard-ok']);
+const bouncerCounted = new Set();
+function bouncerCountStep(step) {
+  if (!BOUNCER_COUNT_STEPS.has(step) || bouncerCounted.has(step)) return;
+  bouncerCounted.add(step);
+  try {
+    if (window.location.protocol !== 'https:' || !BOUNCER_COUNT_HOSTS.has(window.location.hostname)) return;
+    if (navigator.webdriver === true || navigator.globalPrivacyControl === true) return;
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.has('bw_qa') || params.has('qa') || params.has('isQa')) return;
+    try { if (window.localStorage.getItem('bwTrafficCountOptOut') === '1') return; } catch (error) { /* storage blocked: count */ }
+    window.fetch(BOUNCER_COUNT_ENDPOINT, { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer',
+      headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ v: 1, p: `/games/berghain-bouncer/step-${step}` }) }).catch(() => {});
+  } catch (error) { /* counting is optional */ }
+}
 const CLUB_GUIDE_SAMPLE_URL = 'https://app.berlinwalk.com/products/club-night-rescue-plan/sample/';
 const CLUB_GUIDE_BOX_COPY = {
   before: { title: 'Planning a Berlin club night?', text: 'See the walk from Berghain to Tresor or Kater and check the programme.', button: 'Pick a backup club' },
@@ -651,6 +671,7 @@ class BwBerlinBouncerPage extends HTMLElement {
       if (data.type === BOUNCER_READY_MESSAGE) {
         this._sendBouncerContext();
       }
+      if (data.type === BOUNCER_COUNT_MESSAGE) bouncerCountStep(String(data.step || ''));
       if (data.type === BOUNCER_RESULT_MESSAGE) {
         this._setGuideBoxState(data.passed === true ? 'passed' : 'rejected');
       }

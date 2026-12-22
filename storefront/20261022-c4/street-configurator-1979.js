@@ -372,31 +372,40 @@ export function createYs1979(base, profile) {
   function wireMail1979(host, state, api, {assetId = base.MAIL_ASSET_1979, ready = () => true} = {}) {
     const $ = name => host.querySelector(`[data-ys="${name}"]`), form = $('mail');
     if (!form) return null;
-    const paint = (kind, text = '') => {
+    const letterBox = () => form.dataset.letter === '1', words = () => base.MAIL_LETTER_TEXT[base.mailLocale() === 'de' ? 'de' : 'en'];
+    const paint = (kind, text = '', which = 'picture') => {
       const status = $('mailstatus'); status.textContent = text; status.dataset.kind = kind || '';
       const busy = kind === 'busy', sent = kind === 'ok';
+      if (letterBox()) {   // "picture + letter" box (data/mail-letter.json): two buttons, only the pressed one says "Sending…"
+        const t = words(); $('mailgo').disabled = busy; $('mailletter').disabled = busy;
+        $('mailgo').textContent = busy && which === 'picture' ? t.sending : t.picture; $('mailletter').textContent = busy && which === 'letter' ? t.sending : t.letter;
+        return;
+      }
       $('mailgo').disabled = busy; $('mailgo').textContent = busy ? 'Sending…' : (sent ? 'Send again' : 'Send me the picture');
     };
     form.addEventListener('focusin', () => { if (!state.mailStartedAt || Date.now() - Date.parse(state.mailStartedAt) > 12 * 3600e3) state.mailStartedAt = new Date().toISOString(); });
-    async function send() {
+    // `letter` true = the first button of the picture + letter box; the picture only (the form's own submit, Enter in the email field) stays exactly what it was.
+    async function send(letter = false) {
       if (!ready() || $('mailgo').disabled) return;
-      const email = $('mailemail').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paint('error', 'Please enter a valid email address.'); $('mailemail').focus(); return; }
-      const q = new URLSearchParams(location.search);
-      paint('busy', 'Sending…');
+      const email = $('mailemail').value.trim(), german = base.mailLocale() === 'de', lb = letterBox();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { paint('error', lb ? words().badEmail : 'Please enter a valid email address.'); $('mailemail').focus(); return; }
+      const q = new URLSearchParams(location.search), which = letter ? 'letter' : 'picture';
+      if (letter) api.track?.('mailletter-try');
+      paint('busy', lb ? words().sending : 'Sending…', which);
       const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
+      const shown = letter ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
       try {
         const response = await fetch(base.MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(base.mailRequest({
-          remind: false, assetId, email, preview: mailPreview1979(state), pagePath: location.pathname, locale: base.mailLocale(), firstSrc: base.currentFirstSrc(),
+          remind: false, letter, shown, assetId, email, preview: mailPreview1979(state), pagePath: location.pathname, locale: base.mailLocale(), firstSrc: base.currentFirstSrc(),
           utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
           website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
           idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
-        await response.json().catch(() => ({}));
-        if (response.ok) { paint('ok', base.mailMessage(200, '', false)); api.track?.('mailsend'); }
-        else paint('error', base.mailMessage(response.status, '', false));
-      } catch (e) { paint('error', base.mailMessage(0, '', false)); }
+        const answer = await response.json().catch(() => ({}));
+        if (response.ok) { paint('ok', letter ? base.mailMessage(200, answer.marketing, false, true, german) : base.mailMessage(200, '', false), which); api.track?.('mailsend'); if (letter && answer.marketing !== 'failed') api.track?.('mailletter-ok'); }
+        else paint('error', letter ? base.mailMessage(response.status, '', false, true, german) : base.mailMessage(response.status, '', false), which);
+      } catch (e) { paint('error', letter ? base.mailMessage(0, '', false, true, german) : base.mailMessage(0, '', false), which); }
     }
-    form.addEventListener('submit', event => { event.preventDefault(); send(); });
+    base.wireMailPress(form, {picture: () => send(), letter: () => send(true)});
     return {paint, send};
   }
 
@@ -498,7 +507,7 @@ export function createYs1979(base, profile) {
         <p class="ys-quick-spec"><span data-ys="quickspec">Personalised print</span><span class="ys-quick-sep"> · </span><button type="button" class="ys-link" data-ys-jump>Change size, paper or text</button></p>
         ${base.trustHtml(true, 'ys-trust-compact')}
       </div>
-      ${base.mailBoxHtml({hidden: true, remind: false, year: '1979', german: de})}
+      ${base.mailBoxHtml({hidden: true, remind: false, year: '1979', german: de, letter: api.sw?.letter === true})}
     </div>`;
     if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', flowTabsHtml(FLOW_TABS, state.tab || 'colour')); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', FLOW_ADDR_HTML); visual.querySelector('[data-ys="mail"]')?.insertAdjacentHTML('afterbegin', MAIL_OPENER_HTML); }
     const searchHtml = `<div class="ys-form ys-searchform">
@@ -801,6 +810,7 @@ export function createYs1979(base, profile) {
     const mailVisible = () => api.sw?.mail1979 === true && !!state.lat && state.cover === 'ok' && !recActive(state) && !ysMounted(state);
     function paintMailBox() {
       const box = $('mail'); if (!box) return;
+      if (api.sw?.letter === true) base.mailLetterApply(box, {primary: false, year: '1979', german: base.mailLocale() === 'de'});   // data/mail-letter.json answered "on": the box drawn before the answer gets its two buttons (the typed address stays)
       const show = mailVisible(); box.hidden = !show;
       if (show && !api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }
     }

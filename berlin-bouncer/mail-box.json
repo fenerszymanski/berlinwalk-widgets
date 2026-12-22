@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "name": "Berghain Bouncer result screen: two-button email box (Door Card, and the weekly letter). Set on to true to show it. The server release with bouncer-door-card must be live first.",
+  "on": false
+}
