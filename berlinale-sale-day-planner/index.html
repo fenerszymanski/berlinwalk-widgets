@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlinale Sale Day Planner</title>
+<meta name="description" content="Slide your Berlin arrival and nights along the 2027 Berlinale calendar and see which mornings at 10:00 the tickets for your days are due to go on sale, also in your own time zone.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .bp { border-radius: 16px; background: #123D18; color: #fff; overflow: hidden; }
+  .top { padding: 20px 20px 4px; }
+  .top h1 { font-family: 'Merriweather', Georgia, serif; font-size: 22px; line-height: 1.3; }
+  .top p { font-size: 13.5px; line-height: 1.6; color: #e3eedd; margin-top: 8px; max-width: 720px; }
+  .strip { padding: 10px 10px 0; }
+  .strip canvas { display: block; width: 100%; height: 300px; }
+  .key { font-size: 12px; line-height: 1.5; color: #C5E1A5; padding: 4px 10px 8px; }
+  .ctrl { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px 26px; padding: 6px 20px 18px; }
+  .ctrl label { font-size: 13px; font-weight: 700; display: block; }
+  .ctrl output { color: #FFE600; font-weight: 800; }
+  .ctrl input[type=range] { width: 100%; height: 44px; accent-color: #FFE600; cursor: pointer; display: block; }
+  .ctrl input:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; border-radius: 6px; }
+  .plan { background: #f6f6f0; color: #1f2a2e; padding: 18px 20px 20px; }
+  .plan h2 { font-size: 16px; line-height: 1.4; color: #123D18; }
+  .plan ol { list-style: none; margin-top: 10px; border-top: 1px solid #d3dacd; }
+  .plan li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid #d3dacd; font-size: 13.5px; line-height: 1.55; }
+  .plan li b { color: #1B5E20; font-size: 14.5px; }
+  .plan li em { display: block; font-style: normal; font-size: 12px; color: #4b5a60; }
+  .plan .none { padding: 12px 0; font-size: 13.5px; line-height: 1.6; }
+  .small { margin-top: 14px; font-size: 12px; line-height: 1.6; color: #44525a; }
+  .small strong { color: #123D18; }
+  @media (max-width: 560px) {
+    .top { padding: 16px 14px 2px; } .top h1 { font-size: 19px; }
+    .strip { padding: 8px 4px 0; } .strip canvas { height: 270px; }
+    .ctrl { grid-template-columns: 1fr; padding: 4px 14px 14px; gap: 6px; }
+    .plan { padding: 16px 14px; } .plan li { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="bp">
+  <div class="top">
+    <h1>Which mornings do you need to be online for Berlinale tickets?</h1>
+    <p>Slide your stay along the festival, 10 to 21 February 2027. Each line runs from the 10:00 sale to the day you would sit in the cinema.</p>
+  </div>
+  <div class="strip"><canvas id="cv" role="img" aria-label="Calendar lines from each sale morning to its festival day"></canvas>
+    <p class="key">Solid line: on sale three days ahead. Dashed line: Audience Days, on sale from the first morning.</p></div>
+  <div class="ctrl">
+    <label for="arr">I arrive on <output id="arrOut" for="arr"></output>
+      <input type="range" id="arr" min="8" max="21" step="1" value="12">
+    </label>
+    <label for="nts">I stay <output id="ntsOut" for="nts"></output>
+      <input type="range" id="nts" min="1" max="13" step="1" value="3">
+    </label>
+  </div>
+  <div class="plan" aria-live="polite">
+    <h2 id="sum"></h2>
+    <ol id="rows"></ol>
+    <p class="small"><strong>What is fixed and what is not.</strong> The festival has confirmed the dates and the start of sales, Monday 8 February at 10:00. The three-days-ahead rhythm and the early sale for the Audience Day are how it worked in 2026. The detailed 2027 rules were not out when I checked on 22 December, so look at the ticket page on berlinale.de again after 2 February, when the programme goes online.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var FIRST = 8, LAST = 21, OPEN = 10, SALE = 8;
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var arr = document.getElementById('arr'), nts = document.getElementById('nts');
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+
+  // February 2027 starts on a Monday, so 8 February is a Monday too.
+  function wd(day) { return day % 7; }
+  function audience(day) { return day >= 20; }
+  function saleFor(day) { return audience(day) ? SALE : Math.max(SALE, day - 3); }
+  function text(day) { return LONG[wd(day)] + ' ' + day + ' February'; }
+
+  function localTime(day) {
+    try {
+      var t = new Date(Date.UTC(2027, 1, day, 9, 0));
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      var opt = { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false };
+      var here = new Intl.DateTimeFormat('en-GB', opt).format(t);
+      opt.timeZone = 'Europe/Berlin';
+      var berlin = new Intl.DateTimeFormat('en-GB', opt).format(t);
+      if (!zone || here === berlin) return '';
+      return here.replace(',', '') + ' on your clock (' + zone.split('/').pop().replace(/_/g, ' ') + ')';
+    } catch (e) { return ''; }
+  }
+
+  function stay() {
+    var a = +arr.value, end = Math.min(LAST, a + (+nts.value));
+    return { a: a, end: end, leave: a + (+nts.value) };
+  }
+
+  function draw(s) {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    var narrow = w < 520, pad = narrow ? 16 : 34, step = (w - pad * 2) / (LAST - FIRST);
+    var top = 66, bot = h - 78;
+    function X(d) { return pad + (d - FIRST) * step; }
+    ctx.fillStyle = 'rgba(255,230,0,.14)';
+    ctx.fillRect(X(s.a) - step * .45, bot - 20, (s.end - s.a) * step + step * .9, 64);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = '700 ' + (narrow ? 11 : 12) + 'px Montserrat, sans-serif'; ctx.fillStyle = '#C5E1A5';
+    ctx.fillText('ONLINE AT 10:00', pad - 8, 20);
+    ctx.textAlign = 'right'; ctx.fillText('IN THE CINEMA', w - pad + 8, h - 10);
+    var order = [];
+    for (var d = OPEN; d <= LAST; d++) order[order.length] = d;
+    order.sort(function (p, q) { return (p >= s.a && p <= s.end) - (q >= s.a && q <= s.end); });
+    order.forEach(function (day) {
+      var on = day >= s.a && day <= s.end, x1 = X(saleFor(day)), x2 = X(day);
+      ctx.beginPath(); ctx.moveTo(x1, top + 7);
+      if (audience(day)) ctx.bezierCurveTo(x1 + step * 2, top + (day === 20 ? 62 : 22), x2, top + (day === 20 ? 34 : -6), x2, bot - 7);
+      else ctx.bezierCurveTo(x1, top + (bot - top) * .55, x2, top + (bot - top) * .45, x2, bot - 7);
+      ctx.setLineDash(audience(day) ? [5, 5] : []);
+      ctx.lineWidth = on ? 3 : 1.5; ctx.strokeStyle = on ? '#FFE600' : 'rgba(197,225,165,.6)'; ctx.stroke();
+    });
+    ctx.setLineDash([]); ctx.textAlign = 'center';
+    for (var k = FIRST; k <= LAST; k++) {
+      var used = false, x = X(k);
+      for (var f = OPEN; f <= LAST; f++) if (saleFor(f) === k && f >= s.a && f <= s.end) used = true;
+      if (k <= 16) {
+        ctx.beginPath(); ctx.arc(x, top, used ? 7 : 4, 0, 7); ctx.fillStyle = used ? '#FFE600' : '#7f9c7f'; ctx.fill();
+        label(k, x, top - 28, used);
+      }
+      if (k >= OPEN) {
+        var on2 = k >= s.a && k <= s.end;
+        ctx.beginPath(); ctx.arc(x, bot, on2 ? 7 : 4, 0, 7); ctx.fillStyle = on2 ? '#fff' : '#7f9c7f'; ctx.fill();
+        label(k, x, bot + 22, on2);
+      }
+    }
+    function label(day, x, y, strong) {
+      ctx.fillStyle = strong ? '#fff' : '#b7cbb2';
+      ctx.font = (strong ? '800 ' : '600 ') + (narrow ? 12 : 14) + 'px Montserrat, sans-serif'; ctx.fillText(day, x, y);
+      ctx.font = '600 ' + (narrow ? 9.5 : 11) + 'px Montserrat, sans-serif';
+      ctx.fillText(narrow ? WD[wd(day)].slice(0, 2) : WD[wd(day)], x, y + 13);
+    }
+  }
+
+  function render() {
+    var s = stay(), n = +nts.value;
+    document.getElementById('arrOut').textContent = text(s.a);
+    document.getElementById('ntsOut').textContent = n + (n === 1 ? ' night' : ' nights') + ', leaving on ' + (s.leave > 28 ? (s.leave - 28) + ' March' : s.leave + ' February');
+    var groups = {}, keys = [];
+    for (var d = Math.max(OPEN, s.a); d <= s.end; d++) {
+      var k = saleFor(d);
+      if (!groups[k]) { groups[k] = []; keys[keys.length] = k; }
+      groups[k][groups[k].length] = d;
+    }
+    keys.sort(function (p, q) { return p - q; });
+    var sum = document.getElementById('sum'), rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    if (!keys.length) {
+      sum.textContent = 'You leave before the festival opens on Wednesday 10 February.';
+      rows.innerHTML = '<li class="none">Slide the nights up to reach the first screenings.</li>';
+    } else {
+      var before = keys.filter(function (k) { return k < s.a; }).length;
+      sum.textContent = 'Set ' + (keys.length === 1 ? 'one alarm' : keys.length + ' alarms') + ' for 10:00 Berlin time' +
+        (before === 0 ? ', all once you are in the city.' : before === keys.length ? ', all before you travel.' : ', ' + before + ' of them before you travel.');
+      keys.forEach(function (k) {
+        var li = document.createElement('li'), local = localTime(k);
+        var days = groups[k].map(function (d) {
+          return text(d) + (d === 10 ? ' (opening night, few public screenings)' : audience(d) ? ' (Audience Day)' : '');
+        }).join(', ');
+        li.innerHTML = '<div><b>' + WD[wd(k)] + ' ' + k + ' Feb, 10:00</b>' + (local ? '<em>' + local + '</em>' : '') + '</div><div>Screenings on ' + days + '</div>';
+        rows.appendChild(li);
+      });
+    }
+    draw(s);
+  }
+  arr.addEventListener('input', render); nts.addEventListener('input', render);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(render, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>

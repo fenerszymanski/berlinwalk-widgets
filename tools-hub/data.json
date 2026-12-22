@@ -12908,6 +12908,38 @@
       "iconStatus": "live-wix-media",
       "relatedBlog": "/post/shows-in-berlin",
       "cmsItemId": "986cc9a8-3e9b-48d2-8a21-18b909c10ae5"
+    },
+    {
+      "slug": "berlinale-sale-day-planner",
+      "title": "Berlinale Sale Day Planner",
+      "lead": "Slide your Berlin arrival and nights along the festival calendar, 10 to 21 February 2027, and see which mornings at 10:00 the Berlinale tickets for your days are due to go on sale, with the hour on your own clock.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlinale-sale-day-planner/",
+      "embedHeight": 1100,
+      "hubCategory": "EventsSports",
+      "type": "Planner",
+      "priority": 3,
+      "tags": [
+        "Berlinale",
+        "film festival",
+        "tickets",
+        "February",
+        "cinema",
+        "Audience Day"
+      ],
+      "aliases": [
+        "berlinale tickets",
+        "berlinale 2027 dates",
+        "when do berlinale tickets go on sale",
+        "berlin film festival tickets",
+        "berlinale publikumstag",
+        "berlinale audience day",
+        "berlinale prices"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_20ea6d29532747a2b73a07d38a21c5d1~mv2.png",
+      "iconStatus": "live-wix-media",
+      "relatedBlog": "/post/berlinale-tickets",
+      "cmsItemId": "e4a95305-599b-4fbd-8624-f3ba0b3b51cc"
     }
   ],
   "hubCategories": [
