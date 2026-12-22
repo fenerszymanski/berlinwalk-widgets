@@ -70,8 +70,10 @@ export function count(step, base) {
 // no query string leaves the browser, and the visitor is never joined to anything. A full page load without UTM (the store opens product pages from a
 // category page that way) starts untagged on purpose: carrying the tag further would need storage.
 const AD_BASE = '/ad-tag/';
-const AD_SOURCES = new Set(['meta', 'facebook', 'instagram', 'newsletter', 'whatsapp', 'short_link', 'store', 'google', 'blog', 'tool']);
-const AD_STEPS = new Set(['add', 'option', 'size-guide', 'checkout']);
+const AD_SOURCES = new Set(['meta', 'facebook', 'instagram', 'newsletter', 'whatsapp', 'short_link', 'store', 'google', 'blog', 'tool', 'uim']);
+// uim = the GMX / WEB.DE inbox ad (United Internet Media). search / pick (22 Dec 2026): did an ad visitor type a street and tap a result. Once per page load
+// like every step; the typed text never leaves this module (the body is the path only).
+const AD_STEPS = new Set(['add', 'option', 'size-guide', 'checkout', 'search', 'pick']);
 // Same-document aggregate mirrors for the three Berlin Tree ads only.
 // The editor cannot supply a tag or any free-form segment.
 const TREE_AD_TAGS = new Set(['tree-de-v6-jahr','tree-de-v6-karte','tree-de-v6-ort']);
