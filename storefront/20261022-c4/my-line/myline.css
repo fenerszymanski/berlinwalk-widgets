@@ -97,11 +97,14 @@ input[type=checkbox]:checked:before{content:'';background:var(--green) url("data
 input[type=checkbox]:disabled:before{border-color:var(--muted);border-style:dashed}
 input[type=checkbox]:disabled:checked:before{background:var(--muted);border-style:solid}
 #mini{display:none}
+/* The waiting line lies on the picture, so the fields below do not move while the print is drawn. */
+#status:not(:empty){position:absolute;left:14px;right:14px;bottom:20px;margin:0}
 @media(max-width:900px){
  #myline{max-width:590px}
+ .proof{position:relative}
  #zoom img{width:auto;max-height:40dvh}
  :is(input,select,button,#alert,#fieldError){scroll-margin-top:calc(var(--ml-top) + 128px)}
- #mini{display:flex;visibility:hidden;position:sticky;top:var(--ml-top);z-index:2;align-items:center;justify-content:center;gap:20px;background:#e8e9df;width:100%;height:112px;margin-bottom:-112px;border-radius:8px;box-shadow:0 4px 12px #123d1822}
+ #mini{display:flex;visibility:hidden;position:sticky;top:var(--ml-view,var(--ml-top));z-index:2;align-items:center;justify-content:center;gap:20px;background:#e8e9df;width:100%;height:112px;margin-bottom:-112px;border-radius:8px;box-shadow:0 4px 12px #123d1822}
  #mini.visible{visibility:visible}
  #mini img{height:92px;margin:0}
  #mini:disabled img{opacity:.42}

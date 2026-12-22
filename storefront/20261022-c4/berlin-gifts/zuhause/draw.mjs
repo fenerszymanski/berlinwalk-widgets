@@ -1,6 +1,6 @@
 // Unser Zuhause: the one drawing of the poster. The preview (configurator.js) and the print file (render.html) both
 // call drawPoster; only the canvas size differs. Design grid: 900 x 1200 units (3:4, 30 x 40 cm or 45 x 60 cm).
-import {geographic, inPolygon, mapHeight, sinceLine, viewBox} from './core.mjs?v=berlin-gifts-20261222-v2';
+import {geographic, inPolygon, mapHeight, sinceLine, viewBox} from './core.mjs?v=berlin-gifts-20261222-v3';
 
 export const SOURCE_LINE = {
   de: 'Kartendaten: Geoportal Berlin, dl-de/zero-2.0',

@@ -2,9 +2,9 @@
 // with an empty element of the product page; everything is drawn into that element's own shadow root, so the page scrolls as
 // one and the store's styles stay out. Until 22 Dec 2026 it ran in an iframe with a fixed height, which hid the buy button on
 // phones. The cart goes through the bridge (berlin-gifts/store-bridge.js).
-import {FIELDS, LIMITS, STYLES, addressLine, buildDetails, clean, defaultText, fold, inPolygon, matchingStreets, orderPoint, splitQuery, searchStreets, streetLine, unsupported, validMonth, viewBox} from './core.mjs?v=berlin-gifts-20261222-v2';
-import {createData, VERSION} from './data.mjs?v=berlin-gifts-20261222-v2';
-import {drawMap, drawPoster, loadFonts, mapKey} from './draw.mjs?v=berlin-gifts-20261222-v2';
+import {FIELDS, LIMITS, STYLES, addressLine, buildDetails, clean, defaultText, fold, inPolygon, matchingStreets, orderPoint, splitQuery, searchStreets, streetLine, unsupported, validMonth, viewBox} from './core.mjs?v=berlin-gifts-20261222-v3';
+import {createData, VERSION} from './data.mjs?v=berlin-gifts-20261222-v3';
+import {drawMap, drawPoster, loadFonts, mapKey} from './draw.mjs?v=berlin-gifts-20261222-v3';
 
 const HERE = import.meta.url;
 const EXAMPLE = {names: 'Lea & Jonas', month: '2021-05'};
@@ -386,16 +386,19 @@ ${field('lang', t.printLang, `<select id="lang">${option('de', 'Deutsch')}${opti
   }
 
   // The store bar stays at the top and gets lower on phones after some scrolling; sticky parts and jumps keep clear of it.
+  // While the keyboard of a phone is open, the browser shows only a lower part of the page area and the store bar is out of
+  // sight: --gz-view is the top of what is left, where the strip with the words sits.
   function syncTop() {
     const bar = host.getRootNode().querySelector?.('.surface .d2-bar');
     const height = bar && getComputedStyle(bar).position === 'sticky' ? Math.ceil(bar.getBoundingClientRect().height) : 0;
-    if (host.style.getPropertyValue('--gz-top') !== height + 'px') host.style.setProperty('--gz-top', height + 'px');
+    const view = window.visualViewport, edge = Math.max(height, view && view.scale < 1.01 ? Math.round(view.offsetTop) : 0);
+    for (const [name, value] of [['--gz-top', height + 'px'], ['--gz-view', edge + 'px']]) if (host.style.getPropertyValue(name) !== value) host.style.setProperty(name, value);
   }
   function watchTop() {
+    const targets = [window, window.visualViewport].filter(Boolean);
     let frame = 0;
-    const look = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { if (host.isConnected) return syncTop(); removeEventListener('scroll', look); removeEventListener('resize', look); }); };
-    addEventListener('scroll', look, {passive: true});
-    addEventListener('resize', look);
+    const look = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { if (host.isConnected) return syncTop(); for (const target of targets) for (const type of ['scroll', 'resize']) target.removeEventListener(type, look); }); };
+    for (const target of targets) for (const type of ['scroll', 'resize']) target.addEventListener(type, look, {passive: true});
     syncTop();
   }
 

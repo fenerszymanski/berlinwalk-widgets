@@ -467,11 +467,18 @@ function screen(step){
   if(scrollY>top)scrollTo(0,top)
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+// These only read. When a phone drops the connection (fetch throws a TypeError), they are asked once more before the page says so.
+const READS=['availability','search','routes','layout','preview']
 async function post(op,data){
+  const ask=()=>fetch(api+'myline',{
+    method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8',},cache:'no-store',credentials:'omit',
+    body:JSON.stringify({op,...data}),signal:AbortSignal.timeout(30000)})
   try{
-    const r=await fetch(api+'myline',{
-      method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8',},cache:'no-store',credentials:'omit',
-      body:JSON.stringify({op,...data}),signal:AbortSignal.timeout(30000)})
+    const r=await ask().catch(async e=>{
+      if(!(e instanceof TypeError)||!READS.includes(op)||!navigator.onLine)throw e
+      await new Promise(done=>setTimeout(done,400))
+      return ask()
+    })
     if(!r.ok)throw (await r.json()).error
     return op==='preview'?await r.blob():await r.json()
   }catch(e){throw typeof e==='string'?e:navigator.onLine?'server':'offline'}
@@ -820,8 +827,10 @@ function draw(){
       $('mini').disabled=false
       $('image').src=url=next
       $('image').hidden=false
-      $('sampleNote').textContent=sample?T('exampleNote'):''
-      $('sampleNote').hidden=!sample
+      steady(()=>{
+        $('sampleNote').textContent=sample?T('exampleNote'):''
+        $('sampleNote').hidden=!sample
+      })
       scenes(img,p.format)
       proofRequest=missing?null:p
       proofBlob=blob
@@ -942,32 +951,34 @@ $('zoom').onclick=()=>{$('full').src=url;$('large').showModal()}
 $('close').onclick=()=>$('large').close()
 $('mini').onclick=()=>$('zoom').click()
 const proof=root.querySelector('.proof')
+// The small preview sticks below the store bar. While the keyboard of a phone is open, the browser shows only a lower part of the
+// page area (visualViewport.offsetTop) and the store bar is out of sight; the preview then sticks to the top of what is left.
+// All positions are compared with each other, because Safari counts them from the visible part and Chrome from the page area.
 function compact(){
-  const bar=$('mini'),top=barHeight()
-  const visible=bar.offsetHeight>0&&!$('image').hidden&&proof.getBoundingClientRect().bottom<top&&
-    $('formats').getBoundingClientRect().top>top+bar.offsetHeight+16&&!root.querySelector('dialog[open]')
+  const bar=$('mini'),controls=bar.nextElementSibling,view=window.visualViewport
+  const edge=Math.max(barHeight(),view&&view.scale<1.01?Math.round(view.offsetTop):0)+'px'
+  if(frame.style.getPropertyValue('--ml-view')!==edge)frame.style.setProperty('--ml-view',edge)
+  const at=bar.getBoundingClientRect(),start=controls.getBoundingClientRect().top
+  const visible=at.height>0&&!$('image').hidden&&at.top>start+1&&
+    $('formats').getBoundingClientRect().top>at.bottom+16&&!root.querySelector('dialog[open]')
   bar.classList.toggle('visible',visible)
-  if(visible){
-    const controls=bar.nextElementSibling
-    controls.style.setProperty('--clip',top+bar.offsetHeight+8-controls.getBoundingClientRect().top+'px')
-  }
+  if(visible)controls.style.setProperty('--clip',at.bottom+8-start+'px')
+}
+// Safari does not hold the page still when something above the field in use grows or goes away.
+function steady(change){
+  const field=root.activeElement,before=field?.getBoundingClientRect().top
+  change()
+  if(!field||!$('settings').contains(field)||CSS.supports('overflow-anchor','auto'))return
+  const moved=field.getBoundingClientRect().top-before
+  if(moved)scrollBy(0,moved)
 }
 new ResizeObserver(compact).observe($('settings'))
 root.addEventListener('close',compact,{capture:true,signal})
 const onPage=(target,type,run)=>target?.addEventListener(type,()=>frame.isConnected?run():life.abort(),{passive:true,signal})
 onPage(window,'scroll',compact)
 onPage(window,'resize',compact)
-function keepFieldVisible(){
-  const field=root.activeElement
-  if(!field?.matches('.controls :is(input:not([type=checkbox]),select)'))return
-  const view=window.visualViewport
-  const top=(view?.offsetTop||0)+barHeight()+$('mini').offsetHeight+8
-  const bottom=(view?.offsetTop||0)+(view?.height||innerHeight)-8
-  const rect=field.getBoundingClientRect()
-  if(rect.top<top||rect.bottom>bottom)scrollBy(0,rect.top-top)
-}
-onPage(window.visualViewport,'resize',keepFieldVisible)
-root.addEventListener('focusin',()=>requestAnimationFrame(keepFieldVisible),{signal})
+onPage(window.visualViewport,'scroll',compact)
+onPage(window.visualViewport,'resize',compact)
 const restore=s.step
 root.querySelectorAll('input[name=purpose]').forEach(r=>r.onchange=()=>setPurpose(r.value))
 renderFields()

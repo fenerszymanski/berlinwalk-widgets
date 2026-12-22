@@ -47,7 +47,7 @@
   function lineResources(lang){
     const now=Date.now();
     if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
-    const words=fetch(lineDir+'texts.'+lang+'.json?v=three-purposes-20261222-v3',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const words=fetch(lineDir+'texts.'+lang+'.json?v=three-purposes-20261222-v4',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
     const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
       body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
       .then(r=>r.json()).catch(()=>null);
@@ -60,7 +60,7 @@
   // The switch is read only where one of these product ids is on screen (its page, or a cart line); while it is off, or the
   // id in berlin-gifts/products.json differs, everything behaves as without this block.
   const GIFTS={'25958058-efb1-4304-b996-91a39bc30ccf':{kind:'zuhause',name:'Our Home in Berlin',path:'/product-page/our-home-in-berlin-personalised-map-print'}};
-  const GIFT_VERSION='berlin-gifts-20261222-v2';
+  const GIFT_VERSION='berlin-gifts-20261222-v3';
   const giftDir=new URL('berlin-gifts/',base).href;
   const giftFrame='<style>[data-gift-frame]{display:block;min-height:calc(100svh - 112px)}</style><div data-gift-frame></div>';
   const giftActive=new Set();
@@ -2324,7 +2324,7 @@
         !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
       let myLineBridge,mountMyLine;
       try{
-        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=three-purposes-20261222-v3')]);
+        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=three-purposes-20261222-v4')]);
       }catch(error){frame.mlMounting=false;return;}
       if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
@@ -2334,7 +2334,7 @@
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
-      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=three-purposes-20261222-v3'});
+      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=three-purposes-20261222-v4'});
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
