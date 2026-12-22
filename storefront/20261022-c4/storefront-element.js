@@ -47,22 +47,22 @@
   function lineResources(lang){
     const now=Date.now();
     if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
-    const words=fetch(lineDir+'texts.'+lang+'.json?v=three-purposes-20261222-v2',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const words=fetch(lineDir+'texts.'+lang+'.json?v=three-purposes-20261222-v3',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
     const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
       body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
       .then(r=>r.json()).catch(()=>null);
     lineBoot={lang,at:now,words,stock};
     return lineBoot;
   }
-  const lineFrame='<style>[data-ml-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{height:calc(100svh - 112px)}}</style><iframe data-ml-frame title="My Line"></iframe>';
+  const lineFrame='<style>[data-ml-frame]{display:block;min-height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{min-height:calc(100svh - 112px)}}</style><div data-ml-frame></div>';
   const CALENDAR_PRODUCT_ID='d35601ed-3b43-4269-afb9-32e7c3b1e128';
-  // Berlin gift configurators (22 Dec 2026): one iframe module per product under berlin-gifts/, behind data/berlin-gifts.json.
+  // Berlin gift configurators (22 Dec 2026): one module per product under berlin-gifts/, behind data/berlin-gifts.json; each draws into its own shadow root inside the page (until 22 Dec 2026 an iframe with a fixed height, which trapped the form and hid the buy button on phones).
   // The switch is read only where one of these product ids is on screen (its page, or a cart line); while it is off, or the
   // id in berlin-gifts/products.json differs, everything behaves as without this block.
   const GIFTS={'25958058-efb1-4304-b996-91a39bc30ccf':{kind:'zuhause',name:'Our Home in Berlin',path:'/product-page/our-home-in-berlin-personalised-map-print'}};
-  const GIFT_VERSION='berlin-gifts-20261222-v1';
+  const GIFT_VERSION='berlin-gifts-20261222-v2';
   const giftDir=new URL('berlin-gifts/',base).href;
-  const giftFrame='<style>[data-gift-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-gift-frame]{height:calc(100svh - 112px)}}</style><iframe data-gift-frame title="Our Home in Berlin"></iframe>';
+  const giftFrame='<style>[data-gift-frame]{display:block;min-height:calc(100svh - 112px)}</style><div data-gift-frame></div>';
   const giftActive=new Set();
   // A gift's presentation row joins the product model only while its switch is on: with the switch off (or the Wix product hidden) it is on no shelf, list or search.
   const giftRows=rows=>rows.filter(row=>!Object.hasOwn(GIFTS,row.wixProductId)||giftActive.has(row.wixProductId));
@@ -2265,12 +2265,28 @@
       if(this.catalogue)this.buildModel();
       return true;
     }
-    // Under the configurator the product page shows what the house page does: example prints, styling examples and the story; design2 adds its "other personalised gift" row.
+    // Under the configurator the product page shows what the house page does: example prints, the story, then paper, delivery, questions, seller and legal text; design2 adds its "other personalised gift" row.
     giftAbout() {
       const product=this.model?.products.find(p=>p.wixProductId===this.productViewId());
       if(!product)return '';
-      const de=this.campaignGerman();
-      return `<div class="wrap gift-about"><section class="p12-real-print"><h2>${de?'So sieht der Druck aus':'What the print looks like'}</h2><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"></figure>`).join('')}</div></section>${product.storyHtml?`<section class="story"><h2>${de?'Über diesen Druck':'About this print'}</h2><div>${product.storyHtml}</div></section>`:''}</div>`;
+      const de=this.campaignGerman(),t=(en,german)=>de?german:en;
+      const caption=item=>{const kiez=/Kiez design/.test(item.alt),name=kiez?t('Kiez design','Design Kiez'):t('City design','Design Stadt');return /-room-/.test(item.image)?t('Example room','Wohnbeispiel')+' · '+name:name;};
+      const row=(cls,title,body)=>`<details class="${cls}"><summary><span>${esc(title)}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="details-body">${body}</div></details>`;
+      const p=text=>`<p>${esc(text)}</p>`,qa=(q,a)=>`<h3>${esc(q)}</h3>${p(a)}`;
+      const rows=[
+        row('gift-details',t('Details & paper','Details & Papier'),p(t('A personalised map print of your address, 30 x 40 cm or 45 x 60 cm, printed to order. Frame not included.','Ein personalisierter Kartendruck deiner Adresse, 30 x 40 cm oder 45 x 60 cm, auf Bestellung gedruckt. Ohne Rahmen.'))+
+          `<ul><li>${t('Matte: uncoated matte paper, 170 g, crisp white.','Matt: ungestrichenes mattes Papier, 170 g, klares Weiß.')}</li><li>${t('Semi-Gloss: satin paper with a soft sheen, 170 g.','Seidenmatt: satiniertes Papier mit sanftem Glanz, 170 g.')}</li><li>${t('Museum-Quality Matte: archival matte paper, 250 g, warm off-white.','Museum-Quality Matte: archivfestes mattes Papier, 250 g, Warm-Weiß.')}</li></ul>`+
+          p(t('Map and address data: Geoportal Berlin, dl-de/zero-2.0.','Karten- und Adressdaten: Geoportal Berlin, dl-de/zero-2.0.'))),
+        row('delivery-returns',t('Delivery & returns','Lieferung & Rückgabe'),p(t('The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany (5 to 8 for Museum-Quality Matte), 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country.','Das Poster wird kostenlos nach Deutschland, in die übrige EU, nach Großbritannien und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland (5 bis 8 bei Museum-Quality Matte), 4 bis 7 in die meisten EU-Länder, nach Großbritannien und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land.'))+
+          p(t('The poster is made for you, so there are no returns for a change of mind. If it arrives misprinted or damaged, I reprint it free.','Das Poster wird für dich angefertigt, daher gibt es kein Widerrufsrecht. Kommt es fehlerhaft oder beschädigt an, drucke ich es kostenlos neu.'))+(this.guaranteeNotice?.()||'')),
+        row('gift-questions',t('Questions','Fragen'),qa(t('What if the pin is not on my house?','Was, wenn der Pin nicht auf meinem Haus sitzt?'),t('Tap Move pin under the preview, then tap the right spot on the map. The preview shows exactly what I print.','Tippe unter der Vorschau auf „Pin verschieben“ und dann auf die richtige Stelle der Karte. Die Vorschau zeigt genau, was ich drucke.'))+
+          qa(t('Is a frame included?','Ist ein Rahmen dabei?'),t('No, the poster comes unframed. The rooms above only show how it can look.','Nein, das Poster kommt ohne Rahmen. Die Räume oben zeigen nur, wie es wirken kann.'))+
+          qa(t('Can I change the text after I order?','Kann ich den Text nach der Bestellung ändern?'),t('Yes, until it goes to print. Write to me with your order number and the new text.','Ja, bis das Poster in den Druck geht. Schreib mir mit deiner Bestellnummer und dem neuen Text.'))),
+        row('gift-gpsr',t('Seller & product safety (GPSR)','Anbieter & Produktsicherheit (GPSR)'),this.bwGpsrBodyHtml?.(product,de)||''),
+        row('gift-legal',t('Withdrawal notice, terms and legal information','Widerrufsbelehrung, AGB & rechtliche Hinweise'),p(t(NOTICE_PERSONALISED[0],'Dieser physische Druck wird mit deinem gewählten Kartenpunkt und Text hergestellt. Das gesetzliche Widerrufsrecht gilt für dieses personalisierte physische Produkt nicht. Deine gesetzlichen Rechte, falls der Druck fehlerhaft ist oder nicht deiner Bestellung entspricht, bleiben unberührt.'))+
+          p(t('Please check the map point and every line of text in the preview before you order.','Bitte prüf vor dem Bestellen den Kartenpunkt und jede Textzeile in der Vorschau.'))+(this.legalLinks?.()||'')+(this.withdrawButton?.()||'')),
+      ].join('');
+      return `<div class="wrap gift-about"><style>.gift-about .p12-real-print{margin-top:20px}.gift-about .p12-real-photos figcaption{font-size:14px;color:#56604f}.gift-rows{margin:28px 0 8px;border-top:1px solid #E2E2DA}.gift-rows>details{margin:0;padding:0;border:0;border-bottom:1px solid #E2E2DA;border-radius:0;background:transparent}.gift-rows>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 4px;font:600 16px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}.gift-rows>details>summary::-webkit-details-marker{display:none}.gift-rows>details>summary::after{display:none;content:none}.gift-rows summary svg{flex:none;transition:transform .15s}.gift-rows details[open]>summary svg{transform:rotate(180deg)}.gift-rows .details-body{max-width:70ch;padding:0 4px 18px;font-size:15px;line-height:1.6;overflow-wrap:break-word}.gift-rows .details-body p{margin:0 0 10px}.gift-rows .details-body ul{margin:0 0 10px;padding-left:20px}.gift-rows .details-body h3{margin:12px 0 2px;font:600 15px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green)}.gift-rows .eu-guarantee img{width:min(100%,260px);height:auto}</style><section class="p12-real-print"><h2>${t('What the print looks like','So sieht der Druck aus')}</h2><p>${t('An example address. Your print shows the address you choose. Frame not included.','Eine Beispieladresse. Dein Druck zeigt die Adresse, die du wählst. Ohne Rahmen.')}</p><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>${esc(caption(item))}</figcaption></figure>`).join('')}</div></section>${product.storyHtml?`<section class="story"><h2>${t('About this print','Über diesen Druck')}</h2><div>${product.storyHtml}</div></section>`:''}<div class="gift-rows">${rows}</div></div>`;
     }
     giftFor(id) {return giftActive.has(id)?GIFTS[id]:null;}
     async mountGift() {
@@ -2279,12 +2295,11 @@
       const id=this.productViewId(),gift=this.giftFor(id);
       if(!gift)return;
       frame.giftMounting=true;
-      const lang=this.treeGerman()?'de':'en',dir=giftDir+gift.kind+'/';
       try{
-        const {giftBridge}=await import(giftDir+'store-bridge.js?v='+GIFT_VERSION);
+        const [{giftBridge},{mountGift}]=await Promise.all([import(giftDir+'store-bridge.js?v='+GIFT_VERSION),import(giftDir+gift.kind+'/configurator.js?v='+GIFT_VERSION)]);
         if(!frame.isConnected)return;
         frame.giftBridge=giftBridge(this,cartSourceState,{kind:gift.kind,productId:id,path:gift.path,name:gift.name});
-        frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="'+gift.kind+'.css?v='+GIFT_VERSION+'"></head><body><main id="gz"></main><script type="module" src="configurator.js?v='+GIFT_VERSION+'"></script></body></html>';
+        await mountGift(frame,{lang:this.treeGerman()?'de':'en',bridge:frame.giftBridge});
       }catch(error){frame.giftMounting=false;}
     }
     giftLineHtml(line) {
@@ -2307,8 +2322,10 @@
       // read-only until the client host mounts, or a live bridge reply arrives.
       frame.mlInteractive=this.revealed||this.delivery>0||
         !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
-      const dir=lineDir;
-      const {myLineBridge}=await import(dir+'store-bridge.js');
+      let myLineBridge,mountMyLine;
+      try{
+        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=three-purposes-20261222-v3')]);
+      }catch(error){frame.mlMounting=false;return;}
       if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
       frame.mlSourceReady=cartSourceState.ready;
@@ -2317,7 +2334,7 @@
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
-      frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="myline.css?v=three-purposes-20261222-v2"></head><body><div id="myline"></div><script type="module" src="myline-configurator.js?v=three-purposes-20261222-v2"></script></body></html>';
+      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=three-purposes-20261222-v3'});
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
@@ -3451,7 +3468,7 @@
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
       surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">${BW_CLOSE_SVG}</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p>${this.cart?.count&&this.context.mode!=='cart'?this.legalBox():''}<div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
-      // Gift configurators run in an iframe like My Line: while the frame is mounted, refresh only what is around it (also
+      // Gift configurators keep their design in the page: while one is mounted, refresh only what is around it (also
       // the error line after an unconfirmed cart answer, so the buyer's design stays).
       const giftLive=this.shadowRoot.querySelector('.surface [data-gift-frame]');
       if(giftLive?.giftBridge&&this.revealed&&!keep&&!giftLive.closest('.surface').hidden&&surface.content.querySelector('[data-gift-frame]')){
@@ -3465,7 +3482,7 @@
         giftLive.giftRefresh?.();
         return;
       }
-      // 16 Dec 2026: My Line runs in an iframe; a full redraw reloads it in the middle of add to cart. While its frame is mounted, refresh only the shop bar, the status line and the cart drawer.
+      // 16 Dec 2026: a full redraw starts My Line again in the middle of add to cart. While its frame is mounted, refresh only the shop bar, the status line and the cart drawer.
       const mlLive=this.shadowRoot.querySelector('.surface [data-ml-frame]');
       const mlSurface=mlLive?.closest('.surface');
       if(mlLive?.mlBridge&&this.revealed&&!keep&&mlSurface&&!mlSurface.hidden&&!this.error&&surface.content.querySelector('[data-ml-frame]')){
@@ -3487,8 +3504,8 @@
       const sameRoom=playingRoom&&nextRoom&&playingRoom.getAttribute('src')===nextRoom.getAttribute('src');
       const resumeRoom=sameRoom&&!playingRoom.paused;
       if(sameRoom){nextRoom.removeAttribute('src');nextRoom.removeAttribute('autoplay');}
-      // Reparenting an iframe reloads its document in Safari. Leave the live
-      // editor in place while replacing only its surrounding header and drawer.
+      // Leave the live editor in place while replacing only its surrounding
+      // header and drawer.
       const lineBox=this.revealed&&!this.error&&surface.content.querySelector('[data-ml-frame]')&&
         this.shadowRoot.querySelector('[data-ml-loading]');
       if(lineBox){

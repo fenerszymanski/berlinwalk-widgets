@@ -188,15 +188,30 @@ export function searchStreets(rows, value, limit = 12) {
   }));
 }
 
+// Streets for a query that has no house number yet, one row per street and neighbourhood.
+export function matchingStreets(rows, value, limit = 8) {
+  const {zip, q} = splitQuery(value);
+  if (q.length < 2) return [];
+  const found = new Map();
+  for (const [street, code, area, district] of rows) {
+    const key = fold(street), id = street + '|' + area;
+    if ((zip && zip !== code) || !key.includes(q) || found.has(id)) continue;
+    found.set(id, {rank: key === q ? 0 : key.startsWith(q) ? 1 : 2, street, zip: code, area, district});
+  }
+  return [...found.values()].sort((a, b) => a.rank - b.rank || a.street.localeCompare(b.street, 'de', {numeric: true}) || a.area.localeCompare(b.area, 'de'))
+    .slice(0, limit).map(({rank, ...row}) => row);
+}
+
 export const streetLine = a => a.street + (a.number ? ' ' + a.number : '');
 export const addressLine = a => clean(`${streetLine(a)}, ${a.zip} Berlin`, LIMITS.address);
 
-// Default words per style and print language. They apply until the buyer types their own.
+// Default words per style and print language. They apply until the buyer types their own, so they must hold for every buyer
+// (22 Dec 2026: the Kiez line said "Our first home in Berlin", which is wrong for most).
 export function defaultText(style, lang, address) {
   const de = lang === 'de';
   if (style === 'B') {
     const kiez = address.street === 'Herrfurthplatz' ? 'Schillerkiez' : address.area;
-    return {title: clean(kiez, LIMITS.title), subline: de ? 'Unser erstes Zuhause in Berlin' : 'Our first home in Berlin'};
+    return {title: clean(kiez, LIMITS.title), subline: de ? 'Unser Zuhause in Berlin' : 'Our Home in Berlin'};
   }
   const full = `${address.street} · Berlin-${address.area}`;
   return {title: de ? 'Unser Zuhause' : 'Our Home', subline: clean(full.length <= LIMITS.subline ? full : `Berlin-${address.area}`, LIMITS.subline)};

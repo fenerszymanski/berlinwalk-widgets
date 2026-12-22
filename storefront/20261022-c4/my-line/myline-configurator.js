@@ -1,12 +1,40 @@
-window.myLineBridge=window.frameElement.mlBridge
-const lang=document.documentElement.lang
-const frame=window.frameElement
+// My Line: the configurator of the product page. storefront-element.js (mountLine) calls mountMyLine(frame, ...) with an empty
+// element of the page; everything is drawn into that element's own shadow root, so the page scrolls as one and the store's
+// styles stay out. Until 22 Dec 2026 this module ran in an iframe with a fixed height, which gave the page a second scroll.
+const DIR=new URL('./',import.meta.url).href
+// Fonts cannot be declared inside a shadow root. Fraunces, Space Grotesk and Wobby are the store's own; the label face is added once.
+let labelFace
+export async function mountMyLine(frame,{lang,css}){
+const root=frame.shadowRoot||frame.attachShadow({mode:'open'})
+// Every listener of this drawing ends with it (see the 15 minute reset in save()).
+const life=new AbortController(),{signal}=life
+if(!labelFace){
+  labelFace=new FontFace('MlPlex',`url(${DIR}IBMPlexMono-SemiBold.ttf)`,{display:'swap'})
+  document.fonts.add(labelFace)
+}
+const sheet=document.createElement('link'),holder=document.createElement('div')
+sheet.rel='stylesheet'
+sheet.href=css
+holder.id='myline'
+holder.lang=lang
+holder.style.visibility='hidden'
+sheet.onload=sheet.onerror=()=>{holder.style.visibility=''}
+root.replaceChildren(sheet,holder)
+const bridge=frame.mlBridge
+// Height of the store bar that stays at the top of the screen; it gets lower on phones after some scrolling.
+function barHeight(){
+  const bar=frame.parentNode?.querySelector?.('.d2-bar')
+  const height=bar&&getComputedStyle(bar).position==='sticky'?Math.ceil(bar.getBoundingClientRect().height):0
+  if(frame.style.getPropertyValue('--ml-top')!==height+'px')frame.style.setProperty('--ml-top',height+'px')
+  return height
+}
+barHeight()
 // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (the My Line fonts have no fullwidth plus).
 const ML_PLUS='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 const boot=frame.mlBoot?.lang===lang?frame.mlBoot:null
 // A cached text file from before the three purposes has no forLove: read the current one instead.
-const words=Promise.resolve(boot?.words).then(value=>value?.forLove?value:fetch('./texts.'+lang+'.json'+new URL(import.meta.url).search).then(r=>r.json()))
-const $=id=>document.getElementById(id)
+const words=Promise.resolve(boot?.words).then(value=>value?.forLove?value:fetch(DIR+'texts.'+lang+'.json'+new URL(import.meta.url).search).then(r=>r.json()))
+const $=id=>root.getElementById(id)
 const key='myline-'+lang, ttl=900000
 const api='https://app.berlinwalk.com/api/'
 const stock=Promise.resolve(boot?.stock).then(value=>value||fetch(api+'myline',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store'}).then(r=>r.json()).catch(()=>({})))
@@ -70,9 +98,16 @@ function save(){
   s.time=Date.now()
   try {sessionStorage.setItem(key,JSON.stringify(s))} catch {}
   clearTimeout(expiry)
-  expiry=setTimeout(()=>{try{sessionStorage.removeItem(key)}catch{} location.reload()},ttl)
+  // 15 minutes without a touch: the draft goes and the page starts fresh.
+  expiry=setTimeout(()=>{
+    if(!frame.isConnected||signal.aborted)return
+    try{sessionStorage.removeItem(key)}catch{}
+    life.abort()
+    frame.mlBoot=null
+    void mountMyLine(frame,{lang,css})
+  },ttl)
 }
-for(const ev of ['keydown','pointerdown','input']) document.addEventListener(ev,save)
+for(const ev of ['keydown','pointerdown','input']) root.addEventListener(ev,save,{signal})
 const stops=['home','work']
 const de=lang==='de'
 // Gallery: love and own show their own print; work shows the pictures of the page before.
@@ -111,9 +146,9 @@ $('myline').innerHTML=`
 <figure>
 <div class="showcase">
 <div class="thumbs" id="thumbs" role="group" aria-label="${de?'Produktbilder':'Product photos'}">
-${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="./${src}" alt="" fetchpriority="low"></button>`).join('')}
+${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${alt}"><img src="${DIR}${src}" alt="" fetchpriority="low"></button>`).join('')}
 </div>
-<button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="./${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">${ML_PLUS}</span></button>
+<button id="openPhoto" aria-label="${de?'Produktbild vergrößern':'Enlarge product photo'}"><img id="photo" src="${DIR}${photos[0][1]}" alt="${photos[0][2]}" fetchpriority="high"><span aria-hidden="true">${ML_PLUS}</span></button>
 </div>
 <figcaption aria-live="polite" id="photoLabel">${photos[0][2]}</figcaption>
 </figure>
@@ -193,7 +228,7 @@ roomMedia()
 // Paint the actual gallery, title and available prices while Wix hydrates.
 // Do not focus, restore a private draft, or accept input on a disposable host.
 if(frame.mlInteractive===false){
-  const main=document.querySelector('main')
+  const main=root.querySelector('main')
   $('title').textContent=T('start')
   $('myline').dataset.step='1'
   $('choose').hidden=$('edit').hidden=$('back').hidden=true
@@ -212,12 +247,12 @@ let thumbs=[],current=0,touch
 function showPhoto(index){
   current=(index+photos.length)%photos.length
   const [,src,alt]=photos[current]
-  $('photo').src='./'+src
+  $('photo').src=DIR+src
   $('photo').alt=$('photoLabel').textContent=alt
   thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))
 }
 function bindThumbs(){
-  thumbs=Array.from(document.querySelectorAll('.thumbs button'))
+  thumbs=Array.from(root.querySelectorAll('.thumbs button'))
   thumbs.forEach((button,i)=>{
     button.onclick=()=>showPhoto(i)
     button.onkeydown=e=>{
@@ -232,8 +267,8 @@ function bindThumbs(){
 function roomMedia(){
   const still=$('wall'),film=$('room')
   if(!still)return
-  const love=s.purpose==='love',src=love?`./love-room-${lang}.mp4`:'./room.mp4'
-  still.src=film.poster=love?`./love-wall-${lang}.jpg`:'./wall.jpg'
+  const love=s.purpose==='love',src=DIR+(love?`love-room-${lang}.mp4`:'room.mp4')
+  still.src=film.poster=DIR+(love?`love-wall-${lang}.jpg`:'wall.jpg')
   if(film.getAttribute('src')===src)return
   film.pause()
   film.src=src
@@ -241,7 +276,7 @@ function roomMedia(){
 // Each purpose has its own pictures, so a purpose switch builds the gallery again from its first one.
 function buildPhotos(){
   photos=photoRows()
-  $('thumbs').innerHTML=photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(alt)}"><img src="./${src}" alt="" fetchpriority="low"></button>`).join('')
+  $('thumbs').innerHTML=photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(alt)}"><img src="${DIR}${src}" alt="" fetchpriority="low"></button>`).join('')
   bindThumbs()
   showPhoto(0)
   roomMedia()
@@ -264,7 +299,7 @@ $('openPhoto').onclick=()=>{
 }
 $('closePhoto').onclick=()=>$('photoView').close()
 $('gallery').ontoggle=()=>{if(!$('gallery').open)$('room')?.pause()}
-const track=step=>{try{window.myLineBridge?.track?.(step)}catch{}}
+const track=step=>{try{bridge?.track?.(step)}catch{}}
 let proofRequest,proofBlob,needs=''
 const ids=['start','choose','edit']
 // The editor may be ready while Wix still owns the product page. Gate
@@ -309,14 +344,12 @@ async function send(path,body,plain=false){
   return r.json()
 }
 function source(){
-  const q=new URLSearchParams(location.search)
   const clean=x=>/^[a-z0-9_.:/-]{1,60}$/.test(x||'')?x:''
-  const label=clean(window.myLineBridge?.landing?.label)||clean(q.get('utm_source'))||'direct'
-  const first=clean(window.__bwYsFirstSrc)||(label==='myline-mail'?'':label)
-  return ['src.'+label,first,'f.site'].filter(Boolean).join('~')
+  const label=clean(bridge?.landing?.label)||'direct'
+  return ['src.'+label,label==='myline-mail'?'':label,'f.site'].filter(Boolean).join('~')
 }
 async function cart(op,payload={}){
-  return window.myLineBridge.request(op,payload)
+  return bridge.request(op,payload)
 }
 $('final').oncancel=e=>{if($('final').inert)e.preventDefault()}
 $('add').onclick=async()=>{
@@ -380,7 +413,7 @@ $('formats').onchange=e=>{
 // for the three miniature scenes, then let the white frame add them back.
 function scenes(img,format){
   const w=format==='led'?Math.round(img.height*148/210):img.width
-  for(const canvas of document.querySelectorAll('.scene canvas')){
+  for(const canvas of root.querySelectorAll('.scene canvas')){
     canvas.getContext('2d').drawImage(img,Math.floor((img.width-w)/2),0,w,img.height,0,0,296,420)
   }
   $('formats').removeAttribute('aria-busy')
@@ -403,6 +436,8 @@ function validate(){
   for(const k of stops)$(k+'Missing').hidden=!!s[k]
   $('go').disabled=!s.home||!s.work||s.home===s.work
 }
+// The first drawing moves neither the page nor the focus.
+let shown=false
 function screen(step){
   ++revision
   clearTimeout(timer)
@@ -417,7 +452,7 @@ function screen(step){
   if(step!==3)$(step===1?'search':'choose').insertBefore($('alert'),step===1?$('go'):$('cards'))
   ids.forEach((id,i)=>{$(id).hidden=i+1!==step})
   $('myline').dataset.step=step
-  document.querySelectorAll('#myline nav span').forEach((el,i)=>{
+  root.querySelectorAll('#myline nav span').forEach((el,i)=>{
     el.classList.toggle('active',i+1===step)
     if(i+1===step)el.setAttribute('aria-current','step')
     else el.removeAttribute('aria-current')
@@ -425,8 +460,11 @@ function screen(step){
   $('title').textContent=T(ids[step-1])
   placePurpose()
   stopLabels()
+  if(!shown){shown=true;return}
   $('title').focus({preventScroll:true})
-  scrollTo(0,0)
+  // A new step starts at its top, right below the store bar.
+  const top=frame.getBoundingClientRect().top+scrollY-barHeight()
+  if(scrollY>top)scrollTo(0,top)
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 async function post(op,data){
@@ -679,7 +717,7 @@ function controls(layout){
 }
 function pending(value){
   $('settings').inert=value
-  if(!value && pending.focus && document.activeElement===document.body){
+  if(!value && pending.focus && !root.activeElement){
     $(pending.focus)?.focus({preventScroll:true})
   }
   if(!value)pending.focus=''
@@ -751,7 +789,7 @@ function errorText(e){
 }
 function draw(){
   invalidate()
-  if($('settings').contains(document.activeElement))pending.focus=document.activeElement.id
+  if($('settings').contains(root.activeElement))pending.focus=root.activeElement.id
   pending(true)
   save()
   const n=++revision
@@ -869,10 +907,10 @@ function stopLabels(){
 // Static texts that depend on the purpose.
 function paintText(){
   $('myline').dataset.purpose=s.purpose
-  document.querySelectorAll('input[name=purpose]').forEach(r=>r.checked=r.value===s.purpose)
+  root.querySelectorAll('input[name=purpose]').forEach(r=>r.checked=r.value===s.purpose)
   $('intro').textContent=s.purpose==='work'?t.workIntro:T('intro')
   for(const k of stops){
-    document.querySelector('label[for='+k+'] .lt').textContent=T(k)
+    root.querySelector('label[for='+k+'] .lt').textContent=T(k)
     $(k+'List').setAttribute('aria-label',T(k))
   }
   const hint=s.purpose==='love'?T('hint'):''
@@ -885,9 +923,9 @@ function paintText(){
 function placePurpose(){
   const box=$('purpose')
   if(s.step===3){
-    const controls=document.querySelector('.controls')
+    const controls=root.querySelector('.controls')
     if(box.parentNode!==controls)controls.prepend(box)
-  }else if(box.parentNode.tagName!=='MAIN')document.querySelector('.heading').after(box)
+  }else if(box.parentNode.tagName!=='MAIN')root.querySelector('.heading').after(box)
   box.hidden=s.step===2
 }
 function setPurpose(next){
@@ -903,37 +941,47 @@ function setPurpose(next){
 $('zoom').onclick=()=>{$('full').src=url;$('large').showModal()}
 $('close').onclick=()=>$('large').close()
 $('mini').onclick=()=>$('zoom').click()
-const proof=document.querySelector('.proof')
+const proof=root.querySelector('.proof')
 function compact(){
-  const bar=$('mini')
-  const visible=bar.offsetHeight>0&&!$('image').hidden&&proof.getBoundingClientRect().bottom<0&&
-    $('formats').getBoundingClientRect().top>bar.offsetHeight+16&&!document.querySelector('dialog[open]')
+  const bar=$('mini'),top=barHeight()
+  const visible=bar.offsetHeight>0&&!$('image').hidden&&proof.getBoundingClientRect().bottom<top&&
+    $('formats').getBoundingClientRect().top>top+bar.offsetHeight+16&&!root.querySelector('dialog[open]')
   bar.classList.toggle('visible',visible)
   if(visible){
     const controls=bar.nextElementSibling
-    controls.style.setProperty('--clip',bar.offsetHeight+8-controls.getBoundingClientRect().top+'px')
+    controls.style.setProperty('--clip',top+bar.offsetHeight+8-controls.getBoundingClientRect().top+'px')
   }
 }
 new ResizeObserver(compact).observe($('settings'))
-document.addEventListener('close',compact,true)
-addEventListener('scroll',compact,{passive:true})
-addEventListener('resize',compact)
+root.addEventListener('close',compact,{capture:true,signal})
+const onPage=(target,type,run)=>target?.addEventListener(type,()=>frame.isConnected?run():life.abort(),{passive:true,signal})
+onPage(window,'scroll',compact)
+onPage(window,'resize',compact)
 function keepFieldVisible(){
-  const field=document.activeElement
-  if(!field.matches('.controls :is(input:not([type=checkbox]),select)'))return
+  const field=root.activeElement
+  if(!field?.matches('.controls :is(input:not([type=checkbox]),select)'))return
   const view=window.visualViewport
-  const top=(view?.offsetTop||0)+$('mini').offsetHeight+8
+  const top=(view?.offsetTop||0)+barHeight()+$('mini').offsetHeight+8
   const bottom=(view?.offsetTop||0)+(view?.height||innerHeight)-8
   const rect=field.getBoundingClientRect()
   if(rect.top<top||rect.bottom>bottom)scrollBy(0,rect.top-top)
 }
-window.visualViewport?.addEventListener('resize',keepFieldVisible)
-document.addEventListener('focusin',()=>requestAnimationFrame(keepFieldVisible))
+onPage(window.visualViewport,'resize',keepFieldVisible)
+root.addEventListener('focusin',()=>requestAnimationFrame(keepFieldVisible),{signal})
 const restore=s.step
-document.querySelectorAll('input[name=purpose]').forEach(r=>r.onchange=()=>setPurpose(r.value))
+root.querySelectorAll('input[name=purpose]').forEach(r=>r.onchange=()=>setPurpose(r.value))
 renderFields()
 screen(restore===3?3:1)
 if(restore===3)draw()
 if(restore===2)routes(true)
-
+}
+}
+// A storefront-element.js from before 22 Dec 2026 can sit in a browser cache for some minutes after the release; it loads this
+// file in its own iframe. Draw there too. This block can go in January 2027.
+const oldFrame=window.frameElement
+if(oldFrame?.mlBridge){
+  const host=document.getElementById('myline')
+  for(const k of ['mlBoot','mlFor','mlInteractive','mlActivate','mlEnableOrder','mlSourceReady','mlCanOrder','mlBridge'])
+    Object.defineProperty(host,k,{configurable:true,get:()=>oldFrame[k],set:value=>{oldFrame[k]=value}})
+  void mountMyLine(host,{lang:document.documentElement.lang,css:DIR+'myline.css'+new URL(import.meta.url).search})
 }

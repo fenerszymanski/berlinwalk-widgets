@@ -1,12 +1,10 @@
-@font-face{font-display:swap;font-family:Fraunces;src:url(../fonts/Fraunces-Variable-latin.woff2) format("woff2"),url(./Fraunces-Variable.ttf)}
-@font-face{font-display:swap;font-family:Space;src:url(../fonts/SpaceGrotesk-Variable-latin.woff2) format("woff2"),url(./SpaceGrotesk-Variable.ttf)}
-@font-face{font-display:swap;font-family:Plex;src:url(./IBMPlexMono-SemiBold.ttf)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#fafaf5;color:#2b3128;font:16px/1.5 Space,sans-serif;--green:#123d18;--yellow:#ffe600;--line:#c9ccc2;--muted:#5a6455}
-#myline{max-width:1120px;padding:0 20px;margin:auto;overflow-wrap:anywhere}
+/* Inside the configurator's own shadow root (myline-configurator.js, mountMyLine). --ml-top is the height of the store bar that stays at the top. */
+:host{all:initial;display:block;color-scheme:light;--ml-top:65px;--green:#123d18;--yellow:#ffe600;--line:#c9ccc2;--muted:#5a6455}
+#myline{max-width:1120px;padding:0 20px;margin:auto;overflow-wrap:anywhere;background:#fafaf5;color:#2b3128;font:16px/1.5 'Space Grotesk','Space Grotesk Fallback',sans-serif;-webkit-text-size-adjust:100%}
 nav{display:flex;align-items:center;justify-content:space-between;color:var(--green)}
-nav,small{font:13px/1.5 Plex,monospace}
+nav,small{font:13px/1.5 MlPlex,monospace}
 nav{margin:24px 0 16px;gap:6px;color:var(--muted);font-size:13px}
 nav span{padding:0 0 7px;border-bottom:4px solid #e2e2da;flex:1}
 nav .active{border-color:var(--green);color:var(--green)}
@@ -46,7 +44,7 @@ img{display:block;max-width:100%;margin:auto}
 #cards button{background:white;border:1px solid var(--line);border-radius:8px;text-align:left;padding:16px}
 #cards button:hover{border-color:var(--green);background:#f0f0ea}
 #cards button>span{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:500;font-size:15px}
-b{border-left:8px solid;padding:4px 8px;min-width:65px;font:16px Plex;background:#f0f0ea}
+b{border-left:8px solid;padding:4px 8px;min-width:65px;font:16px MlPlex;background:#f0f0ea}
 #cards small{border-top:1px solid var(--line);padding-top:10px}
 #alert:not(:empty),#status:not(:empty),#sent:not(:empty){color:#733313;background:#f8eedf;border-radius:8px;padding:14px;margin-bottom:14px}
 #alert button,#status button{display:block;margin-top:10px}
@@ -71,12 +69,11 @@ dialog::backdrop{background:#123d18ad}
  nav{max-width:510px;margin-top:36px}
  #edit{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
  #cards{grid-template-columns:1fr 1fr}
- .proof{position:sticky;top:14px}
- .proof img{max-height:calc(100dvh - 300px);object-fit:contain;width:auto!important}
+ .proof{position:sticky;top:calc(var(--ml-top) + 14px)}
+ .proof img{max-height:calc(100dvh - var(--ml-top) - 300px);object-fit:contain;width:auto!important}
  h1{margin-bottom:30px}
 }
 #title:focus{outline:none}
-@font-face{font-display:swap;font-family:Wobby;src:url(../../../brand/fonts/wobby/Wobby-Regular.woff2) format("woff2"),url(./Wobby-Regular.otf)}
 #cards small{text-wrap:balance}
 @media(max-width:600px){dialog{max-width:100vw;padding:4px}}
 .primary:disabled{background:#e2e4da;color:#465342}
@@ -102,9 +99,9 @@ input[type=checkbox]:disabled:checked:before{background:var(--muted);border-styl
 #mini{display:none}
 @media(max-width:900px){
  #myline{max-width:590px}
- #zoom img{width:auto;max-height:45dvh}
- html{scroll-padding-top:128px}
- #mini{display:flex;visibility:hidden;position:sticky;top:0;z-index:2;align-items:center;justify-content:center;gap:20px;background:#e8e9df;width:100%;height:112px;margin-bottom:-112px;border-radius:8px;box-shadow:0 4px 12px #123d1822}
+ #zoom img{width:auto;max-height:40dvh}
+ :is(input,select,button,#alert,#fieldError){scroll-margin-top:calc(var(--ml-top) + 128px)}
+ #mini{display:flex;visibility:hidden;position:sticky;top:var(--ml-top);z-index:2;align-items:center;justify-content:center;gap:20px;background:#e8e9df;width:100%;height:112px;margin-bottom:-112px;border-radius:8px;box-shadow:0 4px 12px #123d1822}
  #mini.visible{visibility:visible}
  #mini img{height:92px;margin:0}
  #mini:disabled img{opacity:.42}
@@ -112,11 +109,11 @@ input[type=checkbox]:disabled:checked:before{background:var(--muted);border-styl
 @media(max-height:500px){
  #mini{height:72px;margin-bottom:-72px}
  #mini img{height:54px}
- html{scroll-padding-top:84px}
+ :is(input,select,button,#alert,#fieldError){scroll-margin-top:calc(var(--ml-top) + 84px)}
 }
 #formats{min-width:0;margin:20px 0 0;padding:0;border:0;color:var(--green)}
 #formats legend{font:650 23px/1.2 Fraunces;padding:0 0 6px}
-.choice{position:relative;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin:8px 0;padding:9px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;font:400 14px/1.3 Space}
+.choice{position:relative;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin:8px 0;padding:9px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;font:400 14px/1.3 'Space Grotesk','Space Grotesk Fallback'}
 .choice:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#f1f5ea}
 .choice:focus-within{outline:3px solid var(--green);outline-offset:2px}
 .choice input{position:absolute;left:1px;top:1px;appearance:none;width:44px;height:44px;padding:0;margin:0;background:transparent;border:0;outline:none}
@@ -159,7 +156,7 @@ input[type=checkbox]:disabled:checked:before{background:var(--muted);border-styl
 #outcome:empty{margin:0}
 #formats .fine{margin:2px 0}
 #formats .choice{padding:6px;margin:6px 0}
-#formats .choice b{background:none;border:0;padding:0;font:700 16px Space}
+#formats .choice b{background:none;border:0;padding:0;font:700 16px 'Space Grotesk','Space Grotesk Fallback'}
 
 
 .controls>label{margin-top:9px}
@@ -182,24 +179,23 @@ dialog button{position:static}
 #review:active,#zoom:active,#mini:active,#return:active,#close:active{box-shadow:inset 0 0 0 3px var(--green)}
 
 #tick{color:#485346}#again{background:none;color:#485346;text-decoration:underline;border:none}#final ul{font-size:14px;text-align:left;margin:4px 0}
-/* My Line shares the store header outside this frame. */
 #myline{max-width:1280px;padding:28px 32px 0}
 #myline main{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 #myline[data-step="1"] main{grid-template-areas:"purpose" "heading" "overview" "steps" "entry" "details" "info"}
 #start{display:contents}
 .heading{grid-area:heading}
-.kicker,.pricing dt,nav{font:12px/1.45 Plex,monospace;color:var(--muted)}
+.kicker,.pricing dt,nav{font:12px/1.45 MlPlex,monospace;color:var(--muted)}
 .kicker{letter-spacing:.085em;text-transform:uppercase}
 h1{font:400 clamp(38px,3.8vw,52px) Wobby,Fraunces,Georgia,serif;margin:7px 0 12px;line-height:1.04;text-wrap:balance}
 .overview{grid-area:overview}
 #start .intro{font:550 19px/1.4 Fraunces,Georgia,serif;text-wrap:pretty;margin:0 0 16px}
 .pricing{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--green);margin:0 0 3px}
 .pricing>div+div{padding-left:26px;border-left:1px solid var(--line)}
-.pricing dd{margin:0;font:650 24px/1.35 Space,sans-serif}
+.pricing dd{margin:0;font:650 24px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif}
 .shipping{font-size:14px;color:var(--muted)}
 nav{grid-area:steps;max-width:none;gap:8px;margin:24px 0 18px;font-size:13px}
 nav span{display:flex;align-items:center;gap:7px;padding:0 0 7px;border-width:2px}
-nav i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8e9df;font:600 13px Space,sans-serif}
+nav i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8e9df;font:600 13px 'Space Grotesk','Space Grotesk Fallback',sans-serif}
 nav .active i{background:var(--green);color:white}
 #myline:not([data-step="1"]) main{grid-template-areas:"steps" "back" "heading" "content" "info"}
 #myline:not([data-step="1"]) nav{margin:0 0 10px;max-width:560px}
@@ -212,7 +208,7 @@ nav .active i{background:var(--green);color:white}
 .field:before{bottom:19px;background:var(--yellow)}
 .field:first-child:after{top:calc(100% - 23px);height:calc(100% + 15px)}
 #go{margin:20px 0 12px}
-#start .fine{font:14px/1.45 Space,sans-serif;margin:0}
+#start .fine{font:14px/1.45 'Space Grotesk','Space Grotesk Fallback',sans-serif;margin:0}
 #start figure{grid-area:media;margin:0;background:transparent;padding:0;align-self:start}
 .showcase{display:grid;grid-template-columns:clamp(62px,5.7vw,85px) minmax(0,1fr);gap:16px}
 .thumbs{display:flex;flex-direction:column;gap:12px}
@@ -222,7 +218,7 @@ nav .active i{background:var(--green);color:white}
 .thumbs button:is([aria-pressed=true],:hover):after{border:3px solid var(--green);box-shadow:inset 0 0 0 2px #fafaf5}
 #openPhoto{align-self:start;cursor:zoom-in;touch-action:pan-y pinch-zoom}
 #openPhoto span{position:absolute;bottom:14px;right:14px;background:#fafaf5;border-radius:50%;width:40px;height:40px;line-height:40px;font-size:22px}
-#photoLabel{margin:10px 0 0;text-transform:none;font:14px/1.4 Space,sans-serif;color:var(--muted)}
+#photoLabel{margin:10px 0 0;text-transform:none;font:14px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--muted)}
 #photoView{border-radius:8px}
 #photoDetail{max-height:calc(94dvh - 82px);object-fit:contain}
 #gallery{grid-area:details;align-self:start;margin:6px 0 0;border-top:1px solid var(--line)}
@@ -243,7 +239,7 @@ summary:focus-visible,#productInfo a:focus-visible{outline:2px solid var(--green
 .room>*{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}
 @media(min-width:901px){
  #myline[data-step="1"] main{grid-template-areas:"media purpose" "media heading" "media overview" "media steps" "media entry" "media details" "media info";grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:4%}
- #start figure{position:sticky;top:18px}
+ #start figure{position:sticky;top:calc(var(--ml-top) + 18px)}
  #photoLabel{padding-left:calc(clamp(62px,5.7vw,85px) + 16px)}
 }
 @media(max-width:900px){
@@ -276,9 +272,9 @@ main[inert] #openPhoto span{visibility:hidden}
 
 /* Three purposes (21 Dec 2026): the purpose switch, the hints, the marked stop, the quick ideas. */
 #purpose{grid-area:purpose;min-width:0;margin:0 0 14px;padding:0;border:0}
-#purpose legend{padding:0 0 7px;font:12px/1.45 Plex,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+#purpose legend{padding:0 0 7px;font:12px/1.45 MlPlex,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pcard{position:relative;display:grid;place-items:start center;align-content:start;min-height:74px;margin:0;padding:12px 6px 9px;text-align:center;font:650 14px/1.25 Space,sans-serif;color:var(--green);background:white;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcard{position:relative;display:grid;place-items:start center;align-content:start;min-height:74px;margin:0;padding:12px 6px 9px;text-align:center;font:650 14px/1.25 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);background:white;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pcard:hover{border-color:var(--green)}
 .pcard input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
 .pcard span{text-wrap:balance}
@@ -287,9 +283,9 @@ main[inert] #openPhoto span{visibility:hidden}
 .pcard:has(:checked) span:before{background:var(--yellow);border-color:var(--yellow);box-shadow:inset 0 0 0 3px var(--green)}
 .pcard:has(:focus-visible){outline:3px solid #1b5e20;outline-offset:3px}
 .controls #purpose{margin:0 0 16px}
-.hint{margin:6px 0 0;font:14px/1.45 Space,sans-serif;color:var(--muted)}
+.hint{margin:6px 0 0;font:14px/1.45 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--muted)}
 #stopHint{margin:2px 0 6px;padding-left:28px}
-.stopname{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:13px/1.4 Plex,monospace;color:var(--muted)}
+.stopname{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:13px/1.4 MlPlex,monospace;color:var(--muted)}
 .stopname:before{content:"";flex:none;width:7px;height:7px;border:2.5px solid var(--green);border-radius:50%;background:var(--yellow)}
 .stopname:empty{display:none}
 #fields label{margin-top:15px}
@@ -298,7 +294,7 @@ select{display:block;width:100%;min-height:48px;padding:12px 40px 12px 14px;font
 #momentBox{margin-top:2px}
 .inplace:not(:empty){margin-top:8px;padding:10px 12px;border-radius:8px;color:#733313;background:#f8eedf;font-size:14px}
 .ideasRow{margin:10px 0 2px}
-.ideasLabel{display:block;margin-bottom:6px;font:13px/1.4 Plex,monospace;color:var(--muted)}
+.ideasLabel{display:block;margin-bottom:6px;font:13px/1.4 MlPlex,monospace;color:var(--muted)}
 .ideas{display:flex;flex-wrap:wrap;gap:8px}
 .ideas button{min-height:44px;padding:7px 14px;font-size:14px;font-weight:600;background:white;border-color:#9ca496}
 #sampleNote{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#f1f5ea;color:var(--green);font-size:14px;line-height:1.4}
