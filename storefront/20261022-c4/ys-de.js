@@ -421,6 +421,19 @@ for (const [en, de] of [
   ["What These Walls Have Seen, Digital File",
    "Wenn Wände reden könnten, digitale Datei"],
 ]) { TEXT.set(en, de); ATTRS.set(en, de); }
+// Our Home in Berlin, the personalised map print (22 Dec 2026). The strings are the exact paragraphs of data/presentation.json.
+for (const [en, de] of [
+  ["In Berlin somebody asks where you live and you answer with your Kiez before your district. This print starts from your address and marks your home on a Berlin map.",
+   "In Berlin fragt dich jemand, wo du wohnst, und du nennst zuerst deinen Kiez und dann den Bezirk. Dieser Druck beginnt bei deiner Adresse und markiert dein Zuhause auf einer Berlin-Karte."],
+  ["Type your address and pick a design: the city map shows where your home sits in Berlin, the Kiez map shows the streets around your door. My tip: check that the pin sits on your building and move it if it does not.",
+   "Gib deine Adresse ein und wähle ein Design: Die Stadtkarte zeigt, wo dein Zuhause in Berlin liegt, die Kiezkarte zeigt die Straßen rund um deine Tür. Mein Tipp: Prüfe, ob die Markierung auf deinem Haus sitzt, und verschiebe sie, wenn nicht."],
+  ["You choose the title, the line under it, your names and the month you moved in. The pictures here show an example: Lea and Jonas at Herrfurthplatz.",
+   "Du wählst den Titel, die Zeile darunter, eure Namen und den Monat eures Einzugs. Die Bilder hier zeigen ein Beispiel: Lea und Jonas am Herrfurthplatz."],
+  ["Our Home in Berlin",
+   "Unser Zuhause in Berlin"],
+  ["Your address on a Berlin map",
+   "Deine Adresse auf der Berlin-Karte"],
+]) { TEXT.set(en, de); ATTRS.set(en, de); }
 for (const [en, de] of [['Choices', 'Auswahl']]) TEXT.set(en, de);
 // 1928 multi-buy (9 Nov 2026).
 for (const [en, de] of [

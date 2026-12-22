@@ -12,8 +12,8 @@ const NH_ARROW = '<svg viewBox="0 0 12 12" width=".55em" height=".55em" aria-hid
 export const NEW_HOME_PARAM = 'newhome';
 export const NEW_HOME_BASE = '/newhome';   // counter paths: /newhome/step-<name> (view, entry, p-<product>, agent-mail), same contract as every other step
 export const NEW_HOME_AGENT_EMAIL = 'info@walkofberlin.com';
-export const NEW_HOME_PRODUCTS = Object.freeze(['ys', 'ys1979', 'yshouse', 'berlin-tree-poster', 'my-line', 'berlin-street-sign']);   // the lead print first
-const FROM = new Set(['ys', 'ys1979', 'yshouse', 'my-line']);   // products that sell in several sizes or formats: the tile shows the catalogue price with "From"; the tree print (framed) and the sign have one price
+export const NEW_HOME_PRODUCTS = Object.freeze(['ys', 'ys1979', 'yshouse', 'yszuhause', 'berlin-tree-poster', 'my-line', 'berlin-street-sign']);   // the lead print first
+const FROM = new Set(['ys', 'ys1979', 'yshouse', 'yszuhause', 'my-line']);   // products that sell in several sizes or formats: the tile shows the catalogue price with "From"; the tree print (framed) and the sign have one price
 
 export const NEW_HOME_TEXT = Object.freeze({
   en: {
@@ -30,8 +30,8 @@ export const NEW_HOME_TEXT = Object.freeze({
     ],
     leadKicker: 'Start here', leadName: 'Your street in 1928', leadText: 'Your address then and now, at the same scale. The preview starts with your address.', leadCta: 'Find your street',
     moreTitle: 'More prints for a new address',
-    names: {ys1979: 'West Berlin in 1979', yshouse: 'What These Walls Have Seen', 'berlin-tree-poster': 'Your Berlin Tree, framed', 'my-line': 'My Line', 'berlin-street-sign': 'Berlin street sign with your name'},
-    captions: {ys1979: 'Your street from above', yshouse: 'One house, four images', 'berlin-tree-poster': 'The tree you know, in print', 'my-line': 'The line between your two homes', 'berlin-street-sign': 'Your name on aluminium'},
+    names: {ys1979: 'West Berlin in 1979', yshouse: 'What These Walls Have Seen', yszuhause: 'Our Home in Berlin', 'berlin-tree-poster': 'Your Berlin Tree, framed', 'my-line': 'My Line', 'berlin-street-sign': 'Berlin street sign with your name'},
+    captions: {ys1979: 'Your street from above', yshouse: 'One house, four images', yszuhause: 'Your address on a Berlin map', 'berlin-tree-poster': 'The tree you know, in print', 'my-line': 'The line between your two homes', 'berlin-street-sign': 'Your name on aluminium'},
     from: 'From ',
     agentsTitle: 'For estate agents and property managers',
     agentsText: 'A handover gift idea: the street of the sold flat, photographed from above in 1928, with the same spot today below it. If you would like to see how that could work for your handovers, write to me.',
@@ -52,8 +52,8 @@ export const NEW_HOME_TEXT = Object.freeze({
     ],
     leadKicker: 'Hier anfangen', leadName: 'Deine Straße um 1928', leadText: 'Deine Adresse damals und heute, im gleichen Maßstab. Die Vorschau beginnt mit deiner Adresse.', leadCta: 'Straße finden',
     moreTitle: 'Mehr Drucke für eine neue Adresse',
-    names: {ys1979: 'West-Berlin 1979', yshouse: 'What These Walls Have Seen', 'berlin-tree-poster': 'Dein Berliner Baum, gerahmt', 'my-line': 'My Line', 'berlin-street-sign': 'Berliner Straßenschild mit deinem Namen'},
-    captions: {ys1979: 'Deine Straße aus der Luft', yshouse: 'Ein Haus, vier Aufnahmen', 'berlin-tree-poster': 'Der Baum, den du kennst, als Druck', 'my-line': 'Die Strecke zwischen euren Wohnungen', 'berlin-street-sign': 'Dein Name auf Aluminium'},
+    names: {ys1979: 'West-Berlin 1979', yshouse: 'What These Walls Have Seen', yszuhause: 'Unser Zuhause in Berlin', 'berlin-tree-poster': 'Dein Berliner Baum, gerahmt', 'my-line': 'My Line', 'berlin-street-sign': 'Berliner Straßenschild mit deinem Namen'},
+    captions: {ys1979: 'Deine Straße aus der Luft', yshouse: 'Ein Haus, vier Aufnahmen', yszuhause: 'Deine Adresse auf der Berlin-Karte', 'berlin-tree-poster': 'Der Baum, den du kennst, als Druck', 'my-line': 'Die Strecke zwischen euren Wohnungen', 'berlin-street-sign': 'Dein Name auf Aluminium'},
     from: 'Ab ',
     agentsTitle: 'Für Makler und Hausverwaltungen',
     agentsText: 'Eine Idee für die Übergabe: die Straße der verkauften Wohnung, 1928 von oben fotografiert, mit derselben Stelle heute darunter. Wenn Sie sehen möchten, wie das für Ihre Übergaben aussehen könnte, schreiben Sie mir.',

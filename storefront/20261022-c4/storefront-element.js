@@ -56,6 +56,17 @@
   }
   const lineFrame='<style>[data-ml-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-ml-frame]{height:calc(100svh - 112px)}}</style><iframe data-ml-frame title="My Line"></iframe>';
   const CALENDAR_PRODUCT_ID='d35601ed-3b43-4269-afb9-32e7c3b1e128';
+  // Berlin gift configurators (22 Dec 2026): one iframe module per product under berlin-gifts/, behind data/berlin-gifts.json.
+  // The switch is read only where one of these product ids is on screen (its page, or a cart line); while it is off, or the
+  // id in berlin-gifts/products.json differs, everything behaves as without this block.
+  const GIFTS={'25958058-efb1-4304-b996-91a39bc30ccf':{kind:'zuhause',name:'Our Home in Berlin',path:'/product-page/our-home-in-berlin-personalised-map-print'}};
+  const GIFT_VERSION='berlin-gifts-20261222-v1';
+  const giftDir=new URL('berlin-gifts/',base).href;
+  const giftFrame='<style>[data-gift-frame]{display:block;border:0;width:100%;height:calc(100svh - var(--bw-pdp-header,65px))}@media(max-width:740px){[data-gift-frame]{height:calc(100svh - 112px)}}</style><iframe data-gift-frame title="Our Home in Berlin"></iframe>';
+  const giftActive=new Set();
+  // A gift's presentation row joins the product model only while its switch is on: with the switch off (or the Wix product hidden) it is on no shelf, list or search.
+  const giftRows=rows=>rows.filter(row=>!Object.hasOwn(GIFTS,row.wixProductId)||giftActive.has(row.wixProductId));
+  let giftRead=null,giftCore=null;
   // Berlin street sign with your name (27 Nov 2026; Wix product 47769d05, page /product-page/berlin-street-sign-with-your-name): sign-configurator.js, loaded on its page and the cart.
   const SIGN_PAGE=/(?:berlin-street-sign|berliner-strassenschild|cart-page)/;
   const STORE_DESIGN2 = true;
@@ -69,6 +80,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 22 Dec 2026: Our Home in Berlin joins the store product model (data rows, German texts, design2 lists and its helpers).
+    if(['design2.js','design2-catalog.js','listing-filters.js','new-home.js','ys-de.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=our-home-20261222-v1',base).href;
     // 22 Dec 2026: My Line love version: new tile captions in design2.js and new-home.js.
     if(value==='design2.js')return new URL(value+'?v=my-line-love-20261222-v1',base).href;
     // 21 Dec 2026: filters on the product lists (listing-filters.js), all garment colours on the cards.
@@ -1120,7 +1133,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=wall-boards-live-20261221-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=list-filters-20261221-v1','ys-de.js?v=wall-boards-live-20261221-v1','design2-catalog.js?v=list-filters-20261221-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=my-line-love-20261222-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=wall-boards-live-20261221-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=our-home-20261222-v1','ys-de.js?v=our-home-20261222-v1','design2-catalog.js?v=our-home-20261222-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=our-home-20261222-v1','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-paper-ladder-20261221-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1128,7 +1141,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=landmarks-black-20261221-v2','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=our-home-20261222-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});
@@ -1438,7 +1451,7 @@
         if(design2){await (design2.prepareDesign?.() ?? design2.prepare);if(!this.isConnected || mount !== this.mount)return;design2.install(BWStorefront,{asset,esc,BW_CHECK_SVG,BW_CLOSE_SVG,STORE_LOGO,money,editionHref,isDigital,POSTER_DELIVERY_SHORT,NOTICE_GIFT,cartPageUrl,ysGermanTab});this.setAttribute("design2","");}
         const mergedNavigation=navigationModule?.STORE_LANDINGS_EXTRA?{...navigationModule,STORE_LANDINGS:Object.freeze(Object.fromEntries(Object.entries({...navigationModule.STORE_LANDINGS,...navigationModule.STORE_LANDINGS_EXTRA}).map(([slug,page])=>[slug,navigationModule.STORE_LANDINGS?.[slug]?{...navigationModule.STORE_LANDINGS[slug],...navigationModule.STORE_LANDINGS_EXTRA[slug]}:page])))}:navigationModule;   // 25 Nov 2026: landings added after the frozen legacy list (Berliner Sprüche); 28 Nov 2026: an entry for a legacy slug is merged field by field over the legacy entry (long text), never replaces it
         const navigation=navigationModule.localizeCategories?.(mergedNavigation,location.pathname,location.search)||mergedNavigation;
-        Object.assign(this,{layer,editorial,ysMod,definitions,presentation,bindings,external,funnel,navigation,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,signMod});
+        Object.assign(this,{layer,editorial,ysMod,definitions,presentationAll:presentation,presentation:giftRows(presentation),bindings,external,funnel,navigation,gift,campaign,bf,campaignConfig,bfConfig,priceSnapshot,catalogSnapshot,calendarMod,signMod});
         if(this.needsTreeEditor())this.treeFilesAt=performance.now();
         this.adoptLateData(mount);
         this.ysHouseSwitch?.();
@@ -1909,7 +1922,7 @@
       if(this.readySent||!this.model||!['shop','product','cart'].includes(this.context.mode))return;
       const stylesheet=this.shadowRoot.querySelector('link[rel=stylesheet]');if(stylesheet&&!stylesheet.sheet){stylesheet.addEventListener('load',()=>this.signalReady(),{once:true});return;}
       if(this.context.mode==='cart'&&!this.cart)return;
-      if(this.context.mode==='product'&&!treePath.test(location.pathname)&&!this.model.products.some(p=>p.wixProductId===this.productViewId())&&!this.productAlias()&&!this.unavailableProduct())return;
+      if(this.context.mode==='product'&&!treePath.test(location.pathname)&&!this.model.products.some(p=>p.wixProductId===this.productViewId())&&!this.productAlias()&&!this.unavailableProduct()&&!this.giftFor?.(this.productViewId()))return;
       this.sendRenderReady();
     }
     // 1 Dec 2026 (bridge timeout fix, second half): the page code answers shop-render-ready only ONCE (its later copies are ignored once Wix's own product block is
@@ -1934,7 +1947,7 @@
     // Every fall back to Wix's own shop is counted (14 Nov 2026): lane 1 path count + consented GA4 event, once per page load.
     reportFallback(reason,waiting) {if(this.fallbackReported||!this.isConnected||reason==='BRIDGE_DISCONNECTED')return;/* 19 Nov 2026: Wix swaps this element once while the page starts; the removed copy's pending reads end as BRIDGE_DISCONNECTED and were counted as step-fallback-error on almost every page load although the storefront was shown. A copy that is no longer in the page shows nothing, so it reports nothing. */this.fallbackReported=true;import(asset('funnel.js')).then(m=>m.fallback?.(reason,waiting)).catch(()=>{});}   // waiting: data-storefront-waiting at that moment (set by armWatchdog just before a timeout), for the detail count of funnel.js
     fail(message) {if(!this.isConnected)return;clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
-    productMedia(value) {const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
+    productMedia(value) {if(/^ys-zuhause-[a-z0-9-]+-en\.jpg$/.test(value||'')&&this.campaignGerman?.())value=value.replace(/-en\.jpg$/,'-de.jpg');const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
     cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
     productDisplayName(product,name=product?.name||'') {
@@ -2220,6 +2233,63 @@
       }
       return true;
     }
+    giftAsk() {
+      const shown=[this.context?.mode==='product'?this.context.productId:'',...(this.cart?.lines||[]).map(line=>line.productId)];
+      // Shelves and lists need the switch too, once Wix lists the product as visible (a hidden product costs no request).
+      const listed=(this.catalogue?.products||[]).filter(row=>row.visible!==false).map(row=>row.productId);
+      if(this.giftWaiting||![...shown,...listed].some(id=>Object.hasOwn(GIFTS,id)))return;
+      this.giftWaiting=true;
+      if(!giftRead)giftRead=dataTools.then(async({readStoreJson})=>{
+        const [file,products]=await Promise.all([
+          readStoreJson(new URL('data/berlin-gifts.json?v='+GIFT_VERSION,base).href,{cache:'no-cache'}),
+          readStoreJson(giftDir+'products.json?v='+GIFT_VERSION,{cache:'no-cache'}),
+        ]);
+        if(file?.on!==true)return;
+        giftCore=await import(giftDir+'zuhause/core.mjs?v='+GIFT_VERSION);
+        for(const [id,gift] of Object.entries(GIFTS))if(products?.[gift.kind]?.productId===id)giftActive.add(id);
+      }).catch(()=>{});
+      giftRead.then(()=>{if(!this.isConnected)return;const added=this.giftOpenRows?.();if(added||shown.some(id=>giftActive.has(id))){this.render();this.signalReady();}});
+    }
+    giftOpenRows() {
+      if(!this.presentationAll)return false;
+      const rows=giftRows(this.presentationAll);
+      if(rows.length===this.presentation.length)return false;
+      this.presentation=rows;this.skeletonModel=null;this.shirtPreviewModel=null;
+      if(this.catalogue)this.buildModel();
+      return true;
+    }
+    // Under the configurator the product page shows what the house page does: example prints, styling examples and the story; design2 adds its "other personalised gift" row.
+    giftAbout() {
+      const product=this.model?.products.find(p=>p.wixProductId===this.productViewId());
+      if(!product)return '';
+      const de=this.campaignGerman();
+      return `<div class="wrap gift-about"><section class="p12-real-print"><h2>${de?'So sieht der Druck aus':'What the print looks like'}</h2><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"></figure>`).join('')}</div></section>${product.storyHtml?`<section class="story"><h2>${de?'Über diesen Druck':'About this print'}</h2><div>${product.storyHtml}</div></section>`:''}</div>`;
+    }
+    giftFor(id) {return giftActive.has(id)?GIFTS[id]:null;}
+    async mountGift() {
+      const frame=this.shadowRoot.querySelector('.surface [data-gift-frame]');
+      if(!frame||frame.giftMounting)return;
+      const id=this.productViewId(),gift=this.giftFor(id);
+      if(!gift)return;
+      frame.giftMounting=true;
+      const lang=this.treeGerman()?'de':'en',dir=giftDir+gift.kind+'/';
+      try{
+        const {giftBridge}=await import(giftDir+'store-bridge.js?v='+GIFT_VERSION);
+        if(!frame.isConnected)return;
+        frame.giftBridge=giftBridge(this,cartSourceState,{kind:gift.kind,productId:id,path:gift.path,name:gift.name});
+        frame.srcdoc='<html lang="'+lang+'"><head><base href="'+dir+'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="'+gift.kind+'.css?v='+GIFT_VERSION+'"></head><body><main id="gz"></main><script type="module" src="configurator.js?v='+GIFT_VERSION+'"></script></body></html>';
+      }catch(error){frame.giftMounting=false;}
+    }
+    giftLineHtml(line) {
+      const fields=line.customText||[],value=title=>fields.find(field=>field.title===title)?.value;
+      const de=this.cartGerman(),row=(label,text)=>`<p class="meta line-custom"><strong>${esc(label)}:</strong> <span class="bw-raw">${esc(text)}</span></p>`;
+      let order=null;
+      try{order=giftCore.parseDetails(String(value(giftCore.FIELDS.details)??''));}catch(error){}
+      if(!order)return fields.map(field=>row(field.title,field.value)).join('');
+      const address=value(giftCore.FIELDS.address),style=order.style==='B'?'Kiez':de?'Stadt':'City';
+      return (address?row(de?'Deine Adresse':'Your address',address):'')+row(de?'Auf dem Poster':'On the print',[order.title,order.subline,style].filter(Boolean).join(' · '))+(order.names?row(de?'Namen':'Names',order.names):'')+
+        fields.filter(field=>field.title!==giftCore.FIELDS.address&&field.title!==giftCore.FIELDS.details).map(field=>row(de?({Size:'Größe',Paper:'Papier'}[field.title]||field.title):field.title,field.value)).join('');
+    }
     async mountLine(){
       const frame=this.shadowRoot.querySelector('[data-ml-frame]');
       if(!frame||frame.mlMounting||frame.mlBridge)return;
@@ -2244,6 +2314,7 @@
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
+      if(this.giftFor?.(this.productViewId()))return this.revealed?giftFrame+(this.giftAbout?.()||''):'';
 
       const personalizedTree=this.treeBody();if(personalizedTree)return personalizedTree;
       if(this.ysIs1979?.()&&!this.ysMod1979)return '';
@@ -2569,6 +2640,7 @@
         return shown.map(field=>{const mine=field.title==='Name on the print',value=mine?field.value:(values[field.value]??String(field.value??'').replace(/^(\d+) x (\d+) cm$/,'$1 × $2 cm'));return `<p class="meta line-custom"><strong>${esc(titles[field.title]??field.title)}:</strong> ${mine?`<span class="bw-raw">${esc(value)}</span>`:`<span>${esc(value)}</span>`}</p>`;}).join('')+extra;
       }
       if(this.isHouseLine?.(line))return this.houseLineHtml(line);
+      if(this.giftFor?.(line.productId))return this.giftLineHtml(line);
       if(this.signMod&&line.productId===this.signMod.SIGN_ID)return this.signMod.signLineHtml(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])),this.cartGerman());
       if(line.productId===CALENDAR_PRODUCT_ID){try{const d=this.calendarMod.decodeCalendar(Object.fromEntries((line.customText||[]).map(f=>[f.title,f.value])));return (d.line?`<p class="meta bw-raw">${esc(d.line)}</p>`:'')+d.places.map((p,i)=>`<p class="meta bw-raw">${esc(this.calendarMod.C.text[d.lang].months[i])}: ${esc(p.title)} · ${esc(p.area)}</p>`).join('');}catch{return '';}}
       if(this.ysMod?.decodeHomes && line.customText?.some(f=>f.title===this.ysMod.HOMES_CONFIG.fields.first)){
@@ -3351,6 +3423,7 @@
       this.previewPriceHeights=this.previewPriceHeights||new Map();
       for(const card of this.shadowRoot.querySelectorAll('.skeleton article[data-product]')){const height=card.querySelector('.price')?.getBoundingClientRect().height;if(height>0)this.previewPriceHeights.set(card.dataset.product,Math.max(height,this.previewPriceHeights.get(card.dataset.product)||0));}
       if(linePath()&&this.lineLoading())return;
+      this.giftAsk?.();
       const skeleton=!this.revealed&&!this.hidden?this.renderSkeleton():false;
       // Listings need no hidden second product tree while the bridge is loading.
       if(skeleton&&this.design2Installed&&this.context.mode==='shop')return;
@@ -3371,6 +3444,20 @@
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
       surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'—'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">${BW_CLOSE_SVG}</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p>${this.cart?.count&&this.context.mode!=='cart'?this.legalBox():''}<div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
+      // Gift configurators run in an iframe like My Line: while the frame is mounted, refresh only what is around it (also
+      // the error line after an unconfirmed cart answer, so the buyer's design stays).
+      const giftLive=this.shadowRoot.querySelector('.surface [data-gift-frame]');
+      if(giftLive?.giftBridge&&this.revealed&&!keep&&!giftLive.closest('.surface').hidden&&surface.content.querySelector('[data-gift-frame]')){
+        const fresh=s=>surface.content.querySelector(s),live=s=>this.shadowRoot.querySelector('.surface '+s);
+        if(fresh('.shopbar')&&live('.shopbar'))live('.shopbar').replaceWith(fresh('.shopbar'));
+        live('.native-error')?.remove();
+        if(fresh('.native-error'))giftLive.before(fresh('.native-error'));
+        if(fresh('.gift-about')&&!live('.gift-about'))giftLive.after(fresh('.gift-about'));   // the model can arrive after the frame
+        if(fresh('p.sr-only[role=status]')&&live('p.sr-only[role=status]'))live('p.sr-only[role=status]').textContent=fresh('p.sr-only[role=status]').textContent;
+        if(fresh('dialog.drawer')&&live('dialog.drawer'))live('dialog.drawer').innerHTML=fresh('dialog.drawer').innerHTML;
+        giftLive.giftRefresh?.();
+        return;
+      }
       // 16 Dec 2026: My Line runs in an iframe; a full redraw reloads it in the middle of add to cart. While its frame is mounted, refresh only the shop bar, the status line and the cart drawer.
       const mlLive=this.shadowRoot.querySelector('.surface [data-ml-frame]');
       const mlSurface=mlLive?.closest('.surface');
@@ -3433,7 +3520,7 @@
       if(open&&this.revealed)dialog.showModal();
       this.paintDrawerGoing(dialog);
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
-      void this.mountLine();this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
+      void this.mountLine();void this.mountGift?.();this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
     }
     deAssistantContext() {
       const route=this.skeletonRoute();

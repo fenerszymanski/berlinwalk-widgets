@@ -38,7 +38,7 @@ export function matchesSearch(product,query,{family,translations={}}={}) {
   const raw=normaliseSearch(query), words=searchWords(query);
   if (!words) return !raw;
   const id=product.id||'', categories=product.categoryIds||[], street=/^ys(1979)?(-framed|-canvas)?$/.test(id);
-  const house=id==='yshouse', tree=id==='berlin-tree-poster', paper=id.startsWith('np-');
+  const house=id==='yshouse'||id==='yszuhause', tree=id==='berlin-tree-poster', paper=id.startsWith('np-');
   if (/^(?:my|your|mein(?:e|en)?|dein(?:e|en)?) (?:street|strasse|haus|house|home|kiez|adresse|address)\b/.test(raw) && !categories.includes('personalised') && !street && !house) return false;
   const tags=[];
   if (product.group==='berlin-mugs'||/^mug-/.test(id)) tags.push('coffee mug mugs cup cups tasse tassen kaffeetasse kaffeetassen becher kaffeebecher');
@@ -65,6 +65,19 @@ export function matchesSearch(product,query,{family,translations={}}={}) {
   return words.split(' ').every(w=>terms.has(w)||(!exactWords.has(w)&&w.length>2&&!/^\d/.test(w)&&hay.includes(w)));
 }
 export function familyFor(data,id) {return data?.families?.find(f=>f.members.includes(id));}
+// Our Home in Berlin (22 Dec 2026) has no rows in recommendations.json. Once it is on sale it stands right after the house poster in the personalised
+// rows (after the 1928 print on the house poster's own page) and gets such a row itself; while it is not in the pool the data is returned untouched.
+export function withHomePrint(data,products) {
+  const id='yszuhause';
+  if (!products?.some(p=>p.id===id)) return data;
+  const after=(list,anchor)=>list?.flatMap(entry=>entry===anchor?[entry,id]:[entry]);
+  const families=(data?.families||[]).map(f=>{
+    const anchor=f.id==='yshouse'?'ys':'yshouse';
+    return f.similarOnly?.includes(anchor)?{...f,similar:after(f.similar,anchor),similarOnly:after(f.similarOnly,anchor)}:f;
+  });
+  const own=['ys','berlin-tree-poster','ys1979','yshouse','berlin-street-sign'];
+  return {...data,families:[...families,{id,members:[id],themes:[],eligibleMembers:[],exploreMembers:[],similar:own,hangTogether:[],explore:[],similarOnly:own}]};
+}
 export function excludedFamilies(data,family) {return new Set([family?.id,...(data?.bundleContents?.[family?.id]||[])]);}
 // The store shelf a product sits on (8 Dec 2026, Yusuf: "diğer tüm serilerin sayfalarına da bakmalıyız"): a poster series, a poster
 // collection (Everyday, Landmarks, Berlin Stories, Districts, Sets), a clothing kind, or the mugs. Older prints without a group take
@@ -173,7 +186,7 @@ export const HOME_THEMES=[
     'pr-berlin-twelve-districts shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
     `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
     steglitz-zehlendorf tempelhof-schoeneberg neukoelln treptow-koepenick marzahn-hellersdorf lichtenberg reinickendorf
-    berlin-street-sign mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
+    berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
     kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
     westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
     suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Unser Zuhause print</title></head>
+<body>
+<!-- Print drawing page: scripts/berlin-gifts-render.mjs opens it in headless Chromium and calls window.renderGift.
+     Same data.mjs, draw.mjs and core.mjs as the store preview. -->
+<script type="module">
+import {parseDetails, unsupported, utm33} from './core.mjs?v=berlin-gifts-20261222-v1';
+import {createData} from './data.mjs?v=berlin-gifts-20261222-v1';
+import {drawPoster, loadFonts} from './draw.mjs?v=berlin-gifts-20261222-v1';
+
+window.renderGift = async ({details, width, height}) => {
+  let spec;
+  try {
+    const order = parseDetails(details);
+    spec = {...order, xy: utm33(order.lat, order.lon)};
+  } catch (error) { return {error: 'DETAILS', message: error.message}; }
+  try {
+    const data = createData(), manifest = await data.manifest();
+    const bad = unsupported([spec.title, spec.subline, spec.names].join(''), manifest.glyphs);
+    if (bad.length) return {error: 'DETAILS', message: 'DETAILS_UNSUPPORTED_CHARACTERS ' + bad.join(' ')};
+    await loadFonts(new URL('draw.mjs', location.href));
+    const db = await data.mapFor(spec);
+    let buildings = [];
+    if (spec.style === 'B') {
+      for (let attempt = 1; ; attempt++) {
+        try { buildings = await data.buildingsFor(spec, {signal: AbortSignal.timeout(60000)}); break; }
+        catch (error) { if (attempt === 3) throw Error('DATA_BUILDINGS ' + error.message); await new Promise(done => setTimeout(done, attempt * 3000)); }
+      }
+      // A Kiez print without houses is never made.
+      if (!buildings.length) throw Error('DATA_NO_BUILDINGS');
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    canvas.getContext('2d', {alpha: false});
+    const hit = drawPoster(canvas, spec, db, buildings);
+    const blob = await new Promise(done => canvas.toBlob(done, 'image/png'));
+    if (!blob) throw Error('DATA_CANVAS');
+    const png = await new Promise((done, fail) => { const reader = new FileReader(); reader.onload = () => done(reader.result.split(',')[1]); reader.onerror = fail; reader.readAsDataURL(blob); });
+    return {png, buildings: buildings.length, onBuilding: spec.style === 'B' ? hit : null};
+  } catch (error) { return {error: 'DATA', message: error.message}; }
+};
+window.giftReady = true;
+</script>
+</body>
+</html>
