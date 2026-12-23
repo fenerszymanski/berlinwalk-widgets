@@ -207,9 +207,9 @@
       },
       {
         "tag": "THIS SEASON",
-        "title": "Berlin Christmas market souvenirs: what fits in your bag",
-        "href": "https://walkofberlin.com/post/berlin-christmas-market-souvenirs",
-        "img": "assets/blog-best-christmas-markets-berlin-2026.webp"
+        "title": "What to wear in Berlin in winter: wind, wet and ice",
+        "href": "https://www.walkofberlin.com/post/what-to-wear-in-berlin-in-winter",
+        "img": "assets/blog-what-to-wear-in-berlin-in-winter.webp"
       }
     ],
     "blogHref": "https://www.walkofberlin.com/blog",
@@ -343,6 +343,13 @@
         "source": "Cropped",
         "licence": "Unsplash licence",
         "url": "https://www.walkofberlin.com/post/public-toilets-in-berlin"
+      },
+      {
+        "what": "World Clock preview: the World Clock on Alexanderplatz at blue hour with snow on the ground",
+        "creator": "Lukas Beck",
+        "source": "Wikimedia Commons, cropped for the published article preview",
+        "licence": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Alexanderplatz_lub_2026-02-05_img06_Urania-Weltzeituhr.jpg"
       },
       {
         "what": "Everything else",
