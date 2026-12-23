@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grüne Woche Hall Planner</title>
+<meta name="description" content="Build your own walk through the Grüne Woche halls on a real plan of the Berlin fairground, with the clock at every stop and the cheapest ticket for your group.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .gw { border: 1px solid #cfd8c8; border-radius: 16px; overflow: hidden; background: #f6f6f0; }
+  .top { padding: 20px 20px 12px; }
+  .top h1 { font-family: 'Merriweather', Georgia, serif; font-size: 22px; line-height: 1.3; color: #123D18; }
+  .top p { font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 720px; }
+  .main { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .plan { background: #e4ead9; padding: 8px; }
+  .plan svg { display: block; width: 100%; height: auto; }
+  .side { padding: 16px 18px; }
+  .hall { cursor: pointer; outline: none; }
+  .hall path { stroke: #fff; stroke-width: 3; }
+  .hall[aria-pressed=true] path { stroke: #123D18; stroke-width: 6; }
+  .hall:focus-visible path { stroke: #0b57d0; stroke-width: 8; }
+  .name { font: 700 25px Montserrat, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: #1f2a2e; stroke: #fff; stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+  .stop { pointer-events: none; }
+  .stop circle { fill: #123D18; }
+  .stop text { font: 700 19px Montserrat, sans-serif; fill: #FFE600; text-anchor: middle; dominant-baseline: central; }
+  .off path { fill: #d3dac9; }
+  .off text { font: 600 21px Montserrat, sans-serif; fill: #414c39; text-anchor: middle; dominant-baseline: central; }
+  .walk { fill: none; stroke: #123D18; stroke-width: 7; stroke-dasharray: 4 13; stroke-linecap: round; pointer-events: none; }
+  .gate circle { fill: #fff; stroke: #123D18; stroke-width: 4; }
+  .gate.on circle { fill: #123D18; }
+  .gate text { font: 700 22px Montserrat, sans-serif; fill: #123D18; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; padding: 8px 6px 2px; }
+  .key span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+  .side fieldset { border: 0; }
+  .side legend, .side label.pick { font-size: 13px; font-weight: 700; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 12px; }
+  .days label { position: relative; }
+  .days input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .days span { display: block; text-align: center; border: 1px solid #aebba4; border-radius: 6px; background: #fff; padding: 6px 0; min-height: 44px; font-size: 11px; line-height: 1.35; }
+  .days span b { display: block; font-size: 15px; }
+  .days input:checked + span { background: #123D18; border-color: #123D18; color: #fff; }
+  .days input:focus-visible + span { outline: 3px solid #0b57d0; outline-offset: 1px; }
+  .side label.pick { display: grid; grid-template-columns: 1fr 108px; align-items: center; margin-bottom: 6px; }
+  .side select { height: 44px; border: 1px solid #aebba4; border-radius: 6px; background: #fff; color: #1f2a2e; font: 700 14px Montserrat, sans-serif; padding: 0 8px; }
+  .side select:focus-visible, .who button:focus-visible, .acts button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .who { border-top: 1px solid #d3dacd; margin-top: 4px; }
+  .who div { display: grid; grid-template-columns: 1fr 44px 26px 44px; align-items: center; font-size: 13px; border-bottom: 1px solid #d3dacd; }
+  .who button { height: 44px; border: 0; background: none; font: 700 22px Montserrat, sans-serif; color: #123D18; cursor: pointer; }
+  .who b { text-align: center; }
+  .cost { margin-top: 14px; }
+  .cost strong { display: block; font-size: 26px; color: #123D18; }
+  .cost p { font-size: 13px; line-height: 1.55; margin-top: 4px; }
+  .route { background: #123D18; color: #fff; padding: 18px 20px 20px; }
+  .route h2 { font-size: 16px; line-height: 1.45; }
+  .route ol { list-style: none; margin-top: 10px; }
+  .route li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.5; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.22); }
+  .route li b { color: #FFE600; }
+  .route .fine { font-size: 12px; line-height: 1.6; color: #dbe8d4; margin-top: 12px; }
+  .route li.late { color: #ffd0c7; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .acts button { min-height: 44px; border: 1px solid #C5E1A5; border-radius: 6px; background: none; color: #fff; font: 700 13px Montserrat, sans-serif; padding: 0 14px; cursor: pointer; }
+  .acts button[hidden] { display: none; }
+  .route a { color: #fff; }
+  @media (max-width: 680px) {
+    .main { grid-template-columns: 1fr; }
+    .top { padding: 16px 14px 10px; } .top h1 { font-size: 19px; }
+    .plan { padding: 4px; } .side { padding: 14px; } .route { padding: 16px 14px; }
+    .name { font-size: 33px; } .gate text { font-size: 28px; } .off text { font-size: 27px; } .stop text { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<div class="gw">
+  <div class="top">
+    <h1>Build your walk through Grüne Woche, hall by hall</h1>
+    <p>Tap a hall and it becomes your next stop. The clock runs with you, so you see when you reach each hall and whether the walk still fits before closing.</p>
+  </div>
+  <div class="main">
+    <div class="plan">
+      <svg id="map" viewBox="-425 -395 765 780" role="group" aria-label="Plan of the Berlin fairground halls"></svg>
+      <div class="key"><span style="--c:#e9c46a">German regions</span><span style="--c:#8ecae6">World Tour</span><span style="--c:#f4a6a0">Flowers, street food</span><span style="--c:#a7c957">Animals, farming</span></div>
+    </div>
+    <div class="side">
+      <fieldset><legend>Your day in January 2027</legend><div class="days" id="days"></div></fieldset>
+      <label class="pick" for="time">I arrive at <select id="time"></select></label>
+      <label class="pick" for="stay">In each hall I stay <select id="stay"><option value="20">20 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select></label>
+      <div class="who" id="who"></div>
+      <div class="cost" aria-live="polite"><strong id="price"></strong><p id="why"></p></div>
+    </div>
+  </div>
+  <div class="route" aria-live="polite">
+    <h2 id="sum"></h2>
+    <ol id="stops"></ol>
+    <div class="acts"><button type="button" id="short">Put my halls in the shortest order</button><button type="button" id="clear">Start again</button></div>
+    <p class="fine">Hall contents: organiser's list of 16 December 2026, subject to change. Prices: online shop prices for 2027, checked on 23 December 2026; the ticket desk charges EUR 1 more. Children under 6 are free. Reduced tickets need proof, so take a school ID. Walking time assumes a slow fair pace of 40 metres a minute in a straight line between hall centres, so add a little when it is full. Hall outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var R = '#e9c46a', T = '#8ecae6', F = '#f4a6a0', A = '#a7c957';
+  // Outlines in metres, projected from OpenStreetMap; x east, y south.
+  var H = {
+    1: [F, 'Flower Hall and garden stands', 'M-272,124L-233,73L-205,95L-145,140L-184,191Z'],
+    2: [F, 'Street food market', 'M-160,209L-122,159L-29,230L-33,235L-40,249L-49,246L-72,276Z'],
+    3: [A, 'Adventure Farm, from field to supermarket', 'M-124,113L-212,46L-174,-5L-164,3L-86,63Z'],
+    4: [T, 'Austria, France, Italy, Switzerland', 'M-100,131L-62,81L27,148L15,163L20,166L16,171L-12,199Z'],
+    5: [R, 'Baden-Württemberg, Mecklenburg-Western Pomerania, North Rhine-Westphalia, Schleswig-Holstein', 'M-142,-26L-152,-33L-147,-41L-151,-44L-142,-56L-137,-53L-106,-93L-18,-25L-64,34Z'],
+    7: [T, 'Rhineland-Palatinate, Great Britain, Hungary, Turkey, Armenia, Côte d\u2019Ivoire', 'M-21,316L-45,298L31,201L122,82L146,101Z'],
+    8: [T, 'Bulgaria, the Baltic states, Finland, Sweden', 'M163,79L137,60L205,-28L230,-9Z'],
+    10: [T, 'Portugal, southern Europe, South America', 'M237,-15L207,-32L239,-88L269,-71Z'],
+    11: [T, 'Czech Republic, Georgia, Poland, Romania', 'M297,-139L264,-146L286,-243L319,-236Z'],
+    18: [T, 'Belgium, China, Croatia, Kyrgyzstan, Morocco, Netherlands, Thailand', 'M186,-291L203,-332L295,-292L279,-259L276,-261L273,-254Z'],
+    20: [R, 'Lower Saxony, the partner state, and Thuringia', 'M177,-343L160,-302L72,-340L89,-379Z'],
+    21: [R, 'Brandenburg, Hesse, Saxony', 'M64,-312L22,-259L-40,-308L1,-363L36,-348Z'],
+    22: [R, 'Berlin, Bavaria, organic food, future food hub', 'M-30,-194L-94,-244L-54,-294L9,-244Z'],
+    23: [R, 'Saxony-Anhalt and the federal agriculture ministry', 'M-144,-179L-106,-228L-43,-178L-81,-129Z'],
+    25: [A, 'Farm animals, and the Hippologica horse show from 22 to 24 January', 'M-175,-143L-132,-127L-174,-62L-226,7L-266,-24Z'],
+    27: [A, 'Pets, repair café, wood and climate', 'M-336,-14L-412,84L-333,143L-318,124L-259,46Z']
+  };
+  var OFF = { 6: 'M-40,53L6,-7L94,60L63,101L67,105L53,124Z', 19: 'M177,-343L203,-332L186,-291L160,-302Z', 24: 'M-122,-149L-136,-131L-156,-146L-143,-178Z' };
+  var GATES = {
+    S: [-203, 243, 'South entrance', 'S Messe Süd (S3, S9)', -245, 300, 'South'],
+    N: [195, -349, 'North entrance', 'U Kaiserdamm, U Theodor-Heuss-Platz or S Messe Nord/ZOB', 215, -362, 'North'],
+    H7: [-34, 308, 'Hall 7 entrance', 'S Messe Süd (S3, S9)', -8, 345, 'Hall 7'],
+    H27: [-372, 114, 'Hall 27 entrance', 'S Messe Süd (S3, S9)', -418, 172, 'Hall 27']
+  };
+  var P = { day: 17, happy: 12, sun: 15, red: 12, redSun: 7, fam: 39 };
+  var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var tour = ['1', '25', '22', '21'], date = 19, who = { a: 2, k: 1, u: 0 };
+  var map = document.getElementById('map'), time = document.getElementById('time'), stay = document.getElementById('stay');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, at, parent, text) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; }
+  function mid(d) {
+    var p = d.match(/-?\d+,-?\d+/g).map(function (s) { return s.split(',').map(Number); }), a = 0, x = 0, y = 0;
+    p.forEach(function (q, i) { var n = p[(i + 1) % p.length], c = q[0] * n[1] - n[0] * q[1]; a += c; x += (q[0] + n[0]) * c; y += (q[1] + n[1]) * c; });
+    return [x / (3 * a), y / (3 * a)];
+  }
+  var C = {}, G = {}, gateEl = {};
+  Object.keys(OFF).forEach(function (n) { var g = el('g', { 'class': 'off' }, map), m = mid(OFF[n]); el('path', { d: OFF[n] }, g); el('text', { x: m[0], y: m[1] }, g, n); });
+  Object.keys(H).forEach(function (n) {
+    C[n] = mid(H[n][2]);
+    var g = G[n] = el('g', { 'class': 'hall', role: 'button', tabindex: '0', 'aria-label': 'Hall ' + n + ': ' + H[n][1] }, map);
+    el('path', { d: H[n][2], fill: H[n][0] }, g);
+    function flip() { var i = tour.indexOf(n); if (i < 0) tour.push(n); else tour.splice(i, 1); render(); }
+    g.addEventListener('click', flip);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+  var walk = el('path', { 'class': 'walk' }, map);
+  Object.keys(H).forEach(function (n) { el('text', { x: C[n][0], y: C[n][1], 'class': 'name' }, map, n); });
+  var marks = el('g', { 'class': 'stop' }, map);
+  Object.keys(GATES).forEach(function (k) {
+    var q = GATES[k], g = gateEl[k] = el('g', { 'class': 'gate' }, map);
+    el('circle', { cx: q[0], cy: q[1], r: 12 }, g); el('text', { x: q[4], y: q[5] }, g, q[6]);
+  });
+  [['a', 'Adults'], ['k', 'Children 6 to 13'], ['u', 'Children under 6']].forEach(function (w) {
+    var d = document.createElement('div');
+    d.innerHTML = '<span>' + w[1] + '</span><button type="button" aria-label="Fewer: ' + w[1] + '">\u2212</button><b></b><button type="button" aria-label="More: ' + w[1] + '">+</button>';
+    var b = d.querySelectorAll('button');
+    b[0].addEventListener('click', function () { who[w[0]] = Math.max(w[0] === 'a' ? 1 : 0, who[w[0]] - 1); render(); });
+    b[1].addEventListener('click', function () { who[w[0]] = Math.min(6, who[w[0]] + 1); render(); });
+    w.out = d.querySelector('b'); who['_' + w[0]] = w.out;
+    document.getElementById('who').appendChild(d);
+  });
+
+  function dist(p, q) { return Math.sqrt(Math.pow(p[0] - q[0], 2) + Math.pow(p[1] - q[1], 2)); }
+  function nearestGate(n) { return Object.keys(GATES).sort(function (p, q) { return dist(GATES[p], C[n]) - dist(GATES[q], C[n]); })[0]; }
+  // Shortest order through all chosen halls, trying every entrance (dynamic programming).
+  function order(list) {
+    var best = { len: Infinity }, n = list.length, full = (1 << n) - 1;
+    Object.keys(GATES).forEach(function (gk) {
+      var D = new Float64Array((full + 1) * n).fill(Infinity), from = new Int32Array((full + 1) * n).fill(-1), s, i, j;
+      for (i = 0; i < n; i++) D[(1 << i) * n + i] = dist(GATES[gk], C[list[i]]);
+      for (s = 1; s <= full; s++) for (i = 0; i < n; i++) {
+        var v = D[s * n + i]; if (v === Infinity) continue;
+        for (j = 0; j < n; j++) if (!(s & (1 << j))) {
+          var k = (s | (1 << j)) * n + j, w = v + dist(C[list[i]], C[list[j]]);
+          if (w < D[k]) { D[k] = w; from[k] = s * n + i; }
+        }
+      }
+      for (i = 0; i < n; i++) { var c = full * n + i; if (D[c] < best.len) { best = { len: D[c], seq: [] }; while (c >= 0) { best.seq.unshift(list[c % n]); c = from[c]; } } }
+    });
+    return best;
+  }
+  function clock(m) { m = Math.round(m); var x = m % 60; return Math.floor(m / 60) + ':' + (x < 10 ? '0' : '') + x; }
+  function eur(n) { return 'EUR\u00a0' + n; }
+  function ticket(wd, at) {
+    var sun = wd === 0, happy = wd > 0 && wd < 6 && at >= 840;
+    var one = sun ? P.sun : happy ? P.happy : P.day, kid = sun ? P.redSun : P.red;
+    var best = null;
+    for (var f = 0; f <= 3; f++) {
+      var a = Math.max(0, who.a - 2 * f), k = Math.max(0, who.k - 3 * f), sum = f * P.fam + a * one + k * kid;
+      if (!best || sum < best.sum) best = { sum: sum, f: f, a: a, k: k };
+    }
+    var parts = [], name = sun ? 'Sunday' : happy ? 'Happy Hour' : 'day';
+    if (best.f) parts.push(best.f + ' family ticket' + (best.f > 1 ? 's' : ''));
+    if (best.a) parts.push(best.a + ' ' + name + ' ticket' + (best.a > 1 ? 's' : ''));
+    if (best.k) parts.push(happy ? best.k + ' reduced or Happy Hour ticket' + (best.k > 1 ? 's' : '') : best.k + ' reduced ' + (sun ? 'Sunday ' : '') + 'ticket' + (best.k > 1 ? 's' : ''));
+    best.text = parts.join(' + '); best.sun = sun; best.happy = happy; return best;
+  }
+
+  function render() {
+    var wd = (date + 4) % 7, at = +time.value, close = date === 22 ? 1200 : 1080, list = tour; // 15 January 2027 is a Friday
+    who._a.textContent = who.a; who._k.textContent = who.k; who._u.textContent = who.u;
+    var t = ticket(wd, at), why = t.text + ', bought online.';
+    if (!t.sun && !t.happy && wd !== 6) { var late = ticket(wd, 840); if (late.sum < t.sum) why += ' Arriving at 14:00 would cost ' + eur(late.sum) + '.'; }
+    if (wd === 6) { var s = ticket(0, at); if (s.sum < t.sum) why += ' The same group pays ' + eur(s.sum) + ' on a Sunday.'; }
+    document.getElementById('price').textContent = eur(t.sum); document.getElementById('why').textContent = why;
+
+    Object.keys(H).forEach(function (n) { G[n].setAttribute('aria-pressed', list.indexOf(n) >= 0); });
+    Object.keys(GATES).forEach(function (k) { gateEl[k].setAttribute('class', 'gate'); });
+    marks.textContent = '';
+    var sum = document.getElementById('sum'), stops = document.getElementById('stops'); stops.innerHTML = '';
+    document.getElementById('short').hidden = list.length < 3; document.getElementById('clear').hidden = !list.length;
+    if (!list.length) { walk.setAttribute('d', ''); sum.textContent = 'Tap your first hall on the plan.'; return; }
+    var gk = nearestGate(list[0]), g = GATES[gk], here = g, now = at, metres = 0, ok = 0, path = 'M' + g[0] + ',' + g[1];
+    gateEl[gk].setAttribute('class', 'gate on');
+    row(clock(now), g[2] + ', from ' + g[3]);
+    list.forEach(function (n, i) {
+      var step = dist(here, C[n]); metres += step; now += step / 40; here = C[n];
+      path += 'L' + C[n][0].toFixed(0) + ',' + C[n][1].toFixed(0);
+      var m = el('g', {}, marks); el('circle', { cx: C[n][0] - 34, cy: C[n][1] - 24, r: 16 }, m); el('text', { x: C[n][0] - 34, y: C[n][1] - 23 }, m, i + 1);
+      var late = now >= close; if (!late) ok++;
+      row(clock(now), 'Hall ' + n + ': ' + H[n][1] + (late ? '. Closed by then.' : ''), late);
+      now += +stay.value;
+    });
+    walk.setAttribute('d', path);
+    var left = close - now, halls = list.length + (list.length > 1 ? ' halls' : ' hall'), km = Math.round(metres / 50) * 50;
+    sum.textContent = left >= 0 ? halls + ', about ' + km + ' metres between them. You are done at ' + clock(now) + (left >= 30 ? ', with ' + span(left) + ' to spare before closing.' : ', just before closing at ' + clock(close) + '.')
+      : 'This walk runs past closing at ' + clock(close) + '. You would reach ' + ok + ' of ' + halls + '. Drop one, stay shorter or come earlier.';
+  }
+  function span(m) { m = Math.round(m / 5) * 5; var h = Math.floor(m / 60), x = m % 60; return (h ? h + ' h' : '') + (h && x ? ' ' : '') + (x ? x + ' min' : ''); }
+  function row(a, b, late) { var li = document.createElement('li'); if (late) li.className = 'late'; li.innerHTML = '<b></b><span></span>'; li.firstChild.textContent = a; li.lastChild.textContent = b; document.getElementById('stops').appendChild(li); }
+
+  for (var d = 15; d <= 24; d++) {
+    var w = (d + 4) % 7, l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="day" value="' + d + '" aria-label="' + WD[w] + ' ' + d + ' January"' + (d === date ? ' checked' : '') + '><span>' + WD[w].slice(0, 3) + '<b>' + d + '</b></span>';
+    l.firstChild.addEventListener('change', function () { date = +this.value; render(); });
+    document.getElementById('days').appendChild(l);
+  }
+  for (var q = 600; q <= 1080; q += 30) { var o = document.createElement('option'); o.value = q; o.textContent = clock(q); if (q === 660) o.selected = true; time.appendChild(o); }
+  time.addEventListener('change', render); stay.addEventListener('change', render);
+  document.getElementById('short').addEventListener('click', function () { tour = order(tour).seq; render(); });
+  document.getElementById('clear').addEventListener('click', function () { tour = []; render(); });
+  render();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
