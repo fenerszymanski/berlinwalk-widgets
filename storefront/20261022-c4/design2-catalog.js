@@ -176,7 +176,7 @@ export const HOME_THEMES=[
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
     nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
-    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor
+    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco`),
   topic('imbiss','Spätis & snacks','Späti & Imbiss',
@@ -191,7 +191,7 @@ export const HOME_THEMES=[
     berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
     kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
     westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
-    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut
+    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut
     karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
     havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
     schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see`),

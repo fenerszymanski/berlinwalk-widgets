@@ -2,7 +2,7 @@
 // Pure functions: what a card can be filtered by, how many cards every choice leaves, the address parameters and the markup.
 // design2.js draws the list and handles the taps. The address is the only state, so a filtered list can be shared and survives Back.
 // Inside one filter the choices add up (black or blue), different filters narrow (black and Trains & buses).
-import {HOME_THEMES,HOME_TYPES,homeType,themeArtwork} from './design2-catalog.js?v=product-places-20261222-v1';
+import {HOME_THEMES,HOME_TYPES,homeType,themeArtwork} from './design2-catalog.js?v=kotti-karlshorst-digital-20261223-v1';
 
 export const FILTER_MIN_CARDS=10;
 // One choice per colour family: the lists use 33 garment colour names ("Asphalt", "RS Sport Grey"), nobody searches by those.

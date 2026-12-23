@@ -26280,5 +26280,51 @@
       }
     ],
     "wixProductId": "59f09787-bd8c-4696-b206-b0736ebbde49"
+  },
+  {
+    "id": "dl-kottbusser-tor-k-or-c",
+    "name": "Kottbusser Tor K or C Printable Poster",
+    "place": "Kottbusser Tor · The K that stayed",
+    "image": "kottbusser-tor-k-or-c-fullart.jpg",
+    "alt": "1950s travel poster style picture of the elevated station Kottbusser Tor in the evening: a huge black letter K stands on the station roof, two workers in blue overalls have carried a huge cream letter C up a ladder, a yellow train waits on the right, a fruit stall sits below, and the KOTTBUSSER TOR, BERLIN footer is at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork runs to the edges. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in the style of a 1950s travel poster. The letters on the roof and the two workers are a visual joke, and the scene is not an exact view of the station.</p><p>Place facts: <a href=\"https://www.berlin.de/kunst-und-kultur-mitte/geschichte/erinnerungskultur/gedenktafel-datenbank/id-2539_berliner-akziisemauer.pdf\">Berlin.de, Berliner Akzisemauer plaque record</a>; <a href=\"https://www.berliner-zeitung.de/article/kottbusser-tor-in-berlin-kreuzberg-was-das-kottbusser-tor-mit-cottbus-zu-tun-hat-57201\">Berliner Zeitung (dpa), 2 January 2019</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Grundriss_der_K%C3%B6nigl._Residenzst%C3%A4dte_Berlin.jpg\">Sotzmann and Nicolai, plan of Berlin, 1786, Wikimedia Commons</a>; <a href=\"https://www.stadtmuseum-cottbus.de/chronik-detail/1905.html\">Stadtmuseum Cottbus, chronicle 1905</a>; <a href=\"https://www.berliner-kurier.de/article/kottbusser-tor-in-berlin-kreuzberg-was-das-kottbusser-tor-mit-cottbus-zu-tun-hat-2138892\">Berliner Kurier (dpa), 15 February 2019</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "kottbusser-tor-k-or-c-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "kottbusser-tor-k-or-c-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "aa550c54-3314-4581-8824-a4875f2f690f"
+  },
+  {
+    "id": "dl-karlshorst-linocut",
+    "name": "Karlshorst Linocut Printable Poster",
+    "place": "Karlshorst · The trotting track",
+    "image": "karlshorst-linocut-fullart.jpg",
+    "alt": "Linocut-style print of the Karlshorst harness racing track in Berlin: a black trotter pulls a sulky with a driver across a sandy track, a long grandstand and a tall pale judges tower behind, under a brick red sky with carved cloud lines, on warm paper with a narrow margin, with the KARLSHORST, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete artwork, including its narrow paper margin, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in the style of a linocut, not an exact view of the track.</p><p>Place facts: <a href=\"https://www.berlin.de/ba-lichtenberg/ueber-den-bezirk/ortsteile/artikel.153030.php\">Bezirksamt Lichtenberg, Zeitreise Karlshorst</a>; <a href=\"https://pferdesportpark-berlin-karlshorst.de/rennbahn\">Pferdesportpark Berlin-Karlshorst, Rennbahn</a>; <a href=\"https://be.beteiligung.diplanung.de/file/11-178/ed6e3761-5cdc-44c4-b19f-713a3298462a\">Lichtenberg development plan 11-178, Trabrennbahn Karlshorst</a>; <a href=\"https://www.rbb24.de/sport/beitrag/2024/11/reitsport-trabrennbahn-karlshorst-randbebauung-senat-lichtenberg-naturschutz-spekulation-wohnraum.html\">rbb24, 8 November 2024</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "karlshorst-linocut-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "karlshorst-linocut-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "4bbffb28-ce67-4cd7-b3bd-03f30064d716"
   }
 ]
