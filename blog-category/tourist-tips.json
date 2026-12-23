@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T09:32:18.111Z",
+ "updatedAt": "2026-12-23T09:30:44.415Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "tourist-tips",
  "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
@@ -225,14 +225,14 @@
      "minutes": 7,
      "alt": "The Wały Chrobrego terrace in Szczecin with the maritime museum towers and rotunda above the steps",
      "thumb": "https://static.wixstatic.com/media/5a08a3_886e8bc6ee674074bb6a3702f5f8fcfe~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Journey planners show a direct Berlin to Szczecin train, but the railway is being rebuilt until December 2026 and part of every trip is a bus.",
+     "line": "Journey planners show a direct Berlin to Szczecin train, but the railway is still being rebuilt and part of every trip is a bus.",
      "tool": "szczecin-day-fit-map"
     },
     {
      "title": "Warnemünde to Berlin: The Honest Cruise Day Trip Math",
      "slug": "warnemunde-to-berlin",
      "path": "/post/warnemunde-to-berlin",
-     "minutes": 6,
+     "minutes": 7,
      "alt": "A large cruise ship moored at the Warnemünde cruise pier on a clear day",
      "thumb": "https://static.wixstatic.com/media/5a08a3_ef2c2e85520b4ffbb5001522d4ef84bc~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The port brochure says Berlin is about two hours from Warnemünde.",
@@ -796,7 +796,7 @@
      "tool": "berlin-landmarks-map"
     },
     {
-     "title": "Currency Exchange in Berlin: Where to Change Money (and Where Not To)",
+     "title": "Currency Exchange in Berlin: Where to Change Money (and Where Not To) in 2027",
      "slug": "currency-exchange-in-berlin",
      "path": "/post/currency-exchange-in-berlin",
      "minutes": 6,
@@ -1149,7 +1149,7 @@
      "minutes": 9,
      "alt": "",
      "thumb": "https://static.wixstatic.com/media/5a08a3_b8fef771406e4a6cb2539dfcbd3ec3ec~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Festival of Lights Berlin 2026 runs October 9–18.",
+     "line": "Festival of Lights Berlin 2026 ran from 9 to 18 October.",
      "tool": "lights-route-order"
     },
     {
@@ -1163,13 +1163,13 @@
      "tool": "basketball-worldcup-fixtures"
     },
     {
-     "title": "eSIM, SIM & Free WiFi in Berlin: What Actually Works",
+     "title": "eSIM, SIM & Free WiFi in Berlin 2027: What Actually Works",
      "slug": "esim-sim-wifi-berlin-2026",
      "path": "/post/esim-sim-wifi-berlin-2026",
      "minutes": 8,
      "alt": "Smartphone with map, three SIM cards, and Wi-Fi symbol on wooden surface. Background shows sunset over Berlin landmarks, creating a warm mood.",
      "thumb": "https://static.wixstatic.com/media/5a08a3_e9eb5967ffe2422cbbd8bc5608523d78~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A Berlin guide's honest 2026 breakdown of travel eSIMs (Airalo, Saily, Holafly, Nomad), German prepaid SIMs (Aldi Talk, Lidl Connect, Vodafone CallYa), and free public WiFi (BVG, Freifunk)."
+     "line": "A Berlin guide's honest 2027 breakdown of travel eSIMs (Airalo, Saily, Holafly, Nomad), German prepaid SIMs (Aldi Talk, Lidl Connect, Vodafone CallYa), and free public WiFi (BVG, Freifunk)."
     },
     {
      "title": "Luggage Storage in Berlin: Hauptbahnhof, Airport, Lockers, and Apps",
@@ -1570,7 +1570,7 @@
      "title": "Open Monument Day Berlin: How to Choose and Book the Hidden Sites",
      "slug": "open-monument-day-berlin-2026",
      "path": "/post/open-monument-day-berlin-2026",
-     "minutes": 4,
+     "minutes": 5,
      "alt": "Interior view of ICC Berlin during a previous Open Monument Day",
      "thumb": "https://static.wixstatic.com/media/5a08a3_8a02c52f847249fc8ff5e8e289f3d08f~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Use Berlin's Open Monument Day 2026 programme without criss-crossing the city: one priority site, one local back-up and live access checks.",
@@ -1814,13 +1814,13 @@
      "tool": "pharmacy-in-berlin-helper"
     },
     {
-     "title": "Berlin Public Holidays 2026: What Tourists Need to Know",
+     "title": "Berlin Public Holidays 2027: What Tourists Need to Know",
      "slug": "berlin-public-holidays-2026",
      "path": "/post/berlin-public-holidays-2026",
      "minutes": 7,
      "alt": "Berlin skyline with cathedral and TV tower, German flag waving, a river boat below, and pink blossoms in the foreground",
      "thumb": "https://static.wixstatic.com/media/5a08a3_fd39177ba4ab4339808a13256579016b~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A practical tourist guide to Berlin public holidays in 2026, including exact dates, shop closures, museum hours, transport, food backups and what to do instead.",
+     "line": "A practical tourist guide to Berlin public holidays in 2027, including exact dates, shop closures, museum hours, transport, food backups and what to do instead.",
      "tool": "berlin-public-holiday-checker"
     },
     {
@@ -1834,13 +1834,13 @@
      "tool": "berlin-taxi-uber-cost-checker"
     },
     {
-     "title": "Berlin City Tax: What Tourists Pay on Hotels",
+     "title": "Berlin City Tax: What Tourists Pay on Hotels in 2027",
      "slug": "berlin-city-tax",
      "path": "/post/berlin-city-tax",
      "minutes": 6,
      "alt": "",
      "thumb": "https://static.wixstatic.com/media/nsplsh_36372d734f69376d56496b~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A clear tourist guide to Berlin City Tax in 2026: how the 7.5% accommodation tax works, when you pay it, what is excluded, and how to estimate it before check-in.",
+     "line": "A clear tourist guide to Berlin City Tax in 2027: how the 7.5% accommodation tax works, when you pay it, what is excluded, and how to estimate it before check-in.",
      "tool": "berlin-city-tax-calculator"
     },
     {
@@ -1904,13 +1904,13 @@
      "tool": "berlin-shopping-areas"
     },
     {
-     "title": "Is Berlin Expensive? A Realistic Berlin Daily Budget",
+     "title": "Is Berlin Expensive in 2027? A Realistic Berlin Daily Budget",
      "slug": "is-berlin-expensive-a-realistic-daily-budget-for-2026-tourists",
      "path": "/post/is-berlin-expensive-a-realistic-daily-budget-for-2026-tourists",
-     "minutes": 7,
+     "minutes": 8,
      "alt": "A yellow double-decker bus passes in front of the Victory Column statue against a clear blue sky, creating a dynamic urban scene.",
      "thumb": "https://static.wixstatic.com/media/5a08a3_8809f031a67b4b39b675f5c01db0de67~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Is Berlin expensive in 2026? Berlin is cheaper than Paris or London, but not cheap.",
+     "line": "Is Berlin expensive in 2027? Berlin is cheaper than Paris or London, but not cheap.",
      "tool": "berlin-daily-budget"
     },
     {
@@ -1943,13 +1943,13 @@
      "tool": "best-month-to-visit-berlin"
     },
     {
-     "title": "Is Berlin Safe to Visit? A Local Guide for Tourists",
+     "title": "Is Berlin Safe to Visit in 2027? A Local Guide for Tourists",
      "slug": "is-berlin-safe-to-visit-an-honest-2026-guide",
      "path": "/post/is-berlin-safe-to-visit-an-honest-2026-guide",
      "minutes": 6,
      "alt": "Close-up of a blue police car light flashing in a dark, blurred city setting, creating an urgent and alert mood.",
      "thumb": "https://static.wixstatic.com/media/nsplsh_ffb1ec9813cd4020af4d7db72a40b3bc~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Is Berlin safe to visit in 2026? Yes. This local guide shows tourists what actually matters in Berlin: safer areas, common scams, public transport at night, and when to be careful.",
+     "line": "Is Berlin safe to visit in 2027? Yes. This local guide shows tourists what actually matters in Berlin: safer areas, common scams, public transport at night, and when to be careful.",
      "tool": "berlin-safety"
     },
     {
@@ -2160,7 +2160,7 @@
      "tool": "berlin-free-things-to-do"
     },
     {
-     "title": "Which Berlin Museums Are Actually Free?",
+     "title": "Which Berlin Museums Are Actually Free in 2027?",
      "slug": "which-berlin-museums-are-free-2026",
      "path": "/post/which-berlin-museums-are-free-2026",
      "minutes": 8,
@@ -2310,7 +2310,7 @@
      "title": "Musikfest Berlin: Which Concert Venue Fits Your Berlin Day?",
      "slug": "musikfest-berlin-2026",
      "path": "/post/musikfest-berlin-2026",
-     "minutes": 3,
+     "minutes": 4,
      "alt": "The Philharmonie Berlin in the evening light",
      "thumb": "https://static.wixstatic.com/media/5a08a3_6f2acf6aec2b49c18727bd3e2e3e4ea9~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Plan a Musikfest Berlin concert day around the venue, your energy and a sensible route through Berlin."
@@ -2479,7 +2479,7 @@
      "title": "Is the Pergamon Museum Closed? What Every Tourist Needs to Know",
      "slug": "is-the-pergamon-museum-closed-what-every-tourist-needs-to-know-in-2026",
      "path": "/post/is-the-pergamon-museum-closed-what-every-tourist-needs-to-know-in-2026",
-     "minutes": 4,
+     "minutes": 5,
      "alt": "Ancient mosaic of a striding lion in beige and orange on a blue brick background. Decorative patterns above. Historic and vibrant.",
      "thumb": "https://static.wixstatic.com/media/5a08a3_6cde1d163a1e499b882d8c86fe340505~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The Pergamon Museum in Berlin is closed for renovation until 4 June 2027.",
@@ -2498,7 +2498,7 @@
      "title": "Berlin Alte Nationalgalerie: The Greek Temple on Museum Island That Almost Disappeared",
      "slug": "alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
      "path": "/post/alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
-     "minutes": 9,
+     "minutes": 10,
      "alt": "Alte Nationalgalerie on Museum Island in Berlin with columns, staircase and equestrian statue",
      "thumb": "https://static.wixstatic.com/media/5a08a3_cb3e095918d94d2fa11269a6e3c9b26c~mv2.jpeg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "A practical guide to the Alte Nationalgalerie on Museum Island: temple architecture, Caspar David Friedrich, Impressionism, war damage and 2026 visit notes.",
@@ -2518,7 +2518,7 @@
      "title": "Do I Need to Speak German to Visit Berlin?",
      "slug": "do-i-need-to-speak-german-to-visit-berlin",
      "path": "/post/do-i-need-to-speak-german-to-visit-berlin",
-     "minutes": 7,
+     "minutes": 8,
      "alt": "German flag",
      "thumb": "https://static.wixstatic.com/media/nsplsh_6089bf67e4254a9783abce42273c94a8~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Do you need to speak German in Berlin? A local guide explains where English works, where it gets harder, and the key German phrases tourists should know."
@@ -2958,7 +2958,7 @@
      "title": "Berlin Weekly Markets: Which One Is Open on the Day You Are Free",
      "slug": "berlin-weekly-markets",
      "path": "/post/berlin-weekly-markets",
-     "minutes": 6,
+     "minutes": 7,
      "alt": "A fruit and vegetable stall under a red and white striped canopy at Winterfeldtplatz market in Berlin",
      "thumb": "https://static.wixstatic.com/media/5a08a3_d77bfcd37ddb4788a623fb490bc5c077~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Berlin does not have one market you can turn up to whenever you like.",
@@ -3164,7 +3164,7 @@
      "title": "Berlin in the Evening: What Is Still Open After the Museums Close",
      "slug": "berlin-in-the-evening",
      "path": "/post/berlin-in-the-evening",
-     "minutes": 7,
+     "minutes": 8,
      "alt": "Berlin Cathedral floodlit above the Spree at blue hour, with a boat passing and the embankment lit along Museum Island",
      "thumb": "https://static.wixstatic.com/media/5a08a3_d63dc2cd24cf4b579a376714ce5fb5fd~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Almost every ticketed sight in central Berlin shuts between 17:00 and 18:30.",

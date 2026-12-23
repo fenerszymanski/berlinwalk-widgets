@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-23T04:33:59.338Z",
+  "updatedAt": "2026-12-23T09:30:41.135Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 510,
-  "toolsTotal": 425,
+  "totalPosts": 511,
+  "toolsTotal": 426,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -921,7 +921,7 @@
           "categorySlug": "tour-route",
           "topic": "route-stories",
           "topicLabel": "Tour Route Stories",
-          "readTime": "9 min read",
+          "readTime": "10 min read",
           "publishedDate": "2026-03-03T18:28:48.688Z",
           "image": "https://static.wixstatic.com/media/nsplsh_f660b91f062648b8b5e991eea2e9b53e~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/a%20group%20of%20people%20standing%20in%20front%20of%20a%20tall%20building.jpg",
           "thumb": "https://static.wixstatic.com/media/nsplsh_f660b91f062648b8b5e991eea2e9b53e~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/a%20group%20of%20people%20standing%20in%20front%20of%20a%20tall%20building.jpg",
@@ -1023,7 +1023,7 @@
           "categorySlug": "tourist-tips",
           "topic": "route-stories",
           "topicLabel": "Tour Route Stories",
-          "readTime": "3 min read",
+          "readTime": "4 min read",
           "publishedDate": "2026-08-02T12:01:58.368Z",
           "image": "https://static.wixstatic.com/media/5a08a3_6f2acf6aec2b49c18727bd3e2e3e4ea9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-philharmonie-cover.jpg",
           "thumb": "https://static.wixstatic.com/media/5a08a3_6f2acf6aec2b49c18727bd3e2e3e4ea9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-philharmonie-cover.jpg",
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Grüne Woche Berlin: Which Day, Which Halls and Which Ticket Is Worth It",
+      "slug": "gruene-woche-berlin",
+      "path": "/post/gruene-woche-berlin",
+      "url": "https://www.berlinwalk.com/post/gruene-woche-berlin",
+      "excerpt": "Grüne Woche Berlin, 15 to 24 January 2027: the calm hours, the halls worth your time, the cheapest ticket for your group and how to get there.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "7 min read",
+      "publishedDate": "2026-12-23T09:28:57.897Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_7924713eaa20439391949c2bda9d8217~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tierhalle-horned-cow.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_7924713eaa20439391949c2bda9d8217~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tierhalle-horned-cow.jpg",
+      "alt": "Close-up of a brown and white horned cow with a yellow ear tag, standing on hay in a metal pen in the animal hall.",
+      "relatedToolSlug": "gruene-woche-hall-planner"
+    },
+    {
       "title": "Berlinale Tickets: How to See a Festival Film Without a Badge",
       "slug": "berlinale-tickets",
       "path": "/post/berlinale-tickets",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_fec6ce35919446f98f3516236ecd32c3~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-saw-fir-trees.jpg",
       "alt": "A gloved hand holding a bow saw in front of a row of young fir trees dusted with snow",
       "relatedToolSlug": "christmas-tree-pickup-map"
-    },
-    {
-      "title": "Tempelhofer Feld Walk: The Airport Relics Still Standing on the Field",
-      "slug": "tempelhofer-feld-walk",
-      "path": "/post/tempelhofer-feld-walk",
-      "url": "https://www.berlinwalk.com/post/tempelhofer-feld-walk",
-      "excerpt": "Most people walk a runway and turn round. The old airport left a radio beacon, a fire brigade plane, a balloon hall and a firing range on Tempelhofer Feld. Here is where they stand and how to fit them into a short winter afternoon.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "first-day",
-      "topicLabel": "First Day in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-12T09:58:19.511Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_eaca6852925047f2a899b76f4519e09d~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/02-terminal-radar-from-taxiway.jpg",
-      "alt": "A cyclist in a red jacket riding across the old taxiway at sunset, with the white radar tower and the long terminal building of Tempelhof Airport behind him",
-      "relatedToolSlug": "tempelhof-relic-walk"
     }
   ]
 }

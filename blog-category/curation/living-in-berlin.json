@@ -617,6 +617,12 @@
       "gloss": "The side wing behind the front house. In a listing it is SF, and the Mietspiegel 2026 checklist counts a flat in a side wing or cross building of a dense block as a minus.",
       "termCta": "How much sun your window gets",
       "tool": "berlin-courtyard-light-check"
+    },
+    "gruene-woche-berlin": {
+      "shelf": "draussen",
+      "figure": "14:00",
+      "line": "on a weekday is when the Gr&uuml;ne Woche ticket drops from 17 to 12 euros, and four hours are enough for four halls.",
+      "tool": "gruene-woche-hall-planner"
     }
   }
 }
