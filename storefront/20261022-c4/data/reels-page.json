@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-24T06:09:03.000Z",
+ "updated": "2026-12-24T17:09:07.000Z",
  "reels": [
+  {
+   "id": "berlin-damm-streets",
+   "title": "Berlin has almost a hundred streets that end in Damm, and hardly any of them is a dam.",
+   "date": "2026-12-24T17:09:07.000Z",
+   "credits": "berlin-damm-streets",
+   "products": [
+    "hoodie-tempelhof-sf500",
+    "ed-print-28-kudamm",
+    "pr-mehringplatz"
+   ],
+   "cover": "reels/berlin-damm-streets.webp"
+  },
   {
    "id": "building-decoder-09-hydrant-sign",
    "title": "This small sign with an H hangs all over Berlin, and its numbers point to a hydrant hidden under your feet.",
@@ -133,18 +145,6 @@
     "yshouse"
    ],
    "cover": "reels/name-check-09-gleisdreieck.webp"
-  },
-  {
-   "id": "passierschein-1963",
-   "title": "In August 1961, Berlin was sealed off overnight.",
-   "date": "2026-12-17T06:09:07.000Z",
-   "credits": "passierschein-1963",
-   "products": [
-    "ys1979",
-    "pr-berliner-mauer-cyclist",
-    "hoodie-berlin-east-west-sf500"
-   ],
-   "cover": "reels/passierschein-1963.webp"
   }
  ]
 }
