@@ -83,7 +83,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
       id: `${family}-payment-returns`,
       label: 'Zahlung & Widerruf',
       answerDe:
-        'Zahlung per Karte, PayPal oder Klarna; Versand nach Deutschland ist kostenlos. Physische personalisierte Drucke haben kein 14-tägiges Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB), fehlerhafte Drucke werden kostenlos ersetzt. Bei digitalen Dateien gilt das 14-tägige Widerrufsrecht bis zur Bereitstellung.',
+        'Zahlung per Karte, PayPal oder Klarna; Versand nach Deutschland ist kostenlos. Physische personalisierte Drucke haben kein 14-tägiges Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB), fehlerhafte Drucke werden kostenlos ersetzt. Bei digitalen Dateien bleibt das 14-tägige Widerrufsrecht für Verbraucher bestehen.',
     },
   ];
 

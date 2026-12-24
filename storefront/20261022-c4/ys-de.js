@@ -180,6 +180,11 @@ const TEXT = new Map(Object.entries({
   "Any home, yours now or from years ago.": "Jedes Zuhause, heute oder von früher.",
   "The preview is free.": "Die Vorschau ist kostenlos.",
   'Tap your place to put it on the poster:': 'Tippe auf deinen Ort, um ihn aufs Poster zu setzen:', 'Tap your place…': 'Tippe auf deinen Ort…',
+  'Berlin has this street more than once. Tap your district:': 'Diese Straße gibt es in Berlin mehrmals. Tippe auf deinen Ortsteil:',
+  'I could not find that house number. Add the district or postcode, for example Berliner Straße 10, Pankow.': 'Diese Hausnummer finde ich nicht. Schreib den Ortsteil oder die Postleitzahl dazu, zum Beispiel Berliner Straße 10, Pankow.',
+  'I can only make this print for addresses in Berlin.': 'Diesen Druck gibt es nur für Adressen in Berlin.',
+  'There is no 1928 photograph of this spot. Try a place nearby.': 'Von hier gibt es kein Luftbild von 1928. Versuche einen Ort in der Nähe.',
+  'Cross moved. Undo': 'Kreuz verschoben. Rückgängig',
   'Matching places': 'Passende Orte', 'Keep typing (at least 3 letters).': 'Schreib weiter (mindestens 3 Buchstaben).',
   'Nothing found in Berlin. Check the spelling, or try the street name with a house number.': 'In Berlin nichts gefunden. Prüfe die Schreibweise oder versuche es mit Straße und Hausnummer.',
   'The address search did not answer. Try again in a moment.': 'Die Adresssuche antwortet gerade nicht. Versuche es gleich noch einmal.',
@@ -271,6 +276,9 @@ const POSTER_TEXT = new Map(Object.entries({
   'The poster ships free to Germany, the other EU countries and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. Frame not included.': 'Das Poster wird kostenlos nach Deutschland, in die anderen EU-Länder und in die USA versandt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. Im Checkout siehst du die Zeit für dein Land. Ohne Rahmen.'
 }));
 const PATTERNS = [
+  [/^Up to (\d+) characters\. Leave it empty for no text on the print\.$/, 'Höchstens $1 Zeichen. Leer lassen, wenn kein Text auf den Druck soll.'],
+  [/^Number (\d{1,3}[a-z]?) is not in today's address register\. Tap the nearest one, then tap the photo to move the cross:$/, 'Die Nummer $1 steht nicht im heutigen Adressverzeichnis. Tippe auf die nächste, danach kannst du das Kreuz auf dem Foto verschieben:'],
+  [/^(.+) is called (.+) today\. Tap your place:$/, '$1 heißt heute $2. Tippe auf deinen Ort:'],
   [/^Available sizes: (.+)\.$/, 'Verfügbare Größen: $1.'],
   [/^Paper: (.+)\.$/, 'Papier: $1.'],
   [/^Available papers: (.+)\. Choose a size in the menu to see its available papers\.$/, 'Verfügbare Papiere: $1. Wähle im Menü eine Größe, um die dafür verfügbaren Papiere zu sehen.'],
@@ -657,7 +665,9 @@ const MOUNTED_TEXT = {
   "Acrylic glass print front": "Acrylglas-Druck von vorn",
   "Acrylic glass print with a 4 mm edge": "Acrylglas-Druck mit 4 mm Kante",
   "Your Berlin Street in 1928, Alu-Dibond print": "Deine Berliner Straße um 1928, Alu-Dibond-Druck",
-  "Your Berlin Street in 1928, Acrylic glass print": "Deine Berliner Straße um 1928, Acrylglas-Druck"
+  "Your Berlin Street in 1928, Alu-Dibond Print": "Deine Berliner Straße um 1928, Alu-Dibond-Druck",
+  "Your Berlin Street in 1928, Acrylic glass print": "Deine Berliner Straße um 1928, Acrylglas-Druck",
+  "Your Berlin Street in 1928, Acrylic Glass Print": "Deine Berliner Straße um 1928, Acrylglas-Druck"
 };
 for(const [en,de] of Object.entries(MOUNTED_TEXT)){TEXT.set(en,de);ATTRS.set(en,de);}
 PATTERNS.unshift([/^(?:Framed print|Canvas print|Alu-Dibond print|Acrylic glass print|30 x 40 cm|45 x 60 cm) · .*(?:frame|paper|€|cm).*$/, value=>value.split(' · ').map(part=>TEXT.get(part)||part).join(' · ')]);

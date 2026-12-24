@@ -8,10 +8,10 @@ export function shareSuccessful(load) {
   });
 }
 
-// 30 Nov 2026 (all-pages2 start): the three attempts get growing time limits (4.5 s, 9 s, 18 s) instead of three times 4.5 s. A 100 KB file behind a jammed or slow line
+// 30 Nov 2026 (all-pages2 start): the three attempts get growing time limits (4.5 s, 9 s, 18 s; since 24 Dec 2026 15 s, 20 s, 30 s: at 1.6 Mbit/s the first two were still cut off and the bytes thrown away) instead of three times 4.5 s. A 100 KB file behind a jammed or slow line
 // (measured: presentation.json aborted three times at 4 Mbit/s) is a slow answer, not a failure, and the aborted bytes were thrown away each time. The limit counts the whole
 // read, body included. A final failure that is only slowness or a lost connection carries `transient = true`; a 4xx (not 408/429) or text that is not JSON never does.
-const ATTEMPT_LIMITS = [4500, 9000, 18000];
+const ATTEMPT_LIMITS = [15000, 20000, 30000];
 export async function readStoreJson(url, options = {}, prefetched) {
   for (let attempt = 0; attempt < 3; attempt++) {
     let status;

@@ -98,6 +98,7 @@ h2>.sk-heading{width:55%}
 .ys-wm{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Cg transform='rotate(-22 150 75)' font-family='Arial,Helvetica,sans-serif' font-size='15' font-weight='700' letter-spacing='2' text-anchor='middle'%3E%3Ctext x='150' y='80' fill='%23000' fill-opacity='.28' transform='translate(1 1)'%3EPREVIEW %C2%B7 walkofberlin.com%3C/text%3E%3Ctext x='150' y='80' fill='%23fff' fill-opacity='.55'%3EPREVIEW %C2%B7 walkofberlin.com%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--u)*430) auto repeat}
 .ys-status{position:absolute;inset:auto 8px 8px 8px;background:rgba(250,250,245,.94);color:var(--green);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;pointer-events:none}
 .ys-status[hidden]{display:none}
+.ys-undo{position:absolute;z-index:4;left:50%;bottom:19%;transform:translateX(-50%);min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--green,#123d18);color:#fff;font:600 13px/1.2 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 4px 14px #0004;cursor:pointer}.ys-undo[hidden]{display:none}
 /* The words are SVG text on the same grid (viewBox 1800 x 2400), so every baseline sits where make_print.py puts it. Like the generator: no kerning, no ligatures. */
 .ys-type{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ys-type text{text-anchor:middle;font-kerning:none;font-variant-ligatures:none;text-rendering:geometricPrecision}
@@ -1335,7 +1336,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2][data-bw-pdp="c"]) .ys-search input{min-height:42px;border-radius:4px;border:1px solid #8A9486;padding:7px 12px;font-size:15px}
 :host([design2][data-bw-pdp="c"]) .ys-search .outline{min-height:42px;border-radius:4px}
 :host([design2][data-bw-pdp="c"]) .ys-searchform{gap:5px}
-:host([design2][data-bw-pdp="c"]) .ys-searchform .ys-note{font-size:12px;min-height:16px;line-height:1.5;margin:6px 0 2px}
+:host([design2][data-bw-pdp="c"]) .ys-searchform .ys-note{font-size:14px;min-height:16px;line-height:1.5;margin:6px 0 2px}
 :host([design2][data-bw-pdp="c"]) .ys-form{gap:0;margin-bottom:0}
 :host([design2][data-bw-pdp="c"]) .bw-more-options{border-top:1px solid #E2E2DA;border-bottom:1px solid #E2E2DA;margin:2px 0 8px}
 :host([design2][data-bw-pdp="c"]) .bw-more-options > summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:8px 4px;font:600 14px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}
@@ -2824,4 +2825,20 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  .ci-page .ci-chart .ci-compare tr>:is(th,td){padding:12px 8px;font-size:clamp(12px,3.55vw,14px)}
  .ci-compare td>span{gap:.4em}
  .ci-compare td svg{width:1.2em;height:1.2em}
+}
+
+/* 24 Dec 2026, before the GMX/WEB.DE ad (readers 55+): larger small print on the 1928 path and in the cart, bigger tap targets, a lower checkout bar on short phones */
+.cart-mode .cart-line .meta{font-size:14px}
+.cart-mode .checkout-note,.cart-mode.mobile-cart-checkout .checkout-note{font-size:13px}
+.ys-layout .ys-why{font-size:14px}
+.ys-layout .ys-hint{font-size:13px}
+.ys-layout .ys-search input,.ys-layout .ys-search .outline{min-height:46px}
+.ys-layout select{min-height:44px}
+.line-image{position:relative}
+.line-sample{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:rgba(250,250,245,.92);color:#2B3128;font-size:11px;line-height:1.3;text-align:center}
+.cart-phone-note{display:none}
+/* The fixed phone bar covered 40 % of an iPhone screen: it keeps the consent line and the button; the notes stand under the total instead. */
+@media(max-width:740px){
+  .cart-mode.mobile-cart-checkout .cart-phone-note{display:block;margin-top:12px}
+  .cart-mode.mobile-cart-checkout .checkout-area .checkout-note,.cart-mode.mobile-cart-checkout .checkout-area>a:not(.primary){display:none}
 }

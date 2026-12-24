@@ -1,10 +1,10 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=store-notes-20261224-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=berlin-1920s-20261224-v3';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=store-notes-20261224-v1';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=berlin-1920s-20261224-v3';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -15,7 +15,7 @@ import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzz
 // drawn, not typed. Neither Wobby nor Arial has the U+2197 glyph, so a browser without a fallback font showed a boxed "?" after every label.
 const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
-import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=store-notes-20261224-v1';
+import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v1';
 import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
 const OPTION_TITLES_DE=Object.freeze({Size:'Größe',Color:'Farbe',Paper:'Papier',Frame:'Rahmen',Format:'Format'}),OPTION_VALUES_DE=Object.freeze({
  Color:{'Ceramic Red':'Rot','Ceramic Yellow':'Gelb','Ceramic Green':'Grün','Ceramic Blue':'Blau','Ceramic Pink':'Rosa','Ceramic Black':'Schwarz'},
@@ -2753,7 +2753,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   if(plainEl&&at==='.surface '&&!plainEl.bwCardWatch&&typeof MutationObserver==='function'){plainEl.bwCardWatch=new MutationObserver(()=>this.bwSyncDeliveryCard());plainEl.bwCardWatch.observe(plainEl,{childList:true,characterData:true,subtree:true});}
   const plainNote=delBody?.querySelector('.bw-plain-delivery');
   if(plainNote){
-   plainNote.hidden=!plain||(!strong&&!rwDig)||Array.from(delBody.querySelectorAll('p:not(.bw-plain-delivery)')).some(node=>node.textContent.trim()===plain);
+   plainNote.hidden=!plain||Boolean(strong)||!rwDig||Array.from(delBody.querySelectorAll('p:not(.bw-plain-delivery)')).some(node=>node.textContent.trim()===plain);
    if(plainNote.textContent!==plain)plainNote.textContent=plain;
   }
   const isYs=!!root.querySelector(at+'.ys-layout');

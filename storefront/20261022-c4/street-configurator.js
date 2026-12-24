@@ -1,6 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-paper-ladder-20261221-v1';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v1';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
+import {findHouse, houseNote, outsideBerlin, renamed} from './address-register.js?v=ys-ad-20261224-v1';   // 24 Dec 2026: exact house numbers from Berlin's address register
 import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
@@ -808,7 +809,7 @@ const captionFor = (state, live) => live && ysLayout(state)==='1928-only' ? 'You
 // Everything the print needs except the buyer's "yes, I see the 1928 photo": the add buttons are live from here on (25 Oct 2026).
 export function readyToCheck(state) {
   if(isHomes(state))return homesReady(state);
-  return Number.isFinite(state.lat) && Number.isFinite(state.lon) && inBerlin(state.lat, state.lon) && clean(state.address, 80).length > 0 &&
+  return Number.isFinite(state.lat) && Number.isFinite(state.lon) && inBerlin(state.lat, state.lon) && state.noPhoto !== true && clean(state.address, 80).length > 0 &&
     clean(state.title, 24).length > 0 && clean(state.area, 30).length > 0;
 }
 // The cart request itself still needs that yes, given once per spot in the confirm panel the add buttons open.
@@ -855,6 +856,7 @@ const trustItems = kind => TRUST[kind].map(([icon, text]) => `<li>${TRUST_ICON[i
 export const trustHtml = (secure = false, cls = '') => ['poster', 'digital'].map(kind => `<ul class="ys-trust ${cls}" data-ys-legal="${kind}" ${kind === 'digital' ? 'hidden' : ''} aria-label="Why you can buy with confidence">${trustItems(kind)}${secure ? `<li>${TRUST_ICON.lock}<span>Secure checkout</span></li>` : ''}</ul>`).join('');
 // The line under the search box reads as a hint until a search runs (it keeps one line of height, so nothing below it moves).
 const SEARCH_HINT = 'Any home, yours now or from years ago. The preview is free.';
+const NO_PHOTO_SHORT = 'There is no 1928 photograph of this spot. Try a place nearby.', NO_PHOTO_LONG = 'The 1928 survey did not reach that spot, so I cannot print it. Try a place nearby, or tap the photo to move the cross.';
 const SEARCH_HINT_HTML = 'Any home, yours now or from years ago. <span class="ys-note-free">The preview is free.</span>';
 // Yusuf, 25 Oct 2026: only 4 of the first 174 previews got past the old "I can see the 1928 photo" checkbox, which kept the add button grey two
 // screens below the poster. Now an add button sits right under the poster and both add buttons are live; tapping one asks the same question
@@ -1049,6 +1051,7 @@ export function mountConfigurator(host, state, api) {
             <span class="ys-wm" aria-hidden="true"></span>
             <span class="ys-status" data-ys="status-today" role="status" hidden></span>
           </div>
+          <button type="button" class="ys-undo" data-ys="undo" hidden>Cross moved. Undo</button>
           <svg class="ys-type ys-type-classic" viewBox="0 0 ${GRID.w} ${GRID.h}" role="group" aria-label="Text on the print">
             <text class="ys-cap ys-cap-1928" x="${TX.cx + TX.track1928 / 2}" y="${TX.cap1928}">1928</text>
             <text class="ys-cap ys-cap-today" x="${TX.cx + TX.trackToday / 2}" y="${TX.capToday}">${new URLSearchParams(location.search).get('lang')==='de'?'HEUTE':'TODAY'}</text>
@@ -1122,7 +1125,7 @@ export function mountConfigurator(host, state, api) {
       <div class="ys-fields" data-ys="fields" ${state.lat ? '' : 'hidden'}>
         <div class="ys-row"><label>Title on the print<input data-ys="title" maxlength="${L.title}" autocapitalize="characters" value="${esc(state.title || '')}"></label><label>Area line<input data-ys="area" maxlength="${L.area}" value="${esc(state.area || '')}"></label></div>
         <label>Your words on the print (optional)<input data-ys="line" maxlength="${L.line}" value="${esc(state.line || '')}"></label>
-        <p class="ys-hint" data-ys="linehint">Leave it empty for no text on the print.</p>
+        <p class="ys-hint" data-ys="linehint">Up to ${L.line} characters. Leave it empty for no text on the print.</p>
         <p class="ys-hint">The house number is never printed.</p>
       </div>
       <div class="ys-format ys-format-top" data-ys="format" ${api.digital||api.framed||api.canvas||api.aluminium||api.acrylic ? '' : 'hidden'}>
@@ -1190,7 +1193,7 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-poster-only]').forEach(el=>el.hidden=mounted||ysDigital(state));
     const multi=host.querySelector('[data-ys-multi]');if(multi)multi.hidden=mounted;
     const multiLine=host.querySelector('[data-ys-multi-line]');if(multiLine)multiLine.hidden=mounted;   // the line under the add button follows the box (1 Dec 2026)
-    $('mail').hidden=mounted||!state.lat;
+    $('mail').hidden=mounted||!state.lat||state.noPhoto===true;
     const gift=host.querySelector('[data-ys-gift]');if(gift)gift.hidden=mounted;
     const root=host.getRootNode();
     root.querySelectorAll('[data-ys-mounted-spec]').forEach(el=>{el.hidden=!mounted;el.textContent=framed?FRAMED_SPEC:alu?ALUMINIUM_SPEC:acr?ACRYLIC_SPEC:CANVAS_SPEC;});
@@ -1375,8 +1378,8 @@ export function mountConfigurator(host, state, api) {
     const ready = readyToCheck(state), off = !ready || api.busy() || (ysMounted(state)&&!Number.isFinite(currentPrice(state)));
     const b = host.getRootNode().querySelector?.('[data-ys-add]'); if (b) b.disabled = off;
     host.querySelector('[data-ys-quickadd]').disabled = off; $('quick').hidden = !state.lat;
-    host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; });
-    const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
+    host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; y.hidden = state.noPhoto === true; });
+    const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : state.noPhoto === true ? NO_PHOTO_LONG : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
     paintConfirm();
     api.copyRow?.paint();
   };
@@ -1398,12 +1401,31 @@ export function mountConfigurator(host, state, api) {
     state.addFile = false;
     state.copyIntent = null;
   }
+  // The survey ends at the far eastern edge of Berlin: there the archive answers with a white picture. Measured on the picture itself (24 Dec 2026),
+  // so the buyer reads it at once instead of a blank print that could still go into the cart.
+  function whiteShare() {
+    const data = rawPhotos.get('archive')?.data; if (!data) return 0;
+    let white = 0, all = 0;
+    for (let p = 0; p < data.length; p += 28) { all++; if (data[p + 3] < 10 || (data[p] >= 250 && data[p + 1] >= 250 && data[p + 2] >= 250)) white++; }
+    return all ? white / all : 0;
+  }
+  function noPhotoHere() {
+    state.blank = true; state.noPhoto = true; state.seen = false;
+    $('mail').hidden = true; setStatus(NO_PHOTO_SHORT);
+    paintShare(); resetPosterOffer(); paintVariant(); eraRefresh(); refreshButton();
+  }
+  function checkSurvey() {
+    state.white = whiteShare();
+    if (state.white >= .6) { if (!state.noPhoto) api.track?.('blank'); noPhotoHere(); }
+  }
   function showPoint(fresh) {
     if (!state.lat) return;
     eraCheckSpot();
     $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false;
+    if (fresh || state.noPhoto) state.noPhoto = false;   // measured again below for every spot
     $('mail').hidden = ysMounted(state);
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
+    if (fresh) $('undo').hidden = true;   // a new spot starts without the "It is blank" verdict
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
     if (!api.mailboxSeen) { api.mailboxSeen = true; api.track?.('mailbox'); }   // legacy: a preview exists. mailvisible measures a visible mobile opener.
     if (fresh) { resetPosterOffer(); paintVariantCore(); paintMail(''); }
@@ -1422,6 +1444,7 @@ export function mountConfigurator(host, state, api) {
       if (!valid()) return;
       capturePhoto(layer);
       loaded.add(layer);
+      if (layer === 'archive') checkSurvey();
       if (loaded.size === layers.length) {
         api.track?.('preview');
         copyPreview = true; api.copyRow?.paint(); if (state.confirming) paintAddFile();
@@ -1471,21 +1494,24 @@ export function mountConfigurator(host, state, api) {
   }
   // The storefront rebuilds this form now and then, once a few seconds after the page opens (seen 23 Nov 2026).
   // The running search is kept on `api`, so the rebuilt form shows its answer instead of losing it.
+  // With a house number the register answers first (exact house, one row per district); Photon keeps streets, places and typing mistakes.
   async function lookup(q, signal) {
-    let rows = [];
-    try { rows = await photon(q, signal); } catch (error) { if (error.name === 'AbortError') throw error; }
+    const old = renamed(q), streets = photon(old ? old.query : q, signal).catch(error => { if (error.name === 'AbortError') throw error; return []; });
+    streets.catch(() => {});
+    const found = await findHouse(q, streets, signal);
+    let rows = found.rows;
     try { if (!rows.length && clean(api.ysInput.value, 80) === q) rows = await nominatim(q, signal); } catch (error) { throw error.name === 'AbortError' ? error : Object.assign(new Error('no answer'), {name: 'NoAnswer'}); }
-    return rows;
+    return Object.assign([...rows], {found});
   }
   function show(job, rows) {
-    const seen = new Set();
-    rows = rows.filter(r => inBerlin(r.lat, r.lon)).filter(r => { const key = [placeLines(r)[0], r.address?.suburb || r.address?.city_district || ''].join('|').toLowerCase(); return !seen.has(key) && seen.add(key); }).slice(0, 5);
+    const seen = new Set(), found = rows.found;
+    rows = rows.filter(r => inBerlin(r.lat, r.lon)).filter(r => { const key = [placeLines(r)[0], r.address?.suburb || r.address?.city_district || ''].join('|').toLowerCase(); return !seen.has(key) && seen.add(key); }).slice(0, found?.kind === 'many' ? 10 : 5);
     state.results = rows;
     results.innerHTML = rows.map((r, i) => { const [main, sub] = placeLines(r); return `<li role="option"><button type="button" class="ys-pick" data-ys-pick="${i}">${PIN}<span class="ys-pick-text"><strong>${esc(main)}</strong><small>${esc(sub)}</small></span><span class="ys-pick-go" aria-hidden="true">›</span></button></li>`; }).join('');
     results.hidden = rows.length === 0;
-    setNote(rows.length ? 'Tap your place to put it on the poster:' : 'Nothing found in Berlin. Check the spelling, or try the street name with a house number.', rows.length > 0);
+    setNote(rows.length ? houseNote({...found, rows}) || 'Tap your place to put it on the poster:' : 'Nothing found in Berlin. Check the spelling, or try the street name with a house number.', rows.length > 0);
     if (!rows.length && !job.counted) { job.counted = true; api.track?.('noresult'); }
-    if (job.autoPick && rows.length && !state.lat) { job.autoPick = false; results.querySelector('[data-ys-pick="0"]')?.click(); api.scrollSheet = Date.now(); scrollSheetSoon(); }
+    if (job.autoPick && rows.length && !state.lat && !['many', 'near', 'none'].includes(found?.kind)) { job.autoPick = false; results.querySelector('[data-ys-pick="0"]')?.click(); api.scrollSheet = Date.now(); scrollSheetSoon(); }
     refreshButton();
   }
   async function follow(job) {
@@ -1505,6 +1531,7 @@ export function mountConfigurator(host, state, api) {
     if (!input.isConnected) return;
     q = clean(q, 80);
     if (q.length < 3) { results.hidden = true; setNote(q ? 'Keep typing (at least 3 letters).' : ''); refreshButton(); return; }
+    if (outsideBerlin(q)) { api.ysSearch?.controller.abort(); api.ysSearch = null; state.results = []; results.innerHTML = ''; results.hidden = true; setNote('I can only make this print for addresses in Berlin.'); refreshButton(); return; }
     api.track?.('search');
     api.ysSearch?.controller.abort();
     const job = api.ysSearch = {q, submitted, controller: new AbortController()};
@@ -1544,15 +1571,20 @@ export function mountConfigurator(host, state, api) {
     sheet.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   // ---- Tap either photo: pixel offset -> metres -> new point (both show the same ground box, so the maths is the same) ----
+  let before = null, undoTimer = 0;
   for (const name of ['photo-1928', 'photo-today']) {
     $(name).addEventListener('click', event => {
       if (!state.lat) return;
       const box = $(name).querySelector('img').getBoundingClientRect(); if (!box.width || !box.height) return;
       const [lat, lon] = (ysDesign(state) === 'atlas' ? movePointAtlas : movePoint)(state.lat, state.lon, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, name==='photo-1928' && ysLayout(state)==='1928-only');
       if (!inBerlin(lat, lon)) return;
-      state.lat = lat; state.lon = lon; showPoint(false);
+      before = {lat: state.lat, lon: state.lon};
+      state.lat = lat; state.lon = lon; state.blank = false; showPoint(false); $('undo').hidden = false;
+      clearTimeout(undoTimer); undoTimer = setTimeout(() => { $('undo').hidden = true; }, 9000);   // it covers the title for a moment only
     });
   }
+  // A tap to look closer also moves the cross (24 Dec 2026): say so on the poster and offer the way back.
+  $('undo').addEventListener('click', () => { if (before) Object.assign(state, before, {blank: false}); before = null; $('undo').hidden = true; showPoint(false); });
   // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026): the code is wireFlow above ----
   const flowApi = flow ? wireFlow(host, state, api, {$, input, tabs: FLOW_TABS, first: 'colour'}) : null;
   const paintFlow = () => flowApi?.paint();
@@ -1571,7 +1603,7 @@ export function mountConfigurator(host, state, api) {
   host.addEventListener('click', event => {
     const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); resetPosterOffer(); paintVariant(); eraRefresh(); api.copyRow?.paint(); return; }
+    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); resetPosterOffer(); paintVariant(); eraRefresh(); api.copyRow?.paint(); if (state.white >= .02) { state.noPhoto = true; refreshButton(); t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; } return; }
     if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); api.copyClicking = true; try { realAdd()?.click(); } finally { api.copyClicking = false; } return; }
     if (!readyToCheck(state)) return;
     if (!api.copyClicking && state.copyIntent && !(state.confirming && state.copyIntent.kind === 'same') && !t.matches('[data-ys-yes]')) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add

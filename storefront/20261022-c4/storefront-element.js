@@ -47,7 +47,7 @@
   function lineResources(lang){
     const now=Date.now();
     if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
-    const words=fetch(lineDir+'texts.'+lang+'.json?v=store-notes-20261224-v1',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const words=fetch(lineDir+'texts.'+lang+'.json?v=ys-ad-20261224-v1',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
     const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
       body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
       .then(r=>r.json()).catch(()=>null);
@@ -80,10 +80,10 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 24 Dec 2026 (Yusuf): free-shipping line, § 19 UStG note, no UK delivery, the /reels page: one key for every changed file.
+    if(['homes-configurator.js','de-product-assistant.js','design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/delivery-routes.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=ys-ad-20261224-v1',base).href;
     // Berlin 1920s T-shirts (data rows, German texts, categories, picture copies).
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-20261224-v3',base).href;
-    // 24 Dec 2026 (Yusuf): free-shipping line, § 19 UStG note, no UK delivery, the /reels page: one key for every changed file.
-    if(['design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/categories.json','data/de-store.json','data/delivery-routes.json','data/presentation.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=store-notes-20261224-v1',base).href;
     // 23 Dec 2026: Kottbusser Tor K or C and Karlshorst linocut digital reel posters (data rows, German texts, theme lists).
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=kotti-karlshorst-digital-20261223-v1',base).href;
     // 22 Dec 2026 (Yusuf): no open voucher note on products without a review (store-extras.js; design2.js imports it with this key).
@@ -1148,8 +1148,8 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=store-notes-20261224-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=store-notes-20261224-v1','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=store-notes-20261224-v1','media-label.js?v=release-20261219-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','homes-configurator.js?v=ys-paper-ladder-20261221-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-ad-20261224-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=ys-ad-20261224-v1','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v1','media-label.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v1','homes-configurator.js?v=ys-ad-20261224-v1','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
@@ -1159,7 +1159,7 @@
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=berlin-1920s-20261224-v3','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
-    if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(4500)}); early[href].catch(() => {});
+    if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(15000)}); early[href].catch(() => {});
         // The separate Wix translation observer uses a clone of this response.
         if(spec.startsWith('data/de-store.json')&&!globalThis.__bwStoreWords){
           globalThis.__bwStoreWords=early[href].then(r=>r.ok?r.clone().json():null).catch(()=>null);
@@ -1193,7 +1193,7 @@
       }
     }
     const startEarly = (href, init, limit) => {if (earlyStart[href]) return; earlyStart[href] = fetch(href, {...init, signal: AbortSignal.timeout(limit)}); earlyStart[href].catch(() => {});};
-    for (const path of ['data/categories.json', 'data/presentation.json', 'data/native-bindings.json', 'data/external-products.json']) startEarly(startupHref(path), path === 'data/presentation.json' ? {cache: 'no-cache'} : undefined, 9000);
+    for (const path of ['data/categories.json', 'data/presentation.json', 'data/native-bindings.json', 'data/external-products.json']) startEarly(startupHref(path), path === 'data/presentation.json' ? {cache: 'no-cache'} : undefined, 15000);
     if(!novemberOver)for (const path of ['data/gift-week-202611.json', 'data/black-friday-202611.json']) startEarly(asset(path), {cache: 'no-store'}, 25000);
     for (const path of ['data/price-snapshot-202611.json', 'data/catalog-snapshot.json']) if(!novemberOver||path==='data/catalog-snapshot.json')startEarly(asset(path), undefined, 25000);
     if (!legacyGiftPresentation()) startEarly(SIZED_MEDIA_HREF, undefined, 25000);
@@ -1214,7 +1214,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=store-notes-20261224-v1',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v1',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
@@ -1226,7 +1226,7 @@
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js')).catch(()=>null):Promise.resolve(null),   // a failed design 2 load falls back to the current store
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=store-notes-20261224-v1',base).href).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v1',base).href).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});
@@ -2333,7 +2333,7 @@
         !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
       let myLineBridge,mountMyLine;
       try{
-        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=store-notes-20261224-v1')]);
+        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=ys-ad-20261224-v1')]);
       }catch(error){frame.mlMounting=false;return;}
       if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
@@ -2343,7 +2343,7 @@
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
-      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=store-notes-20261224-v1'});
+      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v1'});
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
@@ -2772,8 +2772,9 @@
       if(!(this.ysFocusUntil>Date.now())||this.ys?.lat)return;
       const tryFocus=()=>{if(!(this.ysFocusUntil>Date.now())||!host.isConnected||this.ys?.lat)return true;const active=this.shadowRoot.activeElement;if(active&&active.matches?.('input,select,textarea,button')&&!active.matches('[data-ys="q"]'))return true;
         const input=host.querySelector('[data-ys="q"]')||host.querySelector('input[type="search"]');if(!input||!input.getClientRects().length)return false;   // the surface is still hidden: try again
-        if(this.shadowRoot.activeElement!==input)input.focus({preventScroll:true});const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)input.scrollIntoView({block:'center'});return this.shadowRoot.activeElement===input;};
-      [40,300,800,1600,2800,4500,7000].forEach(t=>setTimeout(tryFocus,t));
+        if(this.shadowRoot.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(input.value.length,input.value.length)}catch{}}   // a rebuilt box gives focus back with the cursor at the start: letters typed next landed in front (24 Dec 2026)
+        const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){input.style.scrollMarginBottom='24px';input.scrollIntoView({block:'end'});}return this.shadowRoot.activeElement===input;};
+      tryFocus();[40,300,800,1600,2800,4500,7000].forEach(t=>setTimeout(tryFocus,t));
     }
     cartLineImage(product,line) {
       if(!product&&[TREE_POSTER_ID,TREE_DIGITAL_ID].includes(line.productId)){   // 10 Dec 2026: an unframed tree print or digital file bought before the framed-only release has no card any more; its picture is still drawn from the line's own name and tree
@@ -2786,7 +2787,8 @@
       const native=this.catalogue?.products?.find(row=>row.productId===product.wixProductId),media=this.layer?.apparelCartMedia(product,line,native);
       if(media)return media.lead?`<img src="${esc(this.productMedia(media.lead.image))}" alt="${esc(media.lead.alt)}">`:'';
       const own=this.treeLinePicture?.(product,line);
-      return `<img src="${esc(own?.src||this.image(product))}" alt="${esc(product.name)}"${own?.wait?` data-tree-thumb="${esc(own.wait)}"`:''}>`;
+      const sample=/^(?:ys|ys1979|yshouse)$/.test(product.id)?`<small class="line-sample bw-raw">${this.campaignGerman?.()?'Beispielbild':'Example picture'}</small>`:'';   // the buyer's own street is on the print, not in this small picture
+      return `<img src="${esc(own?.src||this.image(product))}" alt="${esc(product.name)}"${own?.wait?` data-tree-thumb="${esc(own.wait)}"`:''}>${sample}`;
     }
     lines() {
       // Gift vouchers (gift.js) form their own group, whatever Wix says about shipping: nothing is shipped, the code comes by email.
@@ -2845,7 +2847,7 @@
       const note=this.quoteError?`<p class="shipping-note">${esc(this.quoteErrorMessage())}</p><div class="quote-actions"><button class="outline" type="button" data-action="retry-quote">Try again</button><button class="text-button" type="button" data-action="native-fallback">Open the original cart</button></div>`
         :quote?.state==='NO_SHIPPING_AVAILABLE'?'<p class="shipping-note">No delivery method was returned for this address. Check the postal code or open the original cart.</p><div class="quote-actions"><button class="text-button" type="button" data-action="native-fallback">Open the original cart</button></div>'
         :idle?`<div class="quote-actions"><button class="outline" type="button" data-action="retry-quote">${this.digitalOnly()?'Check tax':'Check delivery'}</button></div>`:'';
-      return `${list}${totals||this.quoteRowsReserved(quote,wants,working)}${note}<div class="checkout-area">${reason?`<p class="checkout-reason" id="checkout-reason">${esc(reason)}</p>`:''}${this.legalBox()}<button class="primary" data-action="checkout" ${reason?'aria-describedby="checkout-reason"':''} ${!ready||this.busy||this.quoting||this.uncertain?'disabled':''}>Continue to checkout</button>${this.checkoutNote()}${this.cartGerman()&&!deCart(true)?'<p class="checkout-note">The checkout page is in English.</p>':''}<a href="${esc(this.storeHref())}">Continue shopping</a></div>`;
+      return `${list}${totals||this.quoteRowsReserved(quote,wants,working)}${note}<div class="cart-phone-note">${this.checkoutNote()}${this.cartGerman()&&!deCart(true)?'<p class="checkout-note">The checkout page is in English.</p>':''}</div><div class="checkout-area">${reason?`<p class="checkout-reason" id="checkout-reason">${esc(reason)}</p>`:''}${this.legalBox()}<button class="primary" data-action="checkout" ${reason?'aria-describedby="checkout-reason"':''} ${!ready||this.busy||this.quoting||this.uncertain?'disabled':''}>Continue to checkout</button>${this.checkoutNote()}${this.cartGerman()&&!deCart(true)?'<p class="checkout-note">The checkout page is in English.</p>':''}<a href="${esc(this.storeHref())}">Continue shopping</a></div>`;
     }
     // The gift card carries add buttons, so the tax note stands right above them; gift.js itself is byte-pinned.
     giftTaxed(html) {return this.d2giftTax?this.d2giftTax(html):html;}
@@ -2894,7 +2896,7 @@
     }
     legalLinks() {if(this.legalGerman())return `<p class="legal-links bw-raw" lang="de"><a href="${LEGAL_DE.terms}" target="_blank" rel="noopener">AGB</a><a href="${LEGAL_DE.withdrawalNotice}" target="_blank" rel="noopener">Widerrufsbelehrungen und Muster-Widerrufsformular</a></p>`;return `<p class="legal-links"><a href="${LEGAL.terms}" target="_blank" rel="noopener">Store Terms</a><a href="${LEGAL.withdrawalNotice}" target="_blank" rel="noopener">Withdrawal notices and model form</a></p>`;}
     withdrawButton() {if(this.legalGerman())return `<p class="withdraw-row bw-raw" lang="de"><a class="outline withdraw-link" data-withdraw href="${LEGAL_DE.withdraw}" target="_blank" rel="noopener">Vertrag widerrufen</a></p>`;return `<p class="withdraw-row"><a class="outline withdraw-link" data-withdraw href="${LEGAL.withdraw}" target="_blank" rel="noopener">Withdraw from contract (Vertrag widerrufen)</a></p>`;}
-    guaranteeNotice() {const image=this.legalGerman()?'assets/eu-legal-guarantee-notice-de.jpg':LEGAL.guaranteeImage;return `<section class="eu-guarantee" aria-labelledby="eu-guarantee-title"><h3 id="eu-guarantee-title">EU legal guarantee notice</h3><a href="${esc(asset(image))}" target="_blank" rel="noopener"><img src="${esc(asset(image))}" alt="${esc(GUARANTEE_ALT)}" width="884" height="1200" loading="lazy"></a><p class="meta">Official notice under Regulation (EU) 2025/1960, Annex I. <a href="${LEGAL.guaranteeInfo}" target="_blank" rel="noopener">More about legal guarantees</a></p></section>`;}
+    guaranteeNotice() {const image=this.legalGerman()?'assets/eu-legal-guarantee-notice-de.jpg':LEGAL.guaranteeImage;return `<section class="eu-guarantee" aria-labelledby="eu-guarantee-title"><h3 id="eu-guarantee-title">${this.legalGerman()?'Gesetzliche Gewährleistung in der EU':'EU legal guarantee notice'}</h3><a href="${esc(asset(image))}" target="_blank" rel="noopener"><img src="${esc(asset(image))}" alt="${esc(GUARANTEE_ALT)}" width="884" height="1200" loading="lazy"></a><p class="meta">Official notice under Regulation (EU) 2025/1960, Annex I. <a href="${LEGAL.guaranteeInfo}" target="_blank" rel="noopener">More about legal guarantees</a></p></section>`;}
     // The native ID comes from trusted catalogue metadata, never the title, URL or cart line.
     artworkReuseLicence(productId) {
       if(typeof productId!=='string'||!productId)return '';
