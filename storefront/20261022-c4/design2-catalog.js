@@ -178,7 +178,8 @@ export const HOME_THEMES=[
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
     ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
-    schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco`),
+    schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco
+    elevated-railway-1925 evening-tram-1924`),
   topic('imbiss','Spätis & snacks','Späti & Imbiss',
     'shirt-doner-bear-eating-classic ed-print-04-spaeti tote-ein-bund-berlin mug-berliner-wochenmarkt baby-tee-kreuzberg-currywurst hoodie-currywurst-sf500',
     `currywurst kreuzberg-currywurst doner-bear-queue doner-bear-eating spaeti berlin-after-dark-spaeti spaeti-nur-kurz
@@ -231,7 +232,8 @@ export const HOME_THEMES=[
     bierpinsel berlin-bierpinsel berolina-modernist berlin-brutalism berlin-bear berlin-bear-map berlin-bear-map-black
     teufelsberg berlin-market-halls breite-strasse-market clayallee-outpost alexanderplatz-behrens-blocks dennewitzstrasse-blueprint
     hufeisensiedlung hufeisensiedlung-horseshoe leipziger-platz-octagon osman-kalin-treehouse shell-haus-travertine
-    tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde`),
+    tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde
+    searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929`),
 ];
 
 export const HOME_TYPES=[
