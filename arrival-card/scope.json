@@ -1,6 +1,6 @@
 {
   "build": "arrival-card-v2-scope-refresh",
-  "generatedAt": "2026-12-22T09:32:25.728Z",
+  "generatedAt": "2026-12-24T09:59:25.343Z",
   "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
   "postPaths": [
     "/post/2-days-in-berlin-itinerary",
@@ -288,6 +288,7 @@
     "/post/u-bahn-vs-s-bahn-berlin",
     "/post/uber-in-berlin",
     "/post/unesco-sites-in-berlin",
+    "/post/valentines-day-in-berlin",
     "/post/vegan-berlin-guide-2026",
     "/post/victory-column-berlin",
     "/post/victory-column-history",
@@ -506,6 +507,7 @@
     "/tools/berlin-ubahn-etiquette",
     "/tools/berlin-umweltzone-sticker-checker",
     "/tools/berlin-unity-day-board",
+    "/tools/berlin-valentine-light-map",
     "/tools/berlin-vietnamese-food-finder",
     "/tools/berlin-viewpoint-finder",
     "/tools/berlin-vintage-district-router",

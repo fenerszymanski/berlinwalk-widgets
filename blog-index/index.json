@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T04:33:20.981Z",
+  "updatedAt": "2026-12-24T09:59:15.933Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 511,
-  "toolsTotal": 426,
+  "totalPosts": 512,
+  "toolsTotal": 427,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Valentine's Day in Berlin: A Sunday for Two, Planned by the Light",
+      "slug": "valentines-day-in-berlin",
+      "path": "/post/valentines-day-in-berlin",
+      "url": "https://www.berlinwalk.com/post/valentines-day-in-berlin",
+      "excerpt": "Valentine's Day in Berlin falls on a Sunday: where to get flowers, how to catch the 17:16 sunset, which shows fit after it, and what to book first.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "first-day",
+      "topicLabel": "First Day in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-24T09:57:48.214Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_4ef8e2dd371544689162dd45b6fbcbe9~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tv-tower-orange-sunset.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_4ef8e2dd371544689162dd45b6fbcbe9~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-tv-tower-orange-sunset.jpg",
+      "alt": "The Berlin TV Tower standing over the rooftops of the city in front of a deep orange evening sky.",
+      "relatedToolSlug": "berlin-valentine-light-map"
+    },
+    {
       "title": "Grüne Woche Berlin: Which Day, Which Halls and Which Ticket Is Worth It",
       "slug": "gruene-woche-berlin",
       "path": "/post/gruene-woche-berlin",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_ee308daabc8441fa9d6dc4be09b3762b~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-world-clock-winter-blue-hour.jpg",
       "alt": "The World Clock on Alexanderplatz lit up at blue hour in winter, with its yellow hour ring and the solar system model on top",
       "relatedToolSlug": "world-clock-face-finder"
-    },
-    {
-      "title": "Christmas Tree in Berlin: Where to Get One and When BSR Takes It Away",
-      "slug": "christmas-tree-in-berlin",
-      "path": "/post/christmas-tree-in-berlin",
-      "url": "https://www.berlinwalk.com/post/christmas-tree-in-berlin",
-      "excerpt": "A Nordmann fir costs 25 to 33 euros a metre this year, two farms near Berlin still let you cut your own, and BSR collects trees on two January dates that depend on your Ortsteil. Here is how to get both ends right.",
-      "category": "Living in Berlin",
-      "categorySlug": "living-in-berlin",
-      "topic": "living-in-berlin",
-      "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-13T09:31:28.228Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_fec6ce35919446f98f3516236ecd32c3~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-saw-fir-trees.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_fec6ce35919446f98f3516236ecd32c3~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cover-saw-fir-trees.jpg",
-      "alt": "A gloved hand holding a bow saw in front of a row of young fir trees dusted with snow",
-      "relatedToolSlug": "christmas-tree-pickup-map"
     }
   ]
 }
