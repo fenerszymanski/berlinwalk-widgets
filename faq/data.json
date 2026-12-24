@@ -1483,7 +1483,7 @@
       },
       {
         "q": "What happens on New Year's Eve in Berlin?",
-        "a": "Yeah 27! is confirmed for New Year’s Eve. The viewing area is west of the Brandenburg Gate. A free ticket is required. The next batch opens on Monday, 21 December, at 10:00 Berlin time. Berlin's streets can be loud with fireworks, so plan how you will get back."
+        "a": "Yeah 27! is confirmed for New Year’s Eve. The viewing area is west of the Brandenburg Gate. A free ticket is required. The next batch opens on Monday, 28 December, at 10:00 Berlin time. Berlin's streets can be loud with fireworks, so plan how you will get back."
       }
     ]
   },
@@ -6653,23 +6653,23 @@
     "items": [
       {
         "q": "What were the Berlin ghost stations?",
-        "a": "They were fifteen U-Bahn and S-Bahn stations that were sealed when the Berlin Wall went up on 13 August 1961. Three routes ran mostly through West Berlin but passed underneath the middle of the city, which was East Berlin territory: the U6, the U8 and the north-south S-Bahn tunnel. East Germany could not close the lines without splitting West Berlin's own network, so the trains kept running while the stations in the East Berlin section were bricked up, fenced off and guarded. West Berlin trains slowed through them without opening a door. Berliners called them Geisterbahnhöfe, ghost stations."
+        "a": "They were stations closed to passengers after the Berlin Wall went up on 13 August 1961, while trains continued to pass through. This guide counts 15 underground stations: five on the U6, six on the U8 and four in the north–south S-Bahn tunnel. Adding above-ground Bornholmer Straße gives 16 closed stations in all. The routes connected parts of West Berlin through East Berlin territory. Trains continued operating, while the closed entrances and platforms were secured and guarded."
       },
       {
         "q": "Which Berlin stations were ghost stations?",
-        "a": "On the U6: Schwartzkopffstraße, Naturkundemuseum, Oranienburger Tor, Französische Straße and Stadtmitte. On the U8: Bernauer Straße, Rosenthaler Platz, Weinmeisterstraße, Alexanderplatz and Jannowitzbrücke. In the north-south S-Bahn tunnel: Nordbahnhof, Oranienburger Straße, Brandenburger Tor and Potsdamer Platz. Bornholmer Straße makes fifteen, and it was the only one that was not underground."
+        "a": "On the U6: Schwartzkopffstraße, Naturkundemuseum, Oranienburger Tor, Französische Straße and Stadtmitte. On the U8: Bernauer Straße, Rosenthaler Platz, Weinmeisterstraße, Alexanderplatz, Jannowitzbrücke and Heinrich-Heine-Straße. In the north–south S-Bahn tunnel: Nordbahnhof, Oranienburger Straße, Brandenburger Tor and Potsdamer Platz. These are 15 underground stations. Bornholmer Straße was above ground and makes 16 in all. At Stadtmitte, only the U6 platform closed; the U2 platform remained open. Friedrichstraße stayed open and is outside this closed-station count."
       },
       {
         "q": "Can you still visit the Berlin ghost stations today?",
-        "a": "You use them without noticing. Fourteen of the fifteen are ordinary working stations now, renovated and relit, so there is nothing eerie left on the platforms themselves. The exception worth planning a visit around is Nordbahnhof, where a free permanent exhibition on the mezzanine level explains the whole system. It needs no ticket and can be seen during normal S-Bahn operating hours."
+        "a": "Fifteen of the sixteen are working stations today. Französische Straße is closed again. The others have been renovated and returned to service. Start at Nordbahnhof, where a free permanent exhibition on the mezzanine explains the closed stations and underground border. It needs no ticket and can be seen during normal S-Bahn operating hours. Nordbahnhof remains a working station, with the exhibition inside it."
       },
       {
         "q": "Why did Friedrichstraße stay open?",
-        "a": "Friedrichstraße sat inside East Berlin but stayed open because West Berlin passengers needed it to change between the U6 and the S-Bahn. They did that inside a sealed transfer area they could not leave, roughly the way you can change planes at an airport without entering the country. It was also a real border crossing. The separate departure hall beside it, the Tränenpalast or Palace of Tears, is still standing, is free to enter, and is closed on Mondays."
+        "a": "Friedrichstraße remained a transfer point between western U-Bahn and S-Bahn services. Passengers could change trains without border checks inside a separate transfer area. Leaving that area to enter East Berlin required border controls. The station was also a border crossing, whose former departure hall is the Tränenpalast. It is one interchange, even though the map shows it on both the U6 and S-Bahn lines."
       },
       {
         "q": "When did the Berlin ghost stations reopen?",
-        "a": "One at a time, over more than two years. Jannowitzbrücke on the U8 was first on 11 November 1989, two days after the border opened. Rosenthaler Platz followed on 22 December 1989 and Bernauer Straße on 12 April 1990. The remaining U6 and U8 stations reopened together on 1 July 1990. Potsdamer Platz was last, on 3 March 1992, because the whole north-south tunnel had to be rebuilt first."
+        "a": "They reopened in stages. Jannowitzbrücke on the U8 was first on 11 November 1989. Rosenthaler Platz followed on 22 December 1989 and Bernauer Straße partially reopened on 12 April 1990. The remaining U6 and U8 stations reopened on 1 July 1990. Oranienburger Straße followed on 2 July 1990, and Nordbahnhof and Unter den Linden, today Brandenburger Tor, on 1 September 1990. Potsdamer Platz was last on 1 March 1992, after renovation of the north–south S-Bahn tunnel."
       },
       {
         "q": "Is any Berlin ghost station still closed?",
@@ -6677,7 +6677,7 @@
       },
       {
         "q": "What happened at Bornholmer Straße?",
-        "a": "Bornholmer Straße was the only ghost station above ground, and the Bösebrücke bridge over it carried the border crossing between Prenzlauer Berg and Wedding. On the evening of 9 November 1989 a crowd built up demanding to be let through, and at around 21:20 the guards here became the first to open a checkpoint and let people walk into West Berlin. The Wall did not fall everywhere at once. It gave way here first."
+        "a": "Bornholmer Straße was a closed above-ground S-Bahn station beneath the Bösebrücke, which carried a border crossing between Prenzlauer Berg and Wedding. On 9 November 1989, selective departures began there at around 21:20. The crossing opened generally at around 23:30. Those are different stages of the same evening, rather than one opening time."
       },
       {
         "q": "What is the best way to see this history in one morning?",
@@ -7052,40 +7052,40 @@
     "subtitle": "Which station your train really leaves from in 2026, which fare to buy, and what the Deutschlandticket does and does not cover.",
     "items": [
       {
-        "q": "Which Berlin station do long-distance trains leave from in 2026?",
-        "a": "Mostly Berlin Hauptbahnhof, but the lower level rather than the glass hall upstairs. The Stadtbahn between Charlottenburg and Ostbahnhof is closed to regional and long-distance trains from 14 June to 12 December 2026, so trains use the deep north-south tunnel instead. Some services start elsewhere: some ICE trains to North Rhine-Westphalia and Frankfurt start or finish at Berlin-Charlottenburg, Düsseldorf and Köln services run via Südkreuz, Eurocity trains to Poland use Gesundbrunnen and Lichtenberg from 25 August, and the Dresden to Rostock Intercity runs via Ostkreuz. The station printed on your ticket is the one that counts."
+        "q": "Which Berlin station do long-distance trains leave from?",
+        "a": "Usually Berlin Hauptbahnhof, but check which level. Trains running east to west across the city use the upper Stadtbahn platforms, and depending on the train you can also board at Spandau or Ostbahnhof. Trains running north to south use the lower tunnel platforms, and many also stop at Gesundbrunnen or Südkreuz. From 14 June to 12 December 2026 the Stadtbahn was closed to regional and long-distance trains; since 13 December 2026 they use it again. The station on your ticket is the one that counts; check the platform in DB Navigator or on the station boards on the day."
       },
       {
-        "q": "Can I still catch a long-distance train at Zoologischer Garten or Ostbahnhof?",
-        "a": "No. Both lose their long-distance stop for the whole six-month closure. Ostbahnhof still works as an eastern terminus for the regional RE1 and RE7, which start and end there rather than crossing the city, but no ICE calls at either station until 12 December 2026. If you are staying near Kurfürstendamm, Berlin-Charlottenburg is the practical replacement for Zoo."
+        "q": "Can I catch a long-distance train at Ostbahnhof or Zoologischer Garten?",
+        "a": "At Ostbahnhof, yes: since 13 December 2026 it is a long-distance stop again, including the Eurocity trains to Warsaw. At Zoologischer Garten only a few long-distance trains stop, so do not assume yours does. The regional RE1 and RE7 stop at both stations."
       },
       {
-        "q": "Is the S-Bahn affected by the Stadtbahn closure?",
-        "a": "Barely. The closure applies to regional and long-distance trains only. The S-Bahn keeps running the Stadtbahn normally through Zoologischer Garten, Hauptbahnhof, Friedrichstrasse and Alexanderplatz, apart from a small number of construction weekends when replacement buses cover the affected central section between Friedrichstrasse, Hauptbahnhof and Zoologischer Garten. Check the VBB closure page for the current weekend dates before you plan around them."
+        "q": "Is the S-Bahn on the Stadtbahn affected by construction?",
+        "a": "From 11 June to 2 September 2027 the S-Bahn is planned not to run between Friedrichstrasse and Tiergarten, at times as far as Zoologischer Garten and Charlottenburg. Check sbahn.berlin for your date before you travel that summer."
       },
       {
         "q": "What is the difference between Super Sparpreis, Sparpreis and Flexpreis?",
-        "a": "Flexibility. Super Sparpreis normally starts at 17.99 euros in second class, while selected short domestic journeys can start at 6.99 euros. It is bound to the booked long-distance train and, outside DB's three-hour immediate-cancellation window, ordinary exchange and cancellation are excluded. If you miss it for a reason on your side, you normally cannot use it on a later long-distance train; disruption and passenger-rights rules are separate. Sparpreis starts at 21.99 euros, is also train-bound, and can be cancelled until the day before travel for a 10 euro fee. Flexpreis costs more and lets you take any train on that route on your booked day, break the journey, and cancel free until the day before or for 30 euros from the first day of validity. Flexpreis also includes the City-Ticket for local transport in participating cities; with the two cheaper fares it is a paid addition depending on the connection."
+        "a": "Flexibility. Super Sparpreis normally starts at 17.99 euros in second class, while selected short domestic journeys can start at 6.99 euros. It is bound to the booked long-distance train and, apart from a short free-cancellation window right after booking, set out in DB's conditions, ordinary exchange and cancellation are excluded. If you miss it for a reason on your side, you normally cannot use it on a later long-distance train; disruption and passenger-rights rules are separate. Sparpreis starts at 21.99 euros, is also train-bound, and can be cancelled until the day before travel for a 10 euro fee, with the rest returned as a voucher. Flexpreis costs more and lets you take any eligible train on your booked route on your travel date, break the journey, and cancel free until the day before or for 30 euros from the first day of validity. Flexpreis also includes the City-Ticket for local transport in participating cities; with the two cheaper fares it is a paid addition depending on the connection."
       },
       {
         "q": "Is the Deutschlandticket valid on ICE trains from Berlin?",
-        "a": "Not under the national rule. The 63 euro monthly Deutschlandticket covers regional trains, meaning RE, RB and IRE, plus every S-Bahn, U-Bahn, tram and bus, but not ordinary ICE, IC or EC journeys. Berlin and Brandenburg used to have a few local long-distance exceptions. Those ended with the 14 December 2025 timetable change, so the former Intercity shortcuts towards Elsterwerda and Cottbus and the ICE exception towards Prenzlau no longer work. Guides still recommending them are out of date, and using them now means travelling without a valid ticket."
+        "a": "Not under the national rule. The Deutschlandticket covers eligible second-class regional trains, meaning most RE, RB and IRE services, plus most local S-Bahn, U-Bahn, tram and bus services, but not ordinary ICE, IC or EC journeys. Berlin and Brandenburg used to have a few local long-distance exceptions. Those ended with the 14 December 2025 timetable change, so the former Intercity shortcuts towards Elsterwerda and Cottbus and the ICE exception towards Prenzlau no longer work. Guides still recommending them are out of date, and using them now means travelling without a valid ticket."
       },
       {
-        "q": "How much does the Deutschlandticket cost in 2026?",
-        "a": "63 euros a month, up from 58 euros, since January 2026. For a longer Berlin stay it is excellent value because it covers all local transport in the city plus every regional train out of it, including lines to Brandenburg's lakes, Lutherstadt Wittenberg, Frankfurt an der Oder and the Baltic coast."
+        "q": "How much does the Deutschlandticket cost?",
+        "a": "63 euros a month until 31 December 2026, and 66.80 euros a month from 1 January 2027. For a longer Berlin stay it is excellent value because it covers most local transport in the city plus regional trains out of it, including lines to Brandenburg's lakes, Lutherstadt Wittenberg, Frankfurt an der Oder and the Baltic coast."
       },
       {
         "q": "Do I need a seat reservation on a German train?",
-        "a": "No. Reservations are optional in Germany, unlike some neighbouring countries where they are compulsory on high-speed services. A single second-class reservation costs 5.50 euros and is not included in any second-class fare, Flexpreis included; only first-class Flexpreis includes one. On a busy long route with luggage it is usually worth the money."
+        "a": "Usually not. Reservations are optional on ordinary domestic DB long-distance trains, but some international trains, including Berlin to Warsaw, need one, and DB includes it in those tickets. A single second-class reservation costs 5.50 euros and is not included in ordinary second-class fares, Flexpreis included. On a busy long route with luggage it is usually worth the money."
       },
       {
         "q": "Can I take a regional train instead of paying for an ICE?",
-        "a": "Often, yes, and if you already hold a Deutschlandticket the regional train costs nothing extra. The catch during the 2026 closure is that no RE or RB runs between Charlottenburg and Ostbahnhof, so most lines start or finish at one edge of the city and you take the S-Bahn to reach them. That is usually 20 to 30 minutes of extra travel, not a lost day."
+        "a": "Often, yes, and if you already hold a Deutschlandticket an eligible regional train costs nothing extra. The RE1 and RE7 cross the city on the Stadtbahn again, so you can often board at the station nearest to you, from Zoologischer Garten to Ostbahnhof."
       },
       {
         "q": "How far in advance should I book a cheap train ticket from Berlin?",
-        "a": "As early as you can if you want Super Sparpreis. The cheap seats are a fixed quota per train rather than a general discount, so they sell out first, and they disappear fastest on Friday and Sunday departures. If your plans might still move, the saving may not be worth it: outside DB's three-hour immediate-cancellation window, ordinary exchange and cancellation are excluded."
+        "a": "As early as you can if you want Super Sparpreis. Cheap seats are limited rather than a general discount, and they are often harder to find on Friday and Sunday departures. If your plans might still move, the saving may not be worth it: apart from a short free-cancellation window right after booking, set out in DB's conditions, ordinary exchange and cancellation are excluded."
       }
     ]
   },
@@ -9926,11 +9926,11 @@
     "items": [
       {
         "q": "Is there a big public fireworks show in Berlin on New Year's Eve?",
-        "a": "**Not a citywide one.** The ticketed Brandenburg Gate party ends midnight with a short professional show, around seven minutes in recent winters. The real spectacle is private: thousands of legal amateur fireworks rising from every street between roughly 23:30 and 00:45."
+        "a": "At midnight on 31 December 2026, fireworks launch from Pariser Platz, east of the Brandenburg Gate. The Yeah 27! audience watches from the west, on Platz des 18. März and along Straße des 17. Juni. Private fireworks are visible across Berlin too."
       },
       {
         "q": "How do I get into the Brandenburg Gate New Year party?",
-        "a": "In recent winters entry was **free but ticketed**, around 20,000 places, doors from 21:30. Tickets have been released in early December on kulturprojekte.berlin and disappear quickly, so set a reminder for the first days of December and book immediately. Arrive before 23:00; expect airport-style bag checks with no glass and no own fireworks."
+        "a": "The next batch of free personalised tickets opens on Monday, 28 December, at 10:00 Berlin time. You can reserve up to two per booking. On 31 December doors open at 20:00, the programme starts at 21:00 and the closing DJ plays until 01:00 on 1 January."
       },
       {
         "q": "Where can I watch the New Year fireworks in Berlin for free?",
@@ -9938,7 +9938,7 @@
       },
       {
         "q": "Does Berlin public transport run all night on New Year's Eve?",
-        "a": "**Yes.** U-Bahn lines run through the night about every 10 minutes, the S-Bahn ring about every 10 and the main S-Bahn lines about every 20, with trams and buses on a Saturday-style timetable. The Brandenburger Tor station is normally closed from the afternoon because of the party, so walk from Friedrichstraße or Potsdamer Platz."
+        "a": "Check BVG and S-Bahn Berlin for your outward and return journeys on 31 December and 1 January. Holiday frequencies and access to stations around the Gate can change."
       },
       {
         "q": "Is New Year's Eve in Berlin safe, and is it okay with kids?",
@@ -15368,7 +15368,7 @@
       },
       {
         "q": "Are Berlin Christmas markets open on 25 and 26 December?",
-        "a": "Yes. Both days are public holidays and shops are closed, but the big markets are open. Breitscheidplatz publishes **13:00 to 22:00** for both days; the others have not published separate holiday hours, so expect their normal hours."
+        "a": "Yes. Both days are public holidays and shops are closed, but the big markets are open. On both days **Gendarmenmarkt** opens **11:00 to 22:00** and **Breitscheidplatz** **13:00 to 22:00**. For the other markets, look at their own page before you go."
       },
       {
         "q": "Which Christmas markets are open on Christmas Eve in Berlin?",
@@ -15376,11 +15376,11 @@
       },
       {
         "q": "Are any Christmas markets open on New Year's Eve and New Year's Day?",
-        "a": "On **31 December** Gendarmenmarkt has its last day, Breitscheidplatz is open **11:00 to 20:00**, and the Rotes Rathaus and Humboldt Forum markets are open. On **1 January** Breitscheidplatz opens **13:00 to 18:00** for its last day, and the Rotes Rathaus and Humboldt Forum are open too."
+        "a": "On **31 December**, the **Rotes Rathaus is closed**. Gendarmenmarkt has its last day, Breitscheidplatz is open **11:00 to 20:00**, and the Humboldt Forum market is listed as open. On **1 January** Breitscheidplatz opens **13:00 to 18:00** for its last day, and the Rotes Rathaus and Humboldt Forum markets are open too."
       },
       {
         "q": "Does the Gendarmenmarkt Christmas market cost entry?",
-        "a": "Yes, **EUR 2**. The free weekday lunchtime entry, Monday to Friday 11:00 to 14:00, does not apply on **24, 25, 26 or 31 December**."
+        "a": "Daytime entry is **EUR 2**. On **31 December**, that ticket expires at **20:00** and the evening programme needs a separate **EUR 10** ticket. Free weekday lunchtime entry does not apply on 24, 25, 26 or 31 December."
       }
     ]
   },
