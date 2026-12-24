@@ -29421,5 +29421,28 @@
       }
     ],
     "wixProductId": "2867b2c2-6d71-4b58-9e76-d343c06ef809"
+  },
+  {
+    "id": "dl-glienicker-bruecke-birds-eye",
+    "name": "Glienicker Brücke Bird’s-Eye Printable Poster",
+    "place": "Glienicker Brücke · Between Berlin and Potsdam",
+    "image": "glienicker-bruecke-birds-eye-fullart.jpg",
+    "alt": "Artistic bird’s-eye drawing of Glienicker Brücke: a green steel truss bridge on stone piers over the blue Havel, wooded banks with winding paths, a pale house with a slim tower on the left bank, small sailboats and a white passenger boat, and the GLIENICKER BRÜCKE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation, not to scale and not an exact view.</p><p>Place facts: <a href=\"https://www.berlin.de/landesdenkmalamt/welterbe/schloesser-und-gaerten-von-potsdam-und-berlin/glienicker-bruecke-654422.php\">Landesdenkmalamt Berlin, Glienicker Brücke</a>; <a href=\"https://www.potsdam.de/en/glienicker-bruecke\">City of Potsdam, Glienicke Bridge</a>; <a href=\"https://www.bpb.de/kurz-knapp/hintergrund-aktuell/220518/1986-letzter-agentenaustausch-auf-der-glienicker-bruecke\">Federal Agency for Civic Education (German)</a>; <a href=\"https://www.grenze-potsdam.de/stationen/s1de\">Grenze Potsdam (German)</a>; <a href=\"https://www.mdr.de/geschichte/ddr/kalter-krieg/erster-agenten-austausch-west-berlin-potsdam-wolfgang-vogel-100.html\">MDR, first agent exchange (German)</a>; <a href=\"https://www-docs.b-tu.de/fg-bautechnikgeschichte/public/publikationen/2000_wetzk_wiedereroeffnung_der_glienicker_bruecke.pdf\">Volker Wetzk, BTU Cottbus, on the bridge (German)</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "glienicker-bruecke-birds-eye-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "glienicker-bruecke-birds-eye-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "ce1255fa-fc8a-4f4d-a60a-2004e7873ff8"
   }
 ]
