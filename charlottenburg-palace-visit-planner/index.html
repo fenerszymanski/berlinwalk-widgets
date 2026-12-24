@@ -8,6 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
+<script defer src="../js/holiday-note.js"></script>
 </head>
 <body>
 <div id="bw-charlottenburg-planner">
@@ -386,7 +387,7 @@
       <div class="bw-result" aria-live="polite">
         <span class="bw-pill" id="bw-badge">Best fit</span>
         <h3 id="bw-rec-title">Choose charlottenburg+ if Charlottenburg is your main half-day.</h3>
-        <p id="bw-rec-copy">You have enough time for one palace interior, the gardens and at least one smaller building if it is open. Book online if you want a fixed palace time slot.</p>
+        <p id="bw-rec-copy">You have enough time for the Old Palace, the New Wing and the gardens. The New Pavilion and the Mausoleum normally open from April to October, not on Mondays and Tuesdays. Book online if you want a fixed palace time slot.</p>
 
         <div class="bw-stats">
           <div class="bw-stat"><strong id="bw-ticket">charlottenburg+</strong><span>Ticket direction</span></div>
@@ -465,7 +466,7 @@
         plus: {
           badge: 'Full site',
           title: 'Choose charlottenburg+ if Charlottenburg is your main half-day.',
-          copy: 'You have enough time for one palace interior, the gardens and at least one smaller building if it is open. Book online if you want a fixed palace time slot.',
+          copy: 'You have enough time for the Old Palace, the New Wing and the gardens. The New Pavilion and the Mausoleum normally open from April to October, not on Mondays and Tuesdays. Book online if you want a fixed palace time slot.',
           ticket: 'charlottenburg+',
           timeout: '3-4h',
           risk: 'Low',
@@ -486,6 +487,7 @@
         const v = Object.fromEntries(Object.entries(fields).map(([key, el]) => [key, el.value]));
         if (v.friction === 'tight') return plans.reschedule;
         if (v.day === 'monday') return plans.reschedule;
+        if (v.time === 'short') return plans.gardens;
         if (v.day === 'holiday' && v.time !== 'full') return plans.old;
         if (v.friction === 'luggage' && v.time !== 'full') return plans.gardens;
         if (v.interest === 'kids') return plans.family;
