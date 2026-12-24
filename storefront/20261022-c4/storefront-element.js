@@ -581,6 +581,44 @@
   let ysBoxCarry = null;
   // 24 Dec 2026 (Yusuf: the 1928 page opened late): the loading box of the plain 1928 page has a real address box. What is typed before the page takes over is kept here (one page load, nothing is stored on the device) and handed to the page's own box.
   const ysTyped = {path: '', value: '', focus: false};
+  // 24 Dec 2026: while Wix starts it sends the cursor to its own SCROLL_TO_TOP and swaps this element, and then the page replaces the loading box. A phone closes its keyboard as soon as no field has the cursor, and a script cannot open it again, so letters were lost. While somebody types an address, a spare invisible field takes the cursor in the same moment, collects the letters and hands both to the next box. Nothing is stored or counted.
+  const ysKeep = {node: null, room: null, want: false, watcher: null, native: null, own: null, timer: 0, y: 0, busy: 0,
+    lost() {const a=document.activeElement;return !a||a===document.body||a===document.documentElement||a.id==='SCROLL_TO_TOP';},
+    held() {return !!this.node&&document.activeElement===this.node;},
+    ours() {return document.activeElement?.localName==='bw-storefront';},
+    seen() {if(ysKeep.want&&!ysKeep.busy)ysKeep.y=scrollY;},
+    // The swap makes the document short for a moment and the browser jumps to the top: with the keyboard open the field is then behind it. `room` keeps the document as long as it was; settle() goes back to where the visitor was, only when the field cannot be seen.
+    settle(q) {
+      clearTimeout(this.busy);this.busy=setTimeout(()=>{this.busy=0;this.seen();},900);
+      const back=()=>{if(!this.want||!q.isConnected||!(this.held()||this.ours()))return;const at=q.getBoundingClientRect(),v=window.visualViewport,top=v?v.offsetTop:0,end=top+(v?v.height:innerHeight);const by=scrollY-this.y;if(at.width&&(at.top<top||at.bottom>end)&&Math.abs(by)>2&&at.top+by>=top&&at.bottom+by<=end)scrollTo({top:this.y,behavior:'instant'});};
+      back();const until=performance.now()+300,frame=()=>{back();if(this.want&&performance.now()<until)requestAnimationFrame(frame);};requestAnimationFrame(frame);setTimeout(back,700);
+    },
+    start(q, root) {
+      if(!this.want){this.y=scrollY;addEventListener('scroll',this.seen,{passive:true});}
+      this.want=true;clearTimeout(this.timer);this.timer=setTimeout(()=>this.stop(),90000);
+      if(!this.native){const native=this.native=HTMLElement.prototype.focus;this.own=HTMLElement.prototype.focus=function(...args){if(this.id==='SCROLL_TO_TOP'&&ysKeep.want)return;return native.apply(this,args);};}
+      if(!this.node){
+        const n=this.node=document.createElement('input');n.type='search';n.tabIndex=-1;n.maxLength=80;n.setAttribute('aria-label',q.getAttribute('aria-label')||q.labels?.[0]?.textContent||q.placeholder||'');
+        for(const [k,v] of [['data-bw-ys-keep',''],['autocomplete','off'],['autocorrect','off'],['autocapitalize','words'],['spellcheck','false'],['enterkeyhint','search']])n.setAttribute(k,v);
+        n.addEventListener('input',()=>{ysTyped.value=n.value;const root=document.querySelector('bw-storefront')?.shadowRoot,own=root?.querySelector('.surface:not([hidden]) [data-ys="q"]'),box=own||root?.querySelector('.skeleton [data-yb-q]');if(box&&box.value!==n.value){box.value=n.value;if(own)own.dispatchEvent(new Event('input',{bubbles:true}));}});
+        n.addEventListener('blur',()=>setTimeout(()=>{if(this.want&&!this.held()&&document.hasFocus()&&!this.ours())this.left();},0));   // the visitor closed the keyboard, tapped elsewhere or got the cookie window
+        const room=this.room=document.createElement('div');room.setAttribute('aria-hidden','true');room.style.cssText=`position:absolute;left:0;top:0;width:1px;height:${document.documentElement.scrollHeight}px;visibility:hidden;pointer-events:none;z-index:-1`;
+        document.body.append(room,n);
+      }
+      const at=q.getBoundingClientRect();if(at.width)this.node.style.cssText=`position:absolute;left:${Math.round(at.left+scrollX)}px;top:${Math.round(at.top+scrollY)}px;width:${Math.round(at.width)}px;height:${Math.round(at.height)}px;margin:0;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none;z-index:-1`;
+      this.watch(root);
+    },
+    watch(root) {if(!this.want||!root)return;this.watcher?.disconnect();(this.watcher=new MutationObserver(()=>{if(root.host?.hidden)this.stop();else this.take();})).observe(root,{childList:true,subtree:true});},
+    take() {if(!this.want||!this.node||this.held()||!this.lost())return;this.node.value=ysTyped.value;this.node.focus({preventScroll:true});try{this.node.setSelectionRange(this.node.value.length,this.node.value.length);}catch{}this.settle(this.node);},
+    give(q) {
+      if(!this.lost()&&!this.held()&&!this.ours())return;   // never out of the cookie window or another field
+      if(this.held()&&q.value!==this.node.value){q.value=this.node.value;q.dispatchEvent(new Event('input',{bubbles:true}));}
+      q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length);}catch{}
+      if(this.want)this.settle(q);
+    },
+    left() {const host=document.querySelector('bw-storefront');if(host){host.ysFocusUntil=0;if(host.ysTypedCarry)host.ysTypedCarry.focus=false;}this.stop();},   // the visitor went elsewhere: the cursor is not pulled back
+    stop() {this.want=false;ysTyped.focus=false;clearTimeout(this.timer);clearTimeout(this.busy);this.busy=0;removeEventListener('scroll',this.seen);this.watcher?.disconnect();this.watcher=null;if(this.native&&HTMLElement.prototype.focus===this.own)HTMLElement.prototype.focus=this.native;this.native=this.own=null;const n=this.node,room=this.room;this.node=this.room=null;n?.remove();room?.remove();}
+  };
   let pendingTree = null;
   // The last known cart of this browser (30 Nov 2026, audit CN-1, CN-2): how many lines in which group, written to this tab's session storage whenever the cart is known (functional storage, gone when the tab closes), read by the loading view, removed when checkout starts. No names, prices or addresses. A cart that is unknown (first visit, new tab, cleared storage, older than 12 hours) gets a neutral box instead of a guess.
   const CART_MEMORY_KEY = 'bw-cart-last-v1', CART_MEMORY_MAX_AGE = 12 * 3600 * 1000, CART_GROUP_LABELS = ['Shipped to you', 'Download', 'Sent by email', 'Delivery type to confirm'];
@@ -1434,7 +1472,7 @@
       return button?.dataset.product===this.context.productId;
     }
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    disconnectedCallback() {ysKeep.take();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -1665,7 +1703,7 @@
         if((!response.ok||response.nativeCollapsed!==true)&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
         for(const [id,pending] of this.pending)if(pending.op==='native-fallback'){clearTimeout(pending.timer);pending.resolve(response);this.pending.delete(id);}
         if(response.ok&&response.nativeCollapsed){clearTimeout(this.watchdog);this.hidden=false;this.revealed=true;this.style.minHeight='';this.style.display='';this.render();this.releaseHomePaint();this.flushEarlyAdd();}
-        else {releaseNative();this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
+        else {ysKeep.stop();releaseNative();this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
         return;
       }
       if(response.context){this.context=response.context;this.syncConfiguredGuard();}
@@ -1971,7 +2009,7 @@
     }
     // Every fall back to Wix's own shop is counted (14 Nov 2026): lane 1 path count + consented GA4 event, once per page load.
     reportFallback(reason,waiting) {if(this.fallbackReported||!this.isConnected||reason==='BRIDGE_DISCONNECTED')return;/* 19 Nov 2026: Wix swaps this element once while the page starts; the removed copy's pending reads end as BRIDGE_DISCONNECTED and were counted as step-fallback-error on almost every page load although the storefront was shown. A copy that is no longer in the page shows nothing, so it reports nothing. */this.fallbackReported=true;import(asset('funnel.js')).then(m=>m.fallback?.(reason,waiting)).catch(()=>{});}   // waiting: data-storefront-waiting at that moment (set by armWatchdog just before a timeout), for the detail count of funnel.js
-    fail(message) {if(!this.isConnected)return;clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
+    fail(message) {if(!this.isConnected)return;ysKeep.stop();clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
     productMedia(value) {if(/^ys-zuhause-[a-z0-9-]+-en\.jpg$/.test(value||'')&&this.campaignGerman?.())value=value.replace(/-en\.jpg$/,'-de.jpg');const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
     cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
@@ -2783,7 +2821,7 @@
       const tryFocus=()=>{if(!(this.ysFocusUntil>Date.now())||!host.isConnected||this.ys?.lat)return true;const active=this.shadowRoot.activeElement;if(active&&active.matches?.('input,select,textarea,button')&&!active.matches('[data-ys="q"],[data-yb-q]'))return true;
         const input=host.querySelector('[data-ys="q"]')||host.querySelector('input[type="search"]');if(!input||!input.getClientRects().length)return false;   // the surface is still hidden: try again
         const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)return false;   // 24 Dec 2026 (Yusuf: the page kept moving by itself while it opened): never scroll here, the first screen holds the box
-        if(this.shadowRoot.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(input.value.length,input.value.length)}catch{}}   // a rebuilt box gives focus back with the cursor at the start: letters typed next landed in front (24 Dec 2026)
+        if(this.shadowRoot.activeElement!==input)ysKeep.give(input);   // a rebuilt box gives focus back with the cursor at the start: letters typed next landed in front (24 Dec 2026)
         return this.shadowRoot.activeElement===input;};
       tryFocus();[40,300,800,1600,2800,4500,7000].forEach(t=>setTimeout(tryFocus,t));
     }
@@ -3126,26 +3164,34 @@
     // The 1979 module is normally fetched once the page context names the 1979 print (after Wix's start); its loading view needs it at once, so the address alone is enough here.
     ysEarly1979() {try{const route=this.skeletonRoute();return !this.revealed&&!this.hidden&&route.productId===YS1979.posterId&&!!this.ysEarlyKind(route);}catch{return false;}}
     ysEarlyTyping(event) {
+      if(ysKeep.want&&event.target.matches?.('.surface [data-ys="q"]')){   // the page's own box, in the first seconds after it took over
+        const q=event.target;
+        if(event.type==='input'){ysTyped.value=q.value;if(this.ysTypedCarry)this.ysTypedCarry.value=q.value;}
+        else if(event.type==='focusout')setTimeout(()=>{if(ysKeep.want&&q.isConnected&&!ysKeep.held()&&this.shadowRoot.activeElement!==q&&document.hasFocus())ysKeep.left();},0);
+        return;
+      }
       const box=event.target.closest?.('.skeleton [data-early-ys]');if(!box)return;
       const q=box.querySelector('[data-yb-q]');if(!q)return;const own=event.target===q;
-      if(own&&event.type==='focusin'){ysTyped.path=location.pathname;ysTyped.focus=true;}
-      else if(own&&event.type==='focusout')queueMicrotask(()=>{if(q.isConnected&&this.shadowRoot.activeElement!==q)ysTyped.focus=false;});   // a box that is drawn again takes the cursor with it
+      if(own&&event.type==='focusin'){ysTyped.path=location.pathname;ysTyped.focus=true;ysTyped.value=q.value;ysKeep.start(q,this.shadowRoot);}
+      else if(own&&event.type==='focusout'){const stolen=event.relatedTarget?.id==='SCROLL_TO_TOP';queueMicrotask(()=>{if(!ysKeep.want||!q.isConnected||this.shadowRoot.activeElement===q||ysKeep.held())return;if(stolen)ysKeep.give(q);else if(!q.getClientRects().length)ysKeep.take();else ysKeep.left();});}   // a box that is drawn again takes the cursor with it
       else if(own&&event.type==='input'){ysTyped.path=location.pathname;ysTyped.value=q.value;}
       else if((own&&event.key==='Enter')||(event.type==='click'&&event.target.closest('[data-yb-go]'))){event.preventDefault();q.focus({preventScroll:true});const note=box.querySelector('.ys-note-free');if(q.value.trim()&&note)note.textContent=this.campaignGerman()?'Einen Moment, die Suche startet.':'One moment, the search is starting.';}
     }
     ysEarlyRestore(box) {
       const q=box.querySelector?.('[data-yb-q]');if(!q||ysTyped.path!==location.pathname)return;
       if(q.value!==ysTyped.value)q.value=ysTyped.value;
-      const put=()=>{if(ysTyped.focus&&q.isConnected&&!this.revealed&&this.shadowRoot.activeElement!==q){q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length);}catch{}}};
+      ysKeep.watch(this.shadowRoot);
+      const put=()=>{if(ysTyped.focus&&q.isConnected&&!this.revealed&&this.shadowRoot.activeElement!==q)ysKeep.give(q);};
       put();if(ysTyped.focus)for(const ms of [60,250,700,1500])setTimeout(put,ms);   // the new copy of the element can stay hidden for a moment, and a hidden box takes no cursor
     }
     ysTakeTyped(host) {
       if(!this.revealed||this.ys?.lat)return;
-      if(ysTyped.path===location.pathname&&(ysTyped.value||ysTyped.focus)){this.ysTypedCarry={value:ysTyped.value,focus:ysTyped.focus,until:Date.now()+8000};ysTyped.path='';ysTyped.value='';ysTyped.focus=false;}
+      if(ysTyped.path===location.pathname&&(ysTyped.value||ysTyped.focus)){this.ysTypedCarry={value:ysTyped.value,focus:ysTyped.focus,until:Date.now()+8000};ysTyped.path='';if(!ysKeep.want)ysTyped.value='';ysTyped.focus=false;}
       const carry=this.ysTypedCarry;if(!carry||Date.now()>carry.until)return;   // the page can be drawn again while Wix data arrives: the search starts again in the new box, unless the visitor has changed the text
       const input=host.querySelector('[data-ys="q"]');if(!input)return;
       if(carry.value&&(!input.value||input.value===carry.value)){input.value=carry.value;input.dispatchEvent(new Event('input',{bubbles:true}));}
       if(carry.focus)this.ysFocusUntil=carry.until;
+      if(ysKeep.want){ysKeep.watch(this.shadowRoot);clearTimeout(ysKeep.timer);ysKeep.timer=setTimeout(()=>ysKeep.stop(),Math.max(0,carry.until-Date.now()));}
     }
     earlyYsHtml(route) {
       if(this.revealed||this.hidden||this.configuredFailure||!this.layer||!this.presentation||!this.ysEarlyModule(route))return '';
