@@ -91,7 +91,7 @@
 
   function key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function weekendLike(d) { var w = d.getDay(); return w === 0 || w === 6 || !!HOLIDAYS[key(d)]; }
-  function hm(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + String(m).padStart(2, '0'); }
+  function hm(x) { var t = Math.round(x * 60); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 
   // Each rule returns null (shut, with a reason) or [open, close, kind].
   var SITES = [
@@ -195,7 +195,13 @@
   }
 
   var input = document.getElementById('pw-date');
-  var current = new Date(2026, 10, 14);
+  // opens on today's date in the season, else on a November Saturday
+  var current = (function () {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+    var t = new Date(+p[0], p[1] - 1, +p[2]);
+    return t >= START && t <= END ? t : new Date(2026, 10, 14);
+  })();
+  input.value = key(current);
 
   function setDate(d) {
     if (d < START) d = new Date(START);

@@ -23,7 +23,7 @@
       "key": "hotel",
       "label": "Hotel",
       "colour": "#1B5E20",
-      "scales": "One room sleeps two, so a party of three needs a second room. The price does not care how many nights you stay.",
+      "scales": "One room sleeps two, so a party of three needs a second room. The nightly price stays the same, however long you stay.",
       "note": "Reception is open when your flight lands late. That is worth money on an arrival night and nothing at all on the other five."
     },
     {

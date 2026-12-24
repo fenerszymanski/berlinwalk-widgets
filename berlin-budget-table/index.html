@@ -786,25 +786,25 @@
 
       var PRICES = {
         stay: {
-          none: { label: 'No hotel', value: 0 },
-          hostel: { label: 'Hostel', value: 38 },
-          hotel3: { label: '3-star hotel', value: 120 },
-          boutique: { label: 'Boutique hotel', value: 220 }
+          none: { label: 'No hotel', text: 'no hotel', value: 0 },
+          hostel: { label: 'Hostel', text: 'a hostel bed', value: 38 },
+          hotel3: { label: '3-star hotel', text: 'a 3-star hotel', value: 120 },
+          boutique: { label: 'Boutique hotel', text: 'a boutique hotel', value: 220 }
         },
         area: {
-          outer: { label: 'outer-ring area', multiplier: 0.82 },
-          central: { label: 'central area', multiplier: 1 },
-          prime: { label: 'prime central area', multiplier: 1.22 }
+          outer: { label: 'an outer-ring area', multiplier: 0.82 },
+          central: { label: 'a central area', multiplier: 1 },
+          prime: { label: 'a prime central area', multiplier: 1.22 }
         },
         food: {
           cheap: { label: 'cheap eats', value: 24 },
           mixed: { label: 'mixed meals', value: 44 },
-          restaurants: { label: 'restaurants', value: 82 }
+          restaurants: { label: 'restaurant meals', value: 82 }
         },
         transport: {
-          walk: { label: 'walking plus 4-trip ticket', value: 6 },
-          daypass: { label: '24-hour BVG ticket', value: 11.5 },
-          taxi: { label: 'ticket plus occasional taxi', value: 26 }
+          walk: { label: 'walking plus a 4-trip ticket', value: 6 },
+          daypass: { label: 'a 24-hour BVG ticket', value: 11.5 },
+          taxi: { label: 'a ticket plus the occasional taxi', value: 26 }
         },
         sightAverage: 16,
         premiumAttraction: 26
@@ -908,10 +908,10 @@
       }
 
       function tierFor(daily) {
-        if (Math.round(daily) <= 80) return { label: 'Lean Berlin day', text: 'This is possible, but it depends on cheap accommodation, free sights, and limited restaurant spending.' };
+        if (Math.round(daily) <= 80) return { label: 'Lean Berlin day', text: 'This is possible in Berlin if you keep to free sights and simple meals.' };
         if (daily < 150) return { label: 'Balanced tourist day', text: 'This is a realistic range for most visitors who want comfort without overspending.' };
-        if (daily < 260) return { label: 'Comfortable Berlin day', text: 'This budget gives room for central lodging, restaurants, paid sights, and a relaxed pace.' };
-        return { label: 'Premium Berlin day', text: 'Accommodation and restaurants are doing most of the work here. You can cut the total quickly by changing either one.' };
+        if (daily < 260) return { label: 'Comfortable Berlin day', text: 'There is room here for paid sights and a relaxed pace.' };
+        return { label: 'Premium Berlin day', text: 'This is a high budget for Berlin. The bars show your largest costs first.' };
       }
 
       function topCategories(values) {
@@ -946,14 +946,14 @@
         var top = topCategories(values)[0];
         insights.push(top[0] + ' is your biggest lever today at about ' + euro(top[1]) + ' per day.');
 
-        if (state.stay !== 'none' && values.accommodation > values.daily * 0.45) {
+        if ((state.stay === 'hotel3' || state.stay === 'boutique') && (state.area !== 'outer' || state.roomSplit !== 'shared') && values.accommodation > values.daily * 0.45) {
           insights.push('Moving one ring out or splitting a room cuts more than changing coffee, tickets, or small museum choices.');
         } else if (values.food > 70) {
           insights.push('Restaurant-heavy days add up fast. One bakery or market meal usually saves €15-25 without making the day feel cheap.');
         } else if (values.transport > 20) {
           insights.push('Taxi use is the main transport cost. For most sightseeing days, a BVG 24-hour ticket is the cleaner baseline.');
         } else {
-          insights.push('Your budget is reasonably balanced. Small changes will not move the total as much as accommodation does.');
+          insights.push(state.stay === 'none' ? 'The hotel is not in this total. Add one above to see what a full day costs.' : 'Your budget is reasonably balanced. Small changes will not move the total as much as accommodation does.');
         }
 
         if (state.sights === 0 && !state.premium) {
@@ -1009,13 +1009,12 @@
 
         var values = calculate();
         var tier = tierFor(values.daily);
-        var stay = PRICES.stay[state.stay].label.toLowerCase();
-        var area = PRICES.area[state.area].label;
+        var stay = state.stay === 'none' ? 'No place to sleep is included.' : 'You chose ' + PRICES.stay[state.stay].text + ' in ' + PRICES.area[state.area].label + '.';
 
         els.dailyTotal.textContent = euro(values.daily);
         els.tripTotal.textContent = euro(values.trip) + ' for ' + state.days + (state.days === 1 ? ' day' : ' days') + ', per person';
         els.tierLabel.textContent = tier.label;
-        els.verdict.textContent = tier.text + ' Your current setup uses ' + stay + ' in a ' + area + ', ' + PRICES.food[state.food].label + ', and ' + PRICES.transport[state.transport].label + '.';
+        els.verdict.textContent = tier.text + ' ' + stay + ' The rest is ' + PRICES.food[state.food].label + ' and ' + PRICES.transport[state.transport].label + '.';
         els.compareTitle.textContent = tier.label;
         els.insights.innerHTML = buildInsights(values).map(function (item) { return '<li>' + item + '</li>'; }).join('');
 
@@ -1100,7 +1099,9 @@
           'Food: ' + euro(values.food) + '/day',
           'Transport: ' + euro(values.transport) + '/day',
           'Paid sights: ' + euro(values.attractions) + '/day',
-          'Nightlife: ' + euro(values.nightlife) + '/day'
+          'Nightlife: ' + euro(values.nightlife) + '/day',
+          'Guided walking tour: ' + euro(values.tour) + '/day',
+          'Buffer: ' + euro(values.buffer) + '/day'
         ].join('\n');
 
         if (navigator.clipboard && navigator.clipboard.writeText) {

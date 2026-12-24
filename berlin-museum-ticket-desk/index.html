@@ -91,7 +91,7 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">BerlinWalk · Free Berlin tool</p>
+  <p class="kicker">Walk of Berlin · Free Berlin tool</p>
   <h1>Berlin Museum Ticket Desk</h1>
   <p class="lede">Two prices are printed on every Berlin museum board, and the person at the counter will not talk you into the cheaper one. Build the group that is actually standing there, pick the museum, and read the slip.</p>
 
@@ -215,7 +215,7 @@
 
   function renderSlip() {
     var v = venue();
-    var head = '<div class="slip-h"><p class="slip-brand">BERLINWALK TICKET DESK</p>'
+    var head = '<div class="slip-h"><p class="slip-brand">WALK OF BERLIN TICKET DESK</p>'
       + '<p class="slip-ven">' + v.name + '</p><p class="slip-add">' + v.where + '</p></div>';
 
     if (!headcount()) {
@@ -239,7 +239,7 @@
     var saved = fullTotal - total;
     var savedHtml = saved > 0
       ? '<p class="saved">Carrying the right documents takes ' + euro(saved) + ' off this desk. Left in a hotel room, it is ' + euro(fullTotal) + '.</p>'
-      : '<p class="saved">Everyone here pays full price, so there is nothing to prove at the counter. Put the money towards the things in Berlin that are free anyway.</p>';
+      : '<p class="saved">Everyone here pays full price, so there is nothing to prove at the counter.</p>';
 
     var extra = '';
     if (v.note) extra += '<p class="note">' + v.note + '</p>';
@@ -270,6 +270,5 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
 </body>
 </html>

@@ -70,7 +70,7 @@
 <body>
 <div class="wrap"><div class="card">
   <div class="head">
-    <p class="kick">BerlinWalk • Sunday Planner</p>
+    <p class="kick">Walk of Berlin • Sunday Planner</p>
     <h1>Build your Berlin Sunday</h1>
     <p>Most normal shops are shut, but Sunday is Berlin's best day if you know the rhythm. Tell me three things and I will lay out a real plan, with the places, the hours, and the Sunday traps.</p>
   </div>
@@ -152,6 +152,13 @@
     xberg:  { t:"14:00", title:"Jewish Museum Berlin", desc:"Daniel Libeskind's building is as much the point as the collection. A strong, sheltered Sunday afternoon.", open:"Open Tue-Sun · normal Sunday hours", trip:"~10 min · U1/U3 Hallesches Tor" },
     fhain:  { t:"14:00", title:"Museum Island", desc:"Hop west to the island for the big names. In Berlin the museums close on Mondays, not Sundays, so a wet Sunday is ideal.", open:"Normal Sunday hours (Mon is the closed day)", trip:"~15 min · U5 to Museumsinsel" }
   };
+  // One more indoor stop for a full grey day. All of these open on Sundays.
+  var GREY_MORE = {
+    mitte:  { t:"16:15", title:"Futurium", desc:"A free house about the future, next to Hauptbahnhof. Lighter than a second museum, and warm.", open:"Free · Sun until 18:00", trip:"~15 min · S-Bahn to Hauptbahnhof" },
+    pberg:  { t:"16:15", title:"Berlin Wall Memorial", desc:"Start inside, in the free documentation centre on Bernauer Straße. The outdoor strip is there if the rain stops.", open:"Free · centre Tue–Sun until 18:00", trip:"~10 min · tram M10" },
+    xberg:  { t:"16:15", title:"Berlinische Galerie", desc:"Modern art, photography and architecture made in Berlin, a few minutes on foot from the Jewish Museum.", open:"Sun until 18:00 · closed Tue", trip:"~7 min on foot" },
+    fhain:  { t:"16:15", title:"Humboldt Forum", desc:"Across the street from Museum Island, in the rebuilt palace. Several floors are free, so you can step in just to stay dry.", open:"Sun until 18:30 · closed Tue", trip:"~5 min on foot" }
+  };
   // Big-move lake option for a full sunny day.
   var LAKE = {
     mitte:  { t:"15:30", title:"Strandbad Weißensee", desc:"Trade the crowd for a real sand beach in the north of the city. Bring your swim things and something to grill.", trip:"~30 min · tram M4" },
@@ -207,6 +214,10 @@
       var g=GREY_PM[b];
       var gTags=[]; if(g.open) gTags.push({k:"open",t:g.open}); if(g.trip) gTags.push({k:"trip",t:g.trip});
       html += slot("grey", g.t, g.title, g.desc, gTags);
+      if(p==="full"){
+        var gm=GREY_MORE[b];
+        html += slot("grey", gm.t, gm.title, gm.desc, [{k:"open",t:gm.open},{k:"trip",t:gm.trip}]);
+      }
       var ge=GREY_EVE[b];
       html += slot("grey", ge.t, ge.title, ge.desc, [{k:"open",t:"Restaurants open as normal"}]);
     }

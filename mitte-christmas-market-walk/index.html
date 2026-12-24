@@ -75,7 +75,7 @@
   <div class="mw-body">
     <div class="mapbox">
       <div id="map" role="img" aria-label="Map of the Mitte Christmas markets with the walking order"></div>
-      <p class="legend">Numbers show the order for your evening. Grey pins are closed that day. Walking times assume an easy pace through the crowds.</p>
+      <p class="legend">Numbers show the order for your evening. Grey pins are closed, or too late for your evening. Walking times assume an easy pace through the crowds.</p>
     </div>
     <div class="plan">
       <div class="verdict" id="verdict"></div>
@@ -103,6 +103,13 @@
     var metres = 2 * R * Math.asin(Math.sqrt(x)) * 1.3;
     return Math.max(5, Math.round(metres / 75));
   }
+  function normal(m, wd) {
+    var h = m.hours;
+    if (h.all) return h.all;
+    if (h.sat) return wd === 6 ? h.sat : h.sun;
+    if (h.weekday) return (wd === 0 || wd === 6) ? h.weekend : h.weekday;
+    return (wd === 5 || wd === 6) ? h.frisat : h.sunthu;
+  }
   function hoursFor(m, s) {
     var d = parse(s), wd = d.getDay();
     if (s < m.from || s > m.to) return { closed: true, why: 'not open yet or already finished' };
@@ -110,13 +117,10 @@
     if (m.special && Object.prototype.hasOwnProperty.call(m.special, s)) {
       var sp = m.special[s];
       if (!sp) return { closed: true, why: 'closed that day' };
-      return { open: sp[0], close: sp[1], special: true };
+      var usual = normal(m, wd);
+      return { open: sp[0], close: sp[1], note: sp[1] < usual[1] ? ' (closes earlier than usual)' : sp[1] > usual[1] ? ' (open later than usual)' : '' };
     }
-    var h = m.hours, r;
-    if (h.all) r = h.all;
-    else if (h.sat) r = wd === 6 ? h.sat : h.sun;
-    else if (h.weekday) r = (wd === 0 || wd === 6) ? h.weekend : h.weekday;
-    else if (h.sunthu) r = (wd === 5 || wd === 6) ? h.frisat : h.sunthu;
+    var r = normal(m, wd);
     return { open: r[0], close: r[1], unsure: !!(m.unsure && m.unsure.indexOf(s) >= 0) };
   }
 
@@ -134,41 +138,47 @@
     var shut = rows.filter(function (r) { return r.h.closed; });
     open.sort(function (a, b) { return (a.h.close - b.h.close) || (a.m.chain - b.m.chain); });
 
-    var clock = start, prev = null, late = 0;
-    open.forEach(function (r, i) {
-      r.walk = prev ? walkMin(prev.m, r.m) : 0;
-      clock += r.walk / 60;
-      if (clock < r.h.open) clock = r.h.open;
-      r.arrive = clock;
-      r.late = clock > r.h.close - 0.25;
+    var openCount = open.length, clock = start, prev = null, late = 0, missed = 0;
+    open = open.filter(function (r) {
+      var walk = prev ? walkMin(prev.m, r.m) : 0, at = Math.max(clock + walk / 60, r.h.open);
+      if (at > r.h.close - 0.25) { // too late to be worth the walk
+        r.h = { closed: true, why: 'you would get there about ' + hhmm(at) + ', and it closes at ' + hhmm(r.h.close) };
+        shut.unshift(r); missed += 1;
+        return false;
+      }
+      r.walk = walk; r.arrive = at;
+      r.left = Math.round((r.h.close - at) * 60);
+      r.late = r.left < stay * 60 - 0.5;
       if (r.late) late += 1;
-      clock += stay;
+      clock = Math.min(at + stay, r.h.close);
       prev = r;
-      r.n = i + 1;
+      return true;
     });
+    open.forEach(function (r, i) { r.n = i + 1; });
 
-    document.getElementById('daynote').textContent = WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + ': ' + open.length + ' of ' + rows.length + ' markets open.';
+    document.getElementById('daynote').textContent = WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + ': ' + openCount + ' of ' + rows.length + ' markets open' + (missed ? ', ' + open.length + ' within your time.' : '.');
 
     var v = document.getElementById('verdict');
     if (!open.length) {
-      v.innerHTML = '<p><b>Nothing in this walk is open that day.</b> Pick another evening, or check the Potsdamer Platz winter market, which keeps its own hours.</p>';
+      v.innerHTML = '<p><b>Nothing on this walk is open at that time.</b> Pick another day or an earlier start, or check the Potsdamer Platz winter market, which keeps its own hours.</p>';
     } else {
       var first = open[0], last = open[open.length - 1];
       var line;
       if (open.length === 1) line = 'Only <b>' + first.m.short + '</b> is open on this walk, until ' + hhmm(first.h.close) + '.';
       else if (first.h.close === last.h.close) line = (open.length === 2 ? 'Both' : 'All ' + open.length) + ' close at ' + hhmm(last.h.close) + ', so walk them in a line: start at <b>' + first.m.short + '</b>, finish at <b>' + last.m.short + '</b>.';
       else line = 'Start at <b>' + first.m.short + '</b>, it closes earliest (' + hhmm(first.h.close) + '). Finish at <b>' + last.m.short + '</b>, open until ' + hhmm(last.h.close) + '.';
-      if (late) line += ' At this pace you reach ' + (late === 1 ? 'one market' : late + ' markets') + ' in its last 15 minutes or later. Set off earlier or drop one.';
-      else line += ' You finish around ' + hhmm(clock) + (open.length === 1 ? '.' : ', and every market is still open when you get there.');
+      line += ' You finish around ' + hhmm(clock) + '.';
+      if (missed) line += ' ' + (missed === 1 ? 'One more market closes' : missed + ' more markets close') + ' too early for this plan. Set off earlier to add ' + (missed === 1 ? 'it' : 'them') + '.';
+      else if (late) line += ' One market closes before your full stay is over. Set off earlier or stay a little shorter.';
       v.innerHTML = '<p>' + line + '</p>';
     }
 
     var html = '';
     open.forEach(function (r) {
-      var t = 'Open ' + hhmm(r.h.open) + ' to ' + hhmm(r.h.close) + (r.h.special ? ' (short day)' : '') + '. You arrive about ' + hhmm(r.arrive) + '.';
+      var t = 'Open ' + hhmm(r.h.open) + ' to ' + hhmm(r.h.close) + (r.h.note || '') + '. You arrive about ' + hhmm(r.arrive) + '.';
       if (r.h.unsure) t += ' Holiday hours not published yet, check on the day.';
       html += '<div class="stop"><div class="n">' + r.n + '</div><div><h2>' + r.m.name + '</h2>' +
-        '<div class="t' + (r.late ? ' warn' : '') + '">' + t + (r.late ? ' Closing as you arrive.' : '') + '</div>' +
+        '<div class="t' + (r.late ? ' warn' : '') + '">' + t + (r.late ? ' You have ' + r.left + ' minutes there.' : '') + '</div>' +
         '<div class="d">' + r.m.look + ' Entry: ' + r.m.fee + '.</div>' +
         '<div class="walk">' + (r.walk ? 'About ' + r.walk + ' minutes on foot from the last market. ' : 'Nearest station: ') + (r.walk ? '' : r.m.station + '.') + '</div></div></div>';
     });

@@ -121,8 +121,13 @@
   function eur(n) { return n.toFixed(2).replace('.00', '') + ' euros'; }
   function eurShort(n) { return Math.round(n) + ' euros'; }
 
-  function singleCost(r) { return r * FARE.singles.einzel_ab; }
-  function fourCost(r) { return Math.ceil(r / 4) * FARE.singles.vierfahrten_ab; }
+  /* With a bike, both sides need the same bike month, so it is added to both. */
+  function bikeAdd() { return on.bikeIncluded ? FARE.bikeMonthly.ab : 0; }
+  function singleCost(r) { return r * FARE.singles.einzel_ab + bikeAdd(); }
+  /* 4-Fahrten-Karten for full sets of four, then singles or one more card for the rest, whichever is cheaper. */
+  function fourCost(r) { return Math.floor(r / 4) * FARE.singles.vierfahrten_ab + Math.min((r % 4) * FARE.singles.einzel_ab, FARE.singles.vierfahrten_ab) + bikeAdd(); }
+  /* The first ride count at which paying as you go costs at least as much as the season ticket. */
+  function winsFrom(price) { var n = 0; while (n < 400 && Math.min(singleCost(n), fourCost(n)) < price - 0.001) n++; return n; }
 
   /* A ticket survives the month only if it can do every job the reader ticked. */
   function qualifies(t) {
@@ -195,10 +200,10 @@
       labelled[labelled.length] = t;
     }
 
-    /* where the season ticket starts winning against single tickets */
+    /* where the season ticket starts winning against paying as you go */
     for (var q = 0; q < eligible.length; q++) {
       var tq = eligible[q], pq = priceOf(tq);
-      var cross = Math.ceil(pq / FARE.singles.einzel_ab);
+      var cross = winsFrom(pq);
       if (cross <= RMAX && pq <= EMAX) {
         s += '<circle cx="' + px(cross) + '" cy="' + py(pq) + '" r="5" fill="#fff" stroke="' + tq.colour + '" stroke-width="2.6"></circle>';
       }
@@ -244,15 +249,15 @@
       var p = priceOf(eligible[i]);
       if (eligible[i] !== best && (runner === null || p < priceOf(runner))) runner = eligible[i];
     }
-    var winsAt = Math.ceil(bestPrice / FARE.singles.einzel_ab);
+    var winsAt = winsFrom(bestPrice);
     var beatsPayGo = payGo >= bestPrice;
 
     var html = '<div class="when">Cheapest ticket that still does the job</div>';
     html += '<div class="big">' + best.name + ', ' + eur(bestPrice)
       + '<span>' + best.reach + '.</span></div>';
     html += '<div class="bk-cells">';
-    html += '<div class="cell"><div class="v">' + eurShort(payGo) + '</div><div class="k">' + stageIndex + ' rides bought one by one, cheapest of singles and the 4-Fahrten-Karte</div></div>';
-    html += '<div class="cell"><div class="v">' + winsAt + ' rides</div><div class="k">where this season ticket starts beating single tickets</div></div>';
+    html += '<div class="cell"><div class="v">' + eurShort(payGo) + '</div><div class="k">' + stageIndex + ' rides paid as you go, the cheapest mix of 4-Fahrten-Karten and singles' + (on.bikeIncluded ? ', plus the same bike month' : '') + '</div></div>';
+    html += '<div class="cell"><div class="v">' + winsAt + ' rides</div><div class="k">from here on this season ticket is cheaper than paying as you go</div></div>';
     if (runner) {
       var gap = (priceOf(runner) - bestPrice) * 12;
       html += '<div class="cell"><div class="v">' + eurShort(gap) + ' a year</div><div class="k">what the next ticket up, ' + runner.name + ', costs you instead</div></div>';
@@ -260,13 +265,13 @@
     html += '</div>';
     html += '<ul>';
     html += '<li>' + (beatsPayGo
-      ? 'At ' + stageIndex + ' rides you are already paying more on single tickets than the season ticket costs.'
-      : 'At ' + stageIndex + ' rides single tickets are still cheaper. The season ticket buys you the freedom to stop counting.') + '</li>';
+      ? 'At ' + stageIndex + ' rides, paying as you go already costs at least as much as the season ticket.'
+      : 'At ' + stageIndex + ' rides, paying as you go is still cheaper. The season ticket buys you the freedom to stop counting.') + '</li>';
     if (!best.transferable) html += '<li>It is personal. Nobody else in your flat can use it, not even for a day.</li>';
     if (best.transferable) html += '<li>It is transferable, so it can sit by the door and go out with whoever is leaving.</li>';
     if (on.bikeIncluded) html += '<li>The price above includes the separate bike month, because no Berlin season ticket carries a bike on its own.</li>';
     html += '</ul>';
-    html += '<div class="bk-move">My move: work out your real ride count for a normal week, double it, add the weekend, and only then look at the board. Most people guess high and buy a month they use eleven times.</div>';
+    html += '<div class="bk-move">My move: count your rides in a normal week, weekend included, and multiply by 4.3. That is your month. Most people guess high and buy a month they use eleven times.</div>';
     outBox.innerHTML = html;
   }
 

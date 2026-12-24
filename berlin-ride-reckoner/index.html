@@ -81,7 +81,7 @@
         <p id="verdict"></p>
       </div>
 
-      <p class="foot"><b>How to read this:</b> bars show a realistic price range, not a guaranteed fare. Car prices are 2026 estimates. App prices move with demand (surge), traffic and time of day. Uber and Bolt run as licensed private-hire cars in Berlin; FreeNow mostly books real metered taxis. Always check the live in-app quote before you confirm.</p>
+      <p class="foot"><b>How to read this:</b> bars show a realistic price range, not a guaranteed fare. Car prices are 2026 estimates. App prices move with demand (surge), traffic and time of day. Uber and Bolt offer private-hire cars and taxis in Berlin. FreeNow offers taxis at the meter price or at a fixed price. Always check the live in-app quote before you confirm.</p>
     </div>
   </div>
 </div>
@@ -97,11 +97,11 @@
       lanes:[
         {k:'uber', name:'Uber', sub:'private-hire car', min:55, max:80, wait:'wait ~6-12 min', catch:'The return-to-base rule keeps private-hire supply thin this far out, so pickups can be slow.'},
         {k:'bolt', name:'Bolt', sub:'private-hire car', min:50, max:75, wait:'wait ~5-12 min', catch:'Often the cheapest app, but supply to the airport is patchy at peak times.'},
-        {k:'freenow', name:'FreeNow', sub:'metered taxi', min:55, max:70, wait:'wait ~4-8 min', catch:'Real Berlin taxis on the regulated meter. From 1 January 2027 you can also order one to BER by app or phone for a fixed price.'},
+        {k:'freenow', name:'FreeNow', sub:'metered taxi', min:55, max:70, wait:'wait ~4-8 min', catch:from2027 ? 'Book a Berlin taxi by app or phone, at a fixed price, and meet it in the zone for booked taxis. The taxis waiting at the rank are now local ones from the airport district.' : 'Real Berlin taxis on the regulated meter. From 1 January 2027 Berlin taxis no longer wait at the rank: you book one by app or phone, at a fixed price.'},
         {k:'transit', name:'Train (FEX / S-Bahn)', sub:'one ABC single', min:ABC, max:ABC, wait:'FEX every ~15 min by day', catch:'By far the cheapest: one ABC ticket covers the FEX, RE20, S9 and S85. About 23 min to Hauptbahnhof with the FEX, about 40 min to Alexanderplatz with the S9.'}
       ],
       best:'transit',
-      verdict:'Take the train. The FEX or the S-Bahn into central Berlin costs a few euros on one ABC ticket and is barely slower than a 70-euro car. I only reach for an app on a late-night arrival with heavy bags, and then I use FreeNow or the Terminal 1 taxi rank.'
+      verdict:'Take the train. The FEX or the S-Bahn into central Berlin costs a few euros on one ABC ticket, and to Hauptbahnhof the FEX is often faster than a 70-euro car. I only take a car on a late-night arrival with heavy bags, from an app or from the Terminal 1 taxi rank.'
     },
     {
       id:'hop', ic:'🏙️', label:'Short hop across the centre', scale:26,
@@ -122,10 +122,10 @@
         {k:'uber', name:'Uber', sub:'private-hire car', min:15, max:30, wait:'wait ~8-20 min', catch:'Fewest private-hire cars at 4 am, so surge pricing and long waits are common.'},
         {k:'bolt', name:'Bolt', sub:'private-hire car', min:14, max:28, wait:'wait ~8-20 min', catch:'Cheapest when a car is free, but availability drops hardest at night.'},
         {k:'freenow', name:'FreeNow', sub:'metered taxi', min:18, max:32, wait:'wait ~5-12 min', catch:'The most reliable option at 4 am: taxis wait outside big clubs and stations.'},
-        {k:'transit', name:'Night U-Bahn / N-bus', sub:'one AB single', min:4, max:4, wait:'all night Fri/Sat', catch:'On Friday and Saturday nights the U-Bahn runs all night, except the U4. On other nights, night buses run on a normal ticket.'}
+        {k:'transit', name:'Night U-Bahn / N-bus', sub:'one AB single', min:4, max:4, wait:'all night at weekends', catch:'In the nights to Saturday, Sunday and public holidays the U-Bahn runs all night, except the U4. On other nights, night buses run on a normal ticket.'}
       ],
       best:'transit',
-      verdict:'On a Friday or Saturday night, ride the all-night U-Bahn. If you genuinely need a car at 4 am, a taxi outside the club or booked through FreeNow is far more reliable than waiting on an UberX that may never come.'
+      verdict:'In the nights to Saturday and Sunday, ride the all-night U-Bahn. If you genuinely need a car at 4 am, a taxi outside the club or booked through FreeNow is far more reliable than waiting on an UberX that may never come.'
     },
     {
       id:'group', ic:'🧳', label:'Group with luggage', scale:44,
@@ -133,7 +133,7 @@
       lanes:[
         {k:'uber', name:'Uber XL', sub:'larger private-hire', min:20, max:40, wait:'wait ~6-14 min', catch:'Vans are scarce under the return-to-base rule, so book ahead for a group.'},
         {k:'bolt', name:'Bolt XL', sub:'larger private-hire', min:18, max:36, wait:'wait ~6-14 min', catch:'Larger Bolt cars exist but are the first to vanish at busy times.'},
-        {k:'freenow', name:'FreeNow / rank', sub:'taxi van', min:20, max:38, wait:'wait ~4-10 min', catch:'A taxi Großraum (van) at the rank fits 4-6 with luggage, and needs no app at all.'},
+        {k:'freenow', name:'FreeNow / rank', sub:'taxi van', min:20, max:38, wait:'wait ~4-10 min', catch:'A Großraum taxi (van) at the rank needs no app. Check that all your bags fit before you get in. The van surcharge is 6 euros.'},
         {k:'transit', name:'S-Bahn / U-Bahn', sub:'3-4 AB singles', min:12, max:16, wait:'every ~5-15 min', catch:'For more than two rides, a 24-hour ticket for up to 5 people is better: ' + (from2027 ? '36' : '35.30') + ' euros in zones AB. The trade-off is stairs and bags.'}
       ],
       best:'freenow',

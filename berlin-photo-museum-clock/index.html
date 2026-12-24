@@ -94,7 +94,8 @@
       <label><span class="pm-lab">Ticket</span><select class="pm-select" id="pm-ticket">
         <option value="adult">Adult</option>
         <option value="student">Student, 19+</option>
-        <option value="teen">Age 13 to 17</option>
+        <option value="eighteen">Age 18</option>
+      <option value="teen">Age 13 to 17</option>
         <option value="child">Child up to 12</option>
       </select></label>
       <label class="pm-sel-period"><span class="pm-lab">Dates</span><select class="pm-select" id="pm-period">
@@ -112,14 +113,14 @@
 
   <div class="pm-rows" id="pm-rows"></div>
 
-  <div class="pm-foot">Hours and prices from each venue's own website and the state museums' ticket shop, checked on 11 October 2026. Holiday hours can differ (Camera Work is closed from 24 Dec to 2 Jan). Fotografiska is cash-free. The Museum für Fotografie and C/O Berlin take 2 € off each other's full ticket on the same day.</div>
+  <div class="pm-foot">Hours and prices from each venue's own website and the state museums' ticket shop, checked on 24 December 2026. Holiday hours can differ (Camera Work is closed from 24 Dec to 2 Jan). Fotografiska is cash-free. The Museum für Fotografie and C/O Berlin take 2 € off each other's full ticket on the same day.</div>
 </div>
 
 <script>
 (function () {
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  var TICKET_NAMES = { adult: 'an adult', student: 'a student', teen: 'a teenager', child: 'a child' };
+  var TICKET_NAMES = { adult: 'an adult', student: 'a student', eighteen: 'an 18-year-old', teen: 'a teenager', child: 'a child' };
 
   var VENUES = [
     {
@@ -127,9 +128,9 @@
       lat: 52.52567, lon: 13.38912,
       hours: function () { return [10, 23]; },
       lastEntry: 22,
-      price: { adult: 15, student: 10, teen: 0, child: 0 },
-      priceByPeriod: { p1: { adult: 15, student: 10, teen: 0, child: 0 }, p2: { adult: 15, student: 10, teen: 10, child: 0 } },
-      priceNote: { teen: 'during Social Studies', child: 'with an adult' },
+      price: { adult: 15, student: 10, eighteen: 0, teen: 0, child: 0 },
+      priceByPeriod: { p1: { adult: 15, student: 10, eighteen: 0, teen: 0, child: 0 }, p2: { adult: 15, student: 10, eighteen: 10, teen: 10, child: 0 } },
+      priceNote: { eighteen: 'during Social Studies', teen: 'during Social Studies', child: 'with an adult' },
       url: 'https://berlin.fotografiska.com/en',
       shows: {
         p1: 'Lauren Greenfield, Social Studies (to 12 Jan 2027); Miji Ih (to 13 Jan 2027); Thomas Billhardt (to 7 Feb 2027); Banz & Bowinkel (to 15 Feb 2027); Roger Ballen (to 14 Mar 2027)',
@@ -140,7 +141,7 @@
       id: 'co', n: 2, name: 'C/O Berlin', where: 'Amerika Haus, Hardenbergstraße 22-24, Charlottenburg. S+U Zoologischer Garten, 3 minutes',
       lat: 52.50657, lon: 13.33061,
       hours: function () { return [11, 20]; },
-      price: { adult: 15, student: 8, teen: 0, child: 0 },
+      price: { adult: 15, student: 8, eighteen: 0, teen: 0, child: 0 },
       url: 'https://co-berlin.org/en',
       shows: {
         p1: 'Carrie Mae Weems, The Heart of the Matter (to 3 Feb 2027); Stelios Kallinikou and Susanne Kriemann (to 20 Jan 2027). Free English tour Sat and Sun 15:30',
@@ -156,7 +157,8 @@
         return [11, 19];
       },
       closedWhy: function () { return 'Closed on Mondays'; },
-      price: { adult: 12, student: 6, teen: 0, child: 0 },
+      price: { adult: 12, student: 6, eighteen: 12, teen: 0, child: 0 },
+      paidNote: { eighteen: '6 € with a student card' },
       url: 'https://newton-foundation.org/en/',
       shows: {
         p1: 'Helmut Newton’s Early Books (to 16 May 2027)',
@@ -168,7 +170,7 @@
       lat: 52.50551, lon: 13.32467,
       hours: function (day) { return day >= 1 && day <= 5 ? [11, 18] : null; },
       closedWhy: function () { return 'Closed on Sundays and Mondays'; },
-      price: { adult: 0, student: 0, teen: 0, child: 0 },
+      price: { adult: 0, student: 0, eighteen: 0, teen: 0, child: 0 },
       url: 'https://camerawork.de/en/',
       shows: {
         p1: 'David Yarrow (to 16 Jan 2027; closed 24 Dec to 2 Jan)',
@@ -316,6 +318,7 @@
       var price = priceMap[state.ticket];
       var priceText = euro(price);
       if (price === 0 && v.priceNote && v.priceNote[state.ticket]) priceText = 'Free (' + v.priceNote[state.ticket] + ')';
+      if (price > 0 && v.paidNote && v.paidNote[state.ticket]) priceText += ' (' + v.paidNote[state.ticket] + ')';
       return '<div class="pm-row' + (st.open ? '' : ' is-closed') + '">' +
         '<div class="r-top"><div class="r-name"><span class="r-dot">' + v.n + '</span>' + v.name + '</div><div class="r-price">' + priceText + '</div></div>' +
         '<div class="r-where">' + v.where + '</div>' +

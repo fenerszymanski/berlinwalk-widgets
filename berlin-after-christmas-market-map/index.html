@@ -210,7 +210,7 @@
     });
     var markets = open.filter(function (o) { return !o.p.trail; }).length;
     var trailOpen = open.some(function (o) { return o.p.trail; });
-    document.getElementById("count").textContent = (markets === 0 ? "No Christmas market is open on " + d.short : markets + (markets === 1 ? " market is" : " markets are") + " open on " + d.short) + (trailOpen ? ", plus the Christmas Garden light trail." : ".");
+    document.getElementById("count").textContent = (markets === 0 ? "No Christmas market is open on " + d.short : markets + (markets === 1 ? " market is" : " markets are") + " open on " + d.short) + (!trailOpen ? "." : markets === 0 ? ", but the Christmas Garden light trail is." : ", plus the Christmas Garden light trail.");
     document.getElementById("open").innerHTML = open.map(function (o) {
       return "<li><b><span class=\"num\">" + (places.indexOf(o.p) + 1) + "</span>" + esc(o.p.full) + (o.s.last ? " &middot; last day" : "") + "</b><span class=\"hrs" + (o.s.warn ? " warn" : "") + "\">" + esc(o.s.hrs) + "</span>" + (o.s.note ? " <span class=\"sub\">" + esc(o.s.note) + "</span>" : "") + "<br><span class=\"sub\">" + esc(o.p.station) + ". " + esc((o.p.feeByDay || {})[d.iso] || o.p.fee) + "</span></li>";
     }).join("") || "<li class=\"sub\">Nothing on the list is open on this day.</li>";

@@ -274,9 +274,10 @@
       tallyTotal.hidden = false;
       tallyTotal.textContent = money(total) + ' €';
       tallyFoot.hidden = false;
-      tallyFoot.textContent = 'One adult, full price, bought from the venues themselves: '
+      tallyFoot.textContent = 'One adult, cheapest regular ticket, bought from the venues themselves: '
         + paidList.map(function(s){ return s.name; }).join(', ')
-        + '. Anything above that number is somebody else’s fee.';
+        + '.' + (paidList.some(function(s){ return s.id === 'humboldt'; }) ? ' The Humboldt Forum is counted with one paid exhibition.' : '')
+        + ' If another shop asks more for the same ticket, the difference is its fee.';
     } else {
       tallyTotal.hidden = true;
       tallyFoot.hidden = false;

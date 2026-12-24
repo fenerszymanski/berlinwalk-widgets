@@ -149,7 +149,7 @@
       Thu: 'Thursday is the late day at the Nikolaikirche, open until 20:00. I would do the free churches by daylight and keep the Nikolaikirche for the evening.',
       Fri: 'Friday is the long day at St. Hedwig, open until 20:00. I would end there after the Dom closes at 18:00.'
     };
-    var mv = moves[day] || 'On a ' + LONG[day] + ' every Mitte church on this board opens. I would see the Parochialkirche before 14:00, go to the Dom at 9:00 or after 16:00 when it is quieter, and fill the middle of the day with the free ones.';
+    var mv = moves[day] || 'On a ' + LONG[day] + ' every Mitte church with regular hours opens. I would see the Parochialkirche before 14:00, go to the Dom at 9:00 or after 16:00 when it is quieter, and fill the middle of the day with the free ones.';
     $('chMove').innerHTML = ''; var bb = document.createElement('b'); bb.textContent = 'My move: '; $('chMove').appendChild(bb); $('chMove').appendChild(document.createTextNode(mv));
   }
   function render() {

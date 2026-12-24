@@ -111,7 +111,7 @@
       var rest = kg - b * big.cap;
       var s = rest > 0 ? Math.ceil(rest / small.cap) : 0;
       var loads = b + s;
-      if (loads < 1) loads = 1;
+      if (loads < 1) { loads = 1; s = 1; }
       var washCost = b * big.price + s * small.price;
       if (kg <= 0) washCost = small.price;
       var cand = { loads: loads, wash: washCost, bigLoads: b, smallLoads: s };
@@ -124,7 +124,7 @@
     var mix = machineMix(kg, { cap: 6, price: 6.0 }, { cap: 14, price: 12.0 });
     var dry = mix.loads * 3 * 1.7;
     var soap = mix.loads * 0.7;
-    return { total: mix.wash + dry + soap, loads: mix.loads };
+    return { total: mix.wash + dry + soap, loads: mix.loads, big: mix.bigLoads, small: mix.smallLoads };
   }
   function freddySelfCost(kg) {
     var mix = machineMix(kg, { cap: 6, price: 5.5 }, { cap: 16, price: 12.8 });
@@ -139,9 +139,9 @@
 
   var series = [
     { id: 'eco', color: '#1B5E20', dash: '', fn: ecoCost, name: 'Eco-Express self-service' },
-    { id: 'freddy', color: '#7CB342', dash: '', fn: freddySelfCost, name: 'Freddy Leck self-service' },
-    { id: 'light', color: '#212121', dash: '', fn: function (kg) { return serviceCost(kg, 11.9); }, name: 'Wash & fold (Service Light)' },
-    { id: 'deluxe', color: '#8A8A8A', dash: '6 5', fn: function (kg) { return serviceCost(kg, 15.4); }, name: 'Wash & fold, folded (Deluxe)' }
+    { id: 'freddy', closed: true, color: '#7CB342', dash: '', fn: freddySelfCost, name: 'Freddy Leck self-service' },
+    { id: 'light', closed: true, color: '#212121', dash: '', fn: function (kg) { return serviceCost(kg, 11.9); }, name: 'Wash & fold (Service Light)' },
+    { id: 'deluxe', closed: true, color: '#8A8A8A', dash: '6 5', fn: function (kg) { return serviceCost(kg, 15.4); }, name: 'Wash & fold, folded (Deluxe)' }
   ];
 
   var W = 720, H = 400, L = 52, R = 16, T = 18, B = 42;
@@ -233,29 +233,32 @@
     var costs = [];
     for (var s = 0; s < series.length; s += 1) {
       var r = series[s].fn(v);
-      costs[s] = { name: series[s].name, id: series[s].id, total: r.total, loads: r.loads };
+      costs[s] = { name: series[s].name, id: series[s].id, closed: series[s].closed, total: r.total, loads: r.loads, big: r.big, small: r.small };
     }
     var cheapest = costs[0];
-    for (s = 1; s < costs.length; s += 1) { if (costs[s].total < cheapest.total - 0.001) cheapest = costs[s]; }
+    for (s = 1; s < costs.length; s += 1) { if (!costs[s].closed && costs[s].total < cheapest.total - 0.001) cheapest = costs[s]; }
     var html = '<div class="blp-rows">';
     for (s = 0; s < costs.length; s += 1) {
       var isBest = costs[s].id === cheapest.id;
       html += '<div class="blp-row' + (isBest ? ' best' : '') + '">'
         + '<span class="n">' + costs[s].name + '</span>'
         + '<span class="c">' + fmt(costs[s].total) + '</span>'
-        + '<span class="t">' + costs[s].loads + (costs[s].loads === 1 ? ' load, ' : ' loads, ') + timeNote(costs[s].id, costs[s].loads) + '</span>'
+        + '<span class="t">' + costs[s].loads + (costs[s].loads === 1 ? ' load, ' : ' loads, ') + (costs[s].closed ? 'closed for renovation, shown for comparison' : timeNote(costs[s].id, costs[s].loads)) + '</span>'
         + '</div>';
     }
     html += '</div>';
-    var selfBest = Math.min(costs[0].total, costs[1].total);
-    var gap = costs[2].total - selfBest;
+    // Freddy Leck is closed for renovation, so the advice compares its service price with Eco-Express only.
+    var eco = costs[0];
+    var gap = costs[2].total - eco.total;
+    var NUM = ['', 'one', 'two', 'three', 'four'];
+    var mix = [];
+    if (eco.big) mix.push(NUM[eco.big] + ' XXL drum' + (eco.big > 1 ? 's' : ''));
+    if (eco.small) mix.push(NUM[eco.small] + ' normal machine' + (eco.small > 1 ? 's' : ''));
     var verdict;
     if (gap <= 1.5) {
       verdict = 'At ' + v + ' kg the wash-and-fold service at Freddy Leck costs ' + (gap <= 0 ? 'no more than' : 'about ' + fmt(gap) + ' more than') + ' doing it yourself. Freddy Leck in Moabit is currently closed for renovation, so use an Eco-Express self-service salon for now.';
-    } else if (gap <= 5) {
-      verdict = 'At ' + v + ' kg you save about ' + fmt(gap) + ' by doing it yourself. That is roughly the price of a coffee and a pastry, which is what you would be having next to the machine anyway. Close call; pick the salon that is nearer.';
     } else {
-      verdict = 'At ' + v + ' kg self-service is clearly cheaper, by about ' + fmt(gap) + '. Big loads reward the XXL machines: one 12 to 16 kg drum instead of three small ones keeps both the price and the waiting time down.';
+      verdict = 'At ' + v + ' kg, washing it yourself at Eco-Express costs about ' + fmt(eco.total) + '. That is ' + fmt(gap) + ' less than the wash-and-fold price at Freddy Leck, which is closed for renovation right now. You need ' + mix.join(' and ') + '.';
     }
     result.innerHTML = html + '<div class="blp-verdict">' + verdict + '</div>';
   }

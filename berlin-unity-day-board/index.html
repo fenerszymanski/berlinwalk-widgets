@@ -74,7 +74,7 @@
 <body>
 <div class="udb-wrap">
   <div class="udb-head">
-    <h2>Will your Saturday survive 3 October?</h2>
+    <h2>Will your plans survive 3 October?</h2>
     <p>German Unity Day puts Berlin on Sunday rules. Tap everything your day was supposed to include, and the board shows when each plan actually works on the holiday, what replaces it, and what is simply gone until Monday.</p>
   </div>
   <div class="udb-picker-label">Tap your plans for the day</div>
@@ -151,8 +151,8 @@
     }
     summary.innerHTML =
       '<strong>' + totalPicked + ' plan' + (totalPicked === 1 ? '' : 's') + ' checked:</strong>' +
-      '<span class="udb-pill works">' + counts.works + ' work as planned</span>' +
-      '<span class="udb-pill reroute">' + counts.reroute + ' need a reroute</span>' +
+      '<span class="udb-pill works">' + counts.works + (counts.works === 1 ? ' works' : ' work') + ' as planned</span>' +
+      '<span class="udb-pill reroute">' + counts.reroute + (counts.reroute === 1 ? ' needs' : ' need') + ' a reroute</span>' +
       '<span class="udb-pill dead">' + counts.dead + ' closed until Monday</span>';
 
     var html = '';

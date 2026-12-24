@@ -276,11 +276,11 @@ function paintBudget(mins){
     btn.querySelector('.bd').setAttribute('style','background:'+(inb?(near?'#c98a00':'#1b5e20'):'#b4bfb2'));
     btn.querySelector('.tx span').textContent=inb?clock(d)+' door to door':'needs '+clock(d);
   }
-  var slack=tight===1?', and one of those leaves you no slack':(tight>1?', and '+tight+' of those leave you no slack':'');
+  var slack=tight===1?', and one of those leaves less than 25 minutes spare':(tight>1?', and '+tight+' of those leave less than 25 minutes spare':'');
   $('stateLine').innerHTML=fits===0
     ? 'With <b>'+clock(mins)+'</b> none of the ten works from Alexanderplatz once you count the journey back. Give it thirty more minutes.'
     : (fits===1
-      ? 'With <b>'+clock(mins)+'</b> exactly <b>one of the ten</b> works, journey home included'+slack+'.'
+      ? 'With <b>'+clock(mins)+'</b> exactly <b>one of the ten</b> works, journey home included'+(tight?', with less than 25 minutes spare':'')+'.'
       : 'With <b>'+clock(mins)+'</b> you can do <b>'+fits+' of the ten</b>, journey home included'+slack+'.');
   if(current)select(current);
 }

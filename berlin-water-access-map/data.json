@@ -5,7 +5,7 @@
   {
    "id": "spree-mitte",
    "name": "Spree through Mitte",
-   "water": "Kanzleramtssteg to Oberbaumbruecke",
+   "water": "Kanzleramtssteg to Oberbaumbrücke",
    "coords": [
     [
      52.5216,
@@ -121,7 +121,7 @@
   {
    "id": "spree-moabit",
    "name": "Spree at Moabit",
-   "water": "Lessingbruecke to Kanzleramtssteg",
+   "water": "Lessingbrücke to Kanzleramtssteg",
    "coords": [
     [
      52.5227,
@@ -159,7 +159,7 @@
   {
    "id": "spree-west",
    "name": "Spree, Charlottenburg to Spandau",
-   "water": "West of Lessingbruecke",
+   "water": "West of Lessingbrücke",
    "coords": [
     [
      52.5356,
@@ -260,8 +260,8 @@
   },
   {
    "id": "spree-east",
-   "name": "Spree, Friedrichshain to Koepenick",
-   "water": "Oberbaumbruecke to Koepenick, with Rummelsburger Bucht",
+   "name": "Spree, Friedrichshain to Köpenick",
+   "water": "Oberbaumbrücke to Köpenick, with Rummelsburger Bucht",
    "coords": [
     [
      52.502,
@@ -376,11 +376,11 @@
    "rules": {
     "paddle": [
      "yes",
-     "The classic visitor paddle. From Rummelsburger Bucht or Treptower Park you can go up to the Oberbaumbruecke, but not past it."
+     "The classic visitor paddle. From Rummelsburger Bucht or Treptower Park you can go up to the Oberbaumbrücke, but not past it."
     ],
     "motor": [
      "yes",
-     "Licence-free boats from the Koepenick bases use this stretch. Turn back before the Oberbaumbruecke."
+     "Licence-free boats from the Köpenick bases use this stretch. Turn back before the Oberbaumbrücke."
     ],
     "cruise": [
      "caution",
@@ -539,7 +539,7 @@
   {
    "id": "dahme",
    "name": "Dahme",
-   "water": "Koepenick to Schmoeckwitz",
+   "water": "Köpenick to Schmöckwitz",
    "coords": [
     [
      52.3715,
@@ -626,7 +626,7 @@
     ],
     "motor": [
      "yes",
-     "The heart of licence-free boating. The 15 hp day boats from Wendenschloss and Gruenau run here."
+     "The heart of licence-free boating. The 15 hp day boats from Wendenschloss and Grünau run here."
     ],
     "cruise": [
      "caution",
@@ -636,7 +636,7 @@
   },
   {
    "id": "mueggelsee",
-   "name": "Mueggelsee",
+   "name": "Müggelsee",
    "water": "Berlin’s largest lake",
    "coords": [
     [
@@ -705,7 +705,7 @@
     ],
     "motor": [
      "caution",
-     "Petrol rental boats must stay inside the buoyed fairway on the Mueggelsee rather than roaming freely. Crossing takes under an hour at rental speed."
+     "Petrol rental boats must stay inside the buoyed fairway on the Müggelsee rather than roaming freely. Crossing takes under an hour at rental speed."
     ],
     "cruise": [
      "caution",
@@ -778,7 +778,7 @@
    "lon": 13.3762
   },
   {
-   "name": "Oberbaumbruecke",
+   "name": "Oberbaumbrücke",
    "lat": 52.5019,
    "lon": 13.4453
   },
@@ -788,7 +788,7 @@
    "lon": 13.47
   },
   {
-   "name": "Koepenick",
+   "name": "Köpenick",
    "lat": 52.4426,
    "lon": 13.5717
   }

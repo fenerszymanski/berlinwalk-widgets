@@ -8,7 +8,7 @@ window.BACM = {
     { iso: "2026-12-25", label: "Fri 25 Dec", short: "25 Dec", wd: 5, note: "Public holiday. Shops are shut, the big markets are open." },
     { iso: "2026-12-26", label: "Sat 26 Dec", short: "26 Dec", wd: 6, note: "Public holiday. Last day at Alexanderplatz and Potsdamer Platz." },
     { iso: "2026-12-27", label: "Sun 27 Dec", short: "27 Dec", wd: 0, note: "Last day at Schloss Charlottenburg and the Lichtenberg funfair." },
-    { iso: "2026-12-28", label: "Mon 28 Dec", short: "28 Dec", wd: 1, note: "From today only the centre markets are left." },
+    { iso: "2026-12-28", label: "Mon 28 Dec", short: "28 Dec", wd: 1, note: "From today only the markets in the centre and at Breitscheidplatz are left." },
     { iso: "2026-12-29", label: "Tue 29 Dec", short: "29 Dec", wd: 2, note: "" },
     { iso: "2026-12-30", label: "Wed 30 Dec", short: "30 Dec", wd: 3, note: "" },
     { iso: "2026-12-31", label: "Thu 31 Dec", short: "31 Dec", wd: 4, note: "New Year's Eve. Last day at Gendarmenmarkt. Rotes Rathaus is closed. Separate evening ticket at Gendarmenmarkt from 20:00." },

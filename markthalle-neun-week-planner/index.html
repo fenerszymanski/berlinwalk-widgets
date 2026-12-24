@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Markthalle Neun Week Planner — Which Day Should You Go?</title>
+<title>Markthalle Neun Week Planner: Which Day Should You Go?</title>
 <meta name="description" content="Markthalle Neun in Berlin is a different place every day of the week. Pick a day to see if the hall is open, what market or street food is on, the hours, and whether it is worth the trip." />
 <link rel="stylesheet" href="../css/brand.css" />
 <style>
@@ -215,8 +215,14 @@
     '2027-05-06': { off: 'Ascension Day' }, '2027-05-17': { off: 'Whit Monday' }, '2027-10-03': { off: 'German Unity Day' }, '2027-12-25': { off: 'Christmas Day' }, '2027-12-26': { off: 'Second Day of Christmas' }
   };
   // The weekday button i stands for the next date with that weekday, today included.
+  function isoFor(i) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + ((i - todayIdx + 7) % 7) * 86400000)); }
   function dayFor(i) {
-    var d = DAYS[i], iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + ((i - todayIdx + 7) % 7) * 86400000)), sp = SPECIAL[iso];
+    var d = DAYS[i], iso = isoFor(i), sp = SPECIAL[iso];
+    if (!sp && i !== 3 && SPECIAL[isoFor(3)]) { // no Street Food Thursday this week
+      d = { full: d.full, tier: d.tier, verdict: d.verdict, status: d.status, hours: d.hours,
+        desc: d.desc.replace(' If you cannot make Thursday night, come now.', ''),
+        tip: d.tip.replace('aim for Thursday evening or Saturday morning instead.', 'aim for Saturday morning. The next Thursday has no street food evening.').replace('Save Markthalle Neun for Thursday evening or Saturday, and', 'Save Markthalle Neun for Saturday, because the next Thursday has no street food evening, and') };
+    }
     if (!sp) return d;
     var date = Number(iso.slice(8)) + ' ' + MONTHS[Number(iso.slice(5, 7)) - 1];
     if (sp.off) return { full: d.full, tier: 'closed', verdict: 'Closed', status: (sp.sure ? 'Closed on ' : 'Usually closed on ') + date, hours: sp.off, note: sp.off + ', a public holiday. The hall is ' + (sp.sure ? 'closed.' : 'usually closed.'),

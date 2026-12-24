@@ -413,11 +413,11 @@
           <div class="bw-grid">
             <label>
               <span class="bw-label">Arrival date</span>
-              <input type="date" id="bw-start" min="2027-01-01" max="2027-12-31">
+              <input type="date" id="bw-start" min="2026-12-24" max="2027-12-31">
             </label>
             <label>
               <span class="bw-label">Departure date</span>
-              <input type="date" id="bw-end" min="2027-01-01" max="2027-12-31">
+              <input type="date" id="bw-end" min="2026-12-24" max="2027-12-31">
             </label>
           </div>
 
@@ -472,6 +472,10 @@
         { date: '2027-12-25', label: 'Christmas Day', tip: 'Major closure day; transport runs with holiday patterns.' },
         { date: '2027-12-26', label: 'Boxing Day', tip: 'Second Christmas holiday; shops stay closed.' }
       ];
+
+      // The last holidays of 2026 count for a stay that starts before New Year. The list below shows 2027.
+      const LAST_2026 = [{ date: '2026-12-25', label: 'Christmas Day' }, { date: '2026-12-26', label: 'Boxing Day' }];
+      const FIRST = '2026-12-24', LAST = '2027-12-31';
 
       const startInput = document.getElementById('bw-start');
       const endInput = document.getElementById('bw-end');
@@ -536,7 +540,15 @@
           end = start;
           endInput.value = end;
         }
-        const matches = holidays.filter((item) => item.date >= start && item.date <= end);
+        if (start < FIRST || end > LAST) {
+          statusEl.textContent = 'Check your dates';
+          titleEl.textContent = 'I can only check dates up to 31 December 2027.';
+          copyEl.textContent = start < FIRST ? 'Your first day is in the past. Please pick dates from 24 December 2026 on.' : 'Please pick an earlier last day.';
+          chipsEl.innerHTML = alertEl.innerHTML = impactEl.innerHTML = '';
+          renderList(new Set());
+          return;
+        }
+        const matches = LAST_2026.concat(holidays).filter((item) => item.date >= start && item.date <= end);
         const active = new Set(matches.map((item) => item.date));
         const hasHoliday = matches.length > 0;
         statusEl.textContent = hasHoliday ? 'Holiday found' : 'No holiday in range';
@@ -553,7 +565,7 @@
         ].map((text) => `<span class="bw-chip">${text}</span>`).join('');
         alertEl.innerHTML = `<p class="bw-alert ${hasHoliday ? 'warn' : 'ok'}">${hasHoliday
           ? 'Do not treat this like a normal shopping day. Build the day around outdoor sights, food backups, transport checks and pre-booked museums.'
-          : "You still need to watch Sundays and Monday museum closures, but your range does not hit one of Berlin's 2027 public holidays."}</p>`;
+          : "You still need to watch Sundays and Monday museum closures, but your range does not hit a Berlin public holiday."}</p>`;
         impactEl.innerHTML = impacts(matches, concernInput.value).slice(0, 5).map(([label, text]) => `
           <div class="bw-impact-card"><strong>${label}</strong><span>${text}</span></div>
         `).join('');

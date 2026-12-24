@@ -200,9 +200,9 @@
     if(beforeOpen){
       status = "Closed: the towers are yours from outside";
       tip = "Nothing opens before <b>10:00</b>. Start with a coffee on Breitscheidplatz and look up at the broken tower, then step inside once the doors open.";
-    } else if(afterClose){
+    } else if(afterClose && !inService){
       status = "Closed for the day: come back for the night glow";
-      tip = "Both interiors shut at <b>18:00</b>. After dark the new church glows deep blue from inside and the old tower is lit gold, so it is still worth a slow lap of the square.";
+      tip = "The New Church closes to visitors at <b>18:00</b>, and the Memorial Hall in the old tower is closed for renovation. After dark the new church glows deep blue from inside and the old tower is lit gold, so it is still worth a slow lap of the square.";
     } else if(inService && mins<720){
       status = "Sunday service on: sightseeing paused";
       tip = "The <b>10:00 Sunday service</b> fills the New Church, so casual visits pause until about <b>11:15</b>. You are welcome to join the service quietly, or come back a bit later. The Memorial Hall in the old tower is closed for renovation.";

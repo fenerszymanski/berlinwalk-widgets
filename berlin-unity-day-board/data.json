@@ -21,7 +21,7 @@
       "label": "KaDeWe, malls, big stores",
       "state": "dead",
       "windows": [],
-      "note": "Closed on 3 October, and Sunday 4 October is closed anyway. Move real shopping to Friday 2 October."
+      "note": "Closed on 3 October, as on every Sunday. In 2027 the holiday is a Sunday, so do your real shopping by Saturday 2 October."
     },
     {
       "id": "museum",
@@ -35,7 +35,7 @@
       "label": "Cafe or brunch table",
       "state": "works",
       "windows": [{ "from": 9, "to": 16 }],
-      "note": "Cafes run a normal weekend service, and a holiday Saturday is their busiest shift. Go before 10:00 or reserve."
+      "note": "Cafes run a normal weekend service, and a holiday brunch fills up fast. Go before 10:00 or reserve."
     },
     {
       "id": "pharmacy",
@@ -49,14 +49,14 @@
       "label": "Restaurant dinner",
       "state": "works",
       "windows": [{ "from": 17, "to": 23 }],
-      "note": "Restaurants treat 3 October like any strong Saturday. Book a table; the holiday weekend fills the good rooms first."
+      "note": "Most restaurants open as on a normal weekend. Book a table; the holiday weekend fills the good rooms first."
     },
     {
       "id": "club",
       "label": "Club night",
       "state": "works",
       "windows": [{ "from": 23, "to": 26 }],
-      "note": "A completely normal Berlin club Saturday, and TAG DER CLUBKULTUR opens that same night across dozens of venues."
+      "note": "Clubs may open on a public holiday. In 2027 it is a Sunday, so the bigger night is Saturday 2 October. Check the programme of your club for the Sunday."
     },
     {
       "id": "ber",

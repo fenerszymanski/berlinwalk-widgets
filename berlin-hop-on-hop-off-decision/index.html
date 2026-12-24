@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Berlin Sightseeing Bus Value Calculator — is the hop-on hop-off worth it?</title>
+<title>Berlin Sightseeing Bus Value Calculator: is the hop-on hop-off worth it?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -144,7 +144,7 @@
       <div class="bars" id="bars">
         <div class="barrow" id="row-bus">
           <div class="bartop">
-            <div class="n">Hop-on hop-off bus pass <span id="tag-bus"></span><small id="sub-bus">24-hour pass, whole group</small></div>
+            <div class="n">Hop-on hop-off bus pass <span id="tag-bus"></span><small id="sub-bus">24-hour pass for everyone</small></div>
             <div class="money" id="money-bus">€0</div>
           </div>
           <div class="track"><div class="fill bus" id="fill-bus"></div></div>
@@ -242,8 +242,10 @@
     document.getElementById('fill-walk').style.width = Math.max(cost.walk/max*100, 4) + '%';
 
     var passLabel = {1:'24-hour pass', 2:'48-hour pass', 3:'72-hour pass'};
-    document.getElementById('sub-bus').textContent = passLabel[state.days] + ', whole group';
-    document.getElementById('sub-hundred').textContent = state.days + (state.days>1?' day tickets':' day ticket') + ', whole group';
+    // up to 3 children ride free with each adult's 24-hour ticket
+    var tickets = state.days * (state.adults + Math.max(0, state.children - state.adults * 3));
+    document.getElementById('sub-bus').textContent = passLabel[state.days] + (state.adults + state.children > 1 ? ' for everyone' : '');
+    document.getElementById('sub-hundred').textContent = tickets + (tickets>1?' day tickets':' day ticket') + ' in total';
 
     // verdict box
     var vb = document.getElementById('verdict');

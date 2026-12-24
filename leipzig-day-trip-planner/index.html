@@ -230,7 +230,11 @@
         ? '<b>The regional route needs a real day.</b> With about three hours of travel each way, leave Berlin by 08:00 or take the fast train instead.'
         : '<b>Open the window.</b> Even the fast train needs a few hours in the middle to be worth it.';
     } else if (state.mode === 'dt' && state.dep > 480) {
-      advice = '<b>On the Deutschlandticket, mornings decide the day.</b> Leaving after 08:00 costs you the museum hours. Move the first slider earlier, or accept a churches-and-Markt day. The direct S2 from Wittenberg ended in December 2026. Take the S8 to Bitterfeld and change there for the S2 to Leipzig.';
+      var museumFits = fits.some(function (f) { return f.b.key === 'gdr'; });
+      advice = '<b>On the Deutschlandticket, mornings decide the day.</b> ' + (!drops.length ? 'This window still takes the whole classic day. '
+        : museumFits ? 'The centre and one museum still fit. Move the first slider earlier if you want more. '
+        : 'This window has no room for a museum. Move the first slider earlier, or accept a churches-and-Markt day. ')
+        + (state.day === 0 && museumFits ? 'On Mondays the free GDR museum is closed, so I have swapped in the Runde Ecke. ' : '') + 'The direct S2 from Wittenberg ended in December 2026. Take the S8 to Bitterfeld and change there for the S2 to Leipzig.';
     } else if (state.day === 0) {
       advice = '<b>Monday plan:</b> the free GDR museum, the Bach Museum and the art museum are closed, so I have swapped in the Runde Ecke, which opens daily. If museums are your priority, drag the day chip to any other day.';
     } else if (windowMin >= 395) {

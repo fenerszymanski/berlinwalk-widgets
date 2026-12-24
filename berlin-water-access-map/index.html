@@ -163,9 +163,9 @@
   (function () {
     'use strict';
     var CRAFTS = [
-      { id: 'paddle', label: 'Kayak & SUP', verdict: 'Paddle east and on the Landwehrkanal. The showpiece stretch through Mitte is closed to you, which is why paddlers meet the city at the Oberbaumbruecke and in Treptower Park instead.' },
-      { id: 'motor', label: 'Rental boat, no licence', verdict: 'Licence-free 15 hp boats live in the southeast: Koepenick, the Dahme and the Mueggelsee. No rental boat may pass the Oberbaumbruecke toward Museum Island.' },
-      { id: 'cruise', label: 'Sightseeing cruise', verdict: 'The guided cruise is the one craft allowed through Mitte. If you want the Reichstag and Museum Island from the water, this is the way it happens.' }
+      { id: 'paddle', label: 'Kayak & SUP', verdict: 'Paddle east and on the Landwehrkanal. The showpiece stretch through Mitte is closed to you, which is why paddlers meet the city at the Oberbaumbrücke and in Treptower Park instead.' },
+      { id: 'motor', label: 'Rental boat, no licence', verdict: 'Licence-free 15 hp boats live in the southeast: Köpenick, the Dahme and the Müggelsee. Without a boat licence you may not pass the Oberbaumbrücke toward Museum Island.' },
+      { id: 'cruise', label: 'Sightseeing cruise', verdict: 'Without a boat licence, the cruise is the only boat you can take through Mitte. If you want the Reichstag and Museum Island from the water, this is the way it happens.' }
     ];
     var COLORS = { yes: '#2E7D32', caution: '#C77800', no: '#C62828' };
     var FLAG = { yes: ['ok', 'OPEN'], caution: ['cau', 'LIMITED'], no: ['no', 'CLOSED'] };
@@ -216,7 +216,7 @@
         ]);
       }
       var lbl = px([52.4335, 13.6485]);
-      svg = svg.concat(['<text x="' + lbl[0].toFixed(1) + '" y="' + lbl[1].toFixed(1) + '" font-size="17" font-style="italic" fill="#41573f" text-anchor="middle" font-family="Montserrat, sans-serif">Mueggelsee</text>']);
+      svg = svg.concat(['<text x="' + lbl[0].toFixed(1) + '" y="' + lbl[1].toFixed(1) + '" font-size="17" font-style="italic" fill="#41573f" text-anchor="middle" font-family="Montserrat, sans-serif">Müggelsee</text>']);
       document.getElementById('wamSvg').innerHTML = svg.join('');
     }
 
