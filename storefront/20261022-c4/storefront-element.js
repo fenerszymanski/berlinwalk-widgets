@@ -2773,7 +2773,9 @@
       const tryFocus=()=>{if(!(this.ysFocusUntil>Date.now())||!host.isConnected||this.ys?.lat)return true;const active=this.shadowRoot.activeElement;if(active&&active.matches?.('input,select,textarea,button')&&!active.matches('[data-ys="q"]'))return true;
         const input=host.querySelector('[data-ys="q"]')||host.querySelector('input[type="search"]');if(!input||!input.getClientRects().length)return false;   // the surface is still hidden: try again
         if(this.shadowRoot.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(input.value.length,input.value.length)}catch{}}   // a rebuilt box gives focus back with the cursor at the start: letters typed next landed in front (24 Dec 2026)
-        const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){input.style.scrollMarginBottom='24px';input.scrollIntoView({block:'end'});}return this.shadowRoot.activeElement===input;};
+        const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){input.style.scrollMarginBottom='24px';input.scrollIntoView({block:'end',behavior:'instant'});this.ysFocusY=scrollY;}
+        else{const spare=innerHeight-24-r.bottom;if(spare>24&&scrollY>0&&!input.value&&Math.abs(scrollY-(this.ysFocusY??-99))<3){scrollTo({top:Math.max(0,scrollY-spare),behavior:'instant'});this.ysFocusY=scrollY;}}   // the page above gets shorter while it loads: go back up so the print is in view on short phones; a visitor who scrolled is left alone
+        return this.shadowRoot.activeElement===input;};
       tryFocus();[40,300,800,1600,2800,4500,7000].forEach(t=>setTimeout(tryFocus,t));
     }
     cartLineImage(product,line) {

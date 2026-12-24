@@ -2840,5 +2840,6 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 /* The fixed phone bar covered 40 % of an iPhone screen: it keeps the consent line and the button; the notes stand under the total instead. */
 @media(max-width:740px){
   .cart-mode.mobile-cart-checkout .cart-phone-note{display:block;margin-top:12px}
+  .cart-mode.mobile-cart-checkout .legal-ack{font-size:13px}
   .cart-mode.mobile-cart-checkout .checkout-area .checkout-note,.cart-mode.mobile-cart-checkout .checkout-area>a:not(.primary){display:none}
 }

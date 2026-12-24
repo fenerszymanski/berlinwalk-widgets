@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-23T17:06:08.000Z",
+ "updated": "2026-12-24T06:09:03.000Z",
  "reels": [
+  {
+   "id": "building-decoder-09-hydrant-sign",
+   "title": "This small sign with an H hangs all over Berlin, and its numbers point to a hydrant hidden under your feet.",
+   "date": "2026-12-24T06:09:03.000Z",
+   "credits": "building-decoder-09-hydrant-sign",
+   "products": [
+    "hoodie-berliner-gehweg-sf500",
+    "pr-street-lights",
+    "berlin-street-sign"
+   ],
+   "cover": "reels/building-decoder-09-hydrant-sign.webp"
+  },
   {
    "id": "open-the-map-29-no-nordkreuz",
    "title": "Berlin has no Nordkreuz.",
@@ -133,18 +145,6 @@
     "hoodie-berlin-east-west-sf500"
    ],
    "cover": "reels/passierschein-1963.webp"
-  },
-  {
-   "id": "berlin-bridges-venice",
-   "title": "Berlin has more bridges than Venice. But there is a catch.",
-   "date": "2026-12-16T21:53:31.000Z",
-   "credits": "berlin-bridges-venice",
-   "products": [
-    "pr-oberbaumbruecke-plakat",
-    "pr-yorckbruecken-bridge-row",
-    "hoodie-berlin-spree-sf500"
-   ],
-   "cover": "reels/berlin-bridges-venice.webp"
   }
  ]
 }
