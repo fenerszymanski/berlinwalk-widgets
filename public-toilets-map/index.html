@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Public Toilets Near You | BerlinWalk</title>
+  <title>Berlin Public Toilets Near You | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
 </head>
@@ -747,6 +747,16 @@
         };
       }
 
+      function paymentLabel(raw) {
+        var v = normalize(raw).trim();
+        if (!v) return '';
+        if (v === 'karte/app') return 'Card or app only (no coins)';
+        if (v === 'bargeld' || v === 'bar') return 'Cash';
+        if (v === 'bargeld/karte' || v === 'bar/karte') return 'Cash or card';
+        if (v === 'bar/karte/paypal') return 'Cash, card, or PayPal';
+        return raw;
+      }
+
       function popupHtml(toilet) {
         var distance = state.userLocation ? '<div class="bw-popup-row"><span class="bw-popup-label">Distance</span><span>' + formatDistance(toilet.distance) + ' as the crow flies</span></div>' : '';
         var hours = toilet.hours ? '<div class="bw-popup-row"><span class="bw-popup-label">Hours</span><span>' + escapeHtml(toilet.hours).replace(/\n/g, '<br>') + '</span></div>' : '';
@@ -754,6 +764,7 @@
         var address = toilet.address ? '<div class="bw-popup-row"><span class="bw-popup-label">Address</span><span>' + escapeHtml(toilet.address) + '</span></div>' : '';
         var partnerNote = toilet.partner ? '<div class="bw-popup-row"><span class="bw-popup-label">Berlin WC</span><span>Free for everyone, no purchase needed. Look for the BERLIN WC sticker on the door.</span></div>' : '';
         var cabins = toilet.cabins ? '<div class="bw-popup-row"><span class="bw-popup-label">Toilets</span><span>' + escapeHtml(toilet.cabins) + '</span></div>' : '';
+        var payment = toilet.payment ? '<div class="bw-popup-row"><span class="bw-popup-label">Payment</span><span>' + escapeHtml(paymentLabel(toilet.payment)) + '</span></div>' : '';
 
         return '<div class="bw-popup-head">'
           + '<span class="bw-popup-type">' + escapeHtml(toilet.type || toilet.district || 'Public toilet') + '</span>'
@@ -763,6 +774,7 @@
           + address
           + partnerNote
           + '<div class="bw-popup-row"><span class="bw-popup-label">Cost</span><span>' + formatFee(toilet) + '</span></div>'
+          + payment
           + cabins
           + '<div class="bw-popup-row"><span class="bw-popup-label">Access</span><span>' + (toilet.accessible ? 'Accessible' : (toilet.lowBarrier ? 'Low-barrier' : 'Not marked accessible')) + '</span></div>'
           + '<div class="bw-popup-row"><span class="bw-popup-label">Changing</span><span>' + (toilet.baby ? 'Baby changing table' : 'Not listed') + '</span></div>'

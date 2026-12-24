@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Sunday Open Stores Map | BerlinWalk</title>
+  <title>Berlin Sunday Open Stores Map | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
 </head>
@@ -323,10 +323,9 @@
       <script>
         (() => {
           const berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
-          if (berlinDate > '2026-12-20') return;
+          if (berlinDate > '2027-01-24') return;
           const notice = document.getElementById('shopping-sundays');
-          const dates = berlinDate <= '2026-12-06' ? '6 and 20 December 2026' : '20 December 2026';
-          notice.querySelector('span').textContent = 'Shopping Sundays: ' + dates + ' (participating shops only).';
+          notice.querySelector('span').textContent = 'Next city-wide shopping Sunday: 24 January 2027, 13:00 to 20:00 (participating shops only).';
           notice.hidden = false;
         })();
       </script>
@@ -343,7 +342,7 @@
         <div class="bw-map" id="bw-sunday-map-canvas"></div>
       </div>
 
-      <p class="bw-count"><strong id="bw-count-num">10</strong> locations open 365 days a year</p>
+      <p class="bw-count"><strong id="bw-count-num">10</strong> <span id="bw-count-word">locations</span> open on Sundays (check holidays)</p>
     </div>
   </div>
 
@@ -357,8 +356,8 @@
         {
           name: 'Berlin Hauptbahnhof',
           type: 'Main Station',
-          store: 'REWE City + Denns Biomarkt',
-          hours: 'Sun 8am–10pm',
+          store: 'REWE + REWE To Go + Denns BioMarkt',
+          hours: 'REWE Sun 8am-11pm, Denns 8am-10pm, REWE To Go 24/7',
           area: 'Mitte',
           lat: 52.5253114,
           lng: 13.3692572,
@@ -370,7 +369,7 @@
           name: 'Ostbahnhof',
           type: 'Train Station',
           store: 'REWE + Penny',
-          hours: 'Sun until midnight',
+          hours: 'REWE Sun 6am-midnight (holidays 8am-10pm); Penny Sun 8am-10pm (closed holidays)',
           area: 'Friedrichshain',
           lat: 52.5102757,
           lng: 13.4351762,
@@ -381,8 +380,8 @@
         {
           name: 'Friedrichstraße',
           type: 'Train Station',
-          store: 'Edeka + Go Asia + Vitalia',
-          hours: 'Sun 8am–10pm',
+          store: 'Edeka + Vitalia Reformhaus',
+          hours: 'Edeka Sun 8am-10pm; Vitalia Sun 8am-8pm',
           area: 'Mitte',
           lat: 52.5202686,
           lng: 13.3870955,
@@ -405,8 +404,8 @@
         {
           name: 'Ostkreuz',
           type: 'Train Station',
-          store: 'Denns Biomarkt',
-          hours: 'Sun 7am–10pm',
+          store: 'Denns BioMarkt',
+          hours: 'Sun 8am-8pm',
           area: 'Friedrichshain',
           lat: 52.5031574,
           lng: 13.4692576,
@@ -441,8 +440,8 @@
         {
           name: 'Bahnhof Zoo',
           type: 'Train Station',
-          store: 'Hit-Ullrich + organic options',
-          hours: 'Sun 9am–10pm',
+          store: 'HIT Ullrich + Denns BioMarkt',
+          hours: 'HIT Ullrich Sun 11am-10pm; Denns Sun 8am-10pm',
           area: 'Charlottenburg',
           lat: 52.5073407,
           lng: 13.3324447,
@@ -466,7 +465,7 @@
           name: 'BER Airport Terminal 1',
           type: '24/7 Airport',
           store: 'REWE',
-          hours: 'Open 24/7 — 365 days',
+          hours: 'Open 24/7 (shorter hours 24-26 Dec and 31 Dec-1 Jan)',
           area: 'Schönefeld',
           lat: 52.3640414,
           lng: 13.5081573,
@@ -536,17 +535,24 @@
       });
 
       function applyFilter(filter) {
-        var visibleCount = 0;
+        var visibleLatLngs = [];
         markers.forEach(function (m) {
           var show = filter === 'all' || m._cats.indexOf(filter) !== -1;
           if (show) {
             if (!map.hasLayer(m)) m.addTo(map);
-            visibleCount++;
+            visibleLatLngs.push(m.getLatLng());
           } else {
             if (map.hasLayer(m)) map.removeLayer(m);
           }
         });
-        countEl.textContent = visibleCount;
+        countEl.textContent = visibleLatLngs.length;
+        var wordEl = document.getElementById('bw-count-word');
+        if (wordEl) wordEl.textContent = visibleLatLngs.length === 1 ? 'location' : 'locations';
+        if (visibleLatLngs.length === 1) {
+          map.setView(visibleLatLngs[0], 12, { animate: false });
+        } else if (visibleLatLngs.length > 1) {
+          map.fitBounds(L.latLngBounds(visibleLatLngs), { padding: [30, 30], maxZoom: 12, animate: false });
+        }
       }
 
       filterBtns.forEach(function (btn) {

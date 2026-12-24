@@ -283,13 +283,11 @@
       p1El.textContent = num(chosen.spaces) + ' spaces, ' + WORDS[chosen.occupancy] + ' when the city surveyed it, free to park, fare zone ' + chosen.zone
         + '. From here it is ' + ride(chosen) + ' to Alexanderplatz.'
         + (chosen.bikeSpaces ? ' There are also ' + chosen.bikeSpaces + ' bike spaces.' : '');
-      p2El.textContent = chosen.restriction
-        ? 'Watch the local rule here: ' + chosen.restriction + '.'
-        : (chosen.occupancy === 'high'
-          ? 'My advice: this one is a gamble after about 08:00 on a weekday. Have a second lot in mind before you set off.'
-          : 'My advice: this is one of the safer bets, but it is still first come first served. No lot in Berlin takes a booking.');
+      p2El.textContent = chosen.occupancy === 'high'
+        ? 'My advice: this one is a gamble after about 08:00 on a weekday. Have a second lot in mind before you set off.'
+        : 'My advice: this is one of the safer bets, but it is still first come first served. No lot in Berlin takes a booking.';
       warnEl.style.display = chosen.restriction ? 'block' : 'none';
-      warnEl.textContent = chosen.restriction || '';
+      warnEl.textContent = chosen.restriction ? 'Watch the local rule here: ' + chosen.restriction + '.' : '';
       return;
     }
 

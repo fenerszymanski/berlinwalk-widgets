@@ -490,6 +490,13 @@
       font-weight: 950;
     }
 
+    .bw-map.is-far .bw-marker {
+      width: 13px;
+      height: 13px;
+      margin: 8px;
+      font-size: 0;
+      border-width: 2px;
+    }
     .bw-marker.independent {
       background: var(--bw-warn);
       color: #fff;
@@ -607,7 +614,7 @@
         <div class="bw-map-grid">
           <div class="bw-map-container">
             <div class="bw-map" id="bw-atm-map-canvas"></div>
-            <div class="bw-loading" id="bw-atm-loading">Loading Berlin ATM data from OpenStreetMap...</div>
+            <div class="bw-loading" id="bw-atm-loading">Loading Berlin ATM positions...</div>
           </div>
 
           <aside class="bw-panel" aria-live="polite">
@@ -621,7 +628,7 @@
 
         <div class="bw-status">
           <span id="bw-atm-status">Preparing the map...</span>
-          <span>Source: <a class="bw-source" href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> via Overpass</span>
+          <span>ATM positions © <a class="bw-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a><span id="bw-atm-date">, read on 24 December 2026</span></span>
         </div>
         <p class="bw-note">ATM data can change. Use this to find a machine, then still read the fee and currency screen before withdrawing euros.</p>
       </div>
@@ -689,6 +696,10 @@
       }).addTo(map);
 
       map.once('click', function () { map.scrollWheelZoom.enable(); });
+      // Far out, the pins would cover each other, so they shrink to dots.
+      function sizePins() { mapEl.classList.toggle('is-far', map.getZoom() < 15); }
+      map.on('zoomend', sizePins);
+      sizePins();
       setTimeout(function () { map.invalidateSize(); }, 250);
 
       function clean(value) {
@@ -697,28 +708,45 @@
         });
       }
 
+      var TRANSPORT_HUBS = [
+        { lat: 52.5251, lng: 13.3694, km: 0.35 },
+        { lat: 52.5219, lng: 13.4132, km: 0.35 },
+        { lat: 52.5202, lng: 13.3868, km: 0.30 },
+        { lat: 52.5096, lng: 13.3761, km: 0.30 },
+        { lat: 52.5050, lng: 13.3350, km: 0.35 },
+        { lat: 52.5103, lng: 13.4345, km: 0.30 },
+        { lat: 52.4754, lng: 13.3653, km: 0.30 },
+        { lat: 52.5489, lng: 13.3895, km: 0.30 },
+        { lat: 52.3667, lng: 13.5033, km: 1.20 }
+      ];
+
       function atmName(item) {
         var tags = item.tags || {};
-        return tags.name || tags.brand || tags.operator || tags.tourism_area || 'ATM';
+        return item.name || tags.name || tags.brand || tags.operator || tags.tourism_area || 'ATM';
       }
 
       function atmOperator(item) {
         var tags = item.tags || {};
-        return tags.operator || tags.brand || tags.network || '';
+        return item.operator || tags.operator || tags.brand || tags.network || '';
       }
 
       function isBank(item) {
-        var text = (atmName(item) + ' ' + atmOperator(item) + ' ' + JSON.stringify(item.tags || {})).toLowerCase();
-        return item.tags?.amenity === 'bank'
-          || /sparkasse|deutsche bank|commerzbank|volksbank|postbank|berliner volksbank|targobank|santander|ing|norisbank|hypovereinsbank|unicredit|bank/.test(text);
+        if (typeof item.bank === 'boolean') return item.bank;
+        var tags = item.tags || {};
+        var text = [item.name, item.operator, tags.name, tags.brand, tags.operator, tags.network].filter(Boolean).join(' ').toLowerCase();
+        if (/\b(euronet|cardpoint|ic\s*cash|iccash|cash\s*zone|cashzone|travelex|reisebank|bankhaus\s*(?:august[-\s]*)?lenz)\b/.test(text)) return false;
+        return tags.amenity === 'bank'
+          || /\b(sparkasse|deutsche bank|commerzbank|volksbank|postbank|targobank|santander|ing(?:-?diba)?|norisbank|hypovereinsbank|unicredit|sparda-?bank|dkb|deutsche kreditbank|bbbank|psd bank|apobank|landesbank|raiffeisenbank|vr-?bank|comdirect|olb|degussa bank|gls gemeinschaftsbank|volkswagen bank|weberbank|işbank|isbank|ziraatbank|bank für sozialwirtschaft|cashgroup|cashpool|bankcard-servicenetz)\b/.test(text);
       }
 
       function isTransport(item) {
         var text = (atmName(item) + ' ' + atmOperator(item) + ' ' + JSON.stringify(item.tags || {})).toLowerCase();
-        return /bahnhof|hauptbahnhof|friedrichstrasse|friedrichstraße|alexanderplatz|potsdamer|zoologischer|airport|flughafen|terminal|station|s-bahn|u-bahn|db /.test(text);
+        if (/bahnhof|hauptbahnhof|friedrichstrasse|friedrichstraße|alexanderplatz|potsdamer|zoologischer|airport|flughafen|terminal|station|s-bahn|u-bahn|db /.test(text)) return true;
+        return TRANSPORT_HUBS.some(function (hub) { return distanceKm(hub, item) <= hub.km; });
       }
 
       function isOpenIndicated(item) {
+        if (typeof item.open24 === 'boolean') return item.open24;
         var hours = String(item.tags?.opening_hours || '').toLowerCase();
         return /24\/7|24-7|24h|always/.test(hours);
       }
@@ -740,7 +768,7 @@
         if (item.tags?.fallback === 'yes') {
           return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ATM near ' + (item.tags.tourism_area || atmName(item)) + ' Berlin');
         }
-        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(atmName(item) + ' ATM Berlin') + '&query_place_id=&center=' + item.lat + ',' + item.lng;
+        return 'https://www.google.com/maps/search/?api=1&query=' + item.lat + ',' + item.lng;
       }
 
       function distanceKm(a, b) {
@@ -771,10 +799,49 @@
           ');out center tags;';
       }
 
+      function normaliseStaticAtms(rows) {
+        return (rows || []).map(function (row, idx) {
+          var lat = Number(row.lat);
+          var lng = Number(row.lon !== undefined ? row.lon : row.lng);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+          return {
+            id: 'atm-' + idx,
+            name: row.name || 'ATM',
+            operator: row.operator || '',
+            lat: lat,
+            lng: lng,
+            bank: typeof row.bank === 'boolean' ? row.bank : undefined,
+            open24: typeof row['24h'] === 'boolean' ? row['24h'] : undefined,
+            tags: {}
+          };
+        }).filter(Boolean);
+      }
+
       async function loadAtms() {
         try {
+          var localControl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var localTimer = localControl ? setTimeout(function () { localControl.abort(); }, 10000) : null;
+          var localRes = await fetch('./atms.json', { signal: localControl ? localControl.signal : undefined });
+          if (!localRes.ok) throw new Error('atms.json returned ' + localRes.status);
+          var localData = await localRes.json();
+          if (localTimer) clearTimeout(localTimer);
+          var localItems = normaliseStaticAtms(Array.isArray(localData) ? localData : localData.atms);
+          if (!localItems.length) throw new Error('Empty atms.json');
+          state.all = localItems;
+          state.fallback = false;
+          liveEl.textContent = localItems.length + ' ATMs loaded';
+          loadingEl.classList.add('hidden');
+          applyFilters();
+          return;
+        } catch (localErr) {
+          // Fall back to live Overpass with a timeout if atms.json is missing.
+        }
+        try {
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
           var url = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(overpassQuery());
-          var response = await fetch(url, { cache: 'no-store' });
+          var response = await fetch(url, { cache: 'no-store', signal: controller ? controller.signal : undefined });
+          if (timer) clearTimeout(timer);
           if (!response.ok) throw new Error('Overpass returned ' + response.status);
           var data = await response.json();
           var items = (data.elements || [])
@@ -794,6 +861,7 @@
           state.all = items;
           state.fallback = false;
           liveEl.textContent = items.length + ' ATMs loaded';
+          document.getElementById('bw-atm-date').textContent = '';
           loadingEl.classList.add('hidden');
           applyFilters();
         } catch (error) {
@@ -801,7 +869,7 @@
           state.fallback = true;
           liveEl.textContent = 'Fallback search mode';
           loadingEl.classList.add('hidden');
-          statusEl.innerHTML = '<strong>Live ATM data is unavailable.</strong> Use the area searches, then check the machine screen in person.';
+          statusEl.innerHTML = '<strong>ATM data is unavailable.</strong> Use the area searches, then check the machine screen in person.';
           applyFilters();
         }
       }
@@ -841,7 +909,7 @@
 
       function popupHtml(item) {
         var operator = atmOperator(item) || 'Check on site';
-        var hours = item.tags?.opening_hours || 'Not listed';
+        var hours = item.tags?.opening_hours || (isOpenIndicated(item) ? '24/7' : 'Not listed');
         var fee = item.tags?.fee ? item.tags.fee : 'Read screen';
         return '<div class="bw-popup-head">' +
           '<span class="bw-popup-type">' + clean(kindLabel(item)) + '</span>' +

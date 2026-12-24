@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Berlin Ticket Machine Simulator — Practice + Challenge</title>
+<title>Berlin Ticket Machine Simulator | Walk of Berlin</title>
 <meta name="description" content="Practise buying a BVG ticket step by step, then take the Challenge: real Berlin visitor scenarios where you pick the right ticket, zone and validation. Prices checked against the official BVG and VBB fares." />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../css/brand.css" />
@@ -462,7 +462,7 @@
             <circle class="zoneDot" cx="66" cy="150" r="5"/>
             <text class="zoneName" x="66" y="168" text-anchor="middle">Potsdam</text>
           </svg>
-          <figcaption>Zones A · B · C. For journeys between central Berlin (Zone A) and BER or Potsdam (Zone C), choose <b>ABC</b>. <b>BC</b> can cover journeys between B and C that do not pass through A.</figcaption>
+          <figcaption>Zones A · B · C. Inside Berlin, choose <b>AB</b>. For journeys between Berlin and BER or Potsdam (Zone C), choose <b>ABC</b>.</figcaption>
         </figure>
       </div>
 
@@ -508,9 +508,9 @@
 
             <div class="btm__step" data-step="confirm">
               <p class="btm__scr-eyebrow" data-machine-text="confirmStep">Step 3 · Confirm</p>
-              <p class="btm__scr-h" id="cfName">—</p>
-              <div class="btm__pricebig" id="cfPrice">—</div>
-              <p class="btm__meta" id="cfMeta">—</p>
+              <p class="btm__scr-h" id="cfName"></p>
+              <div class="btm__pricebig" id="cfPrice"></div>
+              <p class="btm__meta" id="cfMeta"></p>
               <div class="btm__row">
                 <button class="btm__btn btm__btn--ghost" data-go="tickets" data-machine-text="back">Back</button>
                 <button class="btm__btn btm__btn--go" data-go="payment" data-machine-text="pay">Pay</button>
@@ -573,8 +573,8 @@
           </div>
 
           <div class="btm__result" id="btmRec" role="status" aria-live="polite">
-            <span class="rec" id="recName">—</span>
-            <span id="recWhy">—</span>
+            <span class="rec" id="recName"></span>
+            <span id="recWhy"></span>
           </div>
         </div>
 
@@ -582,7 +582,7 @@
           <h3>Quick facts for tourists</h3>
           <ul class="btm__facts">
             <li><span class="ic">🟡</span><span><b>U-Bahn platforms</b> have BVG machines; <b>S-Bahn platforms</b> have red DB machines. Both sell the same AB/ABC tickets that work on every U-Bahn, S-Bahn, tram, and bus.</span></li>
-            <li><span class="ic">✈️</span><span><b>BER airport and Potsdam are in Zone C.</b> From central Berlin (A), buy <b>ABC</b>. A journey confined to B and C can use <b>BC</b>.</span></li>
+            <li><span class="ic">✈️</span><span><b>BER airport and Potsdam are in Zone C.</b> To reach them from Berlin, buy <b>ABC</b>.</span></li>
             <li><span class="ic">🖐️</span><span>Touch the dark screen to wake it, then choose English.</span></li>
             <li><span class="ic">🟨</span><span>Paper tickets must be <b>stamped before boarding</b>. Riding without a valid ticket is a <b>60&nbsp;euro</b> fine.</span></li>
           </ul>
@@ -636,7 +636,7 @@
               <circle class="zoneDot" cx="66" cy="150" r="5"/>
               <text class="zoneName" x="66" y="168" text-anchor="middle">Potsdam</text>
             </svg>
-            <figcaption>Central Berlin (A) to BER or Potsdam (C): ABC. B–C journeys that avoid A can use BC.</figcaption>
+            <figcaption>Inside Berlin (A and B): AB. To BER airport or Potsdam (Zone C): ABC.</figcaption>
           </figure>
         </div>
       </div>
@@ -655,15 +655,15 @@
         <div class="btm__scen">
           <div class="btm__scenMain">
             <p class="btm__scenK" id="btmScenK">Scenario</p>
-            <h3 class="btm__scenH" id="btmScenH">—</h3>
-            <p class="btm__scenSit" id="btmScenSit">—</p>
-            <p class="btm__scenQ" id="btmScenQ">—</p>
+            <h3 class="btm__scenH" id="btmScenH"></h3>
+            <p class="btm__scenSit" id="btmScenSit"></p>
+            <p class="btm__scenQ" id="btmScenQ"></p>
             <div class="btm__choices" id="btmChoices" role="group" aria-label="Choose your ticket"></div>
             <div class="btm__fb" id="btmFb" role="status" aria-live="polite" tabindex="-1">
-              <p class="btm__fbHead"><span class="btm__fbIcon" id="btmFbIcon" aria-hidden="true"></span><span id="btmFbTitle">—</span></p>
-              <p id="btmFbReason">—</p>
-              <p id="btmFbWhy">—</p>
-              <p class="fb-next"><b>On the real machine:</b> <span id="btmFbNext">—</span></p>
+              <p class="btm__fbHead"><span class="btm__fbIcon" id="btmFbIcon" aria-hidden="true"></span><span id="btmFbTitle"></span></p>
+              <p id="btmFbReason"></p>
+              <p id="btmFbWhy"></p>
+              <p class="fb-next"><b>On the real machine:</b> <span id="btmFbNext"></span></p>
             </div>
             <div class="btm__nextRow">
               <button type="button" class="btm__next" id="btmNext" hidden>Next question →</button>
@@ -696,9 +696,9 @@
       <div class="btm__chStage" data-stage="result" hidden>
         <div class="btm__resultScreen">
           <div class="btm__scoreBadge"><span class="num" id="btmScoreNum">0</span><span class="of" id="btmScoreOf">of 5</span></div>
-          <h3 class="btm__scoreTitle" id="btmScoreTitle">—</h3>
-          <p class="btm__scoreSub" id="btmScoreSub">—</p>
-          <p class="btm__scoreTime" id="btmScoreTime">—</p>
+          <h3 class="btm__scoreTitle" id="btmScoreTitle"></h3>
+          <p class="btm__scoreSub" id="btmScoreSub"></p>
+          <p class="btm__scoreTime" id="btmScoreTime"></p>
           <div class="btm__review" id="btmReview"></div>
           <div class="btm__actions">
             <button type="button" class="btm__action btm__action--primary" data-replay>Play again</button>
@@ -716,7 +716,7 @@
   </section>
 
   <p class="btm__foot">
-    <span class="checked" id="btmChecked">Prices checked —</span> · 2026 VBB fares for the Berlin AB/ABC zones; they can change.
+    <span class="checked" id="btmChecked">Prices checked</span> · VBB fares from 1 January 2027 for the Berlin AB/ABC zones; they can change.
     Check current prices at <a id="btmSource" href="https://www.bvg.de/en/subscriptions-and-tickets/all-tickets" target="_blank" rel="noopener" data-source-link>the official BVG / VBB fares</a>.
     This is a practice tool, not the real machine.
   </p>
@@ -1056,7 +1056,7 @@
         var t = TICKETS[r.correctKey];
         var d = document.createElement('div');
         d.className = 'rev';
-        d.innerHTML = '<b>'+r.title+'</b> — right answer: <b>'+t.name+' ('+t.price+' €)</b>. '+r.why;
+        d.innerHTML = '<b>'+r.title+'</b>. Right answer: <b>'+t.name+' ('+t.price+' €)</b>. '+r.why;
         rev.appendChild(d);
       });
     } else {

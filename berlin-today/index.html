@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What's Open in Berlin Today? | BerlinWalk</title>
-  <meta name="description" content="Live daily check: what's open and closed in Berlin today, public holidays, Sunday rules, and museum closing days — written by a local Berlin guide.">
+  <title>What's Open in Berlin Today? | Walk of Berlin</title>
+  <meta name="description" content="Live daily check: what's open and closed in Berlin today, public holidays, Sunday rules and museum closing days. Written by a local Berlin guide.">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
   <script>
@@ -185,6 +185,8 @@
       gap: 12px;
       align-items: flex-start;
     }
+    /* display:flex above wins over the hidden attribute, so an empty box showed on days without a tip. */
+    #bw-berlin-today .bw-tip[hidden] { display: none; }
     #bw-berlin-today .bw-tip-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
     #bw-berlin-today .bw-tip-text { font-size: 13px; line-height: 1.55; }
     #bw-berlin-today .bw-tip-text b { color: var(--bw-yellow); font-weight: 800; }
@@ -291,8 +293,8 @@
 
     <div class="bw-today" id="bwt-today">
       <div class="bw-today-label"><span class="bw-live-dot"></span> Berlin · Right Now</div>
-      <div class="bw-today-day" id="bwt-day">—</div>
-      <div class="bw-today-date" id="bwt-date">—</div>
+      <div class="bw-today-day" id="bwt-day">…</div>
+      <div class="bw-today-date" id="bwt-date">…</div>
       <span class="bw-today-tag normal" id="bwt-tag">Normal weekday</span>
     </div>
 
@@ -306,20 +308,20 @@
       </div>
 
       <details class="bw-holidays">
-        <summary>Berlin public holidays — next 12 months</summary>
+        <summary>Berlin public holidays: next 12 months</summary>
         <ul class="bw-hol-list" id="bwt-hol-list"></ul>
       </details>
 
       <div class="bw-cta">
         <div class="bw-cta-text">
           <small>While you're in Berlin</small>
-          Walk Alex to Hackescher Markt with me: Berlin Then and Now, about 2.5 hours, €25.
+          Walk Alex to Hackescher Markt with me: Berlin Then and Now, about 2.5 hours, €15.
         </div>
         <a class="bw-cta-btn" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_top" rel="noopener">See dates and book →</a>
       </div>
     </div>
 
-    <div class="bw-foot">Updated automatically · All times Europe/Berlin · Source: a local Berlin guide</div>
+    <div class="bw-foot">Updated automatically · All times Europe/Berlin · Source: a local Berlin guide<span id="bwt-checked"></span></div>
   </div>
 </div>
 
@@ -373,7 +375,7 @@
     return x;
   }
 
-  /* Berlin public holidays — Berlin-specific list (Frauentag included). */
+  /* Berlin public holidays: Berlin-specific list (Frauentag included). */
   function berlinHolidays(year) {
     var easter = easterDate(year);
     return [
@@ -410,6 +412,55 @@
     return MONTH_NAMES[d.getMonth()].slice(0,3) + ' ' + d.getDate();
   }
 
+  function formatDay(d) {
+    return DAY_NAMES[d.getDay()] + ', ' + MONTH_NAMES[d.getMonth()] + ' ' + d.getDate();
+  }
+
+  /* ---------- Calendar rules that repeat every year ---------- */
+  function shopsClosedByLaw(d) { return d.getDay() === 0 || !!isHolidayToday(d); }
+  // The next day with normal shop hours, e.g. 28 December after the three closed days of 2026.
+  function nextShoppingDay(d) {
+    var x = addDays(d, 1);
+    while (shopsClosedByLaw(x)) x = addDays(x, 1);
+    return x;
+  }
+  // 24 and 31 December are not public holidays, but the whole city changes its hours.
+  function isChristmasEve(d) { return d.getMonth() === 11 && d.getDate() === 24; }
+  function isNewYearsEve(d) { return d.getMonth() === 11 && d.getDate() === 31; }
+  // U-Bahn (not U4) and S-Bahn run through the night on Friday, on Saturday and before a public holiday.
+  function trainsAllNight(d) { return d.getDay() === 5 || d.getDay() === 6 || !!isHolidayToday(addDays(d, 1)); }
+
+  /* ---------- Hours published for one winter only, used on that exact date ---------- */
+  var DATED_CHECKED = '24 December 2026';
+  var DATED = {
+    '2026-12-24': {
+      shops: '<b>REWE at Hauptbahnhof</b> is open until 20:00 today.',
+      museums: { status: 'limited', note: '<b>Christmas Eve:</b> of the state museums only the <b>Neue Nationalgalerie</b> is open today (10:00–18:00). The Humboldt Forum is closed. Check any other museum before you travel.' },
+      transport: '<b>Christmas Eve:</b> U-Bahn, trams and buses run a Saturday timetable. The S-Bahn does the same until about 17:00, then runs every 20 min (Ringbahn every 10). Tonight U-Bahn (not U4) and S-Bahn run all night.'
+    },
+    '2026-12-25': {
+      shops: '<b>REWE at Hauptbahnhof</b> is open 8:00–22:00 today, REWE at Ostbahnhof 10:00–18:00.',
+      museums: { status: 'open', note: '<b>Christmas Day:</b> the state museums are open with Sunday hours, the Humboldt Forum 10:30–18:30. Check smaller museums before you travel.' }
+    },
+    '2026-12-26': {
+      shops: '<b>REWE at Hauptbahnhof</b> is open 8:00–22:00 today, REWE at Ostbahnhof 10:00–18:00.',
+      museums: { status: 'open', note: '<b>Boxing Day:</b> the state museums are open with Sunday hours, the Humboldt Forum 10:30–18:30. Check smaller museums before you travel.' }
+    },
+    '2026-12-31': {
+      shops: '<b>REWE at Hauptbahnhof</b> is open until at least 19:00 today, REWE at Ostbahnhof until 18:00.',
+      museums: { status: 'limited', note: '<b>New Year\'s Eve:</b> open 10:00–16:00: Neues Museum, Alte Nationalgalerie, James-Simon-Galerie, Gemäldegalerie, Kupferstichkabinett and Hamburger Bahnhof. Neue Nationalgalerie is open until 18:00, the Humboldt Forum 10:30–16:00. The other state museums are closed.' },
+      transport: '<b>New Year\'s Eve:</b> the S-Bahn runs a Saturday timetable until about 21:00, then all night. Check the BVG app for U-Bahn, tram and bus times tonight.'
+    },
+    '2027-01-01': {
+      shops: '<b>REWE at Hauptbahnhof</b> is open 8:00–22:00 today, REWE at Ostbahnhof 10:00–18:00.',
+      museums: { status: 'limited', note: '<b>New Year\'s Day:</b> the state museums are open 12:00–18:00, the Musikinstrumenten-Museum 10:00–17:00 and the Humboldt Forum 12:00–18:30. Check other museums separately.' },
+      transport: '<b>New Year\'s Day:</b> Sunday timetable. The S-Bahn runs every 20 min before 9:00.'
+    }
+  };
+  function isoDay(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
   /* ---------- Status logic per category ---------- */
   function statusForToday(today, holiday) {
     var dow = today.getDay(); // 0 Sun .. 6 Sat
@@ -417,93 +468,130 @@
     var isMonday = (dow === 1);
     var isTuesday = (dow === 2);
     var isSaturday = (dow === 6);
-    var isWeekend = isSunday || isSaturday;
     var closedDay = isSunday || !!holiday;
-    var isChristmasEve2026 = today.getFullYear() === 2026 && today.getMonth() === 11 && today.getDate() === 24;
+    var xmasEve = isChristmasEve(today);
+    var newYearsEve = isNewYearsEve(today);
+    var afterTwo = today.getHours() >= 14;
+    var dated = DATED[isoDay(today)] || {};
+    var again = 'Shops open again on <b>' + formatDay(nextShoppingDay(today)) + '</b>.';
+    var allNight = trainsAllNight(today);
 
     var cards = [];
 
     // 1. Supermarkets
-    cards.push({
-      icon: '🛒',
-      title: 'Supermarkets',
-      status: isChristmasEve2026 ? 'limited' : (closedDay ? 'closed' : 'open'),
-      note: isChristmasEve2026
-        ? '<b>Christmas Eve:</b> regular supermarkets close by 14:00 today. Station and airport shops have exceptions; check the exact shop before travelling.'
-        : closedDay
-        ? 'Closed today by German law. Open exceptions at train stations: <b>REWE</b> at Hauptbahnhof & Ostbahnhof, <b>Edeka</b> at Friedrichstraße, Südkreuz & Lichtenberg, <b>SPAR Express</b> at Potsdamer Platz, <b>Hit-Ullrich</b> at Bahnhof Zoo, plus <b>REWE at BER Airport Terminal 1 (24/7)</b>. Gesundbrunnen & Ostkreuz have organic-only (Denns).'
-        : 'Open ~7:00–22:00. Big chains: Edeka, REWE, Aldi, Lidl, Kaufland.'
-    });
+    var shopStatus, shopNote;
+    if (xmasEve && !isSunday) {
+      shopStatus = afterTwo ? 'closed' : 'limited';
+      shopNote = (afterTwo
+        ? '<b>Christmas Eve:</b> by law, shops closed at 14:00 today. '
+        : '<b>Christmas Eve:</b> by law, shops close at 14:00 today, many supermarkets even earlier. ')
+        + again + ' Some shops at stations and the airport stay open longer. ' + (dated.shops || '');
+    } else if (closedDay) {
+      shopStatus = 'closed';
+      shopNote = 'Closed today by German law. ' + again + ' ' + (dated.shops ? dated.shops + ' ' : '')
+        + 'Open exceptions at train stations: <b>REWE</b> at Hauptbahnhof & Ostbahnhof, <b>Edeka</b> at Friedrichstraße, Südkreuz & Lichtenberg, <b>Go Asia</b> at Potsdamer Platz, <b>Hit-Ullrich</b> at Bahnhof Zoo, plus <b>REWE at BER Airport Terminal 1 (24/7)</b>. Gesundbrunnen & Ostkreuz have organic-only (Denns).';
+    } else if (newYearsEve) {
+      shopStatus = 'limited';
+      shopNote = '<b>New Year\'s Eve:</b> most supermarkets close early today, often between 13:00 and 16:00. ' + again + ' ' + (dated.shops || '');
+    } else {
+      shopStatus = 'open';
+      shopNote = 'Open ~7:00–22:00. Big chains: Edeka, REWE, Aldi, Lidl, Kaufland.'
+        + (shopsClosedByLaw(addDays(today, 1)) ? ' <b>Closed tomorrow</b>, so shop today.' : '');
+    }
+    cards.push({ icon: '🛒', title: 'Supermarkets', status: shopStatus, note: shopNote });
 
     // 2. Spätis (corner stores)
-    cards.push({
-      icon: '🍺',
-      title: 'Spätis (corner stores)',
-      status: closedDay ? 'limited' : 'open',
-      note: closedDay
-        ? 'Sunday and public-holiday opening is restricted. Do not rely on a Späti for groceries; use a confirmed station or airport shop.'
-        : 'Open late, typically until midnight or 2:00. A few 24/7 spots in Kreuzberg / Friedrichshain. Pricier than supermarkets, but they save your evening.'
-    });
+    var spaetiStatus, spaetiNote;
+    if (closedDay) {
+      spaetiStatus = 'limited';
+      spaetiNote = 'Sunday and public-holiday opening is restricted. Do not rely on a Späti for groceries; use a confirmed station or airport shop.';
+    } else if (xmasEve) {
+      spaetiStatus = 'limited';
+      spaetiNote = 'The 14:00 closing law covers Spätis too. Do not count on one tonight.';
+    } else if (newYearsEve) {
+      spaetiStatus = 'open';
+      spaetiNote = 'No early closing law today, so Spätis may stay open late. Hours differ from shop to shop.';
+    } else {
+      spaetiStatus = 'open';
+      spaetiNote = 'Open late, typically until midnight or 2:00. A few 24/7 spots in Kreuzberg / Friedrichshain. Pricier than supermarkets, but they save your evening.';
+    }
+    cards.push({ icon: '🍺', title: 'Spätis (corner stores)', status: spaetiStatus, note: spaetiNote });
 
     // 3. Museums
     var museumStatus, museumNote;
-    var isFestiveClosure2026 = today.getFullYear() === 2026 && today.getMonth() === 11 && (today.getDate() === 24 || today.getDate() === 31);
-    var isNewYear2027 = today.getFullYear() === 2027 && today.getMonth() === 0 && today.getDate() === 1;
-    if (isFestiveClosure2026) {
+    if (dated.museums) {
+      museumStatus = dated.museums.status;
+      museumNote = dated.museums.note;
+    } else if (xmasEve || newYearsEve) {
       museumStatus = 'limited';
-      museumNote = '<b>24 and 31 December 2026:</b> Staatliche Museen museums are closed except the Neue Nationalgalerie (10:00–18:00). Other museums set their own festive hours; check the exact museum before travelling.';
-    } else if (isNewYear2027) {
+      museumNote = '<b>Most museums are closed or close early today.</b> Check the museum\'s own page before you travel.';
+    } else if (holiday && isMonday) {
       museumStatus = 'limited';
-      museumNote = '<b>1 January 2027:</b> Staatliche Museen museums open 12:00–18:00; the Musikinstrumenten-Museum opens 10:00–17:00. Construction closures still apply. Check other museums separately.';
-    } else if (today.getFullYear() === 2027 && holiday && isMonday) {
-      museumStatus = 'limited';
-      museumNote = '<b>Public-holiday Monday:</b> Staatliche Museen museums generally open with Sunday hours today. The Jewish Museum remains closed on Mondays; check other museums individually.';
+      museumNote = '<b>Public-holiday Monday:</b> the state museums usually open with Sunday hours today. The Jewish Museum stays closed on Mondays; check other museums one by one.';
     } else if (isMonday) {
       museumStatus = 'closed';
-      museumNote = '<b>Most state museums are closed Mondays</b> — including the main Museum Island museums, Jewish Museum and the Berlin Wall Memorial documentation center. Usually open Mondays: Berlinische Galerie, TV Tower, Topography of Terror, DDR Museum, Stasi Museum and East Side Gallery (always outdoor). Check special closure dates.';
+      museumNote = '<b>Most state museums are closed on Mondays</b>, including the main Museum Island museums, and so are the Jewish Museum and the Berlin Wall Memorial documentation center. Usually open on Mondays: Berlinische Galerie, TV Tower, Topography of Terror, DDR Museum, Stasi Museum and East Side Gallery (always outdoor). Check special closure dates.';
     } else if (isTuesday) {
       museumStatus = 'limited';
-      museumNote = '<b>Humboldt Forum and Berlinische Galerie are closed Tuesdays.</b> Museum Island, Jewish Museum, Topography of Terror, DDR Museum all open.';
+      museumNote = '<b>Humboldt Forum and Berlinische Galerie are closed on Tuesdays.</b> Museum Island, Jewish Museum, Topography of Terror and DDR Museum are open.';
     } else {
       museumStatus = 'open';
-      museumNote = 'State museums open ~10:00–18:00. Pergamon main building has been closed for renovation since 2023 — partial reopening scheduled for 4 June 2027, full reopening not before the mid-2030s. The Panorama next door stays open.';
+      museumNote = 'State museums open ~10:00–18:00. ' + (isoDay(today) < '2027-06-04'
+        ? 'The Pergamon Museum\'s main building is closed for renovation; part of it reopens on 4 June 2027. The Panorama next door stays open.'
+        : 'Part of the Pergamon Museum has been open again since 4 June 2027; the south wing stays closed until 2037.');
     }
     cards.push({ icon: '🏛️', title: 'Museums', status: museumStatus, note: museumNote });
 
     // 4. Public transport (BVG / S-Bahn)
-    var transportStatus, transportNote;
-    if (isWeekend || holiday) {
-      transportStatus = 'open';
-      transportNote = '<b>24-hour service on Fri night → Mon morning</b> for U-Bahn and S-Bahn. Buses & trams run reduced. Holiday = Sunday schedule.';
+    var transportNote;
+    var night = allNight
+      ? 'Tonight U-Bahn (not U4) and S-Bahn run all night.'
+      : 'U-Bahn and S-Bahn stop at about 1:00 tonight, then night buses (N1, N2…) take over.';
+    if (dated.transport) {
+      transportNote = dated.transport;
+    } else if (closedDay) {
+      transportNote = '<b>Sunday timetable</b> today. ' + night;
+    } else if (xmasEve || newYearsEve) {
+      transportNote = '<b>Special timetable today,</b> usually close to a Saturday. Check the BVG app before you set off. ' + night;
+    } else if (isSaturday) {
+      transportNote = '<b>Saturday timetable</b> today. ' + night;
     } else {
-      transportStatus = 'open';
-      transportNote = 'Normal weekday service. U-Bahn 4:00–~1:00, then night buses (N1, N2…) every 30 min. AB ticket covers central Berlin.';
+      transportNote = 'Normal weekday service from about 4:00. ' + night + ' An AB ticket covers all of Berlin; BER Airport is in zone C.';
     }
-    cards.push({ icon: '🚆', title: 'Public transport (BVG)', status: transportStatus, note: transportNote });
+    cards.push({ icon: '🚆', title: 'Public transport (BVG)', status: 'open', note: transportNote });
 
     // 5. Banks & post offices
     var bankStatus, bankNote;
     if (closedDay) {
       bankStatus = 'closed';
-      bankNote = 'Closed today. ATMs always work. Currency exchange at Hauptbahnhof, Friedrichstraße and BER airport stays open.';
+      bankNote = 'Closed today. ATMs still work. Currency exchange at Hauptbahnhof and BER airport opens every day, but holiday hours can be shorter. The desk at Friedrichstraße is closed on Sundays and public holidays.';
+    } else if (xmasEve || newYearsEve) {
+      bankStatus = 'closed';
+      bankNote = 'Bank branches are closed on 24 and 31 December. ATMs still work. Post counters inside shops close with the shop.';
     } else if (isSaturday) {
       bankStatus = 'limited';
       bankNote = 'Saturday: most branches closed. ATMs work. Some Deutsche Post counters open until ~13:00.';
     } else {
       bankStatus = 'open';
-      bankNote = 'Banks roughly 9:00–16:00 (Thu often until 18:00). Post offices to ~18:00. Many cafés/restaurants are still cash-friendly.';
+      bankNote = 'Banks roughly 9:00–16:00 (Thu often until 18:00). Post offices to ~18:00. Many cafés and restaurants still like cash.';
     }
     cards.push({ icon: '🏦', title: 'Banks & post offices', status: bankStatus, note: bankNote });
 
     // 6. Restaurants & bars
-    cards.push({
-      icon: '🍽️',
-      title: 'Restaurants & bars',
-      status: 'open',
-      note: isSunday
-        ? '<b>Brunch capital.</b> Book ahead in Mitte, Prenzlauer Berg, Kreuzberg or expect a 30-min wait.'
-        : (holiday ? 'Mostly open. Some smaller spots may close — high streets and tourist areas safe.' : 'Open as usual. Kitchen usually 12:00–22:00, bars later. Reserve for Fri/Sat dinner.')
-    });
+    var foodStatus = 'open', foodNote;
+    if (xmasEve) {
+      foodStatus = 'limited';
+      foodNote = '<b>Christmas Eve is a family evening here.</b> Many places close in the afternoon. Call or book before you set off.';
+    } else if (newYearsEve) {
+      foodNote = 'Many restaurants serve only a fixed menu tonight. Book before you go.';
+    } else if (holiday) {
+      foodNote = 'Mostly open. Some smaller places close, so check or book first.';
+    } else if (isSunday) {
+      foodNote = '<b>Brunch capital.</b> Book ahead in Mitte, Prenzlauer Berg, Kreuzberg or expect a 30-min wait.';
+    } else {
+      foodNote = 'Open as usual. Kitchen usually 12:00–22:00, bars later. Reserve for Fri/Sat dinner.';
+    }
+    cards.push({ icon: '🍽️', title: 'Restaurants & bars', status: foodStatus, note: foodNote });
 
     // 7. Public toilets
     cards.push({
@@ -518,7 +606,7 @@
       icon: '💧',
       title: 'Tap water',
       status: 'open',
-      note: 'Safe to drink everywhere. Berlin tap water is among Europe\'s best — bring a refill bottle, save €4 a day.'
+      note: 'Safe to drink everywhere. Berlin tap water is among Europe\'s best. Bring a refill bottle and save €4 a day.'
     });
 
     return cards;
@@ -527,17 +615,26 @@
   /* ---------- Tip box ---------- */
   function tipForToday(today, holiday) {
     var dow = today.getDay();
+    var again = '<b>' + formatDay(nextShoppingDay(today)) + '</b>';
+    if (isChristmasEve(today) && dow !== 0) {
+      return today.getHours() < 14
+        ? '<b>Buy your food before 14:00.</b> After that, normal shops stay closed until ' + again + '. Book a table for tonight or cook at home.'
+        : '<b>Normal shops are closed until ' + formatDay(nextShoppingDay(today)) + '.</b> For food tonight, try a large station such as Hauptbahnhof.';
+    }
+    if (isNewYearsEve(today) && dow !== 0) {
+      return '<b>Buy your food by early afternoon.</b> Shops are closed tomorrow and open again on ' + again + '.';
+    }
     if (holiday) {
-      return 'Today is <b>' + holiday.name + '</b> — a German public holiday. Treat it like a Sunday: shops closed, Sunday transport schedule, and museum-specific holiday hours. State museums generally follow Sunday hours even on public-holiday Mondays.';
+      return 'Today is <b>' + holiday.name + '</b>, a public holiday. Treat it like a Sunday: shops are closed, trains and buses run the Sunday timetable, and the state museums usually keep Sunday hours, even on a Monday. Shops open again on ' + again + '.';
     }
     if (dow === 0) {
-      return '<b>Sunday rule of Berlin:</b> Buy groceries Saturday. On Sundays, head to confirmed station shops, brunch spots, museums, parks, or flea markets (Mauerpark from noon).';
+      return '<b>Sunday rule of Berlin:</b> buy groceries on Saturday. Today, head to a station shop, a brunch spot, a museum, a park or a flea market (Mauerpark from 10:00). Shops open again on ' + again + '.';
     }
     if (dow === 1) {
       return '<b>Monday tip:</b> Museum Island and most state museums close today. Spend the day on TV Tower, Topography of Terror, DDR Museum, Stasi Museum, the East Side Gallery, or Treptower Park.';
     }
     if (dow === 5 || dow === 6) {
-      return '<b>Weekend mode:</b> U-Bahn and S-Bahn run all night. Clubs (Berghain, Sisyphos) start late — plan a long sleep first.';
+      return '<b>Weekend mode:</b> U-Bahn and S-Bahn run all night. Clubs (Berghain, Sisyphos) start late, so plan a long sleep first.';
     }
     return null;
   }
@@ -555,10 +652,23 @@
     tagEl.textContent = '★ Public Holiday · ' + holiday.name;
   } else if (today.getDay() === 0) {
     tagEl.className = 'bw-today-tag sunday';
-    tagEl.textContent = 'Sunday — shops closed';
+    tagEl.textContent = 'Sunday: shops closed';
+  } else if (isChristmasEve(today)) {
+    tagEl.className = 'bw-today-tag sunday';
+    tagEl.textContent = today.getHours() < 14 ? 'Christmas Eve: shops close at 14:00' : 'Christmas Eve: shops are closed';
+  } else if (isNewYearsEve(today)) {
+    tagEl.className = 'bw-today-tag sunday';
+    tagEl.textContent = 'New Year\'s Eve: shops close early';
+  } else if (shopsClosedByLaw(addDays(today, 1))) {
+    tagEl.className = 'bw-today-tag normal';
+    tagEl.textContent = 'Shops open today, closed tomorrow';
   } else {
     tagEl.className = 'bw-today-tag normal';
     tagEl.textContent = 'Normal weekday';
+  }
+
+  if (DATED[isoDay(today)]) {
+    document.getElementById('bwt-checked').textContent = ' · Holiday hours checked on ' + DATED_CHECKED;
   }
 
   // Status cards
@@ -583,7 +693,7 @@
     document.getElementById('bwt-tip').hidden = false;
   }
 
-  // Upcoming holidays — next 12 months from today
+  // Upcoming holidays: next 12 months from today
   var year = today.getFullYear();
   var pool = berlinHolidays(year).concat(berlinHolidays(year + 1));
   var cutoff = addDays(today, 366);

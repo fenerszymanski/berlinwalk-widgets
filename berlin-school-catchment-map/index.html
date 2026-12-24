@@ -119,7 +119,7 @@
 <div class="sc">
   <div class="sc-top">
     <h2>Which Berlin primary school is your address sent to?</h2>
-    <p>Berlin is cut into 394 Einschulungsbereiche. The boundary around your flat, not your choice, names the Grundschule where you register. Every line below is the Senate's own catchment geometry.</p>
+    <p>Berlin is cut into 409 Einschulungsbereiche. The boundary around your flat, not your choice, names the Grundschule where you register. Every line below is the Senate's own catchment geometry.</p>
   </div>
 
   <div class="sc-steps" id="steps">
@@ -129,7 +129,7 @@
   </div>
 
   <div class="sc-board">
-    <svg class="sc-svg" id="map" viewBox="0 0 760 560" role="img" aria-label="Map of Berlin's 394 primary school catchment areas"></svg>
+    <svg class="sc-svg" id="map" viewBox="0 0 760 560" role="img" aria-label="Map of Berlin's 409 primary school catchment areas"></svg>
     <div class="sc-legend" id="legend"></div>
   </div>
 
@@ -347,7 +347,7 @@
       (ar.s.length === 0 ? 'no public primary school' : ar.s.length === 1 ? 'one public primary school' : ar.s.length + ' public primary schools') + '.</p>';
 
     if (!ar.s.length) {
-      body += '<p class="sc-warn">No school building stands inside this boundary, so the school your child is sent to is over the line. Ten of Berlin’s 394 areas are drawn like this. Your Bezirksschulamt letter is the only thing that names it.</p>';
+      body += '<p class="sc-warn">No school building stands inside this boundary, so the school your child is sent to is over the line. Fourteen of Berlin’s 409 areas are drawn like this. Your Bezirksschulamt letter is the only thing that names it.</p>';
     } else {
       ar.s.forEach(function (s) {
         body += '<div class="sc-school"><b>' + esc(s.n) + '</b><em>' + esc(s.a) + '</em>' +
@@ -441,7 +441,7 @@
   fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
     DATA = j;
     document.getElementById('src').innerHTML =
-      'Catchment boundaries and school addresses: Geoportal Berlin, WFS <em>schulen</em> and <em>schulen_esb</em>, Senatsverwaltung f&uuml;r Bildung, Jugend und Familie, school year 2025/26, Datenlizenz Deutschland Zero 2.0. Boundaries simplified to about 20 m for drawing. Read on ' +
+      'Catchment boundaries and school addresses: Geoportal Berlin, WFS <em>schulen</em> and <em>schulen_esb</em>, Senatsverwaltung f&uuml;r Bildung, Jugend und Familie, school year 2026/27, Datenlizenz Deutschland Zero 2.0. Boundaries simplified to about 20 m for drawing. Read on ' +
       esc(j.measured) + '. The Bezirksschulamt letter is the binding answer for your address.';
     renderAll();
   });

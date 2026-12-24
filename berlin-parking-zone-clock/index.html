@@ -53,6 +53,7 @@
   .pz-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
   .pz-facts li { font-size: .8rem; line-height: 1.45; color: var(--deep); display: flex; justify-content: space-between; gap: 10px; }
   .pz-facts li span:last-child { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .pz-note { margin: 8px 0 0; padding: 7px 9px; border-radius: 7px; background: rgba(18,61,24,.1); font-size: .76rem; line-height: 1.45; color: var(--deep); font-weight: 600; }
   .pz-verdict { margin: 9px 0 0; padding-top: 8px; border-top: 2px solid rgba(18,61,24,.28); font-size: .81rem; line-height: 1.5; color: var(--deep); font-weight: 600; }
 
   .pz-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
@@ -62,7 +63,7 @@
 <div class="pz">
   <div class="pz-head">
     <h2>Berlin Parking Zone Clock</h2>
-    <p>All <strong id="pzCount">103</strong> managed parking zones in Berlin, with the hour each one actually stops charging. Pick a moment and the map repaints. Tap a zone on the map to read its week.</p>
+    <p>All <strong id="pzCount">105</strong> managed parking zones in Berlin, with the hour each one actually stops charging. Pick a moment and the map repaints. Tap a zone on the map to read its week.</p>
   </div>
 
   <div class="pz-controls">
@@ -101,6 +102,7 @@
         <h3 id="pzTitle">Zone</h3>
         <p class="pz-where" id="pzWhere"></p>
         <ul class="pz-facts" id="pzFacts"></ul>
+        <p class="pz-note" id="pzNote" hidden></p>
         <p class="pz-verdict" id="pzVerdict"></p>
       </div>
     </div>
@@ -130,6 +132,7 @@
   var titleEl = document.getElementById('pzTitle');
   var whereEl = document.getElementById('pzWhere');
   var factsEl = document.getElementById('pzFacts');
+  var noteEl = document.getElementById('pzNote');
   var verdictEl = document.getElementById('pzVerdict');
   var footEl = document.getElementById('pzFoot');
   var countEl = document.getElementById('pzCount');
@@ -351,6 +354,10 @@
     var breakEven = DATA.meta.permitFee / fee;
     var bh = Math.floor(breakEven);
     var bm = Math.round((breakEven - bh) * 60);
+    if (noteEl) {
+      noteEl.textContent = z.note || '';
+      noteEl.hidden = !z.note;
+    }
     verdictEl.textContent = 'A resident permit here costs ' + DATA.meta.permitFee.toFixed(2)
       + ' euro for two years, which is what ' + bh + ' hours ' + bm + ' minutes at this meter costs once.';
 

@@ -3,68 +3,837 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Free Drinking Water Fountains Map | BerlinWalk</title>
+  <title>Berlin Free Drinking Water Fountains | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
-  <style>
-    body { background: transparent; padding: 0; margin: 0; }
-    .bw-map {
-      display: block;
-      width: 100%;
-      height: 560px;
-      border: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    }
-    .bw-water-actions {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
-    }
-    .bw-fallback-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #123D18;
-      background: #EAF2DE;
-      border: 1px solid #D1E2BA;
-      border-radius: 6px;
-      padding: 6px 12px;
-      min-height: 36px;
-      box-sizing: border-box;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .bw-fallback-link:hover,
-    .bw-fallback-link:focus {
-      background: #DBEAC8;
-      border-color: #B9D494;
-      color: #0E3013;
-      outline: none;
-    }
-    .bw-fallback-link:focus-visible {
-      outline: 2px solid #123D18;
-      outline-offset: 2px;
-    }
-  </style>
 </head>
 <body>
-  <iframe
-    class="bw-map"
-    src="https://www.google.com/maps/d/embed?mid=1XJunMq4YF0zaZxh4AVtyA5v6FWjYV90I"
-    title="Berlin free drinking water fountains map (Berliner Wasserbetriebe)"
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"></iframe>
-  <div class="bw-water-actions">
-    <a
-      class="bw-fallback-link"
-      href="https://www.google.com/maps/d/viewer?mid=1XJunMq4YF0zaZxh4AVtyA5v6FWjYV90I"
-      target="_blank"
-      rel="noopener">Open full map in Google Maps ↗</a>
+<div id="bw-water-map">
+  <style>
+    #bw-water-map {
+      --bw-green: #1B5E20;
+      --bw-green-dark: #164A1A;
+      --bw-yellow: #FFE600;
+      --bw-lime: #7CB342;
+      --bw-border: #DCE8C8;
+      --bw-text: #212121;
+      --bw-muted: #4E5A4E;
+      --bw-white: #FFFFFF;
+      --bw-blue: #126A8A;
+      --bw-blue-soft: #EAF6F8;
+      --bw-amber-bg: #FFF6CC;
+      --bw-amber-border: #E8C75A;
+      --bw-amber-text: #654B00;
+      --bw-lime-soft: #F2F8E8;
+      font-family: Montserrat, Arial, sans-serif;
+      color: var(--bw-text);
+      margin: 28px 0;
+      max-width: 100%;
+    }
+
+    #bw-water-map * { box-sizing: border-box; }
+
+    #bw-water-map .bw-wrap {
+      border: 1px solid var(--bw-border);
+      border-radius: 14px;
+      background: var(--bw-white);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    #bw-water-map .bw-head {
+      background: var(--bw-green);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    #bw-water-map .bw-title-group { min-width: 0; }
+
+    #bw-water-map .bw-kicker {
+      color: var(--bw-yellow);
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    #bw-water-map .bw-title {
+      color: var(--bw-white);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 3px;
+    }
+
+    #bw-water-map .bw-live {
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: var(--bw-white);
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      gap: 7px;
+      line-height: 1;
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+
+    #bw-water-map .bw-live-dot {
+      background: var(--bw-yellow);
+      border-radius: 999px;
+      display: inline-block;
+      height: 7px;
+      width: 7px;
+    }
+
+    #bw-water-map .bw-body {
+      background: #FAFAF5;
+      padding: 16px 18px 18px;
+    }
+
+    #bw-water-map .bw-winter {
+      background: var(--bw-amber-bg);
+      border: 1px solid var(--bw-amber-border);
+      border-radius: 10px;
+      color: var(--bw-amber-text);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+    }
+
+    #bw-water-map .bw-winter[hidden] { display: none; }
+
+    #bw-water-map .bw-winter strong {
+      font-weight: 800;
+    }
+
+    #bw-water-map .bw-controls {
+      align-items: center;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: minmax(180px, 1fr) auto;
+      margin-bottom: 12px;
+    }
+
+    #bw-water-map .bw-search {
+      background: var(--bw-white);
+      border: 1.5px solid var(--bw-border);
+      border-radius: 8px;
+      color: var(--bw-text);
+      font: inherit;
+      font-size: 13px;
+      height: 42px;
+      line-height: 42px;
+      padding: 0 12px;
+      width: 100%;
+    }
+
+    #bw-water-map .bw-search:focus {
+      border-color: var(--bw-lime);
+      box-shadow: 0 0 0 3px rgba(124, 179, 66, 0.18);
+      outline: 0;
+    }
+
+    #bw-water-map .bw-locate {
+      align-items: center;
+      background: var(--bw-yellow);
+      border: 1.5px solid var(--bw-yellow);
+      border-radius: 8px;
+      color: var(--bw-green);
+      cursor: pointer;
+      display: inline-flex;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      gap: 8px;
+      height: 42px;
+      justify-content: center;
+      min-width: 148px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+
+    #bw-water-map .bw-locate:hover { background: #FFEF33; border-color: #FFEF33; }
+    #bw-water-map .bw-locate:disabled { cursor: wait; opacity: 0.74; }
+
+    #bw-water-map .bw-locate-icon {
+      display: inline-block;
+      height: 13px;
+      position: relative;
+      width: 13px;
+    }
+
+    #bw-water-map .bw-locate-icon::before,
+    #bw-water-map .bw-locate-icon::after {
+      content: "";
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #bw-water-map .bw-locate-icon::before {
+      border: 2px solid var(--bw-green);
+      border-radius: 50%;
+      height: 13px;
+      width: 13px;
+    }
+
+    #bw-water-map .bw-locate-icon::after {
+      background: var(--bw-green);
+      border-radius: 50%;
+      height: 4px;
+      width: 4px;
+    }
+
+    #bw-water-map .bw-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    #bw-water-map .bw-filter {
+      background: var(--bw-white);
+      border: 1.5px solid var(--bw-border);
+      border-radius: 999px;
+      color: var(--bw-green);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      min-height: 34px;
+      padding: 9px 13px;
+      white-space: nowrap;
+    }
+
+    #bw-water-map .bw-filter:hover { background: var(--bw-lime-soft); border-color: var(--bw-lime); }
+
+    #bw-water-map .bw-filter.active {
+      background: var(--bw-green);
+      border-color: var(--bw-green);
+      color: var(--bw-yellow);
+    }
+
+    #bw-water-map .bw-map-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) 280px;
+    }
+
+    #bw-water-map .bw-map-container {
+      background: #E8EEDC;
+      border: 1px solid var(--bw-border);
+      border-radius: 10px;
+      height: 450px;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    #bw-water-map .bw-map { height: 100%; width: 100%; z-index: 1; }
+
+    #bw-water-map .bw-loading {
+      align-items: center;
+      background: rgba(250, 250, 245, 0.92);
+      color: var(--bw-green);
+      display: flex;
+      font-size: 13px;
+      font-weight: 800;
+      inset: 0;
+      justify-content: center;
+      padding: 22px;
+      position: absolute;
+      text-align: center;
+      z-index: 2;
+    }
+
+    #bw-water-map .bw-panel {
+      background: var(--bw-white);
+      border: 1px solid var(--bw-border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #bw-water-map .bw-panel-head {
+      border-bottom: 1px solid var(--bw-border);
+      padding: 12px 13px;
+    }
+
+    #bw-water-map .bw-panel-title {
+      color: var(--bw-green);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    #bw-water-map .bw-panel-sub {
+      color: var(--bw-muted);
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin: 4px 0 0;
+    }
+
+    #bw-water-map .bw-nearest-list {
+      height: 395px;
+      list-style: none;
+      margin: 0;
+      overflow: auto;
+      padding: 0;
+    }
+
+    #bw-water-map .bw-nearest-item {
+      border-bottom: 1px solid #EEF3E6;
+      cursor: pointer;
+      display: block;
+      padding: 12px 13px;
+      text-align: left;
+      width: 100%;
+    }
+
+    #bw-water-map .bw-nearest-item:hover,
+    #bw-water-map .bw-nearest-item.active { background: var(--bw-blue-soft); }
+
+    #bw-water-map .bw-nearest-name {
+      color: var(--bw-text);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    #bw-water-map .bw-nearest-meta {
+      color: var(--bw-muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 11px;
+      gap: 5px;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    #bw-water-map .bw-chip {
+      background: #F6F8F2;
+      border: 1px solid #E6EDD9;
+      border-radius: 999px;
+      color: var(--bw-muted);
+      display: inline-flex;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 5px 7px;
+    }
+
+    #bw-water-map .bw-chip.water {
+      background: var(--bw-blue-soft);
+      border-color: #BDDCE5;
+      color: var(--bw-blue);
+    }
+
+    #bw-water-map .bw-chip.warn {
+      background: var(--bw-amber-bg);
+      border-color: var(--bw-amber-border);
+      color: var(--bw-amber-text);
+    }
+
+    #bw-water-map .bw-empty {
+      color: var(--bw-muted);
+      font-size: 12px;
+      line-height: 1.55;
+      margin: 0;
+      padding: 14px 13px;
+    }
+
+    #bw-water-map .bw-status {
+      align-items: center;
+      color: var(--bw-muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      gap: 8px;
+      justify-content: space-between;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    #bw-water-map .bw-status strong { color: var(--bw-green); font-weight: 800; }
+    #bw-water-map .bw-source { color: var(--bw-muted); text-decoration: underline; }
+
+    #bw-water-map .leaflet-container { background: #E8EEDC; font-family: Montserrat, Arial, sans-serif; }
+    #bw-water-map .leaflet-popup-content-wrapper { border: 1px solid var(--bw-border); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); padding: 0; }
+    #bw-water-map .leaflet-popup-content { font-family: inherit; margin: 0; width: 250px !important; max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
+
+    #bw-water-map .bw-popup-head { background: var(--bw-green); border-radius: 11px 11px 0 0; padding: 10px 14px; }
+    #bw-water-map .bw-popup-type { color: var(--bw-yellow); display: block; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.25; margin-bottom: 3px; text-transform: uppercase; }
+    #bw-water-map .bw-popup-name { color: var(--bw-white); font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+    #bw-water-map .bw-popup-body { color: var(--bw-text); font-size: 12px; line-height: 1.5; padding: 12px 14px 14px; }
+    #bw-water-map .bw-popup-row { display: grid; gap: 7px; grid-template-columns: 68px minmax(0, 1fr); margin-bottom: 6px; }
+    #bw-water-map .bw-popup-row:last-child { margin-bottom: 0; }
+    #bw-water-map .bw-popup-label { color: var(--bw-green); font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    #bw-water-map .leaflet-popup-close-button {
+      color: #FFFFFF !important; font-size: 18px !important; width: 32px !important; height: 32px !important;
+      line-height: 32px !important; text-align: center; top: 6px !important; right: 6px !important;
+      border-radius: 50%; background: rgba(0, 0, 0, 0.22);
+    }
+
+    #bw-water-map .bw-popup-route {
+      background: var(--bw-yellow); border-radius: 8px; color: var(--bw-green); display: inline-flex;
+      font-size: 11px; font-weight: 800; line-height: 1; margin-top: 9px; padding: 9px 11px; text-decoration: none;
+    }
+
+    #bw-water-map .bw-user-marker {
+      align-items: center; background: var(--bw-blue); border: 3px solid var(--bw-white); border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.28); color: var(--bw-white); display: flex; font-size: 10px;
+      font-weight: 800; height: 28px; justify-content: center; width: 28px;
+    }
+
+    #bw-water-map .bw-retry { margin: 10px 0; padding: 10px 16px; border: 1px solid #123D18; border-radius: 8px; background: #FFE600; color: #123D18; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    #bw-water-map .bw-retry[hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      #bw-water-map .bw-head { align-items: flex-start; flex-direction: column; padding: 13px 16px; }
+      #bw-water-map .bw-title { font-size: 16px; }
+      #bw-water-map .bw-body { padding: 14px; }
+      #bw-water-map .bw-controls { grid-template-columns: 1fr; }
+      #bw-water-map .bw-locate { width: 100%; }
+      #bw-water-map .bw-map-grid { grid-template-columns: 1fr; }
+      #bw-water-map .bw-map-container { height: 370px; }
+      #bw-water-map .bw-nearest-list { height: 240px; }
+      #bw-water-map .leaflet-popup-content { width: 220px !important; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <div class="bw-wrap">
+    <div class="bw-head">
+      <div class="bw-title-group">
+        <span class="bw-kicker">Berlin Drinking Water Map</span>
+        <div class="bw-title">Find the nearest free drinking fountain</div>
+      </div>
+      <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-water-live">Loading live data</span></div>
+    </div>
+
+    <div class="bw-body">
+      <div class="bw-winter" id="bw-water-winter" hidden>
+        <strong>Winter shutoff:</strong> Berlin public drinking fountains are switched off from November to April (they run from May to October). In winter, refill at a café, a shop with the blue Refill Deutschland sticker, or your hotel tap.
+      </div>
+
+      <div class="bw-controls">
+        <input class="bw-search" id="bw-water-search" type="search" placeholder="Search by park, street, or district" autocomplete="off">
+        <button class="bw-locate" id="bw-water-locate" type="button">
+          <span class="bw-locate-icon" aria-hidden="true"></span>
+          <span>Use my location</span>
+        </button>
+      </div>
+
+      <div class="bw-filters" aria-label="Drinking fountain filters">
+        <button class="bw-filter active" type="button" data-filter="active">In service (May-Oct)</button>
+        <button class="bw-filter" type="button" data-filter="all">All fountains</button>
+      </div>
+
+      <div class="bw-map-grid">
+        <div class="bw-map-container">
+          <div class="bw-map" id="bw-water-map-canvas"></div>
+          <div class="bw-loading" id="bw-water-loading">Loading Berlin drinking fountains...</div>
+        </div>
+
+        <aside class="bw-panel" aria-live="polite">
+          <div class="bw-panel-head">
+            <p class="bw-panel-title" id="bw-water-panel-title">Fountains in Berlin</p>
+            <p class="bw-panel-sub" id="bw-water-panel-sub">Use your location or tap the map to see the closest ones first.</p>
+          </div>
+          <ul class="bw-nearest-list" id="bw-water-list"></ul>
+        </aside>
+      </div>
+
+      <div class="bw-status">
+        <span id="bw-water-status">Preparing the map...</span>
+        <span>Source: <a class="bw-source" href="https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3" target="_blank" rel="noopener">Berlin Open Data WFS (dl-de-zero-2.0)</a></span>
+      </div>
+      <button class="bw-retry" id="bw-water-retry" type="button" hidden>Try again</button>
+    </div>
   </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById('bw-water-map');
+      if (!root || typeof L === 'undefined') return;
+
+      var DATA_URL = 'https://gdi.berlin.de/services/wfs/trinkwasserbrunnen?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=trinkwasserbrunnen:trinkwasserbrunnen&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326';
+      var BERLIN_CENTER = [52.5172, 13.3889];
+
+      // Check current month in Berlin local time; fountains run May-Oct, off Nov-Apr.
+      var berlinMonth = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', month: 'numeric' }).format(new Date()), 10);
+      var isWinter = berlinMonth < 5 || berlinMonth > 10;
+      var winterEl = document.getElementById('bw-water-winter');
+      if (winterEl && isWinter) winterEl.hidden = false;
+
+      var state = {
+        all: [],
+        filtered: [],
+        markers: new Map(),
+        activeFilter: 'active',
+        query: '',
+        userLocation: null,
+        activeId: null,
+        loaded: false
+      };
+
+      var mapEl = document.getElementById('bw-water-map-canvas');
+      var loadingEl = document.getElementById('bw-water-loading');
+      var listEl = document.getElementById('bw-water-list');
+      var statusEl = document.getElementById('bw-water-status');
+      var liveEl = document.getElementById('bw-water-live');
+      var retryButton = document.getElementById('bw-water-retry');
+      var locateButton = document.getElementById('bw-water-locate');
+      var searchInput = document.getElementById('bw-water-search');
+      var panelTitle = document.getElementById('bw-water-panel-title');
+      var panelSub = document.getElementById('bw-water-panel-sub');
+      var loadingData = false;
+
+      var map = L.map(mapEl, {
+        zoomControl: false,
+        center: BERLIN_CENTER,
+        zoom: 12,
+        scrollWheelZoom: false
+      });
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19
+      }).addTo(map);
+
+      map.once('click', function () { map.scrollWheelZoom.enable(); });
+
+      var markerLayer = L.layerGroup().addTo(map);
+      var userMarker = null;
+      var nearestLine = null;
+
+      function escapeHtml(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
+      function normalize(v) { return String(v == null ? '' : v).toLowerCase(); }
+
+      function formatDistance(meters) {
+        if (meters == null || !isFinite(meters)) return '';
+        if (meters < 1000) return Math.round(meters) + ' m';
+        return (meters / 1000).toFixed(meters < 10000 ? 1 : 0) + ' km';
+      }
+
+      function distanceMeters(a, b) {
+        var earth = 6371000;
+        var lat1 = a.lat * Math.PI / 180;
+        var lat2 = b.lat * Math.PI / 180;
+        var dLat = (b.lat - a.lat) * Math.PI / 180;
+        var dLng = (b.lng - a.lng) * Math.PI / 180;
+        var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * earth * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      }
+
+      function googleRouteUrl(f) {
+        return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(f.lat + ',' + f.lng) + '&travelmode=walking';
+      }
+
+      function statusLabel(f) {
+        if (f.issue) return 'Temporarily out of service (' + f.issue + ')';
+        if (isWinter) return 'Switched off for winter (runs May to October)';
+        return 'Free drinking water (May to October)';
+      }
+
+      function markerStyle(f) {
+        var selected = state.activeId === f.id;
+        var out = !!f.issue;
+        return {
+          radius: selected ? 9 : 6,
+          color: selected ? '#1B5E20' : (out ? '#8A5A00' : '#0E516B'),
+          fillColor: selected ? '#FFE600' : (out ? '#F2C94C' : '#1E88B5'),
+          fillOpacity: selected ? 0.95 : 0.84,
+          opacity: 1,
+          weight: selected ? 3 : 2
+        };
+      }
+
+      function popupHtml(f) {
+        var dist = state.userLocation ? '<div class="bw-popup-row"><span class="bw-popup-label">Distance</span><span>' + formatDistance(f.distance) + ' as the crow flies</span></div>' : '';
+        var district = [f.district, f.postcode].filter(Boolean).join(' · ');
+        return '<div class="bw-popup-head">'
+          + '<span class="bw-popup-type">Drinking fountain</span>'
+          + '<div class="bw-popup-name">' + escapeHtml(f.name) + '</div>'
+          + '</div>'
+          + '<div class="bw-popup-body">'
+          + (district ? '<div class="bw-popup-row"><span class="bw-popup-label">Area</span><span>' + escapeHtml(district) + '</span></div>' : '')
+          + '<div class="bw-popup-row"><span class="bw-popup-label">Status</span><span>' + escapeHtml(statusLabel(f)) + '</span></div>'
+          + '<div class="bw-popup-row"><span class="bw-popup-label">Season</span><span>May to October (off in winter)</span></div>'
+          + (f.model ? '<div class="bw-popup-row"><span class="bw-popup-label">Model</span><span>' + escapeHtml(f.model) + '</span></div>' : '')
+          + dist
+          + '<a class="bw-popup-route" href="' + googleRouteUrl(f) + '" target="_blank" rel="noopener">Open walking route</a>'
+          + '</div>';
+      }
+
+      function fountainFromFeature(feature) {
+        var p = feature.properties || {};
+        var coords = feature.geometry && feature.geometry.coordinates;
+        if (!coords || coords.length < 2) return null;
+        var issue = p.einschraenkungen ? String(p.einschraenkungen).trim() : '';
+        var name = p.standort ? String(p.standort).trim() : 'Berlin drinking fountain';
+        var district = p.bezirk ? String(p.bezirk).trim() : '';
+        var postcode = p.postleitzahl ? String(p.postleitzahl).trim() : '';
+        var model = p.trinkbrunnenart ? String(p.trinkbrunnenart).trim() : '';
+        return {
+          id: String(feature.id || p.nummer || coords.join(',')),
+          name: name,
+          district: district,
+          postcode: postcode,
+          model: model,
+          issue: issue,
+          lat: Number(coords[1]),
+          lng: Number(coords[0]),
+          search: normalize([name, district, postcode, model, issue].join(' '))
+        };
+      }
+
+      function passesFilter(f) {
+        if (state.activeFilter === 'active' && f.issue) return false;
+        if (state.query && f.search.indexOf(state.query) === -1) return false;
+        return true;
+      }
+
+      function sortFountains(items) {
+        var next = items.slice();
+        if (state.userLocation) {
+          next.forEach(function (f) { f.distance = distanceMeters(state.userLocation, f); });
+          next.sort(function (a, b) { return a.distance - b.distance; });
+        } else {
+          next.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        }
+        return next;
+      }
+
+      function addMarker(f) {
+        var marker = L.circleMarker([f.lat, f.lng], markerStyle(f));
+        marker.bindPopup(popupHtml(f), { closeButton: true, maxWidth: 270 });
+        marker.on('click', function () { selectFountain(f.id, true); });
+        marker.addTo(markerLayer);
+        state.markers.set(f.id, marker);
+      }
+
+      function chip(label, cls) {
+        return '<span class="bw-chip ' + (cls || '') + '">' + escapeHtml(label) + '</span>';
+      }
+
+      function renderList() {
+        var top = state.filtered.slice(0, 9);
+        listEl.innerHTML = '';
+        if (!top.length) {
+          listEl.innerHTML = '<p class="bw-empty">No fountains match your search. Clear the filter or search to see all Berlin fountains.</p>';
+          return;
+        }
+        top.forEach(function (f) {
+          var item = document.createElement('li');
+          item.className = 'bw-nearest-item' + (state.activeId === f.id ? ' active' : '');
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+          item.innerHTML = '<span class="bw-nearest-name">' + escapeHtml(f.name) + '</span>'
+            + '<span class="bw-nearest-meta">'
+            + (state.userLocation ? chip(formatDistance(f.distance), 'water') : '')
+            + (f.issue ? chip('Out of service', 'warn') : chip(isWinter ? 'Off in winter' : 'Free water', isWinter ? 'warn' : 'water'))
+            + (f.district ? chip(f.district) : '')
+            + '</span>';
+          item.addEventListener('click', function () { selectFountain(f.id, true); });
+          item.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFountain(f.id, true); }
+          });
+          listEl.appendChild(item);
+        });
+      }
+
+      function updateNearestLine() {
+        if (nearestLine) { map.removeLayer(nearestLine); nearestLine = null; }
+        if (!state.userLocation || !state.filtered.length) return;
+        var n = state.filtered[0];
+        nearestLine = L.polyline([[state.userLocation.lat, state.userLocation.lng], [n.lat, n.lng]], {
+          color: '#126A8A', dashArray: '5, 7', opacity: 0.72, weight: 3
+        }).addTo(map);
+      }
+
+      function updateStatus() {
+        var filtered = state.filtered.length;
+        var total = state.all.length;
+        var prefix = state.userLocation && state.filtered[0] ? '<strong>' + formatDistance(state.filtered[0].distance) + '</strong> to the nearest fountain. ' : '';
+        statusEl.innerHTML = prefix + '<strong>' + filtered + '</strong> shown from <strong>' + total + '</strong> official fountains.';
+        liveEl.textContent = state.loaded ? total + ' fountains loaded' : 'Loading live data';
+      }
+
+      function applyFilters() {
+        if (!state.loaded) return;
+        state.filtered = sortFountains(state.all.filter(passesFilter));
+        markerLayer.clearLayers();
+        state.markers.clear();
+        state.filtered.forEach(addMarker);
+        renderList();
+        panelTitle.textContent = state.userLocation ? 'Nearest fountains' : 'Fountains in Berlin';
+        panelSub.textContent = state.userLocation
+          ? 'Straight-line estimates. Open the route for walking directions.'
+          : 'Use your location or tap the map to see the closest ones first.';
+        updateNearestLine();
+        updateStatus();
+      }
+
+      function selectFountain(id, openPopup) {
+        state.activeId = id;
+        state.markers.forEach(function (marker, mid) {
+          var f = state.all.find(function (x) { return x.id === mid; });
+          if (f) marker.setStyle(markerStyle(f));
+        });
+        var sel = state.all.find(function (x) { return x.id === id; });
+        var m = state.markers.get(id);
+        if (!sel || !m) return;
+        m.setPopupContent(popupHtml(sel));
+        m.setStyle(markerStyle(sel));
+        if (openPopup) {
+          map.setView([sel.lat, sel.lng], Math.max(map.getZoom(), 15), { animate: false });
+          m.openPopup();
+        }
+        renderList();
+      }
+
+      function setUserLocation(lat, lng, src) {
+        state.userLocation = { lat: lat, lng: lng };
+        if (userMarker) {
+          userMarker.setLatLng([lat, lng]);
+        } else {
+          userMarker = L.marker([lat, lng], {
+            icon: L.divIcon({
+              className: 'bw-user-marker-wrap',
+              html: '<div class="bw-user-marker">YOU</div>',
+              iconSize: [28, 28],
+              iconAnchor: [14, 14]
+            })
+          }).addTo(map);
+        }
+        applyFilters();
+        if (state.filtered.length) {
+          var nearest = state.filtered[0];
+          map.fitBounds(L.latLngBounds([[lat, lng], [nearest.lat, nearest.lng]]).pad(0.4), { maxZoom: 15, animate: false });
+          selectFountain(nearest.id, true);
+        } else {
+          map.setView([lat, lng], 14, { animate: false });
+        }
+        if (src === 'map') panelSub.textContent = 'Using the point you tapped on the map.';
+      }
+
+      function requestParentLocation(onSuccess, onError) {
+        if (window.parent === window || !window.parent.postMessage) { onError(); return; }
+        var reqId = 'bw-water-location-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        var timer = null;
+        function done() { window.removeEventListener('message', onMsg); if (timer) clearTimeout(timer); }
+        function onMsg(ev) {
+          var d = ev.data || {};
+          if (d.type !== 'bw-geolocation-result' || d.requestId !== reqId) return;
+          done();
+          if (d.ok && isFinite(d.latitude) && isFinite(d.longitude)) onSuccess(d.latitude, d.longitude);
+          else onError();
+        }
+        window.addEventListener('message', onMsg);
+        timer = setTimeout(function () { done(); onError(); }, 12000);
+        window.parent.postMessage({ type: 'bw-request-geolocation', requestId: reqId, src: window.location.href }, '*');
+      }
+
+      function setLocateLoading(loading, label) {
+        locateButton.disabled = loading;
+        locateButton.querySelector('span:last-child').textContent = label;
+      }
+
+      function handleLocationError() {
+        setLocateLoading(false, 'Use my location');
+        panelSub.textContent = 'Location was not shared. Tap the map to choose your starting point instead.';
+      }
+
+      function locateUser() {
+        setLocateLoading(true, 'Finding you...');
+        function finish(lat, lng) { setLocateLoading(false, 'Update location'); setUserLocation(lat, lng, 'gps'); }
+        function tryParent() { requestParentLocation(finish, handleLocationError); }
+        if (!navigator.geolocation) { tryParent(); return; }
+        navigator.geolocation.getCurrentPosition(
+          function (pos) { finish(pos.coords.latitude, pos.coords.longitude); },
+          function (err) { if (err && err.code === 1) tryParent(); else handleLocationError(); },
+          { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 }
+        );
+      }
+
+      function loadData() {
+        if (loadingData) return;
+        loadingData = true;
+        retryButton.hidden = true;
+        loadingEl.style.display = '';
+        loadingEl.textContent = 'Loading Berlin drinking fountains...';
+        liveEl.textContent = 'Loading live data';
+        statusEl.textContent = 'Waiting for Berlin Open Data...';
+        var controller = new AbortController();
+        var deadline = setTimeout(function () { controller.abort(); }, 12000);
+        fetch(DATA_URL, { signal: controller.signal })
+          .then(function (r) { if (!r.ok) throw new Error('WFS failed'); return r.json(); })
+          .then(function (geojson) {
+            clearTimeout(deadline);
+            loadingData = false;
+            state.loaded = true;
+            state.all = (geojson.features || []).map(fountainFromFeature).filter(function (f) { return f && isFinite(f.lat) && isFinite(f.lng); });
+            loadingEl.style.display = 'none';
+            applyFilters();
+            if (state.filtered.length) {
+              map.fitBounds(L.latLngBounds(state.filtered.map(function (f) { return [f.lat, f.lng]; })).pad(0.05), { maxZoom: 12 });
+            }
+            setTimeout(function () { map.invalidateSize(); }, 200);
+          })
+          .catch(function () {
+            clearTimeout(deadline);
+            loadingData = false;
+            state.loaded = false;
+            loadingEl.textContent = 'Could not load the live fountain map. Please try again in a moment.';
+            liveEl.textContent = 'Data unavailable';
+            statusEl.textContent = 'Berlin Open Data did not respond.';
+            listEl.innerHTML = '<p class="bw-empty">Could not load fountain locations. Please check your connection and reload the page.</p>';
+            retryButton.hidden = false;
+          });
+      }
+
+      retryButton.addEventListener('click', loadData);
+      locateButton.addEventListener('click', locateUser);
+      searchInput.addEventListener('input', function () { state.query = normalize(searchInput.value.trim()); applyFilters(); });
+      root.querySelectorAll('.bw-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          root.querySelectorAll('.bw-filter').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
+      });
+      map.on('click', function (ev) { if (state.all.length) setUserLocation(ev.latlng.lat, ev.latlng.lng, 'map'); });
+
+      loadData();
+    })();
+  </script>
+</div>
 </body>
 </html>

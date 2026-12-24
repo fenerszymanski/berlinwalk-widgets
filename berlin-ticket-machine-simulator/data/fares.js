@@ -7,7 +7,7 @@
  *
  * Every euro figure and rule below was read from the official BVG / VBB pages
  * on PRICES_CHECKED_ON. The exact source behind each ticket is in
- * ./SOURCES.md. Prices are the 2026 VBB tariff (valid from 1 January 2026),
+ * ./SOURCES.md. Prices are the VBB tariff valid from 1 January 2027,
  * quoted for one adult at the regular fare unless a reduced figure is given.
  * Do not edit a price here without re-reading its source and moving the
  * PRICES_CHECKED_ON stamp.
@@ -22,8 +22,8 @@
   'use strict';
 
   // Machine-readable and human stamps for the "Prices checked" line.
-  var PRICES_CHECKED_ON = '2026-08-30';
-  var PRICES_CHECKED_LABEL = '30 August 2026';
+  var PRICES_CHECKED_ON = '2026-12-24';
+  var PRICES_CHECKED_LABEL = '24 December 2026';
 
   // Official sources. PRIMARY is the one the "check current prices" link uses.
   var SOURCES = [
@@ -41,7 +41,7 @@
     kurz: {
       key: 'kurz', name: 'Short-trip ticket', german: 'Kurzstrecke',
       code: 'KURZSTRECKE', zone: 'AB', zoneLabel: 'Berlin AB',
-      price: '2.80', reduced: '2.10',
+      price: '2.90', reduced: '2.10',
       pick: '3 U-/S-Bahn stops or 6 bus/tram stops',
       validity: '3 U-/S-Bahn stops (changes allowed) or 6 bus/tram stops (no change)',
       summary: 'Valid for <b>3 stops</b> on the U-Bahn or S-Bahn with changes, or <b>6 stops</b> on a bus or tram. No return, no round trips. Reduced (child 6-14) <b>2.10&nbsp;euro</b>.',
@@ -57,31 +57,31 @@
     single_abc: {
       key: 'single_abc', name: 'Single ticket ABC', german: 'Einzelfahrausweis ABC',
       code: 'EINZELFAHRAUSWEIS ABC', zone: 'ABC', zoneLabel: 'Berlin ABC',
-      price: '5.00', reduced: '3.50',
+      price: '5.20', reduced: '3.60',
       pick: 'a single trip to or from BER airport or Potsdam',
       validity: '120 minutes, one direction, changes allowed, no round trip',
-      summary: 'Same as the single AB but it adds <b>Zone C</b>, which you need when travelling from <b>central Berlin (Zone A)</b> to <b>BER airport</b> or <b>Potsdam</b>. Valid 120 minutes, one direction. Reduced (child 6-14) <b>3.50&nbsp;euro</b>.',
+      summary: 'Same as the single AB but it adds <b>Zone C</b>, which you need when travelling from <b>central Berlin (Zone A)</b> to <b>BER airport</b> or <b>Potsdam</b>. Valid 120 minutes, one direction. Reduced (child 6-14) <b>3.60&nbsp;euro</b>.',
     },
     day_ab: {
       key: 'day_ab', name: '24-hour ticket AB', german: '24-Stunden-Karte AB',
       code: '24-STUNDEN-KARTE AB', zone: 'AB', zoneLabel: 'Berlin AB',
-      price: '11.20', reduced: '7.40',
+      price: '11.50', reduced: '7.60',
       pick: 'a full day of city sightseeing',
       validity: '24 hours from validation, unlimited trips; covers 1 adult and up to 3 children 6-14',
-      summary: 'Unlimited trips in zones A and B for <b>24 hours from the moment you validate it</b>. Worth it from about three rides. Covers one adult plus up to three children 6-14. Reduced <b>7.40&nbsp;euro</b>.',
+      summary: 'Unlimited trips in zones A and B for <b>24 hours from the moment you validate it</b>. Worth it from about three rides. Covers one adult plus up to three children 6-14. Reduced <b>7.60&nbsp;euro</b>.',
     },
     day_abc: {
       key: 'day_abc', name: '24-hour ticket ABC', german: '24-Stunden-Karte ABC',
       code: '24-STUNDEN-KARTE ABC', zone: 'ABC', zoneLabel: 'Berlin ABC',
-      price: '12.90', reduced: '8.00',
+      price: '13.20', reduced: '8.20',
       pick: 'a sightseeing day that reaches the airport or Potsdam',
       validity: '24 hours from validation, unlimited trips including Zone C; covers 1 adult and up to 3 children 6-14',
-      summary: 'Unlimited trips in zones A, B and C for <b>24 hours from validation</b>, including <b>BER airport</b> and <b>Potsdam</b>. Reduced <b>8.00&nbsp;euro</b>.',
+      summary: 'Unlimited trips in zones A, B and C for <b>24 hours from validation</b>, including <b>BER airport</b> and <b>Potsdam</b>. Reduced <b>8.20&nbsp;euro</b>.',
     },
     group_ab: {
       key: 'group_ab', name: '24-hour small-group ticket AB', german: '24-Stunden-Karte Kleingruppe AB',
       code: '24-STUNDEN-KARTE GRUPPE AB', zone: 'AB', zoneLabel: 'Berlin AB',
-      price: '35.30', reduced: null,
+      price: '36.00', reduced: null,
       pick: 'up to 5 people riding together all day in the city',
       validity: '24 hours from validation, up to 5 people, unlimited shared rides',
       summary: 'One ticket for <b>up to five people</b>, unlimited rides in zones A and B for 24 hours from validation. No airport or Potsdam.',
@@ -89,7 +89,7 @@
     group_abc: {
       key: 'group_abc', name: '24-hour small-group ticket ABC', german: '24-Stunden-Karte Kleingruppe ABC',
       code: '24-STUNDEN-KARTE GRUPPE ABC', zone: 'ABC', zoneLabel: 'Berlin ABC',
-      price: '37.70', reduced: null,
+      price: '39.10', reduced: null,
       pick: 'up to 5 people riding together all day including the airport or Potsdam',
       validity: '24 hours from validation, up to 5 people, unlimited shared rides including Zone C',
       summary: 'One ticket for <b>up to five people</b>, unlimited rides in zones A, B and C for 24 hours from validation, including <b>BER airport</b> and <b>Potsdam</b>.',
@@ -157,7 +157,7 @@
         { key: 'day_abc', reason: 'Correct. Mitte is in Zone A and Potsdam is in Zone C, so this journey needs ABC, and because you ride out, around and back, a 24-hour ABC ticket (valid 24 hours from validation) is simpler and cheaper than buying single after single.' },
         { key: 'single_ab', reason: 'Neither the zone nor the shape fits: no Zone C, and one single cannot cover a full day of Potsdam rides.' },
       ],
-      why: 'Mitte is Zone A and Potsdam is Zone C, so this journey needs ABC. Many rides across the day make the 24-hour ABC ticket the simple, cheap choice. (If you only went straight there and back with no local rides, two ABC singles at 10.00 euro would edge it.)',
+      why: 'Mitte is Zone A and Potsdam is Zone C, so this journey needs ABC. Many rides across the day make the 24-hour ABC ticket the simple, cheap choice. (If you only went straight there and back with no local rides, two ABC singles at 10.40 euro would be cheaper.)',
       nextMove: 'On the machine: 24-hour ticket, zone ABC, pay, then stamp it once before your first ride. It then covers every ride for 24 hours.',
     },
     {
@@ -182,12 +182,12 @@
       question: 'Which ticket covers the whole group for the day?',
       correct: 'group_ab',
       options: [
-        { key: 'group_ab', reason: 'Correct. The 24-hour small-group ticket covers up to five people for 24 hours from validation, all inside zones A and B, for 35.30 euro. Far cheaper than five separate day tickets.' },
-        { key: 'day_ab', reason: 'One 24-hour AB ticket covers one adult (plus up to three children 6-14), so five adults would need five of them at 11.20 each: 56.00 euro. The small-group ticket is one ticket at 35.30.' },
+        { key: 'group_ab', reason: 'Correct. The 24-hour small-group ticket covers up to five people for 24 hours from validation, all inside zones A and B, for 36.00 euro. Far cheaper than five separate day tickets.' },
+        { key: 'day_ab', reason: 'One 24-hour AB ticket covers one adult (plus up to three children 6-14), so five adults would need five of them at 11.50 each: 57.50 euro. The small-group ticket is one ticket at 36.00.' },
         { key: 'single_ab', reason: 'Singles are one ride each. For five people out all day you would be buying tickets constantly.' },
         { key: 'group_abc', reason: 'The group ticket is right, but ABC adds Zone C you never use. Inside Berlin the AB small-group ticket is the cheaper pick.' },
       ],
-      why: 'Up to five people, all day, city only. The 24-hour small-group AB ticket (35.30) is one ticket for the whole group and beats five day tickets. Tip: a 24-hour ticket already carries one adult plus up to three children 6-14 free, so a two-adult family with kids often does better with two ordinary day tickets.',
+      why: 'Up to five people, all day, city only. The 24-hour small-group AB ticket (36.00) is one ticket for the whole group and beats five day tickets. Tip: a 24-hour ticket already carries one adult plus up to three children 6-14 free, so a two-adult family with kids often does better with two ordinary day tickets.',
       nextMove: 'On the machine: 24-hour ticket, then the small-group option, zone AB, pay, and stamp it once before the group boards.',
     },
   ];

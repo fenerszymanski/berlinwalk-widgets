@@ -137,7 +137,7 @@
     }
 
     #bw-neighborhood-map .bw-popup-head {
-      padding: 10px 14px;
+      padding: 10px 34px 10px 14px;
       border-radius: 11px 11px 0 0;
     }
 
@@ -179,16 +179,16 @@
 
     /* Custom markers */
     #bw-neighborhood-map .bw-marker {
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 3px solid var(--bw-white);
+      border: 2.5px solid var(--bw-white);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.25);
       color: var(--bw-white);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       line-height: 1;
     }
@@ -270,7 +270,7 @@
         {
           name: 'Mitte',
           level: 'safe',
-          lat: 52.5200, lng: 13.4050,
+          lat: 52.5170, lng: 13.3888,
           note: "Berlin's historic center — Brandenburg Gate, Museum Island, government quarter. Heavy tourist traffic means pickpocketing around crowded spots, but violent crime is extremely rare. Safe to walk any hour."
         },
         {
@@ -345,8 +345,9 @@
 
       var map = L.map(mapEl, {
         zoomControl: false,
-        center: [52.513, 13.405],
-        zoom: 11,
+        center: [52.515, 13.382],
+        zoom: 11.5,
+        zoomSnap: 0.5,
         scrollWheelZoom: false,
         tap: true
       });
@@ -365,9 +366,9 @@
         return L.divIcon({
           className: 'bw-marker-wrap',
           html: html,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
-          popupAnchor: [0, -16]
+          iconSize: [22, 22],
+          iconAnchor: [11, 11],
+          popupAnchor: [0, -13]
         });
       }
 

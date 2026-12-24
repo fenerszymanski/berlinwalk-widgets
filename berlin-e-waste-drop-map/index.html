@@ -193,7 +193,7 @@
     });
     var legend = '<span><i style="background:#1B5E20"></i>Takes it</span>';
     if (it.map !== 'all') legend += '<span><i style="background:#b9bfae"></i>' + (it.map === 'used' ? 'No used-goods desk' : 'Not needed for this') + '</span>';
-    legend += '<span><i style="background:#c0392b"></i>Closed to 14 Nov</span><span><i style="background:#fff;border:2px solid #FFE600"></i>Also hazardous waste</span>';
+    legend += '<span><i style="background:#fff;border:2px solid #FFE600"></i>Also hazardous waste</span>';
     el('legend').innerHTML = legend;
     var open = DATA.yards.filter(function (y) { return yardState(y, it) === 'on'; }).length;
     el('yardInfo').innerHTML = it.map === 'none'
