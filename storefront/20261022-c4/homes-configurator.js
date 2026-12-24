@@ -1,5 +1,5 @@
 import {HOMES_CONFIG,encodeHomes,checkedText} from './homes-encoding.js';
-import {findHouse,houseNote,outsideBerlin,renamed} from './address-register.js?v=ys-ad-20261224-v5';
+import {findHouse,houseNote,outsideBerlin,renamed} from './address-register.js?v=ys-ad-20261224-v6';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The button under the preview (1 Dec 2026), same words as street-configurator.js: the print texts are in Customise, which a phone visitor does not open by itself once the homes are picked.
 const EDIT_TEXT_HTML='<span class="ys-edit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>Change the text on the print</span>';

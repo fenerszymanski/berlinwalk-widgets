@@ -2804,6 +2804,15 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  :host([design2]) .ci-main.d2-home-hero .ci-sub{margin-top:2.4vw;font-size:clamp(14px,3.9vw,18px)}
  :host([design2]) .ci-main.d2-home-hero .ci-sub + .ci-cta{margin-top:3.6vw}
 }
+/* Room for the first-order T-shirt offer (see bwOfferSlot in design2.js). Heights measured at 360, 390, 430, 768 and 1280 px; the rule stops matching once the offer's element follows. */
+:host([data-bw-tee-room]) .wrap>.breadcrumb:not(:has(+ #wob-first)){margin-bottom:75px}
+:host([data-bw-tee-room="de"]) .wrap>.breadcrumb:not(:has(+ #wob-first)){margin-bottom:92px}
+@media(min-width:420px){:host([data-bw-tee-room]) .wrap>.breadcrumb:not(:has(+ #wob-first)){margin-bottom:75px}}
+@media(min-width:600px){:host([data-bw-tee-room]) .wrap>.breadcrumb:not(:has(+ #wob-first)){margin-bottom:80px}}
+@media(min-width:900px){:host([data-bw-tee-room]) .wrap>.breadcrumb:not(:has(+ #wob-first)){margin-bottom:94px}}
+:host([data-bw-tee-room-line]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:55px}
+@media(min-width:600px) and (max-width:899px){:host([data-bw-tee-room-line]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:34px}}
+@media(min-width:900px){:host([data-bw-tee-room-line="en"]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:34px}}
 /* 24 Dec 2026 (Yusuf, phone screenshot of the 1928 page: "çok kalabalık, çok metin ... biraz daha user friendly"): before an address is picked ([data-ys-start], set by street-configurator.js and by the loading box) the plain 1928 page shows
    the print, the title, one price row, the address box and one line about the formats. Format, size, colours, the add button and the lines around it come back the moment an address is picked. Nothing is removed from the page.
    [data-ys-lean] (the same page, before and after the pick) keeps the title and the address box in one compact order, so nothing moves on a desktop when the address is picked. */

@@ -1,10 +1,10 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v5';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v6';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=berlin-1920s-20261224-v3';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v5';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v6';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=berlin-1920s-20261224-v3';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -15,7 +15,7 @@ import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzz
 // drawn, not typed. Neither Wobby nor Arial has the U+2197 glyph, so a browser without a fallback font showed a boxed "?" after every label.
 const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
-import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v5';
+import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v6';
 import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
 const OPTION_TITLES_DE=Object.freeze({Size:'Größe',Color:'Farbe',Paper:'Papier',Frame:'Rahmen',Format:'Format'}),OPTION_VALUES_DE=Object.freeze({
  Color:{'Ceramic Red':'Rot','Ceramic Yellow':'Gelb','Ceramic Green':'Grün','Ceramic Blue':'Blau','Ceramic Pink':'Rosa','Ceramic Black':'Schwarz'},
@@ -61,7 +61,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'ys-ad-20261224-v5':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'ys-ad-20261224-v6':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -2875,7 +2875,30 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   return /^\/product-page\/your-berlin-street-in-1928-personalised-aerial-print/.test(path)&&this.bwYsPlain?.()?'1928':'';
  };
  P.bwYsPlain=function(){return !this.ysIs1979?.()&&!this.ysIsHouse?.()&&!this.productAlias?.()&&!(Number(this.ys?.homesCount)>1);};
- P.bwCalmProductLayout=function(){
+ // The first-order T-shirt offer (Wix embed, window.wobTees15) adds its band above the photo and one line under the price only after the page is drawn (86 px and 55 px).
+// Mark the element for the shirts on the offer's own list, so storefront.css keeps that room from the first paint; the room closes itself as soon as the offer's element is there.
+P.bwOfferSlot=function(){
+ let slot='',price=false;
+ try{
+  const route=this.skeletonRoute();
+  if(window.wobTees15&&route.mode==='product'&&route.productId){
+   const known=this.bwOfferKnown||(this.bwOfferKnown=new Map());
+   if(!known.get(route.productId)){
+    const key=btoa(String.fromCharCode(...route.productId.replace(/-/g,'').match(/../g).map(hex=>parseInt(hex,16)))).slice(0,22);
+    known.set(route.productId,[...document.scripts].some(script=>{const code=script.textContent;return code.includes("host.id='wob-first'")&&code.includes(key);}));
+   }
+   if(known.get(route.productId)){
+    slot=this.campaignGerman()?'de':'en';
+    const node=this.shadowRoot.querySelector('.surface .product-title .price')||this.shadowRoot.querySelector('.skeleton .product-title .price');
+    price=/\b(27|32|39)[.,]90\b/.test(node?.textContent||'');
+   }
+  }
+ }catch{}
+ if(slot)this.setAttribute('data-bw-tee-room',slot);else this.removeAttribute('data-bw-tee-room');
+ if(slot&&price)this.setAttribute('data-bw-tee-room-line',slot);else this.removeAttribute('data-bw-tee-room-line');
+};
+P.bwCalmProductLayout=function(){
+ this.bwOfferSlot();
   const targets=this.bwCalmTargets();
   if(!targets.length){this.removeAttribute('data-bw-pdp');return;}
   this.setAttribute('data-bw-pdp','c');

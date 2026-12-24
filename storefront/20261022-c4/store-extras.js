@@ -66,11 +66,11 @@ export function installExtras(Store){if(!extrasEnabled())return;const P=Store.pr
  };
  // A slow review response must never replace a customer's active address, preview or mail form.
  P.rwPaintStars=function(id){
-  const root=this.shadowRoot, approved=this.rwReviewState?.[id]?.reviews||[];
+  const root=this.shadowRoot.querySelector('.surface')||this.shadowRoot, approved=this.rwReviewState?.[id]?.reviews||[];
   const previous=root.querySelector('.rw-stars');
   if(!approved.length){
-   const section=root.querySelector('details.bw-acc-reviews form[data-rw-review]');
-   if(!section||this.rwReviewState?.[id]?.error){previous?.remove();return;}
+   const section=root.querySelector('.rw-reviews form[data-rw-review],details.bw-acc-reviews form[data-rw-review]');
+   if(!section){previous?.remove();return;}
    const a=previous||document.createElement('a');
    a.className='rw-stars bw-raw';a.href='#rw-reviews';a.dataset.writeReview='1';
    a.style.cssText='display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:0';
@@ -140,6 +140,9 @@ export function installExtras(Store){if(!extrasEnabled())return;const P=Store.pr
   for(const html of extras.cross||[]){const holder=document.createElement('template');holder.innerHTML=html;buyBox?.append(holder.content);}
   const wrap=fragment.querySelector('.wrap');
   if(extras.reviews&&wrap&&!wrap.querySelector('.rw-reviews')){const section=document.createElement('section');section.className='rw-reviews bw-raw';section.setAttribute('aria-hidden','true');section.dataset.reviewProduct=String(extras.reviewId??'');section.dataset.rwEarly='';wrap.insertBefore(section,wrap.querySelector('.d2-recommendations'));}
+  // The loading box keeps the line of the write-a-review link, so price and add button do not move 44 px when the page takes over.
+  const title=extras.reviews&&fragment.querySelector('.product-title h1');
+  if(title&&!fragment.querySelector('.rw-stars')){const link=document.createElement('a');link.className='rw-stars bw-raw';link.dataset.writeReview='1';link.setAttribute('aria-hidden','true');link.style.cssText='display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:0;pointer-events:none';link.textContent=this.d2text('Write a review');title.after(link);}
  };
  // The finished "Product reviews" section (empty-list state) for the loading box of the pages that show it as a section (street sign, calendar): the box draws the same markup, so its height follows the same text at every width and in both languages (30 Nov 2026, second pass). No id, so the finished page's own section stays the only one.
  P.rwEarlyReviewsHtml=function(p){try{return routes&&reviewsVisible()?reviewsHtml(this,p).replace(' id="rw-reviews"','').replace(/ data-review-product="[^"]*"/,''):'';}catch{return '';}};

@@ -1,7 +1,7 @@
 import {CALENDAR_CONFIG as C,encodeCalendar,decodeCalendar,calendarPlan,cleanTitle} from './calendar-encoding.js?v=ys-cal-20261112';
 import {drawCalendar,buyerPhotos} from './calendar-preview.js?v=ys-cal-20261112';
 import * as H from './street-configurator.js';
-import {calendarText} from './ys-de.js?v=ys-ad-20261224-v5';
+import {calendarText} from './ys-de.js?v=ys-ad-20261224-v6';
 export {C,decodeCalendar};
 export const CALENDAR_ID=C.product.wixId;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

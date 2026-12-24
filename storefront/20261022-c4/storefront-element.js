@@ -47,7 +47,7 @@
   function lineResources(lang){
     const now=Date.now();
     if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
-    const words=fetch(lineDir+'texts.'+lang+'.json?v=ys-ad-20261224-v5',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const words=fetch(lineDir+'texts.'+lang+'.json?v=ys-ad-20261224-v6',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
     const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
       body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
       .then(r=>r.json()).catch(()=>null);
@@ -81,7 +81,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 24 Dec 2026 (Yusuf): free-shipping line, § 19 UStG note, no UK delivery, the /reels page: one key for every changed file.
-    if(['homes-configurator.js','de-product-assistant.js','design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/de-store.json','data/delivery-routes.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=ys-ad-20261224-v5',base).href;
+    if(['homes-configurator.js','de-product-assistant.js','design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/de-store.json','data/delivery-routes.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=ys-ad-20261224-v6',base).href;
     // Berlin 1920s T-shirts (data rows, German texts, categories, picture copies).
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-20261224-v3',base).href;
     // 23 Dec 2026: Kottbusser Tor K or C and Karlshorst linocut digital reel posters (data rows, German texts, theme lists).
@@ -1150,15 +1150,15 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-ad-20261224-v5','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=ys-ad-20261224-v5','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v5','media-label.js?v=release-20261219-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v5','homes-configurator.js?v=ys-ad-20261224-v5','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-ad-20261224-v6','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=ys-ad-20261224-v6','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=ys-ad-20261224-v5','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=ys-ad-20261224-v6','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
@@ -1218,7 +1218,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v5',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v6',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
@@ -1230,7 +1230,7 @@
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js')).catch(()=>null):Promise.resolve(null),   // a failed design 2 load falls back to the current store
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v5',base).href).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v6',base).href).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});
@@ -2338,7 +2338,7 @@
         !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
       let myLineBridge,mountMyLine;
       try{
-        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=ys-ad-20261224-v5')]);
+        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=ys-ad-20261224-v6')]);
       }catch(error){frame.mlMounting=false;return;}
       if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
@@ -2348,7 +2348,7 @@
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
-      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v5'});
+      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v6'});
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
@@ -3040,7 +3040,9 @@
       let catalogue,model;const live=Array.isArray(this.catalogue?.products)&&!!this.model;
       if(live){catalogue=this.catalogue;model=this.model;}
       else{if(this.catalogue||this.giftSnapshotUsable())return null;const sale=!this.catalogSnapshotUsable();if(sale&&!this.saleSnapshotUsable(route.productId))return null;model=sale?this.saleEarlyModel():this.skeletonCatalog();if(this.earlyCatalogueSource!==this.catalogSnapshot){this.earlyCatalogueSource=this.catalogSnapshot;this.earlyCatalogue={products:this.catalogSnapshot.products.filter(p=>p.visible===true)};}catalogue=this.earlyCatalogue;}
-      const product=model?.products.find(p=>p.wixProductId===route.productId),native=catalogue.products.find(p=>p.productId===route.productId);
+      const product=model?.products.find(p=>p.wixProductId===route.productId);let native=catalogue.products.find(p=>p.productId===route.productId);
+      // The hourly copy marks two one-colour mugs as option rows, the live catalogue does not: the box drew a Size list that the page then removed, and the add button jumped up 84 px.
+      if(!live&&product?.group==='berlin-mugs'&&native?.posterOptions===true&&!(native.variants?.length>1)){native={...native,posterOptions:false};catalogue={...catalogue,products:catalogue.products.map(p=>p.productId===native.productId?native:p)};}
       const kind=product&&native&&!product.unavailable?this.earlyKind(product,native,route):'';if(!kind)return null;
       if(!live&&!native.earlyText&&(product.group!=='apparel'||this.earlyApparelNeedsText(product)))return null;
       return {catalogue,model,product,native,live,kind,context:this.context?.mode==='product'&&this.context.productId===route.productId?this.context:{...this.context,mode:'product',productId:route.productId}};
@@ -3655,6 +3657,7 @@
       root.className='bw-da-root';
       root.innerHTML='<style>.bw-da-root{position:fixed;right:20px;bottom:20px;z-index:25;transition:opacity .15s}.bw-da-root[data-yield="true"]:not([data-panel-open="true"]){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}.bw-da-root[hidden],.bw-da-root[data-cart-drawer-open="true"]{display:none!important}.bw-da-launcher{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 11px;border:0;border-radius:999px;background:#123D18;color:#FAFAF5;font:600 14px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(18,61,24,.28),0 2px 6px rgba(18,61,24,.18);cursor:pointer}.bw-da-launcher-dot{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#FFE600;color:#123D18}.bw-da-launcher-dot::before{content:"?";font:700 14px/1 system-ui,sans-serif}@media(max-width:740px){.bw-da-root{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.bw-da-root[data-buy-bar-open="true"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}</style><button type="button" class="bw-da-launcher" data-da-open aria-expanded="false" aria-label="Produktassistent öffnen: Frage zum Druck?"><span class="bw-da-launcher-dot" aria-hidden="true"></span><span>Frage zum Druck?</span></button>';
       this.deAssistantRoot=root;
+      if(matchMedia('(max-width:740px)').matches)root.dataset.yield='true';   // starts stepped aside; the check below shows it only where it covers nothing (before, it showed for one frame and vanished)
       this.shadowRoot.append(root);
       this.deAssistantViewport();
       root.querySelector('[data-da-open]')?.addEventListener('click', async ()=>{
