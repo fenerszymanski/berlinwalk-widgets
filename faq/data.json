@@ -39,7 +39,7 @@
       },
       {
         "q": "What is the fine for crossing on red in Germany?",
-        "a": "The realistic range is EUR 5 to EUR 10 for a simple crossing on red. It increases quickly if your crossing forces a driver to brake hard or causes an accident, where liability and cost shift toward you."
+        "a": "EUR 5 for a simple crossing on red, and EUR 10 if it causes property damage. If your crossing causes an accident, the fine is the small part: liability and cost can shift toward you."
       },
       {
         "q": "Do tourists actually get fined for jaywalking?",
@@ -165,7 +165,7 @@
       },
       {
         "q": "Is the Deutschlandticket useful for day trips from Berlin?",
-        "a": "Yes, if your day trips use local and regional trains. In 2026 the Deutschlandticket costs 63 EUR per month and covers local and regional public transport, but not ICE, IC or EC long-distance trains. It can help for trips such as Spreewald or Tropical Islands, but not for fast trains to Dresden or Leipzig."
+        "a": "Yes, if your day trips use local and regional trains. From January 2027 the Deutschlandticket costs 66.80 EUR per month and covers local and regional public transport, but not ICE, IC or EC long-distance trains. It can help for trips such as Spreewald or Tropical Islands, but not for fast trains to Dresden or Leipzig."
       },
       {
         "q": "Is Potsdam included in Berlin ABC?",
@@ -540,15 +540,15 @@
     "items": [
       {
         "q": "Are supermarkets open on Sunday in Berlin?",
-        "a": "Regular neighborhood supermarkets like REWE, Edeka, Lidl, and Aldi are closed on Sundays. But supermarkets inside major train stations and at BER airport are open 365 days a year — including **REWE at Hauptbahnhof** (until 10pm), **Edeka at Friedrichstraße**, **REWE at Ostbahnhof** (until midnight), and **REWE at BER airport** (open 24/7). See the full list in the article above."
+        "a": "Regular neighborhood supermarkets like REWE, Edeka, Lidl, and Aldi are closed on Sundays. But supermarkets inside major train stations and at BER airport open on Sundays too, including **REWE at Hauptbahnhof** (until 11pm), **Edeka at Friedrichstraße**, **REWE at Ostbahnhof** (until midnight), and **REWE at BER airport** (open 24/7). See the full list in the article above."
       },
       {
         "q": "What is there to do in Berlin on a Sunday?",
-        "a": "Sundays in Berlin are for brunch, museums, flea markets, and long walks. Most museums are open, the famous **Mauerpark Flea Market** runs every Sunday, and restaurants are fully open. Brunch culture is huge — especially in Kreuzberg and Neukölln. It's also a popular day for free walking tours through the historic center."
+        "a": "Sundays in Berlin are for brunch, museums, flea markets, and long walks. Most museums are open, the famous **Mauerpark Flea Market** runs every Sunday, and restaurants are fully open. Brunch culture is huge — especially in Kreuzberg and Neukölln. It's also a good day for a walking tour through the historic centre."
       },
       {
         "q": "Are all shops closed, or are there exceptions?",
-        "a": "Almost all regular retail is closed on Sunday, but there are three main exceptions: **train station and airport supermarkets** (open 365 days), **emergency businesses** (pharmacies on rotation, gas stations, Spätis), and **Verkaufsoffene Sonntage** — official shopping Sundays when stores may open from 1pm to 8pm. As of 5 July 2026, Berlin.de lists the next city-wide Sunday shopping dates as **6 December 2026** and **20 December 2026**. Berlin.de also lists separate shopping-centre Sundays, including Gesundbrunnen-Center on 6 September and 1 November 2026, but those are not city-wide open-shopping days."
+        "a": "Almost all regular retail is closed on Sunday, but there are three main exceptions: **train station and airport supermarkets**, **emergency businesses** (pharmacies on rotation and gas stations), and **Verkaufsoffene Sonntage**, the official shopping Sundays when stores may open from 1pm to 8pm. The next city-wide one on Berlin.de is **24 January 2027**."
       },
       {
         "q": "Are restaurants and cafés open on Sunday in Berlin?",
@@ -586,8 +586,8 @@
         "a": "Partly. Public spaces and selected areas such as the courtyard, Humboldt Laboratory, stairwell exhibitions, castle cellar, sculpture hall and video panorama are free. The main exhibitions are usually ticketed."
       },
       {
-        "q": "How much does the Humboldt Forum cost in 2026?",
-        "a": "The official admission page currently lists the Humboldt Forum day ticket at EUR 14, reduced EUR 7, and the two-day ticket at EUR 18, reduced EUR 9. BERLIN GLOBAL can also be visited with a separate EUR 9 ticket. The roof terrace is listed at EUR 3, reduced EUR 1.50."
+        "q": "How much does the Humboldt Forum cost?",
+        "a": "Each paid exhibition has its own EUR 9 ticket: the Ethnological Museum with the Museum of Asian Art is one, BERLIN GLOBAL is another. The roof terrace costs EUR 5 from 1 January 2027, reduced EUR 2.50. Under-18s pay nothing for the exhibitions."
       },
       {
         "q": "Why is the Humboldt Forum controversial?",
@@ -624,7 +624,7 @@
       },
       {
         "q": "What is the best ticket for tourists visiting Berlin?",
-        "a": "For most visitors, the safest default is a **24-hour AB ticket at €11.20** if you will ride several times in a day. Buy **ABC** if your trip includes **BER Airport, Potsdam, or Oranienburg**. For longer stays, compare normal day tickets against the Berlin WelcomeCard based on your actual paid attractions. The lowest-stress option overall is still the BVG app because it removes the paper-stamp problem."
+        "a": "For most visitors, the safest default is a **24-hour AB ticket at €11.50** (€11.20 until 31 December 2026) if you will ride several times in a day. Buy **ABC** if your trip includes **BER Airport, Potsdam, or Oranienburg**. For longer stays, compare normal day tickets against the Berlin WelcomeCard based on your actual paid attractions. The lowest-stress option overall is still the BVG app because it removes the paper-stamp problem."
       }
     ]
   },
@@ -816,7 +816,7 @@
     "items": [
       {
         "q": "How much does it cost to swim at a Berlin public pool?",
-        "a": "Single tickets range from about **€4.50 to €11.50** depending on the pool's category (1, 2, or 3 — based on the facilities) and the length of stay you book (90 minutes, 150 minutes, or full day). Outdoor pools sit at the cheaper end; flagship indoor pools like Stadtbad Lankwitz or Stadtbad Neukölln at the higher end. If you're staying 2+ weeks in summer and plan to visit outdoor pools regularly, the **Sommermehrfachkarte** gives you 20 entries for €80 (or €70 pre-season before May 1). All tickets can be booked online up to 7 days in advance via [berlinerbaeder.de](https://www.berlinerbaeder.de/)."
+        "a": "Single tickets range from **€4.00 to €11.50** depending on the pool's category (1, 2, or 3 — based on the facilities) and the length of stay you book (90 minutes, 150 minutes, or full day). Outdoor pools sit at the cheaper end; flagship indoor pools like Stadtbad Lankwitz or Stadtbad Neukölln at the higher end. If you're staying 2+ weeks in summer and plan to visit outdoor pools regularly, the **Sommermehrfachkarte** gives you 20 entries for €80 (or €70 pre-season before May 1). All tickets can be booked online up to 7 days in advance via [berlinerbaeder.de](https://www.berlinerbaeder.de/)."
       },
       {
         "q": "Do I need to book a Berlin pool in advance?",
@@ -1061,7 +1061,7 @@
       },
       {
         "q": "How do I pay for a Berlin public toilet?",
-        "a": "Berliner Toiletten accept coins, contactless bank card, Apple Pay, Google Pay, and direct payment through the official Berliner Toilette app. Carry at least one 50 cent coin as a fallback for any street cabin."
+        "a": "Berliner Toiletten are cashless. You pay the 50 cents by bank card, Apple Pay, Google Pay or through the official Berliner Toilette app. Coins only help at some station and mall toilets."
       },
       {
         "q": "Where can I find a clean public toilet near tourist sights in Berlin?",
@@ -1069,7 +1069,7 @@
       },
       {
         "q": "Is there an app for public toilets in Berlin?",
-        "a": "Yes. The official Berliner Toilette app shows the nearest cabins on a live map, indicates which are in service, and lets you pay through the app instead of with a coin. It is available on iOS and Android."
+        "a": "Yes. The official Berliner Toilette app shows the nearest cabins on a live map, indicates which are in service, and lets you pay through the app instead of with a card. It is available on iOS and Android."
       },
       {
         "q": "Are Berlin's public toilets wheelchair accessible?",
@@ -1704,7 +1704,7 @@
       },
       {
         "q": "What is the best beer garden near the walking tour endpoint?",
-        "a": "The BerlinWalk tour ends at Hackescher Markt. From the finish line, Zollpackhof in Mitte is a 15-minute walk west along the Spree river, and Prater in Prenzlauer Berg is a quick 10-minute tram ride away on the M1 line."
+        "a": "My walking tour ends at Hackescher Markt. From the finish line, Zollpackhof in Mitte is a 15-minute walk west along the Spree river, and Prater in Prenzlauer Berg is a quick 10-minute tram ride away on the M1 line."
       }
     ]
   },
@@ -3244,7 +3244,7 @@
       },
       {
         "q": "How much is the Alte Nationalgalerie ticket?",
-        "a": "As of the checked 2026 source, the museum ticket for Alte Nationalgalerie plus Cassirer is **EUR 16**, reduced **EUR 8**; Museum Island is **EUR 24**, reduced **EUR 12**."
+        "a": "The museum ticket is **EUR 16**, reduced **EUR 8**, and includes the exhibition Across Epochs until 28 February 2027. The Museum Island ticket is **EUR 24**, reduced **EUR 12**. Checked on 24 December 2026."
       },
       {
         "q": "Is the Alte Nationalgalerie open on Mondays?",
@@ -3547,7 +3547,7 @@
       },
       {
         "q": "Do I need an AB or ABC ticket from Berlin Hauptbahnhof?",
-        "a": "For most central Berlin trips from Hauptbahnhof, AB is enough. Use ABC if your route includes BER Airport or Potsdam. Berlin.de lists the 2026 single ticket at EUR 4.00 for AB and EUR 5.00 for ABC."
+        "a": "For most central Berlin trips from Hauptbahnhof, AB is enough. Use ABC if your route includes BER Airport or Potsdam. Berlin.de lists the single ticket at EUR 4.00 for AB and, from 1 January 2027, EUR 5.20 for ABC."
       },
       {
         "q": "Should I take a taxi from Berlin Hauptbahnhof?",
@@ -3988,7 +3988,7 @@
       },
       {
         "q": "Do Berlin public transport ferries run all year?",
-        "a": "F10, F11 and F12 have regular winter and summer timetables. F21, F23 and F24 are seasonal in the current 2026 BVG PDFs, so check the exact route and date before you travel."
+        "a": "F10, F11 and F12 have regular winter and summer timetables. F21, F23 and F24 stop for the winter. In 2027 F21 and F23 start on 26 March and F24 on 1 May. Check the exact route and date before you travel."
       },
       {
         "q": "Can I take a bike on Berlin public transport ferries?",
@@ -5265,11 +5265,11 @@
     "items": [
       {
         "q": "Is the Kaiser Wilhelm Memorial Church free to visit?",
-        "a": "Yes. Both the modern New Church and the Memorial Hall in the base of the old tower are free to enter. A small donation is welcome but never required, and there is no ticket or booking."
+        "a": "Yes. The modern New Church is free to enter. The Memorial Hall in the base of the old tower is free as well, but it has been closed for renovation since 29 August 2026. A small donation is welcome but never required, and there is no ticket or booking."
       },
       {
         "q": "What are the opening hours?",
-        "a": "In 2026 the New Church is open daily from about 10:00 to 18:00. The old-tower Memorial Hall opens Monday to Saturday 10:00 to 18:00 and Sunday 12:00 to 18:00. Visits pause during Sunday services (10:00 and 18:00) and during prayers or concerts, so a weekday or a Sunday afternoon is the safest bet."
+        "a": "The New Church is open daily from about 10:00 to 18:00. The Memorial Hall in the old tower has been closed for renovation since 29 August 2026. Visits pause during Sunday services (10:00 and 18:00) and during prayers or concerts, so a weekday or a Sunday afternoon is the safest bet."
       },
       {
         "q": "Why is the church tower broken?",
@@ -5285,7 +5285,7 @@
       },
       {
         "q": "Is the Kaiser Wilhelm Memorial Church worth visiting?",
-        "a": "Yes, and it costs nothing but about half an hour. You get the blue-glass New Church, the golden imperial mosaics and wartime photos in the old tower, and a location in the middle of the western shopping district. It pairs well with the Ku’damm, KaDeWe or a walk into the Tiergarten, and after dark it is floodlit and glowing."
+        "a": "Yes, and it costs nothing but about half an hour. You get the blue-glass New Church, the ruined tower beside it, and a location in the middle of the western shopping district. It pairs well with the Ku’damm, KaDeWe or a walk into the Tiergarten, and after dark it is floodlit and glowing."
       }
     ]
   },
@@ -5563,7 +5563,7 @@
       },
       {
         "q": "How do I get from BER to central Berlin?",
-        "a": "The station is directly under Terminal 1. The S9 runs straight to Alexanderplatz with no change, roughly every 20 minutes, which is the handiest line for a layover. The FEX Airport Express reaches Berlin Hauptbahnhof in about 23 minutes, every 15 minutes. BER is in fare zone C, so you need an ABC ticket, not the AB ticket used across most of Berlin. A single ABC ride is 5.00 euros in 2026, and an ABC day ticket is 12.90 euros."
+        "a": "The station is directly under Terminal 1. The S9 runs straight to Alexanderplatz with no change, roughly every 20 minutes, which is the handiest line for a layover. The FEX Airport Express reaches Berlin Hauptbahnhof in about 23 minutes, every 15 minutes. BER is in fare zone C, so you need an ABC ticket, not the AB ticket used across most of Berlin. From 1 January 2027 a single ABC ride is 5.20 euros and an ABC day ticket 13.20 euros (5.00 and 12.90 euros before)."
       },
       {
         "q": "What can I see in Berlin in a couple of hours?",
@@ -5619,11 +5619,11 @@
       },
       {
         "q": "Which ticket should I buy, and what does it cost in 2026?",
-        "a": "For one normal trip across the city, buy a Single ticket AB for 4.00 euros; it is valid for 120 minutes in one direction, with changes between lines allowed. If you are only going a few stops, the Kurzstrecke short-trip ticket is 2.80 euros and covers 3 stops on the U-Bahn or S-Bahn (one change allowed) or 6 stops on a bus or tram. For a full day of sightseeing, a Day ticket AB is 11.20 euros. These are the standard VBB fares and can change, so always check the price on the screen."
+        "a": "For one normal trip across the city, buy a Single ticket AB for 4.00 euros; it is valid for 120 minutes in one direction, with changes between lines allowed. If you are only going a few stops, the Kurzstrecke short-trip ticket is 2.90 euros and covers 3 stops on the U-Bahn or S-Bahn (one change allowed) or 6 stops on a bus or tram. For a full day of sightseeing, a Day ticket AB is 11.50 euros. These are the prices from 1 January 2027. These are the standard VBB fares and can change, so always check the price on the screen."
       },
       {
         "q": "Do Berlin ticket machines take cards, or do I need cash?",
-        "a": "Both. The machines accept girocard, Visa, Mastercard, Maestro, and usually Apple Pay and Google Pay, so a contactless card or phone is the easiest option. They also take coins from 5 cents up to 2 euros and notes of 5, 10, and 20 euros, but they hold only limited change, so avoid paying for a 2.80 euro ticket with a 20 euro note."
+        "a": "Both. The machines accept girocard, Visa, Mastercard, Maestro, and usually Apple Pay and Google Pay, so a contactless card or phone is the easiest option. They also take coins from 5 cents up to 2 euros and notes of 5, 10, and 20 euros, but they hold only limited change, so avoid paying for a 2.90 euro ticket with a 20 euro note."
       },
       {
         "q": "Do I need to validate a ticket I bought from the machine?",
@@ -5635,7 +5635,7 @@
       },
       {
         "q": "Which ticket do I buy at the machine for the airport?",
-        "a": "BER airport is in fare Zone C, so you need a ticket that covers zones A, B, and C. Buy a Single ticket ABC for 5.00 euros for the ride, or a Day ticket ABC for 12.90 euros if you will keep travelling that day. A normal AB ticket does not reach the airport, and getting caught with the wrong zone still counts as travelling without a valid ticket."
+        "a": "BER airport is in fare Zone C, so you need a ticket that covers zones A, B, and C. From 1 January 2027 a Single ticket ABC costs 5.20 euros and a Day ticket ABC 13.20 euros (5.00 and 12.90 before). Take the day ticket if you will keep travelling that day. A normal AB ticket does not reach the airport, and getting caught with the wrong zone still counts as travelling without a valid ticket."
       }
     ]
   },
@@ -5687,7 +5687,7 @@
       },
       {
         "q": "Which ticket do I need for the Ringbahn?",
-        "a": "The entire ring sits inside fare Zone AB, so any standard Berlin AB ticket covers it. A single AB ticket is 4.00 euros in 2026 and is valid for two hours in one general direction, but it is not valid for a round trip. To ride the full circle back to where you started, buy a day ticket (AB, 11.20 euros), which allows unlimited travel including loops."
+        "a": "The entire ring sits inside fare Zone AB, so any standard Berlin AB ticket covers it. A single AB ticket is 4.00 euros in 2026 and is valid for two hours in one general direction, but it is not valid for a round trip. To ride the full circle back to where you started, buy a day ticket (AB, 11.50 euros from 1 January 2027), which allows unlimited travel including loops."
       },
       {
         "q": "Is the Ringbahn worth riding just for sightseeing?",
@@ -5751,7 +5751,7 @@
     "items": [
       {
         "q": "Do Berlin trams use the same ticket as the U-Bahn and S-Bahn?",
-        "a": "Yes. Berlin runs one fare system across the tram, U-Bahn, S-Bahn and bus, so any valid AB ticket works on all of them. In 2026 a single AB ride is 4.00 euro, a short trip (Kurzstrecke, up to six tram stops) is 2.80 euro, and a 24-hour AB ticket is 11.20 euro. If you are riding more than twice in a day, the 24-hour ticket almost always wins."
+        "a": "Yes. Berlin runs one fare system across the tram, U-Bahn, S-Bahn and bus, so any valid AB ticket works on all of them. From 1 January 2027 a single AB ride is 4.00 euro, a short trip (Kurzstrecke, up to six tram stops) is 2.90 euro, and a 24-hour AB ticket is 11.50 euro. If you are riding more than twice in a day, the 24-hour ticket almost always wins."
       },
       {
         "q": "Where do I buy a tram ticket in Berlin?",
@@ -6241,11 +6241,11 @@
       },
       {
         "q": "How much does the Berlin hop-on hop-off bus cost in 2026?",
-        "a": "A 24-hour adult pass is roughly €30 to €45 depending on the operator and the extras included, with children at a reduced rate. Most operators also sell 48-hour and 72-hour passes. For comparison, a BVG 24-hour AB day ticket is €11.20 and a single AB ride is €4.00."
+        "a": "A 24-hour adult pass is roughly €30 to €45 depending on the operator and the extras included, with children at a reduced rate. Most operators also sell 48-hour and 72-hour passes. For comparison, a BVG 24-hour AB day ticket is €11.50 (€11.20 until 31 December 2026) and a single AB ride is €4.00."
       },
       {
         "q": "What is the difference between the hop-on hop-off bus and Bus 100?",
-        "a": "Bus 100 and Bus 200 are normal BVG public buses, so any valid ticket covers them and the cost is just the €11.20 day ticket. They run the same central corridor past the Reichstag, Brandenburg Gate and Tiergarten, and a top-front seat gives a similar view. What you do not get is recorded commentary, a fixed loop of tourist-only stops, or the extras some passes bundle in, such as a boat cruise or a walking tour."
+        "a": "Bus 100 and Bus 200 are normal BVG public buses, so any valid ticket covers them and the cost is just the €11.50 day ticket. They run the same central corridor past the Reichstag, Brandenburg Gate and Tiergarten, and a top-front seat gives a similar view. What you do not get is recorded commentary, a fixed loop of tourist-only stops, or the extras some passes bundle in, such as a boat cruise or a walking tour."
       },
       {
         "q": "Who are the main hop-on hop-off operators in Berlin?",
@@ -6363,7 +6363,7 @@
       },
       {
         "q": "What ticket do I need for the train from BER airport?",
-        "a": "BER is in fare zone C, so you need a Berlin ABC ticket for any train to or from the airport. In 2026 an ABC single costs 5.00 euros and is valid for 120 minutes in one direction, including transfers. Buy it before you board, then validate a paper ticket on the platform or activate a digital ticket before starting the journey."
+        "a": "BER is in fare zone C, so you need a Berlin ABC ticket for any train to or from the airport. From 1 January 2027 an ABC single costs 5.20 euros (5.00 euros before) and is valid for 120 minutes in one direction, including transfers. Buy it before you board, then validate a paper ticket on the platform or activate a digital ticket before starting the journey."
       }
     ]
   },
@@ -6573,31 +6573,31 @@
     "items": [
       {
         "q": "Is there an Oktoberfest in Berlin?",
-        "a": "Yes. Berlin has confirmed Oktoberfest-style events at Alexanderplatz and beside Spandau Citadel in 2026, plus smaller venue events. None operates at Munich scale or shapes Berlin the way the original Wiesn shapes Munich."
+        "a": "Yes. Berlin has Oktoberfest-style events at Alexanderplatz and beside Spandau Citadel in autumn, plus smaller venue events. None operates at Munich scale or shapes Berlin the way the original Wiesn shapes Munich."
       },
       {
-        "q": "When is Oktoberfest on Alexanderplatz in 2026?",
-        "a": "Oktoberfest on Alexanderplatz runs from Friday 25 September to Sunday 4 October 2026. Entry is free. The programme includes a Paulaner beer garden, food and live entertainment. Take the S-Bahn or U2, U5 or U8 to Alexanderplatz."
+        "q": "When is Oktoberfest on Alexanderplatz?",
+        "a": "In 2026 it ran from 25 September to 4 October. The 2027 dates are not announced yet. Entry is free. The programme includes a Paulaner beer garden, food and live entertainment. Take the S-Bahn or U2, U5 or U8 to Alexanderplatz."
       },
       {
-        "q": "When is the Spandau Citadel Oktoberfest in 2026?",
-        "a": "The Spandau event runs from Friday 18 September to Saturday 24 October 2026, but only on Fridays and Saturdays. The tent has more than 2,000 seats. Take U7 to Zitadelle and check the organizer for the current admission, programme and reservation packages."
+        "q": "When is the Spandau Citadel Oktoberfest?",
+        "a": "In 2026 it ran from 18 September to 24 October, but only on Fridays and Saturdays. The 2027 dates are not announced yet. The tent has more than 2,000 seats. Take U7 to Zitadelle and check the organizer for the current admission, programme and reservation packages."
       },
       {
-        "q": "When is Berlin Beer Week in 2026?",
-        "a": "Berlin Beer Week runs from Friday 28 August to Sunday 6 September 2026. It is a distributed programme across breweries, bars and boats, not one street festival. The organizer lists more than 35 events, over 100 breweries and six Brews Cruises; admission varies by event."
+        "q": "When is Berlin Beer Week?",
+        "a": "Berlin Beer Week runs from Friday 27 August to Sunday 5 September 2027. It is a distributed programme across breweries, bars and boats, not one street festival. The organizer lists more than 35 events, over 100 breweries and six Brews Cruises; admission varies by event."
       },
       {
         "q": "Is Berliner Herbstrummel the Berlin Oktoberfest?",
-        "a": "No. Berliner Herbstrummel is a separate autumn funfair at Zentraler Festplatz, running from Friday 25 September to Sunday 25 October 2026. The separate Oktoberfest listing at the same fairground still has no confirmed 2026 date, so do not merge the two events when planning."
+        "a": "No. Berliner Herbstrummel is a separate autumn funfair at Zentraler Festplatz, running from Friday 17 September to Sunday 17 October 2027. Go for the rides, not for a beer tent."
       },
       {
         "q": "What happened to the Internationales Berliner Bierfestival on Karl-Marx-Allee?",
-        "a": "The former Biermeile last ran in 2019. In February 2020 its organizer announced that it would not continue. Third-party pages advertising a 2026 edition on Karl-Marx-Allee are not current official event confirmation."
+        "a": "The former Biermeile last ran in 2019. In February 2020 its organizer announced that it would not continue. Third-party pages that still advertise a new edition on Karl-Marx-Allee are out of date."
       },
       {
-        "q": "When is Munich Oktoberfest 2026 and can I visit from Berlin?",
-        "a": "Munich Oktoberfest runs from Saturday 19 September to Sunday 4 October 2026 on the Theresienwiese. The fastest direct trains can take around four hours each way, so it is better as an overnight trip than a spontaneous day out. Check Deutsche Bahn and the official Oktoberfest site before booking."
+        "q": "When is Munich Oktoberfest and can I visit from Berlin?",
+        "a": "Munich Oktoberfest runs from Saturday 18 September to Sunday 3 October 2027 on the Theresienwiese. The fastest direct trains can take around four hours each way, so it is better as an overnight trip than a spontaneous day out. Check Deutsche Bahn and the official Oktoberfest site before booking."
       },
       {
         "q": "What should I drink or where should I go outside the event dates?",
@@ -6631,7 +6631,7 @@
       },
       {
         "q": "What can you do on the Kurfürstendamm for free?",
-        "a": "Entry to the Kaiser Wilhelm Memorial Church is free. The new church is normally open daily from 10:00 to 18:00; the ruined tower's Memorial Hall publishes separate opening days, so check the official notice before going inside. Bikini Berlin's free terrace is listed daily from 9:00 to 21:00 and looks across into the zoo. The direct monkey-enclosure view is from the panoramic Monkey Window inside the lower mall."
+        "a": "Entry to the Kaiser Wilhelm Memorial Church is free. The new church is normally open daily from 10:00 to 18:00; the Memorial Hall in the ruined tower has been closed for renovation since 29 August 2026. Bikini Berlin's free terrace is listed daily from 9:00 to 21:00 and looks across into the zoo. The direct monkey-enclosure view is from the panoramic Monkey Window inside the lower mall."
       },
       {
         "q": "Is the Kurfürstendamm better for shopping than Mitte?",
@@ -6811,7 +6811,7 @@
       },
       {
         "q": "Does the Deutschlandticket work for the Spreewald?",
-        "a": "Yes. RE2 and RE7 are regional trains, so the 63 euro monthly Deutschlandticket covers the whole ride. Without one, note that Lübbenau lies outside the Berlin ABC zones, so a normal Berlin ticket is not enough. From two people upward the Brandenburg-Berlin-Ticket for 36.50 euros a day, valid for up to five, is usually cheaper than singles; check the exact single fare in the DB Navigator app."
+        "a": "Yes. RE2 and RE7 are regional trains, so the Deutschlandticket (66.80 euros a month from January 2027) covers the whole ride. Without one, note that Lübbenau lies outside the Berlin ABC zones, so a normal Berlin ticket is not enough. From two people upward the Brandenburg-Berlin-Ticket for 37.90 euros a day (36.50 until 31 December 2026), valid for up to five, is usually cheaper than singles; check the exact single fare in the DB Navigator app."
       },
       {
         "q": "When is the best time for a Spreewald day trip?",
@@ -7027,7 +7027,7 @@
       },
       {
         "q": "Where are the surviving watchtowers on the Berlin Wall Trail?",
-        "a": "Four are worth knowing. The Schlesischer Busch command post on Puschkinallee in Treptow is a four-storey concrete tower that once controlled 18 watchtowers, with a monument-listed slab wall beside it. The Guenter Litfin memorial tower at Kieler Strasse 2 opens only at weekends from 11:00 to 17:00, from 1 May to 31 October. The Nieder Neuendorf tower near Hennigsdorf is a free four-level museum; in 2026 it opens 4 April to 3 October, Tuesday to Sunday and public holidays, 10:00 to 18:00, and is reached on bus X36 to Am Oberjaegerweg. A fourth tower stands inside the Bernauer Strasse memorial grounds."
+        "a": "Four are worth knowing. The Schlesischer Busch command post on Puschkinallee in Treptow is a four-storey concrete tower that once controlled 18 watchtowers, with a monument-listed slab wall beside it. The Guenter Litfin memorial tower at Kieler Strasse 2 opens only at weekends from 11:00 to 17:00, from 1 May to 31 October. The Nieder Neuendorf tower near Hennigsdorf is a free four-level museum; it is closed in winter, opens again on 6 April 2027, and is reached on bus X36 to Am Oberjaegerweg. A fourth tower stands inside the Bernauer Strasse memorial grounds."
       },
       {
         "q": "Is the Berlin Wall Trail well signposted?",
@@ -7038,8 +7038,8 @@
         "a": "No, and that costs you money if you forget. The route crosses into Brandenburg at Hennigsdorf, Hohen Neuendorf, Stolpe, Teltow, Kleinmachnow, Stahnsdorf, Griebnitzsee and Potsdam. Those all sit outside fare zone B, so you need an ABC ticket, and since the BC ticket option was abolished on 1 January 2026 there is no cheaper middle option any more. The bike ticket has to match the same zones."
       },
       {
-        "q": "Is any part of the Berlin Wall Trail closed in 2026?",
-        "a": "A few stretches. Hahneberg in Spandau was still under construction in Grün Berlin's 29 June 2026 update, so check the project ticker for the current diversion. The shore path at Gross Glienicker See is interrupted. The lakeside path at Griebnitzsee is partly blocked by residents in a long-running legal dispute, and the city of Potsdam routes walkers via Rudolf-Breitscheid-Strasse, Karl-Marx-Strasse and Virchowstrasse instead. Separately, the Stadtbahn closure from 14 June to 12 December 2026 disrupts regional trains including the RE1 towards Potsdam, though the S-Bahn runs normally, so use the S7 or S1 for Griebnitzsee."
+        "q": "Is any part of the Berlin Wall Trail closed?",
+        "a": "Two stretches by the lakes. The Hahneberg part in Spandau has been open again since 11 September 2026. The shore path at Gross Glienicker See is interrupted. The lakeside path at Griebnitzsee is partly blocked by residents in a long-running legal dispute, and the city of Potsdam routes walkers via Rudolf-Breitscheid-Strasse, Karl-Marx-Strasse and Virchowstrasse instead. The rebuild programme runs to 2027, so look at the Grün Berlin project ticker before a long stretch."
       },
       {
         "q": "Where does the Berlin Wall Trail start?",
@@ -7125,11 +7125,11 @@
     "items": [
       {
         "q": "How long is the train from Berlin to Leipzig?",
-        "a": "Direct ICE and IC trains take a little over an hour, usually 70 to 75 minutes, and run all day from the lower level of Berlin Hauptbahnhof and from Südkreuz. The 2026 Stadtbahn closure does not slow this route, because Leipzig trains use the north-south tunnel. On regional trains with a Deutschlandticket, budget about three hours each way with a change at Lutherstadt Wittenberg."
+        "a": "Direct ICE and IC trains take a little over an hour, usually 70 to 75 minutes, and run all day from the lower level of Berlin Hauptbahnhof and from Südkreuz. The 2026 Stadtbahn closure does not slow this route, because Leipzig trains use the north-south tunnel. On regional trains with a Deutschlandticket, budget about two and a half hours each way with a change in Dessau."
       },
       {
         "q": "Is the Deutschlandticket valid on the train to Leipzig?",
-        "a": "Not on the fast ones. The Deutschlandticket is never valid on ICE, IC or EC trains. It does cover the regional chain: RE3 from Berlin to Lutherstadt Wittenberg, then S-Bahn S2 on to Leipzig, about three hours each way, plus Leipzig's trams once you arrive. That direct Wittenberg to Leipzig S2 link disappears with the December 2026 timetable change, so 2026 is the year to use it."
+        "a": "Not on the fast ones. The Deutschlandticket is never valid on ICE, IC or EC trains. It does cover the regional chain: RE7 from Berlin to Dessau, then RE13 on to Leipzig, about two and a half hours each way, plus Leipzig's trams once you arrive. The old way through Lutherstadt Wittenberg lost its direct S-Bahn to Leipzig in December 2026."
       },
       {
         "q": "What should I see in Leipzig in one day?",
@@ -7145,7 +7145,7 @@
       },
       {
         "q": "How much does a Leipzig day trip from Berlin cost?",
-        "a": "Long-distance fares vary by train and date. DB advertises Super Sparpreis from 6.99 euros nationwide and Sparpreis from 21.99 euros each way, so check the exact Leipzig departure before budgeting. The churches and Zeitgeschichtliches Forum are free, the Runde Ecke is 5 euros and the Völkerschlachtdenkmal is 12 euros. With a Deutschlandticket the slower regional route adds nothing beyond the 63 euro monthly ticket you already hold."
+        "a": "Long-distance fares vary by train and date. DB advertises Super Sparpreis from 6.99 euros nationwide and Sparpreis from 21.99 euros each way, so check the exact Leipzig departure before budgeting. The churches and Zeitgeschichtliches Forum are free, the Runde Ecke is 5 euros and the Völkerschlachtdenkmal is 12 euros. With a Deutschlandticket the slower regional route adds nothing beyond the monthly ticket you already hold."
       }
     ]
   },
@@ -7214,11 +7214,11 @@
     "items": [
       {
         "q": "How do I get to Tropical Islands from Berlin without a car?",
-        "a": "Take the RE2 or RB24 regional train to Brand Tropical Islands station, about 45 minutes from Berlin Ostkreuz, then the free shuttle bus that waits for arriving trains. In 2026 the trains leave from Ostkreuz, Gesundbrunnen or Schöneweide rather than the Stadtbahn stations, because the central viaduct is closed to regional trains from 14 June to 12 December 2026. Check the VBB app on the day for your exact departure."
+        "a": "Take the RE2 or RE7 regional train to Brand Tropical Islands station, about 40 minutes from Berlin Ostkreuz, then the free shuttle bus that waits for arriving trains. The Stadtbahn through the centre was closed to regional trains until 12 December 2026 and is open again, so check the VBB app on the day for your exact departure station."
       },
       {
         "q": "Is Tropical Islands covered by the Deutschlandticket?",
-        "a": "Yes. RE2 and RB24 are regional trains inside the VBB network, so the €63/month Deutschlandticket covers the full ride to Brand Tropical Islands, including the S-Bahn to Ostkreuz. Without it, a group of up to five can share a €36.50 Brandenburg-Berlin-Ticket, which on weekdays is valid from 09:00."
+        "a": "Yes. RE2 and RE7 are regional trains inside the VBB network, so the Deutschlandticket (€66.80 a month from January 2027) covers the full ride to Brand Tropical Islands, including the S-Bahn to Ostkreuz. Without it, a group of up to five can share a Brandenburg-Berlin-Ticket for €37.90 (€36.50 until 31 December 2026), which on weekdays is valid from 09:00."
       },
       {
         "q": "How much does a Tropical Islands day cost?",
@@ -7298,7 +7298,7 @@
       },
       {
         "q": "Is the F12 ferry really part of public transport?",
-        "a": "It is. The F12 is a regular BVG ferry line that crosses the Dahme between Wendenschloß and Grünau in about two minutes, and a normal AB ticket covers it. Take tram 68 from Schloßplatz to Wendenschloß, then use tram 68 again from Wassersportallee on the Grünau side to return to the old town."
+        "a": "It is. The F12 is a regular BVG ferry line that crosses the Dahme between Wendenschloß and Grünau in about two minutes, and a normal AB ticket covers it. For the round trip take a 24-hour ticket, because a single is valid in one direction only. Take tram 68 from Schloßplatz to Wendenschloß, then use tram 68 again from Wassersportallee on the Grünau side to return to the old town."
       },
       {
         "q": "How much time should I plan for Köpenick?",
@@ -7316,7 +7316,7 @@
       },
       {
         "q": "What is the cheapest way to reach the Baltic from Berlin?",
-        "a": "The Deutschlandticket, 63 euros a month in 2026, covers every regional train on these routes, including the RE5 to Rostock, the RE3 plus the Usedom resort railway to Heringsdorf, and the Rostock S-Bahn to Warnemünde. Only IC and ICE trains need a separate ticket."
+        "a": "The Deutschlandticket, 66.80 euros a month from January 2027, covers every regional train on these routes, including the RE5 to Rostock, the RE3 plus the Usedom resort railway to Heringsdorf, and the Rostock S-Bahn to Warnemünde. Only IC and ICE trains need a separate ticket."
       },
       {
         "q": "Which Baltic beach is best for a first one-day visit?",
@@ -7414,7 +7414,7 @@
       },
       {
         "q": "Does the Deutschlandticket cover the train to Hamburg?",
-        "a": "No. The 63-euro monthly Deutschlandticket covers local and regional transport, not the ICE or InterCity, and the regional-only route to Hamburg is too slow for a practical day out. Buy a normal long-distance ticket and compare the live Deutsche Bahn fares early; a train-specific Sparpreis can be much cheaper than a flexible ticket, but prices change by date and demand."
+        "a": "No. The monthly Deutschlandticket covers local and regional transport, not the ICE or InterCity, and the regional-only route to Hamburg is too slow for a practical day out. Buy a normal long-distance ticket and compare the live Deutsche Bahn fares early; a train-specific Sparpreis can be much cheaper than a flexible ticket, but prices change by date and demand."
       },
       {
         "q": "What is the best single area to see in Hamburg in a day?",
@@ -7530,7 +7530,7 @@
     "items": [
       {
         "q": "Are shops open on Sunday in Berlin?",
-        "a": "Most normal shops, supermarkets and chemists are closed on Sundays under the Berlin Shop Opening Act. Exceptions include selected station supermarkets, emergency pharmacies, hospitality and certain limited product ranges; many Spätis also open for drinks and snacks. For the second half of 2026, city-wide shopping is authorised on 6 December and 20 December from 1pm to 8pm, but individual shops are not required to open and event-based exceptions can also exist."
+        "a": "Most normal shops, supermarkets and chemists are closed on Sundays under the Berlin Shop Opening Act. Exceptions include selected station supermarkets, emergency pharmacies, hospitality and certain limited product ranges; many Spätis also open for drinks and snacks. The next city-wide shopping Sunday is 24 January 2027, from 1pm to 8pm, but individual shops are not required to open and event-based exceptions can also exist."
       },
       {
         "q": "What is there to do in Berlin on a Sunday?",
@@ -7680,7 +7680,7 @@
     "items": [
       {
         "q": "Which Berlin pass is worth it for a first-time visitor?",
-        "a": "It depends on the shape of your trip, not on one card being best. If you are staying central and mostly walking, skip the passes and buy single tickets (€4.00 AB) with a €11.20 day ticket on any heavy-transport day. If your trip is built around museums, the Museum Pass Berlin (€32 for 30+ museums over three days) is the strongest value. If you will ride a lot and use partner discounts, a WelcomeCard earns its keep. Decide by counting the museums you will enter and how much you will really ride."
+        "a": "It depends on the shape of your trip, not on one card being best. If you are staying central and mostly walking, skip the passes and buy single tickets (€4.00 AB) with an €11.50 day ticket on any heavy-transport day. If your trip is built around museums, the Museum Pass Berlin (€32 for 30+ museums over three days) is the strongest value. If you will ride a lot and use partner discounts, a WelcomeCard earns its keep. Decide by counting the museums you will enter and how much you will really ride."
       },
       {
         "q": "What is the difference between the WelcomeCard and the CityTourCard?",
@@ -7692,11 +7692,11 @@
       },
       {
         "q": "Is a Berlin transport card cheaper than buying tickets?",
-        "a": "Not always. A 24-hour AB day ticket is €11.20, and a 72-hour CityTourCard (€35.60) is about €11.87 a day, so the card costs roughly the same as buying a day ticket each morning. What you really pay for with a transport card is the bundle of partner discounts and not having to think about tickets. For a compact, walkable trip where you ride only now and then, single tickets or a day ticket on your busiest day can come out cheaper than any card."
+        "a": "Not always. From 1 January 2027 a 24-hour AB day ticket is €11.50, and a 72-hour CityTourCard (€35.60) is about €11.87 a day, so the card costs roughly the same as buying a day ticket each morning. What you really pay for with a transport card is the bundle of partner discounts and not having to think about tickets. For a compact, walkable trip where you ride only now and then, single tickets or a day ticket on your busiest day can come out cheaper than any card."
       },
       {
         "q": "Should tourists buy the Deutschlandticket for Berlin?",
-        "a": "Usually not for a short trip. The Deutschlandticket is €63 a month and is a subscription rather than a holiday ticket, with a cancellation deadline to manage. It makes sense only for long stays or very transport-heavy plans that include regional day trips, the airport and lots of riding. For a normal two- or three-day Berlin visit, ordinary Berlin tickets or a tourist card are simpler."
+        "a": "Usually not for a short trip. The Deutschlandticket is €66.80 a month from January 2027 (€63 before) and is a subscription rather than a holiday ticket, with a cancellation deadline to manage. It makes sense only for long stays or very transport-heavy plans that include regional day trips, the airport and lots of riding. For a normal two- or three-day Berlin visit, ordinary Berlin tickets or a tourist card are simpler."
       }
     ]
   },
@@ -8799,7 +8799,7 @@
       },
       {
         "q": "Does a Berlin museum pass cover special exhibitions?",
-        "a": "**Usually not.** The 24 euro Museumsinsel-Ticket and the 32 euro three-day Museumspass Berlin cover permanent exhibitions and let you walk straight in, and both are halved to 12 and 16 with proof. Big temporary shows are priced separately: **until 27 September 2026 the Alte Nationalgalerie charges pass holders a surcharge of 6 euros, or 3 reduced**, for its Paul Cassirer exhibition."
+        "a": "**Usually not.** The 24 euro Museumsinsel-Ticket and the 32 euro three-day Museumspass Berlin cover permanent exhibitions and let you walk straight in, and both are halved to 12 and 16 with proof. Big temporary shows can cost extra. **The Alte Nationalgalerie sells only a combined ticket with its exhibition until 28 February 2027**, for 16 euros. The Museumsinsel-Ticket covers it, but with the Museumspass you may have to pay a surcharge."
       },
       {
         "q": "Is there still a free museum Sunday in Berlin?",
@@ -8919,20 +8919,20 @@
     "subtitle": "Dates, South Gate entry and a realistic Maifeld weekend.",
     "items": [
       {
-        "q": "When is Pyronale Berlin 2026?",
-        "a": "Pyronale takes place on Friday 25 and Saturday 26 September 2026 at the Maifeld beside Olympiastadion Berlin."
+        "q": "When is Pyronale Berlin?",
+        "a": "The next Pyronale is on Friday 24 and Saturday 25 September 2027 at the Olympiastadion Berlin site. The 2026 edition was on 25 and 26 September."
       },
       {
         "q": "Where do Pyronale ticket holders enter?",
-        "a": "The organiser says general entry for both nights is exclusively through the South Gate. It says the East Gate is not an entry point for this edition."
+        "a": "In 2026 general entry on both nights was exclusively through the South Gate, and the East Gate was not an entry point. Check the entry line on your ticket for 2027."
       },
       {
         "q": "What time does Pyronale start?",
-        "a": "The current detailed programme schedules its first named team for 21:00. Recheck the organiser's visitor information and your actual ticket on the day."
+        "a": "In 2026 the first team was scheduled for 21:00. The 2027 programme is not out yet, so check the organiser's visitor information and your actual ticket on the day."
       },
       {
         "q": "Should I choose Friday or Saturday for Pyronale?",
-        "a": "Compare the current programme, ticket category and the next morning in your own trip. Three teams are scheduled on each event day, so one date is not automatically better for every visitor."
+        "a": "Compare the current programme, ticket category and the next morning in your own trip. In 2026 three teams competed on each evening, so one date is not automatically better for every visitor."
       },
       {
         "q": "Can I make a fixed early plan after Pyronale?",
@@ -8971,12 +8971,12 @@
     "subtitle": "What is public, what needs a booking and how to keep the day realistic.",
     "items": [
       {
-        "q": "When is Berlin Food Week 2026?",
-        "a": "Berlin Food Week runs from 5 to 11 October 2026."
+        "q": "When is Berlin Food Week?",
+        "a": "Berlin Food Week 2026 ran from 5 to 11 October. The next edition is expected in October 2027; the dates are not out yet."
       },
       {
         "q": "What is House of Food at Berlin Food Week?",
-        "a": "House of Food is a listed public market at BIKINI BERLIN on 9 and 10 October, from 10:00 to 20:00. The organiser lists free entry and describes food products, tasting, shopping and producers on site. Free entry identifies a public anchor, so check the current official page for any entry condition tied to a particular activity."
+        "a": "House of Food was a listed public market at BIKINI BERLIN on 9 and 10 October 2026, from 10:00 to 20:00. The organiser lists free entry and describes food products, tasting, shopping and producers on site. Free entry identifies a public anchor, so check the current official page for any entry condition tied to a particular activity."
       },
       {
         "q": "Is every Berlin Food Week event open to the public?",
@@ -8997,20 +8997,20 @@
     "subtitle": "What is confirmed now and what needs the September programme.",
     "items": [
       {
-        "q": "When is Jazzfest Berlin 2026?",
-        "a": "Jazzfest Berlin runs from 29 October to 1 November 2026."
+        "q": "When is Jazzfest Berlin 2027?",
+        "a": "Jazzfest Berlin runs from 28 to 31 October 2027."
       },
       {
         "q": "Where does Jazzfest Berlin take place?",
-        "a": "The official 2026 page names the Haus der Berliner Festspiele and other venues. Use the individual event listing once the programme is published for the exact location."
+        "a": "Its home is the Haus der Berliner Festspiele, with other venues around the city. Use the individual event listing once the programme is published for the exact location."
       },
       {
         "q": "When will the Jazzfest Berlin programme be published?",
-        "a": "The official information says the full programme is due in September. Return to the festival's current page for artists, rooms, tickets and event details."
+        "a": "There is no date for the 2027 programme yet. For the 2026 edition it was due in September. Return to the festival's current page for artists, rooms, tickets and event details."
       },
       {
         "q": "Can I plan a Jazzfest route from a previous year?",
-        "a": "No. Earlier editions do not prove the 2026 artist, venue, format, ticket route or travel plan. Start again from the live 2026 listing."
+        "a": "No. Earlier editions do not prove the 2027 artist, venue, format, ticket route or travel plan. Start again from the live 2027 listing."
       },
       {
         "q": "What is the best first Jazzfest choice for a visitor?",
@@ -9135,7 +9135,7 @@
       },
       {
         "q": "Is there a late museum night in Berlin?",
-        "a": "**Yes, Thursday.** The **Neue Nationalgalerie** at the Kulturforum and **Hamburger Bahnhof** on Invalidenstraße both stay open until **20:00** on Thursdays instead of their usual 18:00. The **Museum für Fotografie** next to Zoologischer Garten is the quiet one: **19:00** most days and **20:00** on Thursday. None of the Museum Island houses has a weekly late night."
+        "a": "**Yes, Thursday.** The **Neue Nationalgalerie** at the Kulturforum stays open until **20:00** on Thursdays instead of its usual 18:00. The **Museum für Fotografie** next to Zoologischer Garten is the quiet one: **19:00** most days and **20:00** on Thursday. None of the Museum Island houses has a weekly late night."
       },
       {
         "q": "Can you go inside the Berliner Dom in the evening?",
@@ -9184,7 +9184,7 @@
       },
       {
         "q": "Is the Humboldt Forum still free?",
-        "a": "**Not entirely, and this is a recent change.** Since 3 October 2025 the exhibitions carry a **9 euro ticket** covering BERLIN GLOBAL plus the Ethnological Collections and Asian Art. The roof terrace is 3 euros. **Several parts of the building are still free**, including the castle cellars, the sculpture hall, the video panorama and the Humboldt Laboratory, and **under-19s enter the exhibitions free**. The building is closed on Tuesdays."
+        "a": "**Not entirely, and this is a recent change.** Since 3 October 2025 each paid exhibition has a **9 euro ticket**, one for the Ethnological Collections and Asian Art and one for BERLIN GLOBAL. The roof terrace is 5 euros from 1 January 2027. **Several parts of the building are still free**, including the castle cellars, the sculpture hall, the video panorama and the Humboldt Laboratory, and **under-18s enter the exhibitions free**. The building is closed on Tuesdays."
       },
       {
         "q": "How can I tell an official Berlin ticket site from a reseller?",
@@ -9538,7 +9538,7 @@
       },
       {
         "q": "Do I need a special ticket to reach Berlin's World Heritage sites?",
-        "a": "**No. Every one of them is inside the Berlin city boundary, so a normal AB ticket covers the journey.** The estates and the parks cost nothing to walk. Schloss Glienicke charges 8.00 EUR, reduced 6.00 EUR, and the Pfaueninsel ferry is 6.00 EUR, reduced 5.00 EUR, with the palace another 8.00 EUR on top."
+        "a": "**No. Every one of them is inside the Berlin city boundary, so a normal AB ticket covers the journey.** The estates and the parks cost nothing to walk. Schloss Glienicke charges 8.00 EUR, reduced 6.00 EUR, and the Pfaueninsel ferry is 6.00 EUR, reduced 5.00 EUR, with the palace another 9.00 EUR on top from 1 January 2027."
       },
       {
         "q": "Is Museum Island still worth it while the Pergamonmuseum is closed?",
@@ -9560,7 +9560,7 @@
       },
       {
         "q": "Is the Jewish cemetery in Weißensee open on Saturday?",
-        "a": "**No. It is closed all day Saturday for Shabbat, and it is also closed on public holidays.** Friday closing is early at 14:30 all year. From April to September it is open Monday to Thursday 07:30 to 17:00 and Sunday 08:00 to 17:00, and from October to March those close an hour earlier at 16:00. Men are asked to cover their heads and kippot are lent at the entrance."
+        "a": "**No. It is closed all day Saturday for Shabbat, and it is also closed on public holidays and Jewish holidays.** Friday closing is early at 14:30 all year. From April to September it is open Monday to Thursday 07:30 to 17:00 and Sunday 08:00 to 17:00, and from October to March those close an hour earlier at 16:00. Men are asked to cover their heads and kippot are lent at the entrance."
       },
       {
         "q": "What is left of the old Jewish cemetery on Große Hamburger Straße?",
@@ -9568,7 +9568,7 @@
       },
       {
         "q": "Where can I see the Berlin Wall inside a cemetery?",
-        "a": "**At the Invalidenfriedhof on Scharnhorststraße in Mitte.** The Wall was built along the ship canal here in 1961 and the cemetery fell inside the border zone, so more than 90 percent of its roughly 3,000 graves were cleared for the death strip, guard towers and patrol road. A stretch of the border wall still stands along the canal side and the Berlin Wall Trail runs past it. Enter from Scharnhorststraße, not the canal. It is open daily, 07:00 to 19:00 from April to September and 09:00 to 16:00 from October to March."
+        "a": "**At the Invalidenfriedhof on Scharnhorststraße in Mitte.** The Wall was built along the ship canal here in 1961 and the cemetery fell inside the border zone, so more than 90 percent of its roughly 3,000 graves were cleared for the death strip, guard towers and patrol road. A stretch of the border wall still stands along the canal side and the Berlin Wall Trail runs past it. Enter from Scharnhorststraße, not the canal. It is open daily, 07:00 to 21:30 from 16 March to 30 September and 07:00 to 18:30 from 1 October to 15 March."
       },
       {
         "q": "Are the Brothers Grimm buried in Berlin?",
@@ -9586,7 +9586,7 @@
     "items": [
       {
         "q": "What is there to do in Berlin early in the morning before things open?",
-        "a": "**Everything outdoors, because almost none of it has a gate.** The field of stelae at the Holocaust Memorial is accessible 24 hours a day, Tiergarten and Volkspark Humboldthain never close, and the East Side Gallery is a public pavement. The two best structured options are Tempelhofer Feld, whose gates open at 06:00 from March to September, and a 07:00 swim at Sommerbad Humboldthain. Anything with a ticket desk waits until 08:00 at the earliest."
+        "a": "**Everything outdoors, because almost none of it has a gate.** The field of stelae at the Holocaust Memorial is accessible 24 hours a day, Tiergarten and Volkspark Humboldthain never close, and the East Side Gallery is a public pavement. The two best structured options are Tempelhofer Feld, whose gates open at 06:00 from March to August, and in summer a 07:00 swim at Sommerbad Humboldthain. Anything with a ticket desk waits until 08:00 at the earliest."
       },
       {
         "q": "What time does it get light in Berlin?",
@@ -9598,19 +9598,19 @@
       },
       {
         "q": "How do I get from BER airport into Berlin before five in the morning?",
-        "a": "**The S9 and the FEX airport express both run before the U-Bahn restarts.** On a normal weekday the first S9 out of Flughafen BER leaves at 04:39 and the first FEX to Hauptbahnhof at 04:31, with N7 and X7 buses filling the hours before. The old S45 no longer runs; the second S-Bahn line serving the airport is the S85."
+        "a": "**The S9 and the FEX airport express both run before the U-Bahn restarts.** The FEX now runs all night: it leaves Flughafen BER for Hauptbahnhof at 02:31, 03:31, 04:01 and 04:31, then every 15 minutes. On a normal weekday the first S9 leaves at 04:39, and N7 and X7 buses fill the gaps. The old S45 no longer runs; the second S-Bahn line serving the airport is the S85."
       },
       {
         "q": "What time does Tempelhofer Feld open?",
-        "a": "**06:00 from March to September, 07:00 in February, October and November, and 07:30 in January and December.** Closing moves with the season too, from 17:00 in midwinter to 22:30 in June and July. The entrances are locked at the end of the listed hours, though the main gates have revolving exits so you can always leave."
+        "a": "**06:00 from March to August, 06:30 in September, 07:00 in February, October and November, and 07:30 in January and December.** Closing moves with the season too, from 17:00 in midwinter to 22:30 in June and July. The entrances are locked at the end of the listed hours, though the main gates have revolving exits so you can always leave."
       },
       {
         "q": "Which museum in Berlin opens earliest?",
-        "a": "**The DDR Museum, at 09:00, seven days a week including public holidays.** It is opposite the Berliner Dom, about ten minutes from Alexanderplatz, and it is the only central museum on this list that also opens on Mondays. The TV Tower deck and Zoo Berlin also start at 09:00. Museum Island opens at 10:00 and closes on Mondays."
+        "a": "**The DDR Museum, at 09:00, seven days a week including public holidays.** It is opposite the Berliner Dom, about ten minutes from Alexanderplatz, and it is the only central museum on this list that also opens on Mondays. Zoo Berlin also starts at 09:00, and the TV Tower deck does from March to October (10:00 in winter). Museum Island opens at 10:00 and closes on Mondays."
       },
       {
         "q": "Can I go swimming in Berlin at seven in the morning?",
-        "a": "**Yes, and it costs 7 euros.** Sommerbad Humboldthain in Gesundbrunnen is a 50 metre outdoor pool that opens at 07:00 Tuesday to Sunday and at 10:00 on Mondays, closing between 20:00 in high summer and 18:00 by early September. Two rules catch visitors out: the 2026 outdoor season ends on 11 September, and everyone aged 14 and over must show an original photo ID at the gate, not a photo of one."
+        "a": "**In summer, yes, and it costs 7 euros.** Sommerbad Humboldthain in Gesundbrunnen is a 50 metre outdoor pool that opened at 07:00 every day in the 2026 season. It is closed now until next summer, and the 2027 hours are not published yet. Everyone aged 14 and over must show an original photo ID at the gate, not a photo of one."
       }
     ]
   },
@@ -9666,7 +9666,7 @@
       },
       {
         "q": "What ticket do I need to visit several U-Bahn stations in one trip?",
-        "a": "**All of them are inside the AB zone, so the question is only which ticket type.** A single AB ticket is **€4.00** and lasts 120 minutes, but only in one direction, and return journeys are not allowed on it. One out and back to a single area therefore needs two singles, €8.00. The moment you are heading to more than one corner of the city, the **24-hour AB ticket at €11.20** is cheaper. Prices checked on 26 August 2026."
+        "a": "**All of them are inside the AB zone, so the question is only which ticket type.** A single AB ticket is **€4.00** and lasts 120 minutes, but only in one direction, and return journeys are not allowed on it. One out and back to a single area therefore needs two singles, €8.00. The moment you are heading to more than one corner of the city, the **24-hour AB ticket at €11.50** (€11.20 until 31 December 2026) is cheaper. Prices checked on 26 August 2026."
       },
       {
         "q": "When is the best time of day to look at Berlin U-Bahn stations?",
@@ -10016,7 +10016,7 @@
       },
       {
         "q": "What ticket do I need from the bus station into Berlin?",
-        "a": "A **single AB ticket for 4.00 EUR** covers any onward ride inside the city, with changes, for two hours in one direction. A **24-hour AB ticket costs 11.20 EUR** and pays off from the third ride. Buy it in the BVG app or at the machines, and validate paper tickets before boarding. BER airport needs an ABC ticket for 5.00 EUR."
+        "a": "A **single AB ticket for 4.00 EUR** covers any onward ride inside the city, with changes, for two hours in one direction. A **24-hour AB ticket costs 11.50 EUR** from 1 January 2027 (11.20 EUR before) and pays off from the third ride. Buy it in the BVG app or at the machines, and validate paper tickets before boarding. BER airport needs an ABC ticket for 5.20 EUR (5.00 EUR before)."
       },
       {
         "q": "Is the ZOB safe at night, and how do I leave it after midnight?",
@@ -10034,7 +10034,7 @@
       },
       {
         "q": "Where can I buy groceries on German Unity Day in Berlin?",
-        "a": "Use the station supermarkets: **REWE Ostbahnhof (06:00 to 24:00)**, **REWE Hauptbahnhof (about 08:00 to 22:00)**, **EDEKA Friedrichstrasse and EDEKA Suedkreuz (about 08:00 to 22:00)**, denn's Biomarkt at Gesundbrunnen, Zoo, Ostkreuz and Hauptbahnhof, and the REWE in **BER Terminal 1 (05:00 to 24:00)**. Check the store page for the exact day before you rely on one."
+        "a": "Use the station supermarkets: **REWE Ostbahnhof (08:00 to 22:00)**, **REWE To Go at Hauptbahnhof (around the clock)**, **EDEKA Friedrichstrasse and EDEKA Suedkreuz (about 08:00 to 22:00)**, denn's Biomarkt at Gesundbrunnen, Zoo, Ostkreuz and Hauptbahnhof, and the REWE in **BER Terminal 1 (05:00 to 24:00)**. Check the store page for the exact day before you rely on one."
       },
       {
         "q": "Are Berlin museums open on 3 October?",
@@ -10056,7 +10056,7 @@
     "items": [
       {
         "q": "How much does laundry cost in Berlin?",
-        "a": "Plan on **about 11 to 12 euro for one full self-service load**: 5.50 to 6 euro for a normal wash at the big chains, about 1.70 euro per 10 minutes of drying, and 0.55 to 0.70 euro for detergent. A 6 kg wash-and-fold service load is **11.90 euro at Freddy Leck** in Moabit, 15.40 euro folded."
+        "a": "Plan on **about 11 to 12 euro for one full self-service load**: 5.50 to 6 euro for a normal wash at the big chains, about 1.70 euro per 10 minutes of drying, and 0.55 to 0.70 euro for detergent. A 6 kg wash-and-fold load cost **11.90 euro at Freddy Leck** in Moabit before it closed for renovation."
       },
       {
         "q": "Are laundromats in Berlin open on Sundays?",
@@ -10064,11 +10064,11 @@
       },
       {
         "q": "Do Berlin laundromats take card payments?",
-        "a": "Some do, many still run on **coins**. Eco-Express accepts cards at most branches, and Freddy Leck lets you **pay at the counter**. Carry a handful of 1 and 2 euro coins anyway, and note that the **last coin insertion is often 21:00** even when the door closes later."
+        "a": "Some do, many still run on **coins**. Eco-Express accepts cards at most branches. Carry a handful of 1 and 2 euro coins anyway, and note that the **last coin insertion is often 21:00** even when the door closes later."
       },
       {
         "q": "Is there a laundry service where someone washes my clothes for me?",
-        "a": "Yes, it is called **Service Light or wash-and-fold**: you drop the bag, staff wash, dry and bag it, and you collect it about **4 to 6 hours later**. At Freddy Leck a 6 kg load is **11.90 euro including detergent**, almost the same as doing it yourself, which is why I recommend it to most visitors."
+        "a": "Yes, it is called **Service Light or wash-and-fold**: you drop the bag, staff wash, dry and bag it, and you collect it about **4 to 6 hours later**. The best-known one, Freddy Leck in Moabit, is **closed for renovation** at the moment. Before that a 6 kg load cost 11.90 euro including detergent, almost the same as doing it yourself."
       },
       {
         "q": "How long does a self-service wash take in Berlin?",
@@ -10086,15 +10086,15 @@
     "items": [
       {
         "q": "Which cities can you reach by night train from Berlin?",
-        "a": "Direct sleepers run to **Vienna and Budapest (nightly, around 20:11)**, **Basel and Zurich (nightly, 20:48)**, **Paris (Mon/Wed/Fri, 17:25)**, **Brussels and Amsterdam (Tue/Thu/Sun, 23:01)**, and **Stockholm** with two trains: the RDC EuroNight on Monday and Friday and the Snälltåget most nights until early November. There is no proper sleeper to Warsaw; use the day EC trains."
+        "a": "Direct sleepers run to **Vienna and Budapest (nightly, around 20:13)**, **Basel and Zurich (nightly, 20:51)**, **Paris (Mon/Wed/Fri, 19:33)**, **Brussels and Amsterdam (Tue/Thu/Sun, 23:00)**, and **Stockholm** with two trains: the RDC EuroNight on Monday and Friday and the Snälltåget outside its winter break. There is no proper sleeper to Warsaw; use the day EC trains."
       },
       {
         "q": "Is there still a night train from Berlin to Paris?",
-        "a": "Yes, but it changed hands. The **ÖBB Nightjet to Paris stopped in December 2025** when France ended its funding. **European Sleeper relaunched the route in March 2026**: it leaves **Berlin Gesundbrunnen at 17:25 on Monday, Wednesday and Friday** and arrives at Paris Nord at 11:28 the next day, via Hamburg and Brussels."
+        "a": "Yes, but it changed hands. The **ÖBB Nightjet to Paris stopped in December 2025** when France ended its funding. **European Sleeper relaunched the route in March 2026**: it leaves **Berlin Hbf at 19:33 on Monday, Wednesday and Friday** and arrives at Paris Nord around 10:10 the next day, via Hamburg and Brussels."
       },
       {
         "q": "Which Berlin station do night trains leave from?",
-        "a": "The Nightjet and EuroNight trains to Vienna, Budapest, Basel and Zurich leave from **Berlin Hauptbahnhof**, normally from the lower-level tracks 1 to 8. The **European Sleeper trains to Paris, Brussels and Amsterdam use Berlin Gesundbrunnen**, one Ringbahn stop north of the centre. Check the station printed on your booking; trackwork can move it."
+        "a": "All of them leave from **Berlin Hauptbahnhof**, most of them from the lower-level tracks 1 to 8. The European Sleeper trains to Paris, Brussels and Amsterdam used Berlin Gesundbrunnen until 12 December 2026, so older guides still name it. Check the station printed on your booking; trackwork can move it."
       },
       {
         "q": "How much does a night train from Berlin cost?",
@@ -10112,7 +10112,7 @@
     "items": [
       {
         "q": "How do I buy Berlin Philharmonic tickets?",
-        "a": "Buy on **berliner-philharmoniker.de** (3 euro service fee per ticket), by phone, or at the Philharmonie box office, open **Monday to Saturday 12:00 to 18:00**. Sales open in blocks: on **10 October at noon** the December to April concerts go on sale, and the block from April onwards follows on **13 February**. For famous conductor nights, buy within days of the block opening."
+        "a": "Buy on **berliner-philharmoniker.de** (3 euro service fee per ticket), by phone, or at the Philharmonie box office, open **Monday to Saturday 12:00 to 18:00**. Sales open in blocks: the concerts up to 3 April 2027 are already on sale, and the rest of the season follows on **13 February 2027 at noon**. For famous conductor nights, buy within days of the block opening."
       },
       {
         "q": "How much are Berlin Philharmonic tickets?",
@@ -10150,11 +10150,11 @@
       },
       {
         "q": "How much do Berlin shows cost?",
-        "a": "Roughly three bands. **Subsidised theatres are the bargain**: normal seats commonly land between about EUR 10 and 50, and the Berliner Ensemble sells student tickets for EUR 9. **The big visual shows cost more**: Chamäleon runs roughly EUR 40 to 72, and autumn dates for the Friedrichstadt-Palast Grand Show were selling from about EUR 64 on the major ticket platforms when I checked on 2 September 2026. **English comedy nights are the cheapest**, often around the price of two drinks."
+        "a": "Roughly three bands. **Subsidised theatres are the bargain**: normal seats commonly land between about EUR 10 and 50, and the Berliner Ensemble sells student tickets for EUR 9. **The big visual shows cost more**: Chamäleon runs roughly EUR 40 to 72, and regular tickets for the Friedrichstadt-Palast Grand Show start at EUR 19.80 on the theatre's own website, with much higher prices for good seats. **English comedy nights are the cheapest**, often around the price of two drinks."
       },
       {
         "q": "Is the Friedrichstadt-Palast show in German?",
-        "a": "It barely matters. The Grand Show is a **visual spectacle of costumes, acrobatics and music with no plot dialogue to follow**, on the largest theatre stage in Europe. **BLINDED by DELIGHT premiered in October 2025** and runs until June 2027, about 2.5 hours with interval. It is back from 3 September after the summer break. Non-German speakers fill the hall every night."
+        "a": "It barely matters. The Grand Show is a **visual spectacle of costumes, acrobatics and music with no plot dialogue to follow**, on the largest theatre stage in Europe. **BLINDED by DELIGHT premiered in October 2025** and runs until 3 July 2027, about 2.5 hours with interval. Non-German speakers fill the hall every night."
       },
       {
         "q": "Is Blue Man Group still playing in Berlin?",
@@ -10206,7 +10206,7 @@
       },
       {
         "q": "What do train tickets from Warnemünde to Berlin cost?",
-        "a": "**Advance saver fares start around 18 to 25 euros each way** but lock you to one train. The flexible fare costs more and works on any train that day, which is safer for the return leg. For 2 to 5 people on a Saturday or Sunday call, the **Quer-durchs-Land day ticket (51 euros plus 12 per extra person)** covers regional trains all day; on weekdays it only starts at 09:00. The Intercity is a long-distance train and needs its own DB ticket; regional day tickets and the Deutschlandticket are not accepted on it."
+        "a": "**Advance saver fares start around 18 to 25 euros each way** but lock you to one train. The flexible fare costs more and works on any train that day, which is safer for the return leg. For 2 to 5 people on a Saturday or Sunday call, the **Quer-durchs-Land day ticket (53 euros plus 14 per extra person from 1 January 2027)** covers regional trains all day; on weekdays it only starts at 09:00. The Intercity is a long-distance train and needs its own DB ticket; regional day tickets and the Deutschlandticket are not accepted on it."
       },
       {
         "q": "What can I see in Berlin in five hours from a cruise?",
@@ -10224,27 +10224,27 @@
     "items": [
       {
         "q": "How do you get from Berlin to Szczecin right now?",
-        "a": "**Take the RE3 from Berlin Gesundbrunnen to Angermünde, then the RB66 replacement bus over the border.** The through trains are suspended until 12 December 2026 while the line is rebuilt. The all stops bus takes just under 2 hours, the offset POLREGIO express bus about 1 hour 20. On even hours there is also an all rail detour via Pasewalk (RE3, RE30, RE4) that lands in Szczecin in about 2 hours 22 minutes from Gesundbrunnen."
+        "a": "**Take the RE3 from Berlin Gesundbrunnen to Angermünde, then the RB66 replacement bus over the border.** There are no through trains while the line is rebuilt, and the operator plans the replacement buses for all of 2027. The all stops bus takes just under 2 hours, the offset POLREGIO express bus about 1 hour 20. On even hours there is also an all rail detour via Pasewalk (RE3, then RE4) that takes about 2 hours 23 minutes from Gesundbrunnen."
       },
       {
         "q": "How long does the Berlin to Szczecin trip take?",
-        "a": "**Between about 2 hours 22 minutes and 3 hours each way**, depending on the pattern: roughly 3 hours with the all stops bus, about 2 and a half with the express bus, and about 2 hours 22 minutes on the rail detour via Pasewalk. From 2027 the rebuilt line is planned to cut Berlin to Szczecin to about 90 minutes."
+        "a": "**Between about 2 hours 20 minutes and 3 hours each way**, depending on the pattern: roughly 3 hours with the all stops bus, and about 2 hours 20 minutes with the express bus or on the rail detour via Pasewalk. Once the line is rebuilt, the trip is planned to take about 90 minutes."
       },
       {
         "q": "Which ticket do I need for a Szczecin day trip?",
-        "a": "**The VBB 24 hour ticket Berlin AB to Szczecin costs 33.60 euros** and covers the corridor via Tantow both ways plus Szczecin trams and buses all day; a single is 16.80 euros. Buy it at DB ticket machines by entering Szczecin as the destination. Groups of up to 5 can share a Brandenburg-Berlin-Ticket, valid to Szczecin on weekdays from 09:00 and all day on weekends. The rail detour via Pasewalk lies outside the VBB tariff and needs a normal DB ticket."
+        "a": "**The VBB single Berlin AB to Szczecin costs 17.50 euros from 1 January 2027**, so 35 euros for both directions. It is valid on the corridor via Tantow and on the trams and buses to your destination in Szczecin. The 24 hour ticket ends with the old year. Buy the single at DB ticket machines by entering Szczecin as the destination. Groups of up to 5 can share a Brandenburg-Berlin-Ticket for 37.90 euros, valid to Szczecin on weekdays from 09:00 and all day on weekends. The rail detour via Pasewalk lies outside the VBB tariff and needs a normal DB ticket."
       },
       {
         "q": "Is the Deutschlandticket valid to Szczecin?",
-        "a": "**No. It ends at Tantow, the last German station on the corridor.** For the Polish section buy the add on ticket: 4.40 euros one way or 8.80 euros for a 24 hour ticket that also covers Szczecin city transport. That makes the whole day trip cost under 9 euros extra for Deutschlandticket holders."
+        "a": "**No. It ends at Tantow, the last German station on the corridor.** For the Polish section buy the add on ticket: 4.60 euros each way from 1 January 2027. That makes the whole day trip cost under 10 euros extra for Deutschlandticket holders."
       },
       {
         "q": "What can you actually see in Szczecin in one day?",
-        "a": "**The walkable core covers a full day**: the WWII Underground Routes shelter tour under the main station (daily at 12:00 for individuals, entrance at Kolumba 2), the rebuilt Old Town with the brick Old Town Hall, the Pomeranian Dukes' Castle courtyard and tower, the Wały Chrobrego riverside terrace, and the white Philharmonic that won Europe's top architecture prize in 2015. Finish with a pasztecik and red barszcz at the 1969 bar at Wojska Polskiego 46."
+        "a": "**The walkable core covers a full day**: the WWII Underground Routes shelter under the main station (outside summer Friday to Sunday, 12:00 to 16:00, entrance at Kolumba 2), the rebuilt Old Town with the brick Old Town Hall, the Pomeranian Dukes' Castle courtyard and tower, the Wały Chrobrego riverside terrace, and the white Philharmonic that won Europe's top architecture prize in 2015. Finish with a pasztecik and red barszcz at the 1969 bar at Wojska Polskiego 46."
       },
       {
         "q": "Do I need my passport for Szczecin?",
-        "a": "**Carry it.** Poland and Germany are both in Schengen, but Germany runs temporary checks at its land borders, extended through 15 September 2026 and notified onward into March 2027, so police can board the bus or train for spot ID checks. A passport or EU ID card is enough; note that Poland uses the złoty, though cards are accepted almost everywhere."
+        "a": "**Carry it.** Poland and Germany are both in Schengen, but Germany runs temporary checks at its land borders, announced until March 2027, so police can board the bus or train for spot ID checks. A passport or EU ID card is enough; note that Poland uses the złoty, though cards are accepted almost everywhere."
       }
     ]
   },
@@ -10254,19 +10254,19 @@
     "items": [
       {
         "q": "What is the cheapest train ticket for a day trip from Berlin?",
-        "a": "**It depends on where you go and how many of you travel.** Inside Brandenburg, the Brandenburg-Berlin-Ticket is 36.50 euros flat for up to 5 people, while solo travellers to Potsdam or Sachsenhausen do better with a 12.90 euro 24 hour Berlin ABC ticket. Beyond Brandenburg, the Quer-durchs-Land-Ticket costs 51 euros plus 12 per extra person, and early ICE bookings start at 6.99 euros each way. The break-even points move with group size, which is exactly what the chart in this guide shows."
+        "a": "**It depends on where you go and how many of you travel.** Inside Brandenburg, the Brandenburg-Berlin-Ticket is 37.90 euros flat for up to 5 people from 1 January 2027 (36.50 before), while solo travellers to Potsdam or Sachsenhausen do better with a 13.20 euro 24 hour Berlin ABC ticket. Beyond Brandenburg, the Quer-durchs-Land-Ticket costs 53 euros plus 14 per extra person, and early ICE bookings start at 6.99 euros each way. The break-even points move with group size, which is exactly what the chart in this guide shows."
       },
       {
         "q": "What is the Brandenburg-Berlin-Ticket and where is it valid?",
-        "a": "**A flat 36.50 euro day ticket for up to 5 people on regional trains (RE and RB) plus VBB local transport.** It covers the whole of Berlin and Brandenburg, so Potsdam, Oranienburg, Luebbenau in the Spreewald, Brand for Tropical Islands and Frankfurt an der Oder are all inside, and it even reaches Szczecin in Poland including the city trams there. On weekdays it starts at 09:00; on weekends and public holidays it works all day. Buying at a DB travel centre costs 2 euros more than online or at a machine."
+        "a": "**A flat 37.90 euro day ticket (36.50 until 31 December 2026) for up to 5 people on regional trains (RE and RB) plus VBB local transport.** It covers the whole of Berlin and Brandenburg, so Potsdam, Oranienburg, Luebbenau in the Spreewald, Brand for Tropical Islands and Frankfurt an der Oder are all inside, and it even reaches Szczecin in Poland including the city trams there. On weekdays it starts at 09:00; on weekends and public holidays it works all day. Buying at a DB travel centre costs 2 euros more than online or at a machine."
       },
       {
         "q": "Does the Deutschlandticket cover day trips from Berlin?",
-        "a": "**Yes, on regional trains, and that is the whole trick.** The 63 euro monthly subscription covers every RE, RB and S-Bahn route in this guide, so Potsdam, Sachsenhausen, the Spreewald and even the slow route to Dresden or Leipzig cost nothing extra. It is never valid on ICE, IC or EC trains, and to Szczecin it ends at Tantow, where a 24 hour add-on costs 8.80 euros. It is a subscription, so cancel by the 10th of the month if you only want it once."
+        "a": "**Yes, on regional trains, and that is the whole trick.** The monthly subscription (66.80 euros from January 2027) covers every RE, RB and S-Bahn route in this guide, so Potsdam, Sachsenhausen, the Spreewald and even the slow route to Dresden or Leipzig cost nothing extra. It is never valid on ICE, IC or EC trains, and to Szczecin it ends at Tantow, where an add-on single costs 4.60 euros each way from 1 January 2027. It is a subscription, so cancel by the 10th of the month if you only want it once."
       },
       {
         "q": "Is the Quer-durchs-Land-Ticket worth it for Dresden, Leipzig or Hamburg?",
-        "a": "**For groups heading to Dresden or Leipzig on regional trains, usually yes.** It costs 51 euros for the first person and 12 for each additional one, up to 5 people, on regional trains across all of Germany. Four people pay 87 euros total for a Dresden day return that would otherwise need eight separate tickets. The catch is time: the regional route to Dresden or Leipzig takes about three hours each way with a change. For Hamburg the regional route eats the whole day, so book the ICE instead."
+        "a": "**For groups heading to Dresden or Leipzig on regional trains, usually yes.** From 1 January 2027 it costs 53 euros for the first person and 14 for each additional one, up to 5 people, on regional trains across all of Germany. Four people pay 95 euros total for a Dresden day return that would otherwise need eight separate tickets. The catch is time: the regional route to Dresden or Leipzig takes about three hours each way with a change. For Hamburg the regional route eats the whole day, so book the ICE instead."
       },
       {
         "q": "When is the ICE the better deal for a day trip?",
@@ -10284,15 +10284,15 @@
     "items": [
       {
         "q": "How do I get from Berlin to Wittenberg by train?",
-        "a": "**Take the ICE from Berlin Hauptbahnhof, about 41 minutes, roughly hourly**, or the RE3 regional train, 1 hour 27 minutes, about every two hours, which also stops at Potsdamer Platz and Südkreuz. Both arrive at Lutherstadt Wittenberg Hbf, a 12 minute walk from the old town. Times checked on 4 September 2026."
+        "a": "**Take the ICE from Berlin Hauptbahnhof, about 41 minutes, roughly hourly**, or the RE3 regional train, a little over an hour and a half, every hour, which also stops at Potsdamer Platz and Südkreuz. Both arrive at Lutherstadt Wittenberg Hbf, a 12 minute walk from the old town. Times checked on 24 December 2026."
       },
       {
         "q": "Is the Deutschlandticket valid to Wittenberg?",
-        "a": "**Yes, on the RE3 regional train the 63 euro Deutschlandticket covers the whole trip.** It is never valid on the ICE. The Brandenburg-Berlin-Ticket does not work at all here, because Wittenberg lies in Saxony-Anhalt, outside that ticket's area."
+        "a": "**Yes, on the RE3 regional train the Deutschlandticket covers the whole trip.** It is never valid on the ICE. The Brandenburg-Berlin-Ticket works on the RE3 to Wittenberg as well: 37.90 euros for up to five people from 1 January 2027, on weekdays from 09:00."
       },
       {
         "q": "Is the Lutherhaus in Wittenberg open?",
-        "a": "**No. The Lutherhaus is closed for renovation until spring 2027.** The museum shows its key pieces in the Augusteum next door as the exhibition Literally Luther, daily 10:00 to 18:00, 6 euros, reduced 4, scheduled until early January 2027."
+        "a": "**No. The Lutherhaus is closed for renovation until the second half of 2027.** The museum shows its key pieces in the Augusteum next door as the exhibition Literally Luther, daily 10:00 to 18:00, 6 euros, reduced 4, scheduled until 30 June 2027."
       },
       {
         "q": "Can you see the door where Luther posted the 95 theses?",
@@ -10356,11 +10356,11 @@
       },
       {
         "q": "Which weeks should I avoid in Berlin?",
-        "a": "**If you can move your dates, step around 4 to 8 September 2026 (IFA), 22 to 27 September 2026 (InnoTrans and the marathon), 30 December to 1 January, 15 to 24 January 2027 (Grüne Woche), 10 to 21 February 2027 (Berlinale) and 16 to 18 March 2027 (ITB).** Four or five days in either direction is normally enough, because these windows are short and they rarely run into each other."
+        "a": "**If you can move your dates, step around 15 to 24 January 2027 (Grüne Woche), 10 to 21 February 2027 (Berlinale), 16 to 18 March 2027 (ITB), 3 to 7 September 2027 (IFA), the marathon weekend of 26 September 2027 and 30 December to 1 January.** Four or five days in either direction is normally enough, because these windows are short and they rarely run into each other."
       },
       {
         "q": "Is the Berlin Marathon weekend a bad time to visit?",
-        "a": "**It is a wonderful weekend and an awkward Sunday.** On 27 September 2026 the course runs through Mitte, Tiergarten, Kreuzberg and Charlottenburg and finishes at the Brandenburg Gate, with roads closed from early morning into the afternoon. The U-Bahn runs underneath and is the reliable way to cross the city. Buses and trams are diverted, so plan a walking day on one side of the route and stay on that side."
+        "a": "**It is a wonderful weekend and an awkward Sunday.** On 26 September 2027 the course runs through Mitte, Tiergarten, Kreuzberg and Charlottenburg and finishes at the Brandenburg Gate, with roads closed from early morning into the afternoon. The U-Bahn runs underneath and is the reliable way to cross the city. Buses and trams are diverted, so plan a walking day on one side of the route and stay on that side."
       },
       {
         "q": "When is Berlin cheapest to visit?",
@@ -10371,8 +10371,8 @@
         "a": "**No.** The Messe grounds are out in Charlottenburg, 25 minutes from Alexanderplatz on the Ringbahn plus an S-Bahn. Nothing in the historic centre notices. Museum queues, restaurant tables and my walking tour run exactly as they do in a quiet week. The only visible sign in the centre is more suitcases on the Ringbahn."
       },
       {
-        "q": "Which Berlin events do not have 2027 dates yet?",
-        "a": "**CSD Berlin, Karneval der Kulturen, the DFB-Pokal final and the Formula E race.** CSD is traditionally the fourth Saturday of July, Karneval der Kulturen falls on the Whitsun weekend which in 2027 is 14 to 17 May, the cup final is usually a Saturday in late May at the Olympiastadion, and Formula E races on the old Tempelhof apron in spring. If your trip touches those months, check the organiser's own site before booking."
+        "q": "When are Karneval der Kulturen, CSD and the cup final?",
+        "a": "**In 2027 Karneval der Kulturen runs from 14 to 17 May, the DFB-Pokal final is on 29 May and CSD Berlin on 24 July.** The Formula E race on the old Tempelhof apron is on 8 and 9 May. If your trip touches one of those dates, check the organiser's own site before booking."
       }
     ]
   },
@@ -10492,7 +10492,7 @@
       },
       {
         "q": "What time does it get dark in Berlin in winter?",
-        "a": "**Around 16:00 in December, and everything with a gate closes with it.** Sunset in Berlin is close to 15:55 in the days around the solstice and sunrise is after 08:00, so you get roughly seven and a half hours of daylight. That is why the park gates move: Tempelhofer Feld shuts at 17:00 in December and January, the Botanic Garden exits close at 19:00 from 1 October, and Zoo Berlin stops admitting visitors at 15:30 from 26 October. Plan the outdoor half of the day first and the indoor half after 16:00."
+        "a": "**Around 16:00 in December, and everything with a gate closes with it.** Sunset in Berlin is close to 15:55 in the days around the solstice and sunrise is after 08:00, so you get roughly seven and a half hours of daylight. That is why the park gates move: Tempelhofer Feld shuts at 17:00 in December and January, the Botanic Garden closes at 16:00 from mid-November to 10 January, and Zoo Berlin stops admitting visitors at 15:30 from 1 November. Plan the outdoor half of the day first and the indoor half after 16:00."
       },
       {
         "q": "Is Berlin worth visiting in winter?",
@@ -10544,7 +10544,7 @@
     "items": [
       {
         "q": "How long does the train from Berlin to Prague take?",
-        "a": "**Just under four hours.** Almost every direct EuroCity covers Berlin Hauptbahnhof to Praha hlavni nadrazi in 3 hours 57 minutes, and only the last departure of the day stretches to a little over four hours. There are seven direct southbound trains, leaving roughly every two hours from 07:28 to 19:28, and six back from Prague between 06:31 and 16:31."
+        "a": "**Just under four hours.** Almost every direct train covers Berlin Hauptbahnhof to Praha hlavni nadrazi in 3 hours 57 minutes, and only the last departure of the day stretches to a little over four hours. There are eight direct southbound trains, at 06:23 and then every two hours from 07:28 to 19:28, and seven back from Prague between 06:31 and 17:37."
       },
       {
         "q": "Is there a direct flight from Berlin to Prague?",
@@ -10552,7 +10552,7 @@
       },
       {
         "q": "Why are Berlin to Prague trains cancelled on Mondays?",
-        "a": "**Because of engineering work on the German side of the border, between Schöna and Bad Schandau.** On Mondays until 12 December 2026 buses replace trains between Dresden and Ústí nad Labem, the through service is split in two and Bad Schandau is skipped. Only the 17:28 and 19:28 out of Berlin and the 06:31 out of Prague survive, so there is no Monday morning departure and no Monday evening train home. On a Monday, take the bus or move the trip."
+        "a": "**Because of engineering work on the German side of the border, between Schöna and Bad Schandau.** Until November 2027 the line is closed on Mondays from 9:00 to 19:00, except on public holidays. Buses replace trains between Dresden and Ústí nad Labem, the through service is split in two and Bad Schandau is skipped. Only the 06:23, 17:28 and 19:28 out of Berlin and the 06:31 and 17:37 out of Prague run through. On a Monday, take one of those, take the bus or move the trip."
       },
       {
         "q": "How much is a Berlin to Prague train ticket?",
@@ -10564,7 +10564,7 @@
       },
       {
         "q": "Can you do Prague as a day trip from Berlin?",
-        "a": "**You can, but the numbers are poor.** The best pairing the timetable allows is out on the 07:28, into Prague at 11:25, back on the 16:31 and into Berlin at 20:29. That is 7 hours 55 minutes on a train for 5 hours 6 minutes in the city, and the last of those hours goes on walking back to the station. My advice is to give Prague one night: the same two tickets then buy you an evening and a morning, which is when the old town is actually worth being in. If you want a genuine day trip out of Berlin, Szczecin and Dresden are built for it."
+        "a": "**You can, but you spend more time on the train than in the city.** The best pairing is out on the 06:23, into Praha-Holesovice at 10:21, back on the 17:37 from the same station and into Berlin at 21:33. That is 7 hours 54 minutes on a train for 7 hours 16 minutes in Prague. My advice is to give Prague one night: the same two tickets then buy you an evening and a morning, which is when the old town is actually worth being in. If you want a genuine day trip out of Berlin, Szczecin and Dresden are built for it."
       },
       {
         "q": "Do you need a passport to travel from Berlin to Prague?",
@@ -10586,7 +10586,7 @@
       },
       {
         "q": "Which ticket do I need after parking at a Berlin park and ride lot?",
-        "a": "**A Berlin AB ticket, always.** Forty-four of the 49 lots are in fare zone B and five are in zone A, so nothing inside the city needs an ABC ticket. A single AB ticket is 4.00 euro, a 24 hour AB ticket is 11.20 euro, and a 24 hour small group ticket covering up to five people is 35.30 euro. Children aged 6 to 14 pay 2.50 euro for a single."
+        "a": "**A Berlin AB ticket, always.** Forty-four of the 49 lots are in fare zone B and five are in zone A, so nothing inside the city needs an ABC ticket. A single AB ticket is 4.00 euro, a 24 hour AB ticket is 11.50 euro, and a 24 hour small group ticket covering up to five people is 36.00 euro (prices from 1 January 2027). Children aged 6 to 14 pay 2.50 euro for a single."
       },
       {
         "q": "Do I need a green Umweltplakette to use park and ride in Berlin?",
@@ -10594,7 +10594,7 @@
       },
       {
         "q": "Is it better to park in Brandenburg before entering Berlin?",
-        "a": "**Often yes, if you can accept the ABC ticket.** The surrounding Brandenburg belt has 59 park and ride sites with about 10,730 spaces, more than twice Berlin's own total. The multi-storey car parks at Potsdam Hauptbahnhof (1,392 spaces) and Hennigsdorf (719) are the biggest, followed by Bernau-Friedenstal (590), Oranienburg (509) and Erkner (381). Because those sit outside the city boundary the ride in needs an ABC ticket: 5.00 euro single, 12.90 euro for 24 hours."
+        "a": "**Often yes, if you can accept the ABC ticket.** The surrounding Brandenburg belt has 59 park and ride sites with about 10,730 spaces, more than twice Berlin's own total. The multi-storey car parks at Potsdam Hauptbahnhof (1,392 spaces) and Hennigsdorf (719) are the biggest, followed by Bernau-Friedenstal (590), Oranienburg (509) and Erkner (381). Because those sit outside the city boundary the ride in needs an ABC ticket: 5.20 euro single, 13.20 euro for 24 hours (prices from 1 January 2027)."
       },
       {
         "q": "How long does the ride from a park and ride lot into central Berlin take?",
@@ -10636,7 +10636,7 @@
       },
       {
         "q": "Should I leave the airport if my flight from BER is badly delayed?",
-        "a": "If the new departure is **at least four hours away and you have not dropped a bag**, yes. The station is directly under Terminal 1, the Airport Express reaches Berlin Hauptbahnhof in 22 minutes and Alexanderplatz in about 32 minutes with one change, and an ABC ticket costs 5.00 euro single or 12.90 euro for 24 hours. If you are already through security, stay put: the queue is unpredictable and you would be starting again."
+        "a": "If the new departure is **at least four hours away and you have not dropped a bag**, yes. The station is directly under Terminal 1, the Airport Express reaches Berlin Hauptbahnhof in 22 minutes and Alexanderplatz in about 32 minutes with one change, and an ABC ticket costs 5.20 euro single or 13.20 euro for 24 hours from 1 January 2027. If you are already through security, stay put: the queue is unpredictable and you would be starting again."
       }
     ]
   },
@@ -10707,7 +10707,7 @@
       },
       {
         "q": "Why does it take so long to reach Poland from Berlin?",
-        "a": "**The eastern lines are slower and partly under reconstruction.** Szczecin is about 140 kilometres away and still takes roughly 2h30, because the trains between Angermünde and Szczecin are replaced by a bus bridge until 12 December 2026. Poznań is about 2h50, Wrocław about 4h15 and Warsaw about 5h25 on the EuroCity."
+        "a": "**The eastern lines are slower and partly under reconstruction.** Szczecin is about 140 kilometres away and still takes roughly 2h30, because the trains between Angermünde and Szczecin are replaced by a bus bridge, also through 2027. Poznań is about 2h50, Wrocław about 4h15 and Warsaw about 5h25 on the EuroCity."
       },
       {
         "q": "What can you reach from Berlin in under two hours by train?",
@@ -11202,11 +11202,11 @@
     "items": [
       {
         "q": "How many parking zones does Berlin have?",
-        "a": "There are 103 managed parking zones in Berlin, spread across 8 of the 12 districts. Mitte has 30, Charlottenburg-Wilmersdorf 24, Friedrichshain-Kreuzberg 17, Tempelhof-Schöneberg 15, Pankow 6, Spandau and Neukölln 4 each and Steglitz-Zehlendorf 3. Lichtenberg, Marzahn-Hellersdorf, Reinickendorf and Treptow-Köpenick have no managed zone at all. The districts run their own zones, which is why the hours and tariffs are not uniform across the city."
+        "a": "There are 105 managed parking zones in Berlin, spread across 8 of the 12 districts. Mitte has 30, Charlottenburg-Wilmersdorf 24, Friedrichshain-Kreuzberg 19, Tempelhof-Schöneberg 15, Pankow 6, Spandau and Neukölln 4 each and Steglitz-Zehlendorf 3. Lichtenberg, Marzahn-Hellersdorf, Reinickendorf and Treptow-Köpenick have no managed zone at all. The districts run their own zones, which is why the hours and tariffs are not uniform across the city."
       },
       {
         "q": "How much does street parking cost in Berlin?",
-        "a": "Hourly tariffs are 2, 3 or 4 euros. Thirty-eight zones charge 2 euros, forty-six charge 3 euros, sixteen charge 4 euros, and three Pankow zones sit between 2 and 3 depending on the street. The expensive end includes the Ostkreuz-Kiez and Arena Süd zones in Friedrichshain-Kreuzberg, the Neukölln zones along Karl-Marx-Straße, and zone 29 in Mitte."
+        "a": "Hourly tariffs are 2, 3 or 4 euros. Thirty-seven zones charge 2 euros, forty-four charge 3 euros, fifteen charge 4 euros, and nine have two tariffs depending on the street. The expensive end includes the Ostkreuz-Kiez and Arena Süd zones in Friedrichshain-Kreuzberg, the Neukölln zones along Karl-Marx-Straße, and zone 29 in Mitte."
       },
       {
         "q": "Which Berlin parking zones charge on a Sunday?",
@@ -11214,7 +11214,7 @@
       },
       {
         "q": "What time do Berlin parking meters stop charging?",
-        "a": "It depends entirely on the zone. Ten zones run until midnight, 37 stop at 22:00, 49 stop at 20:00 and seven stop at 19:00 or earlier, including four Spandau zones that stop at 17:00 on weekdays. Nothing charges before 09:00 anywhere in the city. At 20:00 on a Saturday, 37 of the 103 zones are still charging and 66 are already free."
+        "a": "It depends entirely on the zone. Eleven zones run until midnight, 38 stop at 22:00, 49 stop at 20:00 and seven stop at 19:00 or earlier, including four Spandau zones that stop at 17:00 on weekdays. Nothing charges before 09:00 anywhere in the city. At 20:00 on a Saturday, 39 of the 105 zones are still charging and 66 are already free."
       },
       {
         "q": "How much is a resident parking permit in Berlin and how long does it take?",
@@ -11237,8 +11237,8 @@
         "a": "The ladder is federal, so it is the same in every district: 20 euros for up to 30 minutes, 25 euros up to an hour, 30 euros up to two hours, 35 euros up to three hours and 40 euros beyond that. Enforcement is the part people underestimate. Friedrichshain-Kreuzberg alone puts 50 parking wardens on the street in two shifts, Monday to Saturday from 09:00 until midnight, and inside a zone they also note vehicles missing the green environmental sticker."
       },
       {
-        "q": "Which new Berlin parking zones are starting?",
-        "a": "Friedrichshain-Kreuzberg is converting the district in stages. Friedenstraße started on 1 April 2026, Alexandrinenviertel on 1 June, and Mehringplatz plus the Graefekiez extension on 1 August. Askanischer Platz, zone 58, starts on 1 October 2026 at 4 euros an hour until 22:00, and Samariterviertel, zone 31, starts on 1 December 2026 at 3 euros an hour until midnight. Blücherstraße, Rathaus Yorckstraße, Richard-Sorge-Viertel, Hausburgviertel and Alt-Stralau follow in 2027 and 2028."
+        "q": "Which Berlin parking zones are new?",
+        "a": "Friedrichshain-Kreuzberg is converting the district in stages. Friedenstraße started on 1 April 2026, Alexandrinenviertel on 1 June, and Mehringplatz plus the Graefekiez extension on 1 August. Askanischer Platz, zone 58, has charged 4 euros an hour until 22:00 since 1 October 2026, and Samariterviertel, zone 31, 3 euros an hour until midnight since 1 December 2026. Blücherstraße, Rathaus Yorckstraße, Richard-Sorge-Viertel, Hausburgviertel and Alt-Stralau follow in 2027 and 2028."
       }
     ]
   },
@@ -11336,7 +11336,7 @@
       },
       {
         "q": "Can I learn German in Berlin for free?",
-        "a": "Yes, on three routes. Some Volkshochschule courses carry no fee at all: literacy courses and parent courses should be free, and courses advertised for people whose first language is not German can be free, at the head of school’s discretion. The Integrationskurs contribution can be waived entirely if you are on Buergergeld, Sozialhilfe or a low salary, but you must apply before the course starts because it is only backdated to your first module. And the Berufssprachkurs above B1 is free unless you are employed with taxable income over 20,000 euro a year. All three need paperwork rather than money, which is why so many people who qualify never use them."
+        "a": "Yes, on three routes. Some Volkshochschule courses carry no fee at all: literacy courses and parent courses should be free, and courses advertised for people whose first language is not German can be free, at the head of school’s discretion. The Integrationskurs contribution can be waived entirely if you are on Buergergeld, Sozialhilfe or a low salary, but you must apply before the course starts because it is only backdated to your first module. And the Berufssprachkurs above B1 is free unless you are employed and earn more than 35,046 euro gross a year, the line for 2027. All three need paperwork rather than money, which is why so many people who qualify never use them."
       },
       {
         "q": "What is the Integrationskurs and what does it really cost?",
@@ -11344,7 +11344,7 @@
       },
       {
         "q": "What is a Berufssprachkurs and am I eligible?",
-        "a": "It is the job-related German course under the federal DeuFoeV regulation, and it starts where the Integrationskurs stops. The standard blocks are 400 teaching units from B1 to B2 and another 400 from B2 to C1, with a longer course of usually 500 units for C2. Participation is free in principle. You pay only if you are in employment subject to social insurance and your taxable income is over 20,000 euro a year, or 40,000 for a jointly assessed couple, and then it is 2.56 euro a unit, so 1,024 euro for a 400-unit course. Half comes back when you pass, and your employer is allowed to pay your share. You need a Berechtigungsschein first, usually through the Agentur fuer Arbeit, the Jobcenter or the local Volkshochschule advice counter."
+        "a": "It is the job-related German course under the federal DeuFoeV regulation, and it starts where the Integrationskurs stops. The standard blocks are 400 teaching units from B1 to B2 and another 400 from B2 to C1, with a longer course of usually 500 units for C2. Participation is free in principle. You pay only if you are in employment subject to social insurance and earn more than 35,046 euro gross a year (the line for 2027, 33,462 in 2026, and higher with children), and then it is 2.56 euro a unit, so 1,024 euro for a 400-unit course. Half comes back when you pass, and your employer is allowed to pay your share. You need a Berechtigungsschein first, usually through the Agentur fuer Arbeit, the Jobcenter or the local Volkshochschule advice counter."
       },
       {
         "q": "Can I book a Volkshochschule German course online?",
@@ -11462,11 +11462,11 @@
     "items": [
       {
         "q": "How much does health insurance cost in Berlin?",
-        "a": "The general contribution rate is fixed nationally at 14.6 per cent of gross pay, or 14.0 per cent for people with no claim to sick pay. On top of that each fund charges its own Zusatzbeitrag, which in 2026 runs from 2.18 per cent at BKK firmus to 4.39 per cent at BKK24. If you are employed, your employer pays half of both parts, so on 4,000 euro gross a month your own share is between 335.60 and 379.80 euro depending only on which fund you are in. Nothing you earn above 5,812.50 euro a month is counted. Care insurance of 3.6 per cent, or 4.2 per cent if you are childless and over 23, sits on top and is the same everywhere."
+        "a": "The general contribution rate is fixed nationally at 14.6 per cent of gross pay, or 14.0 per cent for people with no claim to sick pay. On top of that each fund charges its own Zusatzbeitrag, which in 2026 ran from 2.18 per cent at BKK firmus to 4.39 per cent at BKK24. If you are employed, your employer pays half of both parts, so on 4,000 euro gross a month your own share from January 2027 is 341.60 euro at BKK firmus and 362.00 at AOK Nordost. Nothing you earn above 6,375 euro a month is counted (5,812.50 in 2026). Care insurance of 3.6 per cent, or 4.5 per cent from January 2027 if you are childless and over 23, sits on top and is the same everywhere."
       },
       {
         "q": "Which Krankenkassen can I actually join in Berlin?",
-        "a": "Forty-six of them. The GKV-Spitzenverband register lists every statutory fund with the federal states it is open in. Thirty-four are open nationwide, so a Berlin address qualifies automatically. Twelve more are regional funds whose list of states includes Berlin, among them BKK firmus, SKD BKK, Bosch BKK, Bertelsmann BKK, AOK Nordost and Innungskrankenkasse Brandenburg und Berlin. The remaining funds on the register are betriebsbezogen, meaning only the employees of that company may join, which is why some very cheap rates in comparison tables are not available to you."
+        "a": "About forty-five of them. The GKV-Spitzenverband register lists every statutory fund with the federal states it is open in. Thirty-four are open nationwide, so a Berlin address qualifies automatically. Eleven more are regional funds whose list of states includes Berlin, among them BKK firmus, SKD BKK, Bosch BKK, Bertelsmann BKK and AOK Nordost. The remaining funds on the register are betriebsbezogen, meaning only the employees of that company may join, which is why some very cheap rates in comparison tables are not available to you."
       },
       {
         "q": "Is the cover worse at a cheaper Krankenkasse?",
@@ -11482,7 +11482,7 @@
       },
       {
         "q": "What do freelancers and students in Berlin pay?",
-        "a": "A self-employed person who is voluntarily insured carries the whole contribution with no employer half, which doubles the effect of the Zusatzbeitrag. On 4,000 euro a month at the reduced 14.0 per cent rate, that is 647.20 euro at the cheapest open fund and 700.00 euro at AOK Nordost. The contribution is calculated on at least 1,318.33 euro a month even in a month with no income. A student under 30 pays a flat sum instead: 87.38 euro for the health part plus the Zusatzbeitrag charged on an assessment base of 855.00 euro, so between 106.02 and 124.91 euro a month depending on the fund."
+        "a": "A self-employed person who is voluntarily insured carries the whole contribution with no employer half, which doubles the effect of the Zusatzbeitrag. On 4,000 euro a month at the reduced 14.0 per cent rate, that is 659.20 euro from January 2027 at the cheapest open fund and 700.00 euro at AOK Nordost. The contribution is calculated on at least 1,376.67 euro a month (1,318.33 in 2026) even in a month with no income. A student under 30 pays a flat sum instead: 87.38 euro for the health part plus the Zusatzbeitrag charged on an assessment base of 855.00 euro, so 108.58 euro a month at the cheapest open fund and 117.30 at AOK Nordost."
       }
     ]
   },
@@ -11946,11 +11946,11 @@
     "items": [
       {
         "q": "When is school registration in Berlin?",
-        "a": "The registration window for the 2027/28 school year runs from 5 to 16 October 2026, ten working days. You register in person at the primary school your address is assigned to, and the Senate recommends bringing the child. It applies to every child born between 1 October 2020 and 30 September 2021, who becomes subject to compulsory schooling on 1 August 2027. There is no online alternative to the main appointment, although the application for a different school can be pre-filled online and brought printed and signed."
+        "a": "The next window is 27 September to 8 October 2027, for the 2028/29 school year and children born between 1 October 2021 and 30 September 2022. The window for 2027/28 ran from 5 to 16 October 2026. If your child was born between 1 October 2020 and 30 September 2021 and is not registered yet, go to the assigned school now, because the legal duty does not end with the window. You register in person at the primary school your address is assigned to, and the Senate recommends bringing the child. There is no online alternative to the main appointment, although the application for a different school can be pre-filled online and brought printed and signed."
       },
       {
         "q": "How do I find out which Grundschule my address is assigned to?",
-        "a": "Berlin is divided into Einschulungsbereiche, catchment areas drawn by each Bezirk, and the one your flat sits in names the school. Your Bezirksschulamt writes to you with the name, and it is normally the nearest public Grundschule. The Senate publishes the boundaries as open geodata: measured from that data on 17 September 2026 there are 394 catchment areas containing 413 public primary schools, so 356 areas hold exactly one school, 28 hold two or three, and 10 hold none inside the boundary at all. The catchment map on this page draws all of them."
+        "a": "Berlin is divided into Einschulungsbereiche, catchment areas drawn by each Bezirk, and the one your flat sits in names the school. Your Bezirksschulamt writes to you with the name, and it is normally the nearest public Grundschule. The Senate publishes the boundaries as open geodata: measured from that data on 24 December 2026 there are 409 catchment areas containing 416 public primary schools, so 375 areas hold exactly one school, 20 hold two or three, and 14 hold none inside the boundary at all. The catchment map on this page draws all of them."
       },
       {
         "q": "What do I need to bring to the registration appointment?",
@@ -11992,15 +11992,15 @@
     "items": [
       {
         "q": "How much is a monthly transport ticket in Berlin?",
-        "a": "Checked on 17 September 2026, BVG's standard fares are: Deutschlandticket 63.00 euros, VBB Umweltkarte AB on a subscription 81.30 euros, Umweltkarte ABC on a subscription 103.30 euros, and the same Berlin AB Monatskarte bought month by month without a contract 113.00 euros. The Berlin-only ticket is therefore more expensive than the one valid on every local and regional service in Germany."
+        "a": "From 1 January 2027 the standard fares are: Deutschlandticket 66.80 euros, VBB Umweltkarte AB on a subscription 84.30 euros, Umweltkarte ABC on a subscription 107.10 euros, and the same Berlin AB Monatskarte bought month by month without a contract 117.20 euros. The Berlin-only ticket is therefore more expensive than the one valid on every local and regional service in Germany."
       },
       {
         "q": "Is the Deutschlandticket cheaper than the BVG Umweltkarte?",
-        "a": "Yes, by 18.30 euros a month against the AB subscription and by 50 euros a month against the contract-free Monatskarte. Over a year that is 219.60 and 600 euros. The Umweltkarte costs more because it is transferable and because it carries extra passengers in the evenings and at weekends, which the Deutschlandticket does not do at all."
+        "a": "Yes, by 17.50 euros a month against the AB subscription and by 50.40 euros a month against the contract-free Monatskarte. Over a year that is 210 and about 605 euros. The Umweltkarte costs more because it is transferable and because it carries extra passengers in the evenings and at weekends, which the Deutschlandticket does not do at all."
       },
       {
         "q": "How many rides do I need before a monthly ticket is worth it?",
-        "a": "A normal AB single ride is 4.00 euros, so the 63 euro Deutschlandticket pays for itself on your sixteenth ride of the month, which is eight return journeys. If you buy 4-Fahrten-Karten at 12.40 euros, each ride costs 3.10 and the crossing point moves to twenty-one rides. The 81.30 euro Umweltkarte AB needs twenty-one single rides, and the 113 euro contract-free version needs twenty-nine."
+        "a": "A normal AB single ride is 4.00 euros, so the 66.80 euro Deutschlandticket pays for itself on your seventeenth ride of the month, a little over eight return journeys. If you buy 4-Fahrten-Karten at 13.20 euros, each ride costs 3.30 and the crossing point moves to twenty-one rides. The 84.30 euro Umweltkarte AB needs twenty-two single rides, and the 117.20 euro contract-free version needs thirty."
       },
       {
         "q": "Can someone else use my Berlin monthly ticket?",
@@ -12012,19 +12012,19 @@
       },
       {
         "q": "Which ticket is better for a couple in Berlin?",
-        "a": "It depends on when you both travel. Two separate Deutschlandtickets cost 126 euros a month. If one of you travels in the daytime and the other mostly after work and at weekends, one transferable Umweltkarte AB at 81.30 euros can honestly cover both and saves 44.70 euros a month. If both of you commute during working hours you cannot share one card, and two Deutschlandtickets win by about 18 euros."
+        "a": "It depends on when you both travel. Two separate Deutschlandtickets cost 133.60 euros a month. If one of you travels in the daytime and the other mostly after work and at weekends, one transferable Umweltkarte AB at 84.30 euros can honestly cover both and saves 49.30 euros a month. If both of you commute during working hours you cannot share one card, and two Deutschlandtickets win by 17.50 euros per person."
       },
       {
         "q": "Does a Berlin AB monthly ticket cover BER airport or Potsdam?",
-        "a": "No. Both sit in zone C. A single extension ticket into zone C is 2.40 euros each way. Your monthly options are an Umweltkarte ABC at 103.30 euros, or the Deutschlandticket at 63 euros, which covers the airport trains, Potsdam and every RE and RB out of Berlin. The ABC card is only worth its extra 40.30 euros a month if you also need the transfer and evening-carriage rights."
+        "a": "No. Both sit in zone C. A single extension ticket into zone C is 2.50 euros each way. Your monthly options are an Umweltkarte ABC at 107.10 euros, or the Deutschlandticket at 66.80 euros, which covers the airport trains, Potsdam and every RE and RB out of Berlin. The ABC card is only worth its extra 40.30 euros a month if you also need the transfer and evening-carriage rights."
       },
       {
         "q": "Can I take my bike on a Berlin monthly ticket?",
-        "a": "Not on any of them. A Monatskarte Fahrrad costs 14.60 euros for Berlin AB and 18.20 for ABC, it is transferable, and it is only valid alongside a valid main ticket. Bikes travel in the marked carriages of the S-Bahn, U-Bahn and regional trains when there is space, staff decide when it is full, and bikes are not allowed on buses at all."
+        "a": "Not on any of them. A Monatskarte Fahrrad costs 15.10 euros for Berlin AB and 18.90 for ABC, it is transferable, and it is only valid alongside a valid main ticket. Bikes travel in the marked carriages of the S-Bahn, U-Bahn and regional trains when there is space, staff decide when it is full, and bikes are not allowed on buses at all."
       },
       {
         "q": "Are there cheaper monthly tickets in Berlin?",
-        "a": "Three worth checking. A Deutschlandticket Job through a participating employer costs at most 44.10 euros, which is 226.80 euros a year less than buying it yourself. Berlin-Ticket S costs 27.50 euros for Berlin AB for people receiving benefits, with a VBB-Kundenkarte Berlin S or a current Leistungsbescheid, and it is not transferable. Apprentices and students have their own subscription from 55.40 euros, and the Schülerticket Berlin AB is free for school pupils with a Schülerausweis I."
+        "a": "Three worth checking. A Deutschlandticket Job through a participating employer costs at most 46.76 euros, which is about 240 euros a year less than buying it yourself. Berlin-Ticket S costs 27.50 euros for Berlin AB for people receiving benefits, with a VBB-Kundenkarte Berlin S or a current Leistungsbescheid, and it is not transferable. Apprentices and students have their own subscription from 57.50 euros, and the Schülerticket Berlin AB is free for school pupils with a Schülerausweis I."
       },
       {
         "q": "How do I cancel a Berlin monthly ticket subscription?",
@@ -12160,7 +12160,7 @@
       },
       {
         "q": "What changes to Wohngeld in 2027?",
-        "a": "The federal cabinet approved a draft law on 6 July 2026 that would halve the permanent heating component, cancel the increase due in January 2027 and change the formula from 1 January 2027. Parliament still has to pass it. Under the draft, Wohngeld approved before 2027 runs on until the end of its approval period, and an application filed in 2026 keeps its December 2026 amount if the new rules would pay less."
+        "a": "Less than planned. The government wanted to halve the permanent heating component and change the formula, and parliament took both out in December 2026. What stays is that the increase due in January 2027 is cancelled, so the rent caps, the heating relief and the formula run on unchanged. Berlin stays in rent level IV. New from 1 January 2027: a claim under €15 a month is no longer paid, and for employees only the flat €1,230 counts as work costs. Wohngeld approved before 2027 runs on until the end of its approval period."
       },
       {
         "q": "How long does a Wohngeld application take in Berlin?",
@@ -12182,11 +12182,11 @@
       },
       {
         "q": "How many years back can I file a voluntary tax return?",
-        "a": "Four years. The 2022 return has to reach your tax office by 31 December 2026, 2023 by 31 December 2027, 2024 by the end of 2028 and 2025 by the end of 2029. After that the refund for that year is lost."
+        "a": "Four years. The 2022 return has to reach your tax office by 31 December 2026, 2023 by 31 December 2027, 2024 by the end of 2028, 2025 by the end of 2029 and 2026 by the end of 2030. After that the refund for that year is lost."
       },
       {
-        "q": "When was the 2025 tax return due?",
-        "a": "If you had to file and did it yourself, the 2025 return was due on 31 July 2026. A late mandatory return can cost a surcharge. Voluntary returns are not bound by that date."
+        "q": "When is the 2026 tax return due?",
+        "a": "If you have to file and do it yourself, the 2026 return is due on 2 August 2027, because 31 July is a Saturday. The 2025 return was due on 31 July 2026. A late mandatory return can cost a surcharge. Voluntary returns are not bound by that date."
       },
       {
         "q": "How much is the commuting allowance worth in Berlin?",
@@ -12220,7 +12220,7 @@
       },
       {
         "q": "How much does Vattenfall's default tariff cost in Berlin?",
-        "a": "Since 1 April 2026 the Basis tariff costs 37.93 cents per kWh and €13.40 a month, gross. That is €160.80 a year in base price before any consumption. A one-person flat using 1,200 kWh pays about €616 a year, a two-person flat on 1,900 kWh about €881."
+        "a": "From 1 February 2027 the Basis tariff costs 42.44 cents per kWh and €13.40 a month, gross. Until then it is 37.93 cents. That is €160.80 a year in base price before any consumption. A one-person flat using 1,200 kWh then pays about €670 a year, a two-person flat on 1,900 kWh about €967. The electricity tax cut for 2027, about 2.32 cents per kWh, comes off on the yearly bill."
       },
       {
         "q": "How much electricity does a Berlin flat use in a year?",
@@ -12244,7 +12244,7 @@
       },
       {
         "q": "Why are the cheapest offers so close together?",
-        "a": "Grid charges, levies and taxes are the same for every supplier. Stromnetz Berlin, owned by the city, charges households 8.88 cents per kWh in 2026, down from 11.86. Suppliers only compete on the energy price and their margin."
+        "a": "Grid charges, levies and taxes are the same for every supplier. Stromnetz Berlin, owned by the city, charged households 8.88 cents per kWh in 2026, and its provisional price for 2027 is 9.73 cents. Suppliers only compete on the energy price and their margin."
       }
     ]
   },
@@ -12330,7 +12330,7 @@
       },
       {
         "q": "How does the Bonusheft work?",
-        "a": "Your dentist stamps it at each check-up. With a check-up in each of the five calendar years before a treatment starts, the fixed subsidy for crowns, bridges and dentures rises from 60% to 70%. With ten unbroken years it rises to 75%."
+        "a": "Your dentist stamps it at each check-up. With a check-up in each of the five calendar years before a treatment starts, the fixed subsidy for crowns, bridges and dentures rises from 50% to 60%. With ten unbroken years it rises to 65%. These are the rates from 1 January 2027; before that they were 60%, 70% and 75%."
       },
       {
         "q": "Does a missing check-up in 2020 break my Bonusheft?",
@@ -12338,11 +12338,11 @@
       },
       {
         "q": "What if I missed one year?",
-        "a": "For the 70% level you need all five of the last calendar years. For 75%, your Krankenkasse may still grant it with exactly one missed year in ten if your teeth show regular care, but it is a discretionary decision and you have to ask."
+        "a": "For the first bonus you need all five of the last calendar years. Your Krankenkasse may still grant the highest bonus with exactly one missed year in ten if you have a good reason, but it is a discretionary decision and you have to ask."
       },
       {
-        "q": "How much does the Krankenkasse pay for a crown in 2026?",
-        "a": "For a crown on a badly damaged back tooth, €239.03 at the base rate, €278.87 with the five-year bonus and €298.79 with the ten-year bonus. The amount is fixed, so a more expensive crown leaves you with a bigger share."
+        "q": "How much does the Krankenkasse pay for a crown?",
+        "a": "From 1 January 2027, for a crown on a badly damaged back tooth: €206.02 at the base rate, €247.22 with the five-year bonus and €267.82 with the ten-year bonus. The amount is fixed, so a more expensive crown leaves you with a bigger share."
       },
       {
         "q": "I lost my Bonusheft. What now?",
@@ -12439,8 +12439,8 @@
         "a": "Only for a new illness. For one and the same illness a fresh six weeks opens only if you were free of that illness for at least six months before the new incapacity, or if twelve months have passed since the first day you were off with it. Between those dates every day off with that illness comes out of the same 42 calendar days. A different diagnosis has its own 42 days once the first entitlement is finished."
       },
       {
-        "q": "How much is Krankengeld in 2026?",
-        "a": "Krankengeld is 70 percent of your gross pay, capped at 90 percent of your net, and capped again by the contribution ceiling of 5,812.50 euros a month. That gives a maximum of 135.63 euros a day, or 4,068.90 euros for a 30-day month before deductions. Your own share of pension, unemployment and long-term care contributions comes off that, roughly 12.4 percent, so the highest amount that actually lands is around 3,560 euros a month. No health insurance contribution is charged on Krankengeld."
+        "q": "How much is Krankengeld?",
+        "a": "Krankengeld is 70 percent of your gross pay, capped at 90 percent of your net, and capped again by the contribution ceiling of 6,375 euros a month from January 2027. That gives a maximum of 148.75 euros a day, or 4,462.50 euros for a 30-day month before deductions (135.63 a day in 2026). Your own share of pension, unemployment and long-term care contributions comes off that, roughly 12.4 percent, so the highest amount that actually lands is around 3,910 euros a month. No health insurance contribution is charged on Krankengeld."
       },
       {
         "q": "How long does Krankengeld last?",
@@ -12448,15 +12448,15 @@
       },
       {
         "q": "Can I get a sick note by telephone in Germany?",
-        "a": "Yes, for up to five calendar days, as long as the practice already knows you from an earlier treatment, the illness has no severe symptoms and a video consultation is not the better route. A follow-up certificate by telephone only works when the first one was issued in person. The coalition agreed in July 2026 to abolish the telephone route and to require a certificate from the first day, but no law had been passed when this page was last checked, so the current rules still apply."
+        "a": "Yes, for up to five calendar days, as long as the practice already knows you from an earlier treatment, the illness has no severe symptoms and a video consultation is not the better route. A follow-up certificate by telephone only works when the first one was issued in person. The coalition agreed in July 2026 to abolish the telephone route and to require a certificate from the first day, but by 24 December 2026 no law had been passed, so the current rules still apply."
       },
       {
         "q": "Where can I get a sick note in Berlin at the weekend?",
         "a": "Call 116117, the patient service of the Kassenarztliche Vereinigung Berlin. It is free for everyone in statutory insurance, it runs round the clock, and it covers both the Arztlicher Bereitschaftsdienst and the appointment service. The Bereitschaftspraxen reached through that number can issue a certificate, and a doctor may establish incapacity on any calendar day, Sundays and public holidays included."
       },
       {
-        "q": "How many days can I take off for a sick child in 2026?",
-        "a": "In calendar year 2026 the entitlement is 15 working days per child per parent, capped at 35 days per parent across all children, and 30 per child for single parents, capped at 70. The payment is 90 percent of the net pay you lose and your employer owes you unpaid release from work for those days. From 1 January 2027 the figures fall back to 10 and 20 working days per child, capped at 25 and 50, unless the law is extended again."
+        "q": "How many days can I take off for a sick child?",
+        "a": "From 1 January 2027 the entitlement is 10 working days per child per parent, capped at 25 days per parent across all children, and 20 per child for single parents, capped at 50. The payment is 90 percent of the net pay you lose and your employer owes you unpaid release from work for those days. In 2026 the figures were higher for one year: 15 and 30 working days per child, capped at 35 and 70."
       },
       {
         "q": "What happens if I fall ill during my annual leave?",
@@ -12622,19 +12622,19 @@
       },
       {
         "q": "What time do the cranes fly in at Linum?",
-        "a": "They fly in to roost as the light goes. The local association's rule of thumb is from about **17:00 before the clocks change on 25 October** and from about **16:00 after**, with birds arriving until it is dark. Sunset at Linum is 18:42 on 3 October, 18:10 on 17 October and 16:28 on 7 November."
+        "a": "They fly in to roost as the light goes. The local association's rule of thumb is from about **17:00 before the clocks change on the last Sunday of October** and from about **16:00 after**, with birds arriving until it is dark. Sunset at Linum is 18:42 on 3 October, 18:10 on 17 October and 16:28 on 7 November."
       },
       {
         "q": "Can I get to Linum by public transport at the weekend?",
-        "a": "Not by bus this season. The VBB timetable shows no bus to Linum on Saturdays, Sundays or public holidays, and the weekend crane bus of earlier years is not running. The practical option is the train to **Kremmen** and an 11 km bike ride. Trains leave Kremmen for Hennigsdorf twice an hour until 22:56."
+        "a": "Not by bus in the 2026 season. The VBB timetable showed no bus to Linum on Saturdays, Sundays or public holidays, and the weekend crane bus of earlier years was not running. The practical option is the train to **Kremmen** and an 11 km bike ride. Trains leave Kremmen for Hennigsdorf twice an hour until 22:56."
       },
       {
         "q": "How do I get to Linum by bus on a weekday?",
-        "a": "Take the RE8 from Berlin Hauptbahnhof to Nauen and bus 758 to Linum, Küsterstege. The 14:25 from Hauptbahnhof arrives at 15:30. The last direct bus back leaves at **18:24**, at Hauptbahnhof at 19:35. Before 25 October that is before it is dark, so take the **19:30** via Fehrbellin and Neuruppin instead, at Hauptbahnhof at 21:49."
+        "a": "Take the RE8 from Berlin Hauptbahnhof to Nauen and bus 758 to Linum, Küsterstege. The 14:25 from Hauptbahnhof arrives at 15:30. The last direct bus back leaves at **18:24**, at Hauptbahnhof at 19:35. Before the clock change that is before it is dark, so take the **19:30** via Fehrbellin and Neuruppin instead, at Hauptbahnhof at 21:49."
       },
       {
         "q": "Does the Deutschlandticket cover the trip to Linum?",
-        "a": "Yes, for you. It covers the regional trains, the S-Bahn and the buses. It does not cover a bike: a VBB single bike ticket for the whole network costs **€4.60** each way, or €7.50 for 24 hours."
+        "a": "Yes, for you. It covers the regional trains, the S-Bahn and the buses. It does not cover a bike: a VBB single bike ticket for the whole network costs **€4.80** each way, or €7.80 for 24 hours, from 1 January 2027."
       },
       {
         "q": "Where is the best place to watch the cranes at Linum?",
@@ -12642,7 +12642,7 @@
       },
       {
         "q": "Are there guided crane tours at Linum?",
-        "a": "Yes. NABU's Storchenschmiede at Nauener Straße 54 runs evening fly-in tours of about 90 minutes for **€10** (€8 reduced) and morning tours for €12, with booking required. In the crane season, 18 September to 1 November, the exhibition is open Friday to Sunday from 11:00 until an hour after sunset."
+        "a": "Yes. NABU's Storchenschmiede at Nauener Straße 54 runs evening fly-in tours of about 90 minutes for **€10** (€8 reduced) and morning tours for €12, with booking required. In the 2026 crane season, 18 September to 1 November, the exhibition was open Friday to Sunday from 11:00 until an hour after sunset."
       }
     ]
   },
@@ -13040,7 +13040,7 @@
       },
       {
         "q": "Does the Deutschlandticket cover the trip to the thermal baths?",
-        "a": "Yes. **All six routes use regional trains and buses**, so a Deutschlandticket at €63 a month covers every leg. Without one, the Brandenburg-Berlin-Ticket costs €36.50 and covers up to five adults for the whole Saturday."
+        "a": "Yes. **All six routes use regional trains and buses**, so a Deutschlandticket at €66.80 a month from January 2027 covers every leg. Without one, the Brandenburg-Berlin-Ticket costs €37.90 (€36.50 until 31 December 2026) and covers up to five adults for the whole Saturday."
       }
     ]
   },
@@ -13360,7 +13360,7 @@
       },
       {
         "q": "Which churches in Berlin are free to visit?",
-        "a": "In the centre, **St. Marienkirche, St. Hedwig's Cathedral, the Friedrichswerdersche Kirche and the Parochialkirche** are free, and so is the new church of the **Kaiser Wilhelm Memorial Church** at Breitscheidplatz. The Berliner Dom (EUR 15) and the Nikolaikirche museum (EUR 7) charge entry."
+        "a": "In the centre, **St. Marienkirche, St. Hedwig's Cathedral and the Parochialkirche** are free, and so is the new church of the **Kaiser Wilhelm Memorial Church** at Breitscheidplatz. The Berliner Dom (EUR 15), the Nikolaikirche museum (EUR 7) and the Friedrichswerdersche Kirche (EUR 6) charge entry."
       },
       {
         "q": "What are the Berliner Dom opening hours?",
@@ -13368,7 +13368,7 @@
       },
       {
         "q": "Can I visit Berlin churches on a Sunday?",
-        "a": "Yes, but not in the morning. Services come first: the Berliner Dom opens to visitors at 12:00 and St. Hedwig's Cathedral at 13:00, and the Parochialkirche stays shut. **St. Marienkirche opens at 10:00**, which makes it the best Sunday start."
+        "a": "Yes, but not in the morning. Services come first: the Berliner Dom opens to visitors at 12:00 and St. Hedwig's Cathedral at 13:00, and the Parochialkirche stays shut. **St. Marienkirche opens at 11:00**, which makes it the best Sunday start."
       },
       {
         "q": "Is the Kaiser Wilhelm Memorial Church open?",
@@ -13492,11 +13492,11 @@
       },
       {
         "q": "How much do photography museums in Berlin cost?",
-        "a": "Fotografiska and C/O Berlin charge **15 euros**, the Museum für Fotografie **12 euros**, and Camera Work is free. C/O Berlin is free up to and including age 18 and the Museum für Fotografie under 18. Prices checked on 11 October 2026."
+        "a": "Fotografiska and C/O Berlin charge **15 euros**, the Museum für Fotografie **12 euros**, and Camera Work is free. C/O Berlin is free up to and including age 18 and the Museum für Fotografie under 18. Prices checked on 24 December 2026."
       },
       {
-        "q": "Is the Helmut Newton Foundation open in November?",
-        "a": "Until 15 November. The Museum für Fotografie, which houses the foundation, is **closed from 16 November to 2 December 2026** for building work, and new Newton shows open in early December."
+        "q": "When is the Helmut Newton Foundation open?",
+        "a": "Tuesday to Sunday from 11:00 to 19:00, and until 20:00 on Thursdays. The Museum für Fotografie, which houses the foundation, is **closed on Mondays**. Helmut Newton's Early Books is on show until 16 May 2027."
       },
       {
         "q": "Can I combine C/O Berlin and the Museum für Fotografie?",
@@ -13548,15 +13548,15 @@
       },
       {
         "q": "Which day is best for Museum Island?",
-        "a": "**Thursday**, because the Bode-Museum stays open until 20:00. Any day from Tuesday to Sunday works; Monday never does. Pick two museums, for example the **Neues Museum** and the **Alte Nationalgalerie**, both open 10:00 to 18:00."
+        "a": "**Any day from Tuesday to Sunday.** All the museums on the island are closed on Mondays. Start at 10:00, because they close at 17:00 or 18:00. Pick two museums, for example the **Neues Museum** and the **Alte Nationalgalerie**, both open 10:00 to 18:00."
       },
       {
         "q": "When is the free lunch concert at the Berlin Philharmonie?",
         "a": "Every **Wednesday at 13:00** from September to June. Entry is free with a chip handed out at the door, first come, first served, so arrive around 12:15."
       },
       {
-        "q": "Can I visit the Reichstag dome in October 2026?",
-        "a": "Yes, except from **19 to 30 October 2026**, when the Bundestag closes the dome for cleaning; the roof terrace stays open. Registration in advance with ID is required, and the last entry is at 21:45."
+        "q": "When is the Reichstag dome closed?",
+        "a": "In 2027 the Bundestag closes the dome for maintenance from **29 March to 2 April, 19 to 23 April, 19 to 23 July and 16 August to 19 November**; the roof terrace stays open. Registration in advance with ID is required, and the last entry is at 21:45."
       },
       {
         "q": "What are the best day trips for a week in Berlin?",
@@ -13668,11 +13668,11 @@
     "items": [
       {
         "q": "How long does it take to get from Berlin to Dessau?",
-        "a": "Until 20 November 2026 about **2 hours 10 minutes** from Berlin Hauptbahnhof, with the RE3 to Lutherstadt Wittenberg and the RB51 to Dessau, because the RE7 is replaced by buses between Bad Belzig and Dessau. From 21 November the RE7 runs from Berlin-Charlottenburg to Dessau in about 1 hour 30 minutes."
+        "a": "About **1 hour 37 minutes** from Berlin Hauptbahnhof with the direct **RE7**. It leaves at 16 minutes past every hour and reaches Dessau at 53 minutes past the next hour. The way back takes just as long, with a train at 5 past every hour until 22:05. Times checked on 24 December 2026."
       },
       {
         "q": "Is the Deutschlandticket valid for a Dessau day trip?",
-        "a": "Yes. The **Deutschlandticket** covers the RE3, RB51 and RE7. The Quer-durchs-Land-Ticket also works on regional trains, but on weekdays only from 09:00. The Brandenburg-Berlin-Ticket does not reach Dessau, and an ICE needs a normal DB ticket."
+        "a": "Yes. The **Deutschlandticket** covers the RE7 all the way. The **Brandenburg-Berlin-Ticket** works on the RE7 to Dessau too: 37.90 euros for up to five people from 1 January 2027, on weekdays from 09:00. An ICE needs a normal DB ticket."
       },
       {
         "q": "Is the Bauhaus Dessau open on Mondays?",
@@ -13688,7 +13688,7 @@
       },
       {
         "q": "Can I see the Bauhaus Dessau in one day from Berlin?",
-        "a": "Yes, if you arrive by about 10:00 and go Tuesday to Friday. Start at the Bauhaus Building, walk 10 minutes to the Masters' Houses, then cross to the museum east of the station. The 18:10 RB51 gets you back to Berlin Hauptbahnhof at 20:20."
+        "a": "Yes, if you arrive by about 10:00 and go Tuesday to Friday. Start at the Bauhaus Building, walk 10 minutes to the Masters' Houses, then cross to the museum east of the station. The 18:05 RE7 gets you back to Berlin Hauptbahnhof at 19:43."
       }
     ]
   },
@@ -13736,11 +13736,11 @@
     "items": [
       {
         "q": "How do I get from Berlin to Beelitz-Heilstätten?",
-        "a": "Take the **RE7** to Beelitz-Heilstätten station; the park entrance is a five-minute walk. Until **12 December 2026** the RE7 starts at **Berlin-Charlottenburg**, so take the S-Bahn there first. From Hauptbahnhof the trip takes about 50 minutes."
+        "a": "Take the **RE7** to Beelitz-Heilstätten station; the park entrance is a five-minute walk. It runs direct from **Berlin Hauptbahnhof** once an hour, at 16 minutes past, and takes about 42 minutes."
       },
       {
-        "q": "Is Beelitz-Heilstätten open in November?",
-        "a": "Partly. It is open daily **10:00 to 16:00 from 2 to 15 November** and on 21 and 22 November, but **closed from 16 to 20 and from 23 to 26 November**. From **27 November** it opens only in the evening for the ZEITREISE light trail."
+        "q": "Is Beelitz-Heilstätten open in winter?",
+        "a": "Partly. Until **3 January 2027** it opens only in the evening for the ZEITREISE light trail. It is **closed from 11 to 29 January**. Daytime visits return on **30 January**, 10:00 to 16:00, daily from 1 to 7 February and at weekends after that."
       },
       {
         "q": "Can you go inside the buildings at Beelitz-Heilstätten?",
@@ -13752,15 +13752,15 @@
       },
       {
         "q": "How much does the Beelitz-Heilstätten treetop walk cost?",
-        "a": "**17 euros** for adults until the end of October, 12 euros for ages 7 to 17, free under 7. From November the **winter tariff** is 13.50 euros for adults and 10 euros for children. The ZEITREISE evening trail is **19 euros online** or 23 euros at the door."
+        "a": "**17 euros** for adults from March to October, 12 euros for ages 7 to 17, free under 7. From November to February the **winter tariff** is 13.50 euros for adults and 10 euros for children. The ZEITREISE evening trail is **19 euros online** or 23 euros at the door."
       },
       {
         "q": "Does the Berlin ABC ticket cover Beelitz-Heilstätten?",
-        "a": "No. Beelitz-Heilstätten is outside the Berlin ABC zone. A VBB single from Berlin costs **6.30 euros** each way and a 24-hour ticket 12 euros; the **Deutschlandticket** covers the whole trip."
+        "a": "No. Beelitz-Heilstätten is outside the Berlin ABC zone. A VBB single from Berlin costs **6.30 euros** each way and a 24-hour ticket 12 euros, from 1 January 2027 6.50 and 12.40 euros; the **Deutschlandticket** covers the whole trip."
       },
       {
         "q": "What is ZEITREISE at Beelitz-Heilstätten?",
-        "a": "An evening **light and sound trail** of about 90 minutes through the park, some of the old buildings and up onto the treetop walk, starting **27 November 2026**. Entry is from 16:00 in timed slots, and slots are limited, so book online."
+        "a": "An evening **light and sound trail** of about 90 minutes through the park, some of the old buildings and up onto the treetop walk, open until **3 January 2027**. Entry is from 16:00 in timed slots, and slots are limited, so book online."
       },
       {
         "q": "Are dogs allowed at Beelitz-Heilstätten?",
@@ -13778,11 +13778,11 @@
       },
       {
         "q": "Do regional trains run on the Stadtbahn again?",
-        "a": "Yes. The works between Charlottenburg and Ostbahnhof end on **12 December 2026**, and from the 13th the **RE1 and RE7** cross the centre again. The RB23 is the exception: it runs only between Golm and Potsdam-Griebnitzsee throughout 2027."
+        "a": "Yes. The works between Charlottenburg and Ostbahnhof ended on **12 December 2026**, and since the 13th the **RE1 and RE7** have crossed the centre again. The RB23 is the exception: it runs only between Golm and Potsdam-Griebnitzsee throughout 2027."
       },
       {
         "q": "Which lines get more trains in December?",
-        "a": "The **RE3** runs hourly every day from Stralsund to Lutherstadt Wittenberg, the **RE5** runs hourly along its whole line with the last Berlin to Neustrelitz trains until 23:00 every day, and the new **RE9** runs between Angermünde and Berlin Hbf."
+        "a": "The **RE3** runs hourly every day from Stralsund to Lutherstadt Wittenberg, the **RE5** runs hourly along its whole line (except between Neustrelitz and Rostock from 6 February to 14 May 2027) with the last Berlin to Neustrelitz trains until 23:00 every day, and the new **RE9** runs between Angermünde and Berlin Hbf."
       },
       {
         "q": "What changes on the S1 and S5?",
@@ -13808,19 +13808,19 @@
     "items": [
       {
         "q": "What is the first train to BER Airport?",
-        "a": "On a weekday morning the **FEX leaves Berlin Hauptbahnhof at 03:06** and arrives at 03:29. The first weekday **S9 leaves Alexanderplatz at 03:26** and arrives at 04:06. On Saturday and Sunday mornings the S9 runs through the night."
+        "a": "The **FEX runs all night**: it leaves Berlin Hauptbahnhof at **02:52** (at the airport 03:14), **03:22** and **03:52**, then every 15 minutes from 04:07. The first weekday **S9 leaves Alexanderplatz at 03:05** and arrives at 03:45. On Saturday and Sunday mornings the S9 runs through the night."
       },
       {
         "q": "Do trains run to BER all night?",
-        "a": "Partly. The **FEX** runs on a thin night pattern, and on **Friday and Saturday nights** the S-Bahn and U-Bahn run all night. On other nights, **night buses** fill the gap: the **N7** via Hermannplatz and Rudow, the **N60** from Alexanderplatz and, on weekdays, the **N7X** from Zoologischer Garten."
+        "a": "Yes, the **FEX** does, every night from Hauptbahnhof via Potsdamer Platz and Südkreuz, with longer gaps before 03:00. On **Friday and Saturday nights** the S-Bahn and U-Bahn run all night too. On other nights, **night buses** fill the gap: the **N7** via Hermannplatz and Rudow, the **N60** from Alexanderplatz and, on weekdays, the **N7X** from Zoologischer Garten."
       },
       {
         "q": "When should I leave Berlin for a 6:00 flight from BER?",
-        "a": "Aim to be in **Terminal 1 around 4:00**, two hours before a simple Schengen flight with hand luggage. From Hauptbahnhof that is the **03:36 FEX**; from Alexanderplatz the **03:26 S9** gets you there at 04:06 on a weekday. Allow more time with a checked bag or a non-Schengen flight."
+        "a": "Aim to be in **Terminal 1 around 4:00**, two hours before a simple Schengen flight with hand luggage. From Hauptbahnhof that is the **03:22 FEX**, in at 03:45; from Alexanderplatz the **03:26 S9** gets you there at 04:06 on a weekday. Allow more time with a checked bag or a non-Schengen flight."
       },
       {
         "q": "How do I get to BER early from Kreuzberg or Neukölln?",
-        "a": "On a weekday, **no trip without a bus reaches the airport before about 4:40**. For an earlier arrival, take the **N8 to Hermannplatz and the N7** to the airport, about 45 minutes, or night buses to a FEX station. With a large suitcase or before a 6:30 flight, a taxi is the calmer choice."
+        "a": "On a weekday, **no trip without a bus reaches the airport before 4:45**. For an earlier arrival, take the **N8 to Hermannplatz and the N7** to the airport, about 45 minutes, or night buses to a FEX station. With a large suitcase or before a 6:30 flight, a taxi is the calmer choice."
       },
       {
         "q": "How much is a taxi to BER at night?",
@@ -14046,7 +14046,7 @@
       },
       {
         "q": "How many emergency lighthouses does Berlin have?",
-        "a": "On the list I checked on 29 October 2026: **56 lighthouses, of which 25 are marked ready** to open and 31 are still in planning, plus **17 information points**, all in Reinickendorf."
+        "a": "On the list I checked on 24 December 2026: **57 lighthouses, of which 25 are marked ready** to open and 32 are still in planning, plus **17 information points**, all in Reinickendorf."
       },
       {
         "q": "How long did the Berlin power cut in January 2026 last?",

@@ -88,7 +88,7 @@
     <div class="lz-row" role="group" aria-label="Ticket and train choice">
       <span class="lz-label">How are you travelling?</span>
       <button type="button" class="lz-ticket" id="mode-ice" aria-pressed="true">ICE / IC fast train<small>about 1h 10m each way</small></button>
-      <button type="button" class="lz-ticket" id="mode-dt" aria-pressed="false">Deutschlandticket<small>regional, about 3h each way</small></button>
+      <button type="button" class="lz-ticket" id="mode-dt" aria-pressed="false">Deutschlandticket<small>regional, about 2h 25m each way</small></button>
     </div>
     <div class="lz-row" role="group" aria-label="Day of the week" id="day-row">
       <span class="lz-label">Which day?</span>
@@ -133,7 +133,7 @@
   var DAY_START = 420, DAY_END = 1320; // 07:00 - 22:00 ribbon scale
   var MODES = {
     ice: { travel: 70, label: 'ICE / IC' },
-    dt: { travel: 175, label: 'Deutschlandticket regional' }
+    dt: { travel: 145, label: 'Deutschlandticket regional' }
   };
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var state = { mode: 'ice', day: (new Date().getDay() + 6) % 7, dep: 540, ret: 1200 };
@@ -227,14 +227,14 @@
     var advice;
     if (windowMin <= 0) {
       advice = state.mode === 'dt'
-        ? '<b>The regional route needs a real day.</b> With about three hours of travel each way, leave Berlin by 08:00 or take the fast train instead.'
+        ? '<b>The regional route needs a real day.</b> With about two and a half hours of travel each way, take the RE7 at 08:16 or the fast train instead.'
         : '<b>Open the window.</b> Even the fast train needs a few hours in the middle to be worth it.';
-    } else if (state.mode === 'dt' && state.dep > 480) {
+    } else if (state.mode === 'dt' && state.dep > 500) {
       var museumFits = fits.some(function (f) { return f.b.key === 'gdr'; });
       advice = '<b>On the Deutschlandticket, mornings decide the day.</b> ' + (!drops.length ? 'This window still takes the whole classic day. '
         : museumFits ? 'The centre and one museum still fit. Move the first slider earlier if you want more. '
         : 'This window has no room for a museum. Move the first slider earlier, or accept a churches-and-Markt day. ')
-        + (state.day === 0 && museumFits ? 'On Mondays the free GDR museum is closed, so I have swapped in the Runde Ecke. ' : '') + 'The direct S2 from Wittenberg ended in December 2026. Take the S8 to Bitterfeld and change there for the S2 to Leipzig.';
+        + (state.day === 0 && museumFits ? 'On Mondays the free GDR museum is closed, so I have swapped in the Runde Ecke. ' : '') + 'Take the RE7 to Dessau and change there for the RE13 to Leipzig, every hour. The direct S2 from Wittenberg ended in December 2026.';
     } else if (state.day === 0) {
       advice = '<b>Monday plan:</b> the free GDR museum, the Bach Museum and the art museum are closed, so I have swapped in the Runde Ecke, which opens daily. If museums are your priority, drag the day chip to any other day.';
     } else if (windowMin >= 395) {
