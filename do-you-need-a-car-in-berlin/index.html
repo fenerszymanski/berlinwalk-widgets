@@ -160,7 +160,7 @@
     <div class="meters" id="meters"></div>
 
     <div class="note" id="note"></div>
-    <p class="calc-note">Illustrative comparison only. Car estimate uses €50 per travel day plus assumed parking and excludes fuel, insurance extras and fees. Transit uses current 2026 <a href="https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/24h-tickets/24h-ticket" target="_blank" rel="noopener">BVG AB 24-hour (€11.20)</a> and <a href="https://www.bvg.de/en/subscriptions-and-tickets/subscriptions/deutschland-ticket" target="_blank" rel="noopener">Deutschlandticket (€63)</a> prices. The Deutschlandticket is personal, subscription-based and tied to a calendar month, so check your dates and cancellation terms.</p>
+    <p class="calc-note">Illustrative comparison only. Car estimate uses €50 per travel day plus assumed parking and excludes fuel, insurance extras and fees. Transit uses the <a href="https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/24h-tickets/24h-ticket" target="_blank" rel="noopener">BVG AB 24-hour ticket</a> at €11.50 from 1 January 2027 (€11.20 before) and the <a href="https://www.bvg.de/en/subscriptions-and-tickets/subscriptions/deutschland-ticket" target="_blank" rel="noopener">Deutschlandticket</a> at €66.80 per month from 1 January 2027 (€63 before). The Deutschlandticket is personal, subscription-based and tied to a calendar month, so check your dates and cancellation terms.</p>
 
     <div class="foot">
       <details class="credits">
@@ -204,14 +204,16 @@
   function compute(){
     var n=state.nights;
     var travelDays=n+1;
-    // Illustrative car assumptions; transit uses official 2026 prices.
+    // Illustrative car assumptions; transit uses official 2026/2027 prices.
+    var is2027 = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00');
     var parkPerDay = state.base==='inside' ? 24 : 8;
     var rentalPerDay = 50;
     var carWeek = rentalPerDay*travelDays + parkPerDay*travelDays;
-    var abDay = 11.20;
+    var abDay = is2027 ? 11.50 : 11.20;
+    var dTicket = is2027 ? 66.80 : 63;
     var dayTicketTotal = abDay*travelDays;
-    var useDeutschland = dayTicketTotal>63;
-    var trWeek = useDeutschland ? 63 : dayTicketTotal;
+    var useDeutschland = dayTicketTotal>dTicket;
+    var trWeek = useDeutschland ? dTicket : dayTicketTotal;
     var trLabel = useDeutschland ? 'Deutschlandticket, if one calendar month fits' : travelDays+' AB 24-hour ticket'+(travelDays===1?'':'s');
 
     // need-a-car score

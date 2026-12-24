@@ -95,9 +95,9 @@
   var state = { duration: 'hop', type: 'any', where: 'central' };
 
   var OPTS = {
-    efree:   { name: 'Free-floating e-bike', price: '~1 EUR unlock + per-minute', line: 'Bolt, Dott or Lime. Unlock by app, leave it anywhere.' },
-    nextbike:{ name: 'Nextbike day pass',    price: '~1 EUR / 15 min, cheaper day passes', line: 'Station network of simple pedal bikes, best value classic ride.' },
-    dayrent: { name: 'Day rental',           price: 'Donkey ~12 EUR/day or shop ~10-15 EUR', line: 'Donkey Republic pass or a bike shop: grab it once, ride all day.' },
+    efree:   { name: 'Free-floating e-bike', price: '~1 EUR unlock + per-minute', line: 'Bolt, Lime or Voi. Unlock by app, park in a permitted zone or bay.' },
+    nextbike:{ name: 'Nextbike',             price: 'Classic bikes: 1.50 EUR / 15 min (max 19 EUR/24 h), passes from 2.39 EUR for 30 min in 24 h', line: 'Station network of simple pedal bikes, best value classic ride.' },
+    dayrent: { name: 'Day rental',           price: 'Bike shop ~10-15 EUR/day', line: 'Local bike shop rental: grab it once, ride all day.' },
     swap:    { name: 'Swapfiets subscription', price: 'Fixed monthly fee, repairs included', line: 'Your own bike for as long as you stay.' }
   };
 
@@ -125,7 +125,7 @@
     if (key === 'nextbike') {
       return state.where === 'out'
         ? 'Watch-out: ending outside the S-Bahn ring away from a station adds ~20 EUR.'
-        : 'Watch-out: inside the ring you can end at a normal kerb; outside it, use a station.';
+        : 'Watch-out: returns are free at stations and in unshaded streets or zones. You pay 1 EUR in the yellow zone and at least 20 EUR outside zones away from a station.';
     }
     if (key === 'efree') return 'Watch-out: great for short hops, pricey once you ride past 15-20 min.';
     if (key === 'dayrent') return 'Watch-out: fixed for the day, so plan to keep it out and about.';

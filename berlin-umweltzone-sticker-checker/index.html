@@ -534,7 +534,7 @@
           ['Use rail for the center', 'Park near a useful station and ride in when your day is mostly central sightseeing.']
         ];
         tour = 'Ride in for the tour';
-      } else if (electric && ['unchecked', 'delivery'].includes(state.sticker)) {
+      } else if (electric && ['missing', 'unchecked', 'delivery'].includes(state.sticker)) {
         mode = 'check';
         badge = 'EV';
         title = 'Check the electric vehicle exemption before driving in';
@@ -552,7 +552,7 @@
         text = 'The sticker question is not solved, and your plan points toward the low-emission zone. Park outside, ask the rental desk, or switch to public transport before entering.';
         moves = [
           ['Stay outside the Ring', 'Use a station-side car park, P+R option, taxi or public transport until the sticker is solved.'],
-          ['If it is your own foreign car, order early', 'LABO says delivery outside Germany can take about 7 to 14 days, so today is too late for a calm arrival.'],
+          ['If it is your own foreign car, order early', 'It takes 3 to 4 weeks on average to get your sticker by post. LABO recommends ordering about 3 weeks ahead from abroad.'],
           ['Move the car problem away from sightseeing', 'Central Berlin is easier once the sticker, luggage and parking are not all happening at the same time.']
         ];
         tour = 'Arrive without the car';

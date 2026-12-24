@@ -377,7 +377,7 @@
         pill: 'Best for antiques',
         summary: 'The stronger pick for antiques, older objects and a calmer west-side weekend route near Tiergarten.',
         day: 'Saturday + Sunday',
-        hours: '10:00-17:00',
+        hours: '09:00-17:00 in summer, 09:00-16:00 in winter',
         area: 'Tiergarten',
         map: 'https://www.google.com/maps/search/?api=1&query=Flohmarkt%20Stra%C3%9Fe%20des%2017.%20Juni%20Berlin',
         steps: ['Use S Tiergarten as the anchor.', 'Expect more professional sellers.', 'Pair it with Tiergarten or Zoo.']
@@ -430,11 +430,11 @@
       var area = document.getElementById('bw-area').value;
       var energy = document.getElementById('bw-energy').value;
       if (day === 'weekday') return markets.fallback;
+      if (day === 'saturday') return (goal === 'central' || energy === 'quick' || energy === 'quiet') ? markets.bode : markets.seventeen;
       if (goal === 'central') return markets.bode;
       if (goal === 'antiques') return markets.seventeen;
       if (goal === 'brunch') return markets.boxi;
       if (goal === 'creative') return area === 'neukoelln' ? markets.raw : markets.boxi;
-      if (day === 'saturday') return energy === 'quick' ? markets.bode : markets.seventeen;
       if (area === 'friedrichshain') return markets.boxi;
       if (area === 'west') return markets.seventeen;
       if (energy === 'quiet') return markets.bode;

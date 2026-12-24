@@ -163,7 +163,7 @@
     if(currentStep===0){
       html='<fieldset><legend>Which door are you walking out of?</legend><div class="ml-opts">'+
         DATA.exits.map(function(e){return opt('exit',e.id,e.label,state.exit===e.id);}).join('')+
-        '</div><p class="ml-hint">The Pergamonmuseum is closed for renovation until 2027, so it is not on the list.</p></fieldset>';
+        '</div><p class="ml-hint">The Pergamonmuseum reopens in part on 4 June 2027, so it is not on the list until then.</p></fieldset>';
     } else if(currentStep===1){
       html='<fieldset><legend>Which day is it?</legend><div class="ml-opts">'+
         DAYS.map(function(d,i){return opt('day',i,d.slice(0,3)+(i===today?' (today)':''),state.day===i);}).join('')+
@@ -221,8 +221,8 @@
       var right=r.p.labelSide?r.p.labelSide==='right':q[0]<W-130, dy=r.p.labelDy||0;
       out.push('<text x="'+(q[0]+(right?13:-13))+'" y="'+(q[1]+4+dy)+'" text-anchor="'+(right?'start':'end')+'" font-size="'+(isBest?13:11.5)+'" font-weight="'+(isBest?800:600)+'" fill="'+(r.open?'#123D18':'#6b6f68')+'" font-family="Montserrat" paint-order="stroke" stroke="#EEF1E6" stroke-width="3">'+esc(r.p.name)+'</text>');
     });
-    var eq=proj(ex.lat,ex.lon);
-    out.push('<text x="'+eq[0]+'" y="'+(eq[1]-11)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#212121" font-family="Montserrat" paint-order="stroke" stroke="#EEF1E6" stroke-width="3">You: '+esc(ex.short)+'</text>');
+    var eq=proj(ex.lat,ex.lon),ey=ex.id==='humboldt'?eq[1]-26:(ex.id==='jsg'?eq[1]-14:eq[1]-11);
+    out.push('<text x="'+eq[0]+'" y="'+ey+'" text-anchor="middle" font-size="11" font-weight="800" fill="#212121" font-family="Montserrat" paint-order="stroke" stroke="#EEF1E6" stroke-width="3">You: '+esc(ex.short)+'</text>');
     svg.innerHTML=out.join('');
   }
 

@@ -51,16 +51,16 @@
       walkNote: 'about 12 minutes from station to pier and sand',
       out: [
         leg('05:22', '09:25', 'RE3 to Züssow, then RB23 resort railway', 1, true),
-        leg('06:23', '10:05', 'RE3 + RE30 + bus mv81 via Anklam', 2, true),
+        leg('06:23', '10:05', 'RE3 + bus mv81 via Anklam', 1, true),
         leg('07:22', '11:25', 'RE3 to Züssow, then RB23 resort railway', 1, true),
         leg('08:58', '12:25', 'ICE to Züssow, then RB23 resort railway', 1, false),
       ],
       ret: [
         leg('15:33', '19:01', 'RB23, then ICE from Züssow', 1, false),
         leg('16:33', '20:29', 'RB23, then RE3 from Züssow', 1, true),
-        leg('17:33', '21:29', 'RB23 + RE30 + RE3 via Angermünde', 2, true),
+        leg('17:33', '21:29', 'RB23 + direct RE3 from Züssow', 1, true),
         leg('18:33', '22:39', 'RB23 + RE3 + S-Bahn into Berlin', 2, true),
-        leg('19:33', '23:33', 'RB23 + RE30 + RE3, the last sane train', 2, true),
+        leg('19:33', '23:33', 'RB23 + direct RE3, the last sane train', 1, true),
       ],
     },
     {
@@ -78,10 +78,10 @@
       ret: [
         leg('15:24', '19:01', 'Direct ICE to Berlin Hbf', 0, false),
         leg('15:59', '20:11', 'RE9 to Stralsund, then RE5', 2, true),
-        leg('17:04', '21:29', 'RE9 + RE30 + RE3 via Angermünde', 2, true),
+        leg('17:04', '21:29', 'RE9 to Stralsund, then direct RE3', 1, true),
         leg('17:15', '20:54', 'Direct ICE to Berlin Gesundbrunnen', 0, false),
         leg('17:59', '22:19', 'RE9 + RE5 + S-Bahn into Berlin', 3, true),
-        leg('18:59', '23:33', 'RE9 + RE30 + RE3 via Angermünde', 3, true),
+        leg('18:59', '23:33', 'RE9 to Stralsund, then direct RE3', 2, true),
         leg('19:59', '00:19', 'RE9 + RE5 + S-Bahn, the last sane train', 3, true),
       ],
     },

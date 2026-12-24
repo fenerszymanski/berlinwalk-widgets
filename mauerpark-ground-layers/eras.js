@@ -53,9 +53,9 @@ window.MPG_ERAS = [
     move: 'Cross the park from east to west and notice when the ground goes flat: that is where the strip ends and the freight yard begins.'
   },
   {
-    tab: 'Sunday', short: 'A December Sunday', years: 'Today, checked 1 December 2026',
+    tab: 'Sunday', short: 'A typical Sunday', years: 'Today, checked 1 December 2026',
     title: 'What you find on a Sunday now',
-    text: 'The flea market runs on Sundays, usually 10:00 to 18:00, with fewer traders in the cold. The karaoke is a summer thing, so do not expect it in December. Next door, the Jahn-Sportpark stadium is being demolished for a new one, so expect fences on the east side.',
+    text: 'The flea market runs on Sundays, usually 10:00 to 18:00, with fewer traders in the cold. The karaoke runs roughly from May to October in good weather. Next door, the Jahn-Sportpark stadium is being redeveloped, so expect fences on the east side.',
     layers: ['sunday', 'stadium'],
     legend: [['#FFE600', 'Flea market and amphitheatre'], ['#4a148c', 'The painted inner wall'], ['rgba(120,144,156,.6)', 'Stadium building site']],
     look: [

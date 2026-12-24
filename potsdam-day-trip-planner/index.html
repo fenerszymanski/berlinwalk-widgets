@@ -693,7 +693,7 @@
 
       <div class="ticket-strip">
         <span class="abc">ABC</span>
-        <p id="bwTicket">Potsdam is in Berlin fare zone C. For a full day with trams inside Potsdam, check the ABC 24-hour ticket (12.90 EUR); for a simple there-and-back, compare two ABC singles (5 EUR each).</p>
+        <p id="bwTicket">Potsdam is in Berlin fare zone C. For a full day with trams inside Potsdam, check the ABC 24-hour ticket (€13.20 from 1 January 2027, €12.90 before); for a simple there-and-back, compare two ABC singles (€5.20 each from 1 January 2027, €5.00 before).</p>
         <span class="links">
           <a href="https://www.berlinwalk.com/post/berlin-ab-abc-ticket-zones" target="_blank" rel="noopener">ABC ticket guide</a>
           <a class="secondary" href="https://www.berlinwalk.com/berlin-trip-planner" target="_blank" rel="noopener">Plan my Berlin days</a>
@@ -795,10 +795,10 @@
       }
 
       function ticketText() {
-        if (state.group === 'group') return 'Potsdam is in Berlin fare zone C. For 3 to 5 people moving together, check the ABC 24-hour small-group ticket (37.70 EUR) before buying singles.';
+        if (state.group === 'group') return 'Potsdam is in Berlin fare zone C. For 3 to 5 people moving together, check the ABC 24-hour small-group ticket (€39.10 from 1 January 2027, €37.70 before) before buying singles.';
         if (state.group === 'family') return 'Potsdam is in Berlin fare zone C. For families, check ABC fare rules for children, and the sanssouci+ family ticket (49 EUR) if palace interiors matter.';
-        if (state.time === 'half') return 'Potsdam is in Berlin fare zone C. For a short visit, two ABC singles (5 EUR each) can beat the 24-hour ticket; compare in the official app.';
-        return 'Potsdam is in Berlin fare zone C. For a full day with trams inside Potsdam, check the ABC 24-hour ticket (12.90 EUR); for a simple there-and-back, compare two ABC singles (5 EUR each).';
+        if (state.time === 'half') return 'Potsdam is in Berlin fare zone C. For a short visit, two ABC singles (€5.20 each from 1 January 2027, €5.00 before) can beat the 24-hour ticket; compare in the official app.';
+        return 'Potsdam is in Berlin fare zone C. For a full day with trams inside Potsdam, check the ABC 24-hour ticket (€13.20 from 1 January 2027, €12.90 before); for a simple there-and-back, compare two ABC singles (€5.20 each from 1 January 2027, €5.00 before).';
       }
 
       function render() {

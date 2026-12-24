@@ -210,8 +210,11 @@
 
     // phonetic line
     var phonParts = [];
-    phonParts.push('EYE-nmal ' + form.phon + ' ' + (meat.id==='gemuese'?'vedge-eh-TAR-ish':meat.phon.replace(/^mit /,'')));
-    if(sauces.length) phonParts.push('mit ' + sauces.map(function(s){return s.phon;}).join(' & '));
+    phonParts.push('EYE-nmal ' + form.phon + ' ' + (meat.id==='gemuese'?'vedge-eh-TAR-ish':meat.phon));
+    if(form.id!=='box') phonParts.push(salad.phon.replace(/^\.\.\./,'mit AL-less, '));
+    if(sauces.length) phonParts.push('mit ' + sauces.map(function(s){return s.phon;}).join(' oond '));
+    else phonParts.push('OH-nuh ZOH-suh');
+    if(extras.length) phonParts.push(extras.map(function(e){return e.phon;}).join(', '));
     document.getElementById('phon').innerHTML = 'sounds like: <b>' + phonParts.join(', ') + ', BIT-tuh</b>';
 
     // what you get

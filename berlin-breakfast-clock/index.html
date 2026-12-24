@@ -619,10 +619,19 @@
       document.getElementById('clockRing').style.setProperty('--hour-angle', result.angles[0]);
       document.getElementById('clockRing').style.setProperty('--minute-angle', result.angles[1]);
 
+      const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+      const first = /^\d{2}:\d{2}$/.test(result.slots[0][0]) ? toMin(result.slots[0][0]) : 0;
+      // Early start: about an hour sooner, never before 07:00. Late start: never before 10:15.
+      const shift = !first ? 0 : state.time === 'early' ? Math.max(420, first - 60) - first : state.time === 'late' ? Math.max(615, first + 105) - first : 0;
+      const shiftTime = (t) => {
+        if (!/^\d{2}:\d{2}$/.test(t)) return t;
+        const mins = toMin(t) + shift;
+        return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      };
       const list = document.getElementById('slotList');
       list.innerHTML = result.slots.map(([time, title, body]) => `
         <div class="bw-slot">
-          <div class="bw-time">${time}</div>
+          <div class="bw-time">${shiftTime(time)}</div>
           <div><b>${title}</b><span>${body}</span></div>
         </div>
       `).join('');

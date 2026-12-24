@@ -321,14 +321,14 @@
         <div class="bw-result-card" data-card="pr">
           <span class="bw-pill" data-pr-pill>Park + Ride</span>
           <h3 class="bw-result-title">P+R + BVG</h3>
-          <p class="bw-price">€<span data-pr-cost>8.00</span></p>
-          <p class="bw-meta" data-pr-meta>2 single AB tickets. Add 30-45 min transit buffer.</p>
+          <p class="bw-price">€<span data-pr-cost>16.00</span></p>
+          <p class="bw-meta" data-pr-meta>4 single AB tickets (one each way per person). Add 30-45 min transit buffer.</p>
         </div>
       </div>
 
       <div class="bw-advice" data-advice></div>
     </div>
-    <div class="bw-footer">This is a planning estimate, not a live tariff. It uses simple 2026 BVG assumptions and lets you adjust garage hourly cost because operators change prices.</div>
+    <div class="bw-footer">This is a planning estimate, not a live tariff. It switches to the new BVG fares on 1 January 2027 and lets you adjust garage hourly cost because operators change prices.</div>
   </div>
 
   <script>
@@ -341,7 +341,11 @@
         zone: 'ab'
       };
 
-      var fares = {
+      var is2027 = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00');
+      var fares = is2027 ? {
+        ab: { single: 4.00, day: 11.50, label: 'AB' },
+        abc: { single: 5.20, day: 13.20, label: 'ABC' }
+      } : {
         ab: { single: 4.00, day: 11.20, label: 'AB' },
         abc: { single: 5.00, day: 12.90, label: 'ABC' }
       };
@@ -375,7 +379,7 @@
 
         var centralCost = Math.min(hours * hourly, 24);
         var ticketMode = state.mode === 'day' ? 'day' : 'single';
-        var transitCost = people * fare[ticketMode];
+        var transitCost = people * (ticketMode === 'single' ? fare.single * 2 : fare.day);
         var prParkingCost = state.mode === 'day' ? 2 : 0;
         var prCost = transitCost + prParkingCost;
 
@@ -392,7 +396,7 @@
         pick('[data-pr-pill]').textContent = centralBest ? 'Cheaper only if...' : 'Budget pick';
 
         pick('[data-central-meta]').textContent = 'Approx. ' + hours + ' h at EUR ' + money(hourly) + '/h. Add 10-15 min walking buffer.';
-        pick('[data-pr-meta]').textContent = people + ' ' + (ticketMode === 'day' ? '24-hour ' : 'single ') + fare.label + ' ticket' + (people > 1 ? 's' : '') + (prParkingCost ? ' plus a small P+R buffer.' : '. Add 30-45 min transit buffer.');
+        pick('[data-pr-meta]').textContent = (ticketMode === 'day' ? people + ' 24-hour ' + fare.label + ' ticket' + (people > 1 ? 's' : '') : (people * 2) + ' single ' + fare.label + ' tickets (one each way per person)') + (prParkingCost ? ' plus a small P+R buffer.' : '. Add 30-45 min transit buffer.');
 
         var advice;
         if (centralBest && state.mode === 'tour') {

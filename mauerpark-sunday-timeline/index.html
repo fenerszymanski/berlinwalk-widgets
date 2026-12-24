@@ -150,7 +150,7 @@
       arr= crowd==='calm' ? [9.5,10.5] : [10,11]; until= crowd==='calm'?13:16;
       headline='Bargain-hunter arrival';
     } else if(wantK){
-      arr=[14.5,15]; until=18; headline='Karaoke arrival';
+      arr=(wantF||wantM)?[13,13.5]:[14.5,15]; until=18; headline='Karaoke arrival';
     } else if(wantC && !wantF && !wantM){
       arr= crowd==='calm' ? [10,11] : [15.5,16.5]; until=20;
       headline='Slow park Sunday';
@@ -176,10 +176,14 @@
       steps.push([fmt(arr[0]), '<b>Walk in from the south</b> near Eberswalder Straße and drift up through the park. You will hit the market stalls, the buskers and the food smells within a few minutes.']);
     }
     if(wantF){
-      steps.push(['12:30', '<b>Grab food between the stalls.</b> Expect grilled and vegan street food, coffee and cold drinks. Bring some cash; a few small sellers still do not take cards.']);
+      var fTime = Math.max(12.5, arr[0] + 0.5);
+      if(wantK && fTime >= 14.5) fTime = arr[0] + 0.25;
+      steps.push([fmt(fTime), '<b>Grab food between the stalls.</b> Expect grilled and vegan street food, coffee and cold drinks. Bring some cash; a few small sellers still do not take cards.']);
     }
     if(wantM){
-      steps.push(['13:30', '<b>Follow the buskers.</b> The paths fill with musicians and small crowds through the afternoon. This is the free, unplanned part of the day that people remember most.']);
+      var mTime = Math.max(13.5, arr[0] + (wantF ? 1 : 0.5));
+      if(wantK && mTime >= 14.75) mTime = 14;
+      steps.push([fmt(mTime), '<b>Follow the buskers.</b> The paths fill with musicians and small crowds through the afternoon. This is the free, unplanned part of the day that people remember most.']);
     }
     if(wantK){
       steps.push(['14:45', '<b>Get to the amphitheatre for Bearpit Karaoke.</b> It usually kicks off around 15:00 in good weather. Arrive a little early for a seat on the stone steps.'+calmerNote]);

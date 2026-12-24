@@ -68,7 +68,7 @@
     ],
     "motor": [
      "no",
-     "Closed to licence-free boats. Only skippers with a German sport boat licence and at least 15 hp may enter."
+     "Closed to licence-free boats. Skippers with a German sport boat licence may enter with an engine of at least 5 hp (3.69 kW)."
     ],
     "cruise": [
      "yes",
@@ -144,7 +144,7 @@
    "rules": {
     "paddle": [
      "caution",
-     "Paddling is allowed only between 9:00 and 19:00 on this short stretch."
+     "From 1 April to 31 October, you need a marine VHF radio to paddle here from 10:30 to 19:00 daily. Without one, enter at the Lessingbrücke by 10:00 or wait until 19:00."
     ],
     "motor": [
      "no",
@@ -466,7 +466,7 @@
     ],
     "motor": [
      "no",
-     "One-way limits and the 5 hp cap keep rental motorboats off the canal."
+     "Motorboats with 5 hp (3.69 kW) or more may only travel downstream. Motorboats with less than 5 hp may travel in both directions."
     ],
     "cruise": [
      "caution",
@@ -704,8 +704,8 @@
      "Open to paddlers, but wind builds real waves on 7.4 square kilometres. Stay near the shore."
     ],
     "motor": [
-     "yes",
-     "Open water for licence-free boats. Crossing takes under an hour at rental speed."
+     "caution",
+     "Petrol rental boats must stay inside the buoyed fairway on the Mueggelsee rather than roaming freely. Crossing takes under an hour at rental speed."
     ],
     "cruise": [
      "caution",
@@ -757,7 +757,7 @@
   },
   {
    "id": "pier-nikolaiviertel",
-   "name": "Cruise pier, Nikolaiviertel",
+   "name": "Cruise pier, Alte Börse",
    "lat": 52.5213,
    "lon": 13.4009,
    "crafts": [

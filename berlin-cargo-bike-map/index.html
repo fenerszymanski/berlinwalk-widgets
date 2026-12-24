@@ -77,7 +77,7 @@
 <body>
 <div class="cb-top">
   <h1>Berlin Free Cargo Bike Map</h1>
-  <p>Every free fLotte cargo bike in Berlin and the belt around it, placed at its real pickup point. Pick the day you want to collect it and what it has to carry, then tap a dot to see that bike's next two weeks.</p>
+  <p>Every free fLotte cargo bike in Berlin and the belt around it, placed at its real pickup point. Pick the day you want to collect it and what it has to carry, then tap a dot to see the hand-over hours and how booked each bike was in a sample fortnight from 22 September 2026.</p>
 </div>
 
 <div class="cb-step">1. Which day do you want to collect it?</div>
@@ -101,7 +101,7 @@
 <div class="cb-station" id="cbStation"></div>
 
 <div class="cb-charts">
-  <h3>How full the next 14 days were</h3>
+  <h3>How full a sample fortnight was</h3>
   <p class="cb-sub" id="cbSnap"></p>
   <div class="cb-chart"><svg id="cbWd" viewBox="0 0 700 250" role="img" aria-label="Share of bookable bike days already booked, by weekday"></svg></div>
   <div class="cb-chart"><svg id="cbBz" viewBox="0 0 700 420" role="img" aria-label="Share of bookable bike days already booked, by district"></svg></div>
@@ -221,7 +221,7 @@
 
   function drawStation() {
     if (sel === null) {
-      stEl.innerHTML = '<h2>Tap a dot on the map</h2><p class="cb-empty">You will see the pickup point, its hand-over hours and every bike parked there, with the next 14 days as booked, free or closed.</p>';
+      stEl.innerHTML = '<h2>Tap a dot on the map</h2><p class="cb-empty">You will see the pickup point, its hand-over hours and every bike parked there, with a sample fortnight from 22 September 2026 as booked, free or closed. The booking page has the live calendar.</p>';
       return;
     }
     var l = D.locations[sel];

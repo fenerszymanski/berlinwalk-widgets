@@ -171,7 +171,7 @@
     }
     if ((m = s.match(/^X(\d{1,3})$/))) return build('bus-express', 'X' + m[1]);
     if (/^(RE|RB)\d{1,3}$/.test(s) || s === 'FEX') return build('regional', s === 'FEX' ? 'FEX' : s);
-    if ((m = s.match(/^(\d{2,3})$/))) return build('bus', m[1]);
+    if ((m = s.match(/^(\d{3})$/))) return build('bus', m[1]);
     if ((m = s.match(/^(\d{1,2})$/))) return build('tram-num', m[1]); // low bare number = eastern tram
     return null;
   }
@@ -224,15 +224,17 @@
         title: 'Bus line ' + label, op: 'Run by BVG · city bus',
         bcolor: '#7A2E8C', btext: '🚌', circle: false,
         rows: [
-          ['Where', 'On the road, everywhere the trains do not reach. A bare three-digit number is a normal city bus.'],
+          ['Where', 'On the road, everywhere the trains do not reach. A number from 100 to 399 without a letter is a normal city bus.'],
           ['Best for', (label === '100' || label === '200' || label === '300')
             ? 'Sightseeing on the cheap. <b>Bus ' + label + '</b> rolls past major landmarks for the price of a normal ticket, no tour bus needed.'
             : 'Filling gaps between stations and reaching quieter corners.'],
           ['At night', 'Daytime buses stop late evening. Overnight, the <b>N-prefixed night buses</b> take over midweek.']
         ],
-        tip: (label === '100' || label === '200')
-          ? 'Locals’ secret: line ' + label + ' is the poor man’s sightseeing tour. Grab an upper-deck front seat and ride it past the Reichstag, Brandenburg Gate and Unter den Linden on a standard ticket.'
-          : 'Enter at the front and show the driver your ticket. Buses are slower than the trains in traffic but reach places no train does.'
+        tip: label === '100'
+          ? 'Locals’ secret: line 100 is the poor man’s sightseeing tour. Grab an upper-deck front seat and ride it past the Reichstag, Brandenburg Gate and Unter den Linden on a standard ticket.'
+          : label === '200'
+            ? 'Line 200 runs from Zoologischer Garten past the Philharmonie, Potsdamer Platz, Leipziger Straße and Alexanderplatz. A standard ticket covers it.'
+            : 'Enter at the front and show the driver your ticket. Buses are slower than the trains in traffic but reach places no train does.'
       },
       'bus-metro': {
         title: 'MetroBus line ' + label, op: 'Run by BVG · frequent city bus',
@@ -273,7 +275,7 @@
           ['At night', 'Regional trains thin out overnight. Check the timetable rather than assuming a service.']
         ],
         tip: label === 'FEX'
-          ? 'The FEX links BER Airport with the centre in about half an hour. Your airport ticket (fare zones ABC) covers it, so you do not need a separate rail ticket.'
+          ? 'The FEX runs every 15 minutes from Berlin Hauptbahnhof to BER Airport. It takes about 23 minutes from Hauptbahnhof, 19 minutes from Potsdamer Platz and 14 minutes from Südkreuz. Your airport ticket (fare zones ABC) covers it, so you do not need a separate rail ticket.'
           : 'These run on the same rails as intercity trains but count as local transport within Berlin, so a normal zone ticket covers 2nd class inside the fare zone.'
       }
     };

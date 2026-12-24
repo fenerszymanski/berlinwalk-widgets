@@ -155,7 +155,17 @@
     var d = Math.floor(h / 24), t = h % 24;
     return DAYS[d] + ' ' + (t < 10 ? '0' + t : t) + ':00';
   }
+  function isWinterNow() {
+    try {
+      var m = parseInt(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', month: '2-digit' }).format(new Date()), 10);
+      return m <= 3 || m >= 11;
+    } catch (e) { return false; }
+  }
+  function isSummerOnly(club) {
+    return club.season && club.season.indexOf('summer only') === 0;
+  }
   function isOpen(club, h) {
+    if (isWinterNow() && isSummerOnly(club)) return false;
     var i;
     for (i = 0; i < club.windows.length; i++) {
       if (h >= club.windows[i][0] && h < club.windows[i][1]) return true;
@@ -276,7 +286,7 @@
     document.getElementById('dm-panel').innerHTML =
       '<div class="top"><h3>' + c.n + '. ' + esc(c.name) + '</h3><span class="sub">' + esc(c.addr) + ' &middot; ' + esc(c.area) + '</span></div>'
       + '<div class="body">'
-      + '<span class="state ' + (open ? 'open' : 'shut') + '">' + (open ? 'Open at ' + fmt(hour) : 'Shut at ' + fmt(hour)) + '</span>'
+      + '<span class="state ' + (open ? 'open' : 'shut') + '">' + (open ? 'Open at ' + fmt(hour) : ((isWinterNow() && isSummerOnly(c)) ? 'Shut for winter (summer only)' : 'Shut at ' + fmt(hour))) + '</span>'
       + '<div class="dm-bars">'
       + bar('How much your outfit decides it', c.outfit, false)
       + bar('How much everything else decides it', c.everything, true)

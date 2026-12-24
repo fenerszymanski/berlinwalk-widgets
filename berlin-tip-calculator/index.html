@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Tip Calculator | BerlinWalk</title>
+  <title>Berlin Tip Calculator | Walk of Berlin</title>
   <meta name="description" content="Calculate a normal Berlin tip for restaurants, cafes, bars, taxis, hotels, and walking tours.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
@@ -372,7 +372,7 @@
 
   <div class="bw-wrap">
     <header class="bw-head">
-      <p class="bw-kicker">BerlinWalk Tool</p>
+      <p class="bw-kicker">Walk of Berlin Tool</p>
       <h2 class="bw-title">Berlin Tip Calculator</h2>
       <p class="bw-sub">Choose the situation, bill size, and service level. Get a Berlin-style tip, total amount, and the exact phrase to say when paying.</p>
     </header>
@@ -518,25 +518,27 @@
         const bill = Math.max(1, Number(billInput.value) || 1);
         const rules = copy[type];
         const usesFixed = Boolean(rules.fixed);
-        billPanel.style.display = usesFixed && type === 'hotel' ? 'none' : '';
+        billPanel.style.display = usesFixed ? 'none' : '';
 
         let tip;
         let total;
         if (usesFixed) {
           tip = rules.fixed[state.service];
-          total = type === 'tour' ? tip : bill + tip;
+          total = tip;
         } else {
           const desired = bill * rules.percent[state.service];
           total = state.service === 'round' ? Math.ceil(bill) : roundTotal(bill, desired);
           tip = Math.max(0, total - bill);
         }
 
-        const phraseTotal = type === 'tour' ? tip : total;
-        const phrase = state.payment === 'cash'
-          ? `Make it ${euro(phraseTotal)}, please.`
-          : state.payment === 'card'
-            ? `Can you make the total ${euro(phraseTotal)}, please?`
-            : `Do you take card? If not, I can pay ${euro(phraseTotal)} in cash.`;
+        const phraseTotal = usesFixed ? tip : total;
+        const phrase = usesFixed
+          ? (tip === 0 ? 'Thank you very much.' : `Thank you, here is ${euro(tip)} for you.`)
+          : state.payment === 'cash'
+            ? `Make it ${euro(phraseTotal)}, please.`
+            : state.payment === 'card'
+              ? `Can you make the total ${euro(phraseTotal)}, please?`
+              : `Do you take card? If not, I can pay ${euro(phraseTotal)} in cash.`;
 
         root.querySelector('#bw-tip-badge').textContent = rules.label;
         root.querySelector('#bw-tip-headline').textContent =
@@ -547,7 +549,7 @@
               : `Round to ${euro(total)}`;
         root.querySelector('#bw-tip-context').textContent = rules.context;
         root.querySelector('#bw-tip-amount').textContent = euro(tip);
-        root.querySelector('#bw-tip-total').textContent = type === 'tour' ? 'No bill' : euro(total);
+        root.querySelector('#bw-tip-total').textContent = usesFixed ? 'No bill' : euro(total);
         root.querySelector('#bw-tip-phrase').textContent = phrase;
         root.querySelector('#bw-tip-list').innerHTML = rules.tips.map((item) => `<li>${item}</li>`).join('');
       }

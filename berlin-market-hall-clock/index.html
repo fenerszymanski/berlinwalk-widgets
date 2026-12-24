@@ -164,7 +164,7 @@
   var ALL = [
     { n: 'I', name: 'Central Market Hall', y: '1886', ll: [52.52238, 13.40750], fate: 'The big hall beside Alexanderplatz station, with its own rail siding off the Stadtbahn. Badly bombed in 1944 and later cleared. What survives is the widened Stadtbahn viaduct that once fed it.' },
     { n: 'II', name: 'Lindenhalle', y: '1886', ll: [52.50285, 13.39320], fate: 'Destroyed at the end of the war, rebuilt in its old form in 1962 to 1965 and used as the flower wholesale market until 2010. Today it is the Jewish Museum\'s academy.' },
-    { n: 'III', name: 'Zimmerhalle', y: '1886', ll: [52.50765, 13.38800], fate: 'Closed as a market in 1910 and turned into a concert hall. In 1942 it was used to hold Jews arrested in the Fabrikaktion. Destroyed in the war; the front building stands, with a memorial plaque.' },
+    { n: 'III', name: 'Zimmerhalle', y: '1886', ll: [52.50765, 13.38800], fate: 'Closed as a market in 1910 and turned into a concert hall. In February 1943 it was used to hold Jews arrested in the Fabrikaktion. Destroyed in the war; the front building stands, with a memorial plaque.' },
     { n: 'IV', name: 'Dorotheenstraße', y: '1886', ll: [52.51890, 13.38510], fate: 'Closed in 1913 and sold to the Reichspost. The front building survives and is now part of the Federal Press Office.' },
     { n: 'V', name: 'Magdeburger Platz', y: '1887', ll: [52.50254, 13.36017], fate: 'Damaged in the Second World War; the ruin was removed in 1956.' },
     { n: 'VI', name: 'Ackerhalle', y: '1888', ll: LAT.VI, live: true, fate: 'The only hall whose outside is still in its original state. A supermarket trades inside.' },
@@ -206,7 +206,7 @@
   }
 
   function drawStrip() {
-    var box = document.getElementById('strip'), W = Math.max(320, Math.min(900, Math.round(box.clientWidth || 720))), top = 20, rowH = 40, x0 = W < 520 ? 92 : 118, x1 = W - 10, H = top + LIVE.length * rowH + 8;
+    var box = document.getElementById('strip'), W = Math.max(320, Math.min(900, Math.round(box.clientWidth || 720))), top = 20, rowH = 40, x0 = W < 520 ? 108 : 118, x1 = W - 10, H = top + LIVE.length * rowH + 8;
     function X(m) { return x0 + (m - 420) / (1380 - 420) * (x1 - x0); }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Opening hours of the four market halls on ' + DAYS[day] + '">';
     for (var hr = 7; hr <= 23; hr += (W < 520 ? 4 : 2)) { var gx = X(hr * 60); s += '<line x1="' + gx + '" y1="' + (top - 4) + '" x2="' + gx + '" y2="' + (H - 6) + '" stroke="#e7dcc4" stroke-width="1"/><text x="' + gx + '" y="12" font-size="11" text-anchor="middle" fill="#7a6f5a" font-family="Montserrat,sans-serif">' + pad(hr) + '</text>'; }
@@ -260,7 +260,7 @@
     LIVE.forEach(function (hall, i) { if (hall.n === 'VI') return; if (!best || order[states[i].k] < order[best.s.k]) best = { hall: hall, s: states[i] }; });
     var pick = document.getElementById('pick');
     if (hol) pick.innerHTML = '<b>My call:</b> ' + hol + ' is a public holiday, so every hall is closed. Pick a working day that is not a holiday.';
-    else if (!best || best.s.k === 'shut') pick.innerHTML = '<b>My call:</b> nothing worth the trip at this hour. ' + (day === 6 ? 'All four halls close on Sundays, so do the Mauerpark flea market or a weekly market instead and come back on a weekday.' : 'Try lunch or the afternoon: that is when all three working halls have their stalls open.');
+    else if (!best || best.s.k === 'shut') pick.innerHTML = '<b>My call:</b> nothing worth the trip at this hour. ' + (day === 6 ? 'All four halls close on Sundays, so visit the flea market at Mauerpark or Boxhagener Platz instead and come back on a weekday.' : 'Try lunch or the afternoon: that is when all three working halls have their stalls open.');
     else if (best.s.k === 'doors') pick.innerHTML = '<b>My call:</b> too early or too late for stalls. ' + best.hall.name + ' is open, but you will mostly see shutters. Aim for noon to 18:00.';
     else pick.innerHTML = '<b>My call:</b> go to ' + best.hall.name + '. ' + best.s.label + '. ' + (day === 3 && t >= 1020 && best.hall.n === 'IX' ? 'This is the one evening a week the old hall is at its fullest.' : day === 5 && best.hall.n === 'IX' ? 'Saturday morning is the big market, so arrive before noon if you want room to look.' : 'Pair it with ' + (best.hall.n === 'XI' ? 'a walk down Bergmannstraße' : best.hall.n === 'X' ? 'a look at the brick front on Jonasstraße' : 'the streets round Görlitzer Park') + '.');
     markers.forEach(function (mk) { mk.setIcon(icon(mk.hall)); });

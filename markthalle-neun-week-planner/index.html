@@ -173,8 +173,8 @@
       desc: 'The best daytime visit. It opens earlier and fills up with the most stalls and the most atmosphere of the week. If you cannot make Thursday night, come now.',
       tip: '<b>Arrive right at opening around 10:00</b> for the calmest version, before the Saturday crowd and the queues at the popular stands.' },
     { key: 'Sun', name: 'Sun', full: 'Sunday', tier: 'closed',
-      verdict: 'Closed', status: 'Closed all day', hours: 'No market, no street food',
-      desc: 'This is the mistake almost everyone makes. Markthalle Neun is completely closed on Sundays, so a special trip out to Kreuzberg will just find locked doors.',
+      verdict: 'Usually closed', status: 'Closed most Sundays', hours: 'No regular market (check the calendar for special Sunday markets)',
+      desc: 'This is the mistake almost everyone makes. Markthalle Neun is closed on most Sundays, but sometimes hosts special Sunday markets like Cheese Berlin or Naschmarkt.',
       tip: '<b>Plan around it.</b> Berlin is quiet on Sundays anyway. Save Markthalle Neun for Thursday evening or Saturday, and do something else with your Sunday.' }
   ];
 
@@ -202,8 +202,30 @@
 
   var todayIdx = berlinDayIndex();
 
+  // Days that differ from the normal week. Christmas dates from the hall's own calendar, read on 24 December 2026.
+  // off = public holiday. After 1 January 2027 the calendar is not out yet, so those days say "usually closed".
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SPECIAL = {
+    '2026-12-24': { tier: 'good', verdict: 'Christmas market', status: 'Open until 14:00', hours: 'Market 09:00–14:00 · no Street Food Thursday', note: 'the Christmas market closes at 14:00, and there is no street food tonight.',
+      desc: 'Stalls for the last Christmas shopping, then the hall closes. Street Food Thursday is back on 7 January.', tip: '<b>Come in the morning.</b> Regular shops in Berlin close by 14:00 on 24 December too.' },
+    '2026-12-25': { off: 'Christmas Day', sure: true }, '2026-12-26': { off: 'Second Day of Christmas', sure: true }, '2027-01-01': { off: 'New Year’s Day', sure: true },
+    '2026-12-31': { tier: 'quiet', verdict: 'Short day', status: 'Open until 16:00', hours: 'Small market 10:00–16:00 · no Street Food Thursday', note: 'a short market until 16:00, and no street food tonight.',
+      desc: 'A short market before New Year’s Eve. Street Food Thursday is back on 7 January.', tip: '<b>Buy your New Year’s Eve food before 14:00,</b> when many shops start to close.' },
+    '2027-03-08': { off: 'International Women’s Day' }, '2027-03-26': { off: 'Good Friday' }, '2027-03-29': { off: 'Easter Monday' }, '2027-05-01': { off: 'Labour Day' },
+    '2027-05-06': { off: 'Ascension Day' }, '2027-05-17': { off: 'Whit Monday' }, '2027-10-03': { off: 'German Unity Day' }, '2027-12-25': { off: 'Christmas Day' }, '2027-12-26': { off: 'Second Day of Christmas' }
+  };
+  // The weekday button i stands for the next date with that weekday, today included.
+  function dayFor(i) {
+    var d = DAYS[i], iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + ((i - todayIdx + 7) % 7) * 86400000)), sp = SPECIAL[iso];
+    if (!sp) return d;
+    var date = Number(iso.slice(8)) + ' ' + MONTHS[Number(iso.slice(5, 7)) - 1];
+    if (sp.off) return { full: d.full, tier: 'closed', verdict: 'Closed', status: (sp.sure ? 'Closed on ' : 'Usually closed on ') + date, hours: sp.off, note: sp.off + ', a public holiday. The hall is ' + (sp.sure ? 'closed.' : 'usually closed.'),
+      desc: date + ' is a public holiday in Berlin (' + sp.off + '). ' + (sp.sure ? 'The hall stays closed.' : 'The hall is usually closed, so check its calendar at markthalleneun.de first.'), tip: '<b>Pick another day.</b> Thursday evening and Saturday are the best times in a normal week.' };
+    return { full: d.full, tier: sp.tier, verdict: sp.verdict, status: sp.status + ' (' + date + ')', hours: sp.hours, note: sp.note, desc: sp.desc, tip: sp.tip };
+  }
+
   function select(idx) {
-    var d = DAYS[idx];
+    var d = dayFor(idx);
     Array.prototype.forEach.call(week.children, function (btn, i) {
       btn.classList.toggle('is-sel', i === idx);
       btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
@@ -218,22 +240,22 @@
     elTip.innerHTML = d.tip;
   }
 
-  DAYS.forEach(function (d, i) {
-    var btn = document.createElement('button');
+  DAYS.forEach(function (day, i) {
+    var d = dayFor(i), btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mn__day tier-' + d.tier + (i === todayIdx ? ' is-today' : '');
     btn.setAttribute('role', 'tab');
     btn.innerHTML =
-      '<span class="mn__dname">' + d.name + '</span>' +
+      '<span class="mn__dname">' + day.name + '</span>' +
       '<span class="mn__dot"></span>' +
       '<span class="mn__todaymark">' + (i === todayIdx ? 'Today' : '') + '</span>';
     btn.addEventListener('click', function () { select(i); });
     week.appendChild(btn);
   });
 
-  var t = DAYS[todayIdx];
-  elToday.innerHTML = 'In Berlin it is <b>' + t.full + '</b> today — ' +
-    (t.tier === 'closed' ? 'the hall is closed.' :
+  var t = dayFor(todayIdx);
+  elToday.innerHTML = 'In Berlin it is <b>' + t.full + '</b> today: ' +
+    (t.note ? t.note : t.tier === 'closed' ? 'the hall is closed.' :
      t.tier === 'star' ? 'a great day to go.' :
      t.tier === 'good' ? 'a good day to go.' : 'a quiet day at the hall.') +
     ' Tap any day to compare.';

@@ -9,21 +9,21 @@
 
   var PRICES = {
     pure: {
-      online: { adult: 34.90, teen: 29.90, child: 29.90 },
+      online: { adult: 34.90, teen: 34.90, child: 34.90 },
       walkin: { adult: 55.90, teen: 48.50, child: 45.50 }
     },
     sauna: {
-      online: { adult: 39.90, teen: 35.90, child: 32.90 },
+      online: { adult: 44.90, teen: 44.90, child: 41.90 },
       walkin: { adult: 65.90, teen: 54.50, child: 51.50 }
     },
     evening: {
-      online: { adult: 29.90, teen: 24.90, child: 22.90 },
+      online: { adult: 31.90, teen: 24.90, child: 22.90 },
       walkin: null // evening walk-in prices are not published as a stable table
     }
   };
-  var FAMILY = { twoPlusThree: 129.90, onePlusThree: 119.90 };
-  var BB_TICKET = 36.50;      // Brandenburg-Berlin-Ticket, up to 5 people, 2026
-  var PARKING_MIN = 6.00, PARKING_MAX = 8.00;
+  var FAMILY = { twoPlusThree: 135.90, onePlusThree: 121.90 };
+  var BB_TICKET = new Date() >= new Date('2027-01-01T00:00:00+01:00') ? 37.90 : 36.50; // €37.90 from 1 Jan 2027 (€36.50 before)
+  var PARKING_MIN = 7.00, PARKING_MAX = 8.00;
 
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -50,17 +50,17 @@
       travel.label = 'Brandenburg-Berlin-Ticket' + (tickets > 1 ? ' × ' + tickets : '');
       travel.sum = round2(tickets * BB_TICKET);
       travel.note = tickets > 1
-        ? 'One ticket covers up to 5 people, so your group needs ' + tickets + '.'
-        : 'One flat ticket for up to 5 people, all regional trains. Weekdays it starts at 09:00.';
+        ? 'One ticket covers up to 5 people, so your group needs ' + tickets + '. Each ticket costs €37.90 from 1 January 2027 (€36.50 before).'
+        : 'One flat ticket for up to 5 people, all regional trains. It costs €37.90 from 1 January 2027 (€36.50 before). Weekdays it starts at 09:00.';
     } else if (state.travel === 'car') {
       travel.label = 'Parking at the dome (24h)';
       travel.range = [PARKING_MIN, PARKING_MAX];
       travel.sum = PARKING_MIN;
-      travel.note = 'P1 next to the hall is €8, P2/P3 are €6. Fuel for ~120 km round trip comes on top.';
+      travel.note = 'P1 next to the hall is €8, P2/P3 are €7. Fuel for ~120 km round trip comes on top.';
     } else {
       travel.label = 'Deutschlandticket holders';
       travel.sum = 0;
-      travel.note = 'RE2/RB24 to Brand Tropical Islands are regional trains, fully covered by the €63/month Deutschlandticket.';
+      travel.note = 'RE2 and RE7 to Brand Tropical Islands are regional trains, fully covered by the Deutschlandticket. It costs €66.80 per month from 1 January 2027 (€63 before).';
     }
 
     if (people === 0) {
@@ -87,11 +87,11 @@
       if (extra > 0) flags.push({ kind: 'warn', text: 'Deciding at the door costs about €' + extra.toFixed(2) + ' more than booking the same day online first.' });
     }
     if (layer === 'pure' && booking === 'online') {
-      if (a === 2 && k === 3 && t === 0 && FAMILY.twoPlusThree < entry) {
-        flags.push({ kind: 'family', text: 'Your group matches the Family ticket (2 adults + 3 children) from €129.90 — about €' + round2(entry - FAMILY.twoPlusThree).toFixed(2) + ' less than single tickets.' });
+      if (a === 2 && k >= 1 && k <= 3 && t === 0 && FAMILY.twoPlusThree < entry) {
+        flags.push({ kind: 'family', text: 'Your group matches the Family ticket (2 adults and up to 3 children from 4 to 12) from €135.90, about €' + round2(entry - FAMILY.twoPlusThree).toFixed(2) + ' less than single tickets.' });
       }
-      if (a === 1 && k === 3 && t === 0 && FAMILY.onePlusThree < entry) {
-        flags.push({ kind: 'family', text: 'Your group matches the single-parent Family ticket (1 adult + 3 children) from €119.90 — about €' + round2(entry - FAMILY.onePlusThree).toFixed(2) + ' less than single tickets.' });
+      if (a === 1 && k >= 1 && k <= 3 && t === 0 && FAMILY.onePlusThree < entry) {
+        flags.push({ kind: 'family', text: 'Your group matches the single-parent Family ticket (1 adult and up to 3 children from 4 to 12) from €121.90, about €' + round2(entry - FAMILY.onePlusThree).toFixed(2) + ' less than single tickets.' });
       }
     }
     if (b > 0) flags.push({ kind: 'info', text: 'Children up to three go in free, so the youngest ' + (b === 1 ? 'traveller' : b + ' travellers') + ' cost €0 at the door.' });

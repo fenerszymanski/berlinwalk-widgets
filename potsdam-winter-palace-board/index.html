@@ -116,6 +116,8 @@
       } },
     { group: 'Sanssouci Park', name: 'Church of Peace', sub: 'Friedenskirche',
       rule: function (d) {
+        var k = key(d);
+        if (k === '2026-12-25' || k === '2026-12-26' || k === '2026-12-31') return { shut: 'Closed for the holidays' };
         var spring = d >= new Date(2027, 2, 15);
         if (spring) return d.getDay() === 0 ? [12, 17, 'self'] : [11, 17, 'self'];
         if (d.getDay() === 6) return [11.5, 16, 'self'];
@@ -134,7 +136,7 @@
     { group: 'Sanssouci Park', name: 'Charlottenhof Villa', sub: 'Schloss Charlottenhof', rule: function () { return { shut: 'Winter break, back in May' }; } },
     { group: 'Sanssouci Park', name: 'Orangery Palace', sub: 'Orangerieschloss', rule: function () { return { shut: 'Closed for restoration' }; } },
     { group: 'Sanssouci Park', name: 'Roman Baths', sub: 'Römische Bäder', rule: function () { return { shut: 'Closed for restoration' }; } },
-    { group: 'New Garden and Pfingstberg', name: 'Marble House', sub: '8 euros, German tour', main: true,
+    { group: 'New Garden and Pfingstberg', name: 'Marble House', sub: '€9 from 1 January 2027 (€8 before), German tour', main: true,
       rule: function (d) {
         var k = key(d);
         if (k === '2026-12-24' || k === '2026-12-25' || k === '2026-12-31') return { shut: 'Closed for the holidays' };
@@ -143,14 +145,14 @@
         return { shut: 'Saturdays and Sundays only' };
       } },
     { group: 'New Garden and Pfingstberg', name: 'Cecilienhof', sub: 'Conference site', rule: function () { return { shut: 'Closed for restoration' }; } },
-    { group: 'New Garden and Pfingstberg', name: 'Belvedere', sub: 'Pfingstberg, 6 euros',
+    { group: 'New Garden and Pfingstberg', name: 'Belvedere', sub: 'Pfingstberg, 8 euros',
       rule: function (d) {
         var m = d.getMonth();
-        if (m === 11 || m === 0 || m === 1) return { shut: 'Closed December to February' };
-        if (d.getDay() === 0 || d.getDay() === 6) return [10, 16, 'self'];
-        return { shut: 'Weekends only in November and March' };
+        if (m === 10 || m === 11 || m === 0 || m === 1) return { shut: 'Closed November to February' };
+        if (weekendLike(d)) return [10, 16, 'self'];
+        return { shut: 'Weekends and holidays in March' };
       } },
-    { group: 'Babelsberg', name: 'Babelsberg Palace', sub: 'Schloss Babelsberg', rule: function () { return { shut: 'Closed for restoration' }; } },
+    { group: 'Babelsberg', name: 'Babelsberg Palace', sub: 'Schloss Babelsberg', rule: function () { return { shut: 'Open for special events only' }; } },
     { group: 'In town after dark', name: 'Christmas market', sub: 'Luisenplatz to Bassinplatz', market: true,
       rule: function (d) {
         var k = key(d);

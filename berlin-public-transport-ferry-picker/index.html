@@ -439,7 +439,7 @@
       </div>
     </div>
 
-    <p class="bw-foot">Current planning note: BVG lists F21/F23 seasonally for 03 Apr to 01 Nov 2026 and F24 for 01 May to 04 Oct 2026 in the checked PDFs. Verify the <a href="https://www.bvg.de/de/verbindungen/netzplaene-und-linien/faehre" target="_blank" rel="noopener">official ferry overview</a> on your travel day.</p>
+    <p class="bw-foot">Current planning note: F21 and F23 run from 26 March to 31 October 2027, except on Mondays. F24 runs from 1 May to 3 October 2027 on weekends and public holidays only. Verify the <a href="https://www.bvg.de/de/verbindungen/netzplaene-und-linien/faehre" target="_blank" rel="noopener">official ferry overview</a> on your travel day.</p>
   </div>
 
   <script>
@@ -497,7 +497,7 @@
           steps: [
             'Use F24 as a small highlight inside a Rahnsdorf day.',
             'Do not make it your only reason to cross Berlin.',
-            'Avoid relying on bike space or tight onward connections.'
+            'Bikes are not allowed on F24. Avoid tight onward connections.'
           ],
           link: 'https://www.bvg.de/de/verbindungen/netzplaene-und-linien/faehre'
         },
@@ -552,8 +552,8 @@
         if (goal === 'nature' && season !== 'winter' && season !== 'monday' && time !== 'short') return ROUTES.f23;
         if (start === 'southeast' && goal === 'local') return ROUTES.f11f12;
         if (start === 'southeast' && time === 'short') return ROUTES.f11f12;
-        if (bike === 'must' && goal === 'rowboat') return ROUTES.f23;
         if (season === 'winter' || season === 'monday') return ROUTES.f10;
+        if (bike === 'must' && goal === 'rowboat') return ROUTES.f23;
         if (time === 'short' && start === 'southeast') return ROUTES.f11f12;
         return ROUTES.f10;
       }

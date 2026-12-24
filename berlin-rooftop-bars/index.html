@@ -164,7 +164,7 @@
   var ROOFS=[
     {id:'klunker',name:'Klunkerkranich',color:WEST,face:'Sunset roof',faceColor:WEST,sunset:true,seasonal:true,
      lead:'A plant-filled roof garden on the Neukölln Arcaden car park. Cheap-ish, casual and made for watching the sun drop over the western rooftops.',
-     best:'Cheap, casual sunset with music',station:'S+U Neukölln / U7 Rathaus Neukölln',entry:'Free by day, small fee once the evening music starts',season:'Spring to autumn, weather-dependent',
+     best:'Cheap, casual sunset with music',station:'S+U Neukölln / U7 Rathaus Neukölln',entry:'€3 to €9 depending on the programme and arrival time',season:'Spring to autumn, weather-dependent',
      maps:'https://www.google.com/maps/search/?api=1&query=Klunkerkranich+Berlin'},
     {id:'monkey',name:'Monkey Bar',color:SKY,face:'Skyline + west',faceColor:WEST,sunset:true,seasonal:false,
      lead:'Tenth floor of the 25hours Hotel by the Zoo. The polished choice: proper cocktails and a big view over City West and Tiergarten, looking down into the Zoo.',
@@ -174,10 +174,6 @@
      lead:'A two-level terrace on Alexanderplatz staring straight at the TV Tower. A club by night; in summer the upper sun-deck opens earlier, often with a small pool.',
      best:'Central roof that turns into a club',station:'S+U Alexanderplatz',entry:'Daytime sun-deck easygoing; club entry at night',season:'Summer roof opening announced on the day',
      maps:'https://www.google.com/maps/search/?api=1&query=House+of+Weekend+Alexanderplatz+Berlin'},
-    {id:'deck5',name:'Deck 5',color:WEST,face:'Sunset roof',faceColor:WEST,sunset:true,seasonal:true,
-     lead:'A beach bar on top of the Schönhauser Allee Arcaden car park: real sand, deckchairs, burgers and cheap drinks, with sun from late morning to golden hour.',
-     best:'Barefoot beach-bar afternoon',station:'U+S Schönhauser Allee',entry:'Free, normal bar prices',season:'Late spring to early autumn only',
-     maps:'https://www.google.com/maps/search/?api=1&query=Deck5+Berlin+Schoenhauser+Allee'},
     {id:'solar',name:'Solar',color:HIGH,face:'High panorama',faceColor:HIGH,sunset:false,seasonal:false,
      lead:'A sky bar about seventeen floors up near Anhalter Bahnhof, reached by an exposed glass lift. The dressed-up, cocktail-and-dinner, special-evening option.',
      best:'A grown-up window-view evening',station:'S Anhalter Bahnhof / Potsdamer Platz',entry:'Free entry but a dress code; book a table',season:'Evenings on selected days, year-round',
@@ -218,7 +214,7 @@
     var mo=state.m;
     if(mo<=3||mo>=11){
       season.className='seasonnote show';
-      season.innerHTML='<b>Winter note:</b> the open-air roofs like Deck 5 and Klunkerkranich are mostly closed or reduced now. In the colder months the safer bets are the indoor-and-terrace sky bars (Monkey Bar, Solar) and House of Weekend on its club nights.';
+      season.innerHTML='<b>Winter note:</b> open-air roofs like Klunkerkranich are mostly closed or have shorter hours now. In the colder months the safer bets are the indoor-and-terrace sky bars (Monkey Bar, Solar) and House of Weekend on its club nights.';
     }else{season.className='seasonnote';}
     drawDetail();
   }

@@ -336,8 +336,8 @@
           name: 'Q-Park Am Alexanderplatz',
           type: 'central',
           cost: 'Check live tariff',
-          lat: 52.52265,
-          lng: 13.41078,
+          lat: 52.52294,
+          lng: 13.41460,
           travel: '~3-5 min walk',
           note: 'Closest-feeling option on many routes into Alexanderplatz. Check the operator page for the current rate before relying on it.'
         },
@@ -465,6 +465,11 @@
           }).addTo(markerLayer);
         });
         if (countEl) countEl.textContent = String(visible.length);
+        if (visible.length === 1) {
+          map.setView([visible[0].lat, visible[0].lng], 15);
+        } else if (visible.length > 1) {
+          map.fitBounds(visible.map(function (p) { return [p.lat, p.lng]; }), { padding: [36, 36], maxZoom: 15 });
+        }
       }
 
       root.querySelectorAll('.bw-filter').forEach(function (button) {

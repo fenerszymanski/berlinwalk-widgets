@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vegan Berlin 2026 Locations Map | BerlinWalk</title>
+  <title>Vegan Berlin Locations Map | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
 </head>
@@ -248,7 +248,7 @@
         <div class="bw-map" id="bw-vegan-locations-map-canvas"></div>
       </div>
 
-      <p class="bw-count"><strong id="bw-count-num">28</strong> vegan spots mapped</p>
+      <p class="bw-count"><strong id="bw-count-num">26</strong> vegan and vegan-friendly spots mapped</p>
     </div>
   </div>
 
@@ -269,7 +269,6 @@
       var locations = [
         // Fine Dining
         { title: 'Cookies Cream', district: 'Mitte', themes: ['fine-dining'], text: 'A Michelin-level institution serving vegetarian and fully vegan tasting menus, hidden down an industrial alley.', lat: 52.5163833, lng: 13.3880749, mapQ: 'Cookies Cream Berlin' },
-        { title: 'FREA', district: 'Mitte', themes: ['fine-dining'], text: 'The world’s first fully vegan, zero-waste restaurant. They compost all leftovers on-site within 24 hours.', lat: 52.5301838, lng: 13.3919268, mapQ: 'FREA Berlin' },
         { title: 'Bonvivant', district: 'Schöneberg', themes: ['fine-dining'], text: 'Michelin-starred plant-forward gourmet cuisine paired with excellent, creative cocktails.', lat: 52.4946083, lng: 13.3537347, mapQ: 'Bonvivant Cocktail Bistro' },
         { title: 'Lucky Leek', district: 'Prenzlauer Berg', themes: ['fine-dining'], text: 'Exquisite 3-to-7 course tasting menus recognized by the Michelin Guide.', lat: 52.5348150, lng: 13.4167422, mapQ: 'Lucky Leek Berlin' },
         { title: 'Vaust Bar & Restaurant', district: 'Neukölln', themes: ['fine-dining'], text: 'An incredible value 3-to-5 course vegan tasting menu in a new Neukölln location.', lat: 52.4820, lng: 13.4350, mapQ: 'Vaust Bar Restaurant Neukolln Berlin' },
@@ -289,21 +288,20 @@
         // Comfort
         { title: 'Försters', district: 'Prenzlauer Berg', themes: ['comfort'], text: 'The ultimate spot for traditional German dishes: massive vegan chicken schnitzel and roast beef.', lat: 52.5407528, lng: 13.4194404, mapQ: 'Forsters Berlin' },
         { title: 'Vöner', district: 'Friedrichshain', themes: ['comfort'], text: 'You can\'t visit Berlin without eating a kebab. Vöner is the iconic vegan döner institution.', lat: 52.5067290, lng: 13.4687301, mapQ: 'Voner Berlin' },
-        { title: 'Vincent Vegan', district: 'Potsdamer Platz', themes: ['comfort'], text: 'A fully vegan fast-food joint right in the heart of the city with self-service screens.', lat: 52.5096, lng: 13.3759, mapQ: 'Vincent Vegan Potsdamer Platz' },
-        { title: 'Let It Be', district: 'Neukölln', themes: ['comfort'], text: 'A brilliant vegan crepe and burger house with a strict zero-waste policy.', lat: 52.4998757, lng: 13.4226427, mapQ: 'Let It Be Berlin' },
+        { title: 'Vincent Vegan', district: 'Hauptbahnhof', themes: ['comfort'], text: 'A fully vegan fast-food restaurant at Berlin Hauptbahnhof, Europaplatz 1.', lat: 52.5246361, lng: 13.3698610, mapQ: 'Vincent Berlin Hauptbahnhof' },
         { title: 'Froindlichst', district: 'Prenzlauer Berg', themes: ['comfort'], text: 'Hearty "comfort food," including stacked burgers, pizzas, and weekend brunch.', lat: 52.5330021, lng: 13.4231682, mapQ: 'Froindlichst Berlin' },
         { title: 'VEG\'D', district: 'Multiple Locations', themes: ['comfort'], text: 'Known across the city for serving some of the highest-quality vegan burgers available.', lat: 52.5131483, lng: 13.4562964, mapQ: 'VEG D Berlin' },
 
         // Brunch
         { title: 'No Milk Today', district: 'Kreuzberg', themes: ['brunch'], text: 'A 100% vegan brunch cafe famous for its tofu scramble and quiches. Closes by 14:00.', lat: 52.4930, lng: 13.4000, mapQ: 'No Milk Today Berlin' },
         { title: 'geh Veg', district: 'Wedding', themes: ['brunch'], text: 'Fantastic neighborhood vegan breakfast (apple caramel pancakes) and ice cream parlor.', lat: 52.5419017, lng: 13.3504847, mapQ: 'geh Veg Berlin' },
-        { title: 'Daluma', district: 'Mitte', themes: ['brunch'], text: 'Clean living hub offering cold-pressed juices, kombucha, and nutrient-dense bowls starting early at 8:30 AM.', lat: 52.5305126, lng: 13.4021538, mapQ: 'Daluma Berlin Mitte' },
+        { title: 'Daluma', district: 'Mitte', themes: ['brunch'], text: 'Vegetarian and vegan cafe with cold-pressed juices, kombucha, and bowls. All bowls are available vegan. Opens at 08:30 Monday to Thursday and 09:00 Friday to Sunday.', lat: 52.5305126, lng: 13.4021538, mapQ: 'Daluma Berlin Mitte' },
 
         // Sweets
         { title: 'Brammibal\'s Donuts', district: 'Multiple Locations', themes: ['sweets'], text: 'Europe\'s most famous vegan donut chain. Find their bright pink boxes everywhere.', lat: 52.5100, lng: 13.3850, mapQ: 'Brammibals Donuts Berlin' },
-        { title: 'Tribeca Ice Cream', district: 'Prenzlauer Berg', themes: ['sweets'], text: 'Legendary vegan ice cream made from nut milks without refined sugars.', lat: 52.4942211, lng: 13.4184427, mapQ: 'Tribeca Ice Cream Berlin' },
+        { title: 'Tribeca Ice Cream', district: 'Prenzlauer Berg', themes: ['sweets'], text: 'Legendary vegan ice cream made from nut milks without refined sugars.', lat: 52.5375540, lng: 13.4211665, mapQ: 'Tribeca Ice Cream Rykestrasse Berlin' },
         { title: 'Green Scoop', district: 'Friedrichshain', themes: ['sweets'], text: '100% vegan and gluten-free ice cream. Their salted peanut butter scoop is a favorite.', lat: 52.5066820, lng: 13.4694782, mapQ: 'Green Scoop Berlin' },
-        { title: 'The Sanctuary', district: 'Mitte', themes: ['sweets'], text: 'High-end vegan pastries and authentic Italian sweets made without dairy.', lat: 52.5531093, lng: 13.4033271, mapQ: 'The Sanctuary Berlin' }
+        { title: 'The Sanctuary', district: 'Mitte', themes: ['sweets'], text: 'High-end vegan pastries and authentic Italian sweets made without dairy.', lat: 52.5288788, lng: 13.3946460, mapQ: 'The Sanctuary Torstrasse 175 Berlin' }
       ];
 
       var mapEl = document.getElementById('bw-vegan-locations-map-canvas');

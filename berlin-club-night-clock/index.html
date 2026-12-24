@@ -348,7 +348,7 @@
     var t=TYPES[current];
     var state=stateAt(i);
     clock.textContent=HOURS[i];
-    dayLabel.textContent = i>=2 ? "Sat → Sun" : "Saturday";
+    dayLabel.textContent = current==='friday' ? (i>=2 ? "Fri → Sat" : "Friday") : current==='klubnacht' ? (i>=2 ? "Sat → Sun" : "Saturday") : (i>=2 ? "Next morning" : "Evening");
     statePill.textContent=state.label;
     pillColour(state);
     scene.innerHTML='<b>'+t.name+'.</b> '+t.scene[phaseAt(i)];
