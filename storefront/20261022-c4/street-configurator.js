@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v2';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v3';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
-import {findHouse, houseNote, outsideBerlin, renamed} from './address-register.js?v=ys-ad-20261224-v2';   // 24 Dec 2026: exact house numbers from Berlin's address register
+import {findHouse, houseNote, outsideBerlin, renamed} from './address-register.js?v=ys-ad-20261224-v3';   // 24 Dec 2026: exact house numbers from Berlin's address register
 import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
@@ -1031,6 +1031,7 @@ export function mountConfigurator(host, state, api) {
   // panel shows at a time (design2.js builds the wrapper, storefront.css pins the poster). Before an address is picked nothing of it shows. Every other page and every wider screen keeps its layout.
   const flow = (() => { try { return matchMedia('(max-width:740px)').matches && api.plain1928 === true && api.flowOn === true; } catch (e) { return false; } })();
   host.toggleAttribute('data-ys-flow', flow);
+  host.toggleAttribute('data-ys-lean', api.plain1928 === true); host.toggleAttribute('data-ys-start', api.plain1928 === true && !state.lat);   // 24 Dec 2026 (Yusuf: "çok kalabalık, çok metin"): until an address is picked the page shows only the print, the title, the price and the address box (storefront.css)
   const tabsHtml = flow ? flowTabsHtml(FLOW_TABS.map(([k,t]) => [k, k === 'size' ? 'Format' : t]), state.tab || 'colour') : '';
   // Only the single-address phone layout. Price changes never replace the real format
   // controls, and both routes use chooseFormat, the same variant and the same cart line.
@@ -1421,6 +1422,7 @@ export function mountConfigurator(host, state, api) {
   function showPoint(fresh) {
     if (!state.lat) return;
     eraCheckSpot();
+    host.removeAttribute('data-ys-start');
     $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false;
     if (fresh || state.noPhoto) state.noPhoto = false;   // measured again below for every spot
     $('mail').hidden = ysMounted(state);

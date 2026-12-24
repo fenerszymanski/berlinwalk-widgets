@@ -2804,6 +2804,39 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  :host([design2]) .ci-main.d2-home-hero .ci-sub{margin-top:2.4vw;font-size:clamp(14px,3.9vw,18px)}
  :host([design2]) .ci-main.d2-home-hero .ci-sub + .ci-cta{margin-top:3.6vw}
 }
+/* 24 Dec 2026 (Yusuf, phone screenshot of the 1928 page: "çok kalabalık, çok metin ... biraz daha user friendly"): before an address is picked ([data-ys-start], set by street-configurator.js and by the loading box) the plain 1928 page shows
+   the print, the title, one price row, the address box and one line about the formats. Format, size, colours, the add button and the lines around it come back the moment an address is picked. Nothing is removed from the page.
+   [data-ys-lean] (the same page, before and after the pick) keeps the title and the address box in one compact order, so nothing moves on a desktop when the address is picked. */
+.bw-start-line{display:none}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .product-title{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .product-title>*{flex:0 0 100%}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .product-title>:is(.price,.d2-ship-title){flex:0 0 auto;margin:0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .product-title>.rw-stars[data-write-review]{display:none!important}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .buy-box>:not(.bw-start-line):not(.bw-flow-delivery){display:none!important}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .bw-start-line{display:block;margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-find{order:1;margin:0 0 5px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] :is(.ys-search,.ys-sk-search){order:2}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-searchform>.ys-note{order:3}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-resultswrap{order:4}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-address-list{order:5}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-searchcount{order:6;margin:8px 0 0;min-height:20px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-sk-search{height:95px;min-height:0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-count-pill{padding:0;border-radius:0;background:none;font-size:13px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-count-pill.ys-count-sk{height:20px;width:240px;border-radius:4px;background:#E8E8E0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-note-hint{font-size:0;line-height:0;min-height:23px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .ys-note-hint .ys-note-free{font-size:14px;line-height:21px}
+:host([design2][data-bw-pdp="c"]) .bw-right-col>.bw-proof{margin:2px 0 8px;padding:0;font-size:13px;line-height:1.45;color:#36573b}
+:host([design2][data-bw-pdp="c"]) .bw-right-col>.bw-proof a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-flow][data-ys-picked="1"] .bw-right-col>.bw-proof{display:none}
+@media(max-width:740px){
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-lean] .product-title .place{display:none}
+  :host([design2][data-bw-pdp="c"]) .ys-wrap:not(.ys-wrap-1979):not(.ys-wrap-house)>.breadcrumb{display:none}
+  /* the print takes the height that is left, so the title, the price and the address box are on the first screen without scrolling */
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start]{--ys-start-h:clamp(150px,calc(100svh - 403px),calc(82vw * 4 / 3 + 16px))}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .ys-gallery :is(.ys-stage,.bw-ys-photo-view){height:var(--ys-start-h)}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .ys-gallery .ys-sheet{width:min(82%,calc((var(--ys-start-h) - 16px) * .75))}
+}
+
 /* 19 Dec 2026 (Yusuf: "sepetteki member benefits çubuğunu da düzelt"): the Member benefits bar (embed dd7c685b) sits in the empty cart's 800 px column like the picks under it,
    and its open text reads left-aligned (18 px inset like the .rb-empty list) instead of inheriting the centred cart text. */
 .empty>#wob-benefits{max-width:800px;margin-inline:auto;padding-inline:18px;text-align:left}

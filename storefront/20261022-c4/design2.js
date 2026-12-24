@@ -1,10 +1,10 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v2';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v3';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=berlin-1920s-20261224-v3';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v2';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v3';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=berlin-1920s-20261224-v3';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -15,7 +15,7 @@ import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzz
 // drawn, not typed. Neither Wobby nor Arial has the U+2197 glyph, so a browser without a fallback font showed a boxed "?" after every label.
 const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
-import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v2';
+import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v3';
 import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
 const OPTION_TITLES_DE=Object.freeze({Size:'Größe',Color:'Farbe',Paper:'Papier',Frame:'Rahmen',Format:'Format'}),OPTION_VALUES_DE=Object.freeze({
  Color:{'Ceramic Red':'Rot','Ceramic Yellow':'Gelb','Ceramic Green':'Grün','Ceramic Blue':'Blau','Ceramic Pink':'Rosa','Ceramic Black':'Schwarz'},
@@ -61,7 +61,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'ys-ad-20261224-v2':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'ys-ad-20261224-v3':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -2817,7 +2817,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   card.classList.toggle('bw-card-compact',compact);
   if(card.__bwHtml!==html||!card.firstElementChild){card.__bwHtml=html;card.innerHTML=html;}
   const stepsEl=root.querySelector(at+'[data-bw-steps]');
-  if(stepsEl)stepsEl.hidden=!isYsPhysical;
+  if(stepsEl)stepsEl.hidden=at===LOADING_VIEW?!!root.querySelector(at+'[data-early-kind="digital"]'):!isYsPhysical;   // the loading box knows the format before it knows the dates (24 Dec 2026: the rows below moved by 135 px when the page came)
  };
  P.bwDeliveryRescueHtml=function(at,{de,isYs,mounted1979,earlyMounted,ysm,strong,rwDig,christmasLate,berlinDate,festive,compact=false}){
   if((at===LOADING_VIEW&&!earlyMounted)||!isYs)return '';
@@ -2900,7 +2900,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   const live=bwProofLive||BW_PROOF,avg=bwProofAvg(live.average,de),count=String(live.count);
   const stats=`<span data-bw-proof-avg>${avg}</span> / 5`;
   const n=`<span data-bw-proof-count>${count}</span>`;
-  const reviews=de?BW_PROOF.reviewsDe:BW_PROOF.reviews,street=this.d2href?.(BW_PROOF.street)||BW_PROOF.street;
+  const reviews=de?BW_PROOF.reviewsDe:BW_PROOF.reviews,street=kind==='pdp'?BW_PROOF.street:this.d2href?.(BW_PROOF.street)||BW_PROOF.street;   // 24 Dec 2026: Wix makes the element twice while a page opens; the second one has no navigation yet, d2href threw and the loading box lost its lower half until the page came ("as if the page had a fault")
   // 19 Dec 2026 (Yusuf: "sepet sayfasını da kontrol et"): the star is drawn; Space Grotesk and Arial have no ★ glyph, a boxed "?" in some browsers.
   const star='<span class="bw-proof-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M12 2.8l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.5l-5.8 3.15 1.2-6.5L2.6 9.6l6.55-.85z" fill="currentColor"/></svg></span>';
   if(!bwProofLive&&!bwProofFetch)setTimeout(()=>{try{this.bwProofRefresh();}catch{}},0);
@@ -2927,13 +2927,13 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   return bwProofFetch.then(()=>this.bwProofApply());
  };
  P.bwMakerStripHtml=function(product,de){
-  const is1928=Boolean(product&&(product.id==='ys'||product.group==='ys1928-mounted'||/^ys(?:-(?:framed|canvas))?$/.test(product.id||'')||product.id==='file-your-berlin-street-in-1928-digital-file'))&&!this.ysIs1979?.()&&!this.ysIsHouse?.();
+  const box1928=!this.revealed&&!product&&this.bwFlowKind?.()==='1928',is1928=box1928||Boolean(product&&(product.id==='ys'||product.group==='ys1928-mounted'||/^ys(?:-(?:framed|canvas))?$/.test(product.id||'')||product.id==='file-your-berlin-street-in-1928-digital-file'))&&!this.ysIs1979?.()&&!this.ysIsHouse?.();
   const alt=de?'Yusuf, der Berliner Stadtführer hinter Walk of Berlin':'Yusuf, the Berlin guide behind Walk of Berlin';
   const copy=de
    ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
    :'<strong>Designed in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
   // In the compact layout, keep the maker, contact and reviews in one block.
-  if(this.bwFlowActive?.()){
+  if(this.bwFlowActive?.()||(!this.revealed&&this.bwFlowKind?.()==='1928'&&matchMedia('(max-width:740px)').matches)){   // the loading box draws it before data/ys-flow.json has answered (24 Dec 2026)
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
    return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Designed in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }
@@ -3156,11 +3156,11 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
    rightCol.append(makerHolder.content);
   }
   // 19 Dec 2026: one line under the price, in the box and on the page alike (fixed text, so the box and the page keep one height).
-  if(!titleEl.querySelector('[data-bw-proof]')){
+  if(!layout.querySelector('[data-bw-proof]')){
    const proofHolder=document.createElement('template');
    proofHolder.innerHTML=this.bwProofHtml?.('pdp',de)||'';
-   titleEl.append(proofHolder.content);
-   this.bwProofGuard?.(titleEl.querySelector('[data-bw-proof] a'));
+   if(isYs&&searchSlot&&buyBox.querySelector('.bw-start-line'))searchSlot.after(proofHolder.content);else titleEl.append(proofHolder.content);   // 24 Dec 2026: the plain 1928 page keeps title, price and address box together
+   this.bwProofGuard?.(layout.querySelector('[data-bw-proof] a'));
   }
   if(isYs&&!rightCol.querySelector('[data-bw-steps]')){
    const stepsHolder=document.createElement('template');
