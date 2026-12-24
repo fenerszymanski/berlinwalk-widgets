@@ -81,7 +81,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // Berlin 1920s hoodies, 30.5 cm print (24 Dec 2026, evening): new pictures and sizes; the first match wins.
-    if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-hoodies-max-20261224-v1',base).href;
+    if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-hoodies-max-20261224-v2',base).href;
     // The letter's small print is one line that opens (24 Dec 2026)
     if(['street-configurator.js','storefront.css'].includes(value))return new URL(value+'?v=ys-letter-note-20261224-v1',base).href;
     // 24 Dec 2026: Glienicker Bruecke digital print (data rows, German texts, theme list).
@@ -1206,7 +1206,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=berlin-1920s-hoodies-max-20261224-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=berlin-1920s-hoodies-max-20261224-v2','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
