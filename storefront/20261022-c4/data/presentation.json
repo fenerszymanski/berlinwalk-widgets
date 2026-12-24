@@ -27684,5 +27684,199 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-rainy-evening-1922-classic",
+    "name": "Rainy Evening 1922 Classic T-shirt",
+    "wixProductId": "38de0a88-5f3f-4281-a189-d89bb62bb01e",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "berlin1920s-l01-classic-white-garmentPreview.jpg",
+    "alt": "Rainy Evening 1922 Classic T-shirt in White",
+    "enabled": true,
+    "cardSummary": "A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "berlin1920s-l01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Watercolour-style rainy street with a couple, umbrella and dachshund, lettered BERLIN · 1922"
+      },
+      {
+        "image": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Rainy Evening 1922 Classic T-shirt in White on a model",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Paar teilt sich auf nassem Pflaster einen Schirm und führt einen Dackel an Laternen, Auto und Pferdedroschke vorbei. Droschken fuhren damals noch: 1928 kutschierte der Berliner Gustav Hartmann mit seiner bis nach Paris.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "berlin1920s-l01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Watercolour-style rainy street with a couple, umbrella and dachshund, lettered BERLIN · 1922"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "berlin1920s-l01-classic-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rainy Evening 1922 Classic T-shirt in White",
+            "color": "White"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rainy Evening 1922 Classic T-shirt in White on a model",
+              "color": "White",
+              "role": "single",
+              "modelId": "W02",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l01-classic-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Natural": {
+          "lead": {
+            "image": "berlin1920s-l01-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rainy Evening 1922 Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l01-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Rainy Evening 1922 Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l01-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l01-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-jazz-cellar-1925-classic",
+    "name": "Jazz Cellar 1925 Classic T-shirt",
+    "wixProductId": "0ed132f1-9ca4-40b8-aabf-7959ebf27874",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "berlin1920s-l04-classic-white-garmentPreview.jpg",
+    "alt": "Jazz Cellar 1925 Classic T-shirt in White",
+    "enabled": true,
+    "cardSummary": "Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "berlin1920s-l04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Watercolour-style jazz cellar with three musicians and a couple at a table, lettered BERLIN · 1925"
+      },
+      {
+        "image": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Jazz Cellar 1925 Classic T-shirt in White on a model",
+        "color": "White",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Unter Ziegelgewölben spielen Saxofon, Kontrabass und Klavier, ein Paar hört bei zwei Gläsern an einem kleinen Tisch zu. Im Mai 1925 startete Sam Woodings Jazzorchester aus New York in Berlin mit einer Bühnenrevue.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "berlin1920s-l04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Watercolour-style jazz cellar with three musicians and a couple at a table, lettered BERLIN · 1925"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "berlin1920s-l04-classic-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Jazz Cellar 1925 Classic T-shirt in White",
+            "color": "White"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Jazz Cellar 1925 Classic T-shirt in White on a model",
+              "color": "White",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l04-classic-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Natural": {
+          "lead": {
+            "image": "berlin1920s-l04-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Jazz Cellar 1925 Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l04-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Jazz Cellar 1925 Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M05",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l04-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l04-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]

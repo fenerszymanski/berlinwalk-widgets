@@ -235,7 +235,8 @@ export const HOME_THEMES=[
     hufeisensiedlung hufeisensiedlung-horseshoe leipziger-platz-octagon osman-kalin-treehouse shell-haus-travertine
     tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde
     searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929
-    coffee-by-the-lake-1923`),
+    coffee-by-the-lake-1923
+    rainy-evening-1922 jazz-cellar-1925`),
 ];
 
 export const HOME_TYPES=[
