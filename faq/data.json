@@ -15845,5 +15845,39 @@
         "a": "Not with a day ticket. It is good for **one entry**, so do your shopping last and leave when you are done."
       }
     ]
+  },
+  "valentines-day-in-berlin": {
+    "title": "Valentine's Day in Berlin - FAQ",
+    "subtitle": "Flowers, sunset, shows and dinner on Sunday 14 February 2027.",
+    "items": [
+      {
+        "q": "Is Valentine's Day a big thing in Berlin?",
+        "a": "It is a quiet one. In a YouGov survey from January 2026, **19 percent** of people in Germany said they celebrate it, and **one in ten** planned to go out for dinner."
+      },
+      {
+        "q": "Can I buy flowers in Berlin on Valentine's Day when it is a Sunday?",
+        "a": "Yes. Shops that mainly sell flowers may open on Sundays from **7:00 to 16:00**, but not all of them do. The florists at **Hauptbahnhof** and **Friedrichstraße** station are open until **20:00**."
+      },
+      {
+        "q": "What time is sunset in Berlin on 14 February?",
+        "a": "At **17:16** in 2027. The sky stays bright until about **17:52**, so be at your viewpoint by five."
+      },
+      {
+        "q": "Where can couples watch the sunset in Berlin in February?",
+        "a": "The **Reichstag dome** is free with registration and has its last entry at 21:45. The **TV Tower** is open until 23:00. The last lift at **Panoramapunkt** goes up at 17:30, and the **Victory Column** closes at 17:30."
+      },
+      {
+        "q": "What can we do in Berlin on Valentine's Day without spending much?",
+        "a": "Walk over the **Löwenbrücke** in the Tiergarten in the afternoon, go up the Reichstag dome for the sunset, and finish in the Nikolaiviertel. Only the dome needs planning, because you have to register."
+      },
+      {
+        "q": "Are there Valentine's shows in Berlin without German?",
+        "a": "Yes. The **concert** at the Konzerthaus and the **ballet** at the Staatsoper need no language. The planetarium special **Cosmic Kisses** is mostly love songs and stars, with the spoken parts in German."
+      },
+      {
+        "q": "Can we put a love lock on a bridge in Berlin?",
+        "a": "Better not. The city **removes them** from its bridges. Take a photo on the Löwenbrücke and keep the padlock."
+      }
+    ]
   }
 }

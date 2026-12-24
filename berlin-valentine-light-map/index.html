@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Valentine Light Map</title>
+<meta name="description" content="Slide through Sunday 14 February 2027 on a map of Berlin, watch the daylight go, and see which views, flower shops and shows fit together for two.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .vl { border: 1px solid #cfd8c8; border-radius: 16px; overflow: hidden; background: #f7f6ef; }
+  .top { padding: 20px 20px 14px; }
+  .top h1 { font-family: 'Merriweather', Georgia, serif; font-size: 22px; line-height: 1.3; color: #123D18; }
+  .top p { font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 720px; }
+  .clock { padding: 0 20px 12px; }
+  .clock .now { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .clock .now b { font-size: 34px; color: #123D18; font-variant-numeric: tabular-nums; }
+  .clock .now span { font-size: 14px; line-height: 1.5; }
+  .clock input { width: 100%; height: 44px; accent-color: #1B5E20; cursor: pointer; display: block; }
+  .main { display: grid; grid-template-columns: 1.3fr 1fr; }
+  .map svg { display: block; width: 100%; height: auto; }
+  .pt { cursor: pointer; outline: none; }
+  .pt .hit { fill: transparent; }
+  .pt .dot { stroke: #fff; stroke-width: .045; }
+  .pt text { font: 700 .185px Montserrat, sans-serif; dominant-baseline: central; fill: #1f2a2e; }
+  .pt .tag { fill: #fff; }
+  .pt.shut .dot { fill: #8b9196; }
+  .pt.shut .tag { fill: #dfe2e0; }
+  .pt.shut text { fill: #4a5257; }
+  .pt.on .dot { fill: #FFE600; stroke: #123D18; stroke-width: .07; }
+  .pt.on .tag { fill: #FFE600; }
+  .pt:focus-visible .tag, .pt:focus-visible .dot { stroke: #0b57d0; stroke-width: .08; }
+  .way { fill: none; stroke: #FFE600; stroke-width: .075; stroke-dasharray: .02 .15; stroke-linecap: round; pointer-events: none; }
+  .side { padding: 16px 18px 18px; }
+  .side h2 { font-size: 15px; line-height: 1.4; color: #123D18; }
+  .side ol { list-style: none; margin-top: 6px; }
+  .side li { font-size: 13.5px; line-height: 1.5; padding: 9px 0; border-top: 1px solid #d3dacd; display: grid; grid-template-columns: 50px 1fr 44px; gap: 8px; align-items: start; }
+  .side li b { font-variant-numeric: tabular-nums; color: #123D18; }
+  .side li small { display: block; font-size: 12px; line-height: 1.5; color: #44504a; }
+  .side li button { width: 44px; height: 44px; margin: -8px 0; border: 0; background: none; font: 700 20px Montserrat, sans-serif; color: #123D18; cursor: pointer; }
+  .side li.gap { grid-template-columns: 50px 1fr; color: #44504a; padding: 7px 0; font-size: 12.5px; }
+  .side li.bad { background: #fdeae3; color: #7a2410; margin: 0 -8px; padding: 7px 8px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .open { background: #123D18; color: #fff; padding: 16px 20px 20px; }
+  .open h2 { font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips button { min-height: 44px; text-align: left; border: 1px solid #C5E1A5; border-radius: 8px; background: none; color: #fff; font: 600 13px/1.35 Montserrat, sans-serif; padding: 6px 12px; cursor: pointer; }
+  .chips button small { display: block; font-weight: 500; font-size: 12px; color: #dbe8d4; }
+  .chips button.in { background: #FFE600; border-color: #FFE600; color: #123D18; }
+  .chips button.in small { color: #123D18; }
+  .fine { font-size: 12px; line-height: 1.6; color: #dbe8d4; margin-top: 14px; }
+  .fine a { color: #fff; }
+  @media (max-width: 680px) {
+    .main { grid-template-columns: 1fr; }
+    .top { padding: 16px 14px 10px; } .top h1 { font-size: 19px; } .clock { padding: 0 14px 8px; }
+    .side { padding: 14px; } .open { padding: 14px 14px 18px; }
+    .pt text { font-size: .25px; }
+  }
+    .map text.area { font-size: .2px; font-weight: 600; text-anchor: middle; opacity: .85; pointer-events: none; letter-spacing: .02px; }
+</style>
+</head>
+<body>
+<div class="vl">
+  <div class="top">
+    <h1>Your Valentine's Sunday in Berlin, by the light</h1>
+    <p>Move the time and the map gets dark the way Berlin will on 14 February 2027. Tap a place to put it into your day at that hour. You see at once if the next one still fits.</p>
+  </div>
+  <div class="clock">
+    <div class="now"><b id="now"></b><span id="sky" aria-live="polite"></span></div>
+    <input type="range" id="t" min="600" max="1380" step="15" value="1005" aria-label="Time of day on Sunday 14 February">
+  </div>
+  <div class="main">
+    <div class="map"><svg id="map" viewBox="-4.95 -4.35 7.8 6.75" role="group" aria-label="Map of central Berlin with places for two"></svg></div>
+    <div class="side" aria-live="polite"><h2 id="head"></h2><ol id="day"></ol></div>
+  </div>
+  <div class="open">
+    <h2 id="what"></h2>
+    <div class="chips" id="chips"></div>
+    <p class="fine">Hours and show times come from the operators' own pages, checked on 24 December 2026. Look again before you go. The Reichstag dome needs free registration in advance. The spoken parts of Cosmic Kisses are in German. Travel times are my estimates from the distance: on foot when it is near, by train when it is far. Map lines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
+  </div>
+</div>
+<script>
+(function () {
+  // lat, lon from OpenStreetMap. from/to = minutes when you can still get in; at = fixed start times; stay = minutes.
+  var P = {
+    hbf: { n: 'Flowers, Hauptbahnhof', s: 'Flowers, Hbf', q: [52.5251, 13.3694], from: 480, to: 1200, stay: 15, d: -1, i: 'Blumen Röwer, 8:00 to 20:00' },
+    fri: { n: 'Flowers, Friedrichstraße station', s: 'Flowers', q: [52.5203, 13.3870], from: 480, to: 1200, stay: 15, d: 1, i: 'Green Queen, 8:00 to 20:00' },
+    bo: { n: 'Botanical Garden greenhouses', s: 'Greenhouses, 8 km', q: [52.4565, 13.3074], edge: [-3.05, 2.05], from: 540, to: 1020, end: 1080, stay: 75, d: 1, i: 'Warm palms, open until 18:00' },
+    loew: { n: 'Löwenbrücke in the Tiergarten', s: 'Bridge', q: [52.5124, 13.3456], from: 600, to: 1035, end: 1080, stay: 20, d: 1, i: 'Bridge walk, nicest in daylight' },
+    sieg: { n: 'Victory Column', s: 'Column', q: [52.5145, 13.3501], from: 570, to: 1020, end: 1050, stay: 30, d: -1, i: '285 steps, open until 17:30' },
+    dome: { n: 'Reichstag dome', s: 'Dome', q: [52.5187, 13.3761], from: 480, to: 1305, stay: 60, d: -1, i: 'Free with registration, last entry 21:45' },
+    pano: { n: 'Panoramapunkt', s: 'Panoramapunkt', q: [52.5090, 13.3747], from: 600, to: 1050, end: 1080, stay: 45, d: -1, i: 'Last lift up 17:30, closes 18:00' },
+    tv: { n: 'TV Tower', s: 'TV Tower', q: [52.5208, 13.4094], from: 600, to: 1320, end: 1380, stay: 60, d: 1, i: 'Open until 23:00' },
+    niko: { n: 'Walk through Nikolaiviertel', s: 'Nikolaiviertel', q: [52.5168, 13.4075], from: 600, to: 1380, stay: 45, d: 1, i: 'Small lanes by the river, any time' },
+    konz: { n: 'Konzerthaus: Rachmaninoff', s: 'Concert', q: [52.5135, 13.3919], at: [960], stay: 120, d: 1, i: 'Starts 16:00, ends about 18:00' },
+    bal: { n: 'Ballet at the Staatsoper', s: 'Ballet', q: [52.5167, 13.3947], at: [900, 1140], stay: 100, d: -1, i: 'Fearful Symmetries, 15:00 or 19:00' },
+    kiss: { n: 'Cosmic Kisses at the planetarium', s: 'Planetarium', q: [52.5431, 13.4281], at: [1095, 1185, 1275], stay: 60, d: -1, i: '18:15, 19:45 or 21:15, in German' }
+  };
+  var W = { spree: 'M5.24,2.18L5.10,2.07L4.64,1.85L3.95,1.37L3.05,0.89L2.63,0.61L1.53,-0.29L1.08,-0.52L0.77,-0.51M0.62,-0.55L0.48,-0.57L0.38,-0.65L-0.03,-1.24L-0.29,-1.35L-0.56,-1.39L-0.79,-1.36L-1.05,-1.13L-1.38,-1.02L-1.57,-1.11L-1.67,-1.36L-1.88,-1.45L-2.06,-1.39L-2.24,-1.17L-2.57,-1.01L-2.76,-0.85L-2.90,-0.81L-3.08,-0.86L-3.61,-1.38L-3.79,-1.43L-3.97,-1.41L-4.08,-1.34L-4.14,-1.13L-4.36,-0.83L-4.55,-0.77L-4.75,-0.93L-4.74,-1.22L-4.78,-1.38L-4.96,-1.57L-5.12,-1.65L-5.32,-1.64L-5.45,-1.56L-5.53,-1.28L-5.67,-1.13L-5.92,-1.19L-6.31,-1.18L-6.49,-1.27L-6.89,-1.37L-6.96,-1.51L-7.04,-2.07L-7.11,-2.23L-7.21,-2.30L-7.56,-2.24L-7.77,-2.14L-8.04,-2.24L-8.48,-2.13L-9.16,-2.10L-9.58,-1.95L-10.03,-1.94L-10.29,-2.04L-10.99,-2.56L-11.38,-2.70L-12.06,-2.87L-12.59,-2.94L-12.94,-2.91L-13.03,-2.85M0.95,-0.52L0.86,-0.47L0.48,-0.52L0.38,-0.59L0.35,-0.69', canal: 'M3.49,1.15L2.76,2.06L2.64,2.15L2.53,2.14L1.38,1.56L0.87,1.64L-0.24,1.36L-0.64,1.38L-1.06,1.24L-1.31,1.23L-1.46,1.16L-1.59,0.92L-1.86,0.60L-2.04,0.48L-2.24,0.44L-2.56,0.48L-2.88,0.37L-3.24,0.47L-4.25,-0.13L-4.61,-0.27L-4.98,-0.72L-5.31,-0.93L-5.59,-1.18M-4.20,-0.10L-4.37,-0.29L-4.61,-0.27', park: 'M-3.27,0.02L-2.50,0.01L-1.98,-0.13L-1.99,-0.25L-1.90,-0.16L-1.72,-0.21L-1.59,-0.29L-1.55,-0.60L-1.61,-0.67L-3.25,-0.49L-3.33,-0.40L-3.27,0.02ZM-1.62,-0.71L-1.56,-0.78L-1.58,-0.85L-1.97,-0.85L-2.03,-0.67L-1.93,-0.68L-1.91,-0.80L-1.86,-0.78L-1.85,-0.69L-1.62,-0.71ZM-1.99,-0.85L-2.08,-0.81L-2.59,-0.85L-2.85,-0.77L-3.05,-0.78L-3.27,-0.59L-3.30,-0.57L-3.25,-0.53L-2.05,-0.66L-1.99,-0.85ZM-4.18,-0.43L-3.50,-0.51L-3.47,-0.55L-3.68,-0.69L-3.85,-0.61L-3.84,-0.57L-3.90,-0.56L-3.91,-0.61L-4.13,-0.61L-4.17,-0.57L-4.11,-0.57L-4.10,-0.51L-4.19,-0.52L-4.18,-0.43ZM-4.18,-0.39L-4.62,-0.31L-4.37,-0.31L-4.15,-0.08L-3.83,0.09L-3.69,-0.11L-3.62,0.01L-3.39,0.07L-3.31,0.03L-3.38,-0.40L-3.49,-0.47L-4.18,-0.39ZM-3.34,-0.60L-3.28,-0.64L-3.38,-0.71L-3.35,-0.79L-3.52,-0.86L-3.52,-0.92L-3.46,-1.05L-3.30,-1.01L-3.38,-1.08L-3.50,-1.08L-3.55,-1.01L-3.60,-1.04L-3.56,-0.92L-3.57,-0.87L-3.67,-0.86L-3.66,-0.92L-3.75,-0.91L-3.76,-0.94L-3.74,-0.81L-3.78,-0.81L-3.44,-0.57L-3.34,-0.60Z' };
+  var plan = [{ k: 'fri', t: 960 }, { k: 'dome', t: 1005 }, { k: 'kiss', t: 1185 }];
+  var $ = function (i) { return document.getElementById(i); }, slide = $('t'), NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, p, x) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; }
+  function clock(m) { m = Math.round(m); return Math.floor(m / 60) % 24 + ':' + ('0' + m % 60).slice(-2); }
+  function xy(k) { var q = P[k].q; return [(q[1] - 13.40) * 67.6, (52.51 - q[0]) * 111.2]; }
+  function spot(k) { return P[k].edge || xy(k); }
+
+  // Height of the sun over Berlin on 14 February 2027, in degrees.
+  function sun(m) {
+    var r = Math.PI / 180, lat = 52.52 * r, dec = -12.95 * r, h = (m - 740.6) / 4 * r;
+    return Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h)) / r;
+  }
+  var SKY = [[-14, 24, 32, 66], [-7, 66, 72, 122], [-3, 176, 110, 128], [-0.5, 240, 160, 104], [3, 246, 205, 150], [9, 214, 228, 222]];
+  function tint(a, f) {
+    var i = 0; if (a <= SKY[0][0]) a = SKY[0][0]; if (a >= 9) a = 8.999; while (a >= SKY[i + 1][0]) i++;
+    var p = SKY[i], q = SKY[i + 1], u = (a - p[0]) / (q[0] - p[0]);
+    return 'rgb(' + [1, 2, 3].map(function (j) { return Math.round((p[j] + (q[j] - p[j]) * u) * f); }).join(',') + ')';
+  }
+  function skyText(m) {
+    var a = sun(m);
+    if (a > 6) return 'Daylight. Sunset is at 17:16.';
+    if (a > -0.6) return 'Low sun. It sets at 17:16.';
+    if (a > -6.1) return 'The sun is down, the sky is still bright until about 17:52.';
+    if (a > -12) return 'Blue hour is ending and the city lights are on.';
+    return 'Dark. The view is all city lights now.';
+  }
+
+  var map = $('map');
+  var land = el('rect', { x: -5, y: -5, width: 9, height: 9 }, map);
+  var park = el('path', { d: W.park }, map);
+  var canal = el('path', { d: W.canal, fill: 'none', 'stroke-width': .06, 'stroke-linejoin': 'round' }, map);
+  var spree = el('path', { d: W.spree, fill: 'none', 'stroke-width': .15, 'stroke-linejoin': 'round' }, map);
+  var areas = [['Moabit', -4.1, -2.3], ['Wedding', -2.3, -3.2], ['Prenzlauer Berg', 1.9, -2.2], ['Kreuzberg', .3, 1.2]].map(function (a) { return el('text', { x: a[1], y: a[2], 'class': 'area' }, map, a[0]); });
+  var way = el('path', { 'class': 'way' }, map), G = {}, chip = {};
+  Object.keys(P).forEach(function (k) {
+    var p = P[k], c = spot(k), g = G[k] = el('g', { 'class': 'pt', role: 'button', tabindex: 0 }, map);
+    el('circle', { cx: c[0], cy: c[1], r: .13, 'class': 'dot', fill: '#1B5E20' }, g);
+    p.tag = el('rect', { 'class': 'tag', rx: .07 }, g); p.txt = el('text', {}, g, p.s);
+    p.hit = el('rect', { 'class': 'hit' }, g);
+    g.addEventListener('click', function () { flip(k); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(k); } });
+    var b = chip[k] = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span></span><small></small>'; b.firstChild.textContent = p.n; b.lastChild.textContent = p.i;
+    b.addEventListener('click', function () { flip(k); }); $('chips').appendChild(b);
+  });
+  function tags() {
+    var small = window.innerWidth <= 680, h = small ? .36 : .28;
+    Object.keys(P).forEach(function (k) {
+      var p = P[k], c = spot(k), w = p.txt.getComputedTextLength() + .16, dy = 0;
+      var x = p.d > 0 ? c[0] + .19 : c[0] - .19 - w, y = c[1] - h / 2 + dy + (OFF[k] ? OFF[k] * h : 0);
+      p.tag.setAttribute('x', x); p.tag.setAttribute('y', y); p.tag.setAttribute('width', w); p.tag.setAttribute('height', h);
+      p.txt.setAttribute('x', x + .08); p.txt.setAttribute('y', y + h / 2 + .01);
+      p.hit.setAttribute('x', Math.min(x, c[0] - .15)); p.hit.setAttribute('y', Math.min(y, c[1] - .15) - .03);
+      p.hit.setAttribute('width', w + .36); p.hit.setAttribute('height', h + .06);
+    });
+  }
+  var OFF = { sieg: -.2, loew: .35, tv: -.4, niko: .25, konz: .45, bal: .15, dome: .1, pano: .65 };
+
+  function when(k, m) { // the time this place would go into the day, or null
+    var p = P[k];
+    if (p.at) { for (var i = 0; i < p.at.length; i++) if (p.at[i] >= m) return p.at[i]; return null; }
+    return m >= p.from && m <= p.to ? m : null;
+  }
+  function flip(k) {
+    var i = plan.findIndex(function (s) { return s.k === k; });
+    if (i >= 0) { plan = plan.filter(function (s) { return s.k !== k; }); draw(); return; }
+    var t = when(k, +slide.value); if (t === null) { $('what').textContent = P[k].n + ': too late at ' + clock(+slide.value) + '. Move the time back.'; return; }
+    plan = plan.concat([{ k: k, t: t }]); draw();
+  }
+  function trip(a, b) {
+    var p = xy(a), q = xy(b), km = Math.sqrt(Math.pow(p[0] - q[0], 2) + Math.pow(p[1] - q[1], 2)) * 1.3, foot = km / 4.5 * 60;
+    var min = foot <= 25 ? foot : 12 + km * 3; min = Math.max(5, Math.ceil(min / 5) * 5);
+    return { min: min, text: foot <= 25 ? 'about ' + min + ' min on foot' : 'about ' + min + ' min by train' };
+  }
+  function span(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (h && r ? ' ' : '') + (r || !h ? r + ' min' : ''); }
+  function row(cls, a, b, sub, k) {
+    var li = document.createElement('li'); if (cls) li.className = cls;
+    li.innerHTML = '<b></b><span></span>'; li.firstChild.textContent = a; li.lastChild.textContent = b;
+    if (sub) { var s = document.createElement('small'); s.textContent = sub; li.lastChild.appendChild(s); }
+    if (k) { var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', 'Take out ' + P[k].n); x.addEventListener('click', function () { flip(k); }); li.appendChild(x); }
+    $('day').appendChild(li);
+  }
+  function light(m) {
+    var a = sun(m), dark = a < -2;
+    land.setAttribute('fill', tint(a, 1)); park.setAttribute('fill', dark ? 'rgba(90,130,100,.42)' : 'rgba(80,130,70,.32)');
+    [spree, canal].forEach(function (e) { e.setAttribute('stroke', dark ? '#8fa9d6' : '#6f9fb8'); });
+    way.style.stroke = dark ? '#FFE600' : '#123D18'; areas.forEach(function (e) { e.style.fill = dark ? '#e6ebf7' : '#33452f'; });
+  }
+  function draw() {
+    var m = +slide.value, can = 0;
+    $('now').textContent = clock(m); $('sky').textContent = skyText(m); slide.setAttribute('aria-valuetext', clock(m) + ', ' + skyText(m)); light(m);
+    plan.sort(function (a, b) { return a.t - b.t; });
+    Object.keys(P).forEach(function (k) {
+      var inn = plan.some(function (s) { return s.k === k; }), t = when(k, m), ok = t !== null; if (ok) can++;
+      G[k].setAttribute('class', 'pt' + (inn ? ' on' : ok ? '' : ' shut')); G[k].setAttribute('aria-pressed', inn);
+      G[k].setAttribute('aria-label', P[k].n + '. ' + P[k].i + (inn ? '. In your day' : ok ? '' : '. Too late at ' + clock(m)));
+      chip[k].className = inn ? 'in' : ''; chip[k].style.display = inn || ok ? '' : 'none';
+    });
+    $('what').textContent = can + ' of ' + Object.keys(P).length + ' places are still possible from ' + clock(m) + ' on' + (can < Object.keys(P).length ? '. Grey ones are too late.' : '');
+    $('day').innerHTML = ''; way.setAttribute('d', plan.map(function (s, i) { var c = spot(s.k); return (i ? 'L' : 'M') + c[0].toFixed(2) + ',' + c[1].toFixed(2); }).join(''));
+    var clash = 0;
+    plan.forEach(function (s, i) {
+      if (i) {
+        var b = plan[i - 1], end = b.t + P[b.k].stay, go = trip(b.k, s.k), free = s.t - end - go.min;
+        if (free < 0) { clash++; row('gap bad', '', 'Too tight by ' + span(-free) + ': ' + go.text + ' between these two.'); }
+        else row('gap', '', go.text.charAt(0).toUpperCase() + go.text.slice(1) + (free >= 60 ? ', and ' + span(free) + ' free. Enough for dinner.' : free >= 15 ? ', and ' + span(free) + ' to spare.' : '.'));
+      }
+      var p = P[s.k], out = s.t + p.stay, a = sun(s.t), b2 = sun(out);
+      var note = p.end && out > p.end ? 'Closes at ' + clock(p.end) + ', so you have ' + span(p.end - s.t) + '.' : (s.k === 'dome' || s.k === 'tv' || s.k === 'pano' || s.k === 'sieg') && a > -0.9 && b2 < -0.8 ? 'You are up there for the sunset at 17:16.' + (s.k === 'dome' ? ' Register first.' : '') : p.i + '.';
+      row('', clock(s.t), p.n, note, s.k);
+    });
+    $('head').textContent = !plan.length ? 'Your day is empty. Tap a place on the map.' : clash ? 'This day has ' + (clash > 1 ? clash + ' clashes' : 'one clash') + '. Move or take out one stop.' : 'Your Sunday for two works.';
+  }
+  slide.addEventListener('input', draw); window.addEventListener('resize', tags);
+  draw(); tags(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tags);
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
