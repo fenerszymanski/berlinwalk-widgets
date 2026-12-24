@@ -613,7 +613,7 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=ys-ad-20261224-v4',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=ys-ad-20261224-v5',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
@@ -643,7 +643,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=ys-ad-20261224-v4');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=ys-ad-20261224-v5');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,

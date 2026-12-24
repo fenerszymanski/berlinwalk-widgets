@@ -85,6 +85,11 @@ export async function findHouse(q, photonRows, signal) {
   const same = r => norm(r.address?.house_number) === norm(number);
   return {rows: [...others.filter(r => same(r) && !r.name), ...others.filter(r => same(r) && r.name), ...others.filter(r => !same(r))], kind: others.some(same) ? 'house' : 'none', number, old: from};
 }
+// The last fallback (Nominatim) answered after the register and Photon had not: the typed house may be in its rows.
+export function withFallback(found, rows) {
+  const same = r => found?.number && norm(r.address?.house_number) === norm(found.number);
+  return rows.some(same) ? {rows: [...rows.filter(same), ...rows.filter(r => !same(r))], found: {...found, kind: 'house'}} : {rows, found};
+}
 export function houseNote(found) {
   const {rows = [], kind, number, old} = found || {};
   if (!rows.length) return '';
