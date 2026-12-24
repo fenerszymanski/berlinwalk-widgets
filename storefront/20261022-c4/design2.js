@@ -61,7 +61,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'glienicker-digital-20261224-v1':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'berlin-1920s-hoodies-max-20261224-v1':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);

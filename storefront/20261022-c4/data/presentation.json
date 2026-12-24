@@ -27886,7 +27886,7 @@
     "wixProductId": "ea5873d2-342b-46d9-b3a4-473b850e144b",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n01-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n01-hoodie-black-garmentPreview.jpg",
     "alt": "Searchlights and Spires 1922 Hoodie in Black",
     "enabled": true,
     "cardSummary": "Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.",
@@ -27899,7 +27899,7 @@
         "alt": "Night scene with the Memorial Church, searchlights and an open red car, lettered BERLIN 1922"
       },
       {
-        "image": "berlin1920s-hoodie-n01-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n01-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Searchlights and Spires 1922 Hoodie in black",
         "color": "Black",
@@ -27911,8 +27911,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.</p><p>The front print is about 14 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Über der alten Kaiser-Wilhelm-Gedächtniskirche und ihrem hohen Turm kreuzen sich Scheinwerfer, vorne biegt ein offenes rotes Auto um die Ecke. Franz Schwechten hat die Kirche entworfen, eingeweiht wurde sie 1895.</p><p>Der Frontdruck ist etwa 14 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.</p><p>The front print is about 19 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Über der alten Kaiser-Wilhelm-Gedächtniskirche und ihrem hohen Turm kreuzen sich Scheinwerfer, vorne biegt ein offenes rotes Auto um die Ecke. Franz Schwechten hat die Kirche entworfen, eingeweiht wurde sie 1895.</p><p>Der Frontdruck ist etwa 19 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27924,7 +27924,7 @@
           "alt": "Night scene with the Memorial Church, searchlights and an open red car, lettered BERLIN 1922"
         },
         {
-          "image": "berlin1920s-hoodie-n01-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n01-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Searchlights and Spires 1922 Hoodie in black",
           "color": "Black",
@@ -27934,7 +27934,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n01-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n01-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Searchlights and Spires 1922 Hoodie in navy",
           "color": "Navy",
@@ -27947,28 +27947,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n01-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n01-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Searchlights and Spires 1922 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n01-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n01-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n01-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n01-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n01-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n01-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Searchlights and Spires 1922 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n01-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n01-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n01-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n01-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -27981,7 +27981,7 @@
     "wixProductId": "6d7369cb-5de6-40cc-bfe6-a9d0bfc71904",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n02-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n02-hoodie-black-garmentPreview.jpg",
     "alt": "Night Flight 1923 Hoodie in Black",
     "enabled": true,
     "cardSummary": "An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.",
@@ -27994,7 +27994,7 @@
         "alt": "Night airfield with an open-cockpit plane, wooden sheds and passengers, lettered BERLIN 1923"
       },
       {
-        "image": "berlin1920s-hoodie-n02-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n02-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Night Flight 1923 Hoodie in black",
         "color": "Black",
@@ -28006,8 +28006,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.</p><p>The front print is about 17 cm wide and 22 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Verkehrsflugzeug mit offenem Cockpit wartet im Gras vor Holzschuppen, die Fluggäste gehen mit ihren Koffern hinaus. Am 8. Oktober 1923 begann der Linienverkehr auf dem Tempelhofer Feld mit einer Strecke nach Königsberg.</p><p>Der Frontdruck ist etwa 17 cm breit und 22 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Verkehrsflugzeug mit offenem Cockpit wartet im Gras vor Holzschuppen, die Fluggäste gehen mit ihren Koffern hinaus. Am 8. Oktober 1923 begann der Linienverkehr auf dem Tempelhofer Feld mit einer Strecke nach Königsberg.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28019,7 +28019,7 @@
           "alt": "Night airfield with an open-cockpit plane, wooden sheds and passengers, lettered BERLIN 1923"
         },
         {
-          "image": "berlin1920s-hoodie-n02-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n02-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Night Flight 1923 Hoodie in black",
           "color": "Black",
@@ -28029,7 +28029,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n02-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n02-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Night Flight 1923 Hoodie in navy",
           "color": "Navy",
@@ -28042,28 +28042,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n02-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n02-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Night Flight 1923 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n02-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n02-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n02-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n02-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n02-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n02-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Night Flight 1923 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n02-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n02-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n02-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n02-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28076,7 +28076,7 @@
     "wixProductId": "5d21d5a4-19a0-474b-aff7-8d5d43707456",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n03-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n03-hoodie-black-garmentPreview.jpg",
     "alt": "Traffic Tower 1924 Hoodie in Black",
     "enabled": true,
     "cardSummary": "The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.",
@@ -28089,7 +28089,7 @@
         "alt": "Night scene with the Potsdamer Platz traffic tower, a tram and searchlights, lettered BERLIN 1924"
       },
       {
-        "image": "berlin1920s-hoodie-n03-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n03-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Traffic Tower 1924 Hoodie in black",
         "color": "Black",
@@ -28101,8 +28101,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.</p><p>The front print is about 14 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Der Verkehrsturm auf dem Potsdamer Platz ragt mit Uhren und Signallampen über Straßenbahn und Passanten auf. Am 15. Dezember 1924 ging er als erste Berliner Ampelanlage in Betrieb.</p><p>Der Frontdruck ist etwa 14 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.</p><p>The front print is about 19 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Der Verkehrsturm auf dem Potsdamer Platz ragt mit Uhren und Signallampen über Straßenbahn und Passanten auf. Am 15. Dezember 1924 ging er als erste Berliner Ampelanlage in Betrieb.</p><p>Der Frontdruck ist etwa 19 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28114,7 +28114,7 @@
           "alt": "Night scene with the Potsdamer Platz traffic tower, a tram and searchlights, lettered BERLIN 1924"
         },
         {
-          "image": "berlin1920s-hoodie-n03-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n03-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Traffic Tower 1924 Hoodie in black",
           "color": "Black",
@@ -28124,7 +28124,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n03-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n03-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Traffic Tower 1924 Hoodie in navy",
           "color": "Navy",
@@ -28137,28 +28137,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n03-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n03-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Traffic Tower 1924 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n03-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n03-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n03-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n03-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n03-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n03-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Traffic Tower 1924 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n03-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n03-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n03-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n03-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28171,7 +28171,7 @@
     "wixProductId": "7b5e08a8-5118-4643-a69b-92b4c6c6e4e7",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n04-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n04-hoodie-black-garmentPreview.jpg",
     "alt": "Elevated Railway 1925 Hoodie in Black",
     "enabled": true,
     "cardSummary": "A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.",
@@ -28184,7 +28184,7 @@
         "alt": "Night scene with a red train on a steel viaduct above a wet street, lettered BERLIN 1925"
       },
       {
-        "image": "berlin1920s-hoodie-n04-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n04-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Elevated Railway 1925 Hoodie in black",
         "color": "Black",
@@ -28196,8 +28196,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.</p><p>The front print is about 15 cm wide and 22 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein beleuchteter rot-cremefarbener Zug fährt über ein genietetes Stahlviadukt, darunter liegen ein Stationseingang, eine Laterne und nasses Pflaster. Im Februar 1902 eröffnete Berlin seine erste Hochbahnstrecke.</p><p>Der Frontdruck ist etwa 15 cm breit und 22 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein beleuchteter rot-cremefarbener Zug fährt über ein genietetes Stahlviadukt, darunter liegen ein Stationseingang, eine Laterne und nasses Pflaster. Im Februar 1902 eröffnete Berlin seine erste Hochbahnstrecke.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28209,7 +28209,7 @@
           "alt": "Night scene with a red train on a steel viaduct above a wet street, lettered BERLIN 1925"
         },
         {
-          "image": "berlin1920s-hoodie-n04-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n04-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Elevated Railway 1925 Hoodie in black",
           "color": "Black",
@@ -28219,7 +28219,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n04-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n04-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Elevated Railway 1925 Hoodie in navy",
           "color": "Navy",
@@ -28232,28 +28232,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n04-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n04-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Elevated Railway 1925 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n04-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n04-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n04-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n04-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n04-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n04-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Elevated Railway 1925 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n04-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n04-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n04-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n04-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28266,7 +28266,7 @@
     "wixProductId": "a6cd8bcd-7e42-4141-89ba-3684a6265120",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n05-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n05-hoodie-black-garmentPreview.jpg",
     "alt": "Radio Tower On Air 1926 Hoodie in Black",
     "enabled": true,
     "cardSummary": "Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.",
@@ -28279,7 +28279,7 @@
         "alt": "Night scene with the Funkturm, radio waves and searchlights, lettered BERLIN 1926"
       },
       {
-        "image": "berlin1920s-hoodie-n05-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n05-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Radio Tower On Air 1926 Hoodie in black",
         "color": "Black",
@@ -28291,8 +28291,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.</p><p>The front print is about 15 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Vom Funkturm breiten sich rote und goldene Funkwellen über flache Ausstellungshallen und den nassen Vorplatz aus. Eröffnet wurde er am 3. September 1926 zur dritten Funkausstellung.</p><p>Der Frontdruck ist etwa 15 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Vom Funkturm breiten sich rote und goldene Funkwellen über flache Ausstellungshallen und den nassen Vorplatz aus. Eröffnet wurde er am 3. September 1926 zur dritten Funkausstellung.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28304,7 +28304,7 @@
           "alt": "Night scene with the Funkturm, radio waves and searchlights, lettered BERLIN 1926"
         },
         {
-          "image": "berlin1920s-hoodie-n05-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n05-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Radio Tower On Air 1926 Hoodie in black",
           "color": "Black",
@@ -28314,7 +28314,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n05-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n05-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Radio Tower On Air 1926 Hoodie in navy",
           "color": "Navy",
@@ -28327,28 +28327,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n05-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n05-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Radio Tower On Air 1926 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n05-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n05-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n05-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n05-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n05-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n05-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Radio Tower On Air 1926 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n05-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n05-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n05-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n05-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28361,7 +28361,7 @@
     "wixProductId": "4e8f4c56-4b73-432d-b56e-539830f21bcd",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n06-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n06-hoodie-black-garmentPreview.jpg",
     "alt": "Cinema Premiere Night 1927 Hoodie in Black",
     "enabled": true,
     "cardSummary": "A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.",
@@ -28374,7 +28374,7 @@
         "alt": "Night scene with a couple, a black car and a cinema front marked KINO, lettered BERLIN 1927"
       },
       {
-        "image": "berlin1920s-hoodie-n06-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n06-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Cinema Premiere Night 1927 Hoodie in black",
         "color": "Black",
@@ -28386,8 +28386,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.</p><p>The front print is about 17 cm wide and 22 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Paar in Abendgarderobe geht an einer schwarzen Limousine vorbei auf ein Kino mit leuchtendem KINO-Schild zu. In den 1920er-Jahren war eine umgebaute neoromanische Ausstellungshalle am Zoo eines der wichtigsten Premierenkinos Deutschlands.</p><p>Der Frontdruck ist etwa 17 cm breit und 22 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Paar in Abendgarderobe geht an einer schwarzen Limousine vorbei auf ein Kino mit leuchtendem KINO-Schild zu. In den 1920er-Jahren war eine umgebaute neoromanische Ausstellungshalle am Zoo eines der wichtigsten Premierenkinos Deutschlands.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28399,7 +28399,7 @@
           "alt": "Night scene with a couple, a black car and a cinema front marked KINO, lettered BERLIN 1927"
         },
         {
-          "image": "berlin1920s-hoodie-n06-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n06-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Cinema Premiere Night 1927 Hoodie in black",
           "color": "Black",
@@ -28409,7 +28409,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n06-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n06-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Cinema Premiere Night 1927 Hoodie in navy",
           "color": "Navy",
@@ -28422,28 +28422,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n06-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n06-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Cinema Premiere Night 1927 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n06-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n06-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n06-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n06-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n06-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n06-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Cinema Premiere Night 1927 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n06-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n06-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n06-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n06-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28456,7 +28456,7 @@
     "wixProductId": "203fe185-85d6-4085-ae46-14962c66ae18",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n07-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n07-hoodie-black-garmentPreview.jpg",
     "alt": "Potsdamer Platz Dome 1928 Hoodie in Black",
     "enabled": true,
     "cardSummary": "A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.",
@@ -28469,7 +28469,7 @@
         "alt": "Night scene with a domed corner building, a double-decker bus and searchlights, lettered BERLIN 1928"
       },
       {
-        "image": "berlin1920s-hoodie-n07-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n07-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Potsdamer Platz Dome 1928 Hoodie in black",
         "color": "Black",
@@ -28481,8 +28481,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.</p><p>The front print is about 14 cm wide and 22 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Doppeldeckerbus fährt im Bogen am Kuppelbau am Potsdamer Platz vorbei, darüber kreuzen sich Scheinwerfer. 1928 eröffnete das Gebäude neu als Haus Vaterland mit Themenrestaurants und einer Rheinterrasse, auf der jede Stunde ein künstliches Gewitter aufzog.</p><p>Der Frontdruck ist etwa 14 cm breit und 22 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.</p><p>The front print is about 19 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Doppeldeckerbus fährt im Bogen am Kuppelbau am Potsdamer Platz vorbei, darüber kreuzen sich Scheinwerfer. 1928 eröffnete das Gebäude neu als Haus Vaterland mit Themenrestaurants und einer Rheinterrasse, auf der jede Stunde ein künstliches Gewitter aufzog.</p><p>Der Frontdruck ist etwa 19 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28494,7 +28494,7 @@
           "alt": "Night scene with a domed corner building, a double-decker bus and searchlights, lettered BERLIN 1928"
         },
         {
-          "image": "berlin1920s-hoodie-n07-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n07-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Potsdamer Platz Dome 1928 Hoodie in black",
           "color": "Black",
@@ -28504,7 +28504,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n07-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n07-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Potsdamer Platz Dome 1928 Hoodie in navy",
           "color": "Navy",
@@ -28517,28 +28517,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n07-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n07-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Potsdamer Platz Dome 1928 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n07-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n07-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n07-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n07-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n07-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n07-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Potsdamer Platz Dome 1928 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n07-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n07-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n07-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n07-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28551,7 +28551,7 @@
     "wixProductId": "f7ef0284-5a8e-48e2-a7bb-86506566c42b",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-n08-hoodie-black-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-n08-hoodie-black-garmentPreview.jpg",
     "alt": "Tango and Jazz 1929 Hoodie in Black",
     "enabled": true,
     "cardSummary": "A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.",
@@ -28564,7 +28564,7 @@
         "alt": "Art Deco ballroom with a dancing couple, jazz band and chandelier, lettered BERLIN 1929"
       },
       {
-        "image": "berlin1920s-hoodie-n08-hoodie-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-n08-hoodie-black-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Tango and Jazz 1929 Hoodie in black",
         "color": "Black",
@@ -28576,8 +28576,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.</p><p>The front print is about 15 cm wide and 22 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Unter einem gestuften Kronleuchter tanzt ein Paar, die Jazzband spielt und die Gäste schauen von ihren Tischen zu. Der Tango war nicht immer gern gesehen: 1913 verbot Kaiser Wilhelm II. seinen Offizieren, ihn in Uniform zu tanzen.</p><p>Der Frontdruck ist etwa 15 cm breit und 22 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.</p><p>The front print is about 21 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Unter einem gestuften Kronleuchter tanzt ein Paar, die Jazzband spielt und die Gäste schauen von ihren Tischen zu. Der Tango war nicht immer gern gesehen: 1913 verbot Kaiser Wilhelm II. seinen Offizieren, ihn in Uniform zu tanzen.</p><p>Der Frontdruck ist etwa 21 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28589,7 +28589,7 @@
           "alt": "Art Deco ballroom with a dancing couple, jazz band and chandelier, lettered BERLIN 1929"
         },
         {
-          "image": "berlin1920s-hoodie-n08-hoodie-black-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n08-hoodie-black-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Tango and Jazz 1929 Hoodie in black",
           "color": "Black",
@@ -28599,7 +28599,7 @@
           "modelColorDe": "Schwarz"
         },
         {
-          "image": "berlin1920s-hoodie-n08-hoodie-navy-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-n08-hoodie-navy-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Tango and Jazz 1929 Hoodie in navy",
           "color": "Navy",
@@ -28612,28 +28612,28 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-hoodie-n08-hoodie-black-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n08-hoodie-black-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Tango and Jazz 1929 Hoodie in Black",
             "color": "Black"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n08-hoodie-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n08-hoodie-black-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n08-hoodie-black-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n08-hoodie-black-aiModelVisualization.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-hoodie-n08-hoodie-navy-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-n08-hoodie-navy-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Tango and Jazz 1929 Hoodie in Navy",
             "color": "Navy"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-n08-hoodie-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-n08-hoodie-navy-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-n08-hoodie-navy-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-n08-hoodie-navy-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28646,7 +28646,7 @@
     "wixProductId": "3319c371-b431-4687-8d27-0bc1cb3e7fad",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l01-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l01-hoodie-white-garmentPreview.jpg",
     "alt": "Rainy Evening 1922 Hoodie in White",
     "enabled": true,
     "cardSummary": "A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.",
@@ -28659,7 +28659,7 @@
         "alt": "Watercolour-style rainy street with a couple, umbrella and dachshund, lettered BERLIN · 1922"
       },
       {
-        "image": "berlin1920s-hoodie-l01-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l01-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Rainy Evening 1922 Hoodie in white",
         "color": "White",
@@ -28671,8 +28671,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.</p><p>The front print is about 17 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Paar teilt sich auf nassem Pflaster einen Schirm und führt einen Dackel an Laternen, Auto und Pferdedroschke vorbei. Droschken fuhren damals noch: 1928 kutschierte der Berliner Gustav Hartmann mit seiner bis nach Paris.</p><p>Der Frontdruck ist etwa 17 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Paar teilt sich auf nassem Pflaster einen Schirm und führt einen Dackel an Laternen, Auto und Pferdedroschke vorbei. Droschken fuhren damals noch: 1928 kutschierte der Berliner Gustav Hartmann mit seiner bis nach Paris.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28684,7 +28684,7 @@
           "alt": "Watercolour-style rainy street with a couple, umbrella and dachshund, lettered BERLIN · 1922"
         },
         {
-          "image": "berlin1920s-hoodie-l01-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l01-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Rainy Evening 1922 Hoodie in white",
           "color": "White",
@@ -28694,7 +28694,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l01-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l01-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Rainy Evening 1922 Hoodie in sand",
           "color": "Sand",
@@ -28707,28 +28707,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l01-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l01-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Rainy Evening 1922 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l01-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l01-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l01-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l01-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l01-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l01-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Rainy Evening 1922 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l01-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l01-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l01-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l01-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28836,7 +28836,7 @@
     "wixProductId": "7e82929e-cb29-406d-8308-8c09c93c8a57",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l03-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l03-hoodie-white-garmentPreview.jpg",
     "alt": "Evening Tram 1924 Hoodie in White",
     "enabled": true,
     "cardSummary": "A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.",
@@ -28849,7 +28849,7 @@
         "alt": "Watercolour-style yellow tram at dusk with two people at the door, lettered BERLIN · 1924"
       },
       {
-        "image": "berlin1920s-hoodie-l03-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l03-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Evening Tram 1924 Hoodie in white",
         "color": "White",
@@ -28861,8 +28861,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.</p><p>The front print is about 18 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Eine gelbe Straßenbahn steht in der Dämmerung auf dem Pflaster, eine Frau liest an der Tür Zeitung und ein Mann greift an seinen Hut. Die 1924 bestellten Berliner Straßenbahnwagen waren chromgelb mit weißen Fensterbändern, damit sie im Verkehr auffielen.</p><p>Der Frontdruck ist etwa 18 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.</p><p>The front print is about 24 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Eine gelbe Straßenbahn steht in der Dämmerung auf dem Pflaster, eine Frau liest an der Tür Zeitung und ein Mann greift an seinen Hut. Die 1924 bestellten Berliner Straßenbahnwagen waren chromgelb mit weißen Fensterbändern, damit sie im Verkehr auffielen.</p><p>Der Frontdruck ist etwa 24 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28874,7 +28874,7 @@
           "alt": "Watercolour-style yellow tram at dusk with two people at the door, lettered BERLIN · 1924"
         },
         {
-          "image": "berlin1920s-hoodie-l03-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l03-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Evening Tram 1924 Hoodie in white",
           "color": "White",
@@ -28884,7 +28884,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l03-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l03-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Evening Tram 1924 Hoodie in sand",
           "color": "Sand",
@@ -28897,28 +28897,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l03-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l03-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Evening Tram 1924 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l03-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l03-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l03-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l03-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l03-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l03-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Evening Tram 1924 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l03-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l03-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l03-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l03-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -28931,7 +28931,7 @@
     "wixProductId": "74740987-13bf-4f32-9541-1b1e1d3da3a0",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l04-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l04-hoodie-white-garmentPreview.jpg",
     "alt": "Jazz Cellar 1925 Hoodie in White",
     "enabled": true,
     "cardSummary": "Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.",
@@ -28944,7 +28944,7 @@
         "alt": "Watercolour-style jazz cellar with three musicians and a couple at a table, lettered BERLIN · 1925"
       },
       {
-        "image": "berlin1920s-hoodie-l04-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l04-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Jazz Cellar 1925 Hoodie in white",
         "color": "White",
@@ -28956,8 +28956,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.</p><p>The front print is about 18 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Unter Ziegelgewölben spielen Saxofon, Kontrabass und Klavier, ein Paar hört bei zwei Gläsern an einem kleinen Tisch zu. Im Mai 1925 startete Sam Woodings Jazzorchester aus New York in Berlin mit einer Bühnenrevue.</p><p>Der Frontdruck ist etwa 18 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Unter Ziegelgewölben spielen Saxofon, Kontrabass und Klavier, ein Paar hört bei zwei Gläsern an einem kleinen Tisch zu. Im Mai 1925 startete Sam Woodings Jazzorchester aus New York in Berlin mit einer Bühnenrevue.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -28969,7 +28969,7 @@
           "alt": "Watercolour-style jazz cellar with three musicians and a couple at a table, lettered BERLIN · 1925"
         },
         {
-          "image": "berlin1920s-hoodie-l04-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l04-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Jazz Cellar 1925 Hoodie in white",
           "color": "White",
@@ -28979,7 +28979,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l04-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l04-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Jazz Cellar 1925 Hoodie in sand",
           "color": "Sand",
@@ -28992,28 +28992,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l04-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l04-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Jazz Cellar 1925 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l04-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l04-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l04-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l04-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l04-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l04-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Jazz Cellar 1925 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l04-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l04-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l04-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l04-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -29026,7 +29026,7 @@
     "wixProductId": "39c851df-8b0d-418d-8874-39381e0bcf02",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l05-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l05-hoodie-white-garmentPreview.jpg",
     "alt": "Gallery Opening 1926 Hoodie in White",
     "enabled": true,
     "cardSummary": "Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.",
@@ -29039,7 +29039,7 @@
         "alt": "Watercolour-style gallery opening with three guests and abstract paintings, lettered BERLIN · 1926"
       },
       {
-        "image": "berlin1920s-hoodie-l05-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l05-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Gallery Opening 1926 Hoodie in white",
         "color": "White",
@@ -29051,8 +29051,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.</p><p>The front print is about 18 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Drei Gäste unterhalten sich bei Getränken vor kräftigen geometrischen Bildern auf einer Vernissage. Berlin war ein Ort für neue Kunst: 1912 eröffnete Herwarth Walden hier seine Galerie Der Sturm.</p><p>Der Frontdruck ist etwa 18 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.</p><p>The front print is about 24 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Drei Gäste unterhalten sich bei Getränken vor kräftigen geometrischen Bildern auf einer Vernissage. Berlin war ein Ort für neue Kunst: 1912 eröffnete Herwarth Walden hier seine Galerie Der Sturm.</p><p>Der Frontdruck ist etwa 24 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -29064,7 +29064,7 @@
           "alt": "Watercolour-style gallery opening with three guests and abstract paintings, lettered BERLIN · 1926"
         },
         {
-          "image": "berlin1920s-hoodie-l05-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l05-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Gallery Opening 1926 Hoodie in white",
           "color": "White",
@@ -29074,7 +29074,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l05-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l05-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Gallery Opening 1926 Hoodie in sand",
           "color": "Sand",
@@ -29087,28 +29087,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l05-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l05-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Gallery Opening 1926 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l05-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l05-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l05-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l05-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l05-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l05-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Gallery Opening 1926 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l05-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l05-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l05-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l05-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -29121,7 +29121,7 @@
     "wixProductId": "f729521c-f59b-42f1-ab63-f2fc4783d8e9",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l06-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l06-hoodie-white-garmentPreview.jpg",
     "alt": "Café Night 1927 Hoodie in White",
     "enabled": true,
     "cardSummary": "A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.",
@@ -29134,7 +29134,7 @@
         "alt": "Watercolour-style café at night with a couple, two musicians and dancers, lettered BERLIN · 1927"
       },
       {
-        "image": "berlin1920s-hoodie-l06-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l06-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Café Night 1927 Hoodie in white",
         "color": "White",
@@ -29146,8 +29146,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.</p><p>The front print is about 17 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Paar rückt am Marmortisch zusammen, dahinter spielen Bass und Trompete, Paare tanzen und vor den hohen Fenstern ist es blauer Abend. Der Stummfilm „Berlin. Die Sinfonie der Großstadt“ von 1927 begleitet die Stadt einen Tag lang und endet zwischen Leuchtreklamen, Kneipen und Varietés.</p><p>Der Frontdruck ist etwa 17 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Paar rückt am Marmortisch zusammen, dahinter spielen Bass und Trompete, Paare tanzen und vor den hohen Fenstern ist es blauer Abend. Der Stummfilm „Berlin. Die Sinfonie der Großstadt“ von 1927 begleitet die Stadt einen Tag lang und endet zwischen Leuchtreklamen, Kneipen und Varietés.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -29159,7 +29159,7 @@
           "alt": "Watercolour-style café at night with a couple, two musicians and dancers, lettered BERLIN · 1927"
         },
         {
-          "image": "berlin1920s-hoodie-l06-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l06-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Café Night 1927 Hoodie in white",
           "color": "White",
@@ -29169,7 +29169,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l06-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l06-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Café Night 1927 Hoodie in sand",
           "color": "Sand",
@@ -29182,28 +29182,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l06-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l06-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Café Night 1927 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l06-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l06-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l06-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l06-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l06-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l06-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Café Night 1927 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l06-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l06-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l06-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l06-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -29216,7 +29216,7 @@
     "wixProductId": "d95ca18f-ea8e-4b62-a600-1b164e49b7cd",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l07-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l07-hoodie-white-garmentPreview.jpg",
     "alt": "Beach Chair Summer 1928 Hoodie in White",
     "enabled": true,
     "cardSummary": "A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.",
@@ -29229,7 +29229,7 @@
         "alt": "Watercolour-style beach with two striped beach chairs, a parasol and sailboats, lettered BERLIN · 1928"
       },
       {
-        "image": "berlin1920s-hoodie-l07-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l07-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Woman wearing the Beach Chair Summer 1928 Hoodie in white",
         "color": "White",
@@ -29241,8 +29241,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.</p><p>The front print is about 18 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Eine Frau mit Sonnenhut und ein Mann mit runder Sonnenbrille entspannen in gestreiften Strandkörben, auf dem Wasser ziehen Segelboote vorbei. Am Wannsee durfte seit 1907 offiziell gebadet werden.</p><p>Der Frontdruck ist etwa 18 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.</p><p>The front print is about 24 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Eine Frau mit Sonnenhut und ein Mann mit runder Sonnenbrille entspannen in gestreiften Strandkörben, auf dem Wasser ziehen Segelboote vorbei. Am Wannsee durfte seit 1907 offiziell gebadet werden.</p><p>Der Frontdruck ist etwa 24 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -29254,7 +29254,7 @@
           "alt": "Watercolour-style beach with two striped beach chairs, a parasol and sailboats, lettered BERLIN · 1928"
         },
         {
-          "image": "berlin1920s-hoodie-l07-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l07-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Beach Chair Summer 1928 Hoodie in white",
           "color": "White",
@@ -29264,7 +29264,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l07-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l07-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Beach Chair Summer 1928 Hoodie in sand",
           "color": "Sand",
@@ -29277,28 +29277,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l07-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l07-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Beach Chair Summer 1928 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l07-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l07-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l07-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l07-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l07-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l07-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Beach Chair Summer 1928 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l07-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l07-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l07-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l07-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
@@ -29311,7 +29311,7 @@
     "wixProductId": "465fc5a6-74cd-41b3-beef-615687443581",
     "group": "apparel",
     "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
-    "image": "berlin1920s-hoodie-l08-hoodie-white-garmentPreview.jpg",
+    "image": "berlin1920s-hoodie-max-l08-hoodie-white-garmentPreview.jpg",
     "alt": "Ballroom Night 1929 Hoodie in White",
     "enabled": true,
     "cardSummary": "A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.",
@@ -29324,7 +29324,7 @@
         "alt": "Watercolour-style ballroom with dancing couples, chandeliers and a small orchestra, lettered BERLIN · 1929"
       },
       {
-        "image": "berlin1920s-hoodie-l08-hoodie-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-hoodie-max-l08-hoodie-white-aiModelVisualization.jpg",
         "kind": "aiModelVisualization",
         "alt": "Man wearing the Ballroom Night 1929 Hoodie in white",
         "color": "White",
@@ -29336,8 +29336,8 @@
     ],
     "apparelKind": "hoodie",
     "descriptionOverride": true,
-    "description": "<p>A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.</p><p>The front print is about 17 cm wide and 23 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
-    "descriptionDe": "<p>Ein Mann im Frack und eine Frau im rosafarbenen Kleid tanzen unter Kristallleuchtern über das Parkett, dahinter spielt ein kleines Orchester. Ende der 1920er-Jahre standen in manchen Berliner Tanzlokalen Telefone auf den Tischen, um Unbekannte quer durch den Saal anzurufen.</p><p>Der Frontdruck ist etwa 17 cm breit und 23 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "description": "<p>A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Mann im Frack und eine Frau im rosafarbenen Kleid tanzen unter Kristallleuchtern über das Parkett, dahinter spielt ein kleines Orchester. Ende der 1920er-Jahre standen in manchen Berliner Tanzlokalen Telefone auf den Tischen, um Unbekannte quer durch den Saal anzurufen.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -29349,7 +29349,7 @@
           "alt": "Watercolour-style ballroom with dancing couples, chandeliers and a small orchestra, lettered BERLIN · 1929"
         },
         {
-          "image": "berlin1920s-hoodie-l08-hoodie-white-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l08-hoodie-white-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Man wearing the Ballroom Night 1929 Hoodie in white",
           "color": "White",
@@ -29359,7 +29359,7 @@
           "modelColorDe": "Weiß"
         },
         {
-          "image": "berlin1920s-hoodie-l08-hoodie-sand-aiModelVisualization.jpg",
+          "image": "berlin1920s-hoodie-max-l08-hoodie-sand-aiModelVisualization.jpg",
           "kind": "aiModelVisualization",
           "alt": "Woman wearing the Ballroom Night 1929 Hoodie in sand",
           "color": "Sand",
@@ -29372,28 +29372,28 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-hoodie-l08-hoodie-white-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l08-hoodie-white-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Ballroom Night 1929 Hoodie in White",
             "color": "White"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l08-hoodie-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l08-hoodie-white-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l08-hoodie-white-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l08-hoodie-white-aiModelVisualization.jpg"
           ]
         },
         "Sand": {
           "lead": {
-            "image": "berlin1920s-hoodie-l08-hoodie-sand-garmentPreview.jpg",
+            "image": "berlin1920s-hoodie-max-l08-hoodie-sand-garmentPreview.jpg",
             "kind": "garmentPreview",
             "alt": "Ballroom Night 1929 Hoodie in Sand",
             "color": "Sand"
           },
           "gallery": [],
-          "cardPhoto": "berlin1920s-hoodie-l08-hoodie-sand-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-hoodie-max-l08-hoodie-sand-aiModelVisualization.jpg",
           "productPagePhotos": [
-            "berlin1920s-hoodie-l08-hoodie-sand-aiModelVisualization.jpg"
+            "berlin1920s-hoodie-max-l08-hoodie-sand-aiModelVisualization.jpg"
           ]
         }
       }
