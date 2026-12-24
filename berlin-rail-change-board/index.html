@@ -166,7 +166,7 @@
     line.segs.forEach(function (s) {
       var live = now >= s.from && now <= s.to;
       html += '<li class="st-' + s.state + '"><div class="rc-when' + (live ? ' rc-now' : '') + '">' +
-        (s.from <= data.range.start ? 'Now' : 'From ' + fmt(s.from)) +
+        (s.from <= data.range.start && live ? 'Now' : 'From ' + fmt(s.from)) +
         (s.to >= data.range.end ? '' : ' to ' + fmt(s.to)) +
         '<br><em>' + data.states[s.state] + '</em></div><div>' + s.text + '</div></li>';
     });
@@ -242,7 +242,7 @@
     var sel = document.getElementById('rcFare');
     sel.innerHTML = d.fares.map(function (f) { return '<option value="' + f.id + '"' + (f.id === pickedFare ? ' selected' : '') + '>' + f.name + '</option>'; }).join('');
     sel.addEventListener('change', function () { pickedFare = sel.value; drawFares(); drawFareOut(); });
-    document.getElementById('rcNote').textContent = 'Sources: VBB timetable release of 8 October 2026 and VBB price list of 24 September 2026 (prices await formal approval). Dates marked expected are VBB forecasts. Journey planners show trains after 12 December only once the new timetable is loaded. Checked on 20 October 2026.';
+    document.getElementById('rcNote').textContent = 'Sources: VBB and DB Regio timetable updates and the final VBB fares from 1 January 2027. Dates marked expected are VBB forecasts. DB Navigator and the VBB journey planner now show the timetable that started on 13 December 2026. Checked on 24 December 2026.';
     drawBoard(); drawDetail(); drawFares(); drawFareOut();
     var timer;
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { drawBoard(); drawFares(); }, 120); });

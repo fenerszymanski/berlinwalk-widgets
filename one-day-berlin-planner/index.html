@@ -132,7 +132,7 @@
     </div>
 
     <div class="foot">
-      <b>How to read this:</b> the plan keeps the essentials and adds depth stops only while your hours allow, with a short buffer for walking, coffee and getting lost. Times are a guide, not a timetable. The Reichstag dome is free but must be booked in advance with ID, and Berlin museums close on Mondays.
+      <b>How to read this:</b> the plan keeps the essentials and adds depth stops only while your hours allow, with a short buffer for walking, coffee and getting lost. Times are a guide, not a timetable. The Reichstag dome is free but must be booked in advance with ID, and most Berlin museums, including those on Museum Island, close on Mondays.
     </div>
   </div>
 </div>
@@ -152,11 +152,11 @@
   var DEPTH = {
     classic: [
       { name:'Reichstag dome', dur:45, book:true, why:'The free glass-dome view over the government district. Book online in advance with your passport or ID.' },
-      { name:'One Museum Island museum', dur:90, why:'Four of the five are open; the Neues Museum with Nefertiti is the highlight. One museum is plenty for a day.' },
+      { name:'One Museum Island museum', dur:90, why:'Four of the five are open now. The Pergamonmuseum reopens in part on 4 June 2027. The Neues Museum with Nefertiti is the highlight. One museum is plenty for a day.' },
       { name:'Holocaust Memorial', dur:40, why:'The field of stelae by the gate, with a free, quietly powerful information centre beneath it.' }
     ],
     history: [
-      { name:'One Museum Island museum', dur:110, why:'Go deeper: the Neues Museum or the Pergamon Panorama. The Pergamon main building is closed until 2027.' },
+      { name:'One Museum Island museum', dur:110, why:'Go deeper: the Neues Museum or the Pergamon Panorama. The Pergamonmuseum reopens in part on 4 June 2027. The North Wing and Pergamon Altar reopen, but the South Wing stays closed.' },
       { name:'Reichstag dome', dur:45, book:true, why:'The free view into the German parliament. Advance ID registration required, so book before you fly.' },
       { name:'Topography of Terror', dur:55, why:'Free outdoor and indoor documentation on the site of the former SS headquarters, by a surviving Wall stretch.' },
       { name:'Holocaust Memorial', dur:35, why:'The stelae field and free information centre, right by the Brandenburg Gate.' }
@@ -192,8 +192,8 @@
     var used = 0;
     // essentials first
     ESSENTIALS.forEach(function(b){ plan.push(b); used += b.dur; });
-    // lunch if half a day or more
-    if(state.hours >= 5){ plan.push(LUNCH); used += LUNCH.dur; }
+    // lunch if half a day or more (Easy pace includes its own longer lunch block)
+    if(state.hours >= 5 && state.focus !== 'easy'){ plan.push(LUNCH); used += LUNCH.dur; }
 
     var cut = [];
     var depth = DEPTH[state.focus];

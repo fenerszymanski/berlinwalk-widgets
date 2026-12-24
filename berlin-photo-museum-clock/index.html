@@ -80,7 +80,7 @@
 <body>
 <div class="pm" id="pm">
   <div class="pm-head">
-    <div class="pm-eyebrow">Berlin photography, checked on 11 October 2026</div>
+    <div class="pm-eyebrow">Berlin photography, checked on 24 December 2026</div>
     <h1>Which photography museum is open when you are free?</h1>
     <p>Four venues, two corners of the city. Pick your day, the time you can walk in and your ticket, and the map shows what is open, how long you get and what you pay.</p>
   </div>
@@ -98,9 +98,8 @@
         <option value="child">Child up to 12</option>
       </select></label>
       <label class="pm-sel-period"><span class="pm-lab">Dates</span><select class="pm-select" id="pm-period">
-        <option value="p1">Until 15 November</option>
-        <option value="p2">16 November to 2 December</option>
-        <option value="p3">From 3 December</option>
+        <option value="p1">Until 12 January 2027</option>
+        <option value="p2">From 13 January 2027</option>
       </select></label>
     </div>
   </div>
@@ -113,7 +112,7 @@
 
   <div class="pm-rows" id="pm-rows"></div>
 
-  <div class="pm-foot">Hours and prices from each venue's own website and the state museums' ticket shop, checked on 11 October 2026. Holiday hours can differ. Fotografiska is cash-free. The Museum für Fotografie and C/O Berlin take 2 € off each other's full ticket on the same day.</div>
+  <div class="pm-foot">Hours and prices from each venue's own website and the state museums' ticket shop, checked on 11 October 2026. Holiday hours can differ (Camera Work is closed from 24 Dec to 2 Jan). Fotografiska is cash-free. The Museum für Fotografie and C/O Berlin take 2 € off each other's full ticket on the same day.</div>
 </div>
 
 <script>
@@ -128,13 +127,13 @@
       lat: 52.52567, lon: 13.38912,
       hours: function () { return [10, 23]; },
       lastEntry: 22,
-      price: { adult: 15, student: 10, teen: 10, child: 0 },
-      priceNote: { child: 'free with an adult' },
+      price: { adult: 15, student: 10, teen: 0, child: 0 },
+      priceByPeriod: { p1: { adult: 15, student: 10, teen: 0, child: 0 }, p2: { adult: 15, student: 10, teen: 10, child: 0 } },
+      priceNote: { teen: 'during Social Studies', child: 'with an adult' },
       url: 'https://berlin.fotografiska.com/en',
       shows: {
-        p1: 'Lauren Greenfield, Social Studies (to 12 Jan 2027); Thomas Billhardt (to 7 Feb 2027); Lee Shulman, No Place Like Home (to 1 Nov); Roger Ballen (from 6 Nov)',
-        p2: 'Lauren Greenfield, Social Studies; Thomas Billhardt; Roger Ballen',
-        p3: 'Lauren Greenfield, Social Studies (to 12 Jan 2027); Thomas Billhardt (to 7 Feb 2027); Roger Ballen'
+        p1: 'Lauren Greenfield, Social Studies (to 12 Jan 2027); Miji Ih (to 13 Jan 2027); Thomas Billhardt (to 7 Feb 2027); Banz & Bowinkel (to 15 Feb 2027); Roger Ballen (to 14 Mar 2027)',
+        p2: 'Miji Ih (to 13 Jan 2027); Thomas Billhardt (to 7 Feb 2027); Banz & Bowinkel (to 15 Feb 2027); Roger Ballen (to 14 Mar 2027)'
       }
     },
     {
@@ -145,26 +144,23 @@
       url: 'https://co-berlin.org/en',
       shows: {
         p1: 'Carrie Mae Weems, The Heart of the Matter (to 3 Feb 2027); Stelios Kallinikou and Susanne Kriemann (to 20 Jan 2027). Free English tour Sat and Sun 15:30',
-        p2: 'Carrie Mae Weems, The Heart of the Matter; Stelios Kallinikou and Susanne Kriemann. Free English tour Sat and Sun 15:30',
-        p3: 'Carrie Mae Weems, The Heart of the Matter (to 3 Feb 2027); Stelios Kallinikou and Susanne Kriemann (to 20 Jan 2027)'
+        p2: 'Carrie Mae Weems, The Heart of the Matter (to 3 Feb 2027); Stelios Kallinikou and Susanne Kriemann (to 20 Jan 2027). Free English tour Sat and Sun 15:30'
       }
     },
     {
       id: 'mff', n: 3, name: 'Museum für Fotografie', where: 'Helmut Newton Foundation, Jebensstraße 2, behind Zoologischer Garten station',
       lat: 52.50816, lon: 13.33209,
-      hours: function (day, period) {
-        if (period === 'p2') return null;
+      hours: function (day) {
         if (day === 0) return null;
         if (day === 3) return [11, 20];
         return [11, 19];
       },
-      closedWhy: function (day, period) { return period === 'p2' ? 'Closed for building work from 16 November to 2 December' : 'Closed on Mondays'; },
+      closedWhy: function () { return 'Closed on Mondays'; },
       price: { adult: 12, student: 6, teen: 0, child: 0 },
       url: 'https://newton-foundation.org/en/',
       shows: {
-        p1: 'Helmut Newton, Rooms / Stages and the One-off Album (to 15 Nov)',
-        p2: 'Closed between shows',
-        p3: 'Helmut Newton’s early books: White Women, Sleepless Nights, Big Nudes (from early December)'
+        p1: 'Helmut Newton’s Early Books (to 16 May 2027)',
+        p2: 'Helmut Newton’s Early Books (to 16 May 2027)'
       }
     },
     {
@@ -175,9 +171,8 @@
       price: { adult: 0, student: 0, teen: 0, child: 0 },
       url: 'https://camerawork.de/en/',
       shows: {
-        p1: 'Russell James, It’s About Time (to 14 Nov)',
-        p2: 'Next show not announced yet: check the gallery site',
-        p3: 'Next show not announced yet: check the gallery site'
+        p1: 'David Yarrow (to 16 Jan 2027; closed 24 Dec to 2 Jan)',
+        p2: 'David Yarrow (to 16 Jan 2027); check the gallery site after that'
       }
     }
   ];
@@ -317,9 +312,10 @@
     var rows = document.getElementById('pm-rows');
     rows.innerHTML = VENUES.map(function (v, i) {
       var st = statuses[i];
-      var price = v.price[state.ticket];
+      var priceMap = (v.priceByPeriod && v.priceByPeriod[state.period]) || v.price;
+      var price = priceMap[state.ticket];
       var priceText = euro(price);
-      if (price === 0 && v.priceNote && v.priceNote[state.ticket]) priceText = 'Free, with an adult';
+      if (price === 0 && v.priceNote && v.priceNote[state.ticket]) priceText = 'Free (' + v.priceNote[state.ticket] + ')';
       return '<div class="pm-row' + (st.open ? '' : ' is-closed') + '">' +
         '<div class="r-top"><div class="r-name"><span class="r-dot">' + v.n + '</span>' + v.name + '</div><div class="r-price">' + priceText + '</div></div>' +
         '<div class="r-where">' + v.where + '</div>' +
@@ -338,7 +334,8 @@
       main = 'Nothing worth walking into on ' + when + '.';
       sub = later.length ? 'Come back at ' + fmt(later[0].s.span[0]) + ' for ' + later[0].v.name + ', or move your visit earlier.' : 'Fotografiska stays open until 23:00 every day, so an earlier evening still works there.';
     } else {
-      main = openCount + ' of 4 open on ' + when + '. My pick: <b>' + best.v.name + '</b>, ' + best.s.left + (best.s.left === 1 ? ' hour' : ' hours') + ' before closing, ' + euro(best.v.price[state.ticket]).toLowerCase() + ' for ' + TICKET_NAMES[state.ticket] + '.';
+      var bestPriceMap = (best.v.priceByPeriod && best.v.priceByPeriod[state.period]) || best.v.price;
+      main = openCount + ' of 4 open on ' + when + '. My pick: <b>' + best.v.name + '</b>, ' + best.s.left + (best.s.left === 1 ? ' hour' : ' hours') + ' before closing, ' + euro(bestPriceMap[state.ticket]).toLowerCase() + ' for ' + TICKET_NAMES[state.ticket] + '.';
       var co = statuses[1], mff = statuses[2];
       if (co.open && mff.open && co.left >= 3 && mff.left >= 3) {
         sub = 'You have time for two: C/O Berlin and the Museum für Fotografie are a 4-minute walk apart, and the second full ticket is 2 € cheaper.';

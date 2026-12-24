@@ -41,7 +41,7 @@
   svg.tl .night { fill: #1f2a2e; opacity: .06; }
   svg.tl .grid { stroke: #dde3da; stroke-width: 1; }
   svg.tl .mid { stroke: #1f2a2e; stroke-width: 1.5; stroke-dasharray: 4 3; }
-  svg.tl .ax { font-size: 10.5px; font-weight: 700; fill: #5d6a6e; text-anchor: middle; }
+  svg.tl .ax { font-size: 10.5px; font-weight: 700; fill: #5d6a6e; }
   svg.tl .day { font-size: 11px; font-weight: 800; fill: #1B5E20; }
   svg.tl .rl { font-size: 12.5px; font-weight: 800; fill: #1f2a2e; }
   svg.tl .rs { font-size: 10px; font-weight: 600; fill: #5d6a6e; }
@@ -109,7 +109,7 @@
   // Hours are counted from 31 December 00:00, so 1 January 12:00 is 36.
   var X0 = 8, X1 = 46;
   var STAGES = [
-    { title: '31 December, by day', hint: 'Shops may open as on any working day, but many close early. Six state museums open, most only until 16:00. Das Panorama, the Altes Museum and the Bode-Museum stay shut. The main Pergamonmuseum is closed for renovation.', day: 31 },
+    { title: '31 December, by day', hint: 'Shops may open as on any working day, but many close early. Seven state museums open, most only until 16:00. Das Panorama, the Altes Museum and the Bode-Museum stay shut. The main Pergamonmuseum is closed for renovation.', day: 31 },
     { title: 'New Year’s Eve, from dusk', hint: 'Private fireworks rules vary by borough and type. The party at the Brandenburg Gate needs a free personal ticket and photo ID. Several markets keep going into the evening.', day: 31 },
     { title: '1 January, the holiday', hint: 'Ordinary shops are shut; some station shops open. Many state museums open at noon, but the main Pergamonmuseum is still closed. The New Year’s run starts at Pariser Platz at 12:00.', day: 1 }
   ];
@@ -129,7 +129,7 @@
     { id: 'jmb', st: [0, 2], name: 'Jewish Museum', d31: [[10, 18]], d1: [[34, 42]] },
     { id: 'ddr', st: [0, 2], name: 'DDR Museum', d31: [[9, 16]], d1: [[33, 45]] },
     { id: 'reich', st: [0, 2], name: 'Reichstag dome', note: 'free registration; last entry 14:30 on 31 Dec', d31: [[8, 16]], d1: [[32, 46]] },
-    { id: 'tv', st: [0, 1, 2], name: 'TV Tower', note: 'evening = dinner event', d31: [[10, 19.5, 'check'], [19.5, 25, 'tick']], d1: [[34, 46, 'check']] },
+    { id: 'tv', st: [0, 1, 2], name: 'TV Tower', note: 'deck to 22:00; dinner 19:30-01:00', d31: [[10, 22], [19.5, 25, 'tick']], d1: [[34, 46, 'check']] },
     { id: 'zoo', st: [0, 2], name: 'Zoo Berlin', d31: [[9, 16.5]], d1: [[33, 40.5]] },
     { id: 'mm', st: [0, 2], name: 'Checkpoint Charlie Museum', d31: [[10, 20]], d1: [[34, 44]] },
     { id: 'topo', st: [0, 2], name: 'Topography of Terror', d31: [], d1: [] },

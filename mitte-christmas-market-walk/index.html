@@ -184,6 +184,7 @@
       var lab = r.h.closed ? '&ndash;' : String(r.n);
       L.marker([r.m.lat, r.m.lng], { icon: L.divIcon({ className: '', html: '<div class="pin' + (r.h.closed ? ' off' : '') + '">' + lab + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] }), title: r.m.short }).addTo(layer);
     });
+    map.fitBounds(D.markets.map(function (m) { return [m.lat, m.lng]; }), { padding: [24, 24] });
     document.getElementById('foot').textContent = 'Dates, hours and entry checked on ' + D.checked + ' against the organisers, berlin.de and visitBerlin. Hours can change at short notice, so look at the market’s own page on the day.';
     if (window.BerlinWalkBrand && window.BerlinWalkBrand.resize) window.BerlinWalkBrand.resize();
   }

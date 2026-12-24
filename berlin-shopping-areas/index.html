@@ -379,7 +379,7 @@
           name: 'Friedrichstraße',
           type: 'Upscale street',
           note: 'Mitte’s smart shopping strip. Note the old Galeries Lafayette has closed, so it is quieter than guidebooks suggest, but still good for a stroll.',
-          area: 'Mitte', station: 'U Französische Straße',
+          area: 'Mitte', station: 'U Unter den Linden / U Stadtmitte',
           lat: 52.5135, lng: 13.3893, cats: ['fashion'], tour: false,
           gmaps: 'https://www.google.com/maps/search/?api=1&query=Friedrichstrasse+Berlin'
         },
@@ -582,6 +582,8 @@
           }
         });
         countEl.textContent = visibleCount;
+        var vis = markers.filter(function (m) { return map.hasLayer(m); });
+        if (vis.length) map.fitBounds(L.featureGroup(vis).getBounds(), { padding: [28, 28], maxZoom: 13 });
       }
 
       filterBtns.forEach(function (btn) {

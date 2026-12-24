@@ -74,7 +74,7 @@
 <div class="blp-wrap">
   <div class="blp-head">
     <h2>Berlin Laundry Cost Planner</h2>
-    <p>Type how many kilograms of dirty clothes you are carrying and compare what the same load costs at a Berlin self-service Waschsalon versus handing it over as a wash-and-fold service. Prices are the salons&rsquo; own posted tariffs, checked on 31 August 2026.</p>
+    <p>Type how many kilograms of dirty clothes you are carrying and compare what the same load costs at a Berlin self-service Waschsalon versus handing it over as a wash-and-fold service. Prices are the salons&rsquo; own posted tariffs, checked on 31 August 2026. Freddy Leck in Moabit is temporarily closed for renovation. Eco-Express self-service salons remain open daily.</p>
   </div>
   <div class="blp-input-row">
     <label for="blpKg">Your load (kg)</label>
@@ -91,7 +91,7 @@
     </div>
   </div>
   <div class="blp-result" id="blpResult" aria-live="polite"></div>
-  <p class="blp-note">Model: a normal washer load is about 6 kg, each washed load gets 30 minutes of drying, detergent per load where it is not included. Eco-Express tariff: normal wash 6.00&euro;, XXL 12.00&euro;, dryer 1.70&euro; per 10 min, detergent 0.70&euro; (5.50&euro; wash before 10:00). Freddy Leck tariff: 6 kg 5.50&euro;, 16 kg 12.80&euro;, dryer 1.75&euro;/3.50&euro; per 10 min, Service Light 11.90&euro; and Service Deluxe 15.40&euro; per 6 kg load. Posted prices can change; the machines have the final word.</p>
+  <p class="blp-note">Model: a normal washer load is about 6 kg, each washed load gets 30 minutes of drying, detergent per load where it is not included. Eco-Express tariff: normal wash 6.00&euro;, XXL 12.00&euro;, dryer 1.70&euro; per 10 min, detergent 0.70&euro; (5.50&euro; wash before 10:00). Freddy Leck in Moabit is temporarily closed for renovation. Freddy Leck tariff: 6 kg 5.50&euro;, 16 kg 12.80&euro;, dryer 1.75&euro;/3.50&euro; per 10 min, Service Light 11.90&euro; and Service Deluxe 15.40&euro; per 6 kg load. Posted prices can change; the machines have the final word.</p>
 </div>
 <script>
 (function () {
@@ -251,7 +251,7 @@
     var gap = costs[2].total - selfBest;
     var verdict;
     if (gap <= 1.5) {
-      verdict = 'At ' + v + ' kg the wash-and-fold service costs ' + (gap <= 0 ? 'no more than' : 'about ' + fmt(gap) + ' more than') + ' doing it yourself. My move: hand it over in the morning and spend those 90 minutes in the city instead of next to a dryer.';
+      verdict = 'At ' + v + ' kg the wash-and-fold service at Freddy Leck costs ' + (gap <= 0 ? 'no more than' : 'about ' + fmt(gap) + ' more than') + ' doing it yourself. Freddy Leck in Moabit is currently closed for renovation, so use an Eco-Express self-service salon for now.';
     } else if (gap <= 5) {
       verdict = 'At ' + v + ' kg you save about ' + fmt(gap) + ' by doing it yourself. That is roughly the price of a coffee and a pastry, which is what you would be having next to the machine anyway. Close call; pick the salon that is nearer.';
     } else {

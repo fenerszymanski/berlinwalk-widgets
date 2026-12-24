@@ -68,6 +68,7 @@
   .pt__scrbody { padding: 15px 15px 16px; }
   .pt__tname { font-size: 15.5px; font-weight: 800; color: var(--bw-green); margin: 0 0 3px; line-height: 1.25; }
   .pt__tde { font-size: 11px; font-weight: 700; color: #123D18; background: var(--bw-yellow); border-radius: 6px; padding: 3px 8px; margin: 0 0 8px; display: inline-flex; align-items: baseline; gap: 5px; line-height: 1.3; }
+  .pt__tde[hidden] { display: none; }
   .pt__tde b { font-weight: 800; }
   .pt__tde span { font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; opacity: .7; }
   .pt__twhy { font-size: 11.5px; color: var(--bw-muted); margin: 0 0 12px; line-height: 1.45; }
@@ -108,10 +109,10 @@
           <div class="pt__opts" id="pt-plan" role="group" aria-label="Your plan today"></div>
         </div>
         <div class="pt__q pt__group" id="pt-group-wrap" hidden>
-          <p class="pt__qlabel">2. Just you, or a group? <span>(up to 5 travels on one day ticket)</span></p>
+          <p class="pt__qlabel">2. How many are travelling? <span>(an AB group day ticket is cheaper for 4 or 5 people)</span></p>
           <div class="pt__grow" role="group" aria-label="Group size">
-            <button class="pt__gbtn" data-group="solo" aria-pressed="true" type="button">Just me</button>
-            <button class="pt__gbtn" data-group="group" aria-pressed="false" type="button">2 to 5 of us</button>
+            <button class="pt__gbtn" data-group="solo" aria-pressed="true" type="button">1 to 3 of us</button>
+            <button class="pt__gbtn" data-group="group" aria-pressed="false" type="button">4 or 5 of us</button>
           </div>
         </div>
       </div>
@@ -159,19 +160,19 @@
         return {
           app: 'BVG Tickets', apps: ['BVG Fahrinfo', 'BVG Tickets'], zone: 'AB',
           name: 'Single ticket AB', de: 'Einzelfahrschein AB', why: 'One ride across the city, changes and all, for up to 2 hours in one direction.',
-          price: '€4.00', pnote: 'Or a Kurzstrecke short-trip for €2.80 if it is 3 rail stops or fewer with no change.',
+          price: '€4.00', pnote: 'Or a Kurzstrecke short-trip for €2.80 for up to 3 S-Bahn or U-Bahn stops (changes allowed) or 6 bus or tram stops with no change.',
           valid: 'Buy before boarding and <strong>wait until the app shows the ticket as valid</strong>; a mobile ticket can have a 60-second countdown. Never stamp it.'
         };
       case 'day':
         if (group === 'group') return {
           app: 'BVG Tickets', apps: ['BVG Fahrinfo', 'BVG Tickets'], zone: 'AB',
-          name: '24-hour ticket AB, group', de: '24-Stunden-Karte Kleingruppe AB', why: 'Unlimited rides for up to 5 people together for 24 hours. Cheaper than five separate day tickets.',
+          name: '24-hour ticket AB, group', de: '24-Stunden-Karte Kleingruppe AB', why: 'Unlimited rides for up to 5 people together for 24 hours. Cheaper than 4 or 5 separate day tickets.',
           price: '€35.30', pnote: 'One ticket covers the whole group; you all travel together.',
           valid: 'Buy before boarding and wait until the app shows the ticket as valid. Keep it open on <strong>one phone</strong> for the whole group when checked.'
         };
         return {
           app: 'BVG Tickets', apps: ['BVG Fahrinfo', 'BVG Tickets'], zone: 'AB',
-          name: '24-hour ticket AB', de: '24-Stunden-Karte AB', why: 'Unlimited U-Bahn, S-Bahn, tram and bus for 24 hours. Pays off from about the third ride.',
+          name: '24-hour ticket AB', de: '24-Stunden-Karte AB', why: 'Unlimited U-Bahn, S-Bahn, tram and bus for 24 hours. Pays off from about the third ride. For 1 to 3 people, separate tickets are cheaper than a group ticket.',
           price: '€11.20', pnote: 'Runs 24 hours from the start time, not just to midnight.',
           valid: 'Buy before boarding and wait until the app shows the ticket as valid. No stamping; keep the live ticket open in the app.'
         };

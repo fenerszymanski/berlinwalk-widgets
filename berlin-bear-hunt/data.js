@@ -33,14 +33,14 @@ window.BH_BEARS = [
     id: 'knut', short: 'Knut', name: 'Knut the polar bear',
     where: 'Museum für Naturkunde, Invalidenstraße 43',
     lat: 52.53020, lon: 13.37940, stay: 60, paid: true, access: 'Ticket, closed Mondays',
-    what: 'The polar bear cub raised by hand at Berlin Zoo became a world star in 2007. Since his death his mounted body stands in the natural history museum, in the taxidermy highlights room, with Bobby the gorilla.',
+    what: 'The polar bear cub raised by hand at Berlin Zoo became a world star in 2007. His mounted body normally stands in the natural history museum, in the taxidermy highlights room, with Bobby the gorilla. Knut is off display until 19 January 2027.',
     move: 'Book a time-slot ticket online and go early on a weekday. Knut is one room; the dinosaur hall is the reason to give it an hour.'
   },
   {
     id: 'nursing', short: 'Säugende Bärin', name: 'Hugo Lederer’s nursing bear',
-    where: 'In front of the Rathaus Zehlendorf, Kirchstraße',
-    lat: 52.43420, lon: 13.25920, stay: 5, paid: false, access: 'Outside, any time',
-    what: 'A year after the fountain on Werderscher Markt, Lederer made a second bear for the south-west: a mother bear feeding her cub, outside Zehlendorf town hall.',
+    where: 'In front of Finanzamt Zehlendorf, Martin-Buber-Straße 20/21',
+    lat: 52.43405, lon: 13.25645, stay: 5, paid: false, access: 'Outside, any time',
+    what: 'A year after the fountain on Werderscher Markt, Lederer made a second bear for the south-west: a mother bear feeding her four cubs. It moved from Zehlendorf town hall to Finanzamt Zehlendorf in 1971.',
     move: 'Only worth it if you are already heading to the Grunewald lakes or Wannsee: the S1 to Zehlendorf drops you a short walk away.'
   }
 ];

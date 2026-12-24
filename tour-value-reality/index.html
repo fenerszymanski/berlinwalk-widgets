@@ -104,7 +104,10 @@
       el('tv-cap').textContent=state.people===1 ? 'One place on Berlin Then and Now, about 2.5 hours with me.'
         : state.people+' places at EUR '+PRICE+' each, paid when you book.';
 
-      var busLow=30*state.people, busHigh=45*state.people, bvg=11.20*state.people;
+      var is2027=Date.now()>=Date.parse('2027-01-01T00:00:00+01:00');
+      var dayOne=is2027?11.50:11.20, dayGroup=is2027?36.00:35.30;
+      var busLow=30*state.people, busHigh=45*state.people;
+      var bvg=state.people<=3?dayOne*state.people:(state.people<=5?dayGroup:dayGroup+dayOne);
       var rows=[
         {w:'Berlin Then and Now with me', c:money(total), you:true},
         {w:'Hop-on hop-off bus, 24 hour pass', c:'EUR '+busLow+' to '+busHigh},

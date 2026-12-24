@@ -166,7 +166,7 @@
       </div>
 
       <p class="foot" id="foot"></p>
-      <p class="disc">Typical 2026 figures. Hop-on hop-off is shown as a mid-range price across Berlin's main operators (roughly €30–€45 per adult for 24 hours); exact fares, child prices and multi-day passes vary by operator. Bus 100/200 is a normal BVG bus covered by any valid ticket, so its cost is just the €11.20 AB day ticket. The walking-tour line is my Berlin Then and Now walk at €15 a person, booked once for the trip.</p>
+      <p class="disc">Typical figures. Hop-on hop-off is shown as a mid-range price across Berlin's main operators (roughly €30–€45 per adult for 24 hours); exact fares, child prices and multi-day passes vary by operator. Bus 100 and 200 are normal BVG buses. An adult AB 24-hour ticket costs €11.50 from 1 January 2027 (€11.20 before). Each adult ticket covers up to 3 children aged 6 to 14 free of charge. Each extra child ticket costs €7.60 from 1 January 2027 (€7.40 before). The walking-tour line is my Berlin Then and Now walk at €15 a person, booked once for the trip.</p>
     </div>
   </div>
 </div>
@@ -179,8 +179,9 @@
   // hop-on hop-off: 24h adult ~36, 48h ~45, 72h ~52; child roughly half.
   var HOHO_ADULT = {1:36, 2:45, 3:52};
   var HOHO_CHILD = {1:18, 2:23, 3:26};
-  // BVG 24-hour AB ticket: adult 11.20, reduced (child 6-14) ~7.00. Under 6 free.
-  var DAY_ADULT = 11.20, DAY_CHILD = 7.00;
+  // BVG 24-hour AB ticket: €11.20 adult / €7.40 reduced in 2026; €11.50 / €7.60 from 1 Jan 2027.
+  var IS_2027 = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00');
+  var DAY_ADULT = IS_2027 ? 11.50 : 11.20, DAY_CHILD = IS_2027 ? 7.60 : 7.40;
 
   function euro(n){ return '€' + (Math.round(n*100)/100).toFixed(n % 1 === 0 ? 0 : 2); }
 
@@ -189,7 +190,8 @@
   function costs(){
     var d = state.days, a = state.adults, c = state.children;
     var bus = a*HOHO_ADULT[d] + c*HOHO_CHILD[d];
-    var hundred = d * (a*DAY_ADULT + c*DAY_CHILD);
+    var extraKids = Math.max(0, c - a * 3);
+    var hundred = d * (a*DAY_ADULT + extraKids*DAY_CHILD);
     // One Berlin Then and Now walk (EUR 15 a person, children included) for the whole trip;
     // the rest of the centre is on foot.
     var walk = tourPrice() * (a + c);
@@ -211,7 +213,7 @@
       return {
         cls:'ride',
         head:'You want to ride, so start with Bus 100/200, not the tourist bus.',
-        why:'Bus 100 and 200 are normal double-deckers that run the same central corridor past the Reichstag, Brandenburg Gate and Tiergarten. Grab a top-front seat and you get the sightseeing view for the price of a day ticket. Save the paid bus for a day you specifically want recorded commentary in your language.',
+        why:'Bus 100 and 200 are normal double-deckers. Bus 100 passes the Reichstag, Brandenburg Gate and Tiergarten. Bus 200 takes the parallel route via Tiergartenstraße, Philharmonie and Potsdamer Platz. Grab a top-front seat and you get the sightseeing view for the price of a day ticket. Save the paid bus for a day you specifically want recorded commentary in your language.',
         save: saveVsBus > 1 ? 'You keep about ' + euro(saveVsBus) + ' by riding Bus 100/200 instead' : '',
         pick:'hundred'
       };
@@ -221,7 +223,7 @@
       cls:'local',
       head:'You like walking, so the bus is the expensive way to see a walkable centre.',
       why:'Almost every headline sight sits in a tight line from Alexanderplatz to the Brandenburg Gate, about 30 flat minutes on foot. Start with a walking tour to get the story and your bearings, use Bus 100/200 for the one longer stretch, and keep the sightseeing-bus money for food.' + (hasKids ? ' With kids, one AB day ticket per adult plus Bus 100 gives you the ride days without the pass price.' : ''),
-      save: saveVsBus > 1 ? 'That is about ' + euro(saveVsBus) + ' less than the bus pass for your group' : '',
+      save: (cost.bus - cost.walk) > 1 ? 'That is about ' + euro(cost.bus - cost.walk) + ' less than the bus pass for your group' : '',
       pick:'walk'
     };
   }
@@ -258,7 +260,7 @@
       document.getElementById('tag-'+k).innerHTML = v.pick===k ? '<span class="picktag">Best for you</span>' : '';
     });
 
-    document.getElementById('foot').innerHTML = 'The buses run a fixed loop and mostly stop by early evening, so a "24-hour" pass is really a daytime pass. <b>Bus 100/200 and your own feet keep going all day and all night</b>, which is why the local option usually wins for a central Berlin trip.';
+    document.getElementById('foot').innerHTML = 'The buses run a fixed loop and mostly stop by early evening, so a "24-hour" pass is really a daytime pass. <b>Bus 100 and 200 run until about 00:30</b>, which is why the local option usually wins for a central Berlin trip. After that, you can take a night bus.';
   }
 
   // ---- wiring ----

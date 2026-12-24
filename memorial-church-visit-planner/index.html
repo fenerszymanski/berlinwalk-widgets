@@ -80,7 +80,7 @@
       </svg>
       <div class="kick">BerlinTools · City West</div>
       <h2>Gedächtniskirche: can I go inside right now?</h2>
-      <p>The Memorial Church has two free interiors on different hours, and Sunday services pause sightseeing. Pick a day and slide the time to see what is actually open.</p>
+      <p>The blue-glass New Church is free to visit, but Sunday services pause sightseeing. The Memorial Hall in the old tower is closed for renovation. Pick a day and slide the time to see what is actually open.</p>
     </div>
     <div class="body">
       <div class="rowlbl">1 · Pick your day</div>
@@ -90,7 +90,7 @@
       <div class="ribbonwrap">
         <div class="legend">
           <span><i class="dot" style="background:var(--newchurch)"></i>New Church open</span>
-          <span><i class="dot" style="background:var(--hall)"></i>Old-tower Memorial Hall open</span>
+          <span><i class="dot" style="background:var(--hall)"></i>Old-tower Memorial Hall (closed for renovation)</span>
           <span><i class="dot" style="background:var(--closed)"></i>Service / closed to visits</span>
         </div>
         <div class="ribbon" id="ribbon">
@@ -110,7 +110,7 @@
         <p class="tip" id="tip"></p>
       </div>
 
-      <p class="foot"><b>Free entry.</b> New Church daily 10:00 to 18:00. Old-tower Memorial Hall Mon to Sat 10:00 to 18:00, Sun 12:00 to 18:00. Sunday services at 10:00 and 18:00; short daily prayers and concerts can also pause visits. Nearest stop: S+U Zoologischer Garten. Hours can shift for events, so check the church site before a special trip.</p>
+      <p class="foot"><b>Free entry.</b> New Church daily 10:00 to 18:00. The Memorial Hall in the old tower is closed for renovation. Guided tours of the church complex still run. Sunday services at 10:00 and 18:00; short daily prayers and concerts can also pause visits. Nearest stop: S+U Zoologischer Garten. Hours can shift for events, so check the church site before a special trip.</p>
     </div>
   </div>
 </div>
@@ -148,7 +148,7 @@
 
   // Open windows (minutes from midnight)
   function newChurch(d){ return [[600,1080]]; }            // daily 10:00-18:00
-  function hall(d){ return d==="Sun" ? [[720,1080]] : [[600,1080]]; } // Sun 12-18 else 10-18
+  function hall(d){ return []; } // Closed for renovation since 29 August 2026
   function services(d){ return d==="Sun" ? [[600,675],[1080,1140]] : []; } // Sun 10:00-11:15, 18:00-19:00
 
   function inAny(m,wins){ for(var i=0;i<wins.length;i++){ if(m>=wins[i][0]&&m<wins[i][1]) return true; } return false; }
@@ -205,16 +205,13 @@
       tip = "Both interiors shut at <b>18:00</b>. After dark the new church glows deep blue from inside and the old tower is lit gold, so it is still worth a slow lap of the square.";
     } else if(inService && mins<720){
       status = "Sunday service on: sightseeing paused";
-      tip = "The <b>10:00 Sunday service</b> fills the New Church, so casual visits pause until about <b>11:15</b>. You are welcome to join the service quietly, or come back a bit later when the old-tower Memorial Hall also opens at 12:00.";
+      tip = "The <b>10:00 Sunday service</b> fills the New Church, so casual visits pause until about <b>11:15</b>. You are welcome to join the service quietly, or come back a bit later. The Memorial Hall in the old tower is closed for renovation.";
     } else if(inService){
       status = "Evening service starting: visits winding down";
       tip = "The <b>18:00 service</b> marks closing time for sightseeing. Stay for the service if you like, otherwise plan your inside visit earlier in the day.";
-    } else if(day==="Sun" && mins<720){
-      status = "New Church open · Memorial Hall opens at 12:00";
-      tip = "Good window for a quiet look at Egon Eiermann's blue glass. The <b>old-tower Memorial Hall</b> with the golden mosaics opens at <b>12:00</b> on Sundays, so linger or loop back.";
     } else {
-      status = "Both interiors open: good time to go in";
-      tip = "Step into the <b>blue-lit New Church</b> first, then cross to the <b>old tower</b> for the Memorial Hall mosaics and the wartime photos. Ten quiet minutes in each is plenty. Entry is free; a small donation is normal.";
+      status = "New Church open · Memorial Hall closed for renovation";
+      tip = "Step into the <b>blue-lit New Church</b>. Ten quiet minutes is plenty. Entry is free; a small donation is normal. The <b>old-tower Memorial Hall</b> is closed for renovation. Guided tours of the church complex still run.";
     }
 
     whenEl.textContent = FULL[day] + " · " + fmt(mins);

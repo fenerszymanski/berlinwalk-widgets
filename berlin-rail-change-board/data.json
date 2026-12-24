@@ -1,5 +1,5 @@
 {
-  "checked": "2026-10-20",
+  "checked": "2026-12-24",
   "range": {
     "start": "2026-10-01",
     "end": "2027-12-31"
@@ -115,9 +115,33 @@
         },
         {
           "from": "2026-12-13",
-          "to": "2027-12-31",
+          "to": "2027-02-05",
           "state": "better",
           "text": "Hourly along the whole line, trains between Berlin and Neustrelitz until 23:00 every day, and hourly on to Ludwigsfelde on weekdays during the day."
+        },
+        {
+          "from": "2027-02-06",
+          "to": "2027-07-09",
+          "state": "cut",
+          "text": "Rostock Hbf to Neustrelitz is closed from 6 February to 14 May 2027. Bad Kleinen to Rostock is closed from 15 May to 9 July 2027. Trains take a detour via Plaaz during the second closure."
+        },
+        {
+          "from": "2027-07-10",
+          "to": "2027-10-15",
+          "state": "better",
+          "text": "Full hourly service along the whole line again."
+        },
+        {
+          "from": "2027-10-16",
+          "to": "2027-12-11",
+          "state": "cut",
+          "text": "Berlin-Spandau is closed. RE5 trains are diverted from Oranienburg to Berlin Ostbahnhof."
+        },
+        {
+          "from": "2027-12-12",
+          "to": "2027-12-31",
+          "state": "better",
+          "text": "Regular route restored after Spandau junction reopens."
         }
       ]
     },
@@ -157,9 +181,15 @@
         },
         {
           "from": "2027-10-16",
-          "to": "2027-12-31",
+          "to": "2027-12-11",
           "state": "cut",
-          "text": "Last phase of the Lehrter Bahn works: Berlin-Spandau station is closed as well from 16 October 2027. Replacement plan not published yet."
+          "text": "Last phase of the Lehrter Bahn works: Berlin-Spandau is closed and RE4 runs only between Berlin Hbf and Falkenberg (Elster)."
+        },
+        {
+          "from": "2027-12-12",
+          "to": "2027-12-31",
+          "state": "better",
+          "text": "Expected back on the normal route once Spandau reopens. Check the 2028 timetable."
         }
       ]
     },
@@ -205,15 +235,15 @@
       "segs": [
         {
           "from": "2026-10-01",
-          "to": "2027-02-28",
+          "to": "2027-03-08",
           "state": "cut",
-          "text": "Does not reach Wünsdorf-Waldstadt while Zossen station is rebuilt; runs with borrowed trains from 13 December."
+          "text": "Runs only between Eberswalde Hbf and Blankenfelde by day until 8 March 2027 while Zossen station is rebuilt. Runs with borrowed trains from 13 December."
         },
         {
-          "from": "2027-03-01",
+          "from": "2027-03-09",
           "to": "2027-12-31",
           "state": "better",
-          "text": "Expected from March 2027: back to Wünsdorf-Waldstadt, with three rush-hour trains an hour between Zossen, Rangsdorf and Berlin together with the RE8 and RB10."
+          "text": "Expected from 9 March 2027: back to Wünsdorf-Waldstadt, with three rush-hour trains an hour between Zossen, Rangsdorf and Berlin together with the RE8 and RB10."
         }
       ]
     },

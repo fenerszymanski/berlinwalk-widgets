@@ -100,7 +100,7 @@
       g.appendChild(el('rect', { class: 'ch-rowbg', x: 0, y: y, width: W, height: rowH, rx: 6 }));
       var nm = small ? c.name.replace('Kaiser Wilhelm Memorial Church', 'Memorial Church').replace('Französische Friedrichstadtkirche', 'French Church').replace('Friedrichswerdersche Kirche', 'Friedrichswerder').replace("St. Hedwig's Cathedral", 'St. Hedwig') : c.name;
       g.appendChild(el('text', { x: 6, y: y + (small ? 15 : 14), class: 'ch-name' }, nm));
-      g.appendChild(el('text', { x: 6, y: y + (small ? 27 : 26), class: 'ch-price' }, c.irregular ? 'irregular' : c.price.replace(' (reduced EUR 12)', '').replace(' (under 18 free)', '')));
+      g.appendChild(el('text', { x: 6, y: y + (small ? 27 : 26), class: 'ch-price' }, c.irregular ? 'irregular' : c.price.replace(/ \([^)]+\)/, '')));
       var by = y + 7, bh = rowH - 14;
       if (c.irregular) {
         g.appendChild(el('rect', { x: x(D.axis.start) + 1, y: by, width: x(D.axis.end) - x(D.axis.start) - 2, height: bh, rx: 5, fill: 'none', stroke: '#8d8a78', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
@@ -142,8 +142,9 @@
     var b = document.createElement('b'); b.textContent = LONG[day] + ': ' + open.length + ' of ' + m.length; s.appendChild(b);
     s.appendChild(document.createTextNode(' Mitte churches open' + (shut.length ? ' (shut: ' + shut.join(', ') + ')' : '') + '. ' + (bw.n ? bw.n + ' are open together from ' + hh(bw.from) + ' to ' + hh(bw.to) + '.' : '')));
     var moves = {
-      Mon: 'Monday is the one day Friedrichswerder stays shut. I would start at the Parochialkirche before 14:00, then St. Marienkirche, and give the Dom the afternoon.',
-      Sun: 'Sunday mornings belong to services: the Dom opens at 12:00 and St. Hedwig at 13:00, and the Parochialkirche stays shut. I would do St. Marienkirche at 10:00 and keep the Dom for after lunch.',
+      Mon: 'Friedrichswerder stays shut on Mondays and Tuesdays. I would start at the Parochialkirche before 14:00, then St. Marienkirche (11:00 to 16:00), and give the Dom the afternoon.',
+      Tue: 'Friedrichswerder is also shut on Tuesdays. Start at the Parochialkirche before 14:00, then fit in St. Marienkirche before 16:00.',
+      Sun: 'Sunday mornings belong to services: the Dom opens at 12:00 and St. Hedwig at 13:00, and the Parochialkirche stays shut. I would do St. Marienkirche from 11:00 and keep the Dom for after lunch.',
       Sat: 'Saturday has no Parochialkirche, but everything else runs. I would go to the Dom at 9:00 before the groups, then walk to St. Hedwig for 11:00.',
       Thu: 'Thursday is the late day at the Nikolaikirche, open until 20:00. I would do the free churches by daylight and keep the Nikolaikirche for the evening.',
       Fri: 'Friday is the long day at St. Hedwig, open until 20:00. I would end there after the Dom closes at 18:00.'

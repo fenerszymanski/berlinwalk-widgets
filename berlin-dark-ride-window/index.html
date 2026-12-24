@@ -221,13 +221,16 @@
 
     /* the reader's two lines */
     var am = parseFloat(amSel.value), pm = parseFloat(pmSel.value);
-    [[am, 'Morning'], [pm, 'Home']].forEach(function (pair) {
-      var hv = pair[0];
+    [[am, 'Morning', false], [pm, 'Home', true]].forEach(function (pair) {
+      var hv = pair[0], above = pair[2];
       if (hv < TOP || hv > BOT) return;
+      var ph = small ? 13 : 15;
+      var pwBox = above ? (small ? 64 : 72) : (small ? 72 : 82);
+      var py = above ? (y(hv) - ph - 7) : (y(hv) + 4);
       board.appendChild(el('line', { x1: L, x2: L + pw, y1: y(hv), y2: y(hv), stroke: '#FFE600', 'stroke-width': 2.4 }));
-      board.appendChild(el('rect', { x: L + 3, y: y(hv) - (small ? 9 : 10), width: small ? 64 : 72, height: small ? 13 : 15, rx: 3, fill: '#FFE600' }));
+      board.appendChild(el('rect', { x: L + 3, y: py, width: pwBox, height: ph, rx: 3, fill: '#FFE600' }));
       board.appendChild(el('text', {
-        x: L + 7, y: y(hv) - (small ? 0.5 : 0.5),
+        x: L + 7, y: py + ph - (small ? 3.5 : 4),
         'font-size': small ? 8.5 : 10, 'font-weight': 700, fill: '#212121'
       }, pair[1] + ' ' + clock(hv)));
     });

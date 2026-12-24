@@ -110,7 +110,7 @@
   <div class="slip" id="slip"></div>
 
   <p class="foot">
-    Prices and eligibility checked on the museums' own ticket pages on 22 August 2026: <a href="https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/prices-tickets/" target="_blank" rel="noopener">Staatliche Museen zu Berlin</a> and <a href="https://berlinischegalerie.de/en/visit/" target="_blank" rel="noopener">Berlinische Galerie</a>. Museums change tariffs and special-exhibition rules during the year, so treat this as a planning slip and not as a guarantee at the counter.
+    Prices and eligibility checked on the museums' own ticket pages on 24 December 2026: <a href="https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/prices-tickets/" target="_blank" rel="noopener">Staatliche Museen zu Berlin</a> and <a href="https://berlinischegalerie.de/en/visit/" target="_blank" rel="noopener">Berlinische Galerie</a>. Museums change tariffs and special-exhibition rules during the year, so treat this as a planning slip and not as a guarantee at the counter.
     <br />
     <a class="cta" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">Or walk the old centre with me</a>
   </p>
@@ -132,12 +132,13 @@
     { id:'altes', name:'Altes Museum',           where:'Am Lustgarten, Museum Island',            full:1400, half:700, island:true },
     { id:'bode',  name:'Bode-Museum',            where:'Am Kupfergraben 1, Museum Island',        full:1400, half:700, island:true },
     { id:'ang',   name:'Alte Nationalgalerie',   where:'Bodestraße 1-3, Museum Island', full:1600, half:800, island:true,
-      note:'Right now the Alte Nationalgalerie sells only the combined ticket with its Paul Cassirer exhibition, which is why it costs more than its neighbours. Museum Island, Museumspass and WelcomeCard holders are not covered for that exhibition and pay a <b>6 euro surcharge, 3 euro reduced</b>, until 27 September 2026.' },
-    { id:'gg',    name:'Gemäldegalerie',    where:'Kulturforum, Matthäikirchplatz',     full:1400, half:700 },
+      note:'Right now the Alte Nationalgalerie sells the combined ticket with Across Epochs (until 28 February 2027), which is why it costs more than its neighbours. Holders of the Museumsinsel-Ticket and Annual Pass Classic Plus do not pay a surcharge.' },
+    { id:'gg',    name:'Gemäldegalerie',    where:'Kulturforum, Matthäikirchplatz',     full:1600, half:800,
+      note:'Right now the Gemäldegalerie sells the combined ticket with Portraits! (until 14 March 2027). It costs €16 full price or €8 reduced.' },
     { id:'kf',    name:'Kulturforum day ticket', where:'All Kulturforum museums, one day',        full:2200, half:1100 },
     { id:'hbf',   name:'Hamburger Bahnhof',      where:'Invalidenstraße 50-51, Moabit', full:1600, half:800 },
-    { id:'bg',    name:'Berlinische Galerie',    where:'Alte Jakobstraße 124-128, Kreuzberg', full:1200, half:700,
-      note:'This one is a Berlin city museum, not a state museum, so the reduced ticket is a flat <b>7 euro</b> rather than half of 12. On the <b>first Wednesday of every month</b> everyone pays that 7 euro price, whatever you can or cannot show.' }
+    { id:'bg',    name:'Berlinische Galerie',    where:'Alte Jakobstraße 124-128, Kreuzberg', full:1400, half:700,
+      note:'This one is a Berlin city museum, not a state museum. The reduced ticket costs <b>€7</b>, half the full price of €14. On the <b>first Wednesday of every month</b> everyone pays that 7 euro price, whatever you can or cannot show.' }
   ];
 
   var ISLAND_PASS = { full:2400, half:1200, name:'Museumsinsel-Ticket' };
@@ -253,7 +254,7 @@
       extra += '<p class="note">This one sits on Museum Island, so the day-long <b>' + ISLAND_PASS.name
         + '</b> is on the same counter: ' + euro(pass) + ' for this group, every island museum included, against ' + euro(total)
         + ' for this museum alone. It overtakes single tickets from your <b>' + breakEven + 'nd museum in one day</b>'
-        + (v.id === 'ang' ? ', and the Cassirer surcharge is still payable here on top of it' : '') + '.</p>';
+        + (v.id === 'ang' ? ', and there is no extra charge for Across Epochs' : '') + '.</p>';
     }
 
     slipEl.innerHTML = head + '<ul class="lines">' + lines + '</ul>'

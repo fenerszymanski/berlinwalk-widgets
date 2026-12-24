@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Pride 2026 Parade Route Map | BerlinWalk</title>
+  <title>Berlin Pride 2026 Parade Route Map | Walk of Berlin</title>
   <meta name="description" content="Map of the Berlin Pride / CSD 2026 parade route on July 25: from Leipziger Straße through Nollendorfplatz toward the Victory Column, with the Brandenburg Gate closing area, viewing spots, nearest U-Bahn, and the LGBTQ+ memorial.">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
@@ -130,7 +130,7 @@
       <p class="bw-count"><strong id="bw-count-num">7</strong> points on the route</p>
 
       <div class="bw-tour-note">
-        <strong>A simple plan:</strong> the start at Spittelmarkt is the least crowded, Nollendorfplatz is the historic heart, and the Brandenburg Gate area is the loudest closing zone. Do the calm morning walk through central Berlin first, then make your way to the route for noon.
+        <strong>A simple plan:</strong> the start on Leipziger Straße is the least crowded, Nollendorfplatz is the historic heart, and the Brandenburg Gate area is the loudest closing zone. Do the calm morning walk through central Berlin first, then make your way to the route for noon.
       </div>
     </div>
   </div>
@@ -143,7 +143,7 @@
 
       // Indicative parade direction (start → finish)
       var ROUTE = [
-        [52.5114, 13.4025], // Spittelmarkt (start)
+        [52.5104, 13.3915], // Leipziger Straße / Charlottenstraße (start)
         [52.5096, 13.3759], // Potsdamer Platz
         [52.4954, 13.3625], // Bülowstraße
         [52.4992, 13.3534], // Nollendorfplatz
@@ -154,11 +154,11 @@
 
       var locations = [
         {
-          name: 'Start: Leipziger Straße / Spittelmarkt', type: 'Parade start',
+          name: 'Start: Leipziger Straße / Charlottenstraße', type: 'Parade start',
           note: 'The parade steps off here at around noon. The start is always less crowded than the finish, so it is the place to stand if you want room to breathe.',
-          area: 'Mitte', station: 'U2 Spittelmarkt',
-          lat: 52.5114, lng: 13.4025, cats: ['route'], kind: 'route', label: '1',
-          gmaps: 'https://www.google.com/maps/search/?api=1&query=Spittelmarkt+Berlin'
+          area: 'Mitte', station: 'U2/U6 Stadtmitte',
+          lat: 52.5104, lng: 13.3915, cats: ['route'], kind: 'route', label: '1',
+          gmaps: 'https://www.google.com/maps/search/?api=1&query=Leipziger+Stra%C3%9Fe+%2F+Charlottenstra%C3%9Fe+Berlin'
         },
         {
           name: 'Potsdamer Platz', type: 'Viewing spot',
@@ -268,7 +268,8 @@
         });
       });
 
-      setTimeout(function () { map.invalidateSize(); }, 200);
+      map.fitBounds(L.latLngBounds(ROUTE), { padding: [26, 26] });
+      setTimeout(function () { map.invalidateSize(); map.fitBounds(L.latLngBounds(ROUTE), { padding: [26, 26] }); }, 200);
     })();
   </script>
 </div>

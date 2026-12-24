@@ -146,7 +146,7 @@
           jewish: { name: 'Jewish Museum Berlin', kind: 'Jewish history + architecture', duration: 'Allow at least 90 minutes.', copy: 'A substantial museum about Jewish life and history in Germany, with Daniel Libeskind’s building shaping the visit. This deserves unhurried time.', monday: true },
           gemaelde: { name: 'Gemäldegalerie', kind: 'European painting', duration: 'A 90-minute focused visit works well.', copy: 'Choose this when painting is the reason for the visit. It is more rewarding with one period or artist in mind than with a rushed circuit.', monday: true },
           national: { name: 'Neue Nationalgalerie', kind: 'Modern art + Mies building', duration: 'Allow 75–120 minutes.', copy: 'A focused modern-art stop in a landmark building. Pair it with the Kulturforum or Tiergarten, not another museum across town.', monday: true },
-          futurium: { name: 'Futurium', kind: 'Free future-thinking stop', duration: 'Keep it to 60–90 minutes.', copy: 'A free, lighter contrast near Hauptbahnhof when you want one museum-style stop without another ticketed collection.', monday: false },
+          futurium: { name: 'Futurium', kind: 'Free future-thinking stop', duration: 'Keep it to 60–90 minutes.', copy: 'A free, lighter contrast near Hauptbahnhof when you want one museum-style stop without another ticketed collection. Closed on Tuesdays.', monday: false, tuesday: true },
           alte: { name: 'Alte Nationalgalerie', kind: 'Nineteenth-century art', duration: 'Allow 60–90 minutes.', copy: 'A good alternate if painting matters but you want Museum Island atmosphere rather than the larger Gemäldegalerie collection.', monday: true }
         };
 
@@ -248,6 +248,11 @@
             primary.push(candidates.splice(safeIndex, 1)[0]);
           }
           primary = primary.concat(candidates.slice(0, count - primary.length));
+          if (monday.value === 'yes' && primary.length >= 2 && museums[primary[1]].tuesday) {
+            if (primary.length >= 3 && !museums[primary[2]].tuesday) {
+              var tmp = primary[1]; primary[1] = primary[2]; primary[2] = tmp;
+            }
+          }
           for (index = 0; index < candidates.length; index += 1) {
             if (primary.indexOf(candidates[index]) === -1) {
               alternate = candidates[index];

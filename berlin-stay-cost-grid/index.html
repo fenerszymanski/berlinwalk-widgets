@@ -145,8 +145,9 @@
   }
 
   /* Berlin charges 7.5 % of the net accommodation price on every paid bed in the
-     city, hotel, hostel and holiday flat alike. Extras are outside the base, so
-     the one-off cleaning fee is added after the tax rather than inside it. */
+     city, hotel, hostel and holiday flat alike. Under Berlin guidance, mandatory
+     final cleaning is included in the tax base, while optional extras like
+     breakfast sit outside it. */
   function withTax(net){ return net * (1 + DATA.meta.cityTaxRate); }
 
   function rooms(people){ return Math.ceil(people / DATA.meta.hotelBedsPerRoom); }
@@ -155,7 +156,7 @@
     var p = COST;
     return {
       hotel: withTax(p.hotelNight * rooms(people) * nights),
-      apartment: withTax(p.apartmentNight * nights) + p.apartmentClean,
+      apartment: withTax(p.apartmentNight * nights + p.apartmentClean),
       hostel: withTax(p.hostelNight * people * nights)
     };
   }
@@ -278,7 +279,7 @@
         ? 'Stay <b>' + flip + ' nights</b> at this party size and the apartment overtakes the hotel. You are ' + (flip - nights) + (flip - nights === 1 ? ' night' : ' nights') + ' short of that.'
         : 'The apartment already beats the hotel here, from <b>' + flip + ' nights</b> upwards. It is the hostel beds that are undercutting both.';
     } else {
-      flipLine = 'At these prices the apartment never catches the rooms inside ' + DATA.meta.maxNights + ' nights, at any party size on the grid.';
+      flipLine = 'At these prices the apartment is never cheaper than the hotel rooms for stays of up to ' + DATA.meta.maxNights + ' nights at this party size.';
     }
 
     var why = '';
@@ -341,7 +342,7 @@
     drawCards();
     el('bw-foot').innerHTML = 'Every price on this grid carries Berlin’s '
       + (DATA.meta.cityTaxRate * 100) + ' % accommodation tax, which applies to hotels, hostels and holiday flats alike, on the '
-      + esc(DATA.meta.cityTaxBase) + '. The cleaning fee is treated as an extra and sits outside that base. '
+      + esc(DATA.meta.cityTaxBase) + '. Mandatory final cleaning is included in that tax base. '
       + 'Hotel rooms are counted at ' + DATA.meta.hotelBedsPerRoom + ' people per room. Tax rule checked on 5 September 2026 against the '
       + '<a href="https://service.berlin.de/dienstleistung/326105/" target="_blank" rel="noopener">Berlin service portal</a>. '
       + 'Prices are yours to fill in, not mine to guess.';

@@ -13,8 +13,8 @@
       "id": "grocery",
       "label": "Full grocery run",
       "state": "reroute",
-      "windows": [{ "from": 6, "to": 24 }],
-      "note": "Regular supermarkets stay closed. Station shops carry the day: REWE Ostbahnhof 06:00 to 24:00, REWE Hauptbahnhof and EDEKA Friedrichstrasse roughly 08:00 to 22:00."
+      "windows": [{ "from": 8, "to": 22 }],
+      "note": "Regular supermarkets stay closed. REWE Ostbahnhof opens from 08:00 to 22:00 and EDEKA Friedrichstrasse from roughly 08:00 to 22:00. At Hauptbahnhof, REWE closes but REWE To Go opens 24/7."
     },
     {
       "id": "shopping",

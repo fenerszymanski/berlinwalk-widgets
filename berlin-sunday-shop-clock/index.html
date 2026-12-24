@@ -178,8 +178,8 @@
         return [[420, 960, four]];
       } },
     { id: 'super', name: 'Supermarket', sub: 'the full range', win: function (t) { return retail(t); } },
-    { id: 'station', name: 'Station shop', sub: 'travel needs, at the big stations', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper']]]; } },
-    { id: 'petrol', name: 'Petrol station', sub: 'fuel and travel needs', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper']]]; } }
+    { id: 'station', name: 'Station shop', sub: 'travel needs, plus food and household goods at big long-distance stations', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper','flowers','shop']]]; } },
+    { id: 'petrol', name: 'Petrol station', sub: 'fuel and travel needs', win: function () { return [[0, 1440, ['beer','bread','milk','cig','paper','flowers']]]; } }
   ];
   var state = { day: 6, min: 600, item: 'bread' };
   var ITEMS = [['bread','Bread or rolls'],['milk','Milk'],['beer','Beer or a soft drink'],['cig','Cigarettes'],['paper','A newspaper'],['flowers','Flowers'],['shop','Pasta or toilet paper']];
@@ -306,7 +306,7 @@
     var note = TYPE_NOTE[d.t];
     if (d.t !== 'wk' && d.t !== 'shop' && !(d.t === 'eve' && state.min < 840)) {
       if (state.item === 'beer' || state.item === 'cig') note += ' A Späti with a bar licence may still sell <b>bottled beer, soft drinks, cigarettes and sweets</b> over the counter, but not the groceries on its shelves.';
-      else if (state.item === 'shop') note += ' The station shops are only allowed travel needs, so do the big shop <b>' + (d.t === 'eve' ? 'before 14:00' : 'the working day before') + '</b>.';
+      else if (state.item === 'shop') note += ' Shops at big long-distance stations such as Hauptbahnhof or Ostbahnhof may also sell everyday food and household goods. For a big shop elsewhere, go <b>' + (d.t === 'eve' ? 'before 14:00' : 'the working day before') + '</b>.';
     }
     document.getElementById('note').innerHTML = note;
   }

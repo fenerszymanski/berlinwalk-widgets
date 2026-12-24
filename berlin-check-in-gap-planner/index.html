@@ -462,10 +462,17 @@
           chips.push('Light luggage');
           warning = 'A cabin bag is manageable for food and a short walk, but not for a museum-heavy day.';
         } else if (state.bags === 'none') {
+          title = 'Start light and keep the first loop small';
+          lede = 'With no luggage to store, you can go straight to food or one nearby walk before check-in.';
           chips.push('Free to walk');
+          steps[0] = ['Now', 'Skip storage and eat or walk nearby', 'Keep your first loop close to your hotel area instead of crossing the city.'];
           warning = 'You can be more flexible, but still return before fatigue makes check-in feel late.';
         } else {
+          title = 'Bags are handled, keep the first loop small';
+          lede = 'With luggage already stored, protect your energy until your room is ready.';
           chips.push('Bags stored');
+          steps[0] = ['Now', 'Keep essentials with you', 'Double-check your bag claim ticket, passport, wallet and phone battery before heading out.'];
+          warning = 'Even without luggage, avoid packing too many cross-city stops before check-in.';
         }
 
         if (state.time === 'short') {

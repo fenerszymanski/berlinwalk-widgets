@@ -791,7 +791,7 @@
           };
         }
 
-        if (scenario === 'lastmile' || (scenario !== 'central' && km <= 3 && !noRide)) {
+        if (!noRide && (scenario === 'lastmile' || (scenario !== 'central' && km <= 3))) {
           return {
             title: km <= 2 ? 'Walk, bike or short scooter' : 'Bike, scooter or Jelbi',
             verdict: km <= 2

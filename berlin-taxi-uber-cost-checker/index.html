@@ -502,19 +502,27 @@
         return Math.max(min, Math.min(max, Number(value) || min));
       }
 
+      var is2027 = new Date() >= new Date('2027-01-01T00:00:00+01:00');
+
       function taxiFare(km, trafficMinutes, passengers, trip) {
         var fare = 4.3;
-        fare += Math.min(km, 3) * 2.8;
-        fare += Math.max(0, Math.min(km - 3, 4)) * 2.6;
-        fare += Math.max(0, km - 7) * 2.1;
-        fare += trafficMinutes * 0.65;
-        if (trip === 'airport') fare += 1.5;
-        if (passengers >= 5) fare += passengers * 6;
+        if (trip === 'airport') {
+          fare += Math.min(km, 5) * 2.6;
+          fare += Math.max(0, km - 5) * 2.0;
+          fare += trafficMinutes * 0.6;
+          fare += 1.5;
+        } else {
+          fare += Math.min(km, 3) * 2.8;
+          fare += Math.max(0, Math.min(km - 3, 4)) * 2.6;
+          fare += Math.max(0, km - 7) * 2.1;
+          fare += trafficMinutes * 0.65;
+        }
+        if (passengers >= 5) fare += 6;
         return fare;
       }
 
       function transitFare(passengers, trip) {
-        return passengers * (trip === 'airport' ? 5 : 4);
+        return passengers * (trip === 'airport' ? (is2027 ? 5.2 : 5) : 4);
       }
 
       function update() {
@@ -524,12 +532,12 @@
         var saving = taxi - transit;
 
         els.taxiPrice.textContent = eur(taxi);
-        els.transitPrice.textContent = eur(transit);
+        els.transitPrice.textContent = 'EUR ' + (transit % 1 ? transit.toFixed(2) : transit);
 
         if (state.trip === 'airport') {
           els.badge.textContent = state.passengers >= 4 ? 'Split taxi is plausible' : 'Train is usually best';
           els.title.textContent = state.passengers >= 4 ? 'Taxi can make sense for a full car from BER.' : 'Use the train unless luggage or mobility changes the decision.';
-          els.copy.textContent = 'An ABC public transport ticket is EUR 5 per person from BER. A taxi is easier door to door, but the train is usually the value choice for one to three people.';
+          els.copy.textContent = 'An ABC public transport ticket from BER costs €5.20 per adult from 1 January 2027 (€5 before). A taxi is easier door to door, but the train is usually the value choice for one to three people.';
           els.appNote.textContent = 'At BER, ignore ride offers inside the terminal and use the official taxi ranks. Check an app only if it gives a clear pickup point and upfront price.';
         } else if (saving > 25 && state.passengers <= 2) {
           els.badge.textContent = 'Transit wins';
@@ -550,7 +558,7 @@
 
         var tips = [
           'Estimated taxi split: ' + eur(split) + ' per person.',
-          state.trip === 'airport' ? 'BER airport trips need a public transport ABC ticket, currently EUR 5 per adult.' : 'Most inner-city public transport trips need an AB ticket, currently EUR 4 per adult.',
+          state.trip === 'airport' ? 'BER airport trips need a public transport ABC ticket. It costs €5.20 per adult from 1 January 2027 (€5 before).' : 'Most inner-city public transport trips need an AB ticket, currently EUR 4 per adult.',
           state.passengers >= 5 ? 'Large-capacity taxi surcharge is included in this estimate.' : 'Standard taxis usually fit up to four passengers.',
           state.traffic >= 15 ? 'Heavy traffic adds waiting-time cost, so an app fixed price may be worth checking.' : 'Light traffic keeps the metered fare closer to the distance estimate.'
         ];

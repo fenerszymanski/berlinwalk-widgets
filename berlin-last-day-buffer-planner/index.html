@@ -979,11 +979,18 @@
         return `${m}m`;
       }
 
-      function planRisk(hours, depart, bags) {
+      const paceTips = {
+        calm: 'Keep the final hour on foot near one transit hub.',
+        food: 'Sit down for a cafe or meal near your departure line, not across town.',
+        culture: 'Pick one close museum or monument with timed entry, never two.',
+        low: 'Skip sightseeing detours and head to a calm cafe by your departure station or BER.'
+      };
+
+      function planRisk(hours, depart, bags, pace) {
         if (depart === 'flight-complex') return hours >= 8 ? 'amber' : 'red';
         if (bags === 'family' && hours <= 5) return 'red';
-        if (hours <= 3) return 'red';
-        if (hours <= 5 || bags === 'suitcase') return 'amber';
+        if (hours <= 3 || (pace === 'low' && hours <= 5)) return 'red';
+        if (hours <= 5 || bags === 'suitcase' || pace === 'culture') return 'amber';
         return 'green';
       }
 
@@ -1053,7 +1060,7 @@
         const hours = Number(state.hours);
         const profile = departProfiles[state.depart];
         const area = areaAnchors[state.area];
-        const risk = planRisk(hours, state.depart, state.bags);
+        const risk = planRisk(hours, state.depart, state.bags, state.pace);
         const stops = railStops(state, profile, area, risk);
         const lists = adviceLists(state, risk);
 
@@ -1063,9 +1070,9 @@
         root.querySelector('[data-anchor]').textContent = risk === 'red' ? area.short : area.anchor;
         root.querySelector('[data-luggage]').textContent = luggageAdvice(state.bags);
         root.querySelector('[data-tour]').textContent = tourFit(hours, state.depart, state.bags);
-        root.querySelector('[data-note]').textContent = risk === 'green'
-          ? 'End the ambitious part early. The best final memory still needs a clean exit.'
-          : 'One calm walk beats a rushed detour and a bad transfer.';
+        root.querySelector('[data-note]').textContent = (paceTips[state.pace] || '') + (risk === 'green'
+          ? ' End the ambitious part early. The best final memory still needs a clean exit.'
+          : ' One calm walk beats a rushed detour and a bad transfer.');
 
         rail.innerHTML = stops.map((stop, index) => {
           const klass = index >= 3 ? 'hard' : risk === 'red' || index === 2 ? 'warn' : '';

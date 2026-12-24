@@ -79,49 +79,49 @@
       "hours": {
         "Mon": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Tue": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Wed": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Thu": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Fri": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Sat": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ],
         "Sun": [
           [
-            10,
-            18
+            11,
+            16
           ]
         ]
       },
       "see": "The oldest church in Berlin still used for services, with the 22-metre Totentanz (Dance of Death) mural in the tower hall.",
-      "note": "From 6 January to Easter it closes at 16:00. Visits are limited during services and concerts."
+      "note": "Shortened hours of 11:00 to 16:00 daily until further notice (since 9 November 2026). Visits are limited during services and concerts."
     },
     {
       "id": "nikolai",
@@ -231,33 +231,28 @@
       "id": "werder",
       "name": "Friedrichswerdersche Kirche",
       "place": "Werderscher Markt",
-      "price": "Free",
-      "paid": false,
+      "price": "EUR 6 (reduced EUR 3)",
+      "paid": true,
       "minutes": 25,
       "hours": {
         "Mon": [],
-        "Tue": [
-          [
-            10,
-            18
-          ]
-        ],
+        "Tue": [],
         "Wed": [
           [
             10,
-            18
+            17
           ]
         ],
         "Thu": [
           [
             10,
-            18
+            17
           ]
         ],
         "Fri": [
           [
             10,
-            18
+            17
           ]
         ],
         "Sat": [
@@ -274,7 +269,7 @@
         ]
       },
       "see": "Schinkel's brick Gothic church, used by the state museums as a gallery of 19th-century sculpture.",
-      "note": "Closed on Mondays."
+      "note": "Closed on Mondays and Tuesdays. Free for visitors under 18."
     },
     {
       "id": "hedwig",

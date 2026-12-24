@@ -602,11 +602,11 @@
       if (key === 'tour') return short || busy ? 'first' : 'week';
       if (key === 'events') return 'first';
       if (key === 'palaces') return busy || short || fixed ? 'first' : 'week';
+      if (months && (key === 'tower' || key === 'museums')) return fixed ? 'week' : 'wait';
       if (key === 'museums') return state.season === 'rain' || short || fixed ? 'week' : 'wait';
       if (key === 'tower') return fixed || short || busy ? 'week' : 'wait';
       if (key === 'food') return busy || fixed ? 'week' : 'wait';
       if (key === 'transport') return 'no';
-      if (months && (key === 'tower' || key === 'museums')) return 'wait';
       return 'week';
     }
 
@@ -652,18 +652,20 @@
       document.getElementById('resultLabel').textContent = label;
       document.getElementById('resultTitle').textContent = title;
       document.getElementById('resultText').textContent = text;
-      document.getElementById('scoreNumber').textContent = String(Math.max(anchorCount, 1));
+      document.getElementById('scoreNumber').textContent = String(anchorCount);
 
       document.getElementById('laneFirst').innerHTML = lanes.first.length ? lanes.first.map(cardFor).join('') : fallback('first');
       document.getElementById('laneWeek').innerHTML = lanes.week.length ? lanes.week.map(cardFor).join('') : fallback('week');
       document.getElementById('laneWait').innerHTML = lanes.wait.length ? lanes.wait.map(cardFor).join('') : fallback('wait');
       document.getElementById('laneNo').innerHTML = lanes.no.map(cardFor).join('');
 
-      const primary = lanes.first[0] || lanes.week[0] || lanes.wait[0] || 'transport';
+      const ordered = [...lanes.first, ...lanes.week, ...lanes.wait];
+      const primary = ordered[0] || 'transport';
+      const secondary = ordered[1] || null;
       document.getElementById('stepOne').textContent = primary === 'transport' ? 'First move' : `First: ${items[primary].title}`;
       document.getElementById('stepOneText').textContent = primary === 'transport' ? 'Buy transport only when the route is clear.' : items[primary].fixed;
-      document.getElementById('stepTwo').textContent = lanes.week[1] ? `Then: ${items[lanes.week[1]].title}` : 'Second move';
-      document.getElementById('stepTwoText').textContent = lanes.week[1] ? items[lanes.week[1]].fixed : 'Add one paid timed slot only if it protects the day.';
+      document.getElementById('stepTwo').textContent = secondary ? `Then: ${items[secondary].title}` : 'Second move';
+      document.getElementById('stepTwoText').textContent = secondary ? items[secondary].fixed : 'Add one paid timed slot only if it protects the day.';
       document.getElementById('stepThree').textContent = 'Keep loose';
       document.getElementById('stepThreeText').textContent = state.season === 'rain'
         ? 'Hold one indoor backup, but do not book the whole rainy day.'

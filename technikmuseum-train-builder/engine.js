@@ -31,8 +31,8 @@
       name: 'Rail roundhouses', short: 'Rail',
       blurb: 'Two real 1874 engine sheds with about 40 vehicles, from an 1865 horse tram to the 180 km/h E 19.' },
     { id: 'park',      order: 5, site: 'main', minutes: 30, kids: 2, outdoor: true,
-      name: 'Museum park, mills and brewery', short: 'Park',
-      blurb: 'Two windmills, a historical brewery and a forge in the old freight yard.' },
+      name: 'Museum park and windmills', short: 'Park',
+      blurb: 'Two windmills and a forge in the old freight yard. The Historical Brewery is closed for renovation.' },
     { id: 'roads',     order: 6, site: 'lade', minutes: 40, kids: 2,
       name: 'On the Move (Ladestraße)', short: 'Cars',
       blurb: 'Cars, bikes and city traffic in eleven rooms, from a 1914 Benz to early electric cars.' },
@@ -111,11 +111,11 @@
       }
       if (day.id === 'fri') {
         warnings.push({ id: 'freefriday', level: 'tip',
-          text: 'The museum lists bookable free Friday-afternoon admission from 13:00, but its current pages disagree on whether that means every Friday or only the first Friday of the month. Confirm your date in the official ticket shop.' });
+          text: 'Admission is free on the first Friday of each month from 13:00. Book your free ticket online and expect larger crowds that afternoon.' });
       }
       if (picked.some(function (w) { return w.outdoor; })) {
         warnings.push({ id: 'outdoor', level: 'info',
-          text: 'The museum park is open air. On a wet day swap it for an indoor hall.' });
+          text: 'The museum park is open air. It closes at 16:00 from 3 November 2026 to 28 March 2027. On a wet day swap it for an indoor hall.' });
       }
       if (ids.indexOf('spectrum') !== -1) {
         warnings.push({ id: 'oneticket', level: 'info',

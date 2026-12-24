@@ -46,10 +46,10 @@ window.BW_TICKET_DOORS = {
     { id: 'ddr', name: 'DDR Museum', door: 'paid', price: 13.9,
       line: '13.90 euros, and the same 13.90 at the desk. Open daily until 21:00.', domain: 'ddr-museum.de' },
     { id: 'humboldt', name: 'Humboldt Forum', door: 'paid', price: 9,
-      line: '9 euros for the exhibitions since October 2025, 3 for the roof terrace. Several floors still free. Closed Tuesday.', domain: 'humboldtforum.org' },
+      line: '9 euros per paid exhibition. Roof terrace: €5 from 1 January 2027 (€3 before). Several floors still free. Closed Tuesday.', domain: 'humboldtforum.org' },
     { id: 'museumsinsel', name: 'Museum Island', door: 'paid', price: 24,
-      line: '24 euros for the Museumsinsel-Ticket, one day, every house on the island. Under 18 free.', domain: 'shop.smb.museum' },
+      line: '24 euros for the Museumsinsel-Ticket, valid for one day. Includes all open museums on the island and Pergamonmuseum. Das Panorama. The Pergamonmuseum itself partly reopens on 4 June 2027. Under 18 free.', domain: 'shop.smb.museum' },
     { id: 'charlottenburg', name: 'Charlottenburg Palace', door: 'paid', price: 12,
-      line: '12 euros for one palace wing, 19 for the Charlottenburg+ day ticket. A fixed entry time is part of the ticket.', domain: 'tickets.spsg.de' }
+      line: '12 euros for one palace wing. Charlottenburg+ day ticket: €22 from 1 January 2027 (€19 before). A fixed entry time is part of the ticket.', domain: 'tickets.spsg.de' }
   ]
 };

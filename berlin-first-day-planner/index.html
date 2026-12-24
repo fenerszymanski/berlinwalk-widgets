@@ -2218,9 +2218,9 @@
         title: 'From BER Airport to central Berlin',
         ticket: 'Buy an ABC ticket before boarding. BER is Zone C; Alexanderplatz and Hauptbahnhof are Zone A.',
         rows: [
-          { label: 'Fastest board check', copy: 'Use FEX or a regional train toward Berlin Hbf or Alexanderplatz when the airport boards show it.' },
+          { label: 'Fastest board check', copy: 'Take FEX (every 15 minutes) or RE20 to Südkreuz, Potsdamer Platz or Berlin Hbf. Take RB24 or RB32 to Ostkreuz.' },
           { label: 'Simplest direct route', copy: 'S9 runs direct to S+U Alexanderplatz. It is slower than express trains, but very easy after a flight.' },
-          { label: 'If your hotel is south/west', copy: 'S45 can make sense toward Sudkreuz or south-west connections; otherwise keep the route rail-simple.' }
+          { label: 'If your hotel is south/west', copy: 'FEX and RE20 run direct to Südkreuz (about 14 minutes) and Potsdamer Platz.' }
         ],
         luggage: luggage ? 'Drop luggage before sightseeing: hotel first, or central station storage if check-in is not ready.' : 'Travel light if you can. A suitcase makes the first walk through Mitte much less fun.',
         note: 'Check the live airport station boards or BVG/VBB app before boarding; line names and platforms can change.'
@@ -2229,7 +2229,7 @@
     if (state.start === 'hbf') {
       return {
         title: 'From Berlin Hauptbahnhof',
-        ticket: 'AB is enough. Use a single ticket for one transfer, or an AB day ticket if you will ride again later.',
+        ticket: 'AB is enough. Use single tickets for one or two rides, or an AB 24-hour ticket if you plan three or more.',
         rows: [
           { label: 'Easy eastbound move', copy: 'Take the S-Bahn eastbound toward Friedrichstrasse, Hackescher Markt, or Alexanderplatz.' },
           { label: 'For the tour area', copy: 'Aim for S+U Alexanderplatz, then walk a few minutes to the World Clock meeting area.' },
@@ -2254,7 +2254,7 @@
     }
     return {
       title: 'From your hotel or another Berlin start point',
-      ticket: 'AB usually covers normal city travel. Choose a day ticket if you expect two or more rides.',
+      ticket: 'AB usually covers normal city travel. Choose a day ticket if you expect three or more rides.',
       rows: [
         { label: 'First target', copy: 'Use the nearest U-Bahn or S-Bahn toward Alexanderplatz or Hackescher Markt.' },
         { label: 'If you are in the west', copy: 'A rail route via Friedrichstrasse or Alexanderplatz is usually easier than a bus-plus-tram chain.' },

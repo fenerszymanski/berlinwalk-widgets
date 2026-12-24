@@ -97,9 +97,21 @@
   };
   // Dates where museums and palaces run holiday hours or shut.
   var SHUT_DAYS = { '2026-12-24': 1, '2026-12-25': 1, '2026-12-31': 1, '2027-01-01': 1 };
-  // Reichstag dome: closed for cleaning 19 to 30 October 2026, all day on 24 December, from 16:00 on 31 December.
+  // Wednesdays between September and June with no Philharmonie lunch concert on the 2026/27 schedule.
+  var NO_LUNCH = { '2026-12-30': 1, '2027-05-05': 1, '2027-06-30': 1 };
+  // SPSG palace closure dates for staff meetings (Sanssouci and Charlottenburg).
+  var PALACE_SHUT = { '2027-04-14': 1, '2027-09-15': 1 };
+  // Reichstag dome: closed for cleaning in Oct 2026 and four 2027 blocks; dome and roof terrace shut 24 Dec all day and 31 Dec from 16:00.
+  function domeHolidayClosed(iso) {
+    return iso === '2026-12-24' || iso === '2026-12-31';
+  }
   function domeClosed(iso) {
-    return (iso >= '2026-10-19' && iso <= '2026-10-30') || iso === '2026-12-24' || iso === '2026-12-31';
+    return (iso >= '2026-10-19' && iso <= '2026-10-30') ||
+      (iso >= '2027-03-29' && iso <= '2027-04-02') ||
+      (iso >= '2027-04-19' && iso <= '2027-04-23') ||
+      (iso >= '2027-07-19' && iso <= '2027-07-23') ||
+      (iso >= '2027-08-16' && iso <= '2027-11-19') ||
+      domeHolidayClosed(iso);
   }
 
   var ACT = {
@@ -110,7 +122,7 @@
       text: 'My walk starts at 12:30 at the World Clock on Alexanderplatz and ends at Hackescher Markt, about 2.5 hours, 11 stops covering 16 places, with an archive photo at every stop. It runs on selected days, so check the booking page for your date and swap this day with another if needed.',
       evening: 'Hackesche Höfe and dinner near Hackescher Markt' },
     island: { short: 'Museum Island', name: 'Museum Island', sub: 'Neues Museum and one more', color: '#7a4f1d', area: 'Mitte',
-      text: 'Pick two museums, not five. The Neues Museum (Nefertiti) and the Alte Nationalgalerie are open 10:00 to 18:00, the Altes and Bode Museum until 17:00 on weekdays. The Pergamon Museum stays closed for renovation; the Pergamon Panorama next door is open.',
+      text: 'Pick two museums, not five. The Neues Museum (Nefertiti) and the Alte Nationalgalerie are open 10:00 to 18:00, the Altes and Bode Museum until 17:00 on weekdays. The north wing and central building of the Pergamon Museum, including the Pergamon Altar, reopen on 4 June 2027. The Pergamon Panorama next door is open.',
       evening: 'Spree walk to Monbijou Park' },
     wall: { short: 'Berlin Wall day', name: 'Berlin Wall day', sub: 'Bernauer Str. to East Side', color: '#37474f', area: 'Mitte / Friedrichshain',
       text: 'Start at the Berlin Wall Memorial on Bernauer Straße, where the outdoor grounds are open every day from 08:00 to 22:00 and the visitor centre Tuesday to Sunday 10:00 to 18:00. In the afternoon take the S-Bahn to Warschauer Straße for the East Side Gallery and the Oberbaum Bridge.',
@@ -122,7 +134,7 @@
       text: 'S1 to Oranienburg, then a 20-minute walk or a bus. Entry is free. The outdoor site and exhibitions open 08:30 to 18:00 in summer and 08:30 to 16:30 from 27 October to 30 March. It is a heavy day; plan nothing big after it.',
       evening: 'A quiet dinner, nothing planned' },
     charlottenburg: { short: 'Charlottenburg', name: 'Charlottenburg Palace', sub: 'Palace, garden, Spree west', color: '#ad1457', area: 'Charlottenburg', trip: true,
-      text: 'The palace opens Tuesday to Sunday, closed on Mondays, 10:00 to 17:30 from April to October and to 16:30 in November and December. Walk the baroque garden to the Belvedere, then take the bus back towards Zoo.',
+      text: 'The palace opens Tuesday to Sunday, closed on Mondays, 10:00 to 17:30 from April to October and to 16:30 from November to March. Walk the baroque garden to the Belvedere, then take the bus back towards Zoo.',
       evening: 'Dinner on Kantstraße' },
     west: { short: 'City West', name: 'Kulturforum + City West', sub: 'Gemäldegalerie, Ku’damm', color: '#00695c', area: 'Tiergarten / City West',
       text: 'Morning at the Kulturforum: the Gemäldegalerie or the Neue Nationalgalerie (Thursday until 20:00). Then walk through Tiergarten or ride to Zoo for the Memorial Church, Kurfürstendamm and KaDeWe. This is the shopping day, so it never lands on a Sunday or a holiday.',
@@ -168,8 +180,9 @@
       holiday: HOLIDAYS[iso] || '',
       shut: !!SHUT_DAYS[iso],
       shopsShut: w === 0 || !!HOLIDAYS[iso],
-      lunchConcert: w === 3 && !(m === 7 || m === 8) && !SHUT_DAYS[iso],
+      lunchConcert: w === 3 && !(m === 7 || m === 8) && !SHUT_DAYS[iso] && !NO_LUNCH[iso],
       dome: !domeClosed(iso),
+      domeHoliday: domeHolidayClosed(iso),
       sun: sunTimes(d)
     };
   }
@@ -177,9 +190,9 @@
   // Score one activity on one day. Hard misses return null.
   function fit(key, day, slot) {
     var s = 0, w = day.w;
-    if (key === 'island') { if (w === 1 || day.shut) return null; if (w === 4) s += 3; }
-    if (key === 'potsdam') { if (w === 1 || day.shut || day.iso === '2026-12-26') return null; if (w >= 2 && w <= 5) s += 2; }
-    if (key === 'charlottenburg') { if (w === 1 || day.shut || day.iso === '2026-12-26') return null; if (w >= 2 && w <= 5) s += 1; }
+    if (key === 'island') { if (w === 1 || day.shut) return null; }
+    if (key === 'potsdam') { if (w === 1 || day.shut || PALACE_SHUT[day.iso]) return null; if (w >= 2 && w <= 5) s += 2; }
+    if (key === 'charlottenburg') { if (w === 1 || day.shut || PALACE_SHUT[day.iso]) return null; if (w >= 2 && w <= 5) s += 1; }
     if (key === 'sachsenhausen') { if (day.shut) return null; if (w === 1) s += 4; }
     if (key === 'west') { if (w === 1 || day.shopsShut || day.shut) return null; if (day.lunchConcert) s += 5; if (w === 4) s += 1; }
     if (key === 'sunday') { if (w !== 0) return null; s += 6; }
@@ -214,6 +227,8 @@
       { k: 'west', p: 6 }, { k: 'charlottenburg', p: trips.has('charlottenburg') ? 5.5 : -1 },
       { k: 'kreuzberg', p: 5 }
     ].filter(function (c) { return c.p > 0; });
+    // Six full days need six blocks. A Sunday arrival without a day trip leaves one open: the palace in Charlottenburg fills it.
+    if (pool.length < 6 && !pool.some(function (c) { return c.k === 'charlottenburg'; })) pool.push({ k: 'charlottenburg', p: 4 });
     pool.sort(function (a, b) { return b.p - a.p; });
     return pool.slice(0, 6).map(function (c) { return c.k; });
   }
@@ -245,7 +260,7 @@
     });
     best.misses = slots.filter(function (s) { return s.miss; }).length;
     // One evening for the Reichstag dome: prefer the City West or Wall day, never a closure date.
-    var domeAt = -1, order = ['west', 'wall', 'island', 'tour', 'kreuzberg', 'charlottenburg'];
+    var domeAt = -1, order = ['west', 'wall', 'island', 'tour', 'kreuzberg', 'charlottenburg', 'sunday'];
     for (var o = 0; o < order.length && domeAt < 0; o++) {
       for (var n = 1; n < slots.length; n++) {
         if (slots[n].key === order[o] && days[n].dome) { domeAt = n; break; }
@@ -290,7 +305,7 @@
   function drawBoard(days, p, compact) {
     // Compact layout for phones: fewer columns, bigger type in viewBox units.
     var L = compact
-      ? { W: 420, rowH: 92, dayX: 2, blkX: 86, blkW: 214, eveX: 306, eveW: 114, titleMax: 18, subMax: 25, eveMax: 12, eveLines: 4, fDay: 17, fDate: 14, fPin: 10.5, fBlk: 17, fSub: 13, fEve: 13, fSun: 12 }
+      ? { W: 420, rowH: 92, dayX: 2, blkX: 90, blkW: 210, eveX: 306, eveW: 114, titleMax: 18, subMax: 24, eveMax: 12, eveLines: 4, fDay: 17, fDate: 14, fPin: 10, fBlk: 17, fSub: 13, fEve: 13, fSun: 12 }
       : { W: 680, rowH: 92, dayX: 10, blkX: 236, blkW: 270, eveX: 516, eveW: 158, titleMax: 26, subMax: 32, eveMax: 16, eveLines: 3, fDay: 21, fDate: 16, fPin: 12.5, fBlk: 18, fSub: 14, fEve: 15, fSun: 13 };
     var W = L.W, rowH = L.rowH, top = 34;
     var H = top + rowH * 7 + 8;
@@ -377,7 +392,7 @@
       var wi = days.indexOf(wed[0]);
       if (p.slots[wi].key === 'west') sub.push('Day ' + (wi + 1) + ' is a Wednesday: the free lunch concert at the Philharmonie starts at 13:00, so City West sits there.');
     }
-    if (domeShut && p.domeAt < 0) sub.push('The Reichstag dome is closed on every evening of this week; the roof terrace stays open.');
+    if (domeShut && p.domeAt < 0) sub.push('The Reichstag dome is closed every evening on days 2 to 7; the roof terrace stays open on cleaning dates.');
     else if (domeShut) sub.push('The Reichstag dome is closed on ' + domeShut + (domeShut === 1 ? ' day' : ' days') + ' this week, so the dome evening sits on day ' + (p.domeAt + 1) + '.');
     if (days.some(function (d) { return d.shut; })) sub.push('This week touches the Christmas and New Year closures: check each venue’s holiday hours.');
     if (p.misses) sub.push('One block has no good day this week and is greyed out: swap it or drop a day trip.');
@@ -392,9 +407,11 @@
     if (day.w === 1) why.push('Monday: Museum Island, the Gemäldegalerie, Sanssouci and Charlottenburg Palace are all shut.');
     if (day.shopsShut) why.push(day.holiday ? day.holiday + ': shops are shut, like on a Sunday.' : 'Sunday: shops are shut, markets and parks are not.');
     if (day.lunchConcert) why.push('Wednesday from September to June: free lunch concert at the Philharmonie, 13:00, chips at the door from about 12:15.');
-    if (day.w === 4) why.push('Thursday: the Bode-Museum and the Neue Nationalgalerie stay open until 20:00.');
+    if (day.w === 4 && !day.shut) why.push('Thursday: the Neue Nationalgalerie stays open until 20:00.');
     if ((day.w === 2 || day.w === 5)) why.push('Tuesday or Friday: the Maybachufer market is on, 11:00 to 18:30.');
-    if (!day.dome) why.push('The Reichstag dome is closed on this date; the roof terrace stays open.');
+    if (day.iso === '2026-12-24') why.push('The Reichstag dome and roof terrace are closed all day on 24 December.');
+    else if (day.iso === '2026-12-31') why.push('The Reichstag dome and roof terrace close from 16:00 on 31 December (last entry 14:30).');
+    else if (!day.dome) why.push('The Reichstag dome is closed for cleaning on this date; the roof terrace stays open.');
     if (slot.dome) why.push('Reichstag dome: free, registration in advance with ID, last admission 21:45.');
     if (day.shut) why.push('Holiday hours: several venues shut or close early on this date.');
     if (slot.miss) why.push('Nothing in this week fits this block well. Swap it with another day or drop a day trip.');

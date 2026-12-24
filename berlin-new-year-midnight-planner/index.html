@@ -82,8 +82,8 @@
   var PLANS = [
     { id:'gate', short:'Gate', name:'Yeah 27! at the Brandenburg Gate', place:'Platz des 18. März and Straße des 17. Juni, west of the Gate',
       segs:[[20,21,'go','Doors open'],[21,24,'hold','DJ sets'],[24,25,'peak','Closing DJ']],
-      advice:'The next batch of free personalised tickets opens on Monday, 21 December, at 10:00 Berlin time (up to two per booking). On 31 December, doors open at 20:00 and the programme starts at 21:00. Watch from the west side as the fireworks launch from Pariser Platz at midnight. The closing DJ plays until 01:00. Check the organiser’s entry directions before you travel.',
-      times:['21 Dec: tickets at 10:00','Midnight fireworks','1 Jan: DJ until 01:00'] },
+      advice:'The next batch of free personalised tickets opens on Monday, 28 December, at 10:00 Berlin time (up to two per booking). On 31 December, doors open at 20:00 and the programme starts at 21:00. Watch from the west side as the fireworks launch from Pariser Platz at midnight. The closing DJ plays until 01:00. Check the organiser’s entry directions before you travel.',
+      times:['28 Dec: tickets at 10:00','Midnight fireworks','1 Jan: DJ until 01:00'] },
     { id:'bridge', short:'Bridge', name:'The bridge plan: Modersohnbr&uuml;cke', place:'Friedrichshain, over the S-Bahn tracks',
       segs:[[21,22.6,'eat','Eat nearby'],[23,23.9,'hold','Claim your spot'],[23.9,24.8,'peak',''],[24.8,26,'home','Walk + night tram']],
       advice:'The honest free Berlin midnight. Rockets rise from every side street, the TV Tower stands on the skyline, and everyone around you brought their own bottle. My advice: eat on Simon-Dach-Stra&szlig;e first, be on the bridge by 23:00, wear closed shoes, and expect the pavement to belong to glass and burnt cardboard on the way home.',
@@ -178,7 +178,7 @@
       frag.appendChild(el('line', {x1:40, y1:y, x2:334, y2:y, stroke: t === 24 ? '#FFE600' : '#20321f', 'stroke-width': t === 24 ? 1.6 : 1}));
       frag.appendChild(el('text', {x:36, y:y+3.5, fill: t === 24 ? '#FFE600' : '#9fb59f', 'font-size':9, 'text-anchor':'end', 'font-family':'Montserrat, sans-serif', 'font-weight': t === 24 ? 800 : 600}, lab));
     }
-    frag.appendChild(el('text', {x:334, y:yFor(24)-4, fill:'#FFE600', 'font-size':8.5, 'text-anchor':'end', 'font-family':'Montserrat, sans-serif', 'font-weight':800}, 'MIDNIGHT'));
+    frag.appendChild(el('text', {x:36, y:yFor(24)+11, fill:'#FFE600', 'font-size':6.2, 'text-anchor':'end', 'font-family':'Montserrat, sans-serif', 'font-weight':800}, 'MIDNIGHT'));
 
     var colW = 55, gap = 4, x0 = 46;
     var FILL = {go:'#7CB342', hold:'#C5E1A5', eat:'#2E7D32', peak:'#FFE600', home:'#A7B8A2'};

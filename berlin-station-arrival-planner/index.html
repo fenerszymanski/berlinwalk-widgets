@@ -499,7 +499,7 @@
           name: 'Alexanderplatz',
           map: 'https://maps.google.com/?q=Alexanderplatz+Berlin+Weltzeituhr',
           area: 'Berlin Then and Now meeting area',
-          luggage: 'Avoid sightseeing with a suitcase. Use hotel storage or a station locker if needed.',
+          luggage: 'Avoid sightseeing with a suitcase. Alexanderplatz station currently has no DB lockers. Use hotel storage, a luggage storage app or lockers at Friedrichstraße or Hauptbahnhof.',
           ticket: 'AB covers central Berlin from here.',
           route: {
             hotel: 'Strong for Mitte, Prenzlauer Berg, Friedrichshain and U2/U5/U8 routes.',
@@ -513,7 +513,7 @@
       function stepsFor(station, luggage, goal) {
         var steps = [];
         if (luggage === 'heavy') {
-          steps.push(station === 'hauptbahnhof'
+          steps.push(state.station === 'hauptbahnhof'
             ? 'Store the suitcase at Hauptbahnhof before sightseeing or joining a walking route.'
             : 'If possible, go to your hotel or a luggage storage point before starting sightseeing.');
         } else {

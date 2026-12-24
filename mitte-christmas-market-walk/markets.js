@@ -55,9 +55,9 @@ window.MITTE_MARKETS = {
       lat: 52.5136, lng: 13.3926,
       from: '2026-11-23', to: '2026-12-31',
       hours: { sunthu: [11, 22], frisat: [11, 23] },
-      special: { '2026-12-24': [11, 18] },
-      unsure: ['2026-12-25', '2026-12-26', '2026-12-31'],
-      fee: 'EUR 2, under 12 free. Free Mon to Fri 11:00 to 14:00 (not 24, 25, 26, 31 Dec)',
+      special: { '2026-12-24': [11, 18], '2026-12-25': [11, 22], '2026-12-26': [11, 22], '2026-12-31': [11, 24] },
+      unsure: [],
+      fee: 'EUR 2, under 12 free. Free Mon to Fri 11:00 to 14:00 (not 24, 25, 26, 31 Dec). On 31 Dec, the EUR 2 ticket is valid until 20:00. A separate ticket costs EUR 10 from 20:00 to 24:00',
       look: 'White tents between the two domed churches and a heated craft tent.',
       station: 'U Stadtmitte, U Hausvogteiplatz'
     }
