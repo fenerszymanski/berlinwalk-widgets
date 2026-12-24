@@ -27587,5 +27587,102 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-coffee-by-the-lake-1923-classic",
+    "name": "Coffee by the Lake 1923 Classic T-shirt",
+    "wixProductId": "e3102aec-3834-41d1-9b24-4a9d90618d34",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "berlin1920s-l02-classic-white-garmentPreview.jpg",
+    "alt": "Coffee by the Lake 1923 Classic T-shirt in White",
+    "enabled": true,
+    "cardSummary": "A woman and a man talk over coffee and cake under a flowering chestnut, with a bicycle behind them and rowing boats on the water. In Berlin's Tiergarten, visitors were already boating on the Neuer See in the 19th century.",
+    "deliveryNote": "Free shipping to Germany, the EU, the UK and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU, the UK and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "berlin1920s-l02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Watercolour-style lakeside café table under a chestnut tree, lettered BERLIN · 1923"
+      },
+      {
+        "image": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Coffee by the Lake 1923 Classic T-shirt in White on a model",
+        "color": "White",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A woman and a man talk over coffee and cake under a flowering chestnut, with a bicycle behind them and rowing boats on the water. In Berlin's Tiergarten, visitors were already boating on the Neuer See in the 19th century.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Frau und ein Mann reden bei Kaffee und Kuchen unter einer blühenden Kastanie, hinten steht ein Fahrrad und auf dem Wasser fahren Ruderboote. Auf dem Neuen See im Berliner Tiergarten wurde schon im 19. Jahrhundert Boot gefahren.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "berlin1920s-l02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Watercolour-style lakeside café table under a chestnut tree, lettered BERLIN · 1923"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "berlin1920s-l02-classic-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Coffee by the Lake 1923 Classic T-shirt in White",
+            "color": "White"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Coffee by the Lake 1923 Classic T-shirt in White on a model",
+              "color": "White",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "White",
+              "modelColorDe": "Weiß"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l02-classic-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Natural": {
+          "lead": {
+            "image": "berlin1920s-l02-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Coffee by the Lake 1923 Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "berlin1920s-l02-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Coffee by the Lake 1923 Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M03",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "berlin1920s-l02-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "berlin1920s-l02-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]

@@ -203,7 +203,8 @@ export const HOME_THEMES=[
     sommerabend-am-kanal wannsee wannsee-sailing strandbad-wannsee rummelsburger-bucht rummelsburg-heron pfaueninsel
     havel-kingfisher havel-sunset tegeler-see mueggelsee-kayak mueggelsee-pier mueggelturm berlin-spree spree-art-deco
     britzer-garten-map humboldthain gaerten-der-welt mauerpark mauerpark-seite-b rundlauf-im-park maerchenbrunnen
-    lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh`),
+    lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh
+    coffee-by-the-lake-1923`),
   topic('alltag','Everyday Berlin','Alltag & Sprüche',
     'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
     `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
@@ -233,7 +234,8 @@ export const HOME_THEMES=[
     teufelsberg berlin-market-halls breite-strasse-market clayallee-outpost alexanderplatz-behrens-blocks dennewitzstrasse-blueprint
     hufeisensiedlung hufeisensiedlung-horseshoe leipziger-platz-octagon osman-kalin-treehouse shell-haus-travertine
     tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde
-    searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929`),
+    searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929
+    coffee-by-the-lake-1923`),
 ];
 
 export const HOME_TYPES=[
