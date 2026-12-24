@@ -74,7 +74,7 @@ const T = {
     ],
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
     secureCheckout:'Secure checkout',
-    physicalTrust:'Free shipping (Germany, EU, UK & US) · Faulty prints replaced free.',
+    shipDe:'Free shipping in Germany',tax:'No German VAT charged (§ 19 UStG)',physicalTrust:'Free shipping (Germany, EU & US) · Faulty prints replaced free.',
     makerTitle:'Designed in Berlin by me, Yusuf',
     makerSub:'Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a>',
     gpsrQ:'Seller & product safety (GPSR)',
@@ -140,7 +140,7 @@ const T = {
     ],
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
     secureCheckout:'Sichere Zahlung',
-    physicalTrust:'Kostenloser Versand (DE, EU, UK & USA) · Kostenloser Ersatz bei Mängeln.',
+    shipDe:'Gratisversand in Deutschland',tax:'Umsatzsteuerfrei nach § 19 UStG',physicalTrust:'Kostenloser Versand (DE, EU & USA) · Kostenloser Ersatz bei Mängeln.',
     makerTitle:'Von mir in Berlin gestaltet – Yusuf',
     makerSub:'Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a>',
     gpsrQ:'Anbieter & Produktsicherheit (GPSR)',
@@ -424,7 +424,9 @@ export const treeHtml = ({ german, early = false, paymentChips = '', makerImg = 
         <select id="bt-format" name="format" hidden aria-hidden="true" tabindex="-1"></select><select id="bt-frame" name="frame" hidden aria-hidden="true" tabindex="-1"></select>
         <p class="bt-date" data-bt-size-wrap>${t.size} · 30 × 40 cm</p>
         <div data-bt-paper-wrap><label for="bt-paper">${t.paper}</label><select id="bt-paper" name="paper"></select></div>
-        <p data-bt-price class="bt-price" role="status">${t.waitFormat}</p>
+        <p data-bt-price class="bt-price" role="status" style="margin-bottom:0">${t.waitFormat}</p>
+        <p class="bt-ship" data-bw-da-keep-clear style="margin:2px 0 0;font-size:14px;font-weight:500;color:#1B5E20">${t.shipDe}</p>
+        <p class="bt-tax" data-bw-da-keep-clear style="margin:2px 0 12px;font-size:12px;color:#4a5548">${t.tax}</p>
         <button class="bt-primary" type="submit" disabled>${t.add}</button>
         <p class="bt-multi-line" data-bt-multi-line hidden>${t.multi}</p>
         <div class="bt-delivery" data-bt-delivery hidden></div>
@@ -845,7 +847,7 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=tree-place-20261211-v1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=store-notes-20261224-v1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
@@ -875,7 +877,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-place-20261211-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=store-notes-20261224-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,

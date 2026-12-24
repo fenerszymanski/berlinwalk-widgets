@@ -5,9 +5,9 @@
 <!-- Print drawing page: scripts/berlin-gifts-render.mjs opens it in headless Chromium and calls window.renderGift.
      Same data.mjs, draw.mjs and core.mjs as the store preview. -->
 <script type="module">
-import {parseDetails, unsupported, utm33} from './core.mjs?v=berlin-gifts-20261222-v3';
-import {createData} from './data.mjs?v=berlin-gifts-20261222-v3';
-import {drawPoster, loadFonts} from './draw.mjs?v=berlin-gifts-20261222-v3';
+import {parseDetails, unsupported, utm33} from './core.mjs?v=berlin-gifts-20261224-v1';
+import {createData} from './data.mjs?v=berlin-gifts-20261224-v1';
+import {drawPoster, loadFonts} from './draw.mjs?v=berlin-gifts-20261224-v1';
 
 window.renderGift = async ({details, width, height}) => {
   let spec;

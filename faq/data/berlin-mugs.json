@@ -24,7 +24,7 @@
       },
       {
         "q": "Do your Berlin mugs ship outside Germany?",
-        "a": "Yes. They are **made to order**, and shipping is **free to Germany, the UK and the US**, with **€4.90** to the rest of the EU. So you can send one straight to family or friends abroad."
+        "a": "Yes. They are **made to order**, and shipping is **free to Germany and the US**, with **€4.90** to the rest of the EU. So you can send one straight to family or friends abroad."
       }
     ]
   },
@@ -69,7 +69,7 @@
         "name": "Do your Berlin mugs ship outside Germany?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. They are made to order, and shipping is free to Germany, the UK and the US, with €4.90 to the rest of the EU. So you can send one straight to family or friends abroad."
+          "text": "Yes. They are made to order, and shipping is free to Germany and the US, with €4.90 to the rest of the EU. So you can send one straight to family or friends abroad."
         }
       }
     ]

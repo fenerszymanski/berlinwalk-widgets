@@ -67,7 +67,7 @@ export const DESIGN2_TEXT = Object.freeze({
   "Available products": "Verfügbare Produkte",
   "Show all products": "Alle Produkte anzeigen",
   "Search for a Berlin place or theme.": "Suche nach einem Berliner Ort oder Motiv.",
-  "Free delivery to Germany, the EU, the UK and the US. Usually 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.": "Kostenloser Versand nach Deutschland, in die EU, nach Großbritannien und in die USA. In Deutschland meist 3 bis 5 Werktage, sonst 4 bis 9. Rahmen nicht enthalten.",
+  "Free delivery to Germany, the EU and the US. Usually 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.": "Kostenloser Versand nach Deutschland, in die EU und in die USA. In Deutschland meist 3 bis 5 Werktage, sonst 4 bis 9. Rahmen nicht enthalten.",
   "Two Berlin prints in oak frames above a cabinet.": "Zwei Berlin-Poster in Eichenrahmen über einer Kommode.",
   "Size": "Größe",
   "Paper": "Papier",
@@ -120,12 +120,12 @@ const TEXT = new Map(Object.entries({
   "A3 portrait, 29.7 x 42 cm, 250 g silk paper, wire bound at the top with a hook. Cover, then January to December 2027.": "A3 Hochformat, 29,7 x 42 cm, 250 g seidenmatt gestrichenes Papier, oben Drahtbindung mit Aufhänger. Deckblatt, dann Januar bis Dezember 2027.",
   "With the Berlin public holidays.": "Mit den Berliner Feiertagen.",
   "Your house number is never printed.": "Deine Hausnummer wird nie gedruckt.",
-  "Free delivery to Germany, the EU and the UK. Germany 5 to 8 working days, most of the EU and the UK 6 to 12. Exact days at checkout.": "Kostenloser Versand nach Deutschland, in die EU und nach Großbritannien. Deutschland 5 bis 8 Werktage, der Großteil der EU und UK 6 bis 12. Die genauen Tage siehst du an der Kasse.",
+  "Free delivery to Germany and the EU. Germany 5 to 8 working days, most of the EU 6 to 12. Exact days at checkout.": "Kostenloser Versand nach Deutschland und in die EU. Deutschland 5 bis 8 Werktage, der Großteil der EU 6 bis 12. Die genauen Tage siehst du an der Kasse.",
   "For Christmas: order by 9 December (Germany) or 4 December (EU, UK).": "Für Weihnachten: bis 9. Dezember (Deutschland) oder 4. Dezember (EU, UK) bestellen.",
   "Calendar language": "Sprache im Kalender",
   "Preview": "Vorschau",
   "PERSONALISED WALL CALENDAR · A3 · 2027": "PERSONALISIERTER WANDKALENDER · A3 · 2027",
-  "Free delivery to Germany, the EU and the UK.": "Kostenloser Versand nach Deutschland, in die EU und nach Großbritannien.",
+  "Free delivery to Germany and the EU.": "Kostenloser Versand nach Deutschland und in die EU.",
   "Street, square or building": "Straße, Platz oder Gebäude",
   "Your first place becomes January. Try your street, your old school or the place where you met.": "Dein erster Ort wird der Januar. Probier deine Straße, deine alte Schule oder den Ort, an dem ihr euch kennengelernt habt.",
   "{count} of 12": "{count} von 12",
@@ -192,7 +192,7 @@ const TEXT = new Map(Object.entries({
   'The 1928 survey did not reach that spot, so I cannot print it. Try a place nearby, or tap the photo to move the cross.': 'Die Befliegung von 1928 reichte nicht bis hierher, deshalb kann ich das nicht drucken. Versuche einen Ort in der Nähe oder tippe aufs Foto, um das Kreuz zu verschieben.',
   'Search for your address to continue.': 'Suche deine Adresse, um weiterzumachen.', 'Check the 1928 photo': 'Prüfe das Foto von 1928', 'I can see the 1928 photo': 'Ich sehe das Foto von 1928',
   'Fill in the title and area lines to continue.': 'Fülle Titel und Bezirkszeile aus, um weiterzumachen.', 'Currently unavailable': 'Derzeit nicht verfügbar',
-  'Free delivery to Germany, the EU, the UK and the US': 'Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA',
+  'Free delivery to Germany, the EU and the US': 'Kostenloser Versand nach Deutschland, in die EU und in die USA',
   'Printed in Europe': 'Gedruckt in Europa', 'Misprinted or damaged? Reprinted free': 'Fehldruck oder beschädigt? Kostenloser Neudruck', 'Secure checkout': 'Sichere Bezahlung',
   'Sent by email within 24 hours': 'Per E-Mail innerhalb von 24 Stunden', 'JPG and PDF, 45 x 60 cm at 300 ppi': 'JPG und PDF, 45 x 60 cm mit 300 ppi', 'Something wrong with the file? I fix it': 'Stimmt etwas mit der Datei nicht? Ich korrigiere es',
   'Send this to someone who lived here': 'An jemanden schicken, der hier gewohnt hat', 'Email': 'E-Mail', 'Copy link': 'Link kopieren', 'Link copied': 'Link kopiert',
@@ -224,7 +224,7 @@ const TEXT = new Map(Object.entries({
   'Uncoated matte paper, crisp white finish.': 'Ungestrichenes mattes Papier, klarer Weißton.',
   'Satin paper with a soft sheen.': 'Seidenmattes Papier mit sanftem Glanz.',
   '250 g archival matte paper, warm off-white.': 'Archivfestes mattes Papier, 250 g, warm-weiß.',
-  'Free delivery to Germany, the EU, the UK and the US. Usually 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.': 'Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA. Meist 3 bis 5 Werktage in Deutschland, anderswo 4 bis 9. Ohne Rahmen.',
+  'Free delivery to Germany, the EU and the US. Usually 3 to 5 working days in Germany, 4 to 9 elsewhere. Frame not included.': 'Kostenloser Versand nach Deutschland, in die EU und in die USA. Meist 3 bis 5 Werktage in Deutschland, anderswo 4 bis 9. Ohne Rahmen.',
   'Made for you, so no returns for a change of mind. Faulty prints replaced free.': 'Für dich angefertigt, daher kein Widerruf. Fehlerhafte Drucke werden kostenlos ersetzt.',
   'Digital file: you keep the 14-day withdrawal right.': 'Digitale Datei: Du behältst das 14-tägige Widerrufsrecht.', 'Terms': 'Bedingungen',
   "Made by me, Yusuf, from Berlin's own aerial photos.": 'Von mir, Yusuf, aus Berlins eigenen Luftbildern gemacht.', 'What my guests say': 'Was meine Gäste sagen',
@@ -246,9 +246,9 @@ const TEXT = new Map(Object.entries({
   'The Store Terms and the Withdrawal notices are linked on this page.': 'Die AGB und die Widerrufsbelehrungen sind auf dieser Seite verlinkt.',
   'Withdrawal notice, terms and legal information': 'Widerrufsbelehrung, AGB und rechtliche Informationen',
 }));
-TEXT.set('The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany (5 to 8 for Museum-Quality Matte), 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU, nach UK und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland (5 bis 8 bei Museum-Quality Matte), 4 bis 7 in die meisten EU-Länder, nach UK und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
-TEXT.set('The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU, nach UK und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder, nach UK und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
-TEXT.set('Printed poster: made to order from your address and printed for you. Free delivery to Germany (usually 3 to 5 working days), most of the EU, the United Kingdom and the United States (4 to 7), and Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania (6 to 9).', 'Gedrucktes Poster: wird nach deiner Adresse für dich angefertigt. Kostenloser Versand nach Deutschland (meist 3 bis 5 Werktage), in die meisten EU-Länder, nach UK und in die USA (4 bis 7) sowie nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien (6 bis 9).');
+TEXT.set('The poster ships free to Germany, the other EU countries and the US: usually 3 to 5 working days to Germany (5 to 8 for Museum-Quality Matte), 4 to 7 to most of the EU and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland (5 bis 8 bei Museum-Quality Matte), 4 bis 7 in die meisten EU-Länder und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
+TEXT.set('The poster ships free to Germany, the other EU countries and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. The digital file comes by email within 24 hours, anywhere.', 'Das Poster wird kostenlos nach Deutschland, in die übrige EU und in die USA geschickt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder und in die USA, 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. An der Kasse siehst du die Zeit für dein Land. Die digitale Datei kommt überallhin innerhalb von 24 Stunden per E-Mail.');
+TEXT.set('Printed poster: made to order from your address and printed for you. Free delivery to Germany (usually 3 to 5 working days), most of the EU and the United States (4 to 7), and Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania (6 to 9).', 'Gedrucktes Poster: wird nach deiner Adresse für dich angefertigt. Kostenloser Versand nach Deutschland (meist 3 bis 5 Werktage), in die meisten EU-Länder und in die USA (4 bis 7) sowie nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien (6 bis 9).');
 // Standard poster copy (5 Nov 2026). Berolina keeps its existing page unchanged.
 const POSTER_TEXT = new Map(Object.entries({
   'Printed to order by Gelato': 'Auf Bestellung von Gelato gedruckt',
@@ -267,8 +267,8 @@ const POSTER_TEXT = new Map(Object.entries({
   '. Your statutory rights apply. See the': '. Deine gesetzlichen Rechte gelten. Alle Einzelheiten stehen in den',
   'and': 'und',
   'for the full details.': '.',
-  'The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country.': 'Das Poster wird kostenlos nach Deutschland, in die anderen EU-Länder, nach UK und in die USA versandt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder, nach UK und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. Im Checkout siehst du die Zeit für dein Land.',
-  'The poster ships free to Germany, the other EU countries, the UK and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU, the UK and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. Frame not included.': 'Das Poster wird kostenlos nach Deutschland, in die anderen EU-Länder, nach UK und in die USA versandt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder, nach UK und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. Im Checkout siehst du die Zeit für dein Land. Ohne Rahmen.'
+  'The poster ships free to Germany, the other EU countries and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country.': 'Das Poster wird kostenlos nach Deutschland, in die anderen EU-Länder und in die USA versandt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. Im Checkout siehst du die Zeit für dein Land.',
+  'The poster ships free to Germany, the other EU countries and the US: usually 3 to 5 working days to Germany, 4 to 7 to most of the EU and the US, and 6 to 9 to Bulgaria, Estonia, Finland, Greece, Ireland, Latvia, Lithuania, Portugal and Romania. Checkout shows the time for your country. Frame not included.': 'Das Poster wird kostenlos nach Deutschland, in die anderen EU-Länder und in die USA versandt: meist 3 bis 5 Werktage nach Deutschland, 4 bis 7 in die meisten EU-Länder und in die USA sowie 6 bis 9 nach Bulgarien, Estland, Finnland, Griechenland, Irland, Lettland, Litauen, Portugal und Rumänien. Im Checkout siehst du die Zeit für dein Land. Ohne Rahmen.'
 }));
 const PATTERNS = [
   [/^Available sizes: (.+)\.$/, 'Verfügbare Größen: $1.'],
@@ -554,11 +554,11 @@ const CART_TEXT = {
  "Refresh cart": "Warenkorb neu laden",
  "View cart": "Warenkorb ansehen",
  "Added to your cart": "Im Warenkorb",
- "Nothing is shipped. Tax is confirmed after your billing country is entered.": "Es wird nichts verschickt. Die Steuer wird bestätigt, sobald du dein Rechnungsland eingibst.",
+ "Nothing is shipped. No German VAT charged (§ 19 UStG).": "Es wird nichts verschickt. Umsatzsteuerfrei nach § 19 UStG.",
  "Delivery and tax are confirmed after your destination is entered.": "Versand und Steuer werden bestätigt, sobald du dein Lieferziel eingibst.",
  "Checkout": "Zur Kasse",
- "Free delivery to Germany, the EU, the UK and the US.": "Kostenloser Versand nach Deutschland, in die EU, nach Großbritannien und in die USA.",
- "Free delivery to Germany, the EU and the UK.": "Kostenloser Versand nach Deutschland, in die EU und nach Großbritannien.",
+ "Free delivery to Germany, the EU and the US.": "Kostenloser Versand nach Deutschland, in die EU und in die USA.",
+ "Free delivery to Germany and the EU.": "Kostenloser Versand nach Deutschland und in die EU.",
  "Choose size": "Größe wählen",
  "Please choose a size": "Bitte wähle eine Größe",
  "Choose options": "Optionen wählen"
@@ -618,7 +618,7 @@ const MOUNTED_TEXT = {
   "Wooden frame with acrylic glass. Hanging kit included.": "Holzrahmen mit Acrylglas. Aufhänger inklusive.",
   "Fine Art paper, printed with 12 inks for deeper tones.": "Fine-Art-Papier, mit 12 Farben gedruckt, für tiefere Töne.",
   "On canvas, stretched over a 2 cm wooden frame. Ready to hang.": "Auf Leinwand, über einen 2 cm Holzrahmen gespannt. Fertig zum Aufhängen.",
-  "Free delivery. Germany 5 to 8 working days, most of the EU and the UK 6 to 12, US 8 to 14. Exact days at checkout.": "Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU und UK 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.",
+  "Free delivery. Germany 5 to 8 working days, most of the EU 6 to 12, US 8 to 14. Exact days at checkout.": "Kostenloser Versand. Deutschland 5 bis 8 Werktage, fast die ganze EU 6 bis 12, USA 8 bis 14. Genaue Tage an der Kasse.",
   "For Christmas: order framed or canvas by 8 December (Germany), 4 December (most of the EU, UK) or 1 December (US).": "Für Weihnachten: gerahmt oder auf Leinwand bis 8. Dezember (Deutschland), 4. Dezember (fast die ganze EU, UK) oder 1. Dezember (USA) bestellen.",
   "Framed and canvas prints do not count.": "Gerahmte Drucke und Leinwände zählen nicht mit.",
   "Framed and canvas prints do not count towards the multi-print saving.": "Gerahmte Drucke und Leinwände zählen nicht für den Mengenrabatt.",
@@ -649,7 +649,7 @@ const MOUNTED_TEXT = {
   "Acrylic glass print": "Acrylglas-Druck",
   "Printed directly on 3 mm white-coated aluminium composite (Alu-Dibond), matte finish. Hanging hardware included; exact type varies by local printing partner.": "Direkt auf 3 mm weiß beschichtetes Aluminium-Verbundmaterial (Alu-Dibond) gedruckt, matte Oberfläche. Aufhängung inklusive; die genaue Ausführung hängt vom lokalen Druckpartner ab.",
   "Printed behind 4 mm clear acrylic glass for extra depth. Pre-drilled corners with a complimentary 4-screw standoff kit included.": "Hinter 4 mm klarem Acrylglas für mehr Tiefe gedruckt. Vorgebohrte Ecken mit kostenlosem 4-Schrauben-Abstandshalter-Set inklusive.",
-  "Free delivery to Germany, the EU, the UK and the US. Exact days at checkout. Each print is made to order after I check your spot.": "Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA. Die genauen Tage siehst du an der Kasse. Jeder Druck wird erst gefertigt, nachdem ich deinen Ausschnitt geprüft habe.",
+  "Free delivery to Germany, the EU and the US. Exact days at checkout. Each print is made to order after I check your spot.": "Kostenloser Versand nach Deutschland, in die EU und in die USA. Die genauen Tage siehst du an der Kasse. Jeder Druck wird erst gefertigt, nachdem ich deinen Ausschnitt geprüft habe.",
   "Delivery estimate shown above": "Lieferzeitraum siehe oben",
   "Example view. Your print shows the address you choose.": "Beispielansicht. Dein Druck zeigt deine gewählte Adresse.",
   "Alu-Dibond print front": "Alu-Dibond-Druck von vorn",
@@ -665,10 +665,10 @@ PATTERNS.unshift([/^(?:Framed print|Canvas print|Alu-Dibond print|Acrylic glass 
 for (const [en, de] of [
   ['Berlin posters, personalised prints, personal newspapers, audio walks and guides.', 'Berlin-Poster, personalisierte Drucke, persönliche Zeitungen, Audio-Spaziergänge und Reiseführer.'],
   ['Looking for a Christmas gift? Start here.', 'Suchst du ein Weihnachtsgeschenk? Fang hier an.'],
-  ['Made to order · free delivery to Germany, the EU, the UK and the US', 'Auf Bestellung gefertigt · kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA'],
-  ['Your Berlin address in the 1928 aerial photographs, made into a print. Free delivery to Germany, the EU, the UK and the US.', 'Deine Berliner Adresse auf den Luftbildern von 1928, als Druck. Kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA.'],
+  ['Made to order · free delivery to Germany, the EU and the US', 'Auf Bestellung gefertigt · kostenloser Versand nach Deutschland, in die EU und in die USA'],
+  ['Your Berlin address in the 1928 aerial photographs, made into a print. Free delivery to Germany, the EU and the US.', 'Deine Berliner Adresse auf den Luftbildern von 1928, als Druck. Kostenloser Versand nach Deutschland, in die EU und in die USA.'],
   ['Choose options', 'Optionen wählen'],
-  ['Eight printed pages about one day in one person’s life · free delivery to Germany, the EU, the UK and the US', 'Acht gedruckte Seiten über einen Tag im Leben eines Menschen · kostenloser Versand nach Deutschland, in die EU, nach UK und in die USA'],
+  ['Eight printed pages about one day in one person’s life · free delivery to Germany, the EU and the US', 'Acht gedruckte Seiten über einen Tag im Leben eines Menschen · kostenloser Versand nach Deutschland, in die EU und in die USA'],
   ['PERSONAL NEWSPAPER · 8 PAGES', 'PERSÖNLICHE ZEITUNG · 8 SEITEN'], ['MAKE THEIR EDITION →', 'AUSGABE GESTALTEN →'],
   ['Their birthday', 'Zum Geburtstag'], ['Their wedding', 'Zur Hochzeit'], ['The day they came to Berlin', 'Der Tag, an dem sie nach Berlin kamen'], ['For someone leaving Berlin', 'Für alle, die Berlin verlassen'],
   ['Each artwork as a printed poster or a file you print yourself', 'Jedes Motiv als gedrucktes Poster oder als Datei zum Selbstdrucken'],

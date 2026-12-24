@@ -74,8 +74,8 @@ export function newHomeHtml(ctx) {
   const tile = (id, lead) => {
     const p = find(id); if (!p) return '';
     const price = (FROM.has(id) ? t.from : '') + ctx.fmt(p.priceCents);
-    if (lead) return '<a class="nh-lead" data-nh-lead data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><span><b>' + esc(t.leadKicker) + '</b><strong>' + esc(t.leadName) + '</strong><small>' + esc(t.leadText) + '</small><em>' + esc(price) + '</em><u>' + esc(t.leadCta) + ' →</u></span></a>';
-    return '<a data-nh-item="' + esc(id) + '" data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><strong>' + esc(t.names[id]) + ' ' + NH_ARROW + '</strong><small>' + esc(t.captions[id]) + '</small><b>' + esc(price) + '</b></a>';
+    if (lead) return '<a class="nh-lead" data-nh-lead data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><span><b>' + esc(t.leadKicker) + '</b><strong>' + esc(t.leadName) + '</strong><small>' + esc(t.leadText) + '</small><em>' + esc(price) + (ctx.ship?.(p) || '') + '</em><u>' + esc(t.leadCta) + ' →</u></span></a>';
+    return '<a data-nh-item="' + esc(id) + '" data-nh-count="p-' + esc(id) + '" href="' + esc(ctx.url(p)) + '"><div>' + ctx.img(p, id) + '</div><strong>' + esc(t.names[id]) + ' ' + NH_ARROW + '</strong><small>' + esc(t.captions[id]) + '</small><b>' + esc(price) + (ctx.ship?.(p) || '') + '</b></a>';
   };
   const target = {first: 'ys', together: 'my-line', leaving: 'berlin-tree-poster'};
   const occasions = t.occasions.map(([key, title, line, cta]) => {

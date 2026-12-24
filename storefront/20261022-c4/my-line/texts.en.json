@@ -65,6 +65,7 @@
   "stopNumber": "Stop # ·",
   "formatTitle": "Choose your format",
   "shipping": "incl. shipping within Germany",
+  "tax": "No German VAT charged (§ 19 UStG)",
   "delivery": "Production and DHL delivery usually take 4 to 7 working days within Germany.",
   "formats": {
     "a5-frame": [

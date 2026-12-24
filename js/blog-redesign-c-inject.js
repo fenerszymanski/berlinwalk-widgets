@@ -52,14 +52,14 @@
     'street-1928': { kicker: 'YOUR STREET IN 1928', title: 'See your Berlin street from above, almost a hundred years ago.', text: 'Type your Berlin address and see your street from above in 1928, with the same spot today right below it. A personalised print for your wall.', cta: 'Find my street', href: '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm', image: GIFT_IMAGES + '1928.webp', alt: 'A 1928 street print in a wooden frame on a dark green wall' },
     sprueche: { kicker: 'BERLINER SPRÜCHE', title: 'Wear the German you hear every day in Berlin.', text: 'Zurückbleiben bitte, Mit Karte bitte, Zug fällt aus, Pfand: Berlin sayings on T-shirts, hoodies and tote bags.', cta: 'See the sayings', href: '/category/berliner-sprueche', image: 'https://static.wixstatic.com/media/5a08a3_e9620aafceeb4265a3defe7fc5325b16~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'Someone in a black Zug fällt aus hoodie on a train platform bench' },
     posters: { kicker: 'BERLIN EVERYDAY POSTERS', title: 'The Späti, the Currywurst, the U-Bahn: Berlin for your wall.', text: 'Everyday Berlin as art prints, from the Späti at night to the Currywurst stand. Printed posters or printable downloads.', cta: 'See the posters', href: '/category/berlin-everyday-posters', image: GIFT_IMAGES + 'poster.webp', alt: 'The Späti poster in a wooden frame on a light wall' },
-    'baby-tees': { kicker: 'BERLIN BEAR BABY T-SHIRTS', title: 'One bear, thirteen Berlin places.', text: 'White cotton baby T-shirts in size 12 months, each with the bear in one Berlin scene. Free delivery to Germany, the EU, the UK and the US.', cta: 'See the baby T-shirts', href: '/category/berlin-baby-t-shirts', image: 'https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'A white baby T-shirt with the Berlin bear on the Oberbaum Bridge' }
+    'baby-tees': { kicker: 'BERLIN BEAR BABY T-SHIRTS', title: 'One bear, thirteen Berlin places.', text: 'White cotton baby T-shirts in size 12 months, each with the bear in one Berlin scene. Free delivery to Germany, the EU and the US.', cta: 'See the baby T-shirts', href: '/category/berlin-baby-t-shirts', image: 'https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'A white baby T-shirt with the Berlin bear on the Oberbaum Bridge' }
   };
   // Christmas posts (Yusuf, 28 Nov 2026: "bu yazıların içindeki diğer bannerları bulalım. Bu Christmas sesli yürüyüş hariç diğerlerini
   // çıkaralım. Sonra bu yazıya bizim Christmas ürünlerimizi entegre edelim ... oradan mı geliyorsunuz, evinize yollayalım"). On these posts
   // the gift card, the Date Check card, the rail gift and tour boxes and the gift band go; one Christmas product box takes the card's
   // place (its shipping line follows the reader's country, guessed from the browser language and time zone, nothing sent anywhere) and
   // the closing band sells the Christmas Markets of Mitte audio walk, on sale until 3 Jan 2027. Checkout was verified on 28 Nov 2026:
-  // hoodies free to DE, EU, UK, US; mugs free to DE, UK, US and EUR 4.90 to the rest of the EU (output/store/mug-shipping-eu-us-20261128).
+  // hoodies free to DE, EU, US; no UK since 24 Dec 2026; mugs free to DE, US and EUR 4.90 to the rest of the EU (output/store/mug-shipping-eu-us-20261128).
   var XMAS_POSTS = { 'best-christmas-markets-berlin-2026': true, 'berlin-in-december-2026': true, 'christmas-in-berlin-what-is-open': true, 'berlin-christmas-market-souvenirs': true, 'christmas-markets-near-berlin': true, 'christmas-markets-in-mitte': true, 'christmas-garden-berlin': true, 'berlin-christmas-events-beyond-markets': true, 'christmas-shipping-deadlines-berlin': true };
   // Posts that show neither the Date Check card nor the in-article tour card (Yusuf, 29 Nov 2026, berlin-with-a-baby). Hidden, not removed.
   var NO_CARD_POSTS = { 'berlin-with-a-baby': true };
@@ -90,13 +90,13 @@
     return fromLanguage || '';
   }
   function xmasShipping(country, now) {
-    var bucket = country === 'DE' ? 'de' : country === 'US' || country === 'GB' ? 'us-uk' : EU_NAMES[country] ? 'eu' : 'other';
-    var where = country === 'US' ? 'the US' : country === 'GB' ? 'the UK' : EU_NAMES[country] || '';
+    var bucket = country === 'DE' ? 'de' : country === 'US' ? 'us-uk' : EU_NAMES[country] ? 'eu' : 'other';
+    var where = country === 'US' ? 'the US' : EU_NAMES[country] || '';
     var line, hoodie = 'Free shipping', mug = 'Free shipping';
     if (bucket === 'de') line = (now || Date.now()) <= XMAS_POST_BY ? 'Free delivery in Germany. Order the hoodie or a mug by 12 December to have it for Christmas.' : 'Too late for the post? The printables arrive by email a minute after you pay.';
     else if (bucket === 'us-uk') line = 'Visiting from ' + where + '? The hoodie and the mugs ship free to your home, and the printables are a download you can print tonight.';
     else if (bucket === 'eu') { line = 'Visiting from ' + where + '? The hoodie ships free to your home, a mug costs €4.90 to send, and the printables are a download.'; mug = '€4.90 shipping'; }
-    else { line = 'I ship to Germany, the EU, the UK and the US. From anywhere else, the printables are a download you can print at home.'; hoodie = 'DE, EU, UK, US'; mug = 'DE, EU, UK, US'; }
+    else { line = 'I ship to Germany, the EU and the US. From anywhere else, the printables are a download you can print at home.'; hoodie = 'DE, EU, US'; mug = 'DE, EU, US'; }
     return { bucket: bucket, line: line, meta: { hoodie: hoodie, mug: mug, print: 'Instant download' } };
   }
   function xmasCardHtml(id, ship) {

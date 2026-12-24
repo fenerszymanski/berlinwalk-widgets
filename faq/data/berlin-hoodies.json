@@ -20,7 +20,7 @@
       },
       {
         "q": "Do you ship Berlin hoodies outside Germany?",
-        "a": "Yes. Every hoodie is **made to order**, and shipping is **free to Germany, the EU, the UK and the US**, checked at checkout on 28 November. Check the delivery estimate on the product page before you order a Christmas present."
+        "a": "Yes. Every hoodie is **made to order**, and shipping is **free to Germany, the EU and the US**, checked at checkout on 28 November. Check the delivery estimate on the product page before you order a Christmas present."
       },
       {
         "q": "How do I wash a printed hoodie?",
@@ -65,7 +65,7 @@
         "name": "Do you ship Berlin hoodies outside Germany?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Every hoodie is made to order, and shipping is free to Germany, the EU, the UK and the US, checked at checkout on 28 November. Check the delivery estimate on the product page before you order a Christmas present."
+          "text": "Yes. Every hoodie is made to order, and shipping is free to Germany, the EU and the US, checked at checkout on 28 November. Check the delivery estimate on the product page before you order a Christmas present."
         }
       },
       {

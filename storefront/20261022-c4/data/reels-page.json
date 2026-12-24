@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "updated": "2026-12-23T17:06:08.000Z",
+ "reels": [
+  {
+   "id": "open-the-map-29-no-nordkreuz",
+   "title": "Berlin has no Nordkreuz.",
+   "date": "2026-12-23T17:06:08.000Z",
+   "credits": "open-the-map-29-no-nordkreuz",
+   "products": [
+    "pr-gesundbrunnen-linocut",
+    "ed-print-33-westend",
+    "tote-ringbahn-in-or-out-red"
+   ],
+   "cover": "reels/open-the-map-29-no-nordkreuz.webp"
+  },
+  {
+   "id": "through-time-05-anhalter-bahnhof",
+   "title": "This football pitch in Kreuzberg was once one of Berlin's biggest train halls.",
+   "date": "2026-12-23T06:06:07.000Z",
+   "credits": "through-time-05-anhalter-bahnhof",
+   "products": [
+    "pr-gleisdreieck",
+    "ed-print-27-kreuzberg",
+    "hoodie-berlin-east-west-sf500"
+   ],
+   "cover": "reels/through-time-05-anhalter-bahnhof.webp"
+  },
+  {
+   "id": "prideart-prison-nets",
+   "title": "Why is a prison safety net still hanging over artists' studios in Lichterfelde?",
+   "date": "2026-12-22T17:03:05.000Z",
+   "credits": "prideart-prison-nets",
+   "products": [
+    "pr-steglitz-zehlendorf",
+    "bp",
+    "hoodie-a-window-in-berlin-sf500"
+   ],
+   "cover": "reels/prideart-prison-nets.webp"
+  },
+  {
+   "id": "christmas-1989-no-pass",
+   "title": "When the Wall opened on 9 November 1989, East Berliners could cross west.",
+   "date": "2026-12-22T06:03:04.000Z",
+   "credits": "christmas-1989-no-pass",
+   "products": [
+    "pr-brandenburger-tor-cubist",
+    "pr-berliner-mauer-cyclist",
+    "hoodie-brandenburger-tor-berlin-sf500"
+   ],
+   "cover": "reels/christmas-1989-no-pass.webp"
+  },
+  {
+   "id": "from-above-30-avus-nordkurve",
+   "title": "This lorry park sits inside an old racing bend.",
+   "date": "2026-12-21T17:00:08.000Z",
+   "credits": "from-above-30-avus-nordkurve",
+   "products": [
+    "ys",
+    "ys1979",
+    "yshouse"
+   ],
+   "cover": "reels/from-above-30-avus-nordkurve.webp"
+  },
+  {
+   "id": "open-the-map-28-s-bahn-code",
+   "title": "The number on your S-Bahn is a code. I use it as a clue when I read the map.",
+   "date": "2026-12-21T06:00:08.000Z",
+   "credits": "open-the-map-28-s-bahn-code",
+   "products": [
+    "pr-ostbahnhof-seven-arches",
+    "pr-hauptbahnhof-winter-light",
+    "hoodie-berlin-bear-map-sf500"
+   ],
+   "cover": "reels/open-the-map-28-s-bahn-code.webp"
+  },
+  {
+   "id": "rahnsdorf-ferrymen",
+   "title": "Three Berlin streets are named after men who rowed people across this river.",
+   "date": "2026-12-20T17:18:26.000Z",
+   "credits": "rahnsdorf-ferrymen",
+   "products": [
+    "ed-print-20-mueggelturm",
+    "pr-treptow-koepenick",
+    "hoodie-berlin-spree-sf500"
+   ],
+   "cover": "reels/rahnsdorf-ferrymen.webp"
+  },
+  {
+   "id": "open-the-map-27-hermann-arminius",
+   "title": "Hermannstraße in Neukölln is officially named after a man who destroyed three Roman legions.",
+   "date": "2026-12-20T06:18:11.000Z",
+   "credits": "open-the-map-27-hermann-arminius",
+   "products": [
+    "pr-berlin-market-halls",
+    "pr-neukoelln",
+    "hoodie-berlin-bear-map-sf500"
+   ],
+   "cover": "reels/open-the-map-27-hermann-arminius.webp"
+  },
+  {
+   "id": "line-logic-06-yellow-u-bahn",
+   "title": "Berlin's U-Bahn once had smoking cars, and for a time they were painted red.",
+   "date": "2026-12-19T17:15:09.000Z",
+   "credits": "line-logic-06-yellow-u-bahn",
+   "products": [
+    "pr-u8-blue-above-orange",
+    "pr-hackescher-markt-curve",
+    "hoodie-zurueckbleiben-bitte-sf500"
+   ],
+   "cover": "reels/line-logic-06-yellow-u-bahn.webp"
+  },
+  {
+   "id": "name-check-09-gleisdreieck",
+   "title": "Gleisdreieck means \"rail triangle\". So where is the triangle?",
+   "date": "2026-12-17T17:09:06.000Z",
+   "credits": "name-check-09-gleisdreieck",
+   "products": [
+    "ys",
+    "ys1979",
+    "yshouse"
+   ],
+   "cover": "reels/name-check-09-gleisdreieck.webp"
+  },
+  {
+   "id": "passierschein-1963",
+   "title": "In August 1961, Berlin was sealed off overnight.",
+   "date": "2026-12-17T06:09:07.000Z",
+   "credits": "passierschein-1963",
+   "products": [
+    "ys1979",
+    "pr-berliner-mauer-cyclist",
+    "hoodie-berlin-east-west-sf500"
+   ],
+   "cover": "reels/passierschein-1963.webp"
+  },
+  {
+   "id": "berlin-bridges-venice",
+   "title": "Berlin has more bridges than Venice. But there is a catch.",
+   "date": "2026-12-16T21:53:31.000Z",
+   "credits": "berlin-bridges-venice",
+   "products": [
+    "pr-oberbaumbruecke-plakat",
+    "pr-yorckbruecken-bridge-row",
+    "hoodie-berlin-spree-sf500"
+   ],
+   "cover": "reels/berlin-bridges-venice.webp"
+  }
+ ]
+}

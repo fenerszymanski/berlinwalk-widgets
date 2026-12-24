@@ -66,6 +66,8 @@ label.step{margin-bottom:8px;font-size:17px}
 .why{margin:8px 0 0;text-align:center;font-weight:600;font-size:14px;color:var(--warn)}
 .after{margin:8px 0 0;text-align:center}
 .after a{display:inline-block;margin-left:6px;padding:8px 0;color:var(--green);font-weight:700}
+.ship{margin:12px 0 0;font-size:14px;font-weight:500;color:var(--green)}
+.tax{margin:2px 0 0;font-size:12px;color:#4a5548}
 .service{display:grid;gap:8px;margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff;list-style:none;font-size:14px;line-height:1.4}
 .service li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
 .service svg{color:var(--green)}

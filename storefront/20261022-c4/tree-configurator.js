@@ -73,7 +73,7 @@ const T = {
     ],
     waitFormat:'Checking available formats…', noneFormat:'Print ordering is unavailable at the moment.',
     secureCheckout:'Secure checkout',
-    physicalTrust:'Free shipping (Germany, EU, UK & US) · Faulty prints replaced free.',
+    physicalTrust:'Free shipping (Germany, EU & US) · Faulty prints replaced free.',
     makerTitle:'Designed in Berlin by me, Yusuf',
     makerSub:'Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a>',
     gpsrQ:'Seller & product safety (GPSR)',
@@ -139,7 +139,7 @@ const T = {
     ],
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
     secureCheckout:'Sichere Zahlung',
-    physicalTrust:'Kostenloser Versand (DE, EU, UK & USA) · Kostenloser Ersatz bei Mängeln.',
+    physicalTrust:'Kostenloser Versand (DE, EU & USA) · Kostenloser Ersatz bei Mängeln.',
     makerTitle:'Von mir in Berlin gestaltet – Yusuf',
     makerSub:'Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a>',
     gpsrQ:'Anbieter & Produktsicherheit (GPSR)',
@@ -613,7 +613,7 @@ export function mountTree(host, app) {
     const current=()=>ticket===matchTicket&&!scope.signal.aborted;
     if(!$('[data-bt-editor-style]')){
       const style=document.createElement('link');
-      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=tree-place-20261211-v1',import.meta.url);
+      style.rel='stylesheet';style.href=new URL('./tree/print-editor.css?v=store-notes-20261224-v1',import.meta.url);
       style.dataset.btEditorStyle='';host.prepend(style);
     }
     host.classList.add('bt-matched');
@@ -643,7 +643,7 @@ export function mountTree(host, app) {
     showHeading(tree,selection.year,fromMail,prepared?.text);
     if(fromMail){app.track('mail-open');focusHeading();}
     try {
-      const {mountPrintEditor}=await import('./tree/print-editor.js?v=tree-place-20261211-v1');
+      const {mountPrintEditor}=await import('./tree/print-editor.js?v=store-notes-20261224-v1');
       if(!current())return;
       editor??=mountPrintEditor({$,on,t,language,german,assetURL,scope,app:()=>app,
         reserve:(identity,proof)=>beginTreeCart(config.mailUrl,identity,proof),compact,

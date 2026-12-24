@@ -155,7 +155,7 @@ ${photos.map(([,src,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria
 <div class="overview">
 <p class="intro" id="intro"></p>
 <dl class="pricing">${Object.keys(prices).map(id=>`<div><dt>${finishes[id]}</dt><dd>${price(id)}</dd></div>`).join('')}</dl>
-<div class="shipping">${t.shipping}</div>
+<div class="shipping">${t.shipping}</div><div class="tax">${t.tax}</div>
 </div>
 <div class="entry">
 <h2>${de?'Wähle deine Haltestellen':'Choose your stops'}</h2>
@@ -194,14 +194,14 @@ ${Object.keys(prices).map(id=>{
   <span><strong>${name}</strong><span>${size}</span><span>${description}</span>
   <b>${price(id)}</b></span></label>`
 }).join('')}
-<div id="total" role="status"></div><div class="fine">${t.shipping}</div><p class="fine">${t.delivery}</p></fieldset>
+<div id="total" role="status"></div><div class="fine">${t.shipping}</div><div class="tax">${t.tax}</div><p class="fine">${t.delivery}</p></fieldset>
 <button class="primary" id="review" disabled hidden>${t.review}</button>
 <div id="result"><p id="outcome" role="status"></p>
 <a hidden target="_top" id="viewCart" href="https://www.walkofberlin.com/${lang==='de'?'de/':''}cart-page">${t.viewCart}</a> <button hidden id="again">${t.again}</button></div>
 <dialog id="final" aria-label="${t.review}">
 <button id="return">← ${t.back}</button>
 <img id="finalImage" alt="${t.edit}">
-<strong id="finalTotal"></strong>
+<strong id="finalTotal"></strong><div class="tax">${t.tax}</div>
 <label><input id="approved" type="checkbox">${t.approve}<ul id="items"></ul></label>
 <div id="tick" class="fine">${t.tick}</div>
 <button aria-describedby="tick" id="add" class="primary" disabled>${t.add}</button></dialog>

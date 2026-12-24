@@ -794,8 +794,8 @@ export const ysDigital = state => state.format === 'digital';
 export const ysProductId = (state, wallIds = null) => isHomes(state) ? HOMES_CONFIG.products[ysDigital(state)?"digital":"poster"] : (ysDigital(state) ? YS_DIGITAL_ID : state.format === 'aluminium' ? (wallIds?.aluminium || null) : state.format === 'acrylic' ? (wallIds?.acrylic || null) : ysMounted(state) ? (state.format==='framed'?YS_FRAMED_ID:YS_CANVAS_ID) : YS_PRODUCT_ID);
 const DIGITAL_SPEC = 'Digital file · JPG + PDF · 45 x 60 cm at 300 ppi';
 const DIGITAL_DELIVERY = 'Prints cleanly at 30 x 40 cm too. Nothing is shipped, so it works anywhere.';
-export const MOUNTED_DELIVERY = 'Free delivery. Germany 5 to 8 working days, most of the EU and the UK 6 to 12, US 8 to 14. Exact days at checkout.';
-export const WALL_BOARD_DELIVERY = 'Free delivery to Germany, the EU, the UK and the US. Exact days at checkout. Each print is made to order after I check your spot.';
+export const MOUNTED_DELIVERY = 'Free delivery. Germany 5 to 8 working days, most of the EU 6 to 12, US 8 to 14. Exact days at checkout.';
+export const WALL_BOARD_DELIVERY = 'Free delivery to Germany, the EU and the US. Exact days at checkout. Each print is made to order after I check your spot.';
 export const MOUNTED_CHRISTMAS = 'For Christmas: order framed or canvas by 8 December (Germany), 4 December (most of the EU, UK) or 1 December (US).';
 export const mountedChristmasOpen = (now=Date.now()) => now < Date.parse('2026-12-09T00:00:00+01:00');
 export const FRAMED_SPEC = 'Wooden frame with acrylic glass. Hanging kit included.';
@@ -847,7 +847,7 @@ const TRUST_ICON = {
   file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>',
 };
 const TRUST = {
-  poster: [['truck', 'Free delivery to Germany, the EU, the UK and the US'], ['pin', 'Printed in Europe'], ['redo', 'Misprinted or damaged? Reprinted free']],
+  poster: [['truck', 'Free delivery to Germany, the EU and the US'], ['pin', 'Printed in Europe'], ['redo', 'Misprinted or damaged? Reprinted free']],
   digital: [['mail', 'Sent by email within 24 hours'], ['file', 'JPG and PDF, 45 x 60 cm at 300 ppi'], ['redo', 'Something wrong with the file? I fix it']],
 };
 const trustItems = kind => TRUST[kind].map(([icon, text]) => `<li>${TRUST_ICON[icon]}<span>${text}</span></li>`).join('');

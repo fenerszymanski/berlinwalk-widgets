@@ -712,6 +712,14 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-card .card-bottom{margin-top:auto;display:block}
 :host([design2]) .d2-card .price{font-size:16px;line-height:1.5}
 :host([design2]) .d2-price-pair{display:flex;flex-direction:column;gap:1px}:host([design2]) .d2-price-line{white-space:nowrap}:host([design2]) .d2-price-label{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:2px}
+:host([design2]) .d2-ship{display:block;font:500 12px/1.45 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;color:#1B5E20;white-space:normal}
+:host([design2]) .d2-ship[hidden]{display:none}
+:host([design2]) :is(.rb-month,.nh-lead) .d2-ship{color:inherit}
+:host([design2]) .ci-pair>.d2-ship{margin-top:4px}
+/* A row that mixes shipped and unshipped cards keeps its prices on one line. */
+:host([design2]) .d2-grid:has(.d2-ship) .d2-card:not(:has(.d2-ship)) .card-bottom{padding-bottom:17.4px}
+:host([design2]) .d2-ship-title{font-size:14px;margin:2px 0 0}
+:host([design2]) .d2-tax{display:block;font:400 12px/1.45 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;color:#4a5548;margin:2px 0 0}
 :host([design2]) .d2-card .gw-prices{white-space:normal;display:block}
 :host([design2]) .d2-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 :host([design2]) .d2-picks h3{font-size:25px;margin-bottom:18px}
@@ -1212,6 +1220,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
   .buy-bar:not([hidden]){position:fixed;inset:auto 0 0;z-index:21;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cream,#FAFAF5);border-top:1px solid var(--line,#dae0d4);box-shadow:0 -5px 20px #123d1814}
   .buy-bar-text{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.25}
   .buy-bar-text strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .buy-bar-text small{font-size:11px;line-height:1.25;color:#4a5548}
   .buy-bar-text span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .buy-bar .primary{flex:none;min-height:44px;padding:0 18px;margin:0}
 }

@@ -142,7 +142,7 @@
         "quotedAt": "2026-12-21"
       }
     ],
-    "shipping": "SHIPPING_AUDIT.json live read 15 Nov 2026 (free rates in DE); output/store/apparel-shipping-check-20261120/READ_20261120.json: tee profile 44b6f79a and General profile e14f5be8 (hoodies, tote bags) also ship free to the EU, UK and US",
+    "shipping": "SHIPPING_AUDIT.json live read 15 Nov 2026 (free rates in DE); output/store/apparel-shipping-check-20261120/READ_20261120.json: tee profile 44b6f79a and General profile e14f5be8 (hoodies, tote bags) also ship free to the EU and US (UK closed 24 Dec 2026)",
     "digital": "13 Nov 2026 operational receipt: ys1928-digital-watch every120s, triggers fulfilment; not a two-minute guarantee"
   },
   "routes": {

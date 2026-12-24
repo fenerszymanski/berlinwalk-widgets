@@ -2,9 +2,9 @@
 // with an empty element of the product page; everything is drawn into that element's own shadow root, so the page scrolls as
 // one and the store's styles stay out. Until 22 Dec 2026 it ran in an iframe with a fixed height, which hid the buy button on
 // phones. The cart goes through the bridge (berlin-gifts/store-bridge.js).
-import {FIELDS, LIMITS, STYLES, addressLine, buildDetails, clean, defaultText, fold, inPolygon, matchingStreets, orderPoint, splitQuery, searchStreets, streetLine, unsupported, validMonth, viewBox} from './core.mjs?v=berlin-gifts-20261222-v3';
-import {createData, VERSION} from './data.mjs?v=berlin-gifts-20261222-v3';
-import {drawMap, drawPoster, loadFonts, mapKey} from './draw.mjs?v=berlin-gifts-20261222-v3';
+import {FIELDS, LIMITS, STYLES, addressLine, buildDetails, clean, defaultText, fold, inPolygon, matchingStreets, orderPoint, splitQuery, searchStreets, streetLine, unsupported, validMonth, viewBox} from './core.mjs?v=berlin-gifts-20261224-v1';
+import {createData, VERSION} from './data.mjs?v=berlin-gifts-20261224-v1';
+import {drawMap, drawPoster, loadFonts, mapKey} from './draw.mjs?v=berlin-gifts-20261224-v1';
 
 const HERE = import.meta.url;
 const EXAMPLE = {names: 'Lea & Jonas', month: '2021-05'};
@@ -102,13 +102,14 @@ ${field('lang', t.printLang, `<select id="lang">${option('de', 'Deutsch')}${opti
 <label class="check" id="coordsRow"><input type="checkbox" id="coords">${esc(t.coords)}</label></details></section>
 <fieldset id="sizeSet"><legend class="step">${step(4, t.sizePaper)}</legend><div class="sizes" id="sizes" role="radiogroup" aria-label="${esc(t.size)}">${product.choices.Size.map(size => `<button type="button" role="radio" data-size="${esc(size)}" aria-checked="false"><b>${esc(size)}</b><small></small></button>`).join('')}</div>
 <div class="field" id="paperRow"><label for="paper">${esc(t.paper)}</label><select id="paper" aria-describedby="paperNote">${product.choices.Paper.map(paper => option(paper, t.papers[paper] || paper)).join('')}</select><p class="hint" id="paperNote"></p></div></fieldset>
+<p class="ship">${ui === 'de' ? 'Gratisversand in Deutschland' : 'Free shipping in Germany'}</p><p class="tax">${ui === 'de' ? 'Umsatzsteuerfrei nach § 19 UStG' : 'No German VAT charged (§ 19 UStG)'}</p>
 <button type="button" class="buy" id="add" disabled aria-describedby="why">${esc(t.add)}</button>
 <p class="why" id="why" role="status"></p>
 <p class="after" id="after" role="status"><span id="afterText"></span><a id="viewCart" hidden href="https://www.walkofberlin.com/${ui === 'de' ? 'de/' : ''}cart-page">${esc(t.viewCart)}</a></p>
 <ul class="service"><li>${icon('truck')}<span id="arrives">${esc(t.usual)}</span></li><li>${icon('box')}<span>${esc(t.shipping)}</span></li><li>${icon('back')}<span>${esc(t.returns)}</span></li></ul>
 <p class="fine">${esc(t.fine)}</p><p class="fine">${esc(t.credit)}</p>
 </div></div>
-<div class="bar" id="bar" hidden><button type="button" class="mini" id="mini" aria-label="${esc(t.enlarge)}"><canvas id="miniPoster" width="144" height="192"></canvas></button><span class="bar-text"><b id="barPrice"></b><small id="barNote"></small></span><button type="button" class="buy" id="barAdd"></button></div>
+<div class="bar" id="bar" hidden><button type="button" class="mini" id="mini" aria-label="${esc(t.enlarge)}"><canvas id="miniPoster" width="144" height="192"></canvas></button><span class="bar-text"><b id="barPrice"></b><small id="barNote"></small><small>${ui === 'de' ? 'Umsatzsteuerfrei nach § 19 UStG' : 'No German VAT charged (§ 19 UStG)'}</small></span><button type="button" class="buy" id="barAdd"></button></div>
 <dialog id="zoomDialog" aria-label="${esc(t.preview)}"><div class="tools"><button type="button" id="detail">${esc(t.detail)}</button><button type="button" id="close">${esc(t.close)}</button></div><img id="zoomImage" alt="${esc(t.preview)}"></dialog>`;
   }
 

@@ -28,9 +28,9 @@ export function mountPrintEditor({$,on,t,language,german,assetURL,scope,app,rese
   const delivery=$('[data-bt-delivery]');
   // DE Posterflow (Premium Matte): production, transit, one approval day and the storefront buffer.
   // Gelato (Fine Art): 4 Dec 2026 standard-service quotes for the 30 × 40 variants, plus 1–2 days for order review.
-  const framed=[['DE','3–7',true],['AT','7–12'],['GB','7–9'],['US','11–13']];
-  const countries=german?{DE:'Deutschland',AT:'Österreich',GB:'Großbritannien',US:'USA'}
-    :{DE:'Germany',AT:'Austria',GB:'UK',US:'US'};
+  const framed=[['DE','3–7',true],['AT','7–12'],['US','11–13']];
+  const countries=german?{DE:'Deutschland',AT:'Österreich',US:'USA'}
+    :{DE:'Germany',AT:'Austria',US:'US'};
   function updateDelivery(variant) {
     const paper=papers.value;
     delivery.hidden=!variant;

@@ -195,7 +195,7 @@ h1{font:400 clamp(38px,3.8vw,52px) Wobby,Fraunces,Georgia,serif;margin:7px 0 12p
 .pricing{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--green);margin:0 0 3px}
 .pricing>div+div{padding-left:26px;border-left:1px solid var(--line)}
 .pricing dd{margin:0;font:650 24px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif}
-.shipping{font-size:14px;color:var(--muted)}
+.shipping{font-size:14px;color:var(--muted)}.tax{font-size:12px;color:var(--muted)}
 nav{grid-area:steps;max-width:none;gap:8px;margin:24px 0 18px;font-size:13px}
 nav span{display:flex;align-items:center;gap:7px;padding:0 0 7px;border-width:2px}
 nav i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8e9df;font:600 13px 'Space Grotesk','Space Grotesk Fallback',sans-serif}

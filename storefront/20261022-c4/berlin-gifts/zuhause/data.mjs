@@ -1,9 +1,9 @@
 // Unser Zuhause: map data loading. Static layers are cut into square tiles (build-data.mjs); only the tiles under the
 // visible map are read. Addresses come from the Berlin Tree address files (one per first letter). Building outlines of the
 // Kiez view are read live from the Berlin ALKIS service.
-import {fold, viewBox} from './core.mjs?v=berlin-gifts-20261222-v3';
+import {fold, viewBox} from './core.mjs?v=berlin-gifts-20261224-v1';
 
-export const VERSION = 'berlin-gifts-20261222-v3';
+export const VERSION = 'berlin-gifts-20261224-v1';
 export const ADDRESS_DIR = '../../tree-v6/data-ff4c35e7ffa7-2/';
 export const ALKIS_URL = 'https://gdi.berlin.de/services/wfs/alkis_gebaeude';
 const ROAD_GROUP = {I: 4, II: 3, III: 2, IV: 1, '0': 5};
