@@ -408,6 +408,7 @@ export const MAIL_LETTER_TEXT = Object.freeze({
     heading: year => `Send me my street in ${year}`, sub: 'I email you this preview, free. You decide if anything follows.',
     letter: 'Send the picture + my weekly Berlin letter', picture: 'Send only the picture',
     consent: 'With the first button you also get Walk of Berlin Weekly, my Monday letter about Berlin, and occasional offers from my store and my tours by email. You confirm this in the first email and can unsubscribe at any time. More in the',
+    short: 'Letter every Monday, occasional store and tour offers. Unsubscribe any time.',
     privacy: 'Privacy Policy', sending: 'Sending…', again: 'Send again',
     ok: 'Sent. Check your inbox in a minute (and the spam folder).',
     pending: 'Sent. Open the email and confirm the letter with one click. Only then will you get it.',
@@ -419,6 +420,7 @@ export const MAIL_LETTER_TEXT = Object.freeze({
     heading: year => `Schick mir meine Straße von ${year}`, sub: 'Ich schicke dir diese Vorschau kostenlos per E-Mail. Du entscheidest, ob danach noch etwas kommt.',
     letter: 'Bild schicken + Brief „Berlin damals und heute“', picture: 'Nur das Bild schicken',
     consent: 'Mit dem ersten Knopf bekommst du außerdem per E-Mail meinen Brief „Berlin damals und heute“ (etwa alle zwei Wochen) und gelegentlich Angebote aus meinem Laden und zu meinen Touren. Du bestätigst das in der ersten E-Mail und kannst dich jederzeit abmelden. Mehr in der',
+    short: 'Brief etwa alle zwei Wochen, gelegentlich Shop- und Tourangebote. Jederzeit abbestellbar.',
     privacy: 'Datenschutzerklärung', sending: 'Wird gesendet…', again: 'Noch einmal senden',
     ok: 'Gesendet. Schau gleich in dein Postfach (und in den Spam-Ordner).',
     pending: 'Gesendet. Öffne die E-Mail und bestätige den Brief mit einem Klick. Erst dann bekommst du ihn.',
@@ -442,10 +444,12 @@ const mailLetterWords = german => MAIL_LETTER_TEXT[german ? 'de' : 'en'];
 export const mailLetterHeadHtml = ({primary = false, year = '1928', german = false} = {}) => { const t = mailLetterWords(german);
   return primary ? `<span class="ys-mail-head">${MAIL_ICON_SVG}<strong>${esc(t.heading(year))}</strong></span><span class="ys-mail-sub">${esc(t.sub)}</span>` : `<strong>${esc(t.heading(year))}</strong> ${esc(t.sub)}`; };
 export const mailLetterActionsHtml = ({german = false} = {}) => { const t = mailLetterWords(german);
-  return `<button type="button" class="ys-mail-send" data-ys="mailletter" aria-describedby="ys-mail-consent">${esc(t.letter)}</button>
+  return `<button type="button" class="ys-mail-send" data-ys="mailletter" aria-describedby="ys-mail-short">${esc(t.letter)}</button>
           <button type="submit" class="ys-mail-remind" data-ys="mailgo">${esc(t.picture)}</button>`; };
+// 24 Dec 2026 (Yusuf, phone screenshot: the text takes too much room): one short line stays in view (letter, how often, offers, unsubscribe), a tap opens the full sentence.
+// The full sentence is still the one that is stored, word for word: sendMail reads the textContent of mailconsenttext, open or closed.
 export const mailLetterConsentHtml = ({german = false} = {}) => { const t = mailLetterWords(german);
-  return `<p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(t.consent)} <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">${esc(t.privacy)}</a>.</p>`; };
+  return `<details class="ys-mail-more" data-ys="mailmore"><summary><span id="ys-mail-short">${esc(t.short)}</span></summary><p class="ys-mail-consent" id="ys-mail-consent" data-ys="mailconsenttext">${esc(t.consent)} <a href="https://walkofberlin.com${german ? '/de' : ''}/privacy-policy" target="_blank" rel="noopener">${esc(t.privacy)}</a>.</p></details>`; };
 // Repaint an existing box (the typed address stays): used once the switch file has answered. A box that already has the door open is left alone.
 export function mailLetterApply(form, {primary = false, year = '1928', german = false} = {}) {
   if (!form || form.dataset.letter === '1') return false;
@@ -910,7 +914,7 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
     const limit = (bar ? bar.getBoundingClientRect().top : innerHeight - 96) - 12;
     const stage = host.querySelector('.ys-stage'), sr = stage?.getBoundingClientRect(), floor = sr && sr.height && getComputedStyle(stage).position === 'sticky' ? sr.height + 8 : 8;
     // Aim for the consent line, limited by the field and the sticky poster.
-    const last = $('mailconsenttext') || $('mailremind') || send;
+    const last = $('mailmore') || $('mailconsenttext') || $('mailremind') || send;
     const f = field.getBoundingClientRect(), b = last.getBoundingClientRect();
     // The poster leaves with its sticky container. A field below that container cannot slide underneath it.
     const wrap = stage?.closest('.bw-flow');

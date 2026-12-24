@@ -165,6 +165,11 @@ h2>.sk-heading{width:55%}
 .ys-mail-status[data-kind=ok]{color:var(--leaf);background:#eaf3e4}
 .ys-mail-status[data-kind=error]{color:#632d1b;background:#fbeee8}
 .ys-mail .ys-mail-consent{margin-top:10px;font-size:13px;color:var(--muted);text-wrap:balance}
+/* 24 Dec 2026: the letter's small print is one short line; a tap opens the full sentence */
+.ys-mail-more{margin-top:4px;border:0}
+.ys-mail-more>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font:400 13px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--muted)}
+.ys-mail-more>summary:after{position:static;flex:none;font:20px/1 sans-serif;color:var(--green)}
+.ys-mail .ys-mail-more>.ys-mail-consent{margin-top:2px}
 /* "Send this to someone who lived here" (25 Nov 2026): a secondary outline action between the Add to cart button and the mail box. Same 7 % inset as .ys-quick on a phone. */
 .ys-share{display:grid;gap:8px;margin-top:12px;text-align:left}
 .ys-share[hidden]{display:none}
