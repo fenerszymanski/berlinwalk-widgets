@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:30:41.135Z",
+  "updatedAt": "2026-12-24T04:33:20.981Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
   "totalPosts": 511,
@@ -67,23 +67,6 @@
     },
     "secondary": [
       {
-        "title": "Shows in Berlin: Which Evening Works If You Don't Speak German",
-        "slug": "shows-in-berlin",
-        "path": "/post/shows-in-berlin",
-        "url": "https://www.berlinwalk.com/post/shows-in-berlin",
-        "excerpt": "Friedrichstadt-Palast, the Chamäleon, Wintergarten or a cabaret tent? Which shows in Berlin need no German, what they cost, which nights they play, and where Blue Man Group went.",
-        "category": "Tourist Tips",
-        "categorySlug": "tourist-tips",
-        "topic": "when-to-visit",
-        "topicLabel": "Month-by-Month Berlin",
-        "readTime": "5 min read",
-        "publishedDate": "2026-12-20T10:30:52.145Z",
-        "image": "https://static.wixstatic.com/media/5a08a3_3fe0a87b1f4e42eeb68ea203593bff53~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-friedrichstadt-palast-at-night.jpg",
-        "thumb": "https://static.wixstatic.com/media/5a08a3_3fe0a87b1f4e42eeb68ea203593bff53~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-friedrichstadt-palast-at-night.jpg",
-        "alt": "The Friedrichstadt-Palast on Friedrichstraße at blue hour, its facade of violet lit arches and the glowing name sign above the street, with light trails from passing cars.",
-        "relatedToolSlug": "berlin-show-night-finder"
-      },
-      {
         "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
         "slug": "christmas-in-berlin-what-is-open",
         "path": "/post/christmas-in-berlin-what-is-open",
@@ -99,6 +82,23 @@
         "thumb": "https://static.wixstatic.com/media/5a08a3_84e870aa83c842e3b36932d48ca23d17~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-gendarmenmarkt-christmas-market-dusk.jpg",
         "alt": "The lit Christmas tree and the domed tower of the cathedral on Gendarmenmarkt against a violet evening sky",
         "relatedToolSlug": "berlin-christmas-opening-chart"
+      },
+      {
+        "title": "Shows in Berlin: Which Evening Works If You Don't Speak German",
+        "slug": "shows-in-berlin",
+        "path": "/post/shows-in-berlin",
+        "url": "https://www.berlinwalk.com/post/shows-in-berlin",
+        "excerpt": "Friedrichstadt-Palast, the Chamäleon, Wintergarten or a cabaret tent? Which shows in Berlin need no German, what they cost, which nights they play, and where Blue Man Group went.",
+        "category": "Tourist Tips",
+        "categorySlug": "tourist-tips",
+        "topic": "when-to-visit",
+        "topicLabel": "Month-by-Month Berlin",
+        "readTime": "5 min read",
+        "publishedDate": "2026-12-20T10:30:52.145Z",
+        "image": "https://static.wixstatic.com/media/5a08a3_3fe0a87b1f4e42eeb68ea203593bff53~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-friedrichstadt-palast-at-night.jpg",
+        "thumb": "https://static.wixstatic.com/media/5a08a3_3fe0a87b1f4e42eeb68ea203593bff53~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-friedrichstadt-palast-at-night.jpg",
+        "alt": "The Friedrichstadt-Palast on Friedrichstraße at blue hour, its facade of violet lit arches and the glowing name sign above the street, with light trails from passing cars.",
+        "relatedToolSlug": "berlin-show-night-finder"
       },
       {
         "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
