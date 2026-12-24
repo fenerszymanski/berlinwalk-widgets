@@ -1,7 +1,7 @@
 {
-  "source": "GKV-Spitzenverband Krankenkassenliste of 14 September 2026 (every statutory fund, its Zusatzbeitragssatz and the states it is open in). Rates and ceilings: GKV-Spitzenverband factsheet Rechengroessen und Grenzwerte im Versicherungs- und Beitragsrecht fuer das Jahr 2026, 26 November 2025.",
+  "source": "GKV-Spitzenverband Krankenkassenliste of 24 December 2026 (every statutory fund, its Zusatzbeitragssatz and the states it is open in). 2026 rates and ceilings: GKV-Spitzenverband Rechengroessen 2026; 2027 ceilings from Sozialversicherungsrechengroessen-Verordnung 2027 (BGBl. 2026 I Nr. 387).",
   "sourceUrl": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-  "checkedOn": "2026-09-14",
+  "checkedOn": "2026-12-24",
   "rates": {
     "generalPercent": 14.6,
     "reducedPercent": 14,
@@ -12,20 +12,26 @@
     "ceilingYearly": 69750,
     "studentBase": 855,
     "studentHealthMonthly": 87.38,
-    "voluntaryMinBase": 1318.33
+    "voluntaryMinBase": 1318.33,
+    "ceilingMonthly2027": 6375,
+    "ceilingYearly2027": 76500,
+    "voluntaryMinBase2027": 1376.67,
+    "careChildlessExtraPercent2027": 0.9
   },
   "funds": [
     {
       "name": "BKK firmus",
       "rate": 2.18,
       "reach": "regional",
-      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt"
+      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt",
+      "rate2027": 2.48
     },
     {
       "name": "TUI BKK",
       "rate": 2.5,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 2.7
     },
     {
       "name": "Handelskrankenkasse (hkk)",
@@ -49,19 +55,14 @@
       "name": "WMF BKK",
       "rate": 2.85,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.25
     },
     {
       "name": "HEK - Hanseatische Krankenkasse",
       "rate": 2.89,
       "reach": "nationwide",
       "openIn": "bundesweit"
-    },
-    {
-      "name": "SKD BKK",
-      "rate": 2.98,
-      "reach": "regional",
-      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Saarland, Sachsen, Schleswig-Holstein Sozialversicherung für Landwirtschaft, Forsten und Gartenbau (SVLFG)"
     },
     {
       "name": "BKK Freudenberg",
@@ -145,7 +146,7 @@
       "name": "AOK Nordost - Die Gesundheitskasse",
       "rate": 3.5,
       "reach": "regional",
-      "openIn": "Berlin, Brandenburg, Mecklenburg-Vorpommern AOK NordWest -Die Gesundheitskasse"
+      "openIn": "Berlin, Brandenburg, Mecklenburg-Vorpommern"
     },
     {
       "name": "BKK mkk - meine krankenkasse",
@@ -163,22 +164,31 @@
       "name": "BAHN-BKK",
       "rate": 3.65,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.1
+    },
+    {
+      "name": "SKD BKK",
+      "rate": 3.65,
+      "reach": "regional",
+      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Saarland, Sachsen, Schleswig-Holstein"
     },
     {
       "name": "BIG direkt gesund",
       "rate": 3.69,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.39
     },
     {
       "name": "Pronova BKK",
       "rate": 3.7,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.6
     },
     {
-      "name": "KKH Kaufmännische Krankenkasse",
+      "name": "Kaufmännische Krankenkasse - KKH",
       "rate": 3.78,
       "reach": "nationwide",
       "openIn": "bundesweit"
@@ -193,7 +203,8 @@
       "name": "vivida bkk",
       "rate": 3.79,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.59
     },
     {
       "name": "BKK Diakonie",
@@ -205,7 +216,8 @@
       "name": "Siemens-Betriebskrankenkasse (SBK)",
       "rate": 3.8,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.29
     },
     {
       "name": "IKK classic",
@@ -217,25 +229,29 @@
       "name": "mhplus Betriebskrankenkasse",
       "rate": 3.86,
       "reach": "regional",
-      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Schleswig-Holstein, Thüringen"
+      "openIn": "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Schleswig-Holstein, Thüringen",
+      "rate2027": 3.54
     },
     {
       "name": "Betriebskrankenkasse Mobil",
       "rate": 3.89,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.69
     },
     {
       "name": "BKK VerbundPlus",
       "rate": 3.89,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.59
     },
     {
       "name": "BKK Pfalz",
       "rate": 3.9,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "until": "2026-12-31"
     },
     {
       "name": "Heimat Krankenkasse",
@@ -247,13 +263,15 @@
       "name": "SECURVITA BKK",
       "rate": 3.9,
       "reach": "regional",
-      "openIn": "Baden-Württemberg, Bayern, Berlin, Brandenburg, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen"
+      "openIn": "Baden-Württemberg, Bayern, Berlin, Brandenburg, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen",
+      "open2027": true
     },
     {
       "name": "energie-Betriebskrankenkasse",
       "rate": 3.98,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.64
     },
     {
       "name": "BKK WIRTSCHAFT UND FINANZEN",
@@ -265,7 +283,8 @@
       "name": "VIACTIV Krankenkasse",
       "rate": 4.19,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.89
     },
     {
       "name": "IKK - Die Innovationskasse",
@@ -277,19 +296,16 @@
       "name": "KNAPPSCHAFT",
       "rate": 4.3,
       "reach": "nationwide",
-      "openIn": "bundesweit"
-    },
-    {
-      "name": "INNUNGSKRANKENKASSE BRANDENBURG UND BERLIN",
-      "rate": 4.35,
-      "reach": "regional",
-      "openIn": "Berlin, Brandenburg"
+      "openIn": "bundesweit",
+      "rate2027": 3.5
     },
     {
       "name": "BKK24",
       "rate": 4.39,
       "reach": "nationwide",
-      "openIn": "bundesweit"
+      "openIn": "bundesweit",
+      "rate2027": 3.84
     }
-  ]
+  ],
+  "source2027": "Rates from 1 January 2027 as announced by the funds, read on 24 December 2026 from three comparison tables that agree (krankenkassen.de, krankenkasseninfo.de, zusatzbeitrag.net). BKK Pfalz merges into mkk on 1 January 2027. SECURVITA had not announced its 2027 rate."
 }

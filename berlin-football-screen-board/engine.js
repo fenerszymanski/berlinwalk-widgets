@@ -132,14 +132,14 @@
     if (validHttps(value)) return true;
     return venue.id === 'fc-magnet'
       && venue.venueStatus === 'STALE_UNKNOWN'
-      && /^http:\/\/fcmagnetbar\.de\/demnaechst$/.test(value);
+      && /^http:\/\/fcmagnetbar\.de\/$/.test(value);
   }
 
   function validateData(data) {
     var errors = [];
     if (!data || typeof data !== 'object') return ['Data must be an object.'];
-    if (!data.meta || data.meta.checkedAt !== '2026-08-27') {
-      errors = validationError(errors, 'meta.checkedAt must be 2026-08-27.');
+    if (!data.meta || data.meta.checkedAt !== '2026-12-24') {
+      errors = validationError(errors, 'meta.checkedAt must be 2026-12-24.');
     }
     if (!Array.isArray(data.competitions) || data.competitions.length !== 5) {
       errors = validationError(errors, 'Exactly five competition columns are required.');
@@ -162,7 +162,7 @@
 
     (data.venues || []).forEach(function (venue) {
       if (!venue.id || !venue.name) errors = validationError(errors, 'Every venue needs an ID and name.');
-      if (venue.checkedAt !== '2026-08-27') {
+      if (venue.checkedAt !== '2026-12-24') {
         errors = validationError(errors, venue.id + ' has the wrong checkedAt date.');
       }
       if (!validOfficialLink(venue.officialUrl, venue) || !validOfficialLink(venue.programmeUrl, venue)) {

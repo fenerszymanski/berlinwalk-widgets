@@ -195,7 +195,7 @@
         <button type="button" class="kr-chip" data-budget="full" aria-pressed="false">Full water day</button>
       </div>
       <div class="kr-toggles">
-        <label class="kr-toggle" id="kr-palace-wrap"><input type="checkbox" id="kr-palace"> Go inside Schloss Köpenick (+1 h, closed Mon &amp; Tue)</label>
+        <label class="kr-toggle" id="kr-palace-wrap"><input type="checkbox" id="kr-palace"> Go inside Schloss Köpenick (+1 h, closed Mon &amp; Tue, also Wed from Oct to Mar)</label>
         <label class="kr-toggle" id="kr-turm-wrap"><input type="checkbox" id="kr-turm"> Add the Müggelturm forest climb (+1.5 h)</label>
       </div>
     </div>
@@ -204,7 +204,7 @@
     <div class="kr-total"><span id="kr-total-text"></span><span class="kr-fit" id="kr-fit"></span></div>
     <ol class="kr-legs" id="kr-legs"></ol>
     <div class="kr-foot">
-      One normal Berlin AB ticket covers everything here: the S3, buses, trams and even the little F12 ferry across the Dahme. Schloss Köpenick interior: 8 euros, summer Wed-Fri 11:00-17:00 and Sat-Sun 11:00-18:00. Müggelturm: 6 euros, short opening hours, check before you hike.
+      A 24-hour Berlin AB ticket covers everything here: the S3, buses, trams and even the little F12 ferry across the Dahme. Schloss Köpenick interior: 8 euros, Apr-Sep Wed-Fri 11:00-17:00 and Sat-Sun 11:00-18:00, Oct-Mar Thu-Sun 11:00-17:00. Müggelturm: 6 euros, short opening hours, check before you hike.
     </div>
   </div>
 
@@ -216,7 +216,7 @@
       schlossplatz: { name: 'Schloßplatz bus and tram stop', lat: 52.44421, lon: 13.57574, text: 'Bus 164 drops you at the edge of the old town island. From here everything is 2 to 5 minutes on foot.' },
       rathaus: { name: 'Rathaus Köpenick', lat: 52.44542, lon: 13.57523, text: 'The brick town hall a fake captain robbed in 1906. The bronze captain waits on the steps, and the memorial plaque is right by the entrance.' },
       luisenhain: { name: 'Luisenhain waterfront', lat: 52.44601, lon: 13.57371, text: 'A small riverside park on the Dahme behind the town hall. Watch the boats, then follow the water south towards the palace.' },
-      schloss: { name: 'Schloss Köpenick', lat: 52.44386, lon: 13.57273, text: 'A Dutch Baroque palace from the 1680s on its own island. The garden is free; inside is the Kunstgewerbemuseum for 8 euros, closed Monday and Tuesday.' },
+      schloss: { name: 'Schloss Köpenick', lat: 52.44386, lon: 13.57273, text: 'A Dutch Baroque palace from the 1680s on its own island. The garden is free; inside is the Kunstgewerbemuseum for 8 euros, closed Monday and Tuesday and also Wednesday from October to March.' },
       kietz: { name: 'The Kietz', lat: 52.44260, lon: 13.57683, text: 'The old fishermen’s lane, a quiet row of low houses that feels like a Brandenburg village inside Berlin. Walk it slowly, it is short.' },
       wenden: { name: 'Wendenschloß pier (F12)', lat: 52.41850, lon: 13.58600, text: 'Take tram 68 to its leafy Wendenschloß end and walk a few minutes to the little pier. The F12 ferry is a regular BVG line.' },
       gruenau: { name: 'Grünau pier (F12)', lat: 52.41702, lon: 13.58149, text: 'Two minutes across the Dahme and you are in Grünau, on the old rowing-regatta bank. Tram 68 from Wassersportallee takes you back to the old town.' },
@@ -233,7 +233,7 @@
       { mode: 'visit', min: 15, from: null, to: 'luisenhain', tier: 1, title: 'Dahme waterfront pause', text: 'Boats, benches and both church towers over the water.' },
       { mode: 'walk', min: 8, from: 'luisenhain', to: 'schloss', tier: 1, title: 'Walk to the palace island', text: 'Over the little bridge onto the Schlossinsel.' },
       { mode: 'visit', min: 30, from: null, to: 'schloss', tier: 1, title: 'Palace island and free garden', text: 'Circle the Baroque palace and the lawns by the water.' },
-      { mode: 'visit', min: 60, from: null, to: 'schloss', tier: 1, optional: 'palace', title: 'Inside: Kunstgewerbemuseum', text: 'Renaissance and Baroque rooms, 8 euros, closed Mon and Tue.' },
+      { mode: 'visit', min: 60, from: null, to: 'schloss', tier: 1, optional: 'palace', title: 'Inside: Kunstgewerbemuseum', text: 'Renaissance and Baroque rooms, 8 euros, closed Mon and Tue, also Wed from Oct to Mar.' },
       { mode: 'walk', min: 7, from: 'schloss', to: 'kietz', tier: 1, title: 'Walk to the Kietz', text: 'Cross Müggelheimer Straße into the fishermen’s lane.' },
       { mode: 'visit', min: 15, from: null, to: 'kietz', tier: 1, title: 'The Kietz lane', text: 'Low houses, roses, river ends of the gardens.' },
       { mode: 'tram', min: 12, from: 'kietz', to: 'wenden', tier: 2, title: 'Tram 68 to Wendenschloß', text: 'From Schloßplatz through the villa streets to the tram’s end.' },

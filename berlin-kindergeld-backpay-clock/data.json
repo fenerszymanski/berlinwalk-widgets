@@ -2,7 +2,7 @@
   "meta": {
     "slug": "berlin-kindergeld-backpay-clock",
     "title": "Berlin Kindergeld Back-Pay Clock",
-    "checkedOn": "2026-09-23",
+    "checkedOn": "24 December 2026",
     "windowMonths": 6,
     "maxYearsBack": 6
   },
@@ -20,7 +20,7 @@
       "label": "German, EU, EEA or Swiss citizen",
       "verdict": "clear",
       "headline": "No permit test applies to you.",
-      "detail": "Living in Germany is enough under section 62 (1) of the Income Tax Act. If you work here while your children live in another EU country, you can still claim, and the other country's family benefit is set against it."
+      "detail": "German citizens qualify by living in Germany under section 62 (1) of the Income Tax Act. Other EU or EEA citizens need income from work in Germany during their first three months here. After that, they must meet EU freedom of movement rules. Looking for work alone is not enough. If you work here while your children live in another EU country, you can still claim, and the other country's family benefit is set against it."
     },
     {
       "id": "settled",
@@ -41,7 +41,7 @@
       "label": "Study, training, au pair, voluntary service or job-seeking permit",
       "verdict": "conditional",
       "headline": "The permit alone does not do it.",
-      "detail": "Permits under sections 16b, 16d, 16e, 19c, 19e, 20 and 20a (5) of the Residence Act are named as exceptions. You still qualify if you are actually employed or self-employed, on Elternzeit, or drawing benefits under Book III of the Social Code."
+      "detail": "Permits for an EU internship (section 16e), au pair or seasonal work (19c (1)), European voluntary service (19e) and a first Chancenkarte (20a (5) sentence 1) do not qualify. Permits for study (16b), recognition of qualifications (16d), job search (20) and a follow-up Chancenkarte (20a (5) sentence 2) qualify only while you have a job, are on Elternzeit or get benefits under Book III, for example unemployment benefit."
     },
     {
       "id": "humanitarian",

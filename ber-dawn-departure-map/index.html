@@ -40,6 +40,9 @@
   #ddMap .dot.sel { stroke: #FFE600; stroke-width: 3; }
   #ddMap .tag { font-weight: 800; fill: #fff; paint-order: stroke; stroke: #0b141c; stroke-width: 3px; pointer-events: none; font-variant-numeric: tabular-nums; }
   #ddMap .tag.sm { font-weight: 600; fill: #b9c6cf; }
+  #ddMap .tag.sel-tm { fill: #FFE600; }
+  #ddMap .tag.sel-nm { font-weight: 700; fill: #ffffff; }
+  #ddMap .sel-pill { fill: #0b141c; fill-opacity: .92; stroke: #FFE600; stroke-width: 1.25; pointer-events: none; }
   #ddMap .ber { fill: #FFE600; stroke: #0b141c; stroke-width: 2; }
   #ddMap .berl { font-weight: 800; fill: #FFE600; paint-order: stroke; stroke: #0b141c; stroke-width: 3px; }
   .dd-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #b9c6cf; padding: 10px 16px 0; }
@@ -152,7 +155,7 @@
     svg.innerHTML = '';
     var fs = W < 480 ? 11 : 12;
     DATA.outline.forEach(function (r) { el('path', { d: pathD(r) + 'Z', 'class': 'city' }, svg); });
-    var gG = el('g', {}, svg), gP = el('g', {}, svg), gD = el('g', {}, svg);
+    var gG = el('g', {}, svg), gP = el('g', {}, svg), gD = el('g', {}, svg), gL = el('g', {}, svg), gSel = el('g', {}, svg);
     DATA.origins.forEach(function (o) {
       var j = pickJourney(o, s.day, s.target);
       if (j) j.legs.forEach(function (l) { el('path', { d: pathD(DATA.paths[l.k]), 'class': 'ghost' }, gG); });
@@ -165,30 +168,93 @@
     var t = Math.min((W - 14 - c[0]) / dx, (H - 14 - c[1]) / dy), e = [c[0] + dx * t, c[1] + dy * t];
     var ang = Math.atan2(dy, dx) * 180 / Math.PI;
     el('path', { d: 'M-9 -7 L9 0 L-9 7 Z', transform: 'translate(' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + ') rotate(' + ang.toFixed(1) + ')', 'class': 'ber' }, gD);
-    var bl = el('text', { x: e[0] - 14, y: e[1] - 12, 'class': 'berl', 'text-anchor': 'end', 'font-size': fs }, gD); bl.textContent = 'to BER Airport';
+    var bl = el('text', { x: e[0] - 14, y: e[1] - 12, 'class': 'berl', 'text-anchor': 'end', 'font-size': fs }, gL); bl.textContent = 'to BER Airport';
     var boxes = [[e[0] - 14 - 170, e[1] - 26, 170, 18]];
+    function overlapArea(r, q) {
+      var ox2 = Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0]);
+      var oy2 = Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1]);
+      return ox2 > 0 && oy2 > 0 ? ox2 * oy2 : 0;
+    }
     function hit(r) { for (var i = 0; i < boxes.length; i++) { var q = boxes[i]; if (r[0] < q[0] + q[2] && r[0] + r[2] > q[0] && r[1] < q[1] + q[3] && r[1] + r[3] > q[1]) return true; } return r[0] < 2 || r[0] + r[2] > W - 2 || r[1] < 2 || r[1] + r[3] > H - 2; }
     var pts = DATA.origins.map(function (o) { return { o: o, p: px(o.lat, o.lon), j: pickJourney(o, s.day, s.target) }; });
     pts.forEach(function (q) { boxes.push([q.p[0] - 9, q.p[1] - 9, 18, 18]); });
-    // selected first so its label always gets the best spot
-    pts.sort(function (a, b) { return (b.o.id === sel) - (a.o.id === sel); });
+    // draw non-selected dots first and selected dot last so it always sits cleanly on top
     pts.forEach(function (q) {
+      if (q.o.id === sel) return;
       var o = q.o, p = q.p, j = q.j, k = kind(j);
-      var cc = el('circle', { cx: p[0], cy: p[1], r: o.id === sel ? 9 : 7, fill: COL[k], 'class': 'dot' + (o.id === sel ? ' sel' : ''), tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
+      var cc = el('circle', { cx: p[0], cy: p[1], r: 7, fill: COL[k], 'class': 'dot', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
       cc.addEventListener('click', function () { sel = o.id; render(); });
       cc.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel = o.id; render(); } });
+    });
+    // selected first for label placement so its full name and time always get the best clear spot
+    pts.sort(function (a, b) { return (b.o.id === sel) - (a.o.id === sel); });
+    pts.forEach(function (q) {
+      var o = q.o, p = q.p, j = q.j, k = kind(j), isSel = o.id === sel;
+      if (isSel) {
+        var sc = el('circle', { cx: p[0], cy: p[1], r: 9, fill: COL[k], 'class': 'dot sel', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
+        sc.addEventListener('click', function () { sel = o.id; render(); });
+        sc.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel = o.id; render(); } });
+      }
       var tm = j ? j.d : '--:--', nm = o.name;
-      var wT = tm.length * fs * 0.62, wN = nm.length * (fs - 1.5) * 0.56, wB = Math.max(wT, wN), hB = fs * 2 + 2;
-      var cand = [[p[0] + 11, p[1] - fs + 2, 'start'], [p[0] - 11 - wB, p[1] - fs + 2, 'end'], [p[0] - wB / 2, p[1] - 12 - hB, 'middle'], [p[0] - wB / 2, p[1] + 12, 'middle']];
+      var wT = tm.length * fs * 0.62, wN = nm.length * (fs - 1.5) * 0.60, wB = Math.max(wT, wN) + (isSel ? 10 : 0), hB = fs * 2 + (isSel ? 7 : 2);
+      var cand = [
+        [p[0] + 12, p[1] - hB / 2, 'start'],
+        [p[0] - 12 - wB, p[1] - hB / 2, 'end'],
+        [p[0] - wB / 2, p[1] - 13 - hB, 'middle'],
+        [p[0] - wB / 2, p[1] + 13, 'middle']
+      ];
       var pick = null, two = true;
       for (var i = 0; i < cand.length && !pick; i++) { var r = [cand[i][0], cand[i][1], wB, hB]; if (!hit(r)) pick = cand[i]; }
-      if (!pick) { two = false; var cand1 = [[p[0] + 11, p[1] - fs / 2 - 2, 'start'], [p[0] - 11 - wT, p[1] - fs / 2 - 2, 'end'], [p[0] - wT / 2, p[1] - 12 - fs, 'middle'], [p[0] - wT / 2, p[1] + 11, 'middle']];
-        for (var i2 = 0; i2 < cand1.length && !pick; i2++) { var r2 = [cand1[i2][0], cand1[i2][1], wT, fs + 2]; if (!hit(r2)) pick = cand1[i2]; } }
+      if (isSel && !pick) {
+        // Always show both time and station name for the selected station, even in crowded central Berlin.
+        // Try 8 directions around the dot clamped inside the frame and choose the spot with minimal overlap.
+        var selCand = cand.concat([
+          [p[0] + 10, p[1] - 12 - hB, 'start'],
+          [p[0] - 10 - wB, p[1] - 12 - hB, 'end'],
+          [p[0] + 10, p[1] + 12, 'start'],
+          [p[0] - 10 - wB, p[1] + 12, 'end']
+        ]);
+        var ownDot = [p[0] - 11, p[1] - 11, 22, 22];
+        var bestScore = Infinity;
+        for (var j2 = 0; j2 < selCand.length; j2++) {
+          var cx0 = Math.max(4, Math.min(W - wB - 4, selCand[j2][0]));
+          var cy0 = Math.max(4, Math.min(H - hB - 4, selCand[j2][1]));
+          var sr = [cx0, cy0, wB, hB];
+          var score = overlapArea(sr, ownDot) * 100;
+          for (var b2 = 0; b2 < boxes.length; b2++) score += overlapArea(sr, boxes[b2]);
+          if (score < bestScore) { bestScore = score; pick = [cx0, cy0, 'middle']; }
+        }
+      } else if (!pick) {
+        two = false;
+        var cand1 = [[p[0] + 11, p[1] - fs / 2 - 2, 'start'], [p[0] - 11 - wT, p[1] - fs / 2 - 2, 'end'], [p[0] - wT / 2, p[1] - 12 - fs, 'middle'], [p[0] - wT / 2, p[1] + 11, 'middle']];
+        for (var i2 = 0; i2 < cand1.length && !pick; i2++) { var r2 = [cand1[i2][0], cand1[i2][1], wT, fs + 2]; if (!hit(r2)) pick = cand1[i2]; }
+      }
       if (!pick) return;
-      var w0 = two ? wB : wT, x = pick[2] === 'start' ? pick[0] : pick[2] === 'end' ? pick[0] + w0 : pick[0] + w0 / 2;
-      boxes.push([pick[0], pick[1], w0, two ? hB : fs + 2]);
-      var t1 = el('text', { x: x, y: pick[1] + fs, 'class': 'tag', 'text-anchor': pick[2], 'font-size': fs }, gD); t1.textContent = tm;
-      if (two) { var t2 = el('text', { x: x, y: pick[1] + fs * 2, 'class': 'tag sm', 'text-anchor': pick[2], 'font-size': fs - 1.5 }, gD); t2.textContent = nm; }
+      if (isSel) {
+        var tx = pick[0] + wB / 2;
+        var t1s = el('text', { x: tx, y: pick[1] + fs + 1, 'class': 'tag sel-tm', 'text-anchor': 'middle', 'font-size': fs }, gSel); t1s.textContent = tm;
+        var t2s = el('text', { x: tx, y: pick[1] + fs * 2 + 1, 'class': 'tag sel-nm', 'text-anchor': 'middle', 'font-size': fs - 1.5 }, gSel); t2s.textContent = nm;
+        var bb1 = t1s.getBBox(), bb2 = t2s.getBBox();
+        var bx = Math.min(bb1.x, bb2.x) - 5, by = Math.min(bb1.y, bb2.y) - 2;
+        var bw = Math.max(bb1.x + bb1.width, bb2.x + bb2.width) - bx + 5;
+        var bh = Math.max(bb1.y + bb1.height, bb2.y + bb2.height) - by + 3;
+        var shiftX = 0, shiftY = 0;
+        if (bx < 3) shiftX = 3 - bx;
+        else if (bx + bw > W - 3) shiftX = (W - 3) - (bx + bw);
+        if (by < 3) shiftY = 3 - by;
+        else if (by + bh > H - 3) shiftY = (H - 3) - (by + bh);
+        if (shiftX || shiftY) {
+          gSel.setAttribute('transform', 'translate(' + shiftX.toFixed(1) + ' ' + shiftY.toFixed(1) + ')');
+        }
+        var pill = el('rect', { x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: 5, 'class': 'sel-pill' });
+        gSel.insertBefore(pill, t1s);
+        boxes.push([bx + shiftX - 2, by + shiftY - 2, bw + 4, bh + 4]);
+      } else {
+        var w0 = two ? wB : wT, x = pick[2] === 'start' ? pick[0] : pick[2] === 'end' ? pick[0] + w0 : pick[0] + w0 / 2;
+        boxes.push([pick[0], pick[1], w0, two ? hB : fs + 2]);
+        var t1 = el('text', { x: x, y: pick[1] + fs, 'class': 'tag', 'text-anchor': pick[2], 'font-size': fs }, gL); t1.textContent = tm;
+        if (two) { var t2 = el('text', { x: x, y: pick[1] + fs * 2, 'class': 'tag sm', 'text-anchor': pick[2], 'font-size': fs - 1.5 }, gL); t2.textContent = nm; }
+      }
     });
   }
 
@@ -250,7 +316,7 @@
 
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
-    $('ddFoot').textContent = 'Planned times from the VBB timetable for a typical weekday (Wed 28 Oct 2026) and a weekend morning (Sat 31 Oct 2026), checked on 21 October 2026. Night works can change a route at short notice, so check the BVG or VBB app the evening before you fly. Taxi estimate: berlin.de, about 58 euros from Alexanderplatz and 63 euros from Zoo.';
+    $('ddFoot').textContent = 'Planned times from the VBB timetable valid from 13 December 2026, using a normal weekday (Wed 27 Jan 2027) and a weekend morning (Sat 30 Jan 2027), checked on 24 December 2026. Night works can change a route at short notice, so check the BVG or VBB app the evening before you fly. Taxi estimate: berlin.de, about 58 euros from Alexanderplatz and 63 euros from Zoo.';
     render();
     $('ddRange').addEventListener('input', render);
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 150); });

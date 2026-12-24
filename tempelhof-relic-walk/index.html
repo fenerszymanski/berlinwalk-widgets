@@ -69,14 +69,14 @@
 <body>
 <div class="rw" id="rw">
   <div class="rw-head">
-    <span class="rw-kick">Tempelhofer Feld · winter walk</span>
+    <span class="rw-kick">Tempelhofer Feld · relic walk</span>
     <h1>Tempelhof Relic Walk</h1>
-    <p>Tap the gate you come in by on the map, then mark on the daylight bar when you arrive and when you want to be out. I draw a loop on the real field plan that reaches as many airport relics as fit, and end it at a gate you can still leave through after the 17:00 closing.</p>
+    <p>Tap the gate you come in by on the map, then mark on the daylight bar when you arrive and when you want to be out. I draw a loop on the real field plan that reaches as many airport relics as fit, and end it at a gate you can still leave through after closing.</p>
   </div>
   <div class="rw-day">
     <h2 id="dayTitle">Your time on the field: <span id="dayOut">13:30 to 15:00</span></h2>
     <svg class="day" id="day" viewBox="0 0 600 92" role="group" aria-labelledby="dayTitle"></svg>
-    <p class="hint">Tap the bar or drag the two handles to set when you come in and when you want to be out. Grey is after sunset; the gates shut at 17:00.</p>
+    <p class="hint" id="dayHint">Tap the bar or drag the two handles to set when you come in and when you want to be out. Grey is after sunset; opening hours vary by month.</p>
   </div>
   <div class="rw-main">
     <div class="mapbox">
@@ -119,7 +119,9 @@ const RELICS = [
   { name: 'Weather station south', lat: 52.4675, lon: 13.40191, text: 'A Deutscher Wetterdienst site with records from 1948.' }
 ];
 const LAT0 = 52.4835, LON0 = 13.3855, KX = 111320 * Math.cos(52.474 * Math.PI / 180), KY = 111320, S = 600 / 2440;
-const SPEED = 75, DWELL = 4, DETOUR = 1.15, SUNSET = 955, CLOSE = 1020;
+const HOURS = [[450,1020,980],[420,1080,1035],[360,1140,1090],[360,1230,1205],[360,1290,1245],[360,1380,1290],[360,1380,1275],[360,1350,1225],[390,1290,1160],[420,1140,1090],[420,1080,975],[450,1020,955]];
+const _now = new Date(), _mo = _now.getMonth(), _h = (_mo === 4 && _now.getDate() > 15) ? [360,1320,1270] : HOURS[_mo];
+const SPEED = 75, DWELL = 4, DETOUR = 1.15, OPEN = _h[0], CLOSE = _h[1], SUNSET = _h[2];
 const px = (lat, lon) => [((lon - LON0) * KX * S), ((LAT0 - lat) * KY * S)];
 const metres = (a, b) => Math.hypot((a.lon - b.lon) * KX, (a.lat - b.lat) * KY) * DETOUR;
 const walk = (a, b) => metres(a, b) / SPEED;
@@ -156,7 +158,7 @@ function plan(gate, budget) {
   return { route, exit, minutes: t, dist, left };
 }
 
-const DAY0 = 450, DAY1 = 1020, DX0 = 24, DX1 = 576;
+const DAY0 = OPEN, DAY1 = CLOSE, DX0 = 24, DX1 = 576;
 const tx = (m) => DX0 + (m - DAY0) / (DAY1 - DAY0) * (DX1 - DX0);
 const tm = (x) => Math.round((DAY0 + (x - DX0) / (DX1 - DX0) * (DAY1 - DAY0)) / 15) * 15;
 const clampT = (m) => Math.max(DAY0, Math.min(DAY1, m));
@@ -168,13 +170,14 @@ function drawDay() {
   dEl('rect', { x: DX0, y: 34, width: DX1 - DX0, height: 18, rx: 9, fill: '#FFF3A6' });
   dEl('rect', { x: tx(SUNSET), y: 34, width: DX1 - tx(SUNSET), height: 18, fill: '#9aa3a0' });
   dEl('rect', { x: tx(tIn), y: 34, width: Math.max(2, tx(tOut) - tx(tIn)), height: 18, fill: '#1B5E20', opacity: 0.85 });
-  for (let h = 8; h <= 17; h++) {
+  const stepH = (DAY1 - DAY0) > 720 ? 2 : 1;
+  for (let h = Math.ceil(DAY0 / 60); h <= Math.floor(DAY1 / 60); h += stepH) {
     const x = tx(h * 60);
     dEl('line', { x1: x, x2: x, y1: 54, y2: 60, stroke: '#4b585c', 'stroke-width': 1.5 });
     const t = dEl('text', { x, y: 74, 'font-size': 11, 'font-weight': 700, fill: '#3c4a50', 'text-anchor': 'middle' }); t.textContent = h + ':00';
   }
-  const lab = dEl('text', { x: tx(SUNSET) + 4, y: 28, 'font-size': 11, 'font-weight': 700, fill: '#3c4a50' }); lab.textContent = 'sunset';
-  const cl = dEl('text', { x: DX1, y: 90, 'font-size': 11, 'font-weight': 800, fill: '#1B5E20', 'text-anchor': 'end' }); cl.textContent = 'gates shut 17:00';
+  const lab = dEl('text', { x: Math.min(tx(SUNSET) + 4, DX1 - 44), y: 28, 'font-size': 11, 'font-weight': 700, fill: '#3c4a50' }); lab.textContent = 'sunset';
+  const cl = dEl('text', { x: DX1, y: 90, 'font-size': 11, 'font-weight': 800, fill: '#1B5E20', 'text-anchor': 'end' }); cl.textContent = 'gates shut ' + hhmm(CLOSE);
   [['in', tIn], ['out', tOut]].forEach(([which, m]) => {
     const g = dEl('g', { class: 'hdl', tabindex: 0, role: 'slider', 'aria-label': which === 'in' ? 'Arrival time' : 'Leave time', 'aria-valuemin': DAY0, 'aria-valuemax': DAY1, 'aria-valuenow': m, 'aria-valuetext': hhmm(m) });
     dEl('circle', { cx: tx(m), cy: 43, r: 12, fill: '#FFE600', stroke: '#1f2a2e', 'stroke-width': 2 }, g);

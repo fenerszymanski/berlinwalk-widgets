@@ -224,7 +224,8 @@
     var line = 'The opposite wall rises to <strong>' + block.toFixed(0) + '°</strong> above the window sill, so the window keeps about <strong>' + sky + ' %</strong> of its sky arc. ';
     if (!sunsOk.length) line += 'Even in June the noon sun cannot clear that wall: daylight here is reflected light.';
     else if (sunsOk.length === 3) line += 'The noon sun clears the wall all year, if the window faces south.';
-    else line += 'The noon sun clears it from about ' + sunsOk[0].m + ' on, and only if the window faces south. In December it stays behind the wall.';
+    else if (sunsOk.length === 1) line += 'The noon sun clears it only around midsummer, and only if the window faces south. In March and December it stays behind the wall.';
+    else line += 'The noon sun clears it from spring to autumn, and only if the window faces south. In December it stays behind the wall.';
     document.getElementById('verdict').innerHTML = line;
     var box = document.getElementById('suns'); box.innerHTML = '';
     SUN.forEach(function (s) {

@@ -75,7 +75,7 @@
 <body>
 <div class="bea-head">
   <h1>Berlin Bürgeramt Errand Map</h1>
-  <p>Pick the errand you actually need. The map shows which of Berlin's 38 Bürgeramt counters take it without an appointment, and the panel shows whether there is an online door instead, what each route costs and which deadline is running.</p>
+  <p>Pick the errand you actually need. The map shows which of Berlin's 42 open Bürgerämter take it without an appointment, and the panel shows whether there is an online door instead, what each route costs and which deadline is running.</p>
 </div>
 
 <div class="bea-pick">
@@ -86,7 +86,7 @@
 <div class="bea-doors" id="beaDoors"></div>
 
 <div class="bea-map-wrap">
-  <svg id="beaSvg" viewBox="0 0 740 520" role="img" aria-label="Map of Berlin with all 38 Bürgeramt counters plotted, marked by whether the selected errand can be done there without an appointment"></svg>
+  <svg id="beaSvg" viewBox="0 0 740 520" role="img" aria-label="Map of Berlin with 42 open Bürgerämter, marked by whether the selected errand can be done there without an appointment"></svg>
   <div class="bea-legend" id="beaLegend"></div>
 </div>
 
@@ -243,14 +243,14 @@
       days.forEach(function (d) { if (o.h[d]) hrs.push(esc(en[d] + ' ' + o.h[d])); });
       html += '<div class="bea-office"><h3>' + esc(o.n) + '</h3>'
         + '<p>' + esc(o.a) + ' &middot; ' + esc(o.d) + '</p>'
-        + '<p>' + hrs.join(' &middot; ') + '</p>'
+        + '<p>' + (hrs.length ? hrs.join(' &middot; ') : 'Check service.berlin.de for current opening hours') + '</p>'
         + '<span class="bea-tag" style="background:' + (served ? '#FFE600' : '#eef0ea') + ';color:'
         + (served ? '#1B5E20' : '#6a7565') + '">'
         + (served ? 'No appointment needed here' : 'Book a slot for this errand') + '</span></div>';
     } else {
       html += '<div class="bea-hint">Tap any counter on the map to see its address, its opening hours and whether it takes this errand off the street.</div>';
     }
-    html += '<div class="bea-src">Source: Berlin ServicePortal (service.berlin.de) office and service pages, checked on 20 September 2026. Walk-in offers depend on how busy the counter is that day.</div>';
+    html += '<div class="bea-src">Source: Berlin ServicePortal (service.berlin.de) office and service pages, checked on 24 December 2026. Walk-in offers depend on how busy the counter is that day. The offices at Biesdorf-Center, Falkenhagener Feld and Schlesische Straße are closed for now. Hours can differ between Christmas and New Year.</div>';
     panelEl.innerHTML = html;
   }
 

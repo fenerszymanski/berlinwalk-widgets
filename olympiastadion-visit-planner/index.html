@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Olympiastadion Berlin: Plan Your Visit — Match Day or Open Day?</title>
+<title>Olympiastadion Berlin: Plan Your Visit. Match Day or Open Day?</title>
 <meta name="description" content="Plan a visit to Berlin's Olympiastadion. Flip between a normal open day and a Hertha home game or major event day, then pick how you want to see it: a self-guided walk-in, a guided tour, the Glockenturm bell tower, or a match. See price, time and what you actually reach." />
 <link rel="stylesheet" href="../css/brand.css" />
 <style>
@@ -169,17 +169,18 @@
 
     <div class="op__card" id="card" aria-live="polite"></div>
 
-    <p class="op__foot">Prices and hours are 2026 guidance from the official visitor centre and can change at short notice. Always check <b>olympiastadion.berlin</b> for your date before travelling out.</p>
+    <p class="op__foot">New admission and tour prices apply from 1 January 2027. Last admission is 30 minutes before closing. Always check <b>olympiastadion.berlin</b> for your date before travelling out.</p>
   </div>
 </div>
 
 <script>
 (function () {
   var HIGHLIGHT = '#2E7D32', HIGHLIGHT2 = '#3E9142';
+  var NEW_YEAR = new Date() >= new Date('2027-01-01T00:00:00+01:00');
   var modes = [
     {
-      id: 'self', icon: '🚶', name: 'Self-guided walk-in', price: '€11 · €8 reduced',
-      tag: 'The default visit', dur: '60–90 min', time: 'Open days ~11:00–18:00',
+      id: 'self', icon: '🚶', name: 'Self-guided walk-in', price: NEW_YEAR ? 'New prices since 1 January 2027 (before: €11 · €8 reduced)' : '€11 · €8 reduced until 31 December 2026, then new prices',
+      tag: 'The default visit', dur: '60–90 min', time: 'Winter: 10:00 or 11:00 to 16:00. Spring and summer: until 18:00',
       zones: ['z-bowl','z-pitch','z-gate','z-entry'],
       body: 'Buy a ticket at the visitor centre (Olympischer Platz 3) and wander the bowl on your own. You get the stands, the running track edge, the Marathon Gate with its eternal flame and the cracked 1936 Olympic bell on the ground. Info boards fill in the history.',
       addon: 'Add a multimedia guide for €4: a GPS handset that walks you round in about 75–100 minutes, in English.',
@@ -187,22 +188,22 @@
       eventNote: null
     },
     {
-      id: 'guided', icon: '🎧', name: 'Guided tour', price: '~€15+',
-      tag: 'Goes where you cannot', dur: '60–75 min', time: 'Fixed slots, book ahead',
+      id: 'guided', icon: '🎧', name: 'Guided tour', price: NEW_YEAR ? 'Highlights Tour: new prices since 1 January 2027 (before: €17 adult)' : 'Highlights Tour €17 adult until 31 December 2026, then new prices',
+      tag: 'Goes where you cannot', dur: '60–75 min', eventDur: '90 min (Match Day Tour)', time: 'Fixed slots, book ahead',
       zones: ['z-bowl','z-pitch','z-gate','z-entry'],
       body: 'A guide takes you into parts the self-guided route skips, typically the players\' tunnel, dressing rooms and VIP areas, with the full story of the 1936 Games, the Nazi architecture and the 2006 World Cup rebuild.',
-      addon: 'This is the only way in on match and event days, when the visitor centre is closed to walk-ins.',
+      addon: 'Standard Highlights Tours do not run during the summer concert season. The visitor centre is closed on match and major event days.',
       verdict: '<b>Worth it if</b> you want the pitch-level, behind-the-scenes version and do not mind fixed times.',
-      eventNote: 'On event days, guided tours are the only option and sell out. Book before you travel.'
+      eventNote: 'On Hertha home match days, only the 90-minute Match Day Tour runs before kickoff. Match tickets are sold separately. On major event days, tours usually do not run.'
     },
     {
-      id: 'tower', icon: '🔔', name: 'Glockenturm bell tower', price: 'separate ticket',
-      tag: 'The best view', dur: '30–45 min', time: 'Own opening hours',
+      id: 'tower', icon: '🔔', name: 'Glockenturm bell tower', price: 'currently closed',
+      tag: 'Closed indefinitely', dur: 'closed', time: 'Closed to visitors',
       zones: ['z-tower','z-maifeld'],
-      body: 'The bell tower stands apart from the stadium, above the Maifeld. A lift takes you up for the widest view of the whole Olympic Park, the bowl, the Waldbühne and the forests and lakes stretching west.',
-      addon: 'It has its own entrance and ticket, separate from the stadium, so treat it as a second stop, not part of the walk-in.',
-      verdict: '<b>Worth it if</b> you want the panorama and the quieter, greener side of the grounds most visitors skip.',
-      eventNote: 'The tower keeps its own hours and is usually unaffected by what is happening in the bowl. Still check before you go.'
+      body: 'The bell tower stands apart from the stadium, above the Maifeld. The viewing platform and exhibition are closed indefinitely due to renovation work in the Olympic Park.',
+      addon: 'Do not make the trip just for the viewing platform.',
+      verdict: '<b>Skip for now.</b> The tower is closed to visitors.',
+      eventNote: 'The viewing platform and exhibition are closed even when there is no stadium event.'
     },
     {
       id: 'match', icon: '⚽', name: 'See a match or concert', price: 'event ticket',
@@ -276,7 +277,7 @@
     cardEl.className = 'op__card';
     var facts = '<div class="op__facts">' +
       '<span class="op__fact">' + m.price + '</span>' +
-      '<span class="op__fact">⏱ ' + m.dur + '</span>' +
+      '<span class="op__fact">⏱ ' + (!openDay && m.eventDur ? m.eventDur : m.dur) + '</span>' +
       '<span class="op__fact">' + m.time + '</span>' +
       '</div>';
     var addon = m.addon ? '<p class="op__card-p">' + m.addon + '</p>' : '';

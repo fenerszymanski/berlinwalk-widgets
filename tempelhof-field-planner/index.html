@@ -452,7 +452,7 @@
       margin-bottom: 2px;
     }
 
-    #bw-tempelhof-planner .bw-route-step span {
+    #bw-tempelhof-planner .bw-route-step > div span {
       color: var(--bw-muted);
       display: block;
       font-size: 12.5px;
@@ -652,7 +652,7 @@
           </article>
         </div>
 
-        <p class="bw-note" id="bw-note">Field entry is free. The airport building is different: book an official guided tour if you want hangars, bunkers, roof views or interior history.</p>
+        <p class="bw-note" id="bw-note">Field entry is free. For roof views and the tower exhibition, buy a €5 day ticket at the THF Tower (Wed-Sun, closed 19 Dec 2026 to 6 Jan 2027). Book an official guided tour for hangars, bunkers and the main building interior.</p>
 
         <div class="bw-actions">
           <a class="bw-link" id="bw-map-link" href="https://www.google.com/maps/search/?api=1&query=Tempelhofer+Feld+Tempelhofer+Damm+Berlin" target="_blank" rel="noopener">Open map</a>
@@ -727,7 +727,7 @@
           imageAlt: 'The curved exterior of the former Berlin Tempelhof Airport building',
           caption: 'Use the building side when the airport story matters more than a casual park walk.',
           moments: ['memorial', 'building', 'hall'],
-          decision: 'Choose this route if you want the 20th-century building story. The field is free and open-air; the hangars, bunkers and roof context need an official guided tour.',
+          decision: 'Choose this route if you want the 20th-century building story. The field is free and open-air. Buy a day ticket at the THF Tower for roof views and the exhibition. Book an official guided tour for the hangars and bunkers.',
           steps: [
             ['Start with the Airlift Memorial', 'Use Platz der Luftbrücke so the building and memorial set the tone before you enter the field.'],
             ['Stand on the apron edge', 'Connect the curved terminal, runway and open space before reading too many plaques.'],
@@ -791,7 +791,7 @@
           items.push('Open sky is the point, but it also means sun and wind feel stronger than in a normal Berlin street.');
         }
         if (state.goal === 'history') {
-          items.push('The airport building is not just a walk-in museum. Use the official tour path for interiors.');
+          items.push('Buy a day ticket at the THF Tower for roof views and the exhibition. Book an official guided tour for the hangars and bunkers.');
         } else {
           items.push('Field entry is free, but the park still has rules for dogs, cycling, protected areas and barbecues.');
         }
@@ -868,7 +868,7 @@
           li.textContent = text;
           list.appendChild(li);
         });
-        var note = 'Field entry is free. The airport building is different: book an official guided tour if you want hangars, bunkers, roof views or interior history.';
+        var note = 'Field entry is free. For roof views and the tower exhibition, buy a €5 day ticket at the THF Tower (' + (new Date() < new Date('2027-01-07T00:00:00+01:00') ? 'Wed-Sun, closed 19 Dec 2026 to 6 Jan 2027' : 'Wed-Sun') + '). Book an official guided tour for hangars, bunkers and the main building interior.';
         if (state.goal === 'active') note = 'Cycling and skating are for paved areas. Give walkers space and do not cut through protected nature zones.';
         if (state.goal === 'soft') note = 'Barbecues are only for designated areas and rules can change in dry weather. Check the official visitor page before carrying grill gear.';
         if (state.weather === 'rain') note = 'Rain changes Tempelhof quickly. Use this as a short field look or book an indoor airport tour instead of forcing a long loop.';

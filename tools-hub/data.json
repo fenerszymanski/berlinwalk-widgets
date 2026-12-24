@@ -275,7 +275,7 @@
     {
       "slug": "vegan-berlin-locations-map",
       "title": "Vegan Berlin Interactive Map",
-      "lead": "Find the best vegan spots near your hotel with an interactive Berlin map and neighborhood guide.",
+      "lead": "A filterable Berlin map of vegan and vegan-friendly restaurants, cafes, brunch spots, fine dining, sweets, and fast food.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_0e31e49f903e4222853fde3e240c3c07~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/vegan-berlin-locations-map/",
@@ -299,7 +299,7 @@
     {
       "slug": "vegan-berlin-map",
       "title": "Vegan Berlin Top Picks",
-      "lead": "A curated list of Berlin's best plant-based restaurants, cafes, fine dining, fast food, brunch, sweets, and ice cream.",
+      "lead": "A filterable guide to Berlin's vegan and vegan-friendly restaurants, cafes, and bakeries. Find fine dining, Asian tapas, street food, and brunch spots near you.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_beda691e4a424dd3a87b2c9d7e2b0c21~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/vegan-berlin-map/",
@@ -406,7 +406,7 @@
     {
       "slug": "basketball-worldcup-venues-map",
       "title": "Women's Basketball World Cup Berlin Venues Map",
-      "lead": "Map the two Berlin arenas, nearest stations, Berlin Wall sites and the Walk of Berlin tour start for match-day planning.",
+      "lead": "Map the two Berlin arenas, nearest stations, Berlin Wall sites and the Berlin Then and Now walking tour start.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_a52c708588db4f1e8b50b0a600274b1f~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/basketball-worldcup-venues-map/",
@@ -556,7 +556,7 @@
       "slug": "berlin-deutschlandticket-checker",
       "title": "Berlin Deutschlandticket Checker",
       "seoTitle": "Berlin Deutschlandticket Checker: Should Tourists Buy It?",
-      "lead": "Check whether the 63 EUR Deutschlandticket subscription makes sense for your Berlin trip, airport rides, regional days and cancellation timing.",
+      "lead": "Check whether the Deutschlandticket subscription makes sense for your Berlin trip, airport rides, regional days and cancellation timing. It costs €66.80 a month from 1 January 2027 (€63 before).",
       "category": "Money",
       "hubCategory": "Transport",
       "type": "Calculator",
@@ -730,7 +730,7 @@
     {
       "slug": "berlin-daily-budget",
       "title": "Berlin Daily Budget Calculator",
-      "lead": "How much does a day in Berlin actually cost in 2026? Find your number in 30 seconds.",
+      "lead": "How much does a day in Berlin actually cost? Find your number in 30 seconds.",
       "category": "Money",
       "image": "https://static.wixstatic.com/media/5a08a3_cc2084d71ac1465a94131d2d7ce385a1~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-budget-table/",
@@ -909,7 +909,7 @@
     {
       "slug": "compare-berlin-months",
       "title": "Compare Berlin Months",
-      "lead": "Stuck between two months? Compare them on weather, crowds, prices, and events.",
+      "lead": "Stuck between two months? Compare them on weather, daylight, visitor numbers, holidays, and 2027 events.",
       "category": "Weather",
       "image": "https://static.wixstatic.com/media/5a08a3_1d39cd814abb4877aa46cbc1ece18838~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/month-comparison/",
@@ -982,7 +982,7 @@
     {
       "slug": "berlin-luggage-storage",
       "title": "Berlin Luggage Storage Map",
-      "lead": "Find the nearest place to drop your suitcase in Berlin: stations, the Hauptbahnhof Gepäckcenter, the airport, and app pickup zones.",
+      "lead": "Find the nearest place to drop your suitcase in Berlin: station lockers, BER Airport, and app pickup zones.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/luggage-storage-map/",
       "embedHeight": 640,
@@ -1366,7 +1366,7 @@
     {
       "slug": "gemaldegalerie-highlights-walk",
       "title": "Gemäldegalerie Highlights Walk",
-      "lead": "Berlin’s old masters gallery has 72 rooms and is usually calmer than Museum Island. Pick up to five masterpieces from a wall of real paintings, from Vermeer to Caravaggio, and get them back as one walk in room order.",
+      "lead": "Berlin’s old masters gallery has 72 rooms and usually enough space to stop and look. Pick up to five masterpieces from a wall of real paintings, including one by Caravaggio, and get them back as one walk in room order.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_c02517257f3f4c7f8f48f59ddf023d28~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/gemaldegalerie-highlights-walk/",
@@ -1398,7 +1398,7 @@
     {
       "slug": "whats-open-in-berlin-today",
       "title": "What's Open in Berlin Today",
-      "lead": "Live daily check: today's date, public holidays, what's open and closed across Berlin — supermarkets, museums, transport, banks.",
+      "lead": "Live daily check: today's date, public holidays and what's open or closed across Berlin: supermarkets, museums, transport, banks and Spätis.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_3d550b710c754ec185c975dbcb1465f3~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-today/",
@@ -1482,7 +1482,7 @@
     {
       "slug": "berlin-first-day-planner",
       "title": "Berlin First-Day Planner",
-      "lead": "Arriving in Berlin today? Build a realistic first-day plan with weather, transport, what is open, and the Walk of Berlin tour.",
+      "lead": "Arriving in Berlin today? Build a realistic first-day plan with weather, transport, what is open, and my Walk of Berlin tour.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_592aa7ec14f543708051cd10faf55a0a~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-first-day-planner/",
@@ -1666,7 +1666,7 @@
     {
       "slug": "berlin-pools",
       "title": "Berlin Swimming Pools Map",
-      "lead": "Find the right Berlin pool — indoor, outdoor, family, lap-swimming.",
+      "lead": "Find the right Berlin pool: indoor, outdoor, family, lap-swimming.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_260c896b1fdd4a0d96c912e36b428ade~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-pools-map/",
@@ -1796,7 +1796,7 @@
     {
       "slug": "alexanderplatz-parking-map",
       "title": "Alexanderplatz Parking Map",
-      "lead": "Find practical parking near the Walk of Berlin tour start, with Google Maps directions to the World Clock.",
+      "lead": "Find practical parking near my Walk of Berlin tour start, with Google Maps directions to the World Clock.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/alexanderplatz-parking-map/",
       "embedHeight": 660,
@@ -1946,7 +1946,7 @@
     {
       "slug": "berlin-wall-remnants",
       "title": "Berlin Wall Remnants Map",
-      "lead": "Find where to see the Berlin Wall today — 8 sites mapped with addresses, transport, and what's actually there.",
+      "lead": "Find where to see the Berlin Wall today: 8 sites mapped with addresses, transport, and what's actually there.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-wall-map/",
       "embedHeight": 660,
@@ -1993,7 +1993,7 @@
     {
       "slug": "are-you-ready-for-berlin-quiz",
       "title": "Are You Ready for Berlin? Quiz",
-      "lead": "Ten quick questions before you land: tickets, Sundays, tap water, and the U-Bahn honor system. See how ready you really are.",
+      "lead": "Fifteen quick questions before you land: BER Airport trains, tickets, tap water, tipping, cash and central Berlin landmarks. See how ready you really are.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-quiz/",
       "embedHeight": 560,
@@ -2023,7 +2023,7 @@
     {
       "slug": "berlin-beer-gardens-map",
       "title": "Berlin Beer Gardens Map",
-      "lead": "Find the 12 best beer gardens in Berlin, mapped by atmosphere (traditional vs. craft vs. waterfront) with nearest transit and local notes.",
+      "lead": "Find 10 great beer gardens in Berlin, mapped by atmosphere (traditional, craft, and waterfront) with nearest transit and local notes.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-beer-gardens-map/",
       "embedHeight": 620,
@@ -2239,7 +2239,7 @@
     {
       "slug": "berlin-public-holiday-checker",
       "title": "Berlin Public Holiday Checker",
-      "lead": "Check whether your Berlin travel dates hit a 2026 public holiday, and see what closes, what stays open, and how to plan around it.",
+      "lead": "Check whether your Berlin travel dates hit a 2027 public holiday, and see what closes, what stays open, and how to plan around it.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-public-holiday-checker/",
       "embedHeight": 760,
@@ -3625,7 +3625,7 @@
     {
       "slug": "memorial-church-visit-planner",
       "title": "Memorial Church Visit Planner",
-      "lead": "Set a Berlin day and time, then see whether the old tower Memorial Hall, the blue-glass New Church and Sunday services fit together before you cross City West.",
+      "lead": "Set a Berlin day and time, then see whether the blue-glass New Church and Sunday services fit together before you cross City West. The Memorial Hall in the old tower is closed for renovation.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_ed3ae81ee56645e58ae77584aae6205c~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/memorial-church-visit-planner/",
@@ -3698,7 +3698,7 @@
     {
       "slug": "markthalle-neun-week-planner",
       "title": "Markthalle Neun Week Planner",
-      "lead": "Markthalle Neun is a food festival on Thursday evening, a full market on Saturday, and a locked door on Sunday. Pick a day and see if the hall is open, what market or street food is on, the hours, and whether it is worth the trip.",
+      "lead": "Markthalle Neun is a food festival on Thursday evening, a full market on Saturday, and usually closed on Sundays. Pick a day and see if the hall is open, what market or street food is on, the hours, and whether it is worth the trip.",
       "category": "Discovery",
       "hubCategory": "FoodNightlife",
       "type": "Planner",
@@ -4044,7 +4044,7 @@
     {
       "slug": "berlin-phone-ticket-picker",
       "title": "Berlin Phone Ticket Picker",
-      "lead": "Tell it your plan for the day and it shows the exact Berlin transport ticket to buy in the app, the 2026 price, the fare zone, the German ticket name, and whether you need to validate it.",
+      "lead": "Tell it your plan for the day and it shows the exact Berlin transport ticket to buy in the app, the current VBB price, the fare zone, the German ticket name, and whether you need to validate it.",
       "category": "Money",
       "image": "https://static.wixstatic.com/media/5a08a3_ecb8bd3c7e4f4c109e1b085af4ffb1c4~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-phone-ticket-picker/",
@@ -4251,7 +4251,7 @@
     },
     {
       "slug": "berlin-natural-history-museum",
-      "title": "World's Tallest Dinosaur Scale",
+      "title": "World's Tallest Mounted Dinosaur Scale",
       "lead": "The Giraffatitan skeleton in Berlin's Natural History Museum stands 13.27 metres tall, the tallest mounted dinosaur on Earth. Set your own height and see exactly what you are walking up to.",
       "category": "Museums",
       "image": "https://static.wixstatic.com/media/5a08a3_9d4d261694da49f38c182bbea88d1d3b~mv2.png",
@@ -4467,7 +4467,7 @@
     {
       "slug": "berlin-rooftop-bars",
       "title": "Berlin Rooftop Sunset Planner",
-      "lead": "Berlin's best rooftop bars are open-air, so the evening lives and dies with the sunset. Enter a date and this planner works out tonight's Berlin sunset, tells you when to arrive, and matches five real rooftops (Klunkerkranich, Monkey Bar, House of Weekend, Deck 5, Solar) to the evening you want.",
+      "lead": "Berlin's best rooftop bars are open-air, so the evening lives and dies with the sunset. Enter a date and this planner works out tonight's Berlin sunset, tells you when to arrive, and matches four real rooftops (Klunkerkranich, Monkey Bar, House of Weekend, Solar) to the evening you want.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_5520100ed685408a9dd3ea9ca85d1f3a~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-rooftop-bars/",
@@ -4896,7 +4896,7 @@
     {
       "slug": "berlin-marathon-day",
       "title": "Marathon Day Berlin",
-      "lead": "Play Berlin Marathon Sunday hour by hour. Compare the confirmed 2026 starts with the 2025 closure pattern, then check live transport before you cross the city.",
+      "lead": "Play Berlin Marathon Sunday hour by hour with the confirmed 2027 start waves and Berlin’s 2025 closure pattern, then check the live map before you travel.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_0ba59650f87440e188256b50d83de9c0~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-marathon-day/",
@@ -4993,7 +4993,7 @@
     {
       "slug": "berlin-beer-season-calendar",
       "title": "Berlin Beer Season Calendar",
-      "lead": "Enter your arrival and departure dates to see which confirmed 2026 Berlin beer and Oktoberfest events overlap your stay, then compare them with Munich.",
+      "lead": "Enter your arrival and departure dates to see which confirmed 2027 Berlin beer, Oktoberfest and fair dates overlap your stay, then compare them with Munich.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_e310b1c02a7642ebb1eeafebfb216dbd~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-beer-season-calendar/",
@@ -5025,7 +5025,7 @@
     {
       "slug": "berliner-unterwelten-tour-board",
       "title": "Berlin Underground Tour Board",
-      "lead": "The Berlin underground bunker tours do not all start at Gesundbrunnen. Set the youngest person in your group and the month you are here, and see which tours you can actually book and which street door each one uses.",
+      "lead": "The Berlin underground bunker tours do not all start at Gesundbrunnen. Set the youngest person in your group and the month you are here, and see which tours match your group’s ages and the season and which street door each one uses.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_32d802a8eb3043d6a41cb03e3c8ecdef~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berliner-unterwelten-tour-board/",
@@ -5192,7 +5192,7 @@
     {
       "slug": "berlin-matchday-board",
       "title": "Berlin Matchday Board",
-      "lead": "Berlin has one football club you can almost always get into and one you basically cannot. Set the days you are in the city and see every Union Berlin, Hertha BSC and Union Frauen home game that falls inside them, which kickoff times are actually confirmed, and what it would take to get through the turnstile.",
+      "lead": "Berlin has one football club you can almost always get into and one you basically cannot. Set the days you are in the city and see which Union Berlin, Hertha BSC and Union Frauen home league games fall or could fall inside them, which kickoff times are actually confirmed, and what it would take to get through the turnstile.",
       "category": "Discovery",
       "image": "https://static.wixstatic.com/media/5a08a3_02cda2e07e9547eda3882d17a2fe0489~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-matchday-board/",
@@ -5291,7 +5291,7 @@
     {
       "slug": "berlin-train-gateways-2026",
       "title": "Berlin Train Gateways 2026",
-      "lead": "The Stadtbahn is closed to regional and long-distance trains until 12 December 2026. Choose your ticket, tap a station, and see which Berlin gateway actually works for your journey now.",
+      "lead": "Regional and long-distance trains run across the Stadtbahn again. Choose the ticket you hold, tap a station, and see which Berlin gateway actually works for your journey now.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_e1a7aa81ba3d4256ba607ed01dcbea50~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-train-gateways-2026/",
@@ -5352,7 +5352,7 @@
     {
       "slug": "koepenick-waterside-route",
       "title": "Köpenick Waterside Route",
-      "lead": "Build your Köpenick loop on a real map: pick your time budget and see how the old town island, the palace, the F12 ferry and the Müggelsee fit together, leg by leg.",
+      "lead": "Köpenick is Berlin’s oldest corner, an island old town 20 minutes from Alexanderplatz. Pick your time budget and this map builds the loop: town hall, palace island, fishermen’s lane, the F12 ferry and the Müggelsee, leg by leg inside Berlin AB.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_c4bc074d97df442b95aaf1fb20dd50d4~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/koepenick-waterside-route/",
@@ -5837,7 +5837,7 @@
     {
       "slug": "museum-island-one-pick",
       "title": "Museum Island: Pick One",
-      "lead": "Five museums, one closed, and most visitors only have time for one. Choose between two at a time and get a single recommendation plus a three hour plan built around it.",
+      "lead": "There are five museums, but most visitors only have time for one. The Pergamonmuseum reopens in part on 4 June 2027. Choose between two at a time and get a single recommendation plus a three hour plan.",
       "category": "Discovery",
       "hubCategory": "CultureLandmarks",
       "type": "Guide",
@@ -6183,7 +6183,7 @@
     {
       "slug": "open-monument-day-shortlist",
       "title": "Open Monument Day Shortlist",
-      "lead": "Put up to three official Open Monument Day picks in one board, then spot time, district and registration clashes before the weekend.",
+      "lead": "Berlin’s next Open Monument Day is on 11 and 12 September 2027. Put up to three official Open Monument Day picks in one board, then spot time, district and registration clashes before the weekend.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -6962,7 +6962,7 @@
     {
       "slug": "berlin-attractions-worth-it-matcher",
       "title": "Berlin Attractions Worth-It Matcher",
-      "lead": "Wondering whether Madame Tussauds, the Berlin Dungeon or LEGOLAND Discovery Centre is worth €20 to €30 for your group? Pick who is visiting and get an honest go, maybe or skip verdict for each, re-ranked for young kids, teens, adults or a mixed family, including when the honest answer is to skip all three.",
+      "lead": "Wondering whether Madame Tussauds or LEGOLAND Discovery Centre is worth twenty to thirty euros for your group? Pick who is visiting and get an honest go, maybe or skip verdict for each, including when the honest answer is to skip both.",
       "category": "Discovery",
       "hubCategory": "CultureLandmarks",
       "type": "Guide",
@@ -7133,7 +7133,7 @@
     {
       "slug": "uber-arena-night-cost-clock",
       "title": "Uber Arena Night Cost Clock",
-      "lead": "Compare two confirmed Uber Arena fixtures, then use a live ticket, entry and journey checklist.",
+      "lead": "Compare an Eisbären Berlin hockey game and an ALBA BERLIN basketball game at Uber Arena, then use a live ticket, entry and journey checklist.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -7247,7 +7247,7 @@
     {
       "slug": "science-week-three-day-window",
       "title": "Berlin Science Week Programme Release Desk",
-      "lead": "Choose an interest lens for Berlin Science Week, then wait for individual 2026 listings before choosing dates.",
+      "lead": "Choose an interest lens for Berlin Science Week 2027 (1 to 10 November), then wait for individual listings before choosing dates.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Guide",
@@ -7559,7 +7559,7 @@
     {
       "slug": "berlin-early-hours-board",
       "title": "Berlin Early Hours Board",
-      "lead": "Berlin gets light long before it opens. Give it the date you are here and the board plots first light, sunrise and the exact moment fourteen real places let you in that morning, from the 04:05 U-Bahn and the 06:00 Tempelhofer Feld gates to Museum Island at 10:00.",
+      "lead": "Berlin gets light long before it opens. Pick a date to see first light, sunrise and morning opening times across Berlin. The board also shows when the U-Bahn starts running again, usually just after 04:00 on weekdays.",
       "category": "Discovery",
       "hubCategory": "TripPlans",
       "type": "Guide",
@@ -7591,7 +7591,7 @@
     {
       "slug": "berlin-market-week",
       "title": "Berlin Market Week",
-      "lead": "Berlin's weekly markets run on fixed weekdays and most of them are packed away by mid-afternoon. Give it your date and every market trading that day is drawn on one clock line, from the 08:00 Winterfeldtplatz opening to Street Food Thursday at 22:00, so you can see how late you can turn up and whether two of them overlap.",
+      "lead": "Berlin has around a hundred weekly markets and every one of them is tied to a fixed weekday and a fixed square. Most are folded away by mid-afternoon, and none of them trade on a Sunday. Put in your date and the board draws the listed markets open that day on one clock line, so you can see how late you can turn up.",
       "category": "Discovery",
       "hubCategory": "FoodNightlife",
       "type": "Planner",
@@ -7774,7 +7774,7 @@
     {
       "slug": "berlin-delay-payback-board",
       "title": "Berlin Delay Payback Board",
-      "lead": "A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120, a late U-Bahn pays nothing in money, and nothing under 4 euros is ever paid out. Drag the delay, add each bad journey, and see whether the claim clears the floor.",
+      "lead": "An eligible single train ticket pays 25 percent at 60 minutes and 50 percent at 120. The four euro minimum applies to rail compensation, not to the BVG guarantee.",
       "category": "Transport",
       "hubCategory": "Transport",
       "type": "Calculator",
@@ -7880,7 +7880,7 @@
     {
       "slug": "berlin-last-entry-times",
       "title": "Berlin Last Entry Planner",
-      "lead": "Thirteen central Berlin sights on one map with their real last-admission cutoffs. Say when your afternoon starts, add sights in walking order, and the planner counts the walk between them and tells you which doors you would still reach in time.",
+      "lead": "Closing time is not entry time. Thirteen central Berlin sights sit on one map here with their last admission, or their closing time where no last admission is published, so you can see which doors are still open to you and which have quietly stopped letting anyone in.",
       "category": "Discovery",
       "hubCategory": "Essentials",
       "type": "Planner",
@@ -7906,7 +7906,7 @@
     {
       "slug": "berlin-water-access-map",
       "title": "Berlin Water Access Map",
-      "lead": "Berlin lets you rent a 15 hp boat, a kayak or a SUP without a licence, but not on the stretch every visitor wants. Pick your craft and the map shows which parts of the Spree, the canals and the lakes are actually open to it, with the rental bases plotted.",
+      "lead": "Berlin rents out 15 hp motorboats, kayaks and SUP boards to anyone, no licence asked. What the ads skip is the map: the stretch every visitor wants, past the Reichstag and Museum Island, is closed to kayaks, SUP boards and motorboats without a licensed skipper. This map shows what each craft may actually use.",
       "category": "Maps",
       "hubCategory": "WeatherOutdoor",
       "type": "Map",
@@ -8010,7 +8010,7 @@
     {
       "slug": "berlin-night-train-board",
       "title": "Berlin Night Train Board",
-      "lead": "Six sleeper routes leave Berlin, but only two of them run every night, and two do not even use Hauptbahnhof. Pick where you want to wake up and the board shows which nights the train runs, when it leaves, and how your night maps out hour by hour.",
+      "lead": "The board shows six sleeper routes from Berlin Hauptbahnhof. Not all run every night. Pick where you want to wake up and the board shows which nights the train runs, when it leaves, and how your night maps out hour by hour.",
       "category": "Maps",
       "hubCategory": "Transport",
       "type": "Planner",
@@ -8138,7 +8138,7 @@
     {
       "slug": "szczecin-day-fit-map",
       "title": "Szczecin Day Fit Map",
-      "lead": "Szczecin is a real day trip from Berlin, but the railway is being rebuilt until December 2026. Slide the hours you want on the ground and see the exact train pair plus the walking stops that honestly fit.",
+      "lead": "Szczecin is a real day trip from Berlin, with replacement buses still running over the border in 2027 during the line rebuild. Slide the hours you want on the ground and see the train pair plus the walking stops that honestly fit.",
       "category": "Maps",
       "hubCategory": "TripPlans",
       "type": "Planner",
@@ -8164,7 +8164,7 @@
     {
       "slug": "berlin-day-trip-ticket-curves",
       "title": "Berlin Day Trip Ticket Curves",
-      "lead": "Pick a day trip, a date and your group size, and watch the real ticket prices cross: the 36.50 euro group ticket, the Deutschlandticket, VBB day tickets and early ICE fares, all on one chart.",
+      "lead": "Pick a day trip, a date and your group size, and watch the real ticket prices cross: the Brandenburg-Berlin-Ticket at €37.90 from 1 January 2027 (€36.50 before), the Deutschlandticket, VBB day tickets and early ICE fares on one chart.",
       "category": "Money",
       "hubCategory": "Transport",
       "type": "Calculator",
@@ -8347,7 +8347,7 @@
     {
       "slug": "berlin-season-board",
       "title": "Berlin Season Board",
-      "lead": "Berlin does not shut for winter on one date. The lakes go first in mid-September, Prinzenbad keeps swimming into late October, the saunas open on 1 November and the Christmas markets start on 23 November. Put in your date and see what is running, what is on short hours, and what has not opened yet.",
+      "lead": "Berlin does not shut for winter on one date. The lake bathing season ends in mid-September, the Prinzenbad keeps swimming until 30 October, the clocks go back on 25 October, the public saunas open on 1 November and many Christmas markets start on 23 November. Put in your date and see what is running, what has moved to short hours, and what has not opened yet.",
       "category": "Weather",
       "hubCategory": "WeatherOutdoor",
       "type": "Planner",
@@ -8400,7 +8400,7 @@
     {
       "slug": "berlin-prague-route-board",
       "title": "Berlin to Prague Route Board",
-      "lead": "One line runs south out of Berlin, down the Elbe through Saxon Switzerland and across the border into Bohemia, and on Mondays until 12 December 2026 most of it is replaced by a bus. Pick your travel day to see which of the seven direct trains actually run that day, where the line is cut, and how many hours a same-day return would really leave you in Prague.",
+      "lead": "One line runs south out of Berlin, down the Elbe through Saxon Switzerland and across the border into Bohemia. Until November 2027 the line near the border closes on Mondays from 09:00 to 19:00, except on public holidays. Pick your travel day to see which direct trains actually run in both directions, where the line is cut, and how many hours a same-day return would really leave you in Prague.",
       "category": "Transport",
       "hubCategory": "TripPlans",
       "type": "Planner",
@@ -8454,7 +8454,7 @@
     {
       "slug": "ber-flight-compensation-line",
       "title": "BER Flight Compensation Line",
-      "lead": "A delayed flight out of Berlin pays 250, 400 or 600 euro, and the number is decided by the great circle distance to your final destination and by whether that airport is inside the EU. This plots all 157 scheduled BER destinations on one distance line with both legal boundaries drawn. Search for your city, say how late you landed, and it gives the band and the reason.",
+      "lead": "A delayed flight out of Berlin may pay 250, 300, 400 or 600 euro. The amount depends on the arrival delay, the great circle distance to your final destination and whether that airport is inside the EU. This plots 157 BER destinations from September 2026 on one line with both legal boundaries drawn. Search for your city, say how late you arrived at your final destination, and it gives the band and the reason.",
       "category": "Money",
       "hubCategory": "Transport",
       "type": "Calculator",
@@ -8481,7 +8481,7 @@
     {
       "slug": "hohenschonhausen-tour-reach",
       "title": "Hohenschönhausen Tour Reach",
-      "lead": "The former Stasi remand prison in Hohenschönhausen can only be seen on a guided tour, and the English tours run at 10:40, 12:40 and 14:40. Pick where your morning starts and this board plots the real door-to-door journey against each tour, gives you the latest you can leave, and shows which of the four similarly named stops is actually close to the gate.",
+      "lead": "The former Stasi remand prison in Hohenschönhausen can only be seen on a guided tour, and the English tours run at 10:40, 12:40 and 14:40 on opening days. The memorial is closed on 24, 25, 26 and 31 December and 1 January. Pick where your morning starts and this board plots the real door-to-door journey against each tour, gives you the latest you can leave, and shows which of the four stops is actually close to the gate.",
       "category": "Discovery",
       "hubCategory": "CultureLandmarks",
       "type": "Planner",
@@ -8508,7 +8508,7 @@
     {
       "slug": "berlin-second-city-board",
       "title": "Berlin Second City Board",
-      "lead": "Germany does not sit in a circle around Berlin. From Hauptbahnhof the fast lines run north-west to Hamburg and south to Leipzig, Erfurt and Munich, while the same distance east into Poland costs about twice the time. Seventeen cities are plotted in their real compass direction at their real train time, so you can add the ones you are considering and watch what they actually cost you in nights.",
+      "lead": "Germany does not sit in a circle around Berlin. From Hauptbahnhof the fast lines run north-west to Hamburg and south through Leipzig and Erfurt to Munich, while the same distance east into Poland costs about twice the time. Seventeen cities are plotted in their real compass direction at their train time, so you can add the ones you are considering and watch what they cost you in nights.",
       "category": "Transport",
       "hubCategory": "TripPlans",
       "type": "Planner",
@@ -8535,7 +8535,7 @@
     {
       "slug": "berlin-museum-closure-timeline",
       "title": "Berlin Museum Closure Timeline",
-      "lead": "Which Berlin museums are shut for renovation, when each collection actually comes back, and what is worth doing instead this week. Pick the thing you came to see and read its return date off a real timeline that runs from today to 2038.",
+      "lead": "Four Berlin institutions are under renovation. Part of the Pergamonmuseum reopens on 4 June 2027, but its south wing stays closed until around 2037. Pick the collection you came to see and this board shows its return date on a timeline that runs from today to 2038, plus what is worth doing instead this week.",
       "category": "Discovery",
       "hubCategory": "Essentials",
       "type": "Planner",
@@ -8646,7 +8646,7 @@
     {
       "slug": "berlin-heating-log",
       "title": "Berlin Heating Log",
-      "lead": "Log the temperature in your Berlin flat hour by hour and see it drawn against the temperature a landlord owes at that hour, then copy the protocol straight into the email.",
+      "lead": "Pick a room and enter the hour and the temperature you measured. The 24-hour chart compares your reading with the usual heating-season range for that room and hour. Everything you log comes back out as a protocol you can paste into an email.",
       "category": "Planning",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-heating-log/",
       "embedHeight": 1240,
@@ -8914,7 +8914,7 @@
     {
       "slug": "berlin-parking-zone-clock",
       "title": "Berlin Parking Zone Clock",
-      "lead": "All 103 managed parking zones in Berlin on one map, repainted for any weekday and hour so you can see which kerbs are charging and which are already free. Pick a zone to read its whole week hour by hour, its tariff, and how long the 20.40 euro resident permit takes to pay for itself there.",
+      "lead": "Berlin has 105 managed parking zones and they stop at different hours. Four Spandau zones close at 17:00 on weekdays, eleven run until midnight, and zone 29 also charges on a Sunday. Pick a weekday and an hour and the map repaints so you can see which kerbs are live and which are free.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-parking-zone-clock/",
       "embedHeight": 1440,
@@ -8949,7 +8949,7 @@
     {
       "slug": "berlin-bathing-site-small-print",
       "title": "Berlin Bathing Site Small Print",
-      "lead": "Every one of Berlin’s 39 official bathing sites on one board, because the official water grade is identical at all of them and cannot help you choose. Step through the algae flag, the swimmer’s itch note, the water plants, who is watching the water, boat traffic, toilets, step-free access and the dog rule, then tap a shore to read its own lines.",
+      "lead": "All 39 official Berlin bathing sites carry the same top water grade, so the grade cannot help you choose between them. This board shows what does differ: the blue-green algae flag on 35 of them, the swimmer’s itch note on 14, water plants on 18, who is watching the water, boat traffic, toilets, step-free access and the dog rule.",
       "category": "Weather",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-bathing-site-small-print/",
       "embedHeight": 1620,
@@ -9066,7 +9066,7 @@
     {
       "slug": "berlin-rundfunkbeitrag-check",
       "title": "Berlin Rundfunkbeitrag Check",
-      "lead": "The broadcasting contribution is charged on the flat and not on the person, so one Berlin address owes 18.36 euro a month however many people live behind the door. Give the tool the month your living situation started and say what is actually registered, and it draws every month since then as what the flat owes against what is being charged, so a duplicate account shows up as a widening band with a euro figure on it.",
+      "lead": "The broadcasting contribution is charged on the flat and not on the person, so one Berlin address owes 18.36 euro a month however many people live behind the door. Give the tool the month your living situation started and say what is actually registered, and it compares what the flat owes with estimated charges for each month since then.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-rundfunkbeitrag-check/",
       "embedHeight": 1000,
@@ -9104,7 +9104,7 @@
     {
       "slug": "berlin-krankenkasse-cost-spread",
       "title": "Berlin Krankenkasse Cost Spread",
-      "lead": "Forty-six statutory health funds are open to a Berlin address and the only figure that differs between them runs from 2.18 to 4.39 per cent. Put in your gross pay and say how you are insured, and the tool plots every one of them on a single euro axis so you can see what the fund you are in is costing you against the cheapest one you could actually join.",
+      "lead": "From 1 January 2027, forty-four statutory health funds are open to a Berlin address, and the one figure that differs between them runs from 2.48 to 4.30 per cent. Put in your gross pay and say how you are insured, and the tool plots every one of them on a single euro axis so you can see what the fund you are in costs you against the cheapest one you could actually join.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-krankenkasse-cost-spread/",
       "embedHeight": 1300,
@@ -9293,7 +9293,7 @@
     {
       "slug": "berlin-tyre-swap-window",
       "title": "Berlin Tyre Swap Window",
-      "lead": "Germany has no date for winter tyres, only a condition, and in Berlin that condition arrives on the road about five weeks before it arrives in the air. Drag the marker to the date you were planning to book the swap and the board counts how many of the last thirty Berlin winters had already had ground frost, air frost or a full ice day by then. Every row is one winter of daily records from the Berlin-Tempelhof station.",
+      "lead": "Germany has no calendar date for winter tyres. The rule depends on road conditions. In Berlin, ground frost can come weeks before air frost. Drag the marker to the date you were planning to book the swap and the board counts how many of the thirty winters from 1995/96 to 2024/25 had already had frost, air frost or a day that stayed below zero by then.",
       "category": "Weather",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-tyre-swap-window/",
       "embedHeight": 1080,
@@ -9401,7 +9401,7 @@
     {
       "slug": "berlin-moving-permit-planner",
       "title": "Berlin Moving Permit Planner",
-      "lead": "A moving van cannot legally hold the kerb outside your Berlin door without a temporary no-stopping order from the district, and the order takes about four weeks while the signs have to be standing three full days before the van. Set your moving day, tap the districts your old and new addresses are in on a real map of the twelve boroughs, and this counts backwards to both deadlines and hands you the exact office, email and phone number you have to write to for each kerb.",
+      "lead": "To reserve public parking for your moving van, you need a temporary no-stopping order from the district. The order takes about four weeks on average. The signs must be up for three full days before the restriction starts. Set your moving day and tap the district for each address where you want to reserve space. The planner shows the suggested application date, the sign deadline and the office, email address and phone number for each zone.",
       "category": "Planning",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-moving-permit-planner/",
       "embedHeight": 1480,
@@ -9436,7 +9436,7 @@
     {
       "slug": "berlin-pavement-duty-map",
       "title": "Berlin Pavement Duty Map",
-      "lead": "In a Berlin winter BSR clears the road and you clear the pavement, and how wide a path you owe depends on the cleaning class of your own street: 1.5 metres on a main or shopping street, 1 metre on everything else. That class is not something you can guess, and nearly a quarter of Berlin streets change it partway along. This draws BSR's whole open cleaning register, all 89,141 registered street sides at their real coordinates, coloured by the path you have to clear there. Search your street, tap the stretch your building stands on, and keep both pavements if you live on a corner.",
+      "lead": "BSR clears the carriageway in a Berlin winter and leaves the pavement in front of your building to you, and how wide a path you owe depends on the cleaning class of your own street: 1.5 metres on a main or shopping street, 1 metre elsewhere, except on six stretches where you must clear 3 metres. That class is not something you can read off the street, and nearly a quarter of Berlin streets change it partway along. Search your street, tap the stretch your building stands on, and keep both pavements if you live on a corner.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-pavement-duty-map/",
       "embedHeight": 1260,
@@ -9509,7 +9509,7 @@
     {
       "slug": "berlin-school-catchment-map",
       "title": "Berlin School Catchment Map",
-      "lead": "Berlin cuts the city into 394 Einschulungsbereiche, and the boundary around your flat, not your preference, names the Grundschule where you register in October. This map draws all 394 areas from the Senate's own geodata with the 413 public primary schools inside them, then shows how many other schools sit within 1.5 km if you want to ask for a different one.",
+      "lead": "Berlin does not let you choose your primary school. It cuts the city into 409 Einschulungsbereiche, and the boundary your flat sits inside names the Grundschule where you register in the October window. This map draws all 409 areas from the Senate’s own geodata together with the 416 public primary schools standing inside them. Pick your district, pick your area, and it names the school behind the line, then draws a 1.5 km ring showing every other public primary school you could realistically ask for.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-school-catchment-map/",
       "embedHeight": 1780,
@@ -9543,7 +9543,7 @@
     {
       "slug": "berlin-monthly-ticket-break-even",
       "title": "Berlin Monthly Ticket Break-Even Board",
-      "lead": "Berlin's own AB monthly ticket costs 81.30 euros on a contract and 113 without one, while the Deutschlandticket covers every regional train in Germany for 63. This board plots all of them against what the same month would cost you ride by ride, then rules out the tickets that cannot carry a second adult, leave the city, be handed to a flatmate or take a bike.",
+      "lead": "Berlin sells a monthly ticket for its own city that costs more than the one valid on every regional train in Germany. From 1 January 2027, a VBB Umweltkarte for Berlin AB costs €84.30 a month on a subscription (€81.30 before) and €117.20 without a contract (€113 before). The Deutschlandticket costs €66.80 (€63 before). This board puts all of them on one pair of axes against what the same month would cost you ride by ride, marks where each season ticket starts beating single tickets, and rules out the tickets that cannot do the job your month actually asks of them.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-monthly-ticket-break-even/",
       "embedHeight": 1240,
@@ -9576,7 +9576,7 @@
     {
       "slug": "berlin-deposit-release-ledger",
       "title": "Berlin Deposit Release Ledger",
-      "lead": "German law caps a Berlin deposit at three times the cold rent, then gives your landlord exactly two reasons to keep it: damage claims that die six months after you hand the keys back, and a service-charge reserve that dies twelve months after the accounting year ends. Put in your handover date and what is being kept back, and the ledger plots which euros come free on which date.",
+      "lead": "German law caps a Berlin deposit at three times the cold rent. A landlord can keep money for valid claims such as damage, unpaid rent or service charges. Damage claims normally have a six-month limit after the flat goes back, but a landlord may still deduct them from the deposit. A reserve for the pending service-charge bill may stay until that statement falls due, twelve months after the accounting year ends. This ledger shows the usual dates and how much of your deposit is left after the claims you enter. It cannot tell you when payment is due.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-deposit-release-ledger/",
       "embedHeight": 1320,
@@ -9609,7 +9609,7 @@
     {
       "slug": "berlin-apple-orchard-planner",
       "title": "Berlin Apple Orchard Day Planner",
-      "lead": "Five pick-your-own apple orchards around Berlin, and they open on different days: two pick on a Monday, all five only at the weekend. Choose the day you are free and your station, and the map ranks the open fields by the real VBB journey time, with the latest time to leave and whether your ABC ticket covers the last bus.",
+      "lead": "Five pick-your-own apple orchards sit within reach of Berlin. Apple picking runs from late August to early November. All five orchards are closed for winter until late August 2027. Choose the day you are free and the station you would leave from, and the map shows the picking days from the 2026 season, ranks the open fields by the real VBB journey time and tells you the latest time to leave with an hour of picking left.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-apple-orchard-planner/",
       "embedHeight": 2000,
@@ -9642,7 +9642,7 @@
     {
       "slug": "berlin-bouldering-cost-curve",
       "title": "Berlin Bouldering Cost Curve",
-      "lead": "Fourteen Berlin boulder halls, two multi-hall passes and Urban Sports Club, priced for the pace you actually climb. Pick your visits a month, your rate and whether you can go on weekday mornings, and the chart draws each hall's cheapest way in while the list ranks them for you.",
+      "lead": "Thirteen Berlin boulder halls, the Berlin bouldert pass and Urban Sports Club all price a visit differently, and the cheapest one changes with how often you go. Pick your visits a month, your rate and whether you can climb on weekday mornings. The chart draws each hall’s cheapest way in at every pace and the list ranks the halls for yours.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-bouldering-cost-curve/",
       "embedHeight": 1800,
@@ -9675,7 +9675,7 @@
     {
       "slug": "berlin-wohngeld-estimator",
       "title": "Berlin Wohngeld Estimator",
-      "lead": "Type in your household size, rent without heating and gross pay to estimate the Wohngeld a Berlin household would get under the current rules. A map of rent against pay shows where the claim runs out, and your district's waiting time shows when a decision is likely.",
+      "lead": "Type in the people in your flat, your rent without heating and your gross pay. The estimate uses the Wohngeld formula with Berlin’s rent level, a map of rent against pay shows where your household’s claim runs out, and your district’s average waiting time shows when a decision is likely.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-wohngeld-estimator/",
       "embedHeight": 1650,
@@ -9707,7 +9707,7 @@
     {
       "slug": "berlin-tax-refund-years",
       "title": "Berlin Tax Refund Years",
-      "lead": "Put in one normal year of your Berlin job: gross pay, commute, office and home office days and the work costs you really had. The tool runs each open year's official tax formula from 2022 to 2025, charts how far your costs clear the flat employee allowance, and counts down to the 31 December deadline for 2022.",
+      "lead": "Put in one normal year of your Berlin job: gross pay, commute, office and home office days and the work costs you really had. The tool runs each open year’s official income tax formula, shows how far your costs clear the flat employee allowance, and counts down to the next 31 December deadline.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-tax-refund-years/",
       "embedHeight": 2000,
@@ -9832,7 +9832,7 @@
     {
       "slug": "berlin-dental-stamp-ledger",
       "title": "Berlin Dental Stamp Ledger",
-      "lead": "Tap the years your dentist stamped your Bonusheft, say when the treatment starts and pick the crown, bridge or denture on your plan. The ledger reads the calendar years your Krankenkasse counts, shows whether you reach the 60, 70 or 75 percent subsidy, and plots what stays on your own bill.",
+      "lead": "Tap the years your dentist stamped your Bonusheft, say when your Krankenkasse approves the subsidy and pick the crown, bridge or denture on your plan. The ledger reads the calendar years your Krankenkasse counts, shows whether you reach the 50, 60 or 65 percent subsidy for approvals from 1 January 2027 (60, 70 or 75 percent before), and plots what stays on your own bill.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-dental-stamp-ledger/",
       "embedHeight": 1060,
@@ -9863,7 +9863,7 @@
     {
       "slug": "berlin-buergeramt-errand-map",
       "title": "Berlin Bürgeramt Errand Map",
-      "lead": "Pick the errand you need from a Berlin Bürgeramt. The map plots all 38 counters and marks which of them take that job without an appointment, and the panel gives the online route, the counter fee and the deadline that is running. Survey of the city service portal, checked on 20 September 2026.",
+      "lead": "Pick the errand you need from a Berlin Bürgeramt. The map shows Berlin Bürgerämter and marks which ones take your errand without an appointment. The panel gives the online route, what the counter charges instead, and any deadline that is running.",
       "category": "Planning",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-buergeramt-errand-map/",
       "embedHeight": 1400,
@@ -10051,7 +10051,7 @@
     {
       "slug": "berlin-crane-evening-planner",
       "title": "Linum Crane Evening Planner",
-      "lead": "Pick an autumn evening and how you will travel, and the planner works out sunset and dusk at Linum, the window when tens of thousands of cranes fly in to roost, and which train and bus gets you there and home. It knows that no bus runs to Linum at weekends this season and plans the 11 km bike ride from Kremmen instead, shows the weekly crane counts from 2018 to 2025 for the same week, and maps the viewing spots around the village. Checked on 21 September 2026.",
+      "lead": "Pick an evening between mid-September and the end of November and how you will travel. The planner works out sunset and dusk at Linum, when the cranes fly in to roost, which train and bus gets you there and home, and how many cranes were counted in the same week in past years.",
       "category": "Weather",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-crane-evening-planner/",
       "embedHeight": 1780,
@@ -10118,7 +10118,7 @@
     {
       "slug": "berlin-cargo-bike-map",
       "title": "Berlin Free Cargo Bike Map",
-      "lead": "Every free fLotte cargo bike in Berlin and the Brandenburg belt on a real map, at its actual pickup point. Pick the day you want to collect it and what it needs, from a child bench to electric assist or a flatbed, and see which stations hand one over that day, with each bike's next two weeks as booked, free or closed. Two charts show how full the weekend and each district were. Checked on 22 September 2026.",
+      "lead": "Every free fLotte cargo bike in Berlin and the belt around it, at its real pickup point. Pick the day you want to collect it and what it has to carry, then tap a dot for the station hours and that bike's two-week booking snapshot.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-cargo-bike-map/",
       "embedHeight": 1960,
@@ -10186,7 +10186,7 @@
     {
       "slug": "berlin-church-tax-map",
       "title": "Berlin Church Tax Map",
-      "lead": "Which of Berlin's ten Amtsgerichte takes your church exit declaration, on a real map of all 97 Ortsteile, because the court map still follows the districts the city had before 2001. Tap where you live for the address and what that court covers, then put the Kirchensteuer line from your payslip in to see what each month of waiting costs and how fast the €30 fee pays for itself. Checked on 22 September 2026.",
+      "lead": "Berlin runs church exit declarations through ten Amtsgerichte, and their map still follows the districts the city had before 2001, so three Bezirke are split between two courts. Tap your Ortsteil for the right building and its address, then put the Kirchensteuer figure from your payslip in to see what each month of waiting costs.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-church-tax-map/",
       "embedHeight": 1740,
@@ -10218,7 +10218,7 @@
     {
       "slug": "berlin-broadband-speed-claim",
       "title": "Berlin Broadband Speed Claim",
-      "lead": "Whether your slow line is slow enough to cut the bill. Put the three speeds from your Vertragsinformationsblatt and the fastest and slowest reading from each of your three measurement days in, and the chart shows them against the three thresholds the Bundesnetzagentur set on 8 December 2021, says which rule you are already meeting, and puts a euro band on the reduction. Any one rule is enough to reduce the charge or terminate without notice. Checked on 23 September 2026.",
+      "lead": "German law lets you reduce your broadband bill if the measured speed is too far below the agreed speed. You can cancel without notice only if your provider misses a reasonable deadline you set to fix the problem. Three official tests decide it and any one of them is enough. Put in the three speeds from your Vertragsinformationsblatt, the fastest and slowest reading from each of your three measurement days, and how many of the 30 readings reached the normal speed. The chart shows which rules you already meet.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-broadband-speed-claim/",
       "embedHeight": 1620,
@@ -10252,7 +10252,7 @@
     {
       "slug": "berlin-milieuschutz-check",
       "title": "Berlin Milieuschutz Check",
-      "lead": "Whether your flat sits inside one of Berlin's 82 social preservation areas, and what the borough can refuse once it does. All 82 areas are drawn from the official Geoportal register, so you can find yours by name or on the map, then pick the work that is planned and read the verdict against the city-wide approval criteria that came into force on 18 April 2026. Merging flats, a second bathroom, underfloor heating and turning a home into a holiday let are all refused outright. Checked on 23 September 2026.",
+      "lead": "Berlin has 82 social preservation areas, and inside one of them the borough decides what an owner may build. Find your area on the map or by name, then pick the work that is planned for the building and read what the city-wide approval criteria allow. Merging two flats, installing underfloor heating and turning a home into a holiday let are all refused outright. A second bathroom may be allowed if the flat has at least five habitable rooms and the room count stays the same.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-milieuschutz-check/",
       "embedHeight": 2000,
@@ -10376,7 +10376,7 @@
     {
       "slug": "berlin-kindergeld-backpay-clock",
       "title": "Berlin Kindergeld Back-Pay Clock",
-      "lead": "Kindergeld is paid backwards for six months and not a day more, so every month you put off the application is a month of money you will never see. Put in the date the entitlement began and this draws the calendar: the months still within reach, the months already gone, what each is worth at the rate that applied then, and the exact date the next month falls out. It also reads section 62 (2) of the Income Tax Act against five common residence situations. Checked on 23 September 2026.",
+      "lead": "Kindergeld can be paid for up to six months before the month you apply. After that, every month you wait costs you a month of Kindergeld. Put in the date the entitlement began and this draws the calendar: the months still within reach, the months already gone, what each is worth at the rate that applied then, and the exact date the next month falls out.",
       "category": "Money",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-kindergeld-backpay-clock/",
       "embedHeight": 1000,
@@ -10440,7 +10440,7 @@
     {
       "slug": "berlin-observatory-sky-board",
       "title": "Berlin Observatory Sky Board",
-      "lead": "Every public telescope night at the Archenhold and Wilhelm-Foerster observatories from October to December, with the Berlin sky computed for each session. Pick a night and a start time to see where Saturn and the Moon stand, how bright the Moon is, and which observatory has its telescope open. Checked on 27 September 2026.",
+      "lead": "Public telescope nights at the Archenhold and Wilhelm-Foerster observatories from 26 December 2026 to 27 March 2027, with the Berlin sky computed for each session. Pick a night and a start time to see where Jupiter, Saturn and the Moon stand, how bright the Moon is, and which observatory is open.",
       "category": "Weather",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-observatory-sky-board/",
       "embedHeight": 2000,
@@ -10506,7 +10506,7 @@
     {
       "slug": "berlin-winter-swim-lake-board",
       "title": "Berlin Winter Swim Lake Board",
-      "lead": "Nine lake and river gauges you are allowed to swim at, on one map and one chart: how fast each one cooled through the last two winters, when it went under 10, 6 and 4 °C, and when it warmed up again. Tap any day to colour every gauge. Daily data from the Berlin Wasserportal, checked on 29 September 2026.",
+      "lead": "Nine water gauges on Berlin lakes and rivers with official bathing spots, on one map and one chart: how fast each cooled through the last two winters, when it dropped under 10, 6 and 4 °C, and when it warmed up again.",
       "category": "Weather",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-winter-swim-lake-board/",
       "embedHeight": 1350,
@@ -10595,7 +10595,7 @@
     {
       "slug": "berlin-herbstferien-cover-planner",
       "title": "Berlin Herbstferien Cover Planner",
-      "lead": "Go through Berlin's autumn school holidays one working day at a time and pick who has the children: the Hort, your leave, your partner's, a swap or grandparents. The chart marks every hour of your working day, journey included, that nobody covers, and counts the leave and swap days it costs. Hort hours from the Berlin eFöB rules, checked on 2 October 2026.",
+      "lead": "Go through the ten working days of Berlin’s next autumn holidays (11 to 23 October 2027) one at a time, pick who has the children, and see every hour of your working day that nobody covers.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-herbstferien-cover-planner/",
       "embedHeight": 1650,
@@ -10896,7 +10896,7 @@
     {
       "slug": "berlin-seven-day-board",
       "title": "Berlin Seven-Day Board",
-      "lead": "A week in Berlin laid out from the day you land. Enter your arrival date and choose your day trips: the board puts Museum Island off its Monday closure, the shopping day off Sunday, City West on the Wednesday of the free Philharmonie lunch concert, Potsdam off its Monday, and the Reichstag dome on an evening it is open, with sunset for every day. Checked on 13 October 2026.",
+      "lead": "A week in Berlin laid out from the day you land. Enter your arrival date and day trips: Museum Island off its Monday closure, the shopping day off Sunday, City West on Wednesday when there is a lunch concert, Potsdam off its Monday, and the Reichstag dome on an evening it is open, if possible.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-seven-day-board/",
       "embedHeight": 1820,
@@ -10925,7 +10925,7 @@
     {
       "slug": "berlin-swim-badge-timeline",
       "title": "Berlin Swim Badge Timeline",
-      "lead": "When each swimming door opens for your child in Berlin. Enter the birth date: one timeline shows when a Berliner Bäder Seepferdchen course becomes possible, when a club waitlist place joined today could come, which school year is the Year 3 swimming year, and when the free holiday courses open from Year 4. Checked on 14 October 2026.",
+      "lead": "When each swimming door opens for your child in Berlin. Enter the birth date: one timeline shows the Berliner Bäder course age, a club waitlist joined today, the Year 3 school swimming year and the free holiday courses from Year 4. Checked on 24 December 2026.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-swim-badge-timeline/",
       "embedHeight": 1850,
@@ -11012,7 +11012,7 @@
     {
       "slug": "dessau-bauhaus-day-planner",
       "title": "Dessau Bauhaus Day Planner",
-      "lead": "Plan a Dessau day trip from Berlin on one timeline. Pick the date and your train out of Berlin: the planner shows which Bauhaus sites are open that day, places the guided tours, walks you from the station to the Bauhaus Building, the Masters' Houses and the museum, and finds your train home. Checked on 17 October 2026.",
+      "lead": "Plan a Dessau day trip from Berlin on one timeline. Pick the date and the train: the planner shows which Bauhaus sites are open, places the guided tours, walks you from the station and finds your train home. Checked on 24 December 2026.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/dessau-bauhaus-day-planner/",
       "embedHeight": 1300,
@@ -11070,7 +11070,7 @@
     {
       "slug": "beelitz-heilstatten-day-clock",
       "title": "Beelitz-Heilstätten Day Clock",
-      "lead": "What is open at Beelitz-Heilstätten on your date, from 19 October 2026 to 28 February 2027. Pick a day on the season strip: the tool shows the treetop park or ZEITREISE evening hours, the closed weeks, sunset, the RE7 trains from Berlin, the prices for your group and which building tours your children are old enough for. Checked on 19 October 2026.",
+      "lead": "What is open at Beelitz-Heilstätten on your date, from 19 October 2026 to 28 February 2027. Pick a day on the season strip: the tool shows the treetop park or ZEITREISE evening hours, the closed weeks, sunset, the direct RE7 trains from Berlin Hauptbahnhof, the prices for your group and which building tours your children are old enough for. Checked on 24 December 2026.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/beelitz-heilstatten-day-clock/",
       "embedHeight": 1400,
@@ -11100,7 +11100,7 @@
     {
       "slug": "berlin-rail-change-board",
       "title": "Berlin Rail Change Board",
-      "lead": "What the timetable change on 13 December 2026 does to your line, and what your VBB ticket costs from 1 January 2027. Pick a line to see every closure, cut and new train to the end of 2027 on one timeline, then check how much your ticket rises. Checked on 20 October 2026.",
+      "lead": "What the Berlin timetable change on 13 December 2026 does to your line, and what your VBB ticket costs from 1 January 2027. Pick a line to see closures, cuts and new trains to the end of 2027 on one timeline, then check your ticket price. Checked on 24 December 2026.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-rail-change-board/",
       "embedHeight": 2000,
@@ -11130,7 +11130,7 @@
     {
       "slug": "ber-dawn-departure-map",
       "title": "BER Dawn Departure Map",
-      "lead": "Flying out of BER before 7:00? Set your flight time and see, for 18 central Berlin stations, the latest train or night bus that still gets you to the terminal in time, on a weekday and on a weekend morning. Built from the VBB timetable, checked on 21 October 2026.",
+      "lead": "Flying out of BER before 07:00? Set your flight time and see, for 18 central Berlin stations, the latest train or night bus that still gets you to the terminal in time, on a weekday and on a weekend morning. Built from the VBB timetable valid from 13 December 2026, checked on 24 December 2026.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/ber-dawn-departure-map/",
       "embedHeight": 1450,
@@ -11350,7 +11350,7 @@
     {
       "slug": "berlin-blackout-emergency-map",
       "title": "Berlin Blackout Emergency Map",
-      "lead": "Type your postcode and see your nearest Katastrophenschutz-Leuchtturm on the official Berlin list: which ones are ready to open, which are still planned, how far you would walk, and what the five days of the January 2026 power cut asked of people at home. Checked on 29 October 2026.",
+      "lead": "Type your postcode and see your nearest Katastrophenschutz-Leuchtturm on the official Berlin list: which are ready to open, which are still planned, how far you would walk, and what the January 2026 power cut asked of people at home. Checked on 24 December 2026.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-blackout-emergency-map/",
       "embedHeight": 1400,
@@ -11658,7 +11658,7 @@
     {
       "slug": "berlin-market-hall-clock",
       "title": "Berlin Market Hall Clock",
-      "lead": "Pick the day you are in Berlin and a time, and see which of the four old market halls that still sell food is open, what is happening inside, and where all fourteen halls of the 1880s stood. Add two or three to plan one afternoon.",
+      "lead": "Pick the day you are in Berlin and a time, and see which of the four old market halls that still sell food is open, what is happening inside, and where all fourteen halls built between 1886 and 1892 stood. Add two or three to plan one afternoon.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-market-hall-clock/",
       "embedHeight": 2000,
@@ -12227,7 +12227,7 @@
     {
       "slug": "mauerpark-ground-layers",
       "title": "Mauerpark Ground Layers",
-      "lead": "Step through the ground under Mauerpark on a real map: the freight railway yard, the Wall border strip, the 1994 park, the 2020 extension and the Sunday park, with what each era left that you can still find.",
+      "lead": "Step through the ground under Mauerpark on a real map: the drill ground and freight yard, the Wall border strip, the 1994 park, the 2020 extension and a typical Sunday in the park today.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/mauerpark-ground-layers/",
       "embedHeight": 1500,
@@ -12556,7 +12556,7 @@
     {
       "slug": "west-berlin-tram-ghost-lines",
       "title": "West Berlin Tram Ghost Lines",
-      "lead": "Type your stop or pick a MetroBus in the former West Berlin and see the tram line that ran on that corridor, the day the rails went, the old depots that still stand and where trams came back after 1995.",
+      "lead": "Type your stop or pick a MetroBus in the former West Berlin and see the tram line that ran on that corridor, the day the rails went, the old depots that still stand and where trams came back from 1995 onwards.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/west-berlin-tram-ghost-lines/",
       "embedHeight": 1450,
@@ -12713,7 +12713,7 @@
     {
       "slug": "berlin-new-year-open-planner",
       "title": "Berlin New Year Open-Hours Planner",
-      "lead": "Step through 31 December and 1 January, add the Berlin museums, Christmas markets and sights you want, and see their real opening hours drawn on one timeline next to the shops, the fireworks window and the Brandenburg Gate party. Most of Museum Island shuts at 16:00 on the 31st and opens at noon on the 1st. Checked on 16 December 2026.",
+      "lead": "Step through 31 December and 1 January, add the museums, markets and sights you want, and see their real opening hours on one timeline next to the shops.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-new-year-open-planner/",
       "embedHeight": 1500,
@@ -12877,7 +12877,7 @@
     {
       "slug": "berlin-show-night-finder",
       "title": "Berlin Show Night Finder",
-      "lead": "Pick an evening between late December and the end of January and see which Berlin shows are on that night, plotted by how much German you need and the cheapest seat: Friedrichstadt-Palast, Chamäleon, Wintergarten, the Roncalli Christmas circus, the Tipi and the Bar jeder Vernunft.",
+      "lead": "Pick a date between late December and the end of January and see which Berlin shows are on that day, plotted by how much German you need and the cheapest seat: Friedrichstadt-Palast, Chamäleon, Wintergarten, the Roncalli Christmas circus, the Tipi and the Bar jeder Vernunft.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-show-night-finder/",
       "embedHeight": 1500,

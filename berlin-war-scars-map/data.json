@@ -46,7 +46,7 @@
  "accessLabels": {
   "street": "Public street, any time",
   "ticket": "Facade is free, inside needs a ticket",
-  "closed": "Building shut for refurbishment",
+  "closed": "Shut until 4 June 2027, then partly open",
   "booking": "Register in advance, no charge"
  },
  "bands": [
@@ -809,7 +809,7 @@
     "ruin"
    ],
    "access": "street",
-   "look": "The broken tower is the point, but go into the old entrance hall as well. The surviving ceiling mosaics run straight into the torn edge of the building.",
+   "look": "Look at the broken tower from Breitscheidplatz. The old entrance hall (Gedenkhalle) with its ceiling mosaics is closed for renovation. Guided tours of the church buildings still run.",
    "story": "The church was wrecked in the raid on the night of 22 to 23 November 1943. Berlin argued about knocking it down, then kept the stump, about 70 metres of it, and built the new church around it."
   },
   {

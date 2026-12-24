@@ -140,7 +140,7 @@
 
   var DATA = null, selected = null, proj = null;
 
-  var state = { month: 1, dow: 0, mins: 780, holiday: null, date: null };
+  var state = { month: 1, dow: 0, mins: 780, holiday: null, jewish: null, date: null };
 
   /* Berlin keeps ten public holidays, including 8 March, which no other German
      state does. Wei\u00dfensee closes on all of them, so the date has to know. */
@@ -172,6 +172,19 @@
     return null;
   }
 
+  /* Weißensee also closes on the main Jewish holidays. The browser's Hebrew calendar gives their dates for every year. */
+  function jewishHoliday(d) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-u-ca-hebrew', { timeZone: 'UTC', day: 'numeric', month: 'long' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var day = parseInt(p.day, 10), m = String(p.month || '');
+      if (/^Tish/.test(m)) return day === 1 || day === 2 ? 'Rosh Hashanah' : day === 10 ? 'Yom Kippur' : day === 15 || day === 16 ? 'Sukkot' : day === 22 ? 'Shemini Atzeret' : day === 23 ? 'Simchat Torah' : null;
+      if (/^Nis/.test(m)) return day === 15 || day === 16 || day === 21 || day === 22 ? 'Passover' : null;
+      if (/^Siv/.test(m)) return day === 6 || day === 7 ? 'Shavuot' : null;
+    } catch (e) { /* no Hebrew calendar in this browser */ }
+    return null;
+  }
+
   function dur(m) {
     if (m >= 240) return '4h+';
     if (m >= 90) return Math.floor(m / 60) + 'h ' + (m % 60 ? (m % 60) + 'm' : '00');
@@ -193,10 +206,13 @@
     var k = site.hoursKind;
     if (k === 'open-access') return { openAccess: true, open: 0, close: 1440 };
     if (k === 'invaliden') {
-      return (month >= 4 && month <= 9) ? { open: 420, close: 1140 } : { open: 540, close: 960 };
+      var day = state.date ? state.date.getUTCDate() : 15;
+      var summer = (month > 3 && month < 10) || (month === 3 && day >= 16);
+      return summer ? { open: 420, close: 1290 } : { open: 420, close: 1110 };
     }
     if (k === 'weissensee') {
       if (state.holiday) return { shutAllDay: true, why: 'Closed for the ' + state.holiday + ' public holiday' };
+      if (state.jewish) return { shutAllDay: true, why: 'Closed for ' + state.jewish + ', a Jewish holiday' };
       if (dow === 5) return { shutAllDay: true, why: 'Closed all day Saturday for Shabbat' };
       if (dow === 4) return { open: 450, close: 870 };
       var late = (month >= 4 && month <= 9);
@@ -388,7 +404,7 @@
     daylineEl.className = 'dayline' + (state.holiday ? ' holiday' : '');
     daylineEl.innerHTML = '<b>' + esc(DAYS[state.dow]) + ' ' + state.date.getUTCDate() + ' ' +
       esc(MONTHS[state.month - 1]) + '</b>, leaving at <b>' + hhmm(state.mins) + '</b>. ' +
-      (state.holiday ? esc(state.holiday) + ' is a Berlin public holiday, so Wei\u00dfensee is shut. ' : '') +
+      (state.holiday ? esc(state.holiday) + ' is a Berlin public holiday, so Wei\u00dfensee is shut. ' : state.jewish ? 'This is ' + esc(state.jewish) + ', a Jewish holiday, so Wei\u00dfensee is shut. ' : '') +
       esc(verdict);
     drawMap(results);
     drawRows(ranked);
@@ -422,6 +438,7 @@
     state.month = d.getUTCMonth() + 1;
     state.dow = (d.getUTCDay() + 6) % 7;
     state.holiday = berlinHoliday(d);
+    state.jewish = jewishHoliday(d);
     var parts = (ttEl.value || '13:00').split(':');
     var mins = parseInt(parts[0], 10) * 60 + parseInt(parts[1] || '0', 10);
     state.mins = isNaN(mins) ? 780 : Math.min(1439, Math.max(0, mins));

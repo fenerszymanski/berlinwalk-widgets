@@ -198,6 +198,30 @@
         },
         {
           "from": "2026-10-01",
+          "to": "2026-11-17",
+          "status": "reduced",
+          "note": "Ticket desk 09:00 to 18:00, garden exits close 19:00"
+        },
+        {
+          "from": "2026-11-18",
+          "to": "2026-12-23",
+          "status": "reduced",
+          "note": "Last entry 15:00, garden closes at 16:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "status": "shut",
+          "note": "Closed all day on Christmas Eve"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2027-01-10",
+          "status": "reduced",
+          "note": "Last entry 15:00, garden closes at 16:00"
+        },
+        {
+          "from": "2027-01-11",
           "to": "2027-01-31",
           "status": "reduced",
           "note": "Ticket desk 09:00 to 18:00, garden exits close 19:00"
@@ -217,12 +241,24 @@
         },
         {
           "from": "2026-09-21",
-          "to": "2026-10-25",
+          "to": "2026-10-31",
           "status": "open",
           "note": "09:00 to 18:00, last admission 17:00"
         },
         {
-          "from": "2026-10-26",
+          "from": "2026-11-01",
+          "to": "2026-12-23",
+          "status": "reduced",
+          "note": "09:00 to 16:30, last admission 15:30"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "status": "reduced",
+          "note": "Christmas Eve: 09:00 to 14:00, last admission 13:00"
+        },
+        {
+          "from": "2026-12-25",
           "to": "2027-01-31",
           "status": "reduced",
           "note": "09:00 to 16:30, last admission 15:30"
@@ -250,7 +286,7 @@
           "from": "2027-01-01",
           "to": "2027-01-03",
           "status": "reduced",
-          "note": "A few markets, including Breitscheidplatz, run to 3 January"
+          "note": "A few markets, including the one at Berlin City Hall, run to 3 January"
         },
         {
           "from": "2027-01-04",

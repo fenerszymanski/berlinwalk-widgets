@@ -200,13 +200,14 @@
     }
 
     // Parent 1 opens at Lebensmonat 1 with the Mutterschutz months inside their Basis run.
-    var end1 = put(1, 1, s.b1, 'basis1', s.a1);
+    var lone1 = s.b1 + s.p1 === 1 && s.pb === 0, lone2 = s.b2 + s.p2 === 1 && s.pb === 0; // a single month is not paid
+    var end1 = put(1, 1, s.b1, 'basis1', lone1 ? 0 : s.a1);
     // Parent 2 takes their Basis months straight after, with no overlap month used by default.
-    var end2 = put(2, Math.max(1, end1), s.b2, 'basis2', s.a2);
+    var end2 = put(2, Math.max(1, end1), s.b2, 'basis2', lone2 ? 0 : s.a2);
     // Plus months for both start once the Basis runs are done and may run in parallel.
     var plusStart = Math.max(end1, end2, 2);
-    var e1 = put(1, plusStart, s.p1, 'plus1', plusOf(s.a1));
-    var e2 = put(2, plusStart, s.p2, 'plus2', plusOf(s.a2));
+    var e1 = put(1, plusStart, s.p1, 'plus1', lone1 ? 0 : plusOf(s.a1));
+    var e2 = put(2, plusStart, s.p2, 'plus2', lone2 ? 0 : plusOf(s.a2));
     // The bonus months are taken together, in the same Lebensmonate.
     var bonusStart = Math.max(e1, e2, plusStart);
     var eb1 = put(1, bonusStart, s.pb, 'bonus', plusOf(s.a1));
@@ -228,7 +229,8 @@
   function checks(L) {
     var out = [];
     var used = budgetUsed();
-    var both = (s.b1 + s.p1) > 0 && (s.b2 + s.p2) > 0;
+    var m1 = s.b1 + s.p1, m2 = s.b2 + s.p2;
+    var both = m1 >= 2 && m2 >= 2;
     var cap = both ? 14 : 12;
 
     if (used > cap + 0.001) {
@@ -241,6 +243,7 @@
       out.push(['ok', 'The plan uses <b>' + used.toFixed(1) + '</b> of the ' + cap + ' Basis months available to you.']);
     }
 
+    if ((m1 === 1 && s.pb === 0) || (m2 === 1 && s.pb === 0)) out.push(['bad', 'Each parent who claims Elterngeld must take at least <b>two Lebensmonate</b> (Basis or Plus). A single month is not paid.']);
     if (s.b1 > 12 || s.b2 > 12) out.push(['bad', 'One parent cannot take more than <b>12 months</b> of Basiselterngeld.']);
     if (L.basisEnd1 > 14 || L.basisEnd2 > 14) {
       out.push(['bad', 'Basiselterngeld only exists inside the first <b>14 Lebensmonate</b>, and this plan pushes Basis months past month 14. Convert the tail into ElterngeldPlus.']);
@@ -373,10 +376,10 @@
     document.getElementById('o-total').textContent = eur(L.total);
     document.getElementById('o-total-note').textContent = L.total > 0
       ? 'Plus months here are worth ' + eur(plusOf(s.a1)) + ' and ' + eur(plusOf(s.a2)) + ' a month'
-      : 'Give at least one parent a month to start';
+      : 'Give at least one parent two months to start';
     document.getElementById('o-last').textContent = 'Lebensmonat ' + L.last;
     document.getElementById('o-last-note').textContent = L.last >= 12
-      ? 'Your child is ' + Math.floor(L.last / 12) + ' year' + (L.last >= 24 ? 's' : '') + ' and ' + (L.last % 12) + ' months old'
+      ? 'Your child is ' + Math.floor(L.last / 12) + ' year' + (L.last >= 24 ? 's' : '') + (L.last % 12 ? ' and ' + (L.last % 12) + ' month' + (L.last % 12 === 1 ? '' : 's') : '') + ' old'
       : 'the last month with a payment';
     var used = budgetUsed();
     document.getElementById('o-budget').textContent = used.toFixed(1) + ' used';

@@ -28,6 +28,6 @@
     {"id":"cornelius-fredericks","today":"Cornelius-Fredericks-Straße","area":"Wedding, African Quarter","side":"west","names":[["Lüderitzstraße",1902],["Cornelius-Fredericks-Straße",2022]],"note":"Renamed on 2 December 2022, the same day as Manga-Bell-Platz."},
     {"id":"anna-mungunda","today":"Anna-Mungunda-Allee","area":"Wedding, African Quarter","side":"west","names":[["Part of Londoner Straße",1900],["Petersallee",1939],["Anna-Mungunda-Allee",2024]],"note":"On 23 August 2024 Petersallee was split: Anna-Mungunda-Allee up to Manga-Bell-Platz, Maji-Maji-Allee beyond it."},
     {"id":"betty-katz","today":"Betty-Katz-Straße","area":"Steglitz","side":"west","names":[["Treitschkestraße",1906],["Betty-Katz-Straße",2025]],"note":"Treitschkestraße from 1906. Betty-Katz-Straße since 1 October 2025."},
-    {"id":"anita-augspurg","today":"Anita-Augspurg-Straße","area":"Tiergarten","side":"west","names":[["Kluckstraße",1935],["Anita-Augspurg-Straße",2026]],"note":"Kluckstraße from 1935. Anita-Augspurg-Straße since 23 May 2026."}
+    {"id":"anita-augspurg","today":"Kluckstraße","area":"Tiergarten","side":"west","names":[["Kluckstraße",1935]],"note":"Kluckstraße since 5 June 1935. Objections have put the planned change to Anita-Augspurg-Straße on hold."}
   ]
 }

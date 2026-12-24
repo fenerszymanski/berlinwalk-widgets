@@ -3,10 +3,10 @@
   "libraries": [
     {
       "id": "agb",
-      "short": "AGB Blücherplatz",
+      "short": "AGB Eva-Mamlok-Platz",
       "district": "Kreuzberg (ZLB)",
       "name": "Amerika-Gedenkbibliothek (ZLB)",
-      "address": "Blücherplatz 1, 10961 Berlin",
+      "address": "Eva-Mamlok-Platz 1, 10961 Berlin",
       "lat": 52.498,
       "lon": 13.391,
       "hours": {
@@ -98,11 +98,11 @@
         "tue": "10:00-19:00",
         "wed": "10:00-19:00",
         "thu": "10:00-19:00",
-        "fri": "10:00-17:00",
-        "sat": "10:00-15:00",
+        "fri": "10:00-19:00",
+        "sat": "10:00-19:00",
         "sun": "10:00-19:00"
       },
-      "note": "Sunday open year-round, self-service only (lending/returns with card, no consultations).",
+      "note": "Self-service only on Friday 17:00-19:00 and Saturday 15:00-19:00. Sunday open year-round, self-service only (lending/returns with card, no consultations).",
       "selfService": [
         "sun"
       ]
@@ -353,10 +353,10 @@
         "wed": "13:00-19:00",
         "thu": "09:00-18:00",
         "fri": "09:00-18:00",
-        "sat": "09:00-19:00",
-        "sun": "09:00-19:00"
+        "sat": "09:00-18:00",
+        "sun": "10:00-18:00"
       },
-      "note": "Weekend 9 to 19 since 22 August, Sundays fully in Open Library mode.",
+      "note": "Saturday 09:00-18:00 and Sunday 10:00-18:00. Sundays are fully in Open Library mode.",
       "selfService": [
         "sun"
       ]
@@ -370,15 +370,15 @@
       "lat": 52.51358,
       "lon": 13.48125,
       "hours": {
-        "mon": "09:00-18:00",
-        "tue": "09:00-18:00",
+        "mon": "10:00-18:00",
+        "tue": "10:00-18:00",
         "wed": "13:00-18:00",
-        "thu": "09:00-18:00",
-        "fri": "09:00-18:00",
-        "sat": "09:00-19:00",
-        "sun": "09:00-19:00"
+        "thu": "10:00-18:00",
+        "fri": "10:00-18:00",
+        "sat": "09:00-18:00",
+        "sun": "10:00-18:00"
       },
-      "note": "Weekend 9 to 19 since 22 August, Sundays fully in Open Library mode.",
+      "note": "Saturday 09:00-18:00 and Sunday 10:00-18:00. Sundays are fully in Open Library mode.",
       "selfService": [
         "sun"
       ]
@@ -402,5 +402,231 @@
     "2027-12-25": "First Christmas Day",
     "2027-12-26": "Second Christmas Day",
     "2027-12-31": "New Year's Eve"
-  }
+  },
+  "special": {
+    "agb": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      }
+    ],
+    "bstb": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      }
+    ],
+    "stabi": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-30",
+        "hours": "10:00-18:00"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "10:00-18:00"
+      }
+    ],
+    "bezirkszentralbibliothek-philipp-schaeff": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-03-06",
+        "to": "2027-03-06",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-05-15",
+        "to": "2027-05-15",
+        "hours": "closed"
+      }
+    ],
+    "heinrich-boell-bibliothek": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "heinrich-schulz-bibliothek": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "bonhoeffer": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "bezirkszentralbibliothek-spandau": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "ingeborg-drewitz-bibliothek": [
+      {
+        "from": "2026-12-27",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "bibliothek-tempelhof-eva-maria-buch-haus": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "helene-nathan-bibliothek": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02",
+        "hours": "closed"
+      }
+    ],
+    "mittelpunktbibliothek-koepenick": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02",
+        "hours": "closed"
+      }
+    ],
+    "bezirkszentralbibliothek-mark-twain": [
+      {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-20",
+        "to": "2027-01-20",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-03-17",
+        "to": "2027-03-17",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-05-07",
+        "to": "2027-05-08",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-06-16",
+        "to": "2027-06-16",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-10-27",
+        "to": "2027-10-27",
+        "hours": "closed"
+      }
+    ],
+    "anna-seghers-bibliothek": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "saefkow": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ],
+    "kisch": [
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "hours": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "hours": "closed"
+      }
+    ]
+  },
+  "unsure": [
+    {
+      "from": "2026-12-27",
+      "to": "2027-01-03",
+      "ids": [
+        "bezirkszentralbibliothek-pablo-neruda"
+      ]
+    },
+    {
+      "from": "2027-03-28",
+      "to": "2027-03-28"
+    },
+    {
+      "from": "2027-05-16",
+      "to": "2027-05-16"
+    }
+  ]
 }

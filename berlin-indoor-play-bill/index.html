@@ -61,7 +61,7 @@
   <div class="pb-head">
     <div class="pb-eyebrow">Berlin indoor play bill</div>
     <h1>What a rainy afternoon costs your family, hall by hall</h1>
-    <p>Pick the day, slide to the time you will actually arrive, and set who is coming. Each row shows when the hall is open, how much play you get from your arrival, and the bill at the till.</p>
+    <p>Pick the day, slide to the time you will actually arrive, and set who is coming. Each row shows when the hall is open, how much play you get from your arrival, and the price for your family.</p>
   </div>
 
   <div class="pb-controls">
@@ -97,7 +97,7 @@
 <script>
 (function () {
   var FERIEN = [['2026-10-19', '2026-10-31'], ['2026-12-23', '2027-01-02'], ['2027-02-01', '2027-02-06'], ['2027-03-22', '2027-04-02']];
-  var HOLIDAYS = { '2026-12-25': 1, '2026-12-26': 1, '2027-01-01': 1, '2027-03-08': 1, '2027-03-26': 1 };
+  var HOLIDAYS = { '2026-12-25': 1, '2026-12-26': 1, '2027-01-01': 1, '2027-03-08': 1, '2027-03-26': 1, '2027-03-29': 1 };
   var XMAS = { '2026-12-24': 1, '2026-12-25': 1, '2026-12-26': 1, '2026-12-31': 1, '2027-01-01': 1 };
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -115,7 +115,8 @@
     {
       id: 'labyrinth', name: 'Labyrinth Kindermuseum', sub: 'Wedding, U8, 17 min',
       hours: function (c) {
-        if (XMAS[c.k]) return { unknown: true };
+        if (XMAS[c.k]) return { sessions: [] };
+        if (c.k === '2026-12-23' || (c.k >= '2026-12-27' && c.k <= '2026-12-30')) return { sessions: [[H(11), H(18), H(17)]] };
         if (c.k === '2026-10-31') return { sessions: [[H(11), H(19), H(18)]] };
         var herbst = c.k >= '2026-10-19' && c.k <= '2026-11-01';
         if (herbst) return { sessions: c.dow === 0 || c.dow === 6 ? [[H(11), H(18), H(17)]] : [[H(10), H(18), H(17)]] };
@@ -133,7 +134,7 @@
     {
       id: 'machmit', name: 'MACHmit! Museum', sub: 'Prenzlauer Berg, tram M2, 12 min',
       hours: function (c) {
-        if (XMAS[c.k]) return { unknown: true };
+        if (c.k >= '2026-12-22' && c.k <= '2027-01-01') return { sessions: [] };
         if (c.k >= '2026-10-19' && c.k <= '2026-10-31') return { sessions: c.dow === 1 ? [] : [[H(10), H(18), H(18)]] };
         if (c.dow >= 3 && c.dow <= 5) return { sessions: [[H(14), H(18), H(18)]], soft: c.ferien };
         if (c.dow === 0 || c.dow === 6) return { sessions: [[H(10), H(18), H(18)]], soft: c.ferien };
@@ -148,7 +149,8 @@
     {
       id: 'jolo', name: "JOLOs Kinderwelt", sub: 'Kreuzberg, U6, 25 min',
       hours: function (c) {
-        if (XMAS[c.k]) return { unknown: true };
+        if (c.k === '2026-12-24' || c.k === '2026-12-31' || c.k === '2027-01-01') return { sessions: [] };
+        if (c.k === '2026-12-25') return { sessions: [[H(14), H(19), H(19)]] };
         var peakDay = c.ferien || c.holiday || c.dow === 0 || c.dow === 6;
         if (peakDay) return { sessions: [[H(10), H(14), H(14)], [H(15), H(19), H(19)]] };
         if (c.dow >= 3 && c.dow <= 5) return { sessions: [[H(14), H(19), H(19)]] };
@@ -178,7 +180,7 @@
     {
       id: 'bamboo', name: 'Bambooland', sub: 'Spandau, U7, 38 min',
       hours: function (c) {
-        if (c.k === '2026-12-24' || c.k === '2026-12-25' || c.k === '2026-12-26' || c.k === '2027-01-01') return { sessions: [] };
+        if (c.k === '2026-12-24' || c.k === '2026-12-25' || c.k === '2026-12-26' || c.k === '2027-01-01' || c.k === '2027-03-28' || c.k === '2027-03-29') return { sessions: [] };
         if (c.k === '2026-12-31') return { sessions: [[H(10), H(16), H(16)]] };
         if (c.dow === 6) return { sessions: [[H(10), H(20), H(20)]] };
         if (c.dow === 0 || c.holiday || c.ferien) return { sessions: [[H(10), H(19), H(19)]] };
@@ -342,8 +344,11 @@
 
     var open = results.filter(function (r) { return r.e.state === 'open' && r.e.wait <= 30; });
     var verdict = document.getElementById('pb-verdict');
-    if (!open.length) {
-      verdict.innerHTML = results.some(function (r) { return r.e.state === 'unknown'; }) ? '<b>Holiday hours are still missing</b> for some places on this date. Call ahead, or pick a day either side.' : '<b>Nothing fits that arrival time.</b> Slide earlier, or pick another day: on a normal Monday only Bambooland and Tommys Tobewelt open, and both shut at 19:00.';
+    var next = results.filter(function (r) { return r.e.state === 'open'; }).sort(function (a, b) { return a.e.entry - b.e.entry; })[0];
+    if (!open.length && next) {
+      verdict.innerHTML = '<b>Nothing is open yet at ' + hm(arrive) + '.</b> The first to open is ' + next.v.name + ' at ' + hm(next.e.entry) + '. Slide later.';
+    } else if (!open.length) {
+      verdict.innerHTML = results.some(function (r) { return r.e.state === 'unknown'; }) ? '<b>Holiday hours are still missing</b> for some places on this date. Call ahead, or pick a day either side.' : '<b>Nothing fits that arrival time.</b> Slide earlier, or pick another day' + (c.dow === 1 ? ': on a normal Monday only Bambooland and Tommys Tobewelt open, and both shut at 19:00.' : '.');
     } else {
       var cheap = open.slice().sort(function (a, b) { return a.e.price.sum - b.e.price.sum; })[0];
       var value = open.slice().sort(function (a, b) { return a.e.price.sum / a.e.play - b.e.price.sum / b.e.play; })[0];

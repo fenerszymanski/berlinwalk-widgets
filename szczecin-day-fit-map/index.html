@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Szczecin Day Fit Map — how much of Szczecin fits your day | BerlinWalk</title>
-<meta name="description" content="Slide the hours you want on the ground in Szczecin and see which walking stops fit, with the exact Berlin trains and the RB66 bus bridge that give you that window.">
+<title>Szczecin Day Fit Map: How Much of Szczecin Fits Your Day | Walk of Berlin</title>
+<meta name="description" content="Slide the hours you want on the ground in Szczecin and see which walking stops fit, with the 2027 Berlin trains, RB66 and RB66X replacement buses, and the rail route via Pasewalk.">
 <link rel="stylesheet" href="../css/brand.css">
 <style>
   :root {
@@ -61,7 +61,7 @@
 <div class="szfm-wrap">
   <div class="szfm-kicker">Berlin Tools · Free</div>
   <h1>Szczecin Day Fit Map</h1>
-  <p class="szfm-lead">Szczecin sits one region away from Berlin, but the railway is being rebuilt until December 2026, so every plan is really a choice between a fast rail detour and the RB66 bus bridge. Slide how many hours you want on the ground. I match the closest real train pair from Berlin Gesundbrunnen and light up the walking stops that honestly fit.</p>
+  <p class="szfm-lead">Szczecin sits one region away from Berlin, and the Angermünde to Szczecin railway rebuild keeps replacement buses running through 2027. Slide how many hours you want on the ground. I match the closest real train pair from Berlin Gesundbrunnen and light up the walking stops that honestly fit.</p>
 
   <div class="szfm-slider-card">
     <div class="szfm-slider-label">
@@ -95,37 +95,43 @@
     <div class="szfm-verdict" id="szfm-verdict"></div>
   </div>
 
-  <p class="szfm-foot">Walking times are computed from the stop coordinates at an easy city pace. Train and bus times are the regular daily pattern from the DB and VBB timetables, checked on 3 September 2026; the Angermünde to Szczecin trains are replaced by buses until 12 December 2026, so confirm your exact day on bahn.de or vbb.de before you go. Prices: single Berlin AB to Szczecin 16.80 EUR, 24 hour ticket 33.60 EUR including Szczecin trams and buses.</p>
+  <p class="szfm-foot" id="szfm-foot"></p>
 </div>
 
 <script>
 (function () {
   'use strict';
 
-  // Real train pairs, Berlin Gesundbrunnen anchor. Verified 2026-09-03 (bahn.de live query + DB RB66 timetable of 01.08.2026).
+  // 2027 timetable pairs, Berlin Gesundbrunnen anchor.
+  // Checked on 24 December 2026 for 13 and 16 January and 10 February 2027 via int.bahn.de and DB Regio PDFs (RE3 Nord, RE9, RB66).
+  // RE30 merged into direct hourly RE3 at the 13 December 2026 timetable change. RB66 (all stops) and RB66X (express) buses run all year in 2027.
   var OUT = [
-    { dep: '06:32', arr: '09:38', via: 'RE3 to Angermünde, RB66 bus over the border, arrive Szczecin Główny 09:38.', kind: 'bus' },
-    { dep: '08:32', arr: '10:54', via: 'All rail: RE3 to Angermünde, RE30 to Pasewalk, RE4 into Szczecin Główny 10:54. Needs a DB ticket for the Pasewalk leg.', kind: 'rail' },
-    { dep: '09:32', arr: '12:03', via: 'RE3 to Angermünde, then the POLREGIO express bus, nonstop to Kolumba by the station.', kind: 'express' },
-    { dep: '10:32', arr: '12:54', via: 'All rail: RE3, RE30, RE4 via Pasewalk into Szczecin Główny 12:54.', kind: 'rail' }
+    { dep: '05:31', arr: '07:56', via: 'RE3 to Angermünde, RB66X express bus to Kolumba (5-minute walk to Szczecin Główny).', kind: 'express' },
+    { dep: '06:31', arr: '09:31', via: 'RE3 to Angermünde, RB66 all-stops bus to Kolumba (5-minute walk to Szczecin Główny).', kind: 'bus' },
+    { dep: '08:31', arr: '10:54', via: 'All rail: direct RE3 to Pasewalk, RE4 into Szczecin Główny. Needs a DB ticket for the Pasewalk leg.', kind: 'rail' },
+    { dep: '09:31', arr: '11:56', via: 'RE3 to Angermünde, RB66X express bus to Kolumba (5-minute walk to Szczecin Główny).', kind: 'express' },
+    { dep: '10:31', arr: '12:54', via: 'All rail: direct RE3 to Pasewalk, RE4 into Szczecin Główny. Needs a DB ticket for the Pasewalk leg.', kind: 'rail' },
+    { dep: '11:31', arr: '13:56', via: 'RE3 to Angermünde, RB66X express bus to Kolumba (5-minute walk to Szczecin Główny).', kind: 'express' }
   ];
   var RET = [
-    { dep: '15:01', arr: '17:21', via: 'RE4 one stop to Gumieńce, express bus to Angermünde, RE3 home.', kind: 'express' },
-    { dep: '15:26', arr: '18:22', via: 'RB66 all stops bus from Kolumba, RE3 from Angermünde.', kind: 'bus' },
-    { dep: '17:01', arr: '19:21', via: 'All rail: RE4 to Pasewalk, RE30, RE3 into Gesundbrunnen 19:21.', kind: 'rail' },
-    { dep: '19:01', arr: '21:21', via: 'All rail: RE4, RE30, RE3 into Gesundbrunnen 21:21.', kind: 'rail' },
-    { dep: '19:26', arr: '22:22', via: 'RB66 all stops bus from Kolumba, RE3 from Angermünde.', kind: 'bus' },
-    { dep: '21:01', arr: '23:26', via: 'Last easy option: RE4, RE30, RE3 into Gesundbrunnen 23:26.', kind: 'rail' }
+    { dep: '15:01', arr: '17:22', via: 'RE4 one stop to Gumieńce and RB66X express bus to Angermünde (or all rail via Pasewalk), then RE3 into Gesundbrunnen.', kind: 'express' },
+    { dep: '15:21', arr: '18:22', via: 'RB66 all-stops bus from Kolumba at 15:26, then RE3 from Angermünde into Gesundbrunnen.', kind: 'bus' },
+    { dep: '17:01', arr: '19:22', via: 'All rail: RE4 to Pasewalk, direct RE3 into Gesundbrunnen.', kind: 'rail' },
+    { dep: '17:21', arr: '20:22', via: 'RB66 all-stops bus from Kolumba at 17:26, then RE3 from Angermünde into Gesundbrunnen.', kind: 'bus' },
+    { dep: '19:01', arr: '21:22', via: 'All rail: RE4 to Pasewalk, direct RE3 into Gesundbrunnen.', kind: 'rail' },
+    { dep: '19:21', arr: '22:22', via: 'RB66 all-stops bus from Kolumba at 19:26, then RE3 from Angermünde into Gesundbrunnen.', kind: 'bus' },
+    { dep: '21:01', arr: '23:30', via: 'Last all-rail option: RE4 to Pasewalk, RE3 via Eberswalde into Gesundbrunnen.', kind: 'rail' }
   ];
 
   // Walking stops in loop order. Coordinates are the real places; dwell is a fair visit length in minutes.
   var STOPS = [
     { id: 'under', name: 'Underground Routes shelter', lat: 53.4176, lon: 14.5530, dwell: 60,
-      why: 'WWII air raid shelter under the platforms, entrance at Kolumba 2. The walk-in tour for individuals starts daily at 12:00.', needsNoon: true },
+      why: 'WWII air raid shelter under the platforms, entrance at Kolumba 2. Self-guided walk-ins (no booking needed, 55 PLN). In the off-season it opens Friday to Sunday from 12:00 to 16:00 (last tickets at 15:00); check schron.szczecin.pl for summer hours and weekday closures.',
+      openFrom: 720, lastEntry: 900, closeAt: 960 },
     { id: 'oldtown', name: 'Old Town Hall and Podzamcze', lat: 53.4243, lon: 14.5597, dwell: 35,
       why: 'The rebuilt merchant quarter under the castle. Gabled houses, the brick Old Town Hall, cafe tables on the square.' },
     { id: 'castle', name: 'Pomeranian Dukes’ Castle', lat: 53.4274, lon: 14.5567, dwell: 40,
-      why: 'The dukes’ seat above the Oder. The museum rooms are closed for renovation, but the courtyard and the tower steps are open.' },
+      why: 'The dukes’ seat above the Oder. The permanent exhibitions in the North Wing are open Tuesday to Sunday from 10:00 to 17:00 (30 PLN). The terraces are free. The Bell Tower costs 10 PLN.' },
     { id: 'waly', name: 'Wały Chrobrego terrace', lat: 53.4305, lon: 14.5648, dwell: 30,
       why: 'Szczecin’s grand riverside terrace. Walk the full length for the harbour view; this is the postcard.' },
     { id: 'phil', name: 'Szczecin Philharmonic', lat: 53.4327, lon: 14.5570, dwell: 20,
@@ -171,16 +177,20 @@
       var s = order[i], w = walkMin(at, s);
       var arrive = t + w;
       var wait = 0;
-      if (s.needsNoon) {
-        var noon = 12 * 60;
-        if (arrive <= noon) { wait = noon - arrive; }
-        else { rows.push({ stop: s, fits: false, reason: 'The walk-in tour runs at 12:00 and you land after it.' }); continue; }
-        if (wait > 40) { rows.push({ stop: s, fits: false, reason: 'You would wait over 40 minutes for the 12:00 tour; spend it in the old town instead.' }); continue; }
+      if (s.openFrom != null) {
+        if (arrive < s.openFrom) { wait = s.openFrom - arrive; }
+        if (arrive > s.lastEntry) { rows.push({ stop: s, fits: false, reason: 'Last entry is 15:00 in the off-season (open Friday to Sunday from 12:00 to 16:00).' }); continue; }
+        if (wait > 40) { rows.push({ stop: s, fits: false, reason: 'On this plan you would get there more than 40 minutes before it opens at 12:00.' }); continue; }
       }
-      var leave = arrive + wait + s.dwell;
+      var enter = arrive + wait;
+      var leave = enter + s.dwell;
+      if (s.closeAt != null && leave > s.closeAt) {
+        rows.push({ stop: s, fits: false, reason: 'Not enough time before the 16:00 off-season closing.' });
+        continue;
+      }
       var backHome = leave + walkMin(s, STATION);
       if (backHome <= end && leave <= end) {
-        rows.push({ stop: s, fits: true, at: arrive + wait });
+        rows.push({ stop: s, fits: true, at: enter });
         t = leave; at = s; fitCount++;
       } else {
         rows.push({ stop: s, fits: false, reason: 'Does not fit before your ' + pair.ret.dep + ' departure.' });
@@ -190,7 +200,7 @@
     return { rows: rows, fitCount: fitCount, backAt: t + backWalk, end: end };
   }
 
-  // Try the natural loop and the old-town-first variant (useful when you land well before the 12:00 shelter tour).
+  // Try the natural loop and the old-town-first variant (useful when you land well before the 12:00 shelter opening).
   function buildPlan(pair) {
     var A = STOPS.slice();
     var B = [STOPS[1], STOPS[0], STOPS[2], STOPS[3], STOPS[4], STOPS[5]];
@@ -256,6 +266,17 @@
     return n;
   }
 
+  function fareLine() {
+    var y = new Date().getFullYear();
+    if (y >= 2027) {
+      return 'A single ticket from Berlin AB to Szczecin costs €17.50 (valid on Szczecin trams and buses to your destination); the VBB 24-hour ticket to Szczecin is no longer sold. With a Deutschlandticket, the Tantow add-on single costs €4.60 each way. For groups up to 5, the Brandenburg-Berlin-Ticket costs €37.90 (weekdays from 09:00, weekends all day, including Szczecin trams and buses).';
+    }
+    return 'A single ticket from Berlin AB to Szczecin costs €17.50 from 1 January 2027 (€16.80 before; valid on Szczecin trams and buses to your destination). The VBB 24-hour ticket to Szczecin (€33.60) ends on 1 January 2027. With a Deutschlandticket, the Tantow add-on single is €4.60 each way from 1 January 2027 (€4.40 before). For groups up to 5, the Brandenburg-Berlin-Ticket is €37.90 from 1 January 2027 (€36.50 before, weekdays from 09:00, weekends all day).';
+  }
+
+  document.getElementById('szfm-foot').textContent =
+    'Walking times are computed from the stop coordinates at an easy city pace. Train and bus times were checked on 24 December 2026 for 13 and 16 January and 10 February 2027 via int.bahn.de and DB Regio. RB66 and RB66X replacement buses between Angermünde and Szczecin continue throughout 2027, so confirm your exact departure times on bahn.de or vbb.de before you go. ' + fareLine();
+
   var range = document.getElementById('szfm-range');
   function render() {
     var hours = parseFloat(range.value);
@@ -271,7 +292,7 @@
     plan.rows.forEach(function (r) {
       var div = document.createElement('div');
       div.className = 'szfm-stop' + (r.fits ? '' : ' off');
-      var when = r.fits ? fmt(r.at) : '—';
+      var when = r.fits ? fmt(r.at) : '-';
       div.innerHTML = '<div class="when">' + when + '</div><div><div class="nm">' + r.stop.name + '</div><p class="why">' +
         (r.fits ? r.stop.why : '<span class="skip">Skipped.</span> ' + r.reason) + '</p></div>';
       host.appendChild(div);
@@ -281,7 +302,7 @@
     var verdict = 'This pair gives you <b>' + groundTxt + ' on the ground</b> and fits <b>' + fitTxt + ' stops</b>. ' +
       'You are walking back toward the station around ' + fmt(plan.backAt) + ', with a 25 minute buffer before the ' + pair.ret.dep + ' departure.';
     if (pair.out.kind === 'rail' || pair.ret.kind === 'rail') {
-      verdict += ' The all rail legs via Pasewalk need a separate DB ticket; the VBB Szczecin tickets cover the RE3 plus RB66 bus corridor.';
+      verdict += ' The all rail legs via Pasewalk need a separate DB ticket; the VBB Szczecin tickets cover the RE3 plus RB66 and RB66X bus corridor.';
     }
     document.getElementById('szfm-verdict').innerHTML = verdict;
     document.getElementById('szfm-plan-title').textContent = 'Your walking loop, ' + pair.out.arr + ' to ' + pair.ret.dep;

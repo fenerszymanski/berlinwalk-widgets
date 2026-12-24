@@ -75,7 +75,7 @@
   <div class="wrap">
     <div class="box">
       <div class="yearrow"><div class="year" id="year">1965</div><div class="era-chip" id="chip">Helicopter years</div></div>
-      <label class="datepick" for="when"><span>Pick any date, say a birthday or a family move:</span><input type="date" id="when" min="1945-05-08" max="2026-12-31" value="1965-06-01"></label>
+      <label class="datepick" for="when"><span>Pick any date, say a birthday or a family move:</span><input type="date" id="when" min="1945-05-08" value="1965-06-01"></label>
       <div class="stepper"><button type="button" class="nav" id="prev" aria-label="Earlier">&larr; Earlier</button><div class="dots" id="dots"></div><button type="button" class="nav" id="next" aria-label="Later">Later &rarr;</button></div>
       <svg class="map" id="map" viewBox="0 0 720 668" role="img" aria-labelledby="mapTitle">
         <title id="mapTitle">Map of Steinstücken, the corridor road and the Berlin border</title>
@@ -149,13 +149,13 @@
     { from: 1961.615, to: 1961.72, chip: 'Wall goes up', title: 'Sealed in with the rest of West Berlin', dates: '13 August to 20 September 1961',
       story: 'After 13 August 1961 the GDR reinforced the ring around the village and checked both ends of the route. Residents and registered second-home owners could pass. Everyone else was sent back.',
       res: ['part', 'Checked at both ends'], vis: ['no', 'Sent back'], way: 'The guarded track, now inside a closed ring', border: 'wall', heli: 0, bus: 0, police: 0, gate: 1, corridor: 'gdr' },
-    { from: 1961.72, to: 1972.42, chip: 'Helicopter years', title: 'Three military policemen and a helicopter', dates: '21 September 1961 to 1972',
+    { from: 1961.72, to: 1972.66, chip: 'Helicopter years', title: 'Three military policemen and a helicopter', dates: '21 September 1961 to August 1972',
       story: 'General Lucius D. Clay flew in on 21 September 1961. From the next day three US military policemen were stationed here and swapped by helicopter, landing on the meadow that is now Am Landeplatz.',
       res: ['part', 'Still on passes through the GDR checkpoint'], vis: ['no', 'No way in without permission'], way: 'GDR checkpoint for residents, US Army helicopter for the soldiers', border: 'wall', heli: 1, bus: 0, police: 0, gate: 1, corridor: 'gdr' },
-    { from: 1972.42, to: 1989.86, chip: 'Walled corridor', title: 'A road between two walls', dates: '3 June 1972 to November 1989',
+    { from: 1972.66, to: 1989.86, chip: 'Walled corridor', title: 'A road between two walls', dates: '30 August 1972 to November 1989',
       story: 'The land swap of 20 December 1971 took effect on 3 June 1972 and gave Steinstücken a strip about 1 km long and 20 m wide. Bernhard-Beyer-Straße opened on 30 August 1972, with the Wall on both sides. The landing site stayed until the end of 1976.',
       res: ['yes', 'Drove or walked the corridor road'], vis: ['yes', 'Could use the corridor, no GDR control'], way: 'Bernhard-Beyer-Straße, walled on both sides', border: 'wall', heli: 1, bus: 0, police: 0, gate: 0, corridor: 'walled' },
-    { from: 1989.86, to: 2026.01, chip: 'Open again', title: 'A quiet corner of Wannsee', dates: 'Since the Wall fell',
+    { from: 1989.86, to: 9999, chip: 'Open again', title: 'A quiet corner of Wannsee', dates: 'Since the Wall fell',
       story: 'The walls came down and the exclave became an ordinary corner of Wannsee again. The border is now just the line between Berlin and Brandenburg, and you can walk across it without noticing.',
       res: ['yes', 'A few hundred people, an ordinary Berlin address'], vis: ['yes', 'Anyone, any day'], way: 'Bus 118 from S Wannsee, about 16 minutes, AB ticket', border: 'state', heli: 0, bus: 1, police: 0, gate: 0, corridor: 'open' }
   ];
@@ -182,14 +182,16 @@
     dots.appendChild(b);
   });
   var when = document.getElementById('when');
-  var pickedLabel = null;
+  when.max = new Date().toISOString().slice(0, 10);
+  var pickedLabel = null, pickedDec = null;
   when.addEventListener('change', function () {
     var parts = (when.value || '').split('-');
     if (parts.length !== 3) return;
     var dec = Number(parts[0]) + (Number(parts[1]) - 1) / 12 + (Number(parts[2]) - 1) / 365;
     for (var i = 0; i < ERAS.length; i++) { if (dec >= ERAS[i].from && dec < ERAS[i].to) { stageIndex = i; break; } }
     if (dec < 1945) stageIndex = 0;
-    if (dec >= 2026.01) stageIndex = ERAS.length - 1;
+    if (dec >= 1989.86) stageIndex = ERAS.length - 1;
+    pickedDec = dec;
     pickedLabel = parts[2] + '.' + parts[1] + '.' + parts[0];
     render(true);
   });
@@ -202,9 +204,9 @@
     el.innerHTML = '<span class="state ' + cls + '">' + word + '</span>' + s[1];
   }
   function render(fromDate) {
-    if (!fromDate) pickedLabel = null;
+    if (!fromDate) { pickedLabel = null; pickedDec = null; }
     var e = ERAS[stageIndex];
-    var y = SHOWY[stageIndex];
+    var y = (fromDate && pickedDec !== null) ? pickedDec : SHOWY[stageIndex];
     $('year').textContent = pickedLabel || YEARS[stageIndex];
     $('prev').disabled = stageIndex === 0; $('next').disabled = stageIndex === ERAS.length - 1;
     Array.prototype.forEach.call(dots.children, function (b, i) { b.className = i === stageIndex ? 'on' : ''; });

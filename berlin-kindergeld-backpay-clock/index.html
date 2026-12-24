@@ -61,7 +61,7 @@
   <div class="kg-step" id="kg-step1">
     <span class="kg-num">Step 1</span>
     <label class="kg-q" for="kg-date">When did the entitlement begin?</label>
-    <p class="kg-hint">Your child's date of birth, or the day you started living or working in Germany, whichever came later. If you are not sure of the day, the first of the month is close enough.</p>
+    <p class="kg-hint">Your child's date of birth, or the day you started living and working in Germany, whichever came later. If you are not sure of the day, the first of the month is close enough.</p>
     <input type="date" id="kg-date" max="2036-12-31">
     <button class="kg-go" type="button" id="kg-next">Next</button>
   </div>
@@ -162,6 +162,8 @@
       lostSum: lostSum,
       edgeLabel: LONG[edgeM] + ' ' + edgeY,
       edgeAmount: rateFor(edgeY, edgeM),
+      firstDropLabel: LONG[(startIndex + DATA.meta.windowMonths + 1) % 12] + ' ' + Math.floor((startIndex + DATA.meta.windowMonths + 1) / 12),
+      startLabel: LONG[sm] + ' ' + sy,
       nextDropLabel: LONG[(nowM + 1) % 12] + ' ' + (nowM === 11 ? nowY + 1 : nowY),
       startsLater: startIndex > nowIndex,
       capped: capped
@@ -262,7 +264,7 @@
         document.getElementById('kg-vp').textContent = model.edgeLabel + ' is the oldest month you can still be paid for. On 1 ' + model.nextDropLabel + ' it drops out of the window and the next month takes its place. Those months are worth ' + euro(total) + ' in total and only ' + euro(model.payableSum) + ' of that is still reachable.';
       } else {
         document.getElementById('kg-vh').textContent = 'Nothing has gone yet. Keep it that way.';
-        document.getElementById('kg-vp').textContent = 'Every month since the entitlement began is still inside the six-month window. From ' + model.edgeLabel + ' onwards the oldest month starts falling out, so send the application before you forget it.';
+        document.getElementById('kg-vp').textContent = 'Every month since the entitlement began is still inside the six-month window. On 1 ' + model.firstDropLabel + ' your oldest month (' + model.startLabel + ') drops out of the window, so send the application before then.';
       }
     }
 

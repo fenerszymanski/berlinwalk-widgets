@@ -20,7 +20,7 @@
   .dp-wd span { display: flex; align-items: center; }
   .dp-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 14px repeat(7, auto); gap: 2px; max-width: 620px; min-width: 0; }
   .dp-mon { font-size: 9px; font-weight: 800; color: #1B5E20; white-space: nowrap; overflow: visible; }
-  .dp-cell { width: 100%; aspect-ratio: 1 / 1; min-height: 12px; border: 0; border-radius: 3px; cursor: pointer; padding: 0; font-family: inherit; font-size: 8px; font-weight: 800; color: transparent; }
+  .dp-cell { width: 100%; aspect-ratio: 1 / 1; min-height: 11px; border: 0; border-radius: 3px; cursor: pointer; padding: 0; font-family: inherit; font-size: 8px; font-weight: 800; color: transparent; }
   .dp-cell.s3 { background: #1B5E20; }
   .dp-cell.s2 { background: #9cc47e; }
   .dp-cell.s0 { background: repeating-linear-gradient(45deg, #f3ddd5, #f3ddd5 3px, #e6b9aa 3px, #e6b9aa 5px); }
@@ -71,7 +71,7 @@
     <p>Pick the date and the train out of Berlin. The planner checks which Bauhaus sites are open that day, walks you from the station to each one, places the guided tours and finds your train home.</p>
   </div>
   <div class="dp-cal">
-    <span class="dp-lab">Which day: every date until the end of February</span>
+    <span class="dp-lab">Which day: every date from today to 31 May 2027</span>
     <div class="dp-calwrap">
       <div class="dp-wd" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="dp-grid" id="dp-grid" role="group" aria-label="Trip date"></div>
@@ -80,7 +80,7 @@
     <div class="dp-picked" id="dp-day"></div>
   </div>
   <div class="dp-trains">
-    <span class="dp-lab">Train from Berlin Hauptbahnhof</span>
+    <span class="dp-lab">Direct RE7 from Berlin Hauptbahnhof</span>
     <div class="dp-tlist" id="dp-tlist" role="group" aria-label="Train from Berlin Hauptbahnhof"></div>
     <div class="dp-tvia" id="dp-train"></div>
   </div>
@@ -94,27 +94,17 @@
   <div class="dp-chart"><svg id="dp-svg" viewBox="0 0 660 284" role="img" aria-label="Timeline of the day in Dessau"></svg></div>
   <div class="dp-verdict" id="dp-verdict" aria-live="polite"></div>
   <div class="dp-notes" id="dp-notes"></div>
-  <div class="dp-foot">Opening hours, tours and prices from the Bauhaus Dessau Foundation; trains from the VBB journey planner, both checked on 17 October 2026. Visit lengths are my own planning times. Check your train on the day, and the new timetable after 13 December.</div>
+  <div class="dp-foot">Opening hours, tours and prices from the Bauhaus Dessau Foundation (bauhaus-dessau.de), checked on 24 December 2026. Direct RE7 train times checked on 24 December 2026 for 13 and 16 January, 10 February, 9 April and 7 May 2027 via DB Regio and int.bahn.de. Visit lengths are my own planning times. Check your train on the day, and check bauhaus-dessau.de for spring 2027 public holiday hours.</div>
 </div>
 <script>
 (function () {
-  // Trains read in the VBB journey planner on 17 October 2026.
-  // Works period: RE7 Bad Belzig-Dessau replaced by buses 19 Sep-20 Nov 2026, so RE3 to Lutherstadt Wittenberg + RB51.
+  // Direct RE7 timetable valid 13.12.2026 to 10.06.2027 (DB Regio NEU_RE-7-West-data.pdf and int.bahn.de, checked 24 December 2026
+  // for 13 and 16 January, 10 February, 9 April and 7 May 2027). Identical hourly pattern every day.
   var REGIMES = {
-    works: {
-      label: 'RE3 to Lutherstadt Wittenberg, then RB51',
-      out: [['06:40','08:49'],['07:32','09:49'],['08:40','10:49'],['09:31','11:49'],['10:40','12:49'],['11:31','13:49']],
-      back: [['14:10','16:19','RB51 + RE3'],['15:05','17:50','RE7 bus via Bad Belzig'],['16:10','18:20','RB51 + RE3'],['17:05','19:53','RE7 bus via Bad Belzig'],['18:10','20:20','RB51 + RE3'],['19:05','21:52','RE7 bus via Bad Belzig'],['20:10','22:19','RB51 + RE3']]
-    },
     re7: {
-      label: 'S-Bahn to Charlottenburg, then RE7 direct',
-      out: [['07:09','08:53'],['08:09','09:53'],['09:09','10:53'],['10:09','11:53'],['11:09','12:53'],['12:07','13:53']],
-      back: [['14:05','15:55','RE7 + S-Bahn'],['15:05','16:50','RE7 + S-Bahn'],['16:05','17:50','RE7 + S-Bahn'],['17:05','18:55','RE7 + S-Bahn'],['18:05','19:55','RE7 + S-Bahn'],['19:05','20:55','RE7 + S-Bahn'],['20:05','21:55','RE7 + S-Bahn']]
-    },
-    later: {
-      label: 'RE3 to Lutherstadt Wittenberg, then RB51 (check the new timetable)',
-      out: [['06:40','08:49'],['07:32','09:49'],['08:40','10:49'],['09:31','11:49'],['10:40','12:49'],['11:31','13:49']],
-      back: [['14:10','16:19','RB51 + RE3'],['16:10','18:20','RB51 + RE3'],['18:10','20:20','RB51 + RE3'],['20:10','22:19','RB51 + RE3']]
+      label: 'Direct RE7 from Berlin Hauptbahnhof to Dessau Hauptbahnhof',
+      out: [['07:16','08:53'],['08:16','09:53'],['09:16','10:53'],['10:16','11:53'],['11:16','12:53'],['12:16','13:53']],
+      back: [['14:05','15:43','RE7 direct'],['15:05','16:43','RE7 direct'],['16:05','17:43','RE7 direct'],['17:05','18:43','RE7 direct'],['18:05','19:43','RE7 direct'],['19:05','20:43','RE7 direct'],['20:05','21:43','RE7 direct'],['21:05','22:43','RE7 direct']]
     }
   };
   var WALK = { hbfBuilding: 8, buildingMasters: 10, mastersHbf: 16, hbfMuseum: 11, mastersMuseum: 27, buildingMuseum: 19, museumHbf: 11 };
@@ -125,17 +115,19 @@
 
   var state = { building: true, masters: true, museum: true, tour: true };
   var sel = { iso: null, train: 1 };
-  var FIRST = '2026-10-17', LAST = '2027-02-28';
+  var FIRST = '2026-12-24', LAST = '2027-05-31';
 
   function toMin(s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; }
   function toStr(m) { m = Math.round(m); var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
   function parseDate(v) { var p = v.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function isoOf(d) { return d.toISOString().slice(0, 10); }
+  function todayIsoStr() {
+    var now = new Date();
+    return isoOf(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+  }
 
-  function regimeFor(iso) {
-    if (iso <= '2026-11-20') return 'works';
-    if (iso <= '2026-12-12') return 're7';
-    return 'later';
+  function regimeFor() {
+    return 're7';
   }
 
   function siteHours(d, iso) {
@@ -232,14 +224,12 @@
     if (back) walk(back, 'hbf');
     var ready = t;
     var after = reg.back.filter(function (r) { return toMin(r[0]) >= ready; });
-    // The replacement bus via Bad Belzig is the fallback: plan on the train, offer the bus only when it leaves first.
-    var home = after.filter(function (r) { return r[2].indexOf('bus') === -1; })[0] || after[0] || null;
-    var alt = home && home[2].indexOf('bus') === -1 ? (after.filter(function (r) { return r[2].indexOf('bus') !== -1 && toMin(r[0]) < toMin(home[0]); })[0] || null) : null;
+    var home = after[0] || null;
     if (home) blocks.push({ kind: 'wait', a: ready, b: toMin(home[0]) });
-    return { d: d, reg: reg, hours: hours, train: train, blocks: blocks, seen: seen, skipped: skipped, tourUsed: tourUsed, home: home, alt: alt };
+    return { d: d, reg: reg, hours: hours, train: train, blocks: blocks, seen: seen, skipped: skipped, tourUsed: tourUsed, home: home, alt: null };
   }
 
-  var X0 = 112, X1 = 648, T0 = 480, T1 = 1350, NARROW = false;
+  var X0 = 112, X1 = 648, T0 = 420, T1 = 1350, NARROW = false;
   function x(m) { return X0 + (Math.max(T0, Math.min(T1, m)) - T0) / (T1 - T0) * (X1 - X0); }
   function el(name, attrs, text) {
     var n = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -253,7 +243,7 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     // Draw at the real width so the type stays readable on a phone.
     var VW = Math.max(320, Math.min(660, (svg.parentNode.clientWidth || 660) - 16));
-    NARROW = VW < 520; X0 = NARROW ? 70 : 112; X1 = VW - 12;
+    NARROW = VW < 520; X0 = NARROW ? 70 : 112; X1 = VW - 14;
     svg.setAttribute('viewBox', '0 0 ' + VW + ' 284');
     var defs = el('defs', {});
     var pat = el('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
@@ -326,12 +316,13 @@
 
   function buildCalendar() {
     var grid = document.getElementById('dp-grid');
-    var start = parseDate(FIRST), end = parseDate(LAST);
+    var todayIso = todayIsoStr();
+    var startIso = todayIso > FIRST && todayIso <= LAST ? todayIso : FIRST;
+    var start = parseDate(startIso), end = parseDate(LAST);
     var first = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 864e5);
     var html = '', lastMonth = -1;
-    var now = new Date(), todayIso = isoOf(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
     for (var wk = first; wk <= end; wk = new Date(wk.getTime() + 7 * 864e5)) {
-      var mon = new Date(wk.getTime() + 6 * 864e5).getUTCMonth();
+      var mon = wk.getUTCMonth();
       html += '<span class="dp-mon">' + (mon !== lastMonth ? MONTHS[mon].slice(0, 3) : '') + '</span>';
       lastMonth = mon;
       for (var i = 0; i < 7; i++) {
@@ -356,22 +347,21 @@
     var p = plan(iso, idx);
     Array.prototype.forEach.call(document.querySelectorAll('.dp-cell[data-iso]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-iso') === iso ? 'true' : 'false'); });
     var st = dayStatus(iso);
-    document.getElementById('dp-day').innerHTML = DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' <small>' + (p.hours.peak ? 'summer hours' : 'winter hours') + ', ' + (st.open ? st.open + ' of 3 Bauhaus sites open' : 'everything closed') + '</small>';
+    document.getElementById('dp-day').innerHTML = DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' <small>' + (p.hours.peak ? 'summer hours' : 'winter hours') + ', ' + (st.open ? st.open + ' of 3 Bauhaus sites open' : 'everything closed') + '</small>';
     var tl = document.getElementById('dp-tlist');
     tl.innerHTML = reg.out.map(function (o, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === idx ? 'true' : 'false') + '">' + o[0] + ' &rarr; ' + o[1] + '</button>'; }).join('');
     Array.prototype.forEach.call(tl.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { sel.train = +b.getAttribute('data-i'); render(); }); });
-    document.getElementById('dp-train').textContent = 'Berlin Hbf ' + p.train[0] + ', Dessau ' + p.train[1] + ': ' + reg.label + '.';
+    document.getElementById('dp-train').textContent = 'Berlin Hbf ' + p.train[0] + ', Dessau Hbf ' + p.train[1] + ': ' + reg.label + '.';
     draw(p);
     var v = document.getElementById('dp-verdict');
     var picked = ['building', 'masters', 'museum'].filter(function (k) { return state[k]; }).length;
     if (!picked) { v.className = 'dp-verdict is-bad'; v.innerHTML = 'Pick at least one Bauhaus site to plan the day.'; }
-    else if (!p.seen.length) { v.className = 'dp-verdict is-bad'; v.innerHTML = CLOSED_DATES.indexOf(iso) !== -1 ? '<b>The Bauhaus sites are closed for the holidays on this date.</b> Pick another day.' : '<b>Nothing you picked is open on this day.</b> Move the trip to a Tuesday to Friday.'; }
+    else if (!p.seen.length) { v.className = 'dp-verdict is-bad'; v.innerHTML = CLOSED_DATES.indexOf(iso) !== -1 ? '<b>The Bauhaus sites are closed for the holidays on this date.</b> Pick another day.' : '<b>Nothing you picked is open on this day.</b> Move the trip to any day from Tuesday to Sunday.'; }
     else {
       v.className = 'dp-verdict' + (p.skipped.length ? ' is-bad' : '');
       var s = 'You reach Dessau at <b>' + p.train[1] + '</b> and see <b>' + p.seen.join(', ') + '</b>.';
       if (p.home) s += ' Catch the <b>' + p.home[0] + '</b> (' + p.home[2] + ') and you are at Berlin Hauptbahnhof at <b>' + p.home[1] + '</b>.';
       else s += ' <b>The last train I list has gone</b>, so start earlier.';
-      if (p.alt) s += ' Ready earlier? The ' + p.alt[0] + ' replacement bus via Bad Belzig reaches Berlin at ' + p.alt[1] + ', a slower ride.';
       if (p.skipped.length) s += ' Missed: ' + p.skipped.map(function (k) { return k[0] + ' (' + k[1] + ')'; }).join(', ') + '.';
       v.innerHTML = s;
     }
@@ -387,14 +377,19 @@
     document.getElementById('dp-notes').innerHTML = notes.map(function (n) { return '<p>' + n + '</p>'; }).join('');
   }
 
-  // Default: the next Friday on or after today, inside the window this data covers.
+  // Default: the next open day on or after today, inside the window this data covers.
   (function () {
-    var now = new Date();
-    var today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-    var start = today < parseDate(FIRST) || today > parseDate(LAST) ? parseDate(FIRST) : today;
+    var todayIso = todayIsoStr();
+    var start = todayIso < FIRST || todayIso > LAST ? parseDate(FIRST) : parseDate(todayIso);
+    var end = parseDate(LAST);
+    if (todayIso > LAST) document.querySelector('.dp-lab').textContent = 'These dates ended on 31 May 2027. The day below is only an example. Check current hours on bauhaus-dessau.de.';
     var pick = start;
-    while (pick.getUTCDay() !== 5 && pick < parseDate(LAST)) pick = new Date(pick.getTime() + 864e5);
-    sel.iso = isoOf(pick > parseDate(LAST) ? start : pick);
+    while (pick <= end && dayStatus(isoOf(pick)).open < 3) pick = new Date(pick.getTime() + 864e5);
+    if (pick > end) {
+      pick = start;
+      while (pick <= end && dayStatus(isoOf(pick)).open === 0) pick = new Date(pick.getTime() + 864e5);
+    }
+    sel.iso = isoOf(pick <= end ? pick : start);
   })();
   buildCalendar();
   var lastW = 0;

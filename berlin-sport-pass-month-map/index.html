@@ -119,14 +119,18 @@ function euro(v) { return '€' + (Math.round(v * 100) / 100).toFixed(v % 1 ? 2 
 function count(id) { return visits.filter(function (x) { return x === id; }).length; }
 function venue(id) { return DATA.venues.filter(function (v) { return v.id === id; })[0]; }
 function short(v) { return v.short || v.name; }
-function flatPrice(v) { return term === 'year' && v.flatYear ? v.flatYear : v.flat; }
+function flatPrice(v, k) {
+  for (var i = 0; v.tiers && i < v.tiers.length; i += 1) if (k <= v.tiers[i][0]) return v.tiers[i][1];
+  return term === 'year' && v.flatYear ? v.flatYear : v.flat;
+}
+function singles(v, k) { return v.pack ? Math.floor(k / v.pack[0]) * v.pack[1] + Math.min((k % v.pack[0]) * v.visit, v.pack[1]) : k * v.visit; }
 function capText(c) { return c === 0 ? 'not in plan' : (c >= 31 ? 'daily' : c + '/month'); }
 
 // What paying the venue directly costs for k visits: per-visit tickets or its own membership, whichever is lower.
 function ownCost(v, k) {
   if (k <= 0) return 0;
-  if (v.visit == null) return flatPrice(v);
-  return Math.min(k * v.visit, flatPrice(v));
+  if (v.visit == null) return flatPrice(v, k);
+  return Math.min(singles(v, k), flatPrice(v, k));
 }
 
 function priceNone() {
@@ -294,7 +298,7 @@ document.querySelectorAll('[data-preset]').forEach(function (b) {
 
 fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
   DATA = d;
-  document.getElementById('sp-foot').textContent = 'Prices and limits checked on 1 October 2026. Urban Sports Club: plan prices from its Berlin price page (monthly term or 12-month term, paid monthly) and each venue’s visit limit from its partner page; a venue can change its limit at any time, so check its profile before you sign up. Venue prices are each venue’s own adult rate: Boulderklub day pass and monthly membership, urban apes day pass and L membership, Berliner Bäder 90-minute ticket and Flex subscription, HYROX Kreuzberg single session and BASE membership, EVO Flex and Smart memberships. Joining fees are not included: EVO charges €19.90 once. The board stops at 30 visits, one a day.';
+  document.getElementById('sp-foot').textContent = 'Urban Sports Club: plan prices from its Berlin price page (monthly term or 12-month term, paid monthly) and each venue’s visit limit from its partner page; a venue can change its limit at any time, so check its profile before you sign up. Venue prices are each venue’s own adult rate: Boulderklub day pass and monthly membership, urban apes day pass and L membership, Berliner Bäder 90-minute ticket and Flex subscription, HYROX Kniger single session and unlimited COMPETE membership (BASE costs €89 a month for 8 classes, with a 6-month minimum), EVO day pass, Flex and Smart memberships. Joining fees are not included: urban apes charges €19.90 and EVO normally charges €49. The board stops at 30 visits, one a day.';
   drawMap(); buildList();
   visits = PRESETS.mix.slice();
   render();

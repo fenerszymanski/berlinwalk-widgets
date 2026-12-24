@@ -66,7 +66,7 @@
 <div class="op">
   <div class="op-top">
     <h2>Which apple orchard is open on your free day, and how long is the ride?</h2>
-    <p>Five pick-your-own fields around Berlin, their picking hours this season and the real VBB journey from your station. Pick a day and a starting station.</p>
+    <p id="intro">Apple picking around Berlin runs from late August to early November, so all five fields are closed right now. Pick a day and a starting station to see the hours and journeys of autumn 2026 and plan ahead.</p>
   </div>
 
   <div class="op-ctrl">
@@ -201,6 +201,10 @@
     svg.innerHTML = out;
   }
 
+  // The picking season runs from late August to early November. Outside it the page says so first.
+  var MD = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', month: '2-digit', day: '2-digit' }).format(new Date()).split('/').reverse().join('');
+  var OFF = MD > 1108 || MD < 825;
+
   function render() {
     var rs = rows();
     drawMap(rs);
@@ -212,7 +216,7 @@
     if (!open.length) v = 'Nothing is open for picking on ' + dn + '.';
     else {
       var best = open[0];
-      v = 'On a <b>' + dn + '</b> from <b>' + esc(st) + '</b>, ' + open.length + ' of 5 fields are open. The quickest is <b>' + esc(best.f.name) + '</b>, ' + best.mins + ' minutes away. Leave by <b>' + fmt(Math.floor((best.f.arrive - best.mins) / 5) * 5) + '</b> to arrive with an hour left before the gate shuts.';
+      v = (OFF ? '<b>Closed for winter.</b> In the picking season, on a <b>' : 'On a <b>') + dn + '</b> from <b>' + esc(st) + '</b>, ' + open.length + ' of 5 fields are open. The quickest is <b>' + esc(best.f.name) + '</b>, ' + best.mins + ' minutes away. Leave by <b>' + fmt(Math.floor((best.f.arrive - best.mins) / 5) * 5) + '</b> to arrive with an hour left before the gate shuts.';
     }
     document.getElementById('verdict').innerHTML = v;
     var html = open.map(function (r, i) {
@@ -234,6 +238,7 @@
     document.getElementById('list').innerHTML = html;
   }
 
+  if (!OFF) document.getElementById('intro').textContent = 'Five pick-your-own fields around Berlin, their picking hours in autumn 2026 and the real VBB journey from your station. Pick a day and a starting station, then check the farm’s page for this year’s hours.';
   seg(document.getElementById('days'), ORDER.map(function (d) { return { v: d, t: DAYS[d] }; }), 'day');
   seg(document.getElementById('froms'), Object.keys(STATIONS).map(function (k) { return { v: k, t: STATIONS[k].name }; }), 'from');
   render();

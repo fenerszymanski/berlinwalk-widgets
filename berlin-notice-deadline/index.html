@@ -122,7 +122,9 @@
     '2027-01-01': 1, '2027-03-08': 1, '2027-03-26': 1, '2027-03-29': 1, '2027-05-01': 1,
     '2027-05-06': 1, '2027-05-17': 1, '2027-10-03': 1, '2027-12-25': 1, '2027-12-26': 1,
     '2028-01-01': 1, '2028-03-08': 1, '2028-04-14': 1, '2028-04-17': 1, '2028-05-01': 1,
-    '2028-05-25': 1, '2028-06-05': 1, '2028-10-03': 1, '2028-12-25': 1, '2028-12-26': 1
+    '2028-05-25': 1, '2028-06-05': 1, '2028-10-03': 1, '2028-12-25': 1, '2028-12-26': 1,
+    '2029-01-01': 1, '2029-03-08': 1, '2029-03-30': 1, '2029-04-02': 1, '2029-05-01': 1,
+    '2029-05-10': 1, '2029-05-21': 1, '2029-10-03': 1, '2029-12-25': 1, '2029-12-26': 1
   };
   var HOLIDAY_NAMES = {
     '2026-10-03': 'German Unity Day', '2026-12-25': 'Christmas Day', '2026-12-26': 'Boxing Day',
@@ -519,7 +521,7 @@
       resultEl.innerHTML = '<h3>What the last stretch costs</h3>'
         + '<span class="nd-big">' + euro(monthsLeft * rent) + '</span>'
         + '<p>Cold rent from this month to the end of ' + MONTH_LONG[o.end.getUTCMonth()] + ', at '
-        + euro(rent) + ' a month. Miss ' + fmtShort(o.deadline) + ' and one more month joins the total: <strong>'
+        + euro(rent) + ' a month. Miss ' + fmtShort(o.deadline) + (o.saturday ? ' and you risk one more month: <strong>' : ' and one more month joins the total: <strong>')
         + euro((monthsLeft + 1) * rent) + '</strong>.</p>';
       legendEl.innerHTML = swatch('#EAF3E2', 'months you were always going to pay') + swatch('#FDECEC', 'the month a late letter buys you');
     } else {

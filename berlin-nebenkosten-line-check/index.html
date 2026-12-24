@@ -241,7 +241,7 @@
     var lastDay = '31 December ' + (flat.year + 1);
     var cells = [
       { v: perM2(yourAll) + ' vs ' + perM2(berlinAll), k: 'you vs the Berlin mean for the same lines, per m² and month' },
-      { v: (diffYear >= 0 ? '+' : '−') + money(Math.abs(Math.round(diffYear))), k: 'per year against a Berlin-average house of your size, on these lines' },
+      { v: (diffYear >= 0 ? '+' : '−') + money(Math.abs(Math.round(diffYear))), k: (flat.months === 12 ? 'per year' : 'for the ' + flat.months + '-month period') + ' against a Berlin-average house of your size, on these lines' },
       { v: money(Math.round(yourTotal)), k: 'entered so far for the ' + flat.months + '-month period' },
       { v: lastDay, k: 'last day the landlord may send the ' + flat.year + ' statement and still claim a top-up' },
       { v: '12 months', k: 'from the day it landed to raise written objections' }

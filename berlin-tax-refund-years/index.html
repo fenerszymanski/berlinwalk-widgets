@@ -126,9 +126,11 @@
       { y: 2024, allowance: 1230, near: 0.30, far: 0.38, farFrom: 20, hoDay: 6, hoMax: 1260,
         tariff: [11784, 17005, 66760, 277825, 954.80, 181.19, 991.21, 10636.31, 18971.06], soliFree: 18130, closes: '2028-12-31' },
       { y: 2025, allowance: 1230, near: 0.30, far: 0.38, farFrom: 20, hoDay: 6, hoMax: 1260,
-        tariff: [12096, 17443, 68480, 277825, 932.30, 176.64, 1015.13, 10911.92, 19246.67], soliFree: 19950, closes: '2029-12-31' }
+        tariff: [12096, 17443, 68480, 277825, 932.30, 176.64, 1015.13, 10911.92, 19246.67], soliFree: 19950, closes: '2029-12-31' },
+      { y: 2026, allowance: 1230, near: 0.38, far: 0.38, farFrom: 20, hoDay: 6, hoMax: 1260,
+        tariff: [12348, 17799, 69878, 277825, 914.51, 173.10, 1034.87, 11135.63, 19470.38], soliFree: 20350, closes: '2030-12-31' }
     ],
-    foot: 'Estimate for one person filing alone, with the same job each year. It uses the official income tax formula for each year (§ 32a EStG), the distance allowance of 30 cents for the first 20 km and 38 cents from the 21st, the home office day rate (5 euro in 2022, 6 euro from 2023) and the flat employee allowance (1,200 euro in 2022, 1,230 euro from 2023). Social insurance is estimated at typical employee rates, so treat the result as a range, not a figure the Finanzamt will match. Checked on 18 September 2026.'
+    foot: 'Estimate for one person filing alone, with the same job each year. It uses the official income tax formula for each year (§ 32a EStG), the distance allowance of 30 cents for the first 20 km and 38 cents from the 21st (2022 to 2025) or 38 cents from the first km (from 2026), the home office day rate (5 euro in 2022, 6 euro from 2023) and the flat employee allowance (1,200 euro in 2022, 1,230 euro from 2023). Social insurance is estimated at typical employee rates, so treat the result as a range, not a figure the Finanzamt will match. Checked on 24 December 2026.'
   };
   /* DATA_END */
 
@@ -237,17 +239,23 @@
     });
   }
 
+  function openYears() {
+    var nowY = new Date().getFullYear();
+    return DATA.years.filter(function (yr) { return yr.y < nowY && daysUntil(yr.closes) > 0; });
+  }
+
   function render() {
-    var results = DATA.years.map(yearResult);
+    var active = openYears();
+    var results = active.map(yearResult);
     draw(results);
     var open = results.filter(function (r) { return !filed[r.yr.y]; });
     var together = open.reduce(function (a, r) { return a + r.back; }, 0);
     var first = results[0];
     var msg;
-    if (!open.length) msg = 'You have filed every open year. The next one to think about is 2026, from January.';
+    if (!open.length) msg = 'You have filed every open year. The next one to think about is ' + new Date().getFullYear() + ', from January.';
     else if (together < 50) msg = 'On these numbers your costs barely clear the flat allowance, so the open years return <b>close to nothing</b>. Add real costs you had, or check whether a second job or a year with a gap changes the picture.';
     else msg = 'Across the open years this comes to roughly <b>' + eur(together) + '</b> back.' +
-      (!filed[2022] && first.back >= 20 ? ' The 2022 share of <b>' + eur(first.back) + '</b> can only be claimed until <b>31 December 2026</b>.' : '');
+      (first && !filed[first.yr.y] && first.back >= 20 ? ' The ' + first.yr.y + ' share of <b>' + eur(first.back) + '</b> can only be claimed until <b>31 December ' + first.yr.closes.slice(0, 4) + '</b>.' : '');
     $('verdict').innerHTML = msg;
     $('years').innerHTML = results.map(function (r) {
       var left = daysUntil(r.yr.closes);
@@ -257,7 +265,7 @@
     }).join('');
   }
 
-  $('filed').innerHTML = '<span>Already filed:</span>' + DATA.years.map(function (yr) {
+  $('filed').innerHTML = '<span>Already filed:</span>' + openYears().map(function (yr) {
     return '<label><input type="checkbox" data-y="' + yr.y + '"> ' + yr.y + '</label>';
   }).join('');
   $('filed').addEventListener('change', function (e) {

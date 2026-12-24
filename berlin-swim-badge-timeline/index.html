@@ -63,7 +63,7 @@
   <div class="sw-controls">
     <div>
       <label class="sw-lab" for="sw-birth">Child's birth date</label>
-      <input class="sw-in" type="date" id="sw-birth" value="2021-06-01" min="2012-01-01" max="2026-10-14">
+      <input class="sw-in" type="date" id="sw-birth" value="2021-06-01" min="2012-01-01">
     </div>
     <div>
       <label class="sw-lab" for="sw-badge">Badge so far</label>
@@ -79,18 +79,19 @@
 
   <div class="sw-board" id="sw-board"></div>
 
-  <p class="sw-legend">Yellow mark: next Berliner Bäder course sale (late November 2026). Dark green blocks on the holiday line: free course windows your child can use. Grey blocks: windows before Year 4.</p>
+  <p class="sw-legend">Dark green blocks on the holiday line: free course windows your child can use. Grey blocks: windows before Year 4.</p>
 
   <div class="sw-steps" id="sw-steps" role="tablist" aria-label="Steps on the swimming ladder"></div>
 
   <div class="sw-detail" id="sw-detail" aria-live="polite"></div>
 
-  <p class="sw-note">Checked on 14 October 2026. Berliner Bäder prices are the child rate (5 to 14) including entry. Club waits differ by club and district; 2 to 3 years is the figure the DLRG gave for Friedrichshain-Kreuzberg in May 2026. Holiday course windows after the autumn break 2027 are not published yet, so later years show only the rule.</p>
+  <p class="sw-note">Checked on 24 December 2026. Berliner Bäder prices are the child rate (5 to 14) including entry. Club waits differ by club and district; 2 to 3 years is the figure the DLRG gave for Friedrichshain-Kreuzberg in May 2026. Holiday course windows after the autumn break 2027 are not published yet, so later years show only the rule.</p>
 </div>
 
 <script>
 (function () {
-  var TODAY = Date.UTC(2026, 9, 14);
+  var _now = new Date();
+  var TODAY = Date.UTC(_now.getUTCFullYear(), _now.getUTCMonth(), _now.getUTCDate());
   var DAY = 86400000;
   // Free holiday intensive courses run in these Berlin breaks (Ferienordnung 2026/27 and 2027/28).
   var HOLIDAY_COURSES = [
@@ -101,7 +102,6 @@
   ];
   var KNOWN_UNTIL = Date.UTC(2027, 9, 23);
   var PASS_END = Date.UTC(2027, 3, 2);
-  var SALE = { from: Date.UTC(2026, 10, 20), to: Date.UTC(2026, 10, 30) };
 
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(t) { var d = new Date(t); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
@@ -110,6 +110,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   var birthEl = document.getElementById('sw-birth');
+  birthEl.max = new Date(TODAY).toISOString().slice(0, 10);
   var badgeEl = document.getElementById('sw-badge');
   var stageIndex = 0;
 
@@ -207,10 +208,9 @@
         var cFrom = Math.max(m.start, m.age5);
         if (m.end > cFrom) {
           out.push('<rect x="' + x(cFrom) + '" y="' + by + '" width="' + Math.max(2, x(m.end) - x(cFrom)) + '" height="' + bh + '" rx="6" fill="#0f6e70"/>');
-          var lx = Math.max(x(cFrom) + 6, cFrom <= SALE.to ? x(SALE.to) + 8 : 0);
+          var lx = x(cFrom) + 6;
           if (x(m.end) - lx > 90) out.push('<text class="t-bar" x="' + lx + '" y="' + (mid + 4) + '">courses from age 5</text>');
         }
-        out.push('<rect x="' + (x(SALE.from) - 2) + '" y="' + (by - 3) + '" width="' + Math.max(6, x(SALE.to) - x(SALE.from) + 4) + '" height="' + (bh + 6) + '" rx="3" fill="#FFE600" stroke="#123D18" stroke-width="1.2"/>');
       }
       if (lane.key === 'club') {
         out.push('<line x1="' + x(TODAY) + '" y1="' + mid + '" x2="' + x(m.waitFrom) + '" y2="' + mid + '" stroke="#7b9393" stroke-width="3" stroke-dasharray="5 4"/>');
@@ -270,7 +270,7 @@
       main = 'Berliner Bäder group courses open at age 5: <b>' + fmt(m.age5) + '</b>.';
       sub = 'A club waitlist joined today could offer a place around ' + fmtMonth(m.waitFrom) + ' to ' + fmtMonth(m.waitTo) + ', when your child is about ' + Math.floor((m.waitFrom - m.birth) / (365.25 * DAY)) + ' to ' + Math.floor((m.waitTo - m.birth) / (365.25 * DAY)) + '.';
     } else if (TODAY < m.year4From) {
-      main = 'Old enough for a Seepferdchen course now. <b>Next sale: late November 2026</b> for the January term.';
+      main = 'Old enough for a Seepferdchen course now. <b>Check the Berliner Bäder online shop</b> for remaining places in January 2027.';
       sub = 'School swimming comes in Year 3: ' + fmtMonth(m.year3From) + ' to ' + fmtMonth(m.year3To) + '. The free holiday courses only open from Year 4, in ' + fmtMonth(m.year4From) + '.';
     } else {
       var h = nextHolidayCourse(m);
@@ -291,11 +291,12 @@
       list = ['Ages 2 to 3 and 3 to 4, one adult in the water', 'EUR 105 for the 10 sessions', 'Free holiday swims with the EUR 9 Super-Ferien-Pass work as practice too'];
       move = 'If a course feels too early, go to the same pool twice a month. A child who already jumps in and blows bubbles gets more out of the Seepferdchen course.';
     } else if (s === 'seahorse') {
-      when = m.ageNow < 5 ? 'Possible from ' + fmt(m.age5) : 'Possible now. Next sale: late November 2026';
+      when = m.ageNow < 5 ? 'Possible from ' + fmt(m.age5) : 'Possible now. Check the Berliner Bäder online shop.';
       title = 'Seepferdchen course at Berliner Bäder';
-      body = 'The basic course is 20 lessons of 45 minutes, usually twice a week, from age 5, in German only. The child price is EUR 10.50 a lesson including entry, so EUR 210. There are no waitlists: each term is sold online, and the January 2027 courses go on sale at the end of November 2026, with the plan online in early November.';
+      body = 'The basic course is 20 lessons of 45 minutes, usually twice a week, from age 5, in German only. The child price is EUR 10.50 a lesson including entry, so EUR 210. There are no waitlists: each term is sold online. Remaining places for January 2027 are on sale now.';
       list = ['Jump in from the edge and swim 25 metres', 'Bring up an object from shoulder-deep water', 'Know the pool rules', 'If the badge does not come, a 10-lesson follow-on course (EUR 105) continues'];
-      move = 'Put early November in your calendar to read the plan, and the end of November to book. There is no waitlist, so a place goes to whoever books first.';
+      move = 'Check the Berliner Bäder online shop for remaining places in January 2027. There is no waitlist, so a place goes to whoever books first.';
+      if (m.badge !== 'none') { when = 'Done: your child has it'; move = 'You can skip this step. ' + (m.badge === 'bronze' ? 'Silver is next.' : 'Bronze is next.'); }
     } else if (s === 'club') {
       when = 'Joined today: a place around ' + fmtMonth(m.waitFrom) + ' to ' + fmtMonth(m.waitTo);
       title = 'A club or DLRG place';
@@ -306,8 +307,10 @@
       when = 'Year 3: ' + fmtMonth(m.year3From) + ' to ' + fmtMonth(m.year3To);
       title = 'School swimming in Year 3';
       body = 'Every Berlin primary school child has swimming lessons in Year 3. The school standard follows the Bronze badge, usually with one lesson a week in groups of around 15, so a child who starts at zero rarely gets there in one year.';
-      list = ['School start: ' + fmtMonth(m.schoolStart) + ' (born 1 October to 30 September start together)', 'Bronze: 15 minutes and at least 200 metres, a 2-metre dive, a jump from the block or 1-metre board', 'A Seepferdchen before Year 3 makes the school year count'];
-      move = 'Aim for the Seepferdchen before ' + fmtMonth(m.year3From) + '. Then school swimming is practice, not the first time in deep water.';
+      list = ['School start: ' + fmtMonth(m.schoolStart) + ' (children born from 1 October to 30 September start together)', 'Bronze: 15 minutes and at least 200 metres, a 2-metre dive, a jump from the block or 1-metre board', 'A Seepferdchen before Year 3 makes the school year count'];
+      move = m.badge === 'bronze' ? 'Your child already has Bronze, the badge school swimming works towards. Keep swimming and use the school lessons as practice.'
+        : m.badge === 'seahorse' ? 'Your child already has the Seepferdchen. Keep swimming, so that Bronze is within reach when school swimming starts in ' + fmtMonth(m.year3From) + '.'
+        : 'Aim for the Seepferdchen before ' + fmtMonth(m.year3From) + '. Then school swimming is practice, not the first time in deep water.';
     } else {
       var h = nextHolidayCourse(m);
       when = m.badge === 'bronze' ? 'Bronze done: Silver is next' : TODAY < m.year4From ? 'Free courses from Year 4: ' + fmtMonth(m.year4From) : (h ? 'Next free window: ' + h.label : 'Every Easter, summer and autumn break');
@@ -315,6 +318,12 @@
       body = 'Children in Year 4 to 10 who still have no Seepferdchen or Bronze after school swimming get free intensive courses in the Easter, summer and autumn breaks: about a week, 45 minutes a day, in groups of up to 10, at eight pools in autumn 2026. Before Year 4 the paid route is the Berliner Bäder Bronze course: 10 lessons for EUR 105.';
       list = ['Register at schwimmkurse-sportjugend.de, announced about 4 to 6 weeks before the break', 'In 2025 the holiday courses ended with 1,723 Seepferdchen and 2,214 Bronze badges', 'Pools include Kombibad Seestraße, Schwimmhalle Fischerinsel and Kombibad Gropiusstadt'];
       move = 'If Year 3 ends without Bronze, do not wait for summer to fix it. Watch the site from early March for the Easter round.';
+      if (m.badge === 'bronze') {
+        title = 'After Bronze: the Silver course';
+        body = 'Your child has Bronze, so the free holiday courses are no longer for them. The next Berliner Bäder step is the Silver course: 10 lessons, from age 6.';
+        list = ['Silver course: 10 lessons, from age 6', 'Places are sold online by Berliner Bäder'];
+        move = 'Book Silver when you are ready, and keep swimming in between.';
+      }
     }
     var html = '<div class="d-when">' + esc(when) + '</div><h2>' + esc(title) + '</h2><p>' + esc(body) + '</p><ul>' + list.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul><div class="d-move"><b>My move:</b> ' + esc(move) + '</div>';
     html += '<div class="sw-navrow"><button class="sw-nav" type="button" id="sw-prev"' + (stageIndex === 0 ? ' disabled' : '') + '>Back</button><button class="sw-nav" type="button" id="sw-next"' + (stageIndex === STAGES.length - 1 ? ' disabled' : '') + '>Next step</button></div>';

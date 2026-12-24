@@ -89,18 +89,18 @@
   /* DATA_START */
   var DATA = {
     halls: [
-      { id: 'kegel', name: 'Der Kegel', area: 'Friedrichshain', station: 'S+U Warschauer Straße', note: 'A converted bunker on the RAW site, open 09:00 to 23:00 every day.',
+      { id: 'kegel', name: 'Der Kegel', area: 'Friedrichshain', station: 'S+U Warschauer Straße', note: 'A converted bunker on the RAW site, open 10:00 to 22:00 every day.',
         prices: { adult: { day: 11, early: 9, ten: 99, tenVisits: 10, member: [{ name: 'month card', month: 59 }] }, reduced: { day: 9, member: [{ name: 'month card', month: 49 }] } } },
       { id: 'bk', name: 'Boulderklub Kreuzberg', area: 'Kreuzberg', station: 'U Görlitzer Bahnhof', note: 'Opens at 07:00 on weekdays.',
         prices: { adult: { day: 13.5, early: 11, ten: 121.5, tenVisits: 10, member: [{ name: 'membership', month: 54 }] }, reduced: { day: 11, member: [{ name: 'membership', month: 44 }] } } },
-      { id: 'berta', name: 'Berta Block', area: 'Pankow', station: 'S+U Pankow', note: 'Open to 23:00 on weekdays.',
-        prices: { adult: { day: 14.5, early: 12.5, ten: 130.5, tenVisits: 10, member: [{ name: 'membership', month: 60 }] }, reduced: { day: 11, member: [{ name: 'membership', month: 50 }] } } },
+      { id: 'berta', name: 'Berta Block', area: 'Pankow', station: 'S+U Pankow', note: 'Open to 23:00 on weekdays. The membership price is for automatic payment online; otherwise it costs 5 euro more a month.',
+        prices: { adult: { day: 14.5, ten: 130.5, tenVisits: 10, member: [{ name: 'membership', month: 55 }] }, reduced: { day: 11, member: [{ name: 'membership', month: 45 }] } } },
       { id: 'garten', name: 'Bouldergarten', area: 'Neukölln', station: 'S Sonnenallee', note: 'The one-month card includes the sauna.',
         prices: { adult: { day: 13.5, early: 11.5, ten: 120, tenVisits: 10, member: [{ name: 'one-month card with sauna', month: 89 }] }, reduced: { day: 10, member: [{ name: 'one-month card with sauna', month: 66 }] } } },
-      { id: 'elektra', name: 'Elektra', area: 'Gesundbrunnen', station: 'U Voltastraße', note: 'Membership is 50 euro if you pay by direct debit.',
+      { id: 'elektra', name: 'Elektra', area: 'Gesundbrunnen', station: 'U Voltastraße', note: 'The membership price is for automatic payment; otherwise it costs 5 euro more a month.',
         prices: { adult: { day: 14.5, early: 11.5, ten: 125, tenVisits: 10, member: [{ name: 'membership', month: 55 }] }, reduced: { day: 11.5, member: [{ name: 'membership', month: 45 }] } } },
-      { id: 'ostbloc', name: 'Ostbloc', area: 'Rummelsburg', station: 'S Betriebsbahnhof Rummelsburg', note: 'The 50 euro rate is a 12-month contract; a single month card is 65.',
-        prices: { adult: { day: 12, early: 9, ten: 120, tenVisits: 11, member: [{ name: '12-month membership', month: 50 }] }, reduced: { day: 10, member: [{ name: '12-month membership', month: 42 }] } } },
+      { id: 'ostbloc', name: 'Ostbloc', area: 'Rummelsburg', station: 'S Betriebsbahnhof Rummelsburg', note: 'The lowest rate is a 12-month contract; the month card is a single payment.',
+        prices: { adult: { day: 12, early: 9, ten: 120, tenVisits: 11, member: [{ name: '12-month membership', month: 50 }, { name: 'month card', month: 65 }] }, reduced: { day: 10, member: [{ name: '12-month membership', month: 42 }, { name: 'month card', month: 55 }] } } },
       { id: 'sued', name: 'Südbloc', area: 'Mariendorf', station: 'U Alt-Mariendorf', note: 'The cheapest weekday morning ticket in Berlin. Membership is a 12-month contract.',
         prices: { adult: { day: 12, early: 8, ten: 120, tenVisits: 11, member: [{ name: '12-month membership', month: 52 }] }, reduced: { day: 9, member: [{ name: '12-month membership', month: 42 }] } } },
       { id: 'ua', name: 'urban apes (Basement, Wedding, bright site)', area: 'Kreuzberg, Wedding, Schöneberg', station: 'S Anhalter Bahnhof, U Seestraße, S Südkreuz', note: 'The 10+1 card only works in the hall where you bought it. Memberships add a 19.90 euro joining fee.',
@@ -109,14 +109,14 @@
         prices: { adult: { day: 13, ten: 130, tenVisits: 11, member: [{ name: 'month card', month: 65 }] }, reduced: { day: 11.5, member: [{ name: 'month card', month: 57.5 }] } } },
       { id: 'ninja', name: 'Ninja Bloc', area: 'Köpenick', station: 'S Hirschgarten', note: 'A small 150 square metre room next to a ninja course hall. Closed on Wednesdays.',
         prices: { adult: { day: 9, ten: 89, tenVisits: 11, member: [] }, reduced: { day: 7, member: [] } } },
-      { id: 'magic', name: 'Magic Mountain', area: 'Gesundbrunnen', station: 'U Pankstraße', note: 'Mostly a rope hall with a boulder area, which is why it costs more.',
-        prices: { adult: { day: 20, early: 14, ten: 180, tenVisits: 10, member: [{ name: 'membership', month: 100 }] }, reduced: { day: 15, member: [{ name: 'membership', month: 80 }] } } },
+      { id: 'magic', name: 'Magic Mountain', area: 'Gesundbrunnen', station: 'U Pankstraße', note: 'Mostly a rope hall with a boulder area, which is why it costs more. Membership costs 5 euro more per month without automatic payment.',
+        prices: { adult: { day: 22, early: 16, member: [{ name: 'membership', month: 105 }] }, reduced: { day: 17, member: [{ name: 'membership', month: 85 }] } } },
       { id: 'bb', pass: true, name: 'Berlin bouldert pass', area: 'six halls', station: 'Bouldergarten, Boulderklub, Elektra, Der Kegel, Ostbloc, Südbloc', note: 'One app pass for six independent halls, one month notice.',
         prices: { adult: { member: [{ name: 'small pass (4 visits)', month: 39, cap: 4 }, { name: 'unlimited pass', month: 59 }] }, reduced: { member: [{ name: 'small pass (4 visits)', month: 39, cap: 4 }, { name: 'unlimited pass', month: 59 }] } } },
       { id: 'usc', pass: true, name: 'Urban Sports Club Classic', area: 'most halls', station: 'not Magic Mountain or Cliffhanger', note: 'Most halls cap Classic at 8 visits a month; Der Kegel, Ostbloc and Südbloc let you in daily. Berta Block caps it at 4.',
         prices: { adult: { member: [{ name: 'monthly plan', month: 75 }] }, reduced: { member: [{ name: 'monthly plan', month: 75 }] } } }
     ],
-    foot: 'Adult and reduced prices from each hall\'s own price page and berlinbouldert.de, Urban Sports Club from its Berlin price page, all checked on 18 September 2026. Cards are counted at the price of the visits you use. Reduced 10-visit cards are not listed by most halls, so the student view leaves them out. Shoe hire is about 4 euro on top at most halls. Off-peak means weekday entry before 14:00 to 16:00, depending on the hall.'
+    foot: 'Adult and reduced prices from each hall\'s own price page and berlinbouldert.de, Urban Sports Club from its Berlin price page, all checked on 18 September 2026. Cards are counted at the price of the visits you use. The student view leaves out reduced 10-visit and 11-visit cards, which most halls do list. Shoe hire is about 4 euro on top at most halls. Off-peak means weekday entry before 14:00 to 16:00, depending on the hall.'
   };
   /* DATA_END */
 

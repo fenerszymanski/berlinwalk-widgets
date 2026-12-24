@@ -23,7 +23,7 @@
     "sunset": "16:02",
     "daylightMinutes": 465,
     "daylightDisplay": "7h 45m",
-    "comparisonText": "After the winter solstice the days slowly lengthen again, gaining nearly an hour of evening light across January."
+    "comparisonText": "After the winter solstice the days slowly lengthen again, gaining about 50 minutes of evening light across January."
   },
   "february": {
     "label": "FEB 1",
@@ -32,7 +32,7 @@
     "sunset": "16:52",
     "daylightMinutes": 543,
     "daylightDisplay": "9h 03m",
-    "comparisonText": "February adds daylight quickly, with sunset moving from around 5 pm to nearly 5:45 pm by the end of the month."
+    "comparisonText": "February adds daylight quickly, with sunset moving from just before 5 pm to nearly 5:45 pm by the end of the month."
   },
   "march": {
     "label": "MAR 1",
@@ -41,7 +41,7 @@
     "sunset": "17:44",
     "daylightMinutes": 651,
     "daylightDisplay": "10h 51m",
-    "comparisonText": "March transforms the evenings: the clocks go forward on March 28, 2027, pushing sunset close to 8 pm."
+    "comparisonText": "March transforms the evenings: the clocks go forward on March 28, 2027, and sunset moves to about 7:40 pm by the end of the month."
   },
   "april": {
     "label": "APR 1",
@@ -55,11 +55,11 @@
   "may": {
     "label": "MAY 1",
     "longLabel": "May 1",
-    "sunrise": "05:41",
-    "sunset": "20:45",
-    "daylightMinutes": 904,
-    "daylightDisplay": "15h 04m",
-    "comparisonText": "By May, Berlin enjoys long days and late sunsets, close to 9:25 pm by the end of the month."
+    "sunrise": "05:35",
+    "sunset": "20:32",
+    "daylightMinutes": 897,
+    "daylightDisplay": "14h 57m",
+    "comparisonText": "By May, Berlin enjoys long days and late sunsets, around 9:20 pm by the end of the month."
   },
   "july": {
     "label": "JULY 1",
@@ -73,10 +73,10 @@
   "august": {
     "label": "AUG 1",
     "longLabel": "August 1",
-    "sunrise": "05:28",
-    "sunset": "20:57",
-    "daylightMinutes": 929,
-    "daylightDisplay": "15h 29m",
+    "sunrise": "05:25",
+    "sunset": "20:58",
+    "daylightMinutes": 933,
+    "daylightDisplay": "15h 33m",
     "comparisonText": "Berlin still gets almost 8 hours more daylight on August 1 than around the winter solstice, but the month loses light quickly."
   },
   "september": {
@@ -91,19 +91,19 @@
   "october": {
     "label": "OCT 1",
     "longLabel": "October 1",
-    "sunrise": "07:08",
-    "sunset": "18:41",
-    "daylightMinutes": 693,
-    "daylightDisplay": "11h 33m",
-    "comparisonText": "Berlin loses light fast in October, and sunset jumps back an hour when the clocks change on October 25, 2026."
+    "sunrise": "07:07",
+    "sunset": "18:44",
+    "daylightMinutes": 697,
+    "daylightDisplay": "11h 37m",
+    "comparisonText": "Berlin loses light fast in October, and sunset jumps back an hour when the clocks change on October 31, 2027."
   },
   "november": {
     "label": "NOV 1",
     "longLabel": "November 1",
-    "sunrise": "07:01",
-    "sunset": "16:33",
-    "daylightMinutes": 572,
-    "daylightDisplay": "9h 32m",
+    "sunrise": "07:02",
+    "sunset": "16:37",
+    "daylightMinutes": 575,
+    "daylightDisplay": "9h 35m",
     "comparisonText": "By November, Berlin is down to about nine and a half hours of daylight, and it keeps shrinking toward the winter solstice."
   }
 }

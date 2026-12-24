@@ -110,12 +110,12 @@
     <small>Up to four offers. Type the Arbeitspreis in cents and the Grundpreis per month, both gross, exactly as the offer lists them. A one-off bonus only counts in year one.</small>
   </div>
 
-  <p class="el-foot">Default tariff: Vattenfall Berlin Basis (Grundversorgung) from 1 April 2026, 37.93 ct/kWh and €13.40 a month, gross, checked on 19 September 2026. Household averages: Stromspiegel. Offer A starts with example numbers only; overwrite them with the prices on your offer. Yearly cost = kWh × price per kWh + 12 × monthly base price, minus the bonus in year one.</p>
+  <p class="el-foot">Default tariff: Vattenfall Berlin Basis (Grundversorgung), 37.93 ct/kWh until 31 January 2027 and 42.44 ct/kWh from 1 February 2027, plus €13.40 a month. Prices include tax but not the meter fee. From 1 January 2027, the electricity tax cut saves you about 2.32 ct/kWh on your bill for 2027. The yearly bills above do not include this cut. Household averages: Stromspiegel. Offer A starts with example numbers only; overwrite them with the prices on your offer. Yearly cost = kWh × price per kWh + 12 × monthly base price, minus the bonus in year one.</p>
 </div>
 
 <script>
 (function () {
-  var DEFAULT = { name: 'Vattenfall default (Grundversorgung)', ct: 37.93, base: 13.40, bonus: 0, isDefault: true };
+  var DEFAULT = { name: 'Vattenfall default (Grundversorgung)', ct: new Date() >= new Date('2027-02-01T00:00:00+01:00') ? 42.44 : 37.93, base: 13.40, bonus: 0, isDefault: true };
   var COLORS = ['#1B5E20', '#0277BD', '#8E6A00', '#6A1B9A'];
   var HOUSE = [
     { n: 1, plain: 1200, hot: 1600 },

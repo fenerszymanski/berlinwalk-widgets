@@ -83,7 +83,7 @@
 <body>
 <div class="hf-head">
   <h1>Berlin Herbstferien Cover Planner</h1>
-  <p>Berlin&rsquo;s autumn school holidays run from Monday 19 to Saturday 31 October 2026, so ten working days need an answer. Set your child&rsquo;s Hort hours and your working day, then go through the two weeks one day at a time. The chart shows every hour of your working day that nobody is covering.</p>
+  <p>Berlin&rsquo;s autumn school holidays run from Monday 11 to Saturday 23 October 2027, so ten working days need an answer. Set your child&rsquo;s Hort hours and your working day, then go through the two weeks one day at a time. The chart shows every hour of your working day that nobody is covering.</p>
 </div>
 
 <div class="hf-set">
@@ -128,17 +128,17 @@
 <div class="hf-verdict" id="hf-verdict"></div>
 
 <ul class="hf-free">
-  <li><strong>Super-Ferien-Pass, &euro;9:</strong> one free swim every holiday day in the Berliner B&auml;der indoor pools, entry by 12:00 and out by 14:00, for Berlin children up to and including 18.</li>
+  <li><strong>Super-Ferien-Pass (&euro;9 in 2026/27):</strong> one free swim every holiday day in the Berliner B&auml;der indoor pools, entry by 12:00 and out by 14:00, for Berlin children up to and including 18.</li>
   <li><strong>Staatliche Museen zu Berlin:</strong> free for everyone under 18, every day the museum is open.</li>
-  <li><strong>Sunday 25 October:</strong> the clocks go back one hour, so the second week gets dark around 16:50.</li>
+  <li><strong>Light until about 18:00:</strong> the clocks go back only on Sunday 31 October, a week after the holidays.</li>
 </ul>
-<p class="hf-foot" id="hf-foot">Dates from the Berlin Ferienordnung 2024/25 to 2029/30 (Senatsverwaltung f&uuml;r Bildung, Jugend und Familie). Hort hours from the Berlin rules for erg&auml;nzende F&ouml;rderung und Betreuung: grades 1 to 3 pay nothing and need no needs check for 7:30 to 16:00; early care from 6:00 and late care to 18:00 are booked modules; an open all-day school guarantees 7:30 to 13:30. Grades 4 to 6 pay an income-based contribution. Your own Hort may set its holiday hours differently, so check its holiday list. Checked on 2 October 2026.</p>
+<p class="hf-foot" id="hf-foot">Dates from the Berlin Ferienordnung 2024/25 to 2029/30 (Senatsverwaltung f&uuml;r Bildung, Jugend und Familie). Hort hours from the Berlin rules for erg&auml;nzende F&ouml;rderung und Betreuung: grades 1 to 3 pay nothing and need no needs check for 7:30 to 16:00; early care from 6:00 and late care to 18:00 are booked modules; an open all-day school guarantees 7:30 to 13:30. Grades 4 to 6 pay an income-based contribution. Your own Hort may set its holiday hours differently, so check its holiday list. Checked on 24 December 2026.</p>
 
 <script src="../js/brand.js"></script>
 <script>
 var DAYS = [
-  { d: 19, w: 'Mon' }, { d: 20, w: 'Tue' }, { d: 21, w: 'Wed' }, { d: 22, w: 'Thu' }, { d: 23, w: 'Fri' },
-  { d: 26, w: 'Mon' }, { d: 27, w: 'Tue' }, { d: 28, w: 'Wed' }, { d: 29, w: 'Thu' }, { d: 30, w: 'Fri' }
+  { d: 11, w: 'Mon' }, { d: 12, w: 'Tue' }, { d: 13, w: 'Wed' }, { d: 14, w: 'Thu' }, { d: 15, w: 'Fri' },
+  { d: 18, w: 'Mon' }, { d: 19, w: 'Tue' }, { d: 20, w: 'Wed' }, { d: 21, w: 'Thu' }, { d: 22, w: 'Fri' }
 ];
 var CARE = [
   { id: 'hort16', name: 'Hort, grade 1 to 3', note: '7:30 to 16:00, free, no needs check', from: 7.5, to: 16 },
@@ -293,7 +293,7 @@ function drawChart() {
     svg.appendChild(el('text', { x: R + 6, y: y + 18, class: gh > 0 ? 'gapt' : 'okt' }, gh > 0 ? hrs(gh) + ' h' : 'OK'));
   });
   var ym = T + RH * 5 + 8;
-  svg.appendChild(el('text', { x: narrow ? 6 : L, y: ym + 4, class: 'note' }, narrow ? 'Sun 25 Oct: clocks go back one hour' : 'Weekend 24 to 25 October: the clocks go back one hour on Sunday 25 October.'));
+  svg.appendChild(el('text', { x: narrow ? 6 : L, y: ym + 4, class: 'note' }, 'Weekend: 16 and 17 October'));
   if (narrow) {
     svg.appendChild(el('text', { x: 6, y: T + RH * 10 + 36, class: 'note' }, 'Dashed: work day plus journey.'));
     svg.appendChild(el('text', { x: 6, y: T + RH * 10 + 50, class: 'note' }, 'Red: nobody has the children.'));
@@ -316,7 +316,7 @@ function buildKey() {
 function verdict(total, me, partner, owe, open, home) {
   var v = document.getElementById('hf-verdict');
   if (open === 10) {
-    v.innerHTML = '<strong>Ten working days, nobody planned yet.</strong> Start with Monday 19 October and pick who has the children, or press <strong>Hort for every open day</strong> to see what the Hort alone leaves uncovered.';
+    v.innerHTML = '<strong>Ten working days, nobody planned yet.</strong> Start with Monday 11 October and pick who has the children, or press <strong>Hort for every open day</strong> to see what the Hort alone leaves uncovered.';
     return;
   }
   var parts = [];

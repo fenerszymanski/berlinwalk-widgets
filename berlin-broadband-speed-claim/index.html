@@ -85,7 +85,7 @@
 <div class="bsc">
   <div class="bsc-head">
     <h2>Is your line slow enough to cut the bill?</h2>
-    <p>Germany lets you reduce a broadband bill, or walk out of the contract, when the measured speed misses the contract badly enough. Three rules decide it, and only one of them has to be met. Put your own numbers in and see which ones you are already hitting.</p>
+    <p>Germany lets you reduce a broadband bill when the measured speed misses the contract badly enough. You can cancel without notice only if your provider misses a reasonable deadline you set to fix the problem. Three rules decide it, and only one of them has to be met. Put your own numbers in and see which ones you are already hitting.</p>
   </div>
 
   <div class="bsc-plot">
@@ -118,7 +118,7 @@
     </div>
 
     <div id="p1" hidden>
-      <p class="hint">The official Desktop-App wants 10 measurements a day on three different calendar days, with at least one clear day between them and no more than 14 days end to end. Enter the fastest and the slowest download it recorded on each day.</p>
+      <p class="hint">The official Festnetz-Check app wants 10 measurements a day on three different calendar days, with at least one clear day between them and no more than 14 days end to end. Enter the fastest and the slowest download it recorded on each day.</p>
       <div class="bsc-day"><span>Day 1</span>
         <div class="bsc-f"><label for="d1h">Fastest</label><input id="d1h" type="number" min="0" max="10000" step="0.1" value="148"></div>
         <div class="bsc-f"><label for="d1l">Slowest</label><input id="d1l" type="number" min="0" max="10000" step="0.1" value="62"></div>
@@ -136,9 +136,9 @@
     <div id="p2" hidden>
       <p class="hint">The second rule counts every reading, not just the best one of the day. Open the measurement report and count how many of the 30 downloads reached the normally available speed.</p>
       <div class="bsc-grid">
-        <div class="bsc-f"><label for="ok">Readings at or above normal</label><em>out of 30</em><input id="ok" type="number" min="0" max="30" step="1" value="11"></div>
+        <div class="bsc-f"><label for="ok">Readings at or above normal</label><em>out of 30</em><input id="ok" type="number" min="0" max="30" step="1" value="8"></div>
       </div>
-      <p class="bsc-note">The report is produced by the Bundesnetzagentur's own Desktop-App at <a href="https://www.breitbandmessung.de/desktop-app" target="_blank" rel="noopener">breitbandmessung.de</a>. A browser speed test proves nothing here; the protocol from that app is the evidence your provider has to answer.</p>
+      <p class="bsc-note">The report is produced by the Bundesnetzagentur's own Festnetz-Check app at <a href="https://www.breitbandmessung.de/festnetz/nachweisverfahren" target="_blank" rel="noopener">breitbandmessung.de</a>. A browser speed test proves nothing here; the protocol from that app is the evidence your provider has to answer.</p>
     </div>
   </div>
 
@@ -272,7 +272,7 @@
       : (hits === 1 ? 'One rule is met, and one is enough' : (hits === 3 ? 'All three rules are met' : 'Two of the three rules are met'));
     $('vBody').textContent = hits === 0
       ? 'The line is under-delivering but not by enough to trigger the legal test. Run the campaign again in a worse week, at the hours the flat actually uses, before you write to anyone.'
-      : 'Any single rule is enough to claim a reduced price or to leave the contract without notice. Send the measurement report from the official app, in writing, and say which rule it meets.';
+      : 'Any single rule is enough to claim a reduced price. You can cancel without notice only if your provider misses a reasonable deadline you set to fix the problem. Send the measurement report from the official app, in writing, and say which rule it meets.';
 
     var rows = [
       { hit: v.c1, t: '<b>Rule 1.</b> 90 per cent of the maximum is not reached at least once on at least two of the three days. ' + v.c1text + '.' },

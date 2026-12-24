@@ -36,6 +36,9 @@
   .turn b { font-size: 16px; font-weight: 800; color: #1B5E20; text-align: center; }
   .turn button { font: inherit; font-size: 12.5px; font-weight: 800; color: #1B5E20; background: #FFE600; border: 1.5px solid #1B5E20; border-radius: 999px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
   .turn button:hover, .turn button:focus { color: #1B5E20; background: #fff0a0; }
+  .nowrow { text-align: center; margin-top: 6px; }
+  .nowrow button { font: inherit; font-size: 11.5px; font-weight: 800; color: #1B5E20; background: #fff; border: 1.5px solid #1B5E20; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .nowrow button[aria-pressed="true"] { background: #1B5E20; color: #FFE600; }
   .hint { font-size: 11.5px; color: #5d6a6e; margin-top: 6px; line-height: 1.45; text-align: center; }
   label.lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-top: 12px; }
   label.lab:first-of-type { margin-top: 0; }
@@ -78,6 +81,7 @@
       <h2>The dial from above</h2>
       <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="Top view of the World Clock with 24 time zone faces and a turning hour ring"></svg>
       <div class="turn"><button type="button" id="back" aria-label="Turn the ring back one hour">&#8634; 1 h back</button><b id="timeOut"></b><button type="button" id="fwd" aria-label="Turn the ring forward one hour">1 h on &#8635;</button></div>
+      <div class="nowrow"><button type="button" id="nowBtn" aria-pressed="true">Following Berlin time now</button></div>
       <div class="hint">Drag the yellow ring round with a finger or the mouse, the way the real one turns through the day. Faces carry their hour offset from UTC; Berlin's face is pale green, yours dark green.</div>
       <div class="names" id="names"></div>
     </div>
@@ -124,7 +128,13 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var dial = document.getElementById('dial');
   var citySel = document.getElementById('city');
-  var cur = { mins: 750, month: 11 };
+  function berlinNow() {
+    var f = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", hourCycle: "h23", year: "numeric", month: "numeric", hour: "numeric", minute: "numeric" });
+    var p = {};
+    f.formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; });
+    return { mins: (p.hour % 24) * 60 + p.minute, month: p.month - 1, year: p.year };
+  }
+  var cur = berlinNow(), live = true;
   var NS = 'http://www.w3.org/2000/svg';
   var C = 200, R_OUT = 190, R_FACE_IN = 128, R_RING_OUT = 124, R_RING_IN = 92;
 
@@ -195,7 +205,7 @@
   var hubT2 = el('text', { 'class': 'hubt', x: C, y: C + 10, style: 'font-size:16px;fill:#FFE600' }, dial);
 
   function state() {
-    var year = 2027;
+    var year = cur.year || new Date().getFullYear();
     var month = cur.month;
     var berlinMins = cur.mins;
     var mid = new Date(Date.UTC(year, month, 15, 12));
@@ -234,13 +244,14 @@
     hubT.textContent = s.city[0].length > 12 ? s.city[0].slice(0, 11) + '.' : s.city[0];
     hubT2.textContent = fmt(shown);
 
-    var diff = real - shown;
+    var diff = real - shown, frac = s.stdOff - s.face * 60, dst = s.realOff - s.stdOff;
     var res = document.getElementById('res');
     var faceTxt = s.face === 1 ? 'Berlin\'s own face' : 'the ' + faceLabel(s.face).replace('−', 'minus ') + ' face' + (s.face === 0 ? '' : ' (UTC' + faceLabel(s.face) + ')');
     var line;
     if (diff === 0) line = 'That matches the real time in ' + s.city[0] + '.';
     else if (diff % 60 === 0) line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>, ' + Math.abs(diff / 60) + ' hour' + (Math.abs(diff) === 60 ? '' : 's') + ' ' + (diff > 0 ? 'ahead of' : 'behind') + ' the ring, because ' + s.city[0] + ' is on summer time and the ring is not.';
-    else line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>: its time zone sits ' + Math.abs(diff) + ' minutes off the full hour, so it falls between two faces. Look for its name on the ' + faceLabel(s.face) + ' face or the ' + faceLabel(s.face === 12 ? -11 : s.face + 1) + ' face next to it.';
+    else if (dst !== 0) line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>: its standard zone sits ' + Math.abs(frac) + ' minutes off the full hour, and ' + s.city[0] + ' is also on summer time (' + Math.abs(diff) + ' minutes ' + (diff > 0 ? 'ahead of' : 'behind') + ' this face). Look for its name on the ' + faceLabel(s.face) + ' face or the ' + faceLabel(s.face === 12 ? -11 : s.face + 1) + ' face next to it.';
+    else line = 'Real time in ' + s.city[0] + ' is <b>' + fmt(real) + '</b>: its time zone sits ' + Math.abs(frac) + ' minutes off the full hour, so it falls between two faces. Look for its name on the ' + faceLabel(s.face) + ' face or the ' + faceLabel(s.face === 12 ? -11 : s.face + 1) + ' face next to it.';
     res.innerHTML = '<div class="where">' + s.city[0] + ' · ' + faceTxt + '</div><div class="big">The ring reads <b>' + fmt(shown) + '</b></div><p>' + line + '</p>';
 
     var note = document.getElementById('note');
@@ -281,16 +292,21 @@
     if (d > 180) d -= 360; if (d < -180) d += 360;
     lastAng = a;
     // Turning the ring clockwise moves numbers forward to earlier hours at a fixed face: time goes back.
+    live = false; syncNowBtn();
     cur.mins = (cur.mins - d * 4 + 1440) % 1440;
     render();
   });
   ['pointerup', 'pointercancel'].forEach(function (t) { dial.addEventListener(t, function () { dragging = false; }); });
 
   citySel.addEventListener('change', render);
-  document.getElementById('back').addEventListener('click', function () { cur.mins = (Math.round(cur.mins / 5) * 5 - 60 + 1440) % 1440; render(); });
-  document.getElementById('fwd').addEventListener('click', function () { cur.mins = (Math.round(cur.mins / 5) * 5 + 60) % 1440; render(); });
+  var nowBtn = document.getElementById('nowBtn');
+  function syncNowBtn() { nowBtn.setAttribute('aria-pressed', String(live)); nowBtn.textContent = live ? 'Following Berlin time now' : 'Return to Berlin time now'; }
+  nowBtn.addEventListener('click', function () { live = true; cur = berlinNow(); syncNowBtn(); render(); });
+  setInterval(function () { if (!live) return; cur = berlinNow(); render(); }, 30000);
+  document.getElementById('back').addEventListener('click', function () { live = false; syncNowBtn(); cur.mins = (Math.round(cur.mins / 5) * 5 - 60 + 1440) % 1440; render(); });
+  document.getElementById('fwd').addEventListener('click', function () { live = false; syncNowBtn(); cur.mins = (Math.round(cur.mins / 5) * 5 + 60) % 1440; render(); });
   var yrSvg = document.getElementById('year');
-  function pickMonth(ev) { var m = ev.target.getAttribute && ev.target.getAttribute('data-m'); if (m !== null && m !== undefined) { cur.month = +m; render(); if (ev.type === 'keydown') { var f = yrSvg.querySelector('rect[tabindex][data-m="' + m + '"]'); if (f) f.focus(); } } }
+  function pickMonth(ev) { var m = ev.target.getAttribute && ev.target.getAttribute('data-m'); if (m !== null && m !== undefined) { live = false; syncNowBtn(); cur.month = +m; render(); if (ev.type === 'keydown') { var f = yrSvg.querySelector('rect[tabindex][data-m="' + m + '"]'); if (f) f.focus(); } } }
   yrSvg.addEventListener('click', pickMonth);
   yrSvg.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickMonth(ev); } });
   render();

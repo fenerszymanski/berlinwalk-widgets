@@ -115,7 +115,7 @@
 
   <section class="zl-card" id="zlCard2" hidden>
     <h3>When it became your second address</h3>
-    <p class="zl-note">The tax follows your registration, not your lease. It starts on the first day of the month after the flat became your Nebenwohnung, or that same day if it was the first. It stops at the end of the month before the change if you re-register it as your main residence or move out.</p>
+    <p class="zl-note">The tax follows your registration, not your lease. It starts on the first day of the month after the flat became your Nebenwohnung, or that same day if it was the first. If you re-register it as your main residence or move out, it stops at the end of the month before. If you do that on the last day of a month, that month still counts.</p>
     <div class="zl-grid">
       <div class="zl-field">
         <label for="zlStart">Registered here as second residence on</label>
@@ -293,7 +293,7 @@
 
     L.bills.forEach(function (b) {
       var k = b.year * 12 + 6;
-      if (k < span0 || k > span1 || k < idx(L.first)) return;
+      if (k < span0 || k > span1 || k < idx(L.first) || (b.year === L.first.y && L.first.m >= 5)) return;
       var before = L.months.filter(function (mo) { return mo.y * 12 + mo.m <= k; });
       var val = before.length ? before[before.length - 1].total : 0;
       g.fillStyle = '#FFE600'; g.strokeStyle = '#123D18'; g.lineWidth = 3;
@@ -318,7 +318,7 @@
     var rows = [];
     rows.push('<li><span>Declaration due</span><b>' + L.declaration + '</b></li>');
     L.bills.forEach(function (b) {
-      var due = (b.year === L.first.y && L.first.m > 6) ? 'due one month after the tax notice' : 'due 15 July ' + b.year;
+      var due = (b.year === L.first.y && L.first.m >= 5) ? 'due one month after the tax notice' : (b.year === L.first.y ? 'due 15 July ' + b.year + ' (or one month after the tax notice if it arrives later and no advance payments were due)' : 'due 15 July ' + b.year);
       rows.push('<li><span>' + b.year + ': ' + b.months + ' month' + (b.months === 1 ? '' : 's') + ', ' + due + '</span><b>' + euro(b.amount) + '</b></li>');
     });
     el('zlBills').innerHTML = rows.join('');
@@ -329,10 +329,10 @@
       body = 'The work-flat exemption for married couples and registered partners only works if you tell the Finanzamt. Fill in the declaration it sends you as a Negativerklärung and keep your family home registered as your main residence.';
     } else if (s.monthlyTax * 12 < 300) {
       head = 'Small, but it arrives every year';
-      body = 'At ' + euro(s.monthlyTax * 12) + ' a year this is not worth a fight, but it is worth a calendar entry. If Berlin is really where you spend most of your nights, the honest fix is to make this your main residence, which ends the tax at the end of the month before.';
+      body = 'At ' + euro(s.monthlyTax * 12) + ' a year this is not worth a fight, but it is worth a calendar entry. If Berlin is really where you spend most of your nights, the honest fix is to make this your main residence, which ends the tax at the end of the month before (or at the end of the same month if you do it on its last day).';
     } else {
       head = euro(s.monthlyTax * 12) + ' a year for a registration choice';
-      body = 'If you actually live here most of the week, your main residence is here under the registration law, and registering it that way ends this bill at the end of the month before the change. If your life really is somewhere else, budget ' + euro(s.monthlyTax * 12) + ' for every 15 July and check the rent figure in the declaration.';
+      body = 'If you actually live here most of the week, your main residence is here under the registration law, and registering it that way ends this bill at the end of the month before (or at the end of the same month if you do it on its last day). If your life really is somewhere else, budget ' + euro(s.monthlyTax * 12) + ' for every 15 July and check the rent figure in the declaration.';
     }
     el('zlVerdict').innerHTML = '<h4>' + head + '</h4><p>' + body + '</p>';
   }

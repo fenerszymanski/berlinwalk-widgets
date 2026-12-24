@@ -58,8 +58,8 @@
     <div>
       <label for="gl-case">What applies to you</label>
       <select id="gl-case">
-        <option value="earning" selected>Employed, taxable income over 20,000 euro</option>
-        <option value="lowpay">Employed, taxable income under 20,000 euro</option>
+        <option value="earning" selected>Employed, more than €35,046 gross a year</option>
+        <option value="lowpay">Employed, up to €35,046 gross a year</option>
         <option value="seeking">Registered as job-seeking or unemployed</option>
         <option value="benefit">Buergergeld, Sozialhilfe or Berlin-Ticket S</option>
         <option value="study">Full-time student or apprentice</option>
@@ -81,6 +81,8 @@
   var IK = 2.29;          /* federal integration-course contribution per teaching unit */
   var BSK = 2.56;         /* job-related German-course contribution when you are liable */
 
+  var PAY_LIMIT = new Date() >= new Date('2027-01-01T00:00:00+01:00') ? '€35,046' : '€33,462';
+
   var ROUTES = [
     {
       id: 'free',
@@ -97,9 +99,9 @@
       levels: [3, 4],
       note: 'B1 to B2 and B2 to C1 run 400 units each. You need a Berechtigungsschein first, and half of what you paid comes back if you pass.',
       caseNote: {
-        earning: 'On your income you pay the full 2.56 euro a unit, so 400 units is 1,024 euro before the refund.',
-        lowpay: 'Under the 20,000 euro line the course is free for you.',
-        seeking: 'Registered as job-seeking, the course is free for you.',
+        earning: 'On your income you pay the full 2.56 euro a unit, so 400 units is 1,024 euro before the refund. The pay limit is higher if you have children.',
+        lowpay: 'You can get the course free with gross annual pay up to ' + PAY_LIMIT + '. The limit is higher if you have children.',
+        seeking: 'The course is free for you because you are registered as job-seeking.',
         benefit: 'On these benefits the course is free for you.',
         study: 'Apprentices are exempt. Full-time students usually are not eligible for this route at all.',
         none: 'Without work and without a registration you are unlikely to get the Berechtigungsschein.'
@@ -113,7 +115,7 @@
       note: '600 units of language and 100 units of orientation, paid in blocks of 100. Pass the final test within two years and half your contribution is refunded.',
       caseNote: {
         earning: 'You pay 2.29 euro a unit, so 1,603 euro across the whole course, and about 800 euro of that comes back if you pass in time.',
-        lowpay: 'Apply for the exemption before your first module starts. It is only backdated to that first module.',
+        lowpay: 'The course can be free if your monthly pay is below a limit the BAMF sets, and children raise that limit. Apply before your first module starts, because the exemption only reaches back to that module.',
         seeking: 'Ask for the exemption when you apply. It is only backdated to your first module.',
         benefit: 'On these benefits you can be exempted from the contribution entirely.',
         study: 'Students are rarely admitted here. Check at the Volkshochschule before you plan around it.',
@@ -137,10 +139,12 @@
       low: 0.50 * BASE, high: 2.50 * BASE,
       levels: [3, 4],
       note: 'Above B1 the cheap cap falls away and the normal fee band applies, between half and two and a half times the 3.20 euro base value.',
-      halveFor: ['benefit', 'study', 'seeking', 'lowpay'],
+      halveFor: ['benefit', 'study'],
       caseNote: {
         earning: 'No reduction on a normal salary. This is the rung where the private schools start to look close.',
-        none: 'No reduction here, but this is still the cheapest classroom route above B1.'
+        lowpay: 'Low pay alone does not bring the price down here. You pay half if you get Wohngeld or Kinderzuschlag or hold a Berlin-Ticket S.',
+        seeking: 'You pay half if you get Arbeitslosengeld or another benefit from the Jobcenter. Being registered is not enough on its own.',
+        none: 'No reduction from this list, but this is still the cheapest classroom route above B1. A few other groups, such as holders of the Ehrenamtskarte, also pay half.'
       }
     },
     {
@@ -163,6 +167,8 @@
 
   var levelSel = document.getElementById('gl-level');
   var caseSel = document.getElementById('gl-case');
+  caseSel.querySelector('[value="earning"]').textContent = 'Employed, more than ' + PAY_LIMIT + ' gross a year';
+  caseSel.querySelector('[value="lowpay"]').textContent = 'Employed, up to ' + PAY_LIMIT + ' gross a year';
   var readOut = document.getElementById('gl-read');
   var cv = document.getElementById('gl-canvas');
   var ctx = cv.getContext('2d');
@@ -177,9 +183,11 @@
     var rows = ROUTES.map(function (r) {
       var low = r.low, high = r.high;
       if (r.halveFor && r.halveFor.indexOf(kase) >= 0) { low = low / 2; high = high / 2; }
+      if (r.id === 'vhsb2' && kase === 'seeking') { low = low / 2; }
       if (r.id === 'bsk') { high = (kase === 'earning') ? BSK : 0; low = high; }
       if (r.id === 'ik') {
-        if (kase === 'benefit' || kase === 'lowpay' || kase === 'seeking') { low = 0; high = 0; }
+        if (kase === 'benefit' || kase === 'seeking') { low = 0; high = 0; }
+        else if (kase === 'lowpay') { low = 0; high = IK; }
         else { low = IK; high = IK; }
       }
       return {

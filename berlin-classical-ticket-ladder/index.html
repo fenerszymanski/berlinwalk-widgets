@@ -80,7 +80,7 @@
   var COLS_S = ['Months', 'Weeks', '2 days', 'Evening', 'Walk in'];
   var ROUTES = [
     { id: 'bph', short: 'Philharmoniker', name: 'Berliner Philharmoniker night', x: 0, lo: 50, hi: 161, dashed: false, u30: false, orch: true,
-      when: 'Online sale opens in blocks: 10 October (noon) for December to April concerts.',
+      when: new Date() < new Date('2027-02-13T12:00:00+01:00') ? 'Online sales open in blocks. The next block opens on 13 February 2027 at 12:00 for concerts through the end of the season.' : 'Online sales open in blocks. The last block of this season opened on 13 February 2027.',
       why: 'The famous orchestra in the Grosser Saal. Big conductor nights sell out within days of the sale window opening.',
       move: 'Set a reminder for the sale date on berliner-philharmoniker.de and buy category 5 or 6; the hall has no bad sightlines.' },
     { id: 'dso', short: 'DSO symphony', name: 'DSO symphony, same hall', x: 1, lo: 24, hi: 70, dashed: false, u30: false, orch: true,
@@ -102,7 +102,7 @@
     { id: 'standby', short: 'Standby', name: 'Standby for sold-out nights', x: 2, lo: 50, hi: 161, dashed: true, u30: false, orch: true,
       when: 'Box office, two days before the first concert evening, when the house releases held seats.',
       why: 'Sold out online does not mean sold out. Returned and held tickets go on sale at face price.',
-      move: 'Go to the Philharmonie box office (open 12:00 to 18:00) exactly two days before the concert and ask.' },
+      move: 'Go to the Philharmonie box office two days before the first concert evening and ask. It opens Monday to Saturday from 12:00 to 18:00. It closes on public holidays and on 24 and 31 December.' },
     { id: 'standing', short: 'Standing room', name: 'Standing room, on the night', x: 3, lo: 16, hi: 16, dashed: true, u30: false, orch: true,
       when: 'Evening box office only, from one hour before the concert.',
       why: 'A small block of standing places behind the seats is sold only on the night, even for sold-out concerts.',
@@ -114,7 +114,7 @@
     { id: 'lunch', short: 'Free lunch concert', name: 'Free Wednesday lunch concert', x: 4, lo: 0, hi: 0, dashed: false, u30: false, orch: false,
       when: 'Every Wednesday at 13:00, September to June. No booking exists.',
       why: 'Members of the Berliner Philharmoniker play chamber music in the foyer, free, about 45 minutes. Entry is by chip at the door until the space is full.',
-      move: 'Be at the Philharmonie entrance around 12:15; this season restarts on 2 September.' }
+      move: 'Be at the Philharmonie entrance around 12:15.' + (new Date() < new Date('2027-01-07T00:00:00+01:00') ? ' After the Christmas break, the concerts start again on 6 January 2027.' : '') }
   ];
 
   var flags = { u30: false, week: false, orch: false, cheap: false };
@@ -126,6 +126,7 @@
 
   function fits(r) {
     if (flags.week && r.x === 0) return false;
+    if (flags.week && r.id === 'lunch' && new Date() < new Date('2027-01-01T00:00:00+01:00')) return false; // Christmas break until 6 January 2027
     if (flags.orch && !r.orch) return false;
     if (flags.cheap && r.lo > 20) return false;
     if (flags.u30) return true;

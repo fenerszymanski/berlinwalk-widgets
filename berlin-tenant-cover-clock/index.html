@@ -93,7 +93,7 @@
 
   <div class="tc-cards" id="cards"></div>
 
-  <p class="tc-note"><strong>How to read it.</strong> The association decides when a dispute began, and none of them covers a problem you already knew about when you joined. This clock counts from the day the letter lands, so treat a lane that is only a few days clear as a warning. Fees and waiting periods checked on 19 September 2026.</p>
+  <p class="tc-note"><strong>How to read it.</strong> The association decides when a dispute began, and none of them covers a problem you already knew about when you joined. This clock counts from the day the letter lands, so treat a lane that is only a few days clear as a warning. Fees and waiting periods checked on 24 December 2026.</p>
 </main>
 
 <script>
@@ -114,14 +114,14 @@
       start: function (j) { return j; },
       cover: function (s) { return addMonths(s, 1); },
       waitLabel: '1 month from your payment',
-      firstYear: '€75 (no admission fee on direct debit)',
+      firstYear: (new Date() >= new Date('2027-01-01T00:00:00+01:00') ? '€90' : '€90 from 1 Jan 2027 (€75 before)') + ' (no admission fee on direct debit)',
       minimum: function () { return 'One full calendar year'; },
-      letters: 'Drop-in advice, no appointment'
+      letters: 'You write them, after drop-in advice'
     },
     {
       key: 'msb', name: 'Mieterschutzbund Berlin',
       start: function (j) { return j; },
-      cover: function (s) { return new Date(s.getTime() + 42 * DAY); },
+      cover: function (s) { return new Date(s.getFullYear(), s.getMonth(), s.getDate() + 42); },
       waitLabel: '6 weeks, cover booked on top',
       firstYear: '€108.20 (€54 + €5 + €49.20 cover)',
       minimum: function () { return 'Fee paid 12 months ahead'; },
@@ -173,7 +173,7 @@
     var rows = ASSOC.map(function (a) {
       var s = a.start(join);
       var c = a.cover ? a.cover(s) : null;
-      var gap = c ? Math.ceil((c.getTime() - letter.getTime()) / DAY) : null;
+      var gap = c ? Math.round((c.getTime() - letter.getTime()) / DAY) : null;
       return { a: a, start: s, cover: c, covered: c ? gap <= 0 : false, gap: gap };
     });
 
@@ -186,7 +186,7 @@
     var W = Math.max(300, chart.clientWidth || 740);
     var narrow = W < 520;
     var labelW = narrow ? 0 : 168;
-    var top = 30, laneH = narrow ? 50 : 44, gapH = 8, padR = 14;
+    var top = narrow ? 42 : 36, laneH = narrow ? 50 : 44, gapH = 8, padR = 14;
     var H = top + ASSOC.length * (laneH + gapH) + 8;
     var x0 = labelW + 10, x1 = W - padR;
     var span = to.getTime() - from.getTime();
@@ -196,11 +196,16 @@
     svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#FAF8F0' }));
 
     // Month grid
-    for (var m = new Date(from); m < to; m = addMonths(m, 1)) {
+    var mCount = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    var mStep = narrow ? (mCount > 10 ? 3 : (mCount > 6 ? 2 : 1)) : 1;
+    var mIdx = 0;
+    for (var m = new Date(from); m < to; m = addMonths(m, 1), mIdx++) {
       var mx = X(m);
       svg.appendChild(svgEl('line', { x1: mx, x2: mx, y1: top - 8, y2: H - 6, stroke: '#dde2d3', 'stroke-width': 1 }));
-      var label = MONTHS[m.getMonth()] + (m.getMonth() === 0 || +m === +from ? ' ' + String(m.getFullYear()).slice(2) : '');
-      svg.appendChild(svgEl('text', { x: mx + 3, y: 16, 'font-size': 10.5, fill: '#56604f', 'font-weight': 600 }, label));
+      if (mIdx % mStep === 0 && mx < x1 - 24) {
+        var label = MONTHS[m.getMonth()] + (m.getMonth() === 0 || +m === +from ? ' ' + String(m.getFullYear()).slice(2) : '');
+        svg.appendChild(svgEl('text', { x: mx + 3, y: 15, 'font-size': 10, fill: '#56604f', 'font-weight': 600 }, label));
+      }
     }
 
     rows.forEach(function (r, i) {
@@ -231,9 +236,10 @@
 
     // Letter marker across all lanes
     var lx = X(letter);
-    svg.appendChild(svgEl('line', { x1: lx, x2: lx, y1: top - 6, y2: H - 6, stroke: '#123D18', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
-    svg.appendChild(svgEl('rect', { x: lx - 30, y: top - 13, width: 60, height: 15, rx: 7, fill: '#FFE600', stroke: '#123D18' }));
-    svg.appendChild(svgEl('text', { x: lx, y: top - 2, 'font-size': 9.5, 'font-weight': 800, fill: '#123D18', 'text-anchor': 'middle' }, 'letter'));
+    var bx = Math.min(Math.max(lx, x0 + 30), x1 - 30);
+    svg.appendChild(svgEl('line', { x1: lx, x2: lx, y1: top - 8, y2: H - 6, stroke: '#123D18', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+    svg.appendChild(svgEl('rect', { x: bx - 30, y: top - 22, width: 60, height: 15, rx: 7, fill: '#FFE600', stroke: '#123D18' }));
+    svg.appendChild(svgEl('text', { x: bx, y: top - 11, 'font-size': 9.5, 'font-weight': 800, fill: '#123D18', 'text-anchor': 'middle' }, 'letter'));
 
     chart.replaceChildren(svg);
 
@@ -245,10 +251,10 @@
         verdict = 'Advice any day, but no court costs and no letters sent for you';
       } else if (r.covered) {
         card.className = 'tc-card';
-        verdict = 'Covered: cover starts ' + (-r.gap) + ' days before the letter';
+        verdict = r.gap === 0 ? 'Covered: cover starts on the day of the letter' : 'Covered: cover starts ' + (-r.gap) + (r.gap === -1 ? ' day' : ' days') + ' before the letter';
       } else {
         card.className = 'tc-card is-short';
-        verdict = 'Advice yes, court costs no: ' + r.gap + ' days short';
+        verdict = 'Advice yes, court costs no: ' + r.gap + (r.gap === 1 ? ' day' : ' days') + ' short';
       }
       card.innerHTML = '<h3></h3><p class="tc-verdict"></p><dl>' +
         '<dt>Cover from</dt><dd></dd><dt>First year</dt><dd></dd><dt>Minimum stay</dt><dd></dd><dt>Letters to the landlord</dt><dd></dd></dl>';

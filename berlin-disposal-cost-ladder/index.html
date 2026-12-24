@@ -198,7 +198,7 @@
           id: key, label: c.label, open: bulk > 0,
           cost: c.blockPrice + extra * c.extraPerCubic,
           why: 'Booked online, collected ' + c.wait +
-            '. Everything has to be out on the pavement or in the yard by the collection morning, furniture taken apart. Electrical appliances and clean bagged textiles ride along free.'
+            '. Have everything ready inside your flat or on private property by the time BSR gives you, with furniture taken apart. Never leave it on the pavement. With bulky waste, BSR takes up to 8 large electrical appliances (no more than 3 white goods), any number of small devices and clean bagged textiles free.'
         });
       });
       var p = r.plant;
@@ -299,7 +299,7 @@
         if (st.freeTo === 'all') {
           svg.appendChild(el('text', {
             x: BAR_L + 2, y: barY + barH + 17, 'font-size': 10, 'font-weight': 700, fill: '#2E7D32'
-          }, 'no limit, free either way'));
+          }, 'free at a yard, no volume limit'));
         }
       });
     }
@@ -346,7 +346,7 @@
 
       var say;
       if (!picked.length) {
-        say = 'Nothing loaded yet. The bars are Berlin\'s own limits drawn to scale: 3 m\u00B3 of furniture free at a yard, 1 m\u00B3 of cuttings, 500 litres of bagged waste, and no limit at all on electricals.';
+        say = 'Nothing loaded yet. The bars are Berlin\'s own limits drawn to scale: 3 m\u00B3 of furniture free at a yard, 1 m\u00B3 of cuttings, 500 litres of bagged waste, and no volume limit on electricals at a yard.';
       } else if (totalCost === 0) {
         say = 'This whole load is free, as long as it goes through the gate in one vehicle. Left outside instead it starts at ' +
           euro(f.lo) + '.';

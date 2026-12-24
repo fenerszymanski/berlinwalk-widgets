@@ -119,7 +119,7 @@
 
   <div class="wg-clock" id="clock"></div>
 
-  <p class="wg-foot">An estimate, not a decision: only your district's Wohnungsamt decides. It applies the 2026 rules (WoGG §19 and Annexes 1 to 3, Berlin rent level IV, heating and climate components), the €1,230 employee allowance per earner and the flat 10% deductions. Each ticked box takes 10% off the income, as the law does; on ALG I nothing is paid, so untick all three, and on a state pension usually keep only health insurance. Not eligible: households on Grundsicherungsgeld or Grundsicherung im Alter, and most students with a BAföG claim. Not modelled: maintenance you pay and disability allowances, which would raise the figure. Waiting times are the Berlin Senate's district averages for December 2025. Checked on 18 September 2026.</p>
+  <p class="wg-foot">An estimate, not a decision: only your district's Wohnungsamt decides. It applies the Wohngeld rules (WoGG §19 and Annexes 1 to 3, Berlin rent level IV, heating and climate components; minimum monthly payout €15 from 1 January 2027 (€10 before)), the €1,230 employee allowance per earner and the flat 10% deductions. Each ticked box takes 10% off the income, as the law does; on ALG I nothing is paid, so untick all three, and on a state pension usually keep only health insurance. Not eligible: households on Grundsicherungsgeld or Grundsicherung im Alter, and most students with a BAföG claim. Not modelled: maintenance you pay and disability allowances, which would raise the figure. Waiting times are the Berlin Senate's district averages for December 2025. Checked on 18 September 2026.</p>
 </div>
 
 <script>
@@ -164,7 +164,7 @@
       n: Math.round(num('hh', 1, 8)), rent: num('rent', 0, 5000),
       pay1: num('pay1', 0, 20000), pay2: num('pay2', 0, 20000), other: num('other', 0, 10000),
       k: ($('cTax').checked ? 1 : 0) + ($('cHealth').checked ? 1 : 0) + ($('cPension').checked ? 1 : 0),
-      single: $('cSingle').checked, d: DISTRICTS[+sel.value] || DISTRICTS[5]
+      single: $('cSingle').checked && num('hh', 1, 8) >= 2, d: DISTRICTS[+sel.value] || DISTRICTS[5]
     };
   }
 
@@ -183,7 +183,8 @@
     M = Math.max(M, MIN_M[i]); var y = Math.max(Y, MIN_Y[i]);
     var c = COEF[i];
     var w = Math.round(1.15 * (M - (c[0] + c[1] * M + c[2] * y) * y));
-    return { w: w < 10 ? 0 : w, M: M, ceiling: ceiling, capped: s.rent > ceiling };
+    var minClaim = new Date() >= new Date('2027-01-01T00:00:00+01:00') ? 15 : 10;
+    return { w: w < minClaim ? 0 : w, M: M, ceiling: ceiling, capped: s.rent > ceiling };
   }
 
   // Wohngeld at a given gross household pay, split like the reader's own pay.
@@ -227,7 +228,7 @@
     var decision = new Date(now.getTime() + weeks * 7 * 864e5);
     var clock = 'If you apply this month, any Wohngeld counts from <b>1 ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear() + '</b>, the month the application arrives. ';
     clock += s.d[0] + ' averaged <b>' + weeks + ' weeks</b> per application in December 2025, so expect a decision around <b>' + MONTHS[decision.getMonth()] + ' ' + decision.getFullYear() + '</b>. ';
-    if (now.getFullYear() === 2026) clock += 'Under the draft 2027 reform, an application filed in 2026 keeps its December 2026 amount for the rest of the approval period if the new rules would pay less.';
+    if (now.getFullYear() <= 2027) clock += 'Rent caps, heating relief and the formula stay the same in 2027. The minimum monthly payout is €15 from 1 January 2027 (€10 before).';
     $('clock').innerHTML = clock;
 
     draw(s, gross, r.w, zero);
@@ -282,6 +283,7 @@
   }
 
   ['hh', 'rent', 'pay1', 'pay2', 'other'].forEach(function (id) { $(id).addEventListener('input', render); });
+  $('cSingle').addEventListener('change', function () { if (this.checked && num('hh', 1, 8) < 2) $('hh').value = 2; });
   ['cTax', 'cHealth', 'cPension', 'cSingle', 'district'].forEach(function (id) { $(id).addEventListener('change', render); });
   render();
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(render, 120); });

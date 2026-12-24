@@ -107,7 +107,7 @@
 </div>
 <script>
 (function () {
-  var FROM = 1900, TO = 2026;
+  var FROM = 1900, TO = Math.max(2026, new Date().getFullYear());
   var ERAS = [
     { key: 'older', label: 'Named before 1933', color: '#B8C0BA', ink: '#212121' },
     { key: 'nazi', label: 'Named 1933 to 1944', color: '#E63946', ink: '#ffffff' },
@@ -118,9 +118,9 @@
     { key: 'new', label: 'New names since 2000', color: '#2E7D8C', ink: '#ffffff' }
   ];
   var ERA = {}; ERAS.forEach(function (e) { ERA[e.key] = e; });
-  var QUICK = [1928, 1938, 1953, 1975, 1989, 2026];
+  var QUICK = [1928, 1938, 1953, 1975, 1989, TO];
   var SIDES = [['all', 'All 26'], ['east', 'East'], ['west', 'West']];
-  var TICKS = [1900, 1933, 1945, 1961, 1990, 2026];
+  var TICKS = [1900, 1933, 1945, 1961, 1990, TO];
   var state = { year: 1953, side: 'all', sel: 'torstrasse' };
   var data = null, layout = null;
   var canvas = document.getElementById('plot');
@@ -172,7 +172,7 @@
 
     ctx.font = '700 11px Montserrat, -apple-system, sans-serif';
     ctx.fillStyle = '#4b5a60'; ctx.textBaseline = 'alphabetic';
-    var ticks = narrow ? [1900, 1945, 1990, 2026] : TICKS;
+    var ticks = narrow ? [1900, 1945, 1990, TO] : TICKS;
     ticks.forEach(function (t, i) {
       ctx.textAlign = i === 0 ? 'left' : (i === ticks.length - 1 ? 'right' : 'center');
       ctx.fillText(String(t), X(t), 12);
@@ -224,7 +224,7 @@
     var list = visible(), changed = 0, named = 0;
     list.forEach(function (s) { var n = nameAt(s, y); if (n) { named++; if (n[0] !== s.today) changed++; } });
     var sum = document.getElementById('summary');
-    if (y >= 2026) sum.innerHTML = 'This is today\'s map. Drag back in time on the timeline and watch how many of these signs said something else.';
+    if (y >= TO) sum.innerHTML = 'This is today\'s map. Drag back in time on the timeline and watch how many of these signs said something else.';
     else sum.innerHTML = 'In <strong>' + y + '</strong>, <strong>' + changed + ' of ' + named + '</strong> of these streets and squares carried a name you will not find on today\'s map.';
     draw();
     renderDetail();
@@ -236,7 +236,7 @@
     var items = s.names.map(function (n, i) {
       var isCur = cur && cur[1] === n[1] && cur[0] === n[0];
       var yearTxt = (i === 0 && n[1] <= FROM) ? 'before' : n[1];
-      return '<li' + (isCur ? ' class="cur"' : '') + '><b>' + yearTxt + '</b><span>' + esc(n[0]) + (isCur ? '<i>in ' + state.year + '</i>' : '') + '</span></li>';
+      return '<li' + (isCur ? ' class="cur"' : '') + '><b>' + yearTxt + '</b><span>' + esc(n[0]) + (isCur ? ' <i>in ' + state.year + '</i>' : '') + '</span></li>';
     }).join('');
     document.getElementById('detail').innerHTML = '<h2>' + esc(s.today) + '</h2><div class="area">' + esc(s.area) + '</div><ul class="chain">' + items + '</ul><p>' + esc(s.note) + '</p>';
   }
@@ -289,7 +289,7 @@
     data = d;
     var q = document.getElementById('quick');
     QUICK.forEach(function (y) {
-      var b = document.createElement('button'); b.type = 'button'; b.dataset.y = y; b.textContent = y === 2026 ? 'Today' : y;
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.y = y; b.textContent = y === TO ? 'Today' : y;
       b.addEventListener('click', function () { setYear(y); }); q.appendChild(b);
     });
     var sd = document.getElementById('side');

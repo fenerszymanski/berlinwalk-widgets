@@ -1,0 +1,497 @@
+{
+  "meta": {
+    "weatherStation": "Berlin-Tempelhof (DWD station 00433, WMO 10384)",
+    "weatherPeriod": "1991 to 2020",
+    "rainDayThreshold": "1.0 mm or more",
+    "daylightMethod": "Computed for central Berlin (52.52 N, 13.405 E) on the 15th of each month (2027, standard solar refraction)",
+    "overnightSource": "Amt für Statistik Berlin-Brandenburg, full year 2025",
+    "eventsYear": 2027,
+    "checked": "2026-12-24",
+    "scales": {
+      "highMin": 0,
+      "highMax": 27,
+      "lowMin": -3,
+      "lowMax": 17,
+      "rainDaysMax": 12,
+      "rainMmMax": 80,
+      "sunHoursMax": 250,
+      "daylightHoursMax": 18,
+      "overnightMax": 3100000
+    }
+  },
+  "months": [
+    {
+      "month": 1,
+      "name": "January",
+      "short": "Jan",
+      "avgHighC": 3.6,
+      "avgLowC": -1.4,
+      "rainDays": 10.4,
+      "rainMm": 47.7,
+      "sunHours": 51.1,
+      "daylightMin": 492,
+      "daylightHours": 8.2,
+      "daylightLabel": "8h 12m",
+      "sunrise": "08:10",
+      "sunset": "16:22",
+      "overnightStays": 1724267,
+      "overnightForeign": 649131,
+      "overnightDomestic": 1075136,
+      "holidays2027": [
+        {
+          "date": "1 Jan (Fri)",
+          "name": "New Year's Day"
+        }
+      ],
+      "events2027": [
+        {
+          "date": "15 to 24 Jan",
+          "name": "Grüne Woche (food and farming fair)"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "calm museums and Grüne Woche (15 to 24 Jan)"
+    },
+    {
+      "month": 2,
+      "name": "February",
+      "short": "Feb",
+      "avgHighC": 5.1,
+      "avgLowC": -0.8,
+      "rainDays": 7.8,
+      "rainMm": 36.0,
+      "sunHours": 74.0,
+      "daylightMin": 595,
+      "daylightHours": 9.92,
+      "daylightLabel": "9h 55m",
+      "sunrise": "07:23",
+      "sunset": "17:19",
+      "overnightStays": 1985540,
+      "overnightForeign": 833983,
+      "overnightDomestic": 1151557,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "10 to 21 Feb",
+          "name": "Berlinale Film Festival"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "the Berlinale Film Festival (10 to 21 Feb) and quiet winter museums"
+    },
+    {
+      "month": 3,
+      "name": "March",
+      "short": "Mar",
+      "avgHighC": 9.0,
+      "avgLowC": 1.4,
+      "rainDays": 9.4,
+      "rainMm": 40.5,
+      "sunHours": 123.7,
+      "daylightMin": 709,
+      "daylightHours": 11.82,
+      "daylightLabel": "11h 49m",
+      "sunrise": "06:22",
+      "sunset": "18:10",
+      "overnightStays": 2278178,
+      "overnightForeign": 901679,
+      "overnightDomestic": 1376499,
+      "holidays2027": [
+        {
+          "date": "8 Mar (Mon)",
+          "name": "International Women's Day"
+        },
+        {
+          "date": "26 Mar (Fri)",
+          "name": "Good Friday"
+        },
+        {
+          "date": "29 Mar (Mon)",
+          "name": "Easter Monday"
+        }
+      ],
+      "events2027": [
+        {
+          "date": "10 to 21 Mar",
+          "name": "MaerzMusik"
+        },
+        {
+          "date": "16 to 18 Mar",
+          "name": "ITB Berlin (travel trade fair)"
+        },
+        {
+          "date": "from 27 Mar",
+          "name": "Berliner Frühlingsfest"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "early spring energy, MaerzMusik, and Easter weekend in 2027"
+    },
+    {
+      "month": 4,
+      "name": "April",
+      "short": "Apr",
+      "avgHighC": 15.1,
+      "avgLowC": 5.2,
+      "rainDays": 6.6,
+      "rainMm": 29.3,
+      "sunHours": 192.0,
+      "daylightMin": 835,
+      "daylightHours": 13.92,
+      "daylightLabel": "13h 55m",
+      "sunrise": "06:09",
+      "sunset": "20:05",
+      "overnightStays": 2551751,
+      "overnightForeign": 1055587,
+      "overnightDomestic": 1496164,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "4 Apr",
+          "name": "Berlin Half Marathon"
+        },
+        {
+          "date": "10 to 11 Apr",
+          "name": "Kirschblütenfest (Gärten der Welt)"
+        },
+        {
+          "date": "from 30 Apr",
+          "name": "Gallery Weekend Berlin (to 2 May)"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "cherry blossoms (10 to 11 Apr), spring parks, and Gallery Weekend"
+    },
+    {
+      "month": 5,
+      "name": "May",
+      "short": "May",
+      "avgHighC": 19.6,
+      "avgLowC": 9.3,
+      "rainDays": 8.1,
+      "rainMm": 52.3,
+      "sunHours": 224.3,
+      "daylightMin": 945,
+      "daylightHours": 15.75,
+      "daylightLabel": "15h 45m",
+      "sunrise": "05:11",
+      "sunset": "20:56",
+      "overnightStays": 2711068,
+      "overnightForeign": 1077499,
+      "overnightDomestic": 1633569,
+      "holidays2027": [
+        {
+          "date": "1 May (Sat)",
+          "name": "Labour Day"
+        },
+        {
+          "date": "6 May (Thu)",
+          "name": "Ascension Day"
+        },
+        {
+          "date": "17 May (Mon)",
+          "name": "Whit Monday"
+        }
+      ],
+      "events2027": [
+        {
+          "date": "to 2 May",
+          "name": "Gallery Weekend Berlin"
+        },
+        {
+          "date": "6 to 23 May",
+          "name": "Theatertreffen"
+        },
+        {
+          "date": "14 to 17 May",
+          "name": "Karneval der Kulturen"
+        },
+        {
+          "date": "29 May",
+          "name": "DFB-Pokal Final (Olympiastadion)"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "beer gardens opening up, Karneval der Kulturen, and Theatertreffen"
+    },
+    {
+      "month": 6,
+      "name": "June",
+      "short": "Jun",
+      "avgHighC": 23.1,
+      "avgLowC": 12.8,
+      "rainDays": 8.4,
+      "rainMm": 58.2,
+      "sunHours": 230.1,
+      "daylightMin": 1008,
+      "daylightHours": 16.8,
+      "daylightLabel": "16h 48m",
+      "sunrise": "04:43",
+      "sunset": "21:31",
+      "overnightStays": 2689621,
+      "overnightForeign": 1049966,
+      "overnightDomestic": 1639655,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "4 Jun",
+          "name": "Pergamonmuseum partial reopening"
+        },
+        {
+          "date": "21 Jun",
+          "name": "Fête de la Musique"
+        },
+        {
+          "date": "25 to 27 Jun",
+          "name": "48 Stunden Neukölln (funding pending)"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "the Pergamonmuseum partial reopening (4 Jun) and Fête de la Musique (21 Jun)"
+    },
+    {
+      "month": 7,
+      "name": "July",
+      "short": "Jul",
+      "avgHighC": 25.2,
+      "avgLowC": 15.1,
+      "rainDays": 9.3,
+      "rainMm": 71.7,
+      "sunHours": 236.6,
+      "daylightMin": 981,
+      "daylightHours": 16.35,
+      "daylightLabel": "16h 21m",
+      "sunrise": "05:01",
+      "sunset": "21:23",
+      "overnightStays": 2917685,
+      "overnightForeign": 1324324,
+      "overnightDomestic": 1593361,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "7 to 11 Jul",
+          "name": "Classic Open Air (Gendarmenmarkt)"
+        },
+        {
+          "date": "9 Jul to 1 Aug",
+          "name": "Berliner Volksfestsommer"
+        },
+        {
+          "date": "17 to 18 Jul",
+          "name": "Lollapalooza Berlin"
+        },
+        {
+          "date": "17 to 18 Jul",
+          "name": "Lesbian and Gay City Festival"
+        },
+        {
+          "date": "24 Jul",
+          "name": "CSD Berlin Pride"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "lake swimming, Classic Open Air, Lollapalooza, and CSD Berlin Pride (24 Jul)"
+    },
+    {
+      "month": 8,
+      "name": "August",
+      "short": "Aug",
+      "avgHighC": 24.9,
+      "avgLowC": 14.7,
+      "rainDays": 8.4,
+      "rainMm": 58.1,
+      "sunHours": 221.3,
+      "daylightMin": 884,
+      "daylightHours": 14.73,
+      "daylightLabel": "14h 44m",
+      "sunrise": "05:48",
+      "sunset": "20:32",
+      "overnightStays": 2631895,
+      "overnightForeign": 1198674,
+      "overnightDomestic": 1433221,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "27 Aug to 5 Sep",
+          "name": "Berlin Beer Week"
+        },
+        {
+          "date": "28 Aug",
+          "name": "Long Night of Museums"
+        },
+        {
+          "date": "from 28 Aug",
+          "name": "Musikfest Berlin (to 22 Sep)"
+        }
+      ],
+      "eventNote": "Tanz im August: 2027 dates not announced yet.",
+      "seasonHook": "warm lake water, Long Night of Museums (28 Aug), and Berlin Beer Week"
+    },
+    {
+      "month": 9,
+      "name": "September",
+      "short": "Sep",
+      "avgHighC": 19.9,
+      "avgLowC": 10.9,
+      "rainDays": 7.6,
+      "rainMm": 46.6,
+      "sunHours": 166.6,
+      "daylightMin": 762,
+      "daylightHours": 12.7,
+      "daylightLabel": "12h 42m",
+      "sunrise": "06:40",
+      "sunset": "19:22",
+      "overnightStays": 2577661,
+      "overnightForeign": 1063825,
+      "overnightDomestic": 1513836,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "3 to 7 Sep",
+          "name": "IFA Berlin"
+        },
+        {
+          "date": "8 to 12 Sep",
+          "name": "Berlin Art Week"
+        },
+        {
+          "date": "12 Sep",
+          "name": "Open Monument Day"
+        },
+        {
+          "date": "24 to 25 Sep",
+          "name": "Pyronale fireworks"
+        },
+        {
+          "date": "26 Sep",
+          "name": "Generali Berlin Marathon"
+        }
+      ],
+      "eventNote": "Musikfest Berlin continues until 22 Sep.",
+      "seasonHook": "Berlin Art Week (8 to 12 Sep), Open Monument Day, and the Berlin Marathon (26 Sep)"
+    },
+    {
+      "month": 10,
+      "name": "October",
+      "short": "Oct",
+      "avgHighC": 14.0,
+      "avgLowC": 6.6,
+      "rainDays": 8.5,
+      "rainMm": 43.9,
+      "sunHours": 115.0,
+      "daylightMin": 641,
+      "daylightHours": 10.68,
+      "daylightLabel": "10h 41m",
+      "sunrise": "07:31",
+      "sunset": "18:12",
+      "overnightStays": 2709352,
+      "overnightForeign": 1037090,
+      "overnightDomestic": 1672262,
+      "holidays2027": [
+        {
+          "date": "3 Oct (Sun)",
+          "name": "German Unity Day"
+        }
+      ],
+      "events2027": [
+        {
+          "date": "to 17 Oct",
+          "name": "Berliner Herbstrummel"
+        },
+        {
+          "date": "Fri and Sat to 23 Oct",
+          "name": "Oktoberfest Spandau"
+        },
+        {
+          "date": "28 to 31 Oct",
+          "name": "Jazzfest Berlin"
+        }
+      ],
+      "eventNote": "Festival of Lights: 2027 dates not announced yet (ran 9 to 18 Oct in 2026).",
+      "seasonHook": "autumn leaves, Berliner Herbstrummel, and Jazzfest Berlin (28 to 31 Oct)"
+    },
+    {
+      "month": 11,
+      "name": "November",
+      "short": "Nov",
+      "avgHighC": 8.0,
+      "avgLowC": 2.7,
+      "rainDays": 9.1,
+      "rainMm": 41.7,
+      "sunHours": 54.5,
+      "daylightMin": 526,
+      "daylightHours": 8.77,
+      "daylightLabel": "8h 46m",
+      "sunrise": "07:28",
+      "sunset": "16:14",
+      "overnightStays": 2329794,
+      "overnightForeign": 846040,
+      "overnightDomestic": 1483754,
+      "holidays2027": [],
+      "events2027": [
+        {
+          "date": "1 to 10 Nov",
+          "name": "Berlin Science Week"
+        },
+        {
+          "date": "3 to 7 Nov",
+          "name": "Bazaar Berlin"
+        },
+        {
+          "date": "from 12 Nov",
+          "name": "Gedächtniskirche Christmas market"
+        },
+        {
+          "date": "from 17 Nov",
+          "name": "Humboldt Forum Wintermarkt"
+        }
+      ],
+      "eventNote": "",
+      "seasonHook": "Berlin Science Week (1 to 10 Nov), Bazaar Berlin, and the first Christmas markets"
+    },
+    {
+      "month": 12,
+      "name": "December",
+      "short": "Dec",
+      "avgHighC": 4.4,
+      "avgLowC": -0.1,
+      "rainDays": 10.1,
+      "rainMm": 44.2,
+      "sunHours": 41.3,
+      "daylightMin": 462,
+      "daylightHours": 7.7,
+      "daylightLabel": "7h 42m",
+      "sunrise": "08:11",
+      "sunset": "15:52",
+      "overnightStays": 2336479,
+      "overnightForeign": 1064409,
+      "overnightDomestic": 1272070,
+      "holidays2027": [
+        {
+          "date": "25 Dec (Sat)",
+          "name": "Christmas Day"
+        },
+        {
+          "date": "26 Dec (Sun)",
+          "name": "Second Day of Christmas"
+        }
+      ],
+      "events2027": [
+        {
+          "date": "all month",
+          "name": "Gedächtniskirche Christmas market (to 1 Jan 2028)"
+        },
+        {
+          "date": "all month",
+          "name": "Humboldt Forum Wintermarkt (to 2 Jan 2028)"
+        },
+        {
+          "date": "31 Dec",
+          "name": "New Year's Eve (Silvester)"
+        }
+      ],
+      "eventNote": "Other major Christmas markets publish 2027 dates in autumn.",
+      "seasonHook": "full Christmas market season, winter lights, and New Year's Eve"
+    }
+  ]
+}

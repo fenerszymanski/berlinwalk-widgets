@@ -29,10 +29,10 @@
    "name": "Hanover",
    "lat": 52.377249,
    "lon": 9.741403,
-   "minutes": 95,
-   "label": "1h35",
-   "nights": 0,
-   "why": "Herrenhausen gardens, little else you cannot skip",
+   "minutes": 175,
+   "label": "2h55",
+   "nights": 1,
+   "why": "Herrenhausen gardens, little else you cannot skip. Trains take about 80 minutes longer through December 2027.",
    "direct": true
   },
   {
@@ -98,7 +98,7 @@
    "minutes": 140,
    "label": "2h20",
    "nights": 2,
-   "why": "Brick gothic plus Warnemünde beach in one base",
+   "why": "Brick gothic plus Warnemünde beach in one base. No trains between Neustrelitz and Rostock from 6 February to 14 May 2027.",
    "direct": false
   },
   {
@@ -161,10 +161,10 @@
    "name": "Cologne",
    "lat": 50.94302,
    "lon": 6.958721,
-   "minutes": 250,
-   "label": "4h10",
+   "minutes": 330,
+   "label": "5h30",
    "nights": 2,
-   "why": "The cathedral, the Rhine, and a very different mood",
+   "why": "The cathedral, the Rhine, and a very different mood. Trains take about 80 minutes longer through December 2027.",
    "direct": true
   },
   {

@@ -162,9 +162,9 @@
   <div class="card">
 
     <div class="head">
-      <p class="eyebrow">Sunday 27 September 2026</p>
+      <p class="eyebrow">Sunday 26 September 2027</p>
       <h2>Marathon day, hour by hour</h2>
-      <p>Press play to see the confirmed 2026 starts against Berlin&rsquo;s 2025 closure pattern. Use it to understand the day, then check the live 2026 map before you travel.</p>
+      <p>Press play to see the published 2027 starts against Berlin&rsquo;s 2025 closure pattern. Use it to understand the day, then check the live 2027 map before you travel.</p>
     </div>
 
     <div class="deck">
@@ -187,7 +187,7 @@
     <div class="verdict">
       <p class="vTag">What this means if you are not running</p>
       <p class="vLine" id="vLine">The earliest closures have started.</p>
-      <p class="vSub" id="vSub">In the 2025 plan, Altonaer Stra&szlig;e closed at 05:00 and the Tiergarten event build was already in place. Check the live 2026 map before moving.</p>
+      <p class="vSub" id="vSub">In the 2025 plan, Altonaer Stra&szlig;e closed at 05:00 and the Tiergarten event build was already in place. Check the live 2027 map before moving.</p>
     </div>
 
     <div class="sec">
@@ -219,7 +219,7 @@
 
     <div class="foot">
       <div class="footRow">
-        <div class="footCopy"><strong>How to read this:</strong> the six 2026 runner waves from 08:45 to 10:27 and the handbike and wheelchair starts from 08:20 are confirmed by the organiser. The closing and reopening hours follow Berlin&rsquo;s 2025 traffic plan. Treat them as a planning pattern, not a 2026 timetable, and check live transport on race morning.</div>
+        <div class="footCopy"><strong>How to read this:</strong> the six 2027 runner waves from 08:45 to 10:27 and the handbike and wheelchair starts from 08:20 are published by the organiser. Closing and reopening hours follow Berlin&rsquo;s 2025 traffic plan. Treat them as a planning pattern, not a 2027 timetable, and check live transport on race morning.</div>
         <button class="creditsBtn" id="creditsOpen" type="button" aria-expanded="false" aria-controls="creditsOverlay">Image credits</button>
       </div>
     </div>
@@ -249,7 +249,7 @@
   var START = 300;   // 05:00 in minutes
   var END   = 1140;  // 19:00
   var RACE_START = 525; // 08:45, first of six confirmed runner waves
-  var OFFICIAL_FINISH_CLOSE = 1020; // 17:00
+  var OFFICIAL_FINISH_CLOSE = 1035; // 17:15
 
   // Illustrative paces. Leader uses the 2:02:16 winning time from 2025.
   var PACE = { lead: 2.898, mid: 5.688, back: 7.821 };
@@ -262,7 +262,7 @@
       name: 'Tiergarten &amp; the start',
       what: 'Stra&szlig;e des 17. Juni, Victory Column, Gro&szlig;er Stern',
       from: 300, to: 1140, longRun: true,
-      shut: 'Inside the event build area. Check the 2026 access notice before visiting the Victory Column.',
+      shut: 'Inside the event build area. Check the 2027 access notice before visiting the Victory Column.',
       clear: ''
     },
     {
@@ -297,7 +297,7 @@
       name: 'Ku&rsquo;damm &amp; the west',
       what: 'Kurf&uuml;rstendamm, Tauentzienstra&szlig;e, Memorial Church at km 35',
       from: 465, to: 1050,
-      shut: 'A useful late-race viewing stretch. Wittenbergplatz and Rankestra&szlig;e were marked crossing areas in 2025; wait for the 2026 map.',
+      shut: 'A useful late-race viewing stretch. Wittenbergplatz and Rankestra&szlig;e were marked crossing areas in 2025; wait for the 2027 map.',
       clear: 'Past the 2025 planned reopening. Check the street and live transport before setting out.'
     }
   ];
@@ -325,7 +325,7 @@
     { t: 957, s: 'The example five-and-a-half-hour runner from the 10:27 wave finishes.' },
     { t: 990, s: 'The 2025 plan reopens Tempelhof-Sch&ouml;neberg.' },
     { t: 1002, s: 'The 6:15 course limit from the final wave reaches 16:42.' },
-    { t: 1020, s: 'The organiser closes the official finish at 17:00.' },
+    { t: 1035, s: 'The organiser closes the official finish at 17:15.' },
     { t: 1050, s: 'The 2025 plan reopens Mitte and Charlottenburg-Wilmersdorf.' },
     { t: 1140, s: 'The 2025 plan reopens Unter den Linden. Stra&szlig;e des 17. Juni remains affected by take-down.' }
   ];
@@ -384,7 +384,7 @@
 
   function zoneWords(z, state){
     if (state === 'shut') return z.shut;
-    if (state === 'soon') return 'The 2025 pattern closes around ' + hhmm(z.from) + '. Check the 2026 map before moving.';
+    if (state === 'soon') return 'The 2025 pattern closes around ' + hhmm(z.from) + '. Check the 2027 map before moving.';
     if (state === 'done') return z.clear || 'Past the 2025 planned reopening.';
     if (z.longRun) return 'The event build was already in place in the 2025 pattern.';
     return 'Outside the 2025 closure window until about ' + hhmm(z.from) + '.';
@@ -405,15 +405,15 @@
   }
 
   function verdict(){
-    if (now < 360) return ['The earliest closures have started.', 'In the 2025 plan, Altonaer Stra&szlig;e closed at 05:00 and the Tiergarten event build was already in place. Check the live 2026 map before moving.'];
+    if (now < 360) return ['The earliest closures have started.', 'In the 2025 plan, Altonaer Stra&szlig;e closed at 05:00 and the Tiergarten event build was already in place. Check the live 2027 map before moving.'];
     if (now < 465) return ['Unter den Linden is inside the closure pattern.', 'Pariser Platz to Friedrichstra&szlig;e closed from 06:00 in 2025. Other course sectors follow from 07:45, so choose your side before leaving.'];
     if (now < 500) return ['The street course is closing around you.', 'Mitte, the west, Friedrichshain, Kreuzberg and the south enter their 2025 closure windows within half an hour. Use only a confirmed crossing or live rail route.'];
     if (now < 525) return ['The handbike and wheelchair starts are under way.', 'The first start is 08:20. Check live U-Bahn and S-Bahn service for a short crossing; do not assume every line or surface crossing is available.'];
-    if (now < 627) return ['The six runner waves are leaving.', 'Starts run from 08:45 to 10:27. Avoid a surface transfer across the course unless the 2026 map marks the crossing and a steward has opened it.'];
+    if (now < 627) return ['The six runner waves are leaving.', 'Starts run from 08:45 to 10:27. Avoid a surface transfer across the course unless the 2027 map marks the crossing and a steward has opened it.'];
     if (now < 647) return ['The race field is spreading across Berlin.', 'The Reichstag at km 6.5 fills early. The Memorial Church at km 35 is a later viewing point, but check how you will reach it without crossing the route.'];
     if (now < 813) return ['The leader has finished; the streets have not.', 'At the 2025 winning pace the leader reaches the finish around 10:47. Tens of thousands of runners remain on the course, so the closure pattern continues.'];
     if (now < 840) return ['The later waves are still finishing.', 'The example four-hour runner from the 09:33 wave finishes around 13:33. Do not read the leader finishing as a reopening signal.'];
-    if (now < 990) return ['The 2025 pattern has reopened the east.', 'Friedrichshain and Kreuzberg were scheduled from around 14:00. Confirm local barriers and transit before treating that as true in 2026.'];
+    if (now < 990) return ['The 2025 pattern has reopened the east.', 'Friedrichshain and Kreuzberg were scheduled from around 14:00. Confirm local barriers and transit before treating that as true in 2027.'];
     if (now < 1050) return ['The 2025 pattern has reopened the south.', 'Sch&ouml;neberg, Neuk&ouml;lln and the southern arc were scheduled from about 16:30. Surface transport effects may last longer.'];
     if (now < 1140) return ['The 2025 pattern has reached Mitte and the west.', 'Their planned reopening was around 17:30. Check the street and live transport; Unter den Linden was the final central section in that plan.'];
     return ['The 2025 pattern reaches its final central reopening.', 'Unter den Linden was scheduled around 19:00. Stra&szlig;e des 17. Juni remained affected by event take-down, so confirm Tiergarten access separately.'];

@@ -62,7 +62,7 @@
       <button class="blb-go" id="blbGo">Show the day&rsquo;s doors</button>
     </div>
     <div class="blb-quickdays" id="blbQuick"></div>
-    <p class="blb-hint">The board covers the two ZLB houses, the twelve district central libraries and the three branch libraries with new Sunday hours. Public holidays are caught automatically: every door on this board stays shut on them.</p>
+    <p class="blb-hint">The board covers the Staatsbibliothek, the two ZLB houses, the twelve district central libraries and the three branch libraries with new Sunday hours. The board shows closures on public holidays, Christmas Eve and New Year's Eve, and the days each library closes between 27 December 2026 and 3 January 2027. A pale bar means I could not confirm the hours for that day, so check the library's page first.</p>
   </div>
 
   <div class="blb-card" id="blbStep1" hidden>
@@ -90,7 +90,7 @@
 <script>
 (function(){
   'use strict';
-  var LIBS=[], HOLIDAYS={}, currentStep=0, selectedId=null, chosenDate=null;
+  var LIBS=[], HOLIDAYS={}, SPECIAL={}, UNSURE=[], currentStep=0, selectedId=null, chosenDate=null;
 
   function pad(n){return (n<10?'0':'')+n;}
   function isoOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -105,6 +105,18 @@
   var DAYKEYS=['sun','mon','tue','wed','thu','fri','sat'];
   var DAYNAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  // Hours of one library on one date: public holidays first, then the closing days it announced, then the usual week
+  function hoursOn(L,iso,dayKey){
+    if(HOLIDAYS[iso]) return 'closed';
+    var list=SPECIAL[L.id]||[];
+    for(var i=0;i<list.length;i++){ if(iso>=list[i].from&&iso<=list[i].to) return list[i].hours; }
+    return L.hours[dayKey]||'closed';
+  }
+  function isUnsure(L,iso,dayKey){
+    if(HOLIDAYS[iso]||!parseHours(L.hours[dayKey]).length) return false;
+    return UNSURE.some(function(u){ return iso>=u.from&&iso<=u.to&&(!u.ids||u.ids.indexOf(L.id)>-1)&&!(SPECIAL[L.id]||[]).some(function(x){ return iso>=x.from&&iso<=x.to; }); });
+  }
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
@@ -156,7 +168,7 @@
 
     document.getElementById('blbDayTitle').textContent=DAYNAMES[dow]+', '+d.getDate()+' '+MONTHS[d.getMonth()]+(isToday?' (today)':'');
     var hb=document.getElementById('blbHoliday');
-    if(holidayName){ hb.hidden=false; hb.textContent=holidayName+': a public holiday in Berlin. Every library on this board is closed today. The eBooks, PressReader and filmfriend side of the card keeps working.'; }
+    if(holidayName){ hb.hidden=false; hb.textContent=holidayName+': every library on this board is closed today. The eBooks, PressReader and filmfriend side of a VÖBB card keeps working.'; }
     else { hb.hidden=true; }
 
     var boxW=document.getElementById('blbBoard').clientWidth||720;
@@ -166,11 +178,10 @@
     var ROWH=compact?46:30, PAD_TOP=compact?34:28;
     var BARY=compact?20:2, BARH=compact?15:13;
     var rows=LIBS.map(function(L){
-      var spans=holidayName?[]:parseHours(L.hours[dayKey]);
-      return {lib:L,spans:spans};
+      return {lib:L,spans:parseHours(hoursOn(L,chosenDate,dayKey)),unsure:isUnsure(L,chosenDate,dayKey)};
     });
     rows.sort(function(a,b){
-      var ao=a.spans.length?0:1, bo=b.spans.length?0:1;
+      var ao=a.spans.length?(a.unsure?1:0):2, bo=b.spans.length?(b.unsure?1:0):2;
       if(ao!==bo) return ao-bo;
       return a.lib.name.localeCompare(b.lib.name);
     });
@@ -196,9 +207,9 @@
       r.spans.forEach(function(sp){
         var xa=X0+(Math.max(sp[0],T0)-T0)/(T1-T0)*(X1-X0);
         var xb=X0+(Math.min(sp[1],T1)-T0)/(T1-T0)*(X1-X0);
-        var fill=(r.lib.selfService&&r.lib.selfService.indexOf(dayKey)>-1)?'#7CB342':'#1B5E20';
+        var fill=r.unsure?'#dfe8cf':(r.lib.selfService&&r.lib.selfService.indexOf(dayKey)>-1)?'#7CB342':'#1B5E20';
         s+='<rect x="'+xa+'" y="'+(y+BARY)+'" width="'+Math.max(xb-xa,2)+'" height="'+BARH+'" rx="4" fill="'+fill+'"/>';
-        s+='<text x="'+(xa+4)+'" y="'+(y+BARY+BARH-3)+'" font-size="'+(compact?10:8.5)+'" fill="#FAFAF5" font-family="Montserrat,sans-serif">'+fmtH(sp[0])+'&#8211;'+fmtH(sp[1])+'</text>';
+        s+='<text x="'+(xa+4)+'" y="'+(y+BARY+BARH-3)+'" font-size="'+(compact?10:8.5)+'" fill="'+(r.unsure?'#123D18':'#FAFAF5')+'" font-family="Montserrat,sans-serif">'+fmtH(sp[0])+'&#8211;'+fmtH(sp[1])+(r.unsure?' not confirmed':'')+'</text>';
       });
       s+='</g>';
     });
@@ -228,7 +239,7 @@
     LIBS.forEach(function(L){
       var x=(L.lon-lonA)/(lonB-lonA)*(W-60)+30;
       var y=H-((L.lat-latA)/(latB-latA)*(H-70)+35);
-      var open=!holidayName&&parseHours(L.hours[dayKey]).length>0;
+      var open=parseHours(hoursOn(L,chosenDate,dayKey)).length>0&&!isUnsure(L,chosenDate,dayKey);
       var sel=selectedId===L.id;
       s+='<g class="blb-dot" data-id="'+L.id+'" style="cursor:pointer">';
       s+='<circle cx="'+x+'" cy="'+y+'" r="'+(sel?(compact?9:11):(compact?6.5:8))+'" fill="'+(open?'#1B5E20':'#c3c9b7')+'" stroke="'+(sel?'#FFE600':'#FAFAF5')+'" stroke-width="'+(sel?4:2)+'"/>';
@@ -261,7 +272,8 @@
     var parts=chosenDate.split('-');
     var d=new Date(+parts[0],+parts[1]-1,+parts[2]);
     var dayKey=DAYKEYS[d.getDay()];
-    var todays=HOLIDAYS[chosenDate]?'closed (public holiday)':(L.hours[dayKey]==='closed'?'closed':L.hours[dayKey]);
+    var todays=HOLIDAYS[chosenDate]?'closed (holiday)':hoursOn(L,chosenDate,dayKey);
+    if(isUnsure(L,chosenDate,dayKey)) todays='usually '+todays+', not confirmed for this date. Check the library\u2019s page first';
     var el=document.getElementById('blbDetail');
     el.innerHTML='<strong>'+esc(L.name)+'</strong> &middot; '+esc(L.district)+'<br>'+esc(L.address)+'<br>This day: <strong>'+esc(todays)+'</strong>'+(L.note?'<br>'+esc(L.note):'');
     el.style.display='block';
@@ -271,7 +283,7 @@
   document.getElementById('blbBack').addEventListener('click',backToPick);
 
   fetch('data.json').then(function(r){return r.json();}).then(function(j){
-    LIBS=j.libraries; HOLIDAYS=j.holidays;
+    LIBS=j.libraries; HOLIDAYS=j.holidays; SPECIAL=j.special||{}; UNSURE=j.unsure||[];
     var di=document.getElementById('blbDate');
     di.value=isoOf(new Date());
     renderQuick();

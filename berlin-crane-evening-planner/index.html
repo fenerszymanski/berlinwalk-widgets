@@ -65,13 +65,13 @@
 <div class="cp">
   <div class="cp-top">
     <h2>Linum crane evening planner</h2>
-    <p>Pick the evening you want to go and how you will get there. The planner works out sunset and dusk at Linum for that date, when the cranes fly in, which bus or train gets you there and home, and how many cranes were counted on the same weeks in past years.</p>
+    <p>The cranes gather at Linum from mid-September to the end of November. Pick the evening you want to go and how you will get there. The planner works out sunset and dusk at Linum for that date, when the cranes fly in, which bus or train gets you there and home, and how many cranes were counted on the same weeks in past years.</p>
   </div>
 
   <div class="cp-controls">
     <div class="cp-field">
       <label for="cp-date">Your evening</label>
-      <input type="date" id="cp-date" min="2026-09-15" max="2026-11-30" value="2026-10-03">
+      <input type="date" id="cp-date">
     </div>
     <div class="cp-field">
       <span class="cp-lab" id="cp-mode-lab">Getting there</span>
@@ -115,7 +115,7 @@
     </div>
   </div>
 
-  <p class="cp-note">Sunset and dusk are calculated for Linum. Bus and train times are the VBB timetable for autumn 2026, checked on 21 September 2026; no bus runs to Linum on Saturdays, Sundays or holidays this season. Crane counts are the Tuesday morning counts of the Landschaftsförderverein Oberes Rhinluch. <b>Stay on roads and paths, keep out of fields and the nature reserve, and never touch a sick or dead bird.</b></p>
+  <p class="cp-note">Sunset and dusk are calculated for Linum. Bus and train times are the ones of autumn 2026, when no bus ran to Linum on Saturdays, Sundays or holidays. The next timetable can differ, so check the VBB app before you go. Crane counts are the Tuesday morning counts of the Landschaftsförderverein Oberes Rhinluch. <b>Stay on roads and paths, keep out of fields and the nature reserve, and never touch a sick or dead bird.</b></p>
 </div>
 
 <script src="../js/brand.js"></script>
@@ -123,7 +123,12 @@
 (function () {
   'use strict';
   var LINUM = { lat: 52.757709, lon: 12.883016 };
-  var CLOCK_BACK = '2026-10-25';
+  // The season this page plans: this autumn, or the next one once November is over
+  var TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var YEAR = +TODAY.slice(0, 4) + (TODAY.slice(5) > '11-30' ? 1 : 0);
+  var FIRST = YEAR + '-09-15', LAST = YEAR + '-11-30';
+  var START = TODAY >= FIRST && TODAY <= LAST ? TODAY : YEAR + '-10-08';
+  var CLOCK_BACK = YEAR + '-10-' + (31 - new Date(Date.UTC(YEAR, 9, 31)).getUTCDay()); // last Sunday in October
 
   // Tuesday morning counts at the Linum roost (Landschaftsfoerderverein Oberes Rhinluch, via kraniche-linum.de)
   var COUNTS = {
@@ -178,7 +183,9 @@
   function weekday(dt) { return new Date(Date.UTC(dt.y, dt.m - 1, dt.d)).getUTCDay(); }
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var HOLIDAYS = { '2026-10-03': 'German Unity Day', '2026-10-31': 'Reformation Day in Brandenburg' };
+  var HOLIDAYS = {};
+  HOLIDAYS[YEAR + '-10-03'] = 'German Unity Day';
+  HOLIDAYS[YEAR + '-10-31'] = 'Reformation Day in Brandenburg';
 
   // NOAA sunrise/sunset approximation, returns local minutes after midnight
   function sunEvent(dt, zenith, offsetMin) {
@@ -255,16 +262,17 @@
     h += 'Sunset at Linum is <strong>' + hm(ev.sunset) + '</strong> and it is dark by about <strong>' + hm(ev.dusk) + '</strong>. ';
     if (mode === 'bus') {
       if (!p.ok) {
-        h += 'No bus runs to Linum on this day. The weekend crane bus of earlier years has not been announced for 2026, so on Saturdays, Sundays and holidays <strong>the train plus an 11 km ride from Kremmen is the way in</strong>.';
+        h += 'In autumn 2026 no bus ran to Linum on Saturdays, Sundays or holidays, so on this day <strong>the train plus an 11 km ride from Kremmen is the way in</strong>.';
         h += '<br><button type="button" class="cp-jump" id="cp-to-bike">Show the bike plan</button>';
       } else {
-        h += 'Take the <strong>' + hm(p.out.dep) + '</strong> from Berlin Hbf (' + p.out.via + ') and you are in Linum at ' + hm(p.out.arr) + '. ';
+        h += 'On the autumn 2026 timetable, take the <strong>' + hm(p.out.dep) + '</strong> from Berlin Hbf (' + p.out.via + ') and you are in Linum at ' + hm(p.out.arr) + '. ';
         if (p.back === BUS_BACK[0]) h += 'The last direct bus back leaves at <strong>18:24</strong>, after dark on this date, and you are at Hbf by 19:35.';
+        else if (BUS_BACK[1].dep < ev.dusk + 5) h += 'Both buses back, 18:24 and 19:30, leave before it is fully dark, so you miss the end of the fly-in. Take the <strong>19:30</strong> bus via Fehrbellin and Neuruppin and you are at Hbf by <strong>21:49</strong>.';
         else h += 'The 18:24 bus leaves before it is dark, so stay for the <strong>19:30</strong> bus via Fehrbellin and Neuruppin and you are at Hbf by <strong>21:49</strong>.';
       }
     } else if (mode === 'bike') {
       h += 'Leave Berlin Hbf at <strong>' + hm(p.leave) + '</strong> (S-Bahn to Hennigsdorf, RE6 to Kremmen), ride 11 km in daylight, and ride back after dark to catch the <strong>' + hm(p.train[0]) + '</strong> from Kremmen, home by ' + hm(p.train[1]) + '. ';
-      h += 'The bike needs its own ticket: <strong>€4.60</strong> each way for the whole VBB network.';
+      h += 'The bike needs its own ticket: <strong>€4.80</strong> each way for the whole VBB network.';
     } else {
       h += 'Be parked by about <strong>' + hm(p.arrive) + '</strong>, on a proper car park, not a field track or the verge of a main road. When it gets dark every visitor drives off at the same time, so budget extra time on the road back to the A24.';
     }
@@ -328,7 +336,7 @@
       });
     }
     $('cp-evening-sub').textContent = ev.summer
-      ? 'Before the clocks go back on 25 October the first cranes come in from about 17:00.'
+      ? 'Before the clocks go back on ' + (+CLOCK_BACK.slice(8)) + ' October the first cranes come in from about 17:00.'
       : 'After the clocks go back the fly-in starts around 16:00 and the whole evening moves an hour earlier.';
   }
 
@@ -424,14 +432,14 @@
     dot(I.X(st.lon), I.Y(st.lat), 3.5, ev.noBus ? '#B23A48' : '#1B5E20'); label(I.X(st.lon) + 6, I.Y(st.lat) + 11, 'Bus stop', 'start', 9);
     label(ox + iw / 2, oy + ih + 15, 'Linum close up', 'middle', 9, 700);
     $('cp-map-sub').textContent = mode === 'bus'
-      ? (ev.noBus ? 'Bus 758 from Nauen runs on weekdays only this season.' : 'Bus 758 runs from Nauen station on weekdays, about 30 minutes.')
+      ? (ev.noBus ? 'In autumn 2026 bus 758 from Nauen ran on weekdays only.' : 'Bus 758 runs from Nauen station on weekdays, about 30 minutes.')
       : (mode === 'bike' ? 'From Kremmen station it is 11.2 km, mostly on country roads without a cycle path.' : 'Linum is about 54 km from Berlin Hbf by road, off the A24 at Kremmen.');
   }
 
   function render() {
-    var v = $('cp-date').value || '2026-10-03';
-    if (v < '2026-09-15') v = '2026-09-15';
-    if (v > '2026-11-30') v = '2026-11-30';
+    var v = $('cp-date').value || START;
+    if (v < FIRST) v = FIRST;
+    if (v > LAST) v = LAST;
     var ev = evening(v);
     var p = plan(ev);
     renderVerdict(ev, p);
@@ -439,6 +447,9 @@
     drawSeason(ev);
     drawMap(ev);
   }
+  $('cp-date').min = FIRST;
+  $('cp-date').max = LAST;
+  $('cp-date').value = START;
   function setMode(m) {
     mode = m;
     var btns = document.querySelectorAll('.cp-mode');

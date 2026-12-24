@@ -129,7 +129,7 @@
       visit: '<b>Riverside path, any time.</b> Six rainbow calla lilies opposite the Chancellery, with the memorial stele for the Institute nearby. Bus 100 to Haus der Kulturen der Welt.' },
     { id: 'museum', n: 4, name: 'Schwules Museum', mins: 75, part: 'schoeneberg', lon: 13.35822, lat: 52.50425,
       short: 'Closed Tuesdays',
-      visit: '<b>Closed on Tuesdays.</b> Mon, Wed and Fri 12:00 to 18:00, Thu 12:00 to 20:00, Sat 14:00 to 19:00, Sun 14:00 to 18:00; 10 euros, reduced 5. Step-free entrance through the courtyard. L&uuml;tzowstra&szlig;e 73.' },
+      visit: '<b>Closed on Tuesdays.</b> Mon, Wed and Fri 12:00 to 18:00, Thu 12:00 to 20:00, Sat 14:00 to 19:00, Sun 14:00 to 18:00; 10 euros, reduced 5. Public holidays: 14:00 to 18:00. Closed on 1 January and 24, 25 and 31 December. Step-free entrance through the courtyard. L&uuml;tzowstra&szlig;e 73.' },
     { id: 'plaque', n: 5, name: 'Pink triangle plaque, U Nollendorfplatz', mins: 5, part: 'schoeneberg', lon: 13.35389, lat: 52.49917,
       short: 'Station wall, any time',
       visit: '<b>On the station wall, any time.</b> At the Motzstra&szlig;e side of U Nollendorfplatz (U1, U2, U3, U4).' },
@@ -149,7 +149,7 @@
     { y: 1933, s: 'ufer', t: '<b>6 May 1933:</b> students and SA men loot the Institute and carry off its library.' },
     { y: 1933, s: 'bebel', t: '<b>10 May 1933:</b> books from the Institute are burned on the Opernplatz, today Bebelplatz.' },
     { y: 1933, s: 'isherwood', t: '<b>May 1933:</b> Isherwood leaves Berlin.' },
-    { y: 1985, s: 'museum', t: '<b>6 December 1985:</b> the Schwules Museum is founded, first in Kreuzberg on Mehringdamm.' },
+    { y: 1985, s: 'museum', t: '<b>6 December 1985:</b> the Schwules Museum association is founded on Friedrichstra&szlig;e in Kreuzberg. It moves to Mehringdamm 61 in 1990.' },
     { y: 1989, s: 'plaque', t: '<b>1989:</b> a pink granite triangle goes up on the station wall, the first public memorial to the homosexual victims of the Nazis in a German city.' },
     { y: 1994, s: 'ufer', t: '<b>6 July 1994:</b> a memorial plaque for the Institute is placed near its old site, 75 years after it opened.' },
     { y: 1995, s: 'bebel', t: '<b>20 March 1995:</b> Micha Ullman\'s sunken library, empty shelves for 20,000 books, opens under the square.' },
@@ -238,7 +238,7 @@
       else w.push('<div><b>Museum on ' + DAYS[day] + ': ' + h[0] + ':00 to ' + h[1] + ':00.</b> Plan to be inside by ' + (h[1] - 1) + ':00 at the latest.</div>');
       if (new Date() < new Date('2026-11-27T00:00:00+01:00')) w.push('<div class="stop"><b>3 to 8 November 2026:</b> the whole museum is closed. From 9 to 26 November only one exhibition is open, at a lower price.</div>');
     }
-    if (chosen.has('memorial') || chosen.has('ufer')) w.push('<div><b>Tiergarten stops in daylight.</b> In November it is dark by about 16:30, so put them first.</div>');
+    if (chosen.has('memorial') || chosen.has('ufer')) w.push('<div><b>Tiergarten stops in daylight.</b> On short days it gets dark early, so put them first.</div>');
     el('warn').innerHTML = w.join('');
   }
 

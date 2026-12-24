@@ -312,9 +312,10 @@
     if (!picked.length) {
       msg = 'Pick a city to start. Berlin itself needs three or four days before anywhere else earns a night.';
     } else if (left < 0) {
+      var drop = picked.filter(function (c) { return c.nights > 0; }).sort(function (a, b) { return b.minutes - a.minutes; })[0] || furthest;
       msg = 'This plan wants <b>' + nightsWord(nights) + '</b> and you have ' + nightsWord(budget) + '. ' +
-        furthest.name + ' is the one to drop first: ' + (furthest.minutes * 2 / 60).toFixed(1) +
-        ' hours of train before you see anything.';
+        drop.name + ' is the one to drop first: ' + (drop.minutes * 2 / 60).toFixed(1) +
+        ' hours on trains there and back.';
     } else if (nights === 0) {
       msg = 'Every one of these is a day trip. You sleep in Berlin the whole time, so there is no second hotel, no packing, and your Berlin days stay whole. It costs you <b>' +
         hours.toFixed(1) + ' hours</b> of train time instead.';
@@ -404,7 +405,7 @@
     buildChips();
     fineEl.textContent = 'Train times are the fastest scheduled journey from Berlin Hauptbahnhof, read from the live VBB journey planner on ' +
       data.checkedOn + ' across eight departure times on one ordinary weekday, and rounded to the nearest five minutes. ' +
-      'They move with engineering work and the December timetable change, so check your own date before booking. ' +
+      'Hanover and Cologne include about 80 extra minutes for track work through December 2027. Check your own date before booking. ' +
       'The night counts are my judgement of what each city needs to be worth the trip, not an official figure.';
     setBudget(3);
   }

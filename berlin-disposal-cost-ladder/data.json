@@ -28,7 +28,7 @@
       "scaleMax": 2,
       "unit": "m³",
       "marks": [],
-      "rule": "Free at every recycling yard in household quantities with no volume limit, and free again if you let a booked collection take them. Pull the batteries out and tape the poles.",
+      "rule": "Free at every recycling yard in household quantities with no volume limit. On a booked collection, BSR takes up to 8 large appliances (no more than 3 white goods) and any number of small devices free, but only with bulky waste. Pull the batteries out and tape the poles.",
       "freeTo": "all",
       "overAt": null
     },
@@ -268,7 +268,7 @@
   },
   "notes": {
     "rubbleNoCollection": "A booked collection will not take rubble. That part of the load has to be driven to a yard whatever else you decide.",
-    "hazardPoint": "Paint, solvents and weedkiller need a hazardous waste point, and only five Berlin yards have one. Free up to 20 kg per type per day, then €1.30 to €6.40 a kg.",
+    "hazardPoint": "Paint, solvents and weedkiller need a hazardous waste point, and six Berlin yards have one. Free up to 20 kg per type per day, then €1.30 to €6.40 a kg.",
     "empty": "Add what you are actually getting rid of. The bars below are the Berlin rules drawn to scale, so you can see the free line before you load the car.",
     "vehicle": "Every limit counts per vehicle rather than per person, and nothing is weighed. Staff estimate volume by eye, and their rule of thumb is that a full Multivan boot is about 3 m³."
   },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Pools Map | BerlinWalk</title>
+  <title>Berlin Pools Map | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -247,16 +247,16 @@
 
       // Coordinates verified against OSM Nominatim 2026-05-04
       var pools = [
-        {id: 'stadtbad-neukolln',        name: 'Stadtbad Neukölln',                  type: 'indoor',  lat: 52.4792, lng: 13.4397, tagline: '1914 Roman bath. Most beautiful public pool in Berlin.',                       transit: 'U7 to Rathaus Neukölln — 30 min from Alex',         price: 'Cat. 2 · ~€6.50–€11.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Neukölln'},
-        {id: 'stadtbad-charlottenburg',  name: 'Stadtbad Charlottenburg Alte Halle', type: 'indoor',  lat: 52.5145, lng: 13.3088, tagline: "Berlin's oldest pool (1898). Quieter, gorgeous, real history.",                  transit: 'U7 to Wilmersdorfer Straße — 30 min from Alex',     price: 'Cat. 2 · ~€6.50–€11.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Charlottenburg+Alte+Halle'},
-        {id: 'sse-europasportpark',      name: 'SSE Europasportpark',                type: 'indoor',  lat: 52.5292, lng: 13.4527, tagline: '50m Olympic-spec lap pool. Where Berlin swimmers actually train.',             transit: 'S41/S42 to Landsberger Allee — 25 min from Alex',   price: 'Cat. 3 · ~€7.00–€11.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Schwimm+Sprunghalle+Europasportpark'},
-        {id: 'stadtbad-tiergarten',      name: 'Stadtbad Tiergarten',                type: 'indoor',  lat: 52.5274, lng: 13.3596, tagline: 'Modern, central, no-fuss. Perfect for a quick post-sightseeing swim.',         transit: 'U9 to Turmstraße — 20 min from Alex',               price: 'Cat. 1 · ~€4.50–€9.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Tiergarten+Berlin'},
-        {id: 'stadtbad-mitte',           name: 'Stadtbad Mitte',                     type: 'indoor',  lat: 52.5295, lng: 13.3935, tagline: 'Closest to the centre. Family-friendly, smaller, beginner-oriented.',          transit: 'Walk from Alexanderplatz — 10 min',                 price: 'Cat. 1 · ~€4.50–€9.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Mitte+Gartenstraße+Berlin'},
-        {id: 'sommerbad-kreuzberg',      name: 'Sommerbad Kreuzberg (Prinzenbad)',   type: 'outdoor', lat: 52.4976, lng: 13.4026, tagline: 'The legendary Kreuzberg outdoor pool. Iconic Berlin atmosphere.',               transit: 'U7 to Prinzenstraße — 25 min from Alex',            price: 'Cat. 1 · ~€5.50–€7.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Prinzenbad+Sommerbad+Kreuzberg'},
-        {id: 'sommerbad-olympiastadion', name: 'Sommerbad Olympiastadion',           type: 'outdoor', lat: 52.5165, lng: 13.2391, tagline: '1936 Olympic pool with the original starting blocks. Historically loaded.',     transit: 'U2 to Olympia-Stadion — 35 min from Alex',          price: 'Cat. 2 · ~€6.50–€8.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Olympia-Schwimmstadion+Berlin'},
-        {id: 'sommerbad-pankow',         name: 'Sommerbad Pankow',                   type: 'outdoor', lat: 52.5758, lng: 13.4132, tagline: 'Family-friendly East Berlin local. Less crowded than Prinzenbad.',              transit: 'Tram M1 — 35 min from Alex',                        price: 'Cat. 1 · ~€5.50–€7.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sommerbad+Pankow'},
-        {id: 'strandbad-wannsee-sauna',  name: 'Strandbad Wannsee',                  type: 'outdoor', lat: 52.4382, lng: 13.1780, tagline: '1920s lido + summer sauna program. Sweat, plunge into the lake, repeat.',       transit: 'S7 to Nikolassee — 35 min from Mitte',              price: 'Lido entry · ~€5.50–€7.00', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Strandbad+Wannsee'},
-        {id: 'strandbad-plotzensee',     name: 'Strandbad Plötzensee',               type: 'outdoor', lat: 52.5433, lng: 13.3285, tagline: 'Closest pool/lake hybrid to Mitte. Sandy beach + pool infrastructure.',         transit: 'U9 to Amrumer Straße — 15 min from Alex',           price: 'Lido entry · ~€5.50',     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Strandbad+Plötzensee+Nordufer'}
+        {id: 'stadtbad-neukolln',        name: 'Stadtbad Neukölln',                  type: 'indoor',  lat: 52.4792, lng: 13.4397, tagline: '1914 Roman bath. Most beautiful public pool in Berlin.',                       transit: 'U7 to Rathaus Neukölln (30 min from Alex)',         price: 'Cat. 1 · €6.00–€11.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Neukölln'},
+        {id: 'stadtbad-charlottenburg',  name: 'Stadtbad Charlottenburg Alte Halle', type: 'indoor',  lat: 52.5145, lng: 13.3088, tagline: "Berlin's oldest pool (1898). Quieter, gorgeous, real history.",                  transit: 'U7 to Wilmersdorfer Straße (30 min from Alex)',     price: 'Cat. 2 · €4.50–€6.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Charlottenburg+Alte+Halle'},
+        {id: 'sse-europasportpark',      name: 'SSE Europasportpark',                type: 'indoor',  lat: 52.5292, lng: 13.4527, tagline: '50m Olympic-spec lap pool. Where Berlin swimmers actually train.',             transit: 'S41/S42 to Landsberger Allee (25 min from Alex)',   price: 'Cat. 1 · €6.00–€11.50', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Schwimm+Sprunghalle+Europasportpark'},
+        {id: 'stadtbad-tiergarten',      name: 'Stadtbad Tiergarten',                type: 'indoor',  lat: 52.5274, lng: 13.3596, tagline: 'Modern, central, no-fuss. Perfect for a quick post-sightseeing swim.',         transit: 'U9 to Turmstraße (20 min from Alex)',               price: 'Cat. 2 · €4.50–€6.50',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Tiergarten+Berlin'},
+        {id: 'stadtbad-mitte',           name: 'Stadtbad Mitte',                     type: 'indoor',  lat: 52.5295, lng: 13.3935, tagline: 'Historic bathhouse with a 50m lap pool. Best for serious swimmers.',          transit: '5 min walk from Nordbahnhof S-Bahn station',                 price: 'Cat. 2 · €4.50–€6.50',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadtbad+Mitte+Gartenstraße+Berlin'},
+        {id: 'sommerbad-kreuzberg',      name: 'Sommerbad Kreuzberg (Prinzenbad)',   type: 'outdoor', lat: 52.4976, lng: 13.4026, tagline: 'The legendary Kreuzberg outdoor pool. Iconic Berlin atmosphere.',               transit: 'U1/U3 to Prinzenstraße (25 min from Alex)',         price: 'Cat. 1 · ~€5.50–€7.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Prinzenbad+Sommerbad+Kreuzberg'},
+        {id: 'sommerbad-olympiastadion', name: 'Sommerbad Olympiastadion',           type: 'outdoor', lat: 52.5165, lng: 13.2391, tagline: '1936 Olympic pool with the original starting blocks. Historically loaded.',     transit: 'U2 to Olympia-Stadion (35 min from Alex)',          price: 'Cat. 2 · €6.50 (€5.20–€6.50 online)',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Olympia-Schwimmstadion+Berlin'},
+        {id: 'sommerbad-pankow',         name: 'Sommerbad Pankow',                   type: 'outdoor', lat: 52.5758, lng: 13.4132, tagline: 'Family-friendly East Berlin local. Less crowded than Prinzenbad.',              transit: 'Tram M1, 35 min from Alex',                        price: 'Cat. 1 · ~€5.50–€7.00',  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sommerbad+Pankow'},
+        {id: 'strandbad-wannsee-sauna',  name: 'Strandbad Wannsee',                  type: 'outdoor', lat: 52.4382, lng: 13.1780, tagline: '1920s lido + summer sauna program. Sweat, plunge into the lake, repeat.',       transit: 'S7 to Nikolassee, 35 min from Mitte',              price: 'Lido entry · ~€5.50–€7.00', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Strandbad+Wannsee'},
+        {id: 'strandbad-plotzensee',     name: 'Strandbad Plötzensee',               type: 'outdoor', lat: 52.5433, lng: 13.3285, tagline: 'Closest pool/lake hybrid to Mitte. Sandy beach + pool infrastructure.',         transit: 'U9 to Amrumer Straße (15 min from Alex)',           price: 'Private lido · €10 (€6 from 18:00) · Card only',     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Strandbad+Plötzensee+Nordufer'}
       ];
 
       var TIER_LABELS = { indoor: 'Indoor', outdoor: 'Outdoor' };
@@ -315,8 +315,14 @@
           .addTo(map);
       });
 
+      /* On a phone, start with every pin in view until the visitor moves the map. */
+      var moved = false;
+      mapEl.addEventListener('pointerdown', function () { moved = true; });
       function refreshSize() {
-        try { map.invalidateSize(); } catch (e) {}
+        try {
+          map.invalidateSize();
+          if (!moved && mapEl.clientWidth < 640) map.fitBounds(pools.map(function (p) { return [p.lat, p.lng]; }), { padding: [20, 20], animate: false });
+        } catch (e) {}
       }
       window.addEventListener('load', refreshSize);
       window.addEventListener('resize', refreshSize);

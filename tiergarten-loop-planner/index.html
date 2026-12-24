@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tiergarten Loop Planner — Berlin's Park in the Time You Actually Have</title>
+<title>Tiergarten Loop Planner: Berlin's Park in the Time You Actually Have</title>
 <meta name="description" content="Pick your entry point and how much time you have, and this tool plots a real walking loop through Tiergarten's landmarks, in the right order, with a suggested exit station." />
 <link rel="stylesheet" href="../css/brand.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -126,9 +126,9 @@
 <script>
 (function () {
   var STATIONS = [
-    { id: 'brandenburger-tor', name: 'Brandenburger Tor', short: 'U55/U5, S-Bahn', lat: 52.5163, lng: 13.3777 },
+    { id: 'brandenburger-tor', name: 'Brandenburger Tor', short: 'U5, S-Bahn', lat: 52.5163, lng: 13.3777 },
     { id: 'bellevue', name: 'Bellevue S-Bahn', short: 'S3/S5/S7/S9', lat: 52.5199, lng: 13.3466 },
-    { id: 'tiergarten', name: 'Tiergarten S-Bahn', short: 'S5/S7/S9', lat: 52.5145, lng: 13.3379 },
+    { id: 'tiergarten', name: 'Tiergarten S-Bahn', short: 'S3/S5/S7/S9', lat: 52.5145, lng: 13.3379 },
     { id: 'zoologischer-garten', name: 'Zoologischer Garten', short: 'S+U-Bahn', lat: 52.5073, lng: 13.3324 },
     { id: 'potsdamer-platz', name: 'Potsdamer Platz', short: 'S+U-Bahn', lat: 52.5096, lng: 13.3759 }
   ];
@@ -138,8 +138,8 @@
       blurb: 'Two T-34 tanks flank a red-granite colonnade built in months in 1945, for 80,000 Soviet dead.' },
     { id: 'victory-column', name: 'Victory Column (Großer Stern)', dwell: 10, lat: 52.5145, lng: 13.3501,
       blurb: 'The park’s obvious centrepiece. Climbable for a view; add about 20 minutes if you want to go up.' },
-    { id: 'bellevue-palace', name: 'Bellevue Palace', dwell: 6, lat: 52.5145, lng: 13.3466,
-      blurb: 'The German President’s residence. No public entry, but a genuinely handsome building on open lawn.' },
+    { id: 'bellevue-palace', name: 'Bellevue Palace', dwell: 6, lat: 52.5175, lng: 13.3529,
+      blurb: 'The German President’s residence. No public entry. Renovation work may block the view.' },
     { id: 'englischer-garten', name: 'Englischer Garten', dwell: 10, lat: 52.5172, lng: 13.3423,
       blurb: 'Quiet rhododendron paths, donated by Britain’s Royal House in the 1950s. The tea house burned down in 2024.' },
     { id: 'loewenbruecke', name: 'Löwenbrücke', dwell: 5, lat: 52.5119, lng: 13.3527,
@@ -259,6 +259,7 @@
   function renderResult() {
     var plan = planRoute(state.entry, state.minutes === 90 ? 105 : state.minutes);
     var resultWrap = document.getElementById('tlpResult');
+    if (map) { map.remove(); map = null; }
     resultWrap.innerHTML = '';
 
     var mapBox = el('div', 'tlp__map');
@@ -268,9 +269,9 @@
     var minutesLabel = state.minutes === 90 ? '90+' : state.minutes;
     var summaryText;
     if (plan.stops.length === 1 && plan.tight) {
-      summaryText = 'From ' + plan.entry.name + ', the nearest thing worth a stop is about ' +
-        plan.totalMinutes + ' minutes there, look and back to a station — a bit more than your ' +
-        minutesLabel + ' minutes, but Tiergarten is 210 hectares, so this is the honest nearest option.';
+      summaryText = 'From ' + plan.entry.name + ', the nearest stop takes about ' +
+        plan.totalMinutes + ' minutes in total: the walk there, a look around and the walk back to a station. That is a bit more than your ' +
+        minutesLabel + ' minutes, but Tiergarten covers 210 hectares, so nothing is closer.';
     } else {
       summaryText = 'From ' + plan.entry.name + ' in about ' + minutesLabel + ' minutes: a ' + plan.stops.length +
         '-stop loop, roughly ' + plan.totalMinutes + ' minutes door to door, exiting near ' + plan.exit.name + '.';
@@ -329,7 +330,7 @@
 
     if (pts.length > 1) {
       L.polyline(pts, { color: '#1B5E20', weight: 3, opacity: 0.8, dashArray: '2 8' }).addTo(map);
-      map.fitBounds(pts, { padding: [26, 26] });
+      map.fitBounds(pts, { padding: [26, 26], animate: false });
     }
   }
 

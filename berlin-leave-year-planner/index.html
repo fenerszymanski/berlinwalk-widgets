@@ -257,9 +257,9 @@
         ' more than you have. Drop the block with the worst ratio first, not the one you like least.';
     } else {
       var rest = allowance - spentCount;
-      say.textContent = spentCount + ' leave day' + (spentCount === 1 ? '' : 's') + ' buys you ' + total +
-        ' days off, and leaves ' + rest + ' day' + (rest === 1 ? '' : 's') +
-        ' for the 228 days between 18 May and the end of the year when no Berlin holiday falls on a working day.';
+      say.textContent = spentCount + ' leave day' + (spentCount === 1 ? ' buys you ' : 's buy you ') + total +
+        ' days off, and you have ' + rest + ' day' + (rest === 1 ? '' : 's') +
+        ' left for the 228 days between 18 May and the end of the year when no Berlin holiday falls on a working day.';
     }
 
     // Which chosen block gives the best return, and which windows are contested.

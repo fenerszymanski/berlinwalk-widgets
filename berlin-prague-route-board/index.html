@@ -64,12 +64,12 @@
 <div class="rb">
   <div class="rb-head">
     <h2>Berlin to Prague Route Board</h2>
-    <p>One line runs south out of Berlin, down the Elbe through Saxon Switzerland and across the border into Bohemia. Pick your travel day to see which of the direct trains actually run, where the line is cut, and how many hours you would really get in Prague if you came back the same evening.</p>
+    <p>One line runs south out of Berlin, down the Elbe through Saxon Switzerland and across the border into Bohemia. Pick your travel day to see which direct trains actually run in both directions, where the line is cut on works Mondays, and how many hours you would really get in Prague if you came back the same evening.</p>
   </div>
 
   <label class="rb-label" for="rb-date">Your travel day out of Berlin</label>
   <div class="rb-datebar">
-    <input type="date" id="rb-date" min="2026-09-07" max="2026-12-12">
+    <input type="date" id="rb-date" min="2026-12-24" max="2027-12-11">
     <span class="rb-day" id="rb-day"></span>
   </div>
 
@@ -82,8 +82,10 @@
       </div>
     </div>
     <div class="rb-board">
-      <span class="rb-label" style="margin-top:0">Direct trains that day, Berlin Hbf to Praha hl.n.</span>
+      <span class="rb-label" style="margin-top:0">Direct daytime trains, Berlin Hbf to Prague</span>
       <ul class="rb-runs" id="rb-runs"></ul>
+      <span class="rb-label">Direct daytime trains back, Prague to Berlin Hbf</span>
+      <ul class="rb-runs" id="rb-backs"></ul>
       <div class="rb-alert" id="rb-alert" hidden></div>
       <div class="rb-verdict" aria-live="polite">
         <h3 id="rb-vh"></h3>
@@ -102,7 +104,7 @@
     </ul>
   </div>
 
-  <p class="rb-foot">Scheduled times checked on 7 September 2026, and the Monday engineering work on the German side of the border runs until 12 December 2026. Confirm your exact date before you book at <a href="https://int.bahn.de" target="_blank" rel="noopener">int.bahn.de</a>.</p>
+  <p class="rb-foot">Scheduled 2027 Railjet times checked on 24 December 2026 on <a href="https://int.bahn.de" target="_blank" rel="noopener">int.bahn.de</a> for 11, 13, 16 and 20 January, 24 February, 29 March, 17 May, 14 and 16 June, and 8 and 15 November 2027. Until 8 November 2027, the line between Bad Schandau and Schöna closes on Mondays from 09:00 to 19:00, except on Saxony public holidays (29 March and 17 May 2027). Trains marked Praha-Holešovice use Prague's north station on metro line C (two stops from Praha hl.n.). Short-term works can shift or cancel individual trains (for example in early February and early March 2027), so confirm your exact date before you book at <a href="https://int.bahn.de" target="_blank" rel="noopener">int.bahn.de</a>.</p>
 </div>
 
 <script src="../js/brand.js"></script>
@@ -124,36 +126,48 @@
     { name: 'Südkreuz', lat: 52.4762, lon: 13.3659 },
     { name: 'Hauptbahnhof', lat: 52.5249, lon: 13.3696 }
   ];
+  // Regular 2027 daytime direct trains (int.bahn.de, checked 24 December 2026).
+  // In the 2027 timetable every daytime direct service is a Railjet (RJ).
+  // RJ 251, RJ 175, RJ 177, RJ 174 and RJ 250 use Praha-Holešovice rather than Praha hl.n.
   var SOUTH = [
-    { dep: '07:28', arr: '11:25' },
-    { dep: '09:28', arr: '13:25' },
-    { dep: '11:28', arr: '15:25' },
-    { dep: '13:28', arr: '17:25' },
-    { dep: '15:28', arr: '19:25' },
-    { dep: '17:28', arr: '21:25' },
-    { dep: '19:28', arr: '23:31' }
+    { dep: '06:23', arr: '10:21', train: 'RJ 251', station: 'Praha-Holešovice' },
+    { dep: '07:28', arr: '11:25', train: 'RJ 387', station: 'Praha hl.n.' },
+    { dep: '09:28', arr: '13:25', train: 'RJ 173', station: 'Praha hl.n.' },
+    { dep: '11:28', arr: '15:15', train: 'RJ 175', station: 'Praha-Holešovice' },
+    { dep: '13:28', arr: '17:25', train: 'RJ 383', station: 'Praha hl.n.' },
+    { dep: '15:28', arr: '19:15', train: 'RJ 177', station: 'Praha-Holešovice' },
+    { dep: '17:28', arr: '21:25', train: 'RJ 385', station: 'Praha hl.n.' },
+    { dep: '19:28', arr: '23:37', train: 'RJ 179', station: 'Praha hl.n.' }
   ];
   var NORTH = [
-    { dep: '06:31', arr: '10:29' },
-    { dep: '08:31', arr: '12:30' },
-    { dep: '10:31', arr: '14:29' },
-    { dep: '12:31', arr: '16:29' },
-    { dep: '14:31', arr: '18:29' },
-    { dep: '16:31', arr: '20:29' }
+    { dep: '06:31', arr: '10:28', train: 'RJ 384', station: 'Praha hl.n.' },
+    { dep: '08:31', arr: '12:28', train: 'RJ 178', station: 'Praha hl.n.' },
+    { dep: '10:31', arr: '14:28', train: 'RJ 382', station: 'Praha hl.n.' },
+    { dep: '12:31', arr: '16:31', train: 'RJ 176', station: 'Praha hl.n.' },
+    { dep: '14:41', arr: '18:28', train: 'RJ 174', station: 'Praha-Holešovice' },
+    { dep: '16:31', arr: '20:31', train: 'RJ 386', station: 'Praha hl.n.' },
+    { dep: '17:37', arr: '21:33', train: 'RJ 250', station: 'Praha-Holešovice' }
   ];
+  // DB Elbtal Monday 09:00-19:00 total closures (Bad Schandau - Schöna) verified on int.bahn.de:
+  // Last affected Monday is 8 November 2027; full service returns on 15 November 2027.
+  // Saxony Monday public holidays in 2027 (SächsSFG § 1): 29 March (Easter Monday), 17 May (Whit Monday).
   var WORKS = {
-    firstDay: '2026-03-16',
-    lastDay: '2026-12-12',
-    southRuns: ['17:28', '19:28'],
-    northRuns: ['06:31'],
+    firstDay: '2026-03-23',
+    lastDay: '2027-11-08',
+    holidays: ['2026-04-06', '2026-05-25', '2027-03-29', '2027-05-17'],
+    southRuns: ['06:23', '17:28', '19:28'],
+    northRuns: ['06:31', '17:37'],
     cutStart: 2, // Dresden Hbf
     cutEnd: 5    // Usti nad Labem
   };
+  var MIN_DATE = '2026-12-24';
+  var MAX_DATE = '2027-12-11';
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   var dateEl = document.getElementById('rb-date');
   var dayEl = document.getElementById('rb-day');
   var runsEl = document.getElementById('rb-runs');
+  var backsEl = document.getElementById('rb-backs');
   var alertEl = document.getElementById('rb-alert');
   var mapEl = document.getElementById('rb-map');
   var vhEl = document.getElementById('rb-vh');
@@ -171,9 +185,16 @@
     if (m === 0) return h + (h === 1 ? ' hour' : ' hours');
     return h + (h === 1 ? ' hour ' : ' hours ') + m + ' minutes';
   }
+  function parseUtc(iso) {
+    var p = iso.split('-');
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  }
+  function isSaxonyHolidayMonday(iso) {
+    return WORKS.holidays.indexOf(iso) !== -1;
+  }
   function isWorksMonday(iso) {
-    var d = new Date(iso + 'T12:00:00');
-    if (d.getDay() !== 1) return false;
+    if (parseUtc(iso).getUTCDay() !== 1) return false;
+    if (isSaxonyHolidayMonday(iso)) return false;
     return iso >= WORKS.firstDay && iso <= WORKS.lastDay;
   }
   function project() {
@@ -249,11 +270,14 @@
 
   function render() {
     var iso = dateEl.value;
-    if (!iso) return;
-    var d = new Date(iso + 'T12:00:00');
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+    var d = parseUtc(iso);
     var cut = isWorksMonday(iso);
-    var dayName = DAYS[d.getDay()];
-    dayEl.textContent = cut ? dayName + ', engineering work day' : dayName;
+    var holMon = d.getUTCDay() === 1 && isSaxonyHolidayMonday(iso);
+    var dayName = DAYS[d.getUTCDay()];
+    dayEl.textContent = cut
+      ? dayName + ', engineering work day (09:00 to 19:00 closure)'
+      : (holMon ? dayName + ' (Saxony public holiday, full train service)' : dayName);
     dayEl.className = cut ? 'rb-day rb-day-bad' : 'rb-day';
 
     var rows = '';
@@ -262,22 +286,33 @@
       var run = SOUTH[i];
       var on = !cut || WORKS.southRuns.indexOf(run.dep) !== -1;
       if (on) running.push(run);
-      var cls = on ? (running.length === 1 && on ? 'rb-best' : '') : 'rb-off';
+      var cls = on ? (running.length === 1 ? 'rb-best' : '') : 'rb-off';
+      var stNote = run.station === 'Praha-Holešovice' ? ', to Praha-Holešovice' : '';
       rows += '<li class="' + cls + '"><span class="rb-time">' + run.dep + '</span>'
         + '<span aria-hidden="true">to</span>'
         + '<span class="rb-time">' + run.arr + '</span>'
-        + '<span class="rb-note">' + (on ? spell(minutes(run.arr) - minutes(run.dep)) : 'cancelled, bus between Dresden and Ústí') + '</span></li>';
+        + '<span class="rb-note">' + (on ? run.train + ', ' + spell(minutes(run.arr) - minutes(run.dep)) + stNote : run.train + ' split, bus between Dresden and Ústí') + '</span></li>';
     }
     runsEl.innerHTML = rows;
 
+    var backRows = '';
     var backs = [];
     for (var k = 0; k < NORTH.length; k += 1) {
-      if (!cut || WORKS.northRuns.indexOf(NORTH[k].dep) !== -1) backs.push(NORTH[k]);
+      var bRun = NORTH[k];
+      var bOn = !cut || WORKS.northRuns.indexOf(bRun.dep) !== -1;
+      if (bOn) backs.push(bRun);
+      var bCls = bOn ? (k === NORTH.length - 1 ? 'rb-best' : '') : 'rb-off';
+      var bSt = bRun.station === 'Praha-Holešovice' ? ', from Praha-Holešovice' : '';
+      backRows += '<li class="' + bCls + '"><span class="rb-time">' + bRun.dep + '</span>'
+        + '<span aria-hidden="true">to</span>'
+        + '<span class="rb-time">' + bRun.arr + '</span>'
+        + '<span class="rb-note">' + (bOn ? bRun.train + ', ' + spell(minutes(bRun.arr) - minutes(bRun.dep)) + bSt : bRun.train + ' split, bus between Ústí and Dresden') + '</span></li>';
     }
+    backsEl.innerHTML = backRows;
 
     if (cut) {
       alertEl.hidden = false;
-      alertEl.innerHTML = '<strong>Monday trackwork.</strong> On Mondays until 12 December 2026 the line between Dresden and Ústí nad Labem is worked on and buses cover that section, so the through service is split and Bad Schandau is skipped. Only the late departures survive.';
+      alertEl.innerHTML = '<strong>Monday trackwork.</strong> Until 8 November 2027, the line between Bad Schandau and Schöna closes on Mondays from 09:00 to 19:00, except on Saxony public holidays (29 March and 17 May 2027). During the closure, buses run between Dresden and Ústí nad Labem, the daytime through service is split and Bad Schandau is skipped. Only the early and evening trains outside 09:00 to 19:00 run through.';
     } else {
       alertEl.hidden = true;
       alertEl.innerHTML = '';
@@ -299,24 +334,23 @@
     if (last) {
       var inCity = minutes(last.dep) - minutes(first.arr);
       vhEl.textContent = dayName + ' as a day trip: ' + spell(inCity) + ' in Prague';
-      vpEl.textContent = 'Out on the ' + first.dep + ', into Praha hl.n. at ' + first.arr + ', back on the ' + last.dep + ' and home at ' + last.arr + '. That is ' + spell(travel) + ' sitting on a train for ' + spell(inCity) + ' in the city, and the last hour of it goes on walking back to the station.';
-      vp2El.textContent = inCity < 360
-        ? 'My call: that is not a day out, it is a train day with a lunch in it. Give Prague one night and the same tickets suddenly buy you an evening and a morning.'
-        : 'My call: this is the widest day the timetable offers, and it still leaves you queuing for the Astronomical Clock at the worst hour. One night turns it into a real visit.';
+      vpEl.textContent = 'Out on the ' + first.dep + ' (' + first.train + '), into ' + first.station + ' at ' + first.arr + ', back on the ' + last.dep + ' (' + last.train + ' from ' + last.station + ') and home at ' + last.arr + '. That is ' + spell(travel) + ' sitting on a train for ' + spell(inCity) + ' in the city, and you still spend time getting between Praha-Holešovice and the old town.';
+      vp2El.textContent = cut
+        ? 'My call: on a works Monday, the 06:23 out and the 17:37 back are the only direct pair for a day trip, so there is no direct fallback if you miss one. Move the trip to another day or stay one night.'
+        : 'My call: this is the widest day the 2027 timetable offers, and it still means nearly eight hours on trains. One night in Prague turns the same tickets into an evening and a morning.';
     } else {
       vhEl.textContent = dayName + ': there is no way back the same day';
-      vpEl.textContent = 'What survives out of Berlin is the ' + running.map(function (r) { return r.dep; }).join(' and the ') + ', arriving ' + first.arr + ' at the earliest, and the only northbound train that day has already left at 06:31.';
-      vp2El.textContent = 'My call: on a Monday, either take the bus both ways or plan to sleep in Prague.';
+      vpEl.textContent = 'What survives out of Berlin is the ' + running.map(function (r) { return r.dep; }).join(' and the ') + ', arriving ' + first.arr + ' at the earliest.';
+      vp2El.textContent = 'My call: on a works Monday, either take the bus both ways or plan to sleep in Prague.';
     }
     drawMap(cut);
   }
 
   function startDate() {
     var now = new Date();
-    now.setDate(now.getDate() + 7);
-    var iso = now.toISOString().slice(0, 10);
-    if (iso < '2026-09-07') iso = '2026-09-07';
-    if (iso > '2026-12-12') iso = '2026-12-12';
+    var iso = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+    if (iso < MIN_DATE) iso = MIN_DATE;
+    if (iso > MAX_DATE) iso = MAX_DATE;
     return iso;
   }
 

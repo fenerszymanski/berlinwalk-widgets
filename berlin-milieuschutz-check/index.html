@@ -219,7 +219,7 @@
       '<div><dt>Area</dt><dd>' + picked.ha.toLocaleString('en-GB') + ' ha</dd></div>' +
       '<div><dt>Amended</dt><dd>' + (picked.amended ? esc(picked.amended) : 'No') + '</dd></div>' +
       '</dl>' +
-      (newIn2026 ? '<p class="ms-new">This one is new. It came into force in 2026, so a flat here was outside the rules last year and is inside them now.</p>' : '') +
+      (newIn2026 ? '<p class="ms-new">This area came into force on ' + esc(picked.since) + ', so a flat here was outside the rules before then and is inside them now.</p>' : '') +
       '</div>';
   }
 

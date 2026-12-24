@@ -82,8 +82,8 @@
 </div>
 
 <div class="zp-board">
-  <canvas id="zp-year" tabindex="0" role="img" aria-label="Year strip from October 2026 to September 2027. Each dot is one planned visit. Tap a month to add a visit, tap a dot to remove it. With the keyboard, use the arrow keys to pick a month, Enter to add and Backspace to remove."></canvas>
-  <p class="zp-hint">Tap a month to add a visit, tap a dot to take it off. Grey months: the Zoo and Tierpark close at 16:30 with last entry 15:30.</p>
+  <canvas id="zp-year" tabindex="0" role="img" aria-label="Year strip for the next twelve months. Each dot is one planned visit. Tap a month to add a visit, tap a dot to remove it. With the keyboard, use the arrow keys to pick a month, Enter to add and Backspace to remove."></canvas>
+  <p class="zp-hint">Tap a month to add a visit, tap a dot to take it off. Grey months: from 1 Nov to 21 Feb, both parks normally close at 16:30 with last entry at 15:30. The Tierpark closes at 16:00 from 20 Nov to 9 Jan. Both close at 14:00 on 24 Dec.</p>
   <canvas id="zp-chart" role="img" aria-label="Running cost over the year: day tickets as a band between the online and the gate price, and one line per annual card"></canvas>
   <div class="zp-legend">
     <span><i style="background:#c9d4bf;height:9px"></i>Day tickets, online low to gate price</span>
@@ -105,7 +105,7 @@
 <div class="zp-verdict" id="zp-verdict" aria-live="polite"></div>
 <div class="zp-rank" id="zp-rank"></div>
 
-<p class="zp-foot">Prices as published by Zoo, Aquarium and Tierpark Berlin, checked on 28 September 2026. Online day tickets start at the lower figure and cost more closer to the day; the gate price is the upper one. Card holders pay half the regular day price at the two places their card does not cover. Family cards need everyone at the same postal address and proof for each child. The subscription renews itself and runs at least 24 months; reduced cards have no subscription except for disabled visitors. All prices include the optional species-protection contribution.</p>
+<p class="zp-foot">Prices as published by Zoo, Aquarium and Tierpark Berlin, checked on 28 September 2026. Online day tickets start at the lower figure and cost more closer to the day; the gate price is the upper one. Card holders pay half the regular day price at any of the three places their card does not cover. Family cards need everyone at the same postal address and proof for each child. The subscription renews itself and runs at least 24 months; reduced cards have no subscription except for disabled visitors. All prices include the optional species-protection contribution.</p>
 <script src="../js/brand.js"></script>
 <script>
 // Day tickets per person: [online from, gate]. Children 4-15, reduced = students, trainees and similar.
@@ -128,9 +128,15 @@ var PARK = {
   aq:  { name: 'Aquarium', color: '#7fc4e8' },
   tp:  { name: 'Tierpark', color: '#e0a21b' }
 };
-var MONTHS = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
-var MONTH_LONG = ['October', 'November', 'December', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'];
-var SHORT_DAYS = [1, 2, 3, 4]; // Nov-Feb: closing 16:30, last entry 15:30 (26 Oct to 22 Feb)
+var NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// The strip starts in the current month (Berlin time) and runs for twelve months.
+var NOW = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+var MONTHS = [], MONTH_LONG = [], YEARS = [], SHORT_DAYS = [];
+for (var q = 0; q < 12; q++) {
+  var cal = (NOW[1] - 1 + q) % 12;
+  MONTH_LONG.push(NAMES[cal]); MONTHS.push(NAMES[cal].slice(0, 3)); YEARS.push(NOW[0] + (NOW[1] - 1 + q >= 12 ? 1 : 0));
+  if (cal === 10 || cal === 11 || cal < 2) SHORT_DAYS.push(q); // Nov to Feb: last entry 15:30
+}
 var PRESETS = {
   zoo:  { h: { adults: 2, kids: 1, reduced: 0 }, v: [[0, 'zoo'], [1, 'aq'], [3, 'zoo'], [5, 'zoo'], [6, 'za'], [7, 'zoo'], [9, 'zoo'], [10, 'tp']] },
   rain: { h: { adults: 1, kids: 2, reduced: 0 }, v: [[1, 'aq'], [2, 'aq'], [3, 'za'], [4, 'aq'], [6, 'zoo'], [9, 'za']] },
@@ -217,9 +223,9 @@ function drawYear() {
     ctx.font = '700 ' + (narrow ? 10 : 11.5) + 'px Montserrat, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(MONTHS[m], x + colW / 2, 14);
-    if (m === 0 || m === 3) {
+    if (m === 0 || MONTHS[m] === 'Jan') {
       ctx.fillStyle = '#7a847a'; ctx.font = '600 ' + (narrow ? 8.5 : 9.5) + 'px Montserrat, sans-serif';
-      ctx.fillText(m === 0 ? '2026' : '2027', x + colW / 2, 26);
+      ctx.fillText(String(YEARS[m]), x + colW / 2, 26);
     }
     per[m].forEach(function (p, i) {
       var cy = h - 8 - r - i * (r * 2 + gap), cx = x + colW / 2;
@@ -394,7 +400,8 @@ document.getElementById('zp-clear').addEventListener('click', function () { visi
 function loadPreset(key) {
   var pr = PRESETS[key];
   house = { adults: pr.h.adults, kids: pr.h.kids, reduced: pr.h.reduced };
-  visits = pr.v.map(function (v) { return { m: v[0], p: v[1] }; });
+  // Sample years are written from October; move each visit to the same calendar month on the strip.
+  visits = pr.v.map(function (v) { return { m: (v[0] + 9 - (NOW[1] - 1) + 24) % 12, p: v[1] }; });
   render();
 }
 

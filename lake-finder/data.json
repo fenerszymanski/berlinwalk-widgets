@@ -49,26 +49,26 @@
     {
       "id": "plotzensee",
       "name": "Plötzensee",
-      "tagline": "Closest real beach to Mitte. Easy half-day.",
-      "transit": "U9 to Amrumer Straße — 15 min from Alex",
+      "tagline": "Closest real beach to Mitte. Easy half-day. You can only swim at Strandbad Plötzensee (€10 for adults, card only).",
+      "transit": "U9 to Amrumer Straße (15 min from Alex)",
       "anchor": "plotzensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Plötzensee+Berlin",
-      "tags": ["city", "real_beach", "family_friendly", "very_easy", "free_shore", "strandbad", "textile_norm"]
+      "tags": ["city", "real_beach", "family_friendly", "very_easy", "strandbad", "textile_norm"]
     },
     {
       "id": "weissensee",
       "name": "Weißensee",
       "tagline": "Small lido, family vibe, very local.",
-      "transit": "Tram M4 — 25 min from Alex",
+      "transit": "Tram M4, 25 min from Alex",
       "anchor": "weissensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Weißensee+Berlin",
       "tags": ["city", "family_friendly", "strandbad", "textile_norm"]
     },
     {
       "id": "orankesee",
-      "name": "Orankesee + Obersee",
-      "tagline": "Quiet east-side lakes almost no tourists know.",
-      "transit": "Tram 12 — 30 min from Alex",
+      "name": "Orankesee",
+      "tagline": "Quiet east-side lake almost no tourists know. You can only swim at Strandbad Orankesee (€8 for adults, cash only).",
+      "transit": "Tram M4, M5 or 27",
       "anchor": "orankesee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Orankesee+Berlin",
       "tags": ["city", "family_friendly", "quiet", "strandbad", "textile_norm"]
@@ -76,17 +76,17 @@
     {
       "id": "halensee",
       "name": "Halensee",
-      "tagline": "Smallest, most central, no beach but a quick dip.",
-      "transit": "S-Bahn Halensee — 20 min from Mitte",
+      "tagline": "Small central lake. You can only swim from Strandbad Halensee, inside the area marked by buoys.",
+      "transit": "S-Bahn Halensee (20 min from Mitte)",
       "anchor": "halensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Halensee+Berlin",
-      "tags": ["city", "very_easy", "free_shore", "textile_norm"]
+      "tags": ["city", "very_easy", "strandbad", "textile_norm"]
     },
     {
       "id": "wannsee",
       "name": "Großer Wannsee + Strandbad",
       "tagline": "The iconic 1920s lido with Baltic sand.",
-      "transit": "S7 — 35 min from Hackescher Markt",
+      "transit": "S7, 35 min from Hackescher Markt",
       "anchor": "wannsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Großer+Wannsee+Berlin",
       "tags": ["sbahn", "real_beach", "family_friendly", "strandbad", "textile_norm"]
@@ -95,7 +95,7 @@
       "id": "schlachtensee",
       "name": "Schlachtensee",
       "tagline": "Where Berliners actually swim. Clear water, forest, free.",
-      "transit": "S1 — 35 min from Friedrichstraße",
+      "transit": "S1, 35 min from Friedrichstraße",
       "anchor": "schlachtensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Schlachtensee+Berlin",
       "tags": ["sbahn", "clarity", "free_shore", "textile_norm"]
@@ -104,7 +104,7 @@
       "id": "krumme-lanke",
       "name": "Krumme Lanke",
       "tagline": "Schlachtensee's quieter twin. Same clarity, fewer people.",
-      "transit": "U3 to Krumme Lanke — 40 min from Alex",
+      "transit": "U3 to Krumme Lanke, 40 min from Alex",
       "anchor": "krumme-lanke",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Krumme+Lanke+Berlin",
       "tags": ["sbahn", "family_friendly", "quiet", "clarity", "free_shore", "textile_norm"]
@@ -113,7 +113,7 @@
       "id": "muggelsee",
       "name": "Großer Müggelsee",
       "tagline": "Berlin's biggest lake. East side. Real scale.",
-      "transit": "S3 + tram 60 — 45 min from Alex",
+      "transit": "S3 + tram 60, 45 min from Alex",
       "anchor": "muggelsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Großer+Müggelsee+Berlin",
       "tags": ["sbahn", "real_beach", "family_friendly", "fkk_friendly", "free_shore", "strandbad"]
@@ -122,7 +122,7 @@
       "id": "tegeler-see",
       "name": "Tegeler See",
       "tagline": "Northwest answer to Wannsee. Less crowded, more sailboats.",
-      "transit": "U6 to Alt-Tegel — 35 min from Alex",
+      "transit": "S25 to Tegel (or U6 + replacement bus)",
       "anchor": "tegeler-see",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tegeler+See+Berlin",
       "tags": ["sbahn", "real_beach", "family_friendly", "strandbad", "textile_norm"]
@@ -140,25 +140,16 @@
       "id": "flughafensee",
       "name": "Flughafensee",
       "tagline": "Clear water next to the old Tegel runway. Lesser-known.",
-      "transit": "U6 to Otisstraße + walk",
+      "transit": "U6 to Kurt-Schumacher-Platz + replacement bus to Otisstraße + walk",
       "anchor": "flughafensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Flughafensee+Berlin",
       "tags": ["forest", "real_beach", "family_friendly", "quiet", "clarity", "free_shore", "textile_norm"]
     },
     {
-      "id": "habermannsee",
-      "name": "Habermannsee",
-      "tagline": "Flooded quarry. Cleanest water inside city limits.",
-      "transit": "S-Bahn Kaulsdorf + 20 min walk",
-      "anchor": "habermannsee",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Habermannsee+Kaulsdorf+Berlin",
-      "tags": ["forest", "quiet", "clarity", "free_shore", "textile_norm"]
-    },
-    {
       "id": "heiligensee",
       "name": "Heiligensee",
       "tagline": "Far north. Quiet. You'll have space.",
-      "transit": "S25 — 50 min from Alex",
+      "transit": "S25, 50 min from Alex",
       "anchor": "heiligensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Heiligensee+Berlin",
       "tags": ["forest", "quiet", "free_shore", "textile_norm"]
@@ -167,7 +158,7 @@
       "id": "kleiner-muggelsee",
       "name": "Kleiner Müggelsee",
       "tagline": "Müggelsee's quieter cousin. Pine forest setting.",
-      "transit": "S3 to Friedrichshagen + 15 min walk",
+      "transit": "Bus 169 from S-Köpenick to Müggelheim",
       "anchor": "kleiner-muggelsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kleiner+Müggelsee+Berlin",
       "tags": ["sbahn", "quiet", "free_shore", "textile_norm"]
@@ -176,7 +167,7 @@
       "id": "liepnitzsee",
       "name": "Liepnitzsee",
       "tagline": "Turquoise gem, beech forest, a small island. Worth the trip.",
-      "transit": "RB27 from Gesundbrunnen — 1 hr",
+      "transit": "RB27 from Gesundbrunnen, 1 hr",
       "anchor": "liepnitzsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Liepnitzsee+Wandlitz",
       "tags": ["trip", "family_friendly", "clarity", "free_shore", "textile_norm"]
@@ -185,7 +176,7 @@
       "id": "gross-glienicker-see",
       "name": "Groß Glienicker See",
       "tagline": "Cold War border lake, exceptionally clear, lifeguards.",
-      "transit": "Bus 638 from S-Wannsee — 1 hr from Mitte",
+      "transit": "Bus 638 from S+U Rathaus Spandau to Kirche Groß Glienicke",
       "anchor": "gross-glienicker",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Groß+Glienicker+See",
       "tags": ["trip", "real_beach", "family_friendly", "clarity", "free_shore", "textile_norm"]
@@ -194,7 +185,7 @@
       "id": "flakensee",
       "name": "Flakensee",
       "tagline": "Pine forest shores, white beach, Mediterranean vibe.",
-      "transit": "S3 + tram 87 — 1 hr from Alex",
+      "transit": "S3 + tram 87, 1 hr from Alex",
       "anchor": "flakensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Flakensee+Woltersdorf",
       "tags": ["trip", "real_beach", "family_friendly", "quiet", "clarity", "free_shore", "textile_norm"]

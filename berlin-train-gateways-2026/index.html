@@ -383,6 +383,8 @@
   var chipsEl = document.getElementById('chips');
   var panel = document.getElementById('panel');
   var banner = document.getElementById('banner');
+  var mapScroll = document.querySelector('.map-scroll');
+  var mapSvg = document.querySelector('svg.map');
   var svgNS = 'http://www.w3.org/2000/svg';
 
   function el(name, attrs) {
@@ -392,6 +394,29 @@
   }
 
   function roleOf(st) { return st.role[mode] || 'local'; }
+
+  function findStation(id) {
+    for (var i = 0; i < STATIONS.length; i++) { if (STATIONS[i].id === id) return STATIONS[i]; }
+    return null;
+  }
+
+  function centerSelected() {
+    if (!mapScroll || !mapSvg) return;
+    var maxScroll = mapScroll.scrollWidth - mapScroll.clientWidth;
+    if (maxScroll <= 0) return;
+    var st = findStation(selected);
+    if (!st) return;
+    var svgW = mapSvg.getBoundingClientRect().width || mapScroll.scrollWidth;
+    var targetX = (st.x / 900) * svgW;
+    var left = Math.round(targetX - mapScroll.clientWidth / 2);
+    mapScroll.scrollLeft = Math.max(0, Math.min(maxScroll, left));
+  }
+
+  function selectStation(id) {
+    selected = id;
+    render();
+    centerSelected();
+  }
 
   function drawNodes() {
     while (nodesG.firstChild) nodesG.removeChild(nodesG.firstChild);
@@ -452,7 +477,7 @@
         g.appendChild(t2);
       }
 
-      function pick() { selected = st.id; render(); }
+      function pick() { selectStation(st.id); }
       g.addEventListener('click', pick);
       g.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
@@ -463,8 +488,7 @@
   }
 
   function drawPanel() {
-    var st = null;
-    for (var i = 0; i < STATIONS.length; i++) { if (STATIONS[i].id === selected) st = STATIONS[i]; }
+    var st = findStation(selected);
     if (!st) return;
 
     var s = st.status[mode];
@@ -495,7 +519,7 @@
       b.textContent = st.id === 'hbf-tief' ? 'Hauptbahnhof lower'
         : st.id === 'hbf-hoch' ? 'Hauptbahnhof upper'
         : st.name;
-      b.addEventListener('click', function () { selected = st.id; render(); });
+      b.addEventListener('click', function () { selectStation(st.id); });
       li.appendChild(b);
       chipsEl.appendChild(li);
     });
@@ -519,6 +543,11 @@
   });
 
   render();
+  centerSelected();
+  if (window.requestAnimationFrame) {
+    window.requestAnimationFrame(centerSelected);
+  }
+  window.addEventListener('resize', centerSelected);
 
 })();
 </script>

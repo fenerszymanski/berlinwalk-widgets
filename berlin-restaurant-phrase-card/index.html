@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Restaurant Phrase Card | BerlinWalk</title>
+  <title>Berlin Restaurant Phrase Card | Walk of Berlin</title>
   <meta name="description" content="Choose useful German restaurant phrases for cafes, bakeries, street food, allergies, paying and seated restaurants in Berlin.">
   <link rel="stylesheet" href="../css/brand.css">
   <style>
@@ -451,7 +451,7 @@
   <main class="phrase-tool" aria-labelledby="tool-title">
     <section class="hero">
       <div class="hero-inner">
-        <div class="eyebrow">BerlinWalk restaurant language</div>
+        <div class="eyebrow">Walk of Berlin restaurant language</div>
         <h1 id="tool-title">Berlin Restaurant Phrase Card</h1>
         <p>Pick the eating situation and keep one short, polite German stack ready before the waiter, bakery queue or street-food window is waiting.</p>
       </div>
@@ -666,17 +666,31 @@
       });
     }
 
+    const allergyAsk = {
+      vegetarian: ['diet', 'Ist das vegetarisch?', 'Is this vegetarian?'],
+      vegan: ['diet', 'Ist das vegan?', 'Is this vegan?'],
+      pork: ['diet', 'Ist das ohne Schweinefleisch?', 'Is this without pork?'],
+      milk: ['critical', 'Ist das ohne Milch und Milchprodukte?', 'Is this without milk or dairy?'],
+      nuts: ['critical', 'Ist das ohne Nüsse?', 'Is this without nuts?'],
+      gluten: ['critical', 'Ist das glutenfrei?', 'Is this gluten-free?']
+    };
+
     function render() {
       const scene = scenes[activeScene];
       const extra = dietary[needSelect.value];
-      const phrases = extra
-        ? [extra, ...scene.phrases.filter((item) => item[1] !== extra[1]).slice(0, 4)]
-        : scene.phrases;
+      const ask = allergyAsk[needSelect.value];
+      const phrases = activeScene === 'allergy' && extra
+        ? [extra, ...(ask && ask[1] !== extra[1] ? [ask] : []), ...scene.phrases.slice(2)]
+        : extra
+          ? [extra, ...scene.phrases.filter((item) => item[1] !== extra[1]).slice(0, 4)]
+          : scene.phrases;
 
       sceneTitle.textContent = scene.title;
       sceneLead.textContent = scene.lead;
       confidence.textContent = scene.confidence;
-      scriptText.textContent = extra && !scene.script.includes(extra[1]) ? `${extra[1]} ${scene.script}` : scene.script;
+      scriptText.textContent = activeScene === 'allergy' && extra
+        ? [extra[1], ask && ask[1] !== extra[1] ? ask[1] : null, 'Können Sie das bitte prüfen?'].filter(Boolean).join(' ')
+        : extra && !scene.script.includes(extra[1]) ? `${extra[1]} ${scene.script}` : scene.script;
       phraseStack.innerHTML = phrases.map((item, index) => {
         const [kind, de, en] = item;
         const critical = kind === 'critical';

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Berlin Football Screen Board",
-    "checkedAt": "2026-08-27",
+    "checkedAt": "2026-12-24",
     "timezone": "Europe/Berlin",
     "disclaimer": "A venue-level listing is not confirmation of a specific fixture. Check the venue's official programme on match day."
   },
@@ -86,7 +86,7 @@
       "cautions": [
         "Confirm the exact fixture with the venue, even when the competition is named."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "regular",
@@ -119,18 +119,18 @@
       "address": "Veteranenstr. 26, 10119 Berlin",
       "station": null,
       "venueStatus": "STALE_UNKNOWN",
-      "officialUrl": "http://fcmagnetbar.de/demnaechst",
-      "programmeUrl": "http://fcmagnetbar.de/demnaechst",
+      "officialUrl": "http://fcmagnetbar.de/",
+      "programmeUrl": "http://fcmagnetbar.de/",
       "reservationUrl": null,
       "liveListUrl": null,
       "reservationPolicy": "The venue says reservations are not possible during matches.",
       "facts": [
-        "The official calendar has carried Champions League, international matches and simultaneous broadcasts."
+        "In spring 2026 the official calendar listed Champions League and international matches."
       ],
       "cautions": [
-        "The visible calendar evidence was from March and April 2026, so every competition remains unknown for the current season."
+        "The calendar page I used no longer opens, so every competition remains unknown for the current season. Ask the bar first."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "unknown",
@@ -175,7 +175,7 @@
       "cautions": [
         "English, Spanish and Italian league games are explicitly described as selected matches."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "selected",
@@ -215,16 +215,16 @@
       "reservationPolicy": "Reservation information was not verified in this check.",
       "facts": [
         "The official sports page publishes a dated match list.",
-        "The current list included Bundesliga, second Bundesliga, Premier League, DFB Cup and League Cup fixtures."
+        "The current list included Bundesliga, second Bundesliga, Premier League, Champions League, Europa League, DFB Cup and League Cup fixtures."
       ],
       "cautions": [
         "Use the dated programme for the exact match. A league appearing once does not mean every fixture is shown."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
-          "status": "unknown",
-          "evidence": "No Champions League fixture was present in the verified dated programme."
+          "status": "current-programme",
+          "evidence": "The official dated programme lists Champions League fixtures."
         },
         "premier-league": {
           "status": "current-programme",
@@ -239,8 +239,8 @@
           "evidence": "The official dated programme contained Bundesliga fixtures when checked."
         },
         "europa-league": {
-          "status": "unknown",
-          "evidence": "No Europa League fixture was present in the verified dated programme."
+          "status": "current-programme",
+          "evidence": "The official dated programme lists Europa League fixtures."
         }
       }
     },
@@ -266,7 +266,7 @@
       "cautions": [
         "Other competitions may be available on request, but that is not treated as verified coverage."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "unknown",
@@ -291,47 +291,47 @@
       }
     },
     {
-      "id": "belushis-alexanderplatz",
+      "id": "belushis-mitte",
       "priority": 6,
-      "name": "Belushi's Berlin Alexanderplatz",
-      "shortName": "Belushi's Alex",
+      "name": "Belushi's Berlin Mitte",
+      "shortName": "Belushi's Mitte",
       "area": "Mitte",
-      "address": "Rosa-Luxemburg-Str. 41, 10178 Berlin",
-      "station": "U Rosa-Luxemburg-Platz",
+      "address": "Ziegelstraße 28, 10117 Berlin",
+      "station": "S+U Friedrichstraße",
       "venueStatus": "REGULAR_SELECTED",
-      "officialUrl": "https://belushis.com/berlin-rosa-luxemburg-strasse?fav_bar_code=BER",
-      "programmeUrl": "https://belushis.com/berlin-rosa-luxemburg-strasse?fav_bar_code=BER",
-      "reservationUrl": "https://belushis.com/berlin-rosa-luxemburg-strasse?fav_bar_code=BER",
+      "officialUrl": "https://belushis.com/berlin-mitte/",
+      "programmeUrl": "https://belushis.com/berlin-mitte/",
+      "reservationUrl": "https://belushis.com/berlin-mitte/",
       "liveListUrl": null,
-      "reservationPolicy": "Online booking is available from the official venue page.",
+      "reservationPolicy": "Online booking and game requests are available on the official venue page.",
       "facts": [
-        "The venue advertises 13 HD televisions and a huge screen.",
-        "The venue says staff speak English and food is served until 22:00."
+        "The old Belushi's at Rosa-Luxemburg-Str. 41 has closed. This one is at Ziegelstraße 28, near Friedrichstraße.",
+        "Open daily from 12:00 (until 00:00 Sun to Thu, 01:00 Fri and Sat) with burgers and big screens."
       ],
       "cautions": [
-        "Only competitions explicitly verified on the official venue page receive a positive matrix status."
+        "I only mark competitions named on the official Berlin Mitte page. Ask whether the sound will be on for your game."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
-          "status": "regular",
-          "evidence": "The official Berlin Alexanderplatz page explicitly names the Champions League."
+          "status": "current-programme",
+          "evidence": "The official Berlin Mitte page lists dated UEFA Champions League fixtures."
         },
         "premier-league": {
           "status": "regular",
-          "evidence": "The official Berlin Alexanderplatz page explicitly names the Premier League."
+          "evidence": "The official Berlin Mitte sports filter lists Premier League coverage."
         },
         "la-liga": {
           "status": "unknown",
-          "evidence": "La Liga was not included in the verified manifest for this venue."
+          "evidence": "La Liga was not listed on the official venue page."
         },
         "bundesliga": {
           "status": "unknown",
-          "evidence": "The Bundesliga was not included in the verified manifest for this venue."
+          "evidence": "The Bundesliga was not listed on the official venue page."
         },
         "europa-league": {
           "status": "unknown",
-          "evidence": "The Europa League was not included in the verified manifest for this venue."
+          "evidence": "The Europa League was not listed on the official venue page."
         }
       }
     },
@@ -356,7 +356,7 @@
       "cautions": [
         "Check the official programme for the exact game before travelling."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "regular",
@@ -401,7 +401,7 @@
       "cautions": [
         "The venue directs visitors to Facebook for its exact live broadcast list."
       ],
-      "checkedAt": "2026-08-27",
+      "checkedAt": "2026-12-24",
       "coverage": {
         "champions-league": {
           "status": "ask-first",

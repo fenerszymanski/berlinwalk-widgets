@@ -218,7 +218,7 @@
       out.innerHTML = '<b>' + p.rows.length + ' of 13 gardens</b>, about ' + inside + ' minutes inside them, finishing around ' + hhmm(p.finish) + '.' +
         '<ol>' + p.rows.map(function (r) { return '<li>' + hhmm(r.from) + ' ' + r.g.name + (r.g.indoor ? ' (indoors)' : '') + '</li>'; }).join('') + '</ol>' +
         (skipped.length ? '<p class="muted" style="margin-top:6px">No time left for: ' + skipped.join(', ') + '.</p>' : '') +
-        (closed.length ? '<p class="muted">Closed in this window in past years: ' + closed.join(', ') + '.</p>' : '');
+        (closed.length ? '<p class="muted">Closed for part or all of this period: ' + closed.join(', ') + '.</p>' : '');
     }
     $('gwMove').innerHTML = '<b>My move:</b> ' + win.move;
     var g = D.gardens.filter(function (x) { return x.key === picked; })[0];
@@ -228,7 +228,10 @@
   function init() {
     setupProjection();
     var wins = $('gwWins');
-    D.windows.forEach(function (w, i) {
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var ahead = D.windows.filter(function (w) { return !w.to || w.to >= today; });
+    if (!ahead.length) ahead = D.windows;
+    ahead.forEach(function (w, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0 ? 'true' : 'false'); b.textContent = w.label;
       b.addEventListener('click', function () {
@@ -238,7 +241,7 @@
       });
       wins.appendChild(b);
     });
-    win = D.windows[0];
+    win = ahead[0];
     clampArrival();
     $('gwEarlier').addEventListener('click', function () { arrMin -= 30; clampArrival(); render(); });
     $('gwLater').addEventListener('click', function () { arrMin += 30; clampArrival(); render(); });

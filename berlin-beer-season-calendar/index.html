@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Berlin Beer Season Calendar: 2026 Oktoberfest and Beer Dates</title>
+<title>Berlin Beer Season Calendar: Oktoberfest and Beer Dates</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='18' y='16' width='28' height='32' rx='5' fill='%23FFE600'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,7 @@
   /* Timeline */
   .band{background:linear-gradient(180deg,#16341a 0%,#122b16 100%);padding:6px 0 20px;position:relative}
   .scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:0 18px;scrollbar-color:#6f8c6d #17341a}
-  .track{position:relative;min-width:740px;height:364px}
+  .track{position:relative;min-width:1280px;height:318px}
   .months{position:absolute;inset:0 0 auto 0;height:26px}
   .mo{position:absolute;top:0;height:26px;border-left:1px solid rgba(197,225,165,.22)}
   .mo b{position:absolute;left:7px;top:5px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
@@ -55,7 +55,7 @@
   .bar.funfair{background:linear-gradient(135deg,#ad7a00,#f0a500)}
   .bar.elsewhere{background:repeating-linear-gradient(135deg,#585d54,#585d54 7px,#43483f 7px,#43483f 14px);
     border:1px dashed rgba(255,255,255,.4)}
-  .blabel{position:absolute;top:0;transform:translateX(-50%);width:236px;max-width:32%;display:flex;flex-direction:column;
+  .blabel{position:absolute;top:0;transform:translateX(-50%);width:244px;max-width:24%;display:flex;flex-direction:column;
     align-items:center;text-align:center;pointer-events:none;white-space:nowrap}
   .blabel b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800;color:#fff;
     letter-spacing:-.01em;line-height:1.25}
@@ -88,7 +88,9 @@
   .hit summary::-webkit-details-marker{display:none}
   .hit summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:5px}
   .hit.miss{border-left-color:#c9d3c2;background:#f7f8f6}
+  .hit.tba{border-left-color:#8fa189;background:#f4f6f2}
   .hit.away{border-left-color:var(--amber);background:#fdfaf1}
+  .hit.guide{border-left-color:var(--green);background:#f3f9ec}
   .hit h4{margin:0 0 3px;font-size:14px;font-weight:800;color:var(--green-deep)}
   .hit .when{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
     color:var(--stone);font-weight:600}
@@ -140,7 +142,7 @@
   @media (max-width:620px){
     .dates{padding:16px 14px 15px}
     .dates h2{font-size:17px}
-    .track{min-width:740px}
+    .track{min-width:1280px}
     .gardens{grid-template-columns:1fr}
     .verdict,.always{padding-left:14px;padding-right:14px}
     .creditsLayer{padding:8px}
@@ -162,16 +164,16 @@
 <body>
 <main class="wrap">
   <section class="dates" aria-labelledby="toolTitle">
-    <p class="kicker">Berlin beer season 2026</p>
+    <p class="kicker">Berlin beer season 2027</p>
     <h2 id="toolTitle">What is on during your Berlin dates?</h2>
     <div class="row">
-      <label class="fld"><span>I arrive in Berlin</span><input type="date" id="from" value="2026-09-26" min="2026-07-01" max="2026-11-30" aria-describedby="dateNote" /></label>
-      <label class="fld"><span>I leave Berlin</span><input type="date" id="to" value="2026-10-01" min="2026-07-02" max="2026-12-01" aria-describedby="dateNote" /></label>
+      <label class="fld"><span>I arrive in Berlin</span><input type="date" id="from" value="2027-09-24" min="2026-12-24" max="2027-11-30" aria-describedby="dateNote" /></label>
+      <label class="fld"><span>I leave Berlin</span><input type="date" id="to" value="2027-09-29" min="2026-12-25" max="2027-12-01" aria-describedby="dateNote" /></label>
     </div>
     <p class="note" id="dateNote">Arrival is counted. Your departure date is not counted as a Berlin day.</p>
   </section>
 
-  <section class="band" aria-label="2026 event timeline">
+  <section class="band" aria-label="2027 event timeline">
     <div class="scroller">
       <div class="track" id="track" aria-hidden="true">
         <div class="months" id="months"></div>
@@ -181,7 +183,7 @@
         <div class="axis" id="axis"></div>
       </div>
     </div>
-    <p class="hint">Scroll sideways on a small screen. Spandau's striped bar means Fridays and Saturdays only.</p>
+    <p class="hint">Scroll sideways for January to November 2027. Spandau's striped bar means Fridays and Saturdays only. Alexanderplatz has no 2027 dates yet, so it stays off the bars.</p>
     <h3 class="sr-only">Timeline events</h3>
     <ul class="sr-only" id="timelineSummary"></ul>
   </section>
@@ -196,22 +198,32 @@
 
   <section class="always" aria-labelledby="fallbackTitle">
     <p class="lbl">Outside event dates</p>
-    <h3 id="fallbackTitle">Use a beer garden when the weather and opening hours allow</h3>
+    <h3 id="fallbackTitle">Beer gardens open from about April; breweries stay open all year</h3>
     <div class="gardens">
       <details class="gd" open>
         <summary><h4>Prater Garten</h4>
         <span class="st">Kastanienallee 7-9 · U2 Eberswalder Straße</span></summary>
-        <p>Long benches under chestnut trees. Check the same-day opening notice because the garden depends on the weather.</p>
+        <p>Long benches under chestnut trees in warm weather. The outdoor garden closes for winter, while Prater Gaststätte indoors stays open (check same-day notices).</p>
       </details>
       <details class="gd" open>
         <summary><h4>Café am Neuen See</h4>
         <span class="st">Tiergarten · S/U Zoologischer Garten</span></summary>
-        <p>A lake-side garden inside Tiergarten, with rowing boats in season and Bavarian food on the menu.</p>
+        <p>A lake-side beer garden inside Tiergarten, with rowing boats in warm months and an indoor restaurant open all year.</p>
       </details>
       <details class="gd" open>
         <summary><h4>Zollpackhof</h4>
         <span class="st">Elisabeth-Abegg-Straße 1 · S/U Hauptbahnhof</span></summary>
-        <p>Augustiner beer with the Chancellery across the Spree, close to the main station.</p>
+        <p>Augustiner beer with the Chancellery across the Spree, close to the main station, with both a beer garden and an indoor restaurant.</p>
+      </details>
+      <details class="gd" open>
+        <summary><h4>BRLO Brwhouse</h4>
+        <span class="st">Schöneberger Straße 16 · U1/U2/U3 Gleisdreieck</span></summary>
+        <p>Independent Berlin brewery and restaurant open all year. The outdoor BRLO Biergarten runs from April to September when the weather allows.</p>
+      </details>
+      <details class="gd" open>
+        <summary><h4>Brauhaus Lemke</h4>
+        <span class="st">Hackescher Markt · S-Bahn arches</span></summary>
+        <p>Independent Berlin brewery founded in 1999 between Hackescher Markt and the TV Tower, open all year with tours and beer tastings.</p>
       </details>
       <details class="gd" open>
         <summary><h4>Berliner Weisse mit Schuss</h4>
@@ -219,7 +231,7 @@
         <p>A tart, usually low-alcohol Berlin wheat beer. Order the syrup by colour if the German name is difficult.</p>
       </details>
     </div>
-    <p class="foot">Dates checked 20 July 2026 against the <a href="https://www.berlin.de/events/" target="_blank" rel="noopener noreferrer">Berlin events calendar</a> and the named organizers. Programmes, tickets and opening hours can change, so confirm the exact event before travelling.</p>
+    <p class="foot">Dates checked 24 December 2026 against the <a href="https://www.berlin.de/events/" target="_blank" rel="noopener noreferrer">Berlin events calendar</a> and the named organisers. Programmes, tickets and opening hours can change, so confirm the exact event before travelling.</p>
   </section>
 
 </main>
@@ -227,40 +239,51 @@
 <script>
 (function(){
   var DAY = 86400000;
-  var START = new Date(Date.UTC(2026,6,1));
-  var END_EXCLUSIVE = new Date(Date.UTC(2026,11,1));
+  var START = new Date(Date.UTC(2027,0,1));
+  var END_EXCLUSIVE = new Date(Date.UTC(2027,11,1));
+  var LAST_STAY_ISO = '2027-11-30';
   var TOTAL = Math.round((END_EXCLUSIVE - START) / DAY);
 
   var EVENTS = [
-    {key:'beerweek',lane:0,where:'berlin',cls:'berlin',name:'Berlin Beer Week',short:'Berlin Beer Week',
-      from:'2026-08-28',to:'2026-09-06',pin:'CITYWIDE',timelineWhen:'28 Aug to 6 Sep',when:'Fri 28 August to Sun 6 September 2026',
-      hit:'A distributed programme is running across Berlin, with breweries, bars, tastings and Brews Cruises. <b>Choose one named event</b> from the programme and travel to that address.',
-      miss:'Berlin Beer Week runs <b>28 August to 6 September 2026</b>. It is a citywide programme, not one continuous street festival.',
+    {key:'fruehlingsfest',lane:0,where:'berlin',kind:'funfair',cls:'funfair long',name:'Berliner Frühlingsfest',short:'Frühlingsfest',
+      from:'2027-03-27',to:'2027-05-09',pin:'SPRING FUNFAIR',timelineWhen:'27 Mar to 9 May',when:'Sat 27 March to Sun 9 May 2027',
+      hit:'Berlin\'s main <b>spring funfair</b> is running at Zentraler Festplatz (Kurt-Schumacher-Damm 207) with free entry, rides and stalls. Go for the fair itself; unlike Munich, this is not a big beer-tent festival.',
+      miss:'Berliner Frühlingsfest runs <b>27 March to 9 May 2027</b> at Zentraler Festplatz. It is a spring funfair with free entry, not a Bavarian beer-tent festival.',
+      link:'https://www.berlin.de/events/2858745-2229501-berliner-fruehlingsfest-am-kurt-schumach.html'},
+    {key:'volksfestsommer',lane:1,where:'berlin',kind:'funfair',cls:'funfair',name:'Berliner Volksfestsommer',short:'Volksfestsommer',
+      from:'2027-07-09',to:'2027-08-01',pin:'SUMMER FAIR',timelineWhen:'9 Jul to 1 Aug',when:'Fri 9 July to Sun 1 August 2027',
+      hit:'Berlin\'s <b>summer folk fair</b> is running at Zentraler Festplatz (Kurt-Schumacher-Damm 207) with free entry, rides, beer gardens, food trucks and Friday fireworks.',
+      miss:'Berliner Volksfestsommer runs <b>9 July to 1 August 2027</b> at Zentraler Festplatz. It is a summer funfair with beer gardens and Friday fireworks.',
+      link:'https://www.berlin.de/events/2858022-2229501-deutsch-franzoesisches-volksfest.html'},
+    {key:'beerweek',lane:0,where:'berlin',kind:'beer',cls:'berlin',name:'Berlin Beer Week',short:'Berlin Beer Week',
+      from:'2027-08-27',to:'2027-09-05',pin:'CITYWIDE',timelineWhen:'27 Aug to 5 Sep',when:'Fri 27 August to Sun 5 September 2027',
+      hit:'A citywide craft-beer programme is running across Berlin, with breweries, bars, tap takeovers and Brews Cruises from Jannowitzbrücke. <b>Pick one named event</b> from the programme and travel to that venue.',
+      miss:'Berlin Beer Week runs <b>27 August to 5 September 2027</b>. It is a citywide craft-beer programme, not one single street festival.',
       link:'https://beerweek.de/'},
-    {key:'spandau',lane:1,where:'berlin',cls:'berlin weekends',name:'Oktoberfest at Spandau Citadel',short:'Spandau Oktoberfest',
-      from:'2026-09-18',to:'2026-10-24',activeDays:[5,6],pin:'FRI + SAT ONLY',timelineWhen:'18 Sep to 24 Oct · Fri + Sat',when:'18 September to 24 October 2026, Fridays and Saturdays',
-      hit:'A Friday or Saturday in your stay matches the large tent beside Spandau Citadel. Take <b>U7 to Zitadelle</b> and check current admission or reservation packages before travelling.',
-      miss:'The Spandau tent runs <b>Fridays and Saturdays only</b> from 18 September to 24 October 2026. A weekday inside that broad window does not count as a match.',
-      link:'https://www.wollenschlaeger-berlin.de/festzelt-der-hauptstadt/'},
-    {key:'wiesn',lane:2,where:'munich',cls:'elsewhere',name:'Oktoberfest in Munich',short:'Munich Oktoberfest',
-      from:'2026-09-19',to:'2026-10-04',pin:'MUNICH',timelineWhen:'19 Sep to 4 Oct',when:'Sat 19 September to Sun 4 October 2026',
-      hit:'The original Wiesn is running, but it is on the Theresienwiese in <b>Munich</b>. The fastest direct trains can take around four hours each way, so plan it as a separate trip.',
-      miss:'Munich Oktoberfest runs <b>19 September to 4 October 2026</b>. It is shown for comparison and does not count as a Berlin event.',
+    {key:'spandau',lane:1,where:'berlin',kind:'oktoberfest',cls:'berlin weekends',name:'Oktoberfest at Spandau Citadel',short:'Spandau Oktoberfest',
+      from:'2027-09-17',to:'2027-10-23',activeDays:[5,6],pin:'FRI + SAT ONLY',timelineWhen:'17 Sep to 23 Oct · Fri + Sat',when:'17 September to 23 October 2027, Fridays and Saturdays',
+      hit:'A Friday or Saturday in your stay matches the organiser\'s published 2027 schedule for the large tent beside Spandau Citadel. Take <b>U7 to Zitadelle</b> and check the organiser\'s site once 2027 ticket booking opens.',
+      miss:'The Spandau tent is scheduled for <b>Fridays and Saturdays only</b> from 17 September to 23 October 2027. A weekday inside that window does not count as a match.',
+      link:'https://www.wollenschlaeger-berlin.de/'},
+    {key:'herbstrummel',lane:2,where:'berlin',kind:'funfair',cls:'funfair long',name:'Berliner Herbstrummel',short:'Herbstrummel funfair',
+      from:'2027-09-17',to:'2027-10-17',pin:'FUNFAIR',timelineWhen:'17 Sep to 17 Oct',when:'Fri 17 September to Sun 17 October 2027',
+      hit:'This is an <b>autumn funfair</b> at Zentraler Festplatz (Kurt-Schumacher-Damm 207), with rides, games and food. Go for the fair itself; do not treat it as Berlin\'s Oktoberfest tent.',
+      miss:'Berliner Herbstrummel runs <b>17 September to 17 October 2027</b> at Zentraler Festplatz. It is a separate funfair, not an Oktoberfest.',
+      link:'https://www.berlin.de/events/6279065-2229501-berliner-herbstrummel.html'},
+    {key:'wiesn',lane:3,where:'munich',kind:'munich',cls:'elsewhere',name:'Oktoberfest in Munich',short:'Munich Oktoberfest',
+      from:'2027-09-18',to:'2027-10-03',pin:'MUNICH',timelineWhen:'18 Sep to 3 Oct',when:'Sat 18 September to Sun 3 October 2027',
+      hit:'The original Wiesn is running, but it is on the Theresienwiese in <b>Munich</b>. The fastest direct trains take around four hours each way, so plan it as a separate trip.',
+      miss:'Munich Oktoberfest runs <b>18 September to 3 October 2027</b>. It is shown for comparison and does not count as a Berlin event.',
       link:'https://www.oktoberfest.de/en'},
-    {key:'alexanderplatz',lane:3,where:'berlin',cls:'berlin',name:'Oktoberfest on Alexanderplatz',short:'Alexanderplatz Oktoberfest',
-      from:'2026-09-25',to:'2026-10-04',pin:'FREE ENTRY',timelineWhen:'25 Sep to 4 Oct',when:'Fri 25 September to Sun 4 October 2026',
-      hit:'This is the easiest central option: a Paulaner beer garden and live programme on <b>Alexanderplatz</b>. Entry is free, and S-Bahn plus U2, U5 and U8 stop at the square.',
-      miss:'The Alexanderplatz event runs <b>25 September to 4 October 2026</b>. It is the simplest Berlin option for a short visit after sightseeing.',
-      link:'https://www.berlin.de/events/2698409-2229501-oktoberfest-auf-dem-alexanderplatz.html'},
-    {key:'herbstrummel',lane:4,where:'berlin',cls:'funfair long',name:'Berliner Herbstrummel',short:'Herbstrummel funfair',
-      from:'2026-09-25',to:'2026-10-25',pin:'FUNFAIR',timelineWhen:'25 Sep to 25 Oct',when:'Fri 25 September to Sun 25 October 2026',
-      hit:'This is an <b>autumn funfair</b> at Zentraler Festplatz, with rides, games and food. Go for the fair itself; do not treat it as Berlin\'s confirmed Oktoberfest tent.',
-      miss:'Herbstrummel runs <b>25 September to 25 October 2026</b>. It is a separate funfair, not an Oktoberfest.',
-      link:'https://www.berlin.de/events/6279065-2229501-berliner-herbstrummel.html'}
+    {key:'alexanderplatz',lane:null,where:'berlin',kind:'oktoberfest',tba:true,name:'Oktoberfest on Alexanderplatz',short:'Alexanderplatz Oktoberfest',
+      lastYear:'25 September to 4 October 2026',
+      when:'2027 dates not announced yet · In 2026 it ran from 25 September to 4 October',
+      tbaText:'<b>2027 dates not announced yet.</b> This event does not count as an overlap with your stay until the organiser publishes 2027 dates. In 2026 it ran from <b>25 September to 4 October 2026</b> as a free-entry Paulaner beer garden and live stage on Alexanderplatz (S-Bahn, U2, U5 and U8).',
+      link:'https://www.berlin.de/events/2698409-2229501-oktoberfest-auf-dem-alexanderplatz.html'}
   ];
 
-  var LANE_TOP = [38,96,154,212,270];
-  var MONTHS = ['Jul','Aug','Sep','Oct','Nov'];
+  var LANE_TOP = [50,108,166,224];
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
   var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var fromEl = document.getElementById('from');
   var toEl = document.getElementById('to');
@@ -278,10 +301,44 @@
   function iso(date){ return date.toISOString().slice(0,10); }
   function plusDays(date,count){ return new Date(date.getTime() + count * DAY); }
   function pct(date){ return Math.max(0,Math.min(100,((date-START)/DAY)/TOTAL*100)); }
-  function fmt(date){ return date.getUTCDate() + ' ' + MONTH_NAMES[date.getUTCMonth()]; }
+  function fmt(date,withYear){
+    return date.getUTCDate() + ' ' + MONTH_NAMES[date.getUTCMonth()] + (withYear ? ' ' + date.getUTCFullYear() : '');
+  }
   function staySpan(arrive,depart){
     var last = plusDays(depart,-1);
-    return arrive.getTime() === last.getTime() ? fmt(arrive) : fmt(arrive) + ' to ' + fmt(last);
+    var showYear = arrive.getUTCFullYear() !== 2027 || last.getUTCFullYear() !== 2027;
+    if(arrive.getTime() === last.getTime()) return fmt(arrive,showYear);
+    return fmt(arrive,showYear || arrive.getUTCFullYear() !== last.getUTCFullYear()) + ' to ' + fmt(last,showYear);
+  }
+  function berlinTodayIso(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-GB',{
+        timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'
+      }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function(p){ map[p.type] = p.value; });
+      if(map.year && map.month && map.day) return map.year + '-' + map.month + '-' + map.day;
+    }catch(e){}
+    return new Date().toISOString().slice(0,10);
+  }
+
+  function configureDateInputs(){
+    var todayIso = berlinTodayIso();
+    var minFromIso = todayIso <= LAST_STAY_ISO ? todayIso : '2027-01-01';
+    var minToIso = iso(plusDays(d(minFromIso),1));
+    fromEl.min = minFromIso;
+    fromEl.max = LAST_STAY_ISO;
+    toEl.min = minToIso;
+    toEl.max = iso(END_EXCLUSIVE);
+
+    if(!fromEl.value || fromEl.value < minFromIso || fromEl.value > LAST_STAY_ISO){
+      fromEl.value = minFromIso <= '2027-09-24' ? '2027-09-24' : minFromIso;
+    }
+    var defaultDepart = iso(plusDays(d(fromEl.value),5));
+    if(defaultDepart > toEl.max) defaultDepart = toEl.max;
+    if(!toEl.value || toEl.value <= fromEl.value || toEl.value > toEl.max){
+      toEl.value = defaultDepart;
+    }
   }
 
   function buildScaffold(){
@@ -289,29 +346,35 @@
     var weeks = document.getElementById('weeks');
     var axis = document.getElementById('axis');
     var summary = document.getElementById('timelineSummary');
-    for(var month=6;month<=10;month++){
-      var start = new Date(Date.UTC(2026,month,1));
-      var end = new Date(Date.UTC(2026,month+1,1));
+    for(var month=0;month<=10;month++){
+      var start = new Date(Date.UTC(2027,month,1));
+      var end = new Date(Date.UTC(2027,month+1,1));
       var monthEl = document.createElement('div');
       monthEl.className = 'mo';
       monthEl.style.left = pct(start) + '%';
       monthEl.style.width = (pct(end)-pct(start)) + '%';
-      monthEl.innerHTML = '<b>' + MONTHS[month-6] + '</b>';
+      monthEl.innerHTML = '<b>' + MONTHS[month] + '</b>';
       months.appendChild(monthEl);
       for(var day=1;day<=28;day+=7){
         var week = document.createElement('div');
         week.className = 'wk';
-        week.style.left = pct(new Date(Date.UTC(2026,month,day))) + '%';
+        week.style.left = pct(new Date(Date.UTC(2027,month,day))) + '%';
         weeks.appendChild(week);
       }
       var tick = document.createElement('div');
       tick.className = 'tick';
-      tick.style.left = pct(new Date(Date.UTC(2026,month,15))) + '%';
-      tick.textContent = MONTHS[month-6] + ' 2026';
+      tick.style.left = pct(new Date(Date.UTC(2027,month,15))) + '%';
+      tick.textContent = MONTHS[month] + ' 2027';
       axis.appendChild(tick);
     }
 
     EVENTS.forEach(function(event){
+      var item = document.createElement('li');
+      if(event.tba){
+        item.textContent = event.name + ': 2027 dates not announced yet (in 2026 it ran from ' + event.lastYear + '). Not counted as an overlap.';
+        summary.appendChild(item);
+        return;
+      }
       var lane = document.createElement('div');
       lane.className = 'lane';
       lane.style.top = LANE_TOP[event.lane] + 'px';
@@ -326,29 +389,46 @@
       lane.appendChild(bar);
 
       var label = document.createElement('div');
-      var anchor = Math.max(18,Math.min(82,(left+right)/2));
+      var anchor = Math.max(11,Math.min(89,(left+right)/2));
       label.className = 'blabel' + (event.where === 'munich' ? ' away' : '');
       label.style.left = anchor + '%';
       label.innerHTML = '<b>' + event.short + '<span class="pin">' + event.pin + '</span></b><i>' + event.timelineWhen + '</i>';
       lane.appendChild(label);
       lanesEl.appendChild(lane);
 
-      var item = document.createElement('li');
       item.textContent = event.name + ': ' + event.when + (event.where === 'munich' ? ', in Munich rather than Berlin.' : '.');
       summary.appendChild(item);
     });
   }
 
   function eventOccursOn(event,date){
+    if(event.tba || !event.from || !event.to) return false;
     if(date < d(event.from) || date > d(event.to)) return false;
     return !event.activeDays || event.activeDays.indexOf(date.getUTCDay()) !== -1;
   }
 
   function overlaps(event,arrive,depart){
+    if(event.tba) return false;
     for(var day=new Date(arrive.getTime());day<depart;day=plusDays(day,1)){
       if(eventOccursOn(event,day)) return true;
     }
     return false;
+  }
+
+  function nextBerlinEventAfter(depart){
+    var upcoming = EVENTS.filter(function(event){
+      return !event.tba && event.where === 'berlin' && d(event.from) >= depart;
+    });
+    return upcoming.length ? upcoming[0] : null;
+  }
+
+  function seasonBand(arrive,depart){
+    var last = plusDays(depart,-1);
+    var m1 = arrive.getUTCMonth();
+    var m2 = last.getUTCMonth();
+    if((m1 >= 3 && m1 <= 8) || (m2 >= 3 && m2 <= 8)) return 'garden';
+    if((m1 >= 9 && m1 <= 10) || (m2 >= 9 && m2 <= 10)) return 'autumn';
+    return 'winter';
   }
 
   function normalizeRange(){
@@ -366,73 +446,154 @@
     return {arrive:arrive,depart:depart};
   }
 
+  function attachNarrowAccordion(card,narrowCards){
+    card.addEventListener('toggle',function(){
+      if(!narrowCards || !card.open) return;
+      Array.prototype.forEach.call(hitsEl.querySelectorAll('details[open]'),function(other){
+        if(other !== card) other.open = false;
+      });
+    });
+  }
+
   function render(){
     var range = normalizeRange();
+    var narrowCards = window.matchMedia && window.matchMedia('(max-width:280px)').matches;
     if(!range){
       lastRange = null;
       tripEl.style.display = 'none';
       document.getElementById('mark').textContent = '📅';
       document.getElementById('vtitle').textContent = 'Choose both Berlin dates';
-      document.getElementById('vsub').textContent = 'Enter a valid arrival and departure date to see which listed events overlap your stay.';
+      document.getElementById('vsub').textContent = 'Enter a valid arrival date (today to 30 November 2027) and departure date to check which 2027 events overlap your stay.';
       hitsEl.innerHTML = '';
+      var helper = document.createElement('details');
+      helper.className = 'hit guide';
+      helper.setAttribute('role','listitem');
+      helper.open = true;
+      helper.innerHTML = '<summary><h4>Planning without a festival date</h4>' +
+        '<span class="when">Beer gardens from about April · Breweries all year</span></summary>' +
+        '<p>Berlin does not depend on one festival week for good beer. Most open-air beer gardens open from about <b>April to September or October</b> when the weather is dry, and independent breweries and indoor beer halls stay open <b>all year</b>.</p>';
+      hitsEl.appendChild(helper);
       if(window.__bwRequestEmbedResize) window.__bwRequestEmbedResize();
       return;
     }
-    tripEl.style.display = '';
+
     var arrive = range.arrive;
     var depart = range.depart;
     lastRange = range;
-    tripEl.style.left = pct(arrive) + '%';
-    tripEl.style.width = Math.max(1.2,pct(depart)-pct(arrive)) + '%';
-    tripCap.textContent = 'YOUR BERLIN DAYS';
+    if(depart <= START){
+      tripEl.style.display = 'none';
+    }else{
+      tripEl.style.display = '';
+      var visArrive = arrive < START ? START : arrive;
+      tripEl.style.left = pct(visArrive) + '%';
+      tripEl.style.width = Math.max(1.2,pct(depart)-pct(visArrive)) + '%';
+      tripCap.textContent = 'YOUR BERLIN DAYS';
+    }
 
     var matched = EVENTS.filter(function(event){ return overlaps(event,arrive,depart); });
     var berlinHits = matched.filter(function(event){ return event.where === 'berlin'; });
+    var nonFunfairHits = berlinHits.filter(function(event){ return event.kind !== 'funfair'; });
     var mark = document.getElementById('mark');
     var title = document.getElementById('vtitle');
     var detail = document.getElementById('vsub');
     var span = staySpan(arrive,depart);
-    var departureNote = ' Departure on ' + fmt(depart) + ' is not counted.';
+    var departureNote = ' Departure on ' + fmt(depart,depart.getUTCFullYear() !== 2027) + ' is not counted.';
+    var season = seasonBand(arrive,depart);
 
     if(berlinHits.length){
-      mark.textContent = '🍺';
+      mark.textContent = nonFunfairHits.length ? '🍺' : '🎡';
       title.textContent = berlinHits.length === 1 ? 'One listed Berlin event matches your stay' : berlinHits.length + ' listed Berlin events match your stay';
-      detail.textContent = span + ' overlaps ' + berlinHits.map(function(event){ return event.name; }).join(', ') + '. Oktoberfest events, Beer Week and Herbstrummel are different formats, so use the cards below before choosing.' + departureNote;
+      if(nonFunfairHits.length){
+        detail.textContent = span + ' overlaps ' + berlinHits.map(function(event){ return event.name; }).join(', ') + '. Beer Week, Spandau\'s Oktoberfest tent and the Zentraler Festplatz funfairs are different formats, so use the cards below before choosing.' + departureNote;
+      }else{
+        detail.textContent = span + ' overlaps ' + berlinHits.map(function(event){ return event.name; }).join(', ') + '. These Zentraler Festplatz events are funfairs with rides and stalls rather than Munich-style beer tents, so read the cards below and pair them with a beer garden or brewery.' + departureNote;
+      }
     }else{
-      mark.textContent = '🌳';
+      mark.textContent = season === 'garden' ? '🌳' : '🍺';
       title.textContent = 'No listed Berlin event matches your stay';
-      detail.textContent = span + ' falls outside the eligible Berlin event days. Check a weather-dependent beer garden or a neighbourhood bar instead.' + departureNote;
+      var spandauWindowWeekday = arrive >= d('2027-09-17') && plusDays(depart,-1) <= d('2027-10-23');
+      if(season === 'garden'){
+        detail.textContent = span + ' falls outside the confirmed 2027 Berlin event dates. Beer gardens usually open from about April when the weather is dry, and Berlin breweries serve all year.' + departureNote;
+      }else if(season === 'autumn'){
+        detail.textContent = span + ' falls outside the confirmed 2027 Berlin event days.' + (spandauWindowWeekday ? ' Spandau Oktoberfest runs on Fridays and Saturdays only, so weekdays do not match.' : '') + ' Beer gardens wind down after September or October depending on the weather, while breweries and indoor beer halls stay open all year.' + departureNote;
+      }else{
+        detail.textContent = span + ' falls outside the confirmed 2027 Berlin event dates. Most open-air beer gardens close for winter and reopen from about April, but Berlin breweries and indoor beer halls stay open all year.' + departureNote;
+      }
     }
 
     hitsEl.innerHTML = '';
-    var narrowCards = window.matchMedia && window.matchMedia('(max-width:280px)').matches;
-    var firstOpenIndex = berlinHits.length ? EVENTS.findIndex(function(event){ return event.where === 'berlin' && overlaps(event,arrive,depart); }) : 0;
-    EVENTS.forEach(function(event, index){
+    var rendered = 0;
+
+    if(!berlinHits.length){
+      var nextEv = nextBerlinEventAfter(depart);
+      var adviceCard = document.createElement('details');
+      adviceCard.className = 'hit guide';
+      adviceCard.setAttribute('role','listitem');
+      adviceCard.open = true;
+      var seasonWhen = season === 'garden'
+        ? 'Beer gardens open from about April · Breweries all year'
+        : 'Breweries and indoor beer halls all year · Beer gardens from about April';
+      var seasonBody = season === 'garden'
+        ? 'You do not need a festival week for a good beer evening. <b>Open-air beer gardens</b> usually open from about April whenever the weather is dry (such as Prater Garten, Café am Neuen See, Zollpackhof and BRLO Biergarten), and <b>independent breweries</b> such as Brauhaus Lemke and BRLO Brwhouse pour all year.'
+        : 'Open-air beer gardens pause for the cold months and reopen from about <b>April</b> when the weather warms up. On winter and late-autumn dates, head indoors to <b>Berlin breweries and beer halls</b> open all year, such as Brauhaus Lemke at Hackescher Markt, BRLO Brwhouse at Gleisdreieck, Prater Gaststätte or Zollpackhof.';
+      if(nextEv){
+        seasonBody += ' The next dated Berlin event after your stay is <b>' + nextEv.name + '</b> (' + nextEv.when + ').';
+      }
+      adviceCard.innerHTML = '<summary><h4>What works for beer on these dates</h4>' +
+        '<span class="when">' + seasonWhen + '</span></summary>' +
+        '<p>' + seasonBody + '</p>';
+      attachNarrowAccordion(adviceCard,narrowCards);
+      hitsEl.appendChild(adviceCard);
+      rendered++;
+    }
+
+    var ordered = [];
+    EVENTS.forEach(function(event){
+      if(!event.tba && overlaps(event,arrive,depart)) ordered.push(event);
+    });
+    EVENTS.forEach(function(event){
+      if(event.tba) ordered.push(event);
+    });
+    EVENTS.forEach(function(event){
+      if(!event.tba && !overlaps(event,arrive,depart)) ordered.push(event);
+    });
+
+    ordered.forEach(function(event){
       var on = overlaps(event,arrive,depart);
       var card = document.createElement('details');
-      card.className = 'hit' + (on ? (event.where === 'munich' ? ' away' : '') : ' miss');
+      if(event.tba){
+        card.className = 'hit tba';
+      }else{
+        card.className = 'hit' + (on ? (event.where === 'munich' ? ' away' : '') : ' miss');
+      }
       card.setAttribute('role','listitem');
-      card.open = !narrowCards || index === firstOpenIndex;
-      card.innerHTML = '<summary><h4>' + (on ? '' : 'Not during your Berlin days: ') + event.name + '</h4>' +
+      card.open = !narrowCards || rendered === 0;
+      var heading = event.tba
+        ? '2027 dates not announced yet: ' + event.name
+        : (on ? '' : 'Not during your Berlin days: ') + event.name;
+      var body = event.tba ? event.tbaText : (on ? event.hit : event.miss);
+      card.innerHTML = '<summary><h4>' + heading + '</h4>' +
         '<span class="when">' + event.when + '</span></summary>' +
-        '<p>' + (on ? event.hit : event.miss) + '</p>' +
+        '<p>' + body + '</p>' +
         '<a class="go" href="' + event.link + '" target="_blank" rel="noopener noreferrer">Official dates and details</a>';
-      card.addEventListener('toggle',function(){
-        if(!narrowCards || !card.open) return;
-        Array.prototype.forEach.call(hitsEl.querySelectorAll('details[open]'),function(other){
-          if(other !== card) other.open = false;
-        });
-      });
+      attachNarrowAccordion(card,narrowCards);
       hitsEl.appendChild(card);
+      rendered++;
     });
 
     window.requestAnimationFrame(function(){ centreOnTrip(arrive,depart); });
+    if(window.__bwRequestEmbedResize) window.__bwRequestEmbedResize();
   }
 
   function centreOnTrip(arrive,depart){
     var scroller = document.querySelector('.scroller');
     if(!scroller || scroller.scrollWidth <= scroller.clientWidth + 4) return;
-    var middle = (pct(arrive)+pct(depart))/200;
+    if(depart <= START){
+      scroller.scrollLeft = 0;
+      return;
+    }
+    var visArrive = arrive < START ? START : arrive;
+    var middle = (pct(visArrive)+pct(depart))/200;
     scroller.scrollLeft = Math.max(0,middle*track.offsetWidth-scroller.clientWidth/2);
   }
 
@@ -446,6 +607,7 @@
     },100);
   });
 
+  configureDateInputs();
   buildScaffold();
   render();
 

@@ -116,23 +116,23 @@
   var RINKS = [
     { id: 'sportforum', short: 'Sportforum', name: 'Sportforum Hohenschönhausen', area: 'Alt-Hohenschönhausen', roof: 'Indoor speed-skating hall', lat: 52.5379, lon: 13.4975,
       open: '2026-10-12', close: null, likelyClose: '2027-03-14', status: 'Open since 12 October, end date not published',
-      price: 'Adults 4 euros, reduced and children 4 to 14 2, skate hire 7. Friday to Sunday, Monday evening and school-holiday tickets online only.',
+      price: 'Adults 4 euros, reduced tickets and children aged 4 to 14 2 euros, skate hire 7 euros. Friday to Sunday, Monday evening and school-holiday tickets online only.',
       days: { 1: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 2: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 3: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 4: ['10:30-12:30 (mostly school classes)', '19:00-21:00'], 5: ['19:00-21:00'], 6: ['16:00-18:00 (families)', '19:00-21:00'], 0: ['10:30-12:30 (families)', '15:00-17:00 (families)'] }, timesFresh: true },
     { id: 'winterquartier', short: 'Winterquartier', name: 'Winterquartier at Ostkreuz', area: 'Friedrichshain', roof: 'Indoor, 1,000 square metres', lat: 52.5040, lon: 13.4640,
       open: '2026-11-06', close: null, likelyClose: '2027-02-28', status: 'Season runs into February',
       price: 'Adults 6 to 9.50 euros by time slot (6 on weekdays before 16:00), skate hire 5. Book online.',
-      days: { 1: [], 2: ['90-minute slots, times on its booking page'], 3: ['90-minute slots, times on its booking page'], 4: ['90-minute slots, times on its booking page'], 5: ['90-minute slots, ice disco in the evening'], 6: ['90-minute slots, ice disco in the evening'], 0: ['90-minute slots, times on its booking page'] }, mondayShut: true, timesFresh: true },
+      days: { 1: ['90-minute slots, times on its booking page'], 2: ['90-minute slots, times on its booking page'], 3: ['90-minute slots, times on its booking page'], 4: ['90-minute slots, times on its booking page'], 5: ['90-minute slots, ice disco on selected Fridays'], 6: ['90-minute slots, ice disco in the evening'], 0: ['90-minute slots, times on its booking page'] }, mondayShut: true, tueShutFrom: '2027-01-03', timesFresh: true },
     { id: 'horstdohm', short: 'Horst-Dohm', name: 'Horst-Dohm-Eisstadion', area: 'Wilmersdorf', roof: 'Outdoor 400-metre oval', lat: 52.4812, lon: 13.2975,
       open: '2026-11-16', close: null, likelyClose: '2027-03-07', status: 'Season from 16 November, ends in March',
-      price: 'Adults 4 euros, reduced and children 4 to 14 2. Skate hire and sharpening on site.',
+      price: 'Adults 4 euros, reduced tickets and children aged 4 to 14 2 euros. Skate hire and sharpening on site.',
       days: { 1: ['19:00-22:00'], 2: ['09:00-16:00', '17:30-22:00'], 3: ['09:00-16:00', '17:30-22:00'], 4: ['09:00-16:00', '17:30-22:00'], 5: ['09:00-16:00', '17:30-22:00'], 6: ['09:00-22:00'], 0: ['10:00-18:00'] } },
     { id: 'lankwitz', short: 'Lankwitz', name: 'Eisbahn Lankwitz', area: 'Lankwitz', roof: 'Outdoor rink', lat: 52.4370, lon: 13.3450,
-      open: '2026-11-06', close: null, likelyClose: '2027-03-15', status: 'Season runs until mid-March',
+      open: '2026-11-01', close: null, likelyClose: '2027-03-15', status: 'Season runs until mid-March',
       price: 'Adults 7 euros, reduced 6, children 4, skate hire 7.',
       days: { 1: ['10:00-13:00'], 2: ['10:00-14:30'], 3: ['10:00-14:30'], 4: ['10:00-14:30'], 5: ['10:00-18:00'], 6: ['12:00-21:00'], 0: ['12:00-18:00'] } },
     { id: 'neukoelln', short: 'Neukölln', name: 'Eisstadion Neukölln', area: 'Neukölln, Oderstraße', roof: 'Outdoor, open to the sky', lat: 52.4715, lon: 13.4225,
       open: '2026-10-31', close: '2027-03-14', status: 'Season runs from 31 October to 14 March',
-      price: 'Adults 4 euros, reduced and children 4 to 14 2, skate hire from 3.50 euros an hour. Cheaper happy hour near the end of a session.',
+      price: 'Adults 4 euros, reduced tickets and children aged 4 to 14 2 euros, skate hire from 3.50 euros an hour. Cheaper happy hour near the end of a session.',
       days: { 1: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 2: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 3: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 4: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 5: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 6: ['09:00-13:00', '15:00-18:00', '19:00-21:30'], 0: ['09:00-13:00', '14:00-17:00'] } },
     { id: 'erikahess', short: 'Erika-Heß', name: 'Erika-Heß-Eisstadion', area: 'Wedding, Müllerstraße', roof: 'Outdoor rink for public skating', lat: 52.5440, lon: 13.3640,
       open: '2026-11-04', close: null, likelyClose: '2027-03-15', status: 'Outdoor rink open since 4 November, end date not published',
@@ -186,9 +186,11 @@
   function stateFor(r, iso) {
     if (r.open) {
       if (iso < r.open) return { k: 'none', label: 'From ' + nice(r.open) };
+      var inBreak = (iso >= '2026-12-23' && iso <= '2027-01-02') || (iso >= '2027-02-01' && iso <= '2027-02-06');
+      if (r.mondayShut && !inBreak && weekday(iso) === 1) return { k: 'over', label: 'Shut on Mondays' };
+      if (r.tueShutFrom && !inBreak && iso >= r.tueShutFrom && weekday(iso) === 2) return { k: 'over', label: 'Shut Mon & Tue from 3 Jan' };
       var end = r.close || r.likelyClose;
       if (end && iso > end) return { k: r.close ? 'over' : 'likely', label: r.close ? 'Season over' : 'End not announced' };
-      if (r.mondayShut && weekday(iso) === 1) return { k: 'over', label: 'Shut on Mondays' };
       return { k: 'open', label: 'Open' };
     }
     if (r.likelyOpen && iso >= r.likelyOpen && iso <= r.likelyClose) return { k: 'likely', label: 'Expected, not confirmed' };
@@ -302,9 +304,9 @@
     if (dateEl.value !== iso) dateEl.value = iso;
     var openN = 0, likelyN = 0;
     RINKS.forEach(function (r) { var k = stateFor(r, iso).k; if (k === 'open') openN++; else if (k === 'likely') likelyN++; });
-    sayEl.innerHTML = '<b>' + WEEK[weekday(iso)] + ' ' + nice(iso) + ':</b> ' +
-      (openN ? openN + ' of 6 rinks have an announced season running' : 'no rink has an announced season running yet') +
-      (likelyN ? ', ' + likelyN + ' more are expected but not confirmed.' : '.') +
+    sayEl.innerHTML = (berlinToday() > SEASON_END ? '<b>The 2026/27 season is over.</b> Most Berlin rinks open again in October or November. The board below shows how the season ran. ' : '') + '<b>' + WEEK[weekday(iso)] + ' ' + nice(iso) + ':</b> ' +
+      (openN ? openN + ' of 6 rinks have an announced season running' : 'no rink has a confirmed season on this date') +
+      (likelyN ? ', ' + likelyN + (openN ? ' more' : '') + (likelyN === 1 ? ' is' : ' are') + ' expected but not confirmed.' : '.') +
       ' The cards show the next seven days on the days you marked.';
     drawMap(iso); drawSeason(iso); drawCards(iso);
   }

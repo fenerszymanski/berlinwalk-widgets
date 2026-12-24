@@ -135,8 +135,10 @@
   var DAY = 86400000;
   var FULL_PAY_DAYS = 42;              // six weeks, EntgFG section 3
   var KRANKENGELD_WEEKS = 78;          // SGB V section 48
-  var BBG_MONTH_2026 = 5812.50;        // contribution ceiling, health insurance, 2026
-  var KG_DAILY_CAP_2026 = 135.63;      // 70 per cent of 69,750 / 360
+  var IS_2027 = new Date().getFullYear() >= 2027;
+  var BBG_MONTH = IS_2027 ? 6375.00 : 5812.50;   // contribution ceiling, health insurance (2027 / 2026)
+  var KG_DAILY_CAP = IS_2027 ? 148.75 : 135.63;  // 70 per cent of annual ceiling / 360
+  var RATE_YEAR = IS_2027 ? '2027' : '2026';
   var CONTRIB_SHARE = 0.124;           // pension 9.3, unemployment 1.3, care 1.8
 
   var spells = [];
@@ -230,8 +232,8 @@
 
   function money() {
     var gross = Number(grossEl.value) || 0;
-    var capped = Math.min(gross, BBG_MONTH_2026);
-    var daily = Math.min(capped / 30 * 0.70, KG_DAILY_CAP_2026);
+    var capped = Math.min(gross, BBG_MONTH);
+    var daily = Math.min(capped / 30 * 0.70, KG_DAILY_CAP);
     return { gross: gross, capped: capped, daily: daily, monthly: daily * 30, net: daily * 30 * (1 - CONTRIB_SHARE) };
   }
 
@@ -367,7 +369,7 @@
         nm.className = 'nm';
         var sub = s.sickPay
           ? s.fullPay + ' at full pay, ' + s.sickPay + ' on Krankengeld'
-          : s.days + ' calendar days, all at full pay';
+          : s.days + (s.days === 1 ? ' calendar day' : ' calendar days') + ', all at full pay';
         nm.innerHTML = rowLabel(s) + '<small>' + sub + (s.reopened ? '. This one opened a fresh six weeks.' : '') + '</small>';
         var rm = document.createElement('button');
         rm.type = 'button';
@@ -392,7 +394,7 @@
     if (!m.anchor) {
       outEl.innerHTML = '<span class="big">42 days</span><span class="cap">Full pay waiting, if this illness is new to you</span>'
         + '<p>Add the spells you already had and the number above drops to what is actually left.</p>';
-      footEl.innerHTML = 'Statutory limits under <b>EntgFG section 3</b> and <b>SGB V sections 46 to 48</b>, on the 2026 figures, checked on 20 September 2026. Your contract or collective agreement can be kinder, never harsher.';
+      footEl.innerHTML = 'Statutory limits under <b>EntgFG section 3</b> and <b>SGB V sections 46 to 48</b>, using the ' + RATE_YEAR + ' figures. Your contract or collective agreement can be kinder, never harsher.';
       return;
     }
 
@@ -402,9 +404,9 @@
       : '';
     var kgLine = 'If you are signed off after that, the Kasse pays about <b>' + euros(mo.monthly)
       + '</b> a month before contributions, roughly <b>' + euros(mo.net) + '</b> after them';
-    if (mo.gross > BBG_MONTH_2026) {
-      kgLine += '. Pay above ' + euros(BBG_MONTH_2026) + ' a month does not count, so the ceiling of '
-        + euros(KG_DAILY_CAP_2026 * 30) + ' a month applies to you';
+    if (mo.gross > BBG_MONTH) {
+      kgLine += '. Pay above ' + euros(BBG_MONTH) + ' a month does not count, so the ceiling of '
+        + euros(KG_DAILY_CAP * 30) + ' a month applies to you';
     }
     kgLine += '.';
 
@@ -416,14 +418,14 @@
         : 'Sign off tomorrow and the money steps down to Krankengeld on day one.') + '</span>'
       + '<p>' + resetLine + '</p>'
       + '<p>' + kgLine + '</p>'
-      + (m.horizon ? '<p class="law">Krankengeld for this one illness runs out on ' + pretty(m.horizon)
-        + ', 78 weeks from ' + pretty(m.anchor) + ', and the six weeks of full pay count towards it.</p>' : '');
+      + (m.horizon ? '<p class="law">For this illness, Krankengeld covers up to 78 weeks (546 sick days) in the three years from ' + pretty(m.anchor)
+        + '. The six weeks of full pay count towards this limit. Only if you were off sick from the start without a break would you reach the limit on ' + pretty(m.horizon) + '.</p>' : '');
 
     footEl.innerHTML = 'Two dates decide the reset and the earlier one wins: <b>' + pretty(m.bySixMonths)
       + '</b> is six clear months after your last day off, <b>' + pretty(m.byTwelveMonths)
       + '</b> is twelve months after the first day of this run. A different illness starts its own 42 days on the same day, '
       + 'so what matters is the diagnosis, not how ill you feel. Statutory limits under <b>EntgFG section 3</b> and '
-      + '<b>SGB V sections 46 to 48</b>, on the 2026 figures, checked on 20 September 2026. This is the statutory floor, not advice on your own contract, and the Kasse works out the exact euro.';
+      + '<b>SGB V sections 46 to 48</b>, using the ' + RATE_YEAR + ' figures. This is the statutory floor, not advice on your own contract, and the Kasse works out the exact euro.';
   }
 
   function commit() {

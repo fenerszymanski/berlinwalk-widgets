@@ -80,10 +80,10 @@
         <span><i style="background:#c9d3e6"></i>After dark</span>
       </div>
     </div>
-    <label class="bh-pick" for="range">Your visit date <input id="range" type="date" min="2026-10-19" max="2027-02-28" value="2026-10-19"></label>
+    <label class="bh-pick" for="range">Your visit date <input id="range" type="date" min="2026-10-19" max="2027-02-28" value="2026-12-24"></label>
     <div class="bh-date">
-      <b id="dateLabel">Monday 19 October</b>
-      <span class="bh-badge" id="badge">Open 10:00 to 18:00</span>
+      <b id="dateLabel">Thursday 24 December 2026</b>
+      <span class="bh-badge" id="badge">Closed</span>
       <div class="bh-nav">
         <button type="button" id="prev" aria-label="Previous day">&larr; Day</button>
         <button type="button" id="next" aria-label="Next day">Day &rarr;</button>
@@ -122,6 +122,7 @@
   var DATA = null;
   var DAY_MS = 86400000;
   var START = Date.UTC(2026, 9, 19);
+  var MAX_IDX = 132;
   var state = { i: 0, party: 'adults' };
   var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -179,7 +180,7 @@
   function drawStrip() {
     var svg = el('strip'); svg.innerHTML = '';
     var W = boxW(svg), H = W < 500 ? 170 : 150; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var n = 133, x0 = 26, w = (W - x0 - 4) / n, top = 8, h = H - 32;
+    var n = MAX_IDX + 1, x0 = 26, w = (W - x0 - 4) / n, top = 8, h = H - 32;
     var yOf = function (hh) { return top + (hh - Y0) / (Y1 - Y0) * h; };
     [9, 12, 16, 20, 24].forEach(function (hh) {
       svg.appendChild(node('line', { x1: x0, x2: W - 4, y1: yOf(hh), y2: yOf(hh), stroke: '#eef1ea', 'stroke-width': 1 }));
@@ -217,7 +218,7 @@
   function drawDay(t, info) {
     var svg = el('dayline'); svg.innerHTML = '';
     var W = boxW(svg); svg.setAttribute('viewBox', '0 0 ' + W + ' 128');
-    var x0 = 30, x1 = W - 10, H0 = 8, H1 = 24, step = W < 500 ? 4 : 2;
+    var x0 = 30, x1 = W - 16, H0 = 8, H1 = 24, step = W < 500 ? 4 : 2;
     var xOf = function (hh) { return x0 + (hh - H0) / (H1 - H0) * (x1 - x0); };
     var s = sun(t);
     svg.appendChild(node('rect', { x: xOf(Math.min(s.set, H1)), y: 26, width: x1 - xOf(s.set), height: 52, fill: '#c9d3e6', opacity: 0.55 }));
@@ -239,38 +240,46 @@
     svg.appendChild(node('text', { x: xOf(s.set) + 4, y: 76, class: 't-ax', fill: '#E63946', style: 'fill:#E63946' }, 'sunset ' + fmtH(s.set)));
     var tr = trains(t);
     if (tr) {
-      tr.arr.forEach(function (a) { var x = xOf(a); svg.appendChild(node('path', { d: 'M' + x + ' 100 l-4 7 h8 z', fill: '#1B5E20' })); });
-      tr.dep.forEach(function (a) { var x = xOf(a); svg.appendChild(node('path', { d: 'M' + x + ' 124 l-4 -7 h8 z', fill: '#E63946' })); });
+      tr.arr.forEach(function (a) { if (a.arr >= H0 && a.arr <= H1) { var x = xOf(a.arr); svg.appendChild(node('path', { d: 'M' + x + ' 100 l-4 7 h8 z', fill: '#1B5E20' })); } });
+      tr.dep.forEach(function (a) { if (a.dep >= H0 && a.dep <= H1) { var x = xOf(a.dep); svg.appendChild(node('path', { d: 'M' + x + ' 124 l-4 -7 h8 z', fill: '#E63946' })); } });
       svg.appendChild(node('text', { x: 2, y: 108, class: 't-ax' }, 'in'));
       svg.appendChild(node('text', { x: 2, y: 124, class: 't-ax' }, 'out'));
     } else {
-      svg.appendChild(node('text', { x: (x0 + x1) / 2, y: 114, class: 't-ax', 'text-anchor': 'middle' }, 'Train times from 13 December are not published yet: check the VBB app'));
+      svg.appendChild(node('text', { x: (x0 + x1) / 2, y: 114, class: 't-ax', 'text-anchor': 'middle' }, 'The RE7 runs directly from Berlin Hbf. Check times in the VBB app.'));
     }
   }
 
   function trains(t) {
-    if (iso(t) > DATA.trainVerifiedUntil) return null;
+    var key = iso(t);
+    if (key > DATA.trainVerifiedUntil) return null;
     var wd = new Date(t).getUTCDay(), we = (wd === 0 || wd === 6);
-    var arr = [], dep = [];
-    for (var h = 8; h <= 23; h++) {
-      (we ? [58] : [31, 58]).forEach(function (m) { if (h + m / 60 <= 22) arr.push(h + m / 60); });
-      (we ? [0] : [0, 20]).forEach(function (m) { if (h >= 10 && h + m / 60 <= 23) dep.push(h + m / 60); });
+    if (key < DATA.trains.directFrom) {
+      var oldArr = [], oldDep = [];
+      for (var h = 8; h <= 23; h++) {
+        (we ? [58] : [31, 58]).forEach(function (m) { if (h + m / 60 <= 22) oldArr.push({ dep: null, arr: h + m / 60, direct: false }); });
+        (we ? [0] : [0, 20]).forEach(function (m) { if (h >= 10 && h + m / 60 <= 23) oldDep.push({ dep: h + m / 60, arr: null, direct: false }); });
+      }
+      return { arr: oldArr, dep: oldDep, we: we, direct: false };
     }
-    return { arr: arr, dep: dep, we: we };
+    var outPairs = DATA.trains.outDaily.concat(we ? [] : DATA.trains.outWeekdayExtra);
+    var retPairs = DATA.trains.retDaily.concat(we ? [] : DATA.trains.retWeekdayExtra);
+    var arr = outPairs.map(function (p) { return { dep: hm(p[0]), arr: hm(p[1]), depStr: p[0], arrStr: p[1], direct: true }; }).sort(function (a, b) { return a.arr - b.arr; });
+    var dep = retPairs.map(function (p) { return { dep: hm(p[0]), arr: hm(p[1]), depStr: p[0], arrStr: p[1], direct: true }; }).sort(function (a, b) { return a.dep - b.dep; });
+    return { arr: arr, dep: dep, we: we, direct: true };
   }
 
   function pickTrain(t, info) {
     var tr = trains(t); if (!tr || (info.kind !== 'day' && info.kind !== 'evening')) return null;
     var want = info.kind === 'evening' ? 15.9 : info.open - 0.1;
-    var a = tr.arr.filter(function (x) { return x >= want; })[0];
+    var a = tr.arr.filter(function (x) { return x.arr >= want; })[0] || null;
     var early = null, late = null;
-    if (info.kind === 'evening') { late = tr.dep.filter(function (x) { return x >= 18.6; })[0]; }
+    if (info.kind === 'evening') { late = tr.dep.filter(function (x) { return x.dep >= 18.6; })[0] || null; }
     else {
-      var before = tr.dep.filter(function (x) { return x <= info.close - 0.1; });
+      var before = tr.dep.filter(function (x) { return x.dep <= info.close - 0.1; });
       early = before.length ? before[before.length - 1] : null;
-      late = tr.dep.filter(function (x) { return x >= info.close + 0.1; })[0];
+      late = tr.dep.filter(function (x) { return x.dep >= info.close + 0.1; })[0] || null;
     }
-    return { arr: a, early: early, late: late, we: tr.we };
+    return { arr: a, early: early, late: late, we: tr.we, direct: tr.direct };
   }
 
   function render() {
@@ -290,14 +299,19 @@
     var tr = pickTrain(t, info);
     var trainLine = '';
     if (tr && tr.arr != null) {
-      trainLine = ' Take the RE7: it reaches Beelitz-Heilstätten at ' + fmtH(tr.arr) + ' (S-Bahn from Hauptbahnhof about 50 minutes earlier, change at ' + (tr.arr % 1 > 0.9 ? 'Charlottenburg' : 'Wannsee') + '), and the gate is a five-minute walk.';
-      if (info.kind === 'evening') trainLine += tr.late != null ? ' After a 17:00 slot, a train back leaves at ' + fmtH(tr.late) + '.' : '';
-      else trainLine += ' Trains back: ' + (tr.early != null ? 'the ' + fmtH(tr.early) + ' before closing' : '') + (tr.early != null && tr.late != null ? ', or ' : '') + (tr.late != null ? 'the ' + fmtH(tr.late) + ' after it' : '') + '.';
+      if (tr.direct) {
+        trainLine = ' Take the direct RE7 from Berlin Hauptbahnhof at ' + tr.arr.depStr + ': it reaches Beelitz-Heilstätten at ' + tr.arr.arrStr + ', and the gate is a five-minute walk.';
+        if (info.kind === 'evening') trainLine += tr.late != null ? ' After a 17:00 slot, a direct train back leaves at ' + tr.late.depStr + ' (Berlin Hbf ' + tr.late.arrStr + ').' : '';
+        else trainLine += ' Direct trains back: ' + (tr.early != null ? 'the ' + tr.early.depStr + ' before closing' : '') + (tr.early != null && tr.late != null ? ', or ' : '') + (tr.late != null ? 'the ' + tr.late.depStr + ' after it (Berlin Hbf ' + tr.late.arrStr + ')' : '') + '.';
+      } else {
+        trainLine = ' Take the RE7: it reaches Beelitz-Heilstätten at ' + fmtH(tr.arr.arr) + ' (S-Bahn from Hauptbahnhof about 50 minutes earlier, change at ' + (tr.arr.arr % 1 > 0.9 ? 'Charlottenburg' : 'Wannsee') + '), and the gate is a five-minute walk.';
+        if (info.kind === 'evening') trainLine += tr.late != null ? ' After a 17:00 slot, a train back leaves at ' + fmtH(tr.late.dep) + '.' : '';
+        else trainLine += ' Trains back: ' + (tr.early != null ? 'the ' + fmtH(tr.early.dep) + ' before closing' : '') + (tr.early != null && tr.late != null ? ', or ' : '') + (tr.late != null ? 'the ' + fmtH(tr.late.dep) + ' after it' : '') + '.';
+      }
     } else if (info.kind === 'day' || info.kind === 'evening') {
-      trainLine = ' The new timetable starts on 13 December, so check the RE7 to Beelitz-Heilstätten in the VBB app the week before.';
+      trainLine = ' Direct RE7 trains run from Berlin Hauptbahnhof to Beelitz-Heilstätten; check exact departure times in the VBB app before leaving.';
     }
     if (info.kind === 'day') {
-      var hours = info.lastEntry - info.open;
       var darkGap = info.close - s.set;
       text = 'The treetop walk and the grounds are open ' + fmtH(info.open) + ' to ' + fmtH(info.close) + ', last entry ' + fmtH(info.lastEntry) + '. Sunset is ' + fmtH(s.set) + (darkGap > 0.2 ? ', so the last hour is in the dark.' : '.') + trainLine;
       if (info.close <= 16) move = '<b>My move:</b> be on the path by 11:00. With a 16:00 close you have about four usable hours, and a building tour takes one of them.';
@@ -305,7 +319,7 @@
       else move = '<b>My move:</b> arrive before noon, do the path first while the light is good, then a building tour after lunch.';
       if (info.note) text += ' ' + info.note + '.';
     } else if (info.kind === 'evening') {
-      text = 'There is no daytime visit on this day: from 16:00 the site runs ZEITREISE, a light and sound trail of about 90 minutes through the park, some buildings and up onto the treetop walk, with timed entry slots and last entry at ' + fmtH(info.lastEntry) + '. It is already dark: sunset is ' + fmtH(s.set) + '.' + trainLine;
+      text = 'There is no daytime visit on this day: from 16:00 the site runs ZEITREISE, a light and sound trail of about 90 minutes through the park, some buildings and up onto the treetop walk, with timed entry slots and last entry at ' + fmtH(info.lastEntry) + '. Sunset is ' + fmtH(s.set) + (s.set < 16.5 ? ', so it gets dark soon after opening.' : '.') + trainLine;
       move = '<b>My move:</b> book a slot online before you go, it is cheaper than at the door and slots are limited. A 17:00 or 18:00 slot gets you back in Berlin by about 21:00.';
       if (info.note) text += ' ' + info.note + '.';
     } else if (info.kind === 'unsure') {
@@ -314,7 +328,7 @@
     } else {
       text = (info.note || 'Closed') + '. The fenced ruins outside the park cannot be entered, so a trip today only gets you a walk along the road and the station.';
       var k = state.i, alt = null;
-      for (var j = 1; j < 30; j++) { var a1 = dayInfo(START + (k + j) * DAY_MS); if (k + j <= 132 && (a1.kind === 'day' || a1.kind === 'evening')) { alt = k + j; break; } }
+      for (var j = 1; j < 30; j++) { var a1 = dayInfo(START + (k + j) * DAY_MS); if (k + j <= MAX_IDX && (a1.kind === 'day' || a1.kind === 'evening')) { alt = k + j; break; } }
       move = alt != null ? '<b>My move:</b> the next open day is ' + (function (tt) { var x = new Date(tt); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MO[x.getUTCMonth()]; })(START + alt * DAY_MS) + '.' : '<b>My move:</b> wait for the spring season.';
     }
     el('planText').textContent = text;
@@ -342,7 +356,7 @@
     el('price').textContent = price;
   }
 
-  function setDay(i) { state.i = Math.max(0, Math.min(132, i)); render(); }
+  function setDay(i) { state.i = Math.max(0, Math.min(MAX_IDX, i)); render(); }
 
   function fromInput(e) { var v = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; var p = v.split('-'); setDay(Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - START) / DAY_MS)); }
   el('range').addEventListener('change', fromInput);
@@ -360,12 +374,12 @@
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
     var today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    state.i = Math.max(0, Math.min(132, Math.round((today - START) / DAY_MS)));
+    state.i = Math.max(0, Math.min(MAX_IDX, Math.round((today - START) / DAY_MS)));
     drawStrip();
     render();
     var lastW = window.innerWidth;
     window.addEventListener('resize', function () { if (Math.abs(window.innerWidth - lastW) < 20) return; lastW = window.innerWidth; drawStrip(); render(); });
-    el('foot').textContent = 'Opening days, hours and prices checked on ' + d.checkedOn + ' against the Baum & Zeit site (opening hours, prices, tours and the ZEITREISE event page). Train times from the VBB journey planner for dates up to 12 December 2026, while the Stadtbahn works send the RE7 from Charlottenburg. Sunset is calculated for the site. Hours can change at short notice for weather or events.';
+    el('foot').textContent = 'Opening days, hours and prices checked on ' + d.checkedOn + ' against the Baum & Zeit site (opening hours, prices and tours). Direct RE7 train times from Berlin Hauptbahnhof checked on ' + d.checkedOn + ' for ' + d.trainCheckedFor + ' via DB Regio and int.bahn.de (verified through ' + d.trainVerifiedUntil + '; Stadtbahn works ended on 12 December 2026). Sunset is calculated for the site. Hours can change at short notice for weather or events.';
   });
 })();
 </script>

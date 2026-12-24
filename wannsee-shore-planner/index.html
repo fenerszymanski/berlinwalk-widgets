@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Wannsee Shore Planner — BerlinWalk</title>
-<meta name="description" content="Pick what you want from Wannsee — the beach, Peacock Island, the villa shore museums or the Kladow ferry — and get a realistic order with the right station, bus and boat for each stop." />
+<title>Wannsee Shore Planner | Walk of Berlin</title>
+<meta name="description" content="Pick what you want from Wannsee (the beach, Peacock Island, the villa shore museums or the Kladow ferry) and get a realistic order with the right station, bus and boat for each stop." />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../css/brand.css" />
 <style>
@@ -179,7 +179,7 @@
 </head>
 <body>
 <div class="wsp">
-  <p class="wsp-kicker">Berlinwalk · Wannsee</p>
+  <p class="wsp-kicker">Walk of Berlin · Wannsee</p>
   <h1>Wannsee Shore Planner</h1>
   <p class="wsp-lead">Wannsee is one name for four different days: a sand beach, an island of peacocks, a villa shore with heavy history, and a ferry across the Havel. They sit on different corners of the lake, and two of them do not even start at Wannsee station. Pick what you want, and I will put it in an order that works on the ground.</p>
 
@@ -331,7 +331,7 @@
 
   function closedReason(a, day) {
     if (a.id === 'liebermann' && day === 'Tue') {
-      return 'The Liebermann-Villa is closed on Tuesdays. Every other day it is open from 10:00.';
+      return 'The Liebermann-Villa is closed on Tuesdays and on 24 and 31 December. It opens at 10:00 from April to September and at 11:00 from October to March.';
     }
     return null;
   }
@@ -504,7 +504,7 @@
     plan.legs.forEach(function (l) { if (!l.skip) sel.push(l.a.id); });
     var day = state.day;
     if (sel.indexOf('strandbad') !== -1) {
-      out.push({ text: 'The beach goes last on purpose: swim at the end, walk up to S Nikolassee dry-ish, and ride home. Nikolassee is one stop closer to the city than Wannsee.' });
+      out.push({ text: 'Strandbad Wannsee is only open in summer. The beach goes last on purpose: swim at the end, walk up to S Nikolassee dry-ish, and ride home. Nikolassee is one stop closer to the city than Wannsee.' });
       if (day === 'Sat' || day === 'Sun') {
         out.push({ alert: true, text: 'Summer weekend: Strandbad Wannsee fills up fast on hot ' + (day === 'Sat' ? 'Saturdays' : 'Sundays') + '. If sand space matters to you, flip the plan and swim before 11:00 instead.' });
       }
@@ -512,11 +512,11 @@
     if (sel.indexOf('pfaueninsel') !== -1 && sel.indexOf('kladow') !== -1) {
       out.push({ text: 'Pfaueninsel and the F10 are both boat rides. Doing both in one day means a lot of waiting at piers. My advice: keep Pfaueninsel, save the F10 crossing for another afternoon.' });
     }
-    if (sel.indexOf('pfaueninsel') !== -1 && day === 'Mon') {
-      out.push({ text: 'On Mondays the little castle interior on Pfaueninsel stays closed. The island, the gardens and the peacocks are open as normal, and they are the main event anyway.' });
+    if (sel.indexOf('pfaueninsel') !== -1 && (day === 'Mon' || day === 'Tue')) {
+      out.push({ text: 'The little castle interior on Pfaueninsel stays closed on Mondays and Tuesdays. The island, the gardens and the peacocks are open as normal, and they are the main event anyway.' });
     }
     if (sel.indexOf('pfaueninsel') !== -1) {
-      out.push({ alert: true, text: 'SPSG currently lists no visitor ferry on 21, 27, 30 and 31 July 2026. Check the official SPSG page before making Pfaueninsel the anchor of your day.' });
+      out.push({ text: 'Pfaueninsel castle is closed from November to March. Check the official SPSG page for current ferry times before you go.' });
     }
     if (sel.indexOf('conference') !== -1 && sel.indexOf('strandbad') !== -1) {
       out.push({ text: 'The Conference House and the beach sit strangely close together. That contrast is part of what Wannsee is. Do the house first, take the lake path for a few quiet minutes after, then go to the sand.' });

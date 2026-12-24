@@ -109,7 +109,7 @@
     <div class="ks-cells">
       <div class="cell"><div class="v" id="v-mine"></div><div class="k" id="k-mine"></div></div>
       <div class="cell"><div class="v" id="v-low"></div><div class="k" id="k-low"></div></div>
-      <div class="cell"><div class="v" id="v-rank"></div><div class="k">where your fund sits in the 46</div></div>
+      <div class="cell"><div class="v" id="v-rank"></div><div class="k">your fund’s rank, 1 is the cheapest</div></div>
     </div>
   </div>
 
@@ -132,11 +132,30 @@
   var DATA = null;
   var mode = 'employed';
   var mineName = 'AOK Nordost - Die Gesundheitskasse';
+  // The new rates and limits apply from 1 January 2027, Berlin time.
+  var IS_2027 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) >= '2027-01-01';
   var MODES = [
-    { id: 'employed', label: 'Employed', note: 'Your employer pays half of the 14.6 per cent and half of the Zusatzbeitrag, so the figures below are your half only. Nothing above the ceiling of 5,812.50 euros a month counts.' },
-    { id: 'freelance', label: 'Freelance, voluntarily insured', note: 'Voluntarily insured and self-employed means you carry the whole contribution yourself. This uses the reduced rate of 14.0 per cent, which is the one without sick pay; with sick pay it is 14.6. The assessment floor is 1,318.33 euros a month and the ceiling is 5,812.50.' },
-    { id: 'student', label: 'Student under 30', note: 'Student cover is a flat sum, not a share of what you earn, so the pay field is switched off here. The health part is 87.38 euros plus the Zusatzbeitrag charged on an assessment base of 855.00 euros a month.' }
+    { id: 'employed', label: 'Employed' },
+    { id: 'freelance', label: 'Freelance, voluntarily insured' },
+    { id: 'student', label: 'Student under 30' }
   ];
+  function modeNote(id) {
+    if (!DATA) return '';
+    var r = DATA.rates;
+    if (id === 'employed') return 'Your employer pays half of the 14.6 per cent and half of the Zusatzbeitrag, so the figures below are your half only. Nothing above the ceiling of ' + euro(r.ceilingMonthly) + ' euros a month counts.';
+    if (id === 'freelance') return 'Voluntarily insured and self-employed means you carry the whole contribution yourself. This uses the reduced rate of 14.0 per cent, which is the one without sick pay; with sick pay it is 14.6. The assessment floor is ' + euro(r.voluntaryMinBase) + ' euros a month and the ceiling is ' + euro(r.ceilingMonthly) + '.';
+    return 'Student cover is a flat sum, not a share of what you earn, so the pay field is switched off here. The health part is ' + euro(r.studentHealthMonthly) + ' euros plus the Zusatzbeitrag charged on an assessment base of ' + euro(r.studentBase) + ' euros a month.';
+  }
+  // Before the new year this returns the 2026 list, after it the 2027 list.
+  function forThisYear(d) {
+    if (!IS_2027) return d;
+    d.funds = d.funds.filter(function (f) { return !f.until; });
+    d.funds.forEach(function (f) { if (f.rate2027 != null) f.rate = f.rate2027; });
+    d.rates.ceilingMonthly = d.rates.ceilingMonthly2027;
+    d.rates.voluntaryMinBase = d.rates.voluntaryMinBase2027;
+    d.rates.careChildlessExtraPercent = d.rates.careChildlessExtraPercent2027;
+    return d;
+  }
   function el(id) { return document.getElementById(id); }
   function euro(n) { return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function euro0(n) { return Math.round(n).toLocaleString('en-GB'); }
@@ -267,12 +286,15 @@
     el('rows').innerHTML = html;
 
     el('move').textContent = gapMonth < 0.5
-      ? 'Stay where you are and check this again in January, when the funds publish the rates for the next year.'
+      ? 'Stay where you are and check this again when your fund changes its rate. Most changes come on 1 January.'
       : 'Do not cancel anything. Apply to the fund you want, let it tell your old one, and your cover carries on without a gap. You are bound to a fund for twelve months, and a move takes effect at the end of the second calendar month after you declare it.';
 
-    el('note').innerHTML = 'Rates and openness read from the GKV-Spitzenverband Krankenkassenliste of 14 September 2026; contribution rates and ceilings from its Rechengroessen factsheet for 2026. '
-      + 'Pflegeversicherung of 3.6 per cent, or 4.2 per cent if you are childless and over 23, is identical in every fund and is not counted here. '
-      + 'Checked on ' + DATA.checkedOn + '. <a href="' + DATA.sourceUrl + '" target="_blank" rel="noopener">Official fund list</a>.';
+    var care = (DATA.rates.carePercent + DATA.rates.careChildlessExtraPercent).toFixed(1);
+    el('note').innerHTML = (IS_2027
+      ? 'Rates for 2027 as the funds announced them, checked on 24 December 2026. SECURVITA had not announced its 2027 rate then, so you see its 2026 rate. BKK Pfalz became part of mkk on 1 January 2027. '
+      : 'Rates from the official fund list, checked on 24 December 2026. From 1 January 2027 this page shows the new rates and limits. ')
+      + 'Care insurance (Pflegeversicherung) of 3.6 per cent, or ' + care + ' per cent if you are childless and over 23, is the same in every fund and is not counted here. '
+      + '<a href="' + DATA.sourceUrl + '" target="_blank" rel="noopener">Official fund list</a>.';
   }
 
   function paint() {
@@ -286,8 +308,7 @@
         run();
       });
     });
-    var m = MODES.filter(function (x) { return x.id === mode; })[0];
-    el('modenote').textContent = m.note;
+    el('modenote').textContent = modeNote(mode);
     el('pay').disabled = mode === 'student';
   }
 
@@ -312,7 +333,7 @@
   });
 
   fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
-    DATA = j;
+    DATA = forThisYear(j);
     boot();
   }).catch(function () { boot(); });
 })();

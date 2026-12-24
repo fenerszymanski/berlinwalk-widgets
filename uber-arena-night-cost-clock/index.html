@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uber Arena Night Cost Clock | BerlinWalk</title>
-  <meta name="description" content="Choose one confirmed September 2026 Uber Arena fixture and a departure area for a cautious ticket, route and after-game preparation sequence.">
+  <title>Uber Arena Night Cost Clock | Walk of Berlin</title>
+  <meta name="description" content="Choose Eisbären Berlin hockey or ALBA BERLIN basketball at Uber Arena and a departure area for a practical ticket, door-time and route checklist.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
@@ -117,18 +117,18 @@
   <main id="bw-arena-clock">
     <section class="shell" aria-labelledby="arena-title">
       <header>
-        <p class="eyebrow">Uber Arena · 17–18 September 2026</p>
+        <p class="eyebrow">Uber Arena · Hockey or Basketball</p>
         <h1 id="arena-title">Choose the fixture. Keep the rest live.</h1>
         <p>Live ticket prices belong on the official seller page. They are not a total sports-night budget or a promise of availability.</p>
       </header>
       <div class="body">
-        <span class="section-label">1. Pick the confirmed game</span>
+        <span class="section-label">1. Pick a sport</span>
         <div class="fixture-grid" role="group" aria-label="Choose a confirmed Uber Arena fixture">
           <button class="fixture" type="button" data-fixture="hockey" aria-pressed="false">
-            <span class="date">Thu 17 Sep · 19:30</span><strong>Eisbären Berlin v Straubing Tigers</strong><small>Ice hockey at Uber Arena</small><span class="price">Check the official seller for the live price</span>
+            <span class="date">Doors usually open 90 minutes before the game</span><strong>Eisbären Berlin home game</strong><small>Ice hockey at Uber Arena</small><span class="price">Check current dates and prices on the Uber Arena website</span>
           </button>
           <button class="fixture" type="button" data-fixture="basketball" aria-pressed="false">
-            <span class="date">Fri 18 Sep · 20:00</span><strong>ALBA BERLIN v NINERS Chemnitz</strong><small>Basketball at Uber Arena</small><span class="price">Check the official seller for the live price</span>
+            <span class="date">Doors usually open 60 minutes before the game</span><strong>ALBA BERLIN home game</strong><small>Basketball at Uber Arena</small><span class="price">Check current dates and prices on the Uber Arena website</span>
           </button>
         </div>
         <div class="origin-wrap">
@@ -145,7 +145,7 @@
           <p id="arena-result-copy">The tool will keep ticket, entry, live journey and return decisions separate without predicting a fixed total cost or home-arrival time.</p>
           <div class="sequence" id="arena-sequence" hidden></div>
         </section>
-        <p class="boundary">Facts checked 22 August 2026 from the <a href="https://www.eisbaeren.de/spielplan-tabelle/spielplan" target="_blank" rel="noopener">Eisbären schedule</a>, <a href="https://www.uber-arena.de/en/events-tickets/" target="_blank" rel="noopener">Uber Arena calendar</a> and <a href="https://www.albaberlin.de/spielplan/maenner/spieltermine/" target="_blank" rel="noopener">ALBA schedule</a>. Recheck the official ticket journey for current category, fee, entry and availability details.</p>
+        <p class="boundary">Facts checked 24 December 2026 from the <a href="https://www.eisbaeren.de/spielplan-tabelle/spielplan" target="_blank" rel="noopener">Eisbären schedule</a>, <a href="https://www.uber-arena.de/en/events-tickets/" target="_blank" rel="noopener">Uber Arena calendar</a> and <a href="https://www.albaberlin.de/spielplan/maenner/spieltermine/" target="_blank" rel="noopener">ALBA schedule</a>. Recheck the official ticket journey for current category, fee, entry and availability details.</p>
       </div>
     </section>
   </main>
@@ -153,8 +153,8 @@
     (function () {
       'use strict';
       var fixtures = {
-        hockey: { name: 'Eisbären Berlin v Straubing Tigers', date: 'Thursday 17 September at 19:30' },
-        basketball: { name: 'ALBA BERLIN v NINERS Chemnitz', date: 'Friday 18 September at 20:00' }
+        hockey: { name: 'Eisbären Berlin home game', date: 'Doors normally open 90 minutes before faceoff' },
+        basketball: { name: 'ALBA BERLIN home game', date: 'Doors normally open 60 minutes before tip-off' }
       };
       var origins = {
         central: 'Your evening starts in central Berlin. Keep the earlier stop simple, then use a live route check before you leave for Uber Arena.',
@@ -179,7 +179,7 @@
         var items = [
           ['Read the current ticket page', 'Check the exact ticket category, its price and any fee before paying.'],
           ['Save the ticket’s own instructions', 'Use the actual ticket for entry details; do not infer them from a generic arena visit.'],
-          ['Run a live journey check on the day', 'The fixture start is confirmed, but a generic widget does not promise a transit route or arrival time.'],
+          ['Run a live journey check on the day', 'Read the start time on the official ticket page, then check your route for that evening.'],
           ['Keep the post-game plan optional', 'Live sport and the trip back do not have one fixed finish or home-arrival time.']
         ];
         sequence.innerHTML = items.map(function (item, index) { return '<div class="sequence-item"><span class="seq-num">' + (index + 1) + '</span><div><strong>' + item[0] + '</strong><span>' + item[1] + '</span></div></div>'; }).join('');
