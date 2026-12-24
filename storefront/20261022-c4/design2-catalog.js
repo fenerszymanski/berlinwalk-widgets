@@ -192,7 +192,7 @@ export const HOME_THEMES=[
     berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
     kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
     westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
-    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut
+    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut rosenthaler-platz-watercolour
     karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
     havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
     schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see`),
