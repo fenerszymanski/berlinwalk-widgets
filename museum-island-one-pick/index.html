@@ -81,7 +81,7 @@
   <div class="mi-card">
     <div class="mi-head">
       <h2>Museum Island: which one should you actually enter?</h2>
-      <p>Five buildings, one closed, and most visitors only have time for one. Pick between two at a time and I will tell you which is yours.</p>
+      <p>There are five buildings, but most visitors only have time for one. The Pergamonmuseum reopens in part on 4 June 2027. Pick between two at a time and I will tell you which is yours.</p>
     </div>
 
     <div class="mi-body">
@@ -125,7 +125,7 @@
         draw:'Nineteenth century painting in a building shaped like a Greek temple.',
         meta:'About 1 to 1.5 hours',
         why:'The most pleasant building to simply be inside, and the easiest to do well in an hour. Even if you skip the ticket, you can walk up the grand staircase to the colonnade level for free, and the view back over the Lustgarten toward the TV Tower is one of the best photographs on the island.',
-        facts:['€14 single ticket','1 to 1.5 hours','Free staircase and colonnade view','Quieter than the Neues']
+        facts:[new Date() >= new Date('2027-03-01T00:00:00+01:00') ? 'Check the current ticket price' : '€16 including Across Epochs until 28 February 2027','1 to 1.5 hours','Free staircase and colonnade view','Quieter than the Neues']
       },
       altes: {
         n:'Altes Museum',
@@ -145,14 +145,14 @@
         n:'Pergamonmuseum. Das Panorama',
         draw:'A 360 degree panorama of ancient Pergamon, plus around 80 original sculptures.',
         meta:'About 1 hour',
-        why:'The Pergamon Museum itself is closed until 2027, so this is where its collection lives for now. It sits across the narrow canal at Am Kupfergraben 2, a five minute walk from the old Pergamon entrance, and the sculptures are originals from the altar and the excavations, not replicas.',
-        facts:['€14 adults, €7 concessions','About 1 hour','Across the canal, Am Kupfergraben 2','Pergamon itself closed until 2027']
+        why:(new Date() >= new Date('2027-06-04T00:00:00+02:00') ? 'The Pergamonmuseum is partly open.' : 'The Pergamonmuseum is closed until 4 June 2027.') + ' Das Panorama shows a selection of original objects from Pergamon. It sits across the narrow canal at Am Kupfergraben 2, a five minute walk from the old Pergamon entrance, and the sculptures are originals from the altar and the excavations, not replicas.',
+        facts:['€14 adults, €7 concessions','About 1 hour','Across the canal, Am Kupfergraben 2',new Date() >= new Date('2027-06-04T00:00:00+02:00') ? 'Pergamonmuseum partly open' : 'Pergamonmuseum partly reopens on 4 June 2027']
       }
     };
     var KEYS = ['neues','alte','altes','bode','panorama'];
     // Fixed bracket so the run is short: 2 semifinals, 1 final. Order chosen so the
     // Neues (the default answer) has to be earned rather than handed over.
-    var BRACKET = [['alte','panorama'], ['altes','bode'], null];
+    var BRACKET = [['alte','panorama'], ['altes','bode'], null, null];
 
     var progress=document.getElementById('mi-progress');
     var pairEl=document.getElementById('mi-pair');
@@ -163,7 +163,7 @@
 
     function renderProgress(){
       progress.innerHTML='';
-      for(var i=0;i<3;i++){
+      for(var i=0;i<BRACKET.length;i++){
         var d=document.createElement('div');
         d.className='mi-pip'+(i<round?' done':(i===round?' active':''));
         progress.appendChild(d);
@@ -182,20 +182,23 @@
     }
     function renderRound(){
       renderProgress();
-      var pair = round<2 ? BRACKET[round] : winners.slice(0,2);
-      qEl.textContent = round<2 ? 'Which of these two pulls you more?' : 'Last one. Which wins?';
+      var pair = round<2 ? BRACKET[round] : (round===2 ? winners.slice(0,2) : [winners[2],'neues']);
+      qEl.textContent = round<3 ? 'Which of these two pulls you more?' : 'Last one. Which wins?';
       pairEl.innerHTML='';
       pairEl.appendChild(optionButton(pair[0]));
       pairEl.appendChild(optionButton(pair[1]));
     }
     function choose(key){
-      if(round<2){ winners.push(key); round++; renderRound(); }
+      if(round<3){ winners.push(key); round++; renderRound(); }
       else { finish(key); }
     }
     function planFor(key){
       var steps=[];
-      steps.push('Arrive at opening, 10:00. The island fills up after 11:00, especially the Neues Museum.');
-      steps.push('Enter ' + M[key].n + ' first, while you are fresh and it is quiet. ' + M[key].meta + '.');
+      steps.push('Usual opening time: 10:00, Tuesday to Sunday. Closed on Mondays except on some public holidays. The island fills up after 11:00, especially the Neues Museum.');
+      if(new Date() < new Date('2027-01-02T00:00:00+01:00')){
+        steps.push('Closed on 24 December 2026. Open from 10:00 on 25 and 26 December. ' + ((key==='alte' || key==='neues') ? 'Open 10:00 to 16:00 on 31 December.' : 'Closed on 31 December.') + ' Open 12:00 to 18:00 on 1 January 2027.');
+      }
+      steps.push('On an open day, enter ' + M[key].n + ' first, while you are fresh and it is quiet. ' + M[key].meta + '.');
       if(key!=='alte') steps.push('Walk up the Alte Nationalgalerie staircase to the colonnade level. It is free, and the view over the Lustgarten toward the TV Tower is the best photograph here.');
       else steps.push('Cross to the Kolonnadenhof courtyard and the James-Simon-Galerie entrance hall. Both are free to walk through.');
       steps.push('Finish outside: the Lustgarten in front of the Altes Museum, then the riverside path past the Bode-Museum dome. No ticket needed for any of it.');
@@ -211,7 +214,7 @@
       planFor(key).forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ol.appendChild(li); });
       game.style.display='none'; result.classList.add('show');
       progress.innerHTML='';
-      for(var i=0;i<3;i++){ var d=document.createElement('div'); d.className='mi-pip done'; progress.appendChild(d); }
+      for(var i=0;i<BRACKET.length;i++){ var d=document.createElement('div'); d.className='mi-pip done'; progress.appendChild(d); }
     }
     function reset(){
       winners=[]; round=0; game.style.display=''; result.classList.remove('show'); renderRound();
@@ -220,7 +223,7 @@
     document.getElementById('mi-skip').addEventListener('click',function(){ finish('neues'); });
 
     document.getElementById('mi-foot').innerHTML =
-      'One museum is €14. Two or more and the Museum Island day pass (about €24 to €25) is already cheaper. ' +
+      'Single-ticket prices vary by museum. Two or more and the Museum Island day pass (about €24 to €25) is already cheaper. ' +
       'Under 18 is free but still needs a €0 ticket. ' +
       '<a href="https://www.smb.museum/en/home/" target="_blank" rel="noopener">Check current prices and opening hours ›</a>';
 

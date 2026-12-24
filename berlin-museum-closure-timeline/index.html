@@ -118,7 +118,7 @@
 
   <div class="mct-detail" id="mct-detail" aria-live="polite"></div>
 
-  <div class="mct-sub">Open right now, same city, same week</div>
+  <div class="mct-sub">Other places to visit</div>
   <ul class="mct-open" id="mct-open"></ul>
 
   <div class="mct-sub">And the closing days that catch people out</div>
@@ -160,7 +160,13 @@
       parts.push('<text x="' + gx.toFixed(1) + '" y="' + (PADT + rows.length * ROWH + 20) + '" font-size="11" fill="#5a665b" text-anchor="middle">' + y + '</text>');
     }
 
-    var nx = x(DATA.nowValue);
+    var partsDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+    var date = {};
+    partsDate.forEach(function (p) { if (p.type !== 'literal') date[p.type] = Number(p.value); });
+    var start = Date.UTC(date.year, 0, 1);
+    var next = Date.UTC(date.year + 1, 0, 1);
+    var today = Date.UTC(date.year, date.month - 1, date.day);
+    var nx = x(date.year + (today - start) / (next - start));
     parts.push('<line x1="' + nx.toFixed(1) + '" y1="' + (PADT - 20) + '" x2="' + nx.toFixed(1) + '" y2="' + (PADT + rows.length * ROWH + 4) + '" stroke="#1B5E20" stroke-width="2"/>');
     parts.push('<text x="' + (nx + 5).toFixed(1) + '" y="' + (PADT - 12) + '" font-size="11" font-weight="700" fill="#1B5E20">today</text>');
 
@@ -214,6 +220,10 @@
   }
 
   function boot(d) {
+    if (new Date() >= new Date('2027-06-04T00:00:00+02:00')) {
+      d.rows = d.rows.filter(function (r) { return r.id !== 'pergamon-altar' && r.id !== 'islamic-art'; });
+      d.openNow.unshift({ name: 'Pergamonmuseum', note: 'Pergamon Altar and Islamic art. The south wing is still closed.' });
+    }
     DATA = d;
     var opts = '';
     d.rows.forEach(function (r) { opts += '<option value="' + esc(r.id) + '">' + esc(r.want) + '</option>'; });

@@ -67,7 +67,7 @@
     <h1>Berlin: Reserve or Just Walk In?</h1>
     <p class="lede">The honest default in Berlin is that you can just turn up. But a handful of situations flip that. Tell me your table and I will give you a clear call, plus how that kind of place actually takes bookings.</p>
 
-    <p class="context">Most neighbourhood restaurants and every Imbiss are walk-in by nature. Booking matters for big groups, buzzy names, special meals, warm-evening terraces and Sundays.</p>
+    <p class="context">You can usually walk in at neighbourhood restaurants and Imbiss places. Some Imbiss places also take bookings. Booking matters for big groups, buzzy names, special meals, warm-evening terraces and Sundays.</p>
 
     <div class="q">
       <p class="q-label">1. How big is your table?</p>
@@ -84,7 +84,7 @@
         <button class="pill" data-when="lunch">Lunch<small>any day</small></button>
         <button class="pill" data-when="weeknight">Weeknight<small>Mon&ndash;Thu</small></button>
         <button class="pill" data-when="weekend">Fri or Sat night<small>the busy slots</small></button>
-        <button class="pill" data-when="sunday">Sunday<small>fewer places open</small></button>
+        <button class="pill" data-when="sunday">Sunday<small>check opening hours</small></button>
       </div>
     </div>
 
@@ -125,10 +125,10 @@
   // How-to-book note by place type
   function howto(place){
     switch(place){
-      case 'casual':  return "Most casual Berlin spots and every Imbiss take no bookings at all. You turn up. Have a second option on the same street in case the first is full.";
-      case 'popular': return "Buzzy places usually take bookings through Google Maps or their own website. Check Maps for a Reserve a table button first. If there is no online link, a short phone call the same afternoon almost always lands a table.";
+      case 'casual':  return "Most casual Berlin spots take no bookings at all. Some Imbiss places take reservations. Have a second option on the same street in case the first is full.";
+      case 'popular': return "Buzzy places usually take bookings through Google Maps or their own website. Check Maps for a Reserve a table button first. If there is no online booking link, call the restaurant to check availability.";
       case 'special': return "Destination kitchens open reservations weeks out and fill fast. Book online the moment you know your date; a few ask for a card to hold the table.";
-      case 'outdoor': return "Beer gardens are first-come by design, so arrive early on a warm evening. Canal-side and rooftop terraces that do take bookings are worth reserving the moment the sun is out.";
+      case 'outdoor': return "Some beer gardens take bookings. At walk-in beer gardens, arrive early on a warm evening. Canal-side and rooftop terraces that do take bookings are worth reserving the moment the sun is out.";
     }
   }
 
@@ -150,7 +150,7 @@
       if(p === 'outdoor') tier = Math.max(tier, 2);
     }
     if(w === 'sunday'){
-      notes.push("On a Sunday, check the place is even open before you set out. Fewer kitchens run, and the ones that do fill up for brunch and late lunch.");
+      notes.push("Sunday opening hours and table availability vary by restaurant. Check before you set out.");
       if(p === 'popular') tier = Math.max(tier, 3);
       if(p === 'special') tier = Math.max(tier, 3);
     }
@@ -163,7 +163,7 @@
       // Five or more is the single biggest reason to book anywhere in Berlin
       tier = Math.max(tier, 3);
       if(p === 'special') tier = Math.max(tier, 4);
-      notes.push("For 5 or more, call or email the restaurant directly, even where online booking exists. Large tables are limited and rarely bookable through an app.");
+      notes.push("Online group booking limits vary by restaurant. If you cannot book for your group online, call or email the restaurant.");
     }
 
     tier = Math.max(1, Math.min(4, tier));
@@ -172,14 +172,14 @@
 
   function reasonLine(tier, p, w, s){
     if(tier === 1){
-      if(p === 'outdoor') return "A beer garden or terrace runs first-come, so a reservation is beside the point. <b>Just show up</b> and grab a bench; come early if the weather is good.";
+      if(p === 'outdoor') return "Some beer gardens and terraces take bookings. At walk-in places, <b>just show up</b> and grab a bench; come early if the weather is good.";
       return "This is exactly the Berlin table you do not need to plan. <b>Walk in</b>, and keep a backup nearby if it happens to be full.";
     }
     if(tier === 2){
-      return "You are close to walk-in territory, but this combination gets busy. A <b>quick same-day reservation</b>, even a phone call an hour before, saves you the wait or the wander.";
+      return "You are close to walk-in territory, but this combination gets busy. If the place takes bookings, try to <b>reserve the same day</b> to avoid a wait.";
     }
     if(tier === 3){
-      if(s === 'big') return "Five or more people is hard to seat on the spot anywhere in Berlin. <b>Book two or three days ahead</b> so the kitchen can hold a proper table.";
+      if(s === 'big') return "Finding a table for five or more can be tricky. If the place takes bookings, <b>book two or three days ahead</b>. Otherwise, arrive early.";
       return "For this place at this time, tables go. <b>Book two or three days ahead</b> and you walk straight in while others queue.";
     }
     return "This is the one combination Berlin genuinely rewards planning for. <b>Book one to two weeks ahead</b>; the best rooms on a weekend are gone long before the day.";
@@ -193,6 +193,12 @@
     }
     var r = compute();
     var t = TIERS[r.tier];
+    if(state.place === 'outdoor' && r.tier > 1){
+      t = Object.assign({}, t, { title: t.title + ' if outdoor bookings are available' });
+    }
+    if(state.place === 'casual' && state.size === 'big'){
+      t = Object.assign({}, t, { title: 'Book 2 to 3 days ahead if possible' });
+    }
     var extra = r.notes.map(function(n){ return '<li>'+n+'</li>'; }).join('');
     out.innerHTML =
       '<div class="verdict">'

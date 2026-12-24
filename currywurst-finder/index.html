@@ -474,7 +474,7 @@
         </div>
         <div class="bw-panel">
           <div class="bw-panel-head">
-            <p class="bw-panel-title"><span data-count>8</span> places shown</p>
+            <p class="bw-panel-title"><span data-count>8 places shown</span></p>
             <p class="bw-panel-note">Tap a card or map pin for the Walk of Berlin verdict, ratings, order tip, and directions.</p>
           </div>
           <div class="bw-list" data-list></div>
@@ -544,14 +544,14 @@
         {
           id: 'curry-und-chili',
           name: 'Curry & Chili',
-          area: 'Wedding',
+          area: 'Gesundbrunnen',
           rank: 'Best spicy challenge',
           lat: 52.5566,
           lng: 13.3813,
           google: '4.6 / 1.5k',
           second: 'Tripadvisor 4.5 / 29',
           source: 'Wanderlog, Top-Rated Online',
-          tags: ['spicy', 'local'],
+          tags: ['spicy', 'local', 'vegan'],
           badges: ['Spicy', 'Cash likely', 'Local detour'],
           order: 'Start lower than your ego wants. Level 5 to 7 is already a real decision.',
           verdict: 'Not the first currywurst for everyone, but perfect for the spicy angle and a memorable widget result.',
@@ -610,8 +610,8 @@
           name: "Krasselt's Imbiss",
           area: 'Steglitz',
           rank: 'Best deep-cut classic',
-          lat: 52.4564,
-          lng: 13.3435,
+          lat: 52.450700,
+          lng: 13.339610,
           google: '4.3 / 1.5k',
           second: 'Tripadvisor 4.5 / 69',
           source: 'Wanderlog, Tripadvisor, GoLocal',
@@ -752,7 +752,7 @@
         markerLayer.clearLayers();
         markers = {};
         listEl.innerHTML = visible.map(placeButton).join('');
-        if (countEl) countEl.textContent = String(visible.length);
+        if (countEl) countEl.textContent = visible.length + (visible.length === 1 ? ' place shown' : ' places shown');
 
         visible.forEach(function (place, index) {
           var marker = L.marker([place.lat, place.lng], {

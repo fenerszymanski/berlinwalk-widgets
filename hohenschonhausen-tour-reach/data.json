@@ -4,7 +4,7 @@
     "bufferMin": 15,
     "tourBlockMin": 120,
     "source": "Journey times from the VBB journey planner API for a normal weekday, door to door, including the walk from the stop to Genslerstraße 66. English tour times from the memorial's own visitor pages.",
-    "note": "The prison can only be seen on a guided tour. English tours run daily at 10.40, 12.40 and 14.40 and cost 9 euro, 5 euro concession. Numbers were read on 8 September 2026."
+    "note": "The prison can only be seen on a guided tour. English tours run at 10:40, 12:40 and 14:40 and cost 9 euro, 5 euro concession. There are no tours on 24, 25, 26 and 31 December or 1 January. Numbers were read on 8 September 2026."
   },
   "tours": [
     {
@@ -111,12 +111,12 @@
       "walkM": 316
     },
     {
-      "name": "Prenzlauer Allee",
+      "name": "S Prenzlauer Allee",
       "min": 42,
       "low": 39,
       "changes": 1,
       "lines": [
-        "U2",
+        "S41 to Landsberger Allee",
         "M5"
       ],
       "alight": "Freienwalder Str.",
@@ -182,7 +182,7 @@
   "stops": [
     {
       "name": "Große-Leege-Str./Freienwalder Str.",
-      "served": "Bus 256 only",
+      "served": "Bus 256 by day, N56 at night",
       "metres": 278,
       "verdict": "closest"
     },
@@ -194,7 +194,7 @@
     },
     {
       "name": "Genslerstr.",
-      "served": "Trams M5, M6 and 16",
+      "served": "Trams M6 and 16",
       "metres": 854,
       "verdict": "far"
     },

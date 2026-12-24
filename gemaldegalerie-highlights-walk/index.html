@@ -110,8 +110,8 @@
     {id:'helmet',seq:6,img:'img/golden-helmet.jpg',title:'The Man with the Golden Helmet',artist:'Circle of Rembrandt, around 1650',area:'Hall X, the Rembrandt hall at the centre',
      why:'For decades this was Berlin’s most famous Rembrandt. Research in the 1980s moved it to his circle, and the crowds thinned overnight. The painting did not get any worse.',
      look:'The helmet is painted in thick ridges of gold paint that catch real light. Step left and right and watch it flash.'},
-    {id:'vermeer',seq:7,img:'img/vermeer-pearl-necklace.jpg',title:'Young Woman with a Pearl Necklace',artist:'Johannes Vermeer, around 1662',area:'Dutch cabinets beside the Rembrandt hall',
-     why:'One of two Vermeers in Berlin, usually with room to stop and look. A girl, a mirror, a necklace, and that quiet Vermeer window light.',
+    {id:'vermeer',seq:7,img:'img/vermeer-pearl-necklace.jpg',title:'Young Woman with a Pearl Necklace',artist:'Johannes Vermeer, around 1662',area:new Date() < new Date('2027-03-01T00:00:00+01:00') ? 'On loan in Kraków until about the end of February 2027' : 'Dutch cabinets beside the Rembrandt hall',
+     why:'One of two Vermeers in the Gemäldegalerie’s collection. A girl, a mirror, a necklace, and that quiet Vermeer window light.',
      look:'Follow her eyes to the mirror by the window. The whole painting is the half second before she decides what she thinks.'},
     {id:'caravaggio',seq:8,img:'img/caravaggio-amor.jpg',title:'Amor Vincit Omnia',artist:'Caravaggio, around 1602',area:'Italian Baroque rooms, south side',
      why:'Caravaggio’s grinning street kid as the god of love, trampling music, armour and power. It scandalised Rome and it still owns its wall here.',
@@ -119,7 +119,7 @@
     {id:'raphael',seq:9,img:'img/raphael-terranuova.jpg',title:'Madonna Terranuova',artist:'Raphael, around 1505',area:'Italian Renaissance halls, far end of the circuit',
      why:'Berlin quietly owns a row of Raphael Madonnas. This round one shows the young Raphael absorbing Leonardo and getting calmer and better at once.',
      look:'The tondo format is the trick: follow how the arc of Mary’s shoulders repeats the circle of the frame.'},
-    {id:'botticelli',seq:10,img:'img/botticelli-venus.jpg',title:'Venus',artist:'Attributed to Sandro Botticelli, around 1490',area:'Italian Renaissance halls, far end of the circuit',
+    {id:'botticelli',seq:10,img:'img/botticelli-venus.jpg',title:'Venus',artist:'Attributed to Sandro Botticelli, around 1490',area:new Date() < new Date('2027-05-01T00:00:00+02:00') ? 'On loan in Oxford until about the end of April 2027' : 'Italian Renaissance halls, far end of the circuit',
      why:'The Birth of Venus without the seashell or a trip to Florence. The same goddess, alone on black, one metre from your nose.',
      look:'Her hair is the show: gilded strands painted one by one, floating as if the sea wind from the Florence painting never stopped.'}
   ];
@@ -140,6 +140,7 @@
   function labelHtml(p){
     var isPicked=picked.indexOf(p.id)!==-1;
     var full=!isPicked&&picked.length>=MAX;
+    var away=(p.id==='vermeer'&&new Date()<new Date('2027-03-01T00:00:00+01:00'))||(p.id==='botticelli'&&new Date()<new Date('2027-05-01T00:00:00+02:00'));
     return '<div class="gg-label" role="group" aria-label="Museum label for '+p.title.replace(/"/g,'&quot;')+'">'
       +'<div class="t">'+p.title+'</div>'
       +'<div class="a">'+p.artist+'</div>'
@@ -147,8 +148,8 @@
       +'<p class="why">'+p.why+'</p>'
       +'<p class="look"><b>Look for:</b> '+p.look+'</p>'
       +'<div class="gg-label-actions">'
-      +'<button type="button" class="gg-add" id="ggAdd" data-mode="'+(isPicked?'remove':'add')+'"'+(full?' disabled':'')+'>'
-      +(isPicked?'Remove from my walk':(full?'Walk is full (5 max)':'Add to my walk'))+'</button>'
+      +'<button type="button" class="gg-add" id="ggAdd" data-mode="'+(isPicked?'remove':'add')+'"'+(full||away?' disabled':'')+'>'
+      +(away?'On loan':isPicked?'Remove from my walk':(full?'Walk is full (5 max)':'Add to my walk'))+'</button>'
       +'<button type="button" class="gg-close" id="ggClose">Close label</button>'
       +'</div></div>';
   }
@@ -202,7 +203,7 @@
     html+='</ol>';
     var mins=25+sorted.length*15;
     html+='<div class="gg-time">Plan for about <b>'+mins+' minutes</b>: room finding, your '+sorted.length+' stop'+(sorted.length>1?'s':'')+', and the detours you will not resist. The main rooms run in one numbered sequence, so follow your list top to bottom and you only walk the loop once.</div>';
-    html+='<p class="gg-note">Reality check: closed on Mondays, 14 euros for adults, free under 18. Grab the free floor plan at the entrance; the hang shifts occasionally, and staff can point you to any painting on this list.</p>';
+    html+='<p class="gg-note">Usually closed on Mondays. Admission including Portraits! is €16, or €8 with a concession. Under 18s enter free. Closed on 24 December 2026. Open 10:00 to 16:00 on 31 December 2026 and 12:00 to 18:00 on 1 January 2027. Open on 8 March, 29 March and 17 May 2027. Grab the free floor plan at the entrance; the hang shifts occasionally, and staff can point you to any painting on this list.</p>';
     html+='<button type="button" class="gg-reset" id="ggReset">Clear my walk</button>';
     planBody.innerHTML=html;
     var reset=document.getElementById('ggReset');

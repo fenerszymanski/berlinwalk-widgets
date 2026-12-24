@@ -163,7 +163,7 @@
 (function () {
   var root = document.getElementById('bw-itinerary');
   var params = new URLSearchParams(window.location.search);
-  var monthKey = (params.get('month') || 'june').toLowerCase();
+  var monthKey = (params.get('month') || new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'Europe/Berlin' }).format(new Date())).toLowerCase();
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

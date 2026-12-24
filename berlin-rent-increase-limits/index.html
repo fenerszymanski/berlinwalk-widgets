@@ -94,10 +94,10 @@
     </div>
     <div class="rl-grid" style="margin-top:9px">
       <div class="rl-f"><label for="ms">Your Mietspiegel value, € per m²</label><input id="ms" type="number" inputmode="decimal" min="2" max="30" step="0.01" value="7.71"></div>
-      <div class="rl-f"><label for="letter">Date the letter reached you</label><input id="letter" type="date" value="2026-09-10"></div>
-      <div class="rl-f"><label for="last">Date your rent last changed</label><input id="last" type="date" value="2025-07-01"></div>
+      <div class="rl-f"><label for="letter">Date the letter reached you</label><input id="letter" type="date"></div>
+      <div class="rl-f"><label for="last">Lease start or last rent rise, excluding modernisation and operating costs</label><input id="last" type="date"></div>
     </div>
-    <p class="rl-hint">The Mietspiegel value is the one for your own building, not a city average. Look it up by street at the Senate's <a href="https://mietspiegel.berlin.de/berliner-mietspiegel/mietspiegelabfrage/" target="_blank" rel="noopener">Mietspiegel query service</a>. The 7.71 shown here is only the citywide median of the 2026 edition, so treat it as a placeholder until you have replaced it.</p>
+    <p class="rl-hint">Use the Mietspiegel value for your address and flat, not a city average. Look it up at the Senate's <a href="https://mietspiegel.berlin.de/berliner-mietspiegel/mietspiegelabfrage/" target="_blank" rel="noopener">Mietspiegel query service</a>. The 7.71 shown here is only the citywide median of the 2026 edition, so treat it as a placeholder until you have replaced it.</p>
   </section>
 
   <section class="rl-box">
@@ -114,7 +114,7 @@
     <button class="rl-btn ghost" id="clear" type="button" style="margin-top:10px;margin-left:6px">Clear the list</button>
     <ul class="rl-rows" id="rows"></ul>
     <p class="rl-empty" id="empty">Nothing added yet, so the tool assumes the rent you pay now is also what you paid three years ago.</p>
-    <p class="rl-hint">Modernisation and operating cost rises are the ones that trip people up. They are real money out of your account, but section 558(3) BGB leaves them out of the 15 per cent, so adding them here raises your ceiling rather than lowering it.</p>
+    <p class="rl-hint">Modernisation rises do not use up your 15 per cent. The tool adds them back after calculating the cap. Operating costs are not part of net cold rent, so the tool leaves them out.</p>
   </section>
 
   <section class="rl-box">
@@ -143,7 +143,7 @@
 
   var el = function (id) { return document.getElementById(id); };
   var eur = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var eur0 = function (v) { return Math.round(v).toLocaleString('en-GB'); };
+  var eur0 = function (v) { return eur(v); };
 
   function parseDay(s) {
     var p = String(s || '').split('-');
@@ -168,7 +168,7 @@
 
   function num(id, fallback) {
     var v = parseFloat(el(id).value);
-    return isFinite(v) && v > 0 ? v : fallback;
+    return isFinite(v) && v > 0 ? v : NaN;
   }
 
   function model() {
@@ -183,13 +183,32 @@
     // the letter lands, so that is the date every other clock is measured to.
     var effective = letter ? firstOfMonth(letter, 3) : null;
     var replyBy = letter ? lastOfMonth(letter, 2) : null;
+    function berlinHoliday(d) {
+      var y = d.getUTCFullYear();
+      var md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+      if ([101, 308, 501, 1003, 1225, 1226].indexOf(md) !== -1) return true;
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+      var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+      var h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30;
+      var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+      var m = Math.floor((a + 11 * h + 22 * l) / 451);
+      var n = h + l - 7 * m + 114;
+      var easter = Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1);
+      return [-2, 1, 39, 50].indexOf((d.getTime() - easter) / 86400000) !== -1;
+    }
+    while (replyBy && (replyBy.getUTCDay() === 0 || replyBy.getUTCDay() === 6 || berlinHoliday(replyBy))) {
+      replyBy.setUTCDate(replyBy.getUTCDate() + 1);
+    }
     var windowStart = effective ? addMonths(effective, -36) : null;
+    rises.forEach(function (r) {
+      if (r.countsToCap && effective && r.date < effective && (!last || r.date > last)) last = r.date;
+    });
     var canSendFrom = last ? addMonths(last, 12) : null;
     var canTakeEffectFrom = last ? addMonths(last, 15) : null;
 
     // Only the rises inside the three year window move the base.
     var inWindow = rises.filter(function (r) {
-      return windowStart && r.date >= windowStart && (!effective || r.date <= effective);
+      return windowStart && r.date > windowStart && r.date < effective && r.kind !== 'betrieb';
     });
     var capCounted = inWindow.filter(function (r) { return r.countsToCap; })
       .reduce(function (a, r) { return a + r.amount; }, 0);
@@ -294,20 +313,20 @@
     }
 
     if (m.canSendFrom && m.letter && m.letter < m.canSendFrom) {
-      flags.push(['bad', 'The letter is early. It cannot be sent before ' + fmt(m.canSendFrom) + ', one year after your last rise.']);
+      flags.push(['bad', 'The letter is early. It cannot be sent before ' + fmt(m.canSendFrom) + ', one year after your lease started or your last comparable rent rise.']);
     }
     if (m.canTakeEffectFrom && m.effective && m.effective < m.canTakeEffectFrom) {
-      flags.push(['bad', 'The date is too soon. Your rent has to have been unchanged for fifteen months when the rise starts, so the earliest start is ' + fmt(m.canTakeEffectFrom) + '.']);
+      flags.push(['bad', 'The date is too soon. The 15-month waiting period ends on ' + fmt(m.canTakeEffectFrom) + '. Modernisation and operating cost rises do not restart it.']);
     }
     if (m.capExempt > 0) {
-      flags.push(['ok', 'You added ' + eur(m.capExempt) + ' € of modernisation or operating cost rises. Those sit outside the 15 per cent, which pushes your ceiling up by the same amount.']);
+      flags.push(['ok', 'You added ' + eur(m.capExempt) + ' € of modernisation rises. The tool adds these back after calculating 15 per cent of the earlier rent.']);
     }
     if (!m.inWindow.length) {
       flags.push(['ok', 'No earlier rise inside the window, so the whole 15 per cent is still there to be used.']);
     }
-    flags.push(['ok', 'Whatever the numbers say, the landlord also has to quote the Berliner Mietspiegel 2026 figures for your flat in the letter itself, even when the reason given is three comparable flats. Section 558a(3) BGB.']);
+    flags.push(['ok', 'If the qualified Berliner Mietspiegel covers your flat, the landlord must give its figures in the letter, even when using three comparable flats. Section 558a(3) BGB.']);
 
-    var gap = m.ask - m.binding;
+    var gap = m.ask - Math.max(m.nowRent, m.binding);
     var head = ok
       ? eur(m.ask) + ' € is inside the line'
       : eur(Math.abs(gap)) + ' € a month too much';
@@ -315,11 +334,18 @@
       ? 'The lowest ceiling here is ' + m.bindingName + ' at ' + eur(m.binding) + ' € a month, and the letter stays under it. That does not make the letter valid on its own, it means the amount is not where you would fight it.'
       : 'The lowest ceiling here is ' + m.bindingName + ' at ' + eur(m.binding) + ' € a month. Agreeing to the full amount would hand over ' + eur0(Math.abs(gap) * 12) + ' € a year more than that line allows.';
 
+    if (m.ask <= m.nowRent) {
+      head = 'The letter does not ask for a rent increase.';
+      sub = 'Check the current rent and the requested rent.';
+    } else if (m.binding <= m.nowRent) {
+      head = 'No further comparable rent rise is available.';
+      sub = 'Your current rent already reaches or exceeds the lower limit. This does not reduce your existing rent.';
+    }
     var cells = [
       ['' + eur0(m.baseRent) + ' €', 'What you paid three years before the start date, which is the base the 15 per cent works from'],
       ['' + eur0(m.kapCeiling) + ' €', 'Ceiling from the 15 per cent rule'],
       ['' + eur0(m.msCeiling) + ' €', 'Ceiling from your Mietspiegel value at ' + eur(m.msPerSqm) + ' € per m²'],
-      [m.replyBy ? fmt(m.replyBy) : 'not set', 'Last day to answer. Silence is not agreement, but it does open the landlord\'s three months to sue'],
+      [m.replyBy ? fmt(m.replyBy) : 'not set', 'Last day to answer. If you do not agree by then, the landlord has another three months to sue for your consent.'],
       [m.effective ? fmt(m.effective) : 'not set', 'First month the higher rent would be owed if you agree']
     ];
 
@@ -332,8 +358,8 @@
       return '<li class="' + (f[0] === 'bad' ? 'bad' : '') + '">' + f[1] + '</li>';
     }).join('') + '</ul>');
     s.push('<div class="rl-move"><b>My move</b>' + (ok
-      ? 'Do not sign anything on the day it arrives. Check the Mietspiegel value for your own street first, because the field value is what decides this, and a wrong Wohnlage is the single most common error in these letters.'
-      : 'Partial agreement is the move here, not silence. Agree in writing to ' + eur0(m.binding) + ' € and say plainly that you are not agreeing above that. It keeps you out of court for the part that is clearly right and keeps the rest open.') + '</div>');
+      ? 'Do not sign anything on the day it arrives. Check the Mietspiegel value for your address and flat first, because the field value is what decides this, and a wrong Wohnlage is the single most common error in these letters.'
+      : 'This calculation does not show how much you should agree to.') + '</div>');
     el('out').innerHTML = s.join('');
   }
 
@@ -356,9 +382,26 @@
   }
 
   function run() {
+    if (!parseDay(el('letter').value) || !parseDay(el('last').value)) {
+      el('chart').innerHTML = '';
+      el('out').textContent = 'Enter the date you received the letter and the date your lease started or your rent last rose. Ignore modernisation and operating cost rises.';
+      if (window.bwResize) window.bwResize();
+      return;
+    }
     var m = model();
-    chart(m);
-    verdict(m);
+    if (![m.size, m.nowRent, m.ask, m.msPerSqm].every(Number.isFinite)) {
+      el('chart').innerHTML = '';
+      el('out').textContent = 'Enter a positive number for the flat size, both rents and the Mietspiegel value.';
+    } else if (m.lease !== 'standard') {
+      el('chart').innerHTML = '';
+      el('out').textContent = 'An active Staffelmiete or Indexmiete blocks a comparable rent rise under section 558 BGB. These limits and dates do not apply.';
+    } else if (m.baseRent <= 0) {
+      el('chart').innerHTML = '';
+      el('out').textContent = 'Check your rent history. The earlier rent must be above zero.';
+    } else {
+      chart(m);
+      verdict(m);
+    }
     if (window.bwResize) window.bwResize();
   }
 
@@ -383,7 +426,7 @@
       var a = parseFloat(el('ramt').value);
       if (!d || !isFinite(a) || a <= 0) return;
       var k = kindOf(kind);
-      rises.push({ uid: uid++, date: d, amount: a, countsToCap: !!k.countsToCap, label: k.label });
+      rises.push({ uid: uid++, date: d, amount: a, kind: kind, countsToCap: !!k.countsToCap, label: k.label });
       renderRows(); run();
     });
     el('clear').addEventListener('click', function () { rises = []; renderRows(); run(); });
@@ -399,7 +442,11 @@
     DATA = j;
     boot();
     buildLease();
-  }).catch(function () { boot(); });
+  }).catch(function () {
+    el('chart').innerHTML = '';
+    el('out').textContent = 'The rent rules did not load. Reload the page before using the result.';
+    if (window.bwResize) window.bwResize();
+  });
 
   function buildLease() {
     var wrap = document.createElement('div');

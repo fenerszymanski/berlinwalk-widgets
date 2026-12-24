@@ -441,7 +441,7 @@
     {
       place: 'Museum Island',
       tag: 'Corner 3 of 4',
-      scene: 'You are crossing toward the Bode-Museum bridge, TV Tower in view. The road is one lane, empty, and the light is still red.',
+      scene: 'You are at the curb facing the Bode-Museum bridge, TV Tower in view. The road is one lane, empty, and the light is still red.',
       seconds: 14,
       bg: 'assets/optimized/round-3-museum-island.jpg',
       waitFact: 'Museum Island packs five major museums into one small stretch of the Spree, most of them reachable on foot in less time than it takes some Berlin lights to turn green twice.'
@@ -461,7 +461,7 @@
     'A woman with a pram gives you a slow, unimpressed look. She does not say anything. She does not have to.',
     '“Vorbild!” someone mutters near the curb, the reminder that adults are expected to set the example for any child watching.',
     'A cyclist rings their bell hard, more out of principle than actual danger.',
-    'A community officer (Ordnungsamt) happens to be right there. This is the rare case where the real fine, <strong>EUR 5 to EUR 10</strong> under German traffic law, actually gets used.',
+    'A police officer happens to be right there. This is the rare case where you actually get a <strong>€5 fine</strong> for crossing on red.',
     'Two students laugh and cross right behind you. Not everyone waits, but you will notice you are now in the minority.'
   ];
 
@@ -553,10 +553,10 @@
       sub = 'Full patience, every corner, even with an empty street. You will fit right in on the tour.';
     } else if (score >= 2) {
       title = 'Solid instincts, a little tourist left in you.';
-      sub = 'You waited more than you jumped. Keep the same habit near kids and busy junctions and you are set.';
+      sub = 'You waited at least half the time. Keep the same habit near kids and busy junctions and you are set.';
     } else {
       title = 'You will want to work on your Wartezeit.';
-      sub = 'Nothing terrible happened here, but on a real Berlin street this is exactly the habit that earns a stare, a comment, or occasionally a real EUR 5-10 fine.';
+      sub = 'Nothing terrible happened here, but on a real Berlin street this is exactly the habit that earns a stare, a comment, or occasionally a €5 fine (€10 if you cause property damage).';
     }
     el('[data-el="verdict-title"]').textContent = title;
     el('[data-el="verdict-sub"]').textContent = sub;

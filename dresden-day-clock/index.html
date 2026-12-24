@@ -132,7 +132,7 @@
       <div class="bar" id="retBar"></div>
     </div>
     <div class="ctl">
-      <span class="lab">4 &mdash; Day of the week</span>
+      <span class="lab">4 &mdash; Day of the week</span><small>Regular closing days only. Both museums close at 14:00 on 24 December and 16:00 on 31 December 2026. They open at 12:00 on 1 January 2027.</small>
       <div class="bar" id="dayBar"></div>
     </div>
   </div>
@@ -149,7 +149,7 @@
 
   <div class="packWrap">
     <div class="packHead">
-      <h2>What actually fits</h2>
+      <h2>What actually fits</h2><p>The suggested times do not take opening hours into account.</p>
       <span class="hint">Tap anything to add it or drop it</span>
     </div>
     <div id="pack"></div>
@@ -158,7 +158,7 @@
   <div class="foot">
     <p id="footDay"></p>
     <p id="footMode"></p>
-    <p>Timetable pattern checked against Deutsche Bahn on 21 July 2026. Trains change, and both the Berlin and Dresden lines have engineering work running through 2026, so confirm your exact date in DB Navigator before you buy.</p>
+    <p>These are example train times, not a live timetable. The timetable changed on 13 December 2026. Confirm your exact date in DB Navigator before you buy.</p>
     <p><a href="https://www.berlinwalk.com/post/dresden-day-trip-from-berlin" target="_blank" rel="noopener">Read the full Dresden day trip guide &rarr;</a></p>
   </div>
 
@@ -190,7 +190,7 @@
       walkOutName:'Walk back to Dresden Hbf',
       walkOutNote:'Leave this in. With trains every two hours, missing one is an expensive mistake.',
       out:[
-        {dep:372, arr:487, label:'06:12', sub:'1h55'},
+        {dep:383, arr:488, label:'06:23', sub:'1h45'},
         {dep:448, arr:547, label:'07:28', sub:'1h39'},
         {dep:568, arr:667, label:'09:28', sub:'1h39'},
         {dep:688, arr:787, label:'11:28', sub:'1h39'}
@@ -198,7 +198,7 @@
       back:[
         {dep:893,  arr:989,  label:'14:53', sub:'1h36'},
         {dep:1013, arr:1109, label:'16:53', sub:'1h36'},
-        {dep:1133, arr:1229, label:'18:53', sub:'1h36'},
+        {dep:1133, arr:1231, label:'18:53', sub:'1h38'},
         {dep:1253, arr:1347, label:'20:53', sub:'1h34', caveat:true}
       ]
     },
@@ -206,7 +206,7 @@
       id:'regional',
       label:'Regional, Deutschlandticket',
       time:'About 3 h, one change',
-      note:'RE 8 to Elsterwerda, then RB 31. Covered by the Deutschlandticket, but it costs you real daylight.',
+      note:'RE 8 to Elsterwerda, then S6. Covered by the Deutschlandticket, but it costs you real daylight. The route shown applies until 4 January 2027. From 5 January 2027, daytime S6 trains end at Cossebaude during the works. Take the replacement bus to Dresden Hbf.',
       from:'Berlin Hbf', to:'Dresden-Neustadt',
       walkIn:20,
       walkInName:'Cross from Dresden-Neustadt to the Altstadt',
@@ -214,9 +214,9 @@
       walkOutName:'Walk back to Dresden-Neustadt',
       walkOutNote:'Back over the river. The regional service is only every two hours, so do not cut this fine.',
       out:[
-        {dep:343, arr:527, label:'05:43', sub:'3h04'},
-        {dep:463, arr:647, label:'07:43', sub:'3h04'},
-        {dep:821, arr:1007, label:'13:41', sub:'3h06'}
+        {dep:343, arr:534, label:'05:43', sub:'3h11'},
+        {dep:463, arr:654, label:'07:43', sub:'3h11'},
+        {dep:821, arr:1014, label:'13:41', sub:'3h13'}
       ],
       back:[
         {dep:845,  arr:1033, label:'14:05', sub:'3h08'},
@@ -247,11 +247,11 @@
     { id:'lunch', name:'Sit down and eat properly', mins:45, kind:'free',
       note:'My advice: build this in. A day trip that skips lunch is how Dresden turns into a tired blur.' },
     { id:'dome', name:'Frauenkirche dome climb', mins:45, kind:'paid',
-      note:'12 euros, entrance at stair tower G. March to October it runs Mon to Sat from 10:00 and Sunday from 13:00.' },
+      note:'12 euros, entrance at stair tower G. It normally opens at 10:00 Monday to Saturday and at 13:00 on Sundays and public holidays. On 24 December 2026 it opens only from 10:00 to 12:00.' },
     { id:'galerie', name:'Gemäldegalerie Alte Meister', mins:90, kind:'paid', closed:[1],
-      note:'18 euros, and the same ticket covers three more Zwinger museums. Closed on Mondays.' },
+      note:'18 euros, and the same ticket covers three more Zwinger museums. Closed on Mondays. The gallery is also closed from 22 February to 5 March 2027. The porcelain and instruments collections stay closed through 19 March 2027.' },
     { id:'gewoelbe', name:'Historic Green Vault', mins:60, kind:'paid', closed:[2],
-      note:'18 euros on a timed slot with limited capacity. Book before you leave Berlin or do not count on getting in. Closed on Tuesdays.' },
+      note:'18 euros on a timed slot with limited capacity. Book before you leave Berlin or do not count on getting in. Closed on Tuesdays. Also closed from 18 to 29 January 2027.' },
     { id:'semper', name:'Semperoper guided tour', mins:45, kind:'paid',
       note:'16 euros, 45 minutes, nearly every day. Numbers are limited and rehearsals can cancel it, so book ahead.' },
     { id:'neustadt', name:'The Neustadt and the Kunsthofpassage', mins:90, kind:'free',
@@ -311,7 +311,7 @@
       b.type='button'; b.className='mode';
       b.setAttribute('aria-pressed', state.mode===k ? 'true':'false');
       b.innerHTML = '<b>'+mm.label+'</b><em>'+mm.from+' &rarr; '+mm.to+'</em><span>'+mm.note+'</span>';
-      b.addEventListener('click', function(){ state.mode = k; state.outIdx = Math.min(state.outIdx, MODES[k].out.length-1); state.backIdx = MODES[k].back.length-1; render(); });
+      b.addEventListener('click', function(){ if (state.mode === k) return; state.mode = k; state.outIdx = Math.min(state.outIdx, MODES[k].out.length-1); state.backIdx = 2; render(); });
       mb.appendChild(b);
     });
 
@@ -379,7 +379,12 @@
       // find out the Zwinger shuts on Monday without having to tap it first.
       if (isShut(t))    { rows.push({ id:t.id, type:'shut',  name:t.name, note:note, mins:mins, kind:t.kind }); return; }
       if (!chosen)      { rows.push({ id:t.id, type:'off',   name:t.name, note:note, mins:mins, kind:t.kind }); return; }
-      if (budget - mins >= reserve) {
+      var earliest = (t.id === 'galerie' || t.id === 'gewoelbe' || t.id === 'dome' || (t.id === 'frauen' && state.day >= 1 && state.day <= 5)) ? 600 : 0;
+      if (t.id === 'dome' && state.day === 0) earliest = 780;
+      if (t.id === 'frauen' && state.day >= 1 && state.day <= 5 && cursor + mins > 690 && cursor < 780) earliest = 780;
+      var wait = Math.max(0, earliest - cursor);
+      if (budget - wait - mins >= reserve) {
+        cursor += wait; budget -= wait;
         rows.push({ id:t.id, type:'fits', clock:fmtClock(cursor), name:t.name, note:note, mins:mins, kind:t.kind });
         cursor += mins; budget -= mins;
       } else {
@@ -435,10 +440,10 @@
       html = '<b>That is not a day trip, that is a train ride.</b> This return leaves before you arrive. Pick a later train back.';
     } else if (real < 150) {
       cls='bad';
-      html = '<b>' + fmtMins(real) + ' of actual Dresden</b> once both station walks are paid for. That is the Altstadt loop at walking pace and nothing indoors. My advice: move one of your two end points, or accept that this is a look rather than a visit.';
+      html = '<b>' + fmtMins(real) + ' of actual Dresden</b> once both station walks are paid for. There may not be time for the full Altstadt loop. Check the stops that fit below. My advice: move one of your two end points, or accept that this is a look rather than a visit.';
     } else if (real < 300) {
       cls='tight';
-      html = '<b>' + fmtMins(real) + ' of actual Dresden.</b> That is a real half day: the outdoor Altstadt loop, one ticketed thing, and a proper lunch. Do not try to add a museum and the Neustadt on top of it.';
+      html = '<b>' + fmtMins(real) + ' of actual Dresden.</b> There may not be time for the outdoor Altstadt loop, one ticketed thing and a proper lunch. Check what fits below. Do not try to add a museum and the Neustadt on top of it.';
     } else {
       html = '<b>' + fmtMins(real) + ' of actual Dresden.</b> That is enough for the Altstadt, a museum, and still crossing the river. This is the version of the trip worth getting up early for.';
     }

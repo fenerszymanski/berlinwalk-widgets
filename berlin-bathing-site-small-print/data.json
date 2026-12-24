@@ -14,9 +14,9 @@
   "dataDate": "18 May 2026",
   "source": "Landesamt fuer Gesundheit und Soziales Berlin (LAGeSo)",
   "counts": {
-   "algae": 30,
+   "algae": 35,
    "itch": 14,
-   "weed": 17,
+   "weed": 18,
    "rescueAtTimes": 29,
    "noRescue": 10,
    "boatProtected": 15,
@@ -29,7 +29,7 @@
    "dogsTerrace": 1,
    "forecast": 5,
    "food": 19,
-   "noFlagAtAll": 1,
+   "noFlagAtAll": 0,
    "algaeAndItch": 9,
    "noRescueNoBoatCover": 8
   },
@@ -53,7 +53,7 @@
   {
    "k": "algae",
    "s": "Algae",
-   "l": "Blue-green algae mass growth possible"
+   "l": "Blue-green algae note"
   },
   {
    "k": "itch",
@@ -105,7 +105,7 @@
     "grade",
     "algae"
    ],
-   "cap": "30 of the 39 sites are flagged for possible blue-green algae mass growth. Berlin regulation keeps algae out of the classification and has it assessed separately, so a site can hold the top grade and a bloom on the same afternoon. Blooms build from July."
+   "cap": "30 of the 39 sites have a possible blue-green algae bloom warning. Five more at Tegeler See have a warning about blue-green algae on water plants. Berlin regulation keeps algae out of the classification and has it assessed separately, so a site can hold the top grade and a bloom on the same afternoon. Blooms build from July."
   },
   {
    "t": "The itch and the weed",
@@ -114,7 +114,7 @@
     "itch",
     "weed"
    ],
-   "cap": "14 sites carry a cercariae note, the itch that comes from waterfowl by way of shoreline snails. It swarms once the water first passes 20 degrees and can return after a long warm spell. 17 sites carry a water-plant note. Only 1 of the 39 has none of the three."
+   "cap": "14 sites carry a cercariae note, the itch that comes from waterfowl by way of shoreline snails. It swarms once the water first passes 20 degrees and can return after a long warm spell. 18 sites carry a water-plant note. All 39 have at least one of the three notes."
   },
   {
    "t": "Who is watching, and what is there",
@@ -139,7 +139,7 @@
     "step",
     "dogs"
    ],
-   "cap": "Sampling stops on 15 September and the published assessment stops with it. Nothing on this board changes: the flags describe the site, not the week. What ends is the measurement, so from the 16th your own eyes at the shore are the instrument."
+   "cap": "The bathing season ends on 15 September. Sampling follows an official schedule. The flags describe each site, not this week’s water quality. You cannot tell by looking whether the water is safe."
   }
  ],
  "sites": [
@@ -275,7 +275,7 @@
    "n": "Gegenüber Reiswerder",
    "d": "Reinickendorf",
    "w": "Tegeler See",
-   "algae": false,
+   "algae": true,
    "itch": true,
    "weed": true,
    "rescue": "DLRG",
@@ -291,7 +291,7 @@
    "n": "Gegenüber Scharfenberg",
    "d": "Reinickendorf",
    "w": "Tegeler See",
-   "algae": false,
+   "algae": true,
    "itch": false,
    "weed": true,
    "rescue": "DLRG",
@@ -451,7 +451,7 @@
    "n": "Reiherwerder",
    "d": "Reinickendorf",
    "w": "Tegeler See",
-   "algae": false,
+   "algae": true,
    "itch": true,
    "weed": true,
    "rescue": "DLRG",
@@ -467,7 +467,7 @@
    "n": "Saatwinkel",
    "d": "Reinickendorf",
    "w": "Tegeler See",
-   "algae": false,
+   "algae": true,
    "itch": true,
    "weed": true,
    "rescue": "ASB",
@@ -675,9 +675,9 @@
    "n": "Strandbad Tegel",
    "d": "Reinickendorf",
    "w": "Strandbad Tegel",
-   "algae": false,
+   "algae": true,
    "itch": false,
-   "weed": false,
+   "weed": true,
    "rescue": null,
    "boat": false,
    "wc": "permanent",

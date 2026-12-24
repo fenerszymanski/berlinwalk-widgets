@@ -6,7 +6,7 @@
       { "dayNumber": 1, "theme": "East Berlin, the historical core", "schedule": [
         { "time": "Morning", "activity": "Breakfast in Mitte. Walk to Alexanderplatz before 12:30." },
         { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours. Alexanderplatz to Hackescher Markt via Rotes Rathaus, TV Tower, Marx-Engels-Forum, Museum Island.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
-        { "time": "Afternoon", "activity": "Lunch in Hackesche Hofe. Loop back to Museum Island for Neues Museum or Alte Nationalgalerie." },
+        { "time": "Afternoon", "activity": "Lunch in Hackesche Hofe. Loop back to Museum Island for Neues Museum or Alte Nationalgalerie. Both normally close on Mondays." },
         { "time": "Evening", "activity": "Dinner along the Spree. Sunset from a bridge. Light until 21:30+." }
       ]},
       { "dayNumber": 2, "theme": "West Berlin and the lakes", "schedule": [
@@ -34,7 +34,7 @@
         { "time": "Evening", "activity": "Walk Unter den Linden toward Brandenburg Gate after the heat drops. Sunset stays late." }
       ]},
       { "dayNumber": 2, "theme": "Water, parks, and a cooler rhythm", "schedule": [
-        { "time": "Morning", "activity": "Reichstag dome if booked ahead, then Tiergarten before midday heat." },
+        { "time": "Morning", "activity": "Reichstag dome if booked ahead, then Tiergarten before midday heat. The dome closes from 19 to 23 July 2027." },
         { "time": "Midday", "activity": "Long shaded lunch or cafe break. Do not force exposed sightseeing at 14:00." },
         { "time": "Afternoon", "activity": "S-Bahn to Schlachtensee, Wannsee, or another lake if the forecast is hot." },
         { "time": "Evening", "activity": "Beer garden, Spree walk, open-air cinema, or Classic Open Air if your dates match." }
@@ -58,7 +58,7 @@
         { "time": "Evening", "activity": "Spree walk, beer garden, open-air cinema, or a slow sunset loop through Mitte." }
       ]},
       { "dayNumber": 2, "theme": "Lake day without pretending Berlin is the Mediterranean", "schedule": [
-        { "time": "Morning", "activity": "Reichstag dome if booked ahead, then Tiergarten or a shaded neighborhood walk." },
+        { "time": "Morning", "activity": "Reichstag dome if booked ahead, then Tiergarten or a shaded neighborhood walk. The dome closes from 16 August to 19 November 2027." },
         { "time": "Midday", "activity": "Travel to Schlachtensee, Wannsee, Plotzensee, or another lake before the hottest part of the afternoon." },
         { "time": "Afternoon", "activity": "Swim or picnic, but check water quality and expect crowds on hot weekends." },
         { "time": "Evening", "activity": "Return for dinner in Kreuzberg, Prenzlauer Berg, Friedrichshain, or Charlottenburg." }
@@ -66,7 +66,7 @@
       { "dayNumber": 3, "theme": "The Wall, culture, and late-August events", "schedule": [
         { "time": "Morning", "activity": "Berlin Wall Memorial at Bernauer Strasse before crowds and heat build." },
         { "time": "Midday", "activity": "Lunch and a cool-down break. August thunderstorms are a feature, not a failure." },
-        { "time": "Afternoon", "activity": "East Side Gallery, Futurium, or a museum depending on weather." },
+        { "time": "Afternoon", "activity": "East Side Gallery, Futurium (closed Tuesdays), or a museum depending on weather." },
         { "time": "Evening", "activity": "If your dates match, plan around Tanz im August or the Long Night of Museums." }
       ]}
     ]
@@ -78,7 +78,7 @@
       { "dayNumber": 1, "theme": "Historic core in the best walking weather", "schedule": [
         { "time": "Morning", "activity": "Start at Alexanderplatz while the light is good and the temperature is comfortable." },
         { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the city's oldest layers.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
-        { "time": "Afternoon", "activity": "Museum Island, Humboldt Forum, or a cafe break if September rain appears." },
+        { "time": "Afternoon", "activity": "Museum Island, Humboldt Forum (exhibitions normally closed Tuesdays), or a cafe break if September rain appears." },
         { "time": "Evening", "activity": "Spree walk, Gendarmenmarkt, or dinner before the evening cools down." }
       ]},
       { "dayNumber": 2, "theme": "Neighborhoods, galleries, and softer light", "schedule": [
@@ -89,8 +89,8 @@
       ]},
       { "dayNumber": 3, "theme": "The Wall, museums, and September event logistics", "schedule": [
         { "time": "Morning", "activity": "Berlin Wall Memorial at Bernauer Strasse or East Side Gallery while the day is still bright." },
-        { "time": "Midday", "activity": "Museum, lunch, or Open Monument Day stop if September 13 matches your dates." },
-        { "time": "Afternoon", "activity": "Tiergarten, Reichstag Dome if booked, or a practical rest before the evening." },
+        { "time": "Midday", "activity": "Museum, lunch, or an Open Monument Day stop on 11 or 12 September 2027." },
+        { "time": "Afternoon", "activity": "Tiergarten, the Reichstag roof terrace if booked, or a practical rest before the evening. The dome is closed throughout September 2027." },
         { "time": "Evening", "activity": "On Marathon weekend, avoid tight cross-city plans and let the city atmosphere be part of the day." }
       ]}
     ]
@@ -102,11 +102,11 @@
       { "dayNumber": 1, "theme": "Historic core in autumn light", "schedule": [
         { "time": "Morning", "activity": "Start at Alexanderplatz while you have the best of the daylight. Layers and a rain jacket." },
         { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
-        { "time": "Afternoon", "activity": "Lunch near Hackescher Markt, then Museum Island or the Humboldt Forum as the light fades." },
-        { "time": "Evening", "activity": "During the Festival of Lights (Oct 9-18), walk the illuminated centre after dark." }
+        { "time": "Afternoon", "activity": "Lunch near Hackescher Markt, then Museum Island or the Humboldt Forum (exhibitions normally closed Tuesdays) as the light fades." },
+        { "time": "Evening", "activity": "During the Festival of Lights, walk the illuminated centre after dark." }
       ]},
       { "dayNumber": 2, "theme": "Parks, the government quarter, and autumn colour", "schedule": [
-        { "time": "Morning", "activity": "Brandenburg Gate, Reichstag dome (book ahead), then the Tiergarten in autumn colour." },
+        { "time": "Morning", "activity": "Brandenburg Gate, Reichstag roof terrace (book ahead), then the Tiergarten in autumn colour. The dome is closed throughout October 2027." },
         { "time": "Midday", "activity": "Warm lunch or a cafe break. Use the early afternoon for outdoor sights." },
         { "time": "Afternoon", "activity": "Low autumn light along the Spree and Museum Island before sunset, which comes early." },
         { "time": "Evening", "activity": "Dinner, a concert, or more Festival of Lights if your dates match." }
@@ -126,7 +126,7 @@
       { "dayNumber": 1, "theme": "Historic core, then warm indoors", "schedule": [
         { "time": "Late morning", "activity": "Start at Alexanderplatz to use the limited daylight. Warm coat, hat and gloves." },
         { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
-        { "time": "Afternoon", "activity": "Warm lunch, then Museum Island or the Humboldt Forum as it gets dark early." },
+        { "time": "Afternoon", "activity": "Warm lunch, then Museum Island or the Humboldt Forum (exhibitions normally closed Tuesdays) as it gets dark early." },
         { "time": "Evening", "activity": "Dinner, a concert, or a warm bar. In late November, the first Christmas markets open." }
       ]},
       { "dayNumber": 2, "theme": "Museums and the Cold War story", "schedule": [
@@ -136,7 +136,7 @@
         { "time": "Evening", "activity": "Early blue hour walk past the Brandenburg Gate, then a warm dinner." }
       ]},
       { "dayNumber": 3, "theme": "Neighborhoods and early festive lights", "schedule": [
-        { "time": "Morning", "activity": "Reichstag dome if booked, or an indoor highlight like the Futurium." },
+        { "time": "Morning", "activity": "Reichstag dome if booked (closed through 19 November 2027), or an indoor highlight like the Futurium (closed Tuesdays)." },
         { "time": "Midday", "activity": "Lunch in a neighborhood, with an indoor backup if it rains." },
         { "time": "Afternoon", "activity": "East Side Gallery or a covered route through galleries and courtyards." },
         { "time": "Evening", "activity": "If a Christmas market has opened, finish with mulled wine before the December crowds." }
@@ -151,10 +151,10 @@
         { "time": "Late morning", "activity": "Start at Alexanderplatz to use the short daylight. Warm coat and waterproof boots." },
         { "time": "12:30", "activity": "Berlin Then and Now, my walking tour. About 2.5 hours from Alexanderplatz to Hackescher Markt through the historic center.", "isCTA": true, "link": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" },
         { "time": "Afternoon", "activity": "Warm lunch, then a museum as the light fades early." },
-        { "time": "Evening", "activity": "The Gendarmenmarkt Christmas market or another lit market as it comes alive." }
+        { "time": "Evening", "activity": "The Gendarmenmarkt Christmas market or another lit market as it comes alive. The Gendarmenmarkt market closes at 18:00 on 24 December 2026." }
       ]},
       { "dayNumber": 2, "theme": "Indoor highlights and a second market", "schedule": [
-        { "time": "Morning", "activity": "Museum Island or the Humboldt Forum while it is cold outside." },
+        { "time": "Morning", "activity": "Museum Island or the Humboldt Forum while it is cold outside. Both are closed to museum visitors on 24 December 2026. The Humboldt Forum exhibitions normally close on Tuesdays." },
         { "time": "Midday", "activity": "Hearty lunch. Check Christmas opening hours if your dates overlap Dec 24-26." },
         { "time": "Afternoon", "activity": "Brandenburg Gate and a short outdoor loop in the early dark." },
         { "time": "Evening", "activity": "A different Christmas market with a different character, plus dinner." }
@@ -186,7 +186,7 @@
       { "dayNumber": 3, "theme": "The Wall, history, and warmth", "schedule": [
         { "time": "Morning", "activity": "Bernauer Straße Wall Memorial, wrapped up warm." },
         { "time": "Midday", "activity": "Lunch, then the Reichstag dome if booked." },
-        { "time": "Afternoon", "activity": "A covered route through galleries, the Futurium, or another indoor highlight." },
+        { "time": "Afternoon", "activity": "A covered route through galleries, the Futurium (closed Tuesdays), or another indoor highlight." },
         { "time": "Evening", "activity": "A concert, a warm bar, or a long meal. January rewards a slow indoor pace." }
       ]}
     ]
@@ -226,7 +226,7 @@
         { "time": "Evening", "activity": "After the clock change (Mar 28), use the new long evenings for the Spree or a first terrace drink." }
       ]},
       { "dayNumber": 2, "theme": "Parks waking up and the government quarter", "schedule": [
-        { "time": "Morning", "activity": "Brandenburg Gate, Reichstag dome (book ahead), then the Tiergarten as it greens up." },
+        { "time": "Morning", "activity": "Brandenburg Gate, Reichstag dome (book ahead; closed from 29 March to 2 April 2027), then the Tiergarten as it greens up." },
         { "time": "Midday", "activity": "Lunch or a cafe break. Keep the plan flexible for sun or showers." },
         { "time": "Afternoon", "activity": "A park walk if the sun is out, or a museum if the weather turns." },
         { "time": "Evening", "activity": "Around Easter (Mar 26-29 in 2027), check opening hours and book dinner early." }
@@ -250,7 +250,7 @@
         { "time": "Evening", "activity": "Use the long light for the Spree, a canal in Kreuzberg, or a terrace dinner." }
       ]},
       { "dayNumber": 2, "theme": "Cherry blossom and green parks", "schedule": [
-        { "time": "Morning", "activity": "Reichstag dome if booked, then the Tiergarten and the government quarter." },
+        { "time": "Morning", "activity": "Reichstag dome if booked, then the Tiergarten and the government quarter. The dome closes on 1 and 2 April and from 19 to 23 April 2027." },
         { "time": "Midday", "activity": "Lunch outdoors if the weather allows, with a rain backup." },
         { "time": "Afternoon", "activity": "Chase the cherry blossom along the former Wall trail and the city's blossoming avenues." },
         { "time": "Evening", "activity": "A beer garden reopening, or a long park evening in the late light." }

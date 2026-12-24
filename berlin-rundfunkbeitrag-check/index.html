@@ -58,14 +58,14 @@
 <div class="rk">
   <div class="rk-head">
     <h2>Rundfunkbeitrag check: what your Berlin address owes</h2>
-    <p>The contribution is charged on the flat, not on you and not on your devices. One flat owes 18.36 euro a month. Tell this what is actually registered at your door and it draws the months since you moved in, so a second account shows up as a widening band.</p>
+    <p>The contribution is charged on the flat, not on you and not on your devices. One flat owes 18.36 euro a month. Choose what is registered and the month these accounts and rates started. The chart estimates charges, so a second account shows up as a widening band.</p>
   </div>
 
   <div class="rk-box">
     <h3>Your address</h3>
     <div class="rk-fields">
       <div class="rk-f">
-        <label for="rk-start">The month this living situation started</label>
+        <label for="rk-start">The month these accounts and rates started</label>
         <input type="date" id="rk-start" min="2021-08-01">
       </div>
       <div class="rk-f">
@@ -81,9 +81,9 @@
         </select>
       </div>
       <div class="rk-f wide">
-        <label for="rk-relief">Relief you are entitled to</label>
+        <label for="rk-relief">Approved relief covering all adults in the flat for every month shown</label>
         <select id="rk-relief">
-          <option value="none" selected>None of the listed grounds</option>
+          <option value="none" selected>No approved relief for the whole flat</option>
           <option value="exempt">Grundsicherungsgeld, BAfoeG away from parents or another listed benefit</option>
           <option value="third">RF mark on the disability pass, one third of the contribution</option>
         </select>
@@ -93,10 +93,10 @@
   </div>
 
   <div class="rk-plot">
-    <canvas id="rk-canvas" width="760" height="220" role="img" aria-label="Month by month band of what the flat owes against what is being charged"></canvas>
+    <canvas id="rk-canvas" width="760" height="220" role="img" aria-label="Month by month band of what the flat owes against estimated charges"></canvas>
     <div class="rk-key">
       <span><i style="background:#1B5E20"></i>What the flat owes</span>
-      <span><i style="background:#FFE600;border:1px solid rgba(27,94,32,.35)"></i>Charged on top</span>
+      <span><i style="background:#FFE600;border:1px solid rgba(27,94,32,.35)"></i>Possible extra charges</span>
       <span><i style="background:#C5E1A5"></i>Relief already applied</span>
     </div>
   </div>
@@ -105,7 +105,7 @@
     <div class="big" id="rk-big">&nbsp;<span id="rk-line"></span></div>
     <div class="rk-cells">
       <div class="cell"><div class="v" id="rk-v1"></div><div class="k">the flat owes each month</div></div>
-      <div class="cell"><div class="v" id="rk-v2"></div><div class="k">actually charged each month</div></div>
+      <div class="cell"><div class="v" id="rk-v2"></div><div class="k">estimated monthly charges</div></div>
       <div class="cell"><div class="v" id="rk-v3"></div><div class="k">months counted since that date</div></div>
     </div>
   </div>
@@ -138,12 +138,12 @@
 
   var CASES = {
     'one-mine':    { accounts: 1, owed: 1, note: 'This is the tidy case. One adult per flat is registered and everyone else in the flat is deregistered against that nine digit Beitragsnummer.' },
-    'one-other':   { accounts: 1, owed: 1, note: 'The flat is covered and you personally owe nothing. If you ever had your own account at an earlier address, check that it was closed.' },
+    'one-other':   { accounts: 1, owed: 1, note: 'If your flatmate pays, you do not pay again. If they do not pay, you may also be liable. If you ever had your own account at an earlier address, check that it was closed.' },
     'two-flat':    { accounts: 2, owed: 1, note: 'Two accounts, one flat. This is the most common way Berliners overpay: somebody moves in and keeps the account from their old address.' },
-    'two-old':     { accounts: 2, owed: 1, note: 'Moving out does not close an account. The old flat keeps billing until somebody deregisters it or a new occupier registers it.' },
-    'second-home': { accounts: 1, owed: 0, note: 'A second home can be released from the contribution on application if you already pay for your main home. It is never automatic, and it starts from the month you apply, or up to three months earlier.' },
+    'two-old':     { accounts: 2, owed: 1, note: 'Moving out does not close an account. Report your move to the Beitragsservice. A new resident registering does not replace your notice.' },
+    'second-home': { accounts: 1, owed: 1, note: 'This shows the cost before a second-home exemption. You can apply if you already pay for your main home. The exemption covers only the person who applies.' },
     'hall-room':   { accounts: 1, owed: 1, note: 'A room that opens onto a shared corridor counts as a flat of its own, so this one is correct. Rooms behind a single flat door share one contribution instead.' },
-    'none':        { accounts: 0, owed: 1, note: 'An unregistered flat is not an invisible flat. Registration data is compared nationally, the letter follows, and an unanswered letter becomes an enforceable demand.' }
+    'none':        { accounts: 0, owed: 1, note: 'An unregistered flat is not an invisible flat. Registration data is compared nationally, and the letter follows. Ignoring it can lead to registration and a bill. Enforcement requires a formal assessment.' }
   };
 
   function monthsBetween(a, b) {
@@ -157,8 +157,8 @@
     var owedMonthly = relief === 'exempt' ? 0 : c.owed * rate;
     var chargedMonthly = relief === 'exempt' ? 0 : c.accounts * rate;
     if (caseEl.value === 'second-home' && relief !== 'exempt') { chargedMonthly = c.accounts * rate; }
-    var d = startEl.valueAsDate || def;
-    var first = new Date(d.getFullYear(), d.getMonth(), 1);
+    var parts = startEl.value.split('-');
+    var first = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
     var n = monthsBetween(first, new Date(today.getFullYear(), today.getMonth(), 1));
     if (!(n > 0)) n = 1;
     if (n > 120) n = 120;
@@ -230,6 +230,14 @@
   }
 
   function render() {
+    var valid = !!startEl.value && startEl.validity.valid;
+    document.querySelector('.rk-plot').hidden = !valid;
+    document.querySelector('.rk-out').hidden = !valid;
+    document.getElementById('rk-move').hidden = !valid;
+    if (!valid) {
+      document.getElementById('rk-note').textContent = 'Choose a date from 1 August 2021 to today.';
+      return;
+    }
     var s = state();
     draw(s);
     var gapMonthly = s.charged - s.owed;
@@ -240,24 +248,28 @@
 
     if (s.relief === 'exempt') {
       big.firstChild.nodeValue = '0,00 euro';
-      line.textContent = 'A granted exemption covers the whole contribution for this flat. It has to be applied for with evidence, and it is not backdated for you.';
-      move.textContent = 'My move: check the end date on the exemption letter. It runs out with the benefit decision and it does not renew itself, so a lapse turns into arrears without a single warning.';
+      line.textContent = 'This assumes all adults in the flat are covered. A benefit exemption can be backdated by up to three years if you apply with evidence.';
+      move.textContent = 'My move: check the end date on the exemption letter. The exemption has its own end date and does not renew itself. Apply again if you still qualify.';
+    } else if (caseEl.value === 'two-old') {
+      big.firstChild.nodeValue = euro(gapSoFar);
+      line.textContent = 'Estimated charges for the old flat. These are not necessarily overpayments.';
+      move.textContent = 'My move: report the move to the Beitragsservice and check when the old charge ends.';
     } else if (gapMonthly > 0.001) {
       big.firstChild.nodeValue = euro(gapSoFar);
-      line.textContent = 'paid on top of what this address owes since ' + MONTHS[s.first.getMonth()] + ' ' + s.first.getFullYear() + ', at ' + euro(gapMonthly) + ' a month.';
+      line.textContent = 'in possible extra charges since ' + MONTHS[s.first.getMonth()] + ' ' + s.first.getFullYear() + ', at ' + euro(gapMonthly) + ' a month.';
       move.textContent = 'My move: find the nine digit Beitragsnummer on the account that stays, then deregister the other one with that number on the form. Ten minutes, and it stops the meter today.';
-    } else if (s.owed === 0) {
-      big.firstChild.nodeValue = '0,00 euro';
-      line.textContent = 'Nothing is owed here once the second home application has gone in and been granted.';
-      move.textContent = 'My move: send the second home application now. It starts from the month it arrives, or up to three months earlier, so every month you wait is 18,36 euro you will not get back.';
+    } else if (caseEl.value === 'second-home') {
+      big.firstChild.nodeValue = euro(s.owed * s.n);
+      line.textContent = 'Estimated cost before a second-home exemption. This is not a refund amount.';
+      move.textContent = 'My move: apply for the second-home exemption. Apply within three months of qualifying and it starts in the month you qualified. Apply later and it starts in the month you apply.';
     } else if (s.c.accounts === 0) {
       big.firstChild.nodeValue = euro(s.owed * s.n);
       line.textContent = 'is what this flat has owed since ' + MONTHS[s.first.getMonth()] + ' ' + s.first.getFullYear() + ' with nobody registered for it.';
-      move.textContent = 'My move: register the flat yourself before the letter arrives. Arrears are charged either way, and answering first keeps it a bill instead of an enforcement file.';
+      move.textContent = 'My move: register the flat yourself before the letter arrives. Arrears are charged either way. Replying does not prevent enforcement if the bill remains unpaid.';
     } else {
       big.firstChild.nodeValue = '0,00 euro';
-      line.textContent = 'Nothing is being overpaid at this address. One flat, one contribution, which is exactly how it should read.';
-      move.textContent = 'My move: nothing to do today. Put a note in your phone for the next time you move, because the account follows the flat and not the person.';
+      line.textContent = 'The estimate shows no duplicate charge. One flat, one contribution, which is exactly how it should read.';
+      move.textContent = 'My move: nothing to do today. Put a note in your phone for the next time you move, because the contribution number follows the person, not the flat.';
     }
 
     document.getElementById('rk-v1').textContent = euro(s.owed);

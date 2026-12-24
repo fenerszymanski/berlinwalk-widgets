@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berliner Unterwelten: Which Door Do You Go To?</title>
-<meta name="description" content="Berliner Unterwelten tours do not all start at Gesundbrunnen. Set the youngest person in your group and your month, and see which underground tours you can actually board, and which street door each one uses." />
+<meta name="description" content="Berliner Unterwelten tours do not all start at Gesundbrunnen. Set the youngest person in your group and your month, and see which underground tours match your group’s ages and the season, and which street door each one uses." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='14' y='16' width='36' height='32' rx='4' fill='none' stroke='%23FFE600' stroke-width='5'/%3E%3Cpath d='M14 30 H50' stroke='%23FFE600' stroke-width='4'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -261,6 +261,7 @@
       getting: 'About eight minutes north along Badstraße from Gesundbrunnen. Look for the white entrance building on the corner of Böttgerstraße. Bus 247 also stops close.',
       rules: [
         'Recommended from about 14 up, hard minimum 7',
+        'Anyone under 18 must come with a parent or guardian',
         'Several staircases and no lift'
       ]
     },
@@ -278,6 +279,7 @@
       getting: 'One U8 stop north of Gesundbrunnen to Pankstraße, or roughly a quarter of an hour on foot up Badstraße. The door is in front of St. Paul’s church.',
       rules: [
         'Recommended from about 14 up, hard minimum 7',
+        'Anyone under 18 must come with a parent or guardian',
         'The most modern of the sites, and the least ruin-like'
       ]
     },
@@ -320,7 +322,7 @@
   var MONTH_NAMES = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
 
   var age = 30;
-  var month = 7;
+  var month = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', month: 'numeric' }).format(new Date()));
   var openIndex = 0;
 
   var elRows = document.getElementById('rows');
@@ -339,8 +341,8 @@
   function blockReason(t){
     if (age < t.minAge){
       return t.minAge === 18
-        ? 'Everyone on this tour has to be 18 or over. With a ' + age + ' year old in the group, nobody in the group can go on this one.'
-        : 'Children under 7 are not admitted underground. This is a legal limit, not a house rule.';
+        ? 'Everyone on this tour has to be 18 or over. Your group cannot go together.'
+        : 'Children under 7 are not admitted underground.';
     }
     if (t.months && t.months.indexOf(month) === -1){
       return 'Closed in ' + MONTH_NAMES[month] + '. This one runs April to October only and shuts for the winter.';
@@ -362,14 +364,14 @@
           + '<span class="code">' + esc(t.code) + '</span>'
           + '<span class="nm"><b>' + esc(t.name) + '</b><i>' + esc(t.under) + '</i></span>'
           + '<span class="door">' + esc(t.door) + '<em>' + esc(t.doorNote) + '</em></span>'
-          + '<span class="stat ' + (reason ? 'blocked' : 'open') + '">' + (reason ? 'Not for you' : 'You can book') + '</span>'
+          + '<span class="stat ' + (reason ? 'blocked' : 'open') + '">' + (reason ? 'Not for you' : 'Matches age and season') + '</span>'
         + '</button>'
         + (reason ? '<div class="why"><span>' + esc(reason) + '</span></div>' : '')
         + '</div>';
     }
 
     elRows.innerHTML = html;
-    elTally.innerHTML = '<b>' + openCount + '</b> of ' + TOURS.length + ' bookable in ' + MONTH_NAMES[month];
+    elTally.innerHTML = '<b>' + openCount + '</b> of ' + TOURS.length + ' match the age and season filters for ' + MONTH_NAMES[month];
     renderDetail();
   }
 
@@ -394,7 +396,7 @@
         + '<div class="fact"><span>Ticket</span><b>' + esc(t.price) + '</b></div>'
         + '<div class="fact"><span>Minimum age</span><b>' + (t.minAge === 18 ? '18 and over' : '7 and over') + '</b></div>'
         + '<div class="fact"><span>Season</span><b>' + (t.months ? 'April to October' : 'All year') + '</b></div>'
-        + '<div class="fact"><span>For your group</span><b>' + (reason ? 'Not bookable' : 'Bookable') + '</b></div>'
+        + '<div class="fact"><span>For your group</span><b>' + (reason ? 'Not for your group' : 'Matches age and season') + '</b></div>'
       + '</div>'
       + '<p>' + esc(t.blurb) + '</p>'
       + '<div class="getting"><b>Finding the door</b><p>' + esc(t.getting) + '</p></div>'

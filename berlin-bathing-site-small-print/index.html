@@ -74,7 +74,7 @@
   </div>
 
   <div class="bp-ribbon">
-    <svg id="bpRibbon" viewBox="0 0 760 118" role="img" aria-label="The Berlin bathing season and its sampling dates"></svg>
+    <svg id="bpRibbon" viewBox="0 0 760 118" role="img" aria-label="The Berlin bathing season and typical sampling intervals"></svg>
   </div>
 
   <div class="bp-rail" id="bpRail" role="group" aria-label="Layers of the board"></div>
@@ -149,8 +149,7 @@
     railEl.innerHTML = html;
   }
 
-  /* The season as a real line: the monitored window, its nine sampling dates,
-     the July point where the blooms start, and where today sits. */
+  /* The bathing season, illustrative sampling intervals and the start of July. */
   function drawRibbon() {
     var W = 760, padL = 14, padR = 14, y = 52, h = 15;
     var span = W - padL - padR;
@@ -169,14 +168,14 @@
     var julyX = xOf(61);
     s += '<line x1="' + julyX + '" y1="' + (y + h + 10) + '" x2="' + julyX + '" y2="' + (y + h + 24) + '" stroke="' + AMBER + '" stroke-width="3"></line>';
     s += '<text x="' + (julyX + 6) + '" y="' + (y + h + 24) + '" font-size="11" fill="' + AMBER + '" font-weight="700">blooms build from July</text>';
-    s += '<text x="' + padL + '" y="' + (y - 14) + '" font-size="12" fill="' + DEEP + '" font-weight="700">Sampled every 14 days, 15 May to 15 September</text>';
-    s += '<text x="' + padL + '" y="' + (y - 30) + '" font-size="11" fill="#777">The Berlin bathing season, 1 May to 31 October</text>';
+    s += '<text x="' + padL + '" y="' + (y - 14) + '" font-size="12" fill="' + DEEP + '" font-weight="700">Sampling starts before the season. Marks show example intervals, not actual dates.</text>';
+    s += '<text x="' + padL + '" y="' + (y - 30) + '" font-size="11" fill="#777">Berlin bathing season: 15 May to 15 September</text>';
     s += '<text x="' + xOf(startDay) + '" y="' + (y + h + 40) + '" font-size="11" fill="#777">15 May</text>';
     s += '<text x="' + (xOf(endDay) - 30) + '" y="' + (y + h + 40) + '" font-size="11" fill="#777">15 Sep</text>';
     s += '<text x="' + (xOf(totalDays) - 42) + '" y="' + (y + h + 40) + '" font-size="11" fill="#777">31 Oct</text>';
     if (post) {
       var mid = (xOf(endDay) + xOf(totalDays)) / 2;
-      s += '<text x="' + mid + '" y="' + (y - 14) + '" font-size="12" fill="' + DEEP + '" font-weight="700" text-anchor="middle">nobody sampling</text>';
+      s += '<text x="' + mid + '" y="' + (y - 14) + '" font-size="12" fill="' + DEEP + '" font-weight="700" text-anchor="middle">outside the season</text>';
     }
     ribbonEl.innerHTML = s;
   }

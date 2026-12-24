@@ -59,7 +59,7 @@
   <div class="plans" role="radiogroup" aria-label="Choose a day out">
     <label class="plan"><input type="radio" name="plan" value="november" checked><span><b>Short November day</b><small>Village, estate, Gardens and the Kienberg before dark.</small></span></label>
     <label class="plan"><input type="radio" name="plan" value="history"><span><b>History first</b><small>Start at the 1936 camp memorial, then the village and the hill.</small></span></label>
-    <label class="plan"><input type="radio" name="plan" value="sunday"><span><b>Sunday with the museum flat</b><small>Village and hill, then a furnished WBS 70 flat, Sundays 14:00 to 16:00.</small></span></label>
+    <label class="plan"><input type="radio" name="plan" value="sunday"><span><b>Sunday with the museum flat</b><small>Village and hill, then a furnished WBS 70 flat, Sundays 14:00 to 16:00 except on public holidays.</small></span></label>
   </div>
   <div class="mw-body">
     <div class="mapbox">
@@ -82,19 +82,19 @@
       </div>
     </div>
   </div>
-  <p class="mw-foot">Distances are straight lines between stops with a 30 percent allowance for real paths, at an easy 4.5 km/h. Checked on 16 November 2026: the Gardens of the World charge EUR 4 for adults from 1 November to 28 February and close at dusk; the cable car and the windmill are shut for the winter.</p>
+  <p class="mw-foot">Distances are straight lines between stops with a 30 percent allowance for real paths, at an easy 4.5 km/h. Checked on 16 November 2026: the Gardens of the World charge EUR 4 for adults from 1 November to 28 February and close at dusk; the windmill closes for winter, but the cable car runs on selected winter days.</p>
 </div>
 <script>
 (function () {
   var STOPS = {
-    smarzahn: { name: 'S Marzahn (S7)', lat: 52.54365, lon: 13.54135, what: 'You step out into the estate. Its first new block was topped out on 2 September 1977, and the first tenants moved in at the end of that year.', tip: 'About 20 minutes from Alexanderplatz on the S7. A normal AB ticket covers the whole day.' },
+    smarzahn: { name: 'S Marzahn (S7)', lat: 52.54365, lon: 13.54135, what: 'You step out into the estate. Its first new block was topped out on 2 September 1977, and the first tenants moved in at the end of that year.', tip: 'About 20 minutes from Alexanderplatz on the S7. A Berlin AB 24-hour ticket covers the whole day.' },
     cemetery: { name: 'Parkfriedhof Marzahn', lat: 52.54803, lon: 13.54243, what: 'From 1936 the Nazis held Sinti and Roma in a forced camp next to this cemetery. In March 1943 almost all of the people held there were deported to Auschwitz-Birkenau. A memorial stone has stood here since 1986.', tip: 'This is a place to stand for a while, not a photo stop. Begin here if you want the day to start with what came before the estate.' },
     church: { name: 'Dorfkirche Alt-Marzahn', lat: 52.54295, lon: 13.56173, what: 'The old village survived inside the new town. Its brick church was dedicated on 4 September 1871, and the eleven-storey blocks rise right behind the village green.', tip: 'Walk the green slowly. This is the one place where the farm village and the panel town share one view.' },
     mill: { name: 'Bockwindmühle', lat: 52.54403, lon: 13.56354, what: 'A wooden post mill, the village\'s fourth, standing here since 1993. Inside visits are only on the first Sunday of the month from April to October.', tip: 'In November you see it from outside. It is two minutes from the church, so it costs you nothing.' },
-    gardens: { name: 'Gärten der Welt entrance', lat: 52.53810, lon: 13.56962, what: 'The park began as the Berliner Gartenschau of 1987 and grew for the IGA in 2017. In winter some gardens close, but the Chinese garden and the paths stay open until dusk.', tip: 'Adults pay EUR 4 until the end of February. Go in by 13:00 in November or you will be racing the light.' },
+    gardens: { name: 'Gärten der Welt entrance', lat: 52.53810, lon: 13.56962, what: 'The park began as the Berliner Gartenschau of 1987 and grew for the IGA in 2017. In winter some gardens close. The Chinese garden closes at 16:00 and the park closes at dusk.', tip: 'Adults pay EUR 4 until the end of February. Go in by 13:00 in November or you will be racing the light.' },
     kienberg: { name: 'Wolkenhain on the Kienberg', lat: 52.53480, lon: 13.58080, what: 'The viewing platform on top of the hill, free to climb. From up here the estate reads as one plan: long rows of blocks between wide green gaps.', tip: 'The best view of Marzahn is from above it. Give the top ten minutes and look north-west towards the S-Bahn.' },
     ukienberg: { name: 'U Kienberg (Gärten der Welt)', lat: 52.52862, lon: 13.59064, what: 'The U5 takes you back to Alexanderplatz without a change, so you do not have to walk back to the S7.', tip: 'If you still have light, the Wuhle valley path at the foot of the hill is the gentler way down.' },
-    museum: { name: 'Museumswohnung WBS 70', lat: 52.53430, lon: 13.59300, what: 'A furnished flat in a WBS 70 block at Hellersdorfer Straße 179, kept the way a family lived in it in the GDR. Entry is free.', tip: 'Open on Sundays from 14:00 to 16:00 only. U Cottbusser Platz on the U5 is a few minutes away.' },
+    museum: { name: 'Museumswohnung WBS 70', lat: 52.53430, lon: 13.59300, what: 'A furnished flat in a WBS 70 block at Hellersdorfer Straße 179, kept the way a family lived in it in the GDR. Entry is free.', tip: 'Open on Sundays from 14:00 to 16:00 except on public holidays. Other visits are by appointment. U Cottbusser Platz on the U5 is a few minutes away.' },
     ucottbusser: { name: 'U Cottbusser Platz (U5)', lat: 52.53430, lon: 13.59665, what: 'Straight back to Alexanderplatz on the U5 from here.', tip: 'Check the departures before you leave the flat; the walk to the platform is short.' }
   };
   var PLANS = {

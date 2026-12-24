@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Branded Attractions: Worth-It Matcher</title>
-<meta name="description" content="Madame Tussauds, the Berlin Dungeon and LEGOLAND Discovery Centre are the three branded Berlin attractions still open. Pick who is visiting and get an honest per-group verdict, including when to skip all three, before you overpay at the door." />
+<meta name="description" content="Madame Tussauds and LEGOLAND Discovery Centre are the two branded Berlin attractions still open. Pick who is visiting and get an honest per-group verdict, including when to skip both, before you overpay at the door." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23FFE600'/%3E%3Cpath d='M22 41V24l10-6 10 6v17' fill='none' stroke='%231B5E20' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M27 41v-9h10v9' fill='%231B5E20'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,9 +77,9 @@
   <div class="card">
     <p class="kicker">BerlinWalk Tool</p>
     <h1>Berlin Branded Attractions: Worth-It Matcher</h1>
-    <p class="lede">Madame Tussauds, the Berlin Dungeon and LEGOLAND Discovery Centre still run at 20 to 30 euros a head. Tell me who is visiting and I will give you an honest call for your group, including when to skip all three.</p>
+    <p class="lede">Madame Tussauds and LEGOLAND Discovery Centre still run at 20 to 30 euros a head. Tell me who is visiting and I will give you an honest call for your group, including when to skip both.</p>
 
-    <p class="context">2 of Berlin's 5 branded attractions - Sea Life and Little BIG City - closed for good in December 2024. These three are what is left.</p>
+    <p class="context">Sea Life and Little BIG City closed for good in December 2024. The Berlin Dungeon has also closed for good. Only Madame Tussauds and LEGOLAND Discovery Centre remain open.</p>
 
     <div class="controls">
       <p class="ctrl-label">Who is visiting?</p>
@@ -129,19 +129,6 @@
       }
     },
     {
-      id:'dungeon',
-      name:'Berlin Dungeon',
-      where:'Alexanderplatz',
-      online:'from €18', door:'€29', duration:'~80 minutes',
-      station:'U2/U5/U8, S3/S5/S7/S9', address:'Spandauer Str. 2',
-      v:{
-        kids:['skip','Too dark and scary, and the minimum age is about 10. Not for small children.'],
-        teens:['go','Theatrical scares and live actors are exactly their thing. One catch: the show runs mostly in German.'],
-        adults:['maybe','Fun if you like immersive scare-shows, but it is performed mostly in German, so a lot of the jokes will pass you by.'],
-        mixed:['maybe','Only with older kids (about 10+), and be ready for a show that is mostly in German.']
-      }
-    },
-    {
       id:'legoland',
       name:'LEGOLAND Discovery Centre',
       where:'Potsdamer Platz',
@@ -150,7 +137,7 @@
       v:{
         kids:['go','This is its exact audience. A rainy afternoon here buys you two to three hours of happy kids.'],
         teens:['skip','Aimed at much younger children. Teens will be bored within twenty minutes.'],
-        adults:['skip','You literally cannot get in without a child. Not an option for an adults-only day.'],
+        adults:['skip','Adults need a child with them for a normal visit. Only the special Adult Night events are for adults alone.'],
         mixed:['go','The safe pick if you have younger kids in the group. Adults get in with them.']
       }
     }
@@ -158,15 +145,14 @@
 
   var banners={
     kids:['go','My pick for young kids: LEGOLAND Discovery Centre at Potsdamer Platz, especially if it is raining.'],
-    teens:['go','My pick for teens: the Berlin Dungeon for a scare, or Madame Tussauds for the photos. Book online either way.'],
-    mixed:['go','My pick for a mixed family: LEGOLAND if the kids are young. Save the Dungeon for when they are older.'],
-    adults:['skipall','Honest call for adults only: I would skip all three. For the same €20 to €30, a real Berlin museum, a rooftop view, or a walking tour gives you far more of the actual city.']
+    teens:['go','My pick for teens: Madame Tussauds for the photos. Book online.'],
+    mixed:['go','My pick for a mixed family: LEGOLAND if the kids are young.'],
+    adults:['skipall','Honest call for adults only: I would skip both. For the same €20 to €30, a real Berlin museum, a rooftop view, or a walking tour gives you far more of the actual city.']
   };
 
   var badgeText={go:'Go',maybe:'Maybe',skip:'Skip'};
   var rainTail={
     tussauds:'With rain outside, a dry, warm indoor hour edges this a little closer to worth it.',
-    dungeon:'On a wet day, an indoor show like this earns back a bit more of the ticket.',
     legoland:'On a wet day, a dry indoor stretch like this is worth a little more than usual.'
   };
 
@@ -198,7 +184,7 @@
     var bn=banners[state.group];
     if(bn[0]==='skipall'){
       bannerEl.className='banner skipall';
-      bannerEl.innerHTML='<span class="btag">Skip all three</span><p class="btext">'+bn[1]+'</p>';
+      bannerEl.innerHTML='<span class="btag">Skip both</span><p class="btext">'+bn[1]+'</p>';
     }else{
       bannerEl.className='banner';
       bannerEl.innerHTML='<span class="btag">Honest call</span><p class="btext">'+bn[1]+'</p>';
@@ -268,6 +254,6 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </body>
 </html>

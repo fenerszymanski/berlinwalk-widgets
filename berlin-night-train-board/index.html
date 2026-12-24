@@ -91,86 +91,133 @@
     {
       id: 'paris', pick: 'Paris', shortName: 'Paris',
       board: 'Paris (European Sleeper)',
-      nights: [0, 2, 4],
-      dep: 17 * 60 + 25, arr: (24 + 11) * 60 + 28,
-      depLabel: '17:25', station: 'Berlin Gesundbrunnen',
-      arrLabel: '11:28', arrPlace: 'Paris Nord',
+      nights: [0, 2, 4], excluded: ['2026-12-30', '2027-01-04'],
+      dep: 19 * 60 + 33, arr: (24 + 10) * 60 + 10,
+      depLabel: '19:33', station: 'Berlin Hbf',
+      arrLabel: 'about 10:10', arrPlace: 'Paris Nord',
       marks: [],
       operator: 'European Sleeper', book: 'europeansleeper.eu',
       price: 'shared sleeping berths from about EUR 79 to Paris',
       note: 'Runs via Hamburg, Brussels and Liège. The old Nightjet to Paris stopped in December 2025; this train replaced it in March 2026.',
-      move: 'It leaves at 17:25, so this is the one night train that costs you a Berlin evening. Do your sightseeing in the morning, collect your bags by 16:30, and be at Gesundbrunnen with food for the long ride.'
+      move: 'It normally leaves Berlin Hbf at 19:33. Take food for the long ride.'
     },
     {
       id: 'brussels', pick: 'Brussels + Amsterdam', shortName: 'Brussels + Ams.',
       board: 'Brussels / Amsterdam (Eur. Sleeper)',
-      nights: [1, 3, 6],
-      dep: 23 * 60 + 1, arr: (24 + 9) * 60 + 30,
-      depLabel: '23:01', station: 'Berlin Gesundbrunnen',
+      nights: [1, 3, 6], excluded: ['2026-12-31', '2027-01-05'],
+      dep: 23 * 60, arr: (24 + 9) * 60 + 30,
+      depLabel: '23:00', station: 'Berlin Hbf',
       arrLabel: 'mid-morning', arrPlace: 'Brussels-Midi',
       marks: [{ at: (24 + 7) * 60, text: 'Amsterdam, early morning' }],
       operator: 'European Sleeper', book: 'europeansleeper.eu',
       price: 'shared sleeping berths from about EUR 49',
       note: 'Reaches Amsterdam early in the morning and Brussels mid-morning. Exact arrival minutes vary by date, so read them off your booking.',
-      move: 'The 23:01 departure is the tourist-friendly one: you keep the whole Berlin day and evening, eat a proper dinner, then walk onto the train already tired. Book a berth, not a seat, for this length.'
+      move: 'The 23:00 departure is the tourist-friendly one: you keep the whole Berlin day and evening, eat a proper dinner, then walk onto the train already tired. Book a berth, not a seat, for this length.'
     },
     {
       id: 'stockholm-rdc', pick: 'Stockholm (fast)', shortName: 'Stockholm fast',
       board: 'Stockholm (RDC EuroNight)',
-      nights: [0, 4],
-      dep: 18 * 60 + 39, arr: (24 + 9) * 60 + 45,
-      depLabel: '18:39', station: 'Berlin Hbf',
-      arrLabel: '09:45', arrPlace: 'Stockholm C',
+      nights: [0, 4], excluded: ['2026-12-25', '2027-01-01'], until: '2027-01-16',
+      dep: 18 * 60 + 28, arr: (24 + 9) * 60 + 54,
+      depLabel: '18:28', station: 'Berlin Hbf',
+      arrLabel: '09:54', arrPlace: 'Stockholm C',
       marks: [],
       operator: 'RDC EuroNight', book: 'nachtexpress.de',
       price: 'seats, couchettes and sleeper berths on board',
-      note: 'This is the former SJ train. RDC took it over on 1 September 2026 and now runs it from Berlin on Monday and Friday nights; the Wednesday run starts in Hamburg instead.',
+      note: 'This is the former SJ train. RDC took it over on 1 September 2026. The timetable through 16 January 2027 shows Monday and Friday departures from Berlin, except on 25 December and 1 January. The Wednesday train starts in Hamburg.',
       move: 'Only two Berlin nights a week, so this train decides your itinerary, not the other way round. Fix the Monday or Friday night first, then build your Berlin days around it.'
     },
     {
       id: 'stockholm-sn', pick: 'Stockholm (via Copenhagen)', shortName: 'Stockholm slow',
       board: 'Stockholm (Snälltåget)',
-      nights: [0, 1, 2, 3, 4, 6],
-      dep: 21 * 60 + 9, arr: (24 + 13) * 60 + 17,
-      depLabel: '21:09', station: 'Berlin Hbf',
+      nights: [0, 1, 2, 3, 4, 5, 6], until: '2027-09-26', seasonal: true,
+      dep: 20 * 60 + 52, arr: (24 + 13) * 60 + 17,
+      depLabel: '20:52', station: 'Berlin Hbf',
       arrLabel: '13:17', arrPlace: 'Stockholm C',
-      marks: [{ at: (24 + 8) * 60 + 35, text: 'Malmö, morning' }],
+      marks: [{ at: (24 + 6) * 60 + 45, text: 'Malmö, 06:45' }],
       operator: 'Snälltåget', book: 'snalltaget.se',
       price: 'seats from 499 SEK, private compartments from 1999 SEK for two',
-      note: 'The slower, cheaper Swede: via Hamburg and Copenhagen, into Stockholm at 13:17. Runs most nights except Saturday until early November, then thins out and pauses for winter in January.',
-      move: 'If the budget matters more than the arrival time, take this one and treat the Malmö-to-Stockholm morning as scenery. If you need a working morning in Stockholm, pay for the 09:45 arrival instead.'
+      note: 'The slower, cheaper Swede: via Hamburg and Copenhagen, into Stockholm at 13:17. Dates vary. From 25 to 29 March 2027 a bus replaces the train from Berlin to Malmö. On 23 April and from 25 to 30 April the train only goes to Copenhagen.',
+      move: 'If the budget matters more than the arrival time, take this one and treat the Malmö-to-Stockholm morning as scenery. If you need a working morning in Stockholm, pay for the 09:54 arrival instead.'
     },
     {
       id: 'zurich', pick: 'Zurich + Basel', shortName: 'Zurich + Basel',
       board: 'Zurich / Basel (Nightjet)',
-      nights: [0, 1, 2, 3, 4, 5, 6],
-      dep: 20 * 60 + 48, arr: (24 + 9) * 60 + 5,
-      depLabel: '20:48', station: 'Berlin Hbf',
-      arrLabel: '09:05', arrPlace: 'Zurich HB',
+      nights: [0, 1, 2, 3, 4, 5, 6], excluded: ['2027-01-09', '2027-01-10'],
+      dep: 20 * 60 + 51, arr: (24 + 10) * 60 + 5,
+      depLabel: '20:51', station: 'Berlin Hbf',
+      arrLabel: '10:05', arrPlace: 'Zurich HB',
       marks: [{ at: (24 + 7) * 60 + 21, text: 'Basel, 07:21' }],
       operator: 'OBB Nightjet', book: 'nightjet.com or bahn.de',
       price: 'seats from about EUR 30, sleepers well above that',
-      note: 'Runs every night of the week. Basel at 07:21, Zurich at 09:05, with breakfast included in couchettes and sleepers.',
+      note: 'The usual departure from Berlin Hbf is not scheduled for 9 or 10 January 2027. Basel at 07:21, Zurich at 10:05, with breakfast included in couchettes and sleepers.',
       move: 'This is the easiest sleeper to build a plan around because it runs nightly. Book about two months out on nightjet.com; the cheap Sparschiene fares go first.'
     },
     {
       id: 'vienna', pick: 'Vienna + Budapest', shortName: 'Vienna + Budapest',
       board: 'Vienna / Budapest (NJ + EN)',
       nights: [0, 1, 2, 3, 4, 5, 6],
-      dep: 20 * 60 + 11, arr: (24 + 8) * 60 + 29,
-      depLabel: '20:11', station: 'Berlin Hbf',
+      dep: 20 * 60 + 13, arr: (24 + 8) * 60 + 29,
+      depLabel: '20:13', station: 'Berlin Hbf',
       arrLabel: '08:29', arrPlace: 'Budapest Nyugati',
-      marks: [{ at: (24 + 0) * 60 + 30, text: 'Prague, around 00:30' }, { at: (24 + 7) * 60, text: 'Vienna, 07:00' }],
+      marks: [{ at: (24 + 0) * 60 + 30, text: 'Prague, around 00:30' }, { at: (24 + 7) * 60 + 29, text: 'Vienna, 07:29' }],
       operator: 'OBB Nightjet + MAV EuroNight', book: 'nightjet.com, oebb.at or bahn.de',
       price: 'couchettes from about EUR 59, two-bed sleepers from about EUR 99',
-      note: 'One evening train, two halves: it runs via Dresden and Prague, then splits, one portion to Vienna for 07:00, one to Budapest for 08:29. Runs nightly.',
+      note: 'One evening train, two halves: it runs via Dresden and Prague, then splits, one portion to Vienna for 07:29, one to Budapest for 08:29. Runs nightly.',
       move: 'Do not book this just to reach Prague: it passes Prague around half past midnight. For Prague take a day train; save the sleeper for Vienna or Budapest, where you wake up at the right hour.'
     }
   ];
 
   var GREEN = '#1B5E20', LIME = '#7CB342', LIGHT = '#C5E1A5', INK = '#212121',
       CREAM = '#FAFAF5', YELLOW = '#FFE600', GREY = '#8A8A8A';
-  var todayIdx = (new Date().getDay() + 6) % 7;
+  var todayIdx, berlinDay, berlinMinute;
+  function updateClock() {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var p = {};
+    parts.forEach(function (v) { p[v.type] = v.value; });
+    berlinDay = Date.UTC(+p.year, +p.month - 1, +p.day);
+    berlinMinute = +p.hour * 60 + +p.minute;
+    todayIdx = (new Date(berlinDay).getUTCDay() + 6) % 7;
+  }
+  updateClock();
+  function dateAt(k) { return new Date(berlinDay + k * 86400000).toISOString().slice(0, 10); }
+  function departure(r, date) {
+    if (r.id !== 'vienna') return r.dep;
+    if (date >= '2027-02-08' && date <= '2027-04-02') return 20 * 60 + 6;
+    if ((date >= '2027-02-05' && date <= '2027-02-07') || (date >= '2027-04-03' && date <= '2027-05-14')) return 20 * 60 + 14;
+    return 20 * 60 + 13;
+  }
+  var SN_DATES = [['2026-12-22', '2026-12-22'], ['2026-12-28', '2026-12-29'], ['2027-01-04', '2027-01-07'], ['2027-05-02', '2027-05-13'], ['2027-05-20', '2027-07-01'], ['2027-07-05', '2027-07-08'], ['2027-07-27', '2027-07-29'], ['2027-08-02', '2027-09-26']];
+  // true = runs, false = does not run, null = no published dates yet
+  function service(r, k) {
+    var date = dateAt(k), day = (todayIdx + k % 7 + 7) % 7;
+    if (r.until && date > r.until) return null;
+    if (r.excluded && r.excluded.indexOf(date) >= 0) return false;
+    if (r.seasonal) {
+      if (date >= '2027-03-30' && date <= '2027-04-22') return day !== 5;
+      return SN_DATES.some(function (s) { return date >= s[0] && date <= s[1]; });
+    }
+    return r.nights.indexOf(day) >= 0;
+  }
+  function nextOffset(r) {
+    for (var k = 0; k <= 120; k++) {
+      var runs = service(r, k);
+      if (runs === null) return null;
+      if (runs && (k !== 0 || berlinMinute < departure(r, dateAt(k)))) return k;
+    }
+    return null;
+  }
+  function refreshTimes() {
+    ROUTES.forEach(function (r) {
+      var k = nextOffset(r), date = dateAt(k === null ? 0 : k);
+      if (r.id === 'vienna') { r.dep = departure(r, date); r.depLabel = toLabel(r.dep); }
+      if (r.id === 'brussels') {
+        r.arr = date === '2026-12-24' ? (24 + 10) * 60 + 27 : (24 + 9) * 60 + 30;
+        r.marks[0].at = date === '2026-12-24' ? (24 + 7) * 60 + 28 : (24 + 7) * 60;
+      }
+    });
+  }
+  refreshTimes();
   var current = 0;
 
   var weekCanvas = document.getElementById('bntWeek');
@@ -247,7 +294,13 @@
       ctx.fillText(r.depLabel + ' ' + (r.station === 'Berlin Hbf' ? 'Hbf' : 'Gesundbr.'), 6, y + (narrow ? 7 : 8));
       for (var d2 = 0; d2 < 7; d2++) {
         var cx = labelW + d2 * colW + colW / 2;
-        var runs = r.nights.indexOf(d2) >= 0;
+        var runs = service(r, d2 - todayIdx);
+        if (runs === null) {
+          ctx.fillStyle = GREY;
+          ctx.textAlign = 'center';
+          ctx.fillText('?', cx, y);
+          continue;
+        }
         ctx.beginPath();
         ctx.arc(cx, y, runs ? (narrow ? 6 : 7) : 2.5, 0, Math.PI * 2);
         if (runs) {
@@ -314,7 +367,7 @@
     ctx.textAlign = 'left';
     ctx.fillText('evening', pad, axisY + 28);
     ctx.textAlign = 'right';
-    ctx.fillText('next morning', c.w - pad, axisY + 28);
+    ctx.fillText('next day', c.w - pad, axisY + 28);
 
     // journey band
     var bandY = 58, bandH = 26;
@@ -359,20 +412,16 @@
   }
 
   function nextNightText(r) {
-    if (r.nights.indexOf(todayIdx) >= 0) {
-      return 'Runs tonight (' + DAY_NAMES[todayIdx] + '), departure ' + r.depLabel + '.';
-    }
-    for (var k = 1; k <= 7; k++) {
-      var d = (todayIdx + k) % 7;
-      if (r.nights.indexOf(d) >= 0) {
-        var when = k === 1 ? 'tomorrow night (' + DAY_NAMES[d] + ')' : DAY_NAMES[d] + ' night';
-        return 'No departure tonight. Next one: ' + when + ' at ' + r.depLabel + '.';
-      }
-    }
-    return 'Check the operator site for the next date.';
+    var k = nextOffset(r);
+    if (k === null) return 'Check the operator site for the next departure.';
+    var time = toLabel(departure(r, dateAt(k)));
+    if (k === 0) return 'Scheduled tonight (' + DAY_NAMES[todayIdx] + ') at ' + time + '.';
+    var date = new Date(berlinDay + k * 86400000).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+    return 'Next scheduled departure: ' + date + ' at ' + time + '.';
   }
 
   function nightsText(r) {
+    if (r.seasonal) return 'Selected dates only, see the calendar at snalltaget.se';
     if (r.nights.length === 7) return 'Every night of the week';
     var names = [];
     for (var i = 0; i < r.nights.length; i++) names[names.length] = DAY_NAMES[r.nights[i]];
@@ -381,11 +430,11 @@
 
   function renderVerdict() {
     var r = ROUTES[current];
-    var tonight = r.nights.indexOf(todayIdx) >= 0;
+    var tonight = nextOffset(r) === 0;
     var html = '<h3>' + r.board + '</h3><div class="bnt-lines">';
     html += '<div class="bnt-line' + (tonight ? ' bnt-tonight' : '') + '"><strong>' + nextNightText(r) + '</strong></div>';
     html += '<div class="bnt-line"><strong>Nights:</strong> ' + nightsText(r) + '</div>';
-    html += '<div class="bnt-line"><strong>Board at:</strong> ' + r.station + ', departure ' + r.depLabel + '. Wake up: ' + r.arrPlace + ' at ' + r.arrLabel + '.</div>';
+    html += '<div class="bnt-line"><strong>Board at:</strong> ' + r.station + ', departure ' + r.depLabel + '. Arrival: ' + r.arrPlace + ' at ' + r.arrLabel + '.</div>';
     html += '<div class="bnt-line"><strong>Fares:</strong> ' + r.price + '. Book at ' + r.book + '.</div>';
     html += '<div class="bnt-line">' + r.note + '</div>';
     html += '</div><div class="bnt-move"><strong>My move:</strong> ' + r.move + '</div>';
@@ -427,6 +476,18 @@
   };
 
   select(0);
+  function refreshBoard() {
+    var oldDay = berlinDay, oldMinute = berlinMinute;
+    updateClock();
+    if (oldDay !== berlinDay || oldMinute !== berlinMinute) {
+      refreshTimes();
+      drawWeek();
+      drawNight();
+      renderVerdict();
+    }
+  }
+  setInterval(refreshBoard, 10000);
+  document.addEventListener('visibilitychange', refreshBoard);
 })();
 </script>
 <script src="../js/brand.js"></script>

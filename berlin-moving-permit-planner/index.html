@@ -62,7 +62,7 @@
 <div class="mpp-wrap">
   <div class="mpp-head">
     <h1>Berlin Moving Permit Planner</h1>
-    <p>A moving van cannot legally hold the kerb outside your door without an order from the district. Set the day, tap the districts you are moving out of and into, and this works backwards to the two dates that decide it.</p>
+    <p>You need a district order to reserve public parking for your moving van. Set your moving day and tap each district where you want to reserve space to see when to apply and put up the signs.</p>
   </div>
 
   <div class="mpp-card">
@@ -82,7 +82,7 @@
       <span><i class="mpp-sw" style="background:#1B5E20"></i> Zone added</span>
       <span><i class="mpp-sw" style="background:#eef2e6;border:1px solid #cfd6c4"></i> Not yet added</span>
     </div>
-    <p class="mpp-hint">Tap the district of your old address and the district of your new one. If both flats sit in the same district you still need two zones, but you write to one office. Add a third for a storage unit or a container.</p>
+    <p class="mpp-hint">Tap the district for each address where you want to reserve space. If you want to reserve space at both flats in the same district, add two zones and write to one office. Add a third only to reserve another parking space. A container on a public street may need separate permission.</p>
   </div>
 
   <div class="mpp-card">
@@ -106,7 +106,7 @@
   function parseIso(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
   function shift(d,n){return new Date(d.getTime()+n*DAY);}
   function human(d){return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();}
-  function todayUtc(){var n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));}
+  function todayUtc(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var v={};p.forEach(function(x){v[x.type]=x.value;});return new Date(Date.UTC(+v.year,+v.month-1,+v.day));}
   function daysBetween(a,b){return Math.round((b.getTime()-a.getTime())/DAY);}
 
   function project(lon,lat,box){
@@ -203,7 +203,7 @@
     var feeBox=document.getElementById('mppFee');
     document.getElementById('mppZonesTitle').textContent = ZONES.length? 'Your zones ('+ZONES.length+')' : 'Your zones';
     if(!ZONES.length){
-      host.innerHTML='<p class="mpp-empty">Nothing added yet. Most Berlin moves need two zones, one at each kerb, and the two addresses often sit in different districts with different offices and different mailboxes.</p>';
+      host.innerHTML='<p class="mpp-empty">Nothing added yet. If you want to reserve public parking at both addresses, you need two zones, one at each kerb. If the addresses are in different districts, write to both offices.</p>';
       feeBox.hidden=true;
       resize();
       return;
@@ -224,20 +224,19 @@
         +'Write to <a href="mailto:'+d.email+'">'+d.email+'</a><br>'
         +'<a href="'+d.page+'" target="_blank" rel="noopener">District office page</a></div>'
         +'<div class="mpp-dates">'
-        +'<div class="mpp-date'+(lateApply?' warn':'')+'"><b>'+(applyBy?human(applyBy):'Pick a date')+'</b>'+(lateApply?'That date has passed. Write today and say so.':'Application in by this day')+'</div>'
-        +'<div class="mpp-date'+(lateSigns?' warn':'')+'"><b>'+(signsBy?human(signsBy):'Pick a date')+'</b>'+(lateSigns?'Too late for a towing bill that sticks.':'Signs standing by this day')+'</div>'
+        +'<div class="mpp-date'+(lateApply?' warn':'')+'"><b>'+(applyBy?human(applyBy):'Pick a date')+'</b>'+(lateApply?'The suggested date has passed. Write today and say so.':'Suggested application date')+'</div>'
+        +'<div class="mpp-date'+(lateSigns?' warn':'')+'"><b>'+(signsBy?human(signsBy):'Pick a date')+'</b>'+(lateSigns?'If the signs are not up yet, drivers already parked legally may not have to pay for towing.':'Signs standing by this day')+'</div>'
         +'</div></div>';
     }).join('');
     host.querySelectorAll('.mpp-drop').forEach(function(b){
       b.addEventListener('click',function(){dropZone(b.getAttribute('data-key'));});
     });
-    var floor=ZONES.reduce(function(sum){return sum+DATA.minimumFeeEur;},0);
+    var floor=DATA.minimumFeeEur;
     var offices={};
     ZONES.forEach(function(z){offices[DATA.districts[z.i].email]=true;});
     var officeCount=Object.keys(offices).length;
     feeBox.hidden=false;
-    feeBox.textContent='Official fees start at '+floor+' EUR for '+ZONES.length+' zone'+(ZONES.length>1?'s':'')
-      +', written to '+officeCount+(officeCount>1?' offices':' office')+'. The signs are extra and come from a private firm, from roughly 45 to 50 EUR for a simple one-address package.';
+    feeBox.textContent='You selected '+ZONES.length+' zone'+(ZONES.length>1?'s':'')+'. Write to '+officeCount+(officeCount>1?' offices':' office')+'. The official fee starts at '+floor+' EUR. Signs cost extra. A simple package for one address starts at roughly 45 to 50 EUR.';
     resize();
   }
 

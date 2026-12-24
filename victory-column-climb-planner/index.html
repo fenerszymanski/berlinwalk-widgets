@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </head>
 <body>
 <div id="bw-victory-planner">
@@ -525,7 +525,12 @@
         ]
       };
 
+      function closedToday() {
+        return new Date().toLocaleDateString('en-GB', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }) === '24/12';
+      }
+
       function scorePlan() {
+        if (closedToday()) return 0;
         var score = 55;
         if (state.weather === 'clear') score += 20;
         if (state.weather === 'mixed') score += 6;
@@ -543,15 +548,27 @@
       }
 
       function resultFor(score) {
+        if (closedToday()) {
+          return {
+            mode: 'park',
+            title: 'The climb is closed today.',
+            copy: 'The Victory Column is closed on 24 December.',
+            meter: 'See the column from Tiergarten instead.',
+            pairTitle: 'Best pairing',
+            pair: 'Pair the outside view with a Tiergarten walk.',
+            detail: 'Stay on the park side of the traffic circle.',
+            note: 'Choose another day for the climb.'
+          };
+        }
         if (state.stairs === 'no') {
           return {
-            mode: 'outside',
+            mode: 'park',
             title: 'Do the outside, not the climb.',
             copy: 'The monument is still worth a short stop, but the official ascent is not the right version for this day.',
             meter: 'Keep this as a ground-level Tiergarten landmark stop and avoid turning a good day into a staircase problem.',
             pairTitle: 'Best pairing',
             pair: 'Pair it with a flat Tiergarten walk, Bellevue exterior or a bus route rather than a climb.',
-            detail: 'The safe move is tunnel, base, photos, then continue. Do not force the stairs.',
+            detail: 'View the column from Tiergarten. The tunnel entrances have stairs.',
             note: 'This is the right call for wheelchair users, stroller-heavy days, weak knees, tight-space discomfort or tired groups.'
           };
         }

@@ -198,7 +198,7 @@
     var total = r.windowMin;
     var segs = [];
     segs.push({ cls: 'base', min: r.baseMin, label: 'settle in' });
-    r.picks.forEach(function (p, i) {
+    flowOrder(r.picks).forEach(function (p, i) {
       segs.push({ cls: i % 2 === 0 ? 'exp1' : 'exp2', min: p.cost, label: p.label });
     });
     var used = r.usedMin;
@@ -209,7 +209,12 @@
     }
     // Over: scale everything to the used total so the red overflow shows past the window mark.
     var scale = used;
-    var html = segs.map(function (s) { return seg(s, scale); }).join('');
+    var remaining = total;
+    var html = segs.map(function (s) {
+      var visible = Math.min(s.min, remaining);
+      remaining -= visible;
+      return visible > 0 ? seg({ cls: s.cls, min: visible, label: s.label }, scale) : '';
+    }).join('');
     var overMin = r.usedMin - r.windowMin;
     html += seg({ cls: 'over', min: overMin, label: 'over by ' + E.fmt(overMin) }, scale);
     return html;
@@ -246,7 +251,7 @@
       body = 'Your ' + E.fmt(r.windowMin) + ' in Hamburg cannot absorb all of this without a march. Hamburg’s sights sit apart along the water, so my honest advice is to commit to one zone. The harbour spine, Speicherstadt into the Elbphilharmonie and down to the Landungsbrücken, is the strongest single choice and keeps the walking short.';
     }
     if (r.zoneCount >= 2 && r.fits && r.spareMin < 90) {
-      body += ' You are also crossing between the harbour and the city centre, which adds walking or U-Bahn time on top; a tighter, one-zone day usually feels better.';
+      body += ' You are also crossing between zones. Travel time is already included. A tighter, one-zone day usually feels better.';
     }
 
     var flowHtml = flowOrder(r.picks).map(function (p) {

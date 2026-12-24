@@ -27,7 +27,7 @@
   "leaseTypes": [
     { "id": "standard", "label": "Ordinary lease", "note": "The rent is whatever the contract says and the landlord has to ask for every rise." },
     { "id": "staffel", "label": "Staffelmiete", "note": "Steps are written into the contract. While a Staffelmiete runs, a comparable-rent rise and a modernisation rise are both blocked (section 557a(2) BGB)." },
-    { "id": "index", "label": "Indexmiete", "note": "The rent follows the national consumer price index. A comparable-rent rise is excluded (section 557b(2) BGB), and the rent has to sit still for a year between changes." }
+    { "id": "index", "label": "Indexmiete", "note": "The rent follows the national consumer price index. A comparable-rent rise is excluded (section 557b(2) BGB). There must be at least a year between rent changes based on the index." }
   ],
   "increaseKinds": [
     { "id": "vergleich", "label": "Comparable rent (558)", "countsToCap": true },

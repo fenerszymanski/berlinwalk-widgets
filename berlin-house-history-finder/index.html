@@ -84,6 +84,8 @@
   var D = window.HOUSE_HISTORY, MIN = D.minYear, MAX = D.maxYear;
   var state = { year: 1928, stand: 'stand', role: 'tenant' };
   var slider = document.getElementById('slider');
+  slider.max = String(MAX);
+  document.getElementById('chart').setAttribute('aria-label', 'Timeline of Berlin house history records, ' + MIN + ' to ' + MAX);
 
   function lanes() {
     return D.lanes.filter(function (l) {
@@ -107,7 +109,7 @@
   }
   function score(l, y) {
     var on = covers(l, y), base = { books: 90, westbook: 60, phone: 55, aerial: 50, files: 70, lab: 72, stones: 80 }[l.id] || 40;
-    if (l.id === 'aerial') { var d = Math.abs(nearestAerial(y) - y); return d === 0 ? 85 : Math.max(20, 75 - d * 4); }
+    if (l.id === 'aerial') return nearestAerial(y) === y ? 85 : 0;
     if (l.id === 'files' || l.id === 'lab') return on ? base : 30;
     if (l.id === 'books' && y < 1822 && on) base = 75;
     return on ? base : 0;
@@ -115,7 +117,7 @@
 
   var cv = document.getElementById('chart'), ctx = cv.getContext('2d');
   var geo = { left: 0, right: 0 };
-  function X(y) { return geo.left + (y - MIN) / (MAX - MIN) * (geo.right - geo.left); }
+  function X(y) { return geo.left + (y - MIN) / (MAX - MIN + 1) * (geo.right - geo.left); }
   function size() {
     var w = cv.clientWidth || cv.parentNode.clientWidth || 800, dpr = window.devicePixelRatio || 1;
     var h = 62 + lanes().length * 34 + 30;
@@ -153,17 +155,17 @@
 
   function caption(y) {
     if (y < 1822) return 'Early Berlin. Address books exist only for some years, and most houses on the edge of today\'s city were fields or village plots.';
-    if (y <= 1943) return 'The golden era for this search: one address book a year, many with a street section listing every tenant.';
+    if (y <= 1943) return 'The golden era for this search: one address book a year, many with a street section listing registered households.';
     if (y <= 1953) return 'The gap. The last address book is 1943, the first phone books are 1954 and 1955. War damage and rebuilding live in the building files.';
-    if (y <= 1991) return 'Divided city. Phone books exist for both halves, and West Berlin printed a city directory in some years until 1970.';
+    if (y <= 1991) return 'Phone book dates differ for East and West Berlin. West Berlin also printed a city directory in some years until 1970.';
     return 'Today. There is no public list of who lives where. Registration data is private, so the building itself is your record.';
   }
   function noteFor(y) {
     var a = nearestAerial(y), d = Math.abs(a - y);
     var part = (D.lanes.filter(function (l) { return l.id === 'aerial'; })[0].partial || []).indexOf(a) >= 0 ? ' It may cover only part of the city.' : '';
-    var aer = (d === 0 ? 'There is an aerial photograph from exactly <b>' + a + '</b>.' : 'The closest aerial photograph is <b>' + a + '</b>, ' + d + ' year' + (d === 1 ? '' : 's') + ' away.') + part;
+    var aer = (a === 1938 ? 'There are aerial photographs from around <b>1938</b>.' : d === 0 ? 'There is an aerial photograph from exactly <b>' + a + '</b>.' : 'The closest aerial photograph is <b>' + a + '</b>, ' + d + ' year' + (d === 1 ? '' : 's') + ' away.') + part;
     var acc = state.stand === 'gone' ? 'Because the building is gone, its file has usually gone to the <b>Landesarchiv</b>, not the district office.'
-      : (state.role === 'tenant' ? 'As a tenant you can only see the building file with the <b>owner\'s written authority</b>, a recent land register extract and a cost declaration.'
+      : (state.role === 'tenant' ? 'As a tenant, bring your ID, the <b>owner\'s written authority</b> to see the file and take photos or make copies, a land register extract no older than six weeks and a cost declaration.'
         : 'As the owner you bring a <b>land register extract</b> no older than six weeks and your ID.');
     return aer + ' ' + acc;
   }
@@ -175,6 +177,7 @@
     var n = 0;
     document.getElementById('list').replaceChildren(...ranked.map(function (r) {
       var l = r.l, live = r.s > 0, label = live ? ('Try ' + (++n === 1 ? 'first' : n === 2 ? 'second' : n === 3 ? 'third' : 'next')) : 'Does not cover ' + state.year;
+      if (live && ((l.id === 'books' && state.year < 1822) || l.id === 'westbook')) label = 'Check if this year is available';
       var row = document.createElement('li');
       row.className = 'hh-item' + (live ? '' : ' off');
       row.style.setProperty('--c', l.color);
@@ -188,7 +191,7 @@
       add('h2', l.title);
       add('p', l.finds);
       add('p', l.where, 'where');
-      add('span', l.access, /EUR/.test(l.access) ? 'tag cost' : 'tag');
+      add('span', l.access, (/EUR/.test(l.access) || l.id === 'lab') ? 'tag cost' : 'tag');
       if (live) add('div', l.move, 'move');
       return row;
     }));
@@ -214,7 +217,7 @@
   function pick(ev) {
     var r = cv.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
     if (x < geo.left) return;
-    var y = Math.round(MIN + (x - geo.left) / (geo.right - geo.left) * (MAX - MIN));
+    var y = Math.floor(MIN + (x - geo.left) / (geo.right - geo.left) * (MAX - MIN + 1));
     setYear(y); slider.value = state.year;
   }
   cv.addEventListener('click', pick);

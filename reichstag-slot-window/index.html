@@ -79,7 +79,7 @@
       <div class="rw-months" id="rw-months"></div>
       <div class="rw-legend">
         <span><i style="background:rgba(124,179,66,.55)"></i>Request window open</span>
-        <span><i style="background:rgba(230,57,70,.45)"></i>Dome closed, terrace only</span>
+        <span><i style="background:rgba(230,57,70,.45)"></i>Dome closed, terrace open except on 24 December</span>
         <span><i style="background:#212121"></i>Your date</span>
       </div>
 
@@ -98,17 +98,22 @@
   <script>
   (function(){
     // Facts below come from the published BerlinWalk Reichstag guide, which sources the
-    // official Bundestag pages. Closure list is the published 2026 set only.
-    var CLOSURES_2026 = [
-      ['2026-06-15','2026-06-19'],
-      ['2026-06-29','2026-07-03'],
-      ['2026-09-14','2026-09-18'],
-      ['2026-09-28','2026-10-02'],
-      ['2026-10-19','2026-10-30']
+    // official Bundestag pages. Published maintenance closures for 2027.
+    var CLOSURES = [
+      ['2027-03-29','2027-04-02'],
+      ['2027-04-19','2027-04-23'],
+      ['2027-07-19','2027-07-23'],
+      ['2027-08-16','2027-11-19']
     ];
     var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
     var el=function(id){return document.getElementById(id);};
-    var d0=new Date(); d0.setHours(0,0,0,0);
+    function berlinToday(){
+      var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+      var p={};
+      parts.forEach(function(x){p[x.type]=x.value;});
+      return new Date(+p.year,+p.month-1,+p.day);
+    }
+    var d0=berlinToday();
     var input=el('rw-date');
     input.min = iso(d0);
     var def=new Date(d0.getTime()); def.setDate(def.getDate()+21);
@@ -120,15 +125,22 @@
     function fmt(d){ return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
     function closureFor(d){
       var s=iso(d);
-      for(var i=0;i<CLOSURES_2026.length;i++){
-        if(s>=CLOSURES_2026[i][0] && s<=CLOSURES_2026[i][1]) return CLOSURES_2026[i];
+      for(var i=0;i<CLOSURES.length;i++){
+        if(s>=CLOSURES[i][0] && s<=CLOSURES[i][1]) return CLOSURES[i];
       }
       return null;
     }
 
     function render(){
-      var target = parse(input.value);
-      if(isNaN(target)) return;
+      d0=berlinToday();
+      input.min=iso(d0);
+      var target=parse(input.value);
+      if(!input.value || isNaN(target) || target<d0){
+        el('rw-verdict').textContent=input.value?'Choose today or a later date':'Enter a date';
+        el('rw-verdict').className='rw-verdict warn';
+        ['rw-line','rw-why','rw-steps','rw-note','rw-strip','rw-months'].forEach(function(id){el(id).textContent='';});
+        return;
+      }
 
       // Request window: current month and the following month.
       var windowEnd = new Date(d0.getFullYear(), d0.getMonth()+2, 0); // last day of next month
@@ -150,17 +162,22 @@
       var strip=el('rw-strip'); strip.innerHTML='';
       var open=document.createElement('div');
       open.className='rw-band open';
-      open.style.left=pct(stripStart)+'%';
-      open.style.width=(pct(new Date(windowEnd.getTime()+864e5)) - pct(stripStart))+'%';
+      open.style.left=pct(d0)+'%';
+      open.style.width=(pct(monthStart(d0.getFullYear(),d0.getMonth()+2))-pct(d0))+'%';
       strip.appendChild(open);
 
-      CLOSURES_2026.forEach(function(c){
+      var bands=CLOSURES.slice();
+      for(var y=stripStart.getFullYear();y<=stripEnd.getFullYear();y++){
+        bands.push([y+'-12-24',y+'-12-24']);
+      }
+      bands.forEach(function(c){
         var a=parse(c[0]), b=parse(c[1]);
         if(b<stripStart||a>stripEnd) return;
         var band=document.createElement('div');
         band.className='rw-band closed';
         band.style.left=pct(a)+'%';
-        band.style.width=Math.max(1.2, pct(new Date(b.getTime()+864e5))-pct(a))+'%';
+        var after=new Date(b.getFullYear(),b.getMonth(),b.getDate()+1);
+        band.style.width=(pct(after)-pct(a))+'%';
         strip.appendChild(band);
       });
 
@@ -179,28 +196,53 @@
       }
 
       var closure = closureFor(target);
+      var newYearsEve = target.getMonth()===11 && target.getDate()===31;
       var verdict=el('rw-verdict'), line=el('rw-line'), why=el('rw-why'), steps=el('rw-steps'), note=el('rw-note');
       steps.innerHTML='';
       var add=function(t){ var li=document.createElement('li'); li.textContent=t; steps.appendChild(li); };
 
+      if(target.getMonth()===11 && target.getDate()===24){
+        verdict.textContent='Closed'; verdict.className='rw-verdict warn';
+        line.textContent='The dome and roof terrace are closed all day on 24 December.';
+        why.textContent='Choose another date.';
+        note.textContent='';
+        return;
+      }
+      if(newYearsEve && iso(target)===iso(d0)){
+        var berlinTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+        if(berlinTime>'14:30:00'){
+          verdict.textContent='Last entry has passed'; verdict.className='rw-verdict warn';
+          line.textContent='Last entry to the dome and roof terrace was at 14:30 today.';
+          why.textContent='Choose another date.';
+          note.textContent='';
+          return;
+        }
+      }
       if(bookable){
-        verdict.textContent='Request it now'; verdict.className='rw-verdict';
+        verdict.textContent=closure?'Request the terrace only':'Request it now'; verdict.className=closure?'rw-verdict warn':'rw-verdict';
         line.textContent='Your date is inside the request window.';
         why.textContent='The Bundestag only accepts dome requests for the current month and the following month, and '+fmt(target)+' falls inside that. Summer, weekends, school holidays and sunset slots go first, so do not sit on it.';
-        add('Open the official Bundestag visit request form and choose the dome or roof terrace.');
+        add(closure?'Open the official Bundestag visit request form and request the roof terrace only.':'Open the official Bundestag visit request form and choose the dome or roof terrace.');
         add('Pick your date and time, then enter every visitor exactly as their ID reads, including dates of birth.');
         add('Submit, then wait for the confirmation email. Submitting is not the same as being booked.');
         add('Save the confirmation offline and bring photo ID that matches the names on it.');
         add('Arrive 20 to 30 minutes before your slot for security.');
       } else {
-        verdict.textContent='Too early'; verdict.className='rw-verdict warn';
+        verdict.textContent=closure?'Too early. Terrace only on this date.':'Too early'; verdict.className='rw-verdict warn';
         line.textContent='The window for your date opens on '+fmt(opensOn)+'.';
         why.textContent='Requests are only accepted for the current month and the following month, so '+fmt(target)+' cannot be requested yet. Put a reminder in your calendar for '+fmt(opensOn)+' and book that day, because the good slots go quickly.';
         add('Set a reminder for '+fmt(opensOn)+', the first day your date can be requested.');
-        add('Book the dome before you book any paid viewpoint. It is free but slot-limited.');
-        add('If your plans firm up later than that, the same-day fallback below still exists.');
+        if(closure){
+          add('Request the roof terrace only or choose another date for the dome.');
+        } else {
+          add('Book the dome before you book any paid viewpoint. It is free but slot-limited.');
+          add('If your plans firm up later than that, the same-day fallback below still exists.');
+        }
       }
 
+      if(newYearsEve){
+        line.textContent+=' On 31 December, last entry is at 14:30. The dome and roof terrace close at 16:00.';
+      }
       if(closure){
         note.innerHTML='<strong>Heads up: the dome is closed '+fmt(parse(closure[0]))+' to '+fmt(parse(closure[1]))+'.</strong> '+
           'The Bundestag still allows the roof terrace during dome closures, so a visit is not off the table, but the spiral walk inside the glass dome and the dome audioguide are not available. If the dome itself is the reason you are going, move your date outside this band.';
@@ -212,7 +254,7 @@
     input.addEventListener('change', render);
     input.addEventListener('input', render);
 
-    el('rw-foot').innerHTML='Entry is free and the closure dates shown are the published 2026 set, which can change. '+
+    el('rw-foot').innerHTML='Entry is free and the closure dates shown are the published 2027 set, which can change. '+
       '<a href="https://www.bundestag.de/en/visittheBundestag/dome" target="_blank" rel="noopener">Check the official Bundestag dome page ›</a>';
 
     render();

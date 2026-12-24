@@ -90,7 +90,7 @@
   <div class="cc-head">
     <div>
       <h2>When are your years for German citizenship complete?</h2>
-      <p>Enter the first day you lived in Germany lawfully and every stay abroad. The clock follows § 12b of the citizenship act: up to six months away is fine, longer can reset it.</p>
+      <p>Enter the first day you lived in Germany lawfully and every stay abroad. The clock follows the general rules in § 12b of the citizenship act. It does not check EU free movement rules, which usually allow six months abroad in total per year.</p>
     </div>
     <div class="cc-route" role="radiogroup" aria-label="Which route applies to you">
       <label><input type="radio" name="route" value="5" checked><span>Standard: 5 years</span></label>
@@ -101,12 +101,12 @@
   <div class="cc-inputs">
     <div class="cc-field">
       <label for="arrival">First day of lawful residence</label>
-      <input type="date" id="arrival" value="2021-10-01">
-      <small>Usually the date on your first Anmeldung or your first permit, whichever came later.</small>
+      <input type="date" id="arrival">
+      <small>Use the day you started living lawfully in Germany, even if you registered later.</small>
     </div>
     <div class="cc-field" id="marriageField" hidden>
       <label for="marriage">Date of marriage or partnership</label>
-      <input type="date" id="marriage" value="2023-05-20">
+      <input type="date" id="marriage">
       <small>This route needs three years of residence and a marriage that has lasted two years.</small>
     </div>
   </div>
@@ -143,12 +143,13 @@
 <script>
 (function () {
   var DAY = 86400000;
-  var HALF_YEAR_DAYS = 183;
+  function sixMonthsAfter(d) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 6;
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+  }
   var CREDIT_CAP_YEARS = 3;
-  var trips = [
-    { from: '2023-07-08', to: '2023-08-20', kept: false },
-    { from: '2024-02-01', to: '2024-09-15', kept: false }
-  ];
+  var trips = [];
 
   var el = function (id) { return document.getElementById(id); };
   var arrivalInput = el('arrival');
@@ -205,9 +206,11 @@
       var a = parse(t.from), b = parse(t.to);
       if (!a || !b || b <= a || a < arrival) return { i: i, bad: true };
       var len = days(a, b);
-      return { i: i, a: a, b: b, len: len, long: len > HALF_YEAR_DAYS, kept: t.kept };
+      return { i: i, a: a, b: b, len: len, long: b > sixMonthsAfter(a), kept: t.kept };
     });
     var valid = clean.filter(function (t) { return !t.bad; }).sort(function (x, y) { return x.a - y.a; });
+    if (valid.length !== clean.length) return { error: 'Check all trip dates. Each return must be after departure and each trip must start on or after your arrival.' };
+    if (valid.some(function (t, i) { return i > 0 && t.a < valid[i - 1].b; })) return { error: 'Your trips overlap. Check the dates or remove a duplicate trip.' };
     var totalAbroad = valid.reduce(function (sum, t) { return sum + t.len; }, 0);
     var breaks = valid.filter(function (t) { return t.long && !t.kept; });
     var restart = arrival;
@@ -217,25 +220,28 @@
       restart = lastBreak.b;
       // Residence before the last break: every day since arrival that was not spent on a breaking stay.
       var before = days(arrival, lastBreak.a) - breaks.slice(0, -1).reduce(function (s, t) { return s + t.len; }, 0);
-      credit = Math.max(0, Math.min(before, Math.round(CREDIT_CAP_YEARS * 365.25)));
-      credit = Math.min(credit, Math.round(required * 365.25));
+      var fullDate = addYears(restart, required);
+      var earliest = addYears(restart, Math.max(0, required - CREDIT_CAP_YEARS));
+      credit = Math.max(0, Math.min(before, days(earliest, fullDate)));
     }
     var best = addDays(addYears(restart, required), -credit);
     var worst = addYears(restart, required);
     var marriageDate = null;
     if (required === 3) {
       marriageDate = parse(marriageInput.value);
+      if (!marriageDate) return { error: 'Enter the date of your marriage or registered partnership.' };
       if (marriageDate) {
         var m2 = addYears(marriageDate, 2);
         if (m2 > best) best = m2;
         if (m2 > worst) worst = m2;
       }
     }
-    var halfLimit = Math.round(required * 365.25 / 2);
+    var halfLimit = days(restart, addYears(restart, required)) / 2;
+    var sinceRestart = valid.reduce(function (sum, t) { return sum + (t.a >= restart ? t.len : 0); }, 0);
     return {
       arrival: arrival, required: required, clean: clean, valid: valid, totalAbroad: totalAbroad,
       breaks: breaks, lastBreak: lastBreak, restart: restart, credit: credit, best: best, worst: worst,
-      halfLimit: halfLimit, overHalf: totalAbroad > halfLimit, marriage: marriageDate
+      halfLimit: halfLimit, overHalf: sinceRestart > halfLimit, marriage: marriageDate
     };
   }
 
@@ -243,9 +249,16 @@
     el('marriageField').hidden = route() !== 3;
     var r = compute();
     var rows = list.querySelectorAll('.cc-trip');
-    if (!r) {
-      el('bigDate').textContent = 'Enter a date';
-      el('bigSub').textContent = 'Start with the first day you lived in Germany lawfully.';
+    if (!r || r.error) {
+      el('bigDate').textContent = r ? 'Check your dates' : 'Enter a date';
+      el('bigSub').textContent = r ? r.error : 'Start with the first day you lived in Germany lawfully.';
+      el('absTotal').textContent = '';
+      el('notes').innerHTML = '';
+      rows.forEach(function (row) {
+        row.querySelector('.len').textContent = '';
+        row.querySelector('.kept').hidden = true;
+        row.classList.remove('is-long', 'is-kept');
+      });
       draw(null);
       return;
     }
@@ -261,15 +274,23 @@
       kept.hidden = !t.long;
       if (t.long) row.classList.add(t.kept ? 'is-kept' : 'is-long');
     });
-    el('absTotal').textContent = 'Total abroad: ' + r.totalAbroad + ' days of ' + r.halfLimit + ' allowed';
+    el('absTotal').textContent = 'Total abroad across all trips entered: ' + r.totalAbroad + ' days';
 
+    if (r.overHalf) {
+      el('bigDate').textContent = 'Check your residence period';
+      el('bigSub').textContent = 'Your trips may exceed half the required residence period. The LEA must check whether your residence still counts as continuous.';
+      el('notes').innerHTML = '';
+      draw(null);
+      return;
+    }
     var today = todayUTC();
     var until = days(today, r.best);
     var label = r.required === 5 ? 'Your five years' : 'Your three years';
     el('bigDate').textContent = fmt(r.best);
     var sub = '';
-    if (until > 0) sub = '<b>' + label + ' are complete in ' + until + ' days.</b> ';
-    else sub = '<b>' + label + ' were complete ' + (-until) + ' days ago.</b> You can apply now if the rest of the file is ready. ';
+    if (r.credit > 0 && r.best < r.worst) sub = '<b>Earliest date if the LEA grants the full credit shown.</b> ';
+    else if (until > 0) sub = '<b>' + label + ' are complete in ' + until + ' days.</b> ';
+    else sub = '<b>The estimated residence period is complete.</b> ';
     if (r.lastBreak) {
       sub += r.credit > 0
         ? 'This counts ' + (r.credit / 365.25).toFixed(1) + ' earlier years as credited. Without that credit the date is ' + fmt(r.worst) + '.'
@@ -281,12 +302,12 @@
 
     var notes = [];
     var testFrom = addDays(r.best, -183), testTo = addDays(r.best, -91);
-    if (until > 91) notes.push('<b>Register for the naturalisation test and the B1 exam between ' + fmt(testFrom) + ' and ' + fmt(testTo) + '.</b> Places at the Volkshochschulen go within hours, and some run one date a month with no waiting list.');
+    if (until > 91) notes.push('<b>If you still need the naturalisation test or the B1 exam, register between ' + fmt(testFrom) + ' and ' + fmt(testTo) + '.</b> Places at the Volkshochschulen go within hours, and some run one date a month with no waiting list.');
     else notes.push('<b>If you still need the test or B1 certificate, register now.</b> They take longer to get than the online application takes to fill in.');
     if (r.lastBreak) notes.push('<b>Your stay from ' + fmt(r.lastBreak.a) + ' to ' + fmt(r.lastBreak.b) + ' lasted ' + r.lastBreak.len + ' days.</b> Over six months abroad without a return deadline from the immigration office resets the clock. Up to three earlier years can be credited, at the office’s discretion.');
     if (r.overHalf) notes.push('<b>You spent ' + r.totalAbroad + ' days abroad, more than half of the ' + r.required + ' years.</b> At that point your residence generally no longer counts as continuous, even if each trip was short.');
     if (r.required === 3 && r.marriage) notes.push('<b>This route also needs a marriage of two years:</b> yours reaches it on ' + fmt(addYears(r.marriage, 2)) + '.');
-    notes.push('<b>Fee: €255 per adult, €51 per child under 16</b>, paid online before you submit and kept if the application is refused.');
+    notes.push('<b>Fee: €255 per person, €51 for a child under 16 applying with a parent who has custody</b>, paid online before you submit and kept if the application is refused.');
     el('notes').innerHTML = notes.map(function (n, i) {
       var warn = (r.lastBreak && n.indexOf('Your stay from') > -1) || (r.overHalf && n.indexOf('days abroad, more than half') > -1);
       return '<li' + (warn ? ' class="warn"' : '') + '>' + n + '</li>';
@@ -301,7 +322,7 @@
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (!r) return;
+    if (!r || r.error || r.overHalf) return;
     var small = w < 520;
     var padL = 12, padR = 12;
     var start = new Date(Date.UTC(r.arrival.getUTCFullYear(), 0, 1));
@@ -397,7 +418,7 @@
     ctx.strokeStyle = '#123D18'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(fx, barY + barH); ctx.lineTo(fx, 16); ctx.stroke();
     ctx.fillStyle = '#FFE600';
-    var flagText = 'Complete ' + fmtShort(r.best);
+    var flagText = (r.best < r.worst ? 'Earliest ' : 'Complete ') + fmtShort(r.best);
     ctx.font = '800 ' + (small ? 10 : 11) + 'px Montserrat, sans-serif';
     var tw = ctx.measureText(flagText).width + 14;
     var flx = fx + tw > w - 4 ? fx - tw : fx;
@@ -416,9 +437,7 @@
   arrivalInput.addEventListener('change', update);
   marriageInput.addEventListener('change', update);
   el('addTrip').addEventListener('click', function () {
-    var last = trips.length ? parse(trips[trips.length - 1].to) : parse(arrivalInput.value);
-    var from = last ? addDays(last, 60) : todayUTC();
-    trips.push({ from: iso(from), to: iso(addDays(from, 21)), kept: false });
+    trips.push({ from: '', to: '', kept: false });
     renderTrips(); update();
   });
   window.addEventListener('resize', function () { draw(compute()); });

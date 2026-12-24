@@ -81,7 +81,7 @@
 <div class="fc">
   <div class="fc-head">
     <h2>BER Flight Compensation Line</h2>
-    <p>Every scheduled destination from Berlin Brandenburg Airport, placed at its real great circle distance. That distance, and whether the other airport is inside the EU, is what decides whether a three hour delay is worth 250, 400 or 600 euro.</p>
+    <p>157 destinations from the September 2026 BER list, shown by great circle distance. The distance, whether the other airport is inside the EU and your arrival delay decide whether the tool shows 250, 300, 400 or 600 euro.</p>
   </div>
 
   <span class="fc-step">Step 1 <em>&middot; where were you flying to?</em></span>
@@ -102,7 +102,7 @@
     </div>
   </div>
 
-  <span class="fc-step" id="fc-step2">Step 2 <em>&middot; how late did you actually land?</em></span>
+  <span class="fc-step" id="fc-step2">Step 2 <em>&middot; how late did you arrive at your final destination?</em></span>
   <div class="fc-delay" id="fc-delay"></div>
 
   <div class="fc-out" id="fc-out"></div>
@@ -126,8 +126,8 @@
 
   var DELAYS = [
     { id: 'under', label: 'Under 3 hours' },
-    { id: 'three', label: '3 to 4 hours' },
-    { id: 'over', label: 'More than 4 hours' }
+    { id: 'three', label: '3 to under 4 hours' },
+    { id: 'over', label: '4 hours or more' }
   ];
 
   var SVG = 'http://www.w3.org/2000/svg';
@@ -206,7 +206,7 @@
       plotEl.appendChild(el('line', { x1: cx, y1: BOT + 6, x2: cx, y2: BOT + 12, stroke: '#123D18', 'stroke-width': '2' }));
     } else {
       var hint = el('text', { x: (X0 + X1) / 2, y: BOT + 42, 'text-anchor': 'middle', 'font-size': '13', fill: '#777' });
-      hint.textContent = 'All ' + DATA.meta.destCount + ' BER destinations. Pick one above to place your flight.';
+      hint.textContent = DATA.meta.destCount + ' destinations in this list. Pick one above to place your flight.';
       plotEl.appendChild(hint);
     }
   }
@@ -225,7 +225,7 @@
     }
     if (!hits.length) {
       noneEl.classList.remove('fc-hide');
-      noneEl.textContent = 'Nothing scheduled from BER matches that. Try the country, or the city the airport serves.';
+      noneEl.textContent = 'No match in this list. Try the country or the city the airport serves.';
       return;
     }
     noneEl.classList.add('fc-hide');
@@ -284,11 +284,11 @@
     if (chosen.b === 250) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it is under 1,500, so it sits in the 250 euro band.';
     else if (chosen.b === 400 && chosen.e && chosen.k > 3500) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it is well past 3,500, but an intra-EU flight never reaches the 600 euro band. It stays at 400 euro.';
     else if (chosen.b === 400) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it lands in the 400 euro band.';
-    else bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres, outside the EU, it is in the 600 euro band. Only ' + DATA.meta.count600 + ' of the ' + DATA.meta.destCount + ' destinations from BER get there.';
+    else bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres, outside the EU, it is in the 600 euro band. Only ' + DATA.meta.count600 + ' of the ' + DATA.meta.destCount + ' destinations in this list get there.';
 
     if (!delayPick) {
       outEl.innerHTML = '<h3>BER to ' + chosen.n + '</h3><p>' + bandWhy + ' ' + euLine + '</p>'
-        + '<p>Now say how late you actually landed. Nothing is owed until the arrival delay passes three hours.</p>';
+        + '<p>Now say how late you arrived at your final destination. Delay compensation starts at an arrival delay of three hours.</p>';
       return;
     }
     var p = payout();
@@ -303,7 +303,7 @@
       + '<p>That is per person on the booking, children included, and it is separate from any refund of the ticket.</p>';
     if (delayPick === 'three' && chosen.b === 600) {
       warnEl.classList.remove('fc-hide');
-      warnEl.textContent = 'Halved on purpose: if the airline cancelled and rebooked you onto another flight, a long haul arrival that is only three to four hours late can be cut by 50 per cent, from 600 to 300 euro. If nobody rebooked you and the same flight simply landed late, argue for the full 600.';
+      warnEl.textContent = 'The airline may reduce 600 to 300 euro even on your original flight. ' + (newRules ? 'For flights from 23 October 2027, this applies to delays over three hours and up to four hours. For earlier flights, it applies from three hours to under four hours.' : 'This applies to delays of at least three hours but less than four hours.');
     }
   }
 

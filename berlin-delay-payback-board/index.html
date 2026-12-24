@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Delay Payback Board</title>
-<meta name="description" content="A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120, but nothing under 4 euros is ever paid out. Drag the delay, add each bad journey, and watch the running total cross the floor." />
+<meta name="description" content="A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120, but DB does not pay rail compensation under 4 euros. Check each single ticket separately or add delays from the same travel card period." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFE600'/%3E%3Cpath d='M32 22v11l7 5' stroke='%23123D18' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,7 +98,7 @@
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
   <h1>Berlin Delay Payback Board</h1>
-  <p class="lede">A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120, and a late U-Bahn pays nothing at all in money. Underneath both sits a four euro floor that quietly cancels most small claims. Set the journey, drag the delay, then add each bad trip and watch where the running total lands against that floor.</p>
+  <p class="lede">A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120. The four euro minimum applies to rail compensation, not to the BVG guarantee. Set the delay and add each journey. The €4 minimum applies separately to each single ticket or travel card period.</p>
 
   <div class="loadstate" id="loadstate" role="status" aria-live="polite">
     <p id="loadmessage">Loading the payout rules…</p>
@@ -128,13 +128,13 @@
         </div>
         <span class="state" id="delaystate"></span>
       </div>
-      <input type="range" id="delay" min="0" max="240" step="5" value="70" aria-label="Delay at the destination station in minutes" disabled />
+      <input type="range" id="delay" min="0" max="240" step="1" value="70" aria-label="Delay at the destination station in minutes" disabled />
       <div class="ticks"><span>0</span><span>60</span><span>120</span><span>180</span><span>240</span></div>
     </div>
   </div>
 
   <div class="stage" id="stage" hidden>
-    <canvas id="board" width="1400" height="900" role="img" aria-label="Two charts: the payout curve against delay in minutes for the selected ticket, and the running total of every journey added so far measured against the four euro payout floor"></canvas>
+    <canvas id="board" width="1400" height="900" role="img" aria-label="Two charts show the amount for one delay and the total for the selected ticket type. The €4 minimum applies separately to each single rail ticket or travel card period."></canvas>
   </div>
 
   <div class="addbar">
@@ -172,6 +172,7 @@
   var K = 1; // canvas type scale, so a 360px phone is not drawn at desktop sizes
   var modeId = 'single';
   var cases = [];
+  var casesByMode = { single: cases };
   var seq = 0;
 
   function mode(id) {
@@ -192,15 +193,21 @@
       if (minutes < s.fromMin) continue;
       best = m.kind === 'percentage' ? fare * s.share : s.amount;
     }
-    return best;
+    best = cents(best);
+    return m.kind === 'percentage' && best < DATA.payoutFloorEur ? 0 : best;
   }
   /** A free BVG ticket is an entitlement but not money, so it is counted apart. */
   function freeTicket(m, minutes) { return m.kind === 'ticket' && minutes > 20 ? 1 : 0; }
 
+  function shortCardDelay(c) {
+    return mode(c.modeId).kind === 'flat' && c.minutes >= 20 && c.minutes < 60;
+  }
+
   function totals() {
     var cash = cents(cases.reduce(function (a, c) { return a + cents(c.amount); }, 0));
     var tickets = cases.reduce(function (a, c) { return a + c.tickets; }, 0);
-    return { cash: cash, tickets: tickets, sum: cash };
+    var shortDelays = cases.filter(shortCardDelay).length;
+    return { cash: cash, tickets: tickets, sum: cash, shortDelays: shortDelays };
   }
 
   function currentCase() {
@@ -307,7 +314,7 @@
     ctx.fillStyle = '#123D18'; ctx.font = ft('800', 12);
     var right = mx > x + w * 0.66;
     ctx.textAlign = right ? 'right' : 'left';
-    var lab = m.kind === 'ticket' ? (cur.tickets ? 'free ticket' : 'nothing owed') : eur(cur.amount);
+    var lab = m.kind === 'ticket' ? (cur.tickets ? 'free ticket' : 'nothing owed') : shortCardDelay(cur) ? 'can count together' : eur(cur.amount);
     var labY = my < y + 30 * K ? my + 24 * K : my - 13 * K;
     ctx.fillText(lab, mx + (right ? -13 : 13) * K, labY);
 
@@ -315,22 +322,27 @@
     ctx.fillText('delay at your destination, minutes', x + w / 2, y + h + 17 * K);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#123D18'; ctx.font = ft('800', 12.5);
-    ctx.fillText('What this one journey pays', x, y - 9 * K);
+    ctx.fillText(m.kind === 'flat' ? 'Amount for one delay before the minimum and cap' : 'What this one journey pays', x, y - 9 * K);
   }
 
   function drawLadder(ctx, x, y, w, h) {
     var t = totals();
+    if (mode().kind === 'ticket') {
+      ctx.fillStyle = '#123D18'; ctx.font = ft('800', 12.5); ctx.textAlign = 'left';
+      ctx.fillText('Possible BVG tickets: ' + t.tickets, x, y + 11 * K);
+      return;
+    }
     var floor = DATA.payoutFloorEur;
     var scaleMax = Math.max(t.cash * 1.15, floor * 2.2, 1);
     var px = function (v) { return x + (v / scaleMax) * w; };
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#123D18'; ctx.font = ft('800', 12.5);
-    ctx.fillText('Running total on this claim', x, y + 11 * K);
+    ctx.fillText(mode().kind === 'percentage' ? 'Total after the minimum per ticket' : 'Travel card estimate before the cap', x, y + 11 * K);
 
     ctx.font = ft('700', 24, true);
     ctx.fillStyle = t.cash >= floor ? '#1B5E20' : '#8d8d8d';
-    ctx.fillText(eur(t.cash), x, y + 41 * K);
+    ctx.fillText(t.shortDelays ? eur(t.cash) + ' + shorter delays' : eur(t.cash), x, y + 41 * K);
 
     if (t.tickets) {
       ctx.font = ft('700', 12); ctx.fillStyle = '#B87400'; ctx.textAlign = 'right';
@@ -355,6 +367,7 @@
       ctx.beginPath(); ctx.moveTo(x1, barY + 1); ctx.lineTo(x1, barY + barH - 1); ctx.stroke();
     }
 
+    if (mode().kind === 'percentage') return;
     var fx = px(floor);
     ctx.strokeStyle = t.cash >= floor ? '#7CB342' : '#E63946'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(fx, barY - 7); ctx.lineTo(fx, barY + barH + 7); ctx.stroke();
@@ -388,20 +401,21 @@
 
     var cur = currentCase();
     if (m.kind === 'ticket') {
-      delayState.textContent = cur.tickets ? 'free ticket' : 'nothing owed';
+      delayState.textContent = cur.tickets ? 'possible free ticket' : 'nothing owed';
       delayState.style.color = cur.tickets ? '#B87400' : '#8d8d8d';
     } else {
-      delayState.textContent = cur.amount > 0 ? eur(cur.amount) : 'nothing owed';
+      delayState.textContent = shortCardDelay(cur) ? 'can count together' : cur.amount > 0 ? eur(cur.amount) : 'nothing owed';
       delayState.style.color = cur.amount > 0 ? '#1B5E20' : '#8d8d8d';
     }
-    addNote.textContent = cases.length
-      ? cases.length + ' journey' + (cases.length > 1 ? 's' : '') + ' on this claim'
-      : 'Add every delayed journey, then read the total.';
+    addNote.textContent = m.kind === 'flat'
+      ? 'Use one card period at a time. Remove these journeys before starting another.'
+      : m.kind === 'percentage' ? 'The €4 minimum applies to each ticket separately.'
+      : 'Only add journeys entirely on BVG services where BVG caused the delay.';
   }
 
   function renderCases() {
     if (!cases.length) {
-      casesEl.innerHTML = '<p class="empty">No journeys added yet. Set a delay above and press <b>Add this journey</b>. Bundling several small delays into one claim is the only way a travel card ever clears the four euro floor.</p>';
+      casesEl.innerHTML = '<p class="empty">No journeys added yet. Set a delay above and press <b>Add this journey</b>. One qualifying delay on a second-class long-distance travel card pays 5 euros, enough to clear the four euro floor.</p>';
       return;
     }
     var html = '';
@@ -409,7 +423,7 @@
       var c = cases[i];
       var meta = c.minutes + ' min late';
       if (c.fare) meta += ' on a ' + eur(c.fare) + ' fare';
-      var amt = c.tickets ? '1 ticket' : eur(c.amount);
+      var amt = c.tickets ? '1 ticket' : shortCardDelay(c) ? 'Can count together' : mode(c.modeId).kind === 'ticket' ? 'No ticket' : eur(c.amount);
       html += '<div class="case' + (c.amount > 0 || c.tickets ? ' paid' : '') + '">'
         + '<span class="cmain"><span class="cname">' + c.label + '</span>'
         + '<span class="cmeta">' + meta + '</span></span>'
@@ -427,39 +441,30 @@
     var floor = DATA.payoutFloorEur;
     var head, sub, body, callout;
 
-    if (!cases.length) {
-      head = cur.amount > 0 ? 'This journey is worth ' + eur(cur.amount)
-        : (cur.tickets ? 'This journey is worth one free ticket' : 'This journey is worth nothing');
-      sub = m.label + ', ' + cur.minutes + ' minutes late at the destination';
-      body = m.kind === 'ticket'
-        ? 'BVG pays in tickets, never in euros. The clause worth remembering is the night one: between 23:00 and 05:00 a taxi you had to take because of the delay is reimbursed up to 25 euros, and the certificate has to reach BVG within 14 days.'
-        : (cur.minutes >= 20 && cur.minutes < 60
-          ? 'Below 60 minutes nothing is owed, but you are already past the 20 minute mark, which releases a saver fare from its booked train. Stop waiting and take the next departure that works.'
-          : (cur.amount > 0
-            ? 'Add it to the claim below. The total on a claim has to reach ' + eur(floor) + ' before anything is paid out, so bundle every bad journey you had.'
-            : 'Nothing is owed at this delay. Drag past 60 minutes to see the first threshold.'));
+    var amount = cases.length ? t.cash : cents(cur.amount);
+    sub = cases.length ? cases.length + ' journey' + (cases.length > 1 ? 's' : '') + ' added' : m.label + ', ' + cur.minutes + ' minutes late at the destination';
+    if (m.kind === 'ticket') {
+      var count = cases.length ? t.tickets : cur.tickets;
+      head = count ? 'Possible free BVG tickets: ' + count : 'No free ticket at this delay';
+      body = 'The four euro rail minimum does not apply to BVG.';
       callout = m.note;
-    } else if (t.cash >= floor) {
-      head = 'Worth filing: ' + eur(t.cash);
-      sub = cases.length + ' journey' + (cases.length > 1 ? 's' : '') + ' bundled into one claim';
-      body = 'This clears the ' + eur(floor) + ' payout floor, so the claim will actually pay. Ask for the bank transfer instead of the travel voucher, and file within three months of the journey.';
-      callout = 'Get the delay confirmed while you are still in the station: a stamped Fahrgastrechte form, or the train number with the scheduled and real arrival times.';
+    } else if (m.kind === 'flat') {
+      var shortCount = cases.length ? t.shortDelays : (shortCardDelay(cur) ? 1 : 0);
+      head = shortCount ? 'Delays of 60 minutes or more: ' + eur(amount) : 'Estimate before the cap: ' + eur(amount);
+      body = 'DB pays from ' + eur(floor) + '. Repeated delays of at least 20 minutes can count together on the same eligible travel card during its validity period.';
+      if (shortCount) body += ' The euro estimate excludes ' + shortCount + ' shorter delay' + (shortCount === 1 ? '' : 's') + '. Include these when you file.';
+      callout = m.note + ' ' + m.capNote;
     } else {
-      head = 'Not yet: ' + eur(t.cash);
-      sub = 'Short of the ' + eur(floor) + ' payout floor by ' + eur(floor - t.cash);
-      body = 'Nothing under ' + eur(floor) + ' is ever paid out. Add any other delayed journeys from the same trip, or from the same travel card period, and submit them together.';
-      callout = 'This is exactly why a delayed S-Bahn or a short regional hop inside Berlin is not worth a form on its own.';
-    }
-    if (t.tickets) {
-      body += ' The ' + t.tickets + ' free BVG ticket' + (t.tickets > 1 ? 's' : '') + ' sit' + (t.tickets > 1 ? '' : 's') + ' outside this total and go' + (t.tickets > 1 ? '' : 'es') + ' to BVG on their own certificate.';
+      head = 'Estimated payout: ' + eur(amount >= floor ? amount : 0);
+      body = 'DB applies the ' + eur(floor) + ' minimum to each single ticket separately. DB allows twelve months to file. Some international operators allow only three months.';
+      callout = m.note;
+      if (!cases.length && cur.minutes >= 20 && cur.minutes < 60) callout = 'An expected delay of 20 minutes releases a domestic saver fare from its booked train. For international journeys, the delay must be at least 60 minutes.';
     }
 
     verdictEl.innerHTML = '<div class="verdict"><h2>' + head + '</h2><p class="vsub">' + sub + '</p>'
       + '<div class="facts">'
-      + '<span class="fact">Thresholds <b>60 / 120 min</b></span>'
-      + '<span class="fact">Payout floor <b>' + eur(floor) + '</b></span>'
-      + '<span class="fact">Ticket released at <b>20 min</b></span>'
-      + '<span class="fact">Full refund at <b>60 min</b></span>'
+      + (m.kind === 'ticket' ? '<span class="fact">BVG delay <b>over 20 min</b></span><span class="fact">Claim within <b>14 days</b></span>' : '<span class="fact">Single delay <b>' + (m.kind === 'flat' ? '60 min' : '60 / 120 min') + '</b></span><span class="fact">Payout floor <b>' + eur(floor) + '</b></span>')
+      + (m.kind === 'percentage' ? '<span class="fact">Saver fare release: expected delay <b>20 min domestic, 60 min international</b></span><span class="fact">Full refund at <b>60 min expected</b> if you do not start or return to your starting station</span>' : '')
       + '</div><p>' + body + '</p><p class="callout">' + callout + '</p></div>';
   }
 
@@ -490,6 +495,7 @@
   modesEl.addEventListener('click', function (e) {
     var b = e.target.closest('.md'); if (!b) return;
     modeId = b.dataset.id;
+    cases = casesByMode[modeId] || (casesByMode[modeId] = []);
     [].forEach.call(modesEl.querySelectorAll('.md'), function (x) {
       x.setAttribute('aria-pressed', String(x.dataset.id === modeId));
     });

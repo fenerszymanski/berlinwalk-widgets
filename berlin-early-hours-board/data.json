@@ -19,7 +19,7 @@
         "type": "firstTrain",
         "weekdayMinutes": 245
       },
-      "note": "U2, U5 and U8 start again around 04:05 on weekday mornings. On Saturday and Sunday mornings they never stopped.",
+      "note": "U-Bahn trains usually start running again just after 04:00 on weekdays. They run all night into Saturdays, Sundays and public holidays.",
       "short": "First U-Bahn of the day"
     },
     {
@@ -105,7 +105,7 @@
           360,
           360,
           360,
-          360,
+          390,
           420,
           420,
           450
@@ -138,7 +138,7 @@
       "open": {
         "type": "weekday",
         "byWeekday": [
-          600,
+          420,
           420,
           420,
           420,
@@ -146,10 +146,9 @@
           420,
           420
         ],
-        "seasonUntil": "2026-09-11",
-        "seasonLabel": "Summer pool. The 2026 season ends on 11 September."
+        "seasonLabel": "The 2026 summer season has ended."
       },
-      "note": "An outdoor 50 metre pool that opens at 07:00 six days a week. Everyone aged 14 and over needs an original photo ID at the gate.",
+      "note": "An outdoor 50 metre pool with a summer timetable. Everyone aged 14 and over needs an original photo ID at the gate.",
       "short": "Sommerbad Humboldthain"
     },
     {
@@ -167,11 +166,11 @@
           480,
           480,
           480,
-          480,
-          480
+          600,
+          600
         ]
       },
-      "note": "The walk-up registration hut near the Reichstag opens at 08:00. The dome itself needs a slot booked in advance.",
+      "note": "The walk-up registration hut near the Reichstag opens at 08:00 on weekdays and 10:00 at weekends. The dome itself needs a slot booked in advance.",
       "short": "Reichstag service point"
     },
     {
@@ -193,7 +192,7 @@
           720
         ]
       },
-      "note": "Opens at 09:00 from Monday to Saturday. On Sunday the building belongs to services until 12:00.",
+      "note": "Normally opens at 09:00 from Monday to Saturday. On Sunday the building belongs to services until 12:00.",
       "short": "Berliner Dom"
     },
     {
@@ -206,16 +205,16 @@
       "open": {
         "type": "weekday",
         "byWeekday": [
-          540,
-          540,
-          540,
-          540,
-          540,
-          540,
-          540
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
         ]
       },
-      "note": "First lift at 09:00. The 09:00 to 10:00 slots are the quietest hour the deck gets all day.",
+      "note": "The viewing deck opens at 10:00.",
       "short": "TV Tower deck"
     },
     {
@@ -281,7 +280,7 @@
           600
         ]
       },
-      "note": "Altes Museum, Neues Museum, Alte Nationalgalerie and the James-Simon-Galerie all open at 10:00 and all close on Mondays.",
+      "note": "Altes Museum, Neues Museum, Alte Nationalgalerie and the James-Simon-Galerie normally open at 10:00 and close on Mondays.",
       "short": "Museum Island"
     }
   ]

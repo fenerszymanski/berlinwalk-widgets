@@ -569,14 +569,19 @@
       var root = document.getElementById('bw-family-planner');
       if (!root) return;
 
+      var today = new Date();
+      var berlinDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'long' }).format(today);
+      var berlinDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(today);
+      var museumClosed = ['24/12/2026', '25/12/2026', '31/12/2026'].indexOf(berlinDate) !== -1;
       var state = {
         age: 'school',
         goal: 'dinosaurs',
         weather: 'dry',
         base: 'mitte',
-        day: 'normal',
+        day: berlinDay === 'Monday' ? 'monday' : berlinDay === 'Sunday' ? 'sunday' : 'normal',
         pace: 'easy'
       };
+      root.querySelector('#bw-day').value = state.day;
 
       var ageProfiles = {
         little: {
@@ -595,7 +600,7 @@
           title: 'Bigger sights, stronger story',
           summary: 'For teens, connect the day to a theme: Cold War borders, animals, street life, museums or a historic centre walk.',
           breakRule: 'Teens can handle a fuller day, but food still needs to happen before the next serious museum or history stop.',
-          stop: 'After block 4'
+          stop: 'After block 3 for an easy day or block 4 for a full day'
         }
       };
 
@@ -635,11 +640,11 @@
       var goals = {
         dinosaurs: {
           label: 'Museum day',
-          anchor: 'Museum fur Naturkunde',
+          anchor: 'Museum fur Naturkunde (closed on 24, 25 and 31 December 2026)',
           map: 'Museum fur Naturkunde Berlin',
           indoor: true,
           reason: 'Start with dinosaurs, minerals and a clear indoor win before the day becomes crowded.',
-          second: 'If everyone is still fresh, add a small Museum Island or Humboldt Forum layer, not another heavy museum.'
+          second: 'If everyone is still fresh, add a short Museum Island walk or a visit to Humboldt Forum, not another heavy museum. Humboldt Forum exhibitions are normally closed on Tuesdays and are closed on 24 December 2026.'
         },
         animals: {
           label: 'Animal day',
@@ -680,16 +685,19 @@
       function chooseAnchor() {
         var base = bases[state.base];
         var goal = goals[state.goal];
-        if (state.goal === 'parks') {
+        if ((state.day === 'monday' || museumClosed) && (state.goal === 'dinosaurs' || (state.goal === 'parks' && state.weather === 'rain'))) {
+          return { title: 'DDR Museum', map: 'DDR Museum Berlin', text: museumClosed ? 'Museum fur Naturkunde is closed today. Check the DDR Museum opening hours before you go.' : 'Museum fur Naturkunde normally closes on Mondays. Try the DDR Museum instead.' };
+        }
+        if (state.goal === 'parks' && state.weather !== 'rain') {
           if (state.base === 'west') return { title: 'Tiergarten edge and playground time', map: 'Tiergarten Berlin playground', text: goal.reason };
           if (state.base === 'east') return { title: 'Mauerpark or Volkspark Friedrichshain', map: 'Volkspark Friedrichshain playground', text: goal.reason };
           return { title: 'Monbijoupark or James-Simon-Park', map: 'Monbijoupark Berlin', text: goal.reason };
         }
         if (state.weather === 'rain' && state.goal === 'history') {
-          return { title: 'Humboldt Forum or DDR Museum', map: 'Humboldt Forum Berlin', text: 'Keep the history layer indoors and near the historic centre. Choose one indoor stop, not three.' };
+          return { title: 'DDR Museum', map: 'DDR Museum Berlin', text: 'Keep the history layer indoors and near the historic centre. Choose one indoor stop, not three.' };
         }
         if (state.weather === 'rain' && state.goal === 'parks') {
-          return { title: 'Museum fur Naturkunde', map: 'Museum fur Naturkunde Berlin', text: 'Rain changes the park plan. Use a strong indoor anchor, then add a cafe or hotel reset.' };
+          return { title: goals.dinosaurs.anchor, map: goals.dinosaurs.map, text: 'Rain changes the park plan. Use a strong indoor anchor, then add a cafe or hotel reset.' };
         }
         return { title: goal.anchor, map: goal.map, text: goal.reason + ' ' + base.label + ' is your starting logic.' };
       }
@@ -704,7 +712,7 @@
           steps = [
             ['09:30', state.goal === 'history' || state.goal === 'parks' ? anchor.title : 'Outdoor sights before heat peaks', state.goal === 'history' || state.goal === 'parks' ? anchor.text : 'Do the simple outside layer early, then move the serious attraction away from the hottest hour.', anchor.map],
             ['11:30', 'Water, shade and lunch', base.lunch + '. Choose shade and toilets over crossing town hungry.', base.lunchMap],
-            ['13:00', goal.indoor ? anchor.title : 'Indoor reset', goal.indoor ? goal.reason : 'Use a museum, Aquarium or hotel pause while the city is hottest.', anchor.map],
+            ['13:00', goal.indoor ? anchor.title : 'Indoor reset', goal.indoor ? anchor.text : 'Use a museum, Aquarium or hotel pause while the city is hottest.', goal.indoor ? anchor.map : 'Museums near ' + base.label + ' Berlin'],
             ['16:30', 'Optional evening block', 'Return to ' + base.breakSpot + ' or add a small landmark only if everyone has recovered.', base.breakMap]
           ];
         } else if (state.weather === 'rain') {
@@ -712,14 +720,14 @@
             ['10:00', anchor.title, anchor.text, anchor.map],
             ['12:15', 'Lunch without a long transfer', base.lunch + '. Wet jackets and hungry kids make every transfer feel longer.', base.lunchMap],
             ['13:30', 'Second indoor choice or cafe reset', goal.second + ' If the first stop was enough, this is where you stop.', 'Berlin family cafe near ' + base.label],
-            ['15:30', 'Short covered or transit-light finish', 'Use a short landmark, bookshop, department store or hotel reset. Rainy family days are won by stopping early.', base.finalMap]
+            ['15:30', 'Short covered or transit-light finish', state.day === 'sunday' ? 'Visit a landmark briefly or take a hotel break. Most shops are closed. Rainy family days are won by stopping early.' : 'Visit a landmark, bookshop or department store briefly or take a hotel break. Most shops are closed on public holidays and close by 14:00 on 24 December. Rainy family days are won by stopping early.', base.finalMap]
           ];
         } else {
           steps = [
             ['10:00', anchor.title, anchor.text, anchor.map],
             ['12:15', 'Lunch before the crash', base.lunch + '. Do not wait until everyone is already angry.', base.lunchMap],
             ['13:30', base.breakSpot, 'Treat this as a real planning block, not a backup. A movement break can save the afternoon.', base.breakMap],
-            ['15:00', goal.second, 'Keep this block short. If you join a 2.5-hour walking tour on the same day, keep the rest lighter.', base.finalMap]
+            ['15:00', goal.second, 'Keep this block short. If you join a 2.5-hour walking tour on the same day, keep the rest lighter.', state.goal === 'dinosaurs' ? 'Museum Island Berlin' : state.goal === 'animals' ? 'Tiergarten Berlin' : state.goal === 'history' ? 'Alexanderplatz World Clock Berlin' : base.finalMap]
           ];
         }
 
@@ -781,7 +789,7 @@
         var base = bases[state.base];
         var goal = goals[state.goal];
         var steps = planSteps();
-        var transit = base.transit[state.goal];
+        var transit = base.transit[state.goal === 'parks' && state.weather === 'rain' ? 'dinosaurs' : state.goal];
 
         root.querySelector('#bw-pill').textContent = (state.pace === 'full' ? 'Full' : 'Easy') + ' ' + goal.label;
         root.querySelector('#bw-plan-title').textContent = profile.title;
@@ -813,6 +821,7 @@
 
       root.querySelectorAll('select').forEach(function (select) {
         select.addEventListener('change', function () {
+          if (select.id === 'bw-day') museumClosed = false;
           state[select.id.replace('bw-', '')] = select.value;
           render();
         });

@@ -137,7 +137,7 @@
      mins = realistic time on site, used for circle size
      band = free | paid | tour                                        */
   var SITES = [
-    { n:1, name:"Site of the Führerbunker", where:"In den Ministergärten · U Mohrenstraße",
+    { n:1, name:"Site of the Führerbunker", where:"In den Ministergärten · U Anton-Wilhelm-Amo-Straße",
       x:2, y:12, mins:10, band:"free", cost:"Free",
       was:"The concrete bunker complex where the Nazi leadership spent the last weeks of the war, under the garden of the old Reich Chancellery.",
       now:"A residents' car park behind apartment blocks. Nothing of the bunker is visible and nothing is marked on the ground. There is one information board, put up on 8 June 2006 by Berliner Unterwelten, in German and English, with a plan of the rooms.",
@@ -150,25 +150,25 @@
       verdict:"Worth the two-minute stop, but only if you know to look down. People walk over the glass all day without seeing it, and there is almost no explanation on the square itself." },
 
     { n:3, name:"Memorial to the Murdered Jews of Europe", where:"Cora-Berliner-Straße · S+U Brandenburger Tor",
-      x:5, y:92, mins:75, band:"free", cost:"Free · Information Centre closed Mondays",
+      x:5, y:92, mins:75, band:"free", cost:"Free · Information Centre normally closed Mondays and closed 24 to 26 December" + (new Date() < new Date('2026-12-29T00:00:00+01:00') ? ". Open 28 December 2026, 10:00 to 18:00" : ""),
       was:"Nothing. This ground was cleared border strip; the memorial is deliberately built on an absence rather than on a historical site.",
-      now:"2,711 concrete stelae, open day and night. Underneath, the free Information Centre, open Tuesday to Sunday 10:00 to 18:00, gives the names, the families and the scale. Last entry is 45 minutes before closing.",
+      now:"2,711 concrete stelae, open day and night. Underneath, the free Information Centre gives the names, the families and the scale. It normally opens Tuesday to Sunday 10:00 to 18:00. It closes at 16:00 on 31 December and opens at 12:00 on 1 January. Last entry is 45 minutes before closing.",
       verdict:"Do not treat the stelae as the visit. The field takes ten minutes and the exhibition underneath takes an hour, and the hour is the part that stays with you." },
 
     { n:4, name:"Topography of Terror", where:"Niederkirchnerstraße 8 · S+U Potsdamer Platz",
-      x:40, y:100, mins:90, band:"free", cost:"Free · daily 10:00 to 20:00",
+      x:40, y:100, mins:90, band:"free", cost:"Free · 10:00 to 20:00 except 24 and 31 December and 1 January",
       was:"The headquarters of the Gestapo, the SS leadership and the Reich Security Main Office stood along this street. The buildings were bombed, then cleared away entirely.",
       now:"An excavated line of cellar walls, roughly 200 metres of the outer Berlin Wall above them, an open-air exhibition along the trench and a free documentation centre indoors. It is the fullest, plainest account of the machinery of the regime anywhere in the city.",
       verdict:"If you only have time for one site on this list, make it this one. Free, central, open late, and it explains everything the other ten sites assume you already know." },
 
-    { n:5, name:"Former Reich Aviation Ministry", where:"Wilhelmstraße 97 · U Mohrenstraße",
+    { n:5, name:"Former Reich Aviation Ministry", where:"Wilhelmstraße 97 · U Anton-Wilhelm-Amo-Straße",
       x:96, y:18, mins:15, band:"free", cost:"Free · exterior only",
       was:"Built 1935 to 1936 for Hermann Göring's air ministry by Ernst Sagebiel, the architect of the Tempelhof terminal. About 2,000 rooms, finished in eighteen months.",
       now:"Completely intact and in daily use as the Federal Ministry of Finance. You can only walk the outside. On the Leipziger Straße side there is Max Lingner's 1953 ceramic mural of happy workers building the socialist republic, and sunk into the pavement in front of it, Wolfgang Rüppel's glass memorial photograph of the workers who rose against that republic on 17 June 1953.",
       verdict:"The most complete Nazi building in central Berlin, and almost nobody stops. Give it ten minutes on your way between Potsdamer Platz and Gendarmenmarkt and read the pavement." },
 
     { n:6, name:"German Resistance Memorial Center", where:"Stauffenbergstraße 13-14 · U Kurfürstenstraße",
-      x:86, y:84, mins:75, band:"free", cost:"Free · Mon to Fri 09:00 to 18:00, weekends 10:00 to 18:00",
+      x:86, y:84, mins:75, band:"free", cost:"Free · Mon to Fri 09:00 to 18:00, weekends and public holidays 10:00 to 18:00. Closed 24 to 26 December, 31 December and 1 January",
       was:"The Bendlerblock, army headquarters, and the courtyard where Claus von Stauffenberg and three others were shot on the night of 20 July 1944 after the failed coup.",
       now:"The original building and the original courtyard, plus a large free permanent exhibition on the whole range of German resistance, not only the officers' plot.",
       verdict:"The most underrated site in Berlin. It is ten minutes from Potsdamer Platz, it costs nothing, and it is the one place on this list that is about people who said no." },
@@ -177,30 +177,30 @@
       x:80, y:40, mins:30, band:"free", cost:"Free, open at all hours",
       was:"The goods platform at Grunewald from which more than fifty thousand Berlin Jews were deported between 1941 and 1945.",
       now:"The real platform, with the track still in place and trees now growing between the rails. 186 cast-steel plates run along both edges, each carrying one transport: the date, the number of people, the destination. There is no exhibition and almost no text beyond the plates.",
-      verdict:"Twenty-five minutes out from Zoologischer Garten on the S7 and worth every one of them, but read about the deportations first. The memorial explains nothing and is not trying to." },
+      verdict:"About nine minutes from Zoologischer Garten on the S7 and worth every one of them, but read about the deportations first. The memorial explains nothing and is not trying to." },
 
     { n:8, name:"House of the Wannsee Conference", where:"Am Großen Wannsee 56-58 · S1/S7 Wannsee then bus 114",
-      x:92, y:95, mins:120, band:"free", cost:"Free · daily 10:00 to 18:00",
+      x:92, y:95, mins:120, band:"free", cost:"Free · 10:00 to 18:00. Closed 24 December to 4 January, 8 March, Good Friday, 1 May, Ascension Day and 3 October",
       was:"The lakeside villa where, on 20 January 1942, fifteen senior officials coordinated the machinery of the murder of Europe's Jews over breakfast.",
       now:"The house itself, intact, with a free permanent exhibition through its actual rooms, including the room where they sat, and the garden running down to the lake.",
       verdict:"Allow half a day including travel: S1 or S7 to Wannsee, then bus 114 to the stop named after the house, about 45 minutes each way in zone AB. Do not put anything else in that afternoon." },
 
     { n:9, name:"Olympiastadion", where:"Olympischer Platz 3 · U2 Olympia-Stadion",
-      x:94, y:55, mins:90, band:"paid", cost:"€11 adult, self-guided",
+      x:94, y:55, mins:90, band:"paid", cost:new Date() >= new Date('2027-01-01T00:00:00+01:00') ? "Adult self-guided visit · Check the new price with the visitor centre" : "€11 adult, self-guided until 31 December 2026. New prices from 1 January 2027",
       was:"The 1936 Olympic stadium, the regime's most successful piece of international presentation.",
       now:"Structurally the same building, still a working stadium. The self-guided ticket gets you the exterior areas and the stands, with boards along the way; the interior rooms need a guided tour. The visitor centre closes on Hertha home-match days and other big events.",
       verdict:"Go for the scale, which photographs do not carry, and check the event calendar before you travel out. If you want the 1936 politics explained rather than summarised on a board, book the guided tour instead." },
 
     { n:10, name:"Tempelhof Airport building", where:"Platz der Luftbrücke · U6 Platz der Luftbrücke",
-      x:90, y:35, mins:60, band:"tour", cost:"Field free · building by booked tour",
+      x:90, y:35, mins:60, band:"tour", cost:"Field free · main terminal by booked tour · tower by separate ticket",
       was:"Sagebiel's vast 1930s terminal, planned as the gateway of the rebuilt capital, later the airlift airport.",
-      now:"The building is intact and enormous, and from the outside it tells you almost nothing. The airfield behind it is a free public park you can walk straight onto. The interior, including the hangars and the transit corridors, is only reachable on a booked guided tour; English tours run and are released around four weeks ahead through Museumsdienst Berlin.",
+      now:"The building is intact and enormous, and from the outside it tells you almost nothing. The airfield behind it is a free public park you can walk straight onto. The main terminal, including the hangars and the transit corridors, is only reachable on a booked guided tour; English tours run and are released around four weeks ahead through Museumsdienst Berlin. You can visit the THF Tower exhibition and roof terrace without a tour for €5." + (new Date() < new Date('2027-01-07T00:00:00+01:00') ? " The tower is closed through 6 January 2027." : "") + "",
       verdict:"Walking the free field is a good Berlin afternoon but it is not a history visit. If the building is why you came, book the tour before you fly in; on-the-day tickets are usually gone." },
 
     { n:11, name:"Sachsenhausen Memorial", where:"Oranienburg · S1 to Oranienburg",
       x:70, y:98, mins:210, band:"free", cost:"Free · 08:30 to 18:00 in summer",
       was:"A concentration camp from 1936, built as the model camp and the administrative centre of the whole camp system.",
-      now:"The site, the gate, the roll-call ground and a number of original buildings, with several free museum exhibitions across the grounds. Grounds open 08:30 to 18:00 from 31 March to 26 October, 08:30 to 16:30 in winter.",
+      now:"The site, the gate, the roll-call ground and a number of original buildings, with several free museum exhibitions across the grounds. Grounds normally open 08:30 to 18:00 from 31 March to 26 October, 08:30 to 16:30 in winter." + (new Date() < new Date('2027-01-02T00:00:00+01:00') ? " Closed 24 December 2026 and 1 January 2027. Open 09:30 to 15:30 on 25 December and 09:30 to 15:00 on 26 and 31 December 2026." : ""),
       verdict:"A full half-day and emotionally the heaviest thing on this list. S1 to Oranienburg is about 45 minutes from Friedrichstraße, or 25 minutes on the RE5 from Hauptbahnhof, then 20 minutes on foot or the 804 bus. Do not schedule anything after it." }
   ];
 

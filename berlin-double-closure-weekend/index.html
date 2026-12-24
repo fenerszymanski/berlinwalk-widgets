@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Double Closure Weekend | BerlinWalk</title>
-  <meta name="description" content="A reversible weekend-commitment board for a Pyronale ticket, accommodation area and next-day pressure, built only from confirmed 2026 event facts.">
+  <meta name="description" content="A reversible weekend-commitment board for a Pyronale ticket, accommodation area and next-day pressure, based on the confirmed 2027 event dates.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
@@ -100,15 +100,15 @@
   <main id="bw-pyronale-board">
     <section class="shell" aria-labelledby="pyronale-title">
       <header>
-        <p class="eyebrow">Pyronale Berlin · Friday 25 and Saturday 26 September</p>
+        <p class="eyebrow">Pyronale Berlin · Friday 24 and Saturday 25 September 2027</p>
         <h1 id="pyronale-title">Make one event night fit the rest of the weekend.</h1>
         <p class="lede">Set and change three commitments below. The board does not predict an exit time, a transit route or a fixed Sunday outcome.</p>
       </header>
       <div class="fact-ribbon" aria-label="Confirmed event facts">
-        <div class="fact"><b>25 / 26 Sep</b><span>Two event nights</span></div>
+        <div class="fact"><b>24 / 25 Sep 2027</b><span>Two event nights</span></div>
         <div class="fact"><b>Maifeld</b><span>At Olympiastadion Berlin</span></div>
-        <div class="fact"><b>South Gate</b><span>Only general entry point</span></div>
-        <div class="fact"><b>21:00</b><span>First named team in current programme</span></div>
+        <div class="fact"><b>Entry gate</b><span>Check the organiser’s 2027 instructions</span></div>
+        <div class="fact"><b>First team</b><span>Start time not yet announced for 2027</span></div>
       </div>
       <div class="body">
         <p class="intro">The ticket is the fixed part. Accommodation and the next day are where a simple change can protect the rest of your weekend.</p>
@@ -118,8 +118,8 @@
             <h2 id="ticket-title">Pyronale ticket</h2>
             <p>Choose the event night you hold, or keep it open while checking the current programme.</p>
             <div class="choice-list" role="group" aria-label="Choose a Pyronale ticket status">
-              <button class="choice" type="button" data-group="ticket" data-value="friday" aria-pressed="false">Friday 25 September</button>
-              <button class="choice" type="button" data-group="ticket" data-value="saturday" aria-pressed="false">Saturday 26 September</button>
+              <button class="choice" type="button" data-group="ticket" data-value="friday" aria-pressed="false">Friday 24 September 2027</button>
+              <button class="choice" type="button" data-group="ticket" data-value="saturday" aria-pressed="false">Saturday 25 September 2027</button>
               <button class="choice" type="button" data-group="ticket" data-value="open" aria-pressed="false">Still choosing</button>
             </div>
           </section>
@@ -147,7 +147,7 @@
         <section class="board-result" id="board-result" data-state="empty" aria-live="polite" aria-labelledby="board-result-title">
           <p class="result-label">Weekend reading</p>
           <h2 id="board-result-title">Set three commitments to read the trade-off</h2>
-          <p id="board-result-copy">Each choice remains reversible. The event facts stay the same: two nights at the Maifeld, South Gate-only general entry, and a 21:00 first named team in the current programme.</p>
+          <p id="board-result-copy">Each choice remains reversible. Pyronale takes place over two nights at the Maifeld. Check the organiser’s 2027 entry instructions for your gate. The first team’s start time for 2027 has not yet been announced.</p>
           <div class="result-lines" id="result-lines" hidden></div>
         </section>
         <div class="actions"><button class="reset" id="reset-board" type="button" hidden>Clear all three choices</button></div>
@@ -160,7 +160,7 @@
       'use strict';
       var state = { ticket: null, stay: null, next: null };
       var labels = {
-        ticket: { friday: 'Friday 25 September ticket', saturday: 'Saturday 26 September ticket', open: 'Ticket still open' },
+        ticket: { friday: 'Friday 24 September 2027 ticket', saturday: 'Saturday 25 September 2027 ticket', open: 'Ticket still open' },
         stay: { nearby: 'Accommodation near Olympic Park', elsewhere: 'Accommodation elsewhere in Berlin', open: 'Accommodation still open' },
         next: { flexible: 'Flexible next morning', fixed: 'Fixed next-day plan', early: 'Early departure next day' }
       };
@@ -170,6 +170,16 @@
       var resultCopy = document.getElementById('board-result-copy');
       var lines = document.getElementById('result-lines');
       var reset = document.getElementById('reset-board');
+      if (new Date() >= new Date('2027-09-26T00:00:00+02:00')) {
+        document.querySelector('.ledger').hidden = true;
+        document.querySelector('.intro').hidden = true;
+        resultTitle.textContent = 'Pyronale 2027 has ended';
+        resultCopy.textContent = 'The event took place on 24 and 25 September 2027. Check the organiser’s site for the next dates.';
+        return;
+      }
+      if (new Date() >= new Date('2027-09-25T00:00:00+02:00')) {
+        document.querySelector('[data-group="ticket"][data-value="friday"]').disabled = true;
+      }
       function updateButtons() {
         choices.forEach(function (choice) {
           var group = choice.getAttribute('data-group');
@@ -191,12 +201,12 @@
           resultCopy.textContent = 'A fixed or early next-day commitment can make the event night feel tighter. That does not predict a bad outcome; it simply flags the part of the weekend that has least room to move.';
         } else {
           resultTitle.textContent = 'The next morning keeps some room to move';
-          resultCopy.textContent = 'The selected event night can be the weekend’s one fixed evening. Keep the actual ticket, South Gate procedure and live return check separate from this planning board.';
+          resultCopy.textContent = 'The selected event night can be the weekend’s one fixed evening. Check your ticket, entry instructions and return route separately.';
         }
         var guide = [
           'Selected: ' + all[0] + '.',
-          'Selected: ' + all[1] + '. The ticket’s South Gate instruction remains the event entry authority.',
-          'Selected: ' + all[2] + '. Do not treat the 21:00 first-team time as a promised end or home-arrival time.'
+          'Selected: ' + all[1] + '. Check the organiser’s 2027 entry instructions and your ticket for the correct gate.',
+          'Selected: ' + all[2] + '. The first team’s start time does not tell you when the event ends or when you will get home.'
         ];
         lines.innerHTML = guide.map(function (line) { return '<div class="result-line"><span>' + line + '</span></div>'; }).join('');
         lines.hidden = false;
@@ -214,7 +224,7 @@
         updateButtons();
         result.setAttribute('data-state', 'empty');
         resultTitle.textContent = 'Set three commitments to read the trade-off';
-        resultCopy.textContent = 'Each choice remains reversible. The event facts stay the same: two nights at the Maifeld, South Gate-only general entry, and a 21:00 first named team in the current programme.';
+        resultCopy.textContent = 'Each choice remains reversible. Pyronale takes place over two nights at the Maifeld. Check the organiser’s 2027 entry instructions for your gate. The first team’s start time for 2027 has not yet been announced.';
         lines.hidden = true;
         lines.innerHTML = '';
         reset.hidden = true;

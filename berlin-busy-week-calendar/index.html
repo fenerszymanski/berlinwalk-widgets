@@ -73,7 +73,7 @@
   <div class="bw-controls">
     <div class="bw-field">
       <label for="bw-date">Arriving on</label>
-      <input type="date" id="bw-date" min="2026-09-01" max="2027-09-30" value="2026-09-05">
+      <input type="date" id="bw-date" min="2026-09-01" max="2027-09-30">
     </div>
     <div class="bw-field">
       <label for="bw-nights">Staying</label>
@@ -92,9 +92,7 @@
 
   <div class="bw-legend" id="bw-legend"></div>
 
-  <div class="bw-undated">
-    <h2>Recurring, but not dated yet</h2>
-    <p class="intro">These come back every year and they are not on the grid above, because the organisers have not published a 2027 date. If your trip touches one of these months, check the organiser's own site before you book.</p>
+  <div class="bw-undated" hidden>
     <ul id="bw-undated-list"></ul>
   </div>
 
@@ -104,12 +102,15 @@
 <script>
 (function(){
   var DATA = null;
+  function berlinToday(){
+    return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  }
   var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DOW = ['M','T','W','T','F','S','S'];
 
   function key(d){
-    var m = d.getMonth()+1, day = d.getDate();
-    return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;
+    var m = d.getUTCMonth()+1, day = d.getUTCDate();
+    return d.getUTCFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;
   }
   function parse(s){ var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2])); }
   function shift(d, n){ return new Date(d.getTime() + n*86400000); }
@@ -151,6 +152,9 @@
   /* Nearest arrival date within three weeks whose stay misses every level-3 window. */
   function nearestClear(arrival, nights){
     var lo = DATA.meta.range.from, hi = DATA.meta.range.to, off, dir, cand, list;
+    var today = berlinToday();
+    if (today > lo) lo = today;
+    hi = key(shift(parse(hi), -nights));
     for (off = 1; off <= 21; off++){
       for (dir = -1; dir <= 1; dir += 2){
         cand = key(shift(parse(arrival), off*dir));
@@ -181,10 +185,14 @@
     var arrival = document.getElementById('bw-date').value;
     var nights = parseInt(document.getElementById('bw-nights').value, 10);
     var box = document.getElementById('bw-answer');
-    if (!arrival || arrival < DATA.meta.range.from || arrival > DATA.meta.range.to){
+    if (berlinToday() > DATA.meta.range.to){
+      box.innerHTML = '<h2>This calendar has ended</h2><p>I have no event dates after 30 September 2027.</p>';
+      return;
+    }
+    if (!arrival || arrival < DATA.meta.range.from || arrival > DATA.meta.range.to || key(shift(parse(arrival), nights)) > DATA.meta.range.to){
       box.innerHTML = '<h2>Pick a date inside the calendar</h2>'
         + '<p class="sub">'+esc(pretty(DATA.meta.range.from))+' to '+esc(pretty(DATA.meta.range.to))+'</p>'
-        + '<div class="bw-clear">This calendar runs from September 2026 to September 2027. Choose an arrival date inside that range and I will tell you what it lands on.</div>';
+        + '<div class="bw-clear">This calendar runs from 1 September 2026 to 30 September 2027. Choose dates that fit your whole stay inside that range.</div>';
       return;
     }
     var list = hitsFor(arrival, nights);
@@ -193,7 +201,7 @@
       + '<p class="sub">Checking ' + esc(pretty(arrival)) + ' to ' + esc(pretty(last)) + '</p>';
 
     if (!list.length){
-      box.innerHTML = head + '<div class="bw-clear">Nothing on this calendar touches those dates. That is the good version of a Berlin week: normal hotel prices, normal trains, and the museums to yourself on a weekday morning.</div>';
+      box.innerHTML = head + '<div class="bw-clear">Nothing on this calendar touches those dates.</div>';
       return;
     }
 
@@ -214,7 +222,7 @@
         body += '<p class="bw-move">Move your arrival <b>' + n + (n === 1 ? ' day ' : ' days ') + way
           + '</b>, to ' + esc(pretty(alt.date)) + ', and the same stay clears every one of the heavy windows.</p>';
       } else {
-        body += '<p class="bw-move">Nothing within three weeks either side clears the heavy windows, so this is a stretch of the year to book early instead of shift.</p>';
+        body += '<p class="bw-move">No arrival date within three weeks either side clears all the heavy windows and fits the whole stay into the remaining calendar dates.</p>';
       }
     }
     box.innerHTML = head + body;
@@ -291,13 +299,16 @@
     document.getElementById('bw-undated-list').innerHTML = ul;
 
     document.getElementById('bw-foot').textContent =
-      'Dates read from the organisers on ' + DATA.meta.checked + '. ' + DATA.meta.note;
+      DATA.meta.note;
   }
 
   function render(){ drawAnswer(); drawCalendar(); }
 
   fetch('data.json').then(function(r){ return r.json(); }).then(function(j){
     DATA = j;
+    var dateInput = document.getElementById('bw-date');
+    var today = berlinToday();
+    if (today >= DATA.meta.range.from && today <= DATA.meta.range.to) dateInput.value = today;
     drawStatic();
     document.getElementById('bw-date').addEventListener('change', render);
     document.getElementById('bw-date').addEventListener('input', render);

@@ -69,18 +69,18 @@
       <div class="h" id="tw-hint">Drag the marker, or use the arrow keys.</div>
     </div>
     <div class="tw-key">
-      <span><i style="background:#EEF5E4"></i>above freezing</span>
+      <span><i style="background:#EEF5E4"></i>no frost recorded</span>
       <span><i style="background:#FFE600"></i>ground frost only</span>
       <span><i style="background:#5B8FC9"></i>air frost at night</span>
-      <span><i style="background:#1F3A63"></i>ice day, never above zero</span>
+      <span><i style="background:#1F3A63"></i>ice day, maximum below 0°C</span>
     </div>
   </div>
 
   <div class="tw-out">
     <div class="big"><span id="tw-headline">&nbsp;</span></div>
     <div class="tw-cells">
-      <div class="cell"><div class="v" id="tw-v1">&nbsp;</div><div class="k">winters with ground frost before this date</div></div>
-      <div class="cell"><div class="v" id="tw-v2">&nbsp;</div><div class="k">ground frost nights behind you, median winter</div></div>
+      <div class="cell"><div class="v" id="tw-v1">&nbsp;</div><div class="k">winters with frost before this date</div></div>
+      <div class="cell"><div class="v" id="tw-v2">&nbsp;</div><div class="k">frost nights behind you, median winter</div></div>
       <div class="cell"><div class="v" id="tw-v3">&nbsp;</div><div class="k">winters with a full air frost before this date</div></div>
       <div class="cell"><div class="v" id="tw-v4">&nbsp;</div><div class="k">winters with an ice day before this date</div></div>
     </div>
@@ -173,7 +173,7 @@
         nights.push(c);
       }
       nights.sort(function (x, y) { return x - y; });
-      var median = ROWS % 2 ? nights[(ROWS - 1) / 2] : Math.round((nights[ROWS / 2 - 1] + nights[ROWS / 2]) / 2);
+      var median = ROWS % 2 ? nights[(ROWS - 1) / 2] : (nights[ROWS / 2 - 1] + nights[ROWS / 2]) / 2;
       STATS.push({ ground: g, air: a, ice: ic, medianNights: median, worstNights: nights[ROWS - 1] });
     }
   })();
@@ -267,18 +267,18 @@
   function band(idx) {
     var st = STATS[idx];
     if (st.ice > 0) {
-      return 'That is late. In ' + st.ice + ' of these thirty winters Berlin had already had a day that never climbed above zero before this date. Book the swap for the first free slot instead and drive the summer tyres to the garage, not through January.';
+      return 'That is late. In ' + st.ice + ' of these thirty winters Berlin had already had a day when the temperature stayed below 0°C before this date. Book the first free slot. Do not drive to the garage on summer tyres if the road is icy, snowy or slushy.';
     }
     if (st.air >= 8) {
       return 'By this date a real night frost had already arrived in ' + st.air + ' of thirty winters, and that is the kind you can see on the windscreen. If the garage cannot take you this week, take the next slot it offers rather than the one that suits you.';
     }
     if (st.ground >= 20) {
-      return 'The road has usually turned before this date even though the air has not. In ' + st.ground + ' of thirty winters the ground was already freezing, and almost none of those nights looked like winter from a window. This is the week to ring the garage.';
+      return 'In ' + st.ground + ' of thirty winters the station had already recorded frost before this date. That does not tell you if the road was icy. This is the week to ring the garage.';
     }
     if (st.ground >= 8) {
-      return 'You are close to the edge. Ground frost had already happened in ' + st.ground + ' of thirty winters by this date, so this is about as late as I would leave the booking.';
+      return 'You are close to the edge. The station had already recorded frost in ' + st.ground + ' of thirty winters before this date, so this is about as late as I would leave the booking.';
     }
-    return 'Comfortably early. Ground frost had only happened in ' + st.ground + ' of thirty winters by this date, so the tyres are on before the road ever asks for them, and you get a garage slot nobody is fighting over.';
+    return 'Comfortably early. The station had recorded frost in only ' + st.ground + ' of thirty winters before this date. That does not guarantee clear roads, but you get a garage slot nobody is fighting over.';
   }
 
   function render() {
@@ -288,7 +288,7 @@
     draw(idx);
     document.getElementById('tw-date').textContent = dateLabel(idx);
     document.getElementById('tw-headline').textContent =
-      st.ground + ' of the last 30 Berlin winters had already frozen at ground level before ' + dateLabel(idx) + '.';
+      st.ground + ' of the 30 winters from 1995/96 to 2024/25 had frost at Tempelhof before ' + dateLabel(idx) + '.';
     document.getElementById('tw-v1').textContent = st.ground + ' of 30';
     document.getElementById('tw-v2').textContent = st.medianNights + (st.medianNights === 1 ? ' night' : ' nights');
     document.getElementById('tw-v3').textContent = st.air + ' of 30';

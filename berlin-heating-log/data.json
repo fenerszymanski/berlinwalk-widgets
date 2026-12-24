@@ -13,7 +13,7 @@
       "label": "Kitchen",
       "dayFloor": 20,
       "dayCeiling": 22,
-      "note": "Kitchens are held to the same range as living rooms."
+      "note": "The usual temperature range is the same for kitchens and living rooms."
     },
     {
       "id": "bath",
@@ -25,9 +25,9 @@
     {
       "id": "bed",
       "label": "Bedroom",
-      "dayFloor": 20,
-      "dayCeiling": 22,
-      "note": "A bedroom is a living room during the day. Only the night window is different."
+      "dayFloor": 18,
+      "dayCeiling": 18,
+      "note": "Berlin tenant guidance gives 18 C as the usual daytime temperature for a bedroom."
     }
   ],
   "dayWindow": {
@@ -39,8 +39,8 @@
     "high": 18
   },
   "axis": {
-    "minTemp": 12,
-    "maxTemp": 26
+    "minTemp": 0,
+    "maxTemp": 36
   },
   "sample": [
     {

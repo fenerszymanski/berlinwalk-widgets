@@ -173,7 +173,7 @@
     <div class="rbx__ctx">
       <div class="rbx__ctxbox">
         <h4>One loop, back where you started</h4>
-        <p>A full circle is about an hour, so a day ticket (Zone AB, 11.20 euros in 2026) is the honest choice for riding the whole ring. A single ticket is not valid for a round trip.</p>
+        <p>A full circle is about an hour, so a day ticket (Zone AB, €11.50 from 1 January 2027 (€11.20 before)) is the honest choice for riding the whole ring. A single ticket is not valid for a round trip.</p>
         <p>The Ring wraps around the historic core, but it does not go through it. For the old centre I walk on foot, I run a <a href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">walking tour from Alexanderplatz</a>, about 2.5 hours.</p>
       </div>
     </div>
@@ -198,20 +198,20 @@
       blurb: 'The residential edge of Prenzlauer Berg, with fast trams toward the centre. A transfer point, not a sight.' },
     { n: 'Landsberger Allee', side: 'ne', worth: 'skip', lines: 'tram M6 M8',
       blurb: 'The Velodrom arena and a big swimming hall sit beside the station, on a wide socialist-era boulevard. Skip unless you have tickets.' },
-    { n: 'Storkower Straße', side: 'ne', worth: 'skip', lines: 'tram M13',
+    { n: 'Storkower Straße', side: 'ne', worth: 'skip', lines: 'S8 S85',
       blurb: 'Mostly housing and offices. Useful as a change, not a reason to get off.' },
     { n: 'Frankfurter Allee', side: 'ne', worth: 'yes', lines: 'U5',
       blurb: 'Your gateway to <b>Friedrichshain</b>: the monumental Karl-Marx-Allee boulevard, and a walk south to the <b>East Side Gallery</b> stretch of the Wall.' },
-    { n: 'Ostkreuz', side: 'ne', corner: true, worth: 'hub', lines: 'S3 S5 S7 S9 S8 S85 · regional',
+    { n: 'Ostkreuz', side: 'ne', corner: true, worth: 'hub', lines: 'S3 S5 S7 S75 S8 S85 · regional',
       blurb: 'Berlin’s busiest interchange, rebuilt into a cathedral of steel and glass. Change here for the <b>East Side Gallery</b>, the RAW nightlife yard and the rest of Friedrichshain.' },
     { n: 'Treptower Park', side: 'se', worth: 'yes', lines: 'S8 S85 S9',
       blurb: 'Get off for the vast <b>Soviet War Memorial</b> in the park and the green Spree riverside. In summer, boats leave from here toward the centre.' },
     { n: 'Sonnenallee', side: 'se', worth: 'yes', lines: '—',
-      blurb: 'The heart of <b>Neukölln’s Arab quarter</b>, the street sometimes called the Arab Street. Come hungry for Levantine bakeries, shawarma and knafeh.' },
+      blurb: 'For <b>Neukölln’s Arab quarter</b>, take bus M41 along Sonnenallee toward Hermannplatz. Come hungry for Levantine bakeries, shawarma and knafeh.' },
     { n: 'Neukölln', side: 'se', worth: 'yes', lines: 'U7',
-      blurb: 'Kreuzkölln nightlife, Turkish and Arab food, and the <b>Maybachufer canal market</b> a short walk toward Kreuzberg.' },
+      blurb: 'Kreuzkölln nightlife, Turkish and Arab food. For the <b>Maybachufer canal market</b>, take the U7 to Hermannplatz, then the U8 to Schönleinstraße.' },
     { n: 'Hermannstraße', side: 'se', worth: 'ok', lines: 'U8',
-      blurb: 'Working Neukölln around busy <b>Hermannplatz</b>. One entrance to <b>Tempelhofer Feld</b> is a walk from here.' },
+      blurb: 'Busy <b>Hermannplatz</b> is three stops away on the U8. One entrance to <b>Tempelhofer Feld</b> is a walk from here.' },
     { n: 'Tempelhof', side: 'se', worth: 'yes', lines: 'U6',
       blurb: 'Step out onto <b>Tempelhofer Feld</b>: the former airport, its runways now a giant free park for cycling, picnics and kite-flying.' },
     { n: 'Südkreuz', side: 'se', corner: true, worth: 'transfer', lines: 'S2 S25 S26 · ICE / regional',
@@ -224,13 +224,13 @@
       blurb: 'Comfortable, residential west Berlin. Nothing to get off for.' },
     { n: 'Heidelberger Platz', side: 'sw', worth: 'ok', lines: 'U3',
       blurb: 'Worth a glance for its <b>grand vaulted station hall</b>, hidden under leafy Wilmersdorf like a small cathedral.' },
-    { n: 'Hohenzollerndamm', side: 'sw', worth: 'skip', lines: 'regional',
-      blurb: 'West Berlin residential streets and a regional-train stop. Not a sight.' },
+    { n: 'Hohenzollerndamm', side: 'sw', worth: 'skip', lines: 'S46',
+      blurb: 'West Berlin residential streets. Not a sight.' },
     { n: 'Halensee', side: 'sw', worth: 'ok', lines: '—',
       blurb: 'The western edge, near the far end of the <b>Ku’damm</b> shopping mile and the Grunewald forest and lakes beyond.' },
     { n: 'Westkreuz', side: 'sw', corner: true, worth: 'transfer', lines: 'S3 S5 S9',
       blurb: 'The western interchange, where the ring meets the trains running out to the west and the trade-fair grounds. A change, not a destination.' },
-    { n: 'Messe Nord/ICC', side: 'nw', worth: 'event', lines: 'S41 S42 only',
+    { n: 'Messe Nord/ZOB', side: 'nw', worth: 'event', lines: 'S46',
       blurb: 'Berlin’s <b>exhibition grounds</b> and the space-age ICC congress hall. Handy during a trade fair, quiet otherwise.' },
     { n: 'Westend', side: 'nw', worth: 'skip', lines: '—',
       blurb: 'Quiet villa streets. The Funkturm radio tower and the fair are the nearest landmarks.' },
@@ -245,7 +245,7 @@
   ];
 
   var SIDES = {
-    ne: { name: 'Prenzlauer Berg & Friedrichshain', line: 'The <b>north-east arc</b>, Gesundbrunnen round to Ostkreuz, is where most visitors already stay. Cafés, markets and the East Side Gallery are all a short walk from these stops.' },
+    ne: { name: 'Prenzlauer Berg & Friedrichshain', line: 'The <b>north-east arc</b>, Gesundbrunnen round to Ostkreuz, is where most visitors already stay. Cafés and markets are a short walk from these stops. For the East Side Gallery, change at Ostkreuz for Warschauer Straße.' },
     se: { name: 'Neukölln & the south-east', line: 'The <b>south-east arc</b>, Ostkreuz down to Südkreuz, is the food-and-nightlife side: Treptower Park, the Neukölln Arab street and Tempelhofer Feld.' },
     sw: { name: 'Leafy west Berlin', line: 'The <b>south-west arc</b>, Südkreuz round to Westkreuz, is quieter and greener: comfortable Schöneberg and Wilmersdorf, the far end of the Ku’damm.' },
     nw: { name: 'Moabit & Wedding', line: 'The <b>north-west arc</b>, Westkreuz back up to Gesundbrunnen, is the working city: the trade fair, harbour, freight yards and everyday Wedding.' }

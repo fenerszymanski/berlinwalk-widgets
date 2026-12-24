@@ -102,7 +102,7 @@
 <div class="hl">
   <div class="hl-head">
     <h2>Berlin heating log</h2>
-    <p>Berlin tenant advice asks for a written record, because the tenant has to prove the flat was cold. Log a reading and it lands on the chart against the temperature a landlord owes at that hour.</p>
+    <p>Berlin tenant advice asks for a written record, because the tenant has to prove the flat was cold. The chart compares each reading with the usual heating-season guidance for that room and hour.</p>
   </div>
 
   <div class="hl-rooms" id="hl-rooms" role="group" aria-label="Room"></div>
@@ -121,11 +121,11 @@
   </div>
 
   <div class="hl-chart">
-    <svg id="hl-svg" viewBox="0 0 760 330" role="img" aria-label="Chart of logged room temperatures against the temperature owed at each hour"></svg>
+    <svg id="hl-svg" viewBox="0 0 760 330" role="img" aria-label="Chart of logged room temperatures against heating-season guidance for each hour"></svg>
   </div>
 
   <div class="hl-legend">
-    <span><i class="hl-key" style="background:#A8CBA1"></i> Owed range</span>
+    <span><i class="hl-key" style="background:#A8CBA1"></i> Guidance range</span>
     <span><i class="hl-key" style="background:#E4E8E1"></i> Night window, 00:00 to 06:00</span>
     <span><i class="hl-key" style="background:#123D18;border-radius:999px;width:10px;height:10px"></i> Reading at or above the floor</span>
     <span><i class="hl-key" style="background:#B4472E;border-radius:999px;width:10px;height:10px"></i> Reading below the floor</span>
@@ -172,7 +172,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-  /** The temperature owed in this room at this hour, and the night ambiguity. */
+  /** Heating-season guidance for this room and hour. */
   function floorAt(hour, r) {
     if (hour >= cfg.dayWindow.from && hour < cfg.dayWindow.to) {
       return { floor: r.dayFloor, ceiling: r.dayCeiling, night: false };
@@ -204,7 +204,7 @@
       parts.push('<text x="' + x(h) + '" y="' + (H - PAD.b + 16) + '" text-anchor="middle" font-size="10" fill="#5a665b">' + pad2(h % 24) + ':00</text>');
     }
 
-    // The owed band: day range in solid green, night band hatched because courts differ.
+    // Guidance range: solid green by day, hatched at night because guidance differs.
     // When a room has a single agreed figure the band collapses, so keep a
     // readable stripe sitting on the floor line instead of a zero-height rect.
     var bandTop = Math.min(y(r.dayCeiling), y(r.dayFloor) - 4);
@@ -219,8 +219,8 @@
       '" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linejoin="round"></path>');
 
     var owedLabel = r.dayCeiling > r.dayFloor
-      ? r.dayFloor + ' to ' + r.dayCeiling + ' °C owed, 06:00 to 24:00'
-      : r.dayFloor + ' °C owed, 06:00 to 24:00';
+      ? 'Guidance: ' + r.dayFloor + ' to ' + r.dayCeiling + ' °C, 06:00 to 24:00'
+      : 'Guidance: ' + r.dayFloor + ' °C, 06:00 to 24:00';
     parts.push('<text x="' + (x(cfg.dayWindow.from) + 8) + '" y="' + (bandTop - 6) + '" font-size="10.5" font-weight="700" fill="#123D18">' +
       esc(owedLabel) + '</text>');
     parts.push('<text x="' + (x(0) + 6) + '" y="' + (y(cfg.nightBand.high) - 6) + '" font-size="9.5" fill="#5a665b">' +
@@ -235,14 +235,14 @@
     var ordered = mine.slice().sort(function (a, b) { return a.hour - b.hour; });
 
     if (ordered.length > 1) {
-      var line = ordered.map(function (d, i) { return (i ? 'L' : 'M') + ' ' + x(d.hour + 0.5) + ' ' + y(d.temp); }).join(' ');
+      var line = ordered.map(function (d, i) { return (i ? 'L' : 'M') + ' ' + x(d.hour) + ' ' + y(d.temp); }).join(' ');
       parts.push('<path d="' + line + '" fill="none" stroke="#123D18" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="4 3"></path>');
     }
 
     ordered.forEach(function (d) {
       var owed = floorAt(d.hour, r);
       var under = d.temp < owed.floor;
-      var px = x(d.hour + 0.5);
+      var px = x(d.hour);
       if (under) {
         parts.push('<line x1="' + px + '" y1="' + y(owed.floor) + '" x2="' + px + '" y2="' + y(d.temp) +
           '" stroke="var(--short)" stroke-width="2"></line>');
@@ -280,10 +280,10 @@
         return '<li class="' + (under ? 'under' : '') + '">' +
           '<span class="when">' + pad2(d.hour) + ':00</span>' +
           '<span class="what">' + d.temp.toFixed(1) + ' °C, ' + esc(r.label.toLowerCase()) +
-          (owed.night ? ', night window' : '') + '. Owed ' + owed.floor + ' °C.</span>' +
+          (owed.night ? ', night window' : '') + '. Guide temperature: ' + owed.floor + ' °C.</span>' +
           (under
             ? '<span class="gap">-' + (owed.floor - d.temp).toFixed(1) + ' K</span>'
-            : '<span class="ok">on the line</span>') +
+            : '<span class="ok">at or above the line</span>') +
           '<button class="drop" type="button" data-idx="' + idx + '" aria-label="Delete this reading">×</button>' +
           '</li>';
       }).join('');
@@ -306,28 +306,32 @@
     document.getElementById('hl-n-gap').textContent = deepest ? '-' + deepest.toFixed(1) + ' K' : '—';
 
     var say = document.getElementById('hl-say');
-    var dayShort = short.filter(function (s) { return !s.night; }).length;
+    var dayGaps = short.filter(function (s) { return !s.night; });
+    var dayShort = dayGaps.length;
+    var dayDeepest = dayGaps.reduce(function (max, s) { return Math.max(max, s.gap); }, 0);
     if (!mine.length) {
       say.className = 'say';
-      say.textContent = 'Log a few readings across one day. Three at different hours is the pattern Berlin tenant advice describes.';
+      say.textContent = 'Log readings at different times during the day.';
     } else if (!short.length) {
       say.className = 'say';
-      say.textContent = 'Every reading in the ' + r.label.toLowerCase() + ' sits at or above the temperature owed at that hour. Keep logging anyway if the flat feels cold at other times, because one warm afternoon is not the case.';
+      say.textContent = 'Every reading in the ' + r.label.toLowerCase() + ' is at or above the guide temperature for that hour. Keep logging if the flat feels cold at other times.';
     } else if (dayShort) {
       say.className = 'say bad';
-      say.textContent = dayShort + ' reading' + (dayShort === 1 ? '' : 's') + ' inside the 06:00 to 24:00 window sit below ' +
-        r.dayFloor + ' °C, the deepest by ' + deepest.toFixed(1) + ' K. That is the part of the log a landlord has to answer. Send it in writing with a deadline before you do anything about the rent.';
+      say.textContent = (dayShort === 1
+        ? '1 reading from 06:00 to 24:00 is ' + dayDeepest.toFixed(1) + ' K below ' + r.dayFloor + ' °C.'
+        : dayShort + ' readings from 06:00 to 24:00 are below ' + r.dayFloor + ' °C. The largest shortfall is ' + dayDeepest.toFixed(1) + ' K.') +
+        ' Report a heating problem without delay, preferably in writing. Get tenant advice before reducing your rent.';
     } else {
       say.className = 'say bad';
       say.textContent = 'The shortfalls are all in the night window, where the floor is argued between ' +
-        cfg.nightBand.low + ' and ' + cfg.nightBand.high + ' °C. That is the weaker half of the case. Get a daytime reading before you write.';
+        cfg.nightBand.low + ' and ' + cfg.nightBand.high + ' °C. That is the weaker half of the case. Report a heating problem without delay.';
     }
   }
 
   function renderProtocol() {
     var box = document.getElementById('hl-proto');
     if (!readings.length) {
-      box.value = 'Readings you log appear here as a dated protocol you can paste into an email to the landlord.';
+      box.value = 'Readings you log appear here as a daily log you can paste into an email to the landlord. Copy it and add the date before you close or reload the page.';
       return;
     }
     var byRoom = {};
@@ -339,12 +343,12 @@
       lines.push(r.label + ':');
       mine.forEach(function (d) {
         var owed = floorAt(d.hour, r);
-        lines.push('  ' + pad2(d.hour) + ':00  ' + d.temp.toFixed(1) + ' C  (owed ' + owed.floor + ' C' +
+        lines.push('  ' + pad2(d.hour) + ':00  ' + d.temp.toFixed(1) + ' C  (guide temperature: ' + owed.floor + ' C' +
           (d.temp < owed.floor ? ', short by ' + (owed.floor - d.temp).toFixed(1) + ' K' : '') + ')');
       });
       lines.push('');
     });
-    lines.push('Measured in the middle of the room, about one metre above the floor.');
+    lines.push('Where I measured and how high above the floor: ____________');
     box.value = lines.join('\n');
   }
 
@@ -353,7 +357,7 @@
   function boot(d) {
     cfg = d;
     room = d.rooms[0];
-    d.sample.forEach(function (s) { readings.push({ hour: s.hour, room: s.room, temp: s.temp }); });
+
 
     var wrap = document.getElementById('hl-rooms');
     wrap.innerHTML = d.rooms.map(function (r) {
@@ -375,11 +379,10 @@
     document.getElementById('hl-add').addEventListener('click', function () {
       var hEl = document.getElementById('hl-hour');
       var tEl = document.getElementById('hl-temp');
-      var h = parseInt(hEl.value, 10);
-      var t = parseFloat(tEl.value);
-      if (isNaN(h) || isNaN(t)) return;
-      h = Math.max(0, Math.min(23, h));
-      t = Math.max(0, Math.min(35, t));
+      if (!hEl.reportValidity() || !tEl.reportValidity()) return;
+      var h = hEl.valueAsNumber;
+      var t = tEl.valueAsNumber;
+      if (!Number.isInteger(h) || !Number.isFinite(t)) return;
       readings.push({ hour: h, room: room.id, temp: t });
       render();
     });

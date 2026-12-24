@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The Giraffatitan Scale — How Tall Is the World's Tallest Dinosaur?</title>
+<title>The Giraffatitan Scale: How Tall Is the World's Tallest Mounted Dinosaur?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -71,7 +71,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Berlin Natural History Museum</p>
-      <h1>How tall is the world's tallest dinosaur?</h1>
+      <h1>How tall is the world's tallest mounted dinosaur?</h1>
       <p>The Giraffatitan skeleton in the museum's central hall stands <b>13.27 metres</b> high. Set your own height and see what you are actually walking up to.</p>
     </div>
     <div class="body">
@@ -84,7 +84,7 @@
         <p class="lead">Numbers like &ldquo;13 metres&rdquo; slide right past you until you stand under them. Here is the honest comparison.</p>
         <label class="b" for="ht">Your height</label>
         <div class="row">
-          <input type="range" id="ht" min="90" max="220" step="1" value="170" />
+          <input type="range" id="ht" min="60" max="260" step="1" value="170" />
           <div class="htbox"><input type="number" id="htn" min="60" max="260" value="170" /><span class="u">cm</span></div>
         </div>
         <div class="presets" id="presets">
@@ -96,7 +96,7 @@
         <div class="result">
           <p class="big">The Giraffatitan is <b id="times">7.8&times;</b> your height.</p>
           <div class="stat" id="stack">8 of you</div>
-          <p class="sub" id="stacksub">standing on each other's shoulders to look it in the eye.</p>
+          <p class="sub" id="stacksub">stacked head to toe to reach the top of its head.</p>
           <p class="big" style="margin-top:10px">At your height you would reach roughly its <b id="reach">knee</b>.</p>
           <p class="sub" style="margin-top:10px">For scale: a full-grown giraffe reaches only its belly, and a double-decker bus barely clears its back. This animal carried its head where a four-storey window would be.</p>
         </div>
@@ -108,19 +108,19 @@
 
         <div class="facts">
           <div class="f"><b>13.27 m</b>tall (Guinness record)</div>
-          <div class="f"><b>26.8 m</b>nose to tail</div>
+          <div class="f"><b>About 23 m</b>nose to tail</div>
           <div class="f"><b>~150 m</b>years old, Late Jurassic</div>
           <div class="f"><b>Tanzania</b>dug up 1909&ndash;1913</div>
         </div>
       </div>
     </div>
     <div class="foot">
-      The real skeleton stands in the Museum f&uuml;r Naturkunde on Invalidenstra&szlig;e (U6 Naturkundemuseum). Skeleton photo: Raimond Spekking, CC BY-SA 4.0, via Wikimedia Commons. <a href="https://www.berlinwalk.com/post/berlin-natural-history-museum" target="_blank" rel="noopener">Read the full visiting guide &rarr;</a>
+      The real skeleton stands in the Museum f&uuml;r Naturkunde on Invalidenstra&szlig;e (U6 Naturkundemuseum). Check the museum's official opening hours before you visit, especially on holidays. Skeleton photo: Raimond Spekking, CC BY-SA 4.0, via Wikimedia Commons. <a href="https://www.berlinwalk.com/post/berlin-natural-history-museum" target="_blank" rel="noopener">Read the full visiting guide &rarr;</a>
     </div>
   </div>
 </div>
 <script defer src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 <script>
 (function(){
   var DINO_CM = 1327;
@@ -161,16 +161,16 @@
     cm = Math.max(60, Math.min(260, Math.round(cm)));
     var times = DINO_CM / cm;
     timesEl.innerHTML = times.toFixed(1) + '&times;';
-    var stack = Math.round(DINO_CM / cm);
+    var stack = Math.ceil(DINO_CM / cm);
     stackEl.textContent = stack + (stack === 1 ? ' of you' : ' of you');
-    stackSub.textContent = 'standing on each other’s shoulders to look it in the eye.';
+    stackSub.textContent = 'stacked head to toe to reach the top of its head.';
     reachEl.textContent = reachName(cm);
     youm.textContent = (cm/100).toFixed(2).replace(/0$/,'') + ' m';
     // bar: dino col = 130px for 13.27 m
     var px = Math.max(3, (cm/DINO_CM) * 130);
     youcol.style.height = px + 'px';
     // sync inputs
-    if (String(range.value) !== String(cm) && cm>=90 && cm<=220) range.value = cm;
+    if (String(range.value) !== String(cm)) range.value = cm;
     if (String(num.value) !== String(cm)) num.value = cm;
     // preset active state
     Array.prototype.forEach.call(presets.children, function(b){
@@ -178,7 +178,8 @@
     });
   }
   range.addEventListener('input', function(){ update(Number(range.value)); });
-  num.addEventListener('input', function(){ update(Number(num.value)); });
+  num.addEventListener('input', function(){ if (num.value !== '' && num.validity.valid) update(Number(num.value)); });
+  num.addEventListener('change', function(){ update(num.value === '' ? Number(range.value) : Number(num.value)); });
   presets.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     update(Number(b.getAttribute('data-h')));

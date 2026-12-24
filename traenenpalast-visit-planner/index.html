@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </head>
 <body>
 <div id="bw-traenenpalast-planner">
@@ -478,7 +478,7 @@
             'Add Tränenpalast later if you still have energy for the human crossing story.'
           ],
           before: 'Check documentation centre hours.',
-          there: 'Start outside, then use the exhibition.',
+          there: 'Start outside. The indoor exhibition is closed on Mondays and on 24, 25 and 31 December 2026.',
           after: 'Add Tränenpalast only if you still want more.'
         },
         checkpoint: {
@@ -544,9 +544,9 @@
         var start = fields.start.value;
         var style = fields.style.value;
 
-        if (interest === 'system' || time === 'halfday' || style === 'deep') return 'wall';
+        if ((interest === 'system' || time === 'halfday' || style === 'deep') && (time === '120' || time === 'halfday')) return 'wall';
         if (interest === 'photo') return 'checkpoint';
-        if (interest === 'hardhistory') return 'topography';
+        if (interest === 'hardhistory' && time !== '45') return 'topography';
         if (interest === 'outdoor' || start === 'eastside') return 'eastside';
         if (time === '45' || style === 'rain' || style === 'kids') return 'traenenpalast';
         if (start === 'friedrich' || start === 'gate' || start === 'alex') return 'traenenpalast';
@@ -554,7 +554,44 @@
       }
 
       function render() {
-        var pick = picks[choose()];
+        var key = choose();
+        var pick = Object.assign({}, picks[key]);
+        var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        var parts = {};
+        today.forEach(function (part) { parts[part.type] = part.value; });
+        var date = parts.year + '-' + parts.month + '-' + parts.day;
+        var md = date.slice(5);
+        var monday = new Date(date + 'T12:00:00Z').getUTCDay() === 1;
+        var palaceClosed = md === '12-24' || md === '12-31';
+        var palaceMonday = monday && !palaceClosed;
+        if (palaceClosed || palaceMonday) {
+          pick.reasons = pick.reasons.slice();
+          if (key === 'wall') {
+            pick.reasons[2] = 'Tränenpalast is closed today. Visit on another day for the human story of crossing.';
+            pick.after = 'Save Tränenpalast for a day when it is open.';
+          }
+          if (key === 'checkpoint') {
+            pick.reasons[2] = 'Pair it with the outdoor Berlin Wall Memorial for a clearer story.';
+            pick.after = palaceClosed ? 'Save Tränenpalast and Topography of Terror for another day.' : 'Continue to Topography of Terror.';
+          }
+          if (key === 'eastside') {
+            pick.text = 'Go east if your priority is open-air murals and photos. Save Tränenpalast for another day for the story of border crossings and farewells.';
+            pick.reasons[2] = 'Tränenpalast is closed today. Visit on another day if you prefer a short indoor stop.';
+          }
+        }
+        if (key === 'checkpoint' && md === '01-01') {
+          pick.after = palaceMonday ? 'Save Tränenpalast and Topography of Terror for another day.' : 'Continue to Tränenpalast.';
+        }
+        if (key === 'traenenpalast' && (palaceClosed || palaceMonday)) {
+          pick.pill = 'Check opening days';
+          pick.title = palaceClosed ? 'Tränenpalast is closed today' : 'Tränenpalast is normally closed on Mondays';
+          pick.before = palaceClosed ? 'Choose another day.' : 'Check the official holiday hours before you go.';
+        }
+        if (key === 'topography' && (md === '12-24' || md === '12-31' || md === '01-01')) {
+          pick.pill = 'Closed today';
+          pick.title = 'Topography of Terror is closed today';
+          pick.before = 'Choose another day.';
+        }
         document.getElementById('bw-pill').textContent = pick.pill;
         document.getElementById('bw-result-title').textContent = pick.title;
         document.getElementById('bw-result-text').textContent = pick.text;

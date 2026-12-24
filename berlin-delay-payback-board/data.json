@@ -19,7 +19,7 @@
       "sub": "Deutschlandticket, monthly card",
       "kind": "flat",
       "steps": [{ "fromMin": 60, "amount": 1.5 }],
-      "capNote": "Total capped at 25 percent of the card's value. Cases from 20 minutes may be bundled into one claim.",
+      "capNote": "The total cannot exceed 25 percent of the card price.",
       "note": "There is no single-journey price on a travel card, so DB pays a flat amount per delayed journey."
     },
     {
@@ -37,7 +37,7 @@
       "sub": "BVG customer guarantee",
       "kind": "ticket",
       "steps": [{ "fromMin": 21, "amount": 0 }],
-      "note": "More than 20 minutes late through BVG's own fault earns a free ticket, not money. A taxi between 23:00 and 05:00 is reimbursed up to 25 euros. Claim within 14 days."
+      "note": "If you travelled entirely on BVG services and BVG caused a delay of more than 20 minutes, you can claim a free ticket. Subscribers can ask for a smaller subscription payment instead. A taxi between 23:00 and 05:00 is reimbursed up to 25 euros. Claim within 14 days."
     }
   ],
   "sources": [

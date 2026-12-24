@@ -98,16 +98,17 @@
     <p>Tap the years your dentist stamped. The ledger reads the window your Krankenkasse looks at, picks your subsidy level and shows what stays on your own bill.</p>
   </header>
 
-  <section class="sl-step" aria-label="When the treatment starts">
-    <div class="sl-label">1. When does the treatment start?</div>
-    <div class="sl-start" role="group" aria-label="Treatment start">
-      <button type="button" data-start="2026" aria-pressed="false">Before 31 December 2026</button>
+  <section class="sl-step" aria-label="When the subsidy is approved">
+    <div class="sl-label">1. When does your Krankenkasse approve the subsidy?</div>
+    <div class="sl-start" role="group" aria-label="Subsidy approval">
+      <button type="button" data-start="2026" aria-pressed="false">In 2026</button>
       <button type="button" data-start="2027" aria-pressed="true">In 2027</button>
     </div>
   </section>
 
   <section class="sl-step" aria-label="Stamped years">
     <div class="sl-label">2. Tap every year with a check-up stamp</div>
+    <p style="margin:4px 0 10px;font-size:14px;line-height:1.45">Under 18? A year counts only with a check-up in each half of the year.</p>
     <div class="sl-strip" id="strip" role="group" aria-label="Check-up years"></div>
     <div class="sl-window" id="window" aria-hidden="true"></div>
   </section>
@@ -140,7 +141,7 @@
   </div>
   <div class="sl-alert" id="alert" hidden></div>
 
-  <p class="sl-note"><strong>How the ledger counts.</strong> For 70% you need a check-up in each of the five calendar years before the treatment starts, for 75% in each of the ten. 2020 never breaks the chain. The euro amounts are the fixed subsidies valid from 1 January 2026; the Krankenkasse pays that fixed amount whatever the dentist charges, so every euro above it is yours. Low earners can apply for the hardship rule, which this ledger leaves out. Checked on 19 September 2026.</p>
+  <p class="sl-note"><strong>How the ledger counts.</strong> For the first bonus you need a check-up in each of the five calendar years before the treatment starts, for the highest bonus in each of the ten. 2020 never breaks the chain. For approvals from 1 January 2027 the rates are 50%, 60% and 65% (60%, 70% and 75% before). The calculation assumes approval and treatment in the same year. The Krankenkasse pays up to the fixed subsidy, but no more than your bill. You pay anything above the subsidy. Low earners can apply for the hardship rule, which this ledger leaves out. Checked on 19 September 2026.</p>
 </main>
 
 <script>
@@ -148,15 +149,16 @@
   var FIRST = 2016, LAST = 2026, FREE = 2020;
   // Fixed subsidies (Festzuschuesse) valid from 1 Jan 2026: 60 / 70 / 75 / 100 percent.
   var TREATMENTS = [
-    { id: 'crown', label: 'Crown on a back tooth', finding: '1.1', fz: [239.03, 278.87, 298.79, 398.39] },
-    { id: 'front', label: 'Crown with a tooth-coloured facing, front tooth', finding: '1.1 + 1.3', fz: [319.69, 372.98, 399.62, 532.83] },
-    { id: 'bridge', label: 'Bridge or implant for one missing tooth', finding: '2.1', fz: [552.96, 645.12, 691.20, 921.60] },
-    { id: 'denture', label: 'Full denture, upper jaw', finding: '4.2', fz: [576.44, 672.52, 720.56, 960.74] }
+    { id: 'crown', label: 'Crown on a back tooth', finding: '1.1', fz: [239.03, 278.87, 298.79, 398.39], fz2027: [206.02, 247.22, 267.82, 412.03] },
+    { id: 'front', label: 'Crown with a tooth-coloured facing, front tooth', finding: '1.1 + 1.3', fz: [319.69, 372.98, 399.62, 532.83], fz2027: [275.54, 330.64, 358.19, 551.06] },
+    { id: 'bridge', label: 'Bridge or implant for one missing tooth (finding 2.1 only)', finding: '2.1', fz: [552.96, 645.12, 691.20, 921.60], fz2027: [476.55, 571.86, 619.52, 953.10] },
+    { id: 'denture', label: 'Full denture, upper jaw', finding: '4.2', fz: [576.44, 672.52, 720.56, 960.74], fz2027: [496.76, 596.11, 645.79, 993.52] }
   ];
-  var LEVELS = ['60%', '70%', '75%'];
+  var LEVELS = ['50%', '60%', '65%'];
+  function is2027() { return new Date() >= new Date('2027-01-01T00:00:00+01:00'); }
 
   var state = { start: 2027, stamps: {}, treat: 'crown', bill: 398 };
-  for (var y = FIRST; y <= LAST; y++) state.stamps[y] = y <= 2025;
+  for (var y = FIRST; y <= LAST; y++) state.stamps[y] = false;
 
   var strip = document.getElementById('strip');
   var windowEl = document.getElementById('window');
@@ -171,7 +173,10 @@
 
   function euro(n) { return '€' + Math.round(n).toLocaleString('en-GB'); }
   function euro2(n) { return '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function treatment() { return TREATMENTS.filter(function (t) { return t.id === state.treat; })[0]; }
+  function treatment() {
+    var t = TREATMENTS.filter(function (t) { return t.id === state.treat; })[0];
+    return Object.assign({}, t, { fz: state.start === 2027 ? t.fz2027 : t.fz });
+  }
 
   TREATMENTS.forEach(function (t) {
     var o = document.createElement('button');
@@ -204,7 +209,7 @@
     var gaps5 = w.five.filter(function (y) { return !counted(y); });
     if (!gaps10.length) return { idx: 2, gaps10: gaps10, gaps5: gaps5, oneGap: false };
     if (!gaps5.length) return { idx: 1, gaps10: gaps10, gaps5: gaps5, oneGap: gaps10.length === 1 };
-    return { idx: 0, gaps10: gaps10, gaps5: gaps5, oneGap: false };
+    return { idx: 0, gaps10: gaps10, gaps5: gaps5, oneGap: gaps10.length === 1 };
   }
 
   function renderStrip() {
@@ -213,7 +218,7 @@
       var y = Number(btn.dataset.year);
       var inWin = w.ten.indexOf(y) !== -1;
       var free = y === FREE;
-      var open = y === 2026 && state.start === 2027 && !state.stamps[2026];
+      var open = !is2027() && y === 2026 && state.start === 2027 && !state.stamps[2026];
       btn.classList.toggle('is-out', !inWin);
       btn.classList.toggle('is-free', free);
       btn.classList.toggle('is-open', open);
@@ -262,11 +267,12 @@
   }
 
   function render() {
+    LEVELS = state.start === 2027 ? ['50%', '60%', '65%'] : ['60%', '70%', '75%'];
     var t = treatment();
     Array.prototype.forEach.call(document.querySelectorAll('.sl-start button'), function (b) {
       b.setAttribute('aria-pressed', String(Number(b.dataset.start) === state.start));
     });
-    var minBill = Math.ceil(t.fz[3] / 10) * 10;
+    var minBill = 0;
     if (state.bill < minBill) state.bill = minBill;
     if (state.bill > MAXBILL) state.bill = MAXBILL;
     Array.prototype.forEach.call(treatSel.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.treat === state.treat)); });
@@ -287,20 +293,20 @@
     var w = windowYears();
     var span = w.ten[0] + ' to ' + w.ten[9];
     if (lv.idx === 2) {
-      why.textContent = 'Every year from ' + span + ' counts, so you get the full bonus. Keep one check-up a year and it stays that way.';
+      why.textContent = 'Every year from ' + span + ' counts, so you get the full bonus. Keep your check-ups going and it stays that way.';
     } else if (lv.idx === 1) {
-      why.textContent = 'The last five years are complete, but ' + lv.gaps10.join(', ') + ' in the window from ' + span + ' ' + (lv.gaps10.length === 1 ? 'has' : 'have') + ' no stamp. The missing ' + (lv.gaps10.length === 1 ? 'year costs' : 'years cost') + ' you ' + euro(own - best) + ' on this plan.' + (lv.oneGap ? ' With exactly one gap, your Krankenkasse may still grant 75% on request, so ask before you sign.' : '');
+      why.textContent = 'The last five years are complete, but ' + lv.gaps10.join(', ') + ' in the window from ' + span + ' ' + (lv.gaps10.length === 1 ? 'has' : 'have') + ' no stamp. The missing ' + (lv.gaps10.length === 1 ? 'year costs' : 'years cost') + ' you ' + euro(own - best) + ' on this plan.' + (lv.oneGap ? ' With exactly one gap, your Krankenkasse may still grant ' + LEVELS[2] + ' if it accepts your reason for the missed check-up, so ask before you sign.' : '');
     } else {
-      why.textContent = 'No stamp for ' + lv.gaps5.join(', ') + ' in the last five years before ' + state.start + ', so you are on the base 60%. That costs you ' + euro(own - best) + ' more than a full ten-year ledger on this plan.';
+      why.textContent = 'No stamp for ' + lv.gaps5.join(', ') + ' in the last five years before ' + state.start + ', so you are on the base rate of ' + LEVELS[0] + '. That costs you ' + euro(own - best) + ' more than a full ten-year ledger on this plan.' + (lv.oneGap ? ' Your Krankenkasse may still grant ' + LEVELS[2] + ' if it accepts your reason for the missed check-up.' : '');
     }
 
-    var showAlert = state.start === 2027 && !state.stamps[2026];
+    var showAlert = !is2027() && state.start === 2027 && !state.stamps[2026];
     alertEl.hidden = !showAlert;
     if (showAlert) {
       var withStamp = JSON.parse(JSON.stringify(state.stamps)); withStamp[2026] = true;
       var saved = state.stamps; state.stamps = withStamp; var lv2 = level(); state.stamps = saved;
       var own2 = state.bill - Math.min(t.fz[lv2.idx], state.bill);
-      alertEl.textContent = '2026 is still open. A check-up before 31 December puts you on ' + LEVELS[lv2.idx] + (own2 < own ? ' and saves ' + euro(own - own2) + ' on this plan.' : ' for a 2027 treatment.');
+      alertEl.textContent = lv2.idx === lv.idx ? 'Even with a check-up by 31 December, your rate for 2027 stays at ' + LEVELS[lv.idx] + ', because earlier years are missing.' : '2026 is still open. A check-up by 31 December puts you on ' + LEVELS[lv2.idx] + (own2 < own ? ' and saves ' + euro(own - own2) + ' on this plan.' : ' for a subsidy approved in 2027.');
     }
   }
 

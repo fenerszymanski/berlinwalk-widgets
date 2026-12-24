@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Matchday Board: Is There a Game While You Are Here?</title>
-<meta name="description" content="Every 2026/27 home fixture for Union Berlin, Hertha BSC and Union Berlin Frauen, plotted across the season. Set your dates in Berlin and see which games fall inside them, which kickoff times are actually fixed, and what it would take to get in." />
+<meta name="description" content="Home league games for Union Berlin, Hertha BSC and Union Berlin Frauen in 2026/27. Set your dates in Berlin and see which games fall inside them, which kickoff times are actually fixed, and what it would take to get in." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FFE600'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -126,7 +126,7 @@
     <div class="head">
       <p class="kicker">WALK OF BERLIN • BERLIN MATCHDAY BOARD</p>
       <h1>Is there a game while you are in Berlin?</h1>
-      <p>Every 2026/27 home fixture for Union Berlin, Hertha BSC and Union Berlin Frauen, laid out across the season. Put in the days you are here and see what falls inside them, which kickoff times are actually fixed, and what it would take to get through the turnstile.</p>
+      <p>Home league games for Union Berlin, Hertha BSC and Union Berlin Frauen in 2026/27. Cup matches are not included. Put in the days you are here and see what falls inside them, which kickoff times are actually fixed, and what it would take to get through the turnstile.</p>
     </div>
 
     <div class="when">
@@ -156,13 +156,13 @@
           <div class="lanes" id="lanes"></div>
         </div>
       </div>
-      <p class="railNote">Scroll the board sideways to see the whole season. Each square is a home game in Berlin. A <b>yellow centre</b> means the exact kickoff time is officially confirmed. Everything else has a fixed weekend but no fixed time yet, which is normal this far out. The round yellow marker in December is not a match.</p>
+      <p class="railNote">Scroll the board sideways to see the whole season. Each square is a home league game in Berlin. A <b>yellow centre</b> means the exact kickoff time is officially confirmed. Other games have a date or date range but no confirmed kickoff time. The round yellow marker in December is not a match.</p>
     </div>
 
     <div class="results" id="out"></div>
 
     <div class="foot">
-      Fixture dates from the official league fixture lists published on <b>2 July 2026</b>, plus the clubs' own confirmed kickoff times. Board updated <b>21 July 2026</b>. Kickoff times move: check the club site before you book anything around a game.
+      Fixture dates from the official league fixture lists published on <b>2 July 2026</b>, plus the clubs' own confirmed kickoff times. Board updated <b>24 December 2026</b>. Kickoff times move: check the club site before you book anything around a game.
     </div>
   </div>
 </div>
@@ -172,6 +172,7 @@
 (function () {
   var D = window.BW_MATCHDAY;
   var SEASON_START = '2026-08-01', SEASON_END = '2027-05-31';
+  var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   var MONTHS = ['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May'];
   var elFrom = document.getElementById('from');
   var elTo = document.getElementById('to');
@@ -260,14 +261,14 @@
     var exact = !!f.time;
     var monShort = d(f.from).toLocaleDateString('en-GB', { month: 'short' });
     when.innerHTML = '<b>' + (exact || f.from === f.to ? d(f.from).getDate() : monShort) + '</b>'
-      + '<span>' + (exact || f.from === f.to ? monShort : d(f.from).getDate() + ' to ' + d(f.to).getDate() + ' ' + monShort) + '</span>'
+      + '<span>' + (exact || f.from === f.to ? monShort : fmtWindow(f)) + '</span>'
       + '<em>' + (exact ? f.day + ' ' + f.time : 'time open') + '</em>';
     var who = document.createElement('div');
     who.className = 'who';
     who.innerHTML = '<b>' + t.label + ' vs ' + f.opp + '</b>'
       + '<span>' + t.league + ', matchday ' + f.md + ', ' + g.name + '</span>'
       + '<span class="flag ' + (f.time ? 'fixed' : 'open') + '">'
-      + (f.time ? 'kickoff confirmed' : 'weekend fixed, time not yet set') + '</span>';
+      + (f.to < today ? 'match played' : f.time ? 'kickoff confirmed' : f.from === f.to ? 'date fixed, time not yet set' : 'date range only, time not yet set') + '</span>';
     top.appendChild(when);
     top.appendChild(who);
     el.appendChild(top);
@@ -280,7 +281,7 @@
       r.innerHTML = '<i>' + label + '</i><p>' + html + '</p>';
       body.appendChild(r);
     }
-    row('Getting in', t.accessLine + ' Tickets ' + t.priceFrom + ', through ' + t.buyAt + '.');
+    row('Getting in', t.accessLine + (t.priceFrom ? ' Ticket prices: ' + t.priceFrom + '.' : '') + ' Tickets are available through ' + t.buyAt + '.');
     row('Getting there', g.route + '. Allow about ' + g.doorToGate + ' minutes from Alexanderplatz, and note the gates open ' + g.gatesOpen + ' minutes before kickoff.');
     if (f.note) row('Also', f.note);
     if (t.warning) {
@@ -296,6 +297,10 @@
   function render() {
     var a = elFrom.value || SEASON_START;
     var b = elTo.value || SEASON_END;
+    if (a < SEASON_START || a > SEASON_END || b < SEASON_START || b > SEASON_END) {
+      elOut.textContent = (today > '2027-05-23' ? 'The 2026/27 home games have ended. ' : '') + 'This board only covers August 2026 to May 2027.';
+      return;
+    }
     if (b < a) { b = a; elTo.value = b; }
 
     band.style.left = pct(a) + '%';
@@ -314,43 +319,47 @@
     v.className = 'verdict' + (hits.length ? '' : ' none');
 
     if (!hits.length) {
-      v.innerHTML = '<b>No home game in Berlin on those days.</b>'
-        + '<span>Both grounds are quiet in that window. Drag your dates a few days either way, or press "Show the whole season" to see where the nearest game sits.</span>';
+      v.innerHTML = '<b>No home league game listed for these teams on those days.</b>'
+        + '<span>Drag your dates a few days either way, or press "Show the whole season" to see where the nearest game sits.</span>';
       elOut.appendChild(v);
     } else {
-      var fixed = hits.filter(function (f) { return f.time; }).length;
+      var fixed = hits.filter(function (f) { return !!f.time; }).length;
+      var past = hits.every(function (f) { return f.to < today; });
       var easy = hits.filter(function (f) { return D.teams[f.team].access === 'easy'; }).length;
       var whole = (a <= SEASON_START && b >= SEASON_END);
+      var possible = hits.some(function (f) { return !f.time && (f.from < a || f.to > b); });
       var line;
       if (whole) {
-        line = 'The rail above is the complete season. Narrow the dates or tap a square to open the ticket and transport details for one match window.';
+        line = 'The board shows the full league season. Narrow the dates or tap a square to open the ticket and transport details for one match window.';
+      } else if (past) {
+        line = 'These dates are in the past.';
       } else if (easy) {
         line = easy === hits.length
           ? 'Every game in your window is one you can realistically buy a ticket for.'
           : 'At least one of these is a game you can realistically walk up to, and at least one is not.';
       } else {
-        line = 'Everything in your window is a Union home game, which is the hardest ticket in the city. Plan for the public sale rather than assuming you will find something on the day.';
+        line = 'Everything in your window is a Union home game, which is the hardest ticket in the city. Union holds a ticket draw for members. Do not count on a public sale.';
       }
-      v.innerHTML = '<b>' + hits.length + (hits.length === 1 ? ' home game' : ' home games')
-        + (whole ? ' across the season.' : ' while you are here.') + '</b>'
-        + '<span>' + line + ' ' + fixed + ' of ' + hits.length + ' ' + (fixed === 1 ? 'has' : 'have') + ' a confirmed kickoff time so far.</span>';
+      v.innerHTML = '<b>' + hits.length + (hits.length === 1 ? ' home league game' : ' home league games')
+        + (whole ? ' across the season.' : past ? ' listed for these dates.' : possible ? ' that could fall during your visit.' : ' while you are here.') + '</b>'
+        + '<span>' + line + ' Kickoff times shown: ' + fixed + ' of ' + hits.length + '.</span>';
       elOut.appendChild(v);
       if (!whole) hits.forEach(function (f) { elOut.appendChild(gameCard(f)); });
     }
 
     // Weihnachtssingen falls inside the window
-    if (D.singing.date >= a && D.singing.date <= b) {
+    if (D.singing.date >= today && D.singing.date >= a && D.singing.date <= b) {
       var x = document.createElement('div');
       x.className = 'extra';
       x.innerHTML = '<b>You are also here for 23 December.</b> That evening the Alte Försterei fills for the Weihnachtssingen, the Christmas carol singing that started in 2003 with 89 people and drew 28,500 in 2025. The floodlights go off, the ground is lit by candles, and it is not a football match at all. If your dates cover it, this is the fullest that stadium gets all year.';
       elOut.appendChild(x);
     }
 
-    // Last-season-at-the-old-ground note whenever a Union men's game is in view
+    // Ground information for Union home games
     if (hits.some(function (f) { return f.team === 'union'; })) {
       var y = document.createElement('div');
       y.className = 'extra';
-      y.innerHTML = '<b>This is the last season of the Alte Försterei as it stands.</b> The ground holds 22,012, and 18,395 of those are standing places on terraces the fans rebuilt themselves in 2008 and 2009. Union move to the Olympiastadion for 2027/28 while it is torn up and enlarged, so a Union home game this season is the last chance to stand on the old thing.';
+      y.innerHTML = '<b>Stadion An der Alten Försterei</b> holds 22,012 people. There are 18,395 standing places on terraces that fans rebuilt themselves in 2008 and 2009.';
       elOut.appendChild(y);
     }
   }
@@ -363,6 +372,18 @@
     render();
   });
 
+  if (today <= '2027-05-23') {
+    elFrom.value = today < SEASON_START ? SEASON_START : today;
+    var end = d(elFrom.value);
+    end.setDate(end.getDate() + 7);
+    var endDate = end.toLocaleDateString('sv-SE');
+    elTo.value = endDate > SEASON_END ? SEASON_END : endDate;
+  } else {
+    document.querySelector('.head h1').textContent = 'Berlin football: 2026/27 season archive';
+    document.querySelector('.head p:last-child').textContent = 'The 2026/27 home games have ended. This board shows league games from August 2026 to May 2027.';
+    elFrom.value = SEASON_START;
+    elTo.value = SEASON_END;
+  }
   render();
 })();
 </script>

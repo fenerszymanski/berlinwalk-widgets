@@ -439,7 +439,7 @@
       audio.addEventListener('error', () => {
         playBtn.disabled = true;
         errEl.hidden = false;
-        errEl.textContent = 'Audio is uploading — the chapter outline is below, and the full recording goes live shortly.';
+        errEl.textContent = 'The audio could not load. The chapter outline is below.';
       });
 
       audio.addEventListener('timeupdate', () => {

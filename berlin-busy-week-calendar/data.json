@@ -2,7 +2,7 @@
   "meta": {
     "checked": "5 September 2026",
     "range": { "from": "2026-09-01", "to": "2027-09-30" },
-    "note": "Dated windows come from the organisers' own sites, read on 5 September 2026. The pressure level is my own judgement as a Berlin guide, not a price feed."
+    "note": "Dated windows come from the organisers' own sites, read on 5 September and 24 December 2026. The pressure level is my own judgement as a Berlin guide, not a price feed."
   },
   "levels": {
     "3": { "label": "City fills up", "colour": "#1B5E20" },
@@ -22,6 +22,17 @@
       "source": "ifa-berlin.com"
     },
     {
+      "id": "ifa27",
+      "name": "IFA Berlin",
+      "start": "2027-09-03",
+      "end": "2027-09-07",
+      "level": 3,
+      "where": "Messe Berlin, Charlottenburg",
+      "size": "Five days",
+      "reader": "The fair runs from 3 to 7 September at Messe Berlin.",
+      "source": "ifa-berlin.com"
+    },
+    {
       "id": "artweek26",
       "name": "Berlin Art Week",
       "start": "2026-09-09",
@@ -30,6 +41,17 @@
       "where": "Galleries and museums across the city",
       "size": "No single venue",
       "reader": "Good week to be here. The crowd is spread over dozens of small venues rather than one hall, so it changes what is open in the evening more than what a room costs.",
+      "source": "berlinartweek.de"
+    },
+    {
+      "id": "artweek27",
+      "name": "Berlin Art Week",
+      "start": "2027-09-08",
+      "end": "2027-09-12",
+      "level": 1,
+      "where": "Venues across Berlin",
+      "size": "Five days",
+      "reader": "Visitors spread across many venues rather than one exhibition hall.",
       "source": "berlinartweek.de"
     },
     {
@@ -53,6 +75,17 @@
       "size": "Close to 80,000 participants from 160 nations",
       "reader": "Runners book months ahead and bring family. The Sunday route closes roads through Mitte and Tiergarten until the afternoon, so plan a walking day, not a driving one.",
       "source": "bmw-berlin-marathon.com"
+    },
+    {
+      "id": "marathon27",
+      "name": "Berlin Marathon weekend",
+      "start": "2027-09-25",
+      "end": "2027-09-26",
+      "level": 3,
+      "where": "Berlin",
+      "size": "Two race days",
+      "reader": "The 5K is on Saturday and the marathon is on Sunday.",
+      "source": "generali-berlin-marathon.com"
     },
     {
       "id": "unity26",
@@ -152,32 +185,51 @@
       "size": "Two festival days",
       "reader": "A weekend festival out at the Olympiastadion. The centre keeps working normally; the S-Bahn to Westend does not.",
       "source": "lollapaloozade.com"
+    },
+    {
+      "id": "csd27",
+      "name": "CSD Berlin, the Pride demonstration",
+      "start": "2027-07-24",
+      "end": "2027-07-24",
+      "level": 2,
+      "where": "Berlin",
+      "size": "One day",
+      "reader": "The Pride demonstration takes place on Saturday, 24 July.",
+      "source": "csd-berlin.de"
+    },
+    {
+      "id": "karneval27",
+      "name": "Karneval der Kulturen",
+      "start": "2027-05-14",
+      "end": "2027-05-17",
+      "level": 2,
+      "where": "Berlin",
+      "size": "Four days",
+      "reader": "The festival runs over the Whitsun weekend. Whit Monday, 17 May, is a public holiday in Berlin.",
+      "source": "karneval.berlin"
+    },
+    {
+      "id": "dfb27",
+      "name": "DFB-Pokal final",
+      "start": "2027-05-29",
+      "end": "2027-05-29",
+      "level": 2,
+      "where": "Olympiastadion Berlin",
+      "size": "One day",
+      "reader": "Fans of both teams travel to Berlin for the final on Saturday, 29 May.",
+      "source": "dfb.de"
+    },
+    {
+      "id": "eprix27",
+      "name": "Formula E Berlin E-Prix",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "level": 2,
+      "where": "Tempelhof Airport Street Circuit",
+      "size": "Two race days",
+      "reader": "Formula E races at the old airport on Saturday and Sunday.",
+      "source": "fiaformulae.com"
     }
   ],
-  "undated": [
-    {
-      "name": "CSD Berlin, the Pride demonstration",
-      "usual": "Traditionally the fourth Saturday of July",
-      "months": ["2027-07"],
-      "note": "The 2025 demonstration was on 26 July. No 2027 date published yet."
-    },
-    {
-      "name": "Karneval der Kulturen",
-      "usual": "The Whitsun weekend, which in 2027 is 14 to 17 May",
-      "months": ["2027-05"],
-      "note": "Whit Monday, 17 May 2027, is a public holiday in Berlin. The organisers have not published the 2027 dates."
-    },
-    {
-      "name": "DFB-Pokal final",
-      "usual": "Late May, at the Olympiastadion",
-      "months": ["2027-05"],
-      "note": "Two travelling fanbases arrive for one Saturday. Not announced for 2027."
-    },
-    {
-      "name": "Formula E Berlin E-Prix",
-      "usual": "Spring, on the old Tempelhof airport apron",
-      "months": ["2027-04", "2027-05"],
-      "note": "The 2027 calendar is not published yet."
-    }
-  ]
+  "undated": []
 }

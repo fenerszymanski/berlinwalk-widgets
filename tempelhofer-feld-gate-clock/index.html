@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tempelhofer Feld Gate Clock</title>
-<meta name="description" content="Tempelhofer Feld has ten public gates spread over 2.2 km, a closing time that changes every month, and only five gates you can still walk out of afterwards. Set the month and the hour and the map shows which gate to use." />
+<meta name="description" content="Tempelhofer Feld has ten public gates spread over 2.2 km, seasonal closing times, and only five gates you can still walk out of afterwards. Set the month and the hour and the map shows which gate to use." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M10 40h44' stroke='%23FFE600' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 40V22h20v18' stroke='%23C5E1A5' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
   <h1>Tempelhofer Feld Gate Clock</h1>
-  <p class="lede">The old airfield is 2.2 km from the west fence to the east fence, it has ten public gates, and its closing time moves every month. Set the month, drag the hour, say what you came for, and the map answers the only question that matters at the fence: which gate, and can you still get through it.</p>
+  <p class="lede">The old airfield is 2.2 km from the west fence to the east fence, it has ten public gates, and its closing time changes during the year. Set the month, drag the hour, say what you came for, and the map answers the only question that matters at the fence: which gate, and can you still get through it.</p>
 
   <div class="deck">
     <span class="lbl" id="molbl">Month you are in Berlin</span>
@@ -110,7 +110,7 @@
 
   <div class="stage">
     <canvas id="map" width="1400" height="900" role="img" aria-label="Map of Tempelhofer Feld showing the two runways, the ten public gates and which of them are open, exit-only or locked at the selected time"></canvas>
-    <p class="mapcred">Field outline, runways and gate positions from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Opening times and entrance list from Grün Berlin.</p>
+    <p class="mapcred">Field outline, runways and gate positions from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Opening times and entrance list from Grün Berlin. Distances are in straight lines. The actual walk can take longer than shown.</p>
   </div>
 
   <div class="legend">
@@ -159,7 +159,7 @@
   }
   function seedHour() {
     var berlin = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
-    return Math.min(1435, Math.round((berlin.getHours() * 60 + berlin.getMinutes()) / 5) * 5);
+    return Math.min(1435, Math.floor((berlin.getHours() * 60 + berlin.getMinutes()) / 5) * 5);
   }
 
   function buildProjection(w, h) {
@@ -286,7 +286,7 @@
 
     ctx.font = '800 ' + (narrow ? 24 : 21) + 'px Montserrat, sans-serif'; ctx.textAlign = 'right';
     ctx.fillStyle = dusk ? '#FFE600' : '#1B5E20';
-    ctx.fillText(isOpen ? 'Gates open until ' + hh.closeStr : 'Gates locked since ' + hh.closeStr, W - 26, 40);
+    ctx.fillText(isOpen ? 'Gates open until ' + hh.closeStr : now < hh.open ? 'Gates open at ' + hh.openStr : 'Gates locked since ' + hh.closeStr, W - 26, 40);
   }
 
   function total(g) { return g.walk + g.to[goal]; }
@@ -295,7 +295,7 @@
     if (!DATA) return null;
     var now = +hourEl.value, hh = hours();
     var open = DATA.gates.filter(function (g) { return gateState(g, now, hh) === 'open'; });
-    var pool = open.length ? open : DATA.gates;
+    var pool = open.length ? open : DATA.gates.filter(function (g) { return g.turnstile; });
     var sorted = pool.slice().sort(function (a, b) { return total(a) - total(b); });
     return sorted[0];
   }
@@ -319,8 +319,8 @@
     var html = '<div class="verdict">';
     html += '<h2>' + best.name + '</h2>';
     var bstate = gateState(best, now, hh);
-    html += '<p class="vsub">' + best.side + ' side, ' + (bstate === 'open' ? 'open right now' :
-      bstate === 'exit' ? 'turnstile only right now, you can walk out but not in' : 'locked at this hour') + '</p>';
+    html += '<p class="vsub">' + best.side + ' side, ' + (bstate === 'open' ? 'open at the selected time' :
+      bstate === 'exit' ? 'exit only at the selected time. You can walk out but not in' : 'locked at this hour') + '</p>';
     html += '<div class="facts">';
     html += '<span class="fact">' + DATA.hours[mi][0] + ' <b>' + hh.openStr + '–' + hh.closeStr + '</b></span>';
     html += '<span class="fact">' + best.station + ' <b>' + best.walk + ' m</b> (' + walkMins + ' min)</span>';

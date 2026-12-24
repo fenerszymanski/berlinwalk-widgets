@@ -104,29 +104,29 @@
     {
       "id": "online",
       "name": "116117 booking service, online",
-      "ceilingDays": 28,
+      "ceilingDays": 35,
       "openEnded": false,
       "english": "no",
       "choice": "no",
-      "line": "Four weeks at the outside, a practice you do not choose, and language is not a field the service can honour."
+      "line": "KV Berlin promises four weeks. The general legal limit is five weeks. You cannot choose the practice or request a particular language."
     },
     {
       "id": "phone",
       "name": "116117 booking service, by phone",
-      "ceilingDays": 28,
+      "ceilingDays": 35,
       "openEnded": false,
       "english": "no",
       "choice": "no",
-      "line": "The same four-week ceiling, answered day and night. Use it when the online path cannot read your paper."
+      "line": "The same five-week legal limit, answered day and night. Use it when the online path cannot read your paper."
     },
     {
       "id": "walkin",
       "name": "Sit in the open hours",
-      "ceilingDays": 7,
-      "openEnded": false,
+      "ceilingDays": 120,
+      "openEnded": true,
       "english": "maybe",
       "choice": "yes",
-      "line": "Every full practice in these groups owes five open hours a week with no appointment. You pick the door, you pay in waiting time."
+      "line": "Doctors with a full licence in these groups must offer at least five hours a week without an appointment. This does not guarantee a visit that week. You pick the door, you pay in waiting time."
     },
     {
       "id": "urgent",

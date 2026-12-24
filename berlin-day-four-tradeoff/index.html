@@ -165,7 +165,7 @@
     });
 
     svg.appendChild(el('text',{x:CX,y:26,fill:'#B9CBA9','font-size':'11','text-anchor':'middle'},
-      capped ? 'at ' + fmtLoose(hours) + ' hours every option on this dial fits' : 'dashed edge: how far a three-hour stop can go today'));
+      capped ? ([DATA.centre].concat(DATA.options).every(function(p){return statusOf(p)!=='no';}) ? 'at ' + fmtLoose(hours) + ' hours every option on this dial fits' : 'the dashed edge shows up to 80 minutes each way') : 'dashed edge: how far a three-hour stop can go today'));
 
     DATA.options.forEach(function(p){
       var q=pos(o,p), st=statusOf(p);

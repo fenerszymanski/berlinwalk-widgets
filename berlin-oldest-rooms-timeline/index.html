@@ -84,11 +84,11 @@
     <span class="bort-k-again"><b></b>rebuilt, replica or revived</span>
   </div>
   <div class="bort-card" id="bort-card" aria-live="polite"></div>
-  <p class="bort-foot">Opening days and hours checked on 29 August 2026 against each house's own pages. A kitchen can close early on a quiet night, so treat late arrivals with care.</p>
+  <p class="bort-foot">I include special holiday hours where available. Check the venue’s website before you go. Kitchens can close early on quiet nights.</p>
 </div>
 <script>
 (function () {
-  var NOW = 2026;
+  var NOW = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric' }).format(new Date()));
   var VENUES = [
     { id: 'nussbaum', name: 'Zum Nußbaum', kind: 'Inn, Nikolaiviertel', claim: 1571, room: 1987,
       segs: [ { a: 1571, b: 1943, k: 'original' }, { a: 1987, b: NOW, k: 'again' } ],
@@ -102,7 +102,7 @@
       segs: [ { a: 1621, b: 1944, k: 'original' }, { a: 1963, b: NOW, k: 'again' } ],
       years: 'Story since 1621 · this room since 1963',
       where: 'Waisenstraße 14-16, Mitte · Klosterstraße U2',
-      hours: 'Mon from 17:30 · Tue to Sat 12:00-15:00 and from 17:30 · Sun closed',
+      hours: 'Mon to Thu from 17:30 · Fri and Sat 12:00-15:00 and from 17:30 · Sun closed' + (new Date() < new Date('2027-01-02T00:00:00+01:00') ? ' · 24 Dec 2026 from 17:00 · 25 and 26 Dec from 12:00 · 31 Dec closed · 1 Jan 2027 from 17:30' : ''),
       eat: 'The pork knuckle, eaten near the old tiled stove',
       book: 'Reserve for dinner',
       line: 'The famous “oldest restaurant in Berlin”. The tradition on this spot is real and the medieval city wall still stands next to the terrace, but the war wrecked the house and today’s room dates from the 1963 rebuild.' },
@@ -126,7 +126,7 @@
       segs: [ { a: 1877, b: NOW, k: 'original' } ],
       years: 'Same family business since 1877',
       where: 'Mansteinstraße 4, Schöneberg · Yorckstraße S-Bahn',
-      hours: 'Evenings from about 18:00, hours can be irregular, call ahead for a special trip',
+      hours: '19:00 to 01:00. Hours can be irregular, so call ahead for a special trip.',
       eat: 'A glass of their own fruit wine, made to the house recipes',
       book: 'Walk in',
       line: 'Fourth generation of the same family, an interior barely touched since the 1880s, and fruit wines they still make themselves. A firebomb hit the building in the war and the pub carried on anyway.' },
@@ -142,7 +142,7 @@
       segs: [ { a: 1902, b: NOW, k: 'original' } ],
       years: 'Listed 1902 rooms, running again since 2001',
       where: 'Oranienstraße 162, Kreuzberg · Moritzplatz U8',
-      hours: 'Wed to Mon from 18:00 · Tue closed',
+      hours: 'Daily from 18:00' + (new Date() >= new Date('2027-01-01T00:00:00+01:00') ? '' : ' · Closed 24 and 31 Dec 2026'),
       eat: 'Königsberger Klopse or the Bierbraten, with a local draught',
       book: 'Reserve, same-day by phone works',
       line: 'A listed Jugendstil inn on Oranienstraße whose painted rooms survived war and Wall. The business itself went dark for a few years and came back in October 2001, so the room is old even where the till is not.' },
@@ -162,12 +162,12 @@
       eat: 'Dinner in the garden, then stay when the music starts upstairs',
       book: 'Reserve',
       line: 'A 1913 ballroom that kept dancing through two wars and the DDR, renovated and running again under new owners. The scarred facade is not neglect, it is the whole point.' },
-    { id: 'konnopke', name: 'Konnopke’s Imbiß', kind: 'Imbiss, Prenzlauer Berg', claim: 1930, room: 1930,
-      segs: [ { a: 1930, b: NOW, k: 'original' } ],
-      years: 'Same family under the viaduct since 1930',
-      where: 'Schönhauser Allee 44a, under the U2 viaduct · Eberswalder Straße U2',
-      hours: 'Tue to Fri 11:00 to 18:00 · Sat 12:00 to 19:00 · Sun and Mon closed',
-      eat: 'Currywurst mit Darm, to the family recipe served here since 1960',
+    { id: 'konnopke', name: 'Konnopke’s Imbiß', kind: 'Imbiss, Prenzlauer Berg', claim: 1930, room: 2011,
+      segs: [ { a: 2011, b: NOW, k: 'again' } ],
+      years: 'Same family under the viaduct since 1930 · this kiosk since 2011',
+      where: 'Schönhauser Allee 44B, under the U2 viaduct · Eberswalder Straße U2',
+      hours: 'Tue to Fri 11:00 to 18:00 · Sat 12:00 to 18:00 · Sun and Mon closed' + (new Date() < new Date('2027-01-05T00:00:00+01:00') ? ' · Holiday hours: 24 to 27 Dec 2026 closed · 28 to 30 Dec 12:00 to 17:00 · 31 Dec 12:00 to 16:00 · 1 and 3 Jan 2027 closed · 2 and 4 Jan 12:00 to 18:00' : ''),
+      eat: 'Currywurst ohne Darm, to the family recipe served here since 1960',
       book: 'Queue, it moves fast',
       line: 'Third generation of one family selling sausage under the same U-Bahn viaduct since October 1930. The kiosk is modern, the institution is not, and it keeps East Berlin’s claim in the currywurst argument alive.' }
   ];
@@ -285,7 +285,7 @@
     if (v.id === 'maxmoritz') return 'Phone the same day for a table, then arrive hungry: the Klopse portion is serious.';
     if (v.id === 'henne') return 'Call one or two days ahead, order one half chicken per person, and do not ask for a menu.';
     if (v.id === 'claerchens') return 'Reserve the garden for dinner around 19:00 and stay when the music starts. Leaving before the dancing is the classic first-timer mistake.';
-    return 'Go Tuesday to Friday before noon to skip the queue, and say mit Darm if you want the original.';
+    return 'Go Tuesday to Friday before noon to skip the queue, and say ohne Darm if you want the original.';
   }
 
   btnStory.addEventListener('click', function () {
@@ -309,6 +309,6 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </body>
 </html>

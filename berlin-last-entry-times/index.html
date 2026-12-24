@@ -88,7 +88,7 @@
 <div class="blet-wrap">
   <div class="blet-head">
     <h1>Berlin Last Entry Planner</h1>
-    <p>Say when your afternoon starts, then add sights in the order you would actually walk them. This counts the walk between each one and checks whether you still arrive before its door closes to new visitors.</p>
+    <p>Say when your afternoon starts, then add sights in the order you would actually walk them. This counts the walk between each one and checks whether you still arrive before its door closes to new visitors. It uses regular hours only. It does not cover public holidays, 24 or 31 December, or special closures.</p>
   </div>
 
   <span class="blet-label" id="blet-daylabel">Which day</span>
@@ -187,11 +187,10 @@
         leg.note = 'You would arrive at ' + hhmm(arrive) + ', before the ' + hhmm(h.open) + ' opening. Waiting costs you ' + (h.open - arrive) + ' minutes of the afternoon.';
         clock = h.open + v.need;
         leg.leave = clock;
-      } else if (arrive > h.cutoff) {
+      } else if (arrive >= h.close || arrive > h.cutoff) {
         leg.kind = 'miss';
         leg.state = 'Too late';
-        leg.note = 'You would arrive at ' + hhmm(arrive) + '. The last entry is ' + hhmm(h.cutoff) +
-          (v.gap ? ', an hour before the ' + hhmm(h.close) + ' close.' : ', which is closing time.');
+        leg.note = 'You would arrive at ' + hhmm(arrive) + '. ' + (v.gap ? 'Last entry is ' + hhmm(h.cutoff) + ', ' + v.gap + ' minutes before closing at ' + hhmm(h.close) + '.' : 'Closing time is ' + hhmm(h.close) + '.');
         leg.leave = arrive;
       } else {
         var inside = h.close - arrive;
@@ -199,11 +198,11 @@
         if (inside < v.need) {
           leg.kind = 'tight';
           leg.state = inside + ' min inside';
-          leg.note = 'You get in at ' + hhmm(arrive) + ', but only ' + inside + ' minutes before it closes. This one wants about ' + v.need + '.';
+          leg.note = 'Arrival at ' + hhmm(arrive) + ' leaves only ' + inside + ' minutes before closing. Allow about ' + v.need + ' minutes.' + (v.cutoffKind === 'slot' ? ' You need a matching ticket slot.' : v.cutoffKind === 'closing' ? ' Last entry is not confirmed.' : '');
         } else {
           leg.kind = 'ok';
           leg.state = 'Fits';
-          leg.note = 'In at ' + hhmm(arrive) + ', out around ' + hhmm(leg.leave) + '. Last entry is ' + hhmm(h.cutoff) + '.';
+          leg.note = 'Arrival ' + hhmm(arrive) + ', out around ' + hhmm(leg.leave) + '. ' + (v.cutoffKind === 'published' ? 'Regular last entry is ' + hhmm(h.cutoff) + '.' : v.cutoffKind === 'slot' ? 'You need a matching ticket slot.' : 'Closes at ' + hhmm(h.close) + '. Last entry is not confirmed.');
         }
         clock = leg.leave;
       }
@@ -225,7 +224,7 @@
     var h = hoursOn(v);
     if (!h) return 'shut';
     var arrive = t.at + walkMinutes(t.from, v);
-    if (arrive > h.cutoff) return 'late';
+    if (arrive >= h.close || arrive > h.cutoff) return 'late';
     if (h.close - arrive < v.need) return 'tight';
     return 'ok';
   }
@@ -380,7 +379,7 @@
       rows += '<button type="button" class="blet-pick' + (inPlan ? ' chosen' : '') + (!h ? ' shutday' : '') + '" data-add="' + esc(v.name) + '" aria-pressed="' + (inPlan ? 'true' : 'false') + '">' +
         '<span><span class="blet-pick-name">' + esc(v.name) + '</span>' +
         '<span class="blet-pick-sub">' + esc(v.area) + ' · ' + esc(v.cutoffRule) +
-          (h ? ' · last entry ' + hhmm(h.cutoff) : '') + '</span></span>' +
+          (h ? (v.cutoffKind === 'published' ? ' · regular last entry ' + hhmm(h.cutoff) : ' · regular closing ' + hhmm(h.close)) : '') + '</span></span>' +
         '<span class="blet-pick-tag">' + esc(tag) + '</span></button>';
     });
     pickBox.innerHTML = rows;
@@ -392,7 +391,7 @@
 
     foot.textContent = 'Opening hours read from each venue’s own site on ' + D.checkedOn +
       '. Walking times are straight-line distance with a detour allowance at 4.5 km/h, so treat them as a floor. ' +
-      'The Berliner Dom row shows its winter hours; between 1 June and 31 August it stays open until 19:00 every day. ' +
+      'The Berliner Dom row shows regular hours. Panoramapunkt follows today\'s season: in winter the last lift is at 17:30 and the platform closes at 18:00, in summer at 18:30 and 19:00. ' +
       'Public holidays and special events override all of this.';
   }
 

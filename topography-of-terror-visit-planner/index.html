@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </head>
 <body>
 <div id="bw-topography-planner">
@@ -365,7 +365,7 @@
             </select>
           </label>
 
-          <p class="bw-note">Baseline: admission is free, exhibitions are normally daily 10:00-20:00, and the audio guide is a good 60-minute frame. Check the official page before leaving.</p>
+          <p class="bw-note">Admission is free. Exhibitions normally open daily from 10:00 to 20:00. The site is closed on 24 and 31 December and 1 January. Allow 60 minutes for the audio guide.</p>
         </div>
       </aside>
 
@@ -383,8 +383,8 @@
         <ol class="bw-reasons" id="bw-reasons"></ol>
 
         <div class="bw-steps" aria-label="Suggested plan">
-          <div class="bw-step"><strong>First</strong><span id="bw-step-one">Orient outside</span></div>
-          <div class="bw-step"><strong>Then</strong><span id="bw-step-two">Main exhibition</span></div>
+          <div class="bw-step"><strong>First</strong><span id="bw-step-one">Main exhibition</span></div>
+          <div class="bw-step"><strong>Then</strong><span id="bw-step-two">Outdoor Wall and traces</span></div>
           <div class="bw-step"><strong>After</strong><span id="bw-step-three">Keep it light</span></div>
         </div>
 
@@ -435,13 +435,32 @@
         potsdamer: 'You are already close. Walk over, then keep the next stop simple.',
         checkpoint: 'Walk from Checkpoint Charlie, but do not let the tourist-photo mood set the tone.',
         brandenburg: 'Pairing with the Holocaust Memorial can work if you still have attention left.',
-        alex: 'Take U2/U5/S-Bahn toward Potsdamer Platz or Anhalter Bahnhof and avoid a rushed end-of-day visit.'
+        alex: 'From Alexanderplatz, take the U2 to Potsdamer Platz. From Hackescher Markt, take the S-Bahn to Friedrichstraße and change to the southbound S1 to Potsdamer Platz.'
       };
 
       function decision() {
         const time = state.time.value;
         const mood = state.mood.value;
         const start = state.start.value;
+        const today = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Berlin', day: 'numeric', month: 'long'
+        }).format(new Date());
+
+        if (['24 December', '31 December', '1 January'].includes(today)) {
+          const nextOpen = today === '24 December' ? '25 December' : '2 January';
+          return {
+            verdict: 'Closed today',
+            heading: 'Topography of Terror reopens on ' + nextOpen,
+            copy: 'The whole site is closed on 24 and 31 December and 1 January.',
+            time: 'Not today',
+            pair: 'Another day',
+            reasons: [
+              'The exhibitions and outdoor areas are closed today.',
+              'The next open day is ' + nextOpen + ', from 10:00 to 20:00.'
+            ],
+            steps: ['Choose another day', 'Check opening hours', 'Allow 75 to 120 minutes']
+          };
+        }
 
         if (mood === 'sachsenhausen') {
           return {
@@ -452,10 +471,9 @@
             pair: 'Quiet evening',
             reasons: [
               'Sachsenhausen needs time to process.',
-              'Topography is strongest when you can read slowly.',
-              startAdvice[start]
+              'Topography is best when you have time to read slowly.'
             ],
-            steps: ['Eat or rest', 'Take a calm walk', 'Visit Topography fresh tomorrow']
+            steps: ['Eat or rest', 'Take a calm walk', 'Visit Topography on another open day']
           };
         }
 
@@ -478,8 +496,8 @@
         if (time === 'late') {
           return {
             verdict: 'Too late inside',
-            heading: 'Do the outside only, or come back earlier',
-            copy: 'Arriving after 19:00 leaves too little time for the indoor exhibition. Use the outside site briefly and return another day if you can.',
+            heading: 'Check outdoor hours or come back earlier',
+            copy: 'Arriving after 19:00 leaves too little time for the indoor exhibition. The outdoor site tour closes at dusk or 20:00, whichever comes first. The exhibition trench normally stays open until 20:00.',
             time: '20-35 min',
             pair: 'Evening walk',
             reasons: [
@@ -550,7 +568,7 @@
             'The indoor exhibition and outside site work best together.',
             startAdvice[start]
           ],
-          steps: ['Orient outside', 'Main exhibition', 'Keep it light after']
+          steps: ['Main exhibition', 'Outdoor Wall and traces', 'Keep it light after']
         };
       }
 

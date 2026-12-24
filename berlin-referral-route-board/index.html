@@ -83,7 +83,7 @@
   <div class="rb-step" id="step3">
     <h3><i>3</i>What matters most to you?</h3>
     <div class="rb-opts" role="group" aria-label="What matters most to you" id="cares"></div>
-    <p class="rb-hint">Press as many as apply. They change the order of the board, never the law.</p>
+    <p class="rb-hint">Press as many as apply. The five-week booking deadline excludes minor complaints and routine check-ups, except scheduled child check-ups from U3 onwards.</p>
   </div>
 
   <div class="rb-plot">
@@ -131,7 +131,7 @@
   var HOLDS = [
     { id: 'nothing', label: 'Nothing yet' },
     { id: 'plain', label: 'A referral, no code' },
-    { id: 'coded', label: 'A referral with a 12-digit code' }
+    { id: 'coded', label: 'A referral with a 12-character code' }
   ];
   var CARES = [
     { id: 'english', label: 'I need English' },
@@ -177,8 +177,8 @@
       return n.de + ' is not one of the groups that owes five open hours a week.';
     }
     if ((route.id === 'online' || route.id === 'phone') && n.referral === 'coded') {
-      if (holdId === 'nothing') return 'A ' + n.de + ' appointment is only placed on a referral carrying a twelve-digit code. You do not have one yet.';
-      if (holdId === 'plain') return 'A plain referral is not enough here. Without the twelve-digit code there is no four-week ceiling.';
+      if (holdId === 'nothing') return 'For ' + n.de + ', the booking service needs a referral with a 12-character code. You do not have one yet.';
+      if (holdId === 'plain') return 'A plain referral is not enough here. The booking service needs a referral with a 12-character code.';
     }
     return '';
   }
@@ -186,6 +186,7 @@
   function score(route, open) {
     var value = route.ceilingDays;
     if (!open) return 9000 + value;
+    if (route.id === 'urgent' && cares.urgent) return -1;
     if (cares.english && route.english === 'no') value += 150;
     if (cares.english && route.english === 'maybe') value += 15;
     if (cares.choice && route.choice === 'no') value += 60;
@@ -234,7 +235,7 @@
     var ticks = [
       { d: 0, label: 'same day' },
       { d: 7, label: '1 week' },
-      { d: 28, label: '4 weeks' },
+      { d: 35, label: '5 weeks' },
       { d: 120, label: 'no ceiling' }
     ];
     ticks.forEach(function (t) {
@@ -336,8 +337,8 @@
   function ceilingLabel(r) {
     if (r.openEnded) return 'No limit';
     if (r.ceilingDays === 1) return 'Same day';
-    if (r.ceilingDays === 7) return 'That week';
-    return r.ceilingDays + ' days';
+    if (r.id === 'walkin') return 'No limit';
+    return r.ceilingDays + ' days if eligible';
   }
 
   function moveLine(rows, n) {
@@ -349,13 +350,13 @@
       return 'Nothing is open to you yet. Get to a Hausarzt first and ask, in these words, for an Überweisung mit Vermittlungscode.';
     }
     if (top.route.id === 'self' && cares.english) {
-      return 'Because you want English, book it yourself and use the practice search language filter. The four-week service is faster on paper and cannot honour a single word of that request.';
+      return 'Because you want English, book it yourself and use the practice search language filter. The 116117 booking service cannot take your language request into account.';
     }
     if (top.route.id === 'walkin') {
       return 'Take the open hours. Ring the practice the day before, ask when their offene Sprechstunde falls this week, and arrive at the start of it rather than the middle.';
     }
     if (top.route.id === 'online' || top.route.id === 'phone') {
-      return 'Use the four-week service, but book it the day the referral is written. The clock starts at your call, not at the date on the paper.';
+      return 'Contact the 116117 booking service now. The general five-week legal limit starts when you first contact the service, not when the referral is written.';
     }
     if (top.route.id === 'urgent') {
       return 'Ring 116117 now. It answers at any hour and will send you to a Berlin on-call practice tonight. Anything that is genuinely an emergency is 112 instead.';
@@ -383,7 +384,7 @@
     } else if (n.referral === 'none') {
       el('holdNote').textContent = 'For ' + n.de + ' the paper does not decide anything. The booking service places this one with no referral at all.';
     } else {
-      el('holdNote').textContent = 'Only the twelve-digit code on a referral opens the four-week ceiling. A referral without it is still useful at the practice itself.';
+      el('holdNote').textContent = 'For this specialty, the five-week legal limit only applies if your referral has a 12-character code. It can contain letters and numbers. A plain referral is still useful at the practice.';
     }
 
     paint(rows);

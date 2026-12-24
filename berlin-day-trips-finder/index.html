@@ -550,7 +550,7 @@
           name: 'Saxon Switzerland (Bastei)',
           themes: ['nature'],
           time: 'full',
-          text: 'Dramatic sandstone cliffs and the Bastei bridge in the Elbe valley. A proper hiking day, usually changed in Dresden.',
+          text: 'Dramatic sandstone cliffs and the Bastei bridge in the Elbe valley. A full day of hiking. You usually change trains in Dresden.',
           travel: '~2.5h · via Dresden + S-Bahn',
           ticket: 'Separate train ticket',
           gmaps: 'Bastei+Bridge+Saxon+Switzerland',
@@ -574,8 +574,8 @@
         note: 'Most day trips here leave from central Berlin stations such as Hauptbahnhof, Alexanderplatz, Friedrichstraße, or Ostkreuz.',
         travel: 'Start in Berlin',
         ticket: 'Check the ticket zone before you go',
-        lat: 52.5215,
-        lng: 13.4132,
+        lat: 52.5247785,
+        lng: 13.3689908,
         gmaps: 'Berlin+Hauptbahnhof'
       };
       var map = null;
@@ -705,6 +705,7 @@
       function render() {
         var list = trips.filter(matches);
         countEl.textContent = list.length;
+        countEl.nextSibling.textContent = list.length === 1 ? ' day trip matches' : ' day trips match';
         renderMap(list);
         if (!list.length) {
           grid.innerHTML = '<p class="bw-empty">No day trip matches that exact combination. Try “Any” time, or pick a different interest.</p>';

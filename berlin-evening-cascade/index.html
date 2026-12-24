@@ -135,7 +135,7 @@
     <p class="nextout" id="nextout"></p>
     <div class="scrubwrap">
       <label for="scrub" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Time of evening</label>
-      <input type="range" id="scrub" min="960" max="1439" step="5" value="1240" aria-label="Time of evening" />
+      <input type="range" id="scrub" min="960" max="1440" step="5" value="1240" aria-label="Time of evening" />
     </div>
   </div>
 
@@ -214,6 +214,21 @@
       var inSummer = (m===6) || (m===7) || (m===8 && dd<=31);
       if (inSummer) table = v.summer;
     }
+    var key = date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+    var md = key.slice(5);
+    if (v.special){
+      var special = v.special(key, md);
+      if (special !== undefined) return special;
+    }
+    if (['fotografie','neuenat','hbf','ang','neues','panorama','jsg','altes','bode'].indexOf(v.id) !== -1){
+      if (key === '2026-12-24') return v.id === 'neuenat' ? [600,1080] : null;
+      if (key === '2026-12-31'){
+        if (v.id === 'neuenat') return [600,1080];
+        return ['ang','hbf','jsg','neues'].indexOf(v.id) !== -1 ? [600,960] : null;
+      }
+      if (key === '2027-01-01') return [720,1080];
+      if (['2026-12-25','2026-12-26','2027-03-08','2027-03-26','2027-03-27','2027-03-28','2027-03-29','2027-05-01','2027-05-06','2027-05-16','2027-05-17','2027-10-03'].indexOf(key) !== -1) return table[0];
+    }
     return table[dow] || null;
   }
 
@@ -236,12 +251,12 @@
     if (sunset > T0 + 40) skyHtml += '<span class="skylabel" style="left:8px;color:#6b4c00">Daylight</span>';
     if (sunset > T0) skyHtml += '<span class="skylabel" data-mid style="left:'+Math.min(88, sunsetPos+1.5)+'%;color:#dfe7fb">Sunset about '+hhmm5(sunset)+'</span>';
     else skyHtml += '<span class="skylabel" data-mid style="left:8px;color:#dfe7fb">Sun already down at '+hhmm5(sunset)+'</span>';
-    if (civil > T0) skyHtml += '<span class="skylabel" data-mid style="right:8px;color:#cbd6ee">Dark from about '+hhmm5(civil)+'</span>';
-    else skyHtml += '<span class="skylabel" data-mid style="right:8px;color:#cbd6ee">Dark all evening</span>';
+    if (civil > T0) skyHtml += '<span class="skylabel" data-mid style="right:8px;color:#cbd6ee">Civil twilight ends about '+hhmm5(civil)+'</span>';
+    else skyHtml += '<span class="skylabel" data-mid style="right:8px;color:#cbd6ee">Civil twilight has ended</span>';
     sky.innerHTML = skyHtml;
     document.getElementById('skycap').textContent =
       (sunset > T0 ? 'Sunset about ' + hhmm5(sunset) : 'Sun down at ' + hhmm5(sunset)) +
-      ' · dark from about ' + hhmm5(civil);
+      ' · civil twilight ends about ' + hhmm5(civil);
 
     /* axis */
     var axis = document.getElementById('axis');
@@ -314,7 +329,7 @@
     var band = document.getElementById('bandtag');
     if (t < sunset){ band.className='band b-day'; band.textContent='Still daylight'; }
     else if (t < civil){ band.className='band b-dusk'; band.textContent='Blue hour'; }
-    else { band.className='band b-dark'; band.textContent='Full dark'; }
+    else { band.className='band b-dark'; band.textContent='Civil twilight has ended'; }
 
     var open = [], shutJust = [], nextClose = null;
     rows.forEach(function(r){
@@ -335,7 +350,7 @@
       '<strong>' + open.length + ' of ' + total + '</strong> ' +
       (open.length === 1 ? 'places on this list is' : 'places on this list are') +
       ' still open at ' + hhmm(t) +
-      (closedAllDay ? ', and ' + closedAllDay + ' of them do not open at all on a ' + DAY_NAMES[window.__date.getDay()] : '') +
+      (closedAllDay ? ', and ' + closedAllDay + ' of them are closed all day on this date' : '') +
       (open.length === 0 ? '. Everything with a door has shut. What is left is the free, open-air half below.' : '.');
 
     var nx = document.getElementById('nextout');
@@ -343,9 +358,11 @@
       var mins = nextClose.close - t;
       var h = Math.floor(mins/60), m = mins%60;
       var left = h ? (h + ' h' + (m ? ' ' + m + ' min' : '')) : (m + ' min');
-      var la = nextClose.v.lastAdmissionOffset;
-      nx.innerHTML = 'Next to go: <b>' + nextClose.v.name + '</b> at ' + hhmm(nextClose.close) + ', so you have ' + left +
-        (la ? '. Last admission is ' + la + ' minutes before that, at ' + hhmm(nextClose.close - la) + '.' : '.');
+      var deadlines = open.filter(function(r){ return r.v.lastAdmissionOffset; }).map(function(r){
+        var limit = r.v.id === 'reichstag' && r.close === 960 ? 870 : r.close - r.v.lastAdmissionOffset;
+        return r.v.name + ': ' + (t > limit ? 'entry ended at ' : 'last entry at ') + hhmm(limit) + '.';
+      });
+      nx.innerHTML = 'Next to go: <b>' + nextClose.v.name + '</b> at ' + hhmm(nextClose.close) + ', in ' + left + '. ' + deadlines.join(' ');
     } else {
       nx.innerHTML = 'Nothing else on this list is going to close, because nothing on it is open.';
     }
@@ -360,7 +377,7 @@
       c.className = 'card' + (open.length ? '' : ' gone');
       c.innerHTML = '<h3>' + r.v.name + '</h3>' +
         '<p class="meta">' + r.v.area + ' · ' + r.v.ticket + ' · today ' + hhmm(r.open) + '–' + hhmm(r.close) + '</p>' +
-        '<p>' + r.v.note + '</p>';
+        '<p>' + (['fotografie','neuenat','hbf','ang','neues','panorama','jsg','altes','bode'].indexOf(r.v.id) !== -1 && (!r.v.hours[window.__date.getDay()] || (r.v.id !== 'ang' && r.v.hours[window.__date.getDay()][1] !== r.close) || (r.v.id === 'ang' && r.close !== 1080)) ? 'Special opening hours apply on this date.' : r.v.note) + '</p>';
       cards.appendChild(c);
     });
   }
@@ -396,7 +413,7 @@
     fl.appendChild(li);
   });
   document.getElementById('foot').textContent =
-    'Opening hours checked on ' + D.checkedOn + ' against each venue’s own published times. Sunset and the end of civil twilight are calculated for central Berlin and shown to the nearest five minutes. Hours move for public holidays, special exhibitions and private events, so check the day you go.';
+    'Opening hours checked on ' + D.checkedOn + ' against each venue’s own published times. Sunset and the end of civil twilight are calculated for central Berlin and shown to the nearest five minutes. The tool includes some special holiday hours. Check each venue’s website before you go.';
 
   /* today in Berlin */
   var todayBerlin = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -406,6 +423,6 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </body>
 </html>

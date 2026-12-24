@@ -166,7 +166,7 @@
 
   var MOD={
     core:{t:'The walkable centre',p:'Alexanderplatz to the Reichstag on foot, down Unter den Linden past Museum Island and the Brandenburg Gate, plus one Berlin Wall site.'},
-    museums:{t:'Museum Island in depth',p:'Pick one museum and give it a real morning rather than rushing five. The Pergamon stays closed until June 2027.'},
+    museums:{t:'Museum Island in depth',p:'Pick one museum and give it a real morning rather than rushing five. '+(new Date() >= new Date('2027-06-04T00:00:00+02:00')?'The Pergamon Museum is partly open.':'The Pergamon Museum reopens in part on 4 June 2027.')},
     kiez:{t:'A lived-in kiez',p:'Trade the centre for Kreuzberg or Prenzlauer Berg: food, cafés and street life where Berliners actually spend their day.'},
     history:{t:'Cold War Berlin',p:'Checkpoint Charlie, the Topography of Terror and the East Side Gallery, the longest surviving stretch of the Wall.'},
     slow:{t:'A slow day',p:'An unhurried Tiergarten walk, a viewpoint and a long café hour. This is the day that makes a trip feel like a rest, not a race.'},
@@ -192,7 +192,7 @@
     base.forEach(function(k){ if(!state.interests[k]) pref.push(k); });
     var pi=0;
     for(var d=2; d<=days; d++){
-      if(state.daytrip && d>=4 && seq.indexOf('daytrip')<0){ seq.push('daytrip'); continue; }
+      if(state.daytrip && d>=Math.min(4,recommend()) && seq.indexOf('daytrip')<0){ seq.push('daytrip'); continue; }
       if(pi<pref.length){ seq.push(pref[pi++]); }
       else if(state.daytrip && seq.indexOf('daytrip')<0){ seq.push('daytrip'); }
       else { seq.push('slow'); }
@@ -235,7 +235,8 @@
     }
 
     // coverage
-    var pct=COV[state.days]||100;
+    var berlinDays=state.days-(state.daytrip && state.days>=2?1:0);
+    var pct=COV[berlinDays]||100;
     document.getElementById('covPct').textContent=pct+'%';
     document.getElementById('covFill').style.width=pct+'%';
 
@@ -256,7 +257,7 @@
     // ghost: what one more day adds
     if(state.days<MAX){
       var nextSeq=buildSeq(state.days+1);
-      var nextId=nextSeq[state.days];
+      var nextId=nextSeq.find(function(id){return seq.indexOf(id)<0;}) || nextSeq[state.days];
       if(nextId && MOD[nextId]){
         var gm=MOD[nextId];
         var g=document.createElement('div');

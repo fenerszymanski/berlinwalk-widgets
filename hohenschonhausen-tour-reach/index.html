@@ -65,7 +65,7 @@
 <div class="bw-wrap">
   <p class="bw-kick">BerlinWalk tool</p>
   <h1>Hohenschönhausen Tour Reach</h1>
-  <p class="bw-lead">The former Stasi remand prison in Hohenschönhausen can only be seen on a guided tour, and the English tours run at three fixed times. Pick where your morning starts and the board shows the latest you can leave, what the visit costs you in daylight, and which stop to get off at.</p>
+  <p class="bw-lead">The former Stasi remand prison in Hohenschönhausen can only be seen on a guided tour, and the English tours run at three fixed times on opening days. Pick where your morning starts and the board shows the latest you can leave, what the visit costs you in daylight, and which stop to get off at.</p>
 
   <div class="bw-pickwrap">
     <p class="bw-picklab" id="bw-picklab">Where you are starting from</p>
@@ -82,10 +82,10 @@
   <div class="bw-route" id="bw-route"></div>
 
   <div class="bw-stops">
-    <h2>Four stops carry the memorial's name. Only one is close.</h2>
-    <p class="intro">Genslerstraße 66 sits in a quiet block with no station of its own. These are the distances from each nearby stop to the gate, drawn to scale.</p>
+    <h2>The four stops have different names. Only one is close.</h2>
+    <p class="intro">Genslerstraße 66 sits in a quiet block with no station of its own. The chart shows distances to the gate to scale. The route planner uses walking distances, which can be longer.</p>
     <div class="bw-stopscroll">
-      <svg id="bw-stopsvg" viewBox="0 0 900 168" role="img" aria-label="Walking distance from four nearby stops to Genslerstrasse 66"></svg>
+      <svg id="bw-stopsvg" viewBox="0 0 900 168" role="img" aria-label="Distances from four nearby stops to Genslerstraße 66. Walking routes can be longer."></svg>
     </div>
   </div>
 
@@ -201,7 +201,7 @@
     for (i = 0; i < DATA.stops.length; i++){
       st = DATA.stops[i];
       y = 20 + i * 37;
-      w = 12 + (st.metres / maxM) * scale;
+      w = (st.metres / maxM) * scale;
       colour = st.verdict === 'closest' ? '#1B5E20' : st.verdict === 'usual' ? '#7CB342' : st.verdict === 'far' ? '#C5E1A5' : '#D8B14A';
       s += '<rect x="300" y="' + (y - 11) + '" width="' + w.toFixed(1) + '" height="22" rx="6" fill="' + colour + '"/>';
       s += '<text x="292" y="' + (y + 4) + '" text-anchor="end" font-size="12.5" font-weight="700" fill="#123D18" font-family="Montserrat,sans-serif">' + esc(st.name) + '</text>';
@@ -233,6 +233,10 @@
 
   fetch('data.json').then(function(r){ return r.json(); }).then(function(j){
     DATA = j;
+    var berlinDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).format(new Date());
+    if (['24/12', '25/12', '26/12', '31/12', '01/01'].indexOf(berlinDay) !== -1) {
+      document.querySelector('.bw-lead').insertAdjacentHTML('afterend', '<p class="bw-flag"><strong>The memorial is closed today. There are no tours today.</strong> The board below shows times for opening days only.</p>');
+    }
     drawLegend();
     drawStops();
     document.getElementById('bw-foot').textContent =
@@ -250,6 +254,6 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </body>
 </html>

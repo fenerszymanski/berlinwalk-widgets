@@ -227,7 +227,7 @@
           progressCopy.textContent = 'The location contrast is visible. Open the final fold only if you want the full three-house map in your head.';
           nextMove.classList.add('show');
           nextTitle.textContent = 'Do not force the city into one line';
-          nextCopy.textContent = 'Mitte and City West are different nights. Choose the house that lets you arrive calm, not the one that makes the rest of the day collapse.';
+          nextCopy.textContent = names.includes('staatsoper') ? 'Mitte and City West are different nights. Choose the house that lets you arrive calm, not the one that makes the rest of the day collapse.' : 'Deutsche Oper is at Bismarckstraße 35 and Schillertheater is at Bismarckstraße 110. Check the address on your ticket.';
           reportHeight();
           return;
         }

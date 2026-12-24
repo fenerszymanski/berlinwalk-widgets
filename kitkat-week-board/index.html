@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KitKat Week Board</title>
-<meta name="description" content="Every recurring KitKatClub party plotted on one week, with the door time and the dress rule the organiser of that night actually publishes." />
+<meta name="description" content="Selected recurring KitKatClub parties plotted on one week, with the door time and the dress rule the organiser of that night actually publishes." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='14' y='16' width='36' height='5' rx='2.5' fill='%23FFE600'/%3E%3Crect x='14' y='29' width='24' height='5' rx='2.5' fill='%237CB342'/%3E%3Crect x='14' y='42' width='31' height='5' rx='2.5' fill='%23FFE600'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +81,7 @@
 
   <div class="legend">
     <span><i style="background:#7B1D1D"></i>No street clothes at all</span>
-    <span><i style="background:#B96A06"></i>No jeans or T-shirts</span>
+    <span><i style="background:#B96A06"></i>Other dress rules</span>
     <span><i style="background:#1D6FA3"></i>Smart casual accepted</span>
     <span><i style="background:#C9CFC2"></i>No evening party</span>
   </div>
@@ -121,13 +121,13 @@ var NIGHTS = [
     band:'strict',
     rule:'Kinky style: Latex, leather, PVC, vinyl. Sexy style: Lingerie, mesh, sexy swimwear. Natural style: Naked (or minimal with tape). Creative: Wild costumes, super-heroes, glittery festival style. If it is something you would wear casually, it is not for Four Play.',
     refuses:['Police or military uniforms','Anything you would wear casually'],
-    note:'The one night that bans uniforms of authority and force outright. The following Friday, a different organiser asks for exactly the opposite.',
+    note:'Four Play asks you to avoid police and military uniforms. When GEGEN follows Four Play, its dress list includes uniforms.',
     ride:'The <b>U8 runs all night</b> on Friday and Saturday, roughly every 15 minutes at 04:00, with the N60 and N65 buses alongside it.' },
   { id:'fri2', day:'Fri', dayIndex:4, party:'GEGEN or Psycho (2nd Friday)', door:'20:00', doorHour:20,
     band:'strict',
     rule:'GEGEN Gear: Leather, uniforms, boots, harnesses, armbands, hankies, gloves, collars, caps, braces, jocks, rubber, latex, workwear, biker gear, coded colors and exposed skin. Dress in codes. We will read you upon entry. Psycho: White, bikini, kinky, extravagant, gothic, goa.',
-    refuses:['Casual wear','Work attire'],
-    note:'The second Friday alternates between two organisers with different aesthetics. GEGEN reads your outfit as a code and asks for uniforms; Four Play, on the Friday before in the same room, refuses them.',
+    refuses:['Casual wear'],
+    note:'The second Friday alternates between two organisers with different aesthetics. GEGEN lists uniforms as an option. Four Play, on the Friday before, asks you to avoid police and military uniforms.',
     ride:'The <b>U8 runs all night</b> on Friday and Saturday, roughly every 15 minutes at 04:00, with the N60 and N65 buses alongside it.' },
   { id:'fri3', day:'Fri', dayIndex:4, party:'Mystic Rose (3rd Friday)', door:'20:00', doorHour:20,
     band:'mid',
@@ -192,7 +192,7 @@ function drawPlot(){
   }
   var footY = LAY.H - 8;
   parts[parts.length] = '<text x="'+LAY.X0+'" y="'+footY+'" font-size="'+LAY.fFoot+'" font-family="Montserrat, sans-serif" fill="#98a091">evening</text>';
-  parts[parts.length] = '<text x="'+hourToX(6).toFixed(1)+'" y="'+footY+'" font-size="'+LAY.fFoot+'" font-family="Montserrat, sans-serif" fill="#98a091" text-anchor="middle">next morning</text>';
+  parts[parts.length] = '<text x="'+hourToX(6).toFixed(1)+'" y="'+footY+'" font-size="'+LAY.fFoot+'" font-family="Montserrat, sans-serif" fill="#98a091" text-anchor="middle">morning</text>';
   parts[parts.length] = '<text x="'+LAY.X1+'" y="'+footY+'" font-size="'+LAY.fFoot+'" font-family="Montserrat, sans-serif" fill="#98a091" text-anchor="end">afternoon</text>';
 
   for (var d = 0; d < DAYS.length; d++){
@@ -259,9 +259,9 @@ function drawNote(){
     else if (NIGHTS[i].band === 'mid') midCount++;
     else if (NIGHTS[i].band === 'open') openCount++;
   }
-  noteEl.innerHTML = 'Across a normal month the club publishes <b>' + (strictCount + midCount + openCount) +
-    ' different dress rules</b> for the same rooms, because each Friday belongs to a different organiser: ' + strictCount + ' that refuse street clothes outright, ' +
-    midCount + ' that refuse jeans and T-shirts, and ' + openCount + ' that accepts smart casual.';
+  noteEl.innerHTML = 'This board shows <b>' + (strictCount + midCount + openCount) +
+    ' regular party slots</b> for the same rooms: ' + strictCount + ' with no street clothes allowed, ' +
+    midCount + ' with other dress rules, and ' + openCount + ' with smart casual allowed.';
 }
 
 function render(){ drawPlot(); drawReadout(); }

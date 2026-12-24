@@ -16,7 +16,7 @@
     "onSiteHours": 4,
     "line": "U5 to Museumsinsel, three minutes from Alexanderplatz",
     "why": "The one option where nothing can go wrong with the journey. Four hours buys one big collection at a human pace instead of three at a jog, plus the Lustgarten in between.",
-    "watch": "Most Museum Island houses are closed on Mondays, and the Pergamon Museum is still shut for its long rebuild."
+    "watch": "All Museum Island museums are closed on 24 December 2026. Most are closed on Mondays that are not public holidays, and the Pergamon Museum reopens in part on 4 June 2027. The South Wing stays closed."
   },
   "options": [
     {
@@ -46,7 +46,7 @@
       "onSiteHours": 4,
       "line": "S-Bahn to Zoo or Wilmersdorfer Str., then U7 or bus M45, about 24 minutes",
       "why": "The other Berlin. A baroque palace with a garden that runs to the Spree, then Kurfürstendamm and the broken tower of the Memorial Church for contrast.",
-      "watch": "Charlottenburg Palace is closed on Mondays. April to October it opens 10:00 to 17:30, last entry 30 minutes before. Old Palace 12 euros, charlottenburg+ for everything in the gardens 19 euros.",
+      "watch": "Charlottenburg Palace is closed on Mondays. April to October it opens 10:00 to 17:30, last entry 30 minutes before. Old Palace 12 euros, charlottenburg+ for everything in the gardens €22 from 1 January 2027 (€19 before).",
       "labelDx": -15,
       "labelDy": -18,
       "labelAnchor": "end"
@@ -78,7 +78,7 @@
       "onSiteHours": 4,
       "line": "S7 to Wannsee in 32 minutes, then bus 218 to the ferry in 10",
       "why": "Berlin's lake edge, and a two minute ferry to an island with a white folly palace, peacocks and no cars at all.",
-      "watch": "The ferry runs 10:00 to 18:00 from March to October and the last crossing over is 45 minutes before that. Ferry ticket 6 euros, Peacock House 8 euros extra, bought on the day at the ferry house.",
+      "watch": "The ferry runs 10:00 to 18:00 from March to October and the last crossing over is 45 minutes before that. Ferry ticket 6 euros, Peacock House €9 extra from 1 January 2027 (€8 before), bought on the day at the ferry house.",
       "labelDx": -15,
       "labelDy": -18,
       "labelAnchor": "end"
@@ -92,9 +92,9 @@
       "lon": 13.26,
       "travelMin": 52,
       "onSiteHours": 3,
-      "line": "S1 or RB32 to Oranienburg in about 45 minutes, then bus 804 for 7 minutes",
+      "line": "Change at Friedrichstraße for the S1 or at Ostkreuz for the RB32 to Oranienburg, then take bus 804 for 7 minutes",
       "why": "The concentration camp north of the city, kept as a memorial and museum. It is the heaviest thing on this list and the one that changes how the rest of Berlin reads.",
-      "watch": "Entry is free. Grounds and exhibitions open 08:30 to 18:00 until 26 October, then 08:30 to 16:30. Audio guide 3.50 euros. This is not a half-day you follow with dinner plans.",
+      "watch": "Entry is free. Grounds and exhibitions open 08:30 to 18:00 until 26 October, then 08:30 to 16:30. Closed on 24 December 2026 and 1 January 2027. Shorter hours on 25, 26 and 31 December 2026. Audio guide 3.50 euros. This is not a half-day you follow with dinner plans.",
       "labelDx": -15,
       "labelDy": -4,
       "labelAnchor": "end"
@@ -110,7 +110,7 @@
       "onSiteHours": 5,
       "line": "S7 to Potsdam Hbf in 42 minutes, then a bus to Schloss Sanssouci in about 16",
       "why": "A whole royal park, a vineyard terrace, and a town centre worth an hour on its own. The single most popular day out from Berlin, and the one people most often try to squeeze.",
-      "watch": "Sanssouci Palace is closed on Mondays, runs timed entry slots and sells a limited number of tickets a day, so book online. April to October 10:00 to 17:30. Palace ticket 14 euros, sanssouci+ for all the Potsdam palaces open that day 22 euros. You need an ABC transport ticket.",
+      "watch": "Sanssouci Palace normally closes on Mondays. From April to October, usual opening hours are 10:00 to 17:30. Check for holiday hours and special closures before you go. Book a timed ticket online, as daily tickets are limited. Palace ticket €16 from 1 January 2027 (€14 before), sanssouci+ for participating Potsdam palaces open that day €24 from 1 January 2027 (€22 before). You need an ABC transport ticket.",
       "labelDx": -15,
       "labelDy": 34,
       "labelAnchor": "end"
@@ -124,7 +124,7 @@
       "lon": 13.9599,
       "travelMin": 65,
       "onSiteHours": 5,
-      "line": "S5 to Ostbahnhof then RE2, about 65 minutes door to door",
+      "line": "S5 to Ostbahnhof then RE2, about 65 minutes door to door. From 8 to 15 January and 24 September to 1 October 2027, take a replacement bus from Lübben to Lübbenau.",
       "why": "A landscape of small canals where the punt boats still do the work of roads. Nothing else on this list feels less like a city.",
       "watch": "The punt trips run on their own timetable and the classic loop takes two to three hours on the water, so an early train matters more here than anywhere else.",
       "labelDx": 16,

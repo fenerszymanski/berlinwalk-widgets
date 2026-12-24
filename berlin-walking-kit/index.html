@@ -296,7 +296,7 @@
           photoAlt: 'The world clock on Alexanderplatz with the TV Tower behind it',
           places: [
             { name: 'Alexanderplatz', photo: 'alexanderplatz', alt: 'The world clock on Alexanderplatz with the TV Tower behind it', note: 'The square is open on every side, so wind reaches you here before it reaches the side streets.' },
-            { name: 'Museum Island', photo: 'museum-island', alt: 'The Bode Museum at the tip of Museum Island with the TV Tower behind it', note: 'Museum cloakrooms take anything larger than a small day bag, and that queue costs you twice.' },
+            { name: 'Museum Island', photo: 'museum-island', alt: 'The Bode Museum at the tip of Museum Island with the TV Tower behind it', note: 'Bags over 30 × 20 × 10 cm must go in a locker or cloakroom. The museums cannot store bags larger than hand luggage.' },
             { name: 'Hackescher Markt', photo: 'hackescher-markt', alt: 'A yellow Berlin tram passing the station arches at Hackescher Markt', note: 'Cobbles and tram rails. This is where thin soles start to complain.' }
           ]
         },
@@ -329,7 +329,7 @@
           places: [
             { name: 'Kottbusser Tor', photo: 'kottbusser-tor', alt: 'Kottbusser Tor lit up at night with the elevated U-Bahn line crossing it', note: 'You stand more than you walk here, and standing gets cold well before walking does.' },
             { name: 'Oranienstraße', photo: 'oranienstrasse', alt: 'Shops, a bus and parked cars along Oranienstraße in Kreuzberg', note: 'Tables stay outside late. Heaters are a bonus, not a guarantee.' },
-            { name: 'Markthalle Neun', photo: 'markthalle-neun', alt: 'Food stalls and hanging signs inside Markthalle Neun', note: 'Warm, loud and busy inside. A coat you are not wearing becomes luggage.' }
+            { name: 'Markthalle Neun', photo: 'markthalle-neun', alt: 'Food stalls and hanging signs inside Markthalle Neun', note: 'Warm, loud and busy inside. The hall normally closes at 20:00, or 22:00 on Thursdays. It is normally closed on Sundays.' }
           ]
         }
       };
@@ -446,13 +446,15 @@
         if (isToday && forecast.nowHour > start) { start = forecast.nowHour; shortened = true; }
         let slice = day.hours.filter((h) => h.hour >= start && h.hour <= range[1]);
         let passed = false;
-        if (!slice.length) {
+        if (slice.length < 2) {
           passed = true;
-          slice = day.hours.filter((h) => h.hour >= (isToday ? forecast.nowHour : range[0]));
-          if (!slice.length) slice = day.hours.slice(-3);
+          slice = day.hours.filter((h) => h.hour >= start);
+          const midnight = forecast.days[dayIndex + 1]?.hours[0];
+          if (midnight) slice.push({ ...midnight, hour: 24 });
         }
         const feels = slice.map((h) => h.feels);
-        const wettest = slice.reduce((best, h) => (h.pop > best.pop ? h : best), slice[0]);
+        const intervals = slice.slice(1);
+        const wettest = intervals.reduce((best, h) => (!best || h.pop > best.pop ? h : best), null);
         return {
           live: true,
           dayIndex,
@@ -462,11 +464,11 @@
           passed,
           feelsMin: Math.min(...feels),
           feelsMax: Math.max(...feels),
-          rainPeak: Math.max(...slice.map((h) => h.pop)),
-          rainMm: slice.reduce((sum, h) => sum + h.mm, 0),
+          rainPeak: Math.max(...intervals.map((h) => h.pop)),
+          rainMm: intervals.reduce((sum, h) => sum + h.mm, 0),
           windMax: Math.max(...slice.map((h) => h.wind)),
-          wettest: wettest && wettest.pop >= 20 ? `${pad(wettest.hour)}:00` : null,
-          hours: slice.length,
+          wettest: wettest && wettest.pop >= 20 ? `${pad(wettest.hour - 1)}:00 to ${pad(wettest.hour)}:00` : null,
+          hours: slice[slice.length - 1].hour - slice[0].hour,
           endsAfterDark: slice[slice.length - 1].hour >= 20
         };
       };
@@ -475,17 +477,17 @@
 
       const renderForecast = () => {
         const w = currentWindow();
-        fcLabel.textContent = forecast.status === 'live' ? 'Berlin forecast' : 'Berlin, typical values';
+        fcLabel.textContent = forecast.status === 'live' ? 'Berlin forecast' : 'Berlin, example only';
         fcDays.innerHTML = (forecast.status === 'live' ? forecast.days : [0]).map((_, index) =>
           `<button class="fc-day" type="button" data-day="${index}" aria-pressed="${state.day === index}">${dayLabel(index)}</button>`).join('');
         fcDays.querySelectorAll('[data-day]').forEach((button) => button.addEventListener('click', () => {
           state.day = Number(button.dataset.day);
           render();
         }));
-        const rainDetail = w.rainMm >= 0.2 ? `${w.rainMm.toFixed(1)} mm expected` : 'nothing measurable';
+        const rainDetail = w.rainMm > 0 ? `${w.rainMm.toFixed(1)} mm expected` : 'nothing measurable';
         fcMetrics.innerHTML = [
           { label: 'Feels like', value: tempRange(w.feelsMin, w.feelsMax), note: 'in your window, not the whole day' },
-          { label: 'Rain', value: `${Math.round(w.rainPeak)}% peak`, note: w.wettest ? `wettest around ${w.wettest}, ${rainDetail}` : rainDetail },
+          { label: 'Rain', value: `${Math.round(w.rainPeak)}% peak`, note: w.wettest ? `highest chance of rain from ${w.wettest}, ${rainDetail}` : rainDetail },
           { label: 'Wind', value: `${Math.round(w.windMax)} km/h`, note: w.windMax >= 24 ? 'too much for an umbrella' : 'an umbrella survives this' },
           { label: 'Your window', value: w.label, note: state.ground ? grounds[state.ground].label : 'pick a ground to narrow this' }
         ].map((m) => `<div class="fc-metric"><small>${m.label}</small><strong>${m.value}</strong><span>${m.note}</span></div>`).join('');
@@ -493,15 +495,15 @@
         if (forecast.status === 'loading') {
           fcNote.textContent = 'Loading the Open-Meteo forecast for Berlin Mitte.';
         } else if (forecast.status === 'offline') {
-          fcNote.textContent = 'The live forecast did not load, so these are typical Berlin values for this month. Check a forecast before you leave and the kit advice still holds.';
+          fcNote.textContent = 'The live forecast did not load. These figures and kit choices are rough examples. Check the weather before you leave.';
         } else if (w.passed) {
           fcNote.textContent = 'Those hours have already passed today, so this reads the rest of the day. Switch to tomorrow for the full window.';
         } else if (forecast.autoAdvanced && state.day === 1) {
           fcNote.textContent = 'The walking hours have already gone in Berlin today, so this starts on tomorrow. Switch back to today for what is left of tonight.';
-        } else if (w.shortened) {
-          fcNote.textContent = 'This starts from the current hour in Berlin, because part of your window has already gone.';
+        } else if (w.shortened && state.day === 0 && w.label.startsWith(`${pad(forecast.nowHour)}:00`)) {
+          fcNote.textContent = `Your planned window was ${w.plannedLabel}. The forecast starts at ${pad(forecast.nowHour)}:00 Berlin time.`;
         } else if (forecast.nowFeels !== null && state.day === 0) {
-          fcNote.textContent = `It feels like ${temp(forecast.nowFeels)} in Berlin Mitte right now.`;
+          fcNote.textContent = `When this page loaded, it felt like ${temp(forecast.nowFeels)} in Berlin Mitte. Reload for an update.`;
         } else {
           fcNote.textContent = 'Hourly data for Berlin Mitte, narrowed to the hours your ground puts you outside.';
         }
@@ -549,9 +551,9 @@
       const leaveFor = (w, rec) => {
         const ground = state.ground;
         if (rec.wet) return { item: 'The cotton hoodie', note: 'Cotton takes on the weather and keeps it. Once it is wet in Berlin it stays wet until your hotel radiator gets it.' };
-        if (ground !== 'neighbourhood') return { item: 'The big backpack', note: 'Museum cloakrooms take anything larger than a small day bag, so a big pack costs you the queue on the way in and on the way out.' };
+        if (ground !== 'neighbourhood') return { item: 'The big backpack', note: 'Museum storage is limited. Bags over 30 × 20 × 10 cm must go in a locker or cloakroom. Bags larger than hand luggage are not accepted.' };
         if (w.feelsMin >= 16) return { item: 'The second layer', note: 'It stays above ' + temp(w.feelsMin) + ' all evening. A spare layer here is something you carry, not something you wear.' };
-        return { item: 'The heavy coat', note: 'Markthalle Neun and the bars on Oranienstraße are warm inside. Keep the layer on your body or in the small bag, not over your arm all night.' };
+        return { item: 'The heavy coat', note: 'The bars on Oranienstraße are warm inside. Markthalle Neun normally closes before the end of this walk. Keep the layer on your body or in the small bag, not over your arm all night.' };
       };
 
       /* ---------- rendering ---------- */
@@ -603,7 +605,7 @@
 
         document.getElementById('result-title').textContent = `${ground.label}: your walking kit`;
         document.getElementById('result-copy').textContent = `${ground.note} Everything below is read against the hours you will actually be out there.`;
-        document.getElementById('result-window').textContent = `${dayLabel(state.day)}, ${w.label}: feels like ${tempRange(w.feelsMin, w.feelsMax)}, rain peaks at ${Math.round(w.rainPeak)}%${w.wettest ? ` around ${w.wettest}` : ''}, wind up to ${Math.round(w.windMax)} km/h.${w.live ? '' : ' Typical values for the month, not a live reading.'}`;
+        document.getElementById('result-window').textContent = `${dayLabel(state.day)}, ${w.label}: feels like ${tempRange(w.feelsMin, w.feelsMax)}, rain peaks at ${Math.round(w.rainPeak)}%${w.wettest ? ` around ${w.wettest}` : ''}, wind up to ${Math.round(w.windMax)} km/h.${w.live ? '' : ' Example only, not a forecast.'}`;
         document.getElementById('result-wear').textContent = `${selectedLabel('shoe')} + ${selectedLabel('layer')}`;
         document.getElementById('result-wear-note').textContent = wearNote(w, rec);
         document.getElementById('result-carry').textContent = selectedLabel('carry');
@@ -697,7 +699,7 @@
         const leave = leaveFor(w, rec);
         const text = [
           `Berlin walking kit, ${ground.label}`,
-          `${dayLabel(state.day)} ${w.label}: feels like ${Math.round(w.feelsMin)} to ${Math.round(w.feelsMax)}C, rain peak ${Math.round(w.rainPeak)}%, wind ${Math.round(w.windMax)} km/h`,
+          `${w.live ? dayLabel(state.day) : 'Example only, not a forecast'} ${w.label}: feels like ${Math.round(w.feelsMin)} to ${Math.round(w.feelsMax)}C, rain peak ${Math.round(w.rainPeak)}%, wind ${Math.round(w.windMax)} km/h`,
           `Wear: ${selectedLabel('shoe')} + ${selectedLabel('layer')}`,
           `Carry: ${selectedLabel('carry')}`,
           `Leave: ${leave.item}`,
@@ -750,8 +752,8 @@
         .then((data) => {
           parseForecast(data);
           if (forecast.days.length > 1) {
-            const rest = windowFor(0, state.ground);
-            if (rest.passed || rest.hours <= 2) { state.day = 1; forecast.autoAdvanced = true; }
+            const endHour = state.ground ? grounds[state.ground].window[1] : Math.max(...Object.values(grounds).map((g) => g.window[1]));
+            if (forecast.nowHour >= endHour) { state.day = 1; forecast.autoAdvanced = true; }
           }
           render();
         })

@@ -72,6 +72,7 @@
       </div>
       <div class="body">
         <p class="lbl">1 · Which day are you going?</p>
+        <p class="note" id="holidayNote">The clock shows regular hours only.</p>
         <div class="days" id="days"></div>
 
         <div id="timeblock">
@@ -97,7 +98,7 @@
         {id:'tue',name:'Tuesday',tag:'Food market',type:'food',busy:0},
         {id:'fri',name:'Friday',tag:'Food market',type:'food',busy:1},
         {id:'sat',name:'Saturday',tag:'Fabric market',type:'fabric',busy:0},
-        {id:'other',name:'Mon/Wed/Thu/Sun',tag:'No street market',type:'closed',busy:0}
+        {id:'other',name:'Mon/Wed/Thu/Sun',tag:'No regular food market',type:'closed',busy:0}
       ];
       // 16 steps: 11:00 .. 18:30 in 30-min increments
       function stepToTime(s){var mins=11*60+s*30;var h=Math.floor(mins/60);var m=mins%60;return (h)+':' + (m<10?'0':'')+m;}
@@ -128,6 +129,9 @@
         p.time=t;return p;
       }
       var state={day:'tue',step:1};
+      if(new Date()<new Date('2027-01-02T00:00:00+01:00')){
+        document.getElementById('holidayNote').textContent='Food market: closed on 25 December 2026 and 1 January 2027. Open Thursday 31 December 2026, 11:00–16:00. The clock shows regular hours only.';
+      }
 
       function renderDays(){
         var el=document.getElementById('days');el.innerHTML='';
@@ -148,14 +152,15 @@
         var day=DAYS.filter(function(d){return d.id===state.day;})[0];
         var scene=document.getElementById('scene');
         var timeblock=document.getElementById('timeblock');
+        timeblock.querySelector('.ticks span:last-child').style.display=day.type==='fabric'?'none':'';
         document.getElementById('app').className='card';
         if(day.type==='closed'){
           timeblock.style.display='none';
           document.getElementById('app').classList.add('closed');
           scene.className='scene closed';
-          scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">🚫</span>No market today</p></div>'+
-            '<div class="scene-body"><p class="bestfor">The Maybachufer market only runs on <b>Tuesday</b> and <b>Friday</b> (food) and <b>Saturday</b> (fabric). The rest of the week the street is just a quiet canal-side road in Neukölln.</p>'+
-            '<div class="move"><span class="tag">Yusuf’s move</span>If your Berlin days do not line up, walk the Landwehrkanal here anyway and use a späti — then plan the market for your next Tuesday or Friday.</div></div>';
+          scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">🚫</span>No regular food market</p></div>'+
+            '<div class="scene-body"><p class="bestfor">The regular food market runs on <b>Tuesday</b> and <b>Friday</b>. The fabric market runs on <b>Saturday</b>. The Nowkoelln flea market runs on selected Sundays.</p>'+
+            '<div class="move"><span class="tag">Yusuf’s move</span>If your Berlin days do not line up, walk the Landwehrkanal here anyway. By law most Spätis have to close on Sundays and public holidays. Some open anyway, but do not count on it. Plan the market for your next Tuesday or Friday.</div></div>';
           notifyResize();return;
         }
         if(day.type==='fabric'){
@@ -166,11 +171,17 @@
           slider.max=12;
           var t=stepToTime(+slider.value);
           document.getElementById('timebig').textContent=t;
+          if(+slider.value===12){
+            document.getElementById('app').classList.add('closed');
+            scene.className='scene closed';
+            scene.innerHTML='<div class="scene-top"><p class="phase">Fabric market closed</p></div><div class="scene-body"><p class="bestfor">The fabric market closes at 17:00.</p></div>';
+            notifyResize();return;
+          }
           scene.className='scene fabric';
           scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">🧵</span>Saturday fabric market</p>'+
             '<div class="meter">'+bar('crowd','Crowd',2)+bar('fresh','Choice',4)+bar('deal','Bargains',3)+'</div></div>'+
             '<div class="scene-body"><p class="bestfor">This is the <b>Stoffmarkt</b>, 11:00–17:00 — bales of fabric, buttons, trims and haberdashery, not the Tuesday/Friday food market.</p>'+
-            '<div class="move"><span class="tag">Yusuf’s move</span>Come if you sew or want colourful photos; skip it if you came for produce and street food. For those, choose Tuesday or Friday instead.</div></div>';
+            '<div class="move"><span class="tag">Yusuf’s move</span>Come if you sew or want colourful photos; there are food stalls too. For fresh produce, choose Tuesday or Friday instead.</div></div>';
           notifyResize();return;
         }
         // food day
@@ -178,6 +189,12 @@
         var sl=document.getElementById('slider');sl.max=15;
         var p=foodPhase(+sl.value,day.busy);
         document.getElementById('timebig').textContent=p.time;
+        if(+sl.value===15){
+          document.getElementById('app').classList.add('closed');
+          scene.className='scene closed';
+          scene.innerHTML='<div class="scene-top"><p class="phase">Food market closed</p></div><div class="scene-body"><p class="bestfor">The food market closes at 18:30.</p></div>';
+          notifyResize();return;
+        }
         scene.className='scene';
         scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">'+p.emoji+'</span>'+p.name+
           (day.busy?' <span style="font-size:12px;font-weight:600;color:#7a5">· Friday runs busier</span>':'')+'</p>'+

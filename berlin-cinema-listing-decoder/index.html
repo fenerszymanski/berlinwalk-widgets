@@ -70,7 +70,7 @@
         <button class="opt" data-label="ov"><b>OV or OF</b><span>Originalversion / Originalfassung</span></button>
         <button class="opt" data-label="omu"><b>OmU</b><span>Original with German subtitles</span></button>
         <button class="opt" data-label="omeu"><b>OmeU / OmenglU</b><span>Original with English subtitles</span></button>
-        <button class="opt" data-label="df"><b>DF, synchronisiert, or nothing</b><span>Dubbed into German</span></button>
+        <button class="opt" data-label="df"><b>DF, synchronisiert or no label</b><span>DF means German audio. Synchronisiert means dubbed. No label usually means German audio.</span></button>
       </div>
     </div>
 
@@ -93,10 +93,10 @@
     <div class="venue"><span class="where">Mitte, Rosa-Luxemburg-Platz</span><br><b>Babylon Mitte</b><p>Independent repertory house. Classics, retrospectives and new arthouse, much of it in the original language with subtitles.</p></div>
     <div class="venue"><span class="where">Mitte, near Hackescher Markt</span><br><b>Hackesche Höfe Kino</b><p>An arthouse cinema tucked in the courtyards. Original-language programme, and a two-minute walk from where my walking tour ends.</p></div>
     <div class="venue"><span class="where">Charlottenburg, Kantstrasse</span><br><b>Delphi Lux and Delphi Filmpalast</b><p>New releases and festival films, many in OV or OmeU. Handy if you are staying in the west.</p></div>
-    <div class="venue"><span class="where">Across the city</span><br><b>Yorck cinemas</b><p>A group of a dozen screens (including Babylon Kreuzberg and Neues Off) that lists all its original-version showings in one place.</p></div>
+    <div class="venue"><span class="where">Across the city</span><br><b>Yorck cinemas</b><p>A group of 14 arthouse cinemas and two summer cinemas (including Babylon Kreuzberg and Neues Off) that lists all its original-version showings in one place.</p></div>
 
     <div class="section-h">How to see what is on tonight</div>
-    <p class="section-sub">Two local sites collect every original-version screening across Berlin, so you can filter by cinema and language before you leave the hotel.</p>
+    <p class="section-sub">Two local sites collect original-version screenings across Berlin, so you can filter by cinema and language before you leave the hotel.</p>
     <div class="listrow">
       <span class="chip">ovkino.de</span>
       <span class="chip">ov-berlin.de</span>
@@ -120,9 +120,9 @@
     'omeu|en':['good','The safe choice','Original English audio with English subtitles. You cannot go wrong.'],
     'omeu|other':['good','The safe choice','Original audio with English subtitles, whatever the film language. This is the setting to look for when the film is not in English.'],
     'omeu|unsure':['good','The safe choice','Original audio with English subtitles. This works for any film in any language, so it is always a safe bet.'],
-    'df|en':['bad','Not for you','DF means Deutsche Fassung, dubbed into German. The English voices are replaced by German ones. Find the same film marked OV, OmU or OmeU instead.'],
-    'df|other':['bad','Not for you','This screening is dubbed into German. If a listing shows no language label at all, assume the same. Look for OV, OmU or OmeU.'],
-    'df|unsure':['bad','Not for you','Dubbed into German. A film with no language marking on the listing is almost always dubbed too. Choose one labelled OV, OmU or OmeU.']
+    'df|en':['bad','Not for you','DF means Deutsche Fassung, or German audio. For an English-language film, that means German dubbing. If there is no label, expect German audio too. Look for OV, OmU or OmeU instead.'],
+    'df|other':['bad','Not for you','DF means German audio, either original or dubbed. A film with no label usually has German audio too. Look for OmeU for English subtitles.'],
+    'df|unsure':['bad','Not for you','DF means German audio, not always dubbing. A film with no label usually has German audio too. If you are unsure of the original language, choose OmeU for English subtitles.']
   };
   function paint(){
     document.querySelectorAll('#labelOpts .opt').forEach(function(b){b.classList.toggle('sel',b.dataset.label===state.label)});

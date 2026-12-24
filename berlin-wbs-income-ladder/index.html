@@ -72,7 +72,7 @@
 <div class="wb">
   <div class="wb-head">
     <h2>Berlin WBS income ladder</h2>
-    <p>The Wohnungsamt does not test your salary. It tests what is left after an employee allowance, up to three ten percent deductions and any allowances, and then compares that to five Berlin lines. Walk the three steps and the ladder below shows how far your gross falls before it is measured.</p>
+    <p>The Wohnungsamt works out each person's income separately. This ladder uses one income type for the whole household. It may give the wrong band if deductions differ or an employee earns less than the employee allowance. Walk the three steps and the ladder below shows how far your gross falls before it is measured.</p>
   </div>
 
   <div class="wb-steps">
@@ -122,7 +122,7 @@
           <option value="employed-all" selected>Every adult is on a payslip</option>
           <option value="employed-one">One adult is on a payslip, the others are not earning</option>
           <option value="self">Self employed, paying a Krankenkasse yourself</option>
-          <option value="pension">A pension or a wage replacement benefit</option>
+          <option value="pension">One pension with only the health and care deduction</option>
         </select>
       </div>
     </div>
@@ -140,14 +140,14 @@
         <label for="wb-free">The one that fits your household</label>
         <select id="wb-free">
           <option value="none" selected>None of these</option>
-          <option value="single">Single parent, working or studying, child under twelve</option>
-          <option value="married">Married within the last five calendar years, both under forty</option>
-          <option value="gdb100">Someone with a recognised degree of disability of 100</option>
-          <option value="gdb80">Degree of disability under eighty with care need at home</option>
+          <option value="single">Single parent, working or studying, all children under twelve</option>
+          <option value="married">Both under 40, from the wedding year through the fifth year after it</option>
+          <option value="gdb100">Someone with a recognised degree of disability of 100, or at least 80 with a recognised need for care at home</option>
+          <option value="gdb80">Degree of disability of at least 50 but below 80 with a recognised need for care at home</option>
         </select>
       </div>
     </div>
-    <p class="wb-note">Maintenance you are legally ordered to pay comes off too. This ladder takes one allowance at a time, which is the common case.</p>
+    <p class="wb-note">Maintenance you are legally ordered to pay comes off too. This ladder takes one allowance at a time, which is the common case. It counts every child for the single-parent allowance, so it cannot calculate that allowance if only some children are under twelve.</p>
     <div class="wb-nav"><button type="button" data-kind="back" id="wb-back-3">Back</button></div>
   </div>
 
@@ -172,7 +172,7 @@
 
   <div class="wb-move" id="wb-move"></div>
 
-  <p class="wb-foot">Lines from the <a href="https://www.berlin.de/sen/wohnen/wissen-fuer-mieter/berliner-mietratgeber/wohnberechtigungsschein/" target="_blank" rel="noopener">Berliner Mietratgeber</a>, built on section 9 of the Wohnraumfoerderungsgesetz and Berlin's own uplift of up to 80 percent. Deduction rules from sections 23 and 24 of the same law, employee allowance of 1,230 euro from section 9a of the Einkommensteuergesetz. Your Wohnungsamt does the binding calculation. Checked on 14 September 2026.</p>
+  <p class="wb-foot">Lines from the <a href="https://www.berlin.de/sen/wohnen/wissen-fuer-mieter/berliner-mietratgeber/wohnberechtigungsschein/" target="_blank" rel="noopener">Berliner Mietratgeber</a>, built on section 9 of the Wohnraumfoerderungsgesetz and Berlin's own increase of up to 120 percent for some flats. Deduction rules from sections 23 and 24 of the same law, employee allowance of 1,230 euro from section 9a of the Einkommensteuergesetz. Your Wohnungsamt does the binding calculation. Checked on 14 September 2026.</p>
 </div>
 
 <script src="../js/brand.js"></script>
@@ -188,20 +188,20 @@
   ];
   var TYPES = {
     'employed-all': { allowance: 1230, perAdult: true, rate: 0.30,
-      note: 'A payslip means income tax, statutory health and care cover and the pension scheme, so all three ten percent deductions apply and every earner takes the 1,230 euro employee allowance.' },
+      note: 'I assume each employee pays income tax and compulsory health, care and pension contributions. I deduct 1,230 euro per employee and then 30 percent.' },
     'employed-one': { allowance: 1230, perAdult: false, rate: 0.30,
-      note: 'One payslip carries all three deductions, but the employee allowance is claimed once, not once per adult.' },
+      note: 'I assume the employee pays income tax and compulsory health, care and pension contributions. I deduct the employee allowance once and then 30 percent.' },
     'self': { allowance: 0, perAdult: false, rate: 0.20,
-      note: 'Freelance profit carries income tax and the health cover you pay yourself. With no compulsory pension contribution the third ten percent normally falls away, and business costs come off the profit before any of this.' },
+      note: 'I assume a 10 percent deduction for income tax and another 10 percent for health and care cover. Voluntary contributions may give a smaller deduction. I assume no pension deduction. Business costs come off before these deductions.' },
     'pension': { allowance: 102, perAdult: false, rate: 0.10,
-      note: 'A pension or a replacement benefit takes the small 102 euro allowance, and usually only the health and care cover deduction, because little or no income tax is paid on it.' }
+      note: 'I assume one pension with a 102 euro allowance and a 10 percent health and care deduction. This estimate does not cover wage replacement benefits.' }
   };
   var FREE = {
     none: { amount: 0, perChild: false, label: 'no extra allowance' },
     single: { amount: 600, perChild: true, label: '600 euro for each child under twelve' },
     married: { amount: 4000, perChild: false, label: '4,000 euro for a young married couple' },
-    gdb100: { amount: 4500, perChild: false, label: '4,500 euro for a degree of disability of 100' },
-    gdb80: { amount: 2100, perChild: false, label: '2,100 euro where care is needed at home' }
+    gdb100: { amount: 4500, perChild: false, label: '4,500 euro for a degree of disability of 100, or at least 80 with a recognised need for care at home' },
+    gdb80: { amount: 2100, perChild: false, label: '2,100 euro for a degree of disability of at least 50 but below 80 with a recognised need for care at home' }
   };
 
   var adultsEl = document.getElementById('wb-adults');
@@ -234,6 +234,11 @@
     var persons = adults + children;
     var gross = Number(grossEl.value);
     var t = TYPES[typeEl.value];
+    var singleOK = adults === 1 && children > 0;
+    var marriedOK = adults >= 2;
+    freeEl.querySelector('[value="single"]').disabled = !singleOK;
+    freeEl.querySelector('[value="married"]').disabled = !marriedOK;
+    if ((freeEl.value === 'single' && !singleOK) || (freeEl.value === 'married' && !marriedOK)) freeEl.value = 'none';
     var f = FREE[freeEl.value];
     var allowance = t.allowance * (t.perAdult ? adults : 1);
     var afterAllowance = Math.max(0, gross - allowance);
@@ -285,11 +290,13 @@
 
     svg.appendChild(el('line', { x1: L.axisX0, y1: bottom, x2: L.axisX1, y2: bottom, stroke: '#1B5E20', 'stroke-width': 1.2, opacity: .5 }));
 
+    var afterAllowance = Math.max(0, s.gross - s.allowance);
+    var afterPercent = Math.max(0, afterAllowance - s.percentCut);
     var segs = [
       { from: 0, to: s.tested, fill: '#1B5E20' },
-      { from: s.tested, to: s.tested + s.freeAmount, fill: '#C5E1A5' },
-      { from: s.tested + s.freeAmount, to: s.tested + s.freeAmount + s.percentCut, fill: '#7CB342' },
-      { from: s.tested + s.freeAmount + s.percentCut, to: s.gross, fill: '#E8F2DA' }
+      { from: s.tested, to: afterPercent, fill: '#C5E1A5' },
+      { from: afterPercent, to: afterAllowance, fill: '#7CB342' },
+      { from: afterAllowance, to: s.gross, fill: '#E8F2DA' }
     ];
     segs.forEach(function (seg) {
       if (seg.to - seg.from <= 0) return;
@@ -331,14 +338,14 @@
     document.getElementById('wb-type-note').textContent = s.t.note;
     document.getElementById('wb-v1').textContent = fmt(s.tested) + ' euro';
     document.getElementById('wb-v2').textContent = s.band ? fmt(s.band.value) + ' euro' : 'above 220';
-    document.getElementById('wb-v3').textContent = s.headroom ? fmt(s.headroom) + ' euro' : 'not applicable';
+    document.getElementById('wb-v3').textContent = s.headroom ? fmt(Math.floor(s.headroom + 1e-9)) + ' euro' : 'not applicable';
 
     var big = document.getElementById('wb-big');
     var line = document.getElementById('wb-line');
     var move = document.getElementById('wb-move');
     if (!s.band) {
-      big.childNodes[0].nodeValue = 'No WBS';
-      line.textContent = 'Your measured income of ' + fmt(s.tested) + ' euro clears even the WBS 220 line of ' + fmt(s.lines[4].value) + ' euro for a household of ' + s.persons + '. Social housing is closed to you, cooperative shares are not.';
+      big.childNodes[0].nodeValue = 'Estimate above WBS 220';
+      line.textContent = 'Your measured income of ' + fmt(s.tested) + ' euro clears even the WBS 220 line of ' + fmt(s.lines[4].value) + ' euro for a household of ' + s.persons + '. Other deductions may still bring your income within a WBS limit.';
       move.textContent = 'My move: stop here and put the energy into cooperatives and the Mietspiegel instead. A WBS you cannot get is not worth an afternoon of paperwork.';
     } else {
       big.childNodes[0].nodeValue = s.band.name;

@@ -100,7 +100,7 @@
   <p class="legend">
     <span><i style="background:#1B5E20"></i>open at that time</span>
     <span><i style="background:#7CB342"></i>no gate, open all night</span>
-    <span><i style="background:#d7dad3"></i>shut on this date</span>
+    <span><i style="background:#d7dad3"></i>shut or hours not confirmed</span>
     <span><i style="background:#DADDE0"></i>still dark</span>
     <span><i style="background:#FDF3DE"></i>first light to sunrise</span>
   </p>
@@ -189,20 +189,28 @@
   /** Resolve one row against a date: when it opens, or why it does not. */
   function resolve(row, y, m, d, wd){
     var o=row.open;
+    var dateKey=y*10000+m*100+d;
+    if(row.id==='museum-island' && dateKey===20261224) return { allNight:false, at:null, shut:'Closed on Christmas Eve' };
+    if(row.id==='berliner-dom' && y===2026 && m===12 && d===24) return { allNight:false, at:null, shut:'Closed for sightseeing on Christmas Eve' };
     if(o.type==='always') return { allNight:true, at:null, shut:null };
     if(o.type==='firstTrain'){
-      if(wd===5||wd===6) return { allNight:true, at:null, shut:null, tag:'runs through the night' };
+      var holidays={2026:[101,308,403,406,501,514,525,1003,1225,1226],2027:[101,308,326,329,501,506,517,1003,1225,1226]};
+      if(wd===5||wd===6||(holidays[y]||[]).indexOf(m*100+d)!==-1) return { allNight:true, at:null, shut:null, tag:'runs through the night' };
       return { allNight:false, at:o.weekdayMinutes, shut:null };
     }
     if(o.type==='monthly') return { allNight:false, at:o.openByMonth[m-1], shut:null, closes:o.closeByMonth[m-1] };
     if(o.type==='weekday'){
-      if(o.seasonUntil){
-        var end=o.seasonUntil.split('-').map(Number);
-        var here=Date.UTC(y,m-1,d), stop=Date.UTC(end[0],end[1]-1,end[2]);
-        if(here>stop) return { allNight:false, at:null, shut:o.seasonLabel };
+      if(row.id==='berliner-dom' && y===2026 && m===12 && (d===25||d===26)) return { allNight:false, at:720, shut:null };
+      if(row.id==='sommerbad'){
+        if(y===2027) return { allNight:false, at:null, shut:'Check the 2027 pool timetable', unknown:true };
+        if(m>=10) return { allNight:false, at:null, shut:o.seasonLabel };
+        if(m<5) return { allNight:false, at:null, shut:'Closed outside the summer season' };
+        if(dateKey<20260608||dateKey>20260830) return { allNight:false, at:null, shut:'Check the summer timetable', unknown:true };
       }
       var v=o.byWeekday[wd];
-      if(v===null) return { allNight:false, at:null, shut:'Closed every '+DAYS[wd] };
+      if(row.id==='museum-island' && y===2027 && m===1 && d===1) v=720;
+      if(row.id==='museum-island' && y===2027 && [308,329,517].indexOf(m*100+d)!==-1) v=600;
+      if(v===null) return { allNight:false, at:null, shut:'Closed this '+DAYS[wd] };
       return { allNight:false, at:v, shut:null };
     }
     return { allNight:false, at:null, shut:'No published time' };
@@ -232,7 +240,7 @@
       return text.slice(0, Math.max(3, keep-1)).replace(/[ ,]+$/,'')+'…';
     }
 
-    pushLine('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(filterLabel(state.activeFilter)+' filter: '+rows.length+' places shown on '+state.label)+'">');
+    pushLine('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(filterLabel(state.activeFilter)+' filter: '+rows.length+(rows.length===1?' place shown on ':' places shown on ')+state.label)+'">');
     pushLine('<defs><clipPath id="labclip"><rect x="0" y="0" width="'+(labelW-6)+'" height="'+H+'"/></clipPath></defs>');
     pushLine('<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>');
 
@@ -279,16 +287,16 @@
       var timeText='';
       if(st.shut){
         pushLine('<rect x="'+x0+'" y="'+by+'" width="'+(x1-x0)+'" height="'+barH+'" rx="4" fill="'+COLOR.shut+'"/>');
-        pushLine('<text x="'+(x0+7)+'" y="'+(by+11)+'" font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#5a615a">'+esc(narrow ? 'shut' : st.shut)+'</text>');
-        timeText='shut';
+        pushLine('<text x="'+(x0+7)+'" y="'+(by+11)+'" font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#5a615a">'+esc(narrow ? (st.unknown?'check hours':'shut') : st.shut)+'</text>');
+        timeText=st.unknown?'check hours':'shut';
       } else if(st.allNight){
         pushLine('<rect x="'+x0+'" y="'+by+'" width="'+(x1-x0)+'" height="'+barH+'" rx="4" fill="'+COLOR.allnight+'"/>');
         pushLine('<text x="'+(x0+7)+'" y="'+(by+11)+'" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#123D18">'+(narrow?'all night':'open all night')+'</text>');
         timeText='all night';
       } else {
         var bx=X(st.at), bw=x1-bx;
-        pushLine('<rect x="'+bx+'" y="'+by+'" width="'+Math.max(3,bw)+'" height="'+barH+'" rx="4" fill="'+COLOR.bar+'"/>');
-        var tlabel=hhmm(st.at);
+        if(st.at<meta.axisTo) pushLine('<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+barH+'" rx="4" fill="'+COLOR.bar+'"/>');
+        var tlabel=r.id==='first-train'?'after 04:00':hhmm(st.at);
         if(bw>44) pushLine('<text x="'+(bx+6)+'" y="'+(by+11)+'" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#ffffff">'+tlabel+'</text>');
         else pushLine('<text x="'+(bx-4)+'" y="'+(by+11)+'" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#123D18">'+tlabel+'</text>');
         timeText=tlabel;
@@ -318,6 +326,7 @@
 
     var rows=DATA.rows.map(function(r){
       var st=resolve(r,y,m,d,wd);
+      if(r.id==='museum-island' && y===2026 && m===12 && d===31) r=Object.assign({},r,{short:'3 island museums',name:'Museum Island except Altes Museum',note:'Altes Museum is closed. Neues Museum, Alte Nationalgalerie and James-Simon-Galerie open at 10:00.'});
       return { id:r.id, name:r.name, short:r.short||r.name, area:r.area, travel:r.travel, kind:r.kind, access:r.access, note:r.note, state:st };
     });
     rows.sort(function(a,b){
@@ -334,9 +343,9 @@
 
   /** Plain-English length of a gap in minutes. */
   function spanWords(mins){
-    if(mins<60) return mins+' minutes';
+    if(mins<60) return mins+(mins===1?' minute':' minutes');
     var h=Math.floor(mins/60), m=mins%60;
-    return h+(h===1?' hour':' hours')+(m?' '+m+' minutes':'');
+    return h+(h===1?' hour':' hours')+(m?' '+m+(m===1?' minute':' minutes'):'');
   }
 
   function verdict(state){
@@ -345,7 +354,8 @@
     var first=ticketed.length?ticketed[0]:null;
     var noGate=visible.filter(function(r){ return r.access==='no-gate'; });
     var beforeSun=visible.filter(function(r){ return !r.state.shut && (r.state.allNight || (state.sunrise!==null && r.state.at<=state.sunrise)); });
-    var shut=visible.filter(function(r){ return r.state.shut; });
+    var shut=visible.filter(function(r){ return r.state.shut && !r.state.unknown; });
+    var unknown=visible.filter(function(r){ return r.state.unknown; });
 
     var gap = first ? Math.max(0, Math.round(first.state.at-state.firstLight)) : 0;
     var out='<h2>'+esc(filterLabel(state.activeFilter)+' · '+state.label)+'</h2>';
@@ -355,10 +365,11 @@
       out+='<p><span class="flag">First door</span><b>'+esc(first.name)+'</b> at <b>'+hhmm(first.state.at)+'</b>, '+
            (first.travel===0?'right where you are standing':first.travel+' minutes from Alexanderplatz')+'. '+esc(first.note)+'</p>';
     }
-    out+='<p><span class="flag">Showing</span><b>'+visible.length+' '+(visible.length===1?'place':'places')+'</b> match this view.'+
+    out+='<p><span class="flag">Showing</span><b>'+visible.length+' '+(visible.length===1?'place':'places')+'</b> '+(visible.length===1?'matches':'match')+' this view'+
          (noGate.length?', including '+noGate.length+' with no gate':'')+
          (beforeSun.length?', and '+beforeSun.length+' '+(beforeSun.length===1?'is':'are')+' open before the sun is up':'')+
-         '</p>';
+         '.</p>';
+    if(unknown.length) out+='<p><b>Sommerbad Humboldthain:</b> '+esc(unknown[0].state.shut)+'.</p>';
     if(shut.length){
       out+='<p><span class="flag">Not today</span>'+shut.map(function(r){
         var why=String(r.state.shut).replace(/\.$/,'');
@@ -429,6 +440,6 @@
 })();
 </script>
 <script src="../js/brand.js"></script>
-<script defer src="../js/holiday-note.js"></script>
+
 </body>
 </html>

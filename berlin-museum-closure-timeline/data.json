@@ -1,7 +1,5 @@
 {
   "checkedOn": "8 September 2026",
-  "nowLabel": "September 2026",
-  "nowValue": 2026.69,
   "axis": {
     "from": 2026.0,
     "to": 2038.0
@@ -24,7 +22,7 @@
       "returnLabel": "4 June 2027",
       "certainty": "dated",
       "detail": "The altar hall and the hall of hellenistic architecture are in the part of the building that reopens first. The house has published a fixed date and is running a public countdown to it.",
-      "instead": "Das Panorama, the rotunda beside the building, pairs Yadegar Asisi's 360-degree reconstruction of the ancient city with masterpieces of the Antikensammlung. Open Tuesday to Sunday, 14 euro, 7 reduced, free under 18.",
+      "instead": "Das Panorama, the rotunda beside the building, pairs Yadegar Asisi's 360-degree reconstruction of the ancient city with masterpieces of the Antikensammlung. Normally open Tuesday to Sunday. Closed on 24 December 2026. 14 euro, 7 reduced, free under 18.",
       "insteadShort": "Das Panorama, 14 euro",
       "short": "The Pergamon Altar"
     },
@@ -37,7 +35,7 @@
       "returnLabel": "4 June 2027",
       "certainty": "dated",
       "detail": "The whole collection comes back on the same date, in 25 new rooms across two floors of the north wing. This is the single largest thing that reopens in 2027.",
-      "instead": "There is no interim display of this collection anywhere in Berlin. The Humboldt Forum's Asian and African galleries are the nearest thing in scale and are open every day except Tuesday.",
+      "instead": "There is no interim display of this collection anywhere in Berlin. The Humboldt Forum's Asian and African galleries are the nearest thing in scale. They normally open Wednesday to Monday. Closed on 24 December 2026.",
       "insteadShort": "Humboldt Forum, closed Tuesdays",
       "short": "Islamic art: Mschatta, Aleppo"
     },
@@ -49,9 +47,9 @@
       "returns": 2037.0,
       "returnLabel": "about 2037",
       "certainty": "approximate",
-      "detail": "This is the fact most trip plans get wrong. The south wing stays shut after the 2027 reopening and the museum expects it back around 2037. From June 2027 the collection shows only a selection of highlights in one hall of the north wing, and the house has not published which objects those are.",
-      "instead": "Nothing in Berlin replaces it. If ancient monumental architecture is why you are coming, the Neues Museum's Egyptian and prehistory floors are the closest equivalent and they are open now.",
-      "insteadShort": "Neues Museum, open now",
+      "detail": "This is the fact most trip plans get wrong. The south wing stays shut after the 2027 reopening and the museum expects it back around 2037. From June 2027 the collection shows only a selection of highlights in one hall of the north wing, including the victory stele of King Esarhaddon.",
+      "instead": "Nothing in Berlin replaces it. If ancient monumental architecture is why you are coming, the Neues Museum's Egyptian and prehistory floors are the closest equivalent.",
+      "insteadShort": "Neues Museum",
       "short": "Ishtar Gate, Processional Way"
     },
     {
@@ -63,7 +61,7 @@
       "returnLabel": "about 2037",
       "certainty": "approximate",
       "detail": "Same wing, same second construction phase, same long wait. The market gate of Miletus sits inside it.",
-      "instead": "The Altes Museum, two minutes away on the Lustgarten, holds the rest of the Antikensammlung and is open Tuesday to Sunday for 14 euro, 7 reduced.",
+      "instead": "The Altes Museum, two minutes away on the Lustgarten, holds the rest of the Antikensammlung and normally opens Tuesday to Sunday for 14 euro, 7 reduced. Closed on 24 December 2026.",
       "insteadShort": "Altes Museum, 14 euro",
       "short": "Hall of Roman architecture"
     },
@@ -89,8 +87,8 @@
       "returnLabel": "no date published",
       "certainty": "none",
       "detail": "The museum says plainly that no reliable date can be given yet. Strip-out work runs into mid-2027, and only after that can the builders commit to a schedule. Treat this as gone for the rest of the decade.",
-      "instead": "The Pei building next door stays open every day from 10 to 18 with changing exhibitions. Single ticket 7 euro, all exhibitions 10 euro, free under 18. It is one of the few central museums that opens on a Monday.",
-      "insteadShort": "DHM Pei building, 7 euro, open daily",
+      "instead": "The Pei building next door has changing exhibitions. It normally opens from 10:00 to 18:00. It is closed on 24 December 2026. Check holiday hours for 31 December and 1 January. Single ticket 7 euro, all exhibitions 10 euro, free under 18. It is one of the few central museums that opens on a Monday.",
+      "insteadShort": "DHM Pei building, 7 euro",
       "short": "German history overview"
     },
     {
@@ -102,8 +100,8 @@
       "returnLabel": "no date published",
       "certainty": "none",
       "detail": "The building is being rebuilt and extended. The company itself did not stop, it moved.",
-      "instead": "The company plays its full season at the Schillertheater, Bismarckstraße 110 in Charlottenburg, seven U-Bahn stops west of Mitte on the U2.",
-      "insteadShort": "Schillertheater, Charlottenburg",
+      "instead": "The Schillertheater is at Bismarckstraße 110 in Charlottenburg. Check the venue for your performance before you travel.",
+      "insteadShort": "Check the venue for your performance",
       "short": "Komische Oper, own house"
     }
   ],
@@ -134,18 +132,18 @@
     },
     {
       "name": "Humboldt Forum",
-      "note": "open daily except Tuesday"
+      "note": "normally open Wednesday to Monday. Closed on 24 December 2026"
     },
     {
       "name": "DHM Pei building",
-      "note": "open every day, 10 to 18"
+      "note": "normally 10:00 to 18:00. Closed on 24 December 2026. Check holiday hours for 31 December and 1 January."
     }
   ],
   "oddDays": [
     {
       "name": "Humboldt Forum",
       "shut": "closed Tuesday, open Monday",
-      "why": "the opposite of every other museum on this list"
+      "why": "several other museums on this list close on both days"
     },
     {
       "name": "Kunstgewerbemuseum",

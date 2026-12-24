@@ -88,7 +88,7 @@
 <div class="dl">
   <div class="dl-head">
     <h2>Berlin deposit release ledger</h2>
-    <p>Put in the day you handed the keys back, what you paid, and every euro the landlord says they are keeping. Then step through the four dates and watch which of those claims the calendar kills.</p>
+    <p>Put in the day you handed the keys back, what you paid, and every euro the landlord says they are keeping. Then check the usual dates and the balance after the listed claims. These dates do not decide when you get paid.</p>
   </div>
 
   <div class="dl-box">
@@ -99,7 +99,7 @@
       </div>
       <div>
         <label for="dl-paid">Deposit you paid</label>
-        <input type="number" id="dl-paid" min="0" max="50000" step="10" value="1860">
+        <input type="number" id="dl-paid" min="0" max="50000" step="0.01" value="1860">
       </div>
       <div>
         <label for="dl-period">Service-charge year ends</label>
@@ -125,13 +125,13 @@
   </div>
 
   <div class="dl-chart">
-    <svg id="dl-svg" viewBox="0 0 720 214" role="img" aria-label="Timeline plotting how much of a Berlin rental deposit is released on each of the four dates"></svg>
+    <svg id="dl-svg" viewBox="0 0 720 214" role="img" aria-label="Timeline of usual deposit dates and the balance after listed claims"></svg>
   </div>
   <div class="dl-legend">
-    <span><i class="dl-key" style="background:#FFE600"></i> released to you</span>
-    <span><i class="dl-key" style="background:#7CB342"></i> lawfully still held</span>
+    <span><i class="dl-key" style="background:#FFE600"></i> balance after listed claims</span>
+    <span><i class="dl-key" style="background:#7CB342"></i> deposit covered by listed claims</span>
     <span><i class="dl-key" style="background:#123D18"></i> under review, nothing decided</span>
-    <span><i class="dl-key" style="background:#D6D9D2"></i> too late to claim</span>
+    <span><i class="dl-key" style="background:#D6D9D2"></i> example only, not your deadline</span>
   </div>
 
   <div class="dl-nav">
@@ -166,9 +166,9 @@
   var nextId = 1;
 
   var KINDS = {
-    damage: { label: 'Damage or repairs', note: 'time-barred six months after the flat came back', freedAt: 1, start: 400 },
-    reserve: { label: 'Service-charge reserve', note: 'may be held until the statement is due', freedAt: 2, start: 260 },
-    rent: { label: 'Unpaid rent', note: 'survives all four dates, three-year limitation', freedAt: 99, start: 300 }
+    damage: { label: 'Damage or repairs', note: 'normally six months, but a deduction may still be allowed later', start: 400 },
+    reserve: { label: 'Service-charge reserve', note: 'a reasonable amount if an extra payment is expected', start: 260 },
+    rent: { label: 'Unpaid rent', note: 'its own time limit, normally three years', start: 300 }
   };
 
   function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
@@ -179,7 +179,7 @@
   }
   function fmt(d) { return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
   function shortFmt(d) { return MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + String(d.getUTCFullYear()).slice(2); }
-  function euro(n) { return '€' + Math.round(n).toLocaleString('en-GB'); }
+  function euro(n) { return '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   function readDate() {
     var v = dateEl.value; if (!v) return null;
@@ -204,36 +204,32 @@
   function paid() { return Math.max(0, Number(paidEl.value) || 0); }
   function claimed() { return claims.reduce(function (a, c) { return a + (Number(c.amount) || 0); }, 0); }
 
-  /** Euros released by the end of stage i: the free part plus every claim the calendar has killed. */
+  /** Balance after listed claims, not a legal payment date. */
   function releasedAt(i) {
-    var free = Math.max(0, paid() - claimed());
-    var dead = claims.reduce(function (a, c) {
-      return a + (KINDS[c.kind].freedAt <= i ? (Number(c.amount) || 0) : 0);
-    }, 0);
-    return i === 0 ? 0 : Math.min(paid(), free + dead);
+    return Math.max(0, Math.round(paid() * 100) - Math.round(claimed() * 100)) / 100;
   }
 
   var STAGES = [
     { key: 'handover', what: 'Date 1 of 4: the clock starts',
       head: 'The day the keys change hands',
-      body: 'Handing the flat back starts the one clock your landlord cannot stretch, and it is the day every later date is measured from. Nothing is released yet: the law gives them a reasonable window to work out what they still want, and until they itemise it, the whole sum sits under review.',
+      body: 'Handing the flat back starts the usual six-month period for damage claims. Negotiations can pause it. The landlord has a reasonable time to check claims. The other deadlines depend on the billing period, when repayment is due and when you knew or should have known the facts.',
       move: 'My move: walk the flat together, write the meter readings and every mark into a handover protocol, both sign it, and photograph each room before you lock up.',
       law: 'A signed handover protocol is not required by law. It is simply the document that decides the argument later.' },
-    { key: 'damage', what: 'Date 2 of 4: damage claims expire',
+    { key: 'damage', what: 'Date 2 of 4: usual damage claim limit',
       head: 'Six months after the keys',
-      body: 'A landlord’s claims for changes or damage to the flat are time-barred six months after the flat comes back. A scratched floor or a wall in the wrong colour cannot be taken out of your deposit after this date, whatever the letter says. Courts also treat roughly this point as the end of the normal review window, although the Federal Court of Justice has said the circumstances of a case can stretch it.',
+      body: 'A landlord’s claims for changes or damage to the flat are normally time-barred six months after the flat comes back. A landlord may still deduct a valid damage claim if it could have been deducted before that limit passed. Courts also treat roughly this point as the end of the normal review window, although the Federal Court of Justice has said the circumstances of a case can stretch it.',
       move: 'My move: if this date passes with no itemised deduction and no money, write once, name the date, and ask for the rest by a set day about two weeks out.',
       law: '§ 548 (1) BGB, six months from the return of the flat. BGH VIII ZR 71/05 on the reasonable review window.' },
-    { key: 'statement', what: 'Date 3 of 4: the service-charge deadline',
+    { key: 'statement', what: 'Date 3 of 4: usual service-charge deadline',
       head: 'Twelve months after your service-charge year ends',
       body: 'This is the reason a landlord may sit on part of your money once the six months are up. The deposit also secures the service-charge bill nobody has drawn up yet, so an appropriate part of it can be held until that statement is due. On this date the window shuts, and a statement that lands later can no longer be used to claim money from you unless the delay genuinely was not the landlord’s fault.',
-      move: 'My move: keep the reserve honest, and treat this date as payday. It has to relate to what your own past statements actually came to, not to a round number the landlord likes.',
+      move: 'My move: keep the reserve honest. This is not a fixed payment date. A bill received in time can still leave money to pay.',
       law: '§ 556 (3) BGB, twelve months after the end of the accounting period. BGH VIII ZR 71/05 allows an appropriate part to be held until then.' },
-    { key: 'ownClock', what: 'Date 4 of 4: your own deadline',
-      head: 'The last day the money is worth chasing',
-      body: 'This one is not the landlord’s deadline, it is yours. A claim on the deposit runs out three years after the end of the year in which it fell due, and a claim nobody ever wrote down is the easiest kind to lose. From date 3 the money is simply yours, interest included, because the interest was always yours. After this date a court will not help you get it back.',
-      move: 'My move: do not let it drift this far. Send a dated demand with your account details, give a fortnight, and if it is ignored take it to the Amtsgericht for the district the flat sits in.',
-      law: '§§ 195, 199 BGB, three years from the end of the year the claim fell due. § 551 (3) BGB on separate investment and interest. § 29a (1) ZPO on which court hears it.' }
+    { key: 'ownClock', what: 'Date 4 of 4: example only, not your deadline',
+      head: 'An example of your three-year time limit',
+      body: 'This example assumes repayment was due and you knew the facts in the year of date 3. Your deadline may be earlier. The usual limit is three years from the end of the year when repayment was due and you knew or should have known the facts. Negotiations can pause it. After the limit, the landlord can refuse payment on that ground. The interest earned on the deposit is yours too.',
+      move: 'My move: do not let it drift this far. A demand letter alone does not stop the clock. If the deadline is close, waiting another fortnight can be too late.',
+      law: '§§ 195, 199 BGB: the usual three-year limit and when it starts. § 551 (3) BGB on separate investment and interest. § 29a (1) ZPO on which court hears it.' }
   ];
 
   function ns(name, attrs) {
@@ -295,12 +291,12 @@
       svg.appendChild(num);
       var anchor = mk.x < 62 ? 'start' : (mk.x > W - 74 ? 'end' : 'middle');
       var lab = ns('text', { x: mk.x, y: top - 12, 'font-size': on ? 12 : 10.5, 'font-weight': on ? 700 : 600, fill: on ? '#1B5E20' : '#7d877c', 'text-anchor': anchor });
-      lab.textContent = shortFmt(mk.d);
+      lab.textContent = j === 3 ? 'Example' : shortFmt(mk.d);
       svg.appendChild(lab);
     }
 
     var own = ns('text', { x: W - Rr, y: axisY + 32, 'font-size': 10, fill: '#7d877c', 'text-anchor': 'end' });
-    own.textContent = 'grey band: the money is still yours, a court will no longer help you get it';
+    own.textContent = 'Grey band: example only. Your own deadline may be earlier.';
     svg.appendChild(own);
   }
 
@@ -314,9 +310,9 @@
         nm.className = 'nm';
         nm.innerHTML = k.label + '<small>' + k.note + '</small>';
         var inp = document.createElement('input');
-        inp.type = 'number'; inp.min = '0'; inp.max = '50000'; inp.step = '10'; inp.value = c.amount;
+        inp.type = 'number'; inp.min = '0'; inp.max = '50000'; inp.step = '0.01'; inp.value = c.amount;
         inp.setAttribute('aria-label', k.label + ' amount in euro');
-        inp.addEventListener('input', function () { c.amount = Math.max(0, Number(inp.value) || 0); render(); });
+        inp.addEventListener('input', function () { c.amount = Math.max(0, Number(inp.value) || 0); render(true); });
         var rm = document.createElement('button');
         rm.type = 'button'; rm.className = 'rm'; rm.textContent = '×';
         rm.setAttribute('aria-label', 'Remove ' + k.label);
@@ -328,17 +324,21 @@
         rowsEl.appendChild(li);
       })(claims[i]);
     }
-    var over = claimed() > paid();
-    emptyEl.innerHTML = claims.length === 0
-      ? 'Nothing listed, so the whole deposit is simply waiting on the calendar.'
-      : (over
-        ? 'The claims add up to <b>' + euro(claimed()) + '</b>, more than the deposit itself. A landlord can keep a deposit, but anything beyond it they have to come and ask you for.'
-        : 'Claimed against the deposit: <b>' + euro(claimed()) + '</b> of ' + euro(paid()) + '. The rest was never in dispute and should not be waiting on any of these dates.');
+    drawClaimTotal();
   }
 
-  function render() {
+  function drawClaimTotal() {
+    var over = Math.round(claimed() * 100) > Math.round(paid() * 100);
+    emptyEl.innerHTML = claims.length === 0
+      ? 'No claims listed. The payment date is not known.'
+      : (over
+        ? 'The claims add up to <b>' + euro(claimed()) + '</b>, more than the deposit itself. A landlord can keep a deposit, but anything beyond it they have to come and ask you for.'
+        : 'Claimed against the deposit: <b>' + euro(claimed()) + '</b> of ' + euro(paid()) + '. The balance is based only on the claims you entered.');
+  }
+
+  function render(keepRows) {
     var m = model();
-    drawRows();
+    if (keepRows === true) drawClaimTotal(); else drawRows();
     draw(m);
 
     var s = STAGES[stageIndex];
@@ -346,7 +346,7 @@
     stageEl.innerHTML =
       '<span class="when">' + fmt(m[s.key]) + '</span>' +
       '<span class="what">' + s.what + '</span>' +
-      '<span class="run">Free by this date: <b>' + euro(rel) + '</b> of ' + euro(paid()) + '</span>' +
+      '<span class="run">Balance after listed claims: <b>' + euro(rel) + '</b> of ' + euro(paid()) + '</span>' +
       '<h3>' + s.head + '</h3>' +
       '<p>' + s.body + '</p>' +
       '<p class="move">' + s.move + '</p>' +
@@ -358,7 +358,7 @@
     nextEl.textContent = stageIndex === STAGES.length - 1 ? 'Last date' : 'Next date';
 
     var days = Math.round((m.statement.getTime() - m.handover.getTime()) / 86400000);
-    footEl.innerHTML = 'Keys to the last euro on this setting: <b>' + days + ' days</b>. That is the outer edge of the law, not a normal wait. Most Berlin landlords settle well inside it, and a deposit still sitting there on date 4 is one you have to ask for. These are the statutory limits, not advice on your own tenancy.';
+    footEl.innerHTML = 'Keys to the usual service-charge date: <b>' + days + ' days</b>. This is not a payment date. These dates do not include weekend or public holiday extensions or pauses in the time limit. Your own deadline may be earlier than date 4.';
   }
 
   var addButtons = document.querySelectorAll('.dl-add button');
