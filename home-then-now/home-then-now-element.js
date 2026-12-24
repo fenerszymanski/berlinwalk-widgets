@@ -1361,6 +1361,7 @@
         });
         this._bwhBind();
         this._bwhSliderInit();
+        this._bwhPrepareStreet();
       }
       window.__bwHomeCreditsHtml = bwhCreditsHtml(DATA);
       this._bwhGiftStart();
@@ -1381,6 +1382,24 @@
       this._bwhRequest?.abort();
       this.querySelector('.bwh-modal[open]')?.close();
       if (this._bwhSliderVis) document.removeEventListener('visibilitychange', this._bwhSliderVis);
+    }
+
+    // ---- the 1928 page, ready before the tap ------------------------------------------------
+    // 24 Dec 2026 (Yusuf: the 1928 page opened late from here): the shop server builds that page for about 2 s when nobody asked for it in the last two to four minutes.
+    // One header-only request (no page data, nothing counted) once the homepage is at rest, and again when a finger or pointer reaches the link later: the tap then gets the ready copy in about 0.2 s.
+    _bwhPrepareStreet() {
+      const street = (node) => node?.closest?.('a[href*="/product-page/your-berlin-street-in-1928-personalised"]');
+      let last = -Infinity;
+      const prepare = (link) => {
+        if (!link || document.visibilityState !== 'visible' || performance.now() - last < 100000) return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin) return;
+        last = performance.now(); url.hash = '';
+        try { fetch(url.href, { method: 'HEAD', credentials: 'same-origin', priority: 'low' }).catch(() => {}); } catch { /* an old browser: the page opens as before */ }
+      };
+      const first = () => setTimeout(() => prepare(street(this.querySelector('a[href*="/product-page/your-berlin-street-in-1928-personalised"]'))), 1200);
+      if (document.readyState === 'complete') first(); else window.addEventListener('load', first, { once: true });
+      for (const type of ['pointerover', 'touchstart']) this.addEventListener(type, (event) => prepare(street(event.target)), { passive: true });
     }
 
     // ---- hero slider ----------------------------------------------------------------------
