@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vegan Berlin Locations Map | Walk of Berlin</title>
+  <title>Vegan Berlin Map and List | Walk of Berlin</title>
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
@@ -209,6 +209,29 @@
     }
     #bw-vegan-locations-map .bw-count strong { color: var(--bw-green); font-weight: 800; }
 
+    #bw-vegan-locations-map .bw-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #bw-vegan-locations-map .bw-card {
+      border: 1px solid var(--bw-border);
+      border-radius: 12px;
+      background: var(--bw-white);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #bw-vegan-locations-map .bw-card[hidden] { display: none; }
+    #bw-vegan-locations-map .bw-card-name { font-size: 16px; font-weight: 800; line-height: 1.25; }
+    #bw-vegan-locations-map .bw-card-meta { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--bw-green); }
+    #bw-vegan-locations-map .bw-card-text { font-size: 14px; line-height: 1.5; margin: 4px 0 0; }
+    #bw-vegan-locations-map .bw-card-link { margin-top: auto; padding: 10px 0 2px; font-size: 13px; font-weight: 800; color: var(--bw-green); text-decoration: underline; text-underline-offset: 3px; }
+
     @media (max-width: 520px) {
       #bw-vegan-locations-map { margin: 22px 0; }
       #bw-vegan-locations-map .bw-head { padding: 12px 16px; gap: 8px; }
@@ -218,6 +241,7 @@
       #bw-vegan-locations-map .bw-hint { font-size: 12px; margin: 12px 0; }
       #bw-vegan-locations-map .bw-filter { font-size: 10px; padding: 5px 10px; }
       #bw-vegan-locations-map .bw-map-container { height: 380px; }
+      #bw-vegan-locations-map .bw-list { grid-template-columns: minmax(0, 1fr); }
       #bw-vegan-locations-map .leaflet-popup-content { width: 235px !important; }
       #bw-vegan-locations-map .bw-popup-name { font-size: 13px; }
       #bw-vegan-locations-map .bw-popup-row { font-size: 11px; }
@@ -229,10 +253,10 @@
   <div class="bw-wrap">
     <div class="bw-head">
       <span class="bw-head-icon" aria-hidden="true">🗺️</span>
-      <span class="bw-kicker">Vegan Berlin Locations Map</span>
+      <span class="bw-kicker">Vegan Berlin Map and List</span>
     </div>
     <div class="bw-body">
-      <p class="bw-ask">Filter by Category:</p>
+      <p class="bw-ask">What do you feel like?</p>
       
       <div class="bw-filters">
         <button class="bw-filter active" type="button" data-filter="all">All Spots</button>
@@ -243,13 +267,15 @@
         <button class="bw-filter" type="button" data-filter="sweets">Sweets</button>
       </div>
 
-      <p class="bw-hint">Tap any pin to view the restaurant details, district, and get direct directions via Google Maps.</p>
+      <p class="bw-hint">Pick a category. The map and the list below show the same places. Tap a pin for the details.</p>
 
       <div class="bw-map-container">
         <div class="bw-map" id="bw-vegan-locations-map-canvas"></div>
       </div>
 
-      <p class="bw-count"><strong id="bw-count-num">26</strong> vegan and vegan-friendly spots mapped</p>
+      <p class="bw-count"><strong id="bw-count-num">25</strong> vegan and vegan-friendly places on the map and in the list</p>
+
+      <ul class="bw-list" id="bw-vegan-list" aria-label="Vegan and vegan-friendly places"></ul>
     </div>
   </div>
 
@@ -272,7 +298,7 @@
         { title: 'Cookies Cream', district: 'Mitte', themes: ['fine-dining'], text: 'A Michelin-level institution serving vegetarian and fully vegan tasting menus, hidden down an industrial alley.', lat: 52.5163833, lng: 13.3880749, mapQ: 'Cookies Cream Berlin' },
         { title: 'Bonvivant', district: 'Schöneberg', themes: ['fine-dining'], text: 'Michelin-starred plant-forward gourmet cuisine paired with excellent, creative cocktails.', lat: 52.4946083, lng: 13.3537347, mapQ: 'Bonvivant Cocktail Bistro' },
         { title: 'Lucky Leek', district: 'Prenzlauer Berg', themes: ['fine-dining'], text: 'Exquisite 3-to-7 course tasting menus recognized by the Michelin Guide.', lat: 52.5348150, lng: 13.4167422, mapQ: 'Lucky Leek Berlin' },
-        { title: 'Vaust Bar & Restaurant', district: 'Neukölln', themes: ['fine-dining'], text: 'An incredible value 3-to-5 course vegan tasting menu in a new Neukölln location.', lat: 52.4820, lng: 13.4350, mapQ: 'Vaust Bar Restaurant Neukolln Berlin' },
+        { title: 'Vaust Bar & Restaurant', district: 'Neukölln', themes: ['fine-dining'], text: 'A fully vegan tasting-menu restaurant and bar on Kienitzer Straße. Open four evenings a week, so check the days before you go.', lat: 52.4758831, lng: 13.4260312, mapQ: 'Vaust Bar Restaurant Kienitzer Strasse 95 Berlin' },
         { title: 'Happa', district: 'Kreuzberg', themes: ['fine-dining'], text: 'A seasonal, low-waste restaurant offering refined dinner menus in a beautifully designed space.', lat: 52.4995755, lng: 13.4451877, mapQ: 'Happa Berlin Kreuzberg' },
 
         // Asian
@@ -282,7 +308,7 @@
         { title: 'La Stella Nera', district: 'Neukölln', themes: ['asian'], text: 'Top 50 Pizzerias in Europe, serving authentic Neapolitan pizza with homemade vegan cheese.', lat: 52.4749578, lng: 13.4280181, mapQ: 'La Stella Nera Berlin' },
         { title: 'Chay Long', district: 'Prenzlauer Berg', themes: ['asian'], text: 'Top-rated, fully vegan and gluten-free Vietnamese restaurant.', lat: 52.5416018, lng: 13.4217910, mapQ: 'Chay Long Prenzlauer Berg' },
         { title: 'Secret Garden', district: 'Friedrichshain', themes: ['asian'], text: 'Highly creative, entirely plant-based sushi.', lat: 52.5077194, lng: 13.4500181, mapQ: 'Secret Garden Vegan Sushi Berlin' },
-        { title: 'Li.ke Thai Vegan', district: 'Friedrichshain', themes: ['asian'], text: 'Authentic Thai street food and dim sum, completely free of fish sauce or meat.', lat: 52.5110, lng: 13.4600, mapQ: 'Like Thai Vegan Berlin' },
+        { title: 'Li.ke Thai Vegan', district: 'Friedrichshain', themes: ['asian'], text: 'Authentic Thai street food and dim sum, completely free of fish sauce or meat.', lat: 52.5115939, lng: 13.4586930, mapQ: 'Like Thai Vegan Berlin' },
         { title: 'SOY', district: 'Mitte', themes: ['asian'], text: 'Famous for its Vietnamese "Asian tapas" concept, fresh herbs, and beautiful atmosphere.', lat: 52.5260245, lng: 13.4114930, mapQ: 'SOY Berlin' },
         { title: 'Feel Seoul Good', district: 'Prenzlauer Berg', themes: ['asian'], text: 'Vegan Korean soul food, from bibimbap to ramyun.', lat: 52.5368472, lng: 13.4175202, mapQ: 'Feel Seoul Good Berlin' },
 
@@ -291,15 +317,14 @@
         { title: 'Vöner', district: 'Friedrichshain', themes: ['comfort'], text: 'You can\'t visit Berlin without eating a kebab. Vöner is the iconic vegan döner institution.', lat: 52.5067290, lng: 13.4687301, mapQ: 'Voner Berlin' },
         { title: 'Vincent Vegan', district: 'Hauptbahnhof', themes: ['comfort'], text: 'A fully vegan fast-food restaurant at Berlin Hauptbahnhof, Europaplatz 1.', lat: 52.5246361, lng: 13.3698610, mapQ: 'Vincent Berlin Hauptbahnhof' },
         { title: 'Froindlichst', district: 'Prenzlauer Berg', themes: ['comfort'], text: 'Hearty "comfort food," including stacked burgers, pizzas, and weekend brunch.', lat: 52.5330021, lng: 13.4231682, mapQ: 'Froindlichst Berlin' },
-        { title: 'VEG\'D', district: 'Multiple Locations', themes: ['comfort'], text: 'Known across the city for serving some of the highest-quality vegan burgers available.', lat: 52.5131483, lng: 13.4562964, mapQ: 'VEG D Berlin' },
+        { title: 'VEG\'D', district: 'Friedrichshain and other shops', themes: ['comfort'], text: 'Known across the city for serving some of the highest-quality vegan burgers available.', lat: 52.5131483, lng: 13.4562964, mapQ: 'VEG D Berlin' },
 
         // Brunch
-        { title: 'No Milk Today', district: 'Kreuzberg', themes: ['brunch'], text: 'A 100% vegan brunch cafe famous for its tofu scramble and quiches. Closes by 14:00.', lat: 52.4930, lng: 13.4000, mapQ: 'No Milk Today Berlin' },
         { title: 'geh Veg', district: 'Wedding', themes: ['brunch'], text: 'Fantastic neighborhood vegan breakfast (apple caramel pancakes) and ice cream parlor.', lat: 52.5419017, lng: 13.3504847, mapQ: 'geh Veg Berlin' },
         { title: 'Daluma', district: 'Mitte', themes: ['brunch'], text: 'Vegetarian and vegan cafe with cold-pressed juices, kombucha, and bowls. All bowls are available vegan. Opens at 08:30 Monday to Thursday and 09:00 Friday to Sunday.', lat: 52.5305126, lng: 13.4021538, mapQ: 'Daluma Berlin Mitte' },
 
         // Sweets
-        { title: 'Brammibal\'s Donuts', district: 'Multiple Locations', themes: ['sweets'], text: 'Europe\'s most famous vegan donut chain. Find their bright pink boxes everywhere.', lat: 52.5100, lng: 13.3850, mapQ: 'Brammibals Donuts Berlin' },
+        { title: 'Brammibal\'s Donuts', district: 'Potsdamer Platz and other shops', themes: ['sweets'], text: 'Europe\'s most famous vegan donut chain. Find their bright pink boxes everywhere.', lat: 52.5079311, lng: 13.3737310, mapQ: 'Brammibals Donuts Berlin' },
         { title: 'Tribeca Ice Cream', district: 'Prenzlauer Berg', themes: ['sweets'], text: 'Legendary vegan ice cream made from nut milks without refined sugars.', lat: 52.5375540, lng: 13.4211665, mapQ: 'Tribeca Ice Cream Rykestrasse Berlin' },
         { title: 'Green Scoop', district: 'Friedrichshain', themes: ['sweets'], text: '100% vegan and gluten-free ice cream. Their salted peanut butter scoop is a favorite.', lat: 52.5066820, lng: 13.4694782, mapQ: 'Green Scoop Berlin' },
         { title: 'The Sanctuary', district: 'Mitte', themes: ['sweets'], text: 'High-end vegan pastries and authentic Italian sweets made without dairy.', lat: 52.5288788, lng: 13.3946460, mapQ: 'The Sanctuary Torstrasse 175 Berlin' }
@@ -365,9 +390,23 @@
 
       countEl.textContent = markers.length;
 
+      var listEl = document.getElementById('bw-vegan-list');
+      listEl.innerHTML = locations.map(function (loc) {
+        return '<li class="bw-card">' +
+          '<span class="bw-card-name">' + loc.title + '</span>' +
+          '<span class="bw-card-meta">' + THEME_LABEL[loc.themes[0]].replace(/&/g, '&amp;') + ', ' + loc.district + '</span>' +
+          '<p class="bw-card-text">' + loc.text + '</p>' +
+          '<a class="bw-card-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.mapQ) + '" target="_blank" rel="noopener">Open in Google Maps</a>' +
+          '</li>';
+      }).join('');
+      var cards = listEl.querySelectorAll('.bw-card');
+
       function applyFilter() {
         var visibleCount = 0;
         var visibleMarkers = [];
+        cards.forEach(function (card, i) {
+          card.hidden = !(currentFilter === 'all' || locations[i].themes.indexOf(currentFilter) !== -1);
+        });
 
         markers.forEach(function (m) {
           var show = currentFilter === 'all' || m._themes.indexOf(currentFilter) !== -1;
@@ -394,8 +433,9 @@
       var buttons = root.querySelectorAll('.bw-filter');
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          buttons.forEach(function (b) { b.classList.remove('active'); });
+          buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
           btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
           currentFilter = btn.getAttribute('data-filter');
           applyFilter();
         });

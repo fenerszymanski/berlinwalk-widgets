@@ -275,11 +275,11 @@
     {
       "slug": "vegan-berlin-locations-map",
       "title": "Vegan Berlin Interactive Map",
-      "lead": "A filterable Berlin map of vegan and vegan-friendly restaurants, cafes, brunch spots, fine dining, sweets, and fast food.",
+      "lead": "25 vegan and vegan-friendly places in Berlin on one map and in one list: restaurants, brunch, fast food, fine dining and sweets. Filter by what you feel like and open any place in Google Maps.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_0e31e49f903e4222853fde3e240c3c07~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/vegan-berlin-locations-map/",
-      "embedHeight": 640,
+      "embedHeight": 1600,
       "hubCategory": "FoodNightlife",
       "type": "Map",
       "priority": 22,
@@ -289,144 +289,14 @@
         "food",
         "map",
         "near hotel",
-        "plant based"
+        "plant based",
+        "top picks"
       ],
       "aliases": [
         "plant based map",
-        "vegan near me"
-      ]
-    },
-    {
-      "slug": "vegan-berlin-map",
-      "title": "Vegan Berlin Top Picks",
-      "lead": "A filterable guide to Berlin's vegan and vegan-friendly restaurants, cafes, and bakeries. Find fine dining, Asian tapas, street food, and brunch spots near you.",
-      "category": "Discovery",
-      "image": "https://static.wixstatic.com/media/5a08a3_beda691e4a424dd3a87b2c9d7e2b0c21~mv2.png",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/vegan-berlin-map/",
-      "embedHeight": 760,
-      "hubCategory": "FoodNightlife",
-      "type": "Guide",
-      "priority": 24,
-      "tags": [
-        "vegan",
-        "restaurants",
-        "food",
-        "top picks",
-        "plant based"
-      ],
-      "aliases": [
+        "vegan near me",
         "vegan food",
         "vegan restaurants"
-      ]
-    },
-    {
-      "slug": "watch-world-cup-2026-berlin",
-      "title": "Where to Watch the World Cup in Berlin",
-      "lead": "Free public viewing screens, beer gardens and bars to watch the 2026 World Cup in Berlin, filterable by what you want.",
-      "category": "Discovery",
-      "image": "https://static.wixstatic.com/media/5a08a3_54cde0513837440a95b1e62ac6e52211~mv2.png",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/worldcup-berlin/",
-      "embedHeight": 1480,
-      "hubCategory": "EventsSports",
-      "type": "Map",
-      "priority": 10,
-      "seasonal": true,
-      "seasonStart": "2026-06-01",
-      "seasonEnd": "2026-07-20",
-      "seasonLabel": "World Cup 2026",
-      "featured": false,
-      "tags": [
-        "world cup",
-        "football",
-        "soccer",
-        "public viewing",
-        "bars",
-        "beer gardens",
-        "events"
-      ],
-      "aliases": [
-        "fifa"
-      ]
-    },
-    {
-      "slug": "world-cup-2026-fixtures-berlin-time",
-      "title": "World Cup 2026 Fixtures in Berlin Time",
-      "lead": "Every 2026 World Cup match converted to Berlin time, with a live countdown. Filter by day or jump to Germany's games.",
-      "category": "Discovery",
-      "image": "https://static.wixstatic.com/media/5a08a3_1bbc1544aad946e3b7a102ac2712195e~mv2.png",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/worldcup-fixtures/",
-      "embedHeight": 1120,
-      "hubCategory": "EventsSports",
-      "type": "Guide",
-      "priority": 11,
-      "seasonal": true,
-      "seasonStart": "2026-06-01",
-      "seasonEnd": "2026-07-20",
-      "seasonLabel": "World Cup 2026",
-      "tags": [
-        "world cup",
-        "fixtures",
-        "football",
-        "soccer",
-        "berlin time",
-        "countdown",
-        "events"
-      ],
-      "aliases": [
-        "fifa schedule",
-        "match times"
-      ]
-    },
-    {
-      "slug": "basketball-worldcup-fixtures",
-      "title": "Women's Basketball World Cup 2026 Fixtures",
-      "lead": "Every Berlin group-stage match in local time, with team, group and venue filters plus the knockout calendar.",
-      "category": "Discovery",
-      "image": "https://static.wixstatic.com/media/5a08a3_3ad116fb97d740438e43e5e859cde3f8~mv2.png",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/basketball-worldcup-fixtures/",
-      "embedHeight": 1160,
-      "hubCategory": "EventsSports",
-      "type": "Guide",
-      "priority": 19,
-      "seasonal": true,
-      "seasonLabel": "World Cup 2026",
-      "tags": [
-        "basketball",
-        "world cup",
-        "fixtures",
-        "schedule",
-        "events",
-        "berlin time"
-      ],
-      "aliases": [
-        "fiba fixtures",
-        "basketball schedule"
-      ]
-    },
-    {
-      "slug": "basketball-worldcup-venues-map",
-      "title": "Women's Basketball World Cup Berlin Venues Map",
-      "lead": "Map the two Berlin arenas, nearest stations, Berlin Wall sites and the Berlin Then and Now walking tour start.",
-      "category": "Discovery",
-      "image": "https://static.wixstatic.com/media/5a08a3_a52c708588db4f1e8b50b0a600274b1f~mv2.png",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/basketball-worldcup-venues-map/",
-      "embedHeight": 820,
-      "hubCategory": "EventsSports",
-      "type": "Map",
-      "priority": 20,
-      "seasonal": true,
-      "seasonLabel": "World Cup 2026",
-      "tags": [
-        "basketball",
-        "venues",
-        "arena",
-        "map",
-        "events",
-        "transit"
-      ],
-      "aliases": [
-        "fiba venues",
-        "basketball arena"
       ]
     },
     {
@@ -9217,43 +9087,6 @@
       "cmsItemId": "2707f245-d9a4-4228-afd2-01611aa2eaa6"
     },
     {
-      "slug": "berlin-ballot-board",
-      "title": "Berlin Ballot Board",
-      "lead": "Berlin votes on Sunday 20 September 2026. Put in your passport, your birthday and the date your main home in Berlin began, and the board draws the ballot sheets you will actually be handed: the Abgeordnetenhaus paper with two votes, the BVV paper with one, or neither. Then say where you will be on Sunday and it marks, against the live clock, which of this week's five postal-vote deadlines still belongs to you.",
-      "category": "Discovery",
-      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-ballot-board/",
-      "embedHeight": 1450,
-      "image": "https://static.wixstatic.com/media/5a08a3_614ab807fd3e4557a166555195b7e3e7~mv2.png",
-      "hubCategory": "Essentials",
-      "type": "Planner",
-      "priority": 3,
-      "tags": [
-        "election",
-        "berlin election 2026",
-        "abgeordnetenhaus",
-        "bvv",
-        "postal vote",
-        "briefwahl",
-        "eu citizens",
-        "voting",
-        "living in berlin",
-        "deadlines"
-      ],
-      "aliases": [
-        "berlin election",
-        "berlin election 2026",
-        "can i vote in berlin",
-        "berlin postal vote deadline",
-        "briefwahl berlin",
-        "bvv election",
-        "abgeordnetenhaus election",
-        "who can vote berlin",
-        "wahl berlin 2026"
-      ],
-      "iconStatus": "live-wix-media",
-      "cmsItemId": "bdc0987b-110a-4ea6-b89d-a98b5bd3e5d3"
-    },
-    {
       "slug": "berlin-referral-route-board",
       "title": "Berlin Referral Route Board",
       "lead": "Five ways into a Berlin specialist, drawn against the longest each one is legally allowed to take. Say what you need seen, what is in your hand, and whether English or picking the practice matters more than speed. The board ranks the routes, greys out the doors that are shut for your case with the reason written underneath, and marks the ones that cannot honour a request for English.",
@@ -13047,7 +12880,7 @@
       "key": "EventsSports",
       "label": "Events, Sports & Festivals",
       "icon": "📅",
-      "blurb": "World Cup, basketball, Pride, Christmas markets, public-viewing routes, and dated event planning."
+      "blurb": "Football, basketball and ice hockey, Pride, Christmas markets, festivals and other dated event planning."
     },
     {
       "key": "CultureLandmarks",
