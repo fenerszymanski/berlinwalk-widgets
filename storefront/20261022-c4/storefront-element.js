@@ -47,7 +47,7 @@
   function lineResources(lang){
     const now=Date.now();
     if(lineBoot&&lineBoot.lang===lang&&now-lineBoot.at<10000)return lineBoot;
-    const words=fetch(lineDir+'texts.'+lang+'.json?v=ys-ad-20261224-v3',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
+    const words=fetch(lineDir+'texts.'+lang+'.json?v=ys-ad-20261224-v4',{referrerPolicy:'no-referrer'}).then(r=>r.json()).catch(()=>null);
     const stock=fetch('https://app.berlinwalk.com/api/myline',{method:'POST',headers:{'Content-Type':'text/plain'},
       body:JSON.stringify({op:'availability'}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
       .then(r=>r.json()).catch(()=>null);
@@ -81,7 +81,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 24 Dec 2026 (Yusuf): free-shipping line, § 19 UStG note, no UK delivery, the /reels page: one key for every changed file.
-    if(['homes-configurator.js','de-product-assistant.js','design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/de-store.json','data/delivery-routes.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=ys-ad-20261224-v3',base).href;
+    if(['homes-configurator.js','de-product-assistant.js','design2.js','storefront.css','street-configurator.js','calendar-configurator.js','tree-configurator-v6.js','tree-configurator.js','tree/print-editor.js','store-extras.js','ys-de.js','new-home.js','data/de-store.json','data/delivery-routes.json','reels-page.js','data/reels-page.json'].includes(value))return new URL(value+'?v=ys-ad-20261224-v4',base).href;
     // Berlin 1920s T-shirts (data rows, German texts, categories, picture copies).
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-20261224-v3',base).href;
     // 23 Dec 2026: Kottbusser Tor K or C and Karlshorst linocut digital reel posters (data rows, German texts, theme lists).
@@ -575,6 +575,8 @@
   let ysPaintedPath = '';
   // The last loading picture of a street page, kept for the swapped-in copy of the element (it is drawn again in the first frame, before that copy has its own data).
   let ysBoxCarry = null;
+  // 24 Dec 2026 (Yusuf: the 1928 page opened late): the loading box of the plain 1928 page has a real address box. What is typed before the page takes over is kept here (one page load, nothing is stored on the device) and handed to the page's own box.
+  const ysTyped = {path: '', value: '', focus: false};
   let pendingTree = null;
   // The last known cart of this browser (30 Nov 2026, audit CN-1, CN-2): how many lines in which group, written to this tab's session storage whenever the cart is known (functional storage, gone when the tab closes), read by the loading view, removed when checkout starts. No names, prices or addresses. A cart that is unknown (first visit, new tab, cleared storage, older than 12 hours) gets a neutral box instead of a guess.
   const CART_MEMORY_KEY = 'bw-cart-last-v1', CART_MEMORY_MAX_AGE = 12 * 3600 * 1000, CART_GROUP_LABELS = ['Shipped to you', 'Download', 'Sent by email', 'Delivery type to confirm'];
@@ -1148,15 +1150,15 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-ad-20261224-v3','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=ys-ad-20261224-v3','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v3','media-label.js?v=release-20261219-v1'];
-  const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v3','homes-configurator.js?v=ys-ad-20261224-v3','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
+  const EARLY_MODULES = ['clothing.js?v=all-pages2-20261130-v1','tshirt-designs.js?v=all-pages2-20261130-v1','store-extras.js?v=ys-ad-20261224-v4','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-1920s-20261224-v3','ys-de.js?v=ys-ad-20261224-v4','design2-catalog.js?v=berlin-1920s-20261224-v3','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v4','media-label.js?v=release-20261219-v1'];
+  const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v4','homes-configurator.js?v=ys-ad-20261224-v4','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=ys-ad-20261224-v3','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=ys-ad-20261224-v4','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
@@ -1182,6 +1184,8 @@
   };
   try {
     for (const name of ['catalog-layer.js', 'editorial-helpers.js', 'street-configurator.js', 'funnel.js', 'gift.js', 'gift-week.js', 'black-friday.js', ...(design2Enabled ? ['design2.js'] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = asset(name); document.head.append(link);}
+    // 24 Dec 2026 (speed): street-configurator.js and homes-encoding.js wait for these three files while they load (top-level await), so without this they were asked for only after all the code had arrived.
+    for (const name of ['homes-config.json', 'print-options.json', 'print-options-1979.json']) {const link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = new URL(name, asset('street-configurator.js')).href; document.head.append(link);}
     // The mobile loader can begin this public, revalidated read during
     // script download. Use it once, only on the exact current asset URL.
     // A preload link alone makes WebKit fetch this JSON a second time.
@@ -1214,7 +1218,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v3',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v4',base).href),
     importStoreModule(asset('gift.js')).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
@@ -1226,7 +1230,7 @@
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js')).catch(()=>null):Promise.resolve(null),   // a failed design 2 load falls back to the current store
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v3',base).href).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v4',base).href).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});
@@ -1385,6 +1389,7 @@
       // 20 Nov 2026: a section opened by the visitor (summary click while closed), counted once per page load in funnel.js.
       this.shadowRoot.addEventListener('click', event => {const d=event.target.closest?.('summary')?.parentElement;if(d?.tagName==='DETAILS'&&!d.open)this.measure('pageStep',d.matches('.delivery-returns')?'info-delivery':d.matches('.bw-size-guide')?'size-guide':'info-other');}, true);
       this.shadowRoot.addEventListener('input', event => this.input(event));
+      for(const type of ['input','focusin','focusout','keydown','click'])this.shadowRoot.addEventListener(type, event => this.ysEarlyTyping(event));
       this.shadowRoot.addEventListener('change', event => this.change(event));
       this.shadowRoot.addEventListener('toggle', event => {if(event.target.matches?.('[data-berolina-options]')&&event.target.isConnected)this.berolinaOptionsOpen=event.target.open;}, true);
       this.shadowRoot.addEventListener('submit', event => {event.preventDefault();if(event.target.matches('[data-address-form]'))this.getQuote(true);});
@@ -2333,7 +2338,7 @@
         !!globalThis.performance?.getEntriesByName?.('client_render started')?.length;
       let myLineBridge,mountMyLine;
       try{
-        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=ys-ad-20261224-v3')]);
+        [{myLineBridge},{mountMyLine}]=await Promise.all([import(lineDir+'store-bridge.js'),import(lineDir+'myline-configurator.js?v=ys-ad-20261224-v4')]);
       }catch(error){frame.mlMounting=false;return;}
       if(!frame.isConnected)return;
       frame.mlBridge=myLineBridge(this,cartSourceState);
@@ -2343,7 +2348,7 @@
         this.model?.products.some(p=>p.wixProductId===LINE_ID);
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
-      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v3'});
+      await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v4'});
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
@@ -2565,6 +2570,7 @@
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
       this.ysApplySpotLink();
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
+      this.ysTakeTyped(host);
       this.ysFocusSearch(host);
       if(this.cartRedirect===true)queueMicrotask(()=>{host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b=>{b.textContent='Added. Opening your cart…';b.disabled=true;});});
     }
@@ -2770,7 +2776,7 @@
     // The address search gets the focus while the page settles (the storefront may re-render and remount the configurator once the cart arrives).
     ysFocusSearch(host) {
       if(!(this.ysFocusUntil>Date.now())||this.ys?.lat)return;
-      const tryFocus=()=>{if(!(this.ysFocusUntil>Date.now())||!host.isConnected||this.ys?.lat)return true;const active=this.shadowRoot.activeElement;if(active&&active.matches?.('input,select,textarea,button')&&!active.matches('[data-ys="q"]'))return true;
+      const tryFocus=()=>{if(!(this.ysFocusUntil>Date.now())||!host.isConnected||this.ys?.lat)return true;const active=this.shadowRoot.activeElement;if(active&&active.matches?.('input,select,textarea,button')&&!active.matches('[data-ys="q"],[data-yb-q]'))return true;
         const input=host.querySelector('[data-ys="q"]')||host.querySelector('input[type="search"]');if(!input||!input.getClientRects().length)return false;   // the surface is still hidden: try again
         const r=input.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)return false;   // 24 Dec 2026 (Yusuf: the page kept moving by itself while it opened): never scroll here, the first screen holds the box
         if(this.shadowRoot.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(input.value.length,input.value.length)}catch{}}   // a rebuilt box gives focus back with the cursor at the start: letters typed next landed in front (24 Dec 2026)
@@ -3113,6 +3119,28 @@
     }
     // The 1979 module is normally fetched once the page context names the 1979 print (after Wix's start); its loading view needs it at once, so the address alone is enough here.
     ysEarly1979() {try{const route=this.skeletonRoute();return !this.revealed&&!this.hidden&&route.productId===YS1979.posterId&&!!this.ysEarlyKind(route);}catch{return false;}}
+    ysEarlyTyping(event) {
+      const box=event.target.closest?.('.skeleton [data-early-ys]');if(!box)return;
+      const q=box.querySelector('[data-yb-q]');if(!q)return;const own=event.target===q;
+      if(own&&event.type==='focusin'){ysTyped.path=location.pathname;ysTyped.focus=true;}
+      else if(own&&event.type==='focusout')queueMicrotask(()=>{if(q.isConnected&&this.shadowRoot.activeElement!==q)ysTyped.focus=false;});   // a box that is drawn again takes the cursor with it
+      else if(own&&event.type==='input'){ysTyped.path=location.pathname;ysTyped.value=q.value;}
+      else if((own&&event.key==='Enter')||(event.type==='click'&&event.target.closest('[data-yb-go]'))){event.preventDefault();q.focus({preventScroll:true});const note=box.querySelector('.ys-note-free');if(q.value.trim()&&note)note.textContent=this.campaignGerman()?'Einen Moment, die Suche startet.':'One moment, the search is starting.';}
+    }
+    ysEarlyRestore(box) {
+      const q=box.querySelector?.('[data-yb-q]');if(!q||ysTyped.path!==location.pathname)return;
+      if(q.value!==ysTyped.value)q.value=ysTyped.value;
+      const put=()=>{if(ysTyped.focus&&q.isConnected&&!this.revealed&&this.shadowRoot.activeElement!==q){q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length);}catch{}}};
+      put();if(ysTyped.focus)for(const ms of [60,250,700,1500])setTimeout(put,ms);   // the new copy of the element can stay hidden for a moment, and a hidden box takes no cursor
+    }
+    ysTakeTyped(host) {
+      if(!this.revealed||this.ys?.lat)return;
+      if(ysTyped.path===location.pathname&&(ysTyped.value||ysTyped.focus)){this.ysTypedCarry={value:ysTyped.value,focus:ysTyped.focus,until:Date.now()+8000};ysTyped.path='';ysTyped.value='';ysTyped.focus=false;}
+      const carry=this.ysTypedCarry;if(!carry||Date.now()>carry.until)return;   // the page can be drawn again while Wix data arrives: the search starts again in the new box, unless the visitor has changed the text
+      const input=host.querySelector('[data-ys="q"]');if(!input)return;
+      if(carry.value&&(!input.value||input.value===carry.value)){input.value=carry.value;input.dispatchEvent(new Event('input',{bubbles:true}));}
+      if(carry.focus)this.ysFocusUntil=carry.until;
+    }
     earlyYsHtml(route) {
       if(this.revealed||this.hidden||this.configuredFailure||!this.layer||!this.presentation||!this.ysEarlyModule(route))return '';
       const live=Array.isArray(this.catalogue?.products)&&!!this.model,saved=[this.catalogue,this.model,this.context];let html='';
@@ -3149,13 +3177,17 @@
         if(searchSlot){const de=this.campaignGerman(),notice=this.ysMod1928?.addressListNoticeHtml?.(de)||'',list=route.productId===YS1979.posterId&&(this.ysMod1979?.placeChipsShown?this.ysMod1979.placeChipsShown(de):!de)?this.ysMod1979?.PLACES_1979:null;   // 30 Nov 2026: the base chips are English only (street-configurator-1979.js placeChipsShown); the box draws exactly what the page draws
           const places=list?`<div class="ys-places" aria-hidden="true"><p class="ys-places-l">${esc(this.ysMod1979.textFor?.(de)?.places||'')}</p><div class="ys-places-row">${list.map(place=>place.chip?`<button type="button" class="ys-place" tabindex="-1">${esc(de&&place.de?place.de:place.name)}</button>`:'').join('')}</div></div>`:'';
           const count=this.ysMod1928?.searchCountHtml?.(YS_COUNT,route.productId===YS1979.posterId?'1979':'1928',de)||'';   // 30 Nov 2026: the finished page puts its search count badge (pill) first in the search form, above the label; the box draws the same markup there (grey pill with shimmer while loading; 1928 reserves it, 1979 does not)
-          searchSlot.innerHTML=`<div class="ys-form ys-searchform">${count}<span class="ys-sk ys-sk-search" aria-hidden="true"></span>${notice}${places}</div>`;}
+          const lean=host.hasAttribute('data-ys-lean')?`<label class="ys-label ys-find bw-raw" for="yb-q">${de?'Finde dein Zuhause um 1928':'Find your home in 1928'}</label><div class="ys-search bw-raw"><input id="yb-q" data-yb-q type="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="${de?'z. B. Chamissoplatz':'e.g. Chamissoplatz'}"><button type="button" class="outline" data-yb-go>${de?'Suchen':'Search'}</button></div><p class="ys-note ys-note-hint bw-raw"><span class="ys-note-free">${de?'Die Vorschau ist kostenlos.':'The preview is free.'}</span></p>`:'';   // the page's own form, usable at once (ysEarlyTyping)
+          searchSlot.innerHTML=lean?`<div class="ys-form ys-searchform">${count}${lean}${notice}</div>`:`<div class="ys-form ys-searchform">${count}<span class="ys-sk ys-sk-search" aria-hidden="true"></span>${notice}${places}</div>`;}
         // Framed and canvas (30 Nov 2026): the finished 1928 page shows the example-room pictures (two squares and a line of text) under the print once the format is chosen; the box reserves them, so a phone does not jump by 260 px.
         if((kind==='framed'||kind==='canvas')&&route.productId!==YS1979.posterId){const visual=host.querySelector('[data-yb-slot="visual"] .ys-visual');if(visual)visual.insertAdjacentHTML('beforeend','<div class="ys-mockups" aria-hidden="true"><p>Example rooms. Your print shows the address you choose.</p><div class="ys-mock-grid"><span class="ys-sk ys-sk-sq"></span><span class="ys-sk ys-sk-sq"></span></div></div>');}
       }
       // The picture dots under the print: the page adds them (30 px and a gap) on a phone, in every format; an empty row of the same height keeps the title and everything below still.
       host.querySelector('[data-yb-slot="visual"] .ys-stage')?.insertAdjacentHTML('afterend','<div class="bw-dots bw-raw" aria-hidden="true"></div>');
       for(const price of template.content.querySelectorAll('.product-title .price'))price.innerHTML='<span class="sk-block sk-price"></span>';
+      // 24 Dec 2026 (speed): the two street poster pages show their price in the loading box, not only after Wix has started. From our hourly catalogue copy, and only when it agrees with the module's own default price; grey in a sale window, with a format, size or paper preset in the address, and on the digital, framed and canvas pages.
+      const known=kind==='poster'&&!house&&!/[?&](?:f|size|paper|homes)=/.test(location.search)&&this.catalogSnapshotUsable()?this.catalogSnapshot.products.find(row=>row.productId===route.productId&&row.visible!==false&&row.currency==='EUR'&&row.price===row.discountedPrice):null;
+      if(known&&known.price===this.ysMod1928?.ysPrice?.({format:'poster'}))for(const price of template.content.querySelectorAll('.product-title .price'))price.textContent=this.campaignGerman()?known.price.toFixed(2).replace('.',',')+'\u00a0€':money('EUR',known.price);
       for(const button of template.content.querySelectorAll('[data-ys-add]'))button.removeAttribute('data-ys-add');
       // Two things the finished page adds under the button, so nothing below it jumps: the status line keeps its height, and an empty delivery block makes design2 build the same "Delivery & returns" accordion (the dates come with the finished page).
       const why=template.content.querySelector('[data-ys-why]');if(why){why.innerHTML='&nbsp;';why.setAttribute('aria-hidden','true');}
@@ -3429,7 +3461,7 @@
       return `${bar}<section class="wrap cart-page cart-mode${mobile?' mobile-cart-checkout':''}"${mobile?' style="--mobile-checkout-height:260px"':''}><h1>Your cart <span class="meta">(${memory.count} ${memory.count===1?'item':'items'})</span></h1><div class="cart-layout"><div>${groups}<details class="promo"><summary>Promo code</summary></details></div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong>${sk('sk-amount')}</strong></div><form class="cart-sk-form"><p class="destination-label">${ships?'Delivery destination':'Billing destination for tax'}</p><div class="address-grid">${sk('sk-field')}${sk('sk-field')}</div></form><div class="quote-area"><div class="native-cart-bottom" aria-hidden="true">${ships?`<div class="summary-row"><span>Delivery</span><strong>${sk('sk-amount')}</strong></div>`:''}<div class="summary-row"><span>Tax</span><strong>${sk('sk-amount')}</strong></div><div class="summary-row"><span>Estimated total</span><strong>${sk('sk-amount')}</strong></div></div><div class="checkout-area">${sk('sk-reason')}${this.legalBox()}${sk('sk-primary')}${sk('sk-note')}<span class="sk-link-row">${sk('sk-label')}</span></div></div>${this.cartTrustHtml({skeleton:true})}${this.withdrawButton()}</aside></div></section>`;
     }
     showWhenStyled(box) {
-      const link=this.ensureLink(),reveal=()=>{if(box.isConnected&&box.hidden)box.hidden=false;if(box.querySelector('[data-early-ys],[data-early-gift]')){this.releaseHomePaint();}if(this.skeletonRoute().mode!=='cart')document.documentElement.classList.add('bw-shop-preview-p19');this.style.minHeight='';this.style.display='';};
+      const link=this.ensureLink(),reveal=()=>{if(box.isConnected&&box.hidden)box.hidden=false;if(box.querySelector('[data-early-ys],[data-early-gift]')){this.releaseHomePaint();}if(this.skeletonRoute().mode!=='cart')document.documentElement.classList.add('bw-shop-preview-p19');this.style.minHeight='';this.style.display='';this.ysEarlyRestore(box);};
       const sheets=[link,box.querySelector('link[data-tree-style]')].filter(s=>s&&!s.sheet&&!s.dataset.settled);
       if(!sheets.length){reveal();return;}
       let remaining=sheets.length;
@@ -3552,7 +3584,8 @@
           if(resumeRoom)playingRoom.play().catch(()=>{});
         }
       }
-      for(const node of oldNodes)if(node!==sheet&&node!==keep&&!node.classList?.contains('buy-bar')&&!(node.matches?.('dialog.gz-dialog,dialog.ys-hviewer')))node.remove();
+      const typing=!keep&&focus?.matches?.('[data-yb-q]')?oldNodes.find(node=>node.classList?.contains('skeleton')):null;   // a visitor is typing in the loading box: it leaves only after the page's own box has the cursor, so a phone keyboard stays open
+      for(const node of oldNodes)if(node!==sheet&&node!==keep&&node!==typing&&!node.classList?.contains('buy-bar')&&!(node.matches?.('dialog.gz-dialog,dialog.ys-hviewer')))node.remove();
       if(!sameRoom&&!lineBox)sheet.after(surface.content);
       treeFocus?.focus({preventScroll:true});this.campaign?.tick(this.shadowRoot);
       const storeTabs=this.shadowRoot.querySelector('.shopbar .tabs'),activeTab=storeTabs?.querySelector('[aria-current]');if(activeTab&&storeTabs.scrollWidth>storeTabs.clientWidth)storeTabs.scrollLeft=Math.max(0,activeTab.offsetLeft-8);
@@ -3563,7 +3596,7 @@
       if(open&&this.revealed)dialog.showModal();
       this.paintDrawerGoing(dialog);
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
-      void this.mountLine();void this.mountGift?.();this.mountCalendar();this.mountSign();this.mountYs();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
+      void this.mountLine();void this.mountGift?.();this.mountCalendar();this.mountSign();this.mountYs();typing?.remove();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
     }
     deAssistantContext() {
       const route=this.skeletonRoute();

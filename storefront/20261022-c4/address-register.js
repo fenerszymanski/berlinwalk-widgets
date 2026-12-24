@@ -11,9 +11,11 @@ export const RENAMED = Object.freeze({
 });
 const STREET_WORD = /^(strasse|platz|allee|weg|damm|ufer|ring|chaussee|steig|promenade|zeile|pfad|gasse)/;
 const TOWNS = /(?:^|[\s,])(potsdam|teltow|kleinmachnow|stahnsdorf|falkensee|hennigsdorf|oranienburg|bernau|erkner|strausberg|schönefeld|ludwigsfelde|königs wusterhausen|cottbus|magdeburg|rostock|hamburg|bremen|hannover|leipzig|dresden|münchen|köln|düsseldorf|frankfurt|stuttgart|nürnberg|dortmund)$/i;
+// "Gneisenaustraße10a" and "Karl Marx Str12": the missing space before the number is put back, for this parser and for the open street search.
+export const spaced = q => String(q || '').normalize('NFC').replace(/(\p{L}{3,}\.?)(\d{1,3}(?:\s?[a-z])?)(?![\p{L}\d])/giu, '$1 $2');
 // "Gneisenaustr. 10a, 10961 Berlin" -> {street: 'Gneisenaustr', number: 10, suffix: 'A', plz: '10961', rest: ''}; null without a street and a number.
 export function parseAddress(q) {
-  let t = String(q || '').normalize('NFC').replace(/\s+/g, ' ').replace(/[\s.,;]+$/, '').trim();
+  let t = spaced(q).replace(/\s+/g, ' ').replace(/[\s.,;]+$/, '').trim();
   const plz = t.match(/(?<!\d)1[0-4]\d{3}(?!\d)/)?.[0] || '';
   t = t.replace(/(?<!\d)\d{5}(?!\d)/g, ' ').replace(/(^|[\s,])berlin(?=$|[\s,])/gi, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
   for (const m of t.matchAll(/(?<![\d\p{L}])(\d{1,3})(?:\s?([a-z]))?(?![\p{L}\d.])/giu)) {

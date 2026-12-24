@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
-import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v3';
+import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v4';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
-import {findHouse, houseNote, outsideBerlin, renamed} from './address-register.js?v=ys-ad-20261224-v3';   // 24 Dec 2026: exact house numbers from Berlin's address register
+import {findHouse, houseNote, outsideBerlin, renamed, spaced} from './address-register.js?v=ys-ad-20261224-v4';   // 24 Dec 2026: exact house numbers from Berlin's address register
 import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
@@ -1498,11 +1498,11 @@ export function mountConfigurator(host, state, api) {
   // The running search is kept on `api`, so the rebuilt form shows its answer instead of losing it.
   // With a house number the register answers first (exact house, one row per district); Photon keeps streets, places and typing mistakes.
   async function lookup(q, signal) {
-    const old = renamed(q), streets = photon(old ? old.query : q, signal).catch(error => { if (error.name === 'AbortError') throw error; return []; });
+    const old = renamed(q), streets = photon(old ? old.query : spaced(q), signal).catch(error => { if (error.name === 'AbortError') throw error; return []; });
     streets.catch(() => {});
     const found = await findHouse(q, streets, signal);
     let rows = found.rows;
-    try { if (!rows.length && clean(api.ysInput.value, 80) === q) rows = await nominatim(q, signal); } catch (error) { throw error.name === 'AbortError' ? error : Object.assign(new Error('no answer'), {name: 'NoAnswer'}); }
+    try { if (!rows.length && clean(api.ysInput.value, 80) === q) rows = await nominatim(spaced(q), signal); } catch (error) { throw error.name === 'AbortError' ? error : Object.assign(new Error('no answer'), {name: 'NoAnswer'}); }
     return Object.assign([...rows], {found});
   }
   function show(job, rows) {
