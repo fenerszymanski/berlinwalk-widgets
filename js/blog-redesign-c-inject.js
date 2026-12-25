@@ -902,6 +902,9 @@
 
   function countOffer(id, slotName, action) {
     if (!id || !slotName) return;
+    // Posts that carry the early gift row (js/early-gift-strip.js sets this while its switch is on) stay out of the offer
+    // counts, so the 19 Jan 2027 offer read is not bent by a second ask on the same page.
+    if (document.documentElement.getAttribute('data-bw-early-strip')) return;
     state.offerSent = state.offerSent || {};
     var key = id + '|' + slotName + '|' + action;
     if (state.offerSent[key]) return;
