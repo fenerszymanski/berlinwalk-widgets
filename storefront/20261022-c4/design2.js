@@ -229,7 +229,7 @@ function attach(P,esc,designCards){
  return [...pool.values()]
  }
  // The four shop fronts share the native catalogue, cart, language and search.
- const cityImg=(key,priority=false)=>'<img src="'+esc(asset('assets/city-1217/'+key+'.webp'))+'" alt="" decoding="async" '+(priority?'fetchpriority="high"':'loading="lazy"')+'>';
+ const cityImg=(key,priority=false,alt='')=>'<img src="'+esc(asset('assets/city-1217/'+key+'.webp'))+'" alt="'+esc(alt)+'" decoding="async" '+(priority?'fetchpriority="high"':'loading="lazy"')+'>';
  const cityCover=['print','tee','mugs','canal'];
  const cityTitle=(i,de)=>[['Posters','Poster'],['Clothing','Kleidung'],['Gifts','Geschenke'],['Explore Berlin','Berlin entdecken']][i][Number(de)];
  const cityCards=(ix,de)=>cityCover.map((key,i)=>{
@@ -688,9 +688,15 @@ function attach(P,esc,designCards){
    <p><strong>${t('A thousand rooftops, and your eyes go straight to one.','Tausend Dächer. Und dein Blick fällt auf genau eins.')}</strong></p></div></section>
    <section class="ci-diff bw-raw" lang="${de?'de':'en'}"><div class="ci-chart"><h2 id="ci-contrast-title">${t('The Berlin everyone knows.','Das Berlin, das alle kennen.')}<br><em>${t('The Berlin you know.','Das Berlin, das du kennst.')}</em></h2>
    ${cityComparison(t('Your Berlin','Dein Berlin'),t('Postcard Berlin','Postkartenberlin'),landmarks)}</div>
-   <div><b>${t('Life in Berlin','Berliner Alltag')}</b><h2>${t('Which stop feels like home?','Wo steigst du zu Hause aus?')}</h2>
-   <p>${t('You can spot the TV Tower from across the city. But sometimes all it takes to feel at home is a glimpse of the tiles at your station.','Den Fernsehturm erkennst du schon von Weitem. Aber manchmal reicht ein Blick auf die Fliesen an deiner Station, und du fühlst dich zu Hause.')}</p>
-   <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p><a data-bh-start class="ci-cta" href="${bhUrl(de,0)}">${t('Choose your stop','Station wählen')} →</a></div></section>
+   <div class="ci-stop">
+    <div><b>${t('Life in Berlin','Berliner Alltag')}</b><h2>${t('Which stop feels like home?','Wo steigst du zu Hause aus?')}</h2></div>
+    ${cityImg('alexanderplatz-mug',false,t('A coffee mug with the turquoise tile pattern from Alexanderplatz station and the words “Zurückbleiben bitte.”','Kaffeetasse mit dem türkisen Fliesenmuster vom U-Bahnhof Alexanderplatz und der Aufschrift „Zurückbleiben bitte.“'))}
+    <div>
+     <p>${t('You can spot the TV Tower from across the city. But sometimes all it takes to feel at home is a glimpse of the tiles at your station.','Den Fernsehturm erkennst du schon von Weitem. Aber manchmal reicht ein Blick auf die Fliesen an deiner Station, und du fühlst dich zu Hause.')}</p>
+     <p>${t('Maybe it’s the turquoise of Alexanderplatz on your morning mug. Or the route from your first flat to the person you still cross Berlin to see.','Vielleicht ist es das Türkis vom Alex auf deiner Kaffeetasse. Oder der Weg von deiner ersten Wohnung zu dem Menschen, für den du noch heute durch ganz Berlin fährst.')}</p>
+     <a data-bh-start class="ci-cta" href="${bhUrl(de,0)}">${t('Choose your stop','Station wählen')} →</a>
+    </div>
+   </div></section>
    ${bhShelf(this,de,find,personal||homePendingLabel(de))}
    ${ringFeature(this,find,de)}
    ${pairs}

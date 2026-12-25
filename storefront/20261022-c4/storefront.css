@@ -2404,6 +2404,13 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 @media(min-width:741px){.ci-page .ci-yusuf{grid-template-columns:51% minmax(0,1fr);gap:4vw}.ci-page .ci-yusuf>div{padding-block:1.25vw}.ci-page .ci-yusuf img{min-height:0;height:100%;contain:size}}
 .ci-sets button,.ci-page [data-ci-more]{background:none;border:none;padding:.2em 0;cursor:pointer;font:700 clamp(16px,1.48vw,25px)/1.2 'Space Grotesk',sans-serif;text-decoration:underline;text-underline-offset:.25em}
 .ci-page .ci-diff{grid-template-columns:1.14fr 1fr;gap:5%;background:#fffdf8}
+.ci-stop{min-width:0}
+.ci-stop>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 90%;margin:.9em 0 1em}
+@media(min-width:1050px){
+ .ci-home .ci-diff{grid-template-columns:39% minmax(0,1fr);gap:3vw}
+ .ci-stop{display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:2.4vw}
+ .ci-stop>img{grid-area:1/1/3/2;align-self:center;aspect-ratio:4/5;margin:0}
+}
 .ci-chart{background:#f4efe4;padding:3.2vw 2.25vw}
 :host([design2]) .ci-page .ci-diff h2{font-size:clamp(30px,3.75vw,65px);margin:.32em 0}
 :host([design2]) .ci-page .ci-chart h2{text-align:center;font-size:clamp(23px,2.67vw,51px);line-height:1.16;margin:0 0 2vw}
