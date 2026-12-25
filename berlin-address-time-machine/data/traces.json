@@ -1,7 +1,7 @@
 {
-  "datasetVersion": "berlinwalk-address-time-machine-traces-20260830a",
+  "datasetVersion": "berlinwalk-address-time-machine-traces-20261225a",
   "checkedAt": "2026-08-30",
-  "coordinateSource": "Approximate pins reused from east-west-1989/data/landmarks.json; they are discovery points, not property boundaries.",
+  "coordinateSource": "Approximate pins reused from east-west-1989/data/landmarks.json, except the Berlin Wall Memorial, which uses the official Berlin address point of its Documentation Center (Bernauer Straße 111); they are discovery points, not property boundaries.",
   "traces": [
     {
       "id": "erna-berger-watchtower",
@@ -19,11 +19,22 @@
       "title": "Tränenpalast at Friedrichstraße",
       "mapLabel": "Tränenpalast",
       "lat": 52.5202,
-      "lon": 13.3870,
+      "lon": 13.387,
       "traceKind": "former border checkpoint museum",
       "todayText": "The former Friedrichstraße border-crossing building now hosts the Tränenpalast permanent exhibition at the historic site.",
       "sourceName": "Stiftung Haus der Geschichte",
       "sourceUrl": "https://www.hdg.de/en/traenenpalast/permanent-exhibition/"
+    },
+    {
+      "id": "berlin-wall-memorial",
+      "title": "Berlin Wall Memorial on Bernauer Straße",
+      "mapLabel": "Berlin Wall Memorial",
+      "lat": 52.5353,
+      "lon": 13.3896,
+      "traceKind": "preserved Wall section and memorial",
+      "todayText": "A long section of the border wall and several relics of the border fortifications are preserved here, with an outdoor exhibition along Bernauer Straße.",
+      "sourceName": "Berlin Wall Foundation",
+      "sourceUrl": "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial/historical-site/memorial"
     },
     {
       "id": "schlesischer-busch-command-post",

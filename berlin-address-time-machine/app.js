@@ -24,6 +24,7 @@ const MAP_REFERENCE_POINTS = Object.freeze([
 const TRACE_LABEL_OFFSETS = Object.freeze({
   'erna-berger-watchtower': [12, 30],
   traenenpalast: [13, -18],
+  'berlin-wall-memorial': [13, -14],
   'schlesischer-busch-command-post': [13, 29],
   'guenter-litfin-memorial': [-142, -14],
   'east-side-gallery': [13, -18],
