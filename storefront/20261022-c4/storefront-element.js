@@ -81,6 +81,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 24 Dec 2026, the GMX/WEB.DE inbox ad: the address-first first screen for ad visitors (examples, own-address line, counting). The first match wins.
+    if(['storefront.css','street-configurator.js'].includes(value))return new URL(value+'?v=ys-ad-tablet-20261225-v1',base).href;   // 25 Dec 2026: upright tablets, payment badges
     if(['design2.js','storefront.css','street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys-ad-first-20261224-v1',base).href;
     // Berlin 1920s hoodies, 30.5 cm print (24 Dec 2026, evening): new pictures and sizes; the first match wins.
     if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-hoodies-max-20261224-v2',base).href;
@@ -613,7 +614,7 @@
         const room=this.room=document.createElement('div');room.setAttribute('aria-hidden','true');room.style.cssText=`position:absolute;left:0;top:0;width:1px;height:${document.documentElement.scrollHeight}px;visibility:hidden;pointer-events:none;z-index:-1`;
         document.body.append(room,n);
       }
-      const at=q.getBoundingClientRect();if(at.width)this.node.style.cssText=`position:absolute;left:${Math.round(at.left+scrollX)}px;top:${Math.round(at.top+scrollY)}px;width:${Math.round(at.width)}px;height:${Math.round(at.height)}px;margin:0;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none;z-index:-1`;
+      const at=q.getBoundingClientRect();if(at.width)this.node.style.cssText=`position:absolute;left:${Math.round(at.left+scrollX)}px;top:${Math.round(at.top+scrollY)}px;width:${Math.max(1,Math.min(Math.round(at.width),document.documentElement.clientWidth-Math.round(at.left+scrollX)))}px;height:${Math.round(at.height)}px;margin:0;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none;z-index:-1`;
       this.watch(root);
     },
     watch(root) {if(!this.want||!root)return;this.watcher?.disconnect();(this.watcher=new MutationObserver(()=>{if(root.host?.hidden)this.stop();else this.take();})).observe(root,{childList:true,subtree:true});},

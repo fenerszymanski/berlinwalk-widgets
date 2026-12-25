@@ -959,7 +959,12 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
     const top = stage && getComputedStyle(stage).position === 'sticky' ? stage.offsetHeight : bar && /sticky|fixed/.test(getComputedStyle(bar).position) ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
     const pair = stage ? $('pricepair') : null, from = pair?.getClientRects().length ? pair : box;
     add.focus({preventScroll: true});
-    scrollTo({top: Math.max(0, Math.round(from.getBoundingClientRect().top + scrollY - top - (from === pair ? 2 : 8))), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    let to = from.getBoundingClientRect().top - top - (from === pair ? 2 : 8);
+    if (!stage) {   // one column without a pinned poster (upright tablet): the add button at the foot of the window and as much of the poster as fits above it; the buy box alone only when no poster would show
+      const sheet = $('sheet').getBoundingClientRect(), low = add.getBoundingClientRect().bottom + 16 - innerHeight;
+      if (sheet.bottom <= box.getBoundingClientRect().top && sheet.bottom - low - top > 160) to = Math.max(sheet.top - top - 12, low);
+    }
+    scrollTo({top: Math.max(0, Math.round(to + scrollY)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   opener.addEventListener('click', () => open());
   $('bigclose').addEventListener('click', () => { shut(); back(); });
@@ -1285,6 +1290,8 @@ export function mountConfigurator(host, state, api) {
   // Ad visitors: one line directly under the Poster / print file buttons (it travels with them into the panel).
   if (ad) for (const el of [host.querySelector('[data-ys-add]')?.closest('.buy-row'), ...host.querySelectorAll('[data-ys-confirm]')]) el?.setAttribute('data-bw-da-keep-clear', '');   // the "question about the print" button steps aside for the add button and for the question before the cart
   if (ad && pricePair) $('pricepair')?.insertAdjacentHTML('beforeend', '<p class="ys-pair-line bw-raw" data-ys="pairline"></p>');
+  // Ad visitors on an upright tablet (no phone flow there): the mail box, the share buttons and the 1979 offer come after the buy box, as design2.js does it with the mail box in the phone flow.
+  const behindBuyBox = () => { if (!ad || flow || !matchMedia('(min-width:741px) and (max-width:899px)').matches) return; const box = host.querySelector('[data-ys-add]')?.closest('.buy-box'), parts = [$('mail'), $('share')].filter(Boolean); if (box && parts.length && box.nextElementSibling !== parts[0]) box.after(...parts); };
   const quickFormats = [...host.querySelectorAll('[data-ys-quick-format]')];
   // Size and paper: the price, caption and button follow the choice; Wix still charges its own variant price.
   const optSummary = text => { $('optsummary').textContent = text; };
@@ -1702,7 +1709,7 @@ export function mountConfigurator(host, state, api) {
     if (api.ysSearch) api.ysSearch.picked = true;
     if (api.addressListEnabled && event.isTrusted && !api.ysSearch?.addressListHandled) submitAddressList(r);
     state.example = '';
-    choose(r); api.track?.('pick');
+    behindBuyBox(); choose(r); api.track?.('pick');
     showSheet();
   });
   // One way onto the poster for a tapped result and for an example.
@@ -1716,7 +1723,7 @@ export function mountConfigurator(host, state, api) {
     const r = YS_AD_EXAMPLES[Number(button.dataset.ysExample)]; if (!r) return;
     clearTimeout(timer); api.ysSearch?.controller.abort(); api.ysSearch = null; state.results = []; results.innerHTML = '';
     input.value = ''; state.example = r.name;
-    choose(r); api.track?.('example');
+    behindBuyBox(); choose(r); api.track?.('example');
     showSheet();
   }));
   $('ownbtn')?.addEventListener('click', () => {
@@ -1963,7 +1970,7 @@ export function mountConfigurator(host, state, api) {
   }
   function eraInsert() {
     const next = eraBuild(api.eraTapped === true);
-    if (eraPanel && eraInserted) eraPanel.replaceWith(next); else host.querySelector('.ys-visual').append(next);
+    if (eraPanel && eraInserted) eraPanel.replaceWith(next); else if (ad && !flow && $('share') && !$('share').closest('.ys-visual')) $('share').after(next); else host.querySelector('.ys-visual').append(next);   // (tablet, ad visitors: behind the buy box, see behindBuyBox)
     eraPanel = next; eraInserted = true;
     next.querySelector('[data-ys="eratap"]')?.addEventListener('click', () => { api.eraTapped = true; api.track?.('era3-tap'); eraInsert(); });
     if (!api.eraSeen) { api.eraSeen = true; api.track?.('era3-shown'); }

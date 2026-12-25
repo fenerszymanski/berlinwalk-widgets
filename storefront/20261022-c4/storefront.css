@@ -2894,12 +2894,27 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-gallery .ys-stage{padding-top:0}
   :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchcount{display:none}   /* its line goes to the print, which has to show above the cookie bar */
 }
+@media(min-width:741px){:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-head{margin-bottom:9px}}   /* the ring of the focused box reaches 7 px above it there */
+@media(max-width:374px){:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-search input::placeholder{letter-spacing:-.03em}:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-search input:placeholder-shown{text-overflow:ellipsis}}
+/* Upright tablets (25 Dec 2026): no pinned poster and no buy bar there, and the add button stood 1,300 px under the print. For ad visitors the order stays address, print, title, buy box after the pick,
+   the print's own box loses its empty half, and street-configurator.js puts the mail box and the share buttons behind the buy box: print and add button fit one window. */
+@media(min-width:741px) and (max-width:899px){
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>*,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.bw-right-col>*{order:4}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.bw-right-col{display:contents}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.ys-search-slot,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.bw-right-col>.ys-search-slot{order:0;width:100%;margin:0 0 4px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.gallery{order:1}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.product-title,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.bw-right-col>.product-title{order:2}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.buy-box,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]>.bw-right-col>.buy-box{order:3}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-gallery .ys-stage{aspect-ratio:auto;height:auto;padding:12px 0}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-gallery .ys-sheet{width:clamp(260px,calc((100vh - 560px) * .75),60%)}
+}
 /* Ad visitors after the pick (data-ys-adv holds for the whole visit): the line under the Poster / print file buttons, "shipping included" in the buy bar, and text a reader of 55 can read. */
 :host([design2][data-bw-pdp="c"]) .ys-layout .ys-pair-line{grid-column:1/-1;margin:2px 0 0;font-size:16px;font-weight:400;line-height:22px;text-align:center;color:var(--ink);text-wrap:balance}
 .buy-bar [data-buy-bar-price][data-ship]::after{content:' ' attr(data-ship);font-weight:400;font-size:14px;white-space:nowrap}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair button{font-size:16px;column-gap:5px}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-mail-actions>button,[data-ys-quick-format],[data-ys-quick-format] :is(strong,small,span)){font-size:16px}
-:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-trust li,.bw-del-row,.bw-del-row span,.bw-del-rescue-btn,.bw-flow-delivery,.ys-quick-delivery,.d2-ship,.d2-ship-title,.ys-legalline,.ys-legalline button,.rw-delivery p,.bw-plain-delivery,.ys-mail-sub,.ys-mail-l,.ys-mail-more summary,.bw-start-line){font-size:15px;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-trust li,.bw-del-row,.bw-del-rescue-btn,.bw-flow-delivery,.ys-quick-delivery,.d2-ship,.d2-ship-title,.ys-legalline,.ys-legalline button,.rw-delivery p,.bw-plain-delivery,.ys-mail-sub,.ys-mail-l,.ys-mail-more summary,.bw-start-line){font-size:15px;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .bw-del-row span:not(.ys-card):not(.ys-cards){font-size:15px;color:var(--ink)}   /* the payment badges keep their own colours: "Apple Pay" is white on black */
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tile{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;color:var(--ink)}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tile svg{flex:0 0 22px;margin:0}
