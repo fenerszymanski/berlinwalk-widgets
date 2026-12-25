@@ -1,25 +1,15 @@
 {
   "featured": {
-    "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
+    "title": "Berlin in January 2027: Weather, the Cheapest, Quietest Month, and What to Do",
     "category": "Tourist Tips",
-    "readTime": "5 min read",
-    "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
-    "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
-    "url": "https://www.walkofberlin.com/post/berlin-christmas-markets-after-christmas",
-    "summary": "Check which Christmas markets carry on after 26 December and until when, then plan the days before New Year around the ones still open.",
-    "label": "Find the markets still open"
+    "readTime": "7 min read",
+    "image": "https://static.wixstatic.com/media/5a08a3_8fa40dec62794d5591d286e809a578d2~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-hero-berliner-dom-snow.jpg",
+    "alt": "The Berlin Cathedral, the Berliner Dom, covered in snow on a cold January day",
+    "url": "https://www.walkofberlin.com/post/berlin-in-january-2027",
+    "summary": "Plan a January visit around short days and cold weather. Choose your indoor stops first, then fit one outdoor walk into the daylight.",
+    "label": "Plan your January in Berlin"
   },
   "miniPosts": [
-    {
-      "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
-      "category": "Tourist Tips",
-      "readTime": "7 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_84e870aa83c842e3b36932d48ca23d17~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-gendarmenmarkt-christmas-market-dusk.jpg",
-      "alt": "The lit Christmas tree and the domed tower of the cathedral on Gendarmenmarkt against a violet evening sky",
-      "url": "https://www.walkofberlin.com/post/christmas-in-berlin-what-is-open",
-      "summary": "Check what is open on 24, 25 and 26 December before you leave the hotel. Plan your meals and sights around the shut doors.",
-      "label": "Check what is open at Christmas"
-    },
     {
       "title": "New Year's Eve in Berlin: Where to Actually Be at Midnight",
       "category": "Tourist Tips",
@@ -29,6 +19,16 @@
       "url": "https://www.walkofberlin.com/post/new-years-eve-in-berlin",
       "summary": "Pick your midnight spot before the day arrives. Check the Brandenburg Gate tickets, the bridges and hills locals use, and the fireworks rules.",
       "label": "Pick your New Year's Eve midnight"
+    },
+    {
+      "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
+      "category": "Tourist Tips",
+      "readTime": "5 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
+      "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
+      "url": "https://www.walkofberlin.com/post/berlin-christmas-markets-after-christmas",
+      "summary": "Check which Christmas markets carry on after 26 December and until when, then plan the days before New Year around the ones still open.",
+      "label": "Find the markets still open"
     },
     {
       "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
@@ -41,14 +41,14 @@
       "label": "Plan New Year's Day in Berlin"
     },
     {
-      "title": "Shows in Berlin: Which Evening Works If You Don't Speak German",
+      "title": "Christmas in Berlin: What Is Open on 24, 25 and 26 December",
       "category": "Tourist Tips",
-      "readTime": "5 min read",
-      "image": "https://static.wixstatic.com/media/5a08a3_3fe0a87b1f4e42eeb68ea203593bff53~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-friedrichstadt-palast-at-night.jpg",
-      "alt": "The Friedrichstadt-Palast on Friedrichstraße at blue hour, its facade of violet lit arches and the glowing name sign above the street, with light trails from passing cars.",
-      "url": "https://www.walkofberlin.com/post/shows-in-berlin",
-      "summary": "Pick a Berlin show that works without German. Compare Friedrichstadt-Palast, the Chamäleon, Wintergarten and the cabaret tents, and see which nights they play.",
-      "label": "Pick a show that needs no German"
+      "readTime": "7 min read",
+      "image": "https://static.wixstatic.com/media/5a08a3_84e870aa83c842e3b36932d48ca23d17~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-gendarmenmarkt-christmas-market-dusk.jpg",
+      "alt": "The lit Christmas tree and the domed tower of the cathedral on Gendarmenmarkt against a violet evening sky",
+      "url": "https://www.walkofberlin.com/post/christmas-in-berlin-what-is-open",
+      "summary": "Check what is open on 24, 25 and 26 December before you leave the hotel. Plan your meals and sights around the shut doors.",
+      "label": "Check what is open at Christmas"
     }
   ],
   "posts": [
