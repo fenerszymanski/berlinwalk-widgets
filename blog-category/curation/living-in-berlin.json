@@ -623,6 +623,12 @@
       "figure": "14:00",
       "line": "on a weekday is when the Gr&uuml;ne Woche ticket drops from 17 to 12 euros, and four hours are enough for four halls.",
       "tool": "gruene-woche-hall-planner"
+    },
+    "secondary-school-in-berlin": {
+      "shelf": "geld",
+      "figure": "92 of 220",
+      "line": "public secondary schools had more first choices than places in 2026, so the second and third line of the form count too.",
+      "tool": "berlin-secondary-school-demand"
     }
   }
 }

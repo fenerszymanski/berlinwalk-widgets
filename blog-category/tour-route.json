@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:59:20.245Z",
+ "updatedAt": "2026-12-25T09:24:39.284Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "tour-route",
  "categoryId": "f9b304de-4490-4535-b9e9-64b8f2ff63b0",
@@ -52,10 +52,10 @@
      "title": "Is the Berlin TV Tower Worth It? An Honest Guide",
      "slug": "is-the-berlin-tv-tower-worth-it-an-honest-guide-for-2026",
      "path": "/post/is-the-berlin-tv-tower-worth-it-an-honest-guide-for-2026",
-     "minutes": 9,
+     "minutes": 10,
      "alt": "Berlin TV tower on a sunny day",
      "thumb": "https://static.wixstatic.com/media/5a08a3_d0a0ba18b5ae4601aed35c9bfefa7d10~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Is the Berlin TV Tower worth it in 2026? A local guide compares the view, EUR 28.50 tickets, queues, accessibility and better free or cheap alternatives."
+     "line": "Is the Berlin TV Tower worth it in 2026? A local guide compares the view, tickets from EUR 20, queues, accessibility and better free or cheap alternatives."
     },
     {
      "title": "The Totentanz: Berlin's Medieval Dance of Death Inside St. Mary's",
@@ -81,7 +81,7 @@
      "title": "The Humboldt Forum: Berlin's Most Controversial Building",
      "slug": "the-humboldt-forum-berlin-s-most-controversial-building",
      "path": "/post/the-humboldt-forum-berlin-s-most-controversial-building",
-     "minutes": 8,
+     "minutes": 9,
      "alt": "humboldt forum berlin",
      "thumb": "https://static.wixstatic.com/media/nsplsh_4d8cbfe279ae44afafc90bd121d63210~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Why the Humboldt Forum is Berlin's most controversial building: palace reconstruction, Palast der Republik memory, colonial collections, tickets, roof terrace and what to see."
@@ -221,7 +221,7 @@
      "title": "Berlin Alte Nationalgalerie: The Greek Temple on Museum Island That Almost Disappeared",
      "slug": "alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
      "path": "/post/alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
-     "minutes": 10,
+     "minutes": 9,
      "alt": "Alte Nationalgalerie on Museum Island in Berlin with columns, staircase and equestrian statue",
      "thumb": "https://static.wixstatic.com/media/5a08a3_cb3e095918d94d2fa11269a6e3c9b26c~mv2.jpeg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "A practical guide to the Alte Nationalgalerie on Museum Island: temple architecture, Caspar David Friedrich, Impressionism, war damage and 2026 visit notes.",

@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T07:08:12.143Z",
+  "updatedAt": "2026-12-25T09:24:26.652Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 513,
-  "toolsTotal": 0,
+  "totalPosts": 514,
+  "toolsTotal": 422,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Secondary School in Berlin: Three Choices, One Deadline and the Schools That Fill Up",
+      "slug": "secondary-school-in-berlin",
+      "path": "/post/secondary-school-in-berlin",
+      "url": "https://www.berlinwalk.com/post/secondary-school-in-berlin",
+      "excerpt": "Secondary school in Berlin starts with three names on a form, due 3 to 11 March: the dates, the grades, the lottery and which schools were full last year.",
+      "category": "Living in Berlin",
+      "categorySlug": "living-in-berlin",
+      "topic": "living-in-berlin",
+      "topicLabel": "Living in Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-25T09:22:44.362Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_d32f285727264625836a60ed9a2ebb2b~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-herbert-hoover-schule-wedding.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_d32f285727264625836a60ed9a2ebb2b~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-herbert-hoover-schule-wedding.jpg",
+      "alt": "The yellow brick building of the Herbert-Hoover-Schule in Gesundbrunnen with arched windows, its entrance framed by trees.",
+      "relatedToolSlug": "berlin-secondary-school-demand"
+    },
+    {
       "title": "The Prison on Wilhelmstraße: Where It Happened, Episode 12",
       "slug": "where-it-happened-spandau-prison",
       "path": "/post/where-it-happened-spandau-prison",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
       "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
       "relatedToolSlug": "berlin-new-year-open-planner"
-    },
-    {
-      "title": "Späti Sunday Opening in Berlin: Why Yours Is Open and the Next One Isn't",
-      "slug": "spati-sunday-opening-berlin",
-      "path": "/post/spati-sunday-opening-berlin",
-      "url": "https://www.berlinwalk.com/post/spati-sunday-opening-berlin",
-      "excerpt": "One Späti sells you a beer on Sunday, the next one has its shutter down. The difference is a licence you cannot see from the door. Here is what each may sell, the holiday days to 3 January, and what the new coalition may change.",
-      "category": "Living in Berlin",
-      "categorySlug": "living-in-berlin",
-      "topic": "living-in-berlin",
-      "topicLabel": "Living in Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-15T09:29:45.072Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_1ad02f97366d4f3d958ce4cf32c41c76~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-spatkauf-kiosk-corner-at-night.jpg",
-      "alt": "A brightly lit kiosk and Spätkauf on a Berlin street corner at night, with a yellow sign and a street lamp",
-      "relatedToolSlug": "berlin-sunday-shop-clock"
     }
   ]
 }

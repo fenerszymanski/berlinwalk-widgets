@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:59:19.321Z",
+ "updatedAt": "2026-12-25T09:24:38.355Z",
  "source": "Wix Blog API + blog-category/categories.json",
  "slug": "tourist-tips",
  "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
@@ -142,10 +142,10 @@
      "title": "Beelitz-Heilstätten from Berlin: Which Day, Which Ticket, What You Can Enter",
      "slug": "beelitz-heilstatten-day-trip-from-berlin",
      "path": "/post/beelitz-heilstatten-day-trip-from-berlin",
-     "minutes": 8,
+     "minutes": 7,
      "alt": "The treetop walk at Beelitz-Heilstätten curving through yellow, orange and green autumn treetops, with people walking along it and the forest stretching to the horizon",
      "thumb": "https://static.wixstatic.com/media/5a08a3_42ef5c6c123748fc90795d05dc7e5e1a~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "The treetop walk over the ruined sanatorium changes its hours almost every week until February.",
+     "line": "The treetop walk over the ruined sanatorium changes its hours a lot this winter.",
      "tool": "beelitz-heilstatten-day-clock"
     },
     {
@@ -185,7 +185,7 @@
      "minutes": 7,
      "alt": "A blue and white Czech Railways ComfortJet train standing at the platform at Decin, the first Czech stop on the Berlin to Prague line",
      "thumb": "https://static.wixstatic.com/media/5a08a3_bb9b5cc01dcb4062b99fa60d6e6c8477~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Berlin to Prague looks close on a map: 388 kilometres, seven direct trains a day, just under four hours.",
+     "line": "Berlin to Prague looks close on a map: 388 kilometres, eight direct trains a day, just under four hours.",
      "tool": "berlin-prague-route-board"
     },
     {
@@ -225,7 +225,7 @@
      "minutes": 6,
      "alt": "An ODEG regional train on the RE1 line waiting under the glass roof of Berlin Hauptbahnhof",
      "thumb": "https://static.wixstatic.com/media/5a08a3_aea7c1665e6a4fd1bbc809fdee92bf28~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Germany runs a whole family of flat-price group train tickets that most Berlin visitors never hear about: 36.50 euros covers five people to anywhere in Brandenburg, and 8",
+     "line": "Germany runs a whole family of flat-price group train tickets that most Berlin visitors never hear about: 37.90 euros covers five people to anywhere in Brandenburg, and 9",
      "tool": "berlin-day-trip-ticket-curves"
     },
     {
@@ -342,7 +342,7 @@
      "title": "Berlin Early Morning: What Is Actually Open Before 9am",
      "slug": "berlin-early-morning",
      "path": "/post/berlin-early-morning",
-     "minutes": 8,
+     "minutes": 9,
      "alt": "The sun rising behind the Fernsehturm and the Bode-Museum, seen along the Spree from the Ebertbrücke in central Berlin",
      "thumb": "https://static.wixstatic.com/media/5a08a3_e1327abb9cc543139c3a3fbc91f2fbef~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Berlin opens late. Museum Island unlocks at 10:00 and nothing with a ticket desk opens before 08:00, but the field of stelae never closes, Tempelhofer Feld opens at 06:00",
@@ -397,7 +397,7 @@
      "tool": "christmas-garden-closed-night-calendar"
     },
     {
-     "title": "Jazzfest Berlin: Plan Around What Is Confirmed",
+     "title": "Jazzfest Berlin 2027: Plan Around What Is Confirmed",
      "slug": "jazzfest-berlin",
      "path": "/post/jazzfest-berlin",
      "minutes": 4,
@@ -565,16 +565,6 @@
      "thumb": "https://static.wixstatic.com/media/5a08a3_8d6e7b2115ee4ecaad82c1499a08c4a3~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The Baltic coast starts less than three hours north of Berlin by train.",
      "tool": "baltic-beach-day-planner"
-    },
-    {
-     "title": "Köpenick Berlin: The Palace, the Lake and the Fake Captain Who Fooled Prussia",
-     "slug": "koepenick-berlin",
-     "path": "/post/koepenick-berlin",
-     "minutes": 7,
-     "alt": "View across the Frauentog bay to the Köpenick old town island with its church and town hall towers",
-     "thumb": "https://static.wixstatic.com/media/5a08a3_32487f4b4b054593b034c4e4aa807513~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Berlin’s oldest corner is an island town in the far southeast: a Baroque palace, a fishermen’s lane, the city’s biggest lake and the town hall a fake captain robbed in 1906.",
-     "tool": "koepenick-waterside-route"
     },
     {
      "title": "Deutsches Technikmuseum Berlin: The Giant Museum With a Plane on the Roof",
@@ -759,7 +749,7 @@
      "title": "The Berlin Ringbahn: How to Ride the S41/S42 Circle Line",
      "slug": "berlin-ringbahn",
      "path": "/post/berlin-ringbahn",
-     "minutes": 5,
+     "minutes": 6,
      "alt": "A red and ochre Berlin S-Bahn crossing the curving iron Ringbahn bridge over the Oberspree river",
      "thumb": "https://static.wixstatic.com/media/5a08a3_cb3a52c075e0406d8a3634dd57353355~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Berlin's Ringbahn, the S41 and S42, loops right around the city through 27 stations in about an hour.",
@@ -1012,7 +1002,7 @@
      "minutes": 7,
      "alt": "People sitting on the grass in James-Simon-Park near Museum Island and the Berlin TV Tower",
      "thumb": "https://static.wixstatic.com/media/5a08a3_08df2967779745edb1a653ebd530bf12~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A practical Berlin tourist guide to public drinking: parks, Spätis, public transport, beer gardens, youth rules, and the 2026 Zoo/Ostbahnhof station exception."
+     "line": "A practical Berlin tourist guide to public drinking: parks, Spätis, public transport, beer gardens, youth rules, and the alcohol ban that now covers every S-Bahn and train station."
     },
     {
      "title": "Lost Property in Berlin: What to Do if You Lose Your Phone, Wallet or Passport",
@@ -1170,7 +1160,7 @@
      "alt": "Women basketball fans walking toward a warmly lit modern Berlin arena at sunset, with the TV Tower and Spree in the background",
      "thumb": "https://static.wixstatic.com/media/5a08a3_ea8454716f174a6a8d5990f9131542a8~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The FIBA Women's Basketball World Cup 2026 comes to Berlin from September 4-13.",
-     "tool": "basketball-worldcup-fixtures"
+     "tool": "uber-arena-night-cost-clock"
     },
     {
      "title": "eSIM, SIM & Free WiFi in Berlin 2027: What Actually Works",
@@ -1255,10 +1245,10 @@
      "title": "Is the Berlin TV Tower Worth It? An Honest Guide",
      "slug": "is-the-berlin-tv-tower-worth-it-an-honest-guide-for-2026",
      "path": "/post/is-the-berlin-tv-tower-worth-it-an-honest-guide-for-2026",
-     "minutes": 9,
+     "minutes": 10,
      "alt": "Berlin TV tower on a sunny day",
      "thumb": "https://static.wixstatic.com/media/5a08a3_d0a0ba18b5ae4601aed35c9bfefa7d10~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Is the Berlin TV Tower worth it in 2026? A local guide compares the view, EUR 28.50 tickets, queues, accessibility and better free or cheap alternatives."
+     "line": "Is the Berlin TV Tower worth it in 2026? A local guide compares the view, tickets from EUR 20, queues, accessibility and better free or cheap alternatives."
     },
     {
      "title": "Is the Berlin WelcomeCard Worth It? An Honest Breakdown",
@@ -1488,13 +1478,13 @@
      "tool": "berlin-football-screen-board"
     },
     {
-     "title": "Madame Tussauds, the Dungeon and Legoland: Which Berlin Attractions Are Worth It?",
+     "title": "Madame Tussauds and Legoland: Which Berlin Attractions Are Worth It?",
      "slug": "berlin-attractions-worth-it",
      "path": "/post/berlin-attractions-worth-it",
-     "minutes": 6,
+     "minutes": 5,
      "alt": "The Brandenburg Gate seen from Unter den Linden in central Berlin under a blue sky",
      "thumb": "https://static.wixstatic.com/media/5a08a3_c3487d418bd84fd1b361bc92522f2d30~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "An honest local take on whether Berlin's paid attractions are worth it: Madame Tussauds, the Berlin Dungeon and LEGOLAND Discovery Centre, who each one suits, and the two",
+     "line": "An honest local take on whether Berlin's paid attractions are worth it: Madame Tussauds and LEGOLAND Discovery Centre, who each one suits, and the three that have closed",
      "tool": "berlin-attractions-worth-it-matcher"
     },
     {
@@ -1874,13 +1864,13 @@
      "tool": "christmas-markets-map"
     },
     {
-     "title": "Berlin Beer Gardens Guide: 12 Spots to Drink Like a Local",
+     "title": "Berlin Beer Gardens Guide: 10 Spots to Drink Like a Local",
      "slug": "berlin-beer-gardens-guide",
      "path": "/post/berlin-beer-gardens-guide",
-     "minutes": 9,
+     "minutes": 8,
      "alt": "Prater Biergarten with cozy outdoor seating and yellow chairs under leafy green chestnut trees",
      "thumb": "https://static.wixstatic.com/media/5a08a3_154f3b8d6a6547f8a03cb4c471155392~mv2.png/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A local guide's detailed breakdown of the 12 best beer gardens in Berlin, including historic institutions like Prater, lakeside gems, forest escapes, and modern craft bee",
+     "line": "A local guide's detailed breakdown of the 10 best beer gardens in Berlin, including historic institutions like Prater, lakeside gems, forest escapes, and modern craft bee",
      "tool": "berlin-beer-gardens-map"
     },
     {
@@ -1891,7 +1881,7 @@
      "alt": "A summer evening football public viewing in Berlin with a relaxed crowd, outdoor screen and TV Tower skyline",
      "thumb": "https://static.wixstatic.com/media/5a08a3_fef2d645c235423dab6035f42558e352~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The 2026 World Cup is in North America, and Berlin has no Brandenburg Gate fan mile this year.",
-     "tool": "watch-world-cup-2026-berlin"
+     "tool": "berlin-football-screen-board"
     },
     {
      "title": "Best Day Trips from Berlin: Easy Escapes by Train",
@@ -2006,7 +1996,7 @@
      "minutes": 6,
      "alt": "The sandstone Museum für Fotografie with its gable inscription and the words Museum für Fotografie, seen across the railway tracks at Zoologischer Garten station under a blue sky",
      "thumb": "https://static.wixstatic.com/media/5a08a3_b9f03a0c52da4c388e00dbcaaa759351~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Fotografiska stays open until 23:00, C/O Berlin is free for under-19s, the Newton museum shuts on Mondays and from 16 November.",
+     "line": "Fotografiska stays open until 23:00, C/O Berlin is free for under-19s, the Newton museum shuts on Mondays.",
      "tool": "berlin-photo-museum-clock"
     },
     {
@@ -2329,7 +2319,7 @@
      "title": "Long Night of Museums Berlin: How to Build a Route That Works",
      "slug": "long-night-of-museums-berlin-2026",
      "path": "/post/long-night-of-museums-berlin-2026",
-     "minutes": 4,
+     "minutes": 5,
      "alt": "Bode Museum illuminated at night on Berlin's Museum Island",
      "thumb": "https://static.wixstatic.com/media/5a08a3_8e322674b4ce4bffa822de5812164c06~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "How to build a realistic Long Night of Museums route in Berlin, with the confirmed 2026 timing and practical queue advice.",
@@ -2359,7 +2349,7 @@
      "title": "Spreewald Day Trip from Berlin: Punts, Pickles and the Right Train",
      "slug": "spreewald-day-trip-from-berlin",
      "path": "/post/spreewald-day-trip-from-berlin",
-     "minutes": 7,
+     "minutes": 6,
      "alt": "Punts full of visitors setting off across the harbor basin in Lübbenau",
      "thumb": "https://static.wixstatic.com/media/5a08a3_36141daf25ac443bb3e65b39b5ce341e~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "The Spreewald is Berlin's best nature escape: a UNESCO biosphere reserve of roughly 300 canals, about an hour away by train.",
@@ -2412,7 +2402,7 @@
      "minutes": 6,
      "alt": "A group of tourists cycling together along a sunny street in central Berlin",
      "thumb": "https://static.wixstatic.com/media/5a08a3_a61ba52f7419412eb02ba6880166ef78~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "A Berlin guide's practical guide to renting a bike: the four systems, what each is good for, real prices, and the Nextbike ring rule that quietly costs tourists money.",
+     "line": "A Berlin guide's practical guide to renting a bike: the four systems, what each is good for, real prices, and the Nextbike return zones that quietly cost tourists money.",
      "tool": "berlin-bike-rental-finder"
     },
     {
@@ -2508,7 +2498,7 @@
      "title": "Berlin Alte Nationalgalerie: The Greek Temple on Museum Island That Almost Disappeared",
      "slug": "alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
      "path": "/post/alte-nationalgalerie-berlin-the-greek-temple-on-museum-island-that-almost-disappeared",
-     "minutes": 10,
+     "minutes": 9,
      "alt": "Alte Nationalgalerie on Museum Island in Berlin with columns, staircase and equestrian statue",
      "thumb": "https://static.wixstatic.com/media/5a08a3_cb3e095918d94d2fa11269a6e3c9b26c~mv2.jpeg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "A practical guide to the Alte Nationalgalerie on Museum Island: temple architecture, Caspar David Friedrich, Impressionism, war damage and 2026 visit notes.",
@@ -2682,7 +2672,7 @@
      "title": "Berlin Science Week: Plan Around the Published Programme",
      "slug": "berlin-science-week",
      "path": "/post/berlin-science-week",
-     "minutes": 4,
+     "minutes": 5,
      "alt": "Haus der Kulturen der Welt viewed from the water in 2022.",
      "thumb": "https://static.wixstatic.com/media/5a08a3_de4164712aa24a65b4c3d1f8bee7488b~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Berlin Science Week brings a citywide November programme to Berlin.",
@@ -2747,6 +2737,16 @@
      "thumb": "https://static.wixstatic.com/media/5a08a3_ee06ff3ed92f4aed97f2c8ee00941e48~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "How to actually use a Berlin Wall map overlay while you are in the city: read which side of the border a spot was on, how far it sat from the line, and what still survives.",
      "tool": "east-or-west-1989"
+    },
+    {
+     "title": "Köpenick Berlin: The Palace, the Lake and the Fake Captain Who Fooled Prussia",
+     "slug": "koepenick-berlin",
+     "path": "/post/koepenick-berlin",
+     "minutes": 7,
+     "alt": "View across the Frauentog bay to the Köpenick old town island with its church and town hall towers",
+     "thumb": "https://static.wixstatic.com/media/5a08a3_32487f4b4b054593b034c4e4aa807513~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
+     "line": "Berlin’s oldest corner is an island town in the far southeast: a Baroque palace, a fishermen’s lane, the city’s biggest lake and the town hall a fake captain robbed in 1906.",
+     "tool": "koepenick-waterside-route"
     },
     {
      "title": "Spandau Berlin: The Old Town Berlin Is Not Supposed to Have",
@@ -3147,7 +3147,7 @@
      "minutes": 7,
      "alt": "The workshop wing of the Bauhaus Building in Dessau, a four-storey glass curtain wall above a white base, against a deep blue sky with a lawn in front",
      "thumb": "https://static.wixstatic.com/media/5a08a3_edc2a51026b54dd494b5a0b931a2b129~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
-     "line": "Dessau has the Bauhaus Building, the Masters' Houses and the Bauhaus Museum within about 2 km of the station, but the weekday, the season and a rail closure decide how much of it you see.",
+     "line": "Dessau has the Bauhaus Building, the Masters' Houses and the Bauhaus Museum within about 2 km of the station, but the weekday and the season decide how much of it you see.",
      "tool": "dessau-bauhaus-day-planner"
     },
     {
@@ -3243,7 +3243,7 @@
      "title": "Berlin in January 2027: Weather, the Cheapest, Quietest Month, and What to Do",
      "slug": "berlin-in-january-2027",
      "path": "/post/berlin-in-january-2027",
-     "minutes": 7,
+     "minutes": 8,
      "alt": "The Berlin Cathedral, the Berliner Dom, covered in snow on a cold January day",
      "thumb": "https://static.wixstatic.com/media/5a08a3_8fa40dec62794d5591d286e809a578d2~mv2.jpg/v1/fill/w_176,h_132,fp_0.50_0.50,q_85,enc_avif,quality_auto/image.jpg",
      "line": "Visiting Berlin in January 2027? Get the real winter weather, why it is the cheapest, quietest month, museum tips, packing advice, events and what to book.",
