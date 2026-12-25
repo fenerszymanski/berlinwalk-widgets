@@ -240,6 +240,15 @@ class BWWidgetsHubElement extends HTMLElement {
           position: absolute;
         }
 
+        .bw-widgets-hub .bw-terms-note { margin: 12px 0 0; }
+
+        .bw-widgets-hub .bw-terms-note a {
+          color: #1B5E20;
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+
         .bw-widgets-hub .bw-category-nav {
           background: #FFFFFF;
           border: 1px solid #C5E1A5;
@@ -804,6 +813,7 @@ class BWWidgetsHubElement extends HTMLElement {
               <li>Widgets update automatically: data, design, mobile fixes. Your embed always loads the latest version.</li>
               <li>Previews load when you open them. Embedded widgets resize to their content height.</li>
             </ul>
+            <p class="bw-terms-note">Curious how your own site does in Google and AI answers? I ran Walk of Berlin through <a href="https://www.odaq.ai/free-website-ai-audit" target="_blank" rel="noopener">Odaq's free website audit</a>.</p>
           </div>
 
           <div class="bw-tools-root" aria-live="polite">Loading widgets...</div>

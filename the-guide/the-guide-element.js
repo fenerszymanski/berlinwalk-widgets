@@ -271,6 +271,12 @@ class BWTheGuideElement extends HTMLElement {
           margin-bottom: 0;
         }
 
+        .bw-guide .bw-guide-profile-copy a {
+          color: var(--green);
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+
         .bw-guide .bw-guide-stat-row {
           border-top: 1px solid var(--light-green);
           display: grid;
@@ -721,7 +727,7 @@ class BWTheGuideElement extends HTMLElement {
               <img class="bw-guide-profile-img" src="${BW_GUIDE_PROFILE_IMAGE_URL}" alt="Yusuf Ucuz, BerlinWalk guide" loading="eager" decoding="async">
               <div class="bw-guide-profile-copy">
                 <h2>Yusuf Ucuz</h2>
-                <p>Local guide behind BerlinWalk. I build routes for curious visitors who want clear context, good stories, and a human sense of the city.</p>
+                <p>Local guide behind Walk of Berlin. I build routes for curious visitors who want clear context, good stories, and a human sense of the city. Away from the tours, I lead SEO and content at <a href="https://www.digitalpeax.com/" target="_blank" rel="noopener">Digital Peax</a>.</p>
               </div>
               <div class="bw-guide-stat-row" aria-label="Guide highlights">
                 <div class="bw-guide-stat"><strong>5.0</strong><span>Rating</span></div>
