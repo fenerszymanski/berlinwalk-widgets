@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Secondary School Demand Chart</title>
+<meta name="description" content="220 public secondary schools in Berlin on one chart: how many first choices each got per 100 places in 2026. Put three on a list and see whether it would have held.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .sd { border: 1px solid #cfd8c8; border-radius: 16px; overflow: hidden; background: #fff; }
+  .top { padding: 20px 20px 14px; background: #123D18; color: #fff; }
+  .top h1 { font-family: 'Merriweather', Georgia, serif; font-size: 22px; line-height: 1.3; }
+  .top p { font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 720px; }
+  .bar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; padding: 14px 20px 4px; }
+  label { font-size: 13px; font-weight: 700; color: #123D18; display: block; }
+  .bar input, .bar select { width: 100%; height: 46px; margin-top: 5px; border: 1.5px solid #7f917d; border-radius: 8px; font: 500 16px Montserrat, sans-serif; padding: 0 12px; background: #fff; color: #1f2a2e; }
+  .hits { padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hits button { margin-top: 8px; }
+  button { font-family: Montserrat, sans-serif; cursor: pointer; }
+  .hits button, .hits p { font-size: 13px; }
+  .hits button { min-height: 44px; border: 1px solid #1B5E20; background: #F2F8E8; color: #123D18; border-radius: 8px; padding: 6px 12px; font-weight: 600; text-align: left; }
+  .hits p { padding: 10px 0 0; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 14px 20px 0; font-size: 12.5px; line-height: 1.5; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .plot { padding: 4px 12px 0; }
+  .plot svg { display: block; width: 100%; height: auto; cursor: pointer; }
+  svg text { font-family: Montserrat, sans-serif; fill: #1f2a2e; }
+  .card { margin: 6px 20px 0; padding: 14px 16px; border-left: 5px solid #FFE600; background: #F7F6EF; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 92px; }
+  .card h2 { font-size: 16px; line-height: 1.35; color: #123D18; }
+  .card p { font-size: 13.5px; line-height: 1.55; margin-top: 3px; }
+  .card button { min-height: 46px; border: 0; border-radius: 8px; background: #FFE600; color: #123D18; font-weight: 700; font-size: 14px; padding: 0 16px; }
+  .card button:disabled { background: #e2e5dd; color: #4a5257; cursor: default; }
+  .list { padding: 18px 20px 6px; }
+  .list h2 { font-size: 16px; color: #123D18; }
+  .list ol { list-style: none; margin-top: 8px; }
+  .list li { display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid #d3dacd; align-items: center; }
+  .list li > b { font-size: 13px; color: #123D18; }
+  .list li p { font-size: 13.5px; line-height: 1.5; }
+  .list li p strong { display: block; font-size: 14.5px; }
+  .list li.none p { color: #4a5257; }
+  .st { font-weight: 700; }
+  .st.no { color: #A3270C; } .st.ok { color: #1B5E20; }
+  .act { display: flex; gap: 4px; }
+  .act button { min-height: 44px; min-width: 44px; border: 1px solid #b9c5b4; border-radius: 8px; background: #fff; color: #123D18; font-size: 12.5px; font-weight: 600; padding: 0 9px; }
+  .sum { margin: 6px 20px 18px; padding: 14px 16px; background: #123D18; color: #fff; border-radius: 10px; font-size: 14.5px; line-height: 1.6; }
+  .fine { padding: 0 20px 18px; font-size: 12px; line-height: 1.65; color: #44504a; }
+  .fine a { color: #1B5E20; }
+  button:focus-visible, input:focus-visible, select:focus-visible, svg:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  @media (max-width: 680px) {
+    .top { padding: 16px 14px 12px; } .top h1 { font-size: 19px; }
+    .bar { grid-template-columns: 1fr; padding: 12px 14px 2px; gap: 10px; }
+    .hits, .key { padding-left: 14px; padding-right: 14px; }
+    .plot { padding: 4px 4px 0; }
+    .card { margin: 6px 14px 0; grid-template-columns: 1fr; }
+    .list { padding: 16px 14px 4px; } .list li { grid-template-columns: 1fr; gap: 6px; }
+    .sum { margin: 6px 14px 14px; } .fine { padding: 0 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="sd">
+  <header class="top">
+    <h1>Would your three schools have held?</h1>
+    <p>Every mark is one of 220 public secondary schools. The further right it sits, the more families named it first for each place it had in 2026. Tap one, or search by name, and build a list of three.</p>
+  </header>
+  <div class="bar">
+    <label>Find a school<input id="q" type="text" autocomplete="off" placeholder="e.g. Lessing"></label>
+    <label>Show<select id="type"><option value="">All school types</option><option value="G">Gymnasium only</option><option value="X">ISS and comprehensive only</option></select></label>
+  </div>
+  <div class="hits" id="hits" aria-live="polite"></div>
+  <div class="key" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#1B5E20"/></svg>ISS or comprehensive</span>
+    <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#1B5E20"/></svg>Gymnasium</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#C4461F"/></svg><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#C4461F"/></svg>more first choices than places</span>
+  </div>
+  <div class="plot" id="plot"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section class="list"><h2>Your list of three</h2><ol id="list"></ol></section>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <p class="fine">Places and first choices for the 2026 intake, as published by the <a href="https://www.berlin.de/sen/bildung/schule/bildungswege/uebergang-weiterfuehrende-schule/#erstwunsch" target="_blank" rel="noopener">Berlin Senate Department for Education</a>, read on 25 December 2026. Places exclude those kept for children with special educational needs, and at a Gymnasium also the places in classes that start in grade 5. Comprehensive schools move their own primary pupils up without an application, so fewer places may really be free there. Demand changes every year. This shows last year's pressure and cannot promise a place.</p>
+</main>
+<script src="../js/brand.js"></script>
+<script>
+(function () {
+  var DATA = [["Willy-Brandt-Schule",1,"S",156,152],["Ernst-Schering-Schule",1,"S",104,65],["Ernst-Reuter-Schule",1,"S",156,176],["Heinrich-von-Stephan Gemeinschaftsschule",1,"C",104,119],["Herbert-Hoover-Schule",1,"S",104,251],["Hemingway-Schule",1,"S",104,83],["Schule am Schillerpark",1,"S",130,39],["Hedwig-Dohm-Schule",1,"S",130,68],["Theodor-Heuss-Schule",1,"C",104,94],["Ellen-Key-Schule",2,"S",104,241],["Carl-von-Ossietzky Gemeinschaftsschule",2,"C",156,140],["Hector-Peterson-Schule",2,"S",130,23],["Bergmannkiez Gemeinschaftsschule",2,"C",130,139],["Schule am Königstor",2,"S",88,80],["Emanuel-Lasker-Schule",2,"C",104,119],["Georg-Weerth-Schule",2,"S",104,58],["Refik-Veseli-Schule",2,"S",130,71],["Albrecht-v.-Graefe-Schule",2,"S",104,138],["Ferdinand-Freiligrath-Schule",2,"S",104,118],["Kurt-Schwitters-Schule",3,"S",182,245],["Kurt-Tucholsky-Schule",3,"S",182,211],["Konrad-Duden-Schule",3,"S",156,184],["Gustave-Eiffel-Schule",3,"S",182,34],["Heinz-Brandt-Schule",3,"S",104,207],["Reinhold-Burger-Schule",3,"S",104,215],["Tesla-Schule",3,"C",130,65],["Hagenbeck-Schule",3,"S",130,167],["Janusz-Korczak-Schule",3,"S",78,112],["Hufeland-Schule",3,"S",156,79],["Wilhelm-von-Humboldt Gemeinschaftsschule",3,"C",130,23],["Friedensburg-Schule",4,"S",202,307],["Robert-Jungk-Schule",4,"S",178,285],["Paula-Fürst-Schule",4,"C",104,72],["Schule am Schloss",4,"S",130,48],["Integrierte Sekundarschule Wilmersdorf",4,"S",104,22],["Peter-Ustinov-Schule",4,"S",126,123],["Otto-von-Guericke-Schule",4,"S",130,47],["Martin-Buber-Oberschule",5,"S",180,318],["Carlo-Schmid-Oberschule",5,"S",168,309],["Bertolt-Brecht-Oberschule",5,"S",224,224],["Heinrich-Böll-Oberschule",5,"S",168,395],["B.-Traven Gemeinschaftsschule",5,"C",112,42],["Wolfgang-Borchert-Schule",5,"S",196,207],["Schule an der Jungfernheide",5,"S",104,139],["Schule an der Haveldüne",5,"S",196,69],["Schule am Staakener Kleeblatt",5,"S",168,28],["Gemeinschaftsschule Spandau",5,"C",224,9],["Wilma-Rudolph-Schule",6,"S",162,263],["Kopernikus-Schule",6,"S",156,162],["Bröndby-Oberschule",6,"S",156,102],["Max-von-Laue-Schule",6,"S",109,172],["Gail-S.-Halvorsen-Integrierte Sekundarschule",6,"S",104,116],["Helene-Lange-Schule",6,"S",182,104],["Anna-Essinger Gemeinschaftsschule",6,"C",84,79],["Sophie-Scholl-Schule",7,"S",156,272],["Carl-Zeiss-Schule",7,"S",156,296],["Gustav-Heinemann-Oberschule",7,"S",156,316],["Theodor-Haubach-Schule",7,"S",140,100],["Solling-Schule",7,"S",130,60],["Georg-von-Giesche-Schule",7,"S",130,90],["Johanna-Eck-Schule",7,"S",104,150],["Gustav-Langenscheidt-Schule",7,"S",104,38],["Friedrich-Bergius-Schule",7,"S",104,56],["Hugo-Gaudig-Schule",7,"S",104,82],["Friedenauer Gemeinschaftsschule",7,"C",78,32],["Minna-Cauer-Schule",7,"S",168,70,"Schule am Berlinickeplatz"],["Walter-Gropius-Schule",8,"C",104,69],["Hermann-von-Helmholtz-Schule",8,"S",104,55],["Otto-Hahn-Schule",8,"S",130,160],["Heinrich-Mann-Schule",8,"S",130,44],["Clay-Schule",8,"S",208,380],["Fritz-Karsen-Schule",8,"C",125,123],["Gemeinschaftsschule auf dem Campus Rütli",8,"C",100,110],["Röntgen-Schule",8,"S",100,100],["Zuckmayer-Schule",8,"S",104,44],["Alfred-Nobel-Schule",8,"S",156,79],["Kepler-Schule",8,"S",182,21],["Gemeinschaftsschule Campus Efeuweg",8,"C",104,55],["Merian-Schule",9,"S",156,223],["Anna-Seghers-Schule",9,"C",104,14],["Mediencampus Altglienicke",9,"S",208,182,"Fritz-Kühn-Schule"],["Isaac-Newton-Schule",9,"S",104,100],["Wilhelm-Bölsche-Schule",9,"S",156,107],["Hans-Grade-Schule",9,"S",104,129],["Sophie-Brahe Gemeinschaftsschule",9,"C",156,125],["Schule an der Dahme",9,"S",130,220],["Grünauer Gemeinschaftsschule",9,"C",104,36],["10. Schule (comprehensive)",9,"C",156,258],["Rudolf-Virchow-Schule",10,"S",208,296],["Ernst-Haeckel-Schule",10,"S",189,321],["Kerschensteiner-Schule",10,"S",135,70],["Jean-Piaget-Schule",10,"S",130,104],["Georg-Klingenberg-Schule",10,"S",130,38],["Caspar-David-Friedrich-Schule",10,"S",156,166],["Johann-Julius-Hecker-Schule",10,"S",135,100],["Konrad-Wachsmann-Schule",10,"S",135,91],["Wolfgang-Amadeus-Mozart-Schule",10,"C",104,47],["Marcana-Schule",10,"C",108,45],["Gretel-Bergmann Gemeinschaftsschule",10,"C",130,38],["ISS Mahlsdorf",10,"S",108,182,"13. Schule"],["14. Schule (comprehensive)",10,"C",104,107],["Integrierte Sekundarschule Biesdorf",10,"S",162,82],["Alexander-Puschkin-Schule",11,"S",104,150],["Mildred-Harnack-Schule",11,"S",156,199],["Gutenberg-Schule",11,"S",130,222],["Fritz-Reuter-Schule",11,"S",156,251],["Schule am Rathaus",11,"S",96,102],["Vincent-van-Gogh-Schule",11,"S",156,59],["Schule-am-Tierpark",11,"S",130,73],["Philipp-Reis-Schule",11,"S",130,96],["Grüner Campus Malchow",11,"C",182,115],["Paul-Schmidt-Schule",11,"S",130,47],["Paul-und-Charlotte-Kniese Schule",11,"C",104,57],["May-Ayim-Schule",11,"S",156,85,"13. Schule"],["Elsa-Neumann-Schule",11,"S",156,75,"14. Schule"],["Kosmos-Schule",11,"S",156,228,"15. Schule"],["16. Schule",11,"S",130,205],["17. Schule",11,"S",130,145],["Julius-Leber-Schule",12,"S",100,139],["Bettina-von-Arnim-Schule",12,"S",214,355],["Max-Beckmann-Schule",12,"S",182,407],["Paul-Löbe-Schule",12,"S",162,96],["Gustav-Freytag-Schule",12,"S",101,168],["Benjamin-Franklin-Schule",12,"S",135,121],["Jean-Krämer-Schule",12,"S",161,48],["Carl-Benz-Schule",12,"S",108,82],["Carl-Bosch-Schule",12,"S",108,44],["Albrecht-Haushofer-Schule",12,"S",135,19],["Campus Hannah Höch",12,"C",75,61],["John-Lennon-Gymnasium",1,"G",128,174],["Lessing-Gymnasium",1,"G",64,83],["Diesterweg-Gymnasium",1,"G",128,103],["Max-Planck-Gymnasium",1,"G",160,171],["Gymnasium Tiergarten",1,"G",160,66],["Rosalind-Franklin-Gymnasium",1,"G",128,114,"13.Schule"],["Andreas-Gymnasium",2,"G",96,116],["Heinrich-Hertz-Gymnasium",2,"G",32,44],["Georg-Friedrich-Händel Gymnasium",2,"G",32,24],["Dathe-Gymnasium",2,"G",96,101],["Leibniz-Gymnasium",2,"G",128,161],["Robert-Koch-Gymnasium",2,"G",160,118],["Hermann-Hesse-Gymnasium",2,"G",96,119],["Käthe-Kollwitz-Gymnasium",3,"G",64,93],["Heinrich-Schliemann-Gymnasium",3,"G",128,113],["Carl-von-Ossietzky-Gymnasium",3,"G",128,147],["Rosa-Luxemburg-Gymnasium",3,"G",64,81],["Felix-Mendelssohn-Bartholdy Gymnasium",3,"G",224,221],["Primo-Levi-Gymnasium",3,"G",128,133],["Max-Delbrück-Gymnasium",3,"G",192,156],["Robert-Havemann-Gymnasium",3,"G",224,190],["Inge-Deutschkron-Gymnasium",3,"G",192,189],["Schiller-Gymnasium",4,"G",188,204],["Wald-Gymnasium",4,"G",128,85],["Sophie-Charlotte-Gymnasium",4,"G",160,149],["Gottfried-Keller-Gymnasium",4,"G",160,92],["Herder-Gymnasium",4,"G",64,68],["Heinz-Berggruen-Gymnasium",4,"G",64,79],["Friedrich-Ebert-Gymnasium",4,"G",128,161],["Hildegard-Wegscheider Gymnasium",4,"G",64,46],["Walther-Rathenau-Gymnasium",4,"G",96,47],["Marie-Curie-Gymnasium",4,"G",128,89],["Freiherr-vom-Stein-Gymnasium",5,"G",128,89],["Kant-Gymnasium",5,"G",96,122],["Margot-Friedländer-Gymnasium",5,"G",122,133,"Hans-Carossa-Gymnasium"],["Carl-Friedrich-von-Siemens Gymnasium",5,"G",128,101],["Lily-Braun-Gymnasium",5,"G",128,99],["Schadow-Gymnasium",6,"G",96,82],["Droste-Hülshoff-Gymnasium",6,"G",157,124],["Arndt-Gymnasium Dahlem",6,"G",96,112],["Dreilinden-Gymnasium",6,"G",128,112],["Werner-von-Siemens-Gymnasium",6,"G",96,78],["Beethoven-Gymnasium",6,"G",160,129],["Paulsen-Gymnasium",6,"G",128,91],["Hermann-Ehlers-Gymnasium",6,"G",96,53],["Fichtenberg-Oberschule",6,"G",128,145],["Lilienthal-Gymnasium",6,"G",126,96],["Goethe-Gymnasium Lichterfelde",6,"G",128,165],["Willi-Graf-Gymnasium",6,"G",128,140],["Gymnasium Steglitz",6,"G",32,12],["Robert-Blum-Gymnasium",7,"G",128,149],["Rückert-Gymnasium",7,"G",64,53],["Rheingau-Gymnasium",7,"G",128,110],["Paul-Natorp-Gymnasium",7,"G",128,140],["Luise-Henriette-Gymnasium",7,"G",128,118],["Askanisches Gymnasium",7,"G",128,120],["Eckener-Gymnasium",7,"G",64,53],["Ulrich-von-Hutten-Gymnasium",7,"G",128,115],["Georg-Büchner-Gymnasium",7,"G",96,96],["Albrecht-Dürer-Gymnasium",8,"G",60,70],["Albert-Schweitzer-Gymnasium",8,"G",120,87],["Albert-Einstein-Gymnasium",8,"G",192,159],["Ernst-Abbe-Gymnasium",8,"G",120,49],["Leonardo-da-Vinci-Gymnasium",8,"G",150,134],["Hannah-Arendt-Gymnasium",8,"G",128,173],["Archenhold-Gymnasium",9,"G",128,157],["Anne-Frank-Gymnasium",9,"G",160,112],["Alexander-von-Humboldt Gymnasium",9,"G",160,147],["Gerhart-Hauptmann-Gymnasium",9,"G",160,156],["Gebrüder-Montgolfier Gymnasium",9,"G",160,154],["Emmy-Noether-Gymnasium",9,"G",128,109],["Rachel-Carson-Gymnasium",9,"G",84,105,"12.Schule"],["Tagore-Gymnasium",10,"G",160,103],["Otto-Nagel-Gymnasium",10,"G",32,48],["Wilhelm-von-Siemens-Gymnasium",10,"G",160,197],["Sartre-Gymnasium",10,"G",192,123],["Melanchthon-Gymnasium",10,"G",94,102],["12. Schule (Gymnasium)",10,"G",160,165],["Johann-Gottfried-Herder Gymnasium",11,"G",96,126],["Hans-und-Hilde-Coppi Gymnasium",11,"G",128,176],["Barnim-Gymnasium",11,"G",160,162],["Manfred-von-Ardenne Gymnasium",11,"G",160,115],["Immanuel-Kant-Gymnasium",11,"G",128,158],["12. Schule (Gymnasium)",11,"G",160,90],["Friedrich-Engels-Gymnasium",12,"G",96,104],["Europäisches Gymnasium Bertha von Suttner",12,"G",96,90],["Humboldt-Gymnasium",12,"G",96,109],["Gabriele-von-Bülow-Gymnasium",12,"G",192,174],["Georg-Herwegh-Gymnasium",12,"G",160,124],["Romain-Rolland-Gymnasium",12,"G",96,95],["Thomas-Mann-Gymnasium",12,"G",192,115]];
+  var D = ['', 'Mitte', 'Friedrichshain-Kreuzberg', 'Pankow', 'Charlottenburg-Wilmersdorf', 'Spandau', 'Steglitz-Zehlendorf', 'Tempelhof-Schöneberg', 'Neukölln', 'Treptow-Köpenick', 'Marzahn-Hellersdorf', 'Lichtenberg', 'Reinickendorf'];
+  var T = { G: 'Gymnasium', S: 'Integrated secondary school (ISS)', C: 'Comprehensive school' };
+  var S = DATA.map(function (r, i) { return { i: i, n: r[0], d: r[1], t: r[2], c: r[3], a: r[4], old: r[5] || '', p: r[4] / r[3] * 100 }; });
+  var $ = function (id) { return document.getElementById(id); };
+  var list = [], cur = null, pos = [], MAX = 250;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' '); }
+  function shown(s) { var t = $('type').value; return !t || (t === 'G' ? s.t === 'G' : s.t !== 'G'); }
+
+  function draw() {
+    var w = Math.max(280, $('plot').clientWidth - 8), narrow = w < 620, left = narrow ? 8 : 208, right = 14, rowH = narrow ? 68 : 44, top = 44;
+    var h = top + rowH * 12 + 12, r = narrow ? 5.2 : 5.6, X = function (p) { return left + (w - left - right) * Math.min(p, MAX) / MAX; };
+    var o = '<svg id="svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Chart of 220 Berlin secondary schools by district. The horizontal axis is first choices per 100 places in 2026.">';
+    o += '<rect x="' + X(100) + '" y="' + (top - 6) + '" width="' + (w - right - X(100)) + '" height="' + (rowH * 12 + 6) + '" fill="#FDF0EA"/>';
+    [0, 50, 100, 150, 200, 250].forEach(function (t) {
+      o += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (top - 6) + '" y2="' + (h - 12) + '" stroke="' + (t === 100 ? '#123D18' : '#dfe5da') + '" stroke-width="' + (t === 100 ? 2 : 1) + '"/>';
+      o += '<text x="' + X(t) + '" y="32" font-size="12" text-anchor="' + (t === 0 && narrow ? 'start' : t === 250 ? 'end' : 'middle') + '"' + (t === 100 ? ' font-weight="700"' : '') + '>' + t + '</text>';
+    });
+    o += '<text x="' + (narrow ? left : X(0)) + '" y="14" font-size="12" font-weight="600">First choices per 100 places</text>';
+    pos = [];
+    for (var d = 1; d <= 12; d++) {
+      var y0 = top + rowH * (d - 1), cy = narrow ? y0 + 41 : y0 + rowH / 2;
+      if (d > 1) o += '<line x1="0" x2="' + w + '" y1="' + (y0 - 3) + '" y2="' + (y0 - 3) + '" stroke="#e8ece4"/>';
+      if (narrow) o += '<rect x="0" y="' + (y0 - 2) + '" width="' + w + '" height="21" fill="#fff"/>';
+      o += '<text x="' + (narrow ? left : 0) + '" y="' + (narrow ? y0 + 13 : cy + 4) + '" font-size="12.5" font-weight="600">' + D[d] + '</text>';
+      var row = S.filter(function (s) { return s.d === d && shown(s); }).sort(function (a, b) { return a.p - b.p; }), placed = [];
+      row.forEach(function (s) {
+        var x = X(s.p), best = 0, off = [0, 11, -11, 5.5, -5.5, 16, -16];
+        if (narrow) off = [0, 11, -11, 5.5, -5.5, 16, -16];
+        for (var k = 0; k < off.length; k++) {
+          var ok = placed.every(function (q) { return Math.hypot(q[0] - x, q[1] - off[k]) > r * 2.05; });
+          if (ok) { best = off[k]; break; }
+          if (k === off.length - 1) best = off[row.indexOf(s) % off.length];
+        }
+        placed.push([x, best]); pos.push({ s: s, x: x, y: cy + best });
+      });
+    }
+    pos.sort(function (a, b) { return mark(a.s) - mark(b.s); }).forEach(function (q) {
+      var s = q.s, m = mark(s), f = s.a > s.c ? '#C4461F' : '#1B5E20', z = m ? r + 3 : r, st = m ? ' stroke="#123D18" stroke-width="2.5"' : ' stroke="#fff" stroke-width="1"';
+      if (m) f = '#FFE600';
+      o += s.t === 'G' ? '<rect x="' + (q.x - z * .92) + '" y="' + (q.y - z * .92) + '" width="' + z * 1.84 + '" height="' + z * 1.84 + '" fill="' + f + '"' + st + '/>' : '<circle cx="' + q.x + '" cy="' + q.y + '" r="' + z + '" fill="' + f + '"' + st + '/>';
+      var n = list.indexOf(s.i);
+      if (n > -1) o += '<text x="' + q.x + '" y="' + (q.y + 4) + '" font-size="11.5" font-weight="700" text-anchor="middle">' + (n + 1) + '</text>';
+    });
+    $('plot').innerHTML = o + '</svg>';
+    $('svg').addEventListener('click', function (e) {
+      var b = this.getBoundingClientRect(), k = w / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k, hit = null, best = 26;
+      pos.forEach(function (q) { var v = Math.hypot(q.x - x, q.y - y); if (v < best) { best = v; hit = q.s; } });
+      if (hit) pick(hit.i);
+    });
+  }
+  function mark(s) { return s.i === cur ? 2 : list.indexOf(s.i) > -1 ? 1 : 0; }
+  function pick(i) { cur = i; draw(); card(); }
+  function card() {
+    var c = $('card');
+    if (cur === null) { c.innerHTML = '<div><h2>Tap any mark on the chart</h2><p>Left of the dark line, a school had a place for every child who named it first. Right of it, more families asked than it could take.</p></div>'; return; }
+    var s = S[cur], inList = list.indexOf(cur) > -1, left = s.c - s.a;
+    c.innerHTML = '<div><h2>' + esc(s.n) + '</h2><p>' + T[s.t] + ', ' + D[s.d] + (s.old ? '. Listed in 2026 as ' + esc(s.old) : '') + '</p><p><strong>' + s.a + '</strong> first choices for <strong>' + s.c + '</strong> places. ' +
+      (left > 0 ? left + ' places were left after the first round.' : left === 0 ? 'Exactly full, nothing left for a second round.' : (-left) + ' more than it could take.') + '</p></div>' +
+      '<button type="button" id="add"' + (inList || list.length > 2 ? ' disabled' : '') + '>' + (inList ? 'On your list' : list.length > 2 ? 'List is full' : 'Add as choice ' + (list.length + 1)) + '</button>';
+    $('add').onclick = function () { if (list.length < 3 && list.indexOf(cur) < 0) { list.push(cur); all(); } };
+  }
+  function state(s, n) {
+    var left = s.c - s.a;
+    if (n === 0) return left >= 0 ? ['ok', 'Had a place for every first choice in 2026.'] : ['no', 'Full in 2026. Grades or the school\'s own criteria decided most places, a lottery 30 percent.'];
+    return left > 0 ? ['ok', left + ' places were still open after the first round.' + (s.t === 'C' ? ' Its own primary pupils may have used some.' : '')] : ['no', 'Full after the first round, so it had no place for a ' + (n === 1 ? 'second' : 'third') + ' choice.'];
+  }
+  function lists() {
+    var L = ['First choice', 'Second choice', 'Third choice'], o = '';
+    for (var n = 0; n < 3; n++) {
+      if (n >= list.length) { o += '<li class="none"><b>' + L[n] + '</b><p>Empty</p></li>'; continue; }
+      var s = S[list[n]], v = state(s, n);
+      o += '<li><b>' + L[n] + '</b><p><strong>' + esc(s.n) + '</strong><span class="st ' + v[0] + '">' + v[1] + '</span></p><div class="act">' + (n ? '<button type="button" data-up="' + n + '">Move up</button>' : '') + '<button type="button" data-out="' + n + '">Remove</button></div></li>';
+    }
+    $('list').innerHTML = o;
+    Array.prototype.forEach.call($('list').querySelectorAll('button'), function (b) {
+      b.onclick = function () {
+        if (b.dataset.up) { var n = +b.dataset.up, x = list.splice(n, 1)[0]; list.splice(n - 1, 0, x); } else list.splice(+b.dataset.out, 1);
+        all();
+      };
+    });
+    var t, bad = list.map(function (i, n) { return state(S[i], n)[0] === 'no'; });
+    if (!list.length) t = 'In 2026, 92 of these 220 schools had more first choices than places. A list needs one school you love and at least one that still has room after round one.';
+    else if (list.length < 3) t = bad[0] ? 'Your first choice is a gamble. Make sure one of the next two sits left of the dark line.' : 'Your first choice had room last year. Fill the other two places anyway, because demand moves.';
+    else if (bad[0] && bad[1] && bad[2]) t = 'On the 2026 numbers this list could have ended with no place at any of the three. Swap your second or third choice for a school left of the dark line.';
+    else if (!bad[0]) t = 'On the 2026 numbers your first choice took everyone. Keep the other two in case more families name it this time.';
+    else if (bad[1]) t = 'Your second choice adds nothing on the 2026 numbers, because it was full before second choices were read. Your third choice is the one that protects you, so consider moving it up.';
+    else t = 'This list would have held in 2026: a sought-after first choice, and a second choice that still had places. Children from the school\'s own district go first there.';
+    $('sum').textContent = t;
+  }
+  function find() {
+    var v = plain($('q').value).trim(), h = $('hits');
+    if (v.length < 2) { h.innerHTML = ''; return; }
+    var m = S.filter(function (s) { return shown(s) && (plain(s.n) + ' ' + plain(s.old) + ' ' + plain(D[s.d])).indexOf(v) > -1; }).slice(0, 6);
+    h.innerHTML = m.length ? m.map(function (s) { return '<button type="button" data-i="' + s.i + '">' + esc(s.n) + ', ' + D[s.d] + '</button>'; }).join('') : '<p>No public school with that name in the 2026 table. Private schools are not part of this process.</p>';
+    Array.prototype.forEach.call(h.querySelectorAll('button'), function (b) { b.onclick = function () { pick(+b.dataset.i); h.innerHTML = ''; $('q').value = ''; }; });
+  }
+  function all() { draw(); card(); lists(); }
+  $('q').addEventListener('input', find);
+  $('type').addEventListener('change', function () { draw(); find(); });
+  var lw = 0; window.addEventListener('resize', function () { var w = $('plot').clientWidth; if (w !== lw) { lw = w; draw(); } });
+  all();
+})();
+</script>
+</body>
+</html>

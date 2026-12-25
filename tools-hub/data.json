@@ -12837,6 +12837,38 @@
       "iconStatus": "live-wix-media",
       "cmsItemId": "07e4528c-60e8-4132-a2c9-6d5ee0153c66",
       "relatedBlog": "/post/where-to-watch-sunset-in-berlin"
+    },
+    {
+      "slug": "berlin-secondary-school-demand",
+      "title": "Berlin Secondary School Demand Chart",
+      "lead": "See 220 public secondary schools in Berlin on one chart, from half empty to more than twice full. Put three on a list and find out whether that list would have held in 2026.",
+      "category": "Maps",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-secondary-school-demand/",
+      "embedHeight": 2500,
+      "hubCategory": "Essentials",
+      "type": "Planner",
+      "priority": 3,
+      "tags": [
+        "school",
+        "families",
+        "Gymnasium",
+        "ISS",
+        "February",
+        "registration"
+      ],
+      "aliases": [
+        "secondary school in berlin",
+        "gymnasium berlin",
+        "oberschule berlin",
+        "iss berlin",
+        "berlin school registration grade 7",
+        "weiterführende schule berlin",
+        "berlin school places"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_36959b3f94c040a38b0f47ec3fe912fd~mv2.png",
+      "iconStatus": "live-wix-media",
+      "relatedBlog": "/post/berlin-school-registration",
+      "cmsItemId": "c78bda20-859f-4a06-889f-b7a42a0b7207"
     }
   ],
   "hubCategories": [
