@@ -190,6 +190,10 @@
   // the post shows a store card; without a card the letter form takes the card's place, with a card it stays at 80 % of the text. The
   // country is the browser's time zone, read in the page and sent nowhere. berlin-with-a-baby keeps its no-card rule of 29 Nov.
   var LOCAL_WAIT_MS = 9000;
+  // Fewer boxes per post (Yusuf, 25 Dec 2026: "Tamam önerilerini uygula canlıya al"): no Audio Walks picture under the intro of Tourist
+  // Tips posts and no Date Check form inside articles. The Date Check page and its mails stay. true brings a box back.
+  var AUDIO_BANNER_ON_POSTS = false;
+  var DATE_CHECK_ON_POSTS = false;
   var localSince = 0;
   function localReader() {
     if (currentSlug() === 'berlin-with-a-baby') return false;
@@ -1381,13 +1385,18 @@
       find: function () { return bookingPoint; }
     });
     var local = localReader();
-    if (local) dropSurfaces([DATE_CHECK_MARKER]);
-    var dateCard = local ? null : placeSurface('date', body, {
+    var wantDate = DATE_CHECK_ON_POSTS && !local;
+    if (!wantDate) dropSurfaces([DATE_CHECK_MARKER]);
+    var dateCard = !wantDate ? null : placeSurface('date', body, {
       existing: removeDuplicateSurfaces(DATE_CHECK_MARKER),
       build: function () { return buildDateCheckCard(currentSlug()); },
       find: function () { return findLateLeadPoint(body); }
     });
-    if (isTouristPost()) injectPostBanner(body, 'audio-walks', function () {
+    if (!AUDIO_BANNER_ON_POSTS) {
+      // A resident post opened before this one leaves its gift banner behind on a client-side route change.
+      dropSurfaces([POST_BANNER_MARKER]);
+      delete placed.banner;
+    } else if (isTouristPost()) injectPostBanner(body, 'audio-walks', function () {
       var point = findDateCheckInsertionPoint(body, bookingPoint);
       if (point) return point;
       return booking && booking.parentNode ? { parent: booking.parentNode, after: booking, block: null, kind: 'fallback' } : null;
@@ -1399,7 +1408,7 @@
     if (dateCard) syncSurfaceGutters(dateCard, body, true);
     try { injectEastWestCard(body); } catch (err) { /* never block the other surfaces */ }
     var letter = local && injectLetterForm(body);
-    if (booking && (dateCard || letter)) {
+    if (booking && (dateCard || letter || (!wantDate && !local))) {
       retries = 0;
       return true;
     }

@@ -44,6 +44,9 @@
     const tail=[...main.children].filter(e=>e.tagName==='SECTION'&&visible(e)&&!e.hasAttribute('data-bw-arrival-offer')).at(-1);
     return {parent:tail||main,before:null,placement:'pre-footer'};
   }
+  // A reader in Germany plans no arrival (Yusuf, 25 Dec 2026): no card inside articles there. The browser's time zone decides, read in the
+  // page and sent nowhere, as in js/lead-form-direct-inject.js. The homepage and the tool pages keep the card for everyone.
+  const inGermany=(()=>{try{return /^Europe\/(?:Berlin|Busingen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');}catch(e){return false;}})();
   const styledAway=e=>getComputedStyle(e).display==='none';
   function later(ms){if(!lateTimer)lateTimer=setTimeout(()=>{lateTimer=0;mount();},ms+50);}
   function inScope(path){
@@ -56,7 +59,7 @@
     if(!scope||!customElements.get('bw-arrival-card'))return;
     const path=clean(location.pathname);
     if(path!==route){document.querySelectorAll('[data-bw-arrival-offer]').forEach(e=>e.remove());all('bw-arrival-card').forEach(e=>e.closest('[data-bw-arrival-offer]')?.remove());route=path;mounted=null;settled='';unseen=0;placed=0;clearTimeout(lateTimer);lateTimer=0;}
-    if(residentPaths.includes(path)||document.documentElement.getAttribute('data-bw-resident-post')===path.slice(6)){
+    if((inGermany&&path.startsWith('/post/'))||residentPaths.includes(path)||document.documentElement.getAttribute('data-bw-resident-post')===path.slice(6)){
       document.querySelectorAll('[data-bw-arrival-offer]').forEach(e=>e.remove());
       return;
     }
