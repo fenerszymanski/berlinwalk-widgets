@@ -1,5 +1,5 @@
 import {readStoreJson,shareSuccessful} from './store-data.js';
-import {designCards,designName,qualityOf,mergeDesignReviews} from './tshirt-designs.js?v=all-pages2-20261130-v1';
+import {designCards,designName,qualityOf,mergeDesignReviews} from './tshirt-designs.js?v=dash-cleanup-20261225-v1';
 import {berlinParts,estimate,dateRange,crossFormats,extrasAllowedFor,RELEASE_1928_AT} from './delivery-engine.mjs?v=wall-boards-20261221-v1';
 export const STORE_EXTRAS=true;
 // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (Space Grotesk and Arial have no ★ ☆ ✓).

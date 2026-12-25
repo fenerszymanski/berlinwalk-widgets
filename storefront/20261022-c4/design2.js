@@ -1,10 +1,10 @@
-import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=all-pages2-20261130-v1';
-import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=all-pages2-20261130-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=ys-ad-20261224-v6';
+import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=dash-cleanup-20261225-v1';
+import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=dash-cleanup-20261225-v1';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=dash-cleanup-20261225-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=funkturm-lincke-digital-20261225-v1';
-import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=ys-ad-20261224-v6';
+import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=dash-cleanup-20261225-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=funkturm-lincke-digital-20261225-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -61,7 +61,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'funkturm-deck-20261225-v1':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'dash-cleanup-20261225-v1':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -1000,7 +1000,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
  // A thin strip above the bar on the store home and listing pages; it scrolls away, the bar below stays sticky. Product and cart pages keep their tuned first screen.
  P.siteStrip=function(){const de=this.campaignGerman();return `<nav class="bw-site-strip bw-raw" aria-label="Walk of Berlin"><div class="wrap"><a class="bw-site-home" href="https://www.walkofberlin.com/${de?'?bw_lang=de':''}" aria-label="${de?'Walk of Berlin Startseite':'Walk of Berlin home'}"><img src="https://fenerszymanski.github.io/berlinwalk-widgets/assets/walkofberlin-wordmark-green.png" alt="Walk of Berlin" width="900" height="142" decoding="async"></a><span><a href="https://www.walkofberlin.com/berlin-then-and-now">${de?'Stadtführung':'Walking tour'}</a><a href="https://www.walkofberlin.com/${de?'de/':''}blog">Blog</a></span></div></nav>`;};
  // 19 Dec 2026 (Yusuf: "store iç sayfalarda o ... walk of berlin kısa bandı yok. onu store geneline yayalım"): the site strip sits above the store bar on every store page (listing, product, cart).
- P.shopbar=function(){const groups=this.d2groups(),product=this.skeletonRoute().mode!=='shop';return `${this.siteStrip()}<aside class="shopbar d2-bar bw-raw"><div class="wrap d2-bar-row"><a class="shopbar-home" aria-label="${esc(this.d2text('Store home'))}" href="${esc(this.storeHref())}">${STORE_LOGO}</a><button type="button" class="d2-browse" aria-expanded="false" aria-controls="d2-groups" data-d2-browse>${esc(this.d2text('Browse categories'))}</button><nav class="d2-groups${this.campaignGerman()?' d2-groups-de':''}" id="d2-groups" aria-label="${esc(this.d2text('Store categories'))}">${groups.map(g=>`<div class="d2-group"><button type="button" aria-expanded="false" aria-controls="d2-menu-${g.id}" data-d2-group="${g.id}">${g.id==='explore'?`<span class="d2-explore-wide">${esc(g.label)}</span><span class="d2-explore-compact">${esc(this.d2text('Explore'))}</span>`:esc(g.label)}</button><div class="d2-menu" id="d2-menu-${g.id}" hidden>${this.campaignGerman()&&g.id==='explore'?`<small class="d2-menu-note">${esc(this.d2text('All in English'))}</small>`:''}<a class="d2-all ci-menu" data-city-link="${esc(g.id)}" href="${esc(cityUrl(cityKeys.indexOf(g.id),this.campaignGerman()))}">${esc(g.label)} →</a><a href="${esc(g.href)}">${esc(g.allLabel)}</a>${g.items.map(i=>`<a href="${esc(i.href)}">${esc(i.label)}</a>`).join('')}</div></div>`).join('')}</nav><div class="d2-bar-search ${product?'d2-compact-search':''}">${this.d2search()}</div><button type="button" class="d2-search-toggle" data-d2-search-toggle aria-expanded="false" aria-label="${esc(this.d2text('Search the store'))}"><img src="${esc(asset('assets/design2/search.svg?v=1'))}" width="20" height="20" alt=""></button>${this.langSwitch()}<a class="cart-link" href="${esc(cartPageUrl(this.campaignGerman()))}"><span>${esc(this.d2text('Cart'))} (<span class="d2-cart-count">${this.cart?this.cart.count:'—'}</span>)</span></a></div></aside>`;};
+ P.shopbar=function(){const groups=this.d2groups(),product=this.skeletonRoute().mode!=='shop';return `${this.siteStrip()}<aside class="shopbar d2-bar bw-raw"><div class="wrap d2-bar-row"><a class="shopbar-home" aria-label="${esc(this.d2text('Store home'))}" href="${esc(this.storeHref())}">${STORE_LOGO}</a><button type="button" class="d2-browse" aria-expanded="false" aria-controls="d2-groups" data-d2-browse>${esc(this.d2text('Browse categories'))}</button><nav class="d2-groups${this.campaignGerman()?' d2-groups-de':''}" id="d2-groups" aria-label="${esc(this.d2text('Store categories'))}">${groups.map(g=>`<div class="d2-group"><button type="button" aria-expanded="false" aria-controls="d2-menu-${g.id}" data-d2-group="${g.id}">${g.id==='explore'?`<span class="d2-explore-wide">${esc(g.label)}</span><span class="d2-explore-compact">${esc(this.d2text('Explore'))}</span>`:esc(g.label)}</button><div class="d2-menu" id="d2-menu-${g.id}" hidden>${this.campaignGerman()&&g.id==='explore'?`<small class="d2-menu-note">${esc(this.d2text('All in English'))}</small>`:''}<a class="d2-all ci-menu" data-city-link="${esc(g.id)}" href="${esc(cityUrl(cityKeys.indexOf(g.id),this.campaignGerman()))}">${esc(g.label)} →</a><a href="${esc(g.href)}">${esc(g.allLabel)}</a>${g.items.map(i=>`<a href="${esc(i.href)}">${esc(i.label)}</a>`).join('')}</div></div>`).join('')}</nav><div class="d2-bar-search ${product?'d2-compact-search':''}">${this.d2search()}</div><button type="button" class="d2-search-toggle" data-d2-search-toggle aria-expanded="false" aria-label="${esc(this.d2text('Search the store'))}"><img src="${esc(asset('assets/design2/search.svg?v=1'))}" width="20" height="20" alt=""></button>${this.langSwitch()}<a class="cart-link" href="${esc(cartPageUrl(this.campaignGerman()))}"><span>${esc(this.d2text('Cart'))} (<span class="d2-cart-count">${this.cart?this.cart.count:'…'}</span>)</span></a></div></aside>`;};
  P.skeletonBar=function(){return this.shopbar();};
  P.d2cardNative=function(product){
   const row=(this.catalogue?.products||this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null))?.find(row=>row.productId===product.wixProductId);
@@ -1032,7 +1032,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
    // Compact translated catalogue names only on these cards. Keep canonical
    // product titles, the translation lookup and the product page untouched.
    const cleanName=s=>s?.replace(/\s*\u2014\s*|\s+\u2013\s+/g,', ');
-   p.name=cleanName(p.name.replace(/\.? (?:(?:Berlin )?Ceramic Mug|Keramiktasse) [\u2013-] 325 ml(?: \(11 oz\))?$/i,this.campaignGerman()?' Tasse':' mug'));
+   p.name=cleanName(p.name.replace(/\.? (?:(?:Berlin )?Ceramic Mug|Keramiktasse)(?: [\u2013-]|,) 325 ml(?: \(11 oz\))?$/i,this.campaignGerman()?' Tasse':' mug'));
    p.place=cleanName(p.place);
   }
   const href=apparel&&!ready?'':editionHref(p.productUrl);
@@ -1058,7 +1058,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
    if(price)price+=this.d2shipLine?.(product)||'';
   }
   const mug=product.group==='berlin-mugs', paired=poster&&format==='all'&&twin;
-  const mugName=mug?p.name.replace(/(?: Berlin Ceramic Mug| [–-] Berliner Keramiktasse)\s*[-–].*$/i,'').trim():'';
+  const mugName=mug?p.name.replace(/(?: Berlin Ceramic Mug|(?:,| [–-]) Berliner Keramiktasse)\s*[-–].*$/i,'').trim():'';
   const shortName=mug&&mugName!==p.name?(this.campaignGerman()?'Tasse '+mugName:mugName+' mug'):p.name;
   const summary=mug?'':`<span class="place">${esc(p.place)}</span>${poster&&(format!=='all'||paired)?'':`<span class="type">${esc(type)}</span>`}`;
   const external=product.source==='external'?'d2-external '+(product.id.startsWith('np-')?'d2-paper-cover':product.id.startsWith('gd-')?'d2-green-cover':'d2-dark-cover'):'';
@@ -2960,12 +2960,12 @@ P.bwCalmProductLayout=function(){
   const box1928=!this.revealed&&!product&&this.bwFlowKind?.()==='1928',is1928=box1928||Boolean(product&&(product.id==='ys'||product.group==='ys1928-mounted'||/^ys(?:-(?:framed|canvas))?$/.test(product.id||'')||product.id==='file-your-berlin-street-in-1928-digital-file'))&&!this.ysIs1979?.()&&!this.ysIsHouse?.();
   const alt=de?'Yusuf, der Berliner Stadtführer hinter Walk of Berlin':'Yusuf, the Berlin guide behind Walk of Berlin';
   const copy=de
-   ?'<strong>Von mir in Berlin gestaltet – Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
+   ?'<strong>Von mir in Berlin gestaltet, Yusuf</strong><span>Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (Antwort meist am selben Tag) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a></span>'
    :'<strong>Designed in Berlin by me, Yusuf</strong><span>Questions? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> (usually reply same day) · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin guest reviews</a></span>';
   // In the compact layout, keep the maker, contact and reviews in one block.
   if(this.bwFlowActive?.()||(!this.revealed&&this.bwFlowKind?.()==='1928'&&matchMedia('(max-width:740px)').matches)){   // the loading box draws it before data/ys-flow.json has answered (24 Dec 2026)
    const mail='<a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a>',reviews=`<a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">${de?'Gästebewertungen':'guest reviews'}</a>`;
-   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet – Yusuf':'Designed in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
+   return `<div class="bw-maker-strip bw-raw bw-compact" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy"><strong>${de?'Von mir in Berlin gestaltet, Yusuf':'Designed in Berlin by me, Yusuf'}</strong><span>${de?'Fragen?':'Questions?'} ${mail} · ${reviews}</span></div></div>`;
   }
   const press=is1928?`<p class="bw-press-note" data-bw-press>${de?'Entwicklungsstadt Berlin, 9. November 2026: Artikel zu meinem kostenlosen Straßentool von 1928':'Entwicklungsstadt Berlin, 9 November 2026: German article on my free 1928 street tool'}</p>`:'';
   return `<div class="bw-maker-strip bw-raw" data-bw-maker><img src="${esc(asset('assets/yusuf-maker.jpg'))}" alt="${esc(alt)}" width="44" height="44" loading="lazy" decoding="async"><div class="bw-maker-copy">${copy}</div>${press}</div>`;
@@ -2996,8 +2996,8 @@ P.bwCalmProductLayout=function(){
     :'<p><strong>Safety note (ceramic mug):</strong> Printed ceramic mug (325 ml), made to order. Rinse before first use; handle hot liquids carefully and avoid sudden thermal shock.</p>';
   }else if(product&&(isDigital(product)||/^gift-/.test(product.id||''))){
    safety=de
-    ?'<p>Digitales Produkt zum Herunterladen – es wird keine physische Ware versendet.</p>'
-    :'<p>Digital download — no physical goods are shipped.</p>';
+    ?'<p>Digitales Produkt zum Herunterladen. Es wird keine physische Ware versendet.</p>'
+    :'<p>Digital download. No physical goods are shipped.</p>';
   }else{
    safety=de
     ?'<p><strong>Sicherheitshinweis (Kunstdruck / Wandbild):</strong> Dekorativer Druck, auf Bestellung gefertigt. Von offenen Flammen und direkter Feuchtigkeit fernhalten; bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden.</p>'

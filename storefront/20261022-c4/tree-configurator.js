@@ -140,7 +140,7 @@ const T = {
     waitFormat:'Verfügbare Ausführungen werden geprüft…', noneFormat:'Die Bestellung ist gerade nicht verfügbar.',
     secureCheckout:'Sichere Zahlung',
     physicalTrust:'Kostenloser Versand (DE, EU & USA) · Kostenloser Ersatz bei Mängeln.',
-    makerTitle:'Von mir in Berlin gestaltet – Yusuf',
+    makerTitle:'Von mir in Berlin gestaltet, Yusuf',
     makerSub:'Fragen? <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · <a href="https://www.walkofberlin.com/reviews" target="_blank" rel="noopener">Walk of Berlin Gästebewertungen</a>',
     gpsrQ:'Anbieter & Produktsicherheit (GPSR)',
     gpsrBody:'Verantwortlicher Anbieter (GPSR): Yusuf Ucuz · Walk of Berlin · Marzahner Promenade 28, 12679 Berlin, Deutschland · <a href="mailto:info@walkofberlin.com">info@walkofberlin.com</a> · +49 1522 8483662. Dekorativer Druck, auf Bestellung gefertigt; von offenen Flammen und direkter Feuchtigkeit fernhalten und bei gerahmten Drucken geeignetes Befestigungsmaterial für die Wand verwenden.',

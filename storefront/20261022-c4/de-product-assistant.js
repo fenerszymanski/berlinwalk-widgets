@@ -38,7 +38,7 @@ export function resolveAssistantTarget({ pathname = '', productId = '', german =
 
 function liveDeliveryNote({ family, format, deliveryRoutes }) {
   if (format === 'digital') {
-    return 'Digitale Datei: kein Versand – JPG und PDF kommen per E-Mail, in der Regel innerhalb von 24 Stunden nach Zahlung.';
+    return 'Digitale Datei: kein Versand. JPG und PDF kommen per E-Mail, in der Regel innerhalb von 24 Stunden nach Zahlung.';
   }
   if (deliveryRoutes) {
     try {
@@ -112,7 +112,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         id: '1979-coverage',
         label: 'Welche Adressen sind 1979 drauf?',
         answerDe:
-          'Die Mai-1979-Befliegung deckt ganz West-Berlin sowie einen schmalen Streifen von Ost-Berlin direkt an der Mauer (z. B. Pariser Platz) ab. Weiter östlich gibt es kein 1979-Foto – dort passt mein berlinweites 1928-Poster.',
+          'Die Mai-1979-Befliegung deckt ganz West-Berlin sowie einen schmalen Streifen von Ost-Berlin direkt an der Mauer (z. B. Pariser Platz) ab. Weiter östlich gibt es kein 1979-Foto. Dort passt mein berlinweites 1928-Poster.',
       },
       { id: '1979-delivery', label: 'Lieferzeit', answerDe: deliveryAnswer },
       {
@@ -131,7 +131,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
         id: 'house-views',
         label: 'Was zeigen die 4 Bilder?',
         answerDe:
-          'Du siehst dein Haus heute groß von oben sowie darunter 1928, die Schadenskarte von 1945 und 1953 – plus einen kurzen Satz aus den alten Karten („eingetragen“), deine Adresse, den Ortsteil und optional eine eigene Zeile.',
+          'Du siehst dein Haus heute groß von oben sowie darunter 1928, die Schadenskarte von 1945 und 1953, plus einen kurzen Satz aus den alten Karten („eingetragen“), deine Adresse, den Ortsteil und optional eine eigene Zeile.',
       },
       {
         id: 'house-coverage',
@@ -156,7 +156,7 @@ export function buildQuickChips({ family, format, deliveryRoutes }) {
       id: 'tree-ownership',
       label: 'Gehört mir der Baum?',
       answerDe:
-        'Nein. Der Druck ist ein persönliches Erinnerungsstück an einen Baum aus dem öffentlichen Berliner Baumkataster. Du erhältst kein Eigentum, keine Patenschaft und kein anderes Recht am Baum – er steht auf öffentlichem Grund (Bezirksamt) und es darf nichts daran befestigt werden (AGB, Abschnitt 6b).',
+        'Nein. Der Druck ist ein persönliches Erinnerungsstück an einen Baum aus dem öffentlichen Berliner Baumkataster. Du erhältst kein Eigentum, keine Patenschaft und kein anderes Recht am Baum: Er steht auf öffentlichem Grund (Bezirksamt) und es darf nichts daran befestigt werden (AGB, Abschnitt 6b).',
     },
     {
       id: 'tree-single-sale',
@@ -439,7 +439,7 @@ export function mountDeProductAssistant({
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
-          state.chatError = data.error || 'Gerade nicht verfügbar – schreib Yusuf gern direkt unten.';
+          state.chatError = data.error || 'Gerade nicht verfügbar. Schreib Yusuf gern direkt unten.';
           if (data.needsHuman) state.showContact = true;
         } else {
           state.messages.push({ role: 'assistant', text: data.answer_de, needsHuman: Boolean(data.needs_human) });
