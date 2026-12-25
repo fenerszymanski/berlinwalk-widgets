@@ -17,6 +17,8 @@
 @media(max-width:740px){
   .cart-mode.mobile-cart-checkout{position:relative;padding-bottom:calc(var(--mobile-checkout-height,180px) + 16px)}
   .cart-mode.mobile-cart-checkout .checkout-area{position:fixed;inset:auto 0 0;z-index:20;margin:0;width:auto;background:var(--cream);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);box-shadow:0 -5px 20px #123d1814}
+  /* --bwl: height of the small cookie bar (ad visitors only, consent embed, 24 Dec 2026); it lies at the bottom of the window until it is answered */
+  .cart-mode.mobile-cart-checkout:not(.checkout-at-end) .checkout-area{margin-bottom:var(--bwl,0)}
   .cart-mode.mobile-cart-checkout.checkout-at-end .checkout-area{position:absolute}
   .cart-mode.mobile-cart-checkout .checkout-note{font-size:11px}
   .cart-mode.mobile-cart-checkout .checkout-reason{font-size:12px}
@@ -2849,6 +2851,108 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start]{--ys-start-h:clamp(150px,calc(100svh - 403px),calc(82vw * 4 / 3 + 16px))}
   :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .ys-gallery :is(.ys-stage,.bw-ys-photo-view){height:var(--ys-start-h)}
   :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-start] .ys-gallery .ys-sheet{width:min(82%,calc((var(--ys-start-h) - 16px) * .75))}
+}
+
+/* 24 Dec 2026, the GMX/WEB.DE inbox ad (readers 55+): for ad visitors (utm_source=uim) the first screen asks for the address. [data-ys-ad] is set by street-configurator.js and the loading box until
+   the first spot; the .ys-ad-* and .ys-own markup exists only on their page, so nothing here changes anybody else's. */
+.ys-ad-head,.ys-ad-ex,.ys-ad-price{display:none}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-head{display:block;order:0;margin:0 0 8px;font:700 22px/1.22 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;color:var(--green);text-wrap:balance}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-ex{display:flex;flex-wrap:wrap;gap:6px 8px;order:0;margin:0 0 10px}
+.ys-ad-ex p{align-self:center;margin:0;font-size:16px;line-height:1.35;color:var(--ink)}
+.ys-ad-chip{min-height:44px;margin:0;padding:8px 12px;border:1.5px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font:600 16px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.ys-ad-chip:focus-visible,.ys-own-btn:focus-visible{outline:3px solid var(--yellow,#ffe600);outline-offset:2px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchform>.ys-note{color:var(--ink);min-height:44px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchform>.ys-note:not(.ys-note-hint){font-size:16px;line-height:22px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-price{display:block;order:4;min-height:42px;margin:6px 0 0;font-size:16px;line-height:21px;color:var(--ink);text-wrap:pretty}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-note-hint .ys-note-free{font-size:16px;line-height:22px;white-space:normal}   /* it may wrap: a line that cannot made the whole search form wider than the phone */
+.ys-own{margin:6px 0 0;text-align:center}
+.ys-own[hidden]{display:none}
+.ys-own p{margin:0 0 4px;font-size:14px;line-height:1.35;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-own-btn{width:100%;min-height:48px;margin:0;padding:10px 14px;border:2px solid var(--green);border-radius:6px;background:var(--green);color:var(--cream,#fff);font:600 16px/1.25 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+:host([design2][data-bw-pdp="c"]) .bw-flow .ys-own{padding:0 16px}
+.ys-layout .ys-confirm .ys-confirm-example{font-weight:700;color:#8a2a1c}
+/* The form itself, on every width: headline, box and button, one line, examples (the examples stood before the box on wide screens until 25 Dec 2026). */
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-find{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-search{gap:6px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-search input{min-height:52px;padding:7px 7px;border:2px solid var(--green)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-search .outline{min-height:52px;padding:0 8px;font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--green);border-color:var(--green);color:var(--cream,#fff)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-head{margin-bottom:2px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchform>.ys-note{margin:2px 0 0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchform>.ys-note-hint{min-height:24px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-ex{order:5;margin:2px 0 0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-price{order:5;margin-top:0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-address-list{order:6}
+@media(min-width:900px){:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-ad-price{display:none}}   /* the title with the price stands right above the form there */
+/* One column (phones and upright tablets, up to 899 px): address first. */
+@media(max-width:899px){
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>*,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.bw-right-col>*{order:4}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.bw-right-col{display:contents}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.ys-search-slot,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.bw-right-col>.ys-search-slot{order:0;width:100%;margin:0 0 4px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.gallery{order:1}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.product-title,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.bw-right-col>.product-title{order:2}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.buy-box,:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad]>.bw-right-col>.buy-box{order:3}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-gallery .ys-stage{padding-top:0}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-ad] .ys-searchcount{display:none}   /* its line goes to the print, which has to show above the cookie bar */
+}
+/* Ad visitors after the pick (data-ys-adv holds for the whole visit): the line under the Poster / print file buttons, "shipping included" in the buy bar, and text a reader of 55 can read. */
+:host([design2][data-bw-pdp="c"]) .ys-layout .ys-pair-line{grid-column:1/-1;margin:2px 0 0;font-size:16px;font-weight:400;line-height:22px;text-align:center;color:var(--ink);text-wrap:balance}
+.buy-bar [data-buy-bar-price][data-ship]::after{content:' ' attr(data-ship);font-weight:400;font-size:14px;white-space:nowrap}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair button{font-size:16px;column-gap:5px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-mail-actions>button,[data-ys-quick-format],[data-ys-quick-format] :is(strong,small,span)){font-size:16px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-trust li,.bw-del-row,.bw-del-row span,.bw-del-rescue-btn,.bw-flow-delivery,.ys-quick-delivery,.d2-ship,.d2-ship-title,.ys-legalline,.ys-legalline button,.rw-delivery p,.bw-plain-delivery,.ys-mail-sub,.ys-mail-l,.ys-mail-more summary,.bw-start-line){font-size:15px;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tile{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;color:var(--ink)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .rw-tile svg{flex:0 0 22px;margin:0}
+
+/* 24 Dec 2026: in the phone flow the title with the tax note is out of sight, so the note stands at the add button and in the question before the cart (everybody, all three street products). */
+.bw-flow-tax{display:none}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .bw-flow-tax{display:block;margin:0 0 4px;font:400 12px/1.45 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;text-align:center;color:#4a5548}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .ys-confirm .bw-flow-tax{margin:0}
+
+/* The phone buy bar goes above the small cookie bar of ad visitors (see --bwl at the cart's checkout). */
+.buy-bar{margin-bottom:var(--bwl,0)}
+
+/* The photos large (ad visitors, 24 Dec 2026): the button under the preview, the hint after "Move the spot", and the dialog. */
+.ys-look{margin:0;text-align:center}
+:host([design2][data-bw-pdp="c"]) .bw-flow .ys-look{margin-top:6px}
+.ys-look[hidden]{display:none}
+:host([design2][data-bw-pdp="c"]) .ys-look-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:360px;min-height:44px;margin:0;padding:6px 14px;border:1.5px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font:600 16px/1.25 'Space Grotesk','Space Grotesk Fallback',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+:host([design2][data-bw-pdp="c"]) .bw-flow .ys-look{padding:0 16px}
+.ys-look-hint{margin:6px 0 0;font-size:16px;line-height:22px;font-weight:700;color:var(--green)}
+.ys-look-hint[hidden]{display:none}
+.ys-layout[data-ys-adv] .ys-sheet .ys-photo{cursor:zoom-in}
+.ys-layout[data-ys-adv][data-ys-move] .ys-sheet .ys-photo{cursor:crosshair;outline:3px solid var(--yellow,#ffe600)}
+/* Two columns: the preview column is pinned 81 px from the top and is taller than the window, so the button under the print has to fit beside it. */
+@media(min-width:900px){
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]:not([data-ys-start]) .ys-gallery :is(.ys-stage,.bw-ys-photo-view){max-height:clamp(360px,calc(100vh - 172px),700px)}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv]:not([data-ys-start]) .ys-gallery .ys-sheet{width:min(calc(100% - 40px),calc((clamp(360px,calc(100vh - 172px),700px) - 24px) * .75))}
+}
+.ys-zoom{width:min(calc(100vw - 16px),744px);width:min(calc(100vw - 16px),max(320px,calc((100dvh - 270px) * .94 + 24px)),744px);max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);margin:auto;padding:0;border:0;border-radius:14px;background:var(--cream,#fafaf5);color:var(--ink);overflow:hidden;overscroll-behavior:contain;text-align:left}
+.ys-zoom[open]{display:flex;flex-direction:column}
+.ys-zoom:focus,.ys-zoom:focus-visible{outline:none}
+.ys-zoom::backdrop{background:rgba(20,28,18,.72)}
+.ys-zoom-head{display:flex;align-items:center;gap:8px;padding:6px 6px 4px 12px}
+:host([design2]) .ys-zoom .ys-zoom-head h2{flex:1;min-width:0;margin:0;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+:host([design2]) .ys-zoom .ys-zoom-x{flex:0 0 48px;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;margin:0;padding:0;border:1.5px solid var(--green);border-radius:50%;background:#fff;color:var(--green);cursor:pointer}
+.ys-zoom-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px}
+.ys-zoom figure{margin:0 0 4px}
+.ys-zoom figure[hidden]{display:none}
+.ys-zoom-shot{position:relative;width:100%;aspect-ratio:720/384;overflow:hidden;background:#e4e0d6;container-type:inline-size;--u:calc(100cqw / 1400)}
+.ys-zoom-shot canvas{display:block;width:100%;height:100%}
+.ys-zoom-cross{position:absolute;inset:0;pointer-events:none}
+.ys-zoom-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;font-size:16px;line-height:1.35;text-align:center;color:var(--ink)}
+.ys-zoom-wait[hidden]{display:none}
+.ys-zoom figcaption{margin:2px 0 0;font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
+.ys-zoom-none{margin:0 0 8px;font-size:16px;line-height:1.4}
+.ys-zoom-foot{display:flex;flex-direction:column;gap:6px;padding:6px 12px 10px}
+:host([design2]) .ys-zoom .ys-zoom-foot button{width:100%;min-height:48px;margin:0;font-size:17px;letter-spacing:0;text-transform:none;cursor:pointer}
+:host([design2]) .ys-zoom .ys-zoom-move:not(.primary){border:1.5px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font-weight:600}
+/* A phone held sideways: the two photos and the two buttons sit next to each other. */
+@media(max-height:520px) and (min-width:600px){
+  .ys-zoom{width:min(calc(100vw - 16px),744px)}
+  .ys-zoom-head{padding-top:4px;padding-bottom:2px}
+  .ys-zoom-body{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-content:start;gap:0 8px}
+  .ys-zoom-foot{flex-direction:row;padding-bottom:6px}
 }
 
 /* 19 Dec 2026 (Yusuf: "sepetteki member benefits çubuğunu da düzelt"): the Member benefits bar (embed dd7c685b) sits in the empty cart's 800 px column like the picks under it,

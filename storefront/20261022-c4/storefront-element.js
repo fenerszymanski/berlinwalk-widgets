@@ -80,6 +80,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 24 Dec 2026, the GMX/WEB.DE inbox ad: the address-first first screen for ad visitors (examples, own-address line, counting). The first match wins.
+    if(['design2.js','storefront.css','street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys-ad-first-20261224-v1',base).href;
     // Berlin 1920s hoodies, 30.5 cm print (24 Dec 2026, evening): new pictures and sizes; the first match wins.
     if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-1920s-hoodies-max-20261224-v2',base).href;
     // The letter's small print is one line that opens (24 Dec 2026)
@@ -1478,7 +1480,7 @@
       return button?.dataset.product===this.context.productId;
     }
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {ysKeep.take();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    disconnectedCallback() {ysKeep.take();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -2620,6 +2622,7 @@
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
       this.ysTakeTyped(host);
       this.ysFocusSearch(host);
+      this.ysTakeExample(host);
       if(this.cartRedirect===true)queueMicrotask(()=>{host.querySelectorAll('[data-ys-add],[data-ys-quickadd]').forEach(b=>{b.textContent='Added. Opening your cart…';b.disabled=true;});});
     }
     // Search count line: started as early as the element is on a 1928 or 1979 address (before the page is drawn), once per document. Every answer repaints the lines in the page and in the loading box.
@@ -3178,6 +3181,11 @@
       }
       const box=event.target.closest?.('.skeleton [data-early-ys]');if(!box)return;
       const q=box.querySelector('[data-yb-q]');if(!q)return;const own=event.target===q;
+      // Ad visitors, 24 Dec 2026: an example tapped before the page is ready is remembered and tapped again on the finished page (ysTakeExample); a touched box is remembered for the count.
+      const example=event.type==='click'?event.target.closest?.('[data-yb-example]'):null;
+      if(example){event.preventDefault();ysKeep.stop();ysTyped.path=location.pathname;ysTyped.value='';ysTyped.focus=false;q.value='';q.blur();ysTyped.example={path:location.pathname,index:example.dataset.ybExample};const note=box.querySelector('.ys-note-free');if(note)note.textContent=this.ysMod1928.YS_AD_TEXT[this.campaignGerman()?'de':'en'].loading;return;}
+      if(own&&(event.type==='click'||event.type==='input'||event.type==='keydown'))ysTyped.touched=location.pathname;
+      if(own&&event.type==='input')ysTyped.example=null;   // typed after an example: the typed street wins
       if(own&&event.type==='focusin'){ysTyped.path=location.pathname;ysTyped.focus=true;ysTyped.value=q.value;ysKeep.start(q,this.shadowRoot);}
       else if(own&&event.type==='focusout'){const stolen=event.relatedTarget?.id==='SCROLL_TO_TOP';queueMicrotask(()=>{if(!ysKeep.want||!q.isConnected||this.shadowRoot.activeElement===q||ysKeep.held())return;if(stolen)ysKeep.give(q);else if(!q.getClientRects().length)ysKeep.take();else ysKeep.left();});}   // a box that is drawn again takes the cursor with it
       else if(own&&event.type==='input'){ysTyped.path=location.pathname;ysTyped.value=q.value;}
@@ -3199,6 +3207,13 @@
       if(carry.focus)this.ysFocusUntil=carry.until;
       if(ysKeep.want){ysKeep.watch(this.shadowRoot);clearTimeout(ysKeep.timer);ysKeep.timer=setTimeout(()=>ysKeep.stop(),Math.max(0,carry.until-Date.now()));}
     }
+    ysTakeExample(host) {   // what the loading box of an ad visitor was used for: the touched address box is counted, a tapped example is tapped on the finished page
+      if(!this.revealed)return;
+      if(ysTyped.touched===location.pathname&&this.funnel){ysTyped.touched='';this.funnel.ysStep('focus');}
+      const tapped=ysTyped.example;if(!tapped||tapped.path!==location.pathname)return;
+      const button=host.querySelector(`[data-ys-example="${Number(tapped.index)}"]`);if(!button)return;
+      ysTyped.example=null;if(!this.ys?.lat)button.click();
+    }
     earlyYsHtml(route) {
       if(this.revealed||this.hidden||this.configuredFailure||!this.layer||!this.presentation||!this.ysEarlyModule(route))return '';
       const live=Array.isArray(this.catalogue?.products)&&!!this.model,saved=[this.catalogue,this.model,this.context];let html='';
@@ -3215,6 +3230,7 @@
       const template=document.createElement('template');template.innerHTML=html;
       const host=template.content.querySelector('[data-ys-host]');if(!host)return '';
       host.removeAttribute('data-ys-host');if(kind==='poster'&&route.productId!==YS1979.posterId&&route.productId!==YSHOUSE.posterId){host.setAttribute('data-ys-lean','');host.setAttribute('data-ys-start','');}
+      if(host.hasAttribute('data-ys-lean')&&!/[?&]homes=/.test(location.search)&&this.ysMod1928?.ysAdVisit?.()){host.setAttribute('data-ys-ad','');host.setAttribute('data-ys-adv','');}   // ad visitors: the address-first order, as the finished page
       if(kind==='framed'||kind==='canvas')for(const line of host.querySelectorAll('[data-ys-multi-line]'))line.hidden=true;   // 1 Dec 2026: the multi-print line is for posters and digital files only; the finished page hides it on a mounted format
       const house=!!YSHOUSE.posterId&&route.productId===YSHOUSE.posterId;
       if(house){
@@ -3235,7 +3251,10 @@
         if(searchSlot){const de=this.campaignGerman(),notice=this.ysMod1928?.addressListNoticeHtml?.(de)||'',list=route.productId===YS1979.posterId&&(this.ysMod1979?.placeChipsShown?this.ysMod1979.placeChipsShown(de):!de)?this.ysMod1979?.PLACES_1979:null;   // 30 Nov 2026: the base chips are English only (street-configurator-1979.js placeChipsShown); the box draws exactly what the page draws
           const places=list?`<div class="ys-places" aria-hidden="true"><p class="ys-places-l">${esc(this.ysMod1979.textFor?.(de)?.places||'')}</p><div class="ys-places-row">${list.map(place=>place.chip?`<button type="button" class="ys-place" tabindex="-1">${esc(de&&place.de?place.de:place.name)}</button>`:'').join('')}</div></div>`:'';
           const count=this.ysMod1928?.searchCountHtml?.(YS_COUNT,route.productId===YS1979.posterId?'1979':'1928',de)||'';   // 30 Nov 2026: the finished page puts its search count badge (pill) first in the search form, above the label; the box draws the same markup there (grey pill with shimmer while loading; 1928 reserves it, 1979 does not)
-          const lean=host.hasAttribute('data-ys-lean')?`<label class="ys-label ys-find bw-raw" for="yb-q">${de?'Finde dein Zuhause um 1928':'Find your home in 1928'}</label><div class="ys-search bw-raw"><input id="yb-q" data-yb-q type="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="${de?'z. B. Chamissoplatz':'e.g. Chamissoplatz'}"><button type="button" class="outline" data-yb-go>${de?'Suchen':'Search'}</button></div><p class="ys-note ys-note-hint bw-raw"><span class="ys-note-free">${de?'Die Vorschau ist kostenlos.':'The preview is free.'}</span></p>`:'';   // the page's own form, usable at once (ysEarlyTyping)
+          const ad=host.hasAttribute('data-ys-ad'),adField=ad?this.ysMod1928.ysAdField(de):null;
+          // The ad visitor's price line in the loading box: from the hourly catalogue copy, only when it is usable and no sale price is on it; else the line stays empty with its room kept.
+          const adPrice=id=>{const row=ad&&!/[?&](?:f|size|paper)=/.test(location.search)&&this.catalogSnapshotUsable()?this.catalogSnapshot.products.find(p=>p.productId===id&&p.visible!==false&&p.currency==='EUR'&&p.price===p.discountedPrice):null;return row?.price;};
+          const lean=host.hasAttribute('data-ys-lean')?`<label class="ys-label ys-find bw-raw" for="yb-q">${de?'Finde dein Zuhause um 1928':'Find your home in 1928'}</label>${ad?this.ysMod1928.ysAdTopHtml(de,true,{poster:adPrice(route.productId),digital:adPrice(this.ysMod1928.YS_DIGITAL_ID)}):''}<div class="ys-search bw-raw"><input id="yb-q" data-yb-q type="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="${adField?esc(adField.placeholder):de?'z. B. Chamissoplatz':'e.g. Chamissoplatz'}"><button type="button" class="outline" data-yb-go>${adField?esc(adField.button):de?'Suchen':'Search'}</button></div><p class="ys-note ys-note-hint bw-raw">${ad?this.ysMod1928.ysAdHintHtml(de):`<span class="ys-note-free">${de?'Die Vorschau ist kostenlos.':'The preview is free.'}</span>`}</p>`:'';   // the page's own form, usable at once (ysEarlyTyping)
           searchSlot.innerHTML=lean?`<div class="ys-form ys-searchform">${count}${lean}${notice}</div>`:`<div class="ys-form ys-searchform">${count}<span class="ys-sk ys-sk-search" aria-hidden="true"></span>${notice}${places}</div>`;}
         // Framed and canvas (30 Nov 2026): the finished 1928 page shows the example-room pictures (two squares and a line of text) under the print once the format is chosen; the box reserves them, so a phone does not jump by 260 px.
         if((kind==='framed'||kind==='canvas')&&route.productId!==YS1979.posterId){const visual=host.querySelector('[data-yb-slot="visual"] .ys-visual');if(visual)visual.insertAdjacentHTML('beforeend','<div class="ys-mockups" aria-hidden="true"><p>Example rooms. Your print shows the address you choose.</p><div class="ys-mock-grid"><span class="ys-sk ys-sk-sq"></span><span class="ys-sk ys-sk-sq"></span></div></div>');}
@@ -3680,9 +3699,11 @@
       const root=[...this.shadowRoot.children].find(n=>n.classList?.contains('bw-da-root'));
       if(!root||root.hidden)return;
       let cover=false;
-      if(root.dataset.panelOpen!=='true'&&matchMedia('(max-width:740px)').matches){
+      // Ad visitors (25 Dec 2026): on a desktop too it leaves the add button and the question before the cart free, where it lay on "Das Bild ist leer".
+      const phone=matchMedia('(max-width:740px)').matches,wide=!phone&&this.shadowRoot.querySelector('.surface .ys-layout[data-ys-adv]');
+      if(root.dataset.panelOpen!=='true'&&(phone||wide)){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll('.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t,.ys-layout :is(select,input:not([type=hidden]),textarea,button,summary),.rw-reviews form :is(select,input:not([type=hidden]),textarea,button)')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll(wide?'.surface .ys-layout[data-ys-adv] [data-bw-da-keep-clear]':'.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t,.ys-layout :is(select,input:not([type=hidden]),textarea,button,summary),.rw-reviews form :is(select,input:not([type=hidden]),textarea,button)')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }
@@ -3756,7 +3777,7 @@
       if(!mobile){cart.classList.remove('checkout-at-end');return;}
       const height=Math.ceil(bar.getBoundingClientRect().height);
       if(height>0&&height!==this.cartBarHeight){this.cartBarHeight=height;this.style.setProperty('--mobile-checkout-height',height+'px');}
-      cart.classList.toggle('checkout-at-end',cart.getBoundingClientRect().bottom<=window.innerHeight+1);
+      cart.classList.toggle('checkout-at-end',cart.getBoundingClientRect().bottom<=Math.min(window.innerHeight,this.consentTop())+1);
     }
     // ---- Shorter path to checkout (Yusuf, 20 Nov 2026: "evet önerileri uygula") ----
     // Every Wix delivery option is free (read 20 Nov 2026: 18 options, all 0 €). The 2027 calendar profile has no US region.
@@ -3840,8 +3861,8 @@
           const confirming=target.box.querySelector('[data-ys-confirm="form"]:not([hidden])');
           const choiceInUse=target.choice&&this.shadowRoot.activeElement===target.choice;
           // In the phone flow a button that is only half on the screen (cut by the bottom edge) counts as off screen: the bar shows then, and never next to a whole in-page button.
-          const cutAtBottom=!!view.querySelector('.bw-flow')&&r.bottom>h,underPoster=pinnedBottom>0&&r.bottom<=pinnedBottom+16;   // (a sliver of the button under the pinned poster counts as gone)
-          on=r.height>0&&(r.top>=h||r.bottom<=headerBottom||cutAtBottom||underPoster)&&accordionTop>headerBottom&&end>h&&clearOfDialog&&!confirming&&!choiceInUse;
+          const low=Math.min(h,this.consentTop()),cutAtBottom=!!view.querySelector('.bw-flow')&&r.bottom>low,underPoster=pinnedBottom>0&&r.bottom<=pinnedBottom+16;   // (a sliver of the button under the pinned poster counts as gone)
+          on=r.height>0&&(r.top>=low||r.bottom<=headerBottom||cutAtBottom||underPoster)&&accordionTop>headerBottom&&end>h&&clearOfDialog&&!confirming&&!choiceInUse;
         }else{
           on=r.height>0&&(r.top>h-8||r.bottom<0)&&end>h&&clearOfDialog;
         }
@@ -3852,11 +3873,22 @@
       // ("Black Friday · until Monday 30 Novem…", seen 28 Nov 2026). The bar shows the charged price first, then the sale's name; the full sale line stays at the title.
       const priceNode=view.querySelector('.product-title .price'),sale=priceNode?.querySelector('.gw-prices strong');
       const name=view.querySelector('.product-title h1')?.textContent.trim()||'',price=sale?[sale.textContent.trim(),priceNode.querySelector('.gw-badge')?.textContent.split(' · ')[0].trim()].filter(Boolean).join(' · '):priceNode?.textContent.trim()||'';
+      // Ad visitors (24 Dec 2026): a printed format says next to its price that shipping is in it. Written as an attribute (storefront.css draws it), so the price text itself stays as it is.
+      const shipNode=bar.querySelector('[data-buy-bar-price]'),ship=view.querySelector('.ys-layout[data-ys-adv]')&&!this.ysMod1928?.ysDigital?.(this.ys||{})?this.ysMod1928?.YS_AD_TEXT?.[this.campaignGerman()?'de':'en']?.barShip:'';
+      if(ship)shipNode?.setAttribute('data-ship',ship);else shipNode?.removeAttribute?.('data-ship');
       // Compare with what this code wrote last, not with the node: the German layer rewrites the text and must not be fought on every scroll.
       const set=(key,node,value)=>{if(node&&this.buyBarText[key]!==value){this.buyBarText[key]=value;node.textContent=value;}};
       set('name',bar.querySelector('[data-buy-bar-name]'),name);set('price',bar.querySelector('[data-buy-bar-price]'),price);set('label',bar.querySelector('[data-action="buy-bar"]'),target.label);
       if(bar.hidden){bar.hidden=false;bar.removeAttribute('aria-hidden');}
       this.deAssistantViewport?.();
+    }
+    // Ad visitors (24 Dec 2026): the small cookie bar covers the bottom of the window until it is answered. What lies under it is not on screen for the phone buy bar.
+    // It comes, goes and steps aside without a scroll, so for as long as it is there this looks again twice a second. Everybody else has no such bar.
+    consentTop() {
+      const bar=document.getElementById?.('bw-consent-banner');
+      if(bar?.className!=='bwc-bar'){if(this.consentWatch){clearInterval(this.consentWatch);this.consentWatch=0;}return this.consentLast=Infinity;}
+      if(!this.consentWatch)this.consentWatch=setInterval(()=>{const was=this.consentLast;if(this.consentTop()!==was)this.onCartViewport();},500);
+      return this.consentLast=bar.offsetHeight&&getComputedStyle(bar).visibility!=='hidden'?bar.getBoundingClientRect().top:Infinity;
     }
     buyBarTap() {
       const target=this.buyBarTarget();if(!target)return;

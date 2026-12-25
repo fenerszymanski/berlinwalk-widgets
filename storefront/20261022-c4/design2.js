@@ -2701,8 +2701,15 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child
   for(const el of [tabs,...panels.children,buyBox,q('.ys-search-slot'),q('[data-ys="mail"]'),nocover])el?.setAttribute('data-bw-da-keep-clear','');   // the search field (Change address) and the mail form too
   // 21 Dec 2026 candidate: on plain 1928 the mail step is the first action directly under the preview, before tabs and buy box.
   flow.append(...[addr,stage,nocover,mailBox,tabs,panels,buyBox,found].filter(Boolean));
+  if(mailBox&&layout.hasAttribute('data-ys-adv'))buyBox.after(mailBox);   // ad visitors only (24 Dec 2026): the mail box comes after the buy block, not between the preview and it
+  const ownLine=q('[data-ys="own"]');if(ownLine)stage.after(ownLine);   // ad visitors only: the own-address line right under the pinned print
+  const lookRow=q('[data-ys="look"]');if(lookRow)stage.after(lookRow);   // ad visitors only: "See the photos large" first under the print
   // Keep the original form and its distinct consent choices together. Only 1979 keeps the collapsed opener pill in buyRow.
   const opener=q('[data-ys="mailopen"]'),buyRow=buyBox.querySelector('.buy-row');
+  // The title with the tax note is out of sight in this flow (24 Dec 2026): the note stands above the add button and in the question before the cart.
+  const taxNote=()=>{const p=document.createElement('p');p.className='bw-flow-tax bw-raw';p.textContent=this.d2taxText();return p;};
+  if(buyRow&&!buyRow.previousElementSibling?.classList.contains('bw-flow-tax'))buyRow.before(taxNote());
+  for(const row of flow.querySelectorAll('.ys-confirm-row'))if(!row.nextElementSibling?.classList.contains('bw-flow-tax'))row.after(taxNote());
   if(opener&&buyRow&&this.bwFlowKind?.()==='1928'&&!mailBox){
    opener.classList.add('bw-raw','bw-preview-link');
    opener.textContent=this.campaignGerman()?'Vorschau kostenlos per E-Mail':'Email my free preview';

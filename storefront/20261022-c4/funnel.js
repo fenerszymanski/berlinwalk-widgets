@@ -56,7 +56,7 @@ export function count(step, base) {
     W.fetch(ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer',
       headers: {'content-type': 'text/plain'}, body: JSON.stringify({v: 1, p: path})}).catch(() => {});
     log.counted.push(path);
-    if (adTag && !base.startsWith(AD_BASE) && (AD_STEPS.has(step) ||
+    if (adTag && !base.startsWith(AD_BASE) && (AD_STEPS.has(step) || (uimVisit && UIM_AD_STEPS.has(step)) ||
         (base === '/product-page/your-berlin-tree' && TREE_AD_TAGS.has(adTag) && TREE_AD_STEPS.has(step)))) {
       count(step, AD_BASE + adTag);
     }
@@ -74,6 +74,10 @@ const AD_SOURCES = new Set(['meta', 'facebook', 'instagram', 'newsletter', 'what
 // uim = the GMX / WEB.DE inbox ad (United Internet Media). search / pick (22 Dec 2026): did an ad visitor type a street and tap a result. Once per page load
 // like every step; the typed text never leaves this module (the body is the path only).
 const AD_STEPS = new Set(['add', 'option', 'size-guide', 'checkout', 'search', 'pick']);
+// 24 Dec 2026, the address-first first screen of the GMX / WEB.DE ad: for utm_source=uim only, preview, mailsend and addtap are read next to the ad as well, and the three new steps focus (address
+// box touched or typed into), example and zoom (the photos opened large) exist at all. Every other source is counted exactly as before.
+const UIM_AD_STEPS = new Set(['focus', 'example', 'preview', 'mailsend', 'addtap', 'zoom']);
+const UIM_ONLY_STEPS = new Set(['focus', 'example', 'zoom']);
 // Same-document aggregate mirrors for the three Berlin Tree ads only.
 // The editor cannot supply a tag or any free-form segment.
 const TREE_AD_TAGS = new Set(['tree-de-v6-jahr','tree-de-v6-karte','tree-de-v6-ort']);
@@ -91,6 +95,7 @@ export function adTagOf(search) {
   } catch (e) { return ''; }
 }
 const adTag = adTagOf(W.location?.search);
+const uimVisit = (() => { try { return new URLSearchParams(W.location?.search || '').get('utm_source') === 'uim'; } catch (e) { return false; } })();
 // Called by the storefront element once its data has loaded (never at import, so the privacy rules of count() apply at that moment); once per document and tag.
 export function adLanding() { if (adTag) count('landing', AD_BASE + adTag); }
 function analyticsAllowed() {
@@ -185,6 +190,7 @@ export function calendarStep(step,details={}) {
 // its product id, so the two prints stay apart in every lane. Called with one argument (the 1928 page) nothing changes.
 export function ysStep(step, profile) {
   const path = profile?.path || YS_PATH, id = profile?.posterId || YS_ID;
+  if (UIM_ONLY_STEPS.has(step) && !uimVisit) return;
   count(step, path);
   // Only the two internal 1979 placements, tagged on this page load. Never carry the spot.
   if ((adTag==='west1979' || adTag==='west1979tool') && path.includes('west-berlin-street-in-1979-') &&
