@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin TV Tower, turn it around | Walk of Berlin</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="whole/000.webp" type="image/webp">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#FAFAF5;--ink:#212121;--green:#1B5E20;--line:rgba(27,94,32,.22);--chip:rgba(255,255,255,.86)}
+[data-bg=white]{--bg:#fff}[data-bg=none]{--bg:transparent}[data-bg=green]{--bg:#1B5E20;--line:rgba(255,255,255,.3)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 "Space Grotesk",system-ui,sans-serif}
+.stage{position:relative;width:100%;aspect-ratio:9/10;max-width:620px;margin:0 auto;overflow:hidden;border-radius:14px;background:#cfdfe9;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage>img{object-fit:cover}
+.stage>canvas{opacity:0}
+.live>canvas{opacity:1}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.live .bar{opacity:1;pointer-events:auto}
+.views{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+button{font:inherit;color:var(--green);background:none;border:0;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(27,94,32,.08)}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+button:focus-visible{outline:3px solid #FFE600;outline-offset:1px;box-shadow:0 0 0 1px var(--green)}
+.icon{width:44px;padding:0;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line)}
+.icon:hover{background:#eef3e9}
+.icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.info{position:absolute;top:12px;right:12px;opacity:0;pointer-events:none;transition:opacity .4s}
+.live .info,.still .info{opacity:1;pointer-events:auto}
+.note{position:absolute;top:64px;right:12px;width:min(310px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:400;font-size:14px;cursor:auto;user-select:text;-webkit-user-select:text}
+.note a{color:var(--green)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.wait{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--green);transition:width .2s,opacity .5s}
+.live .wait{opacity:0}
+[hidden]{display:none!important}
+@media(max-width:620px){.stage{aspect-ratio:1/1.36}.bar{left:8px;right:8px;gap:6px}button{padding:0 12px;font-size:14px}}
+@media(max-width:380px){button{padding:0 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="turning picture">
+  <img id="poster" src="whole/000.webp" width="1360" height="1512" alt="">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="wait" id="wait"></div>
+  <div class="bar"><div class="views" id="views"></div></div>
+  <button class="icon info" id="info" type="button" aria-expanded="false" aria-controls="note"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 8.4v4M9 5.6v.1"/></svg></button>
+  <div class="note" id="note" hidden></div>
+</div>
+<script type="module">
+// A turning view made of pictures: 180 per view, one every 2 degrees, each seen from a person standing in the street.
+const q = new URLSearchParams(location.search), de = q.get('lang') === 'de', $ = (i) => document.getElementById(i), stage = $('stage'), N = 180, STEP = 360 / N, VIEWS = ['whole', 'sphere', 'foot'];
+document.documentElement.lang = de ? 'de' : 'en';
+if (['white', 'none', 'green'].includes(q.get('bg'))) document.documentElement.dataset.bg = q.get('bg');
+const T = de ? { label: 'Der Berliner Fernsehturm zum Drehen. Seitlich ziehen oder die Pfeiltasten benutzen.', alt: 'Modell des Berliner Fernsehturms mit Kugel, rot-weißer Antenne und den Gebäuden am Fuß, von der Straße aus gesehen', views: ['Ganzer Turm', 'Kugel', 'Turmfuß'], info: 'Über dieses Modell', note: ['Mein eigenes Modell nach veröffentlichten Maßen und Fotos, von der Straße aus gesehen. Kleine Teile sind vereinfacht. Kein offizielles Modell, keine Verbindung zum Betreiber des Turms.', 'Architektur: Hermann Henselmann, Jörg Streitparth, Fritz Dieter, Günter Franke, Werner Ahrendt und andere. Gebäude am Fuß: Walter Herzog, Heinz Aust, Rolf Heider.', 'Grundriss der Gebäude am Fuß: © ', 'OpenStreetMap-Mitwirkende'] }
+  : { label: 'The Berlin TV Tower, ready to turn. Drag sideways or use the arrow keys.', alt: 'Model of the Berlin TV Tower with its sphere, red and white antenna and the buildings at its foot, seen from the street', views: ['Whole tower', 'Sphere', 'Foot'], info: 'About this model', note: ['My own model, made from published measurements and photographs and seen from the street. Small parts are simplified. It is not an official model, and I have no connection to the tower\u2019s operator.', 'Architecture: Hermann Henselmann, Jörg Streitparth, Fritz Dieter, Günter Franke, Werner Ahrendt and others. Buildings at the foot: Walter Herzog, Heinz Aust, Rolf Heider.', 'Ground plan of the buildings at the foot: © ', 'OpenStreetMap contributors'] };
+stage.setAttribute('aria-label', T.label); $('poster').alt = T.alt; $('info').ariaLabel = T.info;
+const para = (...c) => { const p = document.createElement('p'); p.append(...c); return p; };
+$('note').replaceChildren(para(T.note[0]), para(T.note[1]), para(T.note[2], Object.assign(document.createElement('a'), { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener', textContent: T.note[3] })));
+const toggle = (on) => { $('note').hidden = !on; $('info').setAttribute('aria-expanded', on); };
+$('info').onclick = () => toggle($('note').hidden); stage.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+$('note').addEventListener('pointerdown', (e) => e.stopPropagation());
+// same message the other widgets send, so the parent page can size the frame; depends on the width only, plus 12 px of air before the text below
+if (parent !== window && q.get('resize') !== 'none') { let last = 0; new ResizeObserver(() => { const h = Math.ceil(stage.getBoundingClientRect().height) + 12; if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: 'bw-resize', height: h }, '*'); } }).observe(stage); }
+
+// ---- pictures: nearest first, never more than six at a time, and the full circle only once somebody turns the tower ----
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, thrifty = !!navigator.connection?.saveData, mod = (k) => ((k % N) + N) % N;
+const set = VIEWS.map((name) => ({ name, img: new Array(N), asked: new Uint8Array(N), tries: new Uint8Array(N), full: false })); let view = Math.max(0, VIEWS.indexOf(q.get('view'))), pos = 0, goal = 0, busy = 0, seen = false, touched = false, dirty = true, running = false;
+const want = () => { const s = set[view], c = Math.round(pos), out = []; const reach = s.full ? N / 2 : thrifty ? 0 : 8; if (s.full) for (const g of [15, 5]) for (let k = 0; k < N; k += g) if (!s.asked[k]) return k; for (let d = 0; d <= reach; d++) for (const k of [mod(c + d), mod(c - d)]) if (!s.asked[k]) return k; return -1; };
+const pump = () => { while (seen && busy < 6) { const k = want(); if (k < 0) return; const s = set[view], im = new Image(); s.asked[k] = 1; busy++; im.decoding = 'async'; im.src = `${s.name}/${String(k).padStart(3, '0')}.webp`;
+  im.decode().then(() => { s.img[k] = im; if (s === set[view]) { wake(); if (!stage.classList.contains('live') || $('wait').dataset.on) ready(); } }, () => { if (++s.tries[k] < 3) setTimeout(() => { s.asked[k] = 0; pump(); }, 1500 * s.tries[k]); }).finally(() => { busy--; pump(); }); } };
+const ready = () => { const s = set[view], near = s.img[Math.round(mod(pos)) % N]; if (near) { stage.classList.add('live'); $('wait').style.opacity = 0; delete $('wait').dataset.on; } };
+const pick = (k) => { const s = set[view]; for (let d = 0; d <= N / 2; d++) { const a = s.img[mod(k + d)] || s.img[mod(k - d)]; if (a) return a; } return null; };
+
+// ---- drawing: two neighbours are mixed while it moves, one sharp picture when it rests ----
+const cv = $('c'), x = cv.getContext('2d'); let W = 0, H = 0, last = 0, drawn = '';
+const put = (im, alpha) => { const f = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * f, h = im.naturalHeight * f; x.globalAlpha = alpha; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); };
+const draw = () => { const k = Math.floor(pos + 1e-4), f = Math.max(0, pos - k), s = set[view], a = s.img[mod(k)], b = s.img[mod(k + 1)]; const A = a || pick(k); if (!A) return; put(A, 1); if (a && b && f > 0.02) put(b, f); drawn = `${view}:${mod(k)}`; };
+const frame = (now) => { const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; const gap = goal - pos;
+  if (Math.abs(gap) > 0.02) { pos += calm ? gap : gap * (1 - Math.exp(-dt * 9)); dirty = true; } else if (pos !== goal) { pos = goal; dirty = true; } if (pos === goal && (goal >= N || goal < 0)) pos = goal = mod(goal); if (dirty) { dirty = false; draw(); pump(); }
+  if (seen && (pos !== goal || P.size)) requestAnimationFrame(frame); else { running = false; last = 0; } };
+const wake = () => { dirty = true; if (!running && seen) { running = true; requestAnimationFrame(frame); } };
+const settle = () => { goal = Math.round(goal); wake(); };
+const turn = (deg) => { touched = true; if (!set[view].full) { set[view].full = true; } goal += deg / STEP; wake(); pump(); };
+
+// ---- view buttons ----
+const btn = T.views.map((l, i) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: l }); b.onclick = () => go(i); $('views').append(b); return b; });
+const mark = () => btn.forEach((b, i) => b.setAttribute('aria-pressed', i === view));
+const go = (i) => { touched = true; view = i; pos = goal = mod(Math.round(goal)); mark(); const w = $('wait'); if (!set[i].img[pos]) { w.dataset.on = 1; w.style.opacity = 1; w.style.width = '70%'; } wake(); pump(); };
+mark();
+
+// ---- pointer: sideways drag turns, vertical swipes stay with the page on touch screens ----
+const P = new Map();
+stage.addEventListener('pointerdown', (e) => { if (e.target.closest('button,.note') || e.button) return; P.set(e.pointerId, e.clientX); if (e.pointerType === 'mouse') stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
+stage.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId) || P.size > 1) return; const dx = e.clientX - P.get(e.pointerId); P.set(e.pointerId, e.clientX); if (dx) turn(-dx * 0.32); });
+const up = (e) => { if (!P.delete(e.pointerId)) return; if (!P.size) { stage.classList.remove('drag'); settle(); } };
+for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) stage.addEventListener(k, up);
+stage.addEventListener('keydown', (e) => { if (e.target !== stage) return; const k = { ArrowLeft: () => turn(8), ArrowRight: () => turn(-8), Home: () => { go(0); goal = pos > N / 2 ? N : 0; } }[e.key]; if (k) { e.preventDefault(); k(); settle(); } });
+
+// ---- size and visibility ----
+const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = Math.round(stage.clientWidth * r); H = Math.round(stage.clientHeight * r); if (!W || !H) return; cv.width = W; cv.height = H; x.imageSmoothingQuality = 'high'; draw(); };
+size(); new ResizeObserver(size).observe(stage);
+let greeted = false; // a short turn on first sight shows that the picture can be moved
+const greet = () => { if (greeted || calm || thrifty || touched || view) return; greeted = true; let n = 0; const go1 = () => { if (touched) return; if (set[0].img.filter(Boolean).length < 15 && n++ < 60) return setTimeout(go1, 120); goal = 7; wake(); setTimeout(() => { if (!touched) { goal = 0; wake(); } }, 1300); }; go1(); };
+new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; if (seen) { pump(); wake(); } if (e.at(-1).intersectionRatio > 0.55) greet(); }, { rootMargin: '150px', threshold: [0, 0.6] }).observe(stage);
+window.__tower = { get state() { return { view, pos, goal, drawn, touched, loaded: set.map((s) => s.img.filter(Boolean).length) }; } };
+</script>
+</body>
+</html>
