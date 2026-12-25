@@ -201,7 +201,7 @@ export const HOME_THEMES=[
     'ed-print-14-strandbad-wannsee tote-tempelhofer-feld shirt-mueggelsee-kayak-classic mug-landwehrkanal berlin-tree-poster baby-tee-mauerpark',
     `tempelhof tempelhof-wind-club tempelhofer-feld tempelhofer-feld-gegenwind tempelhofer-feld-kites tiergarten
     tiergarten-young-trees grunewald teufelsberg landwehrkanal landwehrkanal-feierabend feierabend-am-kanal
-    sommerabend-am-kanal wannsee wannsee-sailing strandbad-wannsee rummelsburger-bucht rummelsburg-heron pfaueninsel
+    sommerabend-am-kanal paul-lincke-ufer-winter-night wannsee wannsee-sailing strandbad-wannsee rummelsburger-bucht rummelsburg-heron pfaueninsel
     havel-kingfisher havel-sunset tegeler-see mueggelsee-kayak mueggelsee-pier mueggelturm berlin-spree spree-art-deco
     britzer-garten-map humboldthain gaerten-der-welt mauerpark mauerpark-seite-b rundlauf-im-park maerchenbrunnen
     lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh
@@ -227,7 +227,7 @@ export const HOME_THEMES=[
     berlin-2027-printable-calendar berlin-landmarks-set-of-5 berlin-icons-set-of-3 berlin-east-west berliner-mauer
     berliner-mauer-cyclist east-side-gallery checkpoint-charlie ghost-stations berlin-tram-map berlin-colln-1652
     berlin-colln-1652-bauhaus muehlendamm-mills-map glienicker-bruecke-birds-eye palast-der-republik red-castle-alexanderplatz schlossplatz-three-layers
-    brandenburg-gate brandenburger-tor brandenburger-tor-berlin brandenburg-gate-christmas-night-pastel brandenburg-gate-christmas-watercolour berlin-368-m fernsehturm fernsehturm-sleigh tv-tower
+    brandenburg-gate brandenburger-tor brandenburger-tor-berlin brandenburg-gate-christmas-night-pastel brandenburg-gate-christmas-watercolour berlin-368-m fernsehturm fernsehturm-sleigh tv-tower funkturm-art-deco
     oberbaumbruecke reichstag siegessaeule berliner-dom rotes-rathaus schloss-charlottenburg gedaechtniskirche
     world-clock berlin-uhr wasserturm museumsinsel neues-museum bode-museum haus-der-kulturen-der-welt neue-nationalgalerie
     philharmonie haus-des-lehrers olympiastadion gendarmenmarkt-winter-konzerthaus neptunbrunnen-on-ice marienkirche-cargo-bike

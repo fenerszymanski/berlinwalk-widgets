@@ -29850,5 +29850,51 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-funkturm-art-deco",
+    "name": "Funkturm Art Deco Printable Poster",
+    "place": "Funkturm · Westend, since 1926",
+    "image": "funkturm-art-deco-fullart.jpg",
+    "alt": "Art Deco style night poster of the Funkturm in Berlin: a slender gold lattice tower with a boxy restaurant deck and a small platform near the top, a dark blue sky with gold rays and stars, a flat-roofed building and dark trees at its foot, the motorway as curved ribbons of gold and red light, and the FUNKTURM, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The tower, the motorway, the building and the sky are my own interpretation in the style of a 1920s Art Deco poster. It is not to scale and not an exact view.</p><p>Place facts: <a href=\"https://www.messe-berlin.de/de/veranstalter/locations/funkturm\">Messe Berlin, Funkturm (German)</a>; <a href=\"https://www.berlin.de/ba-charlottenburg-wilmersdorf/ueber-den-bezirk/bauwerke/tuerme/artikel.1127800.php\">District office Charlottenburg-Wilmersdorf, Funkturm (German)</a>; <a href=\"https://de.wikipedia.org/wiki/Berliner_Funkturm\">Wikipedia, Berliner Funkturm (German)</a>; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "funkturm-art-deco-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "funkturm-art-deco-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "6b53b4bb-9691-4557-b8bc-f072cf2a1de0"
+  },
+  {
+    "id": "dl-paul-lincke-ufer-winter-night",
+    "name": "Paul-Lincke-Ufer Winter Night Printable Poster",
+    "place": "Paul-Lincke-Ufer · Warm windows on the canal",
+    "image": "paul-lincke-ufer-winter-night-fullart.jpg",
+    "alt": "Night poster of Paul-Lincke-Ufer in Berlin-Kreuzberg: a row of old five-storey houses with warm yellow windows along the Landwehrkanal, bare trees, a lit street lamp and a railing on the stone quay, the windows mirrored in the dark water, one white swan, and the PAUL-LINCKE-UFER, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The houses, the trees, the lamp and the water are my own interpretation of the street. It does not show an exact row of houses and it is not an exact view.</p><p>Place facts: <a href=\"https://berlin.kauperts.de/strassen/paul-lincke-ufer-10999-berlin/\">Kauperts street directory, Paul-Lincke-Ufer (German)</a>; <a href=\"https://de.wikipedia.org/wiki/Paul-Lincke-Ufer\">Wikipedia, Paul-Lincke-Ufer (German)</a>; <a href=\"https://de.wikipedia.org/wiki/Paul_Lincke\">Wikipedia, Paul Lincke (German)</a>; <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09031221\">Berlin monument database, Paul-Lincke-Ufer 42/43 (German)</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "paul-lincke-ufer-winter-night-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "paul-lincke-ufer-winter-night-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "39462762-3598-4449-b8f1-17b3fdee6f5b"
   }
 ]
