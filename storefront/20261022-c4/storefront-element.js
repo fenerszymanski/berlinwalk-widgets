@@ -532,11 +532,15 @@
   const textMoney = value => {const raw=value?.amount;return raw!==undefined&&raw!==null&&raw!==''&&Number.isFinite(Number(raw))?money('EUR',raw):(value?.formattedAmount||'Not confirmed');};
   const nativeImage = value => {if(typeof value!=='string')return '#';const match=/^wix:image:\/\/v1\/([^/#?]+)(?:\/|#|\?|$)/.exec(value);if(match&&/^[a-zA-Z0-9_.~%-]+$/.test(match[1]))return 'https://static.wixstatic.com/media/'+match[1];return url(value);};
   const json = value => {try{return JSON.parse(value || 'null');}catch{return null;}};
-  // Native-widget guard release. The site-wide head snippet (wix/head-native-guard.html) hides the original Wix Stores widgets from first paint; this class lets them show again. Called only on terminal fallback paths: the bridge reports the native store restored or not collapsible, the visitor opens the original cart, the bridge times out, or the element's own files fail to load. A transient fail() alone does not release it.
+  // Wix's own shop pages are hidden for good on every store page (25 Dec 2026, Yusuf, after a slow line showed him Wix's design: "Bu Wix'in tasarımına düşmemesi lazım").
+  // Until then three timers (12 s in the head guard, 20 to 60 s here) and every load error opened them. Now a slow or lost file, a late Wix start and a lost answer only mean waiting:
+  // the loading box stays, the files and the catalogue are asked for again (retryLoad, start, askAgain), and stall() shows a small note with a "Try again" button.
+  // This class is set in one place only: the visitor taps "Open the original cart" on the cart page (action native-fallback).
   // Own catalogue copy (data/catalog-snapshot.json, refreshed hourly by the Mac mini). Older than this, the loading view goes back to grey price bars.
   const CATALOG_SNAPSHOT_MAX_AGE = 36*3600000;
   const BRIDGE_RESEND_MS = Object.freeze([500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8500, 10500, 13000, 16000]);
   const ACK_RESCUE_MS = 2000;   // 1 Dec 2026: how long a page with a proven lost bridge answer waits for render-state before it shows the store anyway (noteLostAnswer)
+  const ACK_LIMIT_MS = 6000;   // 25 Dec 2026: longest wait for the answer to shop-render-ready (sendRenderReady)
   // Early product view (19 Nov 2026): what the visitor chose survives Wix swapping the server-rendered copy of this element for a new one.
   let earlyCarry = null;
   const releaseNative = () => {try{document.documentElement.classList.add('bw-shop-native');}catch{}};
@@ -1231,6 +1235,7 @@
   // reader (takeEarly). Files the box needs (categories, presentation, bindings, external products) keep readStoreJson's three attempts (the early read gets 9 s before the second attempt starts, so a slow line is not made to download the file twice); the optional ones (campaign configs, price and catalogue copy,
   // sized pictures) are not aborted at 2.5 s any more (that left the plain box or the picture originals on a slow line): the box waits for them as long as the files the box needs cannot be there
   // yet (10 s after the page started, 2.5 s at least) and, when one comes later, the next render and the 1 s campaign timer pick it up (adoptLateData).
+  const moduleReads = {};
   const earlyStart = {}, lateOptional = {};
   const takeEarly = href => {const hit = earlyStart[href]; delete earlyStart[href]; return hit;};
   const startupHref = path => asset(path);
@@ -1261,24 +1266,97 @@
     for (const path of ['data/price-snapshot-202611.json', 'data/catalog-snapshot.json']) if(!novemberOver||path==='data/catalog-snapshot.json')startEarly(asset(path), undefined, 25000);
     if (!legacyGiftPresentation()) startEarly(SIZED_MEDIA_HREF, undefined, 25000);
   } catch {}
-  async function importStoreModule(href) {
-    try {
-      return await import(href);
-    } catch (error) {
-      if (!(error instanceof TypeError)) throw error;
-      // Browsers can keep a failed module fetch under its original URL for this document.
-      const retry = new URL(href);
-      retry.searchParams.set('startup-retry','1');
-      return import(retry.href);
-    }
+  // 25 Dec 2026: two losses cannot be made good on the same page, so the page is loaded again. 'files': a file that one of the store's modules imports was lost (the browser keeps
+  // that failure until the page is left). 'bridge': Wix asks for its own page code once; when that file was lost, no answer will ever come.
+  // Three times at most per page and visit (at once, then 10 and 30 s after the page started) and only when the line carries files again. 'bridge' waits until 15 s after the page
+  // had loaded (2 minutes if it never finishes) and never takes the page away from a visitor who has tapped or typed (the note's button stays).
+  // 'page': Wix threw the whole page away and shows its own error page (watchLostPage).
+  let reloadTimer = 0, reloadKind = '';
+  function reloadPage(kind, pause = 1000) {
+    if (kind === 'bridge' && reloadKind === 'files') return;
+    reloadKind = kind; clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(async () => {
+      const host = document.querySelector('bw-storefront'), page = performance.getEntriesByType('navigation')[0] || {}, key = 'wob-store-reload:' + location.pathname;
+      const back = () => kind === 'page' && (!STORE_PATH.test(location.pathname) || document.querySelector('bw-storefront'));   // the visitor left, or Wix brought the store back
+      if (page.responseStatus === 404 || back()) return;
+      if (kind !== 'page') {
+        if (!host) {if (performance.now() < 60000) reloadPage(kind); return;}
+        if (host.revealed || host.hidden || host.configuredFailure) return;
+      }
+      if (kind === 'bridge') {
+        if (page.loadEventEnd ? performance.now() - page.loadEventEnd < 15000 : performance.now() < 120000) {reloadPage(kind); return;}   // one hanging request keeps a page from ever finishing
+        if (navigator.userActivation?.hasBeenActive !== false || host.earlyAdd) return;
+      } else if (kind === 'files' && host.layer && navigator.userActivation?.hasBeenActive) return;   // the page is drawn and somebody is using it; only a part of it is missing
+      let count = 3;
+      try {count = Number(sessionStorage.getItem(key)) || 0;} catch {}
+      if (count >= 3) return;
+      if (performance.now() < [0, 10000, 30000][count]) {reloadPage(kind); return;}
+      const reachable = await fetch(asset('store-data.js'), {cache: 'reload', signal: AbortSignal.timeout(8000)}).then(r => r.ok).catch(() => false);
+      if (!reachable) {reloadPage(kind, 5000); return;}
+      if (document.querySelector('bw-storefront')?.revealed || back()) return;
+      // Safari does not ask again for a lost inner file even after a reload: from now on this visit takes every store file from the mirror (the guard reads the note), so each has a fresh address.
+      try {sessionStorage.setItem(key, String(count + 1)); if (kind === 'files') sessionStorage.setItem('wob-store-mirror', '1');} catch {return;}
+      (host || BWStorefront.prototype).countStep?.('slow-reload');
+      setTimeout(() => location.reload(), 400);
+    }, pause);
+  }
+  // When one of Wix's own first requests is lost (its access token, its page list), Wix removes everything and shows "Page not found" or "we're fixing something here" on an address that is
+  // fine. The store then covers that page with its own loading screen at once and loads the page again. Wix's change of copies at its start brings a new element right away and is not touched.
+  const STORE_PATH = /^(?:\/de)?\/(?:(?:category|product-page)\/|(?:cart-page|1928)(?:\/|$))/;
+  let lostTimer = 0;
+  function coverPage(on) {
+    const id = 'wob-store-cover', shown = document.getElementById(id);
+    if (!on) {shown?.remove(); return;}
+    if (shown || !document.body) return;
+    const de = /^\/de(?:\/|$)/.test(location.pathname), box = document.createElement('div'), name = document.createElement('div'), text = document.createElement('div'), button = document.createElement('button');
+    box.id = id; box.style.cssText = 'position:fixed;inset:0;z-index:2147482000;overflow:auto;padding:28px 5%;background:#fafaf5;color:#123d18;font:600 16px/1.5 system-ui,sans-serif';
+    name.textContent = 'Walk of Berlin'; name.style.cssText = 'font:600 24px/1.2 Georgia,serif;margin-bottom:36px';
+    text.textContent = de ? 'Der Shop wird geladen' : 'Loading the store'; text.setAttribute('role', 'status');
+    button.type = 'button'; button.textContent = de ? 'Erneut versuchen' : 'Try again'; button.style.cssText = 'margin:14px 0 0;min-height:44px;padding:0 19px;background:#ffe500;color:#072f1e;border:0;border-radius:6px;font:inherit;cursor:pointer';
+    button.addEventListener('click', () => location.reload());
+    box.append(name, text, button); document.body.append(box);
+  }
+  function watchLostPage() {
+    clearInterval(lostTimer); let ticks = 0;
+    lostTimer = setInterval(() => {
+      if (!STORE_PATH.test(location.pathname) || document.querySelector('bw-storefront')) {clearInterval(lostTimer); coverPage(false); return;}
+      ticks++;
+      if (ticks === 2) coverPage(true);
+      if (ticks === 8) reloadPage('page');
+    }, 250);
+  }
+  async function importStoreModule(href, tries = Infinity) {
+    // 25 Dec 2026: a file the store cannot open without is asked for until it is there: at once a second time, then with growing pauses (1, 2, 4 ... 60 s). Optional files give the number of tries.
+    // One read per address: a module that came under a retry address is not loaded a second time when load() starts over.
+    // A request can also hang without any answer. After 25 s (then 50, 75 ...) the file is asked for once more, and whichever copy comes first is used.
+    const asked = [], never = () => new Promise(() => {});
+    const read = async () => {
+      for (let round = 0;; round++) {
+        let silence;
+        try {
+          // Browsers can keep a failed module fetch under its original URL for this document.
+          const at = new URL(href);
+          if (round) at.searchParams.set('startup-retry', String(round));
+          const earlier = asked.map(copy => copy.catch(never)), copy = (async () => await import(round ? at.href : href))();
+          asked.push(copy);
+          return await Promise.race([copy, ...earlier, new Promise((_, no) => {silence = setTimeout(() => no(new TypeError('no answer')), 25000 * (round + 1));})]);
+        } catch (error) {
+          if (tries > 5 && error.message !== 'no answer' && (round === 2 || !(error instanceof TypeError))) reloadPage('files');
+          if (!(error instanceof TypeError) || round + 1 >= tries) throw error;
+          if (round) await new Promise(resolve => setTimeout(resolve, Math.min(1000 * 2 ** (round - 1), 60000)));
+        } finally {clearTimeout(silence);}
+      }
+    };
+    moduleReads[href] = moduleReads[href] || read().catch(error => {delete moduleReads[href]; throw error;});
+    return moduleReads[href];
   }
   const dataTools = importStoreModule(new URL('store-data.js',base).href);
   const getResources = dataTools.then(({shareSuccessful,readStoreJson}) => shareSuccessful(() => Promise.all([
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
-    importStoreModule(asset('funnel.js')).then(m=>{importStoreModule(asset('campaign-session.js')).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
+    importStoreModule(asset('funnel.js'),2).then(m=>{importStoreModule(asset('campaign-session.js'),2).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
     importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v6',base).href),
-    importStoreModule(asset('gift.js')).catch(()=>null),
+    importStoreModule(asset('gift.js'),2).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
     novemberOver?null:optionalJson('gift',asset('data/gift-week-202611.json'),{cache:'no-store'}),
@@ -1286,10 +1364,10 @@
     novemberOver?null:optionalJson('price',asset('data/price-snapshot-202611.json')),
     // 18 Nov 2026 (Yusuf: "Bunu yapalım evet"): prices from our own catalogue copy while the Velo bridge is still silent (~7-8 s on phones). The live catalogue takes precedence. See listingRow for missing variant detail.
     optionalJson('catalog',asset('data/catalog-snapshot.json')),
-    (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js')).catch(()=>null):Promise.resolve(null)),
-    design2Enabled?importStoreModule(asset('design2.js')).catch(()=>null):Promise.resolve(null),   // a failed design 2 load falls back to the current store
+    (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js'),6).catch(()=>null):Promise.resolve(null)),
+    design2Enabled?importStoreModule(asset('design2.js'),6).catch(()=>null):Promise.resolve(null),   // only after six lost tries (about 30 s) does the store open in the previous design
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v6',base).href).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v6',base).href,6).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});
@@ -1488,8 +1566,8 @@
       const button=this.shadowRoot?.querySelector('.skeleton:not([hidden]) [data-early] .buy-box [data-action="early-add"]');
       return button?.dataset.product===this.context.productId;
     }
-    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;if(!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor())releaseNative();this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {ysKeep.take();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
+    disconnectedCallback() {ysKeep.take();watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -1507,13 +1585,15 @@
       if(name==='shop-cart-response')this.receive(json(value));
       if(name==='shop-bridge-ready')this.start();
     }
-    // 30 Nov 2026 (all-pages2 start, point C): a slow or lost data read (readStoreJson marks it `transient`) no longer ends the store at once. Until now the third aborted read of presentation.json
-    // released Wix's own grid and hid the store after about 26 s (measured at 4 Mbit/s behind a jammed line). Now the load starts over a moment later while the watchdog (20 s, up to 60 s while Wix is still
-    // starting) has not given up; the watchdog stays the only way out. A 4xx answer or text that is not JSON is not transient and still fails at once.
+    // 30 Nov 2026 (all-pages2 start, point C): a slow or lost data read (readStoreJson marks it `transient`) no longer ends the store at once: the load starts over a moment later.
+    // 25 Dec 2026: there is no end to it any more while the files are not there (3 s apart, after twelve tries 15 s; a 4xx answer or broken text 5 to 30 s apart, a release may be on its way).
+    // The pages with their own failure screen (configured digital files, Your Berlin Tree) keep the old limits. An error after the files arrived is a defect, not a slow line: fail().
     retryLoad(error,mount) {
-      if(!error?.transient||this.watchdogFired||this.revealed||this.hidden||(this.loadRetries||0)>=12)return false;
-      this.loadRetries=(this.loadRetries||0)+1;clearTimeout(this.loadRetryTimer);
-      this.loadRetryTimer=setTimeout(()=>{if(this.isConnected&&mount===this.mount&&!this.hidden&&!this.watchdogFired)this.load(mount);},Math.min(1000*this.loadRetries,3000));
+      if(this.revealed||this.hidden)return false;
+      const ownScreen=!!(this.isConfiguredDigitalRoute?.()||this.needsTreeEditor?.()),tries=this.loadRetries||0;
+      if(ownScreen?!error?.transient||this.watchdogFired||tries>=12:!error?.transient&&!!this.layer)return false;
+      this.loadRetries=tries+1;clearTimeout(this.loadRetryTimer);
+      this.loadRetryTimer=setTimeout(()=>{if(this.isConnected&&mount===this.mount&&!this.hidden&&!(ownScreen&&this.watchdogFired))this.load(mount);},error?.transient?(tries<12?Math.min(1000*this.loadRetries,3000):15000):Math.min(5000*this.loadRetries,30000));
       return true;
     }
     // Optional files that were still on their way when the box was first drawn (optionalJson): when one arrives, it is taken over here; the 1 s campaign timer and the next render show it.
@@ -1547,7 +1627,7 @@
         if(this.catalogue)this.buildModel();if(!this.model)this.render();await this.start();
       }catch(error){if(!this.isConnected || mount !== this.mount)return;if(this.retryLoad(error,mount))return;
         if(this.needsTreeEditor())return this.fail(error.message);
-        if(!this.layer&&!this.isConfiguredDigitalRoute())releaseNative();this.fail(error.message);}
+        this.fail(error.message);}
     }
     async loadTree() {
       if(!treePath.test(location.pathname))return;
@@ -1666,11 +1746,11 @@
       this.started=true;
       const reads=await Promise.allSettled([this.request('catalog'),this.readInitialCart(mount)]);
       if(!this.isConnected || mount !== this.mount)return;
-      // 19 Nov 2026: while the watchdog still waits for a slow Wix start (see slowStartGrace), an unanswered first catalogue read is asked again; the watchdog stays the only way out to Wix's own page.
-      if(reads[0].status==='rejected'&&reads[0].reason?.message==='UPDATE_NOT_CONFIRMED'&&this.isConnected&&!this.revealed&&!this.hidden&&!this.watchdogFired&&(globalThis.performance?.now?.()||0)-(this.connectedAt||0)<62000){this.started=false;return this.start();}
+      // 19 Nov 2026: while the watchdog still waits for a slow Wix start (see slowStartGrace), an unanswered first catalogue read is asked again. 25 Dec 2026: for as long as the page is open (pages with their own failure screen: up to 62 s).
+      if(reads[0].status==='rejected'&&reads[0].reason?.message==='UPDATE_NOT_CONFIRMED'&&!this.catalogue&&this.isConnected&&!this.revealed&&!this.hidden&&(!(this.isConfiguredDigitalRoute()||this.needsTreeEditor())||!this.watchdogFired&&(globalThis.performance?.now?.()||0)-(this.connectedAt||0)<62000)){this.started=false;return this.start();}
       // 1 Dec 2026: a catalogue read whose answer was lost (UPDATE_NOT_CONFIRMED) no longer ends a store that already has the catalogue (it also comes as its own attribute).
       for(let index=0;index<reads.length;index++)if(reads[index].status==='rejected'&&index===0&&!(this.catalogue&&reads[index].reason?.message==='UPDATE_NOT_CONFIRMED'))this.fail(reads[index].reason.message);
-      this.render();this.signalReady();
+      this.render();this.signalReady();this.askAgain?.(mount);
     }
     async readInitialCart(mount = this.mount) {
       this.cartReadState='loading';let failure;
@@ -1681,7 +1761,10 @@
       }
       if(!this.isConnected || mount !== this.mount)return;
       this.cartReadState='error';this.render();
-      if(this.context.mode==='cart'&&!this.cart)this.fail(failure?.message||'CART_UNAVAILABLE');
+      if(this.context.mode!=='cart'||this.cart)return;
+      // The page code answered, twice, that it cannot read the cart: my own "could not be read" view opens, with its button to the original cart. No answer at all only means waiting.
+      if(failure&&failure.message!=='UPDATE_NOT_CONFIRMED'&&this.model&&(this.cartRefused=(this.cartRefused||0)+1)>=2){this.sendRenderReady();return;}
+      this.fail(failure?.message||'CART_UNAVAILABLE');
     }
     cartSrcFor() {try{return cartSourceState.landing?cartSourceState.mod.cartSourceValue(cartSourceState.landing,window.__bwStoreJourneyRef,window.__bwYsFirstSrc):'';}catch(error){return '';}}
     request(op, fields={}) {
@@ -1717,10 +1800,13 @@
       if(Number.isFinite(response.delivery)){if(response.delivery<=this.delivery)return;if(this.delivery>=0&&response.delivery>this.delivery+1)this.noteLostAnswer();this.delivery=response.delivery;}
       if(response.event==='render-state') {
         clearTimeout(this.readyRetry);
-        if((!response.ok||response.nativeCollapsed!==true)&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
+        if((!response.ok||response.nativeCollapsed!==true)&&!(this.revealed&&response.fallback)&&(this.isConfiguredDigitalRoute()||this.needsTreeEditor())){this.showConfiguredFailure(response.error||'CONFIGURATOR_UNAVAILABLE');return;}
         for(const [id,pending] of this.pending)if(pending.op==='native-fallback'){clearTimeout(pending.timer);pending.resolve(response);this.pending.delete(id);}
-        if(response.ok&&response.nativeCollapsed){clearTimeout(this.watchdog);this.hidden=false;this.revealed=true;this.style.minHeight='';this.style.display='';this.render();this.releaseHomePaint();this.flushEarlyAdd();}
-        else {ysKeep.stop();releaseNative();this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
+        if(response.ok&&response.nativeCollapsed){clearTimeout(this.watchdog);this.hidden=false;this.revealed=true;this.style.minHeight='';this.style.display='';this.render();this.releaseHomePaint();this.waitNoteOff?.();this.flushEarlyAdd();}
+        // 25 Dec 2026: "Wix's block could not be folded" is no reason to show it, and neither is a cart call that failed on a bad line (the page code then unfolds Wix's block by itself and
+        // reports fallback:true): the page's own rule keeps the block hidden without height, and an open store stays open. Only the visitor's own choice (original cart) leads to Wix's page.
+        else if(!document.documentElement.classList.contains('bw-shop-native')){if(!this.revealed&&this.readySent)return this.receive({channel:CHANNEL,event:'render-state',ok:true,nativeCollapsed:true});}
+        else {ysKeep.stop();releaseNative();this.revealed=false;this.hidden=true;this.waitNoteOff?.();this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
         return;
       }
       if(response.context){this.context=response.context;this.syncConfiguredGuard();}
@@ -1811,7 +1897,11 @@
         for(const product of this.model.products){const native=this.catalogue.products.find(row=>row.productId===product.wixProductId);product.priceLabel=this.isFreeExternal(product)?(this.campaignGerman()?'Kostenlos':'Free'):money(native?native.currency:product.currency,product.priceCents/100);if(!this.isFreeExternal(product)&&(((product.wixProductId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||native?.posterOptions)&&native?.requiresOptions)||product.priceFrom))product.priceLabel='From '+product.priceLabel;}
         if(this.productAlias()){if(!this.model.products.some(p=>p.wixProductId===this.productViewId())||!this.ysEntryAvailable()){this.showConfiguredFailure('CONFIGURATOR_UNAVAILABLE');return;}this.configuredFailure=false;}
         this.applyContextCategory();this.render();this.signalReady();this.checkSnapshotPrices();
-      }catch(error){this.fail(error.message);}
+      }catch(error){
+        // Before the store is open, a catalogue answer that cannot be drawn is put aside: the loading box goes on with my own copy and askAgain() asks for a new one.
+        if(!this.revealed&&!this.isConfiguredDigitalRoute()&&!this.needsTreeEditor()){this.catalogue=null;this.catalogueSig=null;this.model=null;}
+        this.fail(error.message);
+      }
     }
     applyContextCategory() {
       if(!this.model||!this.navigation||this.context.mode!=='shop')return;
@@ -1842,17 +1932,17 @@
     // Mobile phones can need more than the head guard's 12 s before the bridge answers; the Wix widget then flashed before this store (Yusuf, 17 Nov 2026). While a storefront element is alive on a store route, the guard's timed release is held; the 20 s watchdog and every terminal path still call releaseNative(). Holds are counted per element (Wix mounts a short-lived second element), and when the last one fails or disconnects the original 12 s release time is restored in CSS. No release is ever called from here.
     holdNativeGuard() {
       if(this.guardHeld||!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname))return;
-      this.guardHeld=true;window.__bwShopGuardHolds=(window.__bwShopGuardHolds||0)+1;this.setGuardHold(true);
+      this.guardHeld=true;window.__bwShopGuardHolds=(window.__bwShopGuardHolds||0)+1;this.setGuardHold();
     }
     dropNativeGuardHold() {
       if(!this.guardHeld)return;this.guardHeld=false;
-      window.__bwShopGuardHolds=Math.max(0,(window.__bwShopGuardHolds||1)-1);if(!window.__bwShopGuardHolds)this.setGuardHold(false);
+      window.__bwShopGuardHolds=Math.max(0,(window.__bwShopGuardHolds||1)-1);
     }
-    setGuardHold(on) {
+    setGuardHold() {
       const html=document.documentElement,sel=['#TPASection_mvawe10v','#TPASection_mvaweahn','#TPAMultiSection_lywou0i7'].map(id=>'html.bw-shop-guard-hold:not(.bw-shop-native) '+id).join(',');
       let style=document.getElementById('bw-shop-guard-hold');
       if(!style){style=document.createElement('style');style.id='bw-shop-guard-hold';(document.head||document.documentElement).append(style);}
-      style.textContent=on?sel+'{visibility:hidden!important;max-height:0!important;overflow:hidden!important;animation:none!important}':html.classList.contains('bw-shop-preview-p19')?'':sel+'{animation:bw-shop-native-release 0s '+Math.round(Math.max(0,12000-(globalThis.performance?.now?.()||0)))+'ms forwards!important}';
+      style.textContent=sel+'{visibility:hidden!important;max-height:0!important;overflow:hidden!important;animation:none!important}';   // 25 Dec 2026: stays when the hold is dropped (before, a 12 s timer opened Wix's page then)
       html.classList.add('bw-shop-guard-hold');
     }
     syncConfiguredGuard() {
@@ -1899,7 +1989,7 @@
     }
     ensureYsHouse(early=false) {
       if(this.ysModHouse||!this.ysMod1928||!(this.ysIsHouse()||(early&&this.ysEarlyHouse())))return Promise.resolve();
-      if(!this.ysLoadHouse)this.ysLoadHouse=import(asset('street-configurator-house.js')).then(module=>{this.ysModHouse=module.createYsHouse(this.ysMod1928,YSHOUSE);},error=>{this.ysLoadHouse=null;throw error;});
+      if(!this.ysLoadHouse)this.ysLoadHouse=importStoreModule(asset('street-configurator-house.js'),6).then(module=>{this.ysModHouse=module.createYsHouse(this.ysMod1928,YSHOUSE);},error=>{this.ysLoadHouse=null;throw error;});
       // Fetched early for the loading box only (1 Dec 2026, like ensureYs1979): a failure there is not a failure of the page; the context asks again, and fails properly, once Wix has answered.
       return early&&!this.ysIsHouse()?this.ysLoadHouse.catch(()=>{}):this.ysLoadHouse;
     }
@@ -1936,7 +2026,7 @@
     isYs1979Line(line) {return [YS1979.posterId,YS1979.digitalId,YS1979.framedId,YS1979.canvasId].includes(line.productId);}
     ensureYs1979(early=false, forCart=false) {
       if(this.ysMod1979||!this.ysMod1928||!(forCart||this.ysIs1979()||(early&&this.ysEarly1979())))return Promise.resolve();
-      if(!this.ysLoad1979)this.ysLoad1979=import(asset('street-configurator-1979.js')+'&rev=ys-design-choice-20261207').then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
+      if(!this.ysLoad1979)this.ysLoad1979=importStoreModule(asset('street-configurator-1979.js')+'&rev=ys-design-choice-20261207',6).then(module=>{this.ysMod1979=module.createYs1979(this.ysMod1928,YS1979);},error=>{this.ysLoad1979=null;throw error;});
       // Fetched early for the loading view only: a failure there is not a failure of the page (the context asks again, and fails properly, once Wix has answered).
       return early&&!this.ysIs1979()?this.ysLoad1979.catch(()=>{}):this.ysLoad1979;
     }
@@ -1989,10 +2079,12 @@
       if(!this.isConnected || this.hidden || this.revealed || this.readySent)return;
       this.readySent=true;
       const path=this.context.path;
-      const deadline=Date.now()+20000;
+      const since=Date.now();
       const send=()=>{
-        if(!this.isConnected || this.hidden || this.revealed || this.context.path!==path || Date.now()>=deadline)return;
+        if(!this.isConnected || this.hidden || this.revealed || this.context.path!==path)return;
         clearTimeout(this.readyRetry);
+        // 25 Dec 2026: the answer only says that Wix's own block is folded, and the page hides that block anyway. After ACK_LIMIT_MS without it the store opens by itself (counted like noteLostAnswer).
+        if(Date.now()-since>=ACK_LIMIT_MS){this.countStep?.('bridge-ack-recovered');this.receive({channel:CHANNEL,event:'render-state',ok:true,nativeCollapsed:true});return;}
         this.readyRetry=setTimeout(send,1200);
         this.dispatchEvent(new CustomEvent('shop-render-ready',{detail:{channel:CHANNEL},bubbles:true,composed:true}));
       };
@@ -2002,9 +2094,13 @@
       if(this.readySent||!this.model||!['shop','product','cart'].includes(this.context.mode))return;
       const stylesheet=this.shadowRoot.querySelector('link[rel=stylesheet]');if(stylesheet&&!stylesheet.sheet){stylesheet.addEventListener('load',()=>this.signalReady(),{once:true});return;}
       if(this.context.mode==='cart'&&!this.cart)return;
-      if(this.context.mode==='product'&&!treePath.test(location.pathname)&&!this.model.products.some(p=>p.wixProductId===this.productViewId())&&!this.productAlias()&&!this.unavailableProduct()&&!this.giftFor?.(this.productViewId()))return;
+      if(this.productMissing())return;
       this.sendRenderReady();
     }
+    // No product id at all (an old or mistyped address) must not match a card that has no Wix product yet.
+    // Wix's one product read was lost: it names no product and refuses to add one until the page is loaded again. The box may show the product, but not sell it.
+    idLost() {return this.context?.mode==='product'&&!this.productViewId();}
+    productMissing() {const id=this.productViewId();return this.context.mode==='product'&&!!this.model&&!treePath.test(location.pathname)&&(!id||!this.model.products.some(p=>p.wixProductId===id))&&!this.productAlias()&&!this.unavailableProduct()&&!this.giftFor?.(this.productViewId());}
     // 1 Dec 2026 (bridge timeout fix, second half): the page code answers shop-render-ready only ONCE (its later copies are ignored once Wix's own product block is
     // collapsed), and Wix can drop that single answer when another answer lands in the same batch (above). Every answer carries a delivery number that grows by one,
     // so a gap in the numbers proves that an answer was lost. If a gap shows up while this element waits for render-state and render-state does not come within
@@ -2026,7 +2122,13 @@
     }
     // Every fall back to Wix's own shop is counted (14 Nov 2026): lane 1 path count + consented GA4 event, once per page load.
     reportFallback(reason,waiting) {if(this.fallbackReported||!this.isConnected||reason==='BRIDGE_DISCONNECTED')return;/* 19 Nov 2026: Wix swaps this element once while the page starts; the removed copy's pending reads end as BRIDGE_DISCONNECTED and were counted as step-fallback-error on almost every page load although the storefront was shown. A copy that is no longer in the page shows nothing, so it reports nothing. */this.fallbackReported=true;import(asset('funnel.js')).then(m=>m.fallback?.(reason,waiting)).catch(()=>{});}   // waiting: data-storefront-waiting at that moment (set by armWatchdog just before a timeout), for the detail count of funnel.js
-    fail(message) {if(!this.isConnected)return;ysKeep.stop();clearTimeout(this.readyRetry);this.reportFallback(message||'SHOP_UNAVAILABLE',this.getAttribute('data-storefront-waiting')||'');this.dropNativeGuardHold();if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){this.showConfiguredFailure(message);return;}this.setAttribute('data-storefront-error',message||'SHOP_UNAVAILABLE');clearTimeout(this.watchdog);this.error=message||'SHOP_UNAVAILABLE';this.revealed=false;this.hidden=true;this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();this.render();this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
+    // Pages with their own failure screen show it. Everywhere else nothing is taken away from the visitor (25 Dec 2026; before, this hid the store and opened Wix's page): an open store stays open, a loading one keeps its box (stall).
+    fail(message) {
+      if(!this.isConnected)return;
+      const reason=message||'SHOP_UNAVAILABLE',waiting=this.getAttribute('data-storefront-waiting')||'';
+      if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){ysKeep.stop();clearTimeout(this.readyRetry);this.reportFallback(reason,waiting);this.dropNativeGuardHold();this.showConfiguredFailure(message);return;}
+      this.stall(reason,waiting);
+    }
     productMedia(value) {if(/^ys-zuhause-[a-z0-9-]+-en\.jpg$/.test(value||'')&&this.campaignGerman?.())value=value.replace(/-en\.jpg$/,'-de.jpg');const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
     cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
@@ -3016,6 +3118,41 @@
         && (street==='-'?occasion!=='birth':/^(?:0|[1-9]\d*)$/.test(street)&&Number.isSafeInteger(Number(street)));
       return valid?gisid.toLowerCase():undefined;
     }
+    // ---- Slow or broken start (25 Dec 2026). The loading box stays, the note says that it takes longer, and everything goes on being asked for. ----
+    countStep(step) {const page=String(location.pathname||'').replace(/^\/de(?=\/|$)/,'').replace(/\/+$/,'').toLowerCase()||'/',lang=/^\/de(?:\/|$)/.test(location.pathname)?'de':'en';import(asset('funnel.js')).then(m=>m.count?.(step+'-'+lang,page)).catch(()=>{});}
+    stall(reason,waiting='') {
+      if(!this.isConnected||this.revealed||this.hidden)return;
+      this.setAttribute('data-storefront-stalled',String(reason));
+      this.style.display='block';if(!this.shadowRoot.querySelector('.skeleton:not([hidden])'))this.style.minHeight='100vh';
+      // One identifier-free count per page load, like the old step-fallback rows: step-slow-wait-<what it waited for|error>-<lang>.
+      if(!this.stallCounted){this.stallCounted=true;this.countStep('slow-wait-'+(reason==='BRIDGE_TIMEOUT'&&/^[a-z-]{4,14}$/.test(waiting)?waiting:'error'));}
+      // The first repeats often help within seconds, so the note does not come before the page is 10 s old.
+      clearTimeout(this.noteTimer);this.noteTimer=setTimeout(()=>{if(this.isConnected&&!this.revealed&&!this.hidden)this.waitNote();},Math.max(0,10000-performance.now()));
+      if(reason==='BRIDGE_TIMEOUT'&&waiting!=='resources')reloadPage('bridge');
+    }
+    waitNote(gone=false) {
+      const shown=document.getElementById('wob-store-wait');if(shown&&!gone)return;shown?.remove();
+      const de=/^\/de(?:\/|$)/.test(location.pathname)||!!this.campaignGerman?.(),note=document.createElement('div'),text=document.createElement('span'),button=document.createElement('button');
+      const low=/^(?:\/de)?\/product-page\//.test(location.pathname)&&matchMedia('(max-width:740px)').matches;   // above the buy bar on a phone
+      note.id='wob-store-wait';note.setAttribute('role','status');
+      note.style.cssText='position:fixed;left:16px;right:16px;bottom:'+(low?'92px':'16px')+';z-index:40;box-sizing:border-box;max-width:560px;margin:0 auto;padding:12px 14px 12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#123d18;color:#fff;border-radius:8px;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(7,47,30,.25)';
+      text.textContent=gone?(de?'Dieses Produkt gibt es gerade nicht im Shop.':'This product is not in the store right now.'):de?'Der Shop wird noch geladen. Das dauert gerade länger als sonst.':'The store is still loading. This is taking longer than usual.';
+      button.type='button';button.textContent=gone?(de?'Zum Shop':'Go to the store'):de?'Erneut versuchen':'Try again';
+      button.style.cssText='flex:none;min-height:44px;padding:0 16px;background:#ffe500;color:#072f1e;border:0;border-radius:6px;font:600 15px/1 system-ui,sans-serif;cursor:pointer';
+      button.addEventListener('click',()=>{if(gone)location.href=(/^\/de\//.test(location.pathname)?'/de':'')+'/category/all-products';else location.reload();});
+      const quiet=document.createElement('style');quiet.textContent='#wob-store-shell-p19~#wob-store-wait{display:none!important}';   // the page's own loading screen says the same
+      note.append(quiet,text,button);document.body?.append(note);
+    }
+    waitNoteOff() {document.getElementById('wob-store-wait')?.remove();this.removeAttribute?.('data-storefront-stalled');clearTimeout(this.askAgainTimer);clearTimeout(this.noteTimer);if(this.revealed)try{sessionStorage.removeItem('wob-store-reload:'+location.pathname);}catch{}}
+    // Both first reads have ended and the store still cannot open (an error answer, a catalogue that could not be drawn, no cart): ask again, 3 to 30 s apart.
+    askAgain(mount=this.mount) {
+      if(!this.isConnected||this.revealed||this.hidden||this.readySent||this.isConfiguredDigitalRoute()||this.needsTreeEditor())return;
+      const missing=this.productMissing();
+      if(this.catalogue&&this.model&&(this.context.mode!=='cart'||this.cart)&&!missing)return;
+      if(missing&&this.askedAgain>=3){const lost=this.idLost();if(lost){this.earlyAdd=null;reloadPage('bridge');}this.waitNote(!lost);return;}   // three more catalogues without this product: it is not in the store. Without an id Wix has not said yet which product it is: still loading
+      this.askedAgain=(this.askedAgain||0)+1;clearTimeout(this.askAgainTimer);
+      this.askAgainTimer=setTimeout(()=>{if(!this.isConnected||mount!==this.mount||this.revealed||this.hidden)return;this.started=false;this.start();},Math.min(3000*this.askedAgain,30000));
+    }
     lineNotice(line) {
       const gisid=this.treeLineId(line);
       const status=gisid?`<p class="meta line-custom" data-tree-cart-state="${esc(gisid)}" role="status" hidden></p>`:'';
@@ -3087,7 +3224,18 @@
     }
     // ---- Loading skeleton ----
     // Drawn from the element's own static files only (stylesheet, data/*.json, assets/*), so it appears as soon as they are loaded and before the page-code bridge answers. It shows the shop bar, headings, names, places and bundled poster images, never a price, stock state, link or working button. It uses the same classes and container widths as the real surface and is removed in the same render that reveals the real surface (render-state, native widget collapsed), so the layout hardly moves.
-    ensureLink() {let link=this.shadowRoot.querySelector('link[rel=stylesheet]');if(!link){link=document.createElement('link');link.rel='stylesheet';link.href=asset('storefront.css');this.shadowRoot.prepend(link);}return link;}
+    ensureLink() {
+      let link=this.shadowRoot.querySelector('link[rel=stylesheet]');
+      if(!link){
+        link=document.createElement('link');link.rel='stylesheet';link.href=asset('storefront.css');let tries=0;
+        // 25 Dec 2026: a style sheet lost on a bad line is asked for again; until it is there the box stays hidden behind the loading screen (showWhenStyled) instead of showing without styles.
+        const again=()=>{tries++;if(!link.isConnected)return;const next=new URL(asset('storefront.css'));next.searchParams.set('startup-retry',String(tries));link.href=next.href;watch();};
+        const watch=()=>{clearTimeout(this.linkTimer);this.linkTimer=setTimeout(()=>{if(!link.sheet)again();},40000*(tries+1));};   // no answer at all
+        link.addEventListener('error',()=>{clearTimeout(this.linkTimer);setTimeout(again,Math.min(1000*2**tries,30000));});link.addEventListener('load',()=>clearTimeout(this.linkTimer));watch();
+        this.shadowRoot.prepend(link);
+      }
+      return link;
+    }
     watchSize(content) {
       this.sizeObserver?.disconnect();if(!content)return;
       this.sizeObserver=new ResizeObserver(()=>{cancelAnimationFrame(this.sizeFrame);this.sizeFrame=requestAnimationFrame(()=>{const height=Math.ceil(content.getBoundingClientRect().height);if(height>0&&Math.abs(height-(this.appliedHeight||0))>1){this.appliedHeight=height;this.style.height=height+'px';}this.onCartViewport();});});
@@ -3150,10 +3298,11 @@
       try{this.catalogue=data.catalogue;this.model=data.model;this.context=data.context;html=this.product()||'';extras=this.rwEarlyExtras?.(data)||null;}catch{html='';}finally{[this.catalogue,this.model,this.context]=saved;}
       const buy=data.kind==='direct'?'add':'poster-add';
       if(!html.includes(`<button class="primary" data-action="${buy}"`))return '';
-      const queued=this.earlyAdd?.productId===data.product.wixProductId,de=this.campaignGerman();
+      const queued=!this.idLost()&&this.earlyAdd?.productId===data.product.wixProductId,de=this.campaignGerman();
       html=html.replace(new RegExp(`<button class="primary" data-action="${buy}"([^>]*)>([^<]*)<\\/button>`),(match,attrs,label)=>queued?`<button class="primary" data-action="early-add"${attrs.replace(/\sdisabled(?=\s|$)/,'')} aria-disabled="true" aria-busy="true">${de?'Wird hinzugefügt …':'Adding to cart …'}</button>`:`<button class="primary" data-action="early-add"${attrs}>${label}</button>`);
       if(queued)html=html.replace('<p class="delivery">',`<p class="delivery" role="status" data-early-note><strong>${de?'Einen Moment, der Warenkorb öffnet sich.':'One moment, the cart is opening.'}</strong> ${de?'Deine Auswahl ist gespeichert.':'Your choice is saved.'}</p><p class="delivery">`);
       html=html.replace(/data-action="(?:add|gift-add|ys-add)"/g,'data-action="preview-wait" aria-disabled="true"');
+      if(this.idLost())html=html.replace(/data-action="early-add"/g,'data-action="preview-wait" aria-disabled="true"');
       // Only the photo on stage is downloaded while Wix is still starting: measured at 4 Mbit/s, the other pictures of the page (about 3 MB of thumbnails and recommendation cards) pushed Wix's own start from 12 s to 19.6 s. They load with the finished page.
       const template=document.createElement('template');template.innerHTML=html;const stage=template.content.querySelector('.gallery-stage img')?.getAttribute('src')||'';
       this.rwPlaceEarly?.(template.content,extras);
@@ -3372,7 +3521,9 @@
     }
     skeletonRoute() {
       const context=this.context||{};
-      if(['shop','product','cart'].includes(context.mode))return {mode:context.mode,productId:this.productViewId()||null,categorySlug:context.categorySlug||null};
+      // Wix sends no id when its own product read was lost; the address still names the product (25 Dec 2026: the box drew the price of a card that has no Wix product yet).
+      let named=this.idLost()?location.pathname.match(/\/product-page\/([^/]+)/)?.[1]:'';try{named=decodeURIComponent(named||'').normalize('NFC');}catch{}
+      if(['shop','product','cart'].includes(context.mode))return {mode:context.mode,productId:this.productViewId()||(named?SKELETON_PRODUCTS[named]||this.snapshotSlugId(named):null)||null,categorySlug:context.categorySlug||null};
       let parts=[];try{parts=location.pathname.split('/').filter(Boolean).map(part=>{try{return decodeURIComponent(part).normalize('NFC');}catch{return part;}});}catch{}
       let marker=-1;parts.forEach((part,index)=>{if(['product-page','cart-page','category'].includes(part))marker=index;});
       const route=marker>=0?parts[marker]:'',slug=marker>=0?parts[marker+1]||null:null;
@@ -3521,7 +3672,7 @@
       const ysView=this.earlyYsHtml(route);if(ysView)return this.skeletonBar(model,'all')+ysView;
       const cfgView=this.earlyConfiguratorHtml(route);if(cfgView)return this.skeletonBar(model,'all')+cfgView;
       const giftView=this.earlyGiftHtml(route);if(giftView)return this.skeletonBar(model,'all')+giftView;
-      const meta=route.productId?this.presentation.find(entry=>entry.wixProductId===route.productId):null,baseProduct=model.products.find(p=>p.wixProductId===route.productId),configuredDigital=this.isConfiguredDigitalRoute();
+      const meta=route.productId?this.presentation.find(entry=>entry.wixProductId===route.productId):null,baseProduct=route.productId?model.products.find(p=>p.wixProductId===route.productId):undefined,configuredDigital=this.isConfiguredDigitalRoute();
       const digitalRow=configuredDigital?(this.catalogue?.products||this.snapshotRows())?.find(p=>p.productId===this.ysMod?.YS_DIGITAL_ID):null;
       const priced=configuredDigital&&baseProduct&&digitalRow?{...baseProduct,wixProductId:digitalRow.productId,requiresOptions:false,priceFrom:false,priceCents:Math.round(digitalRow.discountedPrice*100)}:baseProduct,hasPrice=!!priced&&(!configuredDigital||!!digitalRow)&&(!!this.catalogue||this.snapshotUsable());
       const german=this.campaignGerman()?this.navigation.GIFT_CARDS_DE?.[priced?.id]:null;let item=german?{...meta,...german}:meta;
@@ -3553,7 +3704,7 @@
       let remaining=sheets.length;
       for(const sheet of sheets){
         const done=()=>{sheet.dataset.settled='1';if(!--remaining)reveal();};
-        sheet.addEventListener('load',done,{once:true});sheet.addEventListener('error',done,{once:true});
+        sheet.addEventListener('load',done,{once:true});if(sheet!==link)sheet.addEventListener('error',done,{once:true});
       }
     }
     // Returns true when a skeleton is in place. Needs the static data; the box stays hidden until the stylesheet is applied, so unstyled markup is never visible.
@@ -3561,7 +3712,7 @@
       if(!this.layer||!this.presentation)return false;
       let box=this.shadowRoot.querySelector('.skeleton');
       try {
-        const route=this.skeletonRoute(),listing=!['cart','product'].includes(route.mode)&&!this.catalogue&&!this.snapshotUsable()&&this.saleListingUsable(),ysPicture=!!this.ysEarlyModule(route),key=ysPicture?['ys-picture',route.productId,this.campaignGerman()].join('|'):[route.mode,route.productId||'',route.categorySlug||'',this.catalogue?'live':this.snapshotUsable()?'snapshot':listing?'sale':'loading',this.campaignGerman(),this.earlyData(route)?JSON.stringify([this.posterChoices?.[route.productId]||null,this.view,this.quantity,!!this.earlyAdd]):''].join('|');
+        const route=this.skeletonRoute(),listing=!['cart','product'].includes(route.mode)&&!this.catalogue&&!this.snapshotUsable()&&this.saleListingUsable(),ysPicture=!!this.ysEarlyModule(route),key=ysPicture?['ys-picture',route.productId,this.campaignGerman()].join('|'):[route.mode,route.productId||'',route.categorySlug||'',this.catalogue?'live':this.snapshotUsable()?'snapshot':listing?'sale':'loading',this.campaignGerman(),this.idLost()?'no id':'',this.earlyData(route)?JSON.stringify([this.posterChoices?.[route.productId]||null,this.view,this.quantity,!!this.earlyAdd]):''].join('|');
         // 1 Dec 2026: a copy Wix swapped in shows the carried house box (adoptBox) and fetches the house module (load); until the module is here this render would draw the generic product box for 30 to 90 ms, so the carried box stays.
         if(box&&!ysPicture&&YSHOUSE.posterId&&String(box.dataset.key||'').startsWith('ys-picture|'+YSHOUSE.posterId+'|')&&YS_HOUSE_SW.on===true&&!this.ysModHouse&&this.ysEarlyKind(route)){if(box.hidden)this.showWhenStyled(box);return true;}
         if(box&&box.dataset.key===key){if(box.hidden&&!this.earlyTextPending(route))this.showWhenStyled(box);return true;}
@@ -4044,7 +4195,7 @@
       const action=button.dataset.action;
       if(action==='buy-bar'){this.buyBarTap();return;}
       if((action==='early-add'||action==='poster-add')&&!button.disabled&&this.requireApparelSize(button))return;
-      if(action==='early-add'){const data=this.earlyData();if(!data||this.earlyAdd||button.disabled||button.dataset.product!==data.product.wixProductId||!(data.kind==='direct'?data.native.inStock!==false:this.posterPack(data.product,data.native)?.canAdd))return;this.earlyAdd={productId:data.product.wixProductId,at:Date.now()};this.measure('earlyStep','add');this.render();return;}
+      if(action==='early-add'){const data=this.earlyData();if(!data||this.idLost()||this.earlyAdd||button.disabled||button.dataset.product!==data.product.wixProductId||!(data.kind==='direct'?data.native.inStock!==false:this.posterPack(data.product,data.native)?.canAdd))return;this.earlyAdd={productId:data.product.wixProductId,at:Date.now()};this.measure('earlyStep','add');this.render();return;}
       if(action==='buy-options'){const box=this.viewRoot().querySelector('.buy-box');if(box){box.style.scrollMarginTop='100px';box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});(box.querySelector('select:not([disabled])')||box.querySelector('button:not([disabled]),a'))?.focus({preventScroll:true});}return;}
       if(action==='ys-add-another'){this.measure('ysAddAnother');return;}   // plain link: the 1928 page opens with the same options
       if(action==='close-drawer'){this.shadowRoot.querySelector('dialog.drawer').close();return;}
@@ -4083,4 +4234,5 @@
     }
   }
   customElements.define('bw-storefront', BWStorefront);
+  if (window.__wobStore) watchLostPage();   // the guard saw the store in this page's HTML; it can be gone before this file arrives
 })();
