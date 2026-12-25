@@ -415,7 +415,7 @@
     "items": [
       {
         "q": "How much does the train from BER airport to Alexanderplatz cost?",
-        "a": "A single **ABC zone ticket costs €5** in 2026. This covers both the FEX airport express and the S9 S-Bahn, including any transfers within Berlin. The ticket is valid for 2 hours from validation."
+        "a": "A single **ABC zone ticket costs €5** until 31 December 2026 and **€5.20** from 1 January 2027. This covers both the FEX airport express and the S9 S-Bahn, including any transfers within Berlin. The ticket is valid for 2 hours from validation."
       },
       {
         "q": "What is the fastest way from BER to Alexanderplatz?",
