@@ -605,6 +605,16 @@
     .mail-box[data-state^="sent"] .mail-box-fields { display: none; }
     .mail-box[data-state^="sent"] .mail-box-status { color: var(--bw-lime); font-size: 14px; }
 
+    /* Product row (product-row.js): quiet, one link. The two :not rules only matter when the email box is off. */
+    .product-row { align-items: center; display: flex; flex-shrink: 0; gap: 10px; margin: 0 auto 14px; max-width: 360px; text-align: left; width: 100%; }
+    .product-row-thumb { background: #fff; border-radius: 8px; flex: 0 0 60px; height: 60px; object-fit: contain; width: 60px; }
+    .product-row-copy { min-width: 0; }
+    .product-row-line { color: #D5DBE0; font-size: 13px; line-height: 1.3; margin: 0; }
+    .product-row-link { color: var(--bw-white); display: inline-block; font-size: 13px; font-weight: 700; line-height: 1.3; padding: 7px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .product-row-link:focus-visible { outline: 3px solid var(--bw-yellow); outline-offset: 2px; }
+    .has-productrow:not(.has-mailbox) #result-container { justify-content: flex-start; min-height: 0; overflow-y: auto; }
+    .has-productrow:not(.has-mailbox) #result-container > * { flex-shrink: 0; }
+
     /* Force hide brand.js auto-injected footer badge in standalone view */
     .bw-attr-badge { display: none !important; }
   </style>
@@ -1282,6 +1292,7 @@
       runStartedAt = Date.now();
       runResultRecorded = false;
       if (window.BWBouncerMailBox) window.BWBouncerMailBox.reset();
+      if (window.BWBouncerProductRow) window.BWBouncerProductRow.reset();
       runTrackingEligible = Boolean(trackingEndpoint());
       currentQuestionMeta = {};
       currentResultPersona = null;
@@ -1702,6 +1713,7 @@
 
       setClubGuideNextStep(endingKey === 'success' || endingKey === 'vip');
       if (window.BWBouncerMailBox) window.BWBouncerMailBox.result(endingKey === 'success' || endingKey === 'vip');
+      if (window.BWBouncerProductRow) window.BWBouncerProductRow.result();
       fetchGlobalStats(endingKey === 'success' || endingKey === 'vip', runCompletionReason);
       window.setTimeout(() => titleEl.focus({ preventScroll: true }), 0);
     }
@@ -1922,6 +1934,9 @@
     const mailBoxScript = document.createElement('script');
     mailBoxScript.src = 'mail-box.js?v=bouncer-mail-20261222';
     document.body.appendChild(mailBoxScript);
+    const productRowScript = document.createElement('script');
+    productRowScript.src = 'product-row.js?v=bouncer-row-20261225';
+    document.body.appendChild(productRowScript);
   </script>
 </body>
 </html>

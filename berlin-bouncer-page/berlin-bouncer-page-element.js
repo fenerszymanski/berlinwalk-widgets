@@ -2,7 +2,7 @@ const SCRIPT_URL = document.currentScript && document.currentScript.src ? docume
 const BASE_URL = SCRIPT_URL 
   ? new URL('../', SCRIPT_URL).toString() 
   : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-const ASSET_BUILD = 'bouncer-mail-20261222';
+const ASSET_BUILD = 'bouncer-row-20261225';
 const GAMES_PREVIEW_BUILD = 'games-preview-rail-cta-contrast-20261019';
 const BOUNCER_CONTEXT_MESSAGE = 'bw-berghain-bouncer-context';
 const BOUNCER_READY_MESSAGE = 'bw-berghain-bouncer-ready';
@@ -14,7 +14,7 @@ const BOUNCER_RESULT_MESSAGE = 'bw-berghain-bouncer-result';
 const BOUNCER_COUNT_MESSAGE = 'bw-berghain-bouncer-count';
 const BOUNCER_COUNT_ENDPOINT = 'https://app.berlinwalk.com/api/traffic-count';
 const BOUNCER_COUNT_HOSTS = new Set(['www.walkofberlin.com', 'www.berlinwalk.com']);
-const BOUNCER_COUNT_STEPS = new Set(['mailbox-seen', 'mailletter-try', 'mailletter-ok', 'mailcard-try', 'mailcard-ok']);
+const BOUNCER_COUNT_STEPS = new Set(['mailbox-seen', 'mailletter-try', 'mailletter-ok', 'mailcard-try', 'mailcard-ok', 'productrow-view', 'productrow-seen', 'productrow-click']);
 const bouncerCounted = new Set();
 function bouncerCountStep(step) {
   if (!BOUNCER_COUNT_STEPS.has(step) || bouncerCounted.has(step)) return;
