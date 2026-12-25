@@ -879,6 +879,7 @@ export const YS_AD_TEXT = Object.freeze({
     canvasLine: 'Leinwanddruck {s}. Versand in Deutschland inklusive.', aluminiumLine: 'Alu-Dibond-Druck {s}. Versand in Deutschland inklusive.', acrylicLine: 'Acrylglasdruck {s}. Versand in Deutschland inklusive.', examples: 'Oder ein Beispiel:', button: '1928 ansehen',
     placeholder: 'z. B. Bergmannstraße 12', own: 'Jetzt die eigene Adresse eingeben', isExample: 'Beispiel: {place}', confirm: 'Achtung: Das ist das Beispiel {place}. Für die eigene Straße bitte zuerst die Adresse eingeben.',
     loading: 'Einen Moment, das Beispiel wird geladen.',
+    email: 'Vorschau per E-Mail erhalten', back: 'Zurück zu den Fotos',
     look: 'Fotos groß ansehen', around: 'Um 1928', today: 'Heute', toPoster: 'Weiter zum Poster', move: 'Ausschnitt verschieben', moveHint: 'Jetzt auf die gewünschte Stelle im Foto tippen.',
     close: 'Schließen', photoWait: 'Das Foto wird geladen.', noOld: 'Für diese Stelle gibt es kein Luftbild von 1928.', same: 'Oben um 1928, unten heute, gleicher Ausschnitt und Maßstab.'}),
   en: Object.freeze({head: 'Which Berlin street shall I show you?', hint: 'The preview is free.',
@@ -887,6 +888,7 @@ export const YS_AD_TEXT = Object.freeze({
     canvasLine: 'Canvas print {s}. Shipping within Germany included.', aluminiumLine: 'Alu-Dibond print {s}. Shipping within Germany included.', acrylicLine: 'Acrylic glass print {s}. Shipping within Germany included.', examples: 'Or an example:', button: 'See 1928',
     placeholder: 'e.g. Bergmannstraße 12', own: 'Now enter your own address', isExample: 'Example: {place}', confirm: 'Please note: this is the {place} example, not your street. Enter your address first.',
     loading: 'One moment, the example is loading.',
+    email: 'Email me this preview', back: 'Back to photos',
     look: 'See the photos large', around: 'Around 1928', today: 'Today', toPoster: 'On to the poster', move: 'Move the spot', moveHint: 'Now tap the place you want in the photo.',
     close: 'Close', photoWait: 'The photo is loading.', noOld: 'There is no 1928 photo of this spot.', same: '1928 above, today below, same ground and scale.'}),
 });
@@ -910,16 +912,64 @@ const LOOK_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="
 const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>';
 export const ysAdLookHtml = german => { const t = ysAdText(german); return `<div class="ys-look bw-raw" data-ys="look" hidden><button type="button" class="ys-look-btn" data-ys="lookbtn">${LOOK_ICON}<span>${t.look}</span></button><p class="ys-look-hint" data-ys="lookhint" role="status" hidden></p></div>`; };
 export const ysAdBigHtml = german => { const t = ysAdText(german), shot = (layer, caption) => `<figure data-ys-shot="${layer}"><div class="ys-zoom-shot"><canvas role="img" aria-label="${caption}" hidden></canvas><span class="ys-zoom-cross"></span><span class="ys-wm" aria-hidden="true"></span><span class="ys-zoom-wait" role="status"></span></div><figcaption>${caption}</figcaption></figure>`;
-  return `<dialog class="ys-zoom bw-raw" data-ys="big" aria-labelledby="ys-zoom-title" tabindex="-1"><div class="ys-zoom-head"><h2 id="ys-zoom-title" data-ys="bigtitle"></h2><button type="button" class="ys-zoom-x" data-ys="bigclose" aria-label="${t.close}">${CLOSE_ICON}</button></div><div class="ys-zoom-body">${shot('archive', t.around)}${shot('today', t.today)}<p class="ys-zoom-none" data-ys="bignone" hidden>${t.noOld}</p></div><div class="ys-zoom-foot"><button type="button" class="primary ys-zoom-go" data-ys="biggo">${t.toPoster}</button><button type="button" class="ys-zoom-move" data-ys="bigmove">${t.move}</button></div></dialog>`; };
+  return `<dialog class="ys-zoom bw-raw" data-ys="big" aria-labelledby="ys-zoom-title" tabindex="-1"><div class="ys-zoom-head">
+    <button type="button" class="ys-zoom-link" data-ys="bigback" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>${t.back}</button>
+    <h2 id="ys-zoom-title" data-ys="bigtitle"></h2><button type="button" class="ys-zoom-x" data-ys="bigclose" aria-label="${t.close}">${CLOSE_ICON}</button></div><div class="ys-zoom-body">
+    ${shot('archive', t.around)}${shot('today', t.today)}
+    <button type="button" class="ys-zoom-link" data-ys="bigmail" hidden>${MAIL_ICON_SVG}<span>${t.email}</span></button>
+    <p class="ys-zoom-none" data-ys="bignone" hidden>${t.noOld}</p></div><div class="ys-zoom-foot"><button type="button" class="primary ys-zoom-go" data-ys="biggo">${t.toPoster}</button><button type="button" class="ys-zoom-move" data-ys="bigmove">${t.move}</button></div></dialog>`; };
 // Returns {open, paint, disarm, armed, shut}. `shut` closes without moving the page or the focus and says whether it was open (a remount of the configurator).
 function wireAdLook(host, state, {$, german, track, showSheet}) {
   const dialog = $('big'), opener = $('lookbtn'), hint = $('lookhint'), t = ysAdText(german);
   if (!dialog || !opener) return null;
+  const body = dialog.querySelector('.ys-zoom-body'), mailLink = $('bigmail'), mailBack = $('bigback'), form = $('mail');
   let armed = false, lock = null, watch = 0;
+  // Borrow the single working form, including its listeners, consent details and send status.
+  // Leave its space on the page so opening the form cannot move the poster behind the dialog.
+  let place = null, photoScroll = 0;
+  // The keyboard can cover the lower send option without changing 100dvh.
+  // Keep the form inside the visible part of the screen and let its body scroll on short phones.
+  const viewport = globalThis.visualViewport;
+  function fitMail() {
+    const keyboard = place && viewport && viewport.scale === 1 && viewport.height < document.documentElement.clientHeight - 80;
+    dialog.style.top = keyboard ? viewport.offsetTop + 8 + 'px' : '';
+    dialog.style.bottom = keyboard ? 'auto' : '';
+    dialog.style.maxHeight = keyboard ? viewport.height - 16 + 'px' : '';
+    if (keyboard && host.getRootNode().activeElement === $('mailemail')) {
+      const area = body.getBoundingClientRect(), field = $('mailemail').getBoundingClientRect();
+      const clipped = $('mailgo').getBoundingClientRect().bottom - area.bottom + 4;
+      if (clipped > 0) body.scrollTop += Math.max(0, Math.min(clipped, field.top - area.top - 6));
+    }
+  }
+  function showPhotos() {
+    if (!place) return;
+    viewport?.removeEventListener('resize', fitMail);
+    viewport?.removeEventListener('scroll', fitMail);
+    place.replaceWith(form); place = null; fitMail();
+    dialog.removeAttribute('data-mail');
+    mailBack.hidden = true; $('bigtitle').hidden = false;
+    body.scrollTop = photoScroll;
+  }
+  mailLink.addEventListener('click', () => {
+    if (place || form.hidden || mailLink.hidden || !dialog.open) return;
+    photoScroll = body.scrollTop;
+    place = document.createElement('div');
+    place.style.height = form.offsetHeight + 'px';
+    form.before(place);
+    dialog.setAttribute('data-mail', '');
+    $('bigtitle').hidden = true; mailBack.hidden = false;
+    body.append(form); body.scrollTop = 0;
+    viewport?.addEventListener('resize', fitMail);
+    viewport?.addEventListener('scroll', fitMail);
+    fitMail();
+    track('zoommail');
+    $('mailemail').focus({preventScroll: true});
+  });
+  mailBack.addEventListener('click', () => { showPhotos(); mailLink.focus({preventScroll: true}); });
   // The page behind stays where it is while the dialog is up. The shop's stylesheet cannot reach the page from the shadow root, so it is set here. On <body> only: the site gives <body> its own overflow, which
   // the window uses; locking <html> would turn <body> into a scroller of its own and the page would jump to its top. A redraw that takes the dialog away releases it too.
   const hold = () => { if (lock) return; lock = {style: document.body.style.overflow, y: scrollY}; document.body.style.overflow = 'hidden'; watch = setInterval(() => { if (!dialog.isConnected) release(); }, 400); };
-  const release = () => { if (!lock) return false; clearInterval(watch); document.body.style.overflow = lock.style; if (Math.abs(scrollY - lock.y) > 2) scrollTo({top: lock.y, behavior: 'instant'}); lock = null; return true; };
+  const release = () => { if (!lock) return false; showPhotos(); clearInterval(watch); document.body.style.overflow = lock.style; if (Math.abs(scrollY - lock.y) > 2) scrollTo({top: lock.y, behavior: 'instant'}); lock = null; return true; };
   const shut = () => { if (dialog.open) dialog.close(); return release(); };
   const back = () => opener.focus({preventScroll: true});
   const disarm = () => { armed = false; host.removeAttribute('data-ys-move'); hint.hidden = true; hint.textContent = ''; };
@@ -930,6 +980,11 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
     for (const shot of dialog.querySelectorAll('[data-ys-shot]')) {
       const archive = shot.dataset.ysShot === 'archive', slot = $(archive ? 'photo-1928' : 'photo-today');
       shot.hidden = archive ? none : only;   // a spot without a 1928 photo shows no blank picture
+      // The action shares the last caption line, including on the single-photo print.
+      if (archive === only) {
+        const caption = shot.querySelector('figcaption');
+        if (mailLink.parentElement !== caption) caption.append(mailLink);
+      }
       const source = slot.querySelector(':scope > canvas'), canvas = shot.querySelector('canvas'), wait = shot.querySelector('.ys-zoom-wait'), cross = shot.querySelector('.ys-zoom-cross');
       const ready = !!(source && source.width && source.height);
       canvas.hidden = !ready; wait.hidden = ready; cross.hidden = !ready;
@@ -941,6 +996,8 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
     }
     $('bignone').hidden = !none; $('biggo').hidden = none;
     $('bigmove').classList.toggle('primary', none);
+    mailLink.hidden = none || form.hidden || !!state.blank || !readyToCheck(state);
+    if (mailLink.hidden) showPhotos();
   }
   function open(quiet) {
     if (dialog.open) return true;
@@ -972,7 +1029,7 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
   $('bigmove').addEventListener('click', () => { shut(); armed = true; host.setAttribute('data-ys-move', ''); hint.textContent = t.moveHint; hint.hidden = false; back(); showSheet(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) { shut(); back(); } });   // the dialog has no padding, so only a tap on the backdrop reaches it
   // A finger or wheel on the dialog or its backdrop must not move the page; only the photo list may scroll, when it is longer than its box.
-  const still = event => { const body = dialog.querySelector('.ys-zoom-body'); if (!body.contains(event.target) || body.scrollHeight <= body.clientHeight) event.preventDefault(); };
+  const still = event => { if (!body.contains(event.target) || body.scrollHeight <= body.clientHeight) event.preventDefault(); };
   dialog.addEventListener('touchmove', still, {passive: false}); dialog.addEventListener('wheel', still, {passive: false});
   dialog.addEventListener('close', () => { if (release()) back(); });   // Escape or the phone's back gesture; the buttons above have already released
   return {open, paint, disarm, shut, armed: () => armed};
