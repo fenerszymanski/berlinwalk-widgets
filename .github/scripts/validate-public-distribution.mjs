@@ -24,6 +24,8 @@ const ALLOWED_EXTENSIONS = new Set([
 const EXACT_PUBLIC_MODEL_ASSETS = new Set([
   'brandenburg-gate-3d/gate.glb',
   'brandenburg-gate-3d/gate.glb.gz',
+  'brandenburg-gate-details/gate.glb',
+  'brandenburg-gate-details/gate.glb.gz',
 ]);
 const TEXT_EXTENSIONS = new Set(['.css', '.geojson', '.html', '.js', '.json', '.mjs', '.svg', '.txt', '.vtt']);
 const FORBIDDEN_DIRECTORIES = new Set([

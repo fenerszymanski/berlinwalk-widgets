@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandenburg Gate in 3D: eight details | Walk of Berlin</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="poster.webp" type="image/webp">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#FAFAF5;--ink:#212121;--green:#1B5E20;--line:rgba(27,94,32,.22);--chip:rgba(255,255,255,.86)}
+[data-bg=white]{--bg:#fff}[data-bg=none]{--bg:transparent}[data-bg=green]{--bg:#1B5E20;--line:rgba(255,255,255,.3)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 "Space Grotesk",system-ui,sans-serif}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:860px;overflow:hidden;border-radius:14px 14px 0 0;background:var(--bg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage>img{object-fit:contain;transition:opacity .7s}
+.stage>canvas{opacity:0;transition:opacity .7s}
+.live>canvas{opacity:1}.live>img{opacity:0;transition:opacity 0s .7s}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:flex-end;opacity:0;transition:opacity .4s;pointer-events:none}
+.live .bar{opacity:1;pointer-events:auto}
+button{font:inherit;color:var(--green);background:none;border:0;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(27,94,32,.08)}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+button:focus-visible{outline:3px solid #FFE600;outline-offset:1px;box-shadow:0 0 0 1px var(--green)}
+.icon{width:44px;padding:0;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line)}
+.icon:hover{background:#eef3e9}
+.icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.info{position:absolute;top:12px;right:12px;opacity:0;pointer-events:none;transition:opacity .4s}
+.live .info,.still .info{opacity:1;pointer-events:auto}
+.note{position:absolute;top:64px;right:12px;width:min(330px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:400;font-size:14px;cursor:auto;user-select:text;-webkit-user-select:text}
+.note a{color:var(--green)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.home{position:absolute;top:12px;left:12px;background:var(--chip);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .3s}.live.close .home{opacity:1;pointer-events:auto}.home:hover{background:#eef3e9}
+#lines,#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s}
+.live #lines,.live #over{opacity:1}
+#lines path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round}#lines .halo{stroke:#fff;stroke-width:6}
+#lines circle{fill:var(--green);stroke:#fff;stroke-width:2}#lines .ghost path{stroke-width:3.5}#lines .ghost .halo{stroke-width:8}#lines .ghost path:last-child{stroke-dasharray:9 7}
+#lines g,.metre{opacity:0;transition:opacity .35s}
+.metre{position:absolute;left:0;top:0;white-space:nowrap;padding:2px 8px;margin:-14px 0 0;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:14px;translate:-50% 0;line-height:24px}
+.say{background:#fff;color:var(--green);border:2px solid var(--green);padding:0 9px}
+.mark{position:absolute;left:-22px;top:-22px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;pointer-events:auto;font-weight:700;font-size:15px;line-height:44px;color:var(--green);transition:opacity .3s;z-index:0}
+.mark::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;border:2px solid var(--green);z-index:-1;transition:background .2s,inset .2s}
+.mark:hover{background:none}.mark:hover::before{background:#FFE600}
+.mark[aria-pressed=true]{background:none;color:#123D18}.mark.on::before{background:#FFE600;inset:6px}
+.mark:focus-visible{outline-offset:-6px}
+.mark.off{opacity:0;pointer-events:none}
+.text{border:1px solid var(--line);border-radius:0 0 14px 14px;background:#fff;padding:14px 16px 16px}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.head h2{font:600 19px/1.2 "Space Grotesk",system-ui,sans-serif;color:var(--green);margin:0;flex:1}
+.head .icon{background:#fff}
+.head .count{font-size:14px;color:#4b5a4b;min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.body{display:grid;font-weight:400;font-size:16px;line-height:1.5}.body p{grid-area:1/1;margin:0;visibility:hidden}.body p.on{visibility:visible}
+.open3d{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#FFE600;color:#123D18;font-weight:600;padding:0 22px}
+.open3d:hover{background:#ffee4d}
+.wait{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--green);transition:width .2s,opacity .5s}
+.live .wait{opacity:0}
+[hidden]{display:none!important}
+@media(max-width:620px){.stage{aspect-ratio:1/.84}.bar{left:8px;right:8px;gap:6px}.home{top:8px;left:8px}button{padding:0 12px;font-size:14px}.icon{width:44px}.zoom{display:none}.head h2{font-size:18px}.text{padding:12px 14px 14px}}
+@media(max-width:620px){.metre{font-size:13px;line-height:21px;margin-top:-12px}}
+@media(max-width:380px){button{padding:0 9px;font-size:13px}.head{gap:4px}}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="all">
+<div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="3D model">
+  <img id="poster" src="poster.webp" width="1600" height="1000" alt="">
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="over"></div>
+  <div class="wait" id="wait"></div>
+  <button class="open3d" id="open3d" type="button" hidden></button>
+  <button class="home" id="home" type="button"></button>
+  <div class="bar">
+    <button class="icon zoom" id="zin" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button>
+    <button class="icon zoom" id="zout" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button>
+  </div>
+  <button class="icon info" id="info" type="button" aria-expanded="false" aria-controls="note"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 8.4v4M9 5.6v.1"/></svg></button>
+  <div class="note" id="note" hidden></div>
+</div>
+<div class="text">
+  <div class="head"><h2 id="title"></h2><button class="icon" id="prev" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button><span class="count" id="count"></span><button class="icon" id="next" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button></div>
+  <div class="body" id="body" aria-live="polite"></div>
+</div>
+</div>
+<script type="module">
+const q = new URLSearchParams(location.search), de = q.get('lang') === 'de', $ = (i) => document.getElementById(i), stage = $('stage');
+document.documentElement.lang = de ? 'de' : 'en';
+if (['white', 'none', 'green'].includes(q.get('bg'))) document.documentElement.dataset.bg = q.get('bg');
+const T = de ? {
+  label: '3D-Modell des Brandenburger Tors mit acht nummerierten Details. Zum Drehen ziehen oder die Pfeiltasten benutzen.', alt: 'Das Brandenburger Tor mit Quadriga und den beiden Seitenbauten als Modell', open: 'In 3D ansehen', home: 'Ganzes Tor', prev: 'Vorheriges Detail', next: 'Nächstes Detail', zin: 'Vergrößern', zout: 'Verkleinern', info: 'Über dieses Modell',
+  note: ['Die Proportionen folgen veröffentlichten Maßen und Fotos. Quadriga und Reliefs sind vereinfacht.', 'Säulenplan der Seitenbauten: © ', 'OpenStreetMap-Mitwirkende'],
+  intro: ['Acht Details zum Entdecken', 'Tippe auf eine Zahl am Tor oder nimm die Pfeile. Sieben sind auf dieser Seite, die Acht ist hinten.'],
+  points: [
+    ['Die mittlere Durchfahrt', 'Die Öffnung in der Mitte ist 5,65 Meter breit, die vier daneben nur 3,80 Meter. Das war eine Frage des Rangs: Bis zum Ende der Monarchie 1918 war die Mitte dem Hof vorbehalten, also der königlichen Familie und ihren Gästen.'],
+    ['Der Fuß der Säule', 'Zwölf Säulen, jede 13,5 Meter hoch. Eine streng griechisch-dorische Säule hat keine Basis. Diese hier stehen auf einer, und flache Stege trennen die Rillen. Berlin hat sein Griechenland gemischt.', ['Basis', 'flacher Steg']],
+    ['In der Durchfahrt', 'Geh hindurch und schau zur Seite. Zwanzig Reliefs zeigen Szenen aus dem Leben des Herkules, zehn runde und zehn eckige. Die Wände dahinter sind verputzter Backstein, kein Sandstein.'],
+    ['Die Ecke', 'Die Blöcke mit den drei Stegen heißen Triglyphen. Am griechischen Tempel sitzt der letzte genau an der Ecke. Hier hört er vorher auf und es folgt ein glattes Stück Fries. So machten es die Römer.', ['letzte Triglyphe', 'glattes Stück']],
+    ['Das lange Relief', '7,63 Meter voller Figuren, direkt unter den Pferden: Die Friedensgöttin fährt in ihrem Wagen, die Künste und Tugenden begleiten sie. Auf der Rückseite sollte auch eins hin, siehe Nummer 8.'],
+    ['Die Quadriga', 'Göttin und Pferde sind aus Kupferblech gehämmert, nicht in Bronze gegossen. Was du siehst, ist eine Nachbildung von 1957/58, das Original ging im Krieg verloren. Kreuz und Adler am Stab kamen erst 1814 dazu.', ['1814']],
+    ['Das Haus daneben', 'Hier saß das Steueramt für Waren, die in die Stadt kamen, die Wache im Haus gegenüber. Die Säulenhallen kamen 1868 dazu. Heute ist hier der Raum der Stille, drüben die Touristeninformation.', ['Halle, 1868', 'Raum der Stille']],
+    ['Die leere Seite', 'Das ist die Westseite zum Tiergarten. Auch hier oben war ein Relief geplant, es wurde nie gemacht. Von 1961 bis 1989 verlief gleich vor dieser Seite die Mauer.'],
+  ] } : {
+  label: '3D model of the Brandenburg Gate with eight numbered details. Drag or use the arrow keys to turn it.', alt: 'The Brandenburg Gate with the Quadriga and its two side buildings as a model', open: 'View in 3D', home: 'Whole gate', prev: 'Previous detail', next: 'Next detail', zin: 'Zoom in', zout: 'Zoom out', info: 'About this model',
+  note: ['The proportions follow published measurements and photographs. The Quadriga and the reliefs are simplified.', 'Column plan of the side buildings: © ', 'OpenStreetMap contributors'],
+  intro: ['Eight details to find', 'Tap a number on the gate or use the arrows. Seven are on this side, number 8 is round the back.'],
+  points: [
+    ['The middle passage', 'The opening in the middle is 5.65 metres wide, the four beside it only 3.80. That was a matter of rank: until the monarchy ended in 1918, the middle was kept for the court, the royal family and their guests.'],
+    ['The foot of the column', 'Twelve columns, each 13.5 metres high. A strict Greek Doric column has no base. These stand on one, and flat strips separate the grooves. Berlin mixed its Greek.', ['base', 'flat strip']],
+    ['Inside the passage', 'Walk through and look sideways. Twenty reliefs show scenes from the life of Hercules, ten round and ten rectangular. The walls behind them are plastered brick, not sandstone.'],
+    ['The corner', 'The blocks with three bars are called triglyphs. On a Greek temple the last one sits right at the corner. Here it stops short and a plain piece of frieze follows. That is the Roman way.', ['last triglyph', 'plain piece']],
+    ['The long relief', '7.63 metres full of figures, right below the horses: the goddess of peace rides in her chariot, and the arts and virtues come with her. The back was meant to get one too, see number 8.'],
+    ['The Quadriga', 'The goddess and the horses are hammered from sheet copper, not cast in bronze. What you see is a replica from 1957 and 1958, because the original was lost in the war. The cross and the eagle on the staff only came in 1814.', ['1814']],
+    ['The building next to it', 'This was the tax office for goods coming into the city, and the guards sat in the house opposite. The column halls were added in 1868. Today this is the Room of Silence, with the tourist information across from it.', ['hall, 1868', 'Room of Silence']],
+    ['The empty side', 'This is the west side, facing the Tiergarten park. A relief was planned up here too, but it was never made. From 1961 to 1989 the Berlin Wall ran just in front of this side.'],
+  ] };
+
+stage.setAttribute('aria-label', T.label); $('poster').alt = T.alt; $('open3d').textContent = T.open; $('home').textContent = T.home; $('zin').ariaLabel = T.zin; $('zout').ariaLabel = T.zout; $('info').ariaLabel = T.info;
+const [about, plan, osm] = T.note, para = (...c) => { const p = document.createElement('p'); p.append(...c); return p; };
+$('note').replaceChildren(para(about), para(plan, Object.assign(document.createElement('a'), { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener', textContent: osm })));
+const toggle = (on) => { $('note').hidden = !on; $('info').setAttribute('aria-expanded', on); };
+$('info').onclick = () => toggle($('note').hidden); stage.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+$('note').addEventListener('pointerdown', (e) => e.stopPropagation());
+// same message the other widgets send, so the parent page can size the frame; depends on the width only, plus 12 px of air before the text below
+// ---- the text under the model: always as tall as the longest one, so nothing jumps ----
+let now = -1, api = null; const N = T.points.length;
+$('prev').ariaLabel = T.prev; $('next').ariaLabel = T.next; $('body').replaceChildren(...[T.intro, ...T.points].map(([, t]) => Object.assign(document.createElement('p'), { textContent: t })));
+const say = (i) => { now = i; $('title').textContent = i < 0 ? T.intro[0] : T.points[i][0]; $('count').textContent = i < 0 ? '' : `${i + 1} / ${N}`; [...$('body').children].forEach((p, k) => { p.classList.toggle('on', k === i + 1); p.setAttribute('aria-hidden', k !== i + 1); }); };
+const step = (d) => { const i = now < 0 ? (d > 0 ? 0 : N - 1) : (now + d + N) % N; say(i); api?.go(i, true); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); say(-1);
+// told once the typeface is there, so the frame in the post does not grow a moment later
+if (parent !== window && q.get('resize') !== 'none') (async () => { let last = 0; await Promise.race([Promise.all(['400', '600'].map((w) => document.fonts.load(w + ' 16px "Space Grotesk"'))).catch(() => {}), new Promise((r) => setTimeout(r, 2500))]); new ResizeObserver(() => { const h = Math.ceil($('all').getBoundingClientRect().height) + 12; if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: 'bw-resize', height: h }, '*'); } }).observe($('all')); })();
+const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+let started = false;
+async function start() {
+  if (started) return; started = true; $('open3d').hidden = true;
+  try { const { mount } = await import('./viewer.js'); api = await mount(stage, { names: T.points.map((p) => p[0]), tags: T.points.map((p) => p[2] || []), metres: (m) => (de ? String(m.toFixed(2)).replace('.', ',') : m.toFixed(2)) + ' m', onPick: say, onProgress: (f) => { $('wait').style.width = f * 100 + '%'; } }); stage.classList.add('live'); if (now >= 0) api.go(now, true); }
+  catch (e) { console.warn('3D view unavailable, keeping the picture', e); stage.classList.add('still'); $('wait').remove(); }
+}
+if (!gl) stage.classList.add('still');
+else if (navigator.connection?.saveData || q.get('start') === 'tap') { $('open3d').hidden = false; $('open3d').onclick = start; }
+else new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: '150px' }).observe(stage);
+</script>
+</body>
+</html>
