@@ -4701,5 +4701,37 @@
       "02d24409-01f2-4b00-b24d-d762d74a4fb6",
       "00000000-000000-000000-000000000001"
     ]
+  },
+  {
+    "wixProductId": "aff922c3-bd3a-4769-ad5c-7d09c80f23b4",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "d8beaa5c-ffdb-459f-8361-71f8c363fb8d",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "9fd02d13-1d3d-47d4-b5f7-4223a9f7a085",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "e9453bdb-ab8d-4769-94b1-103bc5ea21ba",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
   }
 ]

@@ -195,7 +195,8 @@ export const HOME_THEMES=[
     suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut rosenthaler-platz-watercolour
     karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
     havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
-    schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see`),
+    schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see
+    rathaus-koepenick`),
   topic('natur','Parks & waterways','Parks & Wasser',
     'ed-print-14-strandbad-wannsee tote-tempelhofer-feld shirt-mueggelsee-kayak-classic mug-landwehrkanal berlin-tree-poster baby-tee-mauerpark',
     `tempelhof tempelhof-wind-club tempelhofer-feld tempelhofer-feld-gegenwind tempelhofer-feld-kites tiergarten
@@ -236,7 +237,8 @@ export const HOME_THEMES=[
     tegel-runway tegel-takeoff titania-palast-corner umlauftank-2 juliusturm borsigtor schloss-friedrichsfelde
     searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929
     coffee-by-the-lake-1923
-    rainy-evening-1922 jazz-cellar-1925`),
+    rainy-evening-1922 jazz-cellar-1925
+    rathaus-koepenick`),
 ];
 
 export const HOME_TYPES=[
