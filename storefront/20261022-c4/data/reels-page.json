@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-24T17:09:07.000Z",
+ "updated": "2026-12-25T17:12:07.000Z",
  "reels": [
+  {
+   "id": "line-logic-07-u-bahn-through-house",
+   "title": "This U-Bahn drives straight through a block of flats, hundreds of times a day.",
+   "date": "2026-12-25T17:12:07.000Z",
+   "credits": "line-logic-07-u-bahn-through-house",
+   "products": [
+    "pr-hochbahn-bauhaus",
+    "pr-gleisdreieck-linocut",
+    "hoodie-zug-faellt-aus-sf500"
+   ],
+   "cover": "reels/line-logic-07-u-bahn-through-house.webp"
+  },
   {
    "id": "berlin-damm-streets",
    "title": "Berlin has almost a hundred streets that end in Damm, and hardly any of them is a dam.",
@@ -133,18 +145,6 @@
     "hoodie-zurueckbleiben-bitte-sf500"
    ],
    "cover": "reels/line-logic-06-yellow-u-bahn.webp"
-  },
-  {
-   "id": "name-check-09-gleisdreieck",
-   "title": "Gleisdreieck means \"rail triangle\". So where is the triangle?",
-   "date": "2026-12-17T17:09:06.000Z",
-   "credits": "name-check-09-gleisdreieck",
-   "products": [
-    "ys",
-    "ys1979",
-    "yshouse"
-   ],
-   "cover": "reels/name-check-09-gleisdreieck.webp"
   }
  ]
 }
