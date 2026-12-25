@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandenburg Gate in 3D | Walk of Berlin</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="poster.webp" type="image/webp">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#FAFAF5;--ink:#212121;--green:#1B5E20;--line:rgba(27,94,32,.22);--chip:rgba(255,255,255,.86)}
+[data-bg=white]{--bg:#fff}[data-bg=none]{--bg:transparent}[data-bg=green]{--bg:#1B5E20;--line:rgba(255,255,255,.3)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 "Space Grotesk",system-ui,sans-serif}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:860px;overflow:hidden;border-radius:14px;background:var(--bg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage>img{object-fit:contain;transition:opacity .7s}
+.stage>canvas{opacity:0;transition:opacity .7s}
+.live>canvas{opacity:1}.live>img{opacity:0;transition:opacity 0s .7s}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.live .bar{opacity:1;pointer-events:auto}
+.views{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+button{font:inherit;color:var(--green);background:none;border:0;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(27,94,32,.08)}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+button:focus-visible{outline:3px solid #FFE600;outline-offset:1px;box-shadow:0 0 0 1px var(--green)}
+.icon{width:44px;padding:0;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line)}
+.icon:hover{background:#eef3e9}
+.icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.info{position:absolute;top:12px;right:12px;opacity:0;pointer-events:none;transition:opacity .4s}
+.live .info,.still .info{opacity:1;pointer-events:auto}
+.note{position:absolute;top:64px;right:12px;width:min(330px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:400;font-size:14px;cursor:auto;user-select:text;-webkit-user-select:text}
+.note a{color:var(--green)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.open3d{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#FFE600;color:#123D18;font-weight:600;padding:0 22px}
+.open3d:hover{background:#ffee4d}
+.wait{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--green);transition:width .2s,opacity .5s}
+.live .wait{opacity:0}
+[hidden]{display:none!important}
+@media(max-width:620px){.stage{aspect-ratio:1/.92}.bar{left:8px;right:8px;gap:6px}button{padding:0 12px;font-size:14px}.icon{width:44px}.zoom{display:none}}
+@media(max-width:380px){button{padding:0 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="3D model">
+  <img id="poster" src="poster.webp" width="1600" height="1000" alt="">
+  <div class="wait" id="wait"></div>
+  <button class="open3d" id="open3d" type="button" hidden></button>
+  <div class="bar">
+    <div class="views" id="views"></div>
+    <button class="icon zoom" id="zin" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button>
+    <button class="icon zoom" id="zout" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button>
+  </div>
+  <button class="icon info" id="info" type="button" aria-expanded="false" aria-controls="note"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 8.4v4M9 5.6v.1"/></svg></button>
+  <div class="note" id="note" hidden></div>
+</div>
+<script type="module">
+const q = new URLSearchParams(location.search), de = q.get('lang') === 'de', $ = (i) => document.getElementById(i), stage = $('stage');
+document.documentElement.lang = de ? 'de' : 'en';
+if (['white', 'none', 'green'].includes(q.get('bg'))) document.documentElement.dataset.bg = q.get('bg');
+const T = de ? { label: '3D-Modell des Brandenburger Tors. Zum Drehen ziehen oder die Pfeiltasten benutzen.', alt: 'Das Brandenburger Tor mit Quadriga und den beiden Seitenbauten als Modell', open: 'In 3D ansehen', views: ['Ganzes Tor', 'Quadriga', 'Durchgang'], zin: 'Vergrößern', zout: 'Verkleinern', info: 'Über dieses Modell', note: ['Die Proportionen folgen veröffentlichten Maßen und Fotos. Quadriga und Reliefs sind vereinfacht.', 'Säulenplan der Seitenbauten: © ', 'OpenStreetMap-Mitwirkende'] }
+  : { label: '3D model of the Brandenburg Gate. Drag or use the arrow keys to turn it.', alt: 'The Brandenburg Gate with the Quadriga and its two side buildings as a model', open: 'View in 3D', views: ['Whole gate', 'Quadriga', 'Passage'], zin: 'Zoom in', zout: 'Zoom out', info: 'About this model', note: ['The proportions follow published measurements and photographs. The Quadriga and the reliefs are simplified.', 'Column plan of the side buildings: © ', 'OpenStreetMap contributors'] };
+stage.setAttribute('aria-label', T.label); $('poster').alt = T.alt; $('open3d').textContent = T.open; $('zin').ariaLabel = T.zin; $('zout').ariaLabel = T.zout; $('info').ariaLabel = T.info;
+const [about, plan, osm] = T.note, para = (...c) => { const p = document.createElement('p'); p.append(...c); return p; };
+$('note').replaceChildren(para(about), para(plan, Object.assign(document.createElement('a'), { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener', textContent: osm })));
+const toggle = (on) => { $('note').hidden = !on; $('info').setAttribute('aria-expanded', on); };
+$('info').onclick = () => toggle($('note').hidden); stage.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+$('note').addEventListener('pointerdown', (e) => e.stopPropagation());
+// same message the other widgets send, so the parent page can size the frame; depends on the width only
+if (parent !== window && q.get('resize') !== 'none') { let last = 0; new ResizeObserver(() => { const h = Math.ceil(stage.getBoundingClientRect().height); if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: 'bw-resize', height: h }, '*'); } }).observe(stage); }
+const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+let started = false;
+async function start() {
+  if (started) return; started = true; $('open3d').hidden = true;
+  try { const { mount } = await import('./viewer.js'); await mount(stage, { labels: T.views, onProgress: (f) => { $('wait').style.width = f * 100 + '%'; } }); stage.classList.add('live'); }
+  catch (e) { console.warn('3D view unavailable, keeping the picture', e); stage.classList.add('still'); $('wait').remove(); }
+}
+if (!gl) stage.classList.add('still');
+else if (navigator.connection?.saveData || q.get('start') === 'tap') { $('open3d').hidden = false; $('open3d').onclick = start; }
+else new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: '150px' }).observe(stage);
+</script>
+</body>
+</html>

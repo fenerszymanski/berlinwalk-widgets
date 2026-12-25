@@ -20,6 +20,11 @@ const ALLOWED_EXTENSIONS = new Set([
   '.js', '.json', '.m4a', '.mjs', '.mp3', '.mp4', '.ogg', '.otf', '.pdf', '.png',
   '.svg', '.ttf', '.txt', '.vtt', '.wav', '.webm', '.webp', '.woff', '.woff2',
 ]);
+// 3D models are published by exact path only (same list as build-public-distribution.mjs).
+const EXACT_PUBLIC_MODEL_ASSETS = new Set([
+  'brandenburg-gate-3d/gate.glb',
+  'brandenburg-gate-3d/gate.glb.gz',
+]);
 const TEXT_EXTENSIONS = new Set(['.css', '.geojson', '.html', '.js', '.json', '.mjs', '.svg', '.txt', '.vtt']);
 const FORBIDDEN_DIRECTORIES = new Set([
   '.agents', '.claude', '.git', '.github', '.playwright-cli', '_src', 'archive',
@@ -178,7 +183,7 @@ for (const file of files) {
   if (FORBIDDEN_ROOTS.has(parts[0])) errors.push(`forbidden root entry: ${file.relative}`);
   if (parts.some((part) => FORBIDDEN_DIRECTORIES.has(part))) errors.push(`forbidden directory: ${file.relative}`);
   if (base.startsWith('.') && base !== '.nojekyll') errors.push(`unexpected dotfile: ${file.relative}`);
-  if (file.relative !== '_headers' && file.relative !== '.nojekyll' && !ALLOWED_EXTENSIONS.has(extension)) {
+  if (file.relative !== '_headers' && file.relative !== '.nojekyll' && !EXACT_PUBLIC_MODEL_ASSETS.has(file.relative) && !ALLOWED_EXTENSIONS.has(extension)) {
     errors.push(`extension is not allowlisted: ${file.relative}`);
   }
   if (forbiddenFilename(file.relative)) errors.push(`internal or temporary filename: ${file.relative}`);

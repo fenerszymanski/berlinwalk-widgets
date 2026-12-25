@@ -1199,6 +1199,7 @@
             <span><b>€${w.perPerson}</b> per person</span>
           </div>
           <div class="bwh-terms">${bwhIcon('check')}Free cancellation up to 24 hours before</div>
+          <a class="bwh-head-link bwh-tour-more" href="https://www.walkofberlin.com/berlin-then-and-now" data-bwh-section="walk" data-bwh-item="about-the-walk">About the walk ${bwhIcon('arrow')}</a>
         </div>
       </div>
     </section>`;

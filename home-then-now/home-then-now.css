@@ -1066,6 +1066,7 @@ bw-home-then-now .bwh-facts svg, bw-home-then-now .bwh-terms svg, bw-home-then-n
 bw-home-then-now .bwh-tour-actions {margin-top:23px;gap:12px 24px;flex-wrap:wrap; }
 bw-home-then-now .bwh-tour-actions b {font-size:22px; }
 bw-home-then-now .bwh-terms {font-size:14px;margin-top:12px; }
+bw-home-then-now .bwh-tour-more {margin-top:6px; }
 bw-home-then-now .bwh-posters {padding-block:clamp(36px,4.7vw,72px);gap:20px; }
 bw-home-then-now .bwh-poster {gap:0;min-width:0; }
 bw-home-then-now .bwh-poster img {width:100%;height:auto;aspect-ratio:4/5;border-radius:11px; }
