@@ -69,8 +69,8 @@ $('note').replaceChildren(para(about), para(plan, Object.assign(document.createE
 const toggle = (on) => { $('note').hidden = !on; $('info').setAttribute('aria-expanded', on); };
 $('info').onclick = () => toggle($('note').hidden); stage.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
 $('note').addEventListener('pointerdown', (e) => e.stopPropagation());
-// same message the other widgets send, so the parent page can size the frame; depends on the width only
-if (parent !== window && q.get('resize') !== 'none') { let last = 0; new ResizeObserver(() => { const h = Math.ceil(stage.getBoundingClientRect().height); if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: 'bw-resize', height: h }, '*'); } }).observe(stage); }
+// same message the other widgets send, so the parent page can size the frame; depends on the width only, plus 12 px of air before the text below
+if (parent !== window && q.get('resize') !== 'none') { let last = 0; new ResizeObserver(() => { const h = Math.ceil(stage.getBoundingClientRect().height) + 12; if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: 'bw-resize', height: h }, '*'); } }).observe(stage); }
 const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 let started = false;
 async function start() {
