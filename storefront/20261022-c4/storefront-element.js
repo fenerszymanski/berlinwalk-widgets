@@ -80,6 +80,12 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 25 Dec 2026 (Yusuf: "Noel pazarları sesli yürüyüşünü kaldıralım artık"): the Christmas Markets audio walk left the store; the two lists that named it take a new key.
+    if (['data/categories.json', 'data/external-products.json'].includes(value)) {
+      const audioListAsset = new URL(value, base);
+      audioListAsset.searchParams.set('v', 'audio-walks-20261225-v1');
+      return audioListAsset.href;
+    }
     if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=stop-mug-20261225-v1',base).href;
     if(['street-configurator.js','storefront.css','funnel.js'].includes(value))return new URL(value+'?v=ys-zoom-mail-20261225-v1',base).href;
     // 25 Dec 2026: no em dashes or spaced en dashes in any visible store text (German texts, names, cart placeholder). The first match wins.

@@ -29,8 +29,9 @@
   var GIFT_IMAGES = BASE + 'storefront/20261022-c4/assets/gift-week-';
   var COUNTER_URL = 'https://app.berlinwalk.com/api/traffic-count';
   // 16 Dec 2026 (Yusuf: "blogdaki noel kartını da kaldıralım, başka noel izi varsa siteden kaldıralım store işlerinden"): the Christmas gift card
-  // and the Christmas product box on the Christmas posts end today, not on 24 Dec; those posts fall back to their category offer. The Christmas
-  // Markets audio walk (xmas-audio) stays on the nine Christmas-market posts while the markets run (XMAS_UNTIL).
+  // and the Christmas product box on the Christmas posts end today, not on 24 Dec; those posts fall back to their category offer.
+  // 25 Dec 2026 (Yusuf: "Noel pazarları sesli yürüyüşünü kaldıralım artık"): the Christmas Markets audio walk is off sale (0 sales), its card and
+  // band are gone and the nine Christmas posts show what every other post shows (XMAS_UNTIL is in the past).
   var CHRISTMAS_OFFER_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
   var XMAS_PRODUCTS_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
   // Winter (Yusuf, 12 Dec 2026: "Evet, çevir"): the tour card got 0 clicks in 14 days and the walk runs on weekends only, so history
@@ -47,7 +48,6 @@
     'club-night': { kicker: 'CLUB NIGHT RESCUE PLAN · €4.99', title: 'Turned away at the door? Have tonight’s Plan B ready.', text: 'Seven Berlin club doors, what to bring, the station exit for each, and a Plan B for tonight if the door says no.', cta: 'See the plan', href: 'https://app.berlinwalk.com/products/club-night-rescue-plan', image: OFFER_IMAGES + 'club-night-dj-controller_AdobeStock_519006631.webp', alt: 'A DJ mixer glowing blue and orange in a dark club' },
     'wall-audio': { kicker: 'BERLIN WALL AUDIO WALK · €9.90', title: 'Follow the Wall on foot, with me in your ears.', text: 'From Nordbahnhof to Mauerpark: ten outdoor stops, English audio, MP3s and a PDF route guide. Listen to a sample first.', cta: 'Listen to a sample', href: '/products/death-strip-audio-route', image: OFFER_IMAGES + 'wall-chapel-of-reconciliation-koreng-cc-by-3-de.webp', alt: 'The wooden Chapel of Reconciliation on the former death strip at Bernauer Straße', credit: { text: 'Photo: Ansgar Koreng, CC BY 3.0 DE', href: 'https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg' } },
     'first-day': { kicker: 'FIRST-DAY RESCUE PLAN · €4.99', title: 'Land in Berlin with your first hour already planned.', text: 'Transport, bags, food, one easy first stop and a backup, built for your stay, your group and your landing time.', cta: 'Build my plan', href: '/products/berlin-first-day-rescue-plan', from: true, image: OFFER_IMAGES + 'first-day-tv-tower-s-bahn_AdobeStock_281368074.webp', alt: 'An S-Bahn train crossing a brick viaduct below the TV Tower at dusk' },
-    'xmas-audio': { kicker: 'CHRISTMAS MARKETS OF MITTE AUDIO WALK · €9.90', title: 'Walk the Mitte markets with me in your ears.', text: 'From Gendarmenmarkt to the World Clock: twelve English chapters, about 3.3 km, MP3s and a PDF route card with a map. Listen to the first two chapters before you buy.', cta: 'Listen to a sample', href: '/products/christmas-markets-mitte-audio-tour', image: 'https://app.berlinwalk.com/assets/christmas-markets-mitte-audio-tour/photos/french-cathedral-christmas-market-1400.webp', alt: 'The Christmas market at Gendarmenmarkt at dusk, with a lit church tower and a Christmas tree' },
     gifts: { kicker: 'BERLIN GIFTS', title: 'A Berlin gift for someone who loves the city.', text: 'Their street from above in 1928, Berlin posters, hoodies, mugs and my audio walks.', cta: 'See the gifts', href: '/category/berlin-gifts', image: GIFT_IMAGES + 'gifts.webp', alt: 'A framed 1928 street print beside gift wrap' },
     'street-1928': { kicker: 'YOUR STREET IN 1928', title: 'See your Berlin street from above, almost a hundred years ago.', text: 'Type your Berlin address and see your street from above in 1928, with the same spot today right below it. A personalised print for your wall.', cta: 'Find my street', href: '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm', image: GIFT_IMAGES + '1928.webp', alt: 'A 1928 street print in a wooden frame on a dark green wall' },
     sprueche: { kicker: 'BERLINER SPRÜCHE', title: 'Wear the German you hear every day in Berlin.', text: 'Zurückbleiben bitte, Mit Karte bitte, Zug fällt aus, Pfand: Berlin sayings on T-shirts, hoodies and tote bags.', cta: 'See the sayings', href: '/category/berliner-sprueche', image: 'https://static.wixstatic.com/media/5a08a3_e9620aafceeb4265a3defe7fc5325b16~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'Someone in a black Zug fällt aus hoodie on a train platform bench' },
@@ -58,12 +58,12 @@
   // çıkaralım. Sonra bu yazıya bizim Christmas ürünlerimizi entegre edelim ... oradan mı geliyorsunuz, evinize yollayalım"). On these posts
   // the gift card, the Date Check card, the rail gift and tour boxes and the gift band go; one Christmas product box takes the card's
   // place (its shipping line follows the reader's country, guessed from the browser language and time zone, nothing sent anywhere) and
-  // the closing band sells the Christmas Markets of Mitte audio walk, on sale until 3 Jan 2027. Checkout was verified on 28 Nov 2026:
+  // the closing band sold the Christmas Markets of Mitte audio walk (off sale since 25 Dec 2026). Checkout was verified on 28 Nov 2026:
   // hoodies free to DE, EU, US; no UK since 24 Dec 2026; mugs free to DE, US and EUR 4.90 to the rest of the EU (output/store/mug-shipping-eu-us-20261128).
   var XMAS_POSTS = { 'best-christmas-markets-berlin-2026': true, 'berlin-in-december-2026': true, 'christmas-in-berlin-what-is-open': true, 'berlin-christmas-market-souvenirs': true, 'christmas-markets-near-berlin': true, 'christmas-markets-in-mitte': true, 'christmas-garden-berlin': true, 'berlin-christmas-events-beyond-markets': true, 'christmas-shipping-deadlines-berlin': true };
   // Posts that show neither the Date Check card nor the in-article tour card (Yusuf, 29 Nov 2026, berlin-with-a-baby). Hidden, not removed.
   var NO_CARD_POSTS = { 'berlin-with-a-baby': true };
-  var XMAS_UNTIL = Date.parse('2027-01-03T23:59:00+01:00');
+  var XMAS_UNTIL = Date.parse('2026-12-25T12:00:00+01:00');
   var XMAS_POST_BY = Date.parse('2026-12-12T23:59:00+01:00');
   var XMAS_IMG = 'https://static.wixstatic.com/media/';
   var XMAS_ITEMS = [
@@ -779,7 +779,6 @@
   function offerIdFor(post, slugValue) {
     // Slug and title only: the topic label of every food post says "Food & Nightlife", which is not a club post.
     var words = [slugValue === undefined ? slug() : slugValue, post && post.title].join(' ').toLowerCase();
-    if (xmasPost(slugValue)) return 'xmas-audio';
     if ((slugValue === undefined ? slug() : slugValue) === 'berlin-with-a-baby') return 'baby-tees';
     var category = post && post.categorySlug || '', topic = post && post.topic || '';
     if (/berlin[- ]wall|\bthe[- ]wall\b|\bwall[- ](?:trace|remains|trail|memorial|map|museum|in[- ]mitte)|mauerweg|\bmauer\b|death[- ]strip|checkpoint|east[- ]side[- ]gallery|east[- ]vs\.?[- ]west|divided/.test(words)) return 'wall-audio';
