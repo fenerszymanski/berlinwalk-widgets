@@ -2,7 +2,7 @@
   "meta": {
     "slug": "berlin-kindergeld-backpay-clock",
     "title": "Berlin Kindergeld Back-Pay Clock",
-    "checkedOn": "24 December 2026",
+    "checkedOn": "25 December 2026",
     "windowMonths": 6,
     "maxYearsBack": 6
   },
@@ -20,7 +20,7 @@
       "label": "German, EU, EEA or Swiss citizen",
       "verdict": "clear",
       "headline": "No permit test applies to you.",
-      "detail": "German citizens qualify by living in Germany under section 62 (1) of the Income Tax Act. Other EU or EEA citizens need income from work in Germany during their first three months here. After that, they must meet EU freedom of movement rules. Looking for work alone is not enough. If you work here while your children live in another EU country, you can still claim, and the other country's family benefit is set against it."
+      "detail": "German citizens qualify by living in Germany under section 62 (1) of the Income Tax Act. EU, EEA and Swiss citizens need no permit either. The law still names a wait of three months for newcomers from the EU, but the EU Court of Justice overturned it in 2022 and the Familienkasse no longer applies it. After the first three months EU citizens need the normal EU right to stay. Looking for work alone is not enough. If you work here while your children live in another EU country, you can still claim, and the other country's family benefit is set against it."
     },
     {
       "id": "settled",
