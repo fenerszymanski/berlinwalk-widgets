@@ -534,6 +534,8 @@ const BW_HEADER_LEGACY_GROUPS = [
   ]},
   {key:'walk',label:'Walking Tours',items:[
     {label:'Berlin Then and Now',href:BW_HEADER_BOOKING_URL},
+    // The tour's own page (what the walk is, stops, photos). The booking page is noindex, so this is the link search engines follow.
+    {label:'About the walk',href:BW_HEADER_LINKS.guidedTours},
     {label:'All tours',href:BW_HEADER_LINKS.allTours},
     {label:'Private tours',href:BW_HEADER_LINKS.privateTour},
     {label:'Virtual tours',href:'https://walkofberlin.com/virtual-tours'},
@@ -560,7 +562,7 @@ const BW_HEADER_DE = {
  'Stories from the Route':'Geschichten von der Route','German language':'Deutsche Sprache','Berlin myths':'Berliner Mythen','Before & After':'Damals & heute',
  'All Berlin Tools':'Alle Berlin-Tools','Berlin Date Check':'Berlin-Termincheck','Transport Ticket Calculator':'Fahrkartenrechner',
  "What's Open Today":'Was heute geöffnet ist','First-Day Planner':'Planer für den ersten Tag','Berlin games':'Berlin-Spiele','Embed these tools':'Tools einbetten',
- 'Berlin Then and Now':'Berlin damals und heute','All tours':'Alle Touren','Private tours':'Private Touren','Virtual tours':'Virtuelle Touren',
+ 'Berlin Then and Now':'Berlin damals und heute','About the walk':'Über die Tour','All tours':'Alle Touren','Private tours':'Private Touren','Virtual tours':'Virtuelle Touren',
  'Meeting point':'Treffpunkt','The route':'Die Route','Meet Yusuf':'Yusuf kennenlernen','Reviews':'Bewertungen'
 };
 const BW_HEADER_DESIGN2_HOME = 'https://www.walkofberlin.com'+(BW_HEADER_GERMAN?'/de':'')+'/category/all-products';
