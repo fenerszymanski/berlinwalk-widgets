@@ -80,6 +80,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // District T-shirt model photos with the print at its true 25 cm (25 Dec 2026); the first match wins.
+    if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=bezirke-photos-20261225-v1',base).href;
     // 25 Dec 2026: Funkturm and Paul-Lincke-Ufer digital reel posters (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=funkturm-lincke-digital-20261225-v1',base).href;
     // Four district T-shirts and the larger Neptunbrunnen hoodie print (25 Dec 2026): one key for the files that release changed; the first match wins.
