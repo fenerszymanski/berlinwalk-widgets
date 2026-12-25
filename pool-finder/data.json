@@ -80,7 +80,7 @@
       "id": "stadtbad-tiergarten",
       "name": "Stadtbad Tiergarten",
       "tagline": "Modern, central, no-fuss. Perfect for a quick post-sightseeing swim.",
-      "transit": "U9 to Turmstraße, 20 min from Alex",
+      "transit": "S-Bahn to Hauptbahnhof + 12 min walk, 20 min from Alex",
       "type": "indoor",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Stadtbad+Tiergarten+Berlin",
       "tags": ["indoor", "central", "functional", "laps"]
@@ -116,7 +116,7 @@
       "id": "sommerbad-pankow",
       "name": "Sommerbad Pankow",
       "tagline": "Family-friendly East Berlin local. Less crowded than Prinzenbad.",
-      "transit": "Tram M1, 35 min from Alex",
+      "transit": "U2 to Pankow + tram 50 to Stiftsweg, 30 min from Alex",
       "type": "outdoor",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sommerbad+Pankow",
       "tags": ["outdoor", "family", "quiet", "outer"]
@@ -134,7 +134,7 @@
       "id": "strandbad-plotzensee",
       "name": "Strandbad Plötzensee",
       "tagline": "Closest pool/lake hybrid to Mitte. Sandy beach + pool infrastructure.",
-      "transit": "U9 to Amrumer Straße, 15 min from Alex",
+      "transit": "U8 to Osloer Straße, then tram M13 or 50 to Virchow-Klinikum, 40 min from Alex",
       "type": "outdoor",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Strandbad+Plötzensee+Nordufer",
       "tags": ["outdoor", "central", "family", "vibe"]

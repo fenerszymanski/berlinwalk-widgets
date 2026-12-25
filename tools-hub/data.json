@@ -302,7 +302,7 @@
     {
       "slug": "berlin-pride-week-timeline",
       "title": "Berlin Pride Week 2026 Timeline",
-      "lead": "A day-by-day timeline of Berlin Pride / CSD 2026, from the city festival to the July 25 parade, with times, places and nearest U-Bahn.",
+      "lead": "A day-by-day timeline of Berlin Pride / CSD 2026, from the city festival to the July 25 parade, with times, places and nearest U-Bahn. The next parade is on July 24, 2027.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-pride-week-timeline/",
       "embedHeight": 1300,
@@ -330,7 +330,7 @@
     {
       "slug": "berlin-pride-parade-map",
       "title": "Berlin Pride 2026 Parade Route Map",
-      "lead": "Follow the Berlin Pride / CSD 2026 parade route on July 25, with the best viewing spots, nearest U-Bahn and the LGBTQ+ memorial near the finish.",
+      "lead": "Follow the Berlin Pride / CSD 2026 parade route on July 25, with the best viewing spots, nearest U-Bahn and the LGBTQ+ memorial near the finish. The next parade is on July 24, 2027.",
       "category": "Discovery",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-pride-parade-map/",
       "embedHeight": 900,
@@ -1461,7 +1461,7 @@
     {
       "slug": "berlin-free-things-to-do",
       "title": "Free Things to Do in Berlin",
-      "lead": "Berlin has more genuinely free attractions than any other major European capital.",
+      "lead": "Berlin has a lot to see for free, from the Reichstag dome and the East Side Gallery to Wall memorials, parks and viewpoints.",
       "category": "Maps",
       "image": "https://static.wixstatic.com/media/5a08a3_f65239c2a19e420f9361fa2156b20a4f~mv2.png",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/free-things-map/",
@@ -5907,7 +5907,7 @@
     {
       "slug": "rave-the-planet-day-fit",
       "title": "Rave the Planet Day Fit",
-      "lead": "Shape a flexible Rave the Planet Saturday around your arrival, crowd appetite and evening energy.",
+      "lead": "Shape a flexible Rave the Planet Saturday around your arrival, crowd appetite and evening energy. The next one is on Saturday 10 July 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -5930,7 +5930,7 @@
     {
       "slug": "museum-night-route-shaper",
       "title": "Museum Night Route Shaper",
-      "lead": "Choose a starting area, queue tolerance and museum mood, then shape three good stops for the Long Night.",
+      "lead": "Choose a starting area, queue tolerance and museum mood, then shape three good stops for the Long Night. The next one is on Saturday 28 August 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -5953,7 +5953,7 @@
     {
       "slug": "musikfest-evening-shape",
       "title": "Musikfest Evening Shape",
-      "lead": "Build a concert evening around the venue, your listening mood and your preferred finish.",
+      "lead": "Build a concert evening around the venue, your listening mood and your preferred finish. The next Musikfest runs from 28 August to 22 September 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -5976,7 +5976,7 @@
     {
       "slug": "ifa-after-show-evening",
       "title": "IFA After-Show Evening",
-      "lead": "Turn a Messe Berlin exit into a realistic dinner-and-evening plan based on your energy and hotel side.",
+      "lead": "Turn a Messe Berlin exit into a realistic dinner-and-evening plan based on your energy and hotel side. The next IFA runs from 3 to 7 September 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -5999,7 +5999,7 @@
     {
       "slug": "ilb-day-shape",
       "title": "ILB Day Shape",
-      "lead": "Give one reading the right amount of Berlin around it, based on programme pull, energy and travel tolerance.",
+      "lead": "Give one reading the right amount of Berlin around it, based on programme pull, energy and travel tolerance. The next festival runs from 16 to 25 September 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -6022,7 +6022,7 @@
     {
       "slug": "berlin-art-week-route-builder",
       "title": "Berlin Art Week Route Builder",
-      "lead": "Choose one Berlin Art Week district, a real time window and your pace, then keep the day to three coherent stops.",
+      "lead": "Choose one Berlin Art Week district, a real time window and your pace, then keep the day to three coherent stops. The next Art Week runs from 8 to 12 September 2027.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -6084,7 +6084,7 @@
     {
       "slug": "innotrans-three-evening-board",
       "title": "InnoTrans Three-Evening Board",
-      "lead": "Turn a Messe Berlin exit into three realistic evenings based on the fair day, your hotel side, energy and networking plans.",
+      "lead": "Turn a Messe Berlin exit into three realistic evenings based on the fair day, your hotel side, energy and networking plans. InnoTrans 2026 is over, the next one is planned for 19 to 22 September 2028.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -6980,7 +6980,7 @@
     {
       "slug": "tempelhof-kite-day-approach",
       "title": "Tempelhof Kite Day Approach",
-      "lead": "Choose a sensible Tempelhofer Feld approach from the organiser's event-day entrance list, then recheck the live route.",
+      "lead": "Choose a sensible Tempelhofer Feld approach from the organiser's event-day entrance list, then recheck the live route. The 2026 festival is over, a 2027 date was not out on 25 December 2026.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Planner",
@@ -7049,7 +7049,7 @@
     {
       "slug": "clubkultur-week-door-free-finder",
       "title": "Tag der Clubkultur Format Filter",
-      "lead": "Turn three night preferences into broad format lanes, then verify the live Tag der Clubkultur programme yourself.",
+      "lead": "Turn three night preferences into broad format lanes, then verify the live Tag der Clubkultur programme yourself. The 2026 festival is over, a 2027 date was not out on 25 December 2026.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Guide",
@@ -7140,7 +7140,7 @@
     {
       "slug": "november-nine-hour-line",
       "title": "Berlin Freedom Week Evidence Desk",
-      "lead": "Separate confirmed Freedom Week anchors from the 9 November event details that still need an organiser's evidence.",
+      "lead": "Separate confirmed Freedom Week anchors from the 9 November event details that still need an organiser's evidence. The 2026 edition is over, a 2027 date was not out on 25 December 2026.",
       "category": "Discovery",
       "hubCategory": "EventsSports",
       "type": "Guide",
@@ -7828,7 +7828,7 @@
     {
       "slug": "berlin-unity-day-board",
       "title": "Berlin Unity Day Plan Board",
-      "lead": "German Unity Day puts Berlin on Sunday rules, and in 2026 the 3 October holiday lands on a Saturday. Tap the things your day was supposed to include and the board shows which plans still work, at what hours, and what replaces the ones that close.",
+      "lead": "German Unity Day puts Berlin on Sunday rules. In 2026 it fell on a Saturday. In 2027 it falls on a Sunday. Tap the things your day was supposed to include and the board shows which plans still work, at what hours, and what replaces the ones that close.",
       "category": "Discovery",
       "hubCategory": "Essentials",
       "type": "Planner",
@@ -10992,7 +10992,7 @@
     {
       "slug": "berlin-lantern-walk-map",
       "title": "Berlin Lantern Walk Map",
-      "lead": "Every public St. Martin lantern walk in Berlin I could confirm for November 2026, on a map by evening, with meeting points, start times against sunset, and the walks that ran before but have not announced this year's date. Checked on 22 October 2026.",
+      "lead": "Every public St. Martin lantern walk in Berlin I could confirm for November 2026, on a map by evening, with meeting points, start times against sunset, and the walks that ran before but have not announced this year's date. Checked on 22 October 2026. The 2026 walks are over.",
       "category": "Maps",
       "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-lantern-walk-map/",
       "embedHeight": 2000,

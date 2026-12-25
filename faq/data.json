@@ -402,7 +402,7 @@
       },
       {
         "q": "Where is the best photo spot for the Berliner Dom?",
-        "a": "**Liebknecht Bridge**, about a 3-minute walk west. You can capture the dome alongside the Humboldt Forum and TV Tower with the Spree River below. For reflections, try Monbijou Park's riverside path early in the morning."
+        "a": "**The Schlossbrücke**, about a 3-minute walk west. You can capture the dome alongside the TV Tower and the Humboldt Forum with an arm of the Spree below. For the cathedral above the water, try the Friedrichsbrücke early in the morning."
       },
       {
         "q": "Is the Berliner Dom included in the Museum Island pass?",
@@ -699,7 +699,7 @@
       },
       {
         "q": "Where should I eat near Alexanderplatz without getting ripped off?",
-        "a": "**Don't eat on Alexanderplatz itself** — the chains there are tourist traps. Walk 5 minutes to **Hackescher Markt** (the last stop on my tour) for excellent street food markets, beer gardens, and authentic neighborhood spots. Rosenthaler Platz is another safe bet."
+        "a": "**Don't eat on Alexanderplatz itself** — the chains there are tourist traps. Walk 10 minutes to **Hackescher Markt** (the last stop on my tour) for the Thursday and Saturday market, cafés and places where Berliners eat too. Rosenthaler Platz is another safe bet."
       }
     ]
   },
@@ -841,7 +841,7 @@
     "items": [
       {
         "q": "Do I have to pay to swim in Berlin lakes?",
-        "a": "Almost never. Most Berlin lakes have **free public shores** where you can swim — you walk up, lay down a towel, and get in. The exceptions are the **Strandbäder** (lidos) like Strandbad Wannsee, Strandbad Müggelsee, and Strandbad Tegelsee, which charge **€5–7** for sand, lifeguards, showers, and food kiosks. You're paying for the infrastructure, not the water. Walk a few minutes along the shore in either direction and you'll usually find a free entry point."
+        "a": "Almost never. Most Berlin lakes have **free public shores** where you can swim — you walk up, lay down a towel, and get in. The exceptions are the **Strandbäder** (lidos) like Strandbad Wannsee, Plötzensee and Orankesee, which charged adults **€6.50 to €10** in 2026 for sand, lifeguards, showers, and food kiosks. You're paying for the infrastructure, not the water. Strandbad Müggelsee is free. At small city lakes such as Plötzensee and Orankesee, the lido is the only place where swimming is allowed."
       },
       {
         "q": "Are Berlin lakes safe to swim in?",
@@ -853,7 +853,7 @@
       },
       {
         "q": "What's the closest lake to Alexanderplatz for swimming?",
-        "a": "**Plötzensee** in Wedding, about **15 minutes by U9** to Amrumer Straße. It has a sandy beach with a wooden jetty, a small lido, free shore access, and the attached Volkspark Rehberge for shade. For a more classic lake experience, **Schlachtensee** or **Großer Wannsee** are 35–40 minutes by S-Bahn from central Berlin and well worth the slightly longer trip."
+        "a": "**Plötzensee** in Wedding, about **40 minutes** from Alexanderplatz: U8 to Osloer Straße, then tram M13 or 50 to Virchow-Klinikum. You swim at the lido, with a sandy beach and a wooden jetty, and Volkspark Rehberge is next door for shade. For a more classic lake experience, **Schlachtensee** or **Großer Wannsee** are 35–40 minutes by S-Bahn from central Berlin and well worth the slightly longer trip."
       },
       {
         "q": "Can I bring food and alcohol to Berlin lakes?",
@@ -924,11 +924,11 @@
       },
       {
         "q": "What was the death strip?",
-        "a": "The death strip, called Mauerstreifen in German, was the patrolled corridor between the outer Wall facing West Berlin and a second inner wall on the East Berlin side. It ran up to 100 meters wide in places and contained anti-vehicle trenches, signal fences, watchtowers, dog patrols, and floodlights. Civilians could not enter it. At least 140 people died trying to cross it between 1961 and 1989."
+        "a": "The death strip, called Mauerstreifen in German, was the patrolled corridor between the outer Wall facing West Berlin and a second inner wall on the East Berlin side. In places it was more than 100 meters wide. It contained anti-vehicle trenches, signal fences, watchtowers, dog patrols, and floodlights. Civilians could not enter it. At least 140 people died at the Wall between 1961 and 1989, most of them while trying to escape."
       },
       {
         "q": "Are there any pieces of the Berlin Wall left today?",
-        "a": "Yes. The longest preserved stretch is the East Side Gallery in Friedrichshain, a 1.3-kilometer painted section of the inner Wall along the Spree. The most historically accurate site is the Berlin Wall Memorial at Bernauer Straße, which preserves a full reconstructed section including the death strip, a watchtower, and the original layout. A 1.3-kilometer cobblestone line also marks the outer Wall path through the central city, including past the Brandenburg Gate."
+        "a": "Yes. The longest preserved stretch is the East Side Gallery in Friedrichshain, a 1.3-kilometer painted section of the inner Wall along the Spree. The most historically accurate site is the Berlin Wall Memorial at Bernauer Straße, which preserves a full reconstructed section including the death strip, a watchtower, and the original layout. A double row of cobblestones, about 5.7 kilometers in all, also marks the former Wall line through the central city, including past the Brandenburg Gate."
       },
       {
         "q": "How can I see these former Wall sites in person?",
@@ -944,7 +944,7 @@
       },
       {
         "q": "How can I tell East from West on the street today?",
-        "a": "A double row of cobblestones marks the former Wall line through most of the central city, with bronze plaques reading Berliner Mauer 1961 to 1989 set into it at intervals. Away from the line itself, the crossing-light figure is the clearest everyday tell: the Ampelmann with the hat is the East German design and still stands in the former East."
+        "a": "A double row of cobblestones marks the former Wall line through most of the central city, with bronze plaques reading Berliner Mauer 1961 to 1989 set into it at intervals. Away from the line itself, the crossing-light figure is a good hint. The Ampelmann with the hat is the East German design, but he now stands at some crossings in the West too. The plain figure without a hat points more clearly to the former West."
       }
     ]
   },
@@ -1704,7 +1704,7 @@
       },
       {
         "q": "What is the best beer garden near the walking tour endpoint?",
-        "a": "My walking tour ends at Hackescher Markt. From the finish line, Zollpackhof in Mitte is a 15-minute walk west along the Spree river, and Prater in Prenzlauer Berg is a quick 10-minute tram ride away on the M1 line."
+        "a": "My walking tour ends at Hackescher Markt. From the finish line, Zollpackhof is two S-Bahn stops away at Hauptbahnhof, or about 35 minutes on foot along the Spree, and Prater in Prenzlauer Berg is a quick 10-minute tram ride away on the M1 line."
       }
     ]
   },
@@ -2184,7 +2184,7 @@
       },
       {
         "q": "Where can I photograph the TV Tower for free?",
-        "a": "Try Liebknecht Bridge near Museum Island. You can frame the TV Tower with the Berliner Dom, Humboldt Forum and Spree in one classic Berlin view. Park Inn rooftop is also useful, but it is paid."
+        "a": "Try the Schlossbrücke next to Museum Island. You can frame the TV Tower between the Berliner Dom and the Humboldt Forum in one classic Berlin view. Park Inn rooftop is also useful, but it is paid."
       },
       {
         "q": "Is the TV Tower accessible for wheelchair users?",
@@ -3442,7 +3442,7 @@
     "items": [
       {
         "q": "What is the best free view in central Berlin?",
-        "a": "For a first visit, choose **Liebknecht Bridge**. It lines up the Berliner Dom, Humboldt Forum, Spree, Museum Island and often the TV Tower in one easy, free, central viewpoint."
+        "a": "For a first visit, choose **Liebknecht Bridge**. You see the Berliner Dom, the Humboldt Forum, the Spree and Museum Island from one easy, free, central spot, and the TV Tower when you turn around."
       },
       {
         "q": "Do I need to pay for a good Berlin view?",
@@ -3506,7 +3506,7 @@
       },
       {
         "q": "Where is the best place to see the Spree in central Berlin?",
-        "a": "For one strong view, choose **Liebknecht Bridge**. It gives you the Spree, Berliner Dom, Humboldt Forum, Museum Island and often the TV Tower in one frame."
+        "a": "For one strong view, choose **Liebknecht Bridge**. You see the Spree, the Berliner Dom, the Humboldt Forum and Museum Island from there, and the TV Tower when you turn around."
       },
       {
         "q": "Is Museum Island actually an island?",
@@ -5375,7 +5375,7 @@
       },
       {
         "q": "How do I get to Markthalle Neun?",
-        "a": "Markthalle Neun is at Eisenbahnstrasse 42/43, 10997 Berlin-Kreuzberg. The easiest way there is the U1 to Görlitzer Bahnhof, then a five-minute walk south into a quiet residential block. Bus 140 to Wrangelstrasse also stops nearby. A normal Berlin AB ticket covers the trip, so you do not need anything special to reach it."
+        "a": "Markthalle Neun is at Eisenbahnstrasse 42/43, 10997 Berlin-Kreuzberg. The easiest way there is the U1 to Görlitzer Bahnhof, then a six-minute walk north into a quiet residential block. Bus 140 to Wrangelstrasse also stops nearby. A normal Berlin AB ticket covers the trip, so you do not need anything special to reach it."
       },
       {
         "q": "Do I need cash at Markthalle Neun?",
@@ -5443,7 +5443,7 @@
       },
       {
         "q": "How do I get to Gendarmenmarkt?",
-        "a": "Gendarmenmarkt is in Mitte, a short walk south of Unter den Linden and Museum Island. The closest U-Bahn stations are Stadtmitte and Französische Straße, both a two to three minute walk away. It is easy to add to a day that already includes the Brandenburg Gate, Unter den Linden or Museum Island."
+        "a": "Gendarmenmarkt is in Mitte, a short walk south of Unter den Linden and Museum Island. The closest U-Bahn stations are Stadtmitte (U2 and U6) and Hausvogteiplatz (U2), both about four minutes away on foot. Older guides still name Französische Straße, but that station closed in December 2020. It is easy to add to a day that already includes the Brandenburg Gate, Unter den Linden or Museum Island."
       },
       {
         "q": "When is the Gendarmenmarkt Christmas market?",
@@ -5619,7 +5619,7 @@
       },
       {
         "q": "Which ticket should I buy, and what does it cost?",
-        "a": "For one normal trip across the city, buy a Single ticket AB for 4.00 euros; it is valid for 120 minutes in one direction, with changes between lines allowed. If you are only going a few stops, the Kurzstrecke short-trip ticket is 2.90 euros and covers 3 stops on the U-Bahn or S-Bahn (one change allowed) or 6 stops on a bus or tram. For a full day of sightseeing, a Day ticket AB is 11.50 euros. These are the prices from 1 January 2027. These are the standard VBB fares and can change, so always check the price on the screen."
+        "a": "For one normal trip across the city, buy a Single ticket AB for 4.00 euros; it is valid for 120 minutes in one direction, with changes between lines allowed. If you are only going a few stops, the Kurzstrecke short-trip ticket is 2.90 euros and covers 3 stops on the U-Bahn or S-Bahn (changing trains is allowed) or 6 stops on a bus or tram. For a full day of sightseeing, a Day ticket AB is 11.50 euros. These are the prices from 1 January 2027. These are the standard VBB fares and can change, so always check the price on the screen."
       },
       {
         "q": "Do Berlin ticket machines take cards, or do I need cash?",
@@ -5763,7 +5763,7 @@
       },
       {
         "q": "Why are there no trams in West Berlin?",
-        "a": "It was a political choice. After the city was divided, West Berlin decided in the 1950s to bet on buses and the U-Bahn and tore out its tram tracks, running the last West Berlin tram on 2 October 1967. The East kept and expanded its network. That is why, decades after reunification, the tram map still traces the old East almost exactly, with only the M10 and M13 reaching across the former border."
+        "a": "It was a political choice. After the city was divided, West Berlin decided in the 1950s to bet on buses and the U-Bahn and tore out its tram tracks, running the last West Berlin tram on 2 October 1967. The East kept and expanded its network. That is why, decades after reunification, the tram map still traces the old East almost exactly, with only a few lines, such as the M10 and M13, reaching across the former border."
       },
       {
         "q": "Which Berlin tram is best for tourists?",
@@ -6509,11 +6509,11 @@
     "items": [
       {
         "q": "Is Berlin a walkable city?",
-        "a": "Yes, the central Mitte district is very walkable. Berlin is flat, the streets are wide and straight, and most of the famous sights, from the Reichstag and Brandenburg Gate to Museum Island and Alexanderplatz, sit within about a 25-minute walk of each other. The catch is that Berlin is a large city, so while you walk comfortably inside a district, you are better off taking the U-Bahn or S-Bahn to jump between districts."
+        "a": "Yes, the central Mitte district is very walkable. Berlin is flat, the streets are wide and straight, and most of the famous sights, from the Reichstag and Brandenburg Gate to Museum Island and Alexanderplatz, sit within about a 35-minute walk of each other. The catch is that Berlin is a large city, so while you walk comfortably inside a district, you are better off taking the U-Bahn or S-Bahn to jump between districts."
       },
       {
         "q": "How long does it take to walk from the Brandenburg Gate to Alexanderplatz?",
-        "a": "About 2.5 km, or roughly 30 to 35 minutes of walking, straight down Unter den Linden and past Museum Island and the Berliner Dom. It is one of the best walks in the city because you pass the university, the opera, Bebelplatz and the cathedral on the way. It is very doable one way; many visitors walk out and take the tram or U-Bahn back."
+        "a": "About 2.7 km, or roughly 35 minutes of walking, straight down Unter den Linden and past Museum Island and the Berliner Dom. It is one of the best walks in the city because you pass the university, the opera, Bebelplatz and the cathedral on the way. It is very doable one way; many visitors walk out and take the tram or U-Bahn back."
       },
       {
         "q": "Can you see Berlin's main sights on foot in one day?",
@@ -6521,7 +6521,7 @@
       },
       {
         "q": "Which Berlin sights are too far to walk between?",
-        "a": "Anything past about 35 to 40 minutes on foot. The Brandenburg Gate to the East Side Gallery is around 4.8 km, close to an hour's walk, so take the U-Bahn or S-Bahn towards Warschauer Straße instead. Charlottenburg Palace, the Olympiastadion and out-of-town day trips are all firmly transit distances. A single AB ticket covers these hops."
+        "a": "Anything past about 35 to 40 minutes on foot. The Brandenburg Gate to the East Side Gallery is around 4.4 km, close to an hour's walk, so take the U-Bahn or S-Bahn towards Warschauer Straße instead. Charlottenburg Palace, the Olympiastadion and out-of-town day trips are all firmly transit distances. A single AB ticket covers these hops."
       },
       {
         "q": "Is central Berlin flat and easy to walk?",
@@ -6849,7 +6849,7 @@
       },
       {
         "q": "How do I get to Schöneberg from central Berlin?",
-        "a": "Take the U2 from Alexanderplatz or Potsdamer Platz to Nollendorfplatz, about 10 to 12 minutes from Alexanderplatz. Nollendorfplatz is served by four U-Bahn lines, U1, U2, U3 and U4, and the U7 crosses the district at Kleistpark, Eisenacher Straße and Bayerischer Platz. A normal AB ticket covers all of it."
+        "a": "Take the U2 from Alexanderplatz or Potsdamer Platz to Nollendorfplatz, about 18 minutes from Alexanderplatz. Nollendorfplatz is served by four U-Bahn lines, U1, U2, U3 and U4, and the U7 crosses the district at Kleistpark, Eisenacher Straße and Bayerischer Platz. A normal AB ticket covers all of it."
       }
     ]
   },
@@ -6977,7 +6977,7 @@
       },
       {
         "q": "Which station is closest to Strandbad Wannsee?",
-        "a": "S Nikolassee, not S Wannsee. The beach is about a 10 minute walk from Nikolassee station. S Wannsee is the right stop for the ferry pier, bus 114 to the Liebermann-Villa and the House of the Wannsee Conference, and bus 218 to Pfaueninsel."
+        "a": "S Nikolassee, not S Wannsee. The beach is about a 15 minute walk from Nikolassee station. S Wannsee is the right stop for the ferry pier, bus 114 to the Liebermann-Villa and the House of the Wannsee Conference, and bus 218 to Pfaueninsel."
       },
       {
         "q": "How much does Strandbad Wannsee cost?",
@@ -7705,7 +7705,7 @@
     "items": [
       {
         "q": "Can you still see the Berlin Wall in the city centre?",
-        "a": "Very little of the Wall itself still stands in the centre. What you can see is its course, marked by a 1.3 kilometre double row of cobblestones set into the streets, with bronze plaques reading Berliner Mauer 1961 to 1989. For a full standing section you need to go north to the Bernauer Strasse memorial."
+        "a": "Very little of the Wall itself still stands in the centre. What you can see is its course, marked by a double row of cobblestones, about 5.7 kilometres in all, set into the streets, with bronze plaques reading Berliner Mauer 1961 to 1989. For a full standing section you need to go north to the Bernauer Strasse memorial."
       },
       {
         "q": "Where does the Berlin Wall line cross central Berlin?",
@@ -7751,11 +7751,11 @@
     "items": [
       {
         "q": "What is within walking distance of Alexanderplatz?",
-        "a": "Almost the entire historic core of central Berlin. Within five minutes are the World Clock, the TV Tower, St. Mary's Church and the Rotes Rathaus. Within fifteen minutes are Museum Island, the Berliner Dom and the Spree. Within twenty five minutes are Unter den Linden, the Brandenburg Gate and the Reichstag."
+        "a": "Almost the entire historic core of central Berlin. Within five minutes are the World Clock, the TV Tower, St. Mary's Church and the Rotes Rathaus. Within fifteen minutes are Museum Island, the Berliner Dom and the Spree. Within forty minutes are Unter den Linden, the Brandenburg Gate and the Reichstag."
       },
       {
         "q": "How far is the Brandenburg Gate from Alexanderplatz on foot?",
-        "a": "About 2 to 2.5 kilometres, or 30 to 40 minutes of steady walking, and closer to two or three hours if you stop and look at things. The route is flat the whole way and passes most of the central sights, so the walk itself is part of the sightseeing."
+        "a": "About 2.7 kilometres, or around 35 minutes of steady walking, and closer to two or three hours if you stop and look at things. The route is flat the whole way and passes most of the central sights, so the walk itself is part of the sightseeing."
       },
       {
         "q": "Is Alexanderplatz a good area to stay in Berlin?",
@@ -8658,15 +8658,15 @@
     "items": [
       {
         "q": "Where should I eat near the Brandenburg Gate?",
-        "a": "Not on Pariser Platz itself. The square in front of the Gate has only a handful of restaurants and they all charge landmark prices. Walk a few minutes instead: **east toward Friedrichstrasse** for cheap doner, currywurst and bakeries, **west into the Tiergarten** for the Cafe am Neuen See beer garden, or **south to Potsdamer Platz and the Mall of Berlin** for indoor food courts. Everything good is inside a fifteen-minute walk."
+        "a": "Not on Pariser Platz itself. The square in front of the Gate has only a handful of restaurants and they all charge landmark prices. Walk a few minutes instead: **east toward Friedrichstrasse** for cheap doner, currywurst and bakeries, **west into the Tiergarten** for a picnic, or **south to Potsdamer Platz and the Mall of Berlin** for indoor food courts. All of that is inside a fifteen-minute walk. The Cafe am Neuen See beer garden, further west in the park, takes about 35 minutes on foot."
       },
       {
         "q": "Is there anywhere cheap to eat near the Brandenburg Gate?",
-        "a": "Yes, but you have to walk away from the Gate. Head east toward **Friedrichstrasse**, about ten minutes, and you hit normal streets with **doner and falafel shops, bakeries and Imbiss stands** where a filling lunch is a few euros. A Berlin doner is around six or seven euros and is a meal in itself. The cheapest option of all is a picnic from a bakery or supermarket eaten on the Tiergarten lawns."
+        "a": "Yes, but you have to walk away from the Gate. Head east toward **Friedrichstrasse**, about ten minutes, and you hit normal streets with **doner and falafel shops, bakeries and Imbiss stands** where a filling lunch is a few euros. A Berlin doner is around seven or eight euros and is a meal in itself. The cheapest option of all is a picnic from a bakery or supermarket eaten on the Tiergarten lawns."
       },
       {
         "q": "Where can I sit down for lunch near the Brandenburg Gate?",
-        "a": "My favourite sit-down spot is **Cafe am Neuen See**, a lakeside beer garden about a fifteen-minute walk west through the Tiergarten. It serves grilled food, pizza and beer, is open all year, and is a genuine Berlin place rather than a tourist trap. For more choice, walk **south to Potsdamer Platz or the Mall of Berlin**, which have food courts and everyday restaurants aimed at office workers."
+        "a": "My favourite sit-down spot is **Cafe am Neuen See**, a lakeside beer garden about 35 minutes on foot west through the Tiergarten. It serves grilled food, pizza and beer, is open all year, and is a genuine Berlin place rather than a tourist trap. For more choice, walk **south to Potsdamer Platz or the Mall of Berlin**, which have food courts and everyday restaurants aimed at office workers."
       },
       {
         "q": "Are the restaurants at the Brandenburg Gate a tourist trap?",
@@ -8682,7 +8682,7 @@
       },
       {
         "q": "How far is the nearest good food from the Brandenburg Gate?",
-        "a": "Closer than you think. A **two-minute walk west** into the Tiergarten gets you a picnic spot. **Ten minutes east** toward Friedrichstrasse gets you cheap street food. **Ten to fifteen minutes south** at Potsdamer Platz or the Mall of Berlin gets you food courts and restaurants. **Fifteen minutes west** through the park gets you the Cafe am Neuen See beer garden. Nothing worth eating is more than a short stroll away."
+        "a": "Closer than you think. A **two-minute walk west** into the Tiergarten gets you a picnic spot. **Ten minutes east** toward Friedrichstrasse gets you cheap street food. **Ten to fifteen minutes south** at Potsdamer Platz or the Mall of Berlin gets you food courts and restaurants. The Cafe am Neuen See beer garden is the exception: about **35 minutes west** through the park."
       }
     ]
   },
@@ -9139,7 +9139,7 @@
       },
       {
         "q": "Can you go inside the Berliner Dom in the evening?",
-        "a": "**Only just, and only in summer.** Between **1 June and 31 August** the cathedral stays open until **19:00**, and outside those months it closes at 18:00 on weekdays and 17:00 at the weekend. **Last admission is 60 minutes before closing**, so in August the real cut-off is 18:00, not 19:00. After that the building is a facade, and honestly the floodlit facade from the Lustgarten is the better view anyway."
+        "a": "**Only just.** The cathedral closes at **18:00**, and **last admission is 60 minutes before closing**, so the real cut-off is 17:00. In summer 2026, from June to August, it stayed open until 19:00. After that the building is a facade, and honestly the floodlit facade from the Lustgarten is the better view anyway."
       },
       {
         "q": "How dark is it in Berlin in the evening?",
@@ -9265,7 +9265,7 @@
     "items": [
       {
         "q": "Where was Hitler's bunker in Berlin, and where is the site today?",
-        "a": "The Führerbunker was an underground shelter beneath the garden of the old Reich Chancellery, near Wilhelmstraße in Mitte. It is where Hitler spent his final weeks and died on 30 April 1945. Today the exact spot is an ordinary residential car park at the corner of In den Ministergärten and Gertrud-Kolmar-Straße, right next to the Memorial to the Murdered Jews of Europe and about a three to five minute walk from Potsdamer Platz."
+        "a": "The Führerbunker was an underground shelter beneath the garden of the old Reich Chancellery, near Wilhelmstraße in Mitte. It is where Hitler spent his final weeks and died on 30 April 1945. Today the exact spot is an ordinary residential car park at the corner of In den Ministergärten and Gertrud-Kolmar-Straße, right next to the Memorial to the Murdered Jews of Europe and about an eight minute walk from Potsdamer Platz."
       },
       {
         "q": "Can you visit or go inside Hitler's bunker?",
@@ -9281,7 +9281,7 @@
       },
       {
         "q": "How do I get to the Führerbunker site?",
-        "a": "It sits between Ebertstraße and Wilhelmstraße in Mitte. From Potsdamer Platz, walk north up Ebertstraße along the edge of the Tiergarten, then turn east into Gertrud-Kolmar-Straße; the board is on the corner. From the Holocaust Memorial it is a two minute walk east. The nearest U-Bahn stops are Mohrenstraße (U2) and Brandenburger Tor (S1, S2, S25, U5)."
+        "a": "It sits between Ebertstraße and Wilhelmstraße in Mitte. From Potsdamer Platz, walk north up Ebertstraße along the edge of the Tiergarten, then turn east into Gertrud-Kolmar-Straße; the board is on the corner. From the Holocaust Memorial it is a few minutes on foot to the south-east. The nearest U-Bahn stops are Anton-Wilhelm-Amo-Straße (U2, called Mohrenstraße until 2025) and Brandenburger Tor (S1, S2, S25, U5)."
       },
       {
         "q": "What else should I see nearby to understand this history?",
@@ -9658,7 +9658,7 @@
       },
       {
         "q": "Can I see the Ishtar Gate tiles anywhere while the Pergamon Museum is closed?",
-        "a": "**The gate itself, no. Tiles from the same project, yes.** The Pergamon Museum has been fully closed since October 2023 and the Ishtar Gate is not expected back on display until the 2030s. The stylised palms at the entrances of **Klosterstraße** station on the U2 were made with the same brick technique as the gate, using tiles left over when it was assembled. It is one stop east of Alexanderplatz and costs nothing beyond the ride."
+        "a": "**The gate itself, no. Tiles from the same project, yes.** The Pergamon Museum has been fully closed since October 2023 and the Ishtar Gate is not expected back on display until the 2030s. The stylised palms at the entrances of **Klosterstraße** station on the U2 were made with the same brick technique as the gate, using tiles left over when it was assembled. It is one stop from Alexanderplatz towards Ruhleben and costs nothing beyond the ride."
       },
       {
         "q": "How long does it take to reach the Spandau U-Bahn stations from Alexanderplatz?",
@@ -9874,7 +9874,7 @@
       },
       {
         "q": "Which side of Berlin should I actually spend my day on?",
-        "a": "**The eastern side, on a first visit.** Museum Island, the Staatsoper, the Konzerthaus, the Rotes Rathaus, Humboldt-Universitaet and the Fernsehturm sit inside a fifteen minute walk of each other. The western twins are scattered from Charlottenburg to Dahlem, and reaching them costs a U-Bahn ride each time. Pick one side per day and group the outliers at the start or the end."
+        "a": "**The eastern side, on a first visit.** Museum Island, the Staatsoper, the Konzerthaus, the Rotes Rathaus, Humboldt-Universitaet and the Fernsehturm sit inside about a twenty minute walk of each other. The western twins are scattered from Charlottenburg to Dahlem, and reaching them costs a U-Bahn ride each time. Pick one side per day and group the outliers at the start or the end."
       },
       {
         "q": "Is the Funkturm worth visiting if I have already been up the Fernsehturm?",
@@ -9960,7 +9960,7 @@
       },
       {
         "q": "How late can I enter the Berliner Dom?",
-        "a": "**One hour before it closes.** From 1 September to 31 May the Dom closes at 18:00 Monday to Friday and 17:00 on Saturday and Sunday, so the last entry is 17:00 on weekdays and **16:00 at the weekend**. Between 1 June and 31 August it stays open until 19:00 daily, which pushes the last entry to 18:00. The Dom recommends about an hour and a half inside, and the dome climb closes before the rest of the building."
+        "a": "**One hour before it closes.** The Dom closes at 18:00 and opens at 9:00, on Sundays at 12:00, so the last entry is **17:00**. In summer 2026, from 1 June to 31 August, it stayed open until 19:00. Services and concerts can change the hours on a given day. The Dom recommends about an hour and a half inside, and the dome climb closes before the rest of the building."
       },
       {
         "q": "What is still open in central Berlin after 18:00?",
@@ -10076,7 +10076,7 @@
       },
       {
         "q": "Are there laundromats near Alexanderplatz or in central Mitte?",
-        "a": "Central Mitte around Alexanderplatz and Unter den Linden is **thin on self-service laundromats**. The practical move is a short U-Bahn hop: **Eco-Express at Danziger Strasse 7** is about 120 m from U Eberswalder Strasse on the U2, two stops of tram or U-Bahn from the Alexanderplatz area."
+        "a": "Central Mitte around Alexanderplatz and Unter den Linden is **thin on self-service laundromats**. The practical move is a short U-Bahn hop: **Eco-Express at Danziger Strasse 7** is about 120 m from U Eberswalder Strasse on the U2, three U-Bahn stops from Alexanderplatz."
       }
     ]
   },
@@ -13046,7 +13046,7 @@
   },
   "stargazing-in-berlin": {
     "title": "Stargazing in Berlin - FAQ",
-    "subtitle": "Where to look through a telescope in Berlin this autumn, what it costs, and how to pick the right night.",
+    "subtitle": "Where to look through a telescope in Berlin, what it costs, and how to pick the right night.",
     "items": [
       {
         "q": "Where can I look through a telescope in Berlin?",

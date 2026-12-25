@@ -2,8 +2,8 @@
   "checkedOn": "30 August 2026",
   "fares": {
     "singleAB": "4.00 EUR",
-    "singleABC": "5.00 EUR",
-    "day24hAB": "11.20 EUR"
+    "singleABC": "5.00 EUR (5.20 EUR from 1 January 2027)",
+    "day24hAB": "11.20 EUR (11.50 EUR from 1 January 2027)"
   },
   "stops": [
     {

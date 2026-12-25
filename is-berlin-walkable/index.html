@@ -195,7 +195,7 @@
 <script>
 (function(){
   // Ten of Berlin's most-searched central sights, with real-world walking
-  // estimates between every pair (metres / minutes at an easy ~4.8 km/h pace,
+  // walks between every pair (metres on the OpenStreetMap footpath network, measured on 25 December 2026; minutes at an easy 4.8 km/h pace,
   // following actual streets, not straight lines).
   var SIGHTS = [
     {id:'gate',       name:'Brandenburg Gate'},
@@ -211,28 +211,28 @@
   ];
   // Upper-triangle [i, j, metres, minutes]; symmetrised at runtime.
   var PAIRS = [
-    [0,1,500,6],[0,2,350,5],[0,3,1200,15],[0,4,1600,20],[0,5,1300,16],[0,6,1900,24],[0,7,2500,31],[0,8,2300,29],[0,9,4800,60],
-    [1,2,800,10],[1,3,1500,19],[1,4,2000,25],[1,5,1700,21],[1,6,2000,25],[1,7,2600,33],[1,8,2200,28],[1,9,5000,62],
-    [2,3,900,11],[2,4,1300,16],[2,5,1200,15],[2,6,1900,24],[2,7,2500,31],[2,8,2200,28],[2,9,4600,57],
-    [3,4,1100,14],[3,5,1300,16],[3,6,2000,25],[3,7,2700,34],[3,8,2500,31],[3,9,4300,54],
-    [4,5,600,8],[4,6,1200,15],[4,7,1600,20],[4,8,1500,19],[4,9,3300,41],
-    [5,6,900,11],[5,7,1500,19],[5,8,1200,15],[5,9,3600,45],
-    [6,7,900,11],[6,8,700,9],[6,9,3000,37],
-    [7,8,900,11],[7,9,2600,33],
-    [8,9,3200,40]
+    [0,1,450,6],[0,2,390,5],[0,3,830,10],[0,4,1560,20],[0,5,1310,16],[0,6,1590,20],[0,7,2350,29],[0,8,2110,26],[0,9,4350,54],
+    [1,2,770,10],[1,3,1210,15],[1,4,1990,25],[1,5,1740,22],[1,6,1980,25],[1,7,2740,34],[1,8,2180,27],[1,9,4760,60],
+    [2,3,600,8],[2,4,1280,16],[2,5,1090,14],[2,6,1780,22],[2,7,2510,31],[2,8,2320,29],[2,9,4280,54],
+    [3,4,1180,15],[3,5,1420,18],[3,6,2330,29],[3,7,2950,37],[3,8,2860,36],[3,9,4500,56],
+    [4,5,860,11],[4,6,1830,23],[4,7,2380,30],[4,8,2360,30],[4,9,3670,46],
+    [5,6,980,12],[5,7,1610,20],[5,8,1510,19],[5,9,3490,44],
+    [6,7,890,11],[6,8,680,9],[6,9,2910,36],
+    [7,8,790,10],[7,9,2530,32],
+    [8,9,3130,39]
   ];
   // Short practical note per ordered pair key "i-j" (added both directions).
   var NOTES = {
-    'gate-reichstag':"A two-minute stroll across Platz der Republik. You can do both in one stop, so never take a train between them.",
+    'gate-reichstag':"About six minutes along the edge of the Tiergarten. You can do both in one stop, so never take a train between them.",
     'gate-memorial':"Right around the corner, just south of the Gate. Most people walk it without realising they have moved.",
-    'gate-potsdamer':"An easy walk through the edge of Tiergarten. Pleasant on a dry day, and you pass the Sinti and Roma memorial on the way.",
+    'gate-potsdamer':"An easy walk along the edge of the Tiergarten. Pleasant on a dry day, and you pass the Holocaust Memorial on the way.",
     'gate-museum':"This is basically the whole Unter den Linden sightseeing walk, past the university, the opera and Bebelplatz. The walking is the point here, not the shortcut.",
     'gate-alex':"Doable on foot straight down Unter den Linden, but it is a real haul with sightseeing on top. Fine one way, tram or U-Bahn back.",
     'gate-eastside':"Too far to enjoy on foot. Take the U-Bahn or S-Bahn towards Warschauer Straße or Ostbahnhof instead.",
     'museum-alex':"A short hop past the Berliner Dom and the TV Tower. You will almost certainly walk this without thinking about it.",
-    'museum-hackescher':"Just over the Spree into the Hackescher Höfe. Five minutes of the nicest bit of central Berlin.",
+    'museum-hackescher':"Just over the Spree towards the Hackesche Höfe. Under ten minutes through the nicest bit of central Berlin.",
     'alex-hackescher':"Quick walk through the streets behind the station. Easy to combine with dinner near the Hackescher Markt.",
-    'checkpoint-gendarmen':"Two minutes apart. Do Checkpoint Charlie, then walk up to the far prettier Gendarmenmarkt.",
+    'checkpoint-gendarmen':"About ten minutes apart. Do Checkpoint Charlie, then walk up to the far prettier Gendarmenmarkt.",
     'checkpoint-museum':"A pleasant walk north through Mitte, past Gendarmenmarkt and the Bebelplatz if you want it.",
     'potsdamer-checkpoint':"An easy connect along Stresemannstraße and Zimmerstraße, roughly following the old Wall line."
   };

@@ -50,7 +50,7 @@
       "id": "plotzensee",
       "name": "Plötzensee",
       "tagline": "Closest real beach to Mitte. Easy half-day. You can only swim at Strandbad Plötzensee (€10 for adults, card only).",
-      "transit": "U9 to Amrumer Straße (15 min from Alex)",
+      "transit": "U8 to Osloer Straße, then tram M13 or 50 to Virchow-Klinikum (40 min from Alex)",
       "anchor": "plotzensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Plötzensee+Berlin",
       "tags": ["city", "real_beach", "family_friendly", "very_easy", "strandbad", "textile_norm"]
@@ -113,7 +113,7 @@
       "id": "muggelsee",
       "name": "Großer Müggelsee",
       "tagline": "Berlin's biggest lake. East side. Real scale.",
-      "transit": "S3 + tram 60, 45 min from Alex",
+      "transit": "S3 to Friedrichshagen + tram 61, 45 min from Alex",
       "anchor": "muggelsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Großer+Müggelsee+Berlin",
       "tags": ["sbahn", "real_beach", "family_friendly", "fkk_friendly", "free_shore", "strandbad"]
@@ -131,7 +131,7 @@
       "id": "teufelsee",
       "name": "Teufelsee (Grunewald)",
       "tagline": "Forest lake, predominantly FKK, decades of counter-culture.",
-      "transit": "S-Bahn Grunewald + 20 min walk",
+      "transit": "S-Bahn Grunewald + 30 min walk",
       "anchor": "teufelsee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Teufelssee+Grunewald+Berlin",
       "tags": ["forest", "fkk_dominant", "quiet", "free_shore"]
@@ -149,7 +149,7 @@
       "id": "heiligensee",
       "name": "Heiligensee",
       "tagline": "Far north. Quiet. You'll have space.",
-      "transit": "S25, 50 min from Alex",
+      "transit": "S25 to Heiligensee, then bus 124 to Alt-Heiligensee",
       "anchor": "heiligensee",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Heiligensee+Berlin",
       "tags": ["forest", "quiet", "free_shore", "textile_norm"]

@@ -251,7 +251,7 @@
       id: 'strandbad', name: 'Strandbad Wannsee', dot: '#F2C14E',
       sub: 'The sand beach and the wicker chairs',
       mins: 150, x: 615, y: 168, lx: 604, ly: 220, lanchor: 'end',
-      go: 'S-Bahn to <span class="mode">S Nikolassee</span>, not S Wannsee, then about 10 minutes on foot down Wannseebadweg.'
+      go: 'S-Bahn to <span class="mode">S Nikolassee</span>, not S Wannsee, then about 15 minutes on foot down Wannseebadweg.'
     },
     {
       id: 'conference', name: 'Wannsee Conference House', dot: '#7B8FA3',
@@ -476,7 +476,7 @@
 
   function renderPlan(plan) {
     if (!plan.selectedIds.length) {
-      planEl.innerHTML = '<div class="wsp-empty">Nothing picked yet. Choose at least one stop above. If it is a hot day and you only take one thing, take the beach: S-Bahn to Nikolassee, 10 minutes on foot, and you are on sand.</div>';
+      planEl.innerHTML = '<div class="wsp-empty">Nothing picked yet. Choose at least one stop above. If it is a hot day and you only take one thing, take the beach: S-Bahn to Nikolassee, 15 minutes on foot, and you are on sand.</div>';
       return;
     }
     var html = '<div class="wsp-plan-head"><h2>Your shore plan</h2>' +
