@@ -1,13 +1,43 @@
 {
   "on": true,
+  "about": "Row after the opening of an English post. posts: slug -> walk, bouncer, arrival, letter, gifts or street, for readers outside Germany; bouncer and street also in Germany. street: the address field every other English post shows to readers in Germany. Never on posts about victims, crime, death, illness or hardship: the words in js/early-gift-strip.js cover most, add the rest to skip. price = the cheapest print on the 1928 page, change it here when that price changes. postsDe: German posts that carry the address field, empty = none.",
   "posts": {
     "where-was-the-berlin-wall-interactive-map": "walk",
+    "how-berlin-was-divided-a-simple-guide-to-east-vs-west": "walk",
+    "the-berlin-wall-where-it-stood-and-what-s-left-in-2026": "walk",
+    "berlin-ghost-stations": "walk",
+    "why-is-berlin-founding-year-1237": "walk",
     "kitkatclub-berlin-dress-code": "bouncer",
     "what-to-wear-to-berlin-clubs": "bouncer",
     "berlin-club-dress-codes-by-venue": "bouncer",
     "how-to-get-from-berlin-airport-to-alexanderplatz-the-easy-way": "arrival",
     "berlin-public-transport-explained-for-tourists-u-bahn-s-bahn-tram-bus": "arrival",
+    "do-you-really-need-to-validate-your-ticket-on-berlin-trains": "arrival",
+    "public-toilets-in-berlin": "arrival",
+    "uber-in-berlin": "arrival",
+    "berlin-tourist-scams": "arrival",
+    "is-berlin-safe-to-visit-an-honest-2026-guide": "arrival",
+    "shopping-in-berlin": "gifts",
+    "what-to-buy-in-berlin-12-souvenir-and-gift-ideas-worth-taking-home": "gifts",
+    "berlin-ber-airport-departure-guide": "gifts",
+    "historical-aerial-photos-berlin": "street",
     "berlin-sauna-guide": "letter",
     "5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026": "letter"
-  }
+  },
+  "texts": {
+    "berlin-ghost-stations": "4 free audio stories, one at a ghost station.",
+    "why-is-berlin-founding-year-1237": "4 free audio stories, one on medieval Berlin."
+  },
+  "street": {
+    "on": true,
+    "price": "€29.90",
+    "priceDe": "29,90 €",
+    "skip": [
+      "treptower-park-berlin",
+      "queer-history-in-berlin",
+      "berlin-with-a-baby"
+    ]
+  },
+  "postsDe": {},
+  "textsDe": {}
 }

@@ -194,9 +194,16 @@
   // Tips posts and no Date Check form inside articles. The Date Check page and its mails stay. true brings a box back.
   var AUDIO_BANNER_ON_POSTS = false;
   var DATE_CHECK_ON_POSTS = false;
+  // 26 Dec 2026 (Yusuf: "Tamam tüm önerilerini hayata geçir"): no Berlin Gifts picture in Living in Berlin posts, and no letter form for
+  // readers in Germany (248 seen, 0 sent). They get the address field of js/early-gift-strip.js instead. true brings each one back.
+  var GIFT_BANNER_ON_POSTS = false;
+  var LETTER_FORM_IN_GERMANY = false;
   var localSince = 0;
   function localReader() {
     if (currentSlug() === 'berlin-with-a-baby') return false;
+    return readerInGermany();
+  }
+  function readerInGermany() {
     try { return /^Europe\/(?:Berlin|Busingen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (err) { return false; }
   }
   function localOffer() {
@@ -1341,6 +1348,10 @@
     return injectLetterForm(body);
   }
   function injectLetterForm(body) {
+    if (readerInGermany() && !LETTER_FORM_IN_GERMANY) {
+      dropSurfaces([RESIDENT_MARKER]);
+      return true;
+    }
     // Wait for the card decision so the form is placed once; without an answer it goes to the usual late place.
     if (localReader() && !localOffer() && Date.now() - localSince < LOCAL_WAIT_MS) return false;
     var existing = document.getElementById(LETTER_BAR_ID);
@@ -1374,7 +1385,7 @@
     var body = findPostBody();
     if (!body) return false;
     if (isResidentPost()) {
-      injectPostBanner(body, 'berlin-gifts', function () { return residentIntroPoint(body) || findLateLeadPoint(body); });
+      if (GIFT_BANNER_ON_POSTS) injectPostBanner(body, 'berlin-gifts', function () { return residentIntroPoint(body) || findLateLeadPoint(body); });
       return injectResidentLetter(body);
     }
     document.documentElement.removeAttribute('data-bw-resident-post');
@@ -1852,7 +1863,7 @@
   }
 
   function initLetterBar() {
-    if (isResidentPost() || localReader()) return;
+    if (isResidentPost() || readerInGermany()) return;
     if (letterBarStarted || !isSurfacePath()) return;
     if (/[?&]bwLetterBar=0(?:&|$)/.test(location.search)) return;
     if (letterBarSuppressed(Date.now())) return;

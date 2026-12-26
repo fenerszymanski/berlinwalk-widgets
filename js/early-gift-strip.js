@@ -1,8 +1,17 @@
-// early-gift-strip.js (25 Dec 2026). One slim row after the opening paragraph(s) of a few English posts, before the first H2,
+// early-gift-strip.js (25 Dec 2026). One slim row after the opening paragraph(s) of English posts, before the first H2,
 // offering that post's own free gift. Loaded by Wix embed 8a6b34d4 next to the inline lead loader; it touches no other surface.
 // Which posts and which gift: js/early-gift-strip.json on GitHub Pages. "on" must be exactly true; off, missing or broken
 // means nothing is added. Each gift keeps its own endpoint, asset, consent sentence and consent version; only the
 // placement "post_early_strip" is new. Counters are cookie-free path counts: /blog-strip/<gift>/step-<seen|open|sent|close>.
+//
+// 26 Dec 2026 (Yusuf: "Tamam tüm önerilerini hayata geçir", "Daha satış odaklı ilerleyelim"):
+// - "street", an address field. A reader in Germany sees it on every English post (config.street), except posts about victims, crime,
+//   death, illness or hardship (SENSITIVE below plus config.street.skip) and the club posts, which keep the Bouncer game. It takes the
+//   place of the letter forms (248 seen, 0 sent). The reader types a street and lands on the 1928 page with that street already on the
+//   print. The address travels in sessionStorage under the key that page already reads (used once, ten minutes), never in a URL and
+//   never to a counter. Any post can also name "street" for every reader; German posts only through config.postsDe.
+// - "gifts", a plain link to my gifts, only for readers I can post a parcel to; everyone else sees the Arrival Card there.
+// - config.texts: a line of its own for one post. config.street.price: the "from" price in the small line; missing = no price.
 (function () {
   'use strict';
   if (window.__bwEarlyGiftStrip) return;
@@ -17,6 +26,11 @@
   var SENT_ATTR = 'data-bw-early-sent';
   var BOUNCER_PATH = '/games/berghain-bouncer';
   var BOUNCER_FLAG = 'bwEarlyStripBouncer';
+  var GIFTS_PATH = '/gifts';
+  var STREET_KEY = 'bwYsStreet'; // read once by storefront/20261022-c4/street-configurator.js: {"q": address, "at": Date.now()}
+  var STREET_PATH = '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm';
+  var STREET_IMAGE = 'https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/street-1928-today-20261226.webp';
+  var DECIDED_ATTR = 'data-bw-early-strip-for';
   var WALK_URL = 'https://www.walkofberlin.com/walk';
   var PRIVACY_URL = 'https://walkofberlin.com/privacy-policy';
   var LETTER_JOINED_KEY = 'bwLetterBarJoined'; // the key every weekly letter form on the blog already uses
@@ -50,8 +64,20 @@
       text: 'What changes in Berlin, free every Monday.', open: 'Get it', send: 'Send it to me',
       error: 'That did not go through. Try again in a moment.',
       done: 'One click left. I just emailed {email}. Tap the button in that email and the next letter reaches you on Monday morning.'
-    }
+    },
+    gifts: { text: 'Berlin gifts I design, sent to your home.', open: 'See them' },
+    street: { text: 'See your Berlin street in 1928.' }
   };
+  var STREET = {
+    en: { text: GIFTS.street.text, field: 'Your street and number', hint: 'Street and number', go: 'See it', free: 'Free aerial view.', price: 'Free aerial view, prints from {price}.', empty: 'Type a Berlin street first.', close: 'Close this box' },
+    de: { text: 'So sah deine Straße 1928 aus.', field: 'Deine Straße und Hausnummer', hint: 'Straße und Nr.', go: 'Ansehen', free: 'Luftbild kostenlos.', price: 'Luftbild kostenlos, Drucke ab {price}.', empty: 'Gib zuerst eine Berliner Straße ein.', close: 'Diesen Kasten schließen' }
+  };
+  // Gifts that are one link and no form.
+  var LINKS = { bouncer: BOUNCER_PATH, gifts: GIFTS_PATH };
+  // The address field never stands on posts about victims, crime, death, illness or hardship; new posts are covered by these words.
+  var SENSITIVE = /memorial|holocaust|stolperstein|cemeter|friedhof|totentanz|nazi-|third-reich|hitler|topography-of-terror|bebelplatz|jewish-museum|stasi|sachsenhausen|prison|anhalter-bahnhof|tunnel-57|traenenpalast|unterwelten|theft|scam|crime|is-berlin-safe|emergenc|doctor|dentist|pharmac|hospital|-vet-|^vet-|flu-|vaccin|sick-leave|health-insurance|allerg|blood-donation|kaeltehilfe|wohngeld|wbs-|power-cut/;
+  // Parcels go to Germany, the EU and the US (checked 24 Dec 2026). The browser's time zone decides, read in the page and sent nowhere.
+  var PARCEL_ZONES = /^(?:Europe\/(?:Berlin|Busingen|Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Asia\/(?:Nicosia|Famagusta)|America\/(?:New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Boise|Anchorage|Juneau|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+))$/;
 
   // BW-EMAIL-TYPO:START
   // Suggests a fix for a mistyped email domain (yahoo.dea -> yahoo.de) before
@@ -123,26 +149,57 @@
   })();
   // BW-EMAIL-TYPO:END
 
+  function escapeText(value) {
+    return String(value).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+  }
+
   function read(kind, key) { try { return window[kind].getItem(key); } catch (e) { return null; } }
   function write(kind, key, value) { try { window[kind].setItem(key, String(value)); } catch (e) {} }
 
-  function inGermany() {
-    try { return /^Europe\/(?:Berlin|Busingen)$/.test(new Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return false; }
+  function zone() {
+    try { return new Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
   }
 
+  function inGermany() { return /^Europe\/(?:Berlin|Busingen)$/.test(zone()); }
+
+  function germanPost(pathname) { return /^\/de\/post\/[^/]+\/?$/.test(String(pathname || '')); }
+
   function postSlug(pathname) {
-    var match = String(pathname || '').match(/^\/post\/([^/]+)\/?$/);
+    var match = String(pathname || '').match(/^(?:\/de)?\/post\/([^/]+)\/?$/);
     if (!match) return '';
     try { return decodeURIComponent(match[1]).normalize('NFC'); } catch (e) { return ''; }
   }
 
-  // The gift the switch names for this post, or '' (nothing). Readers in Germany get the letter instead of the Arrival Card.
-  function giftFor(config, slug, germany) {
-    if (!config || config.on !== true || !config.posts || !slug) return '';
-    var gift = '';
-    Object.keys(config.posts).forEach(function (key) { if (key.normalize('NFC') === slug) gift = String(config.posts[key]); });
-    if (!Object.prototype.hasOwnProperty.call(GIFTS, gift)) return '';
-    return gift === 'arrival' && germany ? 'letter' : gift;
+  // The value a list keeps for this post, or ''. Keys may be typed with either form of an umlaut.
+  function named(list, slug) {
+    var found = '';
+    if (list && typeof list === 'object') Object.keys(list).forEach(function (key) { if (key.normalize('NFC') === slug) found = String(list[key]); });
+    return found;
+  }
+
+  function streetFits(street, slug) {
+    if (SENSITIVE.test(slug)) return false;
+    return !(Array.isArray(street.skip) ? street.skip : []).some(function (item) { return String(item).normalize('NFC') === slug; });
+  }
+
+  // The gift of this post for this reader, or '' (nothing). where = {germany, german, zone}: reader in Germany, German post, time zone.
+  function giftFor(config, slug, where) {
+    if (!config || config.on !== true || !slug) return '';
+    // German posts carry only the address field, and only where the list names it.
+    if (where.german) return named(config.postsDe, slug) === 'street' ? 'street' : '';
+    var gift = named(config.posts, slug);
+    if (!Object.prototype.hasOwnProperty.call(GIFTS, gift)) gift = '';
+    if (gift === 'bouncer' || gift === 'street') return gift;
+    if (where.germany && config.street && config.street.on === true) return streetFits(config.street, slug) ? 'street' : '';
+    if (gift === 'arrival' && where.germany) return 'letter';
+    if (gift === 'gifts' && !PARCEL_ZONES.test(where.zone || '')) return 'arrival';
+    return gift;
+  }
+
+  // The "from" price of the prints, only where a print can be posted to. A value that does not look like a price is left out.
+  function streetPrice(street, german, where) {
+    var price = String((street && (german ? street.priceDe : street.price)) || '');
+    return PARCEL_ZONES.test(where || '') && /^(?:€\d{1,3}(?:\.\d{2})?|\d{1,3}(?:,\d{2})? €)$/.test(price) ? price : '';
   }
 
   function suppressed(gift) {
@@ -241,6 +298,20 @@
       s + ' .bw-es-alt{display:inline-block;margin-top:8px;padding:6px 0;font-size:14px;line-height:1.3;font-weight:600}',
       s + ' .bw-es-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
       s + ' .bw-es-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}',
+      // The address field: picture and line, then field and button; on a wide screen the field stands beside the picture.
+      s + '.bw-es-street{position:relative;padding:12px}',
+      s + ' .bw-es-street-top{display:flex;align-items:flex-start;gap:12px}',
+      s + ' .bw-es-street-pic{flex:0 0 auto;align-self:center;display:block;width:clamp(72px,24vw,92px);height:auto;aspect-ratio:4/3;margin:0;border-radius:8px;object-fit:cover}',
+      s + ' .bw-es-street-copy{flex:1 1 auto;align-self:center;min-width:0;display:block;padding-right:14px}',
+      s + '.bw-es-street .bw-es-text{display:block;font-size:16px!important;line-height:1.28!important;font-weight:700;text-wrap:balance}',
+      s + ' .bw-es-street-small{display:block;margin:4px 0 0;font-size:13.5px!important;line-height:1.35!important;font-weight:500;color:#3d463e!important;text-wrap:balance}',
+      s + '.bw-es-street .bw-es-close{position:absolute;top:3px;right:3px;height:32px}',
+      s + ' .bw-es-street-form{display:flex;gap:8px;margin:10px 0 0}',
+      s + ' .bw-es-street-form .bw-es-input{flex:1 1 auto;min-width:0;width:auto;padding:0 10px}',
+      s + ' .bw-es-street-form .bw-es-input::placeholder{font-size:15px;color:#5b665d;opacity:1}',
+      s + ' .bw-es-street-form .bw-es-open{min-height:46px;padding:0 15px;font-size:15px!important}',
+      '@media(min-width:700px){' + s + '.bw-es-street{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:16px;align-items:center}' + s + ' .bw-es-street-top{display:contents}' +
+        s + ' .bw-es-street-pic{grid-column:1;grid-row:1/span 2;align-self:center;width:132px}' + s + ' .bw-es-street-copy{grid-column:2;align-self:end;padding-right:30px}' + s + ' .bw-es-street-form{grid-column:2;align-self:start}' + s + '.bw-es-street>.bw-es-msg{grid-column:2}}',
       s + ' a:focus-visible,' + s + ' button:focus-visible,' + s + ' input:focus-visible{outline:3px solid #1B5E20;outline-offset:2px}',
       // After a send, the same ask further down this page is hidden for this view.
       'html[' + SENT_ATTR + '="letter"] #bw-letter-bar,html[' + SENT_ATTR + '="letter"] [data-bw-resident-letter],html[' + SENT_ATTR + '="arrival"] [data-bw-arrival-offer],html[' + SENT_ATTR + '="arrival"] bw-arrival-card{display:none!important}'
@@ -270,27 +341,73 @@
     return '<form novalidate>' + fields + consent + '<button class="bw-es-send" type="submit"' + described + '>' + info.send + '</button><span class="bw-es-msg" role="status" aria-live="polite"></span></form>';
   }
 
-  function build(gift) {
+  var CLOSE_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  // Where the field leads. The tag names the post in the order's source line; the address itself is never part of it.
+  function streetUrl(slug, german) {
+    var tag = slug.normalize('NFKD').toLowerCase().replace(/[^a-z0-9-]+/g, '').slice(0, 32);
+    return (german ? '/de' : '') + STREET_PATH + '?utm_source=blog&utm_medium=strip&utm_campaign=street_box&utm_content=' + tag;
+  }
+
+  function streetHtml(german, price, text) {
+    var copy = STREET[german ? 'de' : 'en'];
+    var small = price ? copy.price.replace('{price}', escapeText(price)) : copy.free;
+    return '<div class="bw-es-street-top"><img class="bw-es-street-pic" src="' + STREET_IMAGE + '" width="92" height="69" alt="" loading="lazy" decoding="async">' +
+      '<span class="bw-es-street-copy"><span class="bw-es-text" id="' + ID + '-text">' + escapeText(text || copy.text) + '</span><span class="bw-es-street-small">' + small + '</span></span>' +
+      '<button class="bw-es-close" type="button" aria-label="' + copy.close + '">' + CLOSE_ICON + '</button></div>' +
+      '<form class="bw-es-street-form" novalidate><label class="bw-es-sr" for="' + ID + '-street">' + copy.field + '</label>' +
+      '<input class="bw-es-input" id="' + ID + '-street" name="street" type="text" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="' + copy.hint + '" aria-describedby="' + ID + '-text">' +
+      '<button class="bw-es-open" type="submit">' + copy.go + '</button></form><span class="bw-es-msg" role="status" aria-live="polite"></span>';
+  }
+
+  function buildStreet(root, german) {
+    var copy = STREET[german ? 'de' : 'en'], slug = postSlug(location.pathname);
+    root.className = 'bw-es-street';
+    root.setAttribute('aria-label', german ? 'Deine Straße 1928' : 'Your street in 1928');
+    if (german) root.setAttribute('lang', 'de');
+    root.innerHTML = streetHtml(german, state.price, state.text);
+    wireClose(root, 'street');
+    var input = root.querySelector('.bw-es-input'), message = root.querySelector('.bw-es-msg');
+    root.querySelector('form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var street = String(input.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (street.length < 3) {
+        input.setAttribute('aria-invalid', 'true');
+        message.textContent = copy.empty;
+        message.classList.add('bw-es-bad');
+        input.focus();
+        return;
+      }
+      write('sessionStorage', STREET_KEY, JSON.stringify({ q: street, at: Date.now() }));
+      count('street', 'open');
+      go(streetUrl(slug, german));
+    });
+    return root;
+  }
+
+  // Its own function so a test can watch it; a full page load, because the 1928 page reads the address when it starts.
+  function go(url) { window.location.assign(url); }
+
+  function build(gift, german) {
     var info = GIFTS[gift];
     var root = document.createElement('div');
     root.id = ID;
     root.setAttribute('role', 'region');
-    root.setAttribute('aria-label', 'Free from Walk of Berlin');
+    root.setAttribute('aria-label', gift === 'gifts' ? 'Gifts from Walk of Berlin' : 'Free from Walk of Berlin');
     root.setAttribute('data-bw-gift', gift);
-    var action = gift === 'bouncer'
-      ? '<a class="bw-es-open" href="' + BOUNCER_PATH + '" aria-describedby="' + ID + '-text">' + info.open + '</a>'
+    if (gift === 'street') return buildStreet(root, german);
+    var action = LINKS[gift]
+      ? '<a class="bw-es-open" href="' + LINKS[gift] + '" aria-describedby="' + ID + '-text">' + info.open + '</a>'
       : '<button class="bw-es-open" type="button" aria-expanded="false" aria-controls="' + ID + '-panel" aria-describedby="' + ID + '-text">' + info.open + '</button>';
     var alt = gift === 'walk' ? '<a class="bw-es-alt" href="' + WALK_URL + '">Listen without email</a>' : '';
-    root.innerHTML = '<div class="bw-es-row"><span class="bw-es-text" id="' + ID + '-text">' + info.text + '</span>' + action +
-      '<button class="bw-es-close" type="button" aria-label="Close this free offer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
-      (gift === 'bouncer' ? '' : '<div class="bw-es-panel" id="' + ID + '-panel" hidden><div class="bw-es-body"></div>' + alt + '</div>');
+    root.innerHTML = '<div class="bw-es-row"><span class="bw-es-text" id="' + ID + '-text">' + (state.text ? escapeText(state.text) : info.text) + '</span>' + action +
+      '<button class="bw-es-close" type="button" aria-label="' + (gift === 'gifts' ? 'Close this offer' : 'Close this free offer') + '">' + CLOSE_ICON + '</button></div>' +
+      (LINKS[gift] ? '' : '<div class="bw-es-panel" id="' + ID + '-panel" hidden><div class="bw-es-body"></div>' + alt + '</div>');
     wire(root, gift);
     return root;
   }
 
-  function wire(root, gift) {
-    var open = root.querySelector('.bw-es-open');
-    var panel = root.querySelector('.bw-es-panel');
+  function wireClose(root, gift) {
     root.querySelector('.bw-es-close').addEventListener('click', function (event) {
       if (!root.getAttribute('data-bw-sent')) {
         write('localStorage', 'bwEarlyStripClosedUntil.' + gift, Date.now() + CLOSED_FOR_MS);
@@ -305,9 +422,15 @@
         previous.focus({ preventScroll: true });
       }
     });
+  }
+
+  function wire(root, gift) {
+    var open = root.querySelector('.bw-es-open');
+    var panel = root.querySelector('.bw-es-panel');
+    wireClose(root, gift);
     open.addEventListener('click', function () {
-      if (gift === 'bouncer') {
-        write('sessionStorage', BOUNCER_FLAG, Date.now());
+      if (LINKS[gift]) {
+        if (gift === 'bouncer') write('sessionStorage', BOUNCER_FLAG, Date.now());
         count(gift, 'open');
         return;
       }
@@ -466,7 +589,7 @@
 
   // ---------- page life ----------
 
-  var state = { path: null, gift: '', node: null, closed: false, since: 0 };
+  var state = { path: null, gift: '', node: null, closed: false, since: 0, german: false, text: '', price: '' };
   var config = null;
 
   function loadSwitch() {
@@ -500,6 +623,9 @@
   function route() {
     state.path = location.pathname;
     state.gift = '';
+    state.german = germanPost(state.path);
+    state.text = '';
+    state.price = '';
     state.closed = false;
     if (state.node) state.node.remove();
     state.node = null;
@@ -511,8 +637,13 @@
     var path = state.path;
     loadSwitch().then(function (data) {
       if (location.pathname !== path) return;
-      var gift = giftFor(data, slug, inGermany());
+      var gift = giftFor(data, slug, { germany: inGermany(), german: state.german, zone: zone() });
+      // js/blog-redesign-c-inject.js waits for this answer before it draws a card that would repeat the row.
+      document.documentElement.setAttribute(DECIDED_ATTR, path + '|' + gift);
+      try { window.dispatchEvent(new CustomEvent('bwEarlyStrip')); } catch (e) {}
       if (!gift) return;
+      state.price = streetPrice(data.street, state.german, zone());
+      state.text = named(data.posts, slug) === gift || state.german ? named(state.german ? data.textsDe : data.texts, slug) : '';
       // Set for every visitor of a listed post while the switch is on, closed or not: other counters can leave these posts out.
       document.documentElement.setAttribute(STRIP_ATTR, gift);
       if (!suppressed(gift)) state.gift = gift;
@@ -529,7 +660,7 @@
     var fresh = !state.node;
     if (fresh) {
       addStyles();
-      state.node = build(state.gift);
+      state.node = build(state.gift, state.german);
     }
     spot.parent.insertBefore(state.node, spot.before);
     if (fresh) watchSeen(state.node, state.gift);
@@ -545,7 +676,7 @@
 
   if (window.BW_EARLY_STRIP_TEST_HOOKS) {
     window.__bwEarlyStripHooks = {
-      GIFTS: GIFTS, WALK_SEGMENTS: WALK_SEGMENTS, wire: wire, giftFor: giftFor, postSlug: postSlug, findSpot: findSpot, request: request, suppressed: suppressed, formHtml: formHtml,
+      GIFTS: GIFTS, STREET: STREET, LINKS: LINKS, SENSITIVE: SENSITIVE, PARCEL_ZONES: PARCEL_ZONES, streetUrl: streetUrl, streetHtml: streetHtml, streetPrice: streetPrice, streetFits: streetFits, buildStreet: buildStreet, WALK_SEGMENTS: WALK_SEGMENTS, wire: wire, giftFor: giftFor, postSlug: postSlug, findSpot: findSpot, request: request, suppressed: suppressed, formHtml: formHtml,
       LETTER_CONSENT_TEXT: LETTER_CONSENT_TEXT, ARRIVAL_CONSENT_TEXT: ARRIVAL_CONSENT_TEXT, WALK_CONSENT_TEXT: WALK_CONSENT_TEXT,
       LETTER_CONSENT_VERSION: LETTER_CONSENT_VERSION, ARRIVAL_CONSENT_VERSION: ARRIVAL_CONSENT_VERSION, WALK_CONSENT_VERSION: WALK_CONSENT_VERSION
     };

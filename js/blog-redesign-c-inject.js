@@ -57,6 +57,9 @@
     posters: { kicker: 'BERLIN EVERYDAY POSTERS', title: 'The Späti, the Currywurst, the U-Bahn: Berlin for your wall.', text: 'Everyday Berlin as art prints, from the Späti at night to the Currywurst stand. Printed posters or printable downloads.', cta: 'See the posters', href: '/category/berlin-everyday-posters', image: GIFT_IMAGES + 'poster.webp', alt: 'The Späti poster in a wooden frame on a light wall' },
     'baby-tees': { kicker: 'BERLIN BEAR BABY T-SHIRTS', title: 'One bear, thirteen Berlin places.', text: 'White cotton baby T-shirts in size 12 months, each with the bear in one Berlin scene. Free delivery to Germany, the EU and the US.', cta: 'See the baby T-shirts', href: '/category/berlin-baby-t-shirts', image: 'https://static.wixstatic.com/media/5a08a3_626cf7d689cc4fc4b006b7f2560093f0~mv2.jpg/v1/fill/w_960,h_840,al_c,q_82/file.jpg', alt: 'A white baby T-shirt with the Berlin bear on the Oberbaum Bridge' }
   };
+  // 26 Dec 2026 (Yusuf: "Tamam tüm önerilerini hayata geçir"): no closing band on any post (1,217 seen, 8 clicks in a month), and one product or
+  // game stands on a post once. true brings the band back.
+  var END_BAND = false;
   // Christmas posts (Yusuf, 28 Nov 2026: "bu yazıların içindeki diğer bannerları bulalım. Bu Christmas sesli yürüyüş hariç diğerlerini
   // çıkaralım. Sonra bu yazıya bizim Christmas ürünlerimizi entegre edelim ... oradan mı geliyorsunuz, evinize yollayalım"). On these posts
   // the gift card, the Date Check card, the rail gift and tour boxes and the gift band go; one Christmas product box takes the card's
@@ -806,9 +809,23 @@
     return localId;
   }
   function noCard(id) { return id === NONE || id === LETTER || id === 'pending'; }
+  // js/early-gift-strip.js writes on <html data-bw-early-strip-for="<path>|<gift>"> what stands at the top of this post for this reader.
+  // null = no answer yet; after six seconds without one the card is drawn as if there were no row.
+  function stripGift() {
+    var value = document.documentElement.getAttribute('data-bw-early-strip-for') || '', cut = value.lastIndexOf('|');
+    if (cut > 0 && value.slice(0, cut) === location.pathname) return value.slice(cut + 1);
+    return Date.now() - (state.bootedAt || 0) < 6000 ? null : '';
+  }
+  // No card for what the row at the top already offers: the Bouncer game, or the 1928 street with its address field.
+  function withoutRepeat(id) {
+    var same = id === 'bouncer' ? 'bouncer' : id === 'de-street-1928' ? 'street' : '';
+    if (!same) return id;
+    var gift = stripGift();
+    return gift === null ? 'pending' : gift === same ? NONE : id;
+  }
   // js/lead-form-direct-inject.js places the letter form and waits for this: in the card's place on a post without a card, else at 80 %.
   function announceLocalOffer(id) {
-    if (!inGermany() || id === 'pending') return;
+    if (!inGermany() || id === 'pending') return; // since 26 Dec 2026 nothing in Germany waits for this; kept for the letter form's way back
     var value = location.pathname + '|' + (id === LETTER ? 'letter' : 'card');
     if (document.documentElement.getAttribute('data-bw-local-offer') === value) return;
     document.documentElement.setAttribute('data-bw-local-offer', value);
@@ -833,7 +850,7 @@
 
   function bandHtml(id) {
     var offer = OFFERS[id];
-    if (noCard(id)) return '<div class="bw-c-noband" data-bw-offer="' + id + '" hidden></div>';
+    if (!END_BAND || noCard(id)) return '<div class="bw-c-noband" data-bw-offer="' + id + '" hidden></div>';
     if (!offer) return tourBandHtml();
     var credit = offer.credit ? '<figcaption class="bw-c-offer-credit"><a href="' + escapeHtml(offer.credit.href) + '" target="_blank" rel="noopener">' + escapeHtml(offer.credit.text) + '</a></figcaption>' : '';
     return '<div class="bw-c-tourband bw-c-offerband" data-bw-offer="' + id + '"><div class="bw-c-tourband-inner"><figure class="bw-c-tourband-photo' + (offer.fit ? ' bw-c-offer-fit' : '') + '"><img src="' + escapeHtml(offer.image) + '" alt="' + escapeHtml(offer.alt) + '" loading="lazy" decoding="async">' + credit + '</figure><div class="bw-c-tourband-copy"><p class="bw-c-end-kicker">' + escapeHtml(offer.kicker) + '</p><h2>' + escapeHtml(offer.title) + '</h2><p class="bw-c-offer-desc">' + escapeHtml(offer.text) + '</p><div class="bw-c-tourband-div"></div><a class="bw-c-book" href="' + escapeHtml(offerHref(offer, 'end')) + '"' + offerAttrs(id, 'end') + '>' + escapeHtml(offer.cta) + '</a></div></div></div>';
@@ -848,7 +865,7 @@
       var holder = document.createElement('div'); holder.innerHTML = bandHtml(id);
       band.replaceWith(holder.firstChild); band = node.querySelector('.bw-c-tourband,.bw-c-noband');
     }
-    if (!noCard(id)) watchOffer(band, id, 'end');
+    if (END_BAND && !noCard(id)) watchOffer(band, id, 'end');
   }
 
   function midCardHtml(id) {
@@ -904,9 +921,8 @@
 
   function countOffer(id, slotName, action) {
     if (!id || !slotName) return;
-    // Posts that carry the early gift row (js/early-gift-strip.js sets this while its switch is on) stay out of the offer
-    // counts, so the 19 Jan 2027 offer read is not bent by a second ask on the same page.
-    if (document.documentElement.getAttribute('data-bw-early-strip')) return;
+    // Until 26 Dec 2026 posts with the early gift row stayed out of these counts. The row now stands on most posts, so every card counts;
+    // the 19 Jan 2027 read of the store cards starts on 27 Dec 2026.
     state.offerSent = state.offerSent || {};
     var key = id + '|' + slotName + '|' + action;
     if (state.offerSent[key]) return;
@@ -1024,7 +1040,7 @@
 
   function paint() {
     document.documentElement.setAttribute('data-bw-redesign', '1'); injectStyle(); var body = findBody(), title = findTitle(); if (!body || !title) return;
-    markBody(body); var post = postMeta(), heroNode = hero(title, post, body); cover(heroNode, post); var items = headings(body); toc(items, body, post, toolFor(post)); fitInlineSurfaces(body); var midId = xmasMidId(post); midOffer(body, items, midId); announceLocalOffer(midId); watchLetter(midId); listenOfferClicks(); keepQuickSummaryInBody(); retagFaq(); hideNativeShare(); endModule(body, post);
+    markBody(body); var post = postMeta(), heroNode = hero(title, post, body); cover(heroNode, post); var items = headings(body); toc(items, body, post, toolFor(post)); fitInlineSurfaces(body); var midId = withoutRepeat(xmasMidId(post)); midOffer(body, items, midId); announceLocalOffer(midId); watchLetter(midId); listenOfferClicks(); keepQuickSummaryInBody(); retagFaq(); hideNativeShare(); endModule(body, post);
     // Change the commercial band only, preserving the FAQ iframe and related guides.
     if (window.BWGiftWeek202611) window.BWGiftWeek202611.scan();
   }
@@ -1051,7 +1067,7 @@
     if (!enabled() || !postPage()) return;
     // The first complete native header must be enhanced in this task, not a
     // later timer after it has already painted. Hydration remains observed.
-    state.until = Date.now() + 31000; loadData(); render(); [160, 650, 1600, 4000, 9000, 16000, 30000].forEach(function (delay) { setTimeout(render, delay); });
+    state.until = Date.now() + 31000; state.bootedAt = Date.now(); if (!state.stripListener) { state.stripListener = true; addEventListener('bwEarlyStrip', function () { schedule(0); }); } loadData(); render(); [160, 650, 1600, 4000, 9000, 16000, 30000].forEach(function (delay) { setTimeout(render, delay); });
     if (state.observer) state.observer.disconnect();
     // A hydration pass that removes the hero must be repaired in the same
     // mutation microtask, before the browser paints. The trailing debounce
@@ -1068,6 +1084,6 @@
     });
     state.observer.observe(document.documentElement, { childList: true, subtree: true });
   }
-  window.BWBlogOffers = { idFor: offerIdFor, forReader: offerFor, setLocal: function (data) { state.local = data; state.dataSettled = true; }, inGermany: inGermany, offers: OFFERS, xmasPost: xmasPost, xmasProducts: function () { return Date.now() <= XMAS_PRODUCTS_UNTIL; }, readerCountry: readerCountry, xmasShipping: xmasShipping };
+  window.BWBlogOffers = { idFor: offerIdFor, forReader: offerFor, withoutRepeat: withoutRepeat, bandHtml: bandHtml, setLocal: function (data) { state.local = data; state.dataSettled = true; }, inGermany: inGermany, offers: OFFERS, xmasPost: xmasPost, xmasProducts: function () { return Date.now() <= XMAS_PRODUCTS_UNTIL; }, readerCountry: readerCountry, xmasShipping: xmasShipping };
   boot();
 })();
