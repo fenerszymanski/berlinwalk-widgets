@@ -31837,5 +31837,365 @@
       }
     ],
     "wixProductId": "e2feaa4e-f85e-49b5-b8cd-736ad2cb16a2"
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-zu-verschenken-cat",
+    "name": "Berlin · Zu verschenken Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "b6a1481c-46b0-4fee-8ef0-5cc99f2207ba",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_998ee3743c8b4e56955919e45cdcc870~mv2.png",
+    "alt": "Berlin mug with a black handle, Zu verschenken",
+    "enabled": true,
+    "cardSummary": "A box of free things sits on a Berlin pavement. Turn the mug and the black cat has claimed the box for itself. “Meins!”",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_cd7e3dd44aca434283df359d336d32f8~mv2.png",
+        "alt": "Zu verschenken (Other side)",
+        "sha256": "944430976e9a3effe0eb0806c3661829cc8fb4727e4d455a5f65df2dd12b8b87"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_474714b0540142d7ae3a4fb0dbfda17d~mv2.png",
+        "alt": "Zu verschenken (First side)",
+        "sha256": "ff1b2129122b82bb51f411b425cbf3e665d2af8dca2adedd55d1d4d5a505cbe3"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_83d60d05b3924011ba75b6c9e87283e4~mv2.png",
+        "alt": "Zu verschenken (Complete illustration)",
+        "sha256": "ac5346d6f6adb6102d995e91f3cc04ae1c279e8a8d23ca1d5334900a131cd4c7"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A box of free things sits on a Berlin pavement. Turn the mug and the black cat has claimed the box for itself. “Meins!” A 325 ml ceramic mug with a black handle, rim and interior.",
+    "mediaCaption": "Both sides of the Zu verschenken mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-spaeti-fox",
+    "name": "Berlin · Späti Fox Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "20a3096c-ed46-4b88-a2af-264fb0674b6e",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_64d3ed863e3a4aef834e0bd7c7b01cac~mv2.png",
+    "alt": "Berlin mug with a blue handle, Späti Fox",
+    "enabled": true,
+    "cardSummary": "The Späti is still open. Follow the string of lights around the mug to find a fox perched on a stack of crates.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_d6a9f0d0083842d191baf761b3045f8e~mv2.png",
+        "alt": "Späti Fox (Other side)",
+        "sha256": "16fde214a972c66930b2c2533a448e8628aa04bbe2942d9e4b203a80217a9753"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_d53a308e62be4fafb4ba67c9d042ca8c~mv2.png",
+        "alt": "Späti Fox (First side)",
+        "sha256": "cd61c7ccc5fb9072c4815de29a4a9316c1eb59947c3246c516db5607eba3b43f"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_205ef836071c49468e49d2d772288c46~mv2.png",
+        "alt": "Späti Fox (Complete illustration)",
+        "sha256": "4c92af72609d262dbb8e50fe03a0e24a1671c8baaa069784e42b7efaf6fb2e5e"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "The Späti is still open. Follow the string of lights around the mug to find a fox perched on a stack of crates. A 325 ml ceramic mug with a blue handle, rim and interior.",
+    "mediaCaption": "Both sides of the Späti Fox mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-balcony-neighbours",
+    "name": "Berlin · Balcony Neighbours Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "e866c5de-4225-4797-bc57-32a5505d948f",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_5796acee47434f6e9946995e372857ec~mv2.png",
+    "alt": "Berlin mug with a pink handle, Balcony Neighbours",
+    "enabled": true,
+    "cardSummary": "A blackbird on one balcony, a dachshund on the next. A washing line links the two Berlin flats.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_0e04a326e70f4f3ab2979cafc6cedac6~mv2.png",
+        "alt": "Balcony Neighbours (Other side)",
+        "sha256": "2d23a06af51e771fa56e032ae87907b75f227f41c849bfd36c0f249c246d411b"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_928c7639ec6542cda55f2388bbe295b9~mv2.png",
+        "alt": "Balcony Neighbours (First side)",
+        "sha256": "14f28a791f023314454bcc57be57b75052a521182cf1e3ac7027ddebf91746d4"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_b041770e83f04843b7afe3eb50ed5103~mv2.png",
+        "alt": "Balcony Neighbours (Complete illustration)",
+        "sha256": "85b5a42eb977c3267fa10964d068a4578c57789bc833349fd260eb47a8e37074"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A blackbird on one balcony, a dachshund on the next. A washing line links the two Berlin flats. A 325 ml ceramic mug with a pink handle, rim and interior.",
+    "mediaCaption": "Both sides of the Balcony Neighbours mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-fotoautomat-raccoon",
+    "name": "Berlin · Fotoautomat Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "26886ffe-ff88-4dc0-8b1a-368888494314",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_6638f4c480b94f4a9b14bc4ef08a6ab4~mv2.png",
+    "alt": "Berlin mug with a black handle, Fotoautomat",
+    "enabled": true,
+    "cardSummary": "A striped tail sticks out from the red curtain of a Berlin photo booth. Turn the mug to see the raccoon’s two portraits.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_7be2dc9e983c4244a51a8cece82b64df~mv2.png",
+        "alt": "Fotoautomat (Other side)",
+        "sha256": "f600f2c4cb57f363e632ddd7d0697c7219c738a7ace830ca76c1a4ad58eaeded"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_9c5559547dde4ef9a86186f36869b721~mv2.png",
+        "alt": "Fotoautomat (First side)",
+        "sha256": "e175dae46394890b1c934bff7030fdf43999bac080b65f49be63e2f334945386"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_eac7ff4cfb384792963e42ea2e2a8f56~mv2.png",
+        "alt": "Fotoautomat (Complete illustration)",
+        "sha256": "e1f836afe45388a3b16149eb42f3be1fc7d55f4ca4152541f8159ae7ec9e2c42"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A striped tail sticks out from the red curtain of a Berlin photo booth. Turn the mug to see the raccoon’s two portraits. A 325 ml ceramic mug with a black handle, rim and interior.",
+    "mediaCaption": "Both sides of the Fotoautomat mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-m10-pigeon",
+    "name": "Berlin · M10 Passenger Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "1e800c3f-c0bc-4766-befc-ee20cc3bbc33",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_faf48cdb0c024b008a144fb80e243d50~mv2.png",
+    "alt": "Berlin mug with a yellow handle, M10 Passenger",
+    "enabled": true,
+    "cardSummary": "A yellow M10 tram pulls up to the stop. A pigeon has the whole bench to itself.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_81e459859ecd40a3b68e2c66c5bf91db~mv2.png",
+        "alt": "M10 Passenger (Other side)",
+        "sha256": "3a7f56bb13adb5bd1ef7cab10f081af79f50aefb2bab2df4c11c9ffe9553b28e"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_4cae39a3813a462498e22c61d0618b44~mv2.png",
+        "alt": "M10 Passenger (First side)",
+        "sha256": "870bcb9df722f15fe2cb1ea7917978f599b665334ecd364d37c36a155879f6e2"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_6227134df49a4dcab36299960116798b~mv2.png",
+        "alt": "M10 Passenger (Complete illustration)",
+        "sha256": "2384246ad4b384fee6bb7fd27c6f1a4ebde7f3796b0dfbace4f33707ddd2c60d"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A yellow M10 tram pulls up to the stop. A pigeon has the whole bench to itself. A 325 ml ceramic mug with a yellow handle, rim and interior.",
+    "mediaCaption": "Both sides of the M10 Passenger mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-canal-swans",
+    "name": "Berlin · Swan Family on the Canal Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "70592577-1bae-4a27-a7cb-1513dcd876a5",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_dfefd6f281444c019af44a770ece9dc5~mv2.png",
+    "alt": "Berlin mug with a green handle, Swan Family on the Canal",
+    "enabled": true,
+    "cardSummary": "A green iron bridge spans a Berlin canal. Follow the water round to a swan and its young under a willow.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_3ca55c98927e457781ecd9e1c3ba1f51~mv2.png",
+        "alt": "Swan Family on the Canal (Other side)",
+        "sha256": "02f41b9c5facacafca0676ab6cf349b37114231d2da8495404b0e6f8c1a3e74e"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_63da951878384f3e94ce171ef85d15f7~mv2.png",
+        "alt": "Swan Family on the Canal (First side)",
+        "sha256": "a8be47e6826180ff8325575e4322f8d1602d5f37d03ee68d8daf4f5a1164b2fc"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_d2d7cadf49b148728ab97e0e480484fe~mv2.png",
+        "alt": "Swan Family on the Canal (Complete illustration)",
+        "sha256": "1f4016675910c4de5868290c186d04e326a5b334bcb1ae074e30c6eed6f9ebae"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A green iron bridge spans a Berlin canal. Follow the water round to a swan and its young under a willow. A 325 ml ceramic mug with a green handle, rim and interior.",
+    "mediaCaption": "Both sides of the Swan Family on the Canal mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-schrippe-sparrow",
+    "name": "Berlin · Schrippe and Sparrow Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "810204cc-3b8c-4332-99b1-60a29b1f8394",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_113b965a8ac446168658bc7ed398ec71~mv2.png",
+    "alt": "Berlin mug with a red handle, Schrippe and Sparrow",
+    "enabled": true,
+    "cardSummary": "The bakery has put out its striped awning. On the other side a Berlin sparrow has found a whole Schrippe, the local name for a bread roll.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_709e621a2868476a8439f0fdd2e40f22~mv2.png",
+        "alt": "Schrippe and Sparrow (Other side)",
+        "sha256": "a9d6531049df2b2a2cd489c9b9ba6528cbcb73f2dca7c38c2a3ea93f9d7105ca"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_ca530af9ac4947e797591ab5944bd2ed~mv2.png",
+        "alt": "Schrippe and Sparrow (First side)",
+        "sha256": "2385a65d8d48eef708b52efd5c72490a5a660070c927367e7ca700a54f3cebbb"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_76e2c7039a9a4430a5723b469764aa31~mv2.png",
+        "alt": "Schrippe and Sparrow (Complete illustration)",
+        "sha256": "1532d6b033f2af04b05a6971a71839b8b675f9bc8ab30ab8b8a496e9b09f061b"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "The bakery has put out its striped awning. On the other side a Berlin sparrow has found a whole Schrippe, the local name for a bread roll. A 325 ml ceramic mug with a red handle, rim and interior.",
+    "mediaCaption": "Both sides of the Schrippe and Sparrow mug are shown."
+  },
+  {
+    "place": "Teufelssee",
+    "id": "mug-berlin-teufelssee-picnic",
+    "name": "Berlin · Teufelssee Picnic Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "c45ba5c2-c097-4566-8ab1-60d5ee431d5a",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_97c539fbf0a247aba416de36f77abee7~mv2.png",
+    "alt": "Berlin mug with a blue handle, Teufelssee Picnic",
+    "enabled": true,
+    "cardSummary": "The picnic blanket is still there at Teufelssee. The yellow bag is already halfway round the mug, carried off by a wild boar with two piglets in tow.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_750ce393bad94d5b87bbcbd46b5a6416~mv2.png",
+        "alt": "Teufelssee Picnic (Other side)",
+        "sha256": "49492aea50b22ddd95b83c343cd2c6125a1b2e4650a4df0b72ebdf640edef8aa"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_03905d2252ab451c9f0247ed65ebc514~mv2.png",
+        "alt": "Teufelssee Picnic (First side)",
+        "sha256": "f0b4c8f17a97c132c96c38ec40a5cd41c0737c14548f95d115e53236f651ecb7"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_472d2cfea9314d9c996b9efb0b501717~mv2.png",
+        "alt": "Teufelssee Picnic (Complete illustration)",
+        "sha256": "7d466bb0adac3e4b47adae73e8db8e3e4c068b20d747cfbdec686c124ab7a36b"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "The picnic blanket is still there at Teufelssee. The yellow bag is already halfway round the mug, carried off by a wild boar with two piglets in tow. A 325 ml ceramic mug with a blue handle, rim and interior.",
+    "mediaCaption": "Both sides of the Teufelssee Picnic mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-cherry-blossom-birds",
+    "name": "Berlin · Cherry Blossom Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "aee6ebe8-db04-4210-809c-18451ba8932d",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_34089106830f4c37b9ef6fa9791dc5c8~mv2.png",
+    "alt": "Berlin mug with a pink handle, Cherry Blossom",
+    "enabled": true,
+    "cardSummary": "The Berlin TV Tower peeks through cherry blossom. Two bullfinches share a branch on the other side.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_d6bc21df8c35442b9be0ecf2112818f3~mv2.png",
+        "alt": "Cherry Blossom (Other side)",
+        "sha256": "a85ec55db1a58a572e84b1cdc84351e5e73a55edcf151fe2e08451545d871727"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_83bebe1912df433fb580ad7c2be4ec24~mv2.png",
+        "alt": "Cherry Blossom (First side)",
+        "sha256": "53adadd4727c19076f77d76d5bb8bb81150870791b414ae91faf5cc09d15e10c"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_21d3cbbc398f44bea5dd034000930338~mv2.png",
+        "alt": "Cherry Blossom (Complete illustration)",
+        "sha256": "2313b7f115baa7d52d93c1b73083a416fcbe485007e4c6db4dea66aa8900b717"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "The Berlin TV Tower peeks through cherry blossom. Two bullfinches share a branch on the other side. A 325 ml ceramic mug with a pink handle, rim and interior.",
+    "mediaCaption": "Both sides of the Cherry Blossom mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-juten-morjen-bear",
+    "name": "Berlin · Juten Morjen! Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "965c76c5-3465-4078-940d-7004f6808fcc",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_a77f53337c1745d78a42ef5de4a87423~mv2.png",
+    "alt": "Berlin mug with a red handle, Juten Morjen!",
+    "enabled": true,
+    "cardSummary": "Before coffee, a sleepy Berlin bear in a red dressing gown. After coffee, the same bear is already on its bike. “Juten Morjen!”",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_b827dd840eeb4087a133d73cecfe9aeb~mv2.png",
+        "alt": "Juten Morjen! (Other side)",
+        "sha256": "0e89e55d3691f7551cf0f4123f9e011654970723d805679b7bbfc2967ae811da"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_f2371d1372ad4ec8bc1167b9ac19c73b~mv2.png",
+        "alt": "Juten Morjen! (First side)",
+        "sha256": "ffc64a69dd86ec892221807da6980287ae212c05dfcd49e4335ff302aad1f1ae"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_e39da22564064f0dbbf0132b051b9380~mv2.png",
+        "alt": "Juten Morjen! (Complete illustration)",
+        "sha256": "28ff1913a0f0a9c906db28d8974370373b1612a55403f1581bf193444cb26dd6"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "Before coffee, a sleepy Berlin bear in a red dressing gown. After coffee, the same bear is already on its bike. “Juten Morjen!” A 325 ml ceramic mug with a red handle, rim and interior.",
+    "mediaCaption": "Both sides of the Juten Morjen! mug are shown."
   }
 ]

@@ -82,6 +82,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Berlin Neighbours, 10 ceramic mugs
+    if(['design2-catalog.js','data/presentation.json','data/native-bindings.json','data/de-store.json'].includes(value))return new URL(value+'?v=neighbours-20261226-v1',base).href;
     // Five shops, second release (26 Dec 2026): the clothing photo on phones; the first match wins.
     if(value==='design2.js')return new URL(value+'?v=shops-20261226-v2',base).href;
     // 26 Dec 2026: Unter den Linden digital reel poster (data rows, German texts, theme lists). The first match wins.
