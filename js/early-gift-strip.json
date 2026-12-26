@@ -1,6 +1,6 @@
 {
   "on": true,
-  "about": "Row after the opening of an English post. posts: slug -> walk, bouncer, arrival, letter, gifts or street, for readers outside Germany; bouncer and street also in Germany. street: the address field every other English post shows to readers in Germany. Never on posts about victims, crime, death, illness or hardship: the words in js/early-gift-strip.js cover most, add the rest to skip. price = the cheapest print on the 1928 page, change it here when that price changes. postsDe: German posts that carry the address field, empty = none.",
+  "about": "Row after the opening of an English post. posts: slug -> walk, bouncer, arrival, letter, gifts or street, for readers outside Germany; bouncer and street also in Germany. street: the address field every other English post shows to readers in Germany. Never on posts about victims, crime, death, illness or hardship: the words in js/early-gift-strip.js cover most, add the rest to skip. price = the cheapest print on the 1928 page, change it here when that price changes. postsDe: German posts that carry the address field, empty = none. series: posts of the then-and-now series, they count as kiez instead of street.",
   "posts": {
     "where-was-the-berlin-wall-interactive-map": "walk",
     "how-berlin-was-divided-a-simple-guide-to-east-vs-west": "walk",
@@ -22,7 +22,8 @@
     "berlin-ber-airport-departure-guide": "gifts",
     "historical-aerial-photos-berlin": "street",
     "berlin-sauna-guide": "letter",
-    "5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026": "letter"
+    "5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026": "letter",
+    "kreuzberg-history-then-and-now": "street"
   },
   "texts": {
     "berlin-ghost-stations": "4 free audio stories, one at a ghost station.",
@@ -32,12 +33,18 @@
     "on": true,
     "price": "€29.90",
     "priceDe": "29,90 €",
+    "series": [
+      "kreuzberg-history-then-and-now",
+      "kreuzberg-frueher-und-heute"
+    ],
     "skip": [
       "treptower-park-berlin",
       "queer-history-in-berlin",
       "berlin-with-a-baby"
     ]
   },
-  "postsDe": {},
+  "postsDe": {
+    "kreuzberg-frueher-und-heute": "street"
+  },
   "textsDe": {}
 }

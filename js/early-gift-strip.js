@@ -202,6 +202,10 @@
     return PARCEL_ZONES.test(where || '') && /^(?:€\d{1,3}(?:\.\d{2})?|\d{1,3}(?:,\d{2})? €)$/.test(price) ? price : '';
   }
 
+  function seriesPost(street, slug) {
+    return !!(street && Array.isArray(street.series) && street.series.indexOf(slug) !== -1);
+  }
+
   function suppressed(gift) {
     if (read('localStorage', 'bwEarlyStripSent.' + gift)) return true;
     if (gift === 'letter' && read('localStorage', LETTER_JOINED_KEY)) return true;
@@ -210,6 +214,8 @@
 
   var counted = {};
   function count(gift, step) {
+    // The posts of the then-and-now series count under their own name, so the series can be judged on its own.
+    if (gift === 'street' && state.series) gift = 'kiez';
     var path = '/blog-strip/' + gift + '/step-' + step;
     var key = location.pathname + '|' + path;
     if (counted[key]) return;
@@ -589,7 +595,7 @@
 
   // ---------- page life ----------
 
-  var state = { path: null, gift: '', node: null, closed: false, since: 0, german: false, text: '', price: '' };
+  var state = { path: null, gift: '', node: null, closed: false, since: 0, german: false, text: '', price: '', series: false };
   var config = null;
 
   function loadSwitch() {
@@ -626,6 +632,7 @@
     state.german = germanPost(state.path);
     state.text = '';
     state.price = '';
+    state.series = false;
     state.closed = false;
     if (state.node) state.node.remove();
     state.node = null;
@@ -643,6 +650,7 @@
       try { window.dispatchEvent(new CustomEvent('bwEarlyStrip')); } catch (e) {}
       if (!gift) return;
       state.price = streetPrice(data.street, state.german, zone());
+      state.series = seriesPost(data.street, slug);
       state.text = named(data.posts, slug) === gift || state.german ? named(state.german ? data.textsDe : data.texts, slug) : '';
       // Set for every visitor of a listed post while the switch is on, closed or not: other counters can leave these posts out.
       document.documentElement.setAttribute(STRIP_ATTR, gift);
@@ -676,7 +684,7 @@
 
   if (window.BW_EARLY_STRIP_TEST_HOOKS) {
     window.__bwEarlyStripHooks = {
-      GIFTS: GIFTS, STREET: STREET, LINKS: LINKS, SENSITIVE: SENSITIVE, PARCEL_ZONES: PARCEL_ZONES, streetUrl: streetUrl, streetHtml: streetHtml, streetPrice: streetPrice, streetFits: streetFits, buildStreet: buildStreet, WALK_SEGMENTS: WALK_SEGMENTS, wire: wire, giftFor: giftFor, postSlug: postSlug, findSpot: findSpot, request: request, suppressed: suppressed, formHtml: formHtml,
+      state: state, GIFTS: GIFTS, STREET: STREET, LINKS: LINKS, SENSITIVE: SENSITIVE, PARCEL_ZONES: PARCEL_ZONES, streetUrl: streetUrl, streetHtml: streetHtml, streetPrice: streetPrice, seriesPost: seriesPost, streetFits: streetFits, buildStreet: buildStreet, WALK_SEGMENTS: WALK_SEGMENTS, wire: wire, giftFor: giftFor, postSlug: postSlug, findSpot: findSpot, request: request, suppressed: suppressed, formHtml: formHtml,
       LETTER_CONSENT_TEXT: LETTER_CONSENT_TEXT, ARRIVAL_CONSENT_TEXT: ARRIVAL_CONSENT_TEXT, WALK_CONSENT_TEXT: WALK_CONSENT_TEXT,
       LETTER_CONSENT_VERSION: LETTER_CONSENT_VERSION, ARRIVAL_CONSENT_VERSION: ARRIVAL_CONSENT_VERSION, WALK_CONSENT_VERSION: WALK_CONSENT_VERSION
     };
