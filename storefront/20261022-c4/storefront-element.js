@@ -95,7 +95,7 @@
       return audioListAsset.href;
     }
     if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=stop-mug-20261225-v1',base).href;
-    if(['street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys-uim-buy-20261226-v1',base).href;
+    if(['street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys-uim-cta-20261226-v1',base).href;
     // 25 Dec 2026: no em dashes or spaced en dashes in any visible store text (German texts, names, cart placeholder). The first match wins.
     if(['design2.js','clothing.js','tshirt-designs.js','store-extras.js','ys-de.js','calendar-configurator.js','tree-configurator.js','tree-configurator-v6.js','de-product-assistant.js','data/de-store.json','data/presentation.json'].includes(value))return new URL(value+'?v=dash-cleanup-20261225-v1',base).href;
     // 25 Dec 2026: Funkturm print with the corrected restaurant deck, five corrected texts. The first match wins.
@@ -2725,6 +2725,7 @@
       const host=this.shadowRoot.querySelector('[data-ys-host]');if(!host||!this.ysMod)return;
       this.ys=this.ys||{};if(this.ysEntryProductId!==this.context.productId){this.ysEntryProductId=this.context.productId;this.ys.format=this.productAlias()?.format||'poster';this.ysApplyPreset();}const p1979=this.ysIs1979();this.ysApi=this.ysApi||{sample:this.productMedia(p1979?'ys1979-sample.jpg':this.campaignGerman()?'ys-sample-de.jpg':'ys-sample.jpg'),busy:()=>this.busy||this.uncertain,track:step=>{try{if(p1979)this.funnel?.ysStep(step,YS1979);else{this.funnel?.ysStep(step);}}catch(e){}}};
       this.ysApi.addressListEnabled=!p1979;
+      this.ysApi.posterTrial=!p1979?this.funnel?.uimPosterArm:null;
       this.ysApi.sw=YS_SW;this.ysApi.searchCount=YS_COUNT;this.ysApi.plain1928=!p1979&&!this.productAlias()&&!(Number(this.ys?.homesCount)>1);   // 29 Nov 2026 switches; plain1928 = the plain single-home 1928 page (desktop era panel)
       this.ysSwitches();
       if(!p1979)this.ysWallBoardsSwitch();

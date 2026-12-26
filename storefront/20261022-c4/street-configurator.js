@@ -919,7 +919,7 @@ export const ysAdBigHtml = german => { const t = ysAdText(german), shot = (layer
     <button type="button" class="ys-zoom-link" data-ys="bigmail" hidden>${MAIL_ICON_SVG}<span>${t.email}</span></button>
     <p class="ys-zoom-none" data-ys="bignone" hidden>${t.noOld}</p></div><div class="ys-zoom-foot"><button type="button" class="primary ys-zoom-go" data-ys="biggo">${t.toPoster}</button><button type="button" class="ys-zoom-move" data-ys="bigmove">${t.move}</button></div></dialog>`; };
 // Returns {open, paint, disarm, armed, shut}. `shut` closes without moving the page or the focus and says whether it was open (a remount of the configurator).
-function wireAdLook(host, state, {$, german, track, showSheet}) {
+function wireAdLook(host, state, {$, german, track, showSheet, posterTrial}) {
   const dialog = $('big'), opener = $('lookbtn'), hint = $('lookhint'), t = ysAdText(german);
   if (!dialog || !opener) return null;
   const body = dialog.querySelector('.ys-zoom-body'), mailLink = $('bigmail'), mailBack = $('bigback'), form = $('mail');
@@ -927,6 +927,24 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
   // Borrow the single working form, including its listeners, consent details and send status.
   // Leave its space on the page so opening the form cannot move the poster behind the dialog.
   let place = null, photoScroll = 0;
+  let awaitingExposure = false, trialLabel = false;
+  // Decide before the first visible frame. A hidden or covered button is not an exposure.
+  // Never switch an already visible control when the visitor's photos finish loading.
+  function offer(quiet = false) {
+    if (!german || !posterTrial || !dialog.open || place || document.hidden) return;
+    try {
+      const button = $('biggo'), root = host.getRootNode();
+      if (button.hidden || button.checkVisibility?.({opacityProperty:true, visibilityProperty:true}) === false) return;
+      const r = button.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (!r.width || !r.height || (root.host && document.elementFromPoint(x,y) !== root.host) ||
+          !button.contains(root.elementFromPoint(x,y))) return;
+      awaitingExposure = false;
+      const arm = !state.example && posterTrial(!quiet);
+      trialLabel = arm === 'b';
+      const text = trialLabel ? 'Poster und Preise ansehen' : t.toPoster;
+      if (button.textContent !== text) button.textContent = text;
+    } catch (e) { /* The poster action remains usable even if measurement is unavailable. */ }
+  }
   // The keyboard can cover the lower send option without changing 100dvh.
   // Keep the form inside the visible part of the screen and let its body scroll on short phones.
   const viewport = globalThis.visualViewport;
@@ -968,7 +986,11 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
   mailBack.addEventListener('click', () => { showPhotos(); mailLink.focus({preventScroll: true}); });
   // The page behind stays where it is while the dialog is up. The shop's stylesheet cannot reach the page from the shadow root, so it is set here. On <body> only: the site gives <body> its own overflow, which
   // the window uses; locking <html> would turn <body> into a scroller of its own and the page would jump to its top. A redraw that takes the dialog away releases it too.
-  const hold = () => { if (lock) return; lock = {style: document.body.style.overflow, y: scrollY}; document.body.style.overflow = 'hidden'; watch = setInterval(() => { if (!dialog.isConnected) release(); }, 400); };
+  const hold = () => { if (lock) return; lock = {style: document.body.style.overflow, y: scrollY}; document.body.style.overflow = 'hidden'; watch = setInterval(() => {
+    if (!dialog.isConnected) release();
+    else if (awaitingExposure) offer();
+    else if (trialLabel && !posterTrial(false)) { trialLabel = false; $('biggo').textContent = t.toPoster; }
+  }, 400); };
   const release = () => { if (!lock) return false; showPhotos(); clearInterval(watch); document.body.style.overflow = lock.style; if (Math.abs(scrollY - lock.y) > 2) scrollTo({top: lock.y, behavior: 'instant'}); lock = null; return true; };
   const shut = () => { if (dialog.open) dialog.close(); return release(); };
   const back = () => opener.focus({preventScroll: true});
@@ -1006,6 +1028,8 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
     try { dialog.showModal(); } catch (e) { release(); return false; }
     paint(); dialog.querySelector('.ys-zoom-body').scrollTop = 0; dialog.focus({preventScroll: true});
     if (!quiet) track('zoom');
+    awaitingExposure = !quiet && !!posterTrial && german;
+    offer(quiet);
     return true;
   }
   // "On to the poster": the format buttons with their line, then the buy block, right under the pinned poster (phone flow) or under the shop bar, with the add button on screen.
@@ -1886,7 +1910,10 @@ export function mountConfigurator(host, state, api) {
       clearTimeout(undoTimer); undoTimer = setTimeout(() => { $('undo').hidden = true; }, 9000);   // it covers the title for a moment only
     });
   }
-  if (ad) { look = wireAdLook(host, state, {$, german: adDe, track: step => api.track?.(step), showSheet}); api.lookShut = look?.shut; }
+  if (ad) { look = wireAdLook(host, state, {$, german: adDe, track: step => api.track?.(step), showSheet,
+      posterTrial: enter => api.posterTrial?.(enter && copyPreview && !api.buyVisibleSeen && !state.example && !state.blank && readyToCheck(state))});
+    api.lookShut = look?.shut;
+  }
   // A tap to look closer also moves the cross (24 Dec 2026): say so on the poster and offer the way back.
   $('undo').addEventListener('click', () => { if (before) Object.assign(state, before, {blank: false}); before = null; $('undo').hidden = true; showPoint(false); });
   // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026): the code is wireFlow above ----

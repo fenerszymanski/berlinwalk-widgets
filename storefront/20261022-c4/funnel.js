@@ -98,6 +98,29 @@ export function adTagOf(search) {
 }
 const adTag = adTagOf(W.location?.search);
 const uimVisit = (() => { try { return new URLSearchParams(W.location?.search || '').get('utm_source') === 'uim'; } catch (e) { return false; } })();
+// Inbox CTA trial. One random draw per document, no storage or additional pixel/journey data.
+// Gate on the original ad link, then on the actual product, photos and button at exposure.
+const ctaCampaign = (() => {
+  if (!uimVisit || adTag !== 'a_de') return false;
+  const q = new URLSearchParams(W.location.search);
+  return q.get('utm_campaign') === 'ys1928_b55' && q.get('utm_medium') === 'inbox' &&
+    q.get('utm_content') === 'a_de' && !q.has('bwqa') && !q.has('flow');
+})();
+const ctaActive = () => ctaCampaign && W.location.pathname?.replace(/\/+$/, '') === '/de' + YS_PATH &&
+  Date.now() >= Date.parse('2026-12-26T10:56:00+01:00') && Date.now() < Date.parse('2027-01-01T00:00:00+01:00');
+let ctaArm = '', ctaPicked = false;
+function ctaCount(event) {
+  if (ctaArm && ctaPicked && ctaActive()) count('cta26-' + ctaArm + '-' + event, AD_BASE + 'a_de');
+}
+export function uimPosterArm(canEnter) {
+  if (!ctaPicked || !ctaActive()) return '';
+  if (!ctaArm && canEnter && !done.has(YS_PATH + '/step-buyvisible') &&
+      W.matchMedia?.('(max-width:740px), (max-width:899px) and (max-height:520px) and (pointer:coarse)').matches) {
+    ctaArm = Math.random() < 0.5 ? 'a' : 'b';
+    ctaCount('shown');
+  }
+  return ctaArm;
+}
 // Called by the storefront element once its data has loaded (never at import, so the privacy rules of count() apply at that moment); once per document and tag.
 export function adLanding() { if (adTag) count('landing', AD_BASE + adTag); }
 function analyticsAllowed() {
@@ -193,6 +216,12 @@ export function calendarStep(step,details={}) {
 export function ysStep(step, profile) {
   const path = profile?.path || YS_PATH, id = profile?.posterId || YS_ID;
   if (UIM_ONLY_STEPS.has(step) && !uimVisit) return;
+  if (!profile && ctaCampaign) {
+    if (step === 'pick' || step === 'example') ctaPicked = step === 'pick';
+    if (step === 'postergo') ctaCount('tap');
+    if (step === 'buyvisible') ctaCount('view');
+    if (step === 'addtap') ctaCount('addtap');
+  }
   count(step, path);
   // Only the two internal 1979 placements, tagged on this page load. Never carry the spot.
   if ((adTag==='west1979' || adTag==='west1979tool') && path.includes('west-berlin-street-in-1979-') &&
@@ -218,6 +247,7 @@ export function houseStep(step, profile) {
 export function added(product, quantity = 1) {
   if (!product?.wixProductId) return;
   count('add', pathOf(product));
+  if (ctaArm && [YS_ID, YS_DIGITAL_ID, ...YS_MOUNTED_IDS].includes(product.wixProductId)) ctaCount('add');
   W.WobCampaignFunnel?.emit('cart','add_to_cart');
   campaignGaEvent('add_to_cart',{currency:product.currency||'EUR',value:money(product.priceCents)*quantity,items:[{item_id:product.wixProductId,item_name:product.name,price:money(product.priceCents),quantity}]});
   journey('bw_store_add', pathOf(product), {productId: product.wixProductId, quantity});
@@ -229,7 +259,10 @@ export function checkout(cart, profiles = []) {
   count('checkout', STORE_PATH);
   W.WobCampaignFunnel?.emit('checkout','begin_checkout');
   journey('bw_store_checkout', STORE_PATH, {productIds: lines.map(line => line.productId).slice(0, 10), items: lines.length});
-  if (lines.some(line => line.productId === YS_ID || line.productId === YS_DIGITAL_ID || YS_MOUNTED_IDS.includes(line.productId))) count('checkout', YS_PATH);
+  if (lines.some(line => line.productId === YS_ID || line.productId === YS_DIGITAL_ID || YS_MOUNTED_IDS.includes(line.productId))) {
+    count('checkout', YS_PATH);
+    ctaCount('checkout');
+  }
   if (lines.some(line => line.productId === YS_DIGITAL_ID)) count('checkout-digital', YS_PATH);
   for (const profile of profiles) {   // sister products (1979): their own page path, counted once per page load like the 1928 ones
     if (lines.some(line => line.productId === profile.posterId || line.productId === profile.digitalId)) count('checkout', profile.path);
