@@ -32197,5 +32197,28 @@
     "descriptionOwn": true,
     "description": "Before coffee, a sleepy Berlin bear in a red dressing gown. After coffee, the same bear is already on its bike. “Juten Morjen!” A 325 ml ceramic mug with a red handle, rim and interior.",
     "mediaCaption": "Both sides of the Juten Morjen! mug are shown."
+  },
+  {
+    "id": "dl-maerkisches-museum-etching",
+    "name": "Märkisches Museum Etching Printable",
+    "place": "Märkisches Museum · Köllnischer Park",
+    "image": "maerkisches-museum-etching-fullart.jpg",
+    "alt": "Etching style poster of the Märkisches Museum in Berlin seen from a street corner: a tall brick tower with a steep tiled roof, an ornate brick gable on the right, long steep roofs, a slender spire, a few trees and a street lamp, with the MÄRKISCHES MUSEUM, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>Based on <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_-_Maerkisches_Museum_von_Brauchitsch_1908.jpg\">Ernst von Brauchitsch's photograph of the Märkisches Museum, 1908</a> (public domain, Wikimedia Commons), redrawn as an etching with AI tools; my own interpretation. Trees are thinned, windows hidden behind trees are completed, and street details are invented. It is not an exact view of the building today.</p><p>Place facts: <a href=\"https://www.stadtmuseum.de/en/maerkisches-museum\">Stadtmuseum Berlin, Märkisches Museum</a>; <a href=\"https://de.wikipedia.org/wiki/M%C3%A4rkisches_Museum_(Berlin)\">Wikipedia, Märkisches Museum (German)</a>; <a href=\"https://en.wikipedia.org/wiki/M%C3%A4rkisches_Museum\">Wikipedia, Märkisches Museum</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "maerkisches-museum-etching-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "maerkisches-museum-etching-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "bdf0a22f-a15a-482f-ab38-2416931cd376"
   }
 ]
