@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-26T11:45:05.000Z",
+ "updated": "2026-12-26T17:15:08.000Z",
  "reels": [
+  {
+   "id": "open-the-map-30-ice-age-valley",
+   "title": "The climbs you cycle in central Berlin line up along two edges.",
+   "date": "2026-12-26T17:15:08.000Z",
+   "credits": "open-the-map-30-ice-age-valley",
+   "products": [
+    "ed-print-05-schoenhauser",
+    "hoodie-berlin-colln-1652-sf500"
+   ],
+   "cover": "reels/open-the-map-30-ice-age-valley.webp"
+  },
   {
    "id": "family-address-1928",
    "title": "This square at the foot of the TV Tower had front doors.",
@@ -133,18 +144,6 @@
     "hoodie-berlin-spree-sf500"
    ],
    "cover": "reels/rahnsdorf-ferrymen.webp"
-  },
-  {
-   "id": "open-the-map-27-hermann-arminius",
-   "title": "Hermannstraße in Neukölln is officially named after a man who destroyed three Roman legions.",
-   "date": "2026-12-20T06:18:11.000Z",
-   "credits": "open-the-map-27-hermann-arminius",
-   "products": [
-    "pr-berlin-market-halls",
-    "pr-neukoelln",
-    "hoodie-berlin-bear-map-sf500"
-   ],
-   "cover": "reels/open-the-map-27-hermann-arminius.webp"
   }
  ]
 }
