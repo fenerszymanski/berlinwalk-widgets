@@ -83,7 +83,8 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // Berlin 03:17, ten black Classic T-shirts (26 Dec 2026): one key for the files that release changed; the first match wins.
-    if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=0317-261226-v1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=0317-261226-v2',base).href;
+    if(['design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=0317-261226-v1',base).href;
     // 14 Posterflow physical art prints (26 Dec 2026): data rows, German texts, card sizes; short key for Guard limit.
     // Phone fixes (26 Dec 2026): first screen, lists, search; the first match wins.
     if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=mobile-20261226-v1',base).href;
