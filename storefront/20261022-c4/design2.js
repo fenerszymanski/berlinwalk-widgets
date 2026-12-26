@@ -57,7 +57,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js'},SHOP_KEY='?v=shops-20261226-v1';
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js'},SHOP_KEY='?v=shops-20261226-v1',SHOP_NEWER={'shop-clothing.js':'?v=shops-20261226-v2'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -75,7 +75,7 @@ const loadShop=(id,lost)=>{
  const file=async name=>{
   for(let round=0;;round++){
    if(round)await new Promise(done=>setTimeout(done,SHOP_PAUSE[round]));
-   try{return await import(new URL(name+SHOP_KEY+(round?'&startup-retry='+round:''),import.meta.url).href);}
+   try{return await import(new URL(name+(SHOP_NEWER[name]||SHOP_KEY)+(round?'&startup-retry='+round:''),import.meta.url).href);}
    catch(error){lost?.();if(round+1>=SHOP_PAUSE.length)throw error;}
   }
  };

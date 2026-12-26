@@ -82,9 +82,11 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Five shops, second release (26 Dec 2026): the clothing photo on phones; the first match wins.
+    if(value==='design2.js')return new URL(value+'?v=shops-20261226-v2',base).href;
     // 26 Dec 2026: Unter den Linden digital reel poster (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=udl-digital-20261226-v1',base).href;
-    // Five shops (26 Dec 2026): one key for the files that release changed; the first match wins.
+    // Five shops (26 Dec 2026): one key for the files that release changed.
     if(['design2.js','storefront.css','ys-de.js','clothing.js','calendar-configurator.js'].includes(value))return new URL(value+'?v=shops-20261226-v1',base).href;
     // Berlin 03:17, ten black Classic T-shirts (26 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=0317-261226-v1',base).href;
@@ -1246,7 +1248,7 @@
   // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
   const EARLY_SHOP = (() => {
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
-    return shop&&!/[?&](?:tab|collection|q|format|view)=/.test(location.search)?[...(shop==='personal'?[]:['shop-kit.js']),'shop-'+shop+'.js'].map(file=>file+'?v=shops-20261226-v1'):[];
+    return shop&&!/[?&](?:tab|collection|q|format|view)=/.test(location.search)?[...(shop==='personal'?[]:['shop-kit.js']),'shop-'+shop+'.js'].map(file=>file+(file==='shop-clothing.js'?'?v=shops-20261226-v2':'?v=shops-20261226-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');

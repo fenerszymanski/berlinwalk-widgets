@@ -423,8 +423,9 @@ const CSS=`
 .cl-doors{position:relative;display:flex;gap:8px;margin-top:13px}
 .sh-clothing .cl-door{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:6px 14px;background:#f9f6ec;color:#072f1e;border-radius:3px;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 .cl-door b{display:block;font:700 19px/23px 'Space Grotesk','Space Grotesk Fallback',sans-serif}.cl-door span span{display:block;font:500 14px/18px 'Space Grotesk','Space Grotesk Fallback',sans-serif}.cl-door svg{flex:none}
-/* the window with the man starts high enough that his hair is just under the doors: it sits 20.6 % of its width down the picture */
-.cl-row{--pw:min(100vw,480px);--pw:min(100vw,480px,max(280px,calc((100svh - 448px) * 1.46)));position:relative;flex:1 1 0;min-height:0;margin:calc(10px - .206 * var(--pw)) -16px 0}
+/* the window with the man starts high enough that his hair is just under the doors: it sits 20.6 % of its width down the picture. Its width leaves the print on the hoodie clear of
+   the label: the print ends 74.1 % of that width below the hair line, 469px = 150 around this screen + 254 copy + 65 label and air. 73.3vw is the least that still fills the screen */
+.cl-row{--pw:min(100vw,480px);--pw:min(100vw,480px,max(min(73.3vw,480px),calc((100svh - 469px) * 1.35)));position:relative;flex:1 1 0;min-height:0;margin:calc(10px - .206 * var(--pw)) -16px 0}
 .sh-clothing .cl-man{position:absolute;inset:0 auto;left:calc((100% - var(--pw)) / 2);width:var(--pw);margin:0}
 /* the label spans the screen even when the picture is narrower */
 .sh-clothing .cl-man .cl-label{left:calc((var(--pw) - 100vw) / 2);right:calc((var(--pw) - 100vw) / 2);z-index:1}
@@ -439,9 +440,10 @@ const CSS=`
 .cl-label-words{min-width:0}
 .cl-label-words b{display:block;font:700 15px/20px 'Space Grotesk','Space Grotesk Fallback',sans-serif}
 .cl-label-price{flex:none;font:700 18px/22px 'Space Grotesk','Space Grotesk Fallback',sans-serif}
-@media(max-width:374px){.cl-label-words b{font-size:14px}.sh-clothing .cl-label-price{font-size:16px}}
+@media(max-width:389px){.cl-label-words b{font-size:14px}.sh-clothing .cl-label-price{font-size:16px}}
 /* short screens: the copy moves up, so the print stays in the window */
-@media(max-width:740px) and (max-height:700px){.cl-copy{padding-top:8px}.sh-clothing .cl-copy .sh-h1{font-size:clamp(34px,10vw,40px)}.sh-clothing .cl-copy .sh-lead{margin-top:6px}.cl-doors{margin-top:9px}.sh-clothing .cl-door{min-height:52px;padding-top:4px;padding-bottom:4px}}
+@media(max-width:740px) and (max-height:700px){.cl-row{--pw:min(100vw,480px,max(min(73.3vw,480px),calc((max(100svh,638px) - 436px) * 1.35)))}.cl-copy{padding-top:8px}.sh-clothing .cl-copy .sh-h1{font-size:clamp(34px,10vw,40px)}.sh-clothing .cl-copy .sh-lead{margin-top:6px}.cl-doors{margin-top:9px}.sh-clothing .cl-door{min-height:52px;padding-top:4px;padding-bottom:4px}}
+@media(max-width:340px) and (max-height:700px){.cl-row{--pw:max(73.3vw,calc((max(100svh,638px) - 449px) * 1.35))}}
 @media(max-width:740px){.sh-clothing .cl-hero.cl-noman{height:auto;padding-bottom:30px}.sh-clothing .cl-noman .cl-row{display:none}}
 
 /* the signs */
