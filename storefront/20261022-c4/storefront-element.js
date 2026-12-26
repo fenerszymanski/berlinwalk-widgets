@@ -37,6 +37,8 @@
     return point ? {lat: Number(point[1]), lon: Number(point[2]), title: found.title.slice(0, 80), area: found.area.slice(0, 80), address: found.address.slice(0, 120)} : null;
   })();
   const base = new URL('.', script.src);
+  // The visitor's own place on a store page (26 Dec 2026, page-place.js): kept when Wix builds the element a second time, and given back after Back on a list.
+  import(new URL('page-place.js?v=mobile-20261226-v1',base).href).then(m=>{window.__bwPlace=m.pagePlace(window);}).catch(()=>{});
   const CHANNEL = 'wob:shop-cart:v1';
   const LINE_ID='958159e0-f5ce-4614-822f-b8615c664a45';
   const linePath=()=>/^\/(?:de\/)?product-page\/my-line\/?$/.test(location.pathname);
@@ -81,6 +83,8 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 14 Posterflow physical art prints (26 Dec 2026): data rows, German texts, card sizes; short key for Guard limit.
+    // Phone fixes (26 Dec 2026): first screen, lists, search; the first match wins.
+    if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=mobile-20261226-v1',base).href;
     if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=dp261226b',base).href;
     // Berlin capsule T-shirts with the larger front print (26 Dec 2026): new pictures and sizes; the first match wins.
     if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=bc-max-20261226-v1',base).href;
@@ -1231,7 +1235,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=dash-cleanup-20261225-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=dash-cleanup-20261225-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-tiere-20261225-v1','ys-de.js?v=dash-cleanup-20261225-v1','design2-catalog.js?v=berlin-tiere-20261225-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=dash-cleanup-20261225-v1','search-fuzzy.js?v=mobile-20261226-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=dash-cleanup-20261225-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=berlin-tiere-20261225-v1','ys-de.js?v=dash-cleanup-20261225-v1','design2-catalog.js?v=berlin-tiere-20261225-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1554,7 +1558,7 @@
       this.onCartViewport=()=>{cancelAnimationFrame(this.cartBarFrame);this.cartBarFrame=requestAnimationFrame(()=>{this.syncMobileCheckout();this.syncBarCompact();this.syncBuyBar();});};
     }
     // The stylesheet and data load in parallel. Product/category previews get a bounded 20 s bridge window measured from connection. Cart timing retains its existing behavior; terminal errors still restore the native store.
-    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});if(/^(?:\/de)?\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname))this.ysWallBoardsSwitch();this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);if(linePath())this.lineLoading();this.load();this.start();}
+    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();globalThis.__bwPlace?.enter(this);window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});if(/^(?:\/de)?\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname))this.ysWallBoardsSwitch();this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);if(linePath())this.lineLoading();this.load();this.start();}
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
     needsTreeEditor() {
@@ -1585,7 +1589,7 @@
       return button?.dataset.product===this.context.productId;
     }
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {ysKeep.take();watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -2852,7 +2856,7 @@
         const details=this.treeCartDetails?.get(match);
         const occasions=de?{wedding:'Hochzeit',together:'Zusammen seit',berlin:'In Berlin seit'}:{wedding:'Wedding',together:'Together since',berlin:'In Berlin since'};
         const extra=[
-          [de?'Gestaltung':'Design',/^BT3:[A-Za-z0-9_-]{32}$/.test(match)?(de?'Persönliche Baumkarte. Das Bild ist ein Beispiel. Gedruckt wird dein bestätigter Entwurf.':'Personalised tree map. The image is a sample. We’ll print the design you approved.'):''],
+          [de?'Gestaltung':'Design',/^BT3:[A-Za-z0-9_-]{32}$/.test(match)?(de?'Persönliche Baumkarte. Das Bild ist ein Beispiel. Gedruckt wird dein bestätigter Entwurf.':'Personalised tree map. The image is a sample. I’ll print the design you approved.'):''],
           [de?'Anlass':'Occasion',occasions[details?.occasion]],
           [de?'Straße':'Street',details?.street],
         ].filter(([,value])=>value).map(([label,value])=>`<p class="meta line-custom"><strong>${label}:</strong> <span>${esc(value)}</span></p>`).join('');
@@ -3739,6 +3743,8 @@
         this.saleListing=listing;if(listing)this.skeletonModel=model;
         try{body=(route.mode==='cart'?this.skeletonCart(model):route.mode==='product'?this.skeletonProduct(route,model):this.skeletonShop(route,model)).replace('</aside>','</aside>'+this.campaignBanner());}
         finally{this.saleListing=false;if(listing)this.skeletonModel=keptModel;}
+        // 26 Dec 2026: a list carried over from before (page-place.js) stays until this drawing has products of its own.
+        if(box&&box.dataset.key==='carried'&&!['cart','product'].includes(route.mode)&&!body.includes('data-product=')&&box.querySelector('article[data-product]')){if(box.hidden)this.showWhenStyled(box);return true;}
         if(!box){this.ensureLink();box=document.createElement('div');box.className='skeleton';box.setAttribute('aria-busy','true');box.hidden=true;this.shadowRoot.append(box);}
         const innerFocus=this.treeUI?.host.contains(this.shadowRoot.activeElement)?this.shadowRoot.activeElement:null;
         box.dataset.key=key;box.innerHTML=`<p class="sr-only" role="status">Loading the store</p><div>${body}</div>`;
@@ -4058,6 +4064,9 @@
       // Compare with what this code wrote last, not with the node: the German layer rewrites the text and must not be fought on every scroll.
       const set=(key,node,value)=>{if(node&&this.buyBarText[key]!==value){this.buyBarText[key]=value;node.textContent=value;}};
       set('name',bar.querySelector('[data-buy-bar-name]'),name);set('price',bar.querySelector('[data-buy-bar-price]'),price);set('label',bar.querySelector('[data-action="buy-bar"]'),target.label);
+      // Something I ship says so under its price here too (26 Dec 2026). The title's own line is hidden for a file. Normal product pages only: pages with their own first screen keep their bar.
+      const freeShip=view.querySelector('.product-layout[data-bw-plain] .product-title .d2-ship:not([hidden])')?.textContent.trim()||'';
+      if(this.d2taxText)set('tax',bar.querySelector('small'),[!ship&&!price.includes(freeShip)?freeShip:'',this.d2taxText()].filter(Boolean).join(' · '));
       if(bar.hidden){bar.hidden=false;bar.removeAttribute('aria-hidden');}
       this.deAssistantViewport?.();
     }
@@ -4151,6 +4160,21 @@
       link.setAttribute('aria-disabled','true');link.style.cssText='opacity:.65;pointer-events:none';
       link.innerHTML=`<span class="bw-raw" role="status">${this.cartGerman()?'Kasse wird geöffnet…':'Opening checkout…'}</span>`;
     }
+    // The screen before checkout (checkout-choice.js) shows the order as the cart does, so it is read from the rendered cart lines:
+    // the chosen picture, colour and size. Only Wix variant options travel; the buyer's own words never do. Pictures for the first three.
+    checkoutLines() {
+      const box=this.shadowRoot?.querySelector('.surface .cart-page.cart-mode')||this.shadowRoot?.querySelector('.surface dialog.drawer');
+      const rows=[...box?.querySelectorAll('.cart-line')||[]];
+      if(!rows.length||rows.length!==this.cart.lines.length)return;
+      const text=node=>(node?.textContent||'').replace(/\s+/g,' ').trim().slice(0,120);
+      return rows.slice(0,30).map((row,index)=>{
+        const src=index<3&&row.querySelector('.line-image img')?.getAttribute('src')||'';
+        return {name:text(row.querySelector('h3')),detail:text(row.querySelector('.line-main > .meta')),
+          options:[...row.querySelectorAll('p.line-custom')].map(text).filter(t=>/^(Color|Colour|Size|Paper|Frame|Format|Farbe|Größe|Papier|Rahmen):/.test(t)).slice(0,5),
+          quantity:text(row.querySelector('.line-controls output, .line-controls > span')).replace(/\D/g,''),price:text(row.querySelector('.line-bottom > .price')),
+          picture:src.startsWith('data:image/gif')||src.length>150000?'':src,sample:text(row.querySelector('.line-sample'))};
+      });
+    }
     // Presentation only. Keep the existing checkout marker even if the public catalogue image is unavailable.
     // No cart IDs, customisations, recipients, addresses or member information in this summary.
     rememberCheckout() {
@@ -4159,10 +4183,11 @@
         try {
           const lines=this.cart.lines, product=this.model.products.find(p=>p.wixProductId===lines[0].productId);
           marker.count=this.cart.count;
+          const shown=this.checkoutLines();
+          if(shown)marker.lines=shown;
           if(lines.length===1&&product){
-            const heading=this.shadowRoot?.querySelector('dialog.drawer[open] .cart-line h3, .cart-page.cart-mode .cart-line h3');
-            marker.title=heading?.textContent?.trim()||product.name;
-            marker.picture=this.image(product);
+            marker.title=shown?.[0].name||product.name;
+            if(shown?.[0].picture)marker.picture=shown[0].picture;   // never the product's default picture: it can be another colour
           }
         } catch {}
         sessionStorage.setItem('bwStoreCheckout',JSON.stringify(marker));

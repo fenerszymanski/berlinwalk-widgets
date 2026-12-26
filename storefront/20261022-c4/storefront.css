@@ -668,6 +668,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-search{display:flex;width:100%;border:1px solid #b7bfaf;border-radius:5px;min-height:44px;background:transparent;margin:0}
 :host([design2]) .d2-search input{border:0;border-radius:5px;background:transparent;padding:9px 10px;min-width:0;width:100%;font-size:14px}
 :host([design2]) .d2-search button{border:0;border-left:1px solid var(--line);background:transparent;padding:5px 10px;font-size:13px}
+:host([design2]) .d2-search input:focus-visible{outline-offset:-3px}   /* the ring stays inside the field, off the Search button */
 :host([design2]) .d2-browse,:host([design2]) .d2-search-toggle{display:none}
 :host([design2]) .d2-bar .lang-switch{padding:0;margin:0;flex:none;gap:4px}
 :host([design2]) .d2-bar .lang-switch a{min-width:30px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -739,6 +740,9 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-listing{padding-block:32px 20px}
 :host([design2]) .d2-list-title{font:600 clamp(32px,4vw,50px)/1.15 var(--serif);margin-bottom:24px}
 :host([design2]) .d2-query{font-family:var(--mono);font-size:14px;margin-bottom:24px;overflow-wrap:anywhere}
+:host([design2]) .d2-page-search{display:none;margin:0 0 14px}
+:host([design2]) .d2-corrected{margin:0 0 22px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+:host([design2]) h1[data-d2-quiet]:is(:focus,:focus-visible){outline:none}   /* focus moved there after a tap; with the keyboard the ring stays */
 :host([design2]) .d2-formats{display:flex;gap:8px;margin:0 0 28px;flex-wrap:wrap}
 :host([design2]) .d2-formats a{padding:8px 18px;border:1px solid #aeb7a8;min-height:44px;border-radius:24px;text-decoration:none}
 :host([design2]) .d2-formats a[aria-current]{background:var(--green);color:var(--cream)}
@@ -777,7 +781,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-bar .shopbar-home{grid-column:1;grid-row:1}
  :host([design2]) .d2-bar .lang-switch{grid-column:3;grid-row:1}
  :host([design2]) .d2-bar .cart-link{grid-column:4;grid-row:1;font-size:13px}
- :host([design2]) .d2-search-toggle{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:30px;padding:4px;border:0;background:none}
+ :host([design2]) .d2-search-toggle{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:44px;margin:0 -7px;padding:4px;border:0;background:none;justify-self:center;position:relative;z-index:1}
  :host([design2]) .d2-browse{grid-column:1/-1;grid-row:2;display:block;min-height:36px;padding:4px 0;text-align:left;background:none;border:0;font:500 17px/1.3 var(--serif)}
  :host([design2]) .d2-groups{display:none;grid-column:1/-1;grid-row:4;flex-direction:column;align-items:stretch;gap:0;padding-block:10px;border-top:1px solid var(--line)}
  :host([design2]) .d2-groups.d2-open{display:flex}
@@ -828,8 +832,11 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-bar-row{position:relative}
  :host([design2]) .d2-browse{display:none}
  :host([design2]) .d2-bar-search,:host([design2]) .d2-bar-search.d2-compact-search{display:none;grid-row:3}
+ :host([design2]) .d2-page-search{display:block}
+ :host([design2]) .d2-page-search input{font-size:16px}
+ :host([design2]) .d2-page-search+.d2-query{display:none}
  :host([design2]) .d2-bar-search.d2-open{display:block}
- :host([design2]) .d2-search-toggle{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:30px;padding:4px;border:0;background:none}
+ :host([design2]) .d2-search-toggle{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:44px;margin:0 -7px;padding:4px;border:0;background:none;justify-self:center;position:relative;z-index:1}
  :host([design2]) .d2-groups,:host([design2]) .d2-groups.d2-open{display:grid;grid-template-columns:repeat(4,max-content);grid-column:1/-1;grid-row:2;align-items:center;gap:0 18px;padding:2px 0 4px;border-top:0}
  :host([design2]) .d2-group{display:contents}
  :host([design2]) .d2-group>button{grid-row:1;width:auto;min-height:44px;font-size:17px;padding:8px 0}
@@ -837,6 +844,7 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-groups-de .d2-group>button{font-size:15px}
  :host([design2]) .d2-menu{position:static;grid-column:1/-1;grid-row:2;min-width:0;max-width:none;max-height:50vh;overflow-y:auto;background:var(--cream);border:0;border-top:1px solid var(--line);box-shadow:none;padding:4px 0 8px}
 }
+@media(max-width:354px){:host([design2]) .d2-search-toggle{margin:0 -3px}}   /* at 320 px the 44 px icon ran 4 px into the logo and the EN link */
 @media(max-width:380px){
  :host([design2]) .d2-groups,:host([design2]) .d2-groups.d2-open{gap:0 8px;justify-content:space-between}
  :host([design2]) .d2-explore-wide{display:none}
@@ -2827,6 +2835,34 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([data-bw-tee-room-line]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:55px}
 @media(min-width:600px) and (max-width:899px){:host([data-bw-tee-room-line]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:34px}}
 @media(min-width:900px){:host([data-bw-tee-room-line="en"]) .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:34px}}
+/* 26 Dec 2026, phone first screen of the normal product pages (test walk at 390 x 664: price at y 705 to 771): picture, title, price, free shipping and the tax note before any scrolling, at 390 x 664 and 360 x 640.
+   [data-bw-plain] is set by bwCalmArrange (design2.js), in the loading box too, so nothing moves when the page takes over. Pages with their own first screen never get it. The picture takes what the screen leaves (280 px at 664, never more than before),
+   stays whole (contain), and gives up a little more on the T-shirt pages that carry the first-order offer above it (the offer's own price line may fall below the screen). The brand line and the empty "Write a review" link leave the first screen; the reviews row stays lower on the page. */
+.bw-size-link{display:none}
+@media(max-width:740px){
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain]{--bw-shot-off:0px}
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room="en"]) .product-layout[data-bw-plain]{--bw-shot-off:30px}
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room="de"]) .product-layout[data-bw-plain]{--bw-shot-off:46px}
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room="en"]) .product-layout[data-bw-plain][data-bw-name="3"]{--bw-shot-off:54px}   /* a long name on an offer page: smaller type, and the picture gives up its second line too */
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room="de"]) .product-layout[data-bw-plain][data-bw-name="3"]{--bw-shot-off:70px}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .gallery-stage{aspect-ratio:auto;max-height:none;height:min(133vw,55svh,max(180px,calc(100svh - 384px - var(--bw-shot-off))))}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain][data-bw-group="apparel"] .gallery-stage{height:min(100vw,55svh,max(180px,calc(100svh - 384px - var(--bw-shot-off))))}
+  :host([design2][data-bw-pdp="c"]) .wrap:has(>.product-layout[data-bw-plain])>.breadcrumb{white-space:nowrap;overflow:hidden;overflow:clip visible;text-overflow:ellipsis}   /* a long name wrapped here and pushed the price down a line; visible below, so the link keeps its underline */
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .gallery{margin-bottom:4px}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .bw-dots{min-height:24px;padding-block:8px 0}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .product-title .place{display:none}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .product-title>.rw-stars[data-write-review]{display:none!important}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .product-title>.rw-stars{order:1}   /* a product with reviews gets its stars late: under the tax note, so nothing above moves */
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain][data-bw-long] .product-title h1,:host([design2][data-bw-pdp="c"][data-bw-tee-room]) .product-layout[data-bw-plain][data-bw-name] .product-title h1{font-size:22px;line-height:1.18}   /* a name of three lines and more would push the price off the screen */
+  /* free shipping and the tax note stay with the price; the offer's own price line (embed, #wob-first-price) and the guest rating follow them */
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .product-title>#wob-first-price{order:1}
+  :host([design2][data-bw-pdp="c"]) .product-layout[data-bw-plain] .product-title>.bw-proof{order:2}
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room-line]) .product-layout[data-bw-plain] .product-title>.price:not(:has(+ #wob-first-price)){margin-bottom:0}
+  :host([design2][data-bw-pdp="c"][data-bw-tee-room-line]) .product-layout[data-bw-plain] .product-title:not(:has(>#wob-first-price))>.d2-tax{margin-bottom:55px}
+  :host([design2][data-bw-pdp="c"]) .bw-size-link{display:block;justify-self:end;min-width:44px;min-height:44px;margin:-10px 0 -6px;padding:0 2px;border:0;background:none;font:600 14px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  :host([design2][data-bw-pdp="c"]) .bw-size-guide.bw-guide-here{margin:0;min-width:0}
+  :host([design2][data-bw-pdp="c"]) .bw-size-guide.bw-guide-here>summary>svg{display:none}
+}
 /* 24 Dec 2026 (Yusuf, phone screenshot of the 1928 page: "çok kalabalık, çok metin ... biraz daha user friendly"): before an address is picked ([data-ys-start], set by street-configurator.js and by the loading box) the plain 1928 page shows
    the print, the title, one price row, the address box and one line about the formats. Format, size, colours, the add button and the lines around it come back the moment an address is picked. Nothing is removed from the page.
    [data-ys-lean] (the same page, before and after the pick) keeps the title and the address box in one compact order, so nothing moves on a desktop when the address is picked. */

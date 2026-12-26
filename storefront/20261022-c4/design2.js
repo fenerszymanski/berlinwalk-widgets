@@ -5,6 +5,7 @@ import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=berlin-tiere-20261225-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=dash-cleanup-20261225-v1';
+import {searchCorrection} from './search-fuzzy.js?v=mobile-20261226-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=berlin-tiere-20261225-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
@@ -1001,7 +1002,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
  if((slug==='berlin-gifts'||slug==='berlin-christmas-gifts')&&de){const u=new URL(de.getAttribute('href'),location.origin);u.pathname='/de/category/berlin-geschenke';de.setAttribute('href',u.pathname+u.search);}
  const choices=this.posterChoices?.[this.productViewId()];for(const a of t.content.querySelectorAll('a')){const u=new URL(a.getAttribute('href'),location.origin);if(choices?.Size)u.searchParams.set('size',choices.Size);if(choices?.Paper)u.searchParams.set('paper',choices.Paper);if(choices?.Color)u.searchParams.set('color',choices.Color);u.hash=location.hash;a.setAttribute('href',languageUrl(u.href,a.hreflang));}return t.innerHTML;};
 
- P.d2search=function(){return `<form class="d2-search bw-raw" role="search" data-d2-search><label class="sr-only" for="d2-query">${esc(this.d2text('Search the store'))}</label><input id="d2-query" name="q" type="search" maxlength="100" autocomplete="off" placeholder="${esc(this.d2text(window.matchMedia?.('(min-width:741px) and (max-width:1100px)').matches ? 'Search' : 'Search the store…'))}" value="${esc(new URLSearchParams(location.search).get('q')||'')}"><button type="submit" aria-label="${esc(this.d2text('Search'))}">${esc(this.d2text('Search'))}</button></form>`;};
+ P.d2search=function(id='d2-query'){return `<form class="d2-search bw-raw" role="search" data-d2-search><label class="sr-only" for="${id}">${esc(this.d2text('Search the store'))}</label><input id="${id}" name="q" type="search" maxlength="100" autocomplete="off" placeholder="${esc(this.d2text(window.matchMedia?.('(min-width:741px) and (max-width:1100px)').matches ? 'Search' : 'Search the store…'))}" value="${esc(new URLSearchParams(location.search).get('q')||'')}"><button type="submit" aria-label="${esc(this.d2text('Search'))}">${esc(this.d2text('Search'))}</button></form>`;};
  // 19 Dec 2026 (Yusuf: "hepsini tek seferde düzelt"): the store bar had no Walk of Berlin name and no way back to the site, tour or blog except the footer.
  // A thin strip above the bar on the store home and listing pages; it scrolls away, the bar below stays sticky. Product and cart pages keep their tuned first screen.
  P.siteStrip=function(){const de=this.campaignGerman();return `<nav class="bw-site-strip bw-raw" aria-label="Walk of Berlin"><div class="wrap"><a class="bw-site-home" href="https://www.walkofberlin.com/${de?'?bw_lang=de':''}" aria-label="${de?'Walk of Berlin Startseite':'Walk of Berlin home'}"><img src="https://fenerszymanski.github.io/berlinwalk-widgets/assets/walkofberlin-wordmark-green.png" alt="Walk of Berlin" width="900" height="142" decoding="async"></a><span><a href="https://www.walkofberlin.com/berlin-then-and-now">${de?'Stadtführung':'Walking tour'}</a><a href="https://www.walkofberlin.com/${de?'de/':''}blog">Blog</a></span></div></nav>`;};
@@ -1975,6 +1976,30 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
   ${area?'':`<a href="${de?'/de':''}/category/all-products">${de?'Zum ganzen Shop':'Explore the whole shop'} →</a>`}
   </header>${grid}</section>`;
  };
+ // A search without an exact hit is tried with the nearest words of the catalogue (search-fuzzy.js); the answer is kept until the catalogue or the word list changes.
+ // Was the last thing a tap or the keyboard? (Enter on a phone's own keyboard after tapping into a field counts as a tap.)
+ P.d2watchInput=function(){
+  this.shadowRoot.addEventListener('pointerdown',event=>{this.d2pointer=event.pointerType||'mouse';this.d2keyboard=false;},true);
+  this.shadowRoot.addEventListener('keydown',event=>{if(event.key==='Tab'||this.d2pointer!=='touch')this.d2keyboard=true;},true);
+ };
+ P.d2keepTyping=function(){
+  const field=this.shadowRoot?.activeElement;
+  if(!field?.matches?.('[data-d2-inline] input'))return null;
+  const {value,selectionStart,selectionEnd}=field,path=location.pathname+location.search;
+  return ()=>{const next=this.shadowRoot.querySelector('.surface:not([hidden]) [data-d2-inline] input')||this.shadowRoot.querySelector('.skeleton [data-d2-inline] input');if(!next||next===field||path!==location.pathname+location.search)return;next.value=value;next.focus({preventScroll:true});try{next.setSelectionRange(selectionStart,selectionEnd);}catch{}};
+ };
+ P.d2correction=function(model,search){
+  const key=search+'|'+model.products.length+'|'+(translations&&Object.keys(translations).length?1:0);
+  if(this.d2corrected?.key===key)return this.d2corrected.word;
+  const families=new Map(),texts=[];
+  for(const p of model.products){
+   const family=familyFor(recommendations,p.id);families.set(p.id,family);
+   for(const text of [p.name,p.place,p.typeLine,p.group,...(family?.themes||[])])if(text){texts.push(text);const de=translations?.['design2:'+text]||translations?.[text];if(de)texts.push(de);}
+  }
+  let word='';try{word=searchCorrection(search,model.products,{texts,matches:(p,q)=>matchesSearch(p,q,{family:families.get(p.id),translations})});}catch{}
+  this.d2corrected={key,word};
+  return word;
+ };
  P.d2listing=function(model){const areaQuery=new URLSearchParams(location.search);if(areaQuery.get('view')==='bezirke')return this.districtListing(model,areaQuery.get('bezirk'));const q=new URLSearchParams(location.search),search=q.get('q')?.trim()||'',format=q.get('format')||'all',selected=model.getCategoryView(this.category,this.filter);let products=selected?.products||model.products;
  // 27 Nov 2026 (Yusuf: "sadece digital ürünlerin olduğu bir sayfa yapalım"): /category/digital-downloads is its own page with every digital
  // file (printables, sets, the printable calendar, 1928/1979/Homes files), no format chips; gift vouchers are not files.
@@ -1987,9 +2012,9 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
  if(personalPrints)products=products.filter(this.isPersonalPrint);
  if(q.get('view')==='explore')products=model.products.filter(p=>p.categoryIds?.some(c=>['audio','guides'].includes(c)));
  if(q.get('view')==='virtual')products=products.filter(p=>/virtual|night-in/.test(p.id));
- const help=search&&searchHelp(search,de2);
+ const help=search&&searchHelp(search,de2),corrected=search&&!help&&!this.d2Loading?this.d2correction(model,search):'';
  if(help)products=[];
- else if(search){const matched=model.products.filter(p=>matchesSearch(p,search,{family:familyFor(recommendations,p.id),translations})),ids=new Set(matched.map(p=>{if(p.apparelKind==='hoodie')return p.id;if(qualityOf(p))return designRepresentative(p,model.products).id;if(p.apparelKind==='hoodie')return p.id;const family=familyFor(recommendations,p.id),representative=family?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p&&!isDigital(p));return representative?.id||p.id;}));products=model.products.filter(p=>ids.has(p.id));}
+ else if(search){const matched=model.products.filter(p=>matchesSearch(p,corrected||search,{family:familyFor(recommendations,p.id),translations})),ids=new Set(matched.map(p=>{if(p.apparelKind==='hoodie')return p.id;if(qualityOf(p))return designRepresentative(p,model.products).id;if(p.apparelKind==='hoodie')return p.id;const family=familyFor(recommendations,p.id),representative=family?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p&&!isDigital(p));return representative?.id||p.id;}));products=model.products.filter(p=>ids.has(p.id));}
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
  const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
  products=this.d2sortCards(products,model,cardFormat);
@@ -2008,7 +2033,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
  const hasOffer=!search&&blackWeekActive()&&products.some(p=>blackWeekEligibleRow(this.d2cardNative(p)));
  const offer=hasOffer?offerLineHtml({de:this.campaignGerman(),esc}):'';
  if(offer&&this.isConnected)armBlackWeekEnd(this);
- return `<section class="wrap d2-listing"><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${intro}${this.bwShopTrustBar(de2)}${!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:''}${digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:''}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters(tabs):''}${this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<p class="bw-raw d2-query">${esc(search)}</p>`:''}${this.category==='print'&&!search&&!digitalPage?this.d2collections():''}${tools.bar}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid" data-d2-filtered>${files.map(f=>tools.card(f.id,f.html)).join('')}${products.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model))).join('')}</div>${tools.tail}${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length?`<div class="d2-empty bw-raw"><h2>${esc(this.d2text('No results found.'))}</h2><p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}</section>`;};
+ return `<section class="wrap d2-listing"><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${intro}${this.bwShopTrustBar(de2)}${!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:''}${digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:''}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters(tabs):''}${this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<div class="d2-page-search" data-d2-inline>${this.d2search('d2-query-page')}</div>`+(corrected?`<p class="bw-raw d2-corrected">${de2?`Keine genauen Treffer für „${esc(search)}“. Das sind die Ergebnisse für <strong>${esc(corrected)}</strong>.`:`No exact match for “${esc(search)}”. Showing results for <strong>${esc(corrected)}</strong>.`}</p>`:`<p class="bw-raw d2-query">${esc(search)}</p>`):''}${this.category==='print'&&!search&&!digitalPage?this.d2collections():''}${tools.bar}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid" data-d2-filtered>${files.map(f=>tools.card(f.id,f.html)).join('')}${products.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model))).join('')}</div>${tools.tail}${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length&&!(search&&this.d2Loading)?`<div class="d2-empty bw-raw"><h2>${esc(this.d2text('No results found.'))}</h2><p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}</section>`;};
  P.shop=function(){this.d2list=null;if(this.routeError)return old.shop.call(this);const model=this.model||this.skeletonModel;if(this.landing)return this.landingView();const q=new URLSearchParams(location.search);return this.category==='all'&&!q.get('q')&&!q.get('view')?this.d2home(model):this.d2listing(model);};
  P.skeletonShop=function(route,model){const routeState=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});const saved={category:this.category,filter:this.filter,landing:this.landing,d2Loading:this.d2Loading};this.category=routeState.category||'all';this.filter=routeState.filter||'all';const q=new URLSearchParams(location.search);this.landing=!q.has('tab')&&!q.has('collection')?this.navigation.STORE_LANDINGS?.[route.categorySlug]||null:null;this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{if(this.landing?.reels)return this.skeletonBar(model,this.category)+this.d2reels(model,true);const body=this.xgGuide()?this.d2giftGuide(this.landing,model,true):this.landing?this.d2sortLandingHtml(old.skeletonShop.call(this,route,model).replace(/^.*?<\/aside>/s,''),model):this.shop();return this.skeletonBar(model,this.category)+(this.landing&&!this.xgGuide()?insertLandingTrust(body,this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())):body);}finally{Object.assign(this,saved);}};
  P.skeletonProduct=function(route,model){const tree=this.treeBody(true);if(tree)return this.shopbar()+tree;const html=old.skeletonProduct.call(this,route,model),special=route.productId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||route.productId==='923c7a4c-93fe-460a-8e53-1ef546906021'||route.productId==='d35601ed-3b43-4269-afb9-32e7c3b1e128';const t=document.createElement('template');t.innerHTML=html;this.d2shipTitle(t.content,model?.products?.find(p=>p.wixProductId===route.productId));return special?t.innerHTML:t.innerHTML.replace('<div class="wrap">','<div class="wrap d2-standard">');};
@@ -2170,7 +2195,7 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
   const next=new URL(location.href);next.search=target.search;next.hash=target.hash;
   if(next.href!==location.href)history.pushState({...history.state},'',next);
   this.applyContextCategory();this.render();this.scrollIntoView({block:'start',behavior:'instant'});
-  const heading=this.shadowRoot.querySelector('.surface h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  const heading=this.shadowRoot.querySelector('.surface h1');if(heading){heading.setAttribute('tabindex','-1');heading.toggleAttribute('data-d2-quiet',!this.d2keyboard);heading.focus({preventScroll:true});}
  }else{
   // Wix SPA navigation can lose a query and reuse a stale element/context.
   // A document navigation runs the existing page bridge with the exact URL.
@@ -2224,11 +2249,15 @@ P.landingView=function(){if(this.landing?.reels)return this.d2reels(this.model||
  }
 if(el.closest?.('[data-d2-hero]'))this.measure('design2Step','hero');const rec=el.closest?.('[data-d2-rec]');if(rec&&el.closest('a'))this.measure('design2Step',rec.dataset.d2Rec==='hang-together'?'recommendation-hang-together':rec.dataset.d2Rec==='similar'?'recommendation-similar':'recommendation-explore');const group=el.closest?.('[data-d2-group]');if(group){const open=group.getAttribute('aria-expanded')!=='true';this.d2closeMenus();group.setAttribute('aria-expanded',String(open));this.shadowRoot.getElementById(group.getAttribute('aria-controls')).hidden=!open;if(open)this.measure('design2Step','menu-'+group.dataset.d2Group);return;}
  const browse=el.closest?.('[data-d2-browse]');if(browse){const on=browse.getAttribute('aria-expanded')!=='true';browse.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-groups').classList.toggle('d2-open',on);return;}
- const search=el.closest?.('[data-d2-search-toggle]');if(search){const on=search.getAttribute('aria-expanded')!=='true';search.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-bar-search').classList.toggle('d2-open',on);if(on)this.shadowRoot.querySelector('#d2-query')?.focus();return;}
+ const search=el.closest?.('[data-d2-search-toggle]');if(search){
+  // On the search results a field with the visitor's words already stands on screen: the icon goes there instead of opening a second one.
+  const inline=search.getAttribute('aria-expanded')!=='true'&&[...this.shadowRoot.querySelectorAll('[data-d2-inline] input')].find(field=>{const r=field.getBoundingClientRect();return r.width&&r.top>=0&&r.bottom<=innerHeight;});
+  if(inline){inline.focus();return;}
+  const on=search.getAttribute('aria-expanded')!=='true';search.setAttribute('aria-expanded',String(on));this.shadowRoot.querySelector('.d2-bar-search').classList.toggle('d2-open',on);if(on)this.shadowRoot.querySelector('#d2-query')?.focus();return;}
  const a=el.closest?.('a[href]');if(a&&this.d2navigate(a.href,event))return;
  this.d2closeMenus();return old.click.call(this,event);};
- P.render=function(){if(this.catalogue)this.d2Loading=false;const openFilter=this.d2keepFilter();old.render.call(this);this.d2treeMoreWatch();this.d2filterReady(openFilter);this.loadHomeShelfImages();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
- if(!this.d2NavigationBound){this.d2NavigationBound=true;this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;this.measure('homeLink',a.href,a.dataset.storeHomeLink);const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
+ P.render=function(){if(this.catalogue)this.d2Loading=false;const openFilter=this.d2keepFilter(),typing=this.d2keepTyping();old.render.call(this);this.d2treeMoreWatch();this.d2filterReady(openFilter);typing?.();this.loadHomeShelfImages();syncClothingSeo(this);syncStoreSeo(this);xgHashScroll(this);rwHashOpen(this);this.credits();const address=this.shadowRoot.querySelector('#cal-search');if(address)address.placeholder=this.d2text('Berlin address');
+ if(!this.d2NavigationBound){this.d2NavigationBound=true;this.d2watchInput();this.shadowRoot.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;this.measure('homeLink',a.href,a.dataset.storeHomeLink);const rec=a.closest('[data-d2-rec]');if(this.d2navigate(a.href,event)){if(rec)this.measure('design2Step','recommendation-'+rec.dataset.d2Rec);if(a.matches('[data-d2-hero]'))this.measure('design2Step','hero');if(a.closest('[data-bw-pick]'))this.measure('design2Step','second-item');}},true);}
 for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > a:first-child,.breadcrumb > span:first-child')){crumb.classList.add('bw-raw');crumb.textContent='Store';}if(this.d2Outside&&!this.d2OutsideAttached){window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;}if(this.campaignGerman())translateDesign2(this.shadowRoot,translations);for(const el of this.shadowRoot.querySelectorAll('.product-title h1,.breadcrumb,.cart-line h3')){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.textContent=displayName(node.textContent);}if(!this.d2Bound){this.d2Bound=true;this.d2Key=event=>{if(event.key==='Escape'){this.d2closeMenus(true);const browse=this.shadowRoot.querySelector('[data-d2-browse]');if(browse?.getAttribute('aria-expanded')==='true'){browse.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-groups')?.classList.remove('d2-open');browse.focus();}const search=this.shadowRoot.querySelector('[data-d2-search-toggle]');if(search?.getAttribute('aria-expanded')==='true'){search.setAttribute('aria-expanded','false');this.shadowRoot.querySelector('.d2-bar-search')?.classList.remove('d2-open');search.focus();}}
  const trigger=event.target.closest?.('[data-d2-group]');if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')trigger.click();const links=this.shadowRoot.getElementById(trigger.getAttribute('aria-controls')).querySelectorAll('a');(event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();}
  const link=event.target.closest?.('.d2-menu a');if(link&&['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const links=[...link.parentElement.querySelectorAll('a')],i=links.indexOf(link);links[event.key==='Home'?0:event.key==='End'?links.length-1:(i+(event.key==='ArrowDown'?1:-1)+links.length)%links.length]?.focus();}};this.shadowRoot.addEventListener('keydown',this.d2Key);this.shadowRoot.addEventListener('focusout',event=>{if(event.relatedTarget&&!event.relatedTarget.closest?.('.d2-group')&&!this.d2PointerLink)this.d2closeMenus();});this.shadowRoot.addEventListener('pointerdown',event=>{this.d2PointerLink=!!event.target.closest?.('.d2-menu a');});this.shadowRoot.addEventListener('pointerup',()=>setTimeout(()=>{this.d2PointerLink=false;},0));this.d2Outside=e=>{if(!e.composedPath().includes(this))this.d2closeMenus();};window.addEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=true;this.shadowRoot.addEventListener('focusin',event=>{if(event.target.closest?.('[data-d2-search]'))wantWords();});this.shadowRoot.addEventListener('submit',event=>{if(!event.target.matches('[data-d2-search]'))return;event.preventDefault();const value=event.target.querySelector('input').value.trim().slice(0,100);const u=new URL(this.storeHref());if(value)u.searchParams.set('q',value);this.measure('design2Step','search');const found=searchHelp(value)||this.model?.products.some(p=>matchesSearch(p,value,{family:familyFor(recommendations,p.id),translations}));if(value&&found===false)this.measure('design2Step','search-empty');if(!this.d2navigate(u.href,event))location.assign(u.href);});}};
@@ -3011,6 +3040,29 @@ P.bwCalmProductLayout=function(){
   }
   return seller+safety;
  };
+ // Phone first screen of the normal product pages (26 Dec 2026). Pages with their own first screen (an address, a name, a route, a tree or a date first, and the gift vouchers) are not normal ones and keep theirs.
+ const OWN_FIRST_SCREEN=/^(?:ys|yshouse|my-line|berlin-tree|berlin-street-sign|dein-berlin-2027|np-|gift-)/;
+ // On a normal product page the phone bar waits until the real button has left the screen at the top. From the start it covered the title and the price.
+ const bwBarTarget=P.buyBarTarget;
+ if(bwBarTarget)P.buyBarTarget=function(){
+  const target=bwBarTarget.call(this);
+  if(!target?.box.closest?.('.product-layout[data-bw-plain]'))return target;
+  const head=target.box.closest('.surface,.skeleton')?.querySelector('.d2-bar')?.getBoundingClientRect().bottom||0;
+  return target.real.getBoundingClientRect().bottom<=Math.max(0,head)?target:null;
+ };
+ // Clothing: a size link at the size field. It moves the one existing size guide under itself and back; there is no second table.
+ P.bwSizeLink=function(buyBox,guide,de){
+  const field=buyBox.querySelector('select[data-poster-option="Size"]')?.closest('label');
+  if(!field||buyBox.querySelector('[data-bw-size-link]'))return;
+  const link=document.createElement('button'),home=document.createComment('size-guide'),key=this.context?.productId||'product';
+  link.type='button';link.className='bw-size-link bw-raw';link.dataset.bwSizeLink='';link.textContent=de?'Größentabelle':'Size guide';link.setAttribute('aria-expanded','false');
+  const show=()=>{guide.before(home);link.after(guide);guide.classList.add('bw-guide-here');guide.open=true;link.setAttribute('aria-expanded','true');};
+  const close=()=>{if(!home.parentNode)return;this.bwGuideFor=null;home.replaceWith(guide);guide.classList.remove('bw-guide-here');guide.open=false;link.setAttribute('aria-expanded','false');};
+  link.addEventListener('click',()=>{if(home.parentNode){close();return;}this.bwGuideFor=key;show();});
+  guide.addEventListener('toggle',()=>{if(!guide.open)close();});
+  field.after(link);
+  if(this.bwGuideFor===key)show();   // picking a size or colour draws the buy box again: the open guide stays under the field
+ };
  P.bwCalmArrange=function({at,wrap,layout,product}){
   const root=this.shadowRoot,page=at==='.surface ';
   if(layout.dataset.bwCalm==='c'){this.bwSyncDeliveryCard(at);if(page){this.bwSyncYsControls?.();this.bwFlowSync?.();}return;}
@@ -3019,6 +3071,12 @@ P.bwCalmProductLayout=function(){
   const de=this.campaignGerman(),isYs=layout.classList.contains('ys-layout');
   const titleEl=layout.querySelector('.product-title'),galleryEl=layout.querySelector('.gallery'),searchSlot=layout.querySelector('.ys-search-slot'),buyBox=layout.querySelector('.buy-box'),infoBox=layout.querySelector('.product-info');
   if(!titleEl||!galleryEl||!buyBox)return;
+  const plain=!isYs&&!!product&&!!wrap?.classList.contains('d2-standard')&&!OWN_FIRST_SCREEN.test(product.id||'');
+  if(plain)layout.dataset.bwPlain='1';
+  const nameLength=plain?titleEl.querySelector?.('h1')?.textContent?.trim().length||0:0;
+  if(nameLength>52)layout.dataset.bwLong='1';
+  // Measured with all 168 T-shirt names at 360 and 390 px: from 36 letters a name can take a second line, from 43 it does so in the smaller type too. Used on the pages with the first-order offer.
+  if(nameLength>35)layout.dataset.bwName=nameLength>42?'3':'2';
 
   let rightCol=layout.querySelector('.bw-right-col');
   if(!rightCol){rightCol=document.createElement('div');rightCol.className='bw-right-col';layout.append(rightCol);}
@@ -3101,7 +3159,7 @@ P.bwCalmProductLayout=function(){
 
   // 3. Size guide (apparel)
   const sizeGuide=buyBox.querySelector('details.bw-size-guide');
-  if(sizeGuide){enhanceExistingAcc(sizeGuide,'bw-acc-size');accList.append(sizeGuide);}
+  if(sizeGuide){enhanceExistingAcc(sizeGuide,'bw-acc-size');accList.append(sizeGuide);if(plain)this.bwSizeLink(buyBox,sizeGuide,de);}
 
   // 4. Delivery & returns
   const deliveryDetails=layout.querySelector('details.delivery-returns')||infoBox?.querySelector('details.delivery-returns');
