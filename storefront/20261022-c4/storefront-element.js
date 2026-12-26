@@ -80,6 +80,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 14 Posterflow physical art prints (26 Dec 2026): data rows, German texts, card sizes; short key for Guard limit.
+    if(['data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=dp261226',base).href;
     // Berlin capsule T-shirts with the larger front print (26 Dec 2026): new pictures and sizes; the first match wins.
     if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=bc-max-20261226-v1',base).href;
     // Six Berlin animal T-shirts (25 Dec 2026): one key for the files that release changed; the first match wins.
