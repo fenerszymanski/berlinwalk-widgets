@@ -82,10 +82,10 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // German texts of 322 products and the shipping answer (26 Dec 2026); the first match wins.
+    if(['design2.js','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=texts-20261226-v1',base).href;
     // Berlin Neighbours, 10 ceramic mugs
     if(['design2.js','listing-filters.js','search-fuzzy.js','design2-catalog.js','data/presentation.json','data/native-bindings.json','data/de-store.json'].includes(value))return new URL(value+'?v=neighbours-20261226-v1',base).href;
-    // Five shops, second release (26 Dec 2026): the clothing photo on phones; the first match wins.
-    if(value==='design2.js')return new URL(value+'?v=shops-20261226-v2',base).href;
     // 26 Dec 2026: Unter den Linden digital reel poster (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=udl-digital-20261226-v1',base).href;
     // Five shops (26 Dec 2026): one key for the files that release changed.
@@ -1258,7 +1258,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=neighbours-20261226-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=texts-20261226-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? [...EARLY_MODULES,...EARLY_SHOP] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
@@ -1410,6 +1410,12 @@
   getResources.then(load => load()).catch(() => {});
   // German layer for the press launch, only with ?lang=de; a failure leaves the English page (30 Oct 2026).
   if(new URLSearchParams(location.search).get('lang')==='de'||(/^\/cart-page/.test(location.pathname)&&ysGermanTab()))import(asset('ys-de.js')).catch(()=>{});
+  // No em dashes on the page: a dash between words becomes a comma. A dash between two numbers is a range and keeps its meaning
+  // (26 Dec 2026: "2\u20134 working days" was shown as "2,4 working days"): days, hours and weeks are written out, years keep the short dash.
+  function plainDashes(text) {
+    return text.replace(/(\d?)\s*[\u2013\u2014]\s*(\d?)/g,(all,before,after)=>before&&after?before+'\u2013'+after:before+', '+after)
+      .replace(/(\d)\u2013(\d+)(?=\s+(?:working |business )?(?:days|hours|weeks|minutes)\b)/g,'$1 to $2');
+  }
   function safeHtml(html) {
     // Native rich text can preserve escaped quote delimiters and escaped block separators.
     // Normalize only tag attribute delimiters and separators between tags, then sanitize.
@@ -1422,7 +1428,7 @@
       for (const attribute of [...el.attributes]) el.removeAttribute(attribute.name);
       if (href && url(href) !== '#') {el.href = url(href);el.target = '_blank';el.rel = 'noopener noreferrer';}
     }
-    return doc.body.innerHTML.replace(/[\u2013\u2014]/g, ',');
+    return plainDashes(doc.body.innerHTML);
   }
   // Lean pages (27 Oct 2026, Yusuf: "çok yazı var, minimize edelim"): a Wix description is one intro paragraph followed by bold-only heading paragraphs
   // ("Product details", "Printing and delivery", "What you get", ...). The intro stays on the page; every heading section moves into a closed row under the

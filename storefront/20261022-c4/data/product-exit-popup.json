@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "product-exit-popup-202611",
-  "revision": "tee-first-20261221-v1",
+  "revision": "tee-first-20261226-v2",
   "enabled": true,
   "campaignId": "gift-week-202611",
   "start": "2026-11-01T20:00:00+01:00",
   "end": "2026-11-08T23:59:00+01:00",
-  "module": "https://fenerszymanski.github.io/berlinwalk-widgets/js/product-exit-popup.js?v=tee-first-20261221-v1",
+  "module": "https://fenerszymanski.github.io/berlinwalk-widgets/js/product-exit-popup.js?v=tee-first-20261226-v2",
   "pages": {
     "/product-page/gleisdreieck-berlin-art-print": {
       "group": "poster",
@@ -1482,6 +1482,201 @@
       "group": "tee15",
       "action": "size",
       "productId": "2215895d-8b46-4617-8b95-79ebd1b34e32"
+    },
+    "/product-page/berlin-dresscode-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "643f3920-443c-4b7c-8ca6-04369d172f96"
+    },
+    "/product-page/nachtfahrt-berlin-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "bf12c084-7402-4e7b-89c4-aedc9e0661d3"
+    },
+    "/product-page/searchlights-and-spires-1922-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ae32e290-2189-4927-b0ad-5ad7ff5c5a01"
+    },
+    "/product-page/gallery-opening-1926-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d3ca11b3-1fb1-4e23-b511-63164b2cbb7e"
+    },
+    "/product-page/cafe-night-1927-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d5476074-e778-48b2-8647-e5ce4b4f31ba"
+    },
+    "/product-page/evening-tram-1924-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fc260dee-f86a-46ee-b489-c934216da5fc"
+    },
+    "/product-page/traffic-tower-1924-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6cd33b2c-e78c-444c-a27f-62338d27361b"
+    },
+    "/product-page/night-flight-1923-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "64d4133b-8117-4db1-ba85-354ff9d91161"
+    },
+    "/product-page/elevated-railway-1925-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "4ea02423-f3fc-489c-b28a-1a0e68aec29f"
+    },
+    "/product-page/ballroom-night-1929-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d946ee98-4d4d-4957-9916-c88cb99ed0c3"
+    },
+    "/product-page/cinema-premiere-night-1927-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "72c0d18b-be54-40a0-9903-23c198c8c2d2"
+    },
+    "/product-page/potsdamer-platz-dome-1928-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "8405065e-4bae-44fb-b6bf-00da98f52562"
+    },
+    "/product-page/tango-and-jazz-1929-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "8921732d-e130-4458-93cc-70913fc88a30"
+    },
+    "/product-page/radio-tower-on-air-1926-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "05b3dbcb-faf4-4ed2-b379-6efcfb620167"
+    },
+    "/product-page/coffee-by-the-lake-1923-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e3102aec-3834-41d1-9b24-4a9d90618d34"
+    },
+    "/product-page/beach-chair-summer-1928-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "27e2fd93-7562-4ee4-af1c-299f07a80aa1"
+    },
+    "/product-page/rainy-evening-1922-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "38de0a88-5f3f-4281-a189-d89bb62bb01e"
+    },
+    "/product-page/jazz-cellar-1925-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0ed132f1-9ca4-40b8-aabf-7959ebf27874"
+    },
+    "/product-page/havel-kingfisher-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "aff922c3-bd3a-4769-ad5c-7d09c80f23b4"
+    },
+    "/product-page/rathaus-koepenick-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d8beaa5c-ffdb-459f-8361-71f8c363fb8d"
+    },
+    "/product-page/rathaus-koepenick-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "9fd02d13-1d3d-47d4-b5f7-4223a9f7a085"
+    },
+    "/product-page/borsigtor-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "e9453bdb-ab8d-4769-94b1-103bc5ea21ba"
+    },
+    "/product-page/laptop-boar-2020-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "0bdc8e1f-054f-494d-bac1-1703d8d5f15e"
+    },
+    "/product-page/5-og-ohne-aufzug-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "dea449c4-4146-43c7-ac82-2a9660596ac0"
+    },
+    "/product-page/almost-a-lioness-2023-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d2fd93ef-8984-4032-ad16-1acac3e50851"
+    },
+    "/product-page/rainy-day-crayfish-2017-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f07565ab-f421-4a3b-a12f-3b5e3274ee9b"
+    },
+    "/product-page/car-park-raccoon-2008-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "a4f4a644-e0dc-4eb8-8e70-3b97cd08537b"
+    },
+    "/product-page/delivery-peacock-2026-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c0039a8a-bdd9-4517-9a93-a1288e7bc004"
+    },
+    "/product-page/shoe-fox-2020-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "12c539b6-deef-4c09-a71a-f6aabfa45f37"
+    },
+    "/product-page/berlin-0317-fotoautomat-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "69884757-8965-4b70-a53a-1b544a49444f"
+    },
+    "/product-page/berlin-0317-oberbaumbruecke-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ec55d27d-486d-4a0b-9081-ff5bfdd7d860"
+    },
+    "/product-page/berlin-0317-wedding-bakery-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2b3008c3-264e-4892-b5fe-1417977d49cf"
+    },
+    "/product-page/berlin-0317-berlin-fox-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "cbc9ed6e-42a3-4ce1-b5b4-eb02240c1e70"
+    },
+    "/product-page/berlin-0317-spaeti-cat-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "1201f1a4-56b1-45c5-b430-26084760aa91"
+    },
+    "/product-page/berlin-0317-nachtfahrt-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "59556728-586a-46e4-ab6c-8c54c9313ad9"
+    },
+    "/product-page/berlin-0317-landwehrkanal-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "6c6ad1bd-7818-43b6-8eb4-aec1fa5dc038"
+    },
+    "/product-page/berlin-0317-currywurst-for-two-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "cb99a3d9-07c4-438a-a94b-2306bdfc89dd"
+    },
+    "/product-page/berlin-0317-dancing-on-vinyl-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ea6d1879-0641-44d5-9fae-ffb0ebfc81d8"
+    },
+    "/product-page/berlin-0317-above-the-rooftops-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "682074c3-2d2f-4b7d-8ac7-02059c77252d"
     }
   },
   "copy": {
