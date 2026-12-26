@@ -305,7 +305,8 @@
       s + ' .bw-es-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
       s + ' .bw-es-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}',
       // The address field: picture and line, then field and button; on a wide screen the field stands beside the picture.
-      s + '.bw-es-street{position:relative;padding:12px}',
+      // The German article layout sets padding-inline:0 !important on every block of the text, so this one has to insist.
+      s + '.bw-es-street{position:relative;padding:12px!important}',
       s + ' .bw-es-street-top{display:flex;align-items:flex-start;gap:12px}',
       s + ' .bw-es-street-pic{flex:0 0 auto;align-self:center;display:block;width:clamp(72px,24vw,92px);height:auto;aspect-ratio:4/3;margin:0;border-radius:8px;object-fit:cover}',
       s + ' .bw-es-street-copy{flex:1 1 auto;align-self:center;min-width:0;display:block;padding-right:14px}',
