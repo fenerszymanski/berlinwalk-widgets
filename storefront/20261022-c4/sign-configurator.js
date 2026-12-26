@@ -3,7 +3,7 @@
 // storefront-element.js renders signBody(), then calls mountSign(host, state, api) with
 // api = {german, photos, busy(), available(), track(step, details), add(fields)}; add() puts the line in the Wix cart with
 // customTextFields = encodeSign(...) (sign-encoding.js). The preview is drawn in the browser with Wobby (sign-preview.js).
-import {SIGN_FIELDS, SIGN_LIMITS as L, SIGN_PRODUCT_ID, encodeSign, decodeSign, normaliseSign, cleanSignText, SignError} from './sign-encoding.js';
+import {SIGN_FIELDS, SIGN_LIMITS as L, SIGN_PRODUCT_ID, encodeSign, decodeSign, normaliseSign, cleanSignText, badSignChars, SignError} from './sign-encoding.js';
 import {drawScene, signLayout, FONT} from './sign-preview.js';
 export {decodeSign, SIGN_FIELDS};
 export const SIGN_ID = SIGN_PRODUCT_ID;
@@ -94,6 +94,18 @@ export function signCheck(s) {
   return {ok: true, fields: encodeSign(f)};
 }
 export const signReady = s => signCheck(s).ok;
+// A name typed in the Personalised shop (shop-personal.js, 26 Dec 2026) is on the sign when this page opens. It is taken over once, within ten minutes;
+// Wix builds the page's element twice while it opens, so the second build may read it again for twenty seconds.
+export function signStart() {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem('bwSignName') || 'null'), now = Date.now();
+    if (!raw || !(now - raw.at < 600000) || (raw.read && now - raw.read > 20000)) { sessionStorage.removeItem('bwSignName'); return null; }
+    const name = cleanSignText(raw.name).slice(0, L.name);
+    if (!name || badSignChars(name).length) { sessionStorage.removeItem('bwSignName'); return null; }
+    if (!raw.read) sessionStorage.setItem('bwSignName', JSON.stringify({...raw, read: now}));
+    return {name, touched: {name: true}};
+  } catch { return null; }
+}
 export function signSummary(fields, german) {
   try { const d = decodeSign(fields); return [signText('Street sign 45 x 30 cm', german), d.ortsteil && `Ortsteil ${d.ortsteil}`].filter(Boolean).join(' · '); }
   catch { return signText('Sign details need checking.', german); }

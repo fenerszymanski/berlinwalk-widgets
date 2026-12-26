@@ -136,7 +136,7 @@
         "digitalPrice": 6.9
       }
     ],
-    "postersAllHref": "https://www.walkofberlin.com/category/all-products?tab=print",
+    "postersAllHref": "https://www.walkofberlin.com/category/berlin-posters",
     "doors": [
       {
         "name": "Your street in 1928",
@@ -1577,7 +1577,7 @@
     // The Wix adapter owns the header portals. Keep their home destinations with the page data.
     get homeNavigation() {
       const de = bwhGerman();
-      const personalPrints = [de ? 'Personalisierte Drucke' : 'Personalised prints', bwhHref(DATA.storeHref + '?tab=personalised&view=prints')];
+      const personalPrints = [de ? 'Personalisierte Drucke' : 'Personalised', bwhHref('https://www.walkofberlin.com/category/personalised-berlin-prints')];
       const groups = {
         walk: [
           [de ? 'Berlin Then and Now · Termine & Tickets · 15 €' : 'Berlin Then and Now · Dates & tickets · €15', DATA.walk.datesHref],
@@ -1590,9 +1590,10 @@
       };
       if (!de) Object.assign(groups, {
         shop: [
-          ['Gifts & vouchers','/category/berlin-gifts'], ['Digital gifts','/category/berlin-gifts#xg-email'],
-          personalPrints, ['Posters',DATA.postersAllHref], ['Print at home',DATA.postersAllHref + '&format=digital'],
-          ['T-shirts','/category/berlin-t-shirts'], ['All products',DATA.storeHref]
+          // The five shops of the store (26 Dec 2026), in the order of the store's own menu.
+          ['Posters',DATA.postersAllHref], personalPrints, ['Clothing','/category/berlin-clothing'],
+          ['Souvenirs','/category/berlin-souvenirs'], ['Digital','/category/digital-downloads'],
+          ['Gifts & vouchers','/category/berlin-gifts'], ['All products',DATA.storeHref]
         ],
         blog: [
           ['Start here','#bwh-start'], ['Tourist tips','/blog/categories/tourist-tips'], ['Living in Berlin','/blog/categories/living-in-berlin'],

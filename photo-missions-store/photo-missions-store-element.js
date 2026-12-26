@@ -28,12 +28,12 @@
   const NAME = 'Hidden Berlin Photo Missions';
 
   const STORE_LINKS = [
-    ['All products', '/category/all-products?tab=all'],
-    ['Posters', '/category/all-products?tab=print'],
-    ['Personalised prints', '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm'],
-    ['2027 Wall Calendar', '/product-page/berlin-2027-wall-calendar-a3'],
-    ['Audio walks', '/category/all-products?tab=audio'],
-    ['Guides', '/category/all-products?tab=guides'],
+    // The five shops of the store (26 Dec 2026), as in the store's own menu.
+    ['Posters', '/category/berlin-posters'],
+    ['Personalised', '/category/personalised-berlin-prints'],
+    ['Clothing', '/category/berlin-clothing'],
+    ['Souvenirs', '/category/berlin-souvenirs'],
+    ['Digital', '/category/digital-downloads'],
   ];
   const GALLERY = [
     { img: 'sample-cover-howto.webp', alt: 'Cover card of Hidden Berlin Photo Missions: 10 photo missions from Anhalter Bahnhof to Alexanderplatz', label: 'Show the cover card', fit: 'contain' },
@@ -158,7 +158,7 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
 .bwpm-bar .bwpm-wrap{flex-wrap:wrap;gap:0 14px;padding-top:8px;min-height:0}
 .bwpm-store-logo{width:92px;height:34.5px}
 .bwpm-cart{margin-left:auto;font-size:14px}
-.bwpm-tabs{order:3;flex-basis:100%;gap:20px}.bwpm-tabs a{min-height:48px;font-size:14px}
+.bwpm-tabs{order:3;flex-basis:100%;gap:10px;justify-content:space-between}.bwpm-tabs a{min-height:48px;font-size:clamp(13px,3.6vw,14px)}
 .bwpm-crumb{font-size:12px;padding:14px 0}
 .bwpm-product{display:flex;flex-direction:column}
 .bwpm-head{order:0;gap:10px;padding:0 0 16px}
@@ -230,11 +230,11 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
       this.innerHTML = `<div class="bwpm">
 <nav class="bwpm-bar" aria-label="Store"><div class="bwpm-wrap">
 <a class="bwpm-store-home" href="${SITE}/category/all-products?tab=all" aria-label="Store home">${STORE_LOGO}</a>
-<div class="bwpm-tabs">${STORE_LINKS.map(([l, h]) => `<a href="${SITE}${h}"${l === 'Guides' ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>
+<div class="bwpm-tabs">${STORE_LINKS.map(([l, h]) => `<a href="${SITE}${h}"${l === 'Digital' ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>
 <a class="bwpm-cart" href="${SITE}/cart-page">Cart</a>
 </div></nav>
 <div class="bwpm-wrap">
-<nav class="bwpm-crumb" aria-label="Breadcrumb"><a href="${SITE}/category/all-products?tab=all">Store</a> / <a href="${SITE}/category/all-products?tab=guides">Guides</a> / ${NAME}</nav>
+<nav class="bwpm-crumb" aria-label="Breadcrumb"><a href="${SITE}/category/all-products?tab=all">Store</a> / <a href="${SITE}/category/digital-downloads">Digital</a> / ${NAME}</nav>
 <section class="bwpm-product">
 <div class="bwpm-head">
 <span class="bwpm-eyebrow">Self-guided photo hunt · Instant PDF</span>

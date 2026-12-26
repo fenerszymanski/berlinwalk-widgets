@@ -115,7 +115,7 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "id": "posters",
     "label": "Posters",
     "de": "Poster",
-    "href": "https://www.walkofberlin.com/category/all-products?tab=print",
+    "href": "https://www.walkofberlin.com/category/berlin-posters",
     "items": [
       {
         "label": "All posters",
@@ -153,63 +153,22 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=districts"
       },
       {
-        "label": "Sets",
-        "de": "Sets",
+        "label": "File sets",
+        "de": "Datei-Sets",
         "href": "https://www.walkofberlin.com/category/all-products?tab=print&collection=sets"
       },
       {
         "label": "U-Bahn posters",
         "de": "U-Bahn-Poster",
         "href": "https://www.walkofberlin.com/category/berlin-u-bahn-poster"
-      },
-      {
-        "label": "Print at home",
-        "de": "Zum Selbstdrucken",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=print&format=digital"
       }
     ]
   },
   {
-    "id": "clothing",
-    "label": "Clothing",
-    "de": "Kleidung",
-    "href": "https://www.walkofberlin.com/category/berlin-clothing",
-    "allLabel": "All clothing",
-    "allDe": "Alle Kleidung",
-    "items": [
-      {
-        "label": "T-shirts",
-        "de": "T-Shirts",
-        "href": "https://www.walkofberlin.com/category/berlin-t-shirts"
-      },
-      {
-        "label": "Hoodies",
-        "de": "Hoodies",
-        "href": "https://www.walkofberlin.com/category/berlin-hoodies"
-      },
-      {
-        "label": "Baby T-shirts",
-        "de": "Baby-T-Shirts",
-        "href": "https://www.walkofberlin.com/category/berlin-baby-t-shirts"
-      },
-      {
-        "label": "Tote bags",
-        "de": "Stoffbeutel",
-        "href": "https://www.walkofberlin.com/category/berlin-tote-bags"
-      },
-      {
-        "label": "Berliner Sprüche",
-        "de": "Berliner Sprüche",
-        "href": "https://www.walkofberlin.com/category/berliner-sprueche"
-      }
-    ]
-  },
-  {
-    "id": "gifts",
-    "label": "Gifts",
-    "de": "Geschenke",
-    "href": "https://www.walkofberlin.com/category/berlin-gifts",
-    "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
+    "id": "personal",
+    "label": "Personalised",
+    "de": "Personalisiert",
+    "href": "https://www.walkofberlin.com/category/personalised-berlin-prints",
     "items": [
       {
         "label": "Your Berlin tree",
@@ -245,6 +204,57 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "label": "Your name on a street sign",
         "de": "Dein Name als Straßenschild",
         "href": "https://www.walkofberlin.com/product-page/berlin-street-sign-with-your-name"
+      }
+    ]
+  },
+  {
+    "id": "clothing",
+    "label": "Clothing",
+    "de": "Kleidung",
+    "href": "https://www.walkofberlin.com/category/berlin-clothing",
+    "items": [
+      {
+        "label": "All clothing",
+        "de": "Alle Kleidung",
+        "href": "https://www.walkofberlin.com/category/berlin-clothing?collection=all"
+      },
+      {
+        "label": "T-shirts",
+        "de": "T-Shirts",
+        "href": "https://www.walkofberlin.com/category/berlin-t-shirts"
+      },
+      {
+        "label": "Hoodies",
+        "de": "Hoodies",
+        "href": "https://www.walkofberlin.com/category/berlin-hoodies"
+      },
+      {
+        "label": "Baby T-shirts",
+        "de": "Baby-T-Shirts",
+        "href": "https://www.walkofberlin.com/category/berlin-baby-t-shirts"
+      },
+      {
+        "label": "Berliner Sprüche",
+        "de": "Berliner Sprüche",
+        "href": "https://www.walkofberlin.com/category/berliner-sprueche"
+      }
+    ]
+  },
+  {
+    "id": "souvenirs",
+    "label": "Souvenirs",
+    "de": "Souvenirs",
+    "href": "https://www.walkofberlin.com/category/berlin-souvenirs",
+    "items": [
+      {
+        "label": "Mugs",
+        "de": "Tassen",
+        "href": "https://www.walkofberlin.com/category/berlin-mugs"
+      },
+      {
+        "label": "Tote bags",
+        "de": "Stoffbeutel",
+        "href": "https://www.walkofberlin.com/category/berlin-tote-bags"
       },
       {
         "label": "2027 Calendars",
@@ -252,9 +262,10 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "href": "https://www.walkofberlin.com/category/all-products?tab=calendar"
       },
       {
-        "label": "Berlin Mugs",
-        "de": "Berlin-Tassen",
-        "href": "https://www.walkofberlin.com/category/berlin-mugs"
+        "label": "Gift guide",
+        "de": "Geschenkefinder",
+        "href": "https://www.walkofberlin.com/category/berlin-gifts",
+        "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke"
       },
       {
         "label": "Digital gifts & vouchers",
@@ -265,11 +276,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     ]
   },
   {
-    "id": "explore",
-    "label": "Explore Berlin",
-    "de": "Berlin entdecken",
-    "noteDe": "Alle auf Englisch",
-    "href": "https://www.walkofberlin.com/category/all-products?tab=audio",
+    "id": "digital",
+    "label": "Digital",
+    "de": "Digital",
+    "noteDe": "Touren und Guides auf Englisch",
+    "href": "https://www.walkofberlin.com/category/digital-downloads",
     "items": [
       {
         "label": "Audio walks",
@@ -290,6 +301,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "label": "Virtual tours & Night In",
         "de": "Virtuelle Touren & Night In",
         "href": "https://www.walkofberlin.com/category/all-products?tab=guides&view=virtual"
+      },
+      {
+        "label": "Print at home",
+        "de": "Zum Selbstdrucken",
+        "href": "https://www.walkofberlin.com/category/digital-downloads?collection=all"
       }
     ]
   }
@@ -299,7 +315,7 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "id": "posters",
     "label": "Poster",
     "de": "Poster",
-    "href": "https://www.walkofberlin.com/de/category/all-products?tab=print",
+    "href": "https://www.walkofberlin.com/de/category/berlin-posters",
     "items": [
       {
         "label": "Alle Poster",
@@ -337,63 +353,22 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=districts"
       },
       {
-        "label": "Sets",
-        "de": "Sets",
+        "label": "Datei-Sets",
+        "de": "Datei-Sets",
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&collection=sets"
       },
       {
         "label": "U-Bahn-Poster",
         "de": "U-Bahn-Poster",
         "href": "https://www.walkofberlin.com/de/category/berlin-u-bahn-poster"
-      },
-      {
-        "label": "Zum Selbstdrucken",
-        "de": "Zum Selbstdrucken",
-        "href": "https://www.walkofberlin.com/de/category/all-products?tab=print&format=digital"
       }
     ]
   },
   {
-    "id": "clothing",
-    "label": "Kleidung",
-    "de": "Kleidung",
-    "href": "https://www.walkofberlin.com/de/category/berlin-clothing",
-    "allLabel": "Alle Kleidung",
-    "allDe": "Alle Kleidung",
-    "items": [
-      {
-        "label": "T-Shirts",
-        "de": "T-Shirts",
-        "href": "https://www.walkofberlin.com/de/category/berlin-t-shirts"
-      },
-      {
-        "label": "Hoodies",
-        "de": "Hoodies",
-        "href": "https://www.walkofberlin.com/de/category/berlin-hoodies"
-      },
-      {
-        "label": "Baby-T-Shirts",
-        "de": "Baby-T-Shirts",
-        "href": "https://www.walkofberlin.com/de/category/berlin-baby-t-shirts"
-      },
-      {
-        "label": "Stoffbeutel",
-        "de": "Stoffbeutel",
-        "href": "https://www.walkofberlin.com/de/category/berlin-tote-bags"
-      },
-      {
-        "label": "Berliner Sprüche",
-        "de": "Berliner Sprüche",
-        "href": "https://www.walkofberlin.com/de/category/berliner-sprueche"
-      }
-    ]
-  },
-  {
-    "id": "gifts",
-    "label": "Geschenke",
-    "de": "Geschenke",
-    "href": "https://www.walkofberlin.com/de/category/berlin-geschenke",
-    "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke",
+    "id": "personal",
+    "label": "Personalisiert",
+    "de": "Personalisiert",
+    "href": "https://www.walkofberlin.com/de/category/personalised-berlin-prints",
     "items": [
       {
         "label": "Dein Berliner Baum",
@@ -429,6 +404,57 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Dein Name als Straßenschild",
         "de": "Dein Name als Straßenschild",
         "href": "https://www.walkofberlin.com/de/product-page/berlin-street-sign-with-your-name"
+      }
+    ]
+  },
+  {
+    "id": "clothing",
+    "label": "Kleidung",
+    "de": "Kleidung",
+    "href": "https://www.walkofberlin.com/de/category/berlin-clothing",
+    "items": [
+      {
+        "label": "Alle Kleidung",
+        "de": "Alle Kleidung",
+        "href": "https://www.walkofberlin.com/de/category/berlin-clothing?collection=all"
+      },
+      {
+        "label": "T-Shirts",
+        "de": "T-Shirts",
+        "href": "https://www.walkofberlin.com/de/category/berlin-t-shirts"
+      },
+      {
+        "label": "Hoodies",
+        "de": "Hoodies",
+        "href": "https://www.walkofberlin.com/de/category/berlin-hoodies"
+      },
+      {
+        "label": "Baby-T-Shirts",
+        "de": "Baby-T-Shirts",
+        "href": "https://www.walkofberlin.com/de/category/berlin-baby-t-shirts"
+      },
+      {
+        "label": "Berliner Sprüche",
+        "de": "Berliner Sprüche",
+        "href": "https://www.walkofberlin.com/de/category/berliner-sprueche"
+      }
+    ]
+  },
+  {
+    "id": "souvenirs",
+    "label": "Souvenirs",
+    "de": "Souvenirs",
+    "href": "https://www.walkofberlin.com/de/category/berlin-souvenirs",
+    "items": [
+      {
+        "label": "Tassen",
+        "de": "Tassen",
+        "href": "https://www.walkofberlin.com/de/category/berlin-mugs"
+      },
+      {
+        "label": "Stoffbeutel",
+        "de": "Stoffbeutel",
+        "href": "https://www.walkofberlin.com/de/category/berlin-tote-bags"
       },
       {
         "label": "Kalender 2027",
@@ -436,9 +462,10 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=calendar"
       },
       {
-        "label": "Berlin-Tassen",
-        "de": "Berlin-Tassen",
-        "href": "https://www.walkofberlin.com/de/category/berlin-mugs"
+        "label": "Geschenkefinder",
+        "de": "Geschenkefinder",
+        "href": "https://www.walkofberlin.com/de/category/berlin-geschenke",
+        "hrefDe": "https://walkofberlin.com/de/category/berlin-geschenke"
       },
       {
         "label": "Digitale Geschenke & Gutscheine",
@@ -449,11 +476,11 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     ]
   },
   {
-    "id": "explore",
-    "label": "Berlin entdecken",
-    "de": "Berlin entdecken",
-    "noteDe": "Alle auf Englisch",
-    "href": "https://www.walkofberlin.com/de/category/all-products?tab=audio",
+    "id": "digital",
+    "label": "Digital",
+    "de": "Digital",
+    "noteDe": "Touren und Guides auf Englisch",
+    "href": "https://www.walkofberlin.com/de/category/digital-downloads",
     "items": [
       {
         "label": "Audiotouren",
@@ -474,9 +501,14 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Virtuelle Touren & Night In",
         "de": "Virtuelle Touren & Night In",
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=guides&view=virtual"
+      },
+      {
+        "label": "Zum Selbstdrucken",
+        "de": "Zum Selbstdrucken",
+        "href": "https://www.walkofberlin.com/de/category/digital-downloads?collection=all"
       }
     ],
-    "note": "Alle auf Englisch"
+    "note": "Touren und Guides auf Englisch"
   }
 ];
 // END GENERATED DESIGN2 STORE MENU
@@ -1506,6 +1538,9 @@ class BWHeaderElement extends HTMLElement {
         }
         .bw-header-submenu * { box-sizing: border-box; }
         .bw-header-submenu[data-bw-store-menu="design2"]{width:min(800px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        /* Five shops (26 Dec 2026): one column each on every window wide enough for the menu bar, so every shop is in view and nothing opens sideways in a low window.
+           The home page swaps the groups for a short list (data-bwh-list) with its own layout, so this rule leaves it alone. */
+        @media(min-width:981px){.bw-header-submenu[data-bw-store-menu="design2"]:not([data-bwh-list]){width:min(1240px,calc(100vw - 40px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:8px}.bw-header-submenu[data-bw-store-menu="design2"]>li:not(.bw-header-store-group){grid-column:1/-1}}
         .bw-header-store-group{min-width:0;list-style:none}
         .bw-header-store-group ul{margin:0;padding:0;list-style:none}
         .bw-header-store-note{display:block;padding:0 14px 8px;color:#526452;font-family:inherit;font-size:13px;font-weight:400;line-height:1.4}

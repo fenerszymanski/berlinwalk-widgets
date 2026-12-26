@@ -82,8 +82,9 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Five shops (26 Dec 2026): one key for the files that release changed; the first match wins.
+    if(['design2.js','storefront.css','ys-de.js','clothing.js','calendar-configurator.js'].includes(value))return new URL(value+'?v=shops-20261226-v1',base).href;
     // Berlin 03:17, ten black Classic T-shirts (26 Dec 2026): one key for the files that release changed; the first match wins.
-    if(value==='design2.js')return new URL(value+'?v=0317-261226-v2',base).href;
     if(['design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=0317-261226-v1',base).href;
     // 14 Posterflow physical art prints (26 Dec 2026): data rows, German texts, card sizes; short key for Guard limit.
     // Phone fixes (26 Dec 2026): first screen, lists, search; the first match wins.
@@ -1238,8 +1239,13 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=dash-cleanup-20261225-v1','search-fuzzy.js?v=0317-261226-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=dash-cleanup-20261225-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=0317-261226-v1','ys-de.js?v=dash-cleanup-20261225-v1','design2-catalog.js?v=0317-261226-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=0317-261226-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=dash-cleanup-20261225-v1','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=0317-261226-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=0317-261226-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
+  // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
+  const EARLY_SHOP = (() => {
+    const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
+    return shop&&!/[?&](?:tab|collection|q|format|view)=/.test(location.search)?[...(shop==='personal'?[]:['shop-kit.js']),'shop-'+shop+'.js'].map(file=>file+'?v=shops-20261226-v1'):[];
+  })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
   const englishListing=/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
@@ -1248,7 +1254,7 @@
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
   const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=0317-261226-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
-    for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
+    for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? [...EARLY_MODULES,...EARLY_SHOP] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
         // The separate Wix translation observer uses a clone of this response.
         if(spec.startsWith('data/de-store.json')&&!globalThis.__bwStoreWords){
@@ -1380,7 +1386,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js'),2).then(m=>{importStoreModule(asset('campaign-session.js'),2).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=ys-ad-20261224-v6',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=shops-20261226-v1',base).href),
     importStoreModule(asset('gift.js'),2).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),
@@ -1392,7 +1398,7 @@
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js'),6).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js'),6).catch(()=>null):Promise.resolve(null),   // only after six lost tries (about 30 s) does the store open in the previous design
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=ys-ad-20261224-v6',base).href,6).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=shops-20261226-v1',base).href,6).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});
@@ -1933,8 +1939,7 @@
       const route=this.navigation.resolveStoreRoute({categorySlug:this.context.categorySlug||'all-products',search:location.search});
       this.routeError=!route.ok;
       if(route.ok){this.category=route.category;this.filter=route.filter;}
-      const query=new URLSearchParams(location.search);
-      this.landing=!query.has('tab')&&!query.has('collection')?this.navigation.STORE_LANDINGS?.[this.context.categorySlug]||null:null;
+      this.landing=this.navigation.storeLanding(this.navigation,this.context.categorySlug,location.search);
     }
     storeHref(category='all',filter='all') {return this.navigation.storeHref(category,filter);}
     navigateStore(category,filter,event) {
@@ -2237,6 +2242,7 @@
       return `<p>${esc(parts[0])}</p>${parts.length>1?`<details class="intro-more"><summary>${lang==='en'?'Read more':'Mehr lesen'}</summary>${parts.slice(1).map(part=>`<p>${esc(part)}</p>`).join('')}</details>`:''}`;
     }
     landingView() {
+      if(this.landing.shop&&!this.landing.productIds){this.landing=null;return this.shop();}   // a category shop is drawn by design2.js only: without that file its address shows the plain list, as before
       const page=this.landing,view=page.category?this.model.getCategoryView(page.category,'all'):null;
       const products=(page.productIds?page.productIds.map(id=>this.model.products.find(product=>product.wixProductId===id||product.id===id)).filter(Boolean):view?.products||[]).map(product=>{const item={...product,...page.cards?.[product.id]};if(page.utm!==false){const target=new URL(item.productUrl);target.searchParams.set('utm_source','store');target.searchParams.set('utm_campaign','gift-week-202611');target.searchParams.set('utm_content','store-gifts-'+(page.lang||'de'));item.productUrl=target.href;}return item;});
       const cards=products.map(product=>this.card({...product,cardSummary:this.layer.cardSummary(product.cardSummary||product.description),imageFit:product.imageFit||view?.imageFit||'contain'}));
@@ -2719,7 +2725,7 @@
     mountSign() {
       this.signCleanup?.();this.signCleanup=null;
       const host=this.shadowRoot.querySelector('[data-sign-host]');if(!host||!this.signMod)return;
-      this.signState=this.signState||{};
+      this.signState=this.signState||this.signMod.signStart?.()||{};   // 26 Dec 2026: a name typed in the Personalised shop is already on the sign
       const signProduct=this.model?.products?.find(p=>p.wixProductId===this.signMod.SIGN_ID);
       this.signCleanup=this.signMod.mountSign(host,this.signState,{german:this.campaignGerman(),photos:this.signPhotos(signProduct),busy:()=>this.busy||this.uncertain,
         available:()=>this.catalogue?.products?.some(p=>p.productId===this.signMod.SIGN_ID&&p.visible!==false&&p.inStock===true),
@@ -3673,7 +3679,7 @@
       const resolved=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});
       const category=resolved.ok?resolved.category:'all',filter=resolved.ok?resolved.filter:'all';
       // A landing page draws its own heading and cards here too; the normal Store skeleton showed for over a second first (Yusuf, 30 Oct 2026).
-      const query=new URLSearchParams(location.search),landing=!query.has('tab')&&!query.has('collection')?this.navigation.STORE_LANDINGS?.[route.categorySlug]:null;
+      const landing=this.navigation.storeLanding(this.navigation,route.categorySlug,location.search);
       if(landing)return this.skeletonLanding(landing,model,category);
       const selected=category==='all'?null:model.getCategoryView(category,filter);
       return `${this.skeletonBar(model,selected?category:'all')}<section class="wrap intro"><h1 class="lead">${esc(this.shopTitle(selected,selected?.filters.find(item=>item.id===filter)))}</h1>${selected?.filters.length?`<nav class="chips"><a>${esc(selected.allFilterLabel)}</a>${selected.filters.map(item=>`<a ${item.id===filter?'aria-current="page"':''}>${esc(item.label)}</a>`).join('')}</nav>`:''}</section>${(selected?[selected]:model.sections).map(section=>`<section class="wrap shelf"><div class="section-head"><div class="section-title"><h2>${esc(section.title)}</h2><span class="meta">${esc(section.description)}</span></div>${section.moreCategoryId?`<a>${esc(section.moreLabel)} →</a>`:''}</div><div class="${section.layout==='feature'?'feature-grid':'grid'}${selected?' category-grid':''}">${section.products.map(product=>this.skeletonCard({...product,imageFit:product.imageFit||section.imageFit},section.layout==='feature')).join('')}</div></section>`).join('')}`;
@@ -3849,7 +3855,8 @@
           if(resumeRoom)playingRoom.play().catch(()=>{});
         }
       }
-      const typing=!keep&&focus?.matches?.('[data-yb-q]')?oldNodes.find(node=>node.classList?.contains('skeleton')):null;   // a visitor is typing in the loading box: it leaves only after the page's own box has the cursor, so a phone keyboard stays open
+      const shopTyping=focus?.matches?.('[data-sp-q],[data-sp-name]');   // 26 Dec 2026: the Personalised shop asks for a street and a name on the page itself, the same care as the 1928 box
+      const typing=!keep&&shopTyping?oldNodes.find(node=>node.contains?.(focus)):!keep&&focus?.matches?.('[data-yb-q]')?oldNodes.find(node=>node.classList?.contains('skeleton')):null;   // a visitor is typing in the loading box: it leaves only after the page's own box has the cursor, so a phone keyboard stays open
       for(const node of oldNodes)if(node!==sheet&&node!==keep&&node!==typing&&!node.classList?.contains('buy-bar')&&!(node.matches?.('dialog.gz-dialog,dialog.ys-hviewer')))node.remove();
       if(!sameRoom&&!lineBox)sheet.after(surface.content);
       treeFocus?.focus({preventScroll:true});this.campaign?.tick(this.shadowRoot);
@@ -3861,7 +3868,7 @@
       if(open&&this.revealed)dialog.showModal();
       this.paintDrawerGoing(dialog);
       if(focusAction)this.shadowRoot.querySelector(`[data-action="${focusAction}"]${focusLine?`[data-line="${CSS.escape(focusLine)}"]`:''}`)?.focus({preventScroll:true});
-      void this.mountLine();void this.mountGift?.();this.mountCalendar();this.mountSign();this.mountYs();typing?.remove();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
+      void this.mountLine();void this.mountGift?.();this.mountCalendar();this.mountSign();if(shopTyping)this.d2shopTyping?.(focus);this.mountYs();typing?.remove();this.mountTree();void this.readTreeCartState();this.onCartViewport();this.queueAutoQuote();this.watchStageVideo();this.syncDeAssistant();
     }
     deAssistantContext() {
       const route=this.skeletonRoute();

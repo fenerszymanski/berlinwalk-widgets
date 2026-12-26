@@ -697,7 +697,6 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-clothing-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 :host([design2]) .d2-clothing-head .d2-section-title{margin-block:0}
 :host([design2]) .d2-clothing-head a{display:inline-flex;align-items:center;min-height:44px}
-:host([design2]) .d2-explore-compact{display:none}
 :host([design2]) .skeleton [data-d2-apparel-ready] a[href]{pointer-events:auto;cursor:pointer}
 :host([design2]) .d2-color-swatch:disabled{cursor:default;opacity:.55}
 :host([design2]) .d2-section-title{margin-bottom:24px;font-size:34px}
@@ -847,8 +846,6 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 @media(max-width:354px){:host([design2]) .d2-search-toggle{margin:0 -3px}}   /* at 320 px the 44 px icon ran 4 px into the logo and the EN link */
 @media(max-width:380px){
  :host([design2]) .d2-groups,:host([design2]) .d2-groups.d2-open{gap:0 8px;justify-content:space-between}
- :host([design2]) .d2-explore-wide{display:none}
- :host([design2]) .d2-explore-compact{display:inline}
 }
 @media(max-width:340px){
  :host([design2]) .d2-bar-row{gap:0 7px;padding-inline:12px}
@@ -3063,4 +3060,26 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   .cart-mode.mobile-cart-checkout .cart-phone-note{display:block;margin-top:12px}
   .cart-mode.mobile-cart-checkout .legal-ack{font-size:13px}
   .cart-mode.mobile-cart-checkout .checkout-area .checkout-note,.cart-mode.mobile-cart-checkout .checkout-area>a:not(.primary){display:none}
+}
+/* Five shops in the menu (26 Dec 2026, Yusuf: every category as a shop of its own). On a phone the five words share the row evenly; the open shop carries a line. Rollback = delete this block and the next. */
+:host([design2]) .d2-group>button[aria-current=page]{box-shadow:inset 0 -3px var(--green)}
+@media(max-width:740px){
+:host([design2]) .d2-groups,:host([design2]) .d2-groups.d2-open{grid-template-columns:repeat(5,max-content);justify-content:space-between;gap:0}
+:host([design2]) .d2-group>button{font-size:clamp(15px,4.75vw,19px)}
+:host([design2]) .d2-groups-de .d2-group>button{font-size:clamp(13px,3.95vw,17px)}
+}
+/* Five shop doors on the store home (26 Dec 2026). The pictures are 720 x 520 with the subject in the middle, so one file serves the square tile and the wide one. */
+.ci-page .ci-doors{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1vw}
+.ci-page .ci-doors strong{font-size:clamp(18px,1.72vw,32px)}
+@media(min-width:741px) and (max-width:1000px){
+.ci-page .ci-doors{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}
+.ci-doors a{grid-column:span 2}
+.ci-doors a:nth-child(n+4){grid-column:span 3}
+.ci-doors a:nth-child(n+4)>div{aspect-ratio:1.6}
+}
+@media(max-width:740px){
+.ci-page .ci-doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 2.8vw}
+.ci-page .ci-doors strong{font-size:clamp(18px,4.9vw,25px)}
+.ci-doors a:last-child{grid-column:1/-1}
+.ci-doors a:last-child>div{aspect-ratio:2.12}
 }

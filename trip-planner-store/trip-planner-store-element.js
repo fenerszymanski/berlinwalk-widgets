@@ -29,12 +29,12 @@
     { id: '5_7_days', days: '5–7 days', note: 'Longer stay', price: '€15.99', location: 'pricing_5_7' },
   ];
   const STORE_LINKS = [
-    ['All products', '/category/all-products?tab=all'],
-    ['Posters', '/category/all-products?tab=print'],
-    ['Personalised prints', '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm'],
-    ['2027 Wall Calendar', '/product-page/berlin-2027-wall-calendar-a3'],
-    ['Audio walks', '/category/all-products?tab=audio'],
-    ['Guides', '/category/all-products?tab=guides'],
+    // The five shops of the store (26 Dec 2026), as in the store's own menu.
+    ['Posters', '/category/berlin-posters'],
+    ['Personalised', '/category/personalised-berlin-prints'],
+    ['Clothing', '/category/berlin-clothing'],
+    ['Souvenirs', '/category/berlin-souvenirs'],
+    ['Digital', '/category/digital-downloads'],
   ];
   const GALLERY = [
     { img: 'webplan.webp', alt: 'A sample day of the private Web plan: timed stops, transfers and lunch near Museum Island', label: 'Show the Web plan', fit: 'top' },
@@ -144,7 +144,7 @@ ${TAG}{display:block;width:100%;min-width:0;height:auto!important;min-height:0!i
 .bwtp-bar .bwtp-wrap{flex-wrap:wrap;gap:0 14px;padding-top:8px;min-height:0}
 .bwtp-store-logo{width:92px;height:34.5px}
 .bwtp-cart{margin-left:auto;font-size:14px}
-.bwtp-tabs{order:3;flex-basis:100%;gap:20px}.bwtp-tabs a{min-height:48px;font-size:14px}
+.bwtp-tabs{order:3;flex-basis:100%;gap:10px;justify-content:space-between}.bwtp-tabs a{min-height:48px;font-size:clamp(13px,3.6vw,14px)}
 .bwtp-crumb{font-size:12px;padding:14px 0}
 .bwtp-product{display:flex;flex-direction:column}
 .bwtp-head{order:0;gap:10px;padding:0 0 16px}
@@ -232,11 +232,11 @@ ${TAG}{display:block;width:100%;min-width:0;height:auto!important;min-height:0!i
       this.innerHTML = `<div class="bwtp">
 <nav class="bwtp-bar" aria-label="Store"><div class="bwtp-wrap">
 <a class="bwtp-store-home" href="${SITE}/category/all-products?tab=all" aria-label="Store home">${STORE_LOGO}</a>
-<div class="bwtp-tabs">${STORE_LINKS.map(([l, h]) => `<a href="${SITE}${h}"${l === 'Guides' ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>
+<div class="bwtp-tabs">${STORE_LINKS.map(([l, h]) => `<a href="${SITE}${h}"${l === 'Digital' ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>
 <a class="bwtp-cart" href="${SITE}/cart-page">Cart</a>
 </div></nav>
 <div class="bwtp-wrap">
-<nav class="bwtp-crumb" aria-label="Breadcrumb"><a href="${SITE}/category/all-products?tab=all">Store</a> / <a href="${SITE}/category/all-products?tab=guides">Guides</a> / Berlin Trip Planner</nav>
+<nav class="bwtp-crumb" aria-label="Breadcrumb"><a href="${SITE}/category/all-products?tab=all">Store</a> / <a href="${SITE}/category/digital-downloads">Digital</a> / Berlin Trip Planner</nav>
 <section class="bwtp-product">
 <div class="bwtp-head">
 <span class="bwtp-eyebrow">Your Berlin days · Web plan + PDF</span>

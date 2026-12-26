@@ -13,7 +13,7 @@ export function clothingSeo(german=false){
 // Native Wix SEO must carry the same values before release. This handles filters
 // and removes query parameters from the rendered canonical, without touching robots.
 export function syncClothingSeo(store){
- const active=store.context?.mode==='shop'&&store.category==='clothing'&&!new URLSearchParams(location.search).get('q');
+ const active=store.context?.mode==='shop'&&store.category==='clothing'&&!store.landing?.shop&&!new URLSearchParams(location.search).get('q');   // 26 Dec 2026: the clothing shop writes its own title (design2.js, syncStoreSeo)
  if(!active){if(store.clothingSeoUndo){store.clothingSeoUndo();store.clothingSeoUndo=null;}return;}
  if(!store.clothingSeoUndo){const title=document.title,undo=[];store.clothingSeoUndo=()=>{document.title=title;for(const fn of undo.reverse())fn();};store.clothingSeoOriginals=undo;}
  const undo=store.clothingSeoOriginals,meta=clothingSeo(store.campaignGerman());document.title=meta.title;
