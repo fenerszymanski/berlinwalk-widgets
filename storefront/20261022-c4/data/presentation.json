@@ -31814,5 +31814,28 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-unter-den-linden-clear-line",
+    "name": "Unter den Linden Printable Poster",
+    "place": "Unter den Linden · Towards the Brandenburg Gate",
+    "image": "unter-den-linden-clear-line-fullart.jpg",
+    "alt": "Clear line style poster of Unter den Linden in Berlin: a wide sandy promenade with light green lime trees, dark green benches and lanterns on both sides, people walking with a dog, cars on the roadways, pale old facades, the Brandenburg Gate with its green quadriga at the end under a pale blue sky, and the UNTER DEN LINDEN, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The promenade, the trees, the buildings and the gate are my own interpretation in a clear line style. It is not to scale and not an exact view.</p><p>Place facts: <a href=\"https://www.visitberlin.de/en/unter-den-linden\">visitBerlin, Unter den Linden</a>; <a href=\"https://de.wikipedia.org/wiki/Unter_den_Linden\">Wikipedia, Unter den Linden (German)</a>; <a href=\"https://de.wikipedia.org/wiki/Brandenburger_Tor\">Wikipedia, Brandenburger Tor (German)</a>; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "unter-den-linden-clear-line-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "unter-den-linden-clear-line-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "e2feaa4e-f85e-49b5-b8cd-736ad2cb16a2"
   }
 ]
