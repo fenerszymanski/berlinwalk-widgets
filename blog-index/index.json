@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-25T09:24:26.652Z",
+  "updatedAt": "2026-12-26T09:56:28.878Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 514,
+  "totalPosts": 515,
   "toolsTotal": 422,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "Kreuzberg History From Above: Six Places Then and Now",
+      "slug": "kreuzberg-history-then-and-now",
+      "path": "/post/kreuzberg-history-then-and-now",
+      "url": "https://www.berlinwalk.com/post/kreuzberg-history-then-and-now",
+      "excerpt": "A station that became a park, a canal that became a garden: six places in Kreuzberg around 1928 and today, always the same piece of ground from above.",
+      "category": "Berlin History",
+      "categorySlug": "berlin-history",
+      "topic": "history-myths",
+      "topicLabel": "Berlin History & Myths",
+      "readTime": "4 min read",
+      "publishedDate": "2026-12-26T09:53:34.729Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_1ac5fcadbb8c48d59d1966a853a792f1~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/kreuzberg-goerlitzer-bahnhof-park-then-and-now-cover.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_1ac5fcadbb8c48d59d1966a853a792f1~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/kreuzberg-goerlitzer-bahnhof-park-then-and-now-cover.jpg",
+      "alt": "Görlitzer Bahnhof around 1928 and Görlitzer Park today, seen from above",
+      "relatedToolSlug": ""
+    },
+    {
       "title": "Secondary School in Berlin: Three Choices, One Deadline and the Schools That Fill Up",
       "slug": "secondary-school-in-berlin",
       "path": "/post/secondary-school-in-berlin",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_2139ea007d3d489093ed09764522b21e~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-steinstuecken-watchtower-1987.jpg",
       "alt": "A grey East German watchtower rises above bushes at the edge of Steinstücken in 1987, seen from the West Berlin side.",
       "relatedToolSlug": "steinstuecken-access-timeline"
-    },
-    {
-      "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
-      "slug": "new-years-day-in-berlin",
-      "path": "/post/new-years-day-in-berlin",
-      "url": "https://www.berlinwalk.com/post/new-years-day-in-berlin",
-      "excerpt": "Six state museums open on New Year's Eve, and many open at noon on New Year's Day. Check which markets are still running, how to get into the Brandenburg Gate party, and what to put in your two-day plan.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "when-to-visit",
-      "topicLabel": "Month-by-Month Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-16T09:49:11.679Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-      "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
-      "relatedToolSlug": "berlin-new-year-open-planner"
     }
   ]
 }
