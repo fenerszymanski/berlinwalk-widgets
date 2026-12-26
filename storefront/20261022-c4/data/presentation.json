@@ -20246,7 +20246,7 @@
     "wixProductId": "6d77daa8-cb78-45a4-ac00-8e8cf7e97bac",
     "group": "apparel",
     "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-b2-premium-gelato.jpg",
+    "image": "bc-b2-premium-30x40-gelato.jpg",
     "alt": "Natural Premium T-shirt with the Sommerabend am Kanal woodblock illustration on the front",
     "enabled": true,
     "cardSummary": "Willow branches, a brick bridge and late sun on the Landwehrkanal, printed in three woodblock inks.",
@@ -20255,32 +20255,32 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-b2-premium-w04.jpg",
+        "image": "bc-b2-premium-30x40-model.jpg",
         "alt": "Woman wearing the natural Sommerabend am Kanal Premium T-shirt by the Landwehrkanal. Model visualization.",
-        "sha256": "654af020ee02e57aaf3b3c3480a76494f1d4cee837e7f8afb5521e1e3d373175",
+        "sha256": "e3dd96ece14188b8dfe7e9abafb158d1890b88497312940013dca34739c6d45f",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-b2-premium-detail.jpg",
+        "image": "bc-b2-premium-30x40-detail.jpg",
         "alt": "Close-up of the Sommerabend am Kanal willow tree, brick bridge and bicycle illustration on natural cotton",
-        "sha256": "54a09f52e70ef10549da332c5fda11183d25ac8fb13c865d6600fefa364d903a"
+        "sha256": "ac17f5ade838e48f3330bdcc5988f15a2c19a02091069bef9177f6528dfe7258"
       }
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>One of the best hours in Berlin costs nothing: parking a bike by the Landwehrkanal wall, sitting under the willows and watching the evening light hit the water. Illustrated in three restrained screenprint colours on warm natural cotton so it wears like an everyday piece, not a souvenir.</p><p>Single-sided front print, about 16.6 × 26.4 cm in terracotta, canal teal and deep forest ink. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Eine der besten Stunden in Berlin kostet nichts: Fahrrad an die Kanalmauer lehnen, unter die Weiden setzen und warten, bis das Abendlicht ins Wasser fällt. In drei ruhigen Druckfarben auf warmer Naturbaumwolle umgesetzt, als ganz normales Lieblingsteil statt als Souvenir.</p><p>Einseitiger Frontdruck, etwa 16,6 × 26,4 cm in Terrakotta, Kanalblau und tiefem Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>One of the best hours in Berlin costs nothing: parking a bike by the Landwehrkanal wall, sitting under the willows and watching the evening light hit the water. Illustrated in three restrained screenprint colours on warm natural cotton so it wears like an everyday piece, not a souvenir.</p><p>Single-sided front print, about 25.3 × 40.2 cm in terracotta, canal teal and deep forest ink. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine der besten Stunden in Berlin kostet nichts: Fahrrad an die Kanalmauer lehnen, unter die Weiden setzen und warten, bis das Abendlicht ins Wasser fällt. In drei ruhigen Druckfarben auf warmer Naturbaumwolle umgesetzt, als ganz normales Lieblingsteil statt als Souvenir.</p><p>Einseitiger Frontdruck, etwa 25,3 × 40,2 cm in Terrakotta, Kanalblau und tiefem Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-b2-premium-w04.jpg",
+          "image": "bc-b2-premium-30x40-model.jpg",
           "alt": "Woman wearing the natural Sommerabend am Kanal Premium T-shirt by the Landwehrkanal. Model visualization.",
-          "sha256": "654af020ee02e57aaf3b3c3480a76494f1d4cee837e7f8afb5521e1e3d373175",
+          "sha256": "e3dd96ece14188b8dfe7e9abafb158d1890b88497312940013dca34739c6d45f",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20289,21 +20289,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-b2-premium-gelato.jpg",
+            "image": "bc-b2-premium-30x40-gelato.jpg",
             "alt": "Natural Premium T-shirt with the Sommerabend am Kanal woodblock illustration on the front",
-            "sha256": "b0fa26e1b1506217a2258fea0e2e47413061a330383cbfd5c04e47f6e0ddd4f5"
+            "sha256": "54b74e85bb673aed457354a0e797360cd334d6336717bec7c19382db5c88e850"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-b2-premium-detail.jpg",
+              "image": "bc-b2-premium-30x40-detail.jpg",
               "alt": "Close-up of the Sommerabend am Kanal willow tree, brick bridge and bicycle illustration on natural cotton",
-              "sha256": "54a09f52e70ef10549da332c5fda11183d25ac8fb13c865d6600fefa364d903a"
+              "sha256": "ac17f5ade838e48f3330bdcc5988f15a2c19a02091069bef9177f6528dfe7258"
             }
           ],
-          "cardPhoto": "bc-b2-premium-w04.jpg",
+          "cardPhoto": "bc-b2-premium-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-b2-premium-w04.jpg"
+            "bc-b2-premium-30x40-model.jpg"
           ]
         }
       },
@@ -20317,7 +20317,7 @@
     "wixProductId": "d13095bd-bb8f-49b2-84ae-3a7abd7d03c5",
     "group": "apparel",
     "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c1-premium-gelato.jpg",
+    "image": "bc-c1-premium-30x40-gelato.jpg",
     "alt": "Natural Premium T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
     "enabled": true,
     "cardSummary": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.",
@@ -20326,31 +20326,31 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c1-premium-m04.jpg",
+        "image": "bc-c1-premium-30x40-model.jpg",
         "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
-        "sha256": "73828aff37046e0bf82bb501bda1614ab4bc208db345b8637750e619679bd626",
+        "sha256": "a80a851848ed79743b960218fb900f32fb7d57d85f08b33c4755cad9d475f80d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c1-premium-detail.jpg",
+        "image": "bc-c1-premium-30x40-detail.jpg",
         "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
-        "sha256": "e1c6295ac220ef8a430b6c038feabd0508898b83594e5f423a9163a50043c328"
+        "sha256": "daa81140ae926c9369f0e3ff8df18d4d6e5b4d740da8498dd5e5e14d6a5102ae"
       }
     ],
     "descriptionOverride": true,
-    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 14.9 × 24.9 cm in dark forest green with subtle warm accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 14,9 × 24,9 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 24.1 × 40.2 cm in dark forest green with subtle warm accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 24,1 × 40,2 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c1-premium-m04.jpg",
+          "image": "bc-c1-premium-30x40-model.jpg",
           "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
-          "sha256": "73828aff37046e0bf82bb501bda1614ab4bc208db345b8637750e619679bd626",
+          "sha256": "a80a851848ed79743b960218fb900f32fb7d57d85f08b33c4755cad9d475f80d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20359,21 +20359,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c1-premium-gelato.jpg",
+            "image": "bc-c1-premium-30x40-gelato.jpg",
             "alt": "Natural Premium T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
-            "sha256": "96684677a8e371a05faa496bf908e35d9d09fa08a2d7f7a6b3a03e2d44a85fcf"
+            "sha256": "661dcdecf2d96b13e5dc5c77203f98212b9e9b33ad1a11cfd44aefe243473ef8"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c1-premium-detail.jpg",
+              "image": "bc-c1-premium-30x40-detail.jpg",
               "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
-              "sha256": "e1c6295ac220ef8a430b6c038feabd0508898b83594e5f423a9163a50043c328"
+              "sha256": "daa81140ae926c9369f0e3ff8df18d4d6e5b4d740da8498dd5e5e14d6a5102ae"
             }
           ],
-          "cardPhoto": "bc-c1-premium-m04.jpg",
+          "cardPhoto": "bc-c1-premium-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c1-premium-m04.jpg"
+            "bc-c1-premium-30x40-model.jpg"
           ]
         }
       },
@@ -20387,7 +20387,7 @@
     "wixProductId": "84e23427-022b-4c01-9c92-3f6534f593ce",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c2-classic-gelato.jpg",
+    "image": "bc-c2-classic-30x40-gelato.jpg",
     "alt": "Natural Classic T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
     "enabled": true,
     "cardSummary": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.",
@@ -20396,31 +20396,31 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c2-classic-w06.jpg",
+        "image": "bc-c2-classic-30x40-model.jpg",
         "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
-        "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+        "sha256": "2c33426b18acd59c967412d59da52fe124fab7f1385a3813f60fd0d8ce754c8d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c2-classic-detail.jpg",
+        "image": "bc-c2-classic-30x40-detail.jpg",
         "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
-        "sha256": "75203194adb3265fa4a4d46e01770e19799f6fb91f71fdb143f51a4ef5c48b73"
+        "sha256": "c6bb7df3c00c00f277c3f47239ed58740b8e5ba8467db845005072553f9b6c8a"
       }
     ],
     "descriptionOverride": true,
-    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 19.2 × 23.9 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 19,2 × 23,9 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 30.1 × 37.4 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 30,1 × 37,4 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c2-classic-w06.jpg",
+          "image": "bc-c2-classic-30x40-model.jpg",
           "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
-          "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+          "sha256": "2c33426b18acd59c967412d59da52fe124fab7f1385a3813f60fd0d8ce754c8d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20429,21 +20429,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c2-classic-gelato.jpg",
+            "image": "bc-c2-classic-30x40-gelato.jpg",
             "alt": "Natural Classic T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
-            "sha256": "e85b7b5ff63b37d7024cd4be808871c49bb08a0c3bebe3eb3a728aa4b3b8cc4e"
+            "sha256": "2dcbca6ba04ca3acf8eecd9e21f95bee27de4daffecfa0cfc2fd7daf6da9a234"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c2-classic-detail.jpg",
+              "image": "bc-c2-classic-30x40-detail.jpg",
               "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
-              "sha256": "75203194adb3265fa4a4d46e01770e19799f6fb91f71fdb143f51a4ef5c48b73"
+              "sha256": "c6bb7df3c00c00f277c3f47239ed58740b8e5ba8467db845005072553f9b6c8a"
             }
           ],
-          "cardPhoto": "bc-c2-classic-w06.jpg",
+          "cardPhoto": "bc-c2-classic-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c2-classic-w06.jpg"
+            "bc-c2-classic-30x40-model.jpg"
           ]
         }
       },
@@ -20457,7 +20457,7 @@
     "wixProductId": "2594a992-6226-4d0a-b56a-d1c8b677f853",
     "group": "apparel",
     "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c2-premium-gelato.jpg",
+    "image": "bc-c2-premium-30x40-gelato.jpg",
     "alt": "Natural Premium T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
     "enabled": true,
     "cardSummary": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.",
@@ -20466,31 +20466,31 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c2-premium-w06.jpg",
+        "image": "bc-c2-premium-30x40-model.jpg",
         "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
-        "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+        "sha256": "2c33426b18acd59c967412d59da52fe124fab7f1385a3813f60fd0d8ce754c8d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c2-premium-detail.jpg",
+        "image": "bc-c2-premium-30x40-detail.jpg",
         "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
-        "sha256": "a6e04ea2d3b502694a453cb01d7ba09aa2623722c8d4cef80f43cffa1639de9e"
+        "sha256": "c6bb7df3c00c00f277c3f47239ed58740b8e5ba8467db845005072553f9b6c8a"
       }
     ],
     "descriptionOverride": true,
-    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 19.2 × 23.9 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 19,2 × 23,9 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>After five months of grey skies, 14°C and a clear afternoon is all it takes: sunglasses go on, the winter scarf and beanie land on the grass, and every Berlin park fills up in ten minutes. Four-colour risograph-style illustration on soft natural cotton.</p><p>Single-sided front print, about 30.1 × 37.4 cm in sun yellow, sky blue, terracotta and forest green. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Nach fünf Monaten grauem Himmel reichen 14 Grad und etwas Sonne: Sonnenbrille auf, Winterschal und Mütze neben die Decke werfen, und die Berliner Parks sind voll. Vierfarbige Risografie-Illustration auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 30,1 × 37,4 cm in Sonnengelb, Himmelblau, Terrakotta und Waldgrün. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c2-premium-w06.jpg",
+          "image": "bc-c2-premium-30x40-model.jpg",
           "alt": "Woman wearing the natural 14°C in Berlin T-shirt in a sunny Berlin park. Model visualization.",
-          "sha256": "a77335e1ed5b19a16606f9f8d08e00e074818d70deb6c9a8aa0a8abc30c89524",
+          "sha256": "2c33426b18acd59c967412d59da52fe124fab7f1385a3813f60fd0d8ce754c8d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20499,21 +20499,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c2-premium-gelato.jpg",
+            "image": "bc-c2-premium-30x40-gelato.jpg",
             "alt": "Natural Premium T-shirt with the 14°C in Berlin Endlich Sommer park illustration on the front",
-            "sha256": "1dce2b5ad3f681354832b12dd817ffbb2eb2cc1277c10da41c519fad2f90d709"
+            "sha256": "e7e769446c064c83648aa955ab95f9b28feb5a2fbc8e718c2091e6f3e1dfa5cc"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c2-premium-detail.jpg",
+              "image": "bc-c2-premium-30x40-detail.jpg",
               "alt": "Close-up of the 14°C in Berlin Endlich Sommer sunglasses, scarf and sun illustration on natural cotton",
-              "sha256": "a6e04ea2d3b502694a453cb01d7ba09aa2623722c8d4cef80f43cffa1639de9e"
+              "sha256": "c6bb7df3c00c00f277c3f47239ed58740b8e5ba8467db845005072553f9b6c8a"
             }
           ],
-          "cardPhoto": "bc-c2-premium-w06.jpg",
+          "cardPhoto": "bc-c2-premium-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c2-premium-w06.jpg"
+            "bc-c2-premium-30x40-model.jpg"
           ]
         }
       },
@@ -20527,7 +20527,7 @@
     "wixProductId": "c20a1929-c64b-4660-9108-60b1b05b5be3",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c3-classic-gelato.jpg",
+    "image": "bc-c3-classic-30x40-gelato.jpg",
     "alt": "Natural Classic T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
     "enabled": true,
     "cardSummary": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.",
@@ -20536,31 +20536,31 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c3-classic-m01.jpg",
+        "image": "bc-c3-classic-30x40-model.jpg",
         "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
-        "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+        "sha256": "a65d3d634ad8c6bb9524b16a52860ebad9409ea30cd7c00c2ab7d03b7713e15d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c3-classic-detail.jpg",
+        "image": "bc-c3-classic-30x40-detail.jpg",
         "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
-        "sha256": "887b800487ee09dbdb56b06935b0ec7c3d65b0f4f0c6afe57357cecca8e97e38"
+        "sha256": "a67f2d7209fbd49ea6e21092d1da2ffc5e9388d97e803f8bc77b3a2e6e65325d"
       }
     ],
     "descriptionOverride": true,
-    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 18.2 × 25.1 cm in deep forest green with warm amber accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 18,2 × 25,1 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 29.2 × 40.2 cm in deep forest green with warm amber accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 29,2 × 40,2 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c3-classic-m01.jpg",
+          "image": "bc-c3-classic-30x40-model.jpg",
           "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
-          "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+          "sha256": "a65d3d634ad8c6bb9524b16a52860ebad9409ea30cd7c00c2ab7d03b7713e15d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20569,21 +20569,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c3-classic-gelato.jpg",
+            "image": "bc-c3-classic-30x40-gelato.jpg",
             "alt": "Natural Classic T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
-            "sha256": "ae689fb08b8a75b53c0c2815b2d796b95edc41cdbc6d96adfbafbc150f1a9cb4"
+            "sha256": "61d604960db061defa7aa931478f1cea8c775597294f8ce8eebb2367c5e7f7d9"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c3-classic-detail.jpg",
+              "image": "bc-c3-classic-30x40-detail.jpg",
               "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
-              "sha256": "887b800487ee09dbdb56b06935b0ec7c3d65b0f4f0c6afe57357cecca8e97e38"
+              "sha256": "a67f2d7209fbd49ea6e21092d1da2ffc5e9388d97e803f8bc77b3a2e6e65325d"
             }
           ],
-          "cardPhoto": "bc-c3-classic-m01.jpg",
+          "cardPhoto": "bc-c3-classic-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c3-classic-m01.jpg"
+            "bc-c3-classic-30x40-model.jpg"
           ]
         }
       },
@@ -20597,7 +20597,7 @@
     "wixProductId": "6219b48d-5057-4209-b29b-898ebf8d8c21",
     "group": "apparel",
     "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c3-premium-gelato.jpg",
+    "image": "bc-c3-premium-30x40-gelato.jpg",
     "alt": "Natural Premium T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
     "enabled": true,
     "cardSummary": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.",
@@ -20606,31 +20606,31 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c3-premium-m01.jpg",
+        "image": "bc-c3-premium-30x40-model.jpg",
         "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
-        "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+        "sha256": "a65d3d634ad8c6bb9524b16a52860ebad9409ea30cd7c00c2ab7d03b7713e15d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c3-premium-detail.jpg",
+        "image": "bc-c3-premium-30x40-detail.jpg",
         "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
-        "sha256": "4a59353b656946aa22f2549d86b4c7e717bc475f05708dccc5c82376f9b274f3"
+        "sha256": "a67f2d7209fbd49ea6e21092d1da2ffc5e9388d97e803f8bc77b3a2e6e65325d"
       }
     ],
     "descriptionOverride": true,
-    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 18.2 × 25.1 cm in deep forest green with warm amber accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 18,2 × 25,1 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>At first, closed Sunday shops catch every newcomer off guard. A few months later, it becomes the best part of the week: rolled-down metal shutters, quiet cobblestones, a sleeping cat on the windowsill and nowhere you have to be. Printed on natural cotton for slow mornings.</p><p>Single-sided front print, about 29.2 × 40.2 cm in deep forest green with warm amber accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am Anfang überraschen die geschlossenen Läden am Sonntag jeden Neu-Berliner. Nach ein paar Monaten liebt man genau das: ruhiges Kopfsteinpflaster, heruntergelassene Rollläden, eine schlafende Katze auf dem Fenstersims und endlich Ruhe. Gedruckt auf warmer Naturbaumwolle.</p><p>Einseitiger Frontdruck, etwa 29,2 × 40,2 cm in dunklem Waldgrün mit warmen Bernsteintönen. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "defaultColor": "Natural",
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c3-premium-m01.jpg",
+          "image": "bc-c3-premium-30x40-model.jpg",
           "alt": "Man wearing the natural Sonntag · Alles zu. T-shirt on a quiet Berlin Sunday street corner. Model visualization.",
-          "sha256": "77be7b0e00ef74aee65bcba6d7ba5a90ba979810db863a4e729509335dd9cb31",
+          "sha256": "a65d3d634ad8c6bb9524b16a52860ebad9409ea30cd7c00c2ab7d03b7713e15d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -20639,21 +20639,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c3-premium-gelato.jpg",
+            "image": "bc-c3-premium-30x40-gelato.jpg",
             "alt": "Natural Premium T-shirt with the Sonntag · Alles zu. closed shopfront and sleeping cat illustration on the front",
-            "sha256": "6b98fddd36d0716198aeed9c90bebe4268e04f3e0eb14c51c5d7ad4c1ff8e8f2"
+            "sha256": "463486522a1cef374e15dbf630cd000e4352b6e8030372633598112e61b32a87"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c3-premium-detail.jpg",
+              "image": "bc-c3-premium-30x40-detail.jpg",
               "alt": "Close-up of the Sonntag · Alles zu. shuttered Berlin shopfront, coffee cup and sleeping cat illustration",
-              "sha256": "4a59353b656946aa22f2549d86b4c7e717bc475f05708dccc5c82376f9b274f3"
+              "sha256": "a67f2d7209fbd49ea6e21092d1da2ffc5e9388d97e803f8bc77b3a2e6e65325d"
             }
           ],
-          "cardPhoto": "bc-c3-premium-m01.jpg",
+          "cardPhoto": "bc-c3-premium-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c3-premium-m01.jpg"
+            "bc-c3-premium-30x40-model.jpg"
           ]
         }
       },
@@ -30046,29 +30046,29 @@
     "wixProductId": "dea449c4-4146-43c7-ac82-2a9660596ac0",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "bc-c1-classic-natural-garmentPreview.jpg",
+    "image": "bc-c1-classic-30x40-gelato.jpg",
     "alt": "Natural Classic T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
     "enabled": true,
     "cardSummary": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.",
     "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
     "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
     "descriptionOverride": true,
-    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 14.9 × 24.9 cm in dark forest green with subtle warm accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 14,9 × 24,9 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 24.1 × 40.2 cm in dark forest green with subtle warm accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 24,1 × 40,2 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "bc-c1-classic-natural-aiModelVisualization.jpg",
-        "alt": "Man in the natural 5. OG Ohne Aufzug Classic T-shirt, front view, on the landing of an old Berlin staircase by a tall window",
-        "sha256": "0a02a52637a5557b981a9dc0cf02eed72b9a9bff5440f887e2728a00bbd6be7a",
+        "image": "bc-c1-classic-30x40-model.jpg",
+        "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
+        "sha256": "a80a851848ed79743b960218fb900f32fb7d57d85f08b33c4755cad9d475f80d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "bc-c1-classic-shared-designDetail.jpg",
+        "image": "bc-c1-classic-30x40-detail.jpg",
         "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
-        "sha256": "9304a12a3a964912089511d9cde005002c8709e8ba7124a5d4f2e13809afc13d"
+        "sha256": "daa81140ae926c9369f0e3ff8df18d4d6e5b4d740da8498dd5e5e14d6a5102ae"
       }
     ],
     "apparelMedia": {
@@ -30077,9 +30077,9 @@
       "sharedGallery": [
         {
           "kind": "aiModelVisualization",
-          "image": "bc-c1-classic-natural-aiModelVisualization.jpg",
-          "alt": "Man in the natural 5. OG Ohne Aufzug Classic T-shirt, front view, on the landing of an old Berlin staircase by a tall window",
-          "sha256": "0a02a52637a5557b981a9dc0cf02eed72b9a9bff5440f887e2728a00bbd6be7a",
+          "image": "bc-c1-classic-30x40-model.jpg",
+          "alt": "Man wearing the natural 5. OG Ohne Aufzug T-shirt in a Berlin Altbau stairwell. Model visualization.",
+          "sha256": "a80a851848ed79743b960218fb900f32fb7d57d85f08b33c4755cad9d475f80d",
           "modelColor": "Natural",
           "modelColorDe": "Natur"
         }
@@ -30088,21 +30088,21 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "bc-c1-classic-natural-garmentPreview.jpg",
+            "image": "bc-c1-classic-30x40-gelato.jpg",
             "alt": "Natural Classic T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
-            "sha256": "736dbf06645f09e1e8910f94935fe326f959bd9090ed330bed4ff767d68244ab"
+            "sha256": "8832b90fe9f0e588b76f8f71abadf9cdf2bc82f9f06ce696cef008eade3bbcec"
           },
           "gallery": [
             {
               "kind": "designDetail",
-              "image": "bc-c1-classic-shared-designDetail.jpg",
+              "image": "bc-c1-classic-30x40-detail.jpg",
               "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
-              "sha256": "9304a12a3a964912089511d9cde005002c8709e8ba7124a5d4f2e13809afc13d"
+              "sha256": "daa81140ae926c9369f0e3ff8df18d4d6e5b4d740da8498dd5e5e14d6a5102ae"
             }
           ],
-          "cardPhoto": "bc-c1-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "bc-c1-classic-30x40-model.jpg",
           "productPagePhotos": [
-            "bc-c1-classic-natural-aiModelVisualization.jpg"
+            "bc-c1-classic-30x40-model.jpg"
           ]
         }
       },

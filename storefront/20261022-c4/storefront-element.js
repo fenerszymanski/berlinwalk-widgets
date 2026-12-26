@@ -80,6 +80,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Berlin capsule T-shirts with the larger front print (26 Dec 2026): new pictures and sizes; the first match wins.
+    if(['design2.js','data/presentation.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=bc-max-20261226-v1',base).href;
     // Six Berlin animal T-shirts (25 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=berlin-tiere-20261225-v1',base).href;
     // Three capsule T-shirts (26 Dec 2026): one key for the files that release changed; the first match wins.
@@ -915,12 +917,12 @@
     "alltag-kiez-0.jpg",
     "alltag-nacht-0.jpg",
     "alltag-ring-0.jpg",
-    "bc-b2-premium-gelato.jpg",
-    "bc-c1-premium-gelato.jpg",
-    "bc-c2-classic-gelato.jpg",
-    "bc-c2-premium-gelato.jpg",
-    "bc-c3-classic-gelato.jpg",
-    "bc-c3-premium-gelato.jpg",
+    "bc-b2-premium-30x40-gelato.jpg",
+    "bc-c1-premium-30x40-gelato.jpg",
+    "bc-c2-classic-30x40-gelato.jpg",
+    "bc-c2-premium-30x40-gelato.jpg",
+    "bc-c3-classic-30x40-gelato.jpg",
+    "bc-c3-premium-30x40-gelato.jpg",
     "berlin-cliches-20261117/doner-bear-eating-classic-t-shirt--black--186b201c-e401-46cf-a6b6-bc9588c71037.jpg",
     "berlin-cliches-20261117/doner-bear-eating-classic-t-shirt--white--135fb35d-4585-4710-983a-e67d569b153a.jpg",
     "berlin-cliches-20261117/doner-bear-eating-premium-t-shirt--black--4c078217-430a-4396-ba2d-6749786c0681.jpg",
@@ -1155,7 +1157,7 @@
     const previews={
       "sommerabend-am-kanal-premium-t-shirt":[
             "Natural",
-            "bc-b2-premium-gelato.jpg"
+            "bc-b2-premium-30x40-gelato.jpg"
       ],
       "juliusturm-classic-t-shirt":[
             "Natural",
@@ -1235,7 +1237,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=berlin-tiere-20261225-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=bc-max-20261226-v1','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? EARLY_MODULES : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
