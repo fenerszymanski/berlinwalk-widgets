@@ -179,12 +179,14 @@ export const HOME_THEMES=[
     ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco
-    elevated-railway-1925 evening-tram-1924`),
+    elevated-railway-1925 evening-tram-1924
+    berlin-0317-nachtfahrt berlin-0317-currywurst-for-two`),
   topic('imbiss','Spätis & snacks','Späti & Imbiss',
     'shirt-doner-bear-eating-classic ed-print-04-spaeti tote-ein-bund-berlin mug-berliner-wochenmarkt baby-tee-kreuzberg-currywurst hoodie-currywurst-sf500',
     `currywurst kreuzberg-currywurst doner-bear-queue doner-bear-eating spaeti berlin-after-dark-spaeti spaeti-nur-kurz
     spaeti-social-club ein-bund-berlin berliner-wochenmarkt berlin-market-halls berlin-lebkuchen wegbier
-    mit-allem-bitte-vintage mit-allem-bitte-watercolour fuer-hier-oder-zum-mitnehmen-vintage fuer-hier-oder-zum-mitnehmen-watercolour`),
+    mit-allem-bitte-vintage mit-allem-bitte-watercolour fuer-hier-oder-zum-mitnehmen-vintage fuer-hier-oder-zum-mitnehmen-watercolour
+    berlin-0317-wedding-bakery berlin-0317-spaeti-cat berlin-0317-currywurst-for-two`),
   topic('kiez','Neighbourhoods','Kieze & Bezirke',
     'pr-berlin-twelve-districts yszuhause shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
     `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
@@ -196,7 +198,8 @@ export const HOME_THEMES=[
     karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
     havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
     schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see
-    rathaus-koepenick`),
+    rathaus-koepenick
+    berlin-0317-wedding-bakery berlin-0317-currywurst-for-two berlin-0317-above-the-rooftops`),
   topic('natur','Parks & waterways','Parks & Wasser',
     'ed-print-14-strandbad-wannsee tote-tempelhofer-feld shirt-mueggelsee-kayak-classic mug-landwehrkanal berlin-tree-poster baby-tee-mauerpark',
     `tempelhof tempelhof-wind-club tempelhofer-feld tempelhofer-feld-gegenwind tempelhofer-feld-kites tiergarten
@@ -206,7 +209,8 @@ export const HOME_THEMES=[
     britzer-garten-map humboldthain gaerten-der-welt mauerpark mauerpark-seite-b rundlauf-im-park maerchenbrunnen
     lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh
     coffee-by-the-lake-1923
-    laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017`),
+    laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017
+    berlin-0317-berlin-fox berlin-0317-landwehrkanal`),
   topic('alltag','Everyday Berlin','Alltag & Sprüche',
     'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
     `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
@@ -222,7 +226,8 @@ export const HOME_THEMES=[
     berlin-0417 berlin-bei-nacht berliner-gehweg zwischen-den-steinen up-close berlin-gaslaterne berlin-litfass street-lights
     pink berlin-in-pink cafe-achteck cafe-achteck-lamplight gift-bundle-santa-bear berlin-christmas-ornaments
     twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti
-    laptop-boar-2020 delivery-peacock-2026 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017 car-park-raccoon-2008`),
+    laptop-boar-2020 delivery-peacock-2026 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017 car-park-raccoon-2008
+    berlin-0317-fotoautomat berlin-0317-oberbaumbruecke berlin-0317-wedding-bakery berlin-0317-berlin-fox berlin-0317-nachtfahrt berlin-0317-spaeti-cat berlin-0317-landwehrkanal berlin-0317-currywurst-for-two berlin-0317-dancing-on-vinyl berlin-0317-above-the-rooftops`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar
@@ -240,7 +245,8 @@ export const HOME_THEMES=[
     searchlights-and-spires-1922 night-flight-1923 traffic-tower-1924 elevated-railway-1925 radio-tower-on-air-1926 cinema-premiere-night-1927 potsdamer-platz-dome-1928 tango-and-jazz-1929 evening-tram-1924 gallery-opening-1926 cafe-night-1927 beach-chair-summer-1928 ballroom-night-1929
     coffee-by-the-lake-1923
     rainy-evening-1922 jazz-cellar-1925
-    rathaus-koepenick`),
+    rathaus-koepenick
+    berlin-0317-oberbaumbruecke berlin-0317-above-the-rooftops`),
 ];
 
 export const HOME_TYPES=[

@@ -31334,5 +31334,485 @@
       }
     },
     "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in ink and watercolour style, not an exact view of the square.</p><p>Place facts: <a href=\"https://de.wikipedia.org/wiki/Rosenthaler_Platz\">Wikipedia (German), Rosenthaler Platz</a>; <a href=\"https://www.fruehes.berlin/wp-content/uploads/2014/04/Die-Tore-der-Akzisemauer1.pdf\">Fruehes Berlin, Die Tore der Akzisemauer</a>; <a href=\"https://www.openstreetmap.org/search?query=Rosenthaler+Platz+Berlin\">OpenStreetMap contributors, street map of the square</a>.</p>"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-fotoautomat-classic",
+    "name": "Berlin 03:17 Fotoautomat Classic T-shirt",
+    "wixProductId": "69884757-8965-4b70-a53a-1b544a49444f",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c01-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Fotoautomat Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Four shoes peek out below a red curtain. The photo strip gives away who’s inside this Berlin photo booth at 03:17.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin photo booth with a closed red curtain, two pairs of shoes and four snapshots."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Four shoes peek out below a red curtain. The photo strip gives away who’s inside this Berlin photo booth at 03:17.</p><p>The front print is about 30 cm wide and 36 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Vier Schuhe schauen unter dem roten Vorhang hervor. Der Fotostreifen verrät, wer um 03:17 Uhr im Berliner Fotoautomaten sitzt.</p><p>Der Frontdruck ist etwa 30 cm breit und 36 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin photo booth with a closed red curtain, two pairs of shoes and four snapshots."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c01-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Fotoautomat Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-oberbaumbruecke-classic",
+    "name": "Berlin 03:17 Oberbaumbrücke Classic T-shirt",
+    "wixProductId": "ec55d27d-486d-4a0b-9081-ff5bfdd7d860",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c02-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Oberbaumbrücke Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "She cycles across Oberbaumbrücke in trainers. The red heels get a ride home in the basket.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Cyclist in a red dress crossing Oberbaumbrücke with her heels in the basket."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>She cycles across Oberbaumbrücke in trainers. The red heels get a ride home in the basket.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>In Turnschuhen radelt sie über die Oberbaumbrücke. Die roten Pumps fahren im Fahrradkorb mit.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Cyclist in a red dress crossing Oberbaumbrücke with her heels in the basket."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c02-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Oberbaumbrücke Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-wedding-bakery-classic",
+    "name": "Berlin 03:17 Wedding Bakery Classic T-shirt",
+    "wixProductId": "2b3008c3-264e-4892-b5fe-1417977d49cf",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c03-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Wedding Bakery Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "At a bakery window in Wedding, the first customer has already arrived. A sparrow watches the baker set down a tray of warm rolls.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Baker in a red apron offering a tray of rolls to a waiting sparrow."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>At a bakery window in Wedding, the first customer has already arrived. A sparrow watches the baker set down a tray of warm rolls.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Am Bäckereifenster im Wedding wartet schon der erste Gast. Ein Spatz schaut zu, wie der Bäcker ein Blech warmer Brötchen abstellt.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Baker in a red apron offering a tray of rolls to a waiting sparrow."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c03-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Wedding Bakery Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-berlin-fox-classic",
+    "name": "Berlin 03:17 Berlin Fox Classic T-shirt",
+    "wixProductId": "cbc9ed6e-42a3-4ce1-b5b4-eb02240c1e70",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c04-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Berlin Fox Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Somewhere in Berlin a red heel has gone missing. Under a street lamp, a fox trots home with it.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Fox carrying a red high heel across wet Berlin paving stones."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Somewhere in Berlin a red heel has gone missing. Under a street lamp, a fox trots home with it.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Irgendwo in Berlin fehlt ein roter Pumps. Im Licht einer Straßenlaterne trabt ein Fuchs damit nach Hause.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Fox carrying a red high heel across wet Berlin paving stones."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c04-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Berlin Fox Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-nachtfahrt-classic",
+    "name": "Berlin 03:17 Night Train Classic T-shirt",
+    "wixProductId": "59556728-586a-46e4-ab6c-8c54c9313ad9",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c05-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Night Train Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Through the rain on a yellow U-Bahn window, a musician sleeps with his cheek against a red instrument case.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c05-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Sleeping musician leaning against a red case inside a yellow Berlin U-Bahn train."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Through the rain on a yellow U-Bahn window, a musician sleeps with his cheek against a red instrument case.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Hinter der regennassen Scheibe der gelben U-Bahn schläft ein Musiker. Seine Wange ruht am roten Instrumentenkoffer.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c05-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Sleeping musician leaning against a red case inside a yellow Berlin U-Bahn train."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c05-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Night Train Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-spaeti-cat-classic",
+    "name": "Berlin 03:17 Späti Cat Classic T-shirt",
+    "wixProductId": "1201f1a4-56b1-45c5-b430-26084760aa91",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c06-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Späti Cat Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Two red drinks crates make a fine lookout. From the doorway of a Berlin Späti, a black and white cat watches the street.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c06-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Black and white cat sitting on two red crates in a Berlin corner shop doorway."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Two red drinks crates make a fine lookout. From the doorway of a Berlin Späti, a black and white cat watches the street.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei rote Getränkekisten sind der beste Platz am Eingang. Von dort aus behält der Späti-Kater die Straße im Blick.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c06-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Black and white cat sitting on two red crates in a Berlin corner shop doorway."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c06-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Späti Cat Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-landwehrkanal-classic",
+    "name": "Berlin 03:17 Landwehrkanal Classic T-shirt",
+    "wixProductId": "6c6ad1bd-7818-43b6-8eb4-aec1fa5dc038",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c07-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Landwehrkanal Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A red paper boat drifts along the Landwehrkanal. A swan bends down for a closer look.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c07-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "White swan and red paper boat on the Landwehrkanal at night."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A red paper boat drifts along the Landwehrkanal. A swan bends down for a closer look.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein rotes Papierschiff treibt auf dem Landwehrkanal. Ein Schwan beugt sich hinunter und schaut es sich genauer an.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c07-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "White swan and red paper boat on the Landwehrkanal at night."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c07-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Landwehrkanal Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-currywurst-for-two-classic",
+    "name": "Berlin 03:17 Currywurst for Two Classic T-shirt",
+    "wixProductId": "cb99a3d9-07c4-438a-a94b-2306bdfc89dd",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c08-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Currywurst for Two Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A yellow train passes overhead in Prenzlauer Berg. Down at the snack stand there’s one tray of currywurst and chips, with two forks.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c08-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Currywurst, chips and two forks beneath Berlin’s elevated U-Bahn."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A yellow train passes overhead in Prenzlauer Berg. Down at the snack stand there’s one tray of currywurst and chips, with two forks.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Oben fährt die gelbe U-Bahn durch Prenzlauer Berg. Unten am Imbiss gibt es eine Portion Currywurst mit Pommes und zwei Gabeln.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c08-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Currywurst, chips and two forks beneath Berlin’s elevated U-Bahn."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c08-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Currywurst for Two Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-dancing-on-vinyl-classic",
+    "name": "Berlin 03:17 Dancing on Vinyl Classic T-shirt",
+    "wixProductId": "ea6d1879-0641-44d5-9fae-ffb0ebfc81d8",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c09-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Dancing on Vinyl Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A turntable becomes a tiny Berlin club. Three dancers share the grooves of a red record under a golden mirror ball.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c09-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Three figures dancing on a red vinyl record under a golden mirror ball."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A turntable becomes a tiny Berlin club. Three dancers share the grooves of a red record under a golden mirror ball.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Plattenspieler wird zum Berliner Club im Kleinformat. Unter der goldenen Discokugel tanzen drei Menschen auf einer roten Schallplatte.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c09-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Three figures dancing on a red vinyl record under a golden mirror ball."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c09-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Dancing on Vinyl Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-0317-above-the-rooftops-classic",
+    "name": "Berlin 03:17 Above the Rooftops Classic T-shirt",
+    "wixProductId": "682074c3-2d2f-4b7d-8ac7-02059c77252d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "0317-c10-classic-black-garmentPreview.jpg",
+    "alt": "Berlin 03:17 Above the Rooftops Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "From a rooftop in Mitte, two people watch the lights of the Fernsehturm. A red umbrella keeps the rain off their bench.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "0317-c10-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two people under a red umbrella looking out at Berlin’s TV Tower."
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>From a rooftop in Mitte, two people watch the lights of the Fernsehturm. A red umbrella keeps the rain off their bench.</p><p>The front print is about 29 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Auf einer Dachterrasse in Mitte schauen zwei Menschen zum leuchtenden Fernsehturm. Ein roter Schirm schützt sie vor dem Regen.</p><p>Der Frontdruck ist etwa 29 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "0317-c10-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two people under a red umbrella looking out at Berlin’s TV Tower."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "0317-c10-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin 03:17 Above the Rooftops Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": []
+        }
+      }
+    }
   }
 ]
