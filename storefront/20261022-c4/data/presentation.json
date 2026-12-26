@@ -20339,7 +20339,6 @@
         "sha256": "e1c6295ac220ef8a430b6c038feabd0508898b83594e5f423a9163a50043c328"
       }
     ],
-    "apparelKind": "standalone-tee",
     "descriptionOverride": true,
     "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 14.9 × 24.9 cm in dark forest green with subtle warm accents. Plain back.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
     "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 14,9 × 24,9 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
@@ -29896,5 +29895,218 @@
       }
     ],
     "wixProductId": "39462762-3598-4449-b8f1-17b3fdee6f5b"
+  },
+  {
+    "place": "Berlin Everyday",
+    "id": "shirt-berlin-dresscode-premium",
+    "name": "Berlin Dresscode Premium T-shirt",
+    "wixProductId": "643f3920-443c-4b7c-8ca6-04369d172f96",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-b1-premium-black-garmentPreview.jpg",
+    "alt": "Black Premium T-shirt with the Berlin Dresscode five essentials print on the front",
+    "enabled": true,
+    "cardSummary": "Five all-black Berlin essentials on heavy black cotton, from midnight asphalt to summer.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Walk into any Berlin café, train or courtyard and you see the same colour palette all year round. This front print lays out the five everyday pieces (coat, boots, sunglasses, headphones and a black tote with a single yellow key tag) above the five Berlin seasons that all somehow call for black: Nacht, Asphalt, Club, Regen, Sommer.</p><p>Single-sided front print, about 24.8 × 33.0 cm. Crisp off-white linework with one yellow key-tag accent. Plain back.</p><p>Bella+Canvas 3001 in black. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Egal ob U-Bahn, Hinterhof oder Spätsommer: In Berlin bleibt die Farbpalette das ganze Jahr über erstaunlich konstant. Der Frontdruck zeigt die fünf Klassiker (Mantel, Boots, Sonnenbrille, Kopfhörer und schwarzer Beutel mit einem einzigen gelben Schlüsselanhänger) über den fünf Berliner Jahreszeiten: Nacht, Asphalt, Club, Regen, Sommer.</p><p>Einseitiger Frontdruck, etwa 24,8 × 33,0 cm. Klare cremeweiße Linien mit einem gelben Schlüsselanhänger als Akzent. Der Rücken bleibt frei.</p><p>Bella+Canvas 3001 in Schwarz. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-b1-premium-black-aiModelVisualization.jpg",
+        "alt": "Woman in the black Berlin Dresscode Premium T-shirt and black trousers, front view, in the courtyard doorway of an old Berlin apartment house",
+        "sha256": "61e471e13df03cdc0b271171bb9ef09051e9f86daa3bbfd1c6cbf8ffb30676e0",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-b1-premium-shared-designDetail.jpg",
+        "alt": "Close-up of the Berlin Dresscode print showing coat, boots, sunglasses, headphones and tote bag on black cotton",
+        "sha256": "50669e5ad779b53bd2f1352a58169521e224b845daa2a686fcac10ae4d14ffa1"
+      }
+    ],
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-b1-premium-black-aiModelVisualization.jpg",
+          "alt": "Woman in the black Berlin Dresscode Premium T-shirt and black trousers, front view, in the courtyard doorway of an old Berlin apartment house",
+          "sha256": "61e471e13df03cdc0b271171bb9ef09051e9f86daa3bbfd1c6cbf8ffb30676e0",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-b1-premium-black-garmentPreview.jpg",
+            "alt": "Black Premium T-shirt with the Berlin Dresscode five essentials print on the front",
+            "sha256": "efe74bfe2435ce6aa72b3d384ac94668622a02b02857f85f1b3a1fd2e9b802fe"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-b1-premium-shared-designDetail.jpg",
+              "alt": "Close-up of the Berlin Dresscode print showing coat, boots, sunglasses, headphones and tote bag on black cotton",
+              "sha256": "50669e5ad779b53bd2f1352a58169521e224b845daa2a686fcac10ae4d14ffa1"
+            }
+          ],
+          "cardPhoto": "bc-b1-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bc-b1-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin S-Bahn Viaduct",
+    "id": "shirt-nachtfahrt-berlin-premium",
+    "name": "Nachtfahrt Berlin Premium T-shirt",
+    "wixProductId": "bf12c084-7402-4e7b-89c4-aedc9e0661d3",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · BACK PRINT",
+    "image": "bc-b3-premium-black-garmentPreview.jpg",
+    "alt": "Black Premium T-shirt with the Nachtfahrt Berlin cyclist and S-Bahn arch print on the back",
+    "enabled": true,
+    "cardSummary": "Riding home after midnight under a riveted Berlin S-Bahn arch. Single-sided back print.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "apparelKind": "standalone-tee",
+    "backPrint": true,
+    "descriptionOverride": true,
+    "description": "<p>Anyone who cycles in Berlin knows the quiet stretch home after midnight: riveted iron S-Bahn viaducts, wet cobblestones and a single yellow headlight cutting across the road. Crisp screenprint-style linework on the back of the T-shirt, leaving the front clean and minimal.</p><p>Single-sided back print, about 20.0 × 32.6 cm. Off-white woodcut linework with a warm amber headlight beam. Plain front.</p><p>Bella+Canvas 3001 in black. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wer in Berlin Fahrrad fährt, kennt genau diesen Moment auf dem Heimweg: genietete S-Bahn-Brücken, nasses Kopfsteinpflaster und der gelbe Lichtkegel auf der Straße. Scharfer Rückendruck auf schwarzer Baumwolle, die Vorderseite bleibt ganz ruhig.</p><p>Einseitiger Rückendruck, etwa 20,0 × 32,6 cm. Cremeweißer Holzschnittstil mit warmgelbem Lichtkegel. Die Vorderseite bleibt frei.</p><p>Bella+Canvas 3001 in Schwarz. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-b3-premium-black-aiModelVisualization.jpg",
+        "alt": "Man seen from behind in the black Nachtfahrt Berlin Premium T-shirt, under a Berlin railway viaduct at dusk with a bicycle at the brick wall",
+        "sha256": "cd5c992f95ab84a86b5ef63f2e72ed2dbd905c942f0891cc4e120d4ce5fd9e76",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-b3-premium-shared-designDetail.jpg",
+        "alt": "Close-up of the Nachtfahrt Berlin cyclist under an S-Bahn arch illustration on black cotton",
+        "sha256": "4202ea7dc462ab737d8fb15afe31f68071d9d97f95e00ecc1e49821bc9292303"
+      }
+    ],
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-b3-premium-black-aiModelVisualization.jpg",
+          "alt": "Man seen from behind in the black Nachtfahrt Berlin Premium T-shirt, under a Berlin railway viaduct at dusk with a bicycle at the brick wall",
+          "sha256": "cd5c992f95ab84a86b5ef63f2e72ed2dbd905c942f0891cc4e120d4ce5fd9e76",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-b3-premium-black-garmentPreview.jpg",
+            "alt": "Black Premium T-shirt with the Nachtfahrt Berlin cyclist and S-Bahn arch print on the back",
+            "sha256": "23e2da0964b4dbb7f8d4e6834b521d2ef2ae81a10eb6f9a5559685032a323c00"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-b3-premium-shared-designDetail.jpg",
+              "alt": "Close-up of the Nachtfahrt Berlin cyclist under an S-Bahn arch illustration on black cotton",
+              "sha256": "4202ea7dc462ab737d8fb15afe31f68071d9d97f95e00ecc1e49821bc9292303"
+            }
+          ],
+          "cardPhoto": "bc-b3-premium-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bc-b3-premium-black-aiModelVisualization.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
+  },
+  {
+    "place": "Berlin Altbau",
+    "id": "shirt-5-og-ohne-aufzug-classic",
+    "name": "5. OG Ohne Aufzug Classic T-shirt",
+    "wixProductId": "dea449c4-4146-43c7-ac82-2a9660596ac0",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bc-c1-classic-natural-garmentPreview.jpg",
+    "alt": "Natural Classic T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
+    "enabled": true,
+    "cardSummary": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "descriptionOverride": true,
+    "description": "<p>You fall in love with the high ceilings and the wooden floors, and only on moving day do you count the stairs to the fifth floor. Illustrated as a spiralling classic Berlin Altbau staircase with a tote of groceries halfway up, printed cleanly on warm natural cotton. An easy gift for anyone who just moved into a Berlin flat.</p><p>Single-sided front print, about 14.9 × 24.9 cm in dark forest green with subtle warm accents. Plain back.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Man verliebt sich in die hohen Decken und Dielen und zählt die Stufen in den fünften Stock erst beim Einzug oder mit der vollen Einkaufstasche. Klassisches Berliner Altbau-Treppenhaus auf warmer Naturbaumwolle, ein sicheres Einzugsgeschenk für alle, die oben wohnen.</p><p>Einseitiger Frontdruck, etwa 14,9 × 24,9 cm in dunklem Waldgrün mit warmen Akzenten. Der Rücken bleibt frei.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "gallery": [
+      {
+        "kind": "aiModelVisualization",
+        "image": "bc-c1-classic-natural-aiModelVisualization.jpg",
+        "alt": "Man in the natural 5. OG Ohne Aufzug Classic T-shirt, front view, on the landing of an old Berlin staircase by a tall window",
+        "sha256": "0a02a52637a5557b981a9dc0cf02eed72b9a9bff5440f887e2728a00bbd6be7a",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      },
+      {
+        "kind": "designDetail",
+        "image": "bc-c1-classic-shared-designDetail.jpg",
+        "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
+        "sha256": "9304a12a3a964912089511d9cde005002c8709e8ba7124a5d4f2e13809afc13d"
+      }
+    ],
+    "apparelMedia": {
+      "version": 1,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "kind": "aiModelVisualization",
+          "image": "bc-c1-classic-natural-aiModelVisualization.jpg",
+          "alt": "Man in the natural 5. OG Ohne Aufzug Classic T-shirt, front view, on the landing of an old Berlin staircase by a tall window",
+          "sha256": "0a02a52637a5557b981a9dc0cf02eed72b9a9bff5440f887e2728a00bbd6be7a",
+          "modelColor": "Natural",
+          "modelColorDe": "Natur"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "kind": "garmentPreview",
+            "image": "bc-c1-classic-natural-garmentPreview.jpg",
+            "alt": "Natural Classic T-shirt with the 5. OG Ohne Aufzug Altbau staircase illustration on the front",
+            "sha256": "736dbf06645f09e1e8910f94935fe326f959bd9090ed330bed4ff767d68244ab"
+          },
+          "gallery": [
+            {
+              "kind": "designDetail",
+              "image": "bc-c1-classic-shared-designDetail.jpg",
+              "alt": "Close-up of the 5. OG Ohne Aufzug Berlin Altbau staircase illustration on natural cotton",
+              "sha256": "9304a12a3a964912089511d9cde005002c8709e8ba7124a5d4f2e13809afc13d"
+            }
+          ],
+          "cardPhoto": "bc-c1-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "bc-c1-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      },
+      "providerFirst": true
+    }
   }
 ]
