@@ -1025,7 +1025,7 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
   }
   opener.addEventListener('click', () => open());
   $('bigclose').addEventListener('click', () => { shut(); back(); });
-  $('biggo').addEventListener('click', () => { shut(); toBuy(); });
+  $('biggo').addEventListener('click', () => { track('postergo'); shut(); toBuy(); });
   $('bigmove').addEventListener('click', () => { shut(); armed = true; host.setAttribute('data-ys-move', ''); hint.textContent = t.moveHint; hint.hidden = false; back(); showSheet(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) { shut(); back(); } });   // the dialog has no padding, so only a tap on the backdrop reaches it
   // A finger or wheel on the dialog or its backdrop must not move the page; only the photo list may scroll, when it is longer than its box.
@@ -1033,6 +1033,68 @@ function wireAdLook(host, state, {$, german, track, showSheet}) {
   dialog.addEventListener('touchmove', still, {passive: false}); dialog.addEventListener('wheel', still, {passive: false});
   dialog.addEventListener('close', () => { if (release()) back(); });   // Escape or the phone's back gesture; the buttons above have already released
   return {open, paint, disarm, shut, armed: () => armed};
+}
+
+// GMX / WEB.DE, plain 1928 only. A view is independent of the way down the page.
+// Use the main priced cart button as the same landmark on phones and desktops.
+// The introductory prices and the separate quick-add under the print do not qualify.
+function watchAdBuy(host, state, api) {
+  const button = host.querySelector('.buy-box [data-ys-add]');
+  if (!button || api.buyVisibleSeen || typeof IntersectionObserver !== 'function') return;
+  const root = host.getRootNode(), dialog = host.querySelector('[data-ys="big"]');
+  let timer, since = null, inView = false, disposed = false;
+  function visible() {
+    if (!state.lat || button.disabled || dialog?.open || document.hidden) return false;
+    if (button.checkVisibility?.({opacityProperty: true, visibilityProperty: true}) === false) return false;
+    const r = button.getBoundingClientRect(), viewport = globalThis.visualViewport;
+    const left = viewport?.offsetLeft || 0, top = viewport?.offsetTop || 0;
+    const w = Math.min(r.right, left + (viewport?.width || innerWidth)) - Math.max(r.left, left);
+    const h = Math.min(r.bottom, top + (viewport?.height || innerHeight)) - Math.max(r.top, top);
+    if (!(w > 0 && h > 0 && w * h >= 0.75 * r.width * r.height)) return false;
+    // IntersectionObserver alone misses the pinned print, a dialog and Wix's consent bar.
+    const x = r.left + r.width / 2;
+    return [0.25, 0.5, 0.75].every(f => {
+      const y = r.top + r.height * f;
+      return (!root.host || document.elementFromPoint(x, y) === root.host) &&
+        button.contains(root.elementFromPoint(x, y));
+    });
+  }
+  function stop() {
+    disposed = true;
+    clearTimeout(timer);
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', check);
+  }
+  function check() {
+    clearTimeout(timer);
+    if (disposed) return;
+    if (!button.isConnected || api.buyVisibleSeen) return stop();
+    if (!inView || document.hidden) { since = null; return; }
+    const now = performance.now();
+    if (!visible()) since = null;
+    else if (since === null) since = now;
+    else if (now - since >= 1000) {
+      stop();
+      api.buyVisibleSeen = true;
+      api.track?.('buyvisible');
+      return;
+    }
+    // A covering layer can move without changing the intersection. Sample only
+    // while the actual button intersects, and stop entirely after the first view.
+    timer = setTimeout(check, since === null ? 400 : 125);
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (disposed) return;
+    for (const entry of entries) {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.75;
+      if (!inView) since = null;
+    }
+    document.removeEventListener('visibilitychange', check);
+    if (inView) document.addEventListener('visibilitychange', check);
+    check();
+  }, {threshold: [0, 0.75, 1]});
+  api.buyCleanup = stop;
+  observer.observe(button);
 }
 
 // Yusuf, 25 Oct 2026: only 4 of the first 174 previews got past the old "I can see the 1928 photo" checkbox, which kept the add button grey two
@@ -1185,6 +1247,7 @@ export function flowScrollToPoster(host, $) {
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
   api.copyRow?.dispose(); api.copyRow = null;   // a remount on the same host must not leave the old row's click handler behind
+  api.buyCleanup?.(); api.buyCleanup = null;
   const bigWasOpen = api.lookShut?.() === true; api.lookShut = null;   // ad visitors: a redraw while the large view is up takes its dialog away; it is opened again at the end
   api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
   api.homesCleanup?.();
@@ -2096,6 +2159,7 @@ export function mountConfigurator(host, state, api) {
   }
   if (state.lat) showPoint(false);
   if (bigWasOpen && host.getClientRects().length) look?.open(true);
+  if (ad) watchAdBuy(host, state, api);
   refreshButton();
   // After a handed-over address the poster scrolls into view once; the storefront may re-render (and remount) meanwhile, so retry on the live node.
   function scrollSheetSoon() {

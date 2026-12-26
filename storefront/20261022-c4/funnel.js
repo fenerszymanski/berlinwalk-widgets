@@ -75,9 +75,11 @@ const AD_SOURCES = new Set(['meta', 'facebook', 'instagram', 'newsletter', 'what
 // like every step; the typed text never leaves this module (the body is the path only).
 const AD_STEPS = new Set(['add', 'option', 'size-guide', 'checkout', 'search', 'pick']);
 // 24 Dec 2026, the address-first first screen of the GMX / WEB.DE ad: for utm_source=uim only, preview, mailsend and addtap are read next to the ad as well, and the steps focus (address
-// box touched or typed into), example, zoom (large photos) and zoommail (email form opened there) exist at all. Every other source is counted exactly as before.
-const UIM_AD_STEPS = new Set(['focus', 'example', 'preview', 'mailsend', 'addtap', 'zoom', 'zoommail']);
-const UIM_ONLY_STEPS = new Set(['focus', 'example', 'zoom', 'zoommail']);
+// box touched or typed into), example, zoom (large photos) and zoommail (email form opened there) exist at all.
+// 26 Dec 2026: postergo = the large preview's poster action. buyvisible = the priced buy action in view for one second, by any route.
+// Both are anonymous counts only. No extra journey events or pixels.
+const UIM_AD_STEPS = new Set(['focus', 'example', 'preview', 'mailsend', 'addtap', 'zoom', 'zoommail', 'postergo', 'buyvisible']);
+const UIM_ONLY_STEPS = new Set(['focus', 'example', 'zoom', 'zoommail', 'postergo', 'buyvisible']);
 // Same-document aggregate mirrors for the three Berlin Tree ads only.
 // The editor cannot supply a tag or any free-form segment.
 const TREE_AD_TAGS = new Set(['tree-de-v6-jahr','tree-de-v6-karte','tree-de-v6-ort']);
