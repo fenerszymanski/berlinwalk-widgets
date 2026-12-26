@@ -38,7 +38,7 @@
   })();
   const base = new URL('.', script.src);
   // The visitor's own place on a store page (26 Dec 2026, page-place.js): kept when Wix builds the element a second time, and given back after Back on a list.
-  import(new URL('page-place.js?v=mobile-20261226-v1',base).href).then(m=>{window.__bwPlace=m.pagePlace(window);}).catch(()=>{});
+  import(new URL('page-place.js?v=mobile-20261226-v2',base).href).then(m=>{window.__bwPlace=m.pagePlace(window);}).catch(()=>{});
   const CHANNEL = 'wob:shop-cart:v1';
   const LINE_ID='958159e0-f5ce-4614-822f-b8615c664a45';
   const linePath=()=>/^\/(?:de\/)?product-page\/my-line\/?$/.test(location.pathname);

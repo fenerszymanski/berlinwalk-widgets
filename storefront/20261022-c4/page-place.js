@@ -2,7 +2,8 @@
 // 1. Wix builds the bw-storefront element a second time 1.7 to 5 s after a page opened. The old element leaves, the new one is empty for a
 //    moment, the document gets short and the browser jumps up (measured: a visitor at 900 stood at 265).
 // 2. Back from a product to a list opened the list at the top: the list is a new document, still short when the browser tries to restore,
-//    and Wix loads that document a second time.
+//    and Wix loads that document a second time (Chromium, 0.2 s after Back: this file may not have run in the first one).
+// 3. Safari on the iPhone shows the list it kept in memory, at the top: the same document again, only pageshow tells (measured in real Safari).
 // A spare box in body keeps the document as long as it was (as ysKeep does while somebody types), the new element gets the page that was
 // drawn, and on Back the list is put where it was left. A visitor who scrolls meanwhile is never moved. Nothing leaves the browser: the
 // place of a list (scroll position, card, loaded rows, and the one list last left, as drawn) stays in this tab's session storage, under a
@@ -13,7 +14,6 @@ const OWN_WIDGET = '[data-ml-frame],[data-gift-frame],[data-tree-host]';   // a 
 const INPUTS = ['touchstart', 'wheel', 'keydown', 'mousedown'];
 const PICTURE = 'wob-list-drawn';
 const AT = 'wob-list-at:';
-const AGAIN = 'wob-list-back';
 
 export function pagePlace(win) {
   const doc = win.document, history = win.history, location = win.location;
@@ -152,32 +152,28 @@ export function pagePlace(win) {
     const element = host();
     if (!swap && element && !stands(element)) win.setTimeout(drop, 3000); else drop();
   };
-  // Which list place belongs to this history entry. A fresh visit or a normal link has none: its new entry carries no key and was not reached by Back.
-  const wanted = () => {
+  // Which list place belongs to this history entry. A fresh visit or a normal link has none: its new entry carries no key, and the place this
+  // list was last left at is forgotten there, so a reload of that visit finds nothing either. Everything else (Back, the second load Wix makes
+  // of it, a reload, a page kept in memory) goes on where the list was left, also on the German pages, where the entry loses its key.
+  const wanted = kept => {
     const id = history.state?.wobList;
     if (id) return id;
-    let again = null; try {again = JSON.parse(storage.getItem(AGAIN));} catch {}
-    const arrived = navigationType();
-    if (arrived === 'back_forward') {
-      const last = storage.getItem(AT + address());
-      if (last) storage.setItem(AGAIN, JSON.stringify({id: last, path: address(), at: now()}));
-      return last;
-    }
-    // Wix loads the page it went back to a second time.
-    return arrived === 'reload' && again?.path === address() && now() - again.at < 20000 ? again.id : '';
+    if (!kept && !['back_forward', 'reload'].includes(navigationType())) {storage.removeItem(AT + address()); return '';}
+    return storage.getItem(AT + address());
   };
   // popped = a Back or Forward inside one document: the page then still stands at the place of the view being left.
-  const restore = popped => {
+  // kept = the browser shows this very document again from memory: the list is drawn as it was, only the place is gone.
+  const restore = (popped, kept) => {
     stop();
     if (!storage || !listPage()) return;
-    let id = ''; try {id = wanted();} catch {}
+    let id = ''; try {id = wanted(kept === true);} catch {}
     if (!id) return;
     let record = null; try {record = JSON.parse(storage.getItem(keyOf(id)));} catch {}
     if (!record || !(record.y > 40) || now() - record.at > 86400000) return;
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     let picture = null; try {picture = JSON.parse(storage.getItem(PICTURE));} catch {}
     const html = picture && picture.key === keyOf(id) && now() - picture.at < 1800000 ? picture.html : '';
-    back = {record, html, popped: popped === true, path: address(), since: now(), applied: null, set: null, still: 0};
+    back = {record, html, popped: popped === true, path: address(), since: now(), applied: kept === true ? host() : null, set: null, still: 0};
     const mine = back;
     for (const type of INPUTS) win.addEventListener(type, stop, {capture: true, passive: true});
     hold(record.height);
@@ -216,6 +212,7 @@ export function pagePlace(win) {
     if (swap) swap.typed = field.value;
   }, true);
   win.addEventListener('pagehide', save);
+  win.addEventListener('pageshow', event => {if (event.persisted) restore(true, true);});
   win.addEventListener('popstate', event => {if (event.state?.wobList) restore(true);});   // inside one document (a tab or filter step); the element has drawn its new list by now
   note();
   restore();
