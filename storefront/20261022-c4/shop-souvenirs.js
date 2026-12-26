@@ -15,6 +15,8 @@ const money=(cents,de,digits=2)=>new Intl.NumberFormat(de?'de-DE':'en-IE',{style
 // A mug that is not on this list shows its catalogue picture and gets no turn button (a mug without one is better than one that looks broken).
 const TURNING=['mug-kotti','mug-mauerpark','mug-wannsee','mug-gaerten-der-welt','mug-brandenburg-gate','mug-tiergarten','mug-berlin-city-ubahn','mug-berlin-city-sbahn','mug-berlin-bei-nacht','mug-berliner-wochenmarkt','mug-landwehrkanal','mug-berlin-1928-heute','mug-berliner-tueren',
  'mug-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-wittenbergplatz','mug-zurueckbleiben-kleistpark','mug-tempelhofer-feld-gegenwind'];
+// Two complementary sides and one flat preview from each approved print.
+const NEIGHBOURS=new Set(["mug-berlin-zu-verschenken-cat","mug-berlin-spaeti-fox","mug-berlin-balcony-neighbours","mug-berlin-fotoautomat-raccoon","mug-berlin-m10-pigeon","mug-berlin-canal-swans","mug-berlin-schrippe-sparrow","mug-berlin-teufelssee-picnic","mug-berlin-cherry-blossom-birds","mug-berlin-juten-morjen-bear"]);
 const CUT=new Set(TURNING);
 // Big letters go round these three: the front shows the whole word, so they stand with the front to the visitor.
 const FRONT=new Set(['mug-kotti','mug-berlin-city-sbahn','mug-berlin-city-ubahn']);
@@ -145,18 +147,19 @@ const TEXT={
 // The questions. Which mugs may go in the dishwasher and whether the calendar is still sold come from the catalogue.
 const joined=(list,and)=>list.length<2?list.join(''):list.slice(0,-1).join(', ')+' '+and+' '+list.at(-1);
 function questions(de,view,find){
+ const marked=[...NEIGHBOURS].some(id=>find(id));
  const safe=[...SAFE].map(find).filter(Boolean).map(p=>shortName(view(p).name).split('. '));
  const series=safe.find(n=>n.length>1)?.[0],stations=safe.filter(n=>n.length>1).map(n=>n[1]),others=safe.filter(n=>n.length<2).map(n=>n[0]);
  const mug=joined([...(stations.length?[de?`die Tassen „${series}“ für ${joined(stations,'und')}`:`the ${series} mugs for ${joined(stations,'and')}`]:[]),...others.map(n=>de?`die Tasse ${n}`:`the ${n} mug`)],de?'und':'and');
  const who=mug.charAt(0).toUpperCase()+mug.slice(1),calendar=calendarDay()<CALENDAR_UNTIL&&find(WALL_CALENDAR),fee=money(MUG_EU_CENTS,de);
  return de?[
-  ...(safe.length?[['Welche Tassen dürfen in die Spülmaschine?',`${who} ${safe.length>1?'sind':'ist'} für Spülmaschine und Mikrowelle geeignet. Die anderen Tassen spülst du bitte von Hand.`]]:[]),
+  ...(marked?[['Welche Tassen dürfen in die Spülmaschine?', 'Unter den geeigneten Tassen steht „Für Spülmaschine und Mikrowelle geeignet“. Alle anderen Tassen spülst du bitte von Hand.']]:safe.length?[['Welche Tassen dürfen in die Spülmaschine?',`${who} ${safe.length>1?'sind':'ist'} für Spülmaschine und Mikrowelle geeignet. Die anderen Tassen spülst du bitte von Hand.`]]:[]),
   ['Wie groß sind Tassen und Beutel?','Jede Tasse fasst 325 ml. Jeder Stoffbeutel misst 38 × 42 cm, hat 67 cm lange Henkel und fasst etwa 10 Liter.'],
   ['Was kostet der Versand?',`Tassen gehen kostenlos nach Deutschland und in die USA. In die übrige EU kostet es ${fee} pro Bestellung, egal wie viele Tassen du nimmst. Stoffbeutel gehen kostenlos nach Deutschland, in die EU und in die USA.${calendar?' Den Kalender versende ich kostenlos nach Deutschland, in die EU und in die USA.':''}`],
   ['Wann kommt es an?','Alles entsteht erst nach deiner Bestellung. In Deutschland sind Tassen samt Herstellung in etwa 4 bis 6 Werktagen da, Stoffbeutel in 5 bis 10. In anderen Ländern kann es länger dauern. Auf der Produktseite siehst du deine Daten vor dem Bezahlen.'],
   ['Kann ich es zurückschicken?','Ja. Als Verbraucher hast du ab Erhalt 14 Tage Widerrufsrecht, auch bei Stücken, die erst für deine Bestellung gedruckt werden. Wenn du es dir einfach anders überlegst, zahlst du die Rücksendung. Kommt es beschädigt oder fehlerhaft an, schützt dich das EU-Verbraucherrecht.']
  ]:[
-  ...(safe.length?[['Which mugs can go in the dishwasher?',`${who} ${safe.length>1?'are':'is'} dishwasher and microwave safe. Please wash the other mugs by hand.`]]:[]),
+  ...(marked?[['Which mugs can go in the dishwasher?', 'Look for “Dishwasher and microwave safe” under the mug on the shelf. Please wash the other mugs by hand.']]:safe.length?[['Which mugs can go in the dishwasher?',`${who} ${safe.length>1?'are':'is'} dishwasher and microwave safe. Please wash the other mugs by hand.`]]:[]),
   ['How big are the mugs and the bags?','Each mug holds 325 ml. Each tote bag measures 38 × 42 cm, has handles 67 cm long and holds about 10 litres.'],
   ['What does shipping cost?',`Mugs ship free to Germany and the US. To other EU countries it is ${fee} per order, however many mugs you take. Tote bags ship free to Germany, the EU and the US.${calendar?' The calendar ships free to Germany, the EU and the US.':''}`],
   ['When will it arrive?','Everything is made after you order. With production included, Germany gets mugs in an estimated 4 to 6 working days and tote bags in 5 to 10. Other countries can take longer. The product page shows your own dates before you pay.'],
@@ -186,12 +189,14 @@ function toteAlt(k,p,black){
 // In the window a bag hangs with its loops drawn up short (files win-*), so the bag itself can be large.
 function still(k,p,{eager=false,alt,black=false,inWindow=false,sizes}={}){
  const id=p.id,words=alt??(id.startsWith('tote-')?toteAlt(k,p,black):altOf(k,p));
+ if(NEIGHBOURS.has(id))return k.photo(DIR+id+'.webp',{w:650,h:650,alt:words,eager,cls:'pair'});
  if(CUT.has(id))return k.photo(DIR+id+(FRONT.has(id)?'-front':'')+'.webp',{w:376,h:330,alt:words,eager});
  if(BAG_CUT.has(id))return k.photo(DIR+(inWindow?'win-':'')+id+(black?'-black':'')+'.webp',{w:255,h:inWindow?344:480,alt:words,eager});
  return k.pic(p,{alt:words,eager,cls:'so-raw',sizes});
 }
 // The sides of a mug, in the order a hand turns it: handle left, front, handle right, then the whole print laid flat.
 function views(k,p){
+ if(NEIGHBOURS.has(p.id))return ['','-right','-print'].map((x,i)=>({src:k.asset('assets/'+DIR+p.id+x+'.webp'),kind:i===2?'flat':'pair',flat:i===2}));
  return TURNING.includes(p.id)?(FRONT.has(p.id)?['-front','-right','','-print']:['','-front','-right','-print']).map((x,i)=>({src:k.asset('assets/'+DIR+p.id+x+'.webp'),kind:i===3?'flat':'',flat:i===3})):[];
 }
 const turnLabel=(t,list,i)=>i===list.length-1?t.rollUp:list[i+1].flat?t.unroll:t.turn;
@@ -203,7 +208,7 @@ function mug(k,p,i){
  const now=list[at],picture=at&&now?`<img class="${now.kind?'so-'+now.kind:''}" src="${esc(now.src)}" width="376" height="330" alt="${esc(t.view(name,at+1,list.length))}" loading="lazy" decoding="async">`:still(k,p,{sizes:'(max-width:740px) 46vw, 190px'});
  return `<li class="so-mug" data-so-mug="${esc(p.id)}"><a class="so-stand" href="${k.url(p)}" data-sh-go="mug" tabindex="-1" aria-hidden="true">${picture}</a><div class="so-ledge"></div>
   <a class="so-tag so-c${i%3}" href="${k.url(p)}" data-sh-go="mug-tag"><span class="so-name">${tagName(k,p)}</span><b class="so-price">${k.price(p)}</b>${k.ship(p)}</a>
-  ${t.note[p.id]?`<p class="so-note">${esc(t.note[p.id])}</p>`:''}${SAFE.has(p.id)?`<p class="so-safe">${esc(t.safe)}</p>`:''}
+  ${t.note[p.id]?`<p class="so-note">${esc(t.note[p.id])}</p>`:''}${(SAFE.has(p.id)||NEIGHBOURS.has(p.id))?`<p class="so-safe">${esc(t.safe)}</p>`:''}
   ${list.length>1?`<div class="so-turnrow"><button type="button" class="so-turn" data-so-turn="${esc(p.id)}" aria-label="${esc(turnLabel(t,list,at)+': '+t.view(name,at+1,list.length))}">${TURN_ICON}<span>${esc(turnLabel(t,list,at))}</span></button><span class="so-dots" role="img" aria-label="${esc(t.side(at+1,list.length))}">${list.map((v,n)=>`<i${n===at?' class="on"':''}></i>`).join('')}</span></div>`:''}
  </li>`;
 }
@@ -352,6 +357,7 @@ const css=`
 .sh-souvenirs .so-mug{display:flex;flex-direction:column;align-items:center;width:clamp(140px,40vw,200px);text-align:center}
 .sh-souvenirs .so-stand{display:block;width:100%;box-sizing:border-box;padding:10px 5px 0}
 .sh-souvenirs .so-stand img{width:100%;height:auto;aspect-ratio:376/330;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 3px rgba(80,55,20,.3))}
+.sh-souvenirs .so-stand img.pair,.sh-souvenirs .so-stand img.so-pair{object-fit:contain;object-position:50% 50%;filter:brightness(1.055);mix-blend-mode:multiply}
 .sh-souvenirs .so-stand img.so-raw{object-fit:cover;object-position:50% 50%;filter:brightness(1.1);mix-blend-mode:multiply}
 .sh-souvenirs .so-stand img.so-flat{box-sizing:border-box;padding:5px;object-position:50% 50%;background:#fff;box-shadow:0 4px 9px rgba(80,55,20,.3);filter:none;transform:rotate(-1deg) scale(.97)}
 .sh-souvenirs .so-mug .so-ledge,.sh-souvenirs .so-set .so-ledge{align-self:stretch;height:11px;margin-top:-1px;background:linear-gradient(#fffefa 0 30%,#d8d2bf 36%,#aba48f);box-shadow:0 9px 12px rgba(110,80,30,.28)}

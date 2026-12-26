@@ -3,10 +3,10 @@ import {qualityOf,designKey,displayName,designName,designCards,designMembers,des
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=dash-cleanup-20261225-v1';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
-import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=udl-digital-20261226-v1';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=neighbours-20261226-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=shops-20261226-v1';
-import {searchCorrection} from './search-fuzzy.js?v=udl-digital-20261226-v1';
-import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=udl-digital-20261226-v1';
+import {searchCorrection} from './search-fuzzy.js?v=neighbours-20261226-v1';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=neighbours-20261226-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -57,7 +57,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js'},SHOP_KEY='?v=shops-20261226-v1',SHOP_NEWER={'shop-clothing.js':'?v=shops-20261226-v2'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js'},SHOP_KEY='?v=shops-20261226-v1',SHOP_NEWER={'shop-souvenirs.js':'?v=neighbours-20261226-v1','shop-clothing.js':'?v=shops-20261226-v2'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -89,7 +89,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'udl-digital-20261226-v1':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'neighbours-20261226-v1':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
