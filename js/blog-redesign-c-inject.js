@@ -35,14 +35,17 @@
   var CHRISTMAS_OFFER_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
   var XMAS_PRODUCTS_UNTIL = Date.parse('2026-12-15T23:59:59+01:00');
   // Winter (Yusuf, 12 Dec 2026: "Evet, çevir"): the tour card got 0 clicks in 14 days and the walk runs on weekends only, so history
-  // and route posts show the First-Day plan until this date; after it the tour band and booking card come back by themselves.
+  // and route posts show no tour until this date; after it the tour band and booking card come back by themselves.
   var TOUR_OFFER_BACK_FROM = Date.parse('2027-03-01T00:00:00+01:00');
   // Readers in Germany (Yusuf, 22 Dec 2026: "Evet hepsini yap ve yayına al", after the audit of 591 posts): 28 % of blog readers sit in
   // Germany and saw an arrival plan. They now see the store product that shows the subject of the post (blog-index/local-offers.json,
   // cards + post slug -> card); a post that is not listed there shows the weekly letter form instead of a card, and no closing band.
-  // Everyone else keeps the First-Day plan. Club posts lead to the Berghain Bouncer game for every reader. The country is the browser's
+  // Everyone else sees no card and no band there (NONE, below). Club posts lead to the Berghain Bouncer game for every reader. The country is the browser's
   // time zone, read in the page and sent nowhere. Read the numbers with scripts/blog-offer-report.mjs (ids de-* and bouncer).
   var LETTER = 'de-letter';
+  // 26 Dec 2026 (Yusuf: "İlk Gün planı kutusunu da kaldıralım", "O da hiç satmadı"): the First-Day plan card and band left every post and
+  // nothing takes their place. The plan itself stays on sale; its entry stays in OFFERS, unused, for a quick way back.
+  var NONE = 'none';
   var OFFERS = {
     bouncer: { kicker: 'THE BERGHAIN BOUNCER · ONLINE GAME', title: 'Would you get past the door tonight?', text: 'Pick your outfit, answer the bouncer and see if you get in. It takes about two minutes on your phone.', cta: 'Face the bouncer', href: '/games/berghain-bouncer', image: BASE + 'berlin-bouncer/assets/optimized/berghain_exterior.webp', alt: 'The entrance of a Berlin techno club in the game at night' },
     'club-night': { kicker: 'CLUB NIGHT RESCUE PLAN · €4.99', title: 'Turned away at the door? Have tonight’s Plan B ready.', text: 'Seven Berlin club doors, what to bring, the station exit for each, and a Plan B for tonight if the door says no.', cta: 'See the plan', href: 'https://app.berlinwalk.com/products/club-night-rescue-plan', image: OFFER_IMAGES + 'club-night-dj-controller_AdobeStock_519006631.webp', alt: 'A DJ mixer glowing blue and orange in a dark club' },
@@ -774,7 +777,7 @@
   // Slug and title words win over the category, because they name the reader's real intent: a club post filed under
   // Tourist Tips wants the club plan, a Wall post in any category wants the Wall walk. Christmas words count until 24 Dec.
   // 12 Dec 2026 (Yusuf: "Evet, çıkar", after the 27 Nov - 10 Dec read): the store offers (street-1928, sprueche, posters) and the club
-  // plan left the blog; those posts now show the First-Day plan, the one offer for visitors. Wall posts keep the Wall walk, Christmas
+  // plan left the blog; those posts show no offer (the First-Day plan stood there until 26 Dec). Wall posts keep the Wall walk, Christmas
   // offers run out on their own dates, the baby post keeps its band. The unused entries stay in OFFERS for a quick way back.
   function offerIdFor(post, slugValue) {
     // Slug and title only: the topic label of every food post says "Food & Nightlife", which is not a club post.
@@ -784,25 +787,25 @@
     if (/berlin[- ]wall|\bthe[- ]wall\b|\bwall[- ](?:trace|remains|trail|memorial|map|museum|in[- ]mitte)|mauerweg|\bmauer\b|death[- ]strip|checkpoint|east[- ]side[- ]gallery|east[- ]vs\.?[- ]west|divided/.test(words)) return 'wall-audio';
     if (!/football|hertha|stadium|matchday|bundesliga|basketball|sports[- ]club/.test(words) && /\bclubs?\b|clubbing|clubkultur|berghain|kitkat|techno|\brave\b|tresor|sisyphos|nightlife|dress[- ]codes?|bouncer/.test(words)) return 'bouncer';
     if (Date.now() <= CHRISTMAS_OFFER_UNTIL && /christmas|\badvent\b|xmas|weihnacht|gl(?:ü|ue)hwein|\bgifts?\b|souvenirs?/.test(words)) return 'gifts';
-    if (category === 'living-in-berlin' || category === 'german-language') return 'first-day';
-    if (category === 'tourist-tips' && topic === 'food-nightlife') return 'first-day';
-    if (category === 'tourist-tips' && /^(?:first-day|practical|when-to-visit|free-budget)$/.test(topic)) return 'first-day';
-    return Date.now() < TOUR_OFFER_BACK_FROM ? 'first-day' : 'tour';
+    if (category === 'living-in-berlin' || category === 'german-language') return NONE;
+    if (category === 'tourist-tips' && topic === 'food-nightlife') return NONE;
+    if (category === 'tourist-tips' && /^(?:first-day|practical|when-to-visit|free-budget)$/.test(topic)) return NONE;
+    return Date.now() < TOUR_OFFER_BACK_FROM ? NONE : 'tour';
   }
 
   // What this reader sees: offerIdFor for the world, and for a reader in Germany the store card of the post, or the letter form.
   // Christmas posts, club posts, the baby post and the tour (from 1 March 2027) stay the same for everyone.
   function offerFor(post) {
     var id = offerIdFor(post);
-    if ((id !== 'first-day' && id !== 'wall-audio' && id !== 'gifts') || !inGermany()) return id;
+    if ((id !== NONE && id !== 'wall-audio' && id !== 'gifts') || !inGermany()) return id;
     if (!state.dataSettled) return 'pending';
-    if (!state.local || !state.local.posts || !state.local.cards) return id;
+    if (!state.local || !state.local.posts || !state.local.cards) return id === NONE ? LETTER : id;
     var key = Object.prototype.hasOwnProperty.call(state.local.posts, slug()) ? state.local.posts[slug()] : '', localId = 'de-' + key, card = state.local.cards[key];
     if (!key || (!card && !OFFERS[key])) return LETTER;
     if (!OFFERS[localId]) OFFERS[localId] = card ? { kicker: card.kicker, title: card.title, text: card.text, cta: card.cta, href: card.href, alt: card.alt, fit: true, image: 'https://static.wixstatic.com/media/' + card.media + '/v1/fit/w_640,h_800,q_82/' + card.media.replace(/~mv2\.(\w+)$/, '.$1') } : OFFERS[key];
     return localId;
   }
-  function noCard(id) { return id === LETTER || id === 'pending'; }
+  function noCard(id) { return id === NONE || id === LETTER || id === 'pending'; }
   // js/lead-form-direct-inject.js places the letter form and waits for this: in the card's place on a post without a card, else at 80 %.
   function announceLocalOffer(id) {
     if (!inGermany() || id === 'pending') return;
