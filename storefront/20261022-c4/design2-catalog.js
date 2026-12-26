@@ -205,7 +205,8 @@ export const HOME_THEMES=[
     havel-kingfisher havel-sunset tegeler-see mueggelsee-kayak mueggelsee-pier mueggelturm berlin-spree spree-art-deco
     britzer-garten-map humboldthain gaerten-der-welt mauerpark mauerpark-seite-b rundlauf-im-park maerchenbrunnen
     lietzensee-the-cut moabit-water-ring nikolassee berlin-tree-poster berlin-tree-digital berlin-bear-in-the-marsh
-    coffee-by-the-lake-1923`),
+    coffee-by-the-lake-1923
+    laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017`),
   topic('alltag','Everyday Berlin','Alltag & Sprüche',
     'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
     `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
@@ -220,7 +221,8 @@ export const HOME_THEMES=[
     5-og-ohne-aufzug altbau-alpine-club berlin-apartment-queue a-window-in-berlin window courtyard berliner-tueren
     berlin-0417 berlin-bei-nacht berliner-gehweg zwischen-den-steinen up-close berlin-gaslaterne berlin-litfass street-lights
     pink berlin-in-pink cafe-achteck cafe-achteck-lamplight gift-bundle-santa-bear berlin-christmas-ornaments
-    twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti`),
+    twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti
+    laptop-boar-2020 delivery-peacock-2026 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017 car-park-raccoon-2008`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar
