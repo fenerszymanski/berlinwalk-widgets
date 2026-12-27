@@ -214,7 +214,8 @@ export const HOME_THEMES=[
     coffee-by-the-lake-1923
     laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017
     berlin-0317-berlin-fox berlin-0317-landwehrkanal
-    berlin-canal-swans berlin-teufelssee-picnic berlin-cherry-blossom-birds`),
+    berlin-canal-swans berlin-teufelssee-picnic berlin-cherry-blossom-birds
+    berlin-water-map berlin-lime-leaf-map`),
   topic('alltag','Everyday Berlin','Alltag & Sprüche',
     'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
     `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
@@ -232,7 +233,8 @@ export const HOME_THEMES=[
     twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti
     laptop-boar-2020 delivery-peacock-2026 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017 car-park-raccoon-2008
     berlin-0317-fotoautomat berlin-0317-oberbaumbruecke berlin-0317-wedding-bakery berlin-0317-berlin-fox berlin-0317-nachtfahrt berlin-0317-spaeti-cat berlin-0317-landwehrkanal berlin-0317-currywurst-for-two berlin-0317-dancing-on-vinyl berlin-0317-above-the-rooftops
-    berlin-zu-verschenken-cat berlin-spaeti-fox berlin-balcony-neighbours berlin-fotoautomat-raccoon berlin-m10-pigeon berlin-schrippe-sparrow berlin-juten-morjen-bear`),
+    berlin-zu-verschenken-cat berlin-spaeti-fox berlin-balcony-neighbours berlin-fotoautomat-raccoon berlin-m10-pigeon berlin-schrippe-sparrow berlin-juten-morjen-bear
+    berlin-sign-letters almost-finished-berlin berlin-grey-summer-grey berlin-disco-ball-tv-tower berlin-water-map berlin-house-front-bear berlin-doorbells berlin-lime-leaf-map`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar

@@ -33740,5 +33740,589 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-sign-letters-classic",
+    "name": "Berlin Sign Letters Classic T-shirt",
+    "wixProductId": "087b8106-90ef-46da-91d5-eb387dbb07f2",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-g01-classic-black-garmentPreview.jpg",
+    "alt": "Berlin Sign Letters Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "On my walks I look up a lot. Berlin has written its own name in every style there is: enamel plate, street sign, neon tube, station tiles, yellow board and grey steel. I put one letter of each on this shirt.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-g01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The word BERLIN made of six different sign letters, from enamel plate to red neon."
+      },
+      {
+        "image": "genel-g01-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berlin Sign Letters Classic T-shirt in Black on a model",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>On my walks I look up a lot. Berlin has written its own name in every style there is: enamel plate, street sign, neon tube, station tiles, yellow board and grey steel. I put one letter of each on this shirt.</p><p>The front print is about 31 cm wide and 7 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Unterwegs schaue ich viel nach oben. Berlin schreibt seinen Namen in jedem Stil, den es gibt: Emailleschild, Straßenschild, Neonröhre, Bahnhofsfliesen, gelbe Tafel und grauer Stahl. Von jedem steht ein Buchstabe auf diesem Shirt.</p><p>Der Frontdruck ist etwa 31 cm breit und 7 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "genel-g01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The word BERLIN made of six different sign letters, from enamel plate to red neon."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "genel-g01-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Sign Letters Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "genel-g01-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berlin Sign Letters Classic T-shirt in Black on a model",
+              "color": "Black",
+              "role": "single",
+              "modelId": "M02",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "genel-g01-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-g01-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-almost-finished-berlin-classic",
+    "name": "Almost Finished Berlin Classic T-shirt",
+    "wixProductId": "640ecb7c-91bd-445f-bb62-ad2818fa1579",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-g02-classic-black-garmentPreview.jpg",
+    "alt": "Almost Finished Berlin Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Guests often ask me when Berlin will be finished. I look at the cranes and tell them: almost. The TV tower, the Brandenburg Gate and the cathedral are ready. The rest is still in progress.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-g02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "TV tower, Brandenburg Gate and cathedral among orange cranes, line Almost finished."
+      },
+      {
+        "image": "genel-g02-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Almost Finished Berlin Classic T-shirt in Black on a model",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W04",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Guests often ask me when Berlin will be finished. I look at the cranes and tell them: almost. The TV tower, the Brandenburg Gate and the cathedral are ready. The rest is still in progress.</p><p>The front print is about 24 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Gäste fragen mich oft, wann Berlin fertig ist. Ich schaue auf die Kräne und sage: fast. Fernsehturm, Brandenburger Tor und Dom stehen schon. Am Rest wird noch gearbeitet.</p><p>Der Frontdruck ist etwa 24 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "genel-g02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "TV tower, Brandenburg Gate and cathedral among orange cranes, line Almost finished."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "genel-g02-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Almost Finished Berlin Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "genel-g02-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Almost Finished Berlin Classic T-shirt in Black on a model",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "genel-g02-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-g02-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-grey-summer-grey-classic",
+    "name": "Grey Summer Grey Classic T-shirt",
+    "wixProductId": "3a1443f7-ac99-4131-b8d0-9bed65ebcb1d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-g03-classic-black-garmentPreview.jpg",
+    "alt": "Grey Summer Grey Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Snow, rain, sun, leaves: the same view of the TV tower, four times. Anyone who has spent a winter here knows how the year goes. Grey. Grey. Summer. Grey. I stay for the third picture.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-g03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Four views of the TV tower in snow, rain, sun and autumn, line Grey. Grey. Summer. Grey."
+      },
+      {
+        "image": "genel-g03-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Grey Summer Grey Classic T-shirt in Black on a model",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Snow, rain, sun, leaves: the same view of the TV tower, four times. Anyone who has spent a winter here knows how the year goes. Grey. Grey. Summer. Grey. I stay for the third picture.</p><p>The front print is about 26 cm wide and 35 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Schnee, Regen, Sonne, Laub: viermal derselbe Blick auf den Fernsehturm. Wer hier einen Winter verbracht hat, kennt den Ablauf. Grau. Grau. Sommer. Grau. Ich bleibe wegen des dritten Bildes.</p><p>Der Frontdruck ist etwa 26 cm breit und 35 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "genel-g03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Four views of the TV tower in snow, rain, sun and autumn, line Grey. Grey. Summer. Grey."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "genel-g03-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Grey Summer Grey Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "genel-g03-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Grey Summer Grey Classic T-shirt in Black on a model",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W05",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "genel-g03-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-g03-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-disco-ball-tv-tower-classic",
+    "name": "Disco Ball TV Tower Classic T-shirt",
+    "wixProductId": "b8f6fd72-2491-48b8-af7c-c5096bf999cf",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-g04-classic-black-garmentPreview.jpg",
+    "alt": "Disco Ball TV Tower Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The ball on the TV tower already catches the light. I only helped it a little. Pink, turquoise and yellow beams go out over the rooftops, and the line says what every night bus knows: Berlin stays up late.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-g04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "TV tower with a disco ball as its sphere and coloured beams over the rooftops, line Berlin stays up late."
+      },
+      {
+        "image": "genel-g04-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Disco Ball TV Tower Classic T-shirt in Black on a model",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The ball on the TV tower already catches the light. I only helped it a little. Pink, turquoise and yellow beams go out over the rooftops, and the line says what every night bus knows: Berlin stays up late.</p><p>The front print is about 24 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die Kugel am Fernsehturm glitzert ohnehin schon. Ich habe nur ein wenig nachgeholfen. Rosa, türkise und gelbe Strahlen ziehen über die Dächer, und der Satz sagt, was jeder Nachtbus weiß: Berlin bleibt lange wach.</p><p>Der Frontdruck ist etwa 24 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "genel-g04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "TV tower with a disco ball as its sphere and coloured beams over the rooftops, line Berlin stays up late."
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "genel-g04-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Disco Ball TV Tower Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "genel-g04-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Disco Ball TV Tower Classic T-shirt in Black on a model",
+              "color": "Black",
+              "role": "single",
+              "modelId": "W03",
+              "modelColor": "Black",
+              "modelColorDe": "Schwarz"
+            }
+          ],
+          "cardPhoto": "genel-g04-classic-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-g04-classic-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-water-map-classic",
+    "name": "Berlin Water Map Classic T-shirt",
+    "wixProductId": "445829bb-d3a9-4e94-baa9-f612c78f4e15",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-h01-classic-natural-garmentPreview.jpg",
+    "alt": "Berlin Water Map Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Take away the streets and Berlin is still easy to recognise. This is the city drawn only by its water: the Spree, the Havel, the Dahme, the Panke, and all the lakes and canals between them. The line says: Berlin by the water.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-h01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Black map of Berlin with its rivers, lakes and canals left open, line Berlin by the water."
+      },
+      {
+        "image": "genel-h01-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berlin Water Map Classic T-shirt in Natural on a model",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Take away the streets and Berlin is still easy to recognise. This is the city drawn only by its water: the Spree, the Havel, the Dahme, the Panke, and all the lakes and canals between them. The line says: Berlin by the water.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Auch ohne Straßen erkennt man Berlin sofort. Hier zeichnet nur das Wasser die Stadt: Spree, Havel, Dahme und Panke, dazu die Seen und Kanäle dazwischen. Der Satz heißt auf Deutsch: Berlin am Wasser.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "genel-h01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Black map of Berlin with its rivers, lakes and canals left open, line Berlin by the water."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "genel-h01-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Water Map Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "genel-h01-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berlin Water Map Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W06",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "genel-h01-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-h01-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-house-front-bear-classic",
+    "name": "House Front Bear Classic T-shirt",
+    "wixProductId": "54e5bc06-0479-4add-a78f-6daf0ea39037",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-h02-classic-natural-garmentPreview.jpg",
+    "alt": "House Front Bear Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The Berlin bear is on flags, buses and doormats. I wanted one that is made of the city itself, so this one walks along with old house fronts for fur and the TV tower on its back.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-h02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Walking bear built from Berlin house fronts with the TV tower on its back, word Berlin."
+      },
+      {
+        "image": "genel-h02-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "House Front Bear Classic T-shirt in Natural on a model",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The Berlin bear is on flags, buses and doormats. I wanted one that is made of the city itself, so this one walks along with old house fronts for fur and the TV tower on its back.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der Berliner Bär steht auf Fahnen, Bussen und Fußmatten. Ich wollte einen, der aus der Stadt selbst besteht. Dieser hier trägt Altbaufassaden als Fell und den Fernsehturm auf dem Rücken.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "genel-h02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Walking bear built from Berlin house fronts with the TV tower on its back, word Berlin."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "genel-h02-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "House Front Bear Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "genel-h02-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "House Front Bear Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M01",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "genel-h02-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-h02-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-doorbells-classic",
+    "name": "Berlin Doorbells Classic T-shirt",
+    "wixProductId": "ba87c57e-5fad-46f8-8f76-5be9aa8fd033",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-h03-classic-natural-garmentPreview.jpg",
+    "alt": "Berlin Doorbells Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A Berlin doorbell panel tells you more about the city than most plaques. Müller lives next to Nguyen, Yılmaz above Kowalski. I moved here too, so the line is easy for me to sign: Everyone is from somewhere.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-h03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Brass doorbell panel with twelve surnames, line Everyone is from somewhere."
+      },
+      {
+        "image": "genel-h03-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berlin Doorbells Classic T-shirt in Natural on a model",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A Berlin doorbell panel tells you more about the city than most plaques. Müller lives next to Nguyen, Yılmaz above Kowalski. I moved here too, so the line is easy for me to sign: Everyone is from somewhere.</p><p>The front print is about 22 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Berliner Klingelschild erzählt mehr über die Stadt als die meisten Gedenktafeln. Müller wohnt neben Nguyen, Yılmaz über Kowalski. Ich bin auch zugezogen und unterschreibe den Satz gern: Alle kommen von irgendwo.</p><p>Der Frontdruck ist etwa 22 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "genel-h03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Brass doorbell panel with twelve surnames, line Everyone is from somewhere."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "genel-h03-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Doorbells Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "genel-h03-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berlin Doorbells Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W01",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "genel-h03-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-h03-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-lime-leaf-map-classic",
+    "name": "Berlin Lime Leaf Map Classic T-shirt",
+    "wixProductId": "34978ada-1a71-4f58-9278-e516148ebee6",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "genel-h04-classic-natural-garmentPreview.jpg",
+    "alt": "Berlin Lime Leaf Map Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "No tree lines more streets in Berlin than the lime. So I took its leaf and let the main roads of the city run through it as veins. The first winter is hard, then it happens: Berlin grows on you.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "genel-h04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Green lime leaf with the main roads of Berlin as its veins, line Berlin grows on you."
+      },
+      {
+        "image": "genel-h04-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Berlin Lime Leaf Map Classic T-shirt in Natural on a model",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>No tree lines more streets in Berlin than the lime. So I took its leaf and let the main roads of the city run through it as veins. The first winter is hard, then it happens: Berlin grows on you.</p><p>The front print is about 24 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Kein Baum steht in Berlin an mehr Straßen als die Linde. Deshalb laufen in diesem Lindenblatt die Hauptstraßen der Stadt als Adern. Der erste Winter ist hart, dann passiert es doch: Berlin wächst einem ans Herz.</p><p>Der Frontdruck ist etwa 24 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "genel-h04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Green lime leaf with the main roads of Berlin as its veins, line Berlin grows on you."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "genel-h04-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Lime Leaf Map Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "genel-h04-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Berlin Lime Leaf Map Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "M07",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "genel-h04-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "genel-h04-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
