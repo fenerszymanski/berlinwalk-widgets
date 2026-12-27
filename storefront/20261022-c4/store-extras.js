@@ -9,7 +9,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let routes,formats,reviewConfig;
 export const loadExtras=shareSuccessful(async ()=>{
  const files=['delivery-routes.json','cross-format.json','reviews-config.json'];
- [routes,formats,reviewConfig]=await Promise.all(files.map(file=>readStoreJson(new URL('data/'+file+'?v=wall-boards-live-20261221-v1',import.meta.url))));
+ [routes,formats,reviewConfig]=await Promise.all(files.map(file=>readStoreJson(new URL('data/'+file+'?v=wall-boards-live-20261221-v1'+(file==='cross-format.json'?'-hoodies1-261227':''),import.meta.url))));
 });
 export const prepareExtras=extrasEnabled()?loadExtras():Promise.resolve();
 prepareExtras.catch(()=>{});
@@ -117,11 +117,11 @@ export function installExtras(Store){if(!extrasEnabled())return;const P=Store.pr
  // The "Also as ..." blocks of a product (store-extras, 30 Nov 2026): the finished page and the early view in the loading box build them the same way.
  P.rwCrossSections=function(p,products){const out=[];
  const targets=designCards(crossFormats(formats,p,products),products);
- const kind=target=>target.apparelKind==='hoodie'?'hoodie':qualityOf(target)?'tee':'poster';
+ const kind=target=>target.apparelKind==='hoodie'?'hoodie':target.group==='apparel'?'tee':'poster';
  for(const type of ['tee','poster','hoodie']){const group=targets.filter(target=>kind(target)===type);if(!group.length)continue;
  const section=document.createElement('section');section.className='rw-cross bw-raw';section.dataset.crossFormat=type;
  const label=type==='hoodie'?'Also as a hoodie':type==='tee'?'Also as a T-shirt':'Also as a poster';
- section.innerHTML=`<h2>${esc(this.d2text(label))}</h2>`+group.map(target=>`<a href="${esc((()=>{const u=new URL(this.d2href(target.productUrl));if(!STORE_EXTRAS)u.searchParams.set('storeExtras','1');return u.href;})())}"><img src="${esc(this.image(target))}" alt="" width="58" height="70"><span>${esc(this.d2product({...target,name:qualityOf(target)?designName(target):target.name}).name)}${(qualityOf(target)||type==='poster')?`<small class="rw-cross-price">${esc(this.campaignGerman()?'ab '+new Intl.NumberFormat('de-DE',{style:'currency',currency:target.currency}).format(target.priceCents/100):'From '+this.d2hoodiePrice(target))}</small>`:type==='hoodie'?`<small class="rw-cross-price">${esc(this.d2hoodiePrice(target))}</small>`:''}</span><span aria-hidden="true">→</span></a>`).join('');
+ section.innerHTML=`<h2>${esc(this.d2text(label))}</h2>`+group.map(target=>`<a href="${esc((()=>{const u=new URL(this.d2href(target.productUrl));if(!STORE_EXTRAS)u.searchParams.set('storeExtras','1');return u.href;})())}"><img src="${esc(this.image(target))}" alt="" width="58" height="70"><span>${esc(this.d2product({...target,name:qualityOf(target)?designName(target):target.name}).name)}${(qualityOf(target)||type==='poster')?`<small class="rw-cross-price">${esc(this.campaignGerman()?'ab '+new Intl.NumberFormat('de-DE',{style:'currency',currency:target.currency}).format(target.priceCents/100):'From '+this.d2hoodiePrice(target))}</small>`:`<small class="rw-cross-price">${esc(this.d2hoodiePrice(target))}</small>`}</span><span aria-hidden="true">→</span></a>`).join('');
  out.push(section);
  }
   return out;};

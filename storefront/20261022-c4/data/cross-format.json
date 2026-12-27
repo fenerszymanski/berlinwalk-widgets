@@ -130,6 +130,445 @@
       "hoodies": [
         "hoodie-schoenhauser-allee-sf500"
       ]
+    },
+    {
+      "family": "ringbahn-sleeping-club",
+      "posters": [],
+      "tees": [
+        "shirt-ringbahn-sleeping-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-ringbahn-sleeping-club-sf500"
+      ]
+    },
+    {
+      "family": "lichtenberg-balcony",
+      "posters": [],
+      "tees": [
+        "shirt-lichtenberg-balcony-premium",
+        "shirt-lichtenberg-balcony-classic"
+      ],
+      "hoodies": [
+        "hoodie-lichtenberg-balcony-sf500"
+      ]
+    },
+    {
+      "family": "altbau-alpine-club",
+      "posters": [],
+      "tees": [
+        "shirt-altbau-alpine-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-altbau-alpine-club-sf500"
+      ]
+    },
+    {
+      "family": "berlin-leergut-orchestra",
+      "posters": [],
+      "tees": [
+        "shirt-berlin-leergut-orchestra-classic"
+      ],
+      "hoodies": [
+        "hoodie-berlin-leergut-orchestra-sf500"
+      ]
+    },
+    {
+      "family": "tempelhof-wind-club",
+      "posters": [],
+      "tees": [
+        "shirt-tempelhof-wind-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-tempelhof-wind-club-sf500"
+      ]
+    },
+    {
+      "family": "spaeti-social-club",
+      "posters": [],
+      "tees": [
+        "shirt-spaeti-social-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-spaeti-social-club-sf500"
+      ]
+    },
+    {
+      "family": "berlin-balcony-gardening-club",
+      "posters": [],
+      "tees": [
+        "shirt-berlin-balcony-gardening-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-berlin-balcony-gardening-club-sf500"
+      ]
+    },
+    {
+      "family": "schlange-stehen-racing-team",
+      "posters": [],
+      "tees": [
+        "shirt-schlange-stehen-racing-team-classic"
+      ],
+      "hoodies": [
+        "hoodie-schlange-stehen-racing-team-sf500"
+      ]
+    },
+    {
+      "family": "berlin-couch-transport-club",
+      "posters": [],
+      "tees": [
+        "shirt-berlin-couch-transport-club-classic"
+      ],
+      "hoodies": [
+        "hoodie-berlin-couch-transport-club-sf500"
+      ]
+    },
+    {
+      "family": "berlin-after-dark-spaeti",
+      "posters": [],
+      "tees": [
+        "shirt-berlin-after-dark-spaeti-premium"
+      ],
+      "hoodies": [
+        "hoodie-berlin-after-dark-spaeti-sf500"
+      ]
+    },
+    {
+      "family": "ringbahn-einmal-rum",
+      "posters": [],
+      "tees": [
+        "shirt-ringbahn-einmal-rum-premium"
+      ],
+      "hoodies": [
+        "hoodie-ringbahn-einmal-rum-sf500"
+      ]
+    },
+    {
+      "family": "nachtbus-0247",
+      "posters": [],
+      "tees": [
+        "shirt-nachtbus-0247-premium"
+      ],
+      "hoodies": [
+        "hoodie-nachtbus-0247-sf500"
+      ]
+    },
+    {
+      "family": "ich-verstehe-nur-bahnhof-watercolour",
+      "posters": [],
+      "tees": [
+        "shirt-ich-verstehe-nur-bahnhof-watercolour-classic"
+      ],
+      "hoodies": [
+        "hoodie-ich-verstehe-nur-bahnhof-watercolour-sf500"
+      ]
+    },
+    {
+      "family": "fuer-hier-oder-zum-mitnehmen-vintage",
+      "posters": [],
+      "tees": [
+        "shirt-fuer-hier-oder-zum-mitnehmen-vintage-classic"
+      ],
+      "hoodies": [
+        "hoodie-fuer-hier-oder-zum-mitnehmen-vintage-sf500"
+      ]
+    },
+    {
+      "family": "nur-bar-vintage",
+      "posters": [],
+      "tees": [
+        "shirt-nur-bar-vintage-classic"
+      ],
+      "hoodies": [
+        "hoodie-nur-bar-vintage-sf500"
+      ]
+    },
+    {
+      "family": "ich-habe-einen-termin-vintage",
+      "posters": [],
+      "tees": [
+        "shirt-ich-habe-einen-termin-vintage-classic"
+      ],
+      "hoodies": [
+        "hoodie-ich-habe-einen-termin-vintage-sf500"
+      ]
+    },
+    {
+      "family": "zurueckbleiben-bitte",
+      "posters": [],
+      "tees": [
+        "shirt-zurueckbleiben-bitte-classic",
+        "shirt-zurueckbleiben-bitte-premium"
+      ],
+      "hoodies": [
+        "hoodie-zurueckbleiben-bitte-sf500"
+      ]
+    },
+    {
+      "family": "zug-faellt-aus",
+      "posters": [],
+      "tees": [
+        "shirt-zug-faellt-aus-classic",
+        "shirt-zug-faellt-aus-premium"
+      ],
+      "hoodies": [
+        "hoodie-zug-faellt-aus-sf500"
+      ]
+    },
+    {
+      "family": "doner-bear-queue",
+      "posters": [],
+      "tees": [
+        "shirt-doner-bear-queue-classic",
+        "shirt-doner-bear-queue-premium"
+      ],
+      "hoodies": [
+        "hoodie-doner-bear-queue-sf500"
+      ]
+    },
+    {
+      "family": "doner-bear-eating",
+      "posters": [],
+      "tees": [
+        "shirt-doner-bear-eating-classic",
+        "shirt-doner-bear-eating-premium"
+      ],
+      "hoodies": [
+        "hoodie-doner-bear-eating-sf500"
+      ]
+    },
+    {
+      "family": "mit-karte-bitte",
+      "posters": [],
+      "tees": [
+        "shirt-mit-karte-bitte-classic",
+        "shirt-mit-karte-bitte-premium"
+      ],
+      "hoodies": [
+        "hoodie-mit-karte-bitte-sf500"
+      ]
+    },
+    {
+      "family": "zu-verschenken",
+      "posters": [],
+      "tees": [
+        "shirt-zu-verschenken-classic",
+        "shirt-zu-verschenken-premium"
+      ],
+      "hoodies": [
+        "hoodie-zu-verschenken-sf500"
+      ]
+    },
+    {
+      "family": "pfand-you-deserve-better",
+      "posters": [],
+      "tees": [
+        "shirt-pfand-you-deserve-better-classic",
+        "shirt-pfand-you-deserve-better-premium"
+      ],
+      "hoodies": [
+        "hoodie-pfand-you-deserve-better-sf500"
+      ]
+    },
+    {
+      "family": "neptunbrunnen-on-ice",
+      "posters": [],
+      "tees": [
+        "shirt-neptunbrunnen-on-ice-classic"
+      ],
+      "hoodies": [
+        "hoodie-neptunbrunnen-on-ice-sf500"
+      ]
+    },
+    {
+      "family": "bitte-drei-punkte",
+      "posters": [],
+      "tees": [
+        "shirt-bitte-drei-punkte-classic",
+        "shirt-bitte-drei-punkte-premium"
+      ],
+      "hoodies": [
+        "hoodie-bitte-drei-punkte-sf500"
+      ]
+    },
+    {
+      "family": "berlin-dresscode",
+      "posters": [],
+      "tees": [
+        "shirt-berlin-dresscode-premium"
+      ],
+      "hoodies": [
+        "hoodie-berlin-dresscode-sf500"
+      ]
+    },
+    {
+      "family": "nachtfahrt-berlin",
+      "posters": [],
+      "tees": [
+        "shirt-nachtfahrt-berlin-premium"
+      ],
+      "hoodies": [
+        "hoodie-nachtfahrt-berlin-sf500"
+      ]
+    },
+    {
+      "family": "searchlights-and-spires-1922",
+      "posters": [],
+      "tees": [
+        "shirt-searchlights-and-spires-1922-classic"
+      ],
+      "hoodies": [
+        "hoodie-searchlights-and-spires-1922-sf500"
+      ]
+    },
+    {
+      "family": "night-flight-1923",
+      "posters": [],
+      "tees": [
+        "shirt-night-flight-1923-classic"
+      ],
+      "hoodies": [
+        "hoodie-night-flight-1923-sf500"
+      ]
+    },
+    {
+      "family": "traffic-tower-1924",
+      "posters": [],
+      "tees": [
+        "shirt-traffic-tower-1924-classic"
+      ],
+      "hoodies": [
+        "hoodie-traffic-tower-1924-sf500"
+      ]
+    },
+    {
+      "family": "elevated-railway-1925",
+      "posters": [],
+      "tees": [
+        "shirt-elevated-railway-1925-classic"
+      ],
+      "hoodies": [
+        "hoodie-elevated-railway-1925-sf500"
+      ]
+    },
+    {
+      "family": "radio-tower-on-air-1926",
+      "posters": [],
+      "tees": [
+        "shirt-radio-tower-on-air-1926-classic"
+      ],
+      "hoodies": [
+        "hoodie-radio-tower-on-air-1926-sf500"
+      ]
+    },
+    {
+      "family": "cinema-premiere-night-1927",
+      "posters": [],
+      "tees": [
+        "shirt-cinema-premiere-night-1927-classic"
+      ],
+      "hoodies": [
+        "hoodie-cinema-premiere-night-1927-sf500"
+      ]
+    },
+    {
+      "family": "potsdamer-platz-dome-1928",
+      "posters": [],
+      "tees": [
+        "shirt-potsdamer-platz-dome-1928-classic"
+      ],
+      "hoodies": [
+        "hoodie-potsdamer-platz-dome-1928-sf500"
+      ]
+    },
+    {
+      "family": "tango-and-jazz-1929",
+      "posters": [],
+      "tees": [
+        "shirt-tango-and-jazz-1929-classic"
+      ],
+      "hoodies": [
+        "hoodie-tango-and-jazz-1929-sf500"
+      ]
+    },
+    {
+      "family": "rainy-evening-1922",
+      "posters": [],
+      "tees": [
+        "shirt-rainy-evening-1922-classic"
+      ],
+      "hoodies": [
+        "hoodie-rainy-evening-1922-sf500"
+      ]
+    },
+    {
+      "family": "coffee-by-the-lake-1923",
+      "posters": [],
+      "tees": [
+        "shirt-coffee-by-the-lake-1923-classic"
+      ],
+      "hoodies": [
+        "hoodie-coffee-by-the-lake-1923-sf500"
+      ]
+    },
+    {
+      "family": "evening-tram-1924",
+      "posters": [],
+      "tees": [
+        "shirt-evening-tram-1924-classic"
+      ],
+      "hoodies": [
+        "hoodie-evening-tram-1924-sf500"
+      ]
+    },
+    {
+      "family": "jazz-cellar-1925",
+      "posters": [],
+      "tees": [
+        "shirt-jazz-cellar-1925-classic"
+      ],
+      "hoodies": [
+        "hoodie-jazz-cellar-1925-sf500"
+      ]
+    },
+    {
+      "family": "gallery-opening-1926",
+      "posters": [],
+      "tees": [
+        "shirt-gallery-opening-1926-classic"
+      ],
+      "hoodies": [
+        "hoodie-gallery-opening-1926-sf500"
+      ]
+    },
+    {
+      "family": "cafe-night-1927",
+      "posters": [],
+      "tees": [
+        "shirt-cafe-night-1927-classic"
+      ],
+      "hoodies": [
+        "hoodie-cafe-night-1927-sf500"
+      ]
+    },
+    {
+      "family": "beach-chair-summer-1928",
+      "posters": [],
+      "tees": [
+        "shirt-beach-chair-summer-1928-classic"
+      ],
+      "hoodies": [
+        "hoodie-beach-chair-summer-1928-sf500"
+      ]
+    },
+    {
+      "family": "ballroom-night-1929",
+      "posters": [],
+      "tees": [
+        "shirt-ballroom-night-1929-classic"
+      ],
+      "hoodies": [
+        "hoodie-ballroom-night-1929-sf500"
+      ]
     }
   ]
 }

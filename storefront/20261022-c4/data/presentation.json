@@ -32220,5 +32220,1525 @@
       }
     ],
     "wixProductId": "bdf0a22f-a15a-482f-ab38-2416931cd376"
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ringbahn-sleeping-club-sf500",
+    "name": "Ringbahn Sleeping Club Hoodie",
+    "wixProductId": "66e6444a-fd5f-4ea3-9b43-2f59f707aa65",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k2-hoodie-navy-garmentPreview.jpg",
+    "alt": "Ringbahn Sleeping Club Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "A sleepy bear takes one more lap around Berlin on the Ringbahn.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A bear asleep on a train seat by the window, lettered RINGBAHN SLEEPING CLUB"
+      },
+      {
+        "image": "hoodie-p1-k2-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Ringbahn Sleeping Club Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A sleepy bear takes one more lap around Berlin on the Ringbahn.</p><p>The front print is about 30 cm wide and 29 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein müder Bär dreht noch eine Runde mit der Ringbahn.</p><p>Der Frontdruck ist etwa 30 cm breit und 29 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A bear asleep on a train seat by the window, lettered RINGBAHN SLEEPING CLUB"
+        },
+        {
+          "image": "hoodie-p1-k2-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ringbahn Sleeping Club Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W03",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-k2-hoodie-forest-green-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ringbahn Sleeping Club Hoodie in forest green",
+          "color": "Forest Green",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-k2-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ringbahn Sleeping Club Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k2-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k2-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Forest Green": {
+          "lead": {
+            "image": "hoodie-p1-k2-hoodie-forest-green-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ringbahn Sleeping Club Hoodie in Forest Green",
+            "color": "Forest Green"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k2-hoodie-forest-green-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k2-hoodie-forest-green-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "hoodie-lichtenberg-balcony-sf500",
+    "name": "Lichtenberg Balcony Hoodie",
+    "wixProductId": "f2d35720-0a97-42c2-ab8e-3dc9b60a8192",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-b4c-hoodie-white-garmentPreview.jpg",
+    "alt": "Lichtenberg Balcony Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A cat watches the last light of the day from a glowing apartment window in Lichtenberg.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-b4c-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Prefab towers at sunset with a cat in a lit window, lettered Lichtenberg"
+      },
+      {
+        "image": "hoodie-p1-b4c-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Lichtenberg Balcony Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A cat watches the last light of the day from a glowing apartment window in Lichtenberg.</p><p>The front print is about 23 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Am erleuchteten Fenster eines Lichtenberger Plattenbaus schaut eine Katze in den Abend.</p><p>Der Frontdruck ist etwa 23 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-b4c-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Prefab towers at sunset with a cat in a lit window, lettered Lichtenberg"
+        },
+        {
+          "image": "hoodie-p1-b4c-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Lichtenberg Balcony Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p1-b4c-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Lichtenberg Balcony Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p1-b4c-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-b4c-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-b4c-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p1-b4c-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Lichtenberg Balcony Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-b4c-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-b4c-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-altbau-alpine-club-sf500",
+    "name": "Altbau Alpine Club Hoodie",
+    "wixProductId": "9bef6da1-d115-4827-9f90-a0d3e6ad4636",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k1-hoodie-sand-garmentPreview.jpg",
+    "alt": "Altbau Alpine Club Hoodie in Sand",
+    "enabled": true,
+    "cardSummary": "The last flight of stairs feels like a summit when your backpack is full of groceries.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A hiker with a backpack and bread climbs a staircase, lettered ALTBAU ALPINE CLUB"
+      },
+      {
+        "image": "hoodie-p1-k1-hoodie-sand-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Altbau Alpine Club Hoodie in sand",
+        "color": "Sand",
+        "role": "single",
+        "modelId": "M05",
+        "modelColor": "Sand",
+        "modelColorDe": "Sand"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The last flight of stairs feels like a summit when your backpack is full of groceries.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Mit dem Einkauf auf dem Rücken wird die letzte Treppe zur Gipfeletappe.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Sand",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A hiker with a backpack and bread climbs a staircase, lettered ALTBAU ALPINE CLUB"
+        },
+        {
+          "image": "hoodie-p1-k1-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Altbau Alpine Club Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "hoodie-p1-k1-hoodie-sky-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Altbau Alpine Club Hoodie in sky",
+          "color": "Sky",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "Sky",
+          "modelColorDe": "Himmelblau"
+        }
+      ],
+      "colors": {
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p1-k1-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Altbau Alpine Club Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k1-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k1-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        },
+        "Sky": {
+          "lead": {
+            "image": "hoodie-p1-k1-hoodie-sky-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Altbau Alpine Club Hoodie in Sky",
+            "color": "Sky"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k1-hoodie-sky-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k1-hoodie-sky-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-berlin-leergut-orchestra-sf500",
+    "name": "Berlin Leergut Orchestra Hoodie",
+    "wixProductId": "dfb31847-8a60-4aaf-846c-2cd2ccf7b0df",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k3-hoodie-maroon-garmentPreview.jpg",
+    "alt": "Berlin Leergut Orchestra Hoodie in Maroon",
+    "enabled": true,
+    "cardSummary": "Three empty bottles play their last concert before the return machine.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Three singing bottles with music notes and a baton, lettered BERLIN LEERGUT ORCHESTRA"
+      },
+      {
+        "image": "hoodie-p1-k3-hoodie-maroon-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Berlin Leergut Orchestra Hoodie in maroon",
+        "color": "Maroon",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Maroon",
+        "modelColorDe": "Weinrot"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Three empty bottles play their last concert before the return machine.</p><p>The front print is about 30 cm wide and 27 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Drei leere Flaschen geben vor dem Pfandautomaten ihr letztes Konzert.</p><p>Der Frontdruck ist etwa 30 cm breit und 27 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Maroon",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Three singing bottles with music notes and a baton, lettered BERLIN LEERGUT ORCHESTRA"
+        },
+        {
+          "image": "hoodie-p1-k3-hoodie-maroon-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berlin Leergut Orchestra Hoodie in maroon",
+          "color": "Maroon",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "Maroon",
+          "modelColorDe": "Weinrot"
+        },
+        {
+          "image": "hoodie-p1-k3-hoodie-forest-green-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Berlin Leergut Orchestra Hoodie in forest green",
+          "color": "Forest Green",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        }
+      ],
+      "colors": {
+        "Maroon": {
+          "lead": {
+            "image": "hoodie-p1-k3-hoodie-maroon-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Leergut Orchestra Hoodie in Maroon",
+            "color": "Maroon"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k3-hoodie-maroon-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k3-hoodie-maroon-aiModelVisualization.jpg"
+          ]
+        },
+        "Forest Green": {
+          "lead": {
+            "image": "hoodie-p1-k3-hoodie-forest-green-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Leergut Orchestra Hoodie in Forest Green",
+            "color": "Forest Green"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k3-hoodie-forest-green-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k3-hoodie-forest-green-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-tempelhof-wind-club-sf500",
+    "name": "Tempelhof Wind Club Hoodie",
+    "wixProductId": "0f99f066-cc82-4a8c-bbd8-a2ad15d04d5e",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k4-hoodie-white-garmentPreview.jpg",
+    "alt": "Tempelhof Wind Club Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A cyclist faces the headwind on Tempelhofer Feld. The scarf tells you how it is going.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A cyclist with a flying scarf rides against the wind, lettered TEMPELHOF WIND CLUB"
+      },
+      {
+        "image": "hoodie-p1-k4-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Tempelhof Wind Club Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A cyclist faces the headwind on Tempelhofer Feld. The scarf tells you how it is going.</p><p>The front print is about 30 cm wide and 27 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Gegenwind auf dem Tempelhofer Feld. Der Schal verrät, wie es läuft.</p><p>Der Frontdruck ist etwa 30 cm breit und 27 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A cyclist with a flying scarf rides against the wind, lettered TEMPELHOF WIND CLUB"
+        },
+        {
+          "image": "hoodie-p1-k4-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Tempelhof Wind Club Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p1-k4-hoodie-mustard-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Tempelhof Wind Club Hoodie in mustard",
+          "color": "Mustard",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Mustard",
+          "modelColorDe": "Senfgelb"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p1-k4-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tempelhof Wind Club Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k4-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k4-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Mustard": {
+          "lead": {
+            "image": "hoodie-p1-k4-hoodie-mustard-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tempelhof Wind Club Hoodie in Mustard",
+            "color": "Mustard"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k4-hoodie-mustard-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k4-hoodie-mustard-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-spaeti-social-club-sf500",
+    "name": "Späti Social Club Hoodie",
+    "wixProductId": "ab69550b-72e6-4f65-aabe-fec9e1379174",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k5-hoodie-forest-green-garmentPreview.jpg",
+    "alt": "Späti Social Club Hoodie in Forest Green",
+    "enabled": true,
+    "cardSummary": "Two plastic chairs and a crate make a fine clubhouse outside a Berlin Späti.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two plastic chairs around a crate of bottles, lettered SPÄTI SOCIAL CLUB"
+      },
+      {
+        "image": "hoodie-p1-k5-hoodie-forest-green-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Späti Social Club Hoodie in forest green",
+        "color": "Forest Green",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Forest Green",
+        "modelColorDe": "Waldgrün"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Two plastic chairs and a crate make a fine clubhouse outside a Berlin Späti.</p><p>The front print is about 30 cm wide and 28 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Plastikstühle und eine Kiste ergeben ein prima Vereinsheim vor dem Späti.</p><p>Der Frontdruck ist etwa 30 cm breit und 28 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Forest Green",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two plastic chairs around a crate of bottles, lettered SPÄTI SOCIAL CLUB"
+        },
+        {
+          "image": "hoodie-p1-k5-hoodie-forest-green-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Späti Social Club Hoodie in forest green",
+          "color": "Forest Green",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "hoodie-p1-k5-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Späti Social Club Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Forest Green": {
+          "lead": {
+            "image": "hoodie-p1-k5-hoodie-forest-green-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Späti Social Club Hoodie in Forest Green",
+            "color": "Forest Green"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k5-hoodie-forest-green-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k5-hoodie-forest-green-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-k5-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Späti Social Club Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k5-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k5-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-berlin-balcony-gardening-club-sf500",
+    "name": "Berlin Balcony Gardening Club Hoodie",
+    "wixProductId": "93710f7d-71c4-471a-ae5f-779f73fc5a6b",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k6-hoodie-sand-garmentPreview.jpg",
+    "alt": "Berlin Balcony Gardening Club Hoodie in Sand",
+    "enabled": true,
+    "cardSummary": "A whole garden squeezes onto one Berlin balcony.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "An iron balcony full of potted plants and ivy, lettered BERLIN BALCONY GARDENING CLUB"
+      },
+      {
+        "image": "hoodie-p1-k6-hoodie-sand-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Berlin Balcony Gardening Club Hoodie in sand",
+        "color": "Sand",
+        "role": "single",
+        "modelId": "W04",
+        "modelColor": "Sand",
+        "modelColorDe": "Sand"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A whole garden squeezes onto one Berlin balcony.</p><p>The front print is about 30 cm wide and 26 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein ganzer Garten auf einem Berliner Balkon.</p><p>Der Frontdruck ist etwa 30 cm breit und 26 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Sand",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "An iron balcony full of potted plants and ivy, lettered BERLIN BALCONY GARDENING CLUB"
+        },
+        {
+          "image": "hoodie-p1-k6-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berlin Balcony Gardening Club Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "hoodie-p1-k6-hoodie-mustard-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Berlin Balcony Gardening Club Hoodie in mustard",
+          "color": "Mustard",
+          "role": "single",
+          "modelId": "M03",
+          "modelColor": "Mustard",
+          "modelColorDe": "Senfgelb"
+        }
+      ],
+      "colors": {
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p1-k6-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Balcony Gardening Club Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k6-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k6-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        },
+        "Mustard": {
+          "lead": {
+            "image": "hoodie-p1-k6-hoodie-mustard-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Balcony Gardening Club Hoodie in Mustard",
+            "color": "Mustard"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k6-hoodie-mustard-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k6-hoodie-mustard-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-schlange-stehen-racing-team-sf500",
+    "name": "Schlange Stehen Racing Team Hoodie",
+    "wixProductId": "90ec45b5-f209-41d8-829d-deb86e393822",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k7-hoodie-white-garmentPreview.jpg",
+    "alt": "Schlange Stehen Racing Team Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Even the fastest racing drivers have to wait their turn.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k7-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Three racers queue with helmets beside a chequered flag, lettered SCHLANGE STEHEN RACING TEAM"
+      },
+      {
+        "image": "hoodie-p1-k7-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Schlange Stehen Racing Team Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Even the fastest racing drivers have to wait their turn.</p><p>The front print is about 30 cm wide and 26 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Auch die schnellsten Rennfahrer müssen Schlange stehen.</p><p>Der Frontdruck ist etwa 30 cm breit und 26 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k7-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Three racers queue with helmets beside a chequered flag, lettered SCHLANGE STEHEN RACING TEAM"
+        },
+        {
+          "image": "hoodie-p1-k7-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schlange Stehen Racing Team Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p1-k7-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Schlange Stehen Racing Team Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p1-k7-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schlange Stehen Racing Team Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k7-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k7-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p1-k7-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schlange Stehen Racing Team Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k7-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k7-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-berlin-couch-transport-club-sf500",
+    "name": "Berlin Couch Transport Club Hoodie",
+    "wixProductId": "0c070fcd-a78e-49ea-b6ef-1594fde8eea9",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-k8-hoodie-navy-garmentPreview.jpg",
+    "alt": "Berlin Couch Transport Club Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "Two cyclists move a sofa across Berlin. That counts as a team sport.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-k8-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two sweating cyclists carry a couch between them, lettered BERLIN COUCH TRANSPORT CLUB"
+      },
+      {
+        "image": "hoodie-p1-k8-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Berlin Couch Transport Club Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Two cyclists move a sofa across Berlin. That counts as a team sport.</p><p>The front print is about 30 cm wide and 26 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Radfahrer transportieren ein Sofa durch Berlin. Das zählt als Mannschaftssport.</p><p>Der Frontdruck ist etwa 30 cm breit und 26 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-k8-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two sweating cyclists carry a couch between them, lettered BERLIN COUCH TRANSPORT CLUB"
+        },
+        {
+          "image": "hoodie-p1-k8-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Berlin Couch Transport Club Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-k8-hoodie-maroon-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berlin Couch Transport Club Hoodie in maroon",
+          "color": "Maroon",
+          "role": "single",
+          "modelId": "W03",
+          "modelColor": "Maroon",
+          "modelColorDe": "Weinrot"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-k8-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Couch Transport Club Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k8-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k8-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Maroon": {
+          "lead": {
+            "image": "hoodie-p1-k8-hoodie-maroon-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin Couch Transport Club Hoodie in Maroon",
+            "color": "Maroon"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-k8-hoodie-maroon-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-k8-hoodie-maroon-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-berlin-after-dark-spaeti-sf500",
+    "name": "Berlin After Dark · Späti Hoodie",
+    "wixProductId": "c36c68d2-1d52-4a55-bd72-3d000452d68b",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-a1-hoodie-black-garmentPreview.jpg",
+    "alt": "Berlin After Dark · Späti Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The street is quiet. A little further down, the Späti is still lit up.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-a1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A lit late-night shop with bottle shelves under a crescent moon, lettered SPÄTI, BERLIN AFTER DARK"
+      },
+      {
+        "image": "hoodie-p1-a1-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Berlin After Dark · Späti Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The street is quiet. A little further down, the Späti is still lit up.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Straße ist still. Ein paar Häuser weiter brennt im Späti noch Licht.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-a1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A lit late-night shop with bottle shelves under a crescent moon, lettered SPÄTI, BERLIN AFTER DARK"
+        },
+        {
+          "image": "hoodie-p1-a1-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berlin After Dark · Späti Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p1-a1-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Berlin After Dark · Späti Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-a1-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin After Dark · Späti Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a1-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a1-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-a1-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin After Dark · Späti Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a1-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a1-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ringbahn-einmal-rum-sf500",
+    "name": "Ringbahn · Einmal rum. Hoodie",
+    "wixProductId": "998df1ed-6706-4535-9958-a91013e90dcd",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-a3-hoodie-navy-garmentPreview.jpg",
+    "alt": "Ringbahn · Einmal rum. Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "Missed your stop? Stay on long enough and it comes round again. Two arrows circle “Einmal rum.”, one for the S41 and one for the S42.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-a3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two looping arrows shaped like the Ringbahn, lettered RINGBAHN, EINMAL RUM."
+      },
+      {
+        "image": "hoodie-p1-a3-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Ringbahn · Einmal rum. Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M03",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Missed your stop? Stay on long enough and it comes round again. Two arrows circle “Einmal rum.”, one for the S41 and one for the S42.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Station verpasst? Bleib einfach sitzen, sie kommt wieder. Zwei Pfeile kreisen um „Einmal rum.“. Einer für die S41, einer für die S42.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-a3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two looping arrows shaped like the Ringbahn, lettered RINGBAHN, EINMAL RUM."
+        },
+        {
+          "image": "hoodie-p1-a3-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ringbahn · Einmal rum. Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M03",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-a3-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ringbahn · Einmal rum. Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-a3-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ringbahn · Einmal rum. Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a3-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a3-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-a3-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ringbahn · Einmal rum. Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a3-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a3-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-nachtbus-0247-sf500",
+    "name": "Nachtbus 02:47 Hoodie",
+    "wixProductId": "24867876-3a28-4849-b824-53425a5d78ef",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-a6-hoodie-black-garmentPreview.jpg",
+    "alt": "Nachtbus 02:47 Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "A yellow double-decker under a crescent moon, printed like a ticket for the last stretch home. It leaves at 02:47 and the next stop is “Zuhause” (home).",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-a6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A ticket with a yellow night bus, TV Tower and moon, lettered BERLIN NACHTBUS"
+      },
+      {
+        "image": "hoodie-p1-a6-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Nachtbus 02:47 Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A yellow double-decker under a crescent moon, printed like a ticket for the last stretch home. It leaves at 02:47 and the next stop is “Zuhause” (home).</p><p>The front print is about 22 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein gelber Doppeldecker unter der Mondsichel, gedruckt wie ein Fahrschein für die letzte Etappe des Heimwegs. Abfahrt 02:47 Uhr, nächster Halt Zuhause.</p><p>Der Frontdruck ist etwa 22 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-a6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A ticket with a yellow night bus, TV Tower and moon, lettered BERLIN NACHTBUS"
+        },
+        {
+          "image": "hoodie-p1-a6-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Nachtbus 02:47 Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p1-a6-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Nachtbus 02:47 Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-a6-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nachtbus 02:47 Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a6-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a6-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-a6-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nachtbus 02:47 Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-a6-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-a6-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ich-verstehe-nur-bahnhof-watercolour-sf500",
+    "name": "Ich verstehe nur Bahnhof. Hoodie",
+    "wixProductId": "71105707-06ea-4d13-add5-2350f7c66b06",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-d1-hoodie-white-garmentPreview.jpg",
+    "alt": "Ich verstehe nur Bahnhof. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A commuter train runs through a station inside a head. The German phrase means you did not understand a word.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-d1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A head in profile opening into a station with a train, lettered Ich verstehe nur Bahnhof."
+      },
+      {
+        "image": "hoodie-p1-d1-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Ich verstehe nur Bahnhof. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A commuter train runs through a station inside a head. The German phrase means you did not understand a word.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Wenn man kein Wort versteht, fährt in diesem Aquarell die Bahn durch den Kopf.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-d1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A head in profile opening into a station with a train, lettered Ich verstehe nur Bahnhof."
+        },
+        {
+          "image": "hoodie-p1-d1-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ich verstehe nur Bahnhof. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p1-d1-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ich verstehe nur Bahnhof. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p1-d1-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich verstehe nur Bahnhof. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-d1-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-d1-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p1-d1-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich verstehe nur Bahnhof. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-d1-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-d1-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-fuer-hier-oder-zum-mitnehmen-vintage-sf500",
+    "name": "Für hier oder zum Mitnehmen? Vintage Hoodie",
+    "wixProductId": "c9f1a28b-fa93-41e6-b9e2-a30515d6ae19",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-c1-hoodie-navy-garmentPreview.jpg",
+    "alt": "Für hier oder zum Mitnehmen? Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "The coffee is ready. So is the question you rehearsed on the way in: for here or to go? One cup stays by the window. The other makes a run for it.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-c1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A coffee cup on a café table and one running away, lettered Für hier oder zum Mitnehmen?"
+      },
+      {
+        "image": "hoodie-p1-c1-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Für hier oder zum Mitnehmen? Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The coffee is ready. So is the question you rehearsed on the way in: for here or to go? One cup stays by the window. The other makes a run for it.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Der Kaffee ist fertig. Jetzt kommt die Frage, die du auf dem Hinweg geübt hast. Eine Tasse bleibt am Fenster. Die andere nimmt die Beine in die Hand.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-c1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A coffee cup on a café table and one running away, lettered Für hier oder zum Mitnehmen?"
+        },
+        {
+          "image": "hoodie-p1-c1-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Für hier oder zum Mitnehmen? Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-c1-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Für hier oder zum Mitnehmen? Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-c1-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Für hier oder zum Mitnehmen? Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c1-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c1-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-c1-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Für hier oder zum Mitnehmen? Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c1-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c1-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-nur-bar-vintage-sf500",
+    "name": "Nur bar. Vintage Hoodie",
+    "wixProductId": "6390293b-04d2-47b3-bf66-9e3d6ae9a1be",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-c3-hoodie-navy-garmentPreview.jpg",
+    "alt": "Nur bar. Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "Cash only: the two words you spot just after you take out your card. A vintage till and a handful of coins tell the rest.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-c3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A gloved hand drops gold coins beside an old cash register, lettered Nur bar."
+      },
+      {
+        "image": "hoodie-p1-c3-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Nur bar. Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Cash only: the two words you spot just after you take out your card. A vintage till and a handful of coins tell the rest.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Wörter, die du erst siehst, wenn die Karte schon in der Hand liegt. Den Rest erzählen eine alte Kasse und ein paar Münzen.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-c3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A gloved hand drops gold coins beside an old cash register, lettered Nur bar."
+        },
+        {
+          "image": "hoodie-p1-c3-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Nur bar. Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-c3-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Nur bar. Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-c3-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nur bar. Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c3-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c3-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-c3-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nur bar. Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c3-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c3-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ich-habe-einen-termin-vintage-sf500",
+    "name": "Ich habe einen Termin. Vintage Hoodie",
+    "wixProductId": "257fc569-5e17-4297-8311-4647f72fa2c7",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p1-c4-hoodie-navy-garmentPreview.jpg",
+    "alt": "Ich habe einen Termin. Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "You waited weeks for this appointment. Now you have one minute to get up those stairs. The clock is watching.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p1-c4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A man with a briefcase runs up steps under a big clock, lettered Ich habe einen Termin."
+      },
+      {
+        "image": "hoodie-p1-c4-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Ich habe einen Termin. Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M06",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>You waited weeks for this appointment. Now you have one minute to get up those stairs. The clock is watching.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Wochenlang auf den Termin gewartet. Jetzt bleibt eine Minute für die Treppe. Die Uhr schaut zu.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p1-c4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A man with a briefcase runs up steps under a big clock, lettered Ich habe einen Termin."
+        },
+        {
+          "image": "hoodie-p1-c4-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ich habe einen Termin. Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p1-c4-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ich habe einen Termin. Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p1-c4-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich habe einen Termin. Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c4-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c4-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p1-c4-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich habe einen Termin. Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p1-c4-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p1-c4-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
