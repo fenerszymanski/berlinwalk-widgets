@@ -169,7 +169,7 @@ const css=`
 .sh-home .ho-words .sh-lead{margin-top:4px;font-size:16px;line-height:22px;font-weight:500}
 .ho-front{position:relative;z-index:1;margin-top:10px;padding-bottom:20px}
 .ho-front::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--h) + 88px);background:linear-gradient(#fffaf0,#ecd6a3 65%,#b98f45) 0 0/100% 9px no-repeat,linear-gradient(rgba(84,46,0,.46),transparent) 0 9px/100% 7px no-repeat,linear-gradient(#6a6257,#4a453d) 0 100%/100% 11px no-repeat,${GROUND}}
-.sh-home .ho-house{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:39px 20px;padding:24px 28px 0}
+.sh-home .ho-house{position:relative;z-index:1;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:39px 20px;padding:24px 28px 0}
 .ho-bay a{display:block;text-decoration:none;text-align:center;color:#072f1e}.ho-bay a:focus-visible{outline-offset:7px}
 .ho-win{position:relative;display:block;height:var(--h);box-sizing:border-box;border:4px solid #fff6df;box-shadow:0 0 0 1px rgba(110,68,0,.55),0 12px 12px -6px rgba(84,46,0,.55)}
 .ho-win::before{content:'';position:absolute;z-index:2;left:-11px;right:-11px;top:-20px;height:17px;background:linear-gradient(#fffaf0 30%,#ecd6a3 80%,#b98f45);clip-path:polygon(0 100%,0 74%,50% 0,100% 74%,100% 100%)}
@@ -278,7 +278,7 @@ const css=`
 .sh-home .ho-themes .home-theme-options button{position:relative;min-height:50px;padding:6px 33px 6px 9px;text-align:left;hyphens:manual;overflow-wrap:break-word;border:0;border-radius:3px;background:#fffdf4;color:#072f1e;font-size:13.5px;line-height:16px;box-shadow:inset 0 1px 3px rgba(60,40,0,.6)}
 .sh-home .ho-themes .home-theme-options button::after{content:'';position:absolute;right:7px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#dcdfd9 38%,#8d938c 74%,#5c615b);box-shadow:0 1px 2px rgba(0,0,0,.55)}
 .sh-home .ho-themes .home-theme-options button[aria-pressed=true]{background:#ffe500}.sh-home .ho-themes .home-theme-options button[aria-pressed=true]::after{background:radial-gradient(circle at 40% 36%,#fffef0,#ffd94a 60%,#c98f00);box-shadow:0 0 9px 3px rgba(255,214,64,.9)}
-.sh-home .ho-guide{margin-top:4px}.sh-home .ho-guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.sh-home .ho-guide{margin:4px auto 0}.sh-home .ho-guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
 .ho-stops{padding:34px 0 0;background:#e9e6dc}.ho-stops p{margin-top:8px;max-width:34em;font-size:16px;line-height:23px;text-wrap:pretty}.ho-stops ul{margin-top:20px}
 .ho-stop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:118px;padding:0 14px 0 16px;text-decoration:none;background:0 0/180px 118px repeat-x}
 .sh-home .ho-stop img{align-self:flex-end;width:auto;height:98px;margin-bottom:8px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 6px 7px rgba(0,0,0,.5))}
