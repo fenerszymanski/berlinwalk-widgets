@@ -1677,6 +1677,46 @@
       "group": "tee15",
       "action": "size",
       "productId": "682074c3-2d2f-4b7d-8ac7-02059c77252d"
+    },
+    "/product-page/berlin-sign-letters-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "087b8106-90ef-46da-91d5-eb387dbb07f2"
+    },
+    "/product-page/almost-finished-berlin-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "640ecb7c-91bd-445f-bb62-ad2818fa1579"
+    },
+    "/product-page/berlin-grey-summer-grey-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "3a1443f7-ac99-4131-b8d0-9bed65ebcb1d"
+    },
+    "/product-page/berlin-disco-ball-tv-tower-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b8f6fd72-2491-48b8-af7c-c5096bf999cf"
+    },
+    "/product-page/berlin-water-map-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "445829bb-d3a9-4e94-baa9-f612c78f4e15"
+    },
+    "/product-page/berlin-house-front-bear-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "54e5bc06-0479-4add-a78f-6daf0ea39037"
+    },
+    "/product-page/berlin-doorbells-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ba87c57e-5fad-46f8-8f76-5be9aa8fd033"
+    },
+    "/product-page/berlin-lime-leaf-map-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "34978ada-1a71-4f58-9278-e516148ebee6"
     }
   },
   "copy": {
