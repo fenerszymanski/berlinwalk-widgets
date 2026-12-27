@@ -61,14 +61,20 @@
   // Berlin gift configurators (22 Dec 2026): one module per product under berlin-gifts/, behind data/berlin-gifts.json; each draws into its own shadow root inside the page (until 22 Dec 2026 an iframe with a fixed height, which trapped the form and hid the buy button on phones).
   // The switch is read only where one of these product ids is on screen (its page, or a cart line); while it is off, or the
   // id in berlin-gifts/products.json differs, everything behaves as without this block.
-  const GIFTS={'25958058-efb1-4304-b996-91a39bc30ccf':{kind:'zuhause',name:'Our Home in Berlin',path:'/product-page/our-home-in-berlin-personalised-map-print'}};
+  // strasse3d (Your Street in 3D, 27 Dec 2026) is shown without a price and cannot be ordered yet (Yusuf: "Biz yayına alalım fiyatsız"). Wix has no product without a price, so this one has none there:
+  // its number is a placeholder, its page is the empty Wix category SOON.path, which the store reads as a product page, and buildModel adds the card by hand. No list, search, set, offer or feed can meet it.
+  // On sale later: a real number here and in products.json, "soon" out of data/presentation.json, config.json open:true, and a 301 from the category to the product page.
+  const GIFTS={'25958058-efb1-4304-b996-91a39bc30ccf':{kind:'zuhause',name:'Our Home in Berlin',path:'/product-page/our-home-in-berlin-personalised-map-print'},'3d000000-0000-4000-8000-000000000000':{kind:'strasse3d',name:'Your Street in 3D',path:'/category/your-street-in-3d'}};
+  const SOON={id:'3d000000-0000-4000-8000-000000000000',path:/^\/(?:de\/)?category\/your-street-in-3d\/?$/};
+  const soonPage=()=>SOON.path.test(location.pathname);
+  const soonContext=context=>context?.mode==='shop'&&soonPage()?{...context,mode:'product',productId:SOON.id,categorySlug:null}:context;
   const GIFT_VERSION='berlin-gifts-20261224-v1';
   const giftDir=new URL('berlin-gifts/',base).href;
   const giftFrame='<style>[data-gift-frame]{display:block;min-height:calc(100svh - 112px)}</style><div data-gift-frame></div>';
   const giftActive=new Set();
   // A gift's presentation row joins the product model only while its switch is on: with the switch off (or the Wix product hidden) it is on no shelf, list or search.
   const giftRows=rows=>rows.filter(row=>!Object.hasOwn(GIFTS,row.wixProductId)||giftActive.has(row.wixProductId));
-  let giftRead=null,giftCore=null;
+  let giftRead=null,giftCore=null,gift3d=null;
   // Berlin street sign with your name (27 Nov 2026; Wix product 47769d05, page /product-page/berlin-street-sign-with-your-name): sign-configurator.js, loaded on its page and the cart.
   const SIGN_PAGE=/(?:berlin-street-sign|berliner-strassenschild|cart-page)/;
   const STORE_DESIGN2 = true;
@@ -82,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Your Street in 3D, shown without a price (27 Dec 2026); the first match wins.
+    if(['design2.js','store-extras.js','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=s3d-261227',base).href;
     // Two hoodies (A4, A5) of T-shirt designs and the links between T-shirts and hoodies (27 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies6-261227',base).href;
     // Nine hoodies of T-shirt designs and the links between T-shirts and hoodies (27 Dec 2026); the first match wins.
@@ -1273,14 +1281,14 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=btd-261227-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies6-261227','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=btd-261227-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=btd-261227-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=btd-261227-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=s3d-261227','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=btd-261227-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=btd-261227-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
   const EARLY_SHOP = (() => {
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
     const search=slug==='all-products'?location.search.replace(/([?&])tab=all(?=&|$)/,'$1'):location.search;   // the store's own "Store" links carry ?tab=all
     const page=slug==='all-products'&&!/[?&](?:department|bahnliebe|newhome|sets)=/.test(search)?'home':shop;
-    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=shops-20261226-v1']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-home.js'?'?v=home-20261227-v2':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
+    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-home.js'?'?v=s3d-261227':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1288,7 +1296,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=hoodies6-261227','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=s3d-261227','data/explore-images.json?v=guide-cards-20261221-v1'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? [...EARLY_MODULES,...EARLY_SHOP] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
@@ -1611,7 +1619,7 @@
     // The stylesheet and data load in parallel. Product/category previews get a bounded 20 s bridge window measured from connection. Cart timing retains its existing behavior; terminal errors still restore the native store.
     // Wix caps the boxes around the store at 99999 px. The list of all products is longer than that on a phone, so its last cards lay under the footer.
     liftHeightCap() {if(document.getElementById('bw-tall-page'))return;const style=document.createElement('style');style.id='bw-tall-page';style.textContent='[id^="comp-"]:has(bw-storefront){max-height:none!important}';document.head?.append(style);}
-    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=json(this.getAttribute('shop-context'))||{};this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();globalThis.__bwPlace?.enter(this);this.liftHeightCap();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});if(/^(?:\/de)?\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname))this.ysWallBoardsSwitch();this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);if(linePath())this.lineLoading();this.load();this.start();}
+    connectedCallback() {if(this.redirectHomesPage())return;if((ysPicturePath(location.pathname)||ysGiftHold(location.pathname))&&ysPaintedPath!==location.pathname){this.ysPaintPending=true;this.style.visibility='hidden';}this.mount=Symbol();this.setAttribute('data-storefront-startup','20261127-v1');window.addEventListener('pointerdown',this.onCreditOutside);window.addEventListener('popstate',this.onStoreNavigation);this.context=soonContext(json(this.getAttribute('shop-context'))||{});this.syncConfiguredGuard();this.holdNativeGuard();this.seedCartFooterCredits();this.watchCartFooter();if(!this.revealed&&!this.hidden){this.style.display='block';this.style.minHeight='100vh';}this.adoptEarly();this.adoptBox();globalThis.__bwPlace?.enter(this);this.liftHeightCap();window.addEventListener('scroll',this.onCartViewport,{passive:true});window.addEventListener('resize',this.onCartViewport,{passive:true});if(/^(?:\/de)?\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname))this.ysWallBoardsSwitch();this.ensureLink();this.ysFlowEarly();this.ysSearchCountStart();this.connectedAt=globalThis.performance?.now?.()||0;this.watchdogFired=false;this.armWatchdog(/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)?20000:Math.max(1500,10500-(globalThis.performance?.now?.()||0))/* cart 20 s since 14 Nov 2026 (Yusuf: "yes, add it") */);if(linePath())this.lineLoading();this.load();this.start();}
     // Slow start (19 Nov 2026, Yusuf: "bunu hemen düzeltmeliyiz"). The copy of this element in Wix's server HTML cannot get a bridge answer: Wix swaps it for a new copy when its client render starts (performance mark "client_render started"), and only that copy is answered. On a slow phone connection that swap comes after the 20 s watchdog (measured at 1.6 Mbit/s: swap at 27 s, storefront ready at 31 s), so the fallback only flashed Wix's own page for a few seconds before the storefront came anyway. On store pages the watchdog therefore waits in 2 s steps while Wix's client render has not started, or started under 15 s ago; hard stop 60 s after this copy connected. A copy that connects after the mark (the swapped-in one, in-site navigation) keeps the plain 20 s.
     slowStartGrace() {const now=globalThis.performance?.now?.()||0;if(!/^(?:\/de)?\/(?:(?:category|product-page)\/|cart-page(?:\/|$))/.test(location.pathname)||now-(this.connectedAt||0)>=60000)return false;let mark;try{mark=performance.getEntriesByName('client_render started')[0];}catch{}return !mark||now-mark.startTime<15000;}
     needsTreeEditor() {
@@ -1645,7 +1653,7 @@
     disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
-      if(name==='shop-context') {const next=json(value)||{};if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
+      if(name==='shop-context') {const next=soonContext(json(value)||{});if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
       if(name==='shop-catalogue') {
         const next=json(value);
         // The same reply arrives via both the request and a Wix attribute.
@@ -1884,7 +1892,7 @@
         else {ysKeep.stop();releaseNative();this.revealed=false;this.hidden=true;this.waitNoteOff?.();this.style.minHeight='';this.style.display='';this.appliedHeight=0;this.style.height='0px';this.sizeObserver?.disconnect();if(!response.fallback)this.reportFallback(response.error||'RENDER_STATE_FAILED');if(!response.fallback)this.dispatchEvent(new CustomEvent('shop-render-failed',{detail:{channel:CHANNEL},bubbles:true,composed:true}));}
         return;
       }
-      if(response.context){this.context=response.context;this.syncConfiguredGuard();}
+      if(response.context){this.context=soonContext(response.context);this.syncConfiguredGuard();}
       // An identical catalogue answer is not a reason to rebuild the page (29 Nov 2026: during Black Friday the 15 s poll redrew every store page,
       // blanked the 1928 photos and dropped typed text; output/store/ys-preview-rebuild-20261129/FIX_PLAN_TR.md, part A). The signature is taken
       // from the raw answer, before buildModel() fills sale variants into it, and also covers the context, the sale state and the campaign switches.
@@ -1971,6 +1979,7 @@
         this.model=this.layer.createCatalogModel(products,this.definitions);
         for(const product of this.model.products){const native=this.catalogue.products.find(row=>row.productId===product.wixProductId);product.priceLabel=this.isFreeExternal(product)?(this.campaignGerman()?'Kostenlos':'Free'):money(native?native.currency:product.currency,product.priceCents/100);if(!this.isFreeExternal(product)&&(((product.wixProductId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||native?.posterOptions)&&native?.requiresOptions)||product.priceFrom))product.priceLabel='From '+product.priceLabel;}
         if(this.productAlias()){if(!this.model.products.some(p=>p.wixProductId===this.productViewId())||!this.ysEntryAvailable()){this.showConfiguredFailure('CONFIGURATOR_UNAVAILABLE');return;}this.configuredFailure=false;}
+        this.model.products.push(...(this.soonProducts?.()||[]));
         this.applyContextCategory();this.render();this.signalReady();this.checkSnapshotPrices();
       }catch(error){
         // Before the store is open, a catalogue answer that cannot be drawn is put aside: the loading box goes on with my own copy and askAgain() asks for a new one.
@@ -2232,6 +2241,7 @@
     campaignNativeOn(id) {const row=(this.catalogue?.products||(!this.catalogue?this.snapshotRows()||[]:[]))?.find(p=>p.productId===id),c=this.campaignConfig;return !!(c?.products?.[id]&&Date.now()>=Date.parse(c.start)&&Date.now()<Date.parse(c.end)&&row&&Math.round(row.discountedPrice*100)===Math.round(c.products[id].sale*100)&&Math.round(row.price*100)===Math.round(c.products[id].sale*100));}
     isFreeExternal(product) {return product.source==='external'&&product.approvedForShop===true&&product.priceCents===0;}
     campaignPrice(product,amount,choices) {
+      if(product.soon)return this.campaignGerman()?'Preis folgt':'Price to follow';
       if(this.isFreeExternal(product))return esc(this.d2text?.('Free')||(this.campaignGerman()?'Kostenlos':'Free'));
       if(this.saleListing&&!this.catalogue&&this.saleListed(product.wixProductId))return '<span class="sk-block sk-price"></span>';
       if(this.bf?.BF_PRODUCT_IDS.includes(product.wixProductId)&&!this.campaign?.active(this.campaignConfig,'wix')){
@@ -2502,10 +2512,13 @@
           readStoreJson(giftDir+'products.json?v='+GIFT_VERSION,{cache:'no-cache'}),
         ]);
         if(file?.on!==true)return;
-        giftCore=await import(giftDir+'zuhause/core.mjs?v='+GIFT_VERSION);
-        for(const [id,gift] of Object.entries(GIFTS))if(products?.[gift.kind]?.productId===id)giftActive.add(id);
-      }).catch(()=>{});
-      giftRead.then(()=>{if(!this.isConnected)return;const added=this.giftOpenRows?.();if(added||shown.some(id=>giftActive.has(id))){this.render();this.signalReady();}});
+        const on=Object.entries(GIFTS).filter(([id,gift])=>products?.[gift.kind]?.productId===id);
+        const again=this.giftTries?'&r='+this.giftTries:'';
+        giftCore=await import(giftDir+'zuhause/core.mjs?v='+GIFT_VERSION+again);
+        if(on.some(([,gift])=>gift.kind==='strasse3d'))gift3d=await import(giftDir+'strasse3d/about.mjs?v='+GIFT_VERSION+again);
+        for(const [id] of on)giftActive.add(id);
+      }).catch(()=>{giftRead=null;return 'again';});   // a file that did not come over a weak line is asked for again, a gift page has nothing else to show
+      giftRead.then(result=>{if(!this.isConnected)return;if(result==='again'){this.giftTries=(this.giftTries||0)+1;setTimeout(()=>{this.giftWaiting=false;if(this.isConnected)this.giftAsk();},Math.min(8000,700*this.giftTries));return;}const added=this.giftOpenRows?.();if(added||shown.some(id=>giftActive.has(id))){this.render();this.signalReady();}});
     }
     giftOpenRows() {
       if(!this.presentationAll)return false;
@@ -2523,7 +2536,8 @@
       const caption=item=>{const kiez=/Kiez design/.test(item.alt),name=kiez?t('Kiez design','Design Kiez'):t('City design','Design Stadt');return /-room-/.test(item.image)?t('Example room','Wohnbeispiel')+' · '+name:name;};
       const row=(cls,title,body)=>`<details class="${cls}"><summary><span>${esc(title)}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="details-body">${body}</div></details>`;
       const p=text=>`<p>${esc(text)}</p>`,qa=(q,a)=>`<h3>${esc(q)}</h3>${p(a)}`;
-      const rows=[
+      const model3d=this.giftFor(product.wixProductId)?.kind==='strasse3d';
+      const rows=model3d?gift3d.aboutRows({de,row,p,qa,notice:t(NOTICE_PERSONALISED[0],'Dieses physische Modell wird mit deinem gewählten Kartenpunkt und Text hergestellt. Das gesetzliche Widerrufsrecht gilt für dieses personalisierte physische Produkt nicht. Deine gesetzlichen Rechte bei Mängeln bleiben unberührt.'),guarantee:this.guaranteeNotice?.()||'',gpsr:this.bwGpsrBodyHtml?.(product,de)||'',legal:(this.legalLinks?.()||'')+(this.withdrawButton?.()||'')}):[
         row('gift-details',t('Details & paper','Details & Papier'),p(t('A personalised map print of your address, 30 x 40 cm or 45 x 60 cm, printed to order. Frame not included.','Ein personalisierter Kartendruck deiner Adresse, 30 x 40 cm oder 45 x 60 cm, auf Bestellung gedruckt. Ohne Rahmen.'))+
           `<ul><li>${t('Matte: uncoated matte paper, 170 g, crisp white.','Matt: ungestrichenes mattes Papier, 170 g, klares Weiß.')}</li><li>${t('Semi-Gloss: satin paper with a soft sheen, 170 g.','Seidenmatt: satiniertes Papier mit sanftem Glanz, 170 g.')}</li><li>${t('Museum-Quality Matte: archival matte paper, 250 g, warm off-white.','Museum-Quality Matte: archivfestes mattes Papier, 250 g, Warm-Weiß.')}</li></ul>`+
           p(t('Map and address data: Geoportal Berlin, dl-de/zero-2.0.','Karten- und Adressdaten: Geoportal Berlin, dl-de/zero-2.0.'))),
@@ -2536,7 +2550,7 @@
         row('gift-legal',t('Withdrawal notice, terms and legal information','Widerrufsbelehrung, AGB & rechtliche Hinweise'),p(t(NOTICE_PERSONALISED[0],'Dieser physische Druck wird mit deinem gewählten Kartenpunkt und Text hergestellt. Das gesetzliche Widerrufsrecht gilt für dieses personalisierte physische Produkt nicht. Deine gesetzlichen Rechte, falls der Druck fehlerhaft ist oder nicht deiner Bestellung entspricht, bleiben unberührt.'))+
           p(t('Please check the map point and every line of text in the preview before you order.','Bitte prüf vor dem Bestellen den Kartenpunkt und jede Textzeile in der Vorschau.'))+(this.legalLinks?.()||'')+(this.withdrawButton?.()||'')),
       ].join('');
-      return `<div class="wrap gift-about"><style>.gift-about .p12-real-print{margin-top:20px}.gift-about .p12-real-photos figcaption{font-size:14px;color:#56604f}.gift-rows{margin:28px 0 8px;border-top:1px solid #E2E2DA}.gift-rows>details{margin:0;padding:0;border:0;border-bottom:1px solid #E2E2DA;border-radius:0;background:transparent}.gift-rows>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 4px;font:600 16px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}.gift-rows>details>summary::-webkit-details-marker{display:none}.gift-rows>details>summary::after{display:none;content:none}.gift-rows summary svg{flex:none;transition:transform .15s}.gift-rows details[open]>summary svg{transform:rotate(180deg)}.gift-rows .details-body{max-width:70ch;padding:0 4px 18px;font-size:15px;line-height:1.6;overflow-wrap:break-word}.gift-rows .details-body p{margin:0 0 10px}.gift-rows .details-body ul{margin:0 0 10px;padding-left:20px}.gift-rows .details-body h3{margin:12px 0 2px;font:600 15px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green)}.gift-rows .eu-guarantee img{width:min(100%,260px);height:auto}</style><section class="p12-real-print"><h2>${t('What the print looks like','So sieht der Druck aus')}</h2><p>${t('An example address. Your print shows the address you choose. Frame not included.','Eine Beispieladresse. Dein Druck zeigt die Adresse, die du wählst. Ohne Rahmen.')}</p><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>${esc(caption(item))}</figcaption></figure>`).join('')}</div></section>${product.storyHtml?`<section class="story"><h2>${t('About this print','Über diesen Druck')}</h2><div>${product.storyHtml}</div></section>`:''}<div class="gift-rows">${rows}</div></div>`;
+      return `<div class="wrap gift-about"><style>.gift-about .p12-real-print{margin-top:20px}.gift-about .p12-real-photos figcaption{font-size:14px;color:#56604f}.gift-rows{margin:28px 0 8px;border-top:1px solid #E2E2DA}.gift-rows>details{margin:0;padding:0;border:0;border-bottom:1px solid #E2E2DA;border-radius:0;background:transparent}.gift-rows>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 4px;font:600 16px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}.gift-rows>details>summary::-webkit-details-marker{display:none}.gift-rows>details>summary::after{display:none;content:none}.gift-rows summary svg{flex:none;transition:transform .15s}.gift-rows details[open]>summary svg{transform:rotate(180deg)}.gift-rows .details-body{max-width:70ch;padding:0 4px 18px;font-size:15px;line-height:1.6;overflow-wrap:break-word}.gift-rows .details-body p{margin:0 0 10px}.gift-rows .details-body ul{margin:0 0 10px;padding-left:20px}.gift-rows .details-body h3{margin:12px 0 2px;font:600 15px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green)}.gift-rows .eu-guarantee img{width:min(100%,260px);height:auto}</style>${model3d?'':`<section class="p12-real-print"><h2>${t('What the print looks like','So sieht der Druck aus')}</h2><p>${t('An example address. Your print shows the address you choose. Frame not included.','Eine Beispieladresse. Dein Druck zeigt die Adresse, die du wählst. Ohne Rahmen.')}</p><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>${esc(caption(item))}</figcaption></figure>`).join('')}</div></section>`}${model3d?gift3d.pictures(de):product.storyHtml?`<section class="story"><h2>${t('About this print','Über diesen Druck')}</h2><div>${product.storyHtml}</div></section>`:''}<div class="gift-rows">${rows}</div>${model3d?`<p class="gift-sources" style="margin:18px 4px 8px;font-size:12.5px;line-height:1.5;color:#56604f">${esc(gift3d.credits(de))}</p>`:''}</div>`;
     }
     giftFor(id) {return giftActive.has(id)?GIFTS[id]:null;}
     async mountGift() {
@@ -2545,8 +2559,12 @@
       const id=this.productViewId(),gift=this.giftFor(id);
       if(!gift)return;
       frame.giftMounting=true;
+      const tries=frame.giftTries||0,again=tries?'&r='+tries:'';
+      let modules;
+      try{modules=await Promise.all([import(giftDir+'store-bridge.js?v='+GIFT_VERSION+again),import(giftDir+gift.kind+'/configurator.js?v='+GIFT_VERSION+again)]);}
+      catch(error){frame.giftMounting=false;frame.giftTries=tries+1;setTimeout(()=>{if(frame.isConnected)void this.mountGift();},Math.min(8000,700*(tries+1)));return;}
       try{
-        const [{giftBridge},{mountGift}]=await Promise.all([import(giftDir+'store-bridge.js?v='+GIFT_VERSION),import(giftDir+gift.kind+'/configurator.js?v='+GIFT_VERSION)]);
+        const [{giftBridge},{mountGift}]=modules;
         if(!frame.isConnected)return;
         frame.giftBridge=giftBridge(this,cartSourceState,{kind:gift.kind,productId:id,path:gift.path,name:gift.name});
         await mountGift(frame,{lang:this.treeGerman()?'de':'en',bridge:frame.giftBridge});
@@ -2555,6 +2573,7 @@
     giftLineHtml(line) {
       const fields=line.customText||[],value=title=>fields.find(field=>field.title===title)?.value;
       const de=this.cartGerman(),row=(label,text)=>`<p class="meta line-custom"><strong>${esc(label)}:</strong> <span class="bw-raw">${esc(text)}</span></p>`;
+      if(this.giftFor(line.productId)?.kind==='strasse3d'){const rows=gift3d.cartRows(value,de);return rows?rows.map(([label,text])=>row(label,text)).join(''):fields.map(field=>row(field.title,field.value)).join('');}
       let order=null;
       try{order=giftCore.parseDetails(String(value(giftCore.FIELDS.details)??''));}catch(error){}
       if(!order)return fields.map(field=>row(field.title,field.value)).join('');
@@ -3605,7 +3624,12 @@
       const route=marker>=0?parts[marker]:'',slug=marker>=0?parts[marker+1]||null:null;
       if(route==='cart-page')return {mode:'cart',productId:null,categorySlug:null};
       if(route==='product-page')return {mode:'product',productId:SKELETON_PRODUCTS[slug]||this.snapshotSlugId(slug),categorySlug:null};
+      if(soonPage())return {mode:'product',productId:SOON.id,categorySlug:null};
       return {mode:'shop',productId:null,categorySlug:route==='category'?slug:null};
+    }
+    // A product that is shown before it has a price: from its presentation row only, never from Wix. No price, not in stock, so every other check in the store passes it over.
+    soonProducts() {
+      return (this.presentationAll||[]).filter(row=>row.soon===true).map(row=>({...row,source:'soon',approvedForShop:true,status:'soon',inStock:false,priceCents:null,currency:'EUR',description:'',categoryIds:[],nativeCategoryIds:[],options:[],requiresOptions:false,fulfilment:{cartEligible:false},productUrl:'https://www.walkofberlin.com'+GIFTS[row.wixProductId].path}));
     }
     // The shared catalogue layer groups and orders the shelves. Its commercial fields are placeholders that only satisfy its validation; nothing from them is ever drawn.
     snapshotUsable() {return this.giftSnapshotUsable()||this.catalogSnapshotUsable();}
@@ -3693,7 +3717,9 @@
       this.presentation.forEach((item,i)=>{if(!ranks.has(item.id))ranks.set(item.id,i);});
       products.sort((a,b)=>(ranks.get(a.id)??-1)-(ranks.get(b.id)??-1));
       for(const p of products){if(this.isFreeExternal(p))continue;const ref=this.campaign.entry(this.campaignConfig,p);if(p.source==='external'&&ref&&this.campaign.active(this.campaignConfig,this.campaign.systemOf(p)))p.priceCents=this.campaign.saleCents(Math.round(ref.price*100));}
-      return this.layer.createCatalogModel(products,this.definitions);
+      const model=this.layer.createCatalogModel(products,this.definitions);
+      model.products.push(...(this.soonProducts?.()||[]));
+      return model;
     }
     loadingAction(product,primary=false) {
       const de=this.campaignGerman(),label=product?.requiresOptions?(de?'Optionen':'Options'):(de?'In den Warenkorb':'Add to cart');

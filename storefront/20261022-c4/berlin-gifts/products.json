@@ -1,11 +1,4 @@
 {
-  "zuhause": {
-    "productId": "25958058-efb1-4304-b996-91a39bc30ccf",
-    "slug": "our-home-in-berlin-personalised-map-print",
-    "choices": {
-      "Size": ["30 x 40 cm", "45 x 60 cm"],
-      "Paper": ["Classic Matte", "Classic Semi-Gloss", "Museum-Quality Matte"]
-    },
-    "defaultChoices": {"Size": "30 x 40 cm", "Paper": "Classic Matte"}
-  }
+  "zuhause": {"productId": "25958058-efb1-4304-b996-91a39bc30ccf", "slug": "our-home-in-berlin-personalised-map-print", "choices": {"Size": ["30 x 40 cm", "45 x 60 cm"], "Paper": ["Classic Matte", "Classic Semi-Gloss", "Museum-Quality Matte"]}, "defaultChoices": {"Size": "30 x 40 cm", "Paper": "Classic Matte"}},
+  "strasse3d": {"productId": "3d000000-0000-4000-8000-000000000000", "slug": "your-street-in-3d", "choices": {}, "defaultChoices": {}}
 }

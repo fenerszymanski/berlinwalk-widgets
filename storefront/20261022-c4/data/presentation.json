@@ -686,6 +686,22 @@
     ]
   },
   {
+    "id": "strasse3d",
+    "soon": true,
+    "name": "Your Street in 3D",
+    "place": "A model of your Berlin address",
+    "image": "strasse-3d-card.webp",
+    "alt": "3D-printed model of a Berlin street with one house in orange, on a table",
+    "typeLine": "PERSONALISED 3D PRINT · 16.4 × 18.2 CM",
+    "wixProductId": "3d000000-0000-4000-8000-000000000000",
+    "gallery": [
+      {
+        "image": "strasse-3d-card.webp",
+        "alt": "3D-printed model of a Berlin street with one house in orange, on a table"
+      }
+    ]
+  },
+  {
     "id": "ed-print-01-tempelhof",
     "name": "Tempelhof",
     "place": "Open spaces",

@@ -1,6 +1,6 @@
 import {clothingCards,garmentDesign,syncClothingSeo} from './clothing.js?v=shops-20261226-v1';
 import {qualityOf,designKey,displayName,designName,designCards,designMembers,designRepresentative,QUALITY_TEXT,installQuality} from './tshirt-designs.js?v=dash-cleanup-20261225-v1';
-import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=hoodies6-261227';
+import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=s3d-261227';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
 import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=btd-261227-v1';
@@ -57,7 +57,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=shops-20261226-v1','shop-souvenirs.js':'?v=btd-261227-v1','shop-home.js':'?v=home-20261227-v2'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=s3d-261227','shop-souvenirs.js':'?v=btd-261227-v1','shop-home.js':'?v=s3d-261227'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -106,7 +106,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'hoodies6-261227':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'guide-cards-20261221-v1':file==='de-store.json'?'s3d-261227':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -206,7 +206,7 @@ const links={"pr-zurueckbleiben-alexanderplatz":"mug-zurueckbleiben-alexanderpla
 
 
 const sections=[
- ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','my-line','yszuhause','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
+ ['personal','Personalised Berlin','Berlin personalisieren','Your address, your story','Deine Adresse, deine Geschichte',['ys','strasse3d','my-line','yszuhause','berlin-tree-poster','np-birthday','berlin-street-sign','ys1979','yshouse']],
  ['gifts','Gifts & prints','Geschenke & Drucke','For home or on the go','Für zu Hause und unterwegs',['tote-ein-bund-berlin','my-line','tote-zurueckbleiben-drei-punkte','mug-berliner-wochenmarkt','pr-landwehrkanal-feierabend','mug-zurueckbleiben-alexanderplatz','mug-berlin-bei-nacht','dl-landwehrkanal-feierabend']],
  ['wear','Berlin clothing','Berlin zum Anziehen','T-shirts, hoodies and baby tees','Shirts, Hoodies und Baby-T‑Shirts',['shirt-nachtbus-0247-premium','shirt-bitte-drei-punkte-classic','hoodie-bitte-drei-punkte-sf500','shirt-mauerpark-seite-b-premium','hoodie-berlin-uhr-sf500','shirt-currywurst-classic']],
  ['explore','Explore Berlin','Berlin entdecken','Audio walks, guides and virtual tours','Audiotouren, Reiseführer und virtuelle Touren',['gd-photo','au-wall','gd-trip-planner','gd-landmarks','gd-medieval-virtual','au-hidden']]
@@ -384,9 +384,9 @@ function attach(P,esc,designCards){
  function pickedTile(store,p,de,kind){
   const t=(en,ger)=>de?ger:en;
   const station=bhStops.find(n=>p.id.endsWith('-zurueckbleiben-'+n.toLowerCase()));
-  const labels={ys:t('Your street in 1928','Deine Straße 1928'),ys1979:t('West Berlin in 1979','West-Berlin 1979'),'berlin-tree-poster':t('Your Berlin Tree','Dein Berliner Baum'),'my-line':'My Line',yszuhause:t('Our Home in Berlin','Unser Zuhause in Berlin'),[ringId]:'Ringbahn · Einmal rum.'};
+  const labels={ys:t('Your street in 1928','Deine Straße 1928'),ys1979:t('West Berlin in 1979','West-Berlin 1979'),'berlin-tree-poster':t('Your Berlin Tree','Dein Berliner Baum'),'my-line':'My Line',yszuhause:t('Our Home in Berlin','Unser Zuhause in Berlin'),strasse3d:t('Your Street in 3D','Deine Straße in 3D'),[ringId]:'Ringbahn · Einmal rum.'};
   const label=station?station+' · '+(p.id.startsWith('mug-')?t('Mug','Tasse'):p.id.startsWith('dl-')?t('Digital poster','Digitales Poster'):t('Art print','Kunstdruck')):labels[p.id]||store.d2product(p).name;
-  const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',yszuhause:'city-1217/home-map-'+(de?'de':'en')+'.webp',[ringId]:'alltag-ring-0.jpg'};
+  const cover={ys:'city-1217/green.webp',ys1979:'ys1979-wall/01-altbau-room-light.webp','berlin-tree-poster':'city-1217/tree.webp','my-line':'city-1217/line.webp',yszuhause:'city-1217/home-map-'+(de?'de':'en')+'.webp',strasse3d:'strasse-3d-card.webp',[ringId]:'alltag-ring-0.jpg'};
   const src=cover[p.id]?asset('assets/'+cover[p.id]):store.productMedia(p.cardPhoto?.image||p.image);
   const pic=bhPhotos[p.id]?bhPhoto(p.id):'<img alt="" decoding="async" loading="lazy" src="'+esc(src)+'">';
   const price=tilePrice(store,p,de);
@@ -962,9 +962,9 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  P.d2giftOffers=function(){if(this.catalogue)return this.giftOffersAll();const rows=this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null);if(!rows||!this.gift||!this.presentation)return [];return this.gift.giftOffers({products:rows},this.presentation,money).map(o=>({...o,campaignHtml:this.campaignPrice({source:'wix',wixProductId:o.id,currency:o.row.currency,priceCents:Math.round(o.price*100)},o.price)}));};
  // 24 Dec 2026 (Yusuf: "her ürünün altına yazmak lazım ... Standart"): one line under the price of everything I ship. "In Germany" on purpose: that is free on every
  // physical product (all nine Wix delivery profiles read that day), while mugs cost EUR 4.90 to the rest of the EU and 65 posters ship within Germany only.
- P.d2ships=function(p){return !!p&&(p.source!=='external'||/^np-/.test(p.id||''))&&!p.unavailable&&!isDigital(p)&&!/^gift-|-digital-file$/.test(p.id||'');};
+ P.d2ships=function(p){return !!p&&!p.soon&&(p.source!=='external'||/^np-/.test(p.id||''))&&!p.unavailable&&!isDigital(p)&&!/^gift-|-digital-file$/.test(p.id||'');};
  P.d2shipText=function(){return this.campaignGerman()?'Gratisversand in Deutschland':'Free shipping in Germany';};
- P.d2shipLine=function(p){return this.d2ships(p)?`<span class="d2-ship">${esc(this.d2shipText())}</span>`:'';};
+ P.d2shipLine=function(p){return p?.soon?`<span class="d2-ship">${this.campaignGerman()?'Bald bestellbar':'Available soon'}</span>`:this.d2ships(p)?`<span class="d2-ship">${esc(this.d2shipText())}</span>`:'';};
  P.d2posterPrice=function(product,twin,format){
   const line=(label,p)=>Number.isFinite(p?.priceCents)?`<span class="d2-price-line"><span class="d2-price-label">${esc(label)}</span> ${this.campaignPrice(p).replace(/^(Ab|From) /,m=>m.toLowerCase())}</span>`:'';
   if(format!=='all')return line(this.d2text(format==='digital'?'Digital file':'Printed poster'),product)+(format==='digital'?'':this.d2shipLine?.(product)||'');
@@ -1098,6 +1098,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   const live=id=>model.products.some(p=>p.id===id&&!p.unavailable&&p.priceCents>0&&p.productUrl);
   const products=[['ys',streetLabel],['ys1979',streetLabel],['yshouse','Find your house'],['dein-berlin-2027','Make your calendar']];
   if(live('yszuhause'))products.splice(3,0,['yszuhause',de?'Karte gestalten':'Design your map']);
+  if(live('strasse3d'))products.splice(1,0,['strasse3d',de?'Modell gestalten':'Design your model']);
   if(live('berlin-street-sign'))products.push(['berlin-street-sign',de?'Schild gestalten':'Design your sign']);
   if(live('my-line'))products.push(['my-line',de?'Strecke gestalten':'Design your route']);
   const count=products.filter(([id])=>live(id)).length;
@@ -1110,15 +1111,15 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   const cards=products.map(([id,label])=>{
    const p=model.products.find(item=>item.id===id);
    if(!p||!live(id))return '';
-   const names={'my-line':'My Line',ys:de?'Deine Straße um 1928':'Your street in 1928',ys1979:de?'West-Berlin 1979':'West Berlin in 1979',yshouse:de?'Dein Haus im Wandel':'Your house over time',yszuhause:de?'Unser Zuhause':'Our home','berlin-street-sign':de?'Dein Straßenschild':'Your street sign'};
-   const captions={'my-line':de?'Die Strecke zwischen euren Wohnungen':'The line between your two homes',ys:de?'Deine Adresse damals und heute':'Your address then and now',ys1979:de?'Deine Straße aus der Luft':'Your street from above',yshouse:de?'Ein Haus, vier Aufnahmen':'One house, four images',yszuhause:de?'Deine Adresse auf der Berlin-Karte':'Your address on a Berlin map','berlin-street-sign':de?'Dein Name auf Aluminium':'Your name on aluminium'};
+   const names={'my-line':'My Line',ys:de?'Deine Straße um 1928':'Your street in 1928',ys1979:de?'West-Berlin 1979':'West Berlin in 1979',yshouse:de?'Dein Haus im Wandel':'Your house over time',yszuhause:de?'Unser Zuhause':'Our home',strasse3d:de?'Deine Straße in 3D':'Your street in 3D','berlin-street-sign':de?'Dein Straßenschild':'Your street sign'};
+   const captions={'my-line':de?'Die Strecke zwischen euren Wohnungen':'The line between your two homes',ys:de?'Deine Adresse damals und heute':'Your address then and now',ys1979:de?'Deine Straße aus der Luft':'Your street from above',yshouse:de?'Ein Haus, vier Aufnahmen':'One house, four images',yszuhause:de?'Deine Adresse auf der Berlin-Karte':'Your address on a Berlin map',strasse3d:de?'Dein Haus in Farbe, als 3D-Druck':'Your house in colour, 3D printed','berlin-street-sign':de?'Dein Name auf Aluminium':'Your name on aluminium'};
    const item=this.d2product(p),href=esc(item.productUrl);
    const img=this.image(id==='dein-berlin-2027'?{...item,image:'design2/calendar-cover.webp?v=1'}:id==='yshouse'?{...item,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:item);   // the 3:4 sample print, not the square card picture
    const price=this.d2Loading?'<span class="sk-block sk-price"></span>':this.campaignPrice(p);
    return `<article class="d2-personal-card bw-raw" data-product="${esc(id)}">
     <a class="d2-sample" href="${href}"><img src="${esc(img)}"${this.cardSrcset?.(img)||''} alt="${esc(item.alt||item.name)}" width="600" height="600" loading="lazy"></a>
     <div><h2><a href="${href}">${esc(names[id]||item.name)}</a></h2><p>${esc(captions[id]||item.place)}</p>
-     <span class="price">${price}${this.d2shipLine?.(p)||''}</span><a class="outline" href="${href}">${esc(id==='berlin-street-sign'||id==='my-line'||id==='yszuhause'?label:this.d2text(label))}</a>
+     <span class="price">${price}${this.d2shipLine?.(p)||''}</span><a class="outline" href="${href}">${esc(id==='berlin-street-sign'||id==='my-line'||id==='yszuhause'||id==='strasse3d'?label:this.d2text(label))}</a>
     </div>
    </article>`;
   }).join('');
@@ -2081,7 +2082,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  PERSONAL_POSTERS.add('yszuhause');   // 22 Dec 2026: Our Home in Berlin, bought on its own page
  // 5 Dec 2026 (Yusuf: same row as the tree page on the personalised pages): their "Similar designs" row keeps its cards and takes the tree page's heading.
  const PERSONAL_GIFT_PAGES=new Set(['ys','ys1979','yshouse','dein-berlin-2027','berlin-street-sign']);
- PERSONAL_GIFT_PAGES.add('yszuhause');
+ PERSONAL_GIFT_PAGES.add('yszuhause'); PERSONAL_GIFT_PAGES.add('strasse3d');
  const westPrints=new Set(['kottbusser-tor','mehringplatz','gleisdreieck','gleisdreieck-linocut','lietzensee-the-cut','wittenbergplatz-grenander-hall','moabit-water-ring','wedding-fields','tegel-runway']);
  P.d2westPrint=function(product){
   if(!/^(pr|dl)-/.test(product.id)||!westPrints.has(product.id.slice(3)))return '';
