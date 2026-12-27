@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Hidden Berlin at home is sold separately from the English audio walks.
+    if(['design2.js','data/de-store.json','data/categories.json','data/external-products.json','data/explore-images.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hv261227',base).href;
     // Your Street in 3D, shown without a price (27 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/de-store.json'].includes(value))return new URL(value+'?v=s3d-261227',base).href;
     // Two hoodies (A4, A5) of T-shirt designs and the links between T-shirts and hoodies (27 Dec 2026); the first match wins.
@@ -1288,7 +1290,7 @@
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
     const search=slug==='all-products'?location.search.replace(/([?&])tab=all(?=&|$)/,'$1'):location.search;   // the store's own "Store" links carry ?tab=all
     const page=slug==='all-products'&&!/[?&](?:department|bahnliebe|newhome|sets)=/.test(search)?'home':shop;
-    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-home.js'?'?v=s3d-261227':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
+    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-home.js'||file==='shop-digital.js'?'?v=hv261227':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1296,7 +1298,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=s3d-261227','data/explore-images.json?v=guide-cards-20261221-v1'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=hv261227','data/explore-images.json?v=hv261227'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? [...EARLY_MODULES,...EARLY_SHOP] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});

@@ -38,6 +38,7 @@ const BY_KEY=Object.fromEntries(Object.values(WALKS).map(w=>[w.key,w]));
 
 // What you do with each thing that is not a walk. An item without words here still appears, with the catalogue's own line.
 const WHAT={
+ 'gd-hidden-virtual':{art:'tv-hidden.jpg',en:'Explore six places in 3D, starting at Anhalter Bahnhof. Nine chapters, about 25 minutes of English narration with captions.',de:'Sechs Orte in 3D, vom Anhalter Bahnhof bis zum Alexanderplatz. Neun Kapitel mit rund 25 Minuten englischem Ton und englischen Untertiteln.'},
  'gd-wall-virtual':{art:'tv-wall.webp',en:'Watch Bernauer Straße from home: 30 minutes of narration with archive photos, a map and English captions.',de:'Die Bernauer Straße von zu Hause: 30 Minuten Erzählung mit Archivfotos, Karte und englischen Untertiteln.'},
  'gd-night-in':{art:'tv-night.webp',en:'The Train That Disappeared, a photo history episode. The first chapter is free, no sign-up.',de:'The Train That Disappeared, eine Fotogeschichte für zu Hause. Das erste Kapitel ist kostenlos, ohne Anmeldung.'},
  'gd-medieval-virtual':{art:'tv-medieval.webp',en:'Nine chapters on the oldest Berlin, about 27 minutes of narration, with captions and maps.',de:'Neun Kapitel über das älteste Berlin, etwa 27 Minuten Erzählung, mit Untertiteln und Karten.'},
@@ -55,7 +56,7 @@ const TEXT={
   lead:'Listen on the street, look around from home or print a poster tonight. No shipping.',
   heroSub:'Two walks, 14 chapters, in English',heroAlt:'The ruin of Anhalter Bahnhof: a brick front with round openings',
   play:'Play a sample',pause:'Pause the sample',playing:'Sample: ',player:'Sample player',upTwo:'Hear walk 1 in the player at the top',up:'Hear the sample at the top',failed:'The sample did not load. Try it on the walk’s page.',close:'Stop the sample',
-  apps:'Three ways into this shop',listen:'Listen',listenSub:(n,p)=>p?n+' walks, or a trio for '+p:n+' walks',explore:'Explore',exploreSub:'Video tours and guides',print:'Print',printSub:p=>'Poster files from '+p,
+  apps:'Three ways into this shop',listen:'Listen',listenSub:(n,p)=>p?n+' walks, or a trio for '+p:n+' walks',explore:'Explore',exploreSub:'Virtual tours and guides',print:'Print',printSub:p=>'Poster files from '+p,
   listenHead:['Listen','on the street'],
   listenText:'Download the MP3s while you still have Wi-Fi, go to the first stop and press play. Every walk is in English and comes with a PDF route guide. No app, no account.',
   stops:n=>n+' stops',legName:i=>'Walk '+(i+1),see:'See the walk',
@@ -64,7 +65,7 @@ const TEXT={
   freeHead:['Start','for free'],freeText:'Not sure an audio walk is for you? Try the short one, or plan your days first.',
   free:'Free',plannerText:'A day by day plan for 1 to 7 days, on the web and as a PDF.',walkName:'Free 9 minute audio walk',walkText:'From Alexanderplatz to Museum Island, in English.',
   exploreHead:['Explore','at home or in town'],exploreText:'For a rainy evening at home, or for the day you arrive. Everything in this part is in English.',
-  sofa:'On the sofa',club:'For the club queue',sofaNote:'Video tours play in your browser. They stream, there is no download.',firstDay:'On your first day',outside:'Out with your camera',
+  sofa:'On the sofa',club:'For the club queue',sofaNote:'Watch online in your browser. The virtual tours and Berlin Night In are in English.',firstDay:'On your first day',outside:'Out with your camera',
   allGuides:'All guides',allVirtual:'Virtual tours only',
   printHead:['Print a poster','tonight'],
   printText:p=>'Pick a motif, pay, and print the file at home or at a print shop. Single files start at '+p+'.',
@@ -91,7 +92,7 @@ const TEXT={
   lead:'Hör unterwegs eine Tour, schau dich zu Hause um oder druck heute Abend ein Poster. Ohne Versand.',
   heroSub:'Zwei Touren, 14 Kapitel, auf Englisch',heroAlt:'Die Ruine des Anhalter Bahnhofs: eine Backsteinfront mit runden Öffnungen',
   play:'Hörprobe abspielen',pause:'Hörprobe anhalten',playing:'Hörprobe: ',player:'Hörprobe',upTwo:'Tour 1 oben im Player anhören',up:'Hörprobe oben anhören',failed:'Die Hörprobe hat nicht geladen. Probier es auf der Seite der Tour.',close:'Hörprobe beenden',
-  apps:'Drei Wege durch diesen Shop',listen:'Hören',listenSub:(n,p)=>p?n+' Touren, Trio für '+p:n+' Touren',explore:'Ansehen',exploreSub:'Videotouren und Guides',print:'Drucken',printSub:p=>'Posterdateien ab '+p,
+  apps:'Drei Wege durch diesen Shop',listen:'Hören',listenSub:(n,p)=>p?n+' Touren, Trio für '+p:n+' Touren',explore:'Ansehen',exploreSub:'Virtuelle Touren und Guides',print:'Drucken',printSub:p=>'Posterdateien ab '+p,
   listenHead:['Hören','auf der Straße'],
   listenText:'Lade die MP3s herunter, solange du WLAN hast, geh zur ersten Station und drück auf Play. Alle Touren sind auf Englisch und haben ein PDF zur Route. Ohne App, ohne Konto.',
   stops:n=>n+' Stationen',legName:i=>'Tour '+(i+1),see:'Zur Tour',
@@ -100,7 +101,7 @@ const TEXT={
   freeHead:['Erst mal','kostenlos'],freeText:'Du weißt noch nicht, ob Audiotouren etwas für dich sind? Probier die kurze, oder plane zuerst deine Tage.',
   free:'Kostenlos',plannerText:'Ein Plan Tag für Tag, für 1 bis 7 Tage, im Web und als PDF.',walkName:'Kostenlose Audiotour, 9 Minuten',walkText:'Vom Alexanderplatz zur Museumsinsel, auf Englisch.',
   exploreHead:['Berlin ansehen,','auch von zu Hause'],exploreText:'Für einen Regenabend zu Hause oder für den Tag, an dem du ankommst. Alles in diesem Teil ist auf Englisch.',
-  sofa:'Auf dem Sofa',club:'Für die Schlange vorm Club',sofaNote:'Die Videotouren streamst du im Browser, herunterladen kannst du sie nicht.',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
+  sofa:'Auf dem Sofa',club:'Für die Schlange vorm Club',sofaNote:'Die virtuellen Touren und Berlin Night In laufen online im Browser und sind auf Englisch.',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
   allGuides:'Alle Guides',allVirtual:'Nur virtuelle Touren',
   printHead:['Heute Abend','ein Poster drucken'],
   printText:p=>'Motiv wählen, bezahlen und die Datei zu Hause oder im Copyshop drucken. Einzelne Dateien gibt es ab '+p+'.',
@@ -488,6 +489,7 @@ const CSS=`
 .sh-digital .dg-free .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:50px;align-items:center}.dg-free .sh-h2{align-self:end}.sh-digital .dg-free .sh-text{grid-column:1;align-self:start}.sh-digital .dg-notes{grid-column:2;grid-row:1/span 2;margin-top:0}
 .sh-digital .dg-notes a{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:18px 20px}.dg-notes i{grid-row:auto;width:52px;height:52px}.sh-digital .dg-notes em{grid-column:3;justify-self:end;margin-top:0;font-size:14px}.sh-digital .dg-notes a:hover{background:#fff}
 .dg-sofa{margin-top:32px;padding:30px 30px 24px;border-radius:32px}.sh-digital .dg-videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.sh-digital .dg-videos:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .dg-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
 .sh-digital .dg-thumb{width:96px;height:96px}
 .dg-album{margin:28px 0 0}.sh-digital .dg-album h3{padding:16px 0 10px}.sh-digital .dg-roll{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.sh-digital .dg-roll a:hover img{opacity:.88}

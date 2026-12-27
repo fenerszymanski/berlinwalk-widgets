@@ -93,6 +93,16 @@
     "badgeEn": "Photo missions",
     "badgeDe": "Foto-Missionen"
   },
+  "gd-hidden-virtual": {
+    "image": "shop-digital-20261226/tv-hidden.jpg",
+    "width": 1330,
+    "height": 1042,
+    "alt": "3D model of the surviving entrance to Anhalter Bahnhof",
+    "altDe": "3D-Modell des erhaltenen Eingangs zum Anhalter Bahnhof",
+    "badge": "virtual",
+    "badgeEn": "3D virtual tour",
+    "badgeDe": "Virtuelle 3D-Tour"
+  },
   "gd-wall-virtual": {
     "image": "design2/explore/clean-gd-wall-virtual-20261114.webp",
     "width": 1000,

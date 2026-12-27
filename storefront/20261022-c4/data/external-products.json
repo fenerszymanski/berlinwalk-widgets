@@ -317,6 +317,52 @@
     }
   },
   {
+    "sourceKey": "hidden-berlin-virtual-tour",
+    "verified": true,
+    "sourceUrl": "https://walkofberlin.com/products/hidden-berlin-virtual-tour",
+    "productSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Hidden Berlin Virtual Walking Tour",
+      "description": "Explore six Berlin sites in 3D from home. Try Anhalter Bahnhof for free, then watch nine chapters with English audio, captions and photographs for €9.90.",
+      "image": "https://app.berlinwalk.com/assets/hidden-3d/v1/sample/portal.jpg",
+      "brand": {
+        "@type": "Brand",
+        "name": "Walk of Berlin"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "9.90",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.walkofberlin.com/products/hidden-berlin-virtual-tour",
+        "seller": {
+          "@type": "Person",
+          "name": "Yusuf Ucuz"
+        }
+      },
+      "serviceType": "On-demand virtual walking tour",
+      "provider": {
+        "@type": "Person",
+        "name": "Yusuf Ucuz"
+      },
+      "termsOfService": "https://app.berlinwalk.com/product-terms#hidden-berlin-virtual-tour",
+      "identifier": "hidden-berlin-virtual-walking-tour"
+    },
+    "presentation": {
+      "id": "gd-hidden-virtual",
+      "name": "Hidden Berlin in 3D",
+      "place": "Watch from home",
+      "typeLine": "VIRTUAL TOUR · 3D",
+      "alt": "3D model of the surviving entrance to Anhalter Bahnhof",
+      "image": "shop-digital-20261226/tv-hidden.jpg",
+      "imageFit": "cover",
+      "wixProductId": null,
+      "externalSourceKey": "hidden-berlin-virtual-tour",
+      "description": "Turn the 3D models and compare photographs of six places. Nine chapters with English audio and captions. Try Anhalter Bahnhof for free."
+    }
+  },
+  {
     "sourceKey": "berlin-wall-virtual-tour",
     "verified": true,
     "sourceUrl": "https://walkofberlin.com/products/berlin-wall-virtual-tour",

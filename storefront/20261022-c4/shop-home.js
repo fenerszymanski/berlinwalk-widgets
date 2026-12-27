@@ -120,7 +120,7 @@ function souvenirs(k){
  return room(k,'souvenirs',items?`<div class="ho-lit"><p class="ho-fascia" aria-hidden="true"><i class="ho-neon">Späti</i></p>${k.rail('home-souvenirs',items,railName(k,'souvenirs'),'ho-shelf')}</div>${CRATES}`:'');
 }
 function digital(k){
- const audio=k.shelf('audio'),walks=Object.keys(WALKS).map(id=>audio.find(p=>p.id===id)).filter(Boolean),list=[...walks,...k.shelf('virtual').slice(0,2),...k.shelf('guides').slice(0,2),...mix(k,k.shelf('files'),2)];
+ const audio=k.shelf('audio'),walks=Object.keys(WALKS).map(id=>audio.find(p=>p.id===id)).filter(Boolean),list=[...walks,...k.shelf('virtual').filter(p=>p.id==='gd-hidden-virtual'),...k.shelf('virtual').filter(p=>p.id!=='gd-hidden-virtual').slice(0,2),...k.shelf('guides').slice(0,2),...mix(k,k.shelf('files'),2)];
  const items=list.map(p=>{
   const own=WALKS[p.id];
   return `<li><a class="ho-app" href="${k.url(p)}" data-sh-go="digital"><span class="ho-cover">${own?k.photo('shop-digital-20261226/'+own,{w:240,h:240,alt:''}):sized(k.pic(p,{sizes:'(max-width:740px) 44vw, 200px',alt:''}),600,600)}</span><strong>${k.esc(shorter(k.view(p).name))}</strong><b>${k.price(p)}</b></a></li>`;
