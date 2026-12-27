@@ -26411,7 +26411,7 @@
     "wixProductId": "ae32e290-2189-4927-b0ad-5ad7ff5c5a01",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n01-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n01-30x40-black-preview.jpg",
     "alt": "Searchlights and Spires 1922 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.",
@@ -26424,7 +26424,7 @@
         "alt": "Night scene with the Memorial Church, searchlights and an open red car, lettered BERLIN 1922"
       },
       {
-        "image": "berlin1920s-n01-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n01-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Searchlights and Spires 1922 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26436,8 +26436,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.</p><p>The front print is about 20 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Über der alten Kaiser-Wilhelm-Gedächtniskirche und ihrem hohen Turm kreuzen sich Scheinwerfer, vorne biegt ein offenes rotes Auto um die Ecke. Franz Schwechten hat die Kirche entworfen, eingeweiht wurde sie 1895.</p><p>Der Frontdruck ist etwa 20 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>Searchlights cross above the old Kaiser Wilhelm Memorial Church and its tall spire, while an open red car rounds the corner. The church was designed by Franz Schwechten and consecrated in 1895.</p><p>The front print is about 26 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Über der alten Kaiser-Wilhelm-Gedächtniskirche und ihrem hohen Turm kreuzen sich Scheinwerfer, vorne biegt ein offenes rotes Auto um die Ecke. Franz Schwechten hat die Kirche entworfen, eingeweiht wurde sie 1895.</p><p>Der Frontdruck ist etwa 26 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26452,14 +26452,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n01-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n01-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Searchlights and Spires 1922 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n01-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n01-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Searchlights and Spires 1922 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26469,21 +26469,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n01-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n01-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n01-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n01-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n01-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n01-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Searchlights and Spires 1922 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n01-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n01-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Searchlights and Spires 1922 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26493,9 +26493,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n01-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n01-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n01-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n01-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26508,7 +26508,7 @@
     "wixProductId": "64d4133b-8117-4db1-ba85-354ff9d91161",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n02-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n02-30x40-black-preview.jpg",
     "alt": "Night Flight 1923 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.",
@@ -26521,7 +26521,7 @@
         "alt": "Night airfield with an open-cockpit plane, wooden sheds and passengers, lettered BERLIN 1923"
       },
       {
-        "image": "berlin1920s-n02-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n02-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Night Flight 1923 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26533,8 +26533,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.</p><p>The front print is about 24 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Verkehrsflugzeug mit offenem Cockpit wartet im Gras vor Holzschuppen, die Fluggäste gehen mit ihren Koffern hinaus. Am 8. Oktober 1923 begann der Linienverkehr auf dem Tempelhofer Feld mit einer Strecke nach Königsberg.</p><p>Der Frontdruck ist etwa 24 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>An open-cockpit airliner waits on the grass in front of wooden sheds as passengers walk out with their cases. Scheduled flights from Tempelhof field began on 8 October 1923, on a route to Königsberg.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Verkehrsflugzeug mit offenem Cockpit wartet im Gras vor Holzschuppen, die Fluggäste gehen mit ihren Koffern hinaus. Am 8. Oktober 1923 begann der Linienverkehr auf dem Tempelhofer Feld mit einer Strecke nach Königsberg.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26549,14 +26549,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n02-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n02-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Night Flight 1923 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n02-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n02-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Night Flight 1923 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26566,21 +26566,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n02-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n02-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n02-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n02-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n02-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n02-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Night Flight 1923 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n02-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n02-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Night Flight 1923 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26590,9 +26590,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n02-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n02-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n02-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n02-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26605,7 +26605,7 @@
     "wixProductId": "6cd33b2c-e78c-444c-a27f-62338d27361b",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n03-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n03-30x40-black-preview.jpg",
     "alt": "Traffic Tower 1924 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.",
@@ -26618,7 +26618,7 @@
         "alt": "Night scene with the Potsdamer Platz traffic tower, a tram and searchlights, lettered BERLIN 1924"
       },
       {
-        "image": "berlin1920s-n03-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n03-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Traffic Tower 1924 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26630,8 +26630,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.</p><p>The front print is about 19 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Der Verkehrsturm auf dem Potsdamer Platz ragt mit Uhren und Signallampen über Straßenbahn und Passanten auf. Am 15. Dezember 1924 ging er als erste Berliner Ampelanlage in Betrieb.</p><p>Der Frontdruck ist etwa 19 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>The traffic tower on Potsdamer Platz rises with its clocks and signal lamps above a tram and the evening crowd. It went into service on 15 December 1924 as Berlin's first traffic light system.</p><p>The front print is about 25 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Der Verkehrsturm auf dem Potsdamer Platz ragt mit Uhren und Signallampen über Straßenbahn und Passanten auf. Am 15. Dezember 1924 ging er als erste Berliner Ampelanlage in Betrieb.</p><p>Der Frontdruck ist etwa 25 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26646,14 +26646,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n03-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n03-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Traffic Tower 1924 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n03-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n03-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Traffic Tower 1924 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26663,21 +26663,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n03-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n03-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n03-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n03-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n03-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n03-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Traffic Tower 1924 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n03-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n03-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Traffic Tower 1924 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26687,9 +26687,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n03-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n03-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n03-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n03-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26702,7 +26702,7 @@
     "wixProductId": "4ea02423-f3fc-489c-b28a-1a0e68aec29f",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n04-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n04-30x40-black-preview.jpg",
     "alt": "Elevated Railway 1925 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.",
@@ -26715,7 +26715,7 @@
         "alt": "Night scene with a red train on a steel viaduct above a wet street, lettered BERLIN 1925"
       },
       {
-        "image": "berlin1920s-n04-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n04-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Elevated Railway 1925 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26727,8 +26727,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.</p><p>The front print is about 21 cm wide and 30 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein beleuchteter rot-cremefarbener Zug fährt über ein genietetes Stahlviadukt, darunter liegen ein Stationseingang, eine Laterne und nasses Pflaster. Im Februar 1902 eröffnete Berlin seine erste Hochbahnstrecke.</p><p>Der Frontdruck ist etwa 21 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A lit red and cream train crosses a riveted steel viaduct above a station entrance, a street lantern and wet cobbles. Berlin opened its first elevated railway line in February 1902.</p><p>The front print is about 27 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein beleuchteter rot-cremefarbener Zug fährt über ein genietetes Stahlviadukt, darunter liegen ein Stationseingang, eine Laterne und nasses Pflaster. Im Februar 1902 eröffnete Berlin seine erste Hochbahnstrecke.</p><p>Der Frontdruck ist etwa 27 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26743,14 +26743,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n04-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n04-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Elevated Railway 1925 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n04-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n04-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Elevated Railway 1925 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26760,21 +26760,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n04-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n04-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n04-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n04-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n04-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n04-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Elevated Railway 1925 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n04-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n04-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Elevated Railway 1925 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26784,9 +26784,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n04-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n04-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n04-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n04-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26799,7 +26799,7 @@
     "wixProductId": "05b3dbcb-faf4-4ed2-b379-6efcfb620167",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n05-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n05-30x40-black-preview.jpg",
     "alt": "Radio Tower On Air 1926 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.",
@@ -26812,7 +26812,7 @@
         "alt": "Night scene with the Funkturm, radio waves and searchlights, lettered BERLIN 1926"
       },
       {
-        "image": "berlin1920s-n05-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n05-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Radio Tower On Air 1926 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26824,8 +26824,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.</p><p>The front print is about 21 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Vom Funkturm breiten sich rote und goldene Funkwellen über flache Ausstellungshallen und den nassen Vorplatz aus. Eröffnet wurde er am 3. September 1926 zur dritten Funkausstellung.</p><p>Der Frontdruck ist etwa 21 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>Red and gold radio waves spread from the Funkturm above low exhibition halls and people crossing the wet forecourt. The tower opened on 3 September 1926, together with the third German Radio Exhibition.</p><p>The front print is about 27 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Vom Funkturm breiten sich rote und goldene Funkwellen über flache Ausstellungshallen und den nassen Vorplatz aus. Eröffnet wurde er am 3. September 1926 zur dritten Funkausstellung.</p><p>Der Frontdruck ist etwa 27 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26840,14 +26840,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n05-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n05-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Radio Tower On Air 1926 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n05-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n05-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Radio Tower On Air 1926 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26857,21 +26857,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n05-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n05-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n05-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n05-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n05-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n05-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Radio Tower On Air 1926 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n05-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n05-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Radio Tower On Air 1926 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26881,9 +26881,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n05-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n05-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n05-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n05-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26896,7 +26896,7 @@
     "wixProductId": "72c0d18b-be54-40a0-9903-23c198c8c2d2",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n06-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n06-30x40-black-preview.jpg",
     "alt": "Cinema Premiere Night 1927 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.",
@@ -26909,7 +26909,7 @@
         "alt": "Night scene with a couple, a black car and a cinema front marked KINO, lettered BERLIN 1927"
       },
       {
-        "image": "berlin1920s-n06-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n06-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Cinema Premiere Night 1927 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -26921,8 +26921,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.</p><p>The front print is about 24 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Paar in Abendgarderobe geht an einer schwarzen Limousine vorbei auf ein Kino mit leuchtendem KINO-Schild zu. In den 1920er-Jahren war eine umgebaute neoromanische Ausstellungshalle am Zoo eines der wichtigsten Premierenkinos Deutschlands.</p><p>Der Frontdruck ist etwa 24 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A couple in evening dress walks past a black saloon car toward a cinema with a lit KINO sign. In the 1920s a converted neo-Romanesque exhibition hall by the Zoo was one of Germany's main houses for film premieres.</p><p>The front print is about 30 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Paar in Abendgarderobe geht an einer schwarzen Limousine vorbei auf ein Kino mit leuchtendem KINO-Schild zu. In den 1920er-Jahren war eine umgebaute neoromanische Ausstellungshalle am Zoo eines der wichtigsten Premierenkinos Deutschlands.</p><p>Der Frontdruck ist etwa 30 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -26937,14 +26937,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n06-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n06-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Cinema Premiere Night 1927 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n06-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n06-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Cinema Premiere Night 1927 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -26954,21 +26954,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n06-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n06-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n06-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n06-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n06-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n06-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Cinema Premiere Night 1927 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n06-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n06-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Cinema Premiere Night 1927 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -26978,9 +26978,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n06-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n06-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n06-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n06-30x40-navy-model.jpg"
           ]
         }
       }
@@ -26993,7 +26993,7 @@
     "wixProductId": "8405065e-4bae-44fb-b6bf-00da98f52562",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n07-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n07-30x40-black-preview.jpg",
     "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.",
@@ -27006,7 +27006,7 @@
         "alt": "Night scene with a domed corner building, a double-decker bus and searchlights, lettered BERLIN 1928"
       },
       {
-        "image": "berlin1920s-n07-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n07-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -27018,8 +27018,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.</p><p>The front print is about 19 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Doppeldeckerbus fährt im Bogen am Kuppelbau am Potsdamer Platz vorbei, darüber kreuzen sich Scheinwerfer. 1928 eröffnete das Gebäude neu als Haus Vaterland mit Themenrestaurants und einer Rheinterrasse, auf der jede Stunde ein künstliches Gewitter aufzog.</p><p>Der Frontdruck ist etwa 19 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A double-decker bus takes the curve below the domed corner building on Potsdamer Platz as searchlights cross overhead. In 1928 the building reopened as Haus Vaterland, with themed restaurants and a Rhine terrace where a staged thunderstorm broke every hour.</p><p>The front print is about 25 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Doppeldeckerbus fährt im Bogen am Kuppelbau am Potsdamer Platz vorbei, darüber kreuzen sich Scheinwerfer. 1928 eröffnete das Gebäude neu als Haus Vaterland mit Themenrestaurants und einer Rheinterrasse, auf der jede Stunde ein künstliches Gewitter aufzog.</p><p>Der Frontdruck ist etwa 25 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27034,14 +27034,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n07-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n07-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n07-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n07-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -27051,21 +27051,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n07-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n07-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n07-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n07-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n07-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n07-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n07-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n07-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Potsdamer Platz Dome 1928 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -27075,9 +27075,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n07-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n07-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n07-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n07-30x40-navy-model.jpg"
           ]
         }
       }
@@ -27090,7 +27090,7 @@
     "wixProductId": "8921732d-e130-4458-93cc-70913fc88a30",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-n08-classic-black-garmentPreview.jpg",
+    "image": "berlin1920s-n08-30x40-black-preview.jpg",
     "alt": "Tango and Jazz 1929 Classic T-shirt in Black",
     "enabled": true,
     "cardSummary": "A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.",
@@ -27103,7 +27103,7 @@
         "alt": "Art Deco ballroom with a dancing couple, jazz band and chandelier, lettered BERLIN 1929"
       },
       {
-        "image": "berlin1920s-n08-classic-black-aiModelVisualization.jpg",
+        "image": "berlin1920s-n08-30x40-black-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Tango and Jazz 1929 Classic T-shirt in Black on a model",
         "color": "Black",
@@ -27115,8 +27115,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.</p><p>The front print is about 21 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Unter einem gestuften Kronleuchter tanzt ein Paar, die Jazzband spielt und die Gäste schauen von ihren Tischen zu. Der Tango war nicht immer gern gesehen: 1913 verbot Kaiser Wilhelm II. seinen Offizieren, ihn in Uniform zu tanzen.</p><p>Der Frontdruck ist etwa 21 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A couple dances under a tiered chandelier while a jazz band plays and guests watch from their tables. The tango had not always been welcome: in 1913 Kaiser Wilhelm II forbade officers to dance it in uniform.</p><p>The front print is about 28 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Unter einem gestuften Kronleuchter tanzt ein Paar, die Jazzband spielt und die Gäste schauen von ihren Tischen zu. Der Tango war nicht immer gern gesehen: 1913 verbot Kaiser Wilhelm II. seinen Offizieren, ihn in Uniform zu tanzen.</p><p>Der Frontdruck ist etwa 28 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27131,14 +27131,14 @@
       "colors": {
         "Black": {
           "lead": {
-            "image": "berlin1920s-n08-classic-black-garmentPreview.jpg",
+            "image": "berlin1920s-n08-30x40-black-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Tango and Jazz 1929 Classic T-shirt in Black",
             "color": "Black"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n08-classic-black-aiModelVisualization.jpg",
+              "image": "berlin1920s-n08-30x40-black-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Tango and Jazz 1929 Classic T-shirt in Black on a model",
               "color": "Black",
@@ -27148,21 +27148,21 @@
               "modelColorDe": "Schwarz"
             }
           ],
-          "cardPhoto": "berlin1920s-n08-classic-black-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n08-30x40-black-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n08-classic-black-aiModelVisualization.jpg"
+            "berlin1920s-n08-30x40-black-model.jpg"
           ]
         },
         "Navy": {
           "lead": {
-            "image": "berlin1920s-n08-classic-navy-garmentPreview.jpg",
+            "image": "berlin1920s-n08-30x40-navy-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Tango and Jazz 1929 Classic T-shirt in Navy",
             "color": "Navy"
           },
           "gallery": [
             {
-              "image": "berlin1920s-n08-classic-navy-aiModelVisualization.jpg",
+              "image": "berlin1920s-n08-30x40-navy-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Tango and Jazz 1929 Classic T-shirt in Navy on a model",
               "color": "Navy",
@@ -27172,9 +27172,9 @@
               "modelColorDe": "Marineblau"
             }
           ],
-          "cardPhoto": "berlin1920s-n08-classic-navy-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-n08-30x40-navy-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-n08-classic-navy-aiModelVisualization.jpg"
+            "berlin1920s-n08-30x40-navy-model.jpg"
           ]
         }
       }
@@ -27187,7 +27187,7 @@
     "wixProductId": "fc260dee-f86a-46ee-b489-c934216da5fc",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l03-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l03-30x40-white-preview.jpg",
     "alt": "Evening Tram 1924 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.",
@@ -27200,7 +27200,7 @@
         "alt": "Watercolour-style yellow tram at dusk with two people at the door, lettered BERLIN · 1924"
       },
       {
-        "image": "berlin1920s-l03-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l03-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Evening Tram 1924 Classic T-shirt in White on a model",
         "color": "White",
@@ -27212,8 +27212,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.</p><p>The front print is about 25 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Eine gelbe Straßenbahn steht in der Dämmerung auf dem Pflaster, eine Frau liest an der Tür Zeitung und ein Mann greift an seinen Hut. Die 1924 bestellten Berliner Straßenbahnwagen waren chromgelb mit weißen Fensterbändern, damit sie im Verkehr auffielen.</p><p>Der Frontdruck ist etwa 25 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A yellow tram stands on the cobbles at dusk, with a woman reading the paper at the door and a man touching his hat. The tram cars Berlin ordered in 1924 were painted chrome yellow with white window bands to stand out in traffic.</p><p>The front print is about 30 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine gelbe Straßenbahn steht in der Dämmerung auf dem Pflaster, eine Frau liest an der Tür Zeitung und ein Mann greift an seinen Hut. Die 1924 bestellten Berliner Straßenbahnwagen waren chromgelb mit weißen Fensterbändern, damit sie im Verkehr auffielen.</p><p>Der Frontdruck ist etwa 30 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27228,14 +27228,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l03-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l03-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Evening Tram 1924 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l03-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l03-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Evening Tram 1924 Classic T-shirt in White on a model",
               "color": "White",
@@ -27245,21 +27245,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l03-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l03-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l03-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l03-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l03-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l03-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Evening Tram 1924 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l03-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l03-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Evening Tram 1924 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27269,9 +27269,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l03-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l03-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l03-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l03-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27284,7 +27284,7 @@
     "wixProductId": "d3ca11b3-1fb1-4e23-b511-63164b2cbb7e",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l05-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l05-30x40-white-preview.jpg",
     "alt": "Gallery Opening 1926 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.",
@@ -27297,7 +27297,7 @@
         "alt": "Watercolour-style gallery opening with three guests and abstract paintings, lettered BERLIN · 1926"
       },
       {
-        "image": "berlin1920s-l05-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l05-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Gallery Opening 1926 Classic T-shirt in White on a model",
         "color": "White",
@@ -27309,8 +27309,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.</p><p>The front print is about 25 cm wide and 31 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Drei Gäste unterhalten sich bei Getränken vor kräftigen geometrischen Bildern auf einer Vernissage. Berlin war ein Ort für neue Kunst: 1912 eröffnete Herwarth Walden hier seine Galerie Der Sturm.</p><p>Der Frontdruck ist etwa 25 cm breit und 31 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>Three guests talk over drinks in front of bold geometric paintings at a gallery opening. Berlin was a place to see new art: Herwarth Walden opened his gallery Der Sturm here in 1912.</p><p>The front print is about 30 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Drei Gäste unterhalten sich bei Getränken vor kräftigen geometrischen Bildern auf einer Vernissage. Berlin war ein Ort für neue Kunst: 1912 eröffnete Herwarth Walden hier seine Galerie Der Sturm.</p><p>Der Frontdruck ist etwa 30 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27325,14 +27325,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l05-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l05-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Gallery Opening 1926 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l05-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l05-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Gallery Opening 1926 Classic T-shirt in White on a model",
               "color": "White",
@@ -27342,21 +27342,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l05-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l05-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l05-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l05-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l05-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l05-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Gallery Opening 1926 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l05-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l05-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Gallery Opening 1926 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27366,9 +27366,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l05-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l05-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l05-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l05-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27381,7 +27381,7 @@
     "wixProductId": "d5476074-e778-48b2-8647-e5ce4b4f31ba",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l06-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l06-30x40-white-preview.jpg",
     "alt": "Café Night 1927 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.",
@@ -27394,7 +27394,7 @@
         "alt": "Watercolour-style café at night with a couple, two musicians and dancers, lettered BERLIN · 1927"
       },
       {
-        "image": "berlin1920s-l06-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l06-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Café Night 1927 Classic T-shirt in White on a model",
         "color": "White",
@@ -27406,8 +27406,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Paar rückt am Marmortisch zusammen, dahinter spielen Bass und Trompete, Paare tanzen und vor den hohen Fenstern ist es blauer Abend. Der Stummfilm „Berlin. Die Sinfonie der Großstadt“ von 1927 begleitet die Stadt einen Tag lang und endet zwischen Leuchtreklamen, Kneipen und Varietés.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A couple leans in across a marble table while bass and trumpet play, dancers turn behind them and the tall windows show a blue evening. The 1927 silent film Berlin: Symphony of a Great City follows one day in the city and ends among neon signs, bars and variety shows.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Paar rückt am Marmortisch zusammen, dahinter spielen Bass und Trompete, Paare tanzen und vor den hohen Fenstern ist es blauer Abend. Der Stummfilm „Berlin. Die Sinfonie der Großstadt“ von 1927 begleitet die Stadt einen Tag lang und endet zwischen Leuchtreklamen, Kneipen und Varietés.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27422,14 +27422,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l06-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l06-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Café Night 1927 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l06-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l06-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Café Night 1927 Classic T-shirt in White on a model",
               "color": "White",
@@ -27439,21 +27439,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l06-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l06-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l06-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l06-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l06-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l06-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Café Night 1927 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l06-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l06-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Café Night 1927 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27463,9 +27463,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l06-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l06-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l06-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l06-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27478,7 +27478,7 @@
     "wixProductId": "27e2fd93-7562-4ee4-af1c-299f07a80aa1",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l07-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l07-30x40-white-preview.jpg",
     "alt": "Beach Chair Summer 1928 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.",
@@ -27491,7 +27491,7 @@
         "alt": "Watercolour-style beach with two striped beach chairs, a parasol and sailboats, lettered BERLIN · 1928"
       },
       {
-        "image": "berlin1920s-l07-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l07-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Beach Chair Summer 1928 Classic T-shirt in White on a model",
         "color": "White",
@@ -27503,8 +27503,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.</p><p>The front print is about 25 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Eine Frau mit Sonnenhut und ein Mann mit runder Sonnenbrille entspannen in gestreiften Strandkörben, auf dem Wasser ziehen Segelboote vorbei. Am Wannsee durfte seit 1907 offiziell gebadet werden.</p><p>Der Frontdruck ist etwa 25 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A woman in a sun hat and a man in round sunglasses relax in striped beach chairs while sailboats pass on the water. At the Wannsee, Berlin's big lake beach, bathing had been officially allowed since 1907.</p><p>The front print is about 30 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Frau mit Sonnenhut und ein Mann mit runder Sonnenbrille entspannen in gestreiften Strandkörben, auf dem Wasser ziehen Segelboote vorbei. Am Wannsee durfte seit 1907 offiziell gebadet werden.</p><p>Der Frontdruck ist etwa 30 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27519,14 +27519,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l07-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l07-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Beach Chair Summer 1928 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l07-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l07-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Beach Chair Summer 1928 Classic T-shirt in White on a model",
               "color": "White",
@@ -27536,21 +27536,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l07-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l07-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l07-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l07-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l07-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l07-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Beach Chair Summer 1928 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l07-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l07-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Beach Chair Summer 1928 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27560,9 +27560,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l07-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l07-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l07-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l07-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27575,7 +27575,7 @@
     "wixProductId": "d946ee98-4d4d-4957-9916-c88cb99ed0c3",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l08-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l08-30x40-white-preview.jpg",
     "alt": "Ballroom Night 1929 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.",
@@ -27588,7 +27588,7 @@
         "alt": "Watercolour-style ballroom with dancing couples, chandeliers and a small orchestra, lettered BERLIN · 1929"
       },
       {
-        "image": "berlin1920s-l08-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l08-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Ballroom Night 1929 Classic T-shirt in White on a model",
         "color": "White",
@@ -27600,8 +27600,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.</p><p>The front print is about 24 cm wide and 33 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Mann im Frack und eine Frau im rosafarbenen Kleid tanzen unter Kristallleuchtern über das Parkett, dahinter spielt ein kleines Orchester. Ende der 1920er-Jahre standen in manchen Berliner Tanzlokalen Telefone auf den Tischen, um Unbekannte quer durch den Saal anzurufen.</p><p>Der Frontdruck ist etwa 24 cm breit und 33 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A man in tails and a woman in a pink dress dance across the parquet under crystal chandeliers, with a small orchestra behind them. In late 1920s Berlin, some dance halls put telephones on the tables so guests could ring a stranger across the room.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Mann im Frack und eine Frau im rosafarbenen Kleid tanzen unter Kristallleuchtern über das Parkett, dahinter spielt ein kleines Orchester. Ende der 1920er-Jahre standen in manchen Berliner Tanzlokalen Telefone auf den Tischen, um Unbekannte quer durch den Saal anzurufen.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27616,14 +27616,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l08-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l08-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Ballroom Night 1929 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l08-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l08-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Ballroom Night 1929 Classic T-shirt in White on a model",
               "color": "White",
@@ -27633,21 +27633,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l08-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l08-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l08-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l08-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l08-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l08-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Ballroom Night 1929 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l08-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l08-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Ballroom Night 1929 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27657,9 +27657,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l08-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l08-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l08-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l08-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27672,7 +27672,7 @@
     "wixProductId": "e3102aec-3834-41d1-9b24-4a9d90618d34",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l02-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l02-30x40-white-preview.jpg",
     "alt": "Coffee by the Lake 1923 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A woman and a man talk over coffee and cake under a flowering chestnut, with a bicycle behind them and rowing boats on the water. In Berlin's Tiergarten, visitors were already boating on the Neuer See in the 19th century.",
@@ -27685,7 +27685,7 @@
         "alt": "Watercolour-style lakeside café table under a chestnut tree, lettered BERLIN · 1923"
       },
       {
-        "image": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l02-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Coffee by the Lake 1923 Classic T-shirt in White on a model",
         "color": "White",
@@ -27697,8 +27697,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A woman and a man talk over coffee and cake under a flowering chestnut, with a bicycle behind them and rowing boats on the water. In Berlin's Tiergarten, visitors were already boating on the Neuer See in the 19th century.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Eine Frau und ein Mann reden bei Kaffee und Kuchen unter einer blühenden Kastanie, hinten steht ein Fahrrad und auf dem Wasser fahren Ruderboote. Auf dem Neuen See im Berliner Tiergarten wurde schon im 19. Jahrhundert Boot gefahren.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A woman and a man talk over coffee and cake under a flowering chestnut, with a bicycle behind them and rowing boats on the water. In Berlin's Tiergarten, visitors were already boating on the Neuer See in the 19th century.</p><p>The front print is about 30 cm wide and 39 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Frau und ein Mann reden bei Kaffee und Kuchen unter einer blühenden Kastanie, hinten steht ein Fahrrad und auf dem Wasser fahren Ruderboote. Auf dem Neuen See im Berliner Tiergarten wurde schon im 19. Jahrhundert Boot gefahren.</p><p>Der Frontdruck ist etwa 30 cm breit und 39 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27713,14 +27713,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l02-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l02-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Coffee by the Lake 1923 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l02-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Coffee by the Lake 1923 Classic T-shirt in White on a model",
               "color": "White",
@@ -27730,21 +27730,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l02-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l02-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l02-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l02-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l02-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l02-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Coffee by the Lake 1923 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l02-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l02-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Coffee by the Lake 1923 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27754,9 +27754,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l02-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l02-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l02-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l02-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27769,7 +27769,7 @@
     "wixProductId": "38de0a88-5f3f-4281-a189-d89bb62bb01e",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l01-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l01-30x40-white-preview.jpg",
     "alt": "Rainy Evening 1922 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.",
@@ -27782,7 +27782,7 @@
         "alt": "Watercolour-style rainy street with a couple, umbrella and dachshund, lettered BERLIN · 1922"
       },
       {
-        "image": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l01-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Rainy Evening 1922 Classic T-shirt in White on a model",
         "color": "White",
@@ -27794,8 +27794,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Ein Paar teilt sich auf nassem Pflaster einen Schirm und führt einen Dackel an Laternen, Auto und Pferdedroschke vorbei. Droschken fuhren damals noch: 1928 kutschierte der Berliner Gustav Hartmann mit seiner bis nach Paris.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>A couple shares an umbrella on wet cobbles and walks a dachshund past street lamps, a motor car and a horse cab. Horse cabs were still around: in 1928 the Berlin cab driver Gustav Hartmann drove his all the way to Paris.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Paar teilt sich auf nassem Pflaster einen Schirm und führt einen Dackel an Laternen, Auto und Pferdedroschke vorbei. Droschken fuhren damals noch: 1928 kutschierte der Berliner Gustav Hartmann mit seiner bis nach Paris.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27810,14 +27810,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l01-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l01-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Rainy Evening 1922 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l01-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Rainy Evening 1922 Classic T-shirt in White on a model",
               "color": "White",
@@ -27827,21 +27827,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l01-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l01-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l01-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l01-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l01-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l01-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Rainy Evening 1922 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l01-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l01-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Rainy Evening 1922 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27851,9 +27851,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l01-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l01-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l01-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l01-30x40-natural-model.jpg"
           ]
         }
       }
@@ -27866,7 +27866,7 @@
     "wixProductId": "0ed132f1-9ca4-40b8-aabf-7959ebf27874",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "berlin1920s-l04-classic-white-garmentPreview.jpg",
+    "image": "berlin1920s-l04-30x40-white-preview.jpg",
     "alt": "Jazz Cellar 1925 Classic T-shirt in White",
     "enabled": true,
     "cardSummary": "Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.",
@@ -27879,7 +27879,7 @@
         "alt": "Watercolour-style jazz cellar with three musicians and a couple at a table, lettered BERLIN · 1925"
       },
       {
-        "image": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+        "image": "berlin1920s-l04-30x40-white-model.jpg",
         "kind": "aiModelVisualization",
         "alt": "Jazz Cellar 1925 Classic T-shirt in White on a model",
         "color": "White",
@@ -27891,8 +27891,8 @@
     ],
     "apparelKind": "standalone-tee",
     "descriptionOverride": true,
-    "description": "<p>Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.</p><p>The front print is about 24 cm wide and 32 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
-    "descriptionDe": "<p>Unter Ziegelgewölben spielen Saxofon, Kontrabass und Klavier, ein Paar hört bei zwei Gläsern an einem kleinen Tisch zu. Im Mai 1925 startete Sam Woodings Jazzorchester aus New York in Berlin mit einer Bühnenrevue.</p><p>Der Frontdruck ist etwa 24 cm breit und 32 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "description": "<p>Saxophone, double bass and piano play under brick vaults while a couple listens over two glasses at a small table. In May 1925 Sam Wooding's jazz orchestra from New York opened in Berlin with a stage revue.</p><p>The front print is about 30 cm wide and 40 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Unter Ziegelgewölben spielen Saxofon, Kontrabass und Klavier, ein Paar hört bei zwei Gläsern an einem kleinen Tisch zu. Im Mai 1925 startete Sam Woodings Jazzorchester aus New York in Berlin mit einer Bühnenrevue.</p><p>Der Frontdruck ist etwa 30 cm breit und 40 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
     "apparelMedia": {
       "version": 1,
       "providerFirst": true,
@@ -27907,14 +27907,14 @@
       "colors": {
         "White": {
           "lead": {
-            "image": "berlin1920s-l04-classic-white-garmentPreview.jpg",
+            "image": "berlin1920s-l04-30x40-white-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Jazz Cellar 1925 Classic T-shirt in White",
             "color": "White"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+              "image": "berlin1920s-l04-30x40-white-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Jazz Cellar 1925 Classic T-shirt in White on a model",
               "color": "White",
@@ -27924,21 +27924,21 @@
               "modelColorDe": "Weiß"
             }
           ],
-          "cardPhoto": "berlin1920s-l04-classic-white-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l04-30x40-white-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l04-classic-white-aiModelVisualization.jpg"
+            "berlin1920s-l04-30x40-white-model.jpg"
           ]
         },
         "Natural": {
           "lead": {
-            "image": "berlin1920s-l04-classic-natural-garmentPreview.jpg",
+            "image": "berlin1920s-l04-30x40-natural-preview.jpg",
             "kind": "garmentPreview",
             "alt": "Jazz Cellar 1925 Classic T-shirt in Natural",
             "color": "Natural"
           },
           "gallery": [
             {
-              "image": "berlin1920s-l04-classic-natural-aiModelVisualization.jpg",
+              "image": "berlin1920s-l04-30x40-natural-model.jpg",
               "kind": "aiModelVisualization",
               "alt": "Jazz Cellar 1925 Classic T-shirt in Natural on a model",
               "color": "Natural",
@@ -27948,9 +27948,9 @@
               "modelColorDe": "Natur"
             }
           ],
-          "cardPhoto": "berlin1920s-l04-classic-natural-aiModelVisualization.jpg",
+          "cardPhoto": "berlin1920s-l04-30x40-natural-model.jpg",
           "productPagePhotos": [
-            "berlin1920s-l04-classic-natural-aiModelVisualization.jpg"
+            "berlin1920s-l04-30x40-natural-model.jpg"
           ]
         }
       }
