@@ -34370,5 +34370,185 @@
       }
     ],
     "wixProductId": "17120f01-1958-4677-9cbb-58358611f13d"
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-nur-eine-station",
+    "name": "Berlin · Nur eine Station Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "dfff49d2-3e75-466f-b4f4-19b035db496b",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_86ca26a3aac04635acde284c9b8ff014~mv2.png",
+    "alt": "Berlin mug with a red handle, Nur eine Station",
+    "enabled": true,
+    "cardSummary": "Ostkreuz, 08:15. A hedgehog in a red scarf falls asleep on the Ringbahn. Turn the mug. It’s 09:15 at Ostkreuz again, and the hedgehog has made a pillow of its bag.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_4069fb402b414d20889c64e2f4dd263c~mv2.png",
+        "alt": "Nur eine Station (Other side)",
+        "sha256": "9184e14530adf70ff6947967ca267149901bbe00fa20eecefd9b13c3722d6942"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_d86138b516af465d8e3856ebf83ea7ed~mv2.png",
+        "alt": "Nur eine Station (First side)",
+        "sha256": "c8ce5bb94364c8d390250ae78bc831ee01878726a5c0d77c66a94a210620c6a1"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_85e09250d8b44db48e37e51abab34cb6~mv2.png",
+        "alt": "Nur eine Station (Complete illustration)",
+        "sha256": "c20f22bce32b5044525c13fa5ffcdcdbdd800a5968c634a6bd34a515d9e1a20a"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "Ostkreuz, 08:15. A hedgehog in a red scarf falls asleep on the Ringbahn. Turn the mug. It’s 09:15 at Ostkreuz again, and the hedgehog has made a pillow of its bag. A 325 ml ceramic mug with a red handle, rim and interior.",
+    "mediaCaption": "Both sides of the Nur eine Station mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-hinterhofkino",
+    "name": "Berlin · Hinterhofkino Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "14a0f0b2-ff3b-44ab-a0b4-48278c335ea6",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_df8262a8c0af4bdab7facf0608815928~mv2.png",
+    "alt": "Berlin mug with a dark blue handle, Hinterhofkino",
+    "enabled": true,
+    "cardSummary": "Four cats watch from lit windows as a giant bear shadow waves across a Berlin courtyard wall. Turn the mug to see the tiny teddy bear on the opposite windowsill, posing in front of a desk lamp.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_26bf993f25f24478927a24dcdb00d80d~mv2.png",
+        "alt": "Hinterhofkino (Other side)",
+        "sha256": "303f701146b829b60d3fb1aa380ef0db721d17af1b17fe99cb7c063fc0572710"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_32af7649a6814527bda05e05100bd470~mv2.png",
+        "alt": "Hinterhofkino (First side)",
+        "sha256": "dfcc0171bbbfb57ad9c616a0b184b95a94a71d2a853585f3b946efce5023eac6"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_4e4919cfb71245ca97cc945c001a650d~mv2.png",
+        "alt": "Hinterhofkino (Complete illustration)",
+        "sha256": "cdc7662e3fda1e8e8c31b7b7601cba3406dad18859c2b23521c5e80dd86fc173"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "Four cats watch from lit windows as a giant bear shadow waves across a Berlin courtyard wall. Turn the mug to see the tiny teddy bear on the opposite windowsill, posing in front of a desk lamp. A 325 ml ceramic mug with a dark blue handle, rim and interior.",
+    "mediaCaption": "Both sides of the Hinterhofkino mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-ab-hier-zu-zweit",
+    "name": "Berlin · Ab hier zu zweit Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "0a21f2ff-5d9f-44a7-ae93-9f04d099f623",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_fd848e4ee2da437caaa13f95e52d6ce4~mv2.png",
+    "alt": "Berlin mug with a pink handle, Ab hier zu zweit",
+    "enabled": true,
+    "cardSummary": "A single green bicycle with red poppies in its basket stands by the Landwehrkanal under weeping willows. Turn the mug and a red bicycle has joined it, both front wheels sharing one small yellow lock.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_b9718a72be4a48bd97a09289da8ddb80~mv2.png",
+        "alt": "Ab hier zu zweit (Other side)",
+        "sha256": "826faf675dc62658b41df2db3a8042ba771c954fc963236d457656c785a6c186"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_0848acfd18fe41ad9b759b14c81d6d96~mv2.png",
+        "alt": "Ab hier zu zweit (First side)",
+        "sha256": "d0640d7d1c1f041df82248bb195febf0cbe6247ec447b2c7c871f4f61d3439f9"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_765315ef8e9d4eb0bb8c46a4b7f32a09~mv2.png",
+        "alt": "Ab hier zu zweit (Complete illustration)",
+        "sha256": "6ccdcf7c561de86858efe9ec419509c85cdfc3a23e7e9959cbc1313ab34a8035"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "A single green bicycle with red poppies in its basket stands by the Landwehrkanal under weeping willows. Turn the mug and a red bicycle has joined it, both front wheels sharing one small yellow lock. A 325 ml ceramic mug with a pink handle, rim and interior.",
+    "mediaCaption": "Both sides of the Ab hier zu zweit mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-kocht",
+    "name": "Berlin kocht Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "0dfbd0d1-a3d3-424f-8f49-49fc3bcaeec7",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_ed1180289d8b4d288fde2241fde4ec74~mv2.png",
+    "alt": "Berlin mug with a yellow handle, Berlin kocht",
+    "enabled": true,
+    "cardSummary": "Berlin rooftops, a cat on the ridge, two birds, a yellow sun and the TV Tower in the distance. The chimneys reach almost to the rim. Your coffee adds the steam.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_e4b3824cb63e4c9da5fa424a6c5f759a~mv2.png",
+        "alt": "Berlin kocht (Other side)",
+        "sha256": "7e0c1b7349d2a827b247d9408b2078d0b72e0686206dea7ce9105458f1a4b793"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_606fef7c64e0405fb6130881de155d3d~mv2.png",
+        "alt": "Berlin kocht (First side)",
+        "sha256": "1e516649584eb9c667597e7c4ff2271cffb193a4cace92f4a5ceee893f14b374"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_720b03e7762f4d118024a813908ca03b~mv2.png",
+        "alt": "Berlin kocht (Complete illustration)",
+        "sha256": "a3352efe8e7d3d855a8bfaf5c85df25f4324170bcddd1566ad5eb57e01fb6f27"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "Berlin rooftops, a cat on the ridge, two birds, a yellow sun and the TV Tower in the distance. The chimneys reach almost to the rim. Your coffee adds the steam. A 325 ml ceramic mug with a yellow handle, rim and interior.",
+    "mediaCaption": "Both sides of the Berlin kocht mug are shown."
+  },
+  {
+    "place": "Berlin",
+    "id": "mug-berlin-4-og-ohne-aufzug",
+    "name": "Berlin · 4. OG ohne Aufzug Ceramic Mug - 325 ml (11 oz)",
+    "wixProductId": "eb8611f7-4089-43c8-99e8-eb696b3a92d6",
+    "group": "berlin-mugs",
+    "typeLine": "11 oz ceramic mug",
+    "image": "https://static.wixstatic.com/media/5a08a3_0edb6ddb5ecb448f961e60d3980a0a8e~mv2.png",
+    "alt": "Berlin mug with a light green handle, 4. OG ohne Aufzug",
+    "enabled": true,
+    "cardSummary": "On the second floor (2. OG) of a Berlin stairwell without a lift, a dachshund climbs with its tongue out and a red geranium strapped to its back. Turn the mug to 4. OG and both have reached the open attic window, coffee ready on the sill.",
+    "deliveryNote": "Made to order. Free shipping to Germany and the US, €4.90 to the rest of the EU.",
+    "gallery": [
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_592710d375e6410983bf262739f59d44~mv2.png",
+        "alt": "4. OG ohne Aufzug (Other side)",
+        "sha256": "b571fe0638962bee069d8c5ed42bcf02820c90863d73a7dec5136b3b461c8a84"
+      },
+      {
+        "kind": "productPreview",
+        "image": "https://static.wixstatic.com/media/5a08a3_51ea3c1d6d7e4099bea5d120de129358~mv2.png",
+        "alt": "4. OG ohne Aufzug (First side)",
+        "sha256": "3cbda51e08698ff4d8d3046736893aecf0e847dd152b9ff7cfa11644fb1fc08f"
+      },
+      {
+        "kind": "designDetail",
+        "image": "https://static.wixstatic.com/media/5a08a3_7dea1aab3a6a4ff29a6c5841c3d3b5f2~mv2.png",
+        "alt": "4. OG ohne Aufzug (Complete illustration)",
+        "sha256": "c801f96063f0b8cb7118675a9dca6427870ac47b9b4764a0a1c5a88c22dacfd2"
+      }
+    ],
+    "descriptionOwn": true,
+    "description": "On the second floor (2. OG) of a Berlin stairwell without a lift, a dachshund climbs with its tongue out and a red geranium strapped to its back. Turn the mug to 4. OG and both have reached the open attic window, coffee ready on the sill. A 325 ml ceramic mug with a light green handle, rim and interior.",
+    "mediaCaption": "Both sides of the 4. OG ohne Aufzug mug are shown."
   }
 ]

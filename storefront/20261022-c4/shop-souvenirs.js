@@ -16,7 +16,7 @@ const money=(cents,de,digits=2)=>new Intl.NumberFormat(de?'de-DE':'en-IE',{style
 const TURNING=['mug-kotti','mug-mauerpark','mug-wannsee','mug-gaerten-der-welt','mug-brandenburg-gate','mug-tiergarten','mug-berlin-city-ubahn','mug-berlin-city-sbahn','mug-berlin-bei-nacht','mug-berliner-wochenmarkt','mug-landwehrkanal','mug-berlin-1928-heute','mug-berliner-tueren',
  'mug-zurueckbleiben-alexanderplatz','mug-zurueckbleiben-wittenbergplatz','mug-zurueckbleiben-kleistpark','mug-tempelhofer-feld-gegenwind'];
 // Two complementary sides and one flat preview from each approved print.
-const NEIGHBOURS=new Set(["mug-berlin-zu-verschenken-cat","mug-berlin-spaeti-fox","mug-berlin-balcony-neighbours","mug-berlin-fotoautomat-raccoon","mug-berlin-m10-pigeon","mug-berlin-canal-swans","mug-berlin-schrippe-sparrow","mug-berlin-teufelssee-picnic","mug-berlin-cherry-blossom-birds","mug-berlin-juten-morjen-bear"]);
+const NEIGHBOURS=new Set(["mug-berlin-zu-verschenken-cat", "mug-berlin-spaeti-fox", "mug-berlin-balcony-neighbours", "mug-berlin-fotoautomat-raccoon", "mug-berlin-m10-pigeon", "mug-berlin-canal-swans", "mug-berlin-schrippe-sparrow", "mug-berlin-teufelssee-picnic", "mug-berlin-cherry-blossom-birds", "mug-berlin-juten-morjen-bear", "mug-berlin-nur-eine-station", "mug-berlin-hinterhofkino", "mug-berlin-ab-hier-zu-zweit", "mug-berlin-kocht", "mug-berlin-4-og-ohne-aufzug"]);
 const CUT=new Set(TURNING);
 // Big letters go round these three: the front shows the whole word, so they stand with the front to the visitor.
 const FRONT=new Set(['mug-kotti','mug-berlin-city-sbahn','mug-berlin-city-ubahn']);
