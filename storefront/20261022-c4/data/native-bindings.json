@@ -5707,5 +5707,77 @@
       "c2c6b083-d945-41f6-b93f-828446f4e03d",
       "f6ce7197-7bf4-476e-a83e-b71707b28539"
     ]
+  },
+  {
+    "wixProductId": "b7222dde-f112-4c6e-98d9-c866b7afc084",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
+  },
+  {
+    "wixProductId": "4b61ed0c-967e-426b-b56f-9a4455b2f886",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
+  },
+  {
+    "wixProductId": "d524cfda-62e4-4b07-8a71-11be30b86856",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c2c6b083-d945-41f6-b93f-828446f4e03d",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "0bb7ead4-440e-4e23-bb8c-fb71715cba75",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c2c6b083-d945-41f6-b93f-828446f4e03d",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "2008a665-d229-415c-897c-9fec0f1326cc",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c2c6b083-d945-41f6-b93f-828446f4e03d",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "0d1e0eb3-94ac-4d4e-af14-314e55e3bac7",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
+  },
+  {
+    "wixProductId": "75cd573a-4e7a-4ee1-8542-1f916b3c80e9",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
+  },
+  {
+    "wixProductId": "d6656f56-9dac-40fe-a34b-079e36e19e99",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c2c6b083-d945-41f6-b93f-828446f4e03d",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "5fd29fbf-fcd5-48b6-9b9e-068a79ae63a2",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
   }
 ]

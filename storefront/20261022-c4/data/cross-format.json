@@ -1003,6 +1003,104 @@
       "hoodies": [
         "hoodie-alsooo-watercolour-sf500"
       ]
+    },
+    {
+      "family": "havel-kingfisher",
+      "posters": [],
+      "tees": [
+        "shirt-havel-kingfisher-premium",
+        "shirt-havel-kingfisher-classic"
+      ],
+      "hoodies": [
+        "hoodie-havel-kingfisher-sf500"
+      ]
+    },
+    {
+      "family": "havel-sunset",
+      "posters": [],
+      "tees": [
+        "shirt-havel-sunset-premium",
+        "shirt-havel-sunset-classic"
+      ],
+      "hoodies": [
+        "hoodie-havel-sunset-sf500"
+      ]
+    },
+    {
+      "family": "wannsee-sailing",
+      "posters": [],
+      "tees": [
+        "shirt-wannsee-sailing-premium",
+        "shirt-wannsee-sailing-classic"
+      ],
+      "hoodies": [
+        "hoodie-wannsee-sailing-sf500"
+      ]
+    },
+    {
+      "family": "strandbad-wannsee",
+      "posters": [],
+      "tees": [
+        "shirt-strandbad-wannsee-premium",
+        "shirt-strandbad-wannsee-classic"
+      ],
+      "hoodies": [
+        "hoodie-strandbad-wannsee-sf500"
+      ]
+    },
+    {
+      "family": "mueggelsee-kayak",
+      "posters": [],
+      "tees": [
+        "shirt-mueggelsee-kayak-premium",
+        "shirt-mueggelsee-kayak-classic"
+      ],
+      "hoodies": [
+        "hoodie-mueggelsee-kayak-sf500"
+      ]
+    },
+    {
+      "family": "mueggelsee-pier",
+      "posters": [],
+      "tees": [
+        "shirt-mueggelsee-pier-premium",
+        "shirt-mueggelsee-pier-classic"
+      ],
+      "hoodies": [
+        "hoodie-mueggelsee-pier-sf500"
+      ]
+    },
+    {
+      "family": "rummelsburg-heron",
+      "posters": [],
+      "tees": [
+        "shirt-rummelsburg-heron-premium",
+        "shirt-rummelsburg-heron-classic"
+      ],
+      "hoodies": [
+        "hoodie-rummelsburg-heron-sf500"
+      ]
+    },
+    {
+      "family": "tegeler-see",
+      "posters": [],
+      "tees": [
+        "shirt-tegeler-see-premium",
+        "shirt-tegeler-see-classic"
+      ],
+      "hoodies": [
+        "hoodie-tegeler-see-sf500"
+      ]
+    },
+    {
+      "family": "sommerabend-am-kanal",
+      "posters": [],
+      "tees": [
+        "shirt-sommerabend-am-kanal-premium"
+      ],
+      "hoodies": [
+        "hoodie-sommerabend-am-kanal-sf500"
+      ]
     }
   ]
 }
