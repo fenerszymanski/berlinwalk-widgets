@@ -1,7 +1,17 @@
 {
  "schema": 1,
- "updated": "2026-12-26T17:15:08.000Z",
+ "updated": "2026-12-27T17:18:10.000Z",
  "reels": [
+  {
+   "id": "berlin-platz-tz",
+   "title": "On many Berlin street signs, the t and the z in Platz are one shape.",
+   "date": "2026-12-27T17:18:10.000Z",
+   "credits": "berlin-platz-tz",
+   "products": [
+    "hoodie-berlin-east-west-sf500"
+   ],
+   "cover": "reels/berlin-platz-tz.webp"
+  },
   {
    "id": "open-the-map-30-ice-age-valley",
    "title": "The climbs you cycle in central Berlin line up along two edges.",
@@ -132,18 +142,6 @@
     "hoodie-berlin-bear-map-sf500"
    ],
    "cover": "reels/open-the-map-28-s-bahn-code.webp"
-  },
-  {
-   "id": "rahnsdorf-ferrymen",
-   "title": "Three Berlin streets are named after men who rowed people across this river.",
-   "date": "2026-12-20T17:18:26.000Z",
-   "credits": "rahnsdorf-ferrymen",
-   "products": [
-    "ed-print-20-mueggelturm",
-    "pr-treptow-koepenick",
-    "hoodie-berlin-spree-sf500"
-   ],
-   "cover": "reels/rahnsdorf-ferrymen.webp"
   }
  ]
 }
