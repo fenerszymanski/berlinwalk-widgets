@@ -134,14 +134,14 @@
     "badgeDe": "Audiotouren"
   },
   "gd-medieval-virtual": {
-    "image": "design2/explore/clean-gd-medieval-virtual-20261114.webp",
-    "width": 1000,
-    "height": 750,
-    "alt": "Rotes Rathaus beside the TV Tower",
-    "altDe": "Rotes Rathaus neben dem Fernsehturm",
+    "image": "shop-digital-20261226/tv-old-town.jpg",
+    "width": 992,
+    "height": 803,
+    "alt": "3D model of the Nikolaiviertel with St Nicholas’ Church and the Spree",
+    "altDe": "3D-Modell des Nikolaiviertels mit Nikolaikirche und Spree",
     "badge": "virtual",
-    "badgeEn": "Virtual tour",
-    "badgeDe": "Virtuelle Tour"
+    "badgeEn": "3D virtual tour",
+    "badgeDe": "Virtuelle 3D-Tour"
   },
   "gd-trip-planner": {
     "image": "design2/explore/clean-gd-trip-planner-20261114.webp",

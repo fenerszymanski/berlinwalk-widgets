@@ -3,10 +3,10 @@ import {qualityOf,designKey,displayName,designName,designCards,designMembers,des
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=s3d-261227';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
-import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=btd-261227-v1';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=ds261228';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=shops-20261226-v1';
-import {searchCorrection} from './search-fuzzy.js?v=btd-261227-v1';
-import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=btd-261227-v1';
+import {searchCorrection} from './search-fuzzy.js?v=ds261228';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=ds261228';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -57,7 +57,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=s3d-261227','shop-souvenirs.js':'?v=btd-261227-v1','shop-home.js':'?v=hv261227','shop-digital.js':'?v=hv261227'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=s3d-261227','shop-souvenirs.js':'?v=btd-261227-v1','shop-home.js':'?v=ds261228','shop-digital.js':'?v=ds261228'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -106,7 +106,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const englishListing=typeof location!=='undefined'&&/^\/category\/(?!berlin-poster\/?$|berlin-geschenke\/?$|berlin-kalender-2027\/?$|berliner-sprueche\/?$)/.test(location.pathname)
   &&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q');
  const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
- const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'hv261227':file==='de-store.json'?'hv261227':'tree-shelves-20261204-v1'),import.meta.url));
+ const read=file=>earlyJson(new URL('data/'+file+'?v='+(file==='explore-images.json'?'ds261228':file==='de-store.json'?'hv261227':'tree-shelves-20261204-v1'),import.meta.url));
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
@@ -299,11 +299,17 @@ function attach(P,esc,designCards){
   return items(store,model).filter(p=>productOk(p,read));
  };
  const cityReady=store=>store.catalogue&&!store.d2Loading;
+ // The Club Night guide has its own app address. Validate it for storefront
+ // eligibility without changing the product or its actual destination.
+ const shopCandidate=p=>p?.source==='external'&&/^https:\/\/app\.berlinwalk\.com\/products\/[a-z0-9-]+\/?$/.test(p.productUrl||'')?{...p,productUrl:'https://www.walkofberlin.com/'}:p;
  P.d2themeProducts=function(model){
   // Use the same live Wix checks as the department pages, including their
   // voucher offers. A disabled edition cannot become a design representative.
-  const eligible=items(this,model).filter(p=>p.source==='wix'&&p.fulfilment?.cartEligible===true&&
-   (p.approvedForShop===true||p.id==='gift-ys-poster'||p.id==='gift-ys-digital')&&productOk(p,r=>this.d2cardNative(r)));
+  const eligible=items(this,model).filter(p=>{
+   if(p.source==='external')return p.categoryIds?.some(c=>c==='audio'||c==='guides')&&productOk(shopCandidate(p));
+   return p.source==='wix'&&p.fulfilment?.cartEligible===true&&
+    (p.approvedForShop===true||p.id==='gift-ys-poster'||p.id==='gift-ys-digital')&&productOk(p,r=>this.d2cardNative(r));
+  });
   return designCards(eligible,eligible);
  };
  const cityFmt=(cents,de)=>new Intl.NumberFormat(de?'de-DE':'en-IE',{style:'currency',currency:'EUR'}).format(cents/100);
@@ -565,9 +571,7 @@ function attach(P,esc,designCards){
  // one card per design. Same live checks as the lists above. In the loading box the known copy of the catalogue stands in, so the shelves do not fill up piece by piece.
  P.d2shopShelves=function(model){
   const ready=cityReady(this),read=p=>this.d2cardNative(p),wear=clothingGroups(model),seen=new Set(),lists={};
-  // One guide (Club Night) is sold on the app's own address, which `live` does not know; everything else about it is checked as usual.
-  const home=p=>p?.source==='external'&&/^https:\/\/app\.berlinwalk\.com\/products\/[a-z0-9-]+\/?$/.test(p.productUrl||'')?{...p,productUrl:'https://www.walkofberlin.com/'}:p;
-  const ok=p=>ready?productOk(home(p),read):live(home(p))&&(p.source==='external'?p.approvedForShop===true:p.source==='wix'&&p.approvedForShop!==false);
+  const ok=p=>ready?productOk(shopCandidate(p),read):live(shopCandidate(p))&&(p.source==='external'?p.approvedForShop===true:p.source==='wix'&&p.approvedForShop!==false);
   const kind=p=>groups[key(p)]?.[0]==='wear'||wear.has(key(p))?wear.get(key(p))?.[1]:groups[key(p)]?.[1]||(p.categoryIds?.includes('print')?(/^dl-/.test(p.id)?'files':/^pr-/.test(p.id)?'prints':''):p.categoryIds?.includes('berlin-mugs')?'mugs':p.categoryIds?.includes('tote-bags')?'totes':p.categoryIds?.includes('audio')?'audio':p.categoryIds?.includes('guides')?'guides':'');
   for(const p of ready?items(this,model):model?.products||[]){
    const shelf=kind(p);if(!shelf||seen.has(key(p))||!ok(p))continue;
@@ -1026,6 +1030,9 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   return `<div class="d2-color-options" role="group" aria-label="${de?'Verfügbare Farben':'Available colours'}">${colors.map(value=>`<button type="button" class="d2-color-swatch" data-d2-color="${esc(value)}" data-d2-color-product="${esc(product.id)}" aria-label="${esc(colorName(value,de))}" title="${esc(colorName(value,de))}" aria-pressed="${value===color}" ${enabled?'':'disabled'} style="--swatch:${COLOR_SWATCHES[value][0]}"><span aria-hidden="true"></span></button>`).join('')}<span class="d2-color-name" aria-live="polite">${esc(colorName(color,de))}</span></div>`;
  };
  P.card=function(product,feature=false,format='all',model=this.model||this.skeletonModel){
+  // The full catalogue has separate cards for paper and file. Each shows
+  // the price and shipping terms of the edition its link actually opens.
+  if(format==='separate')format=isDigital(product)?'digital':'printed';
   const merged=!!qualityOf(product);
   if(merged){
    product=this.d2filterMember(designRepresentative(product,model?.products||[product]),model);
@@ -1465,7 +1472,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   return `<section class="wrap home-themes" aria-labelledby="bw-theme-title">
    <div class="home-theme-head bw-raw"><h2 class="d2-section-title" id="bw-theme-title" tabindex="-1">${label}</h2>
     <label class="d2-sort"><select data-home-type aria-label="${de?'Produktart':'Product type'}" aria-controls="bw-theme-grid">
-     <option value="">${de?'Alle Produkte':'All products'}</option>
+     <option value="">${de?'Alle Produktarten':'All product types'}</option>
      ${types.map(([key,en,dt])=>`<option value="${key}"${type===key?' selected':''}>${esc(de?dt:en)}</option>`).join('')}
     </select></label>
    </div>
@@ -2035,12 +2042,14 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  if(help)products=[];
  else if(search){const matched=model.products.filter(p=>matchesSearch(p,corrected||search,{family:familyFor(recommendations,p.id),translations})),ids=new Set(matched.map(p=>{if(p.apparelKind==='hoodie')return p.id;if(qualityOf(p))return designRepresentative(p,model.products).id;if(p.apparelKind==='hoodie')return p.id;const family=familyFor(recommendations,p.id),representative=family?.members.map(id=>model.products.find(p=>p.id===id)).find(p=>p&&!isDigital(p));return representative?.id||p.id;}));products=model.products.filter(p=>ids.has(p.id));}
  products=this.category==='clothing'&&!search?clothingCards(products,model.products):designCards(products,model.products);
- const cardFormat=digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
+ const separate=!search&&this.category==='all'&&q.get('view')==='all';
+ const cardFormat=separate?'separate':digitalPage?'digital':this.category==='print'&&!search&&['digital','printed'].includes(format)?format:'all';
  products=this.d2sortCards(products,model,cardFormat);
  // 22 Dec 2026: on the Personalised tab the framed and canvas formats of the 1928 and 1979 prints follow the products themselves (the formats are also a choice on those pages).
  if(this.category==='personalised'&&!search&&!['newest','price'].includes(q.get('sort'))){const mounted=p=>/^ys(1979)?-(framed|canvas)$/.test(p.id);products=[...products.filter(p=>!mounted(p)),...products.filter(mounted)];}
  // Which filters this list offers. The garment tabs carry the number of cards their page would show with the current choice.
- const use=search?['type','theme','color','district']:q.get('view')?[]:digitalPage?['theme','district']:FILTERS_FOR[this.category]||[];
+ const view=q.get('view');
+ const use=search?['type','theme','color','district']:view==='all'||view==='explore'?['type','theme']:view?[]:digitalPage?['theme','district']:FILTERS_FOR[this.category]||[];
  const printList=this.category==='print'&&!search&&!digitalPage&&!q.get('view')?selected?.products||[]:null;
  const formats=printList?.length?{value:cardFormat,cards:{all:this.d2filterCards(printList,model),printed:this.d2filterCards(printList.filter(p=>!isDigital(p)),model,'printed'),digital:this.d2filterCards(printList.map(p=>isDigital(p)?p:model.getTwin(p)).filter(p=>p&&isDigital(p)),model,'digital')}}:null;
  const tabs=this.category==='clothing'&&!search?Object.fromEntries(['all','t-shirts','hoodies','baby-tee'].map(id=>[id,this.d2filterCards(clothingCards(model.getCategoryView('clothing',id)?.products||[],model.products),model)])):null;

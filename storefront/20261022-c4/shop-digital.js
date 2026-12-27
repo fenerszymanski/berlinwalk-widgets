@@ -14,19 +14,19 @@ const TRIO_PARTS=['au-wall','au-hidden','au-medieval'],WALK_ORDER=['au-wall','au
 const WALKS={
  'au-wall':{key:'wall',art:'art-wall.webp',line:'#d8442b',seconds:45,
   legs:[{from:'Nordbahnhof',to:'Mauerpark',stops:10}],
-  en:{facts:'10 stops on Bernauer Straße, 2 km, 75 to 100 minutes. 12 chapters plus 2 bonus chapters, about 39 minutes of audio.',sample:'The ghost station at Nordbahnhof'},
-  de:{facts:'10 Stationen an der Bernauer Straße, 2 km, 75 bis 100 Minuten. 12 Kapitel und 2 Bonuskapitel, rund 39 Minuten Audio.',sample:'Der Geisterbahnhof Nordbahnhof'},
+  en:{facts:'10 stops on Bernauer Straße, 2 km, 75 to 100 minutes on foot. The 12 chapters run for 28:25, or 31:38 with both bonus chapters.',sample:'The ghost station at Nordbahnhof'},
+  de:{facts:'10 Stationen an der Bernauer Straße, 2 km, 75 bis 100 Minuten zu Fuß. Die 12 Kapitel dauern 28:25, mit beiden Bonuskapiteln 31:38.',sample:'Der Geisterbahnhof Nordbahnhof'},
   peaks:[23,5,32,16,18,27,11,14,22,14,32,19,18,21,16,19,16,4,23,23,18,14,14,21,21,19,19,16,21,15,23,19,14,4,29,18,13,19,20,18,18,24,19,21,9,4,4,4]},
  'au-hidden':{key:'hidden',art:'art-hidden.webp',line:'#137a52',seconds:42,
   legs:[{from:'Anhalter Bahnhof',to:'Potsdamer Platz',stops:4,en:'1.44 km, 50 to 65 minutes',de:'1,44 km, 50 bis 65 Minuten'},
    {from:'Friedrichstraße (Tränenpalast)',fromDe:'Friedrichstraße (Tränenpalast)',to:'Alexanderplatz',stops:6,en:'2.82 km, 80 to 100 minutes',de:'2,82 km, 80 bis 100 Minuten'}],
-  en:{facts:'Two walks, 14 chapters, 42:57 of audio. They are not joined up, so do them on different days if you like.',sample:'Anhalter Bahnhof',card:'Walk 1 at Anhalter Bahnhof'},
-  de:{facts:'Zwei Touren, 14 Kapitel, 42:57 Audio. Sie hängen nicht zusammen, du kannst sie an zwei Tagen gehen.',sample:'Anhalter Bahnhof',card:'Tour 1 am Anhalter Bahnhof'},
+  en:{facts:'Two walks, 14 chapters, 42:49 of audio. The routes are separate, so you can walk them on different days.',sample:'Anhalter Bahnhof',card:'Walk 1 at Anhalter Bahnhof'},
+  de:{facts:'Zwei Touren, 14 Kapitel, 42:49 Minuten Audio. Die Routen sind voneinander unabhängig. Du kannst sie an verschiedenen Tagen gehen.',sample:'Anhalter Bahnhof',card:'Tour 1 am Anhalter Bahnhof'},
   peaks:[32,22,21,20,5,17,18,18,18,29,18,17,27,13,7,32,19,23,20,17,15,19,22,21,14,19,4,21,20,13,25,17,18,21,17,18,15,16,25,22,26,12,28,24,23,25,21,12]},
  'au-medieval':{key:'medieval',art:'art-medieval.webp',line:'#a86a00',seconds:45,
   legs:[{from:'World Clock, Alexanderplatz',fromDe:'Weltzeituhr, Alexanderplatz',to:'Museum Island',toDe:'Museumsinsel',stops:15}],
-  en:{facts:'15 places of the old town, by way of the Nikolaiviertel. 17 chapters, 52 minutes of audio.',sample:'St Mary’s Church'},
-  de:{facts:'15 Orte im alten Berlin, der Weg führt durchs Nikolaiviertel. 17 Kapitel, 52 Minuten Audio.',sample:'Die Marienkirche'},
+  en:{facts:'15 places in the old town, from Alexanderplatz through the Nikolaiviertel to Museum Island. 17 chapters, 49 minutes of audio.',sample:'St Mary’s Church'},
+  de:{facts:'15 Orte in der Altstadt, vom Alexanderplatz durch das Nikolaiviertel zur Museumsinsel. 17 Kapitel, 49 Minuten Audio.',sample:'Die Marienkirche'},
   peaks:[32,22,27,8,22,16,13,20,14,15,20,15,11,28,16,15,17,18,17,24,17,5,22,22,12,25,17,17,11,20,22,13,10,13,21,19,21,15,21,16,24,21,21,18,17,13,4,4]},
  'au-third-reich':{key:'third',art:'art-third.webp',line:'#4b5468',seconds:45,
   legs:[{from:'Reichstag',to:'Topography of Terror',toDe:'Topographie des Terrors',stops:10}],
@@ -40,8 +40,8 @@ const BY_KEY=Object.fromEntries(Object.values(WALKS).map(w=>[w.key,w]));
 const WHAT={
  'gd-hidden-virtual':{art:'tv-hidden.jpg',en:'Explore six places in 3D, starting at Anhalter Bahnhof. Nine chapters, about 25 minutes of English narration with captions.',de:'Sechs Orte in 3D, vom Anhalter Bahnhof bis zum Alexanderplatz. Neun Kapitel mit rund 25 Minuten englischem Ton und englischen Untertiteln.'},
  'gd-wall-virtual':{art:'tv-wall.webp',en:'Watch Bernauer Straße from home: 30 minutes of narration with archive photos, a map and English captions.',de:'Die Bernauer Straße von zu Hause: 30 Minuten Erzählung mit Archivfotos, Karte und englischen Untertiteln.'},
- 'gd-night-in':{art:'tv-night.webp',en:'The Train That Disappeared, a photo history episode. The first chapter is free, no sign-up.',de:'The Train That Disappeared, eine Fotogeschichte für zu Hause. Das erste Kapitel ist kostenlos, ohne Anmeldung.'},
- 'gd-medieval-virtual':{art:'tv-medieval.webp',en:'Nine chapters on the oldest Berlin, about 27 minutes of narration, with captions and maps.',de:'Neun Kapitel über das älteste Berlin, etwa 27 Minuten Erzählung, mit Untertiteln und Karten.'},
+ 'gd-night-in':{art:'tv-night.webp',en:'Find the railway that disappeared from Berlin in archive photos and four interactive 3D views. Try the first chapter for free.',de:'Finde die verschwundene Berliner Bahn auf Archivfotos und in vier interaktiven 3D-Ansichten. Das erste Kapitel ist kostenlos.'},
+ 'gd-medieval-virtual':{art:'tv-old-town.jpg',en:'Turn the 3D models of Berlin’s old town and compare them with photographs and maps. Nine chapters, about 26 minutes of English narration with captions.',de:'Dreh die 3D-Modelle der Berliner Altstadt und vergleiche sie mit Fotos und Karten. Neun Kapitel mit rund 26 Minuten englischem Ton und englischen Untertiteln.'},
  'gd-rescue':{art:'sq-rescue.webp',en:'Your own arrival plan for the first hours, on the web and as a PDF. Step 1 is free.',de:'Dein Plan für die ersten Stunden nach der Ankunft, im Web und als PDF. Schritt 1 ist kostenlos.'},
  'gd-landmarks':{art:'sq-landmarks.webp',en:'12 landmarks, one page each, in a 15-page PDF you can keep open on the way.',de:'12 Wahrzeichen, je eine Seite, in einem PDF mit 15 Seiten für unterwegs.'},
  'gd-photo':{art:'',draw:'hunt',en:'A photo hunt with 10 stops, about 5 km from Anhalter Bahnhof to Alexanderplatz. On your phone or printed.',de:'Eine Fotojagd mit 10 Stationen, etwa 5 km vom Anhalter Bahnhof zum Alexanderplatz. Am Handy oder gedruckt.'},
@@ -56,7 +56,7 @@ const TEXT={
   lead:'Listen on the street, look around from home or print a poster tonight. No shipping.',
   heroSub:'Two walks, 14 chapters, in English',heroAlt:'The ruin of Anhalter Bahnhof: a brick front with round openings',
   play:'Play a sample',pause:'Pause the sample',playing:'Sample: ',player:'Sample player',upTwo:'Hear walk 1 in the player at the top',up:'Hear the sample at the top',failed:'The sample did not load. Try it on the walk’s page.',close:'Stop the sample',
-  apps:'Three ways into this shop',listen:'Listen',listenSub:(n,p)=>p?n+' walks, or a trio for '+p:n+' walks',explore:'Explore',exploreSub:'Virtual tours and guides',print:'Print',printSub:p=>'Poster files from '+p,
+  apps:'Three ways into this shop',listen:'Listen',listenSub:(n,p)=>p?n+' walks, or a trio for '+p:n+' walks',explore:'Explore',exploreSub:'3D tours and guides',print:'Print',printSub:p=>'Poster files from '+p,
   listenHead:['Listen','on the street'],
   listenText:'Download the MP3s while you still have Wi-Fi, go to the first stop and press play. Every walk is in English and comes with a PDF route guide. No app, no account.',
   stops:n=>n+' stops',legName:i=>'Walk '+(i+1),see:'See the walk',
@@ -65,7 +65,7 @@ const TEXT={
   freeHead:['Start','for free'],freeText:'Not sure an audio walk is for you? Try the short one, or plan your days first.',
   free:'Free',plannerText:'A day by day plan for 1 to 7 days, on the web and as a PDF.',walkName:'Free 9 minute audio walk',walkText:'From Alexanderplatz to Museum Island, in English.',
   exploreHead:['Explore','at home or in town'],exploreText:'For a rainy evening at home, or for the day you arrive. Everything in this part is in English.',
-  sofa:'On the sofa',club:'For the club queue',sofaNote:'Watch online in your browser. The virtual tours and Berlin Night In are in English.',firstDay:'On your first day',outside:'Out with your camera',
+  sofa:'Explore Berlin in 3D',club:'For the club queue',sofaNote:'Watch online in your browser. The virtual tours and Berlin Night In are in English.',firstDay:'On your first day',outside:'Out with your camera',
   allGuides:'All guides',allVirtual:'Virtual tours only',
   printHead:['Print a poster','tonight'],
   printText:p=>'Pick a motif, pay, and print the file at home or at a print shop. Single files start at '+p+'.',
@@ -92,7 +92,7 @@ const TEXT={
   lead:'Hör unterwegs eine Tour, schau dich zu Hause um oder druck heute Abend ein Poster. Ohne Versand.',
   heroSub:'Zwei Touren, 14 Kapitel, auf Englisch',heroAlt:'Die Ruine des Anhalter Bahnhofs: eine Backsteinfront mit runden Öffnungen',
   play:'Hörprobe abspielen',pause:'Hörprobe anhalten',playing:'Hörprobe: ',player:'Hörprobe',upTwo:'Tour 1 oben im Player anhören',up:'Hörprobe oben anhören',failed:'Die Hörprobe hat nicht geladen. Probier es auf der Seite der Tour.',close:'Hörprobe beenden',
-  apps:'Drei Wege durch diesen Shop',listen:'Hören',listenSub:(n,p)=>p?n+' Touren, Trio für '+p:n+' Touren',explore:'Ansehen',exploreSub:'Virtuelle Touren und Guides',print:'Drucken',printSub:p=>'Posterdateien ab '+p,
+  apps:'Drei Wege durch diesen Shop',listen:'Hören',listenSub:(n,p)=>p?n+' Touren, Trio für '+p:n+' Touren',explore:'Ansehen',exploreSub:'3D-Touren und Guides',print:'Drucken',printSub:p=>'Posterdateien ab '+p,
   listenHead:['Hören','auf der Straße'],
   listenText:'Lade die MP3s herunter, solange du WLAN hast, geh zur ersten Station und drück auf Play. Alle Touren sind auf Englisch und haben ein PDF zur Route. Ohne App, ohne Konto.',
   stops:n=>n+' Stationen',legName:i=>'Tour '+(i+1),see:'Zur Tour',
@@ -101,7 +101,7 @@ const TEXT={
   freeHead:['Erst mal','kostenlos'],freeText:'Du weißt noch nicht, ob Audiotouren etwas für dich sind? Probier die kurze, oder plane zuerst deine Tage.',
   free:'Kostenlos',plannerText:'Ein Plan Tag für Tag, für 1 bis 7 Tage, im Web und als PDF.',walkName:'Kostenlose Audiotour, 9 Minuten',walkText:'Vom Alexanderplatz zur Museumsinsel, auf Englisch.',
   exploreHead:['Berlin ansehen,','auch von zu Hause'],exploreText:'Für einen Regenabend zu Hause oder für den Tag, an dem du ankommst. Alles in diesem Teil ist auf Englisch.',
-  sofa:'Auf dem Sofa',club:'Für die Schlange vorm Club',sofaNote:'Die virtuellen Touren und Berlin Night In laufen online im Browser und sind auf Englisch.',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
+  sofa:'Berlin in 3D entdecken',club:'Für die Schlange vorm Club',sofaNote:'Die virtuellen Touren und Berlin Night In laufen online im Browser und sind auf Englisch.',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
   allGuides:'Alle Guides',allVirtual:'Nur virtuelle Touren',
   printHead:['Heute Abend','ein Poster drucken'],
   printText:p=>'Motiv wählen, bezahlen und die Datei zu Hause oder im Copyshop drucken. Einzelne Dateien gibt es ab '+p+'.',
@@ -229,7 +229,8 @@ function stock(k){
  walks.push(...audio.filter(p=>!WALKS[p.id]&&p.id!=='trio'));
  const trio=audio.find(p=>p.id==='trio')||null,parts=TRIO_PARTS.map(id=>audio.find(p=>p.id===id)).filter(Boolean);
  const planner=k.shelf('planning').find(p=>p.id===PLANNER_ID)||null;
- const virtual=k.shelf('virtual'),guides=k.shelf('guides'),missions=k.shelf('missions');
+ const tours=k.shelf('virtual'),guides=k.shelf('guides'),missions=k.shelf('missions');
+ const virtual=k.first(['gd-hidden-virtual','gd-medieval-virtual'],tours).filter(p=>tours.includes(p));
  const all=k.shelf('files'),sets=SETS.map(id=>k.find(id)).filter(Boolean),calendar=k.find(CALENDAR);
  const singles=all.filter(p=>!SETS.includes(p.id)&&p.id!==CALENDAR);
  const newest=singles.slice(0,6),popular=(singles.length?k.popular(singles):[]).filter(p=>!newest.includes(p)).slice(0,6);

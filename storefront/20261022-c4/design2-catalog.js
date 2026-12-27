@@ -262,11 +262,17 @@ export const HOME_THEMES=[
 ];
 
 export const HOME_TYPES=[
-  ['personal','Personalised','Personalisiert'],['prints','Posters','Poster'],['files','Downloads','Downloads'],
+  ['personal','Personalised','Personalisiert'],['prints','Posters','Poster'],['files','Printables','Druckdateien'],
+  ['virtual','Virtual tours','Virtuelle Touren'],['audio','Audio walks','Audiotouren'],['guides','Digital guides','Digitale Guides'],
   ['tees','T-shirts','T-Shirts'],['hoodies','Hoodies','Hoodies'],['baby','Baby T-shirts','Baby-T‑Shirts'],
   ['mugs','Mugs','Tassen'],['totes','Tote bags','Stoffbeutel'],['calendar','Calendars','Kalender'],['vouchers','Gift vouchers','Gutscheine'],
 ];
 export function homeType(p){
+  if(p.source==='external'){
+    if(p.categoryIds?.includes('audio'))return 'audio';
+    if(p.categoryIds?.includes('guides'))return /-virtual$/.test(p.id)||p.id==='gd-night-in'?'virtual':'guides';
+    return '';
+  }
   if(p.id==='gift-ys-poster'||p.id==='gift-ys-digital')return 'vouchers';
   if(p.categoryIds?.includes('personalised'))return 'personal';
   if(p.nativeProductType==='digital')return 'files';
@@ -283,24 +289,38 @@ export function homeType(p){
 // Input is the shop's verified, available pool. Keep shirt qualities grouped and
 // offer the file separately when shoppers explicitly ask for downloads.
 export function homeThemeView(products, selected, type) {
-  const byWix=new Map(products.map(p=>[p.wixProductId,p]));
+  const byWix=new Map(products.filter(p=>p.wixProductId).map(p=>[p.wixProductId,p]));
   const getTwin=p=>byWix.get(p.alternativeProductId)||null;
   const byId=new Set(products.map(p=>p.id));
   const rows=products.filter(p=>!(/^ys(1979)?-(framed|canvas)$/.test(p.id)&&byId.has(p.id.split('-')[0])))
-    .map(p=>({p,kind:homeType(p),art:themeArtwork(p.id)}));
+    .map(p=>({p,kind:homeType(p)}));
   const topic=HOME_THEMES.find(t=>t.key===selected);
-  const scope=topic?rows.filter(r=>topic.art.has(r.art)):rows;
+  const scope=topic?rows.filter(r=>matchesTopic(topic,r.p)):rows;
   // A saved choice can sell out or arrive before stock does. Keep it visible
   // with a reset, never substitute another product type for an empty result.
   const kind=HOME_TYPES.some(([k])=>k===type)?type:'';
   const types=HOME_TYPES.filter(([k])=>k===kind||scope.some(r=>r.kind===k));
   const matches=r=>kind?r.kind===kind:!(r.kind==='files'&&getTwin(r.p)?.nativeProductType==='physical');
   const pool=rows.filter(matches);
-  const themes=HOME_THEMES.filter(t=>t===topic||pool.some(r=>t.art.has(r.art)));
+  const themes=HOME_THEMES.filter(t=>t===topic||pool.some(r=>matchesTopic(t,r.p)));
   const items=topic||kind?scope.filter(matches).map(r=>r.p):[];
-  if(topic){
-    const rank=p=>{const i=topic.first.indexOf(p.id);return i<0?topic.first.length:i;};
+  const first=kind==='virtual'?['gd-hidden-virtual','gd-medieval-virtual']:topic?.first;
+  if(first){
+    const rank=p=>{const i=first.indexOf(p.id);return i<0?first.length:i;};
     items.sort((a,b)=>rank(a)-rank(b));
   }
   return {themes,types,selected:topic?.key||null,type:kind,items,model:{products,getTwin,themeResults:true}};
+}
+
+// Services have subjects, not a print design or a printable twin. Both
+// the home chooser and the full catalogue use these same subject matches.
+const serviceTopics={
+  bahn:['gd-night-in','gd-hidden-virtual','au-hidden','trio'],
+  kiez:['gd-medieval-virtual','au-medieval','gd-photo'],
+  alltag:['gd-rescue','gd-club-night','gd-trip-planner'],
+  geschichte:['gd-hidden-virtual','gd-medieval-virtual','gd-wall-virtual','gd-night-in',
+    'au-wall','au-hidden','au-medieval','au-third-reich','trio','gd-landmarks','gd-photo']
+};
+export function matchesTopic(topic,product){
+  return product.source==='external'?!!serviceTopics[topic.key]?.includes(product.id):topic.art.has(themeArtwork(product.id));
 }

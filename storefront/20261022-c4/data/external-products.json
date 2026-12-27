@@ -491,7 +491,7 @@
       "@context": "https://schema.org",
       "@type": "Product",
       "name": "Medieval Berlin Virtual Walking Tour",
-      "description": "Watch Medieval Berlin from home. Nine chapters, 27 minutes of English narration, dated photographs, maps and captions.",
+      "description": "Watch Medieval Berlin from home. Nine chapters, 26 minutes of English narration, dated photographs, maps and captions.",
       "image": "guide-medieval-virtual.jpg",
       "brand": {
         "@type": "Brand",
@@ -509,13 +509,13 @@
       "id": "gd-medieval-virtual",
       "name": "Medieval Berlin Virtual Tour",
       "place": "Watch from home",
-      "typeLine": "VIRTUAL TOUR · VIDEO",
+      "typeLine": "VIRTUAL TOUR · 3D",
       "alt": "Medieval Berlin Virtual Tour cover card",
       "image": "guide-medieval-virtual.jpg",
       "imageFit": "cover",
       "wixProductId": null,
       "externalSourceKey": "medieval-berlin-virtual-tour",
-      "description": "Watch Medieval Berlin from home. Nine chapters, 27 minutes of English narration, dated photographs, maps and captions."
+      "description": "Explore Medieval Berlin from home in 3D. Nine chapters, 26 minutes of English narration, dated photographs, maps and captions."
     },
     "campaign": {
       "id": "gift-week-202611",

@@ -2,7 +2,7 @@
 // Pure functions: what a card can be filtered by, how many cards every choice leaves, the address parameters and the markup.
 // design2.js draws the list and handles the taps. The address is the only state, so a filtered list can be shared and survives Back.
 // Inside one filter the choices add up (black or blue), different filters narrow (black and Trains & buses).
-import {HOME_THEMES,HOME_TYPES,homeType,themeArtwork} from './design2-catalog.js?v=btd-261227-v1';
+import {HOME_THEMES,HOME_TYPES,homeType,matchesTopic} from './design2-catalog.js?v=ds261228';
 
 export const FILTER_MIN_CARDS=10;
 // One choice per colour family: the lists use 33 garment colour names ("Asphalt", "RS Sport Grey"), nobody searches by those.
@@ -35,8 +35,8 @@ export function sizeKey(value){const m=/^\s*(\d+)\s*[x×]\s*(\d+)\s*cm\s*$/i.exe
 export function cardValues(members,{sizes=()=>[],colors=()=>[],districts=()=>[]}={}){
  const all=fn=>[...new Set(members.flatMap(fn).filter(Boolean))];
  return {
-  type:all(p=>[homeType(p)||(p.categoryIds?.some(c=>c==='audio'||c==='guides')?'explore':null)]),
-  theme:all(p=>HOME_THEMES.filter(t=>t.art.has(themeArtwork(p.id))).map(t=>t.key)),
+  type:all(p=>[homeType(p),p.categoryIds?.some(c=>c==='audio'||c==='guides')?'explore':null]),
+  theme:all(p=>HOME_THEMES.filter(t=>matchesTopic(t,p)).map(t=>t.key)),
   color:all(p=>colors(p).map(colorFamily)),
   size:all(p=>sizes(p).map(sizeKey)),
   district:all(districts),
@@ -46,7 +46,8 @@ export function cardValues(members,{sizes=()=>[],colors=()=>[],districts=()=>[]}
 function optionsOf(key,cards,districts,wanted){
  const used=new Set([...cards.flatMap(c=>c.values[key]||[]),...(key==='size'?[]:wanted)]);
  if(key==='theme')return HOME_THEMES.filter(t=>used.has(t.key)).map(t=>({key:t.key,en:t.en,de:t.de}));
- if(key==='type')return TYPES.filter(([k])=>used.has(k)).map(([k,en,de])=>({key:k,en,de}));
+ // Keep the combined choice on old ?type=explore links only.
+ if(key==='type')return TYPES.filter(([k])=>used.has(k)&&(k!=='explore'||wanted.includes(k))).map(([k,en,de])=>({key:k,en,de}));
  if(key==='color')return COLOR_FAMILIES.filter(([k])=>used.has(k)).map(([k,en,de,swatch])=>({key:k,en,de,swatch}));
  if(key==='district')return districts.filter(d=>used.has(d.slug)).map(d=>({key:d.slug,en:d.name,de:d.name}));
  return [...used].sort((a,b)=>{const [aw,ah]=a.split('x').map(Number),[bw,bh]=b.split('x').map(Number);return aw*ah-bw*bh||aw-bw;}).map(k=>({key:k,en:k.replace('x',' × ')+' cm',de:k.replace('x',' × ')+' cm'}));

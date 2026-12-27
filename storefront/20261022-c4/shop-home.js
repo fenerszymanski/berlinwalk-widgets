@@ -12,7 +12,9 @@ const TEXT={
    personal:{head:['Personalised','Berlin prints'],text:'Give me an address, a name or a year. I make your print to order.',go:'Make your own print'},
    clothing:{head:['Berlin T-shirts','and hoodies'],text:'Places and phrases every Berliner knows. Unisex, up to\u00a03XL.',go:'Into the clothing shop'},
    souvenirs:{head:['Berlin','souvenirs'],text:'Mugs and tote bags with my own Berlin designs.',go:'Into the souvenir shop'},
-   digital:{head:['Berlin audio walks,','guides and printables'],text:'Listen on the street, look around from home or print a poster tonight. No shipping.',go:'Into the digital shop'}
+   virtual:{head:['Explore Berlin','in 3D'],text:'Turn the model of Anhalter Bahnhof or explore the old town from home. Follow along in English with captions.',go:'All virtual tours'},
+   audio:{head:['Audio','Walks'],text:'Choose a route, download the English audio and take the map with you.',bundle:'The trio covers the Wall, Hidden Berlin and the old town.',go:'All audio walks'},
+   digital:{head:['Digital Guides','& Printables'],text:'Plan your first day in Berlin, take a photo walk or choose a Berlin poster to print at home.',go:'Into the digital shop'}
   },
   asks:{ys:'an address',strasse3d:'an address',ys1979:'an address',yszuhause:'an address','my-line':'two stations','berlin-tree-poster':'a birth year',yshouse:'an address','berlin-street-sign':'a name','np-birthday':'a name and a birthday'},needs:'You give me',kinds:{'np-birthday':'Birthday newspaper'},
   offer:['15% off one T-shirt','First order with a verified account'],
@@ -27,7 +29,9 @@ const TEXT={
    personal:{head:['Personalisierte','Berlin-Drucke'],text:'Eine Adresse, ein Name oder ein Jahr: Daraus mache ich deinen Druck.',go:'Eigenen Druck gestalten'},
    clothing:{head:['Berliner T-Shirts','und Hoodies'],text:'Orte und Sprüche, die man in Berlin kennt. Unisex, bis\u00a03XL.',go:'Zur Kleidung'},
    souvenirs:{head:['Souvenirs','aus Berlin'],text:'Tassen und Stoffbeutel mit meinen eigenen Berlin-Motiven.',go:'Zum Souvenirladen'},
-   digital:{head:['Berliner Audiotouren,','Guides und Druckdateien'],text:'Audiotouren für unterwegs, virtuelle Touren für zu Hause, Poster zum Selbstdrucken. Touren und Guides sind auf Englisch. Ohne Versand.',go:'Zu Touren und Downloads'}
+   virtual:{head:['Berlin in 3D','entdecken'],text:'Dreh das Modell des Anhalter Bahnhofs oder erkunde von zu Hause aus die Altstadt. Ton und Untertitel sind auf Englisch.',go:'Alle virtuellen Touren'},
+   audio:{head:['Berliner','Audiotouren'],text:'Wähle eine Route und lade die englische Audiotour mit Karte herunter.',bundle:'Im Trio erkundest du die Mauer, das verborgene Berlin und die Altstadt.',go:'Alle Audiotouren'},
+   digital:{head:['Digitale Guides','& Druckdateien'],text:'Plane deinen ersten Tag in Berlin, geh auf Fototour oder druck dir ein Berlin-Poster aus. Touren und Guides sind auf Englisch.',go:'Zu Touren und Downloads'}
   },
   asks:{ys:'eine Adresse',strasse3d:'eine Adresse',ys1979:'eine Adresse',yszuhause:'eine Adresse','my-line':'zwei Stationen','berlin-tree-poster':'ein Geburtsjahr',yshouse:'eine Adresse','berlin-street-sign':'einen Namen','np-birthday':'Namen und Geburtstag'},needs:'Du gibst mir',kinds:{'np-birthday':'Geburtstagszeitung'},
   offer:['15 % Rabatt auf ein T-Shirt','Erstbestellung mit bestätigtem Konto'],
@@ -119,13 +123,32 @@ function souvenirs(k){
  const items=list.map((p,i)=>`<li><a class="ho-stand" href="${k.url(p)}" data-sh-go="souvenir"><span class="ho-item">${still(p)}</span><i class="ho-ledge" aria-hidden="true"></i><span class="ho-neontag ho-c${i%3}"><strong>${k.esc(shorter(k.view(p).name))}</strong><b>${k.price(p)}</b>${k.ship(p)}</span></a></li>`).join('');
  return room(k,'souvenirs',items?`<div class="ho-lit"><p class="ho-fascia" aria-hidden="true"><i class="ho-neon">Späti</i></p>${k.rail('home-souvenirs',items,railName(k,'souvenirs'),'ho-shelf')}</div>${CRATES}`:'');
 }
+// Give the first two places on a phone to the two interactive tours. Only move
+// items already on this shelf, so a withdrawn product cannot come back.
 function digital(k){
- const audio=k.shelf('audio'),walks=Object.keys(WALKS).map(id=>audio.find(p=>p.id===id)).filter(Boolean),list=[...walks,...k.shelf('virtual').filter(p=>p.id==='gd-hidden-virtual'),...k.shelf('virtual').filter(p=>p.id!=='gd-hidden-virtual').slice(0,2),...k.shelf('guides').slice(0,2),...mix(k,k.shelf('files'),2)];
- const items=list.map(p=>{
-  const own=WALKS[p.id];
-  return `<li><a class="ho-app" href="${k.url(p)}" data-sh-go="digital"><span class="ho-cover">${own?k.photo('shop-digital-20261226/'+own,{w:240,h:240,alt:''}):sized(k.pic(p,{sizes:'(max-width:740px) 44vw, 200px',alt:''}),600,600)}</span><strong>${k.esc(shorter(k.view(p).name))}</strong><b>${k.price(p)}</b></a></li>`;
- }).join('');
- return room(k,'digital',items?k.rail('home-digital',items,railName(k,'digital'),'ho-apps'):'');
+ const lead=(list,ids)=>[...ids.map(id=>list.find(p=>p.id===id)).filter(Boolean),...list.filter(p=>!ids.includes(p.id))];
+ const virtual=lead(k.shelf('virtual'),['gd-hidden-virtual','gd-medieval-virtual']);
+ const audio=lead(k.shelf('audio'),['trio',...Object.keys(WALKS)]);
+ const guides=[...k.shelf('guides'),...k.shelf('missions'),...k.shelf('planning')];
+ const files=mix(k,k.shelf('files'),2);
+ const reading=[...guides.slice(0,1),...files.slice(0,1),...guides.slice(1),...files.slice(1)];
+ const card=p=>{
+  const own=WALKS[p.id],price=p.priceCents===0?(k.de?'Kostenlos':'Free'):k.price(p);
+  const image=own?k.photo('shop-digital-20261226/'+own,{w:240,h:240,alt:''}):sized(k.pic(p,{sizes:'(max-width:740px) 44vw, 200px',alt:''}),600,600);
+  return `<li><a class="ho-app" href="${k.url(p)}" data-sh-go="digital"><span class="ho-cover">${image}</span><strong>${k.esc(shorter(k.view(p).name))}</strong><b>${price}</b></a></li>`;
+ };
+ const band=(key,list,href)=>{
+  if(!list.length)return '';
+  const t=k.t.rooms[key],id='digital-'+key,copy=t.bundle&&list.some(p=>p.id==='trio')?t.text+' '+t.bundle:t.text;
+  return `<div class="wrap ho-in ho-band" role="group" aria-labelledby="sh-${id}-t" data-digital="${key}">
+   <div class="ho-head">${k.h2(t.head,id)}<p>${k.esc(copy)}</p></div>
+   <div class="ho-goods">${k.rail('home-'+key,list.map(card).join(''),railName(k,key),'ho-apps')}</div>
+   <div class="ho-out"><a class="sh-go" href="${k.href(href)}" data-sh-go="room-${key}">${k.esc(t.go)}<span aria-hidden="true">→</span></a></div>
+  </div>`;
+ };
+ const rows=band('virtual',virtual,k.host.storeHref('guides')+'&view=virtual')+
+  band('audio',audio,k.host.storeHref('audio'))+band('digital',reading,shopUrl('digital',k.de));
+ return rows?`<section class="ho-room ho-r-digital" id="sh-digital" aria-label="Digital">${rows}</section>`:'';
 }
 
 /* ---------- below the shops ---------- */
@@ -141,7 +164,7 @@ const items=k=>[...k.shelf('prints').slice(0,8),...Object.keys(TABLE).map(k.find
 // Which words head the bells: the section is drawn again when a bell is pressed, so the store keeps them (design2.js, d2homeThemes).
 const themes=k=>{k.host.homeThemeTitle=k.t.themes;return k.host.d2homeThemes?.(k.model)||'';};
 const body=k=>hero(k)+posters(k)+personal(k)+clothing(k)+souvenirs(k)+digital(k)+
- `<div class="ho-themes">${themes(k)}<p class="wrap ho-guide"><a href="${k.esc(GIFTS[k.l])}" data-sh-go="gift-guide">${k.esc(k.t.guide)}</a></p></div>`+
+ `<div class="ho-themes">${themes(k)}<p class="wrap ho-guide"><a href="${SITE}${k.de?'/de':''}/category/all-products?view=all" data-sh-go="all-products">${k.de?'Alle Produkte ansehen':'Browse all products'} →</a><a href="${k.esc(GIFTS[k.l])}" data-sh-go="gift-guide">${k.esc(k.t.guide)}</a></p></div>`+
  stops(k)+me(k)+k.proof()+k.trust()+(k.host.d2homeFaq?.()||'');
 
 const CLIP=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='26'%3E%3Cpath d='M5 9a4 5 0 0 1 8 0' fill='none' stroke='%238a8a80' stroke-width='1.7'/%3E%3Cpath d='M3.6 9h10.8L17 22H1z' fill='%23262621'/%3E%3Cpath d='M3.6 9h10.8l.5 2.2H3.100z' fill='%23565650'/%3E%3C/svg%3E")`;
@@ -265,7 +288,34 @@ const css=`
 .ho-neontag strong{display:block;font-weight:500;font-size:13.5px;line-height:16px;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}.ho-neontag b{display:block;font-size:17px;line-height:21px}
 /* digital: the morning after, over the roofs */
 .ho-r-digital{background:linear-gradient(#9fd0ff,#cfe7ff 55%,#fff0da);color:#072f1e;--accent:#1a3fd1}
-.sh-home .sh-rail.ho-apps{gap:14px;padding-bottom:28px}.ho-r-digital .ho-out{margin-top:4px}
+.sh-home .sh-rail.ho-apps{gap:14px;padding-bottom:20px}.ho-r-digital .ho-out{margin-top:4px}
+.ho-band+.ho-band{margin-top:32px;padding-top:32px;position:relative}
+.ho-band+.ho-band::before{content:'';position:absolute;top:0;left:16px;right:16px;border-top:1px solid rgba(7,47,30,.24)}
+.ho-band .ho-goods{container-type:inline-size}
+.sh-home .ho-band .ho-app{display:flex;flex-direction:column}
+.ho-band .ho-app strong{overflow-wrap:anywhere;hyphens:auto;padding-bottom:4px}
+.ho-band .ho-app b{margin-top:auto}
+.ho-band .ho-cover{flex:none}
+.ho-band .sh-steps-nav{display:flex;justify-content:flex-end;gap:8px;margin:0}
+.ho-band .sh-steps-nav button{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;background:transparent;padding:0;color:inherit;cursor:pointer}
+.ho-band .sh-steps-nav button:first-child svg{transform:rotate(180deg)}
+.ho-band .sh-steps-nav svg{width:20px;height:20px}
+.ho-band .sh-shelf:not(:has(li:nth-child(3))) .sh-steps-nav{display:none}
+@media(max-width:740px){
+ .sh-home .ho-band .sh-rail{scroll-snap-type:x mandatory}
+ .ho-band .ho-apps>li{width:clamp(130px,calc(50vw - 31px),190px)}
+ .ho-band .ho-goods:has(li:nth-child(3)) .sh-steps-nav{position:absolute;right:0;top:calc(100% + 8px)}
+ .ho-band .ho-goods:has(li:nth-child(3))+.ho-out{padding-right:104px;min-height:52px}
+ .ho-band .sh-go{font-size:15px;line-height:1.2;padding:10px 15px;box-sizing:border-box}
+}
+@container(min-width:690px){
+ .ho-band .ho-apps:has(li:nth-child(4):last-child)>li{width:min(204px,calc((100% - 42px)/4))}
+ .ho-band .sh-shelf:not(:has(li:nth-child(5))) .sh-steps-nav{display:none}
+}
+@container(min-width:808px){
+ .ho-band .ho-apps:has(li:nth-child(5):last-child)>li{width:min(192px,calc((100% - 56px)/5))}
+ .ho-band .sh-shelf:not(:has(li:nth-child(6))) .sh-steps-nav{display:none}
+}
 .ho-apps>li{width:clamp(146px,calc(50vw - 31px),190px)}.sh-home .ho-app{height:100%;box-sizing:border-box;padding:9px 9px 13px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(20,50,110,.1),0 6px 20px rgba(20,50,110,.14)}
 .ho-cover{display:block;aspect-ratio:1;border-radius:11px;overflow:hidden;background:#dcefff}.sh-home .ho-cover img{width:100%;height:100%;object-fit:cover}
 .ho-app strong{display:block;min-height:2.5em;margin-top:9px;font-size:15px;line-height:1.25;text-wrap:balance}.ho-app b{display:block;margin-top:4px;font-size:15px}
@@ -278,7 +328,7 @@ const css=`
 .sh-home .ho-themes .home-theme-options button{position:relative;min-height:50px;padding:6px 33px 6px 9px;text-align:left;hyphens:manual;overflow-wrap:break-word;border:0;border-radius:3px;background:#fffdf4;color:#072f1e;font-size:13.5px;line-height:16px;box-shadow:inset 0 1px 3px rgba(60,40,0,.6)}
 .sh-home .ho-themes .home-theme-options button::after{content:'';position:absolute;right:7px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#dcdfd9 38%,#8d938c 74%,#5c615b);box-shadow:0 1px 2px rgba(0,0,0,.55)}
 .sh-home .ho-themes .home-theme-options button[aria-pressed=true]{background:#ffe500}.sh-home .ho-themes .home-theme-options button[aria-pressed=true]::after{background:radial-gradient(circle at 40% 36%,#fffef0,#ffd94a 60%,#c98f00);box-shadow:0 0 9px 3px rgba(255,214,64,.9)}
-.sh-home .ho-guide{margin:4px auto 0}.sh-home .ho-guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.sh-home .ho-guide{margin:4px auto 0;display:flex;flex-wrap:wrap;gap:0 28px}.sh-home .ho-guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
 .ho-stops{padding:34px 0 0;background:#e9e6dc}.ho-stops p{margin-top:8px;max-width:34em;font-size:16px;line-height:23px;text-wrap:pretty}.ho-stops ul{margin-top:20px}
 .ho-stop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:118px;padding:0 14px 0 16px;text-decoration:none;background:0 0/180px 118px repeat-x}
 .sh-home .ho-stop img{align-self:flex-end;width:auto;height:98px;margin-bottom:8px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 6px 7px rgba(0,0,0,.5))}
