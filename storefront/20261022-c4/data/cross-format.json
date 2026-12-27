@@ -1101,6 +1101,26 @@
       "hoodies": [
         "hoodie-sommerabend-am-kanal-sf500"
       ]
+    },
+    {
+      "family": "einsteigen-bitte",
+      "posters": [],
+      "tees": [
+        "shirt-einsteigen-bitte-premium"
+      ],
+      "hoodies": [
+        "hoodie-einsteigen-bitte-sf500"
+      ]
+    },
+    {
+      "family": "mauerpark-seite-b",
+      "posters": [],
+      "tees": [
+        "shirt-mauerpark-seite-b-premium"
+      ],
+      "hoodies": [
+        "hoodie-mauerpark-seite-b-sf500"
+      ]
     }
   ]
 }

@@ -39395,5 +39395,206 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-einsteigen-bitte-sf500",
+    "name": "Einsteigen, bitte. Hoodie",
+    "wixProductId": "f0aad7c2-08c5-4b25-b725-e2a09f07a8b6",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 FLEECE HOODIE · FRONT AND BACK PRINT",
+    "image": "hoodie-p6-a4-hoodie-black-garmentPreview.jpg",
+    "alt": "Einsteigen, bitte. Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The doors open. For a second, nobody moves. Then you hear it.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p6-a4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The doors open. For a second, nobody moves. Then you hear it."
+      },
+      {
+        "image": "hoodie-p6-a4-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Einsteigen, bitte. Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "doublePrint": true,
+    "descriptionOverride": true,
+    "description": "<p>The doors open. For a second, nobody moves. Then you hear it.</p><p>Front: a small chest mark, about 7.6 x 3.3 cm. Back: the line across the shoulders, about 30.4 x 4.5 cm.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Türen gehen auf. Einen Augenblick lang rührt sich niemand. Dann kommt die Ansage.</p><p>Vorne: ein kleines Brustzeichen, etwa 7,6 x 3,3 cm. Hinten: die Zeile über den Schultern, etwa 30,4 x 4,5 cm.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p6-a4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The doors open. For a second, nobody moves. Then you hear it."
+        },
+        {
+          "image": "hoodie-p6-a4-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Einsteigen, bitte. Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p6-a4-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Einsteigen, bitte. Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p6-a4-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Einsteigen, bitte. Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p6-a4-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p6-a4-hoodie-black-aiModelVisualization.jpg"
+          ],
+          "printDetail": {
+            "image": "hoodie-p6-a4-hoodie-black-aimodelextra.jpg",
+            "alt": "Woman wearing the Einsteigen, bitte. Hoodie in black, front",
+            "modelColor": "Black",
+            "modelColorDe": "Schwarz"
+          }
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p6-a4-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Einsteigen, bitte. Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p6-a4-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p6-a4-hoodie-navy-aiModelVisualization.jpg"
+          ],
+          "printDetail": {
+            "image": "hoodie-p6-a4-hoodie-navy-othersidepreview.jpg",
+            "alt": "Einsteigen, bitte. Hoodie in Navy from behind"
+          }
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin Sunday",
+    "id": "hoodie-mauerpark-seite-b-sf500",
+    "name": "Mauerpark · Seite B Hoodie",
+    "wixProductId": "b95b7833-0dba-4286-805a-ad342a447065",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p6-a5-hoodie-black-garmentPreview.jpg",
+    "alt": "Mauerpark · Seite B Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "Sunday in Berlin, played like a record: the flea market at Mauerpark on side A, karaoke on side B.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p6-a5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Sunday in Berlin, played like a record: the flea market at Mauerpark on side A, karaoke on side B."
+      },
+      {
+        "image": "hoodie-p6-a5-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Mauerpark · Seite B Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Sunday in Berlin, played like a record: the flea market at Mauerpark on side A, karaoke on side B.</p><p>The front print is about 23.8 cm wide and 30.5 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Berliner Sonntag wie eine Schallplatte: Seite A ist der Flohmarkt im Mauerpark, Seite B das Karaoke.</p><p>Der Frontdruck ist etwa 23,8 cm breit und 30,5 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p6-a5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Sunday in Berlin, played like a record: the flea market at Mauerpark on side A, karaoke on side B."
+        },
+        {
+          "image": "hoodie-p6-a5-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Mauerpark · Seite B Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p6-a5-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Mauerpark · Seite B Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p6-a5-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mauerpark · Seite B Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p6-a5-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p6-a5-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p6-a5-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mauerpark · Seite B Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p6-a5-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p6-a5-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]

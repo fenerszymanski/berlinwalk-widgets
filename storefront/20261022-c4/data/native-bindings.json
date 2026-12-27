@@ -5779,5 +5779,21 @@
       "f6ce7197-7bf4-476e-a83e-b71707b28539",
       "c2c6b083-d945-41f6-b93f-828446f4e03d"
     ]
+  },
+  {
+    "wixProductId": "f0aad7c2-08c5-4b25-b725-e2a09f07a8b6",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c2c6b083-d945-41f6-b93f-828446f4e03d"
+    ]
+  },
+  {
+    "wixProductId": "b95b7833-0dba-4286-805a-ad342a447065",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c2c6b083-d945-41f6-b93f-828446f4e03d",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
   }
 ]
