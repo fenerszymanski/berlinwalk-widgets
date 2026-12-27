@@ -9,7 +9,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let routes,formats,reviewConfig;
 export const loadExtras=shareSuccessful(async ()=>{
  const files=['delivery-routes.json','cross-format.json','reviews-config.json'];
- [routes,formats,reviewConfig]=await Promise.all(files.map(file=>readStoreJson(new URL('data/'+file+'?v=wall-boards-live-20261221-v1'+(file==='cross-format.json'?'-hoodies3-261227':''),import.meta.url))));
+ [routes,formats,reviewConfig]=await Promise.all(files.map(file=>readStoreJson(new URL('data/'+file+'?v=wall-boards-live-20261221-v1'+(file==='cross-format.json'?'-hoodies4-261227':''),import.meta.url))));
 });
 export const prepareExtras=extrasEnabled()?loadExtras():Promise.resolve();
 prepareExtras.catch(()=>{});

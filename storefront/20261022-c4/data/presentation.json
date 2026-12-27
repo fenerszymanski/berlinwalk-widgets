@@ -37115,5 +37115,1430 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-mit-allem-bitte-vintage-sf500",
+    "name": "Mit allem, bitte. Vintage Hoodie",
+    "wixProductId": "09dccdd5-d60e-48bf-9802-d2020ec867af",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c2-hoodie-navy-garmentPreview.jpg",
+    "alt": "Mit allem, bitte. Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop."
+      },
+      {
+        "image": "hoodie-p4-c2-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Mit allem, bitte. Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>An der Dönertheke reichen drei Wörter für die ganze Bestellung. Eine gestreifte Markise rahmt den kleinen Berliner Laden ein.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "At the döner counter, three words cover the whole order. A striped awning frames this little Berlin shop."
+        },
+        {
+          "image": "hoodie-p4-c2-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Mit allem, bitte. Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p4-c2-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Mit allem, bitte. Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p4-c2-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mit allem, bitte. Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c2-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c2-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-c2-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mit allem, bitte. Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c2-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c2-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-meine-hobbys-sind-lesen-und-schwimmen-vintage-sf500",
+    "name": "Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie",
+    "wixProductId": "653a072f-e6a3-43b5-973b-563d999ec5f7",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c5-hoodie-navy-garmentPreview.jpg",
+    "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together."
+      },
+      {
+        "image": "hoodie-p4-c5-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M03",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together.</p><p>The front print is about 29 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Noch die Vorstellungsrunde im Deutschkurs im Kopf? Ein aufgeschlagenes Buch und ein Sprungbrett bringen beide Lieblingshobbys zusammen.</p><p>Der Frontdruck ist etwa 29 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Remember introducing yourself in German class? An open book and a diving board bring those two favourite hobbies together."
+        },
+        {
+          "image": "hoodie-p4-c5-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M03",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p4-c5-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p4-c5-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c5-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c5-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-c5-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Vintage Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c5-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c5-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ach-so-vintage-sf500",
+    "name": "Ach so! Vintage Hoodie",
+    "wixProductId": "5d717370-2b53-43f2-8b1b-20b23d961c16",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c6-hoodie-navy-garmentPreview.jpg",
+    "alt": "Ach so! Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration."
+      },
+      {
+        "image": "hoodie-p4-c6-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Ach so! Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "M05",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Dieser kurze Moment, in dem der Satz endlich Sinn ergibt. Auf dem Vintage-Motiv geht ein Licht auf.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "That split second when the sentence finally makes sense. A light bulb comes on in this vintage illustration."
+        },
+        {
+          "image": "hoodie-p4-c6-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ach so! Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p4-c6-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ach so! Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p4-c6-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ach so! Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c6-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c6-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-c6-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ach so! Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c6-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c6-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-doch-doch-vintage-sf500",
+    "name": "Doch, DOCH! Vintage Hoodie",
+    "wixProductId": "47cc519b-cd9a-4b53-879b-0b9b1190dd3f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c7-hoodie-navy-garmentPreview.jpg",
+    "alt": "Doch, DOCH! Vintage Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "One megaphone would have made the point. The second one settles it. A very short German argument in poster form.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c7-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "One megaphone would have made the point. The second one settles it. A very short German argument in poster form."
+      },
+      {
+        "image": "hoodie-p4-c7-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Doch, DOCH! Vintage Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "W04",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>One megaphone would have made the point. The second one settles it. A very short German argument in poster form.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Megafon hätte gereicht. Das zweite hat das letzte Wort. Ein sehr kurzer deutscher Streit als Plakat.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c7-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "One megaphone would have made the point. The second one settles it. A very short German argument in poster form."
+        },
+        {
+          "image": "hoodie-p4-c7-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Doch, DOCH! Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p4-c7-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Doch, DOCH! Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p4-c7-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Doch, DOCH! Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c7-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c7-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-c7-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Doch, DOCH! Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c7-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c7-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-na-ja-vintage-sf500",
+    "name": "Na ja. Vintage Hoodie",
+    "wixProductId": "f5ed8f63-a2fd-4f7d-bc82-4cd238ae179e",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c8-hoodie-black-garmentPreview.jpg",
+    "alt": "Na ja. Vintage Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c8-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café."
+      },
+      {
+        "image": "hoodie-p4-c8-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Na ja. Vintage Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Katze hat ihren Kaffee schon getrunken. Überzeugt ist sie immer noch nicht. Ein trockenes Urteil aus dem Berliner Café.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c8-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The cat has had its coffee. It still has reservations. A dry little verdict from a Berlin café."
+        },
+        {
+          "image": "hoodie-p4-c8-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Na ja. Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p4-c8-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Na ja. Vintage Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-c8-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Na ja. Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c8-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c8-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p4-c8-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Na ja. Vintage Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c8-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c8-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-alsooo-vintage-sf500",
+    "name": "Alsooo… Vintage Hoodie",
+    "wixProductId": "f72d2366-3a75-479a-b3af-6612ce40d12f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-c9-hoodie-forest-green-garmentPreview.jpg",
+    "alt": "Alsooo… Vintage Hoodie in Forest Green",
+    "enabled": true,
+    "cardSummary": "A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-c9-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer."
+      },
+      {
+        "image": "hoodie-p4-c9-hoodie-forest-green-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Alsooo… Vintage Hoodie in forest green",
+        "color": "Forest Green",
+        "role": "single",
+        "modelId": "M06",
+        "modelColor": "Forest Green",
+        "modelColorDe": "Waldgrün"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Dackel macht sich am Brandenburger Tor lang. Das erste Wort der Geschichte zieht sich gleich mit.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Forest Green",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-c9-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A dachshund stretches out by the Brandenburg Gate as the first word of the story gets longer and longer."
+        },
+        {
+          "image": "hoodie-p4-c9-hoodie-forest-green-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Alsooo… Vintage Hoodie in forest green",
+          "color": "Forest Green",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Forest Green",
+          "modelColorDe": "Waldgrün"
+        },
+        {
+          "image": "hoodie-p4-c9-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Alsooo… Vintage Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "Forest Green": {
+          "lead": {
+            "image": "hoodie-p4-c9-hoodie-forest-green-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alsooo… Vintage Hoodie in Forest Green",
+            "color": "Forest Green"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c9-hoodie-forest-green-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c9-hoodie-forest-green-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-c9-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alsooo… Vintage Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-c9-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-c9-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-fuer-hier-oder-zum-mitnehmen-watercolour-sf500",
+    "name": "Für hier oder zum Mitnehmen? Watercolour Hoodie",
+    "wixProductId": "d792c4fd-f4ce-48b8-8759-7ca37e34a425",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e1-hoodie-white-garmentPreview.jpg",
+    "alt": "Für hier oder zum Mitnehmen? Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down."
+      },
+      {
+        "image": "hoodie-p4-e1-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Für hier oder zum Mitnehmen? Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Becher, eine Entscheidung. Ein Aquarell für die paar Sekunden, in denen du überlegst, ob du dich noch hinsetzen kannst.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two cups, one decision. A watercolour for the few seconds you spend wondering whether you have time to sit down."
+        },
+        {
+          "image": "hoodie-p4-e1-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Für hier oder zum Mitnehmen? Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e1-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Für hier oder zum Mitnehmen? Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e1-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Für hier oder zum Mitnehmen? Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e1-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e1-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e1-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Für hier oder zum Mitnehmen? Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e1-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e1-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-mit-allem-bitte-watercolour-sf500",
+    "name": "Mit allem, bitte. Watercolour Hoodie",
+    "wixProductId": "134dd298-3da6-4bc7-a018-b8fe93059764",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e2-hoodie-black-garmentPreview.jpg",
+    "alt": "Mit allem, bitte. Watercolour Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour."
+      },
+      {
+        "image": "hoodie-p4-e2-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Mit allem, bitte. Watercolour Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Döner mit allem, kurz vor dem ersten Bissen. In diesem Aquarell macht sich der Salat schon selbstständig.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A döner with everything, just before the first bite. The salad is already making a break for it in this watercolour."
+        },
+        {
+          "image": "hoodie-p4-e2-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Mit allem, bitte. Watercolour Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p4-e2-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Mit allem, bitte. Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-e2-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mit allem, bitte. Watercolour Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e2-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e2-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e2-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mit allem, bitte. Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e2-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e2-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-nur-bar-watercolour-sf500",
+    "name": "Nur bar. Watercolour Hoodie",
+    "wixProductId": "864b7574-f1ab-4a05-9f58-9e952d299680",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e3-hoodie-white-garmentPreview.jpg",
+    "alt": "Nur bar. Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout."
+      },
+      {
+        "image": "hoodie-p4-e3-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Nur bar. Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout.</p><p>The front print is about 30 cm wide and 27 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die letzte Münze wechselt den Besitzer. Ein Berliner Kassenmoment in Rosa und Blau.</p><p>Der Frontdruck ist etwa 30 cm breit und 27 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "One last coin changes hands. A wash of pink and blue for a familiar moment at the Berlin checkout."
+        },
+        {
+          "image": "hoodie-p4-e3-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Nur bar. Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e3-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Nur bar. Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e3-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nur bar. Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e3-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e3-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e3-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Nur bar. Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e3-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e3-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ich-habe-einen-termin-watercolour-sf500",
+    "name": "Ich habe einen Termin. Watercolour Hoodie",
+    "wixProductId": "3f42196d-9fb5-4363-baf8-5fd7add8fa39",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e4-hoodie-white-garmentPreview.jpg",
+    "alt": "Ich habe einen Termin. Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while."
+      },
+      {
+        "image": "hoodie-p4-e4-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Ich habe einen Termin. Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while.</p><p>The front print is about 30 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Du hast einen Termin. Der leere Stuhl und die Uhr in diesem Aquarell lassen ahnen, dass es noch etwas dauern könnte.</p><p>Der Frontdruck ist etwa 30 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "You got an appointment. The empty chair and the clock in this watercolour suggest you might still be here a while."
+        },
+        {
+          "image": "hoodie-p4-e4-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ich habe einen Termin. Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e4-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ich habe einen Termin. Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e4-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich habe einen Termin. Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e4-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e4-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e4-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich habe einen Termin. Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e4-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e4-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-meine-hobbys-sind-lesen-und-schwimmen-watercolour-sf500",
+    "name": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie",
+    "wixProductId": "f03d7f19-389a-42e1-991d-17f3bed0b9c6",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e5-hoodie-white-garmentPreview.jpg",
+    "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour."
+      },
+      {
+        "image": "hoodie-p4-e5-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour.</p><p>The front print is about 30 cm wide and 28 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Vorstellungsrunde im Deutschkurs, wörtlich genommen. Zwischen den Buchseiten taucht ein kleines Schwimmbad in Aquarellfarben auf.</p><p>Der Frontdruck ist etwa 30 cm breit und 28 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The German class introduction, taken literally. Between the pages of an open book, a tiny swimming pool appears in watercolour."
+        },
+        {
+          "image": "hoodie-p4-e5-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e5-hoodie-sky-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in sky",
+          "color": "Sky",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "Sky",
+          "modelColorDe": "Himmelblau"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e5-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e5-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e5-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sky": {
+          "lead": {
+            "image": "hoodie-p4-e5-hoodie-sky-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Meine Hobbys sind Lesen und Schwimmen. Watercolour Hoodie in Sky",
+            "color": "Sky"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e5-hoodie-sky-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e5-hoodie-sky-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ach-so-watercolour-sf500",
+    "name": "Ach so! Watercolour Hoodie",
+    "wixProductId": "338efe27-fc6b-4d7c-9fb5-59ec3660a085",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e6-hoodie-black-garmentPreview.jpg",
+    "alt": "Ach so! Watercolour Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes."
+      },
+      {
+        "image": "hoodie-p4-e6-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Ach so! Watercolour Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes.</p><p>The front print is about 29 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Silben und plötzlich ist alles klar. Aus einer blauen Silhouette sprießen Blumen in lockeren Aquarellstrichen.</p><p>Der Frontdruck ist etwa 29 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two syllables and suddenly it all makes sense. Flowers spring from a blue silhouette in loose watercolour strokes."
+        },
+        {
+          "image": "hoodie-p4-e6-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ach so! Watercolour Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p4-e6-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Ach so! Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p4-e6-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ach so! Watercolour Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e6-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e6-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e6-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ach so! Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e6-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e6-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-doch-doch-watercolour-sf500",
+    "name": "Doch, DOCH! Watercolour Hoodie",
+    "wixProductId": "0748c678-3c58-4c8d-83e6-47a18307e60b",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e7-hoodie-white-garmentPreview.jpg",
+    "alt": "Doch, DOCH! Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e7-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes."
+      },
+      {
+        "image": "hoodie-p4-e7-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Doch, DOCH! Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes.</p><p>The front print is about 30 cm wide and 29 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwei Gesichter, ein Wort und doppelt so viel Nachdruck. Ein ganzes Gespräch in wenigen Aquarellstrichen.</p><p>Der Frontdruck ist etwa 30 cm breit und 29 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e7-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Two faces, one word and twice the emphasis. A whole conversation in a few watercolour strokes."
+        },
+        {
+          "image": "hoodie-p4-e7-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Doch, DOCH! Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e7-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Doch, DOCH! Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e7-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Doch, DOCH! Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e7-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e7-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e7-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Doch, DOCH! Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e7-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e7-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-na-ja-watercolour-sf500",
+    "name": "Na ja. Watercolour Hoodie",
+    "wixProductId": "44194b79-3856-4f8b-86dc-e0166e7f2768",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e8-hoodie-white-garmentPreview.jpg",
+    "alt": "Na ja. Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e8-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open."
+      },
+      {
+        "image": "hoodie-p4-e8-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Na ja. Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Irgendwo zwischen Ja und Nein hält ein kleines Mobile die Balance. Zwei kurze Wörter lassen alles offen.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e8-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Somewhere between yes and no, a little mobile hangs in balance. Two short words keep all your options open."
+        },
+        {
+          "image": "hoodie-p4-e8-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Na ja. Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e8-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Na ja. Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e8-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Na ja. Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e8-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e8-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e8-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Na ja. Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e8-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e8-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-alsooo-watercolour-sf500",
+    "name": "Alsooo… Watercolour Hoodie",
+    "wixProductId": "a92414fd-1506-4a65-8c5a-31f7822e612a",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p4-e9-hoodie-white-garmentPreview.jpg",
+    "alt": "Alsooo… Watercolour Hoodie in White",
+    "enabled": true,
+    "cardSummary": "The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p4-e9-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel."
+      },
+      {
+        "image": "hoodie-p4-e9-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Alsooo… Watercolour Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel.</p><p>The front print is about 30 cm wide and 29 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Der lange Anlauf zu einer kurzen Geschichte. Blätter und geschwungene Linien folgen dem lang gezogenen letzten Vokal.</p><p>Der Frontdruck ist etwa 30 cm breit und 29 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p4-e9-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The long way into a short story. Leaves and curling lines follow the sound of that last drawn-out vowel."
+        },
+        {
+          "image": "hoodie-p4-e9-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Alsooo… Watercolour Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p4-e9-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Alsooo… Watercolour Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p4-e9-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alsooo… Watercolour Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e9-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e9-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p4-e9-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alsooo… Watercolour Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p4-e9-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p4-e9-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
