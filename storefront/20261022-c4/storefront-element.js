@@ -1707,6 +1707,8 @@
         if(!this.isConnected || mount !== this.mount)return;
         this.bfWasActive=this.bfActive();this.campaignWasActive=['wix','audio','newspaper'].some(system=>this.campaign?.active(this.campaignConfig,system));this.campaignTimer=setInterval(()=>{this.campaign?.tick(this.shadowRoot);this.refreshGiftDates?.();const bfNow=this.bfActive();if(bfNow!==this.bfWasActive){this.bfWasActive=bfNow;this.render();this.request('catalog').catch(()=>{});}this.shadowRoot.querySelectorAll('[data-ys-mounted-christmas]').forEach(el=>{el.hidden=!this.ysMod?.ysMounted(this.ys||{})||!this.ysMod?.mountedChristmasOpen();});if(!this.catalogue&&this.snapshotWasUsable!==this.snapshotUsable()){this.snapshotWasUsable=this.snapshotUsable();this.skeletonModel=null;this.render();}const next=this.campaign?.active(this.campaignConfig,'wix')||this.campaign?.active(this.campaignConfig,'audio')||this.campaign?.active(this.campaignConfig,'newspaper');if(this.campaignWasActive&&!next){this.buildModel();this.request('catalog').catch(()=>{});}this.campaignWasActive=next;},1000);
         this.campaignRefresh=setInterval(async()=>{if(!this.isConnected||this.busy||this.uncertain)return;if(this.bfActive())this.request('catalog').catch(()=>{});if(this.giftRefreshClosed())return;try{const response=await fetch(asset('data/gift-week-202611.json'),{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error('CONFIG_UNAVAILABLE');const next=await response.json();if(!this.isConnected||next.id!=='gift-week-202611'||Date.parse(next.end)!==Date.parse('2026-11-08T23:59:00+01:00'))throw Error('CONFIG_INVALID');if(JSON.stringify(next.systems)!==JSON.stringify(this.campaignConfig?.systems)){this.campaignConfig=next;this.skeletonModel=null;this.render();await this.request('catalog');}}catch{if(!this.catalogue){this.priceSnapshot=null;this.skeletonModel=null;this.render();}}},15000);
+        // Your Street in 3D is no Wix product, so its page does not wait for Wix's list of 700 products (4 to 20 s): it is drawn with my own copy, the answer then refreshes what is around it.
+        if(!this.catalogue&&soonPage())try{this.model=this.snapshotModel(this.snapshotRows()||[]);this.render();this.signalReady();}catch{this.model=null;}
         if(this.catalogue)this.buildModel();if(!this.model)this.render();await this.start();
       }catch(error){if(!this.isConnected || mount !== this.mount)return;if(this.retryLoad(error,mount))return;
         if(this.needsTreeEditor())return this.fail(error.message);
@@ -2178,7 +2180,15 @@
       const stylesheet=this.shadowRoot.querySelector('link[rel=stylesheet]');if(stylesheet&&!stylesheet.sheet){stylesheet.addEventListener('load',()=>this.signalReady(),{once:true});return;}
       if(this.context.mode==='cart'&&!this.cart)return;
       if(this.productMissing())return;
-      this.sendRenderReady();
+      this.sendRenderReady();this.soonOpen?.();
+    }
+    // The page of Your Street in 3D (SOON) needs nothing from Wix, so it opens as soon as it is drawn. Wix is still asked to fold its own (empty) block until it answers.
+    soonOpen() {
+      if(!soonPage()||this.revealed||!this.readySent||!giftActive.has(SOON.id))return;
+      this.receive({channel:CHANNEL,event:'render-state',ok:true,nativeCollapsed:true});
+      const path=this.context.path;let left=15;
+      const ask=()=>{if(!left--||!this.isConnected||this.context.path!==path||/"render-state"/.test(this.getAttribute('shop-cart-response')||''))return;this.dispatchEvent(new CustomEvent('shop-render-ready',{detail:{channel:CHANNEL},bubbles:true,composed:true}));setTimeout(ask,1200);};
+      setTimeout(ask,1200);
     }
     // No product id at all (an old or mistyped address) must not match a card that has no Wix product yet.
     // Wix's one product read was lost: it names no product and refuses to add one until the page is loaded again. The box may show the product, but not sell it.
