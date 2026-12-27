@@ -1,5 +1,5 @@
-Wobby: the Walk of Berlin brand headline face.
+Wobby 1.2 is the Walk of Berlin headline typeface.
 
-Private font, all rights reserved. These files are served only so that walkofberlin.com can set its own menu and headings in the
-brand face (Regular 400 comes from the Wix site fonts, Bold 700 from this folder). Do not copy, mirror, re-host or redistribute them,
-and never upload them to a font site.
+Private font. All rights reserved. Walkofberlin.com uses Regular 400 and Bold 700
+from this folder for its headings and menus. Do not copy, mirror, re-host or
+redistribute these files or upload them to a font site.
