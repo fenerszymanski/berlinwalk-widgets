@@ -2,7 +2,7 @@
 // The idea: the whole shop is a phone. Sheets slide over each other, a sample plays in a player with its captions, the print files sit in a
 // photo roll. Product names, links, prices and file pictures come from the catalogue; only the words around them and the route facts live here.
 // The frame under the same address the first try used; a second try (startup-retry) asks for it anew, so a lost frame does not stay lost.
-const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,shopUrl,SITE}=await import('./shop-kit.js?v=shops-20261226-v1'+(again?'&startup-retry='+again:''));
+const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,shopUrl,SITE}=await import('./shop-kit.js?v=home-20261227-v1'+(again?'&startup-retry='+again:''));
 
 const DIR='shop-digital-20261226/',APP='https://app.berlinwalk.com/assets/audio-conversion-v2/';
 const PLANNER_ID='gd-trip-planner',CLUB_ID='gd-club-night',FREE_WALK='/tools/free-berlin-audio-tour',TOURS='/audio-tours';

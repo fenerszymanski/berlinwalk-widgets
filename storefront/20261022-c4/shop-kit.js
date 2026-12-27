@@ -11,6 +11,8 @@ export const SHOPS=Object.freeze([
  {id:'digital',slug:'digital-downloads',en:'Digital',de:'Digital'}
 ]);
 export const shopUrl=(id,de)=>SITE+(de?'/de':'')+'/category/'+SHOPS.find(s=>s.id===id).slug;
+// The front page of the store (shop-home.js, 27 Dec 2026) uses the same frame; it is the way to the five shops, not one of them.
+const HOME={id:'home',slug:'all-products',en:'Store',de:'Shop'},placeOf=id=>SHOPS.find(s=>s.id===id)||HOME;
 const COMMON={
  en:{store:'Store',more:'More from my store',guide:'Not sure? Open the gift guide',faq:['Good to','know'],prev:'Back',next:'Forward'},
  de:{store:'Shop',more:'Mehr aus meinem Shop',guide:'Noch unsicher? Zum Geschenkefinder',faq:['Gut zu','wissen'],prev:'Zurück',next:'Weiter'}
@@ -51,7 +53,7 @@ function context(id,TEXT,host,model,skeleton,{esc,asset,link}){
  k.photo=(file,{w,h,alt='',eager=false,cls='',set='',sizes=''}={})=>`<img${cls?` class="${cls}"`:''} src="${esc(asset('assets/'+file))}"${set?` srcset="${esc(set.split(',').map(s=>{const [f,x]=s.trim().split(' ');return asset('assets/'+f)+' '+x;}).join(', '))}" sizes="${sizes||'100vw'}"`:''}${w&&h?` width="${w}" height="${h}"`:''} alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
  k.crumbs=()=>`<nav class="sh-crumbs" aria-label="${de?'Navigationspfad':'Breadcrumb'}"><a href="${esc(host.storeHref('all'))}">${esc(c.store)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(SHOPS.find(s=>s.id===id)[l])}</span></nav>`;
  k.h1=()=>`<h1 class="sh-h1">${esc(t.title[0])}${t.title[0].endsWith('-')?'':' '}<em>${esc(t.title[1])}</em></h1>`;
- k.h2=([a,b],hid)=>`<h2 class="sh-h2"${hid?` id="sh-${hid}-t"`:''}>${esc(a)}${b?` <em>${esc(b)}</em>`:''}</h2>`;
+ k.h2=([a,b],hid)=>`<h2 class="sh-h2"${hid?` id="sh-${hid}-t"`:''}>${esc(a)}${b?`${a.endsWith('-')?'':' '}<em>${esc(b)}</em>`:''}</h2>`;
  // A shelf that moves sideways. It keeps its place when the page is drawn again; `label` is read out by screen readers.
  k.rail=(rid,items,label,cls='')=>`<div class="sh-shelf"><ul class="sh-rail${cls?' '+cls:''}" data-sh-rail="${rid}" tabindex="0" aria-label="${esc(label)}">${items}</ul><div class="sh-steps-nav" aria-hidden="true"><button type="button" tabindex="-1" data-sh-step="${rid}:-1" title="${esc(c.prev)}">${CHEVRON}</button><button type="button" tabindex="-1" data-sh-step="${rid}:1" title="${esc(c.next)}">${CHEVRON}</button></div></div>`;
  k.jump=(target,label,cls='')=>`<a${cls?` class="${cls}"`:''} href="#${target}" data-sh-jump="${target}">${esc(label)}</a>`;
@@ -132,13 +134,13 @@ function watchChoices(root){
 //  jumps   ids that an address may open directly (#mugs opens the part with id sh-mugs)
 //  start   (host,root,count) => listeners, once per element      paint  (host,root) => after every drawing
 export function shop({id,text,css='',items=()=>[],body,jumps=[],start,paint}){
- const slug=SHOPS.find(s=>s.id===id).slug,base='/category/'+slug,
+ const slug=placeOf(id).slug,base='/category/'+slug,
   // robots.txt closes /de/ to search engines; /category/berlin-poster is the German address they may read, so it is the main address of the German Posters shop.
   german=id==='posters'?'/category/berlin-poster':'/de'+base;let known=[];
  const seo=de=>{const t=text[de?'de':'en'];return {title:t.seoTitle,description:t.seoText,canonical:SITE+(de?german:base),en:SITE+base,de:SITE+german};};
  const make=(host,model,skeleton,tools)=>context(id,text,host,model,skeleton,tools);
  const structured=(host,model,de)=>{
-  const t=text[de?'de':'en'],about=seo(de),list=known.length?known:[],name=SHOPS.find(s=>s.id===id)[de?'de':'en'];
+  const t=text[de?'de':'en'],about=seo(de),list=known.length?known:[],name=placeOf(id)[de?'de':'en'];
   return {'@context':'https://schema.org','@graph':[
    {'@type':'CollectionPage','@id':about.canonical+'#page',url:about.canonical,name:t.title.join(t.title[0].endsWith('-')?'':' '),description:about.description,inLanguage:de?'de':'en',mainEntity:{'@id':about.canonical+'#list'},breadcrumb:{'@id':about.canonical+'#path'}},
    {'@type':'BreadcrumbList','@id':about.canonical+'#path',itemListElement:[{'@type':'ListItem',position:1,name:COMMON[de?'de':'en'].store,item:SITE+(de?'/de':'')+'/category/all-products'},{'@type':'ListItem',position:2,name,item:about.canonical}]},
@@ -195,7 +197,7 @@ const KIT=`
 .sh .bw-proof-home{display:grid;max-width:1280px;margin:0 auto;padding:0 16px}
 .sh .bw-proof-cell{display:block;padding:18px 0 20px;border-bottom:1px solid rgba(7,47,30,.3);text-decoration:none}
 .sh .bw-proof-cell b{display:flex;align-items:center;gap:8px;font:400 28px/1.1 var(--head)}.sh .bw-proof-star{color:#c98a00;font-size:24px;line-height:1}
-.sh .bw-proof-cell>span{display:block;margin-top:4px;font-size:16px;line-height:1.4}.sh .bw-proof-cell i{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:var(--leafy);text-decoration-thickness:2px;text-underline-offset:5px}
+.sh .bw-proof-cell>span{display:block;margin-top:4px;font-size:16px;line-height:1.4;text-wrap:balance}.sh .bw-proof-cell i{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:var(--leafy);text-decoration-thickness:2px;text-underline-offset:5px}
 .sh .bw-shop-trust ul{justify-content:center;border:0;background:none;padding:4px 16px;column-gap:18px}.sh .bw-shop-trust li{font-size:13px}.sh .bw-shop-trust li+li::before{content:none}.sh .bw-shop-trust details a{display:inline-block;padding:12px 0}
 .sh-more{background:#0c3f2e;color:#f9f6ec;padding:34px 0 34px;box-shadow:1px 0 0 #0c3f2e}.sh-more p{font-size:16px}.sh-more .wrap>div{display:grid;grid-template-columns:repeat(2,max-content);gap:2px clamp(20px,8vw,34px);margin-top:6px}
 .sh-more .wrap>div a{display:flex;align-items:center;min-height:48px;font:400 clamp(24px,7.6vw,30px)/1 var(--head);color:var(--gold);text-decoration:none}.sh-more .wrap>div a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}

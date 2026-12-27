@@ -2,7 +2,7 @@
 // Every section is a room of the same gallery with its own wall colour, a rail with clips, a skirting board and a wooden floor; the prints are the only loud thing.
 // Lives on /category/berlin-posters and loads there only (design2.js, d2shopPage). Product names, links, prices and pictures come from the shared catalogue.
 // The frame is asked for with the same try number as this file (loadShop in design2.js): a browser keeps a lost file under its first address, so a second try needs a new one.
-const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,shopUrl,recall,remember}=await import('./shop-kit.js?v=shops-20261226-v1'+(again?'&startup-retry='+again:''));
+const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,shopUrl,recall,remember}=await import('./shop-kit.js?v=home-20261227-v1'+(again?'&startup-retry='+again:''));
 
 const TEXT={
  en:{

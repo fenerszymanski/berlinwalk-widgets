@@ -3,7 +3,7 @@
 // and morning light for the baby shelf. Lives on /category/berlin-clothing and loads on that page only (design2.js, d2shopPage).
 // Product names, links, prices and pictures come from the shared catalogue; only the words around them live here, in both languages.
 // The frame is asked for with the same try number as this file (loadShop in design2.js): a browser keeps a lost file under its first address, so a second try needs a new one.
-const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,recall,remember,CHEVRON,SITE}=await import('./shop-kit.js?v=shops-20261226-v1'+(again?'&startup-retry='+again:''));
+const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,recall,remember,CHEVRON,SITE}=await import('./shop-kit.js?v=home-20261227-v1'+(again?'&startup-retry='+again:''));
 
 const DIR='shop-clothing-20261226/';
 const HERO='hoodie-nachtfahrt-berlin-sf500',HERO_TEE='shirt-nachtfahrt-berlin-premium';
@@ -688,4 +688,4 @@ const CSS=`
 @media(prefers-reduced-motion:reduce){.sh-clothing *{transition:none!important}}
 `;
 
-export const {seo,structured,page,bind}=shop({id:'clothing',text:TEXT,css:CSS,items,body,jumps:['phrases','places','new','baby'],start});
+export const {seo,structured,page,bind}=shop({id:'clothing',text:TEXT,css:CSS,items,body,jumps:['phrases','places','new','offers','baby'],start});

@@ -57,7 +57,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js'},SHOP_KEY='?v=shops-20261226-v1',SHOP_NEWER={'shop-souvenirs.js':'?v=neighbours-20261226-v1','shop-clothing.js':'?v=shops-20261226-v2'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=shops-20261226-v1'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -66,6 +66,8 @@ const shopAt=()=>{
  if(!slug||q.has('tab')||q.has('collection')||q.get('q')||q.has('format')||q.has('view'))return '';
  return (slug==='all-products'?SHOP_DEPARTMENTS[q.get('department')]:SHOP_SLUGS[slug])||'';
 };
+// The front page (27 Dec 2026, Yusuf: "Store anasayfayı da bu iç lplere benzetsek") is such a file too, on its plain address and on ?tab=all, which the store's own "Store" links carry (storeHref). The views that share the address (a station, "New home", the sets, searches and lists) keep their older drawing below.
+const homeAt=()=>typeof location!=='undefined'&&/^\/(?:de\/)?category\/all-products\/?$/.test(String(location.pathname||''))&&!/[?&](?:department|tab(?!=all(?:&|$))|collection|q|format|view|bahnliebe|newhome|sets)=/.test(String(location.search||''));
 // A shop's file that is lost on the way is asked for again, each time under a new address (a browser can keep a failed module under its first one). `lost` tells the
 // page to open without waiting for the later tries: grey cards first, then the shop; after the last lost try the shop opens as a plain list of its products.
 const shopPages={},shopLoads={},SHOP_PAUSE=[0,600,2000,5000];
@@ -79,10 +81,25 @@ const loadShop=(id,lost)=>{
    catch(error){lost?.();if(round+1>=SHOP_PAUSE.length)throw error;}
   }
  };
- return shopLoads[id]=Promise.all([file(SHOP_FILES[id]),id==='personal'?null:file('shop-kit.js')]).then(([module])=>{shopPages[id]={module};},()=>{shopPages[id]={failed:true};});
+ const settle=page=>{if(id!=='home'||!shopPages.home)shopPages[id]=page;};   // a front page that came too late waits for the next visit
+ return shopLoads[id]=Promise.all([file(SHOP_FILES[id]),id==='personal'?null:file('shop-kit.js')]).then(([module])=>settle({module}),()=>settle({failed:true}));
 };
+// The front page waits for its file, the later tries included, but five seconds at most. Then the page of 19 December opens and stays until the next visit: nothing is swapped under somebody who reads.
+const HOME_PATIENCE=5000;let homeWait=null;
+const homeReady=()=>homeWait||(homeWait=Promise.race([loadShop('home'),new Promise(done=>setTimeout(done,HOME_PATIENCE))]).then(()=>{if(!shopPages.home)shopPages.home={failed:true};}));
+// Whether the visitor has scrolled this address by hand: a page that opens at one of its parts then leaves them where they are. (Wix adds ?lang=de after loading, that is no new address.)
+// A scroll bar and a tap on the phone's status bar give no event of their own: they show as several steps away from the place the page opened at. A page that Wix builds anew makes one jump.
+let scrolledAt='',openedAt=null,steps=0;
+const plainAddress=href=>{const u=new URL(href);u.searchParams.delete('lang');return u.pathname+'?'+u.searchParams;},scrolledHere=()=>!!scrolledAt&&plainAddress(scrolledAt)===plainAddress(location.href);
+const openAt=(part,below)=>{if(below)part.style.scrollMarginTop=below;part.scrollIntoView({block:'start',behavior:'instant'});openedAt=scrollY;steps=0;},stillThere=()=>openedAt!==null&&Math.abs(scrollY-openedAt)<=120,stationBelow=()=>innerWidth<741?'105px':'62px';
+if(typeof document!=='undefined'&&document.addEventListener){
+ for(const type of ['wheel','touchmove','keydown'])document.addEventListener(type,()=>{scrolledAt=location.href;},{capture:true,passive:true});
+ document.addEventListener('scroll',()=>{if(openedAt!==null&&!stillThere()&&++steps>2){scrolledAt=location.href;openedAt=null;}},{passive:true});
+}
+// A station tile tapped in the first drawing opens a new document. That page then opens at the station too, as a tap on the finished page does.
+let askedStation='';try{askedStation=sessionStorage.getItem('bwHomeStation')||'';sessionStorage.removeItem('bwHomeStation');}catch{}
 export const prepareDesign=shareSuccessful(async ()=>{
- const shopId=shopAt(),shopReady=shopId?new Promise(done=>{loadShop(shopId,done).then(done);}):null;
+ const shopId=shopAt(),shopReady=homeAt()?homeReady():shopId?new Promise(done=>{loadShop(shopId,done).then(done);}):null;
  const files=['recommendations.json','de-store.json','explore-images.json'];
  // English category browsing does not require the German product dictionary.
  // Keep it for search, products, cart, German-only landings and all German URLs.
@@ -896,16 +913,27 @@ P.d2shopPage=function(model,skeleton){
  if(!shopPage){loadShop(id).then(()=>{if(globalThis.scrollY>200)shopPages[id]={failed:true};   // somebody already reads the list: it stays, the shop comes with the next page
   const box=this.shadowRoot?.querySelector('.skeleton');if(box)box.dataset.key='';if(this.isConnected)this.render();});return plain(true);}
  if(shopPage.failed)return plain();
+ try{shopPage.module.bind(this,{asset});return shopPage.module.page(this,model,skeleton,{esc,asset,link:this.d2shopLink()});}
+ catch(error){console.error('[bw-shop]',error);return plain();}
+};
+P.d2shopLink=function(){
  this.spLocal=href=>{const u=new URL(href,location.href);if(['walkofberlin.com','www.walkofberlin.com'].includes(u.hostname)){u.protocol=location.protocol;u.host=location.host;}return u.href;};   // the same host as this page, as d2navigate does
  // The same address rules as the shop cards: German pages under /de, no tags of the November gift promotion.
- const link=href=>{
+ return href=>{
   const u=new URL(href,location.href),paper=u.hostname==='editions.walkofberlin.com';
   if(u.host===location.host){u.protocol='https:';u.host='www.walkofberlin.com';u.port='';}
   if(u.searchParams.get('utm_campaign')==='gift-week-202611'){for(const name of ['utm_source','utm_medium','utm_campaign','utm_content'])u.searchParams.delete(name);if(paper)for(const [name,value] of [['utm_source','store'],['utm_medium','internal'],['utm_campaign','newspaper']])u.searchParams.set(name,value);}
   return editionHref(this.d2href(u.href));
  };
- try{shopPage.module.bind(this,{asset});return shopPage.module.page(this,model,skeleton,{esc,asset,link});}
- catch(error){console.error('[bw-shop]',error);return plain();}
+};
+// The front page: '' when its file is lost, late or broken, then d2home draws the page of 19 December.
+P.d2homeHouse=function(model){
+ const own=shopPages.home;
+ if(!own){homeReady().then(()=>{const box=this.shadowRoot?.querySelector('.skeleton');if(box)box.dataset.key='';if(this.isConnected)this.render();});   // reached from a search or a list of the store: the heading stands there until the file has come
+  return `<section class="wrap intro" style="min-height:90vh"><h1 class="lead bw-raw">${this.campaignGerman()?'Jeder hat sein eigenes Berlin.':'Everyone has their own Berlin.'}</h1></section>`;}
+ if(own.failed)return '';
+ try{own.module.bind(this,{asset});return own.module.page(this,model,false,{esc,asset,link:this.d2shopLink()});}
+ catch(error){console.error('[bw-home]',error);this.homeThemeTitle='';return '';}
 };
 // The one shop a product belongs to (26 Dec 2026). Vouchers belong to none.
 P.d2shopOf=function(p){
@@ -1400,7 +1428,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
    ['Wohin lieferst du und was kostet der Versand?', 'Ich liefere nach Deutschland, in die übrige EU und in die USA. Der Standardversand ist dort in der Regel kostenlos. Etwa die Hälfte der Poster verschicke ich nur innerhalb Deutschlands, das steht auf der Produktseite. Für Tassen zahlst du in den übrigen EU-Ländern 4,90 € pro Bestellung, in den USA nichts. Den persönlichen Kalender „Dein Berlin 2027“ verschicke ich nicht in die USA. Weitere Ausnahmen findest du beim Produkt und in den Shop-AGB.'],
    ['Wie lange dauert die Lieferung?', 'Die Produktion ist in der Lieferzeit enthalten. In Deutschland brauchen Standardposter und Kalender meist 3 bis 6 Werktage, Kleidung und Stoffbeutel 5 bis 10. Standardposter brauchen in den meisten anderen EU-Ländern und in den USA 3 bis 10 Werktage. Für personalisierte Produkte gelten eigene Zeiten. Schau vor der Bestellung auf die jeweilige Produktseite.'],
    ['Kann ich meine Bestellung widerrufen?', 'Bei Standardware hast du als Verbraucher 14 Tage ab Erhalt der letzten Ware Zeit für den Widerruf. Die Rücksendung zahlst du. Für individuell angefertigte Produkte gilt das Widerrufsrecht in der Regel nicht. Deine Rechte bei Mängeln bleiben bestehen. Für druckbare Dateien gelten 14 Tage ab Vertragsschluss.'],
-   ['Welche Größen gibt es bei T-Shirts und Hoodies?', 'Unisex-Modelle gibt es von S bis 3XL. Auf der Produktseite findest du die verfügbaren Größen, Farben und Maße. Vergleiche sie mit einem Kleidungsstück, das dir gut passt.'],
+   ['Welche Größen gibt es bei T-Shirts und Hoodies?', 'Die meisten Unisex-Modelle gibt es von S bis 3XL, einige nur bis 2XL. Auf der Produktseite findest du die verfügbaren Größen, Farben und Maße. Vergleiche sie mit einem Kleidungsstück, das dir gut passt.'],
    ['Gibt es einen Geschenkgutschein?', 'Ja, für „Deine Berliner Straße um 1928“ als Poster oder digitale Datei. Du bekommst den Code und eine Karte zum Ausdrucken per E-Mail, meist innerhalb einer Stunde, spätestens 24 Stunden nach der Zahlung. Du kannst ihn bis zum 31. Dezember des dritten Jahres nach dem Kaufjahr einlösen.']
   ];
   return `<section class="wrap home-faq bw-raw" lang="de" aria-labelledby="home-faq-title"><h2 class="d2-section-title" id="home-faq-title">Fragen vor der Bestellung</h2>
@@ -1430,7 +1458,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  P.d2homeThemes=function(model,view=this.d2themeView(model)){
   const {waiting,themes,types,selected,type,items}=view;
   if(!themes.length&&!selected&&!type)return '';
-  const de=this.campaignGerman(),label=de?'Nach Thema stöbern':'Shop by theme',open=!!(selected||type);
+  const de=this.campaignGerman(),label=this.homeThemeTitle||(de?'Nach Thema stöbern':'Shop by theme'),open=!!(selected||type);
   const total=items.length,shown=Math.min(total,this.homeLimit||themePreview),more=Math.min(themeStep,total-shown);
   const cards=waiting?'':this.d2themeCards({...view,items:items.slice(0,shown)});
   return `<section class="wrap home-themes" aria-labelledby="bw-theme-title">
@@ -1519,22 +1547,27 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   // A tap at the bottom of the screen must show what changed below the chips.
   if(!summary.hidden&&summary.getBoundingClientRect().bottom>innerHeight-100)section.scrollIntoView({block:'start'});
  };
+ // A shared address with a theme opens at the themes: with the first drawing already, and once more when the live prices have moved things. Whoever has scrolled by then is left alone.
  P.d2positionHome=function(){
-  if(this.homePositioned||!this.revealed||!this.catalogue||this.d2Loading||(!this.homeTheme&&!this.homeType))return;
-  this.homePositioned=true;
-  if(location.hash||new URLSearchParams(location.search).has('sets'))return;
-  const route=location.href,back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
-  requestAnimationFrame(()=>{
+  const station=!!askedStation&&new URLSearchParams(location.search).get('bahnliebe')===askedStation;
+  if(this.homePositioned||(!this.homeTheme&&!this.homeType&&!station))return;
+  const live=!!(this.revealed&&this.catalogue&&!this.d2Loading),route=location.href,back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  if(live)this.homePositioned=true;
+  if(location.hash||new URLSearchParams(location.search).has('sets')||(back&&!live))return;
+  let frames=0;
+  const open=()=>{
    if(!this.isConnected||location.href!==route)return;
-   const section=this.shadowRoot.querySelector('.surface:not([hidden]) .home-themes');
+   const section=this.shadowRoot.querySelector((live?'.surface:not([hidden]) ':'.skeleton ')+(station?'.bh-collection':'.home-themes'));
    if(!section)return;
+   if(!live&&!section.clientWidth){if(frames++<120)requestAnimationFrame(open);return;}   // the first drawing stands hidden until its style sheet is there
    const card=back&&this.homeReturnCard&&[...section.querySelectorAll('article')].find(a=>a.dataset.product===this.homeReturnCard);
    if(card){
     // Native restoration may have run against a shorter Wix loading screen.
     const rect=card.getBoundingClientRect();
     if(rect.top>innerHeight-100||rect.bottom<180)card.scrollIntoView({block:'center',behavior:'instant'});
-   }else if(section.getBoundingClientRect().top>innerHeight/2)section.scrollIntoView({block:'start',behavior:'instant'});
-  });
+   }else if(!scrolledHere()&&(this.homeOpened?stillThere():section.getBoundingClientRect().top>innerHeight/2)){this.homeOpened=true;openAt(section,station&&stationBelow());}
+  };
+  requestAnimationFrame(open);
  };
  P.d2home=function(model){
   const qHome=new URLSearchParams(location.search);
@@ -1556,7 +1589,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
     if(typeof id==='string')this.homeReturnCard=id;
    }
   }catch{}
-  if(model&&/^\/(?:de\/)?category\/all-products\/?$/.test(location.pathname))return this.cityHome(model);
+  if(model&&/^\/(?:de\/)?category\/all-products\/?$/.test(location.pathname))return homeAt()&&this.d2homeHouse?.(model)||this.cityHome(model);
   const render=p=>this.d2Loading?this.skeletonCard(p):this.card(p);
   const all=model.getCategoryView('print')?.products||[];
   const picked=HOME_POSTERS.map(id=>all.find(p=>p.id===id)).filter(Boolean);
@@ -2180,10 +2213,14 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   const next=new URL(location.href);next.search=target.search;next.hash=target.hash;
   if(next.href!==location.href)history.pushState({...history.state},'',next);
   this.applyContextCategory();this.render();this.scrollIntoView({block:'start',behavior:'instant'});
+  // A station tile of the front page: the choice is made already, so the page opens at that station; the other two stand above it.
+  const station=anchor?.matches?.('.ho-stop')&&this.shadowRoot.querySelector('.surface:not([hidden]) .bh-collection');
+  if(station)openAt(station,stationBelow());
   const heading=this.shadowRoot.querySelector('.surface h1');if(heading){heading.setAttribute('tabindex','-1');heading.toggleAttribute('data-d2-quiet',!this.d2keyboard);heading.focus({preventScroll:true});}
  }else{
   // Wix SPA navigation can lose a query and reuse a stale element/context.
   // A document navigation runs the existing page bridge with the exact URL.
+  if(anchor?.matches?.('.ho-stop'))try{sessionStorage.setItem('bwHomeStation',target.searchParams.get('bahnliebe')||'');}catch{}
   target.protocol=location.protocol;target.host=location.host;location.assign(target.href);
  }
  return true;

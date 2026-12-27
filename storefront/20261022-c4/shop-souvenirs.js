@@ -2,7 +2,7 @@
 // One idea: the lit window of a Späti at night, and then the inside of that shop. Mugs stand on shelves, tote bags hang on hooks.
 // Product names, prices, links and the shipping line come from the catalogue through the frame (shop-kit.js). Only the words around them live here.
 // The frame under the same address the first try used; a second try (startup-retry) asks for it anew, so a lost frame does not stay lost.
-const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,recall,remember,CHEVRON,shopUrl,SITE}=await import('./shop-kit.js?v=shops-20261226-v1'+(again?'&startup-retry='+again:''));
+const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,recall,remember,CHEVRON,shopUrl,SITE}=await import('./shop-kit.js?v=home-20261227-v1'+(again?'&startup-retry='+again:''));
 
 const DIR='shop-souvenirs-20261226/';
 const WALL_CALENDAR='pr-berlin-2027-wall-calendar';
