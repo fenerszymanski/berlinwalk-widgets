@@ -35975,5 +35975,1145 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-das-ist-mir-wurst-watercolour-sf500",
+    "name": "Das ist mir Wurst. Hoodie",
+    "wixProductId": "d0e80610-46da-4e0f-86c8-65155ecec0cf",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d2-hoodie-white-garmentPreview.jpg",
+    "alt": "Das ist mir Wurst. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less."
+      },
+      {
+        "image": "hoodie-p3-d2-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Das ist mir Wurst. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Einer Wurst im Liegestuhl an der Spree ist heute alles egal.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less."
+        },
+        {
+          "image": "hoodie-p3-d2-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Das ist mir Wurst. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d2-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Das ist mir Wurst. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d2-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Das ist mir Wurst. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d2-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d2-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-d2-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Das ist mir Wurst. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d2-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d2-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-ich-glaub-mein-schwein-pfeift-watercolour-sf500",
+    "name": "Ich glaub, mein Schwein pfeift! Hoodie",
+    "wixProductId": "f339ab56-7f64-4842-9830-a4388a61da26",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d3-hoodie-white-garmentPreview.jpg",
+    "alt": "Ich glaub, mein Schwein pfeift! Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A whistling pig takes a German expression of disbelief literally.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A whistling pig takes a German expression of disbelief literally."
+      },
+      {
+        "image": "hoodie-p3-d3-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Ich glaub, mein Schwein pfeift! Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A whistling pig takes a German expression of disbelief literally.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein pfeifendes Schwein nimmt den Ausruf des Erstaunens wörtlich.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A whistling pig takes a German expression of disbelief literally."
+        },
+        {
+          "image": "hoodie-p3-d3-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ich glaub, mein Schwein pfeift! Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d3-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Ich glaub, mein Schwein pfeift! Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d3-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich glaub, mein Schwein pfeift! Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d3-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d3-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p3-d3-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Ich glaub, mein Schwein pfeift! Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d3-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d3-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-tomaten-auf-den-augen-watercolour-sf500",
+    "name": "Tomaten auf den Augen. Hoodie",
+    "wixProductId": "6532add2-f55e-4921-b332-1da1fc6eb1e0",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d4-hoodie-white-garmentPreview.jpg",
+    "alt": "Tomaten auf den Augen. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Tomato sunglasses explain how someone could miss the obvious.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Tomato sunglasses explain how someone could miss the obvious."
+      },
+      {
+        "image": "hoodie-p3-d4-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Tomaten auf den Augen. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Tomato sunglasses explain how someone could miss the obvious.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Mit zwei Tomaten als Brillengläsern übersieht man sogar das Offensichtliche.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Tomato sunglasses explain how someone could miss the obvious."
+        },
+        {
+          "image": "hoodie-p3-d4-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Tomaten auf den Augen. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d4-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Tomaten auf den Augen. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d4-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tomaten auf den Augen. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d4-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d4-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-d4-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tomaten auf den Augen. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d4-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d4-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-da-steppt-der-baer-watercolour-sf500",
+    "name": "Da steppt der Bär! Hoodie",
+    "wixProductId": "b8841398-b753-4ee3-89fb-772f72d3bf1c",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d5-hoodie-white-garmentPreview.jpg",
+    "alt": "Da steppt der Bär! Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A Berlin bear in tap shoes brings a German party saying to life.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A Berlin bear in tap shoes brings a German party saying to life."
+      },
+      {
+        "image": "hoodie-p3-d5-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Da steppt der Bär! Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A Berlin bear in tap shoes brings a German party saying to life.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Berliner Bär in Steppschuhen zeigt, wo die Party steigt.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A Berlin bear in tap shoes brings a German party saying to life."
+        },
+        {
+          "image": "hoodie-p3-d5-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Da steppt der Bär! Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d5-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Da steppt der Bär! Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d5-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Da steppt der Bär! Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d5-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d5-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-d5-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Da steppt der Bär! Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d5-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d5-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-schwein-gehabt-watercolour-sf500",
+    "name": "Schwein gehabt! Hoodie",
+    "wixProductId": "355afd86-2cfb-4627-b99b-bbe08bf85857",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d6-hoodie-white-garmentPreview.jpg",
+    "alt": "Schwein gehabt! Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky."
+      },
+      {
+        "image": "hoodie-p3-d6-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Schwein gehabt! Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky.</p><p>The front print is about 26 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Ferkel mit vierblättrigem Kleeblatt hat gleich doppelt Glück.</p><p>Der Frontdruck ist etwa 26 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky."
+        },
+        {
+          "image": "hoodie-p3-d6-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schwein gehabt! Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d6-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schwein gehabt! Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d6-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schwein gehabt! Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d6-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d6-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p3-d6-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schwein gehabt! Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d6-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d6-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-die-nase-voll-watercolour-sf500",
+    "name": "Die Nase voll. Hoodie",
+    "wixProductId": "3c873f63-50fe-4353-b4b3-9a88eb78a07c",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d7-hoodie-white-garmentPreview.jpg",
+    "alt": "Die Nase voll. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A nose piled high with letters and a ringing clock says it all. Enough is enough.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d7-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A nose piled high with letters and a ringing clock says it all. Enough is enough."
+      },
+      {
+        "image": "hoodie-p3-d7-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Die Nase voll. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A nose piled high with letters and a ringing clock says it all. Enough is enough.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Wenn sich die Post und der Wecker auf der Nase stapeln, reicht es langsam.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d7-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A nose piled high with letters and a ringing clock says it all. Enough is enough."
+        },
+        {
+          "image": "hoodie-p3-d7-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Die Nase voll. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d7-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Die Nase voll. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d7-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Die Nase voll. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d7-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d7-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-d7-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Die Nase voll. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d7-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d7-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-alles-in-butter-watercolour-sf500",
+    "name": "Alles in Butter. Hoodie",
+    "wixProductId": "dd2bccd4-b988-4e7e-a4f1-241a70c07cef",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d8-hoodie-white-garmentPreview.jpg",
+    "alt": "Alles in Butter. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A miniature Berlin in a block of butter illustrates a German way of saying everything is fine.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d8-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A miniature Berlin in a block of butter illustrates a German way of saying everything is fine."
+      },
+      {
+        "image": "hoodie-p3-d8-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Alles in Butter. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A miniature Berlin in a block of butter illustrates a German way of saying everything is fine.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Berlin auf einem Stück Butter. Hier ist alles in bester Ordnung.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d8-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A miniature Berlin in a block of butter illustrates a German way of saying everything is fine."
+        },
+        {
+          "image": "hoodie-p3-d8-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Alles in Butter. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d8-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Alles in Butter. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d8-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alles in Butter. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d8-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d8-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-d8-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alles in Butter. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d8-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d8-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-du-hast-einen-vogel-watercolour-sf500",
+    "name": "Du hast einen Vogel. Hoodie",
+    "wixProductId": "e8c1eeb9-2dc2-4e90-8a28-181b9eba6367",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-d9-hoodie-white-garmentPreview.jpg",
+    "alt": "Du hast einen Vogel. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "A robin nests in a head of curls. A German way to tell someone they are a little crazy.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-d9-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A robin nests in a head of curls. A German way to tell someone they are a little crazy."
+      },
+      {
+        "image": "hoodie-p3-d9-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Du hast einen Vogel. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A robin nests in a head of curls. A German way to tell someone they are a little crazy.</p><p>The front print is about 27 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Rotkehlchen hat es sich in den Locken bequem gemacht. Ein bisschen verrückt ist das schon.</p><p>Der Frontdruck ist etwa 27 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-d9-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A robin nests in a head of curls. A German way to tell someone they are a little crazy."
+        },
+        {
+          "image": "hoodie-p3-d9-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Du hast einen Vogel. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-d9-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Du hast einen Vogel. Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-d9-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Du hast einen Vogel. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d9-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d9-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Black": {
+          "lead": {
+            "image": "hoodie-p3-d9-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Du hast einen Vogel. Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-d9-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-d9-hoodie-black-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "hoodie-mein-kiez-vorderhaus-hinterhof-sf500",
+    "name": "Mein Kiez Hoodie",
+    "wixProductId": "ed363102-4032-4343-a828-a3cd0210e0ea",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-a2-hoodie-white-garmentPreview.jpg",
+    "alt": "Mein Kiez Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Through the front door, past the bikes, across the courtyard. You know the way home in the dark.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-a2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Through the front door, past the bikes, across the courtyard. You know the way home in the dark."
+      },
+      {
+        "image": "hoodie-p3-a2-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Mein Kiez Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Through the front door, past the bikes, across the courtyard. You know the way home in the dark.</p><p>The front print is about 30 cm wide and 29 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Durch die Haustür, an den Fahrrädern vorbei, einmal über den Hof. Diesen Weg kennst du auch im Dunkeln.</p><p>Der Frontdruck ist etwa 30 cm breit und 29 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-a2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Through the front door, past the bikes, across the courtyard. You know the way home in the dark."
+        },
+        {
+          "image": "hoodie-p3-a2-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Mein Kiez Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-a2-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Mein Kiez Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M06",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-a2-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mein Kiez Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-a2-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-a2-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-a2-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mein Kiez Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-a2-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-a2-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin Parks",
+    "id": "hoodie-14-grad-in-berlin-sf500",
+    "name": "14°C in Berlin Hoodie",
+    "wixProductId": "78fab516-314a-4f35-99a9-1b6f2a9d8c97",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-p1-hoodie-white-garmentPreview.jpg",
+    "alt": "14°C in Berlin Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-p1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees."
+      },
+      {
+        "image": "hoodie-p3-p1-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the 14°C in Berlin Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees.</p><p>The front print is about 24 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Endlich Sommer: der Moment, in dem bei 14 Grad in Berlin sofort Schal und Mütze im Gras landen.</p><p>Der Frontdruck ist etwa 24 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-p1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Endlich Sommer: the exact moment Berlin throws off the scarf at 14 degrees."
+        },
+        {
+          "image": "hoodie-p3-p1-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the 14°C in Berlin Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-p1-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the 14°C in Berlin Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-p1-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "14°C in Berlin Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p1-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p1-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-p1-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "14°C in Berlin Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p1-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p1-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin Altbau",
+    "id": "hoodie-5-og-ohne-aufzug-sf500",
+    "name": "5. OG Ohne Aufzug Hoodie",
+    "wixProductId": "f7a2bdfe-bb40-4562-befa-b997a3e3129f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-p2-hoodie-white-garmentPreview.jpg",
+    "alt": "5. OG Ohne Aufzug Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-p2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell."
+      },
+      {
+        "image": "hoodie-p3-p2-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the 5. OG Ohne Aufzug Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell.</p><p>The front print is about 18 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Fünfter Stock ohne Fahrstuhl: eine liebevolle Zeichnung für jedes Berliner Altbau-Treppenhaus.</p><p>Der Frontdruck ist etwa 18 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-p2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Fifth floor, no lift: an illustrated tribute to every Berlin Altbau stairwell."
+        },
+        {
+          "image": "hoodie-p3-p2-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the 5. OG Ohne Aufzug Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-p2-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the 5. OG Ohne Aufzug Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-p2-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "5. OG Ohne Aufzug Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p2-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p2-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-p2-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "5. OG Ohne Aufzug Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p2-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p2-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin Sunday",
+    "id": "hoodie-sonntag-alles-zu-sf500",
+    "name": "Sonntag · Alles zu. Hoodie",
+    "wixProductId": "c221d2de-bca5-40a5-9428-62aecb983329",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p3-p4-hoodie-white-garmentPreview.jpg",
+    "alt": "Sonntag · Alles zu. Hoodie in White",
+    "enabled": true,
+    "cardSummary": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p3-p4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday."
+      },
+      {
+        "image": "hoodie-p3-p4-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Sonntag · Alles zu. Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M01",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday.</p><p>The front print is about 22 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Rollladen unten, Katze in der Sonne, Kaffee noch warm: ein ruhiger Berliner Sonntag.</p><p>Der Frontdruck ist etwa 22 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p3-p4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Shutters down, cat asleep in the sun, coffee still warm: Berlin on a quiet Sunday."
+        },
+        {
+          "image": "hoodie-p3-p4-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Sonntag · Alles zu. Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p3-p4-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Sonntag · Alles zu. Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p3-p4-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Sonntag · Alles zu. Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p4-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p4-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p3-p4-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Sonntag · Alles zu. Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p3-p4-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p3-p4-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
