@@ -82,6 +82,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // German UIM 1928 phone purchase clarity, calm confirm and print sample (27 Dec 2026); the first match wins.
+    if(['design2.js','storefront.css','street-configurator.js'].includes(value))return new URL(value+'?v=uim28-261227',base).href;
     // Fifteen hoodies of T-shirt designs and the links between T-shirts and hoodies (27 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies2-261227',base).href;
     // Bir tur daha, five ceramic mugs (27 Dec 2026): data, catalogue, souvenir shelf and card copies; the first match wins.

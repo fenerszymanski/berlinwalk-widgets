@@ -874,7 +874,7 @@ export const YS_AD_EXAMPLES = Object.freeze([
 ].map(Object.freeze));
 export const YS_AD_TEXT = Object.freeze({
   de: Object.freeze({head: 'Welche Berliner Straße soll ich zeigen?', hint: 'Die Vorschau ist kostenlos.',
-    price: 'Als Poster {p}, Versand in Deutschland inklusive.', priceFile: 'Als Druckdatei {d}.', barShip: 'inkl. Versand',
+    price: 'Als Poster {p}, Versand in Deutschland inklusive.', priceFile: 'Als Druckdatei {d}.', barShip: 'inkl. Versand', digitalNote: 'JPG + PDF per E-Mail',
     posterLine: 'Poster {s}, ohne Rahmen. Versand in Deutschland inklusive.', digitalLine: 'JPG und PDF per E-Mail, kein Versand.', framedLine: 'Gerahmter Druck {s}. Versand in Deutschland inklusive.',
     canvasLine: 'Leinwanddruck {s}. Versand in Deutschland inklusive.', aluminiumLine: 'Alu-Dibond-Druck {s}. Versand in Deutschland inklusive.', acrylicLine: 'Acrylglasdruck {s}. Versand in Deutschland inklusive.', examples: 'Oder ein Beispiel:', button: '1928 ansehen',
     placeholder: 'z. B. Bergmannstraße 12', own: 'Jetzt die eigene Adresse eingeben', isExample: 'Beispiel: {place}', confirm: 'Achtung: Das ist das Beispiel {place}. Für die eigene Straße bitte zuerst die Adresse eingeben.',
@@ -883,7 +883,7 @@ export const YS_AD_TEXT = Object.freeze({
     look: 'Fotos groß ansehen', around: 'Um 1928', today: 'Heute', toPoster: 'Weiter zum Poster', move: 'Ausschnitt verschieben', moveHint: 'Jetzt auf die gewünschte Stelle im Foto tippen.',
     close: 'Schließen', photoWait: 'Das Foto wird geladen.', noOld: 'Für diese Stelle gibt es kein Luftbild von 1928.', same: 'Oben um 1928, unten heute, gleicher Ausschnitt und Maßstab.'}),
   en: Object.freeze({head: 'Which Berlin street shall I show you?', hint: 'The preview is free.',
-    price: 'As a poster {p}, shipping within Germany included.', priceFile: 'As a digital file {d}.', barShip: 'shipping included',
+    price: 'As a poster {p}, shipping within Germany included.', priceFile: 'As a digital file {d}.', barShip: 'shipping included', digitalNote: 'JPG + PDF by email',
     posterLine: 'Poster {s}, unframed. Shipping within Germany included.', digitalLine: 'JPG and PDF by email, nothing is shipped.', framedLine: 'Framed print {s}. Shipping within Germany included.',
     canvasLine: 'Canvas print {s}. Shipping within Germany included.', aluminiumLine: 'Alu-Dibond print {s}. Shipping within Germany included.', acrylicLine: 'Acrylic glass print {s}. Shipping within Germany included.', examples: 'Or an example:', button: 'See 1928',
     placeholder: 'e.g. Bergmannstraße 12', own: 'Now enter your own address', isExample: 'Example: {place}', confirm: 'Please note: this is the {place} example, not your street. Enter your address first.',
@@ -1023,8 +1023,9 @@ function wireAdLook(host, state, {$, german, track, showSheet, posterTrial}) {
   }
   function open(quiet) {
     if (dialog.open) return true;
+    if (host.querySelector?.('dialog[open]')) return false;
     if (!state.lat || !dialog.isConnected || typeof dialog.showModal !== 'function') return false;
-    disarm(); hold();
+    disarm(); if (host.dataset?.ysKb && $('pricepair')?.hasAttribute?.('data-ys-pair-buy')) host.dataset.ysKb = ''; hold();
     try { dialog.showModal(); } catch (e) { release(); return false; }
     paint(); dialog.querySelector('.ys-zoom-body').scrollTop = 0; dialog.focus({preventScroll: true});
     if (!quiet) track('zoom');
@@ -1065,10 +1066,10 @@ function wireAdLook(host, state, {$, german, track, showSheet, posterTrial}) {
 function watchAdBuy(host, state, api) {
   const button = host.querySelector('.buy-box [data-ys-add]');
   if (!button || api.buyVisibleSeen || typeof IntersectionObserver !== 'function') return;
-  const root = host.getRootNode(), dialog = host.querySelector('[data-ys="big"]');
+  const root = host.getRootNode(), dialog = host.querySelector('[data-ys="big"]'), sampleDialog = host.querySelector('[data-ys="sampledialog"]');
   let timer, since = null, inView = false, disposed = false;
   function visible() {
-    if (!state.lat || button.disabled || dialog?.open || document.hidden) return false;
+    if (!state.lat || button.disabled || dialog?.open || sampleDialog?.open || document.hidden) return false;
     if (button.checkVisibility?.({opacityProperty: true, visibilityProperty: true}) === false) return false;
     const r = button.getBoundingClientRect(), viewport = globalThis.visualViewport;
     const left = viewport?.offsetLeft || 0, top = viewport?.offsetTop || 0;
@@ -1139,9 +1140,70 @@ export const FLOW_ADDR_HTML = '<div class="ys-addr" data-ys="addrrow" hidden><bu
 // ---- The behaviour of the phone flow, shared by the 1928, 1979 and house configurators ----
 // 10 Dec 2026: the block that ran inline in the 1928 mountConfigurator (9 Dec 2026), moved here word for word so the other two pages run the same code. `$` finds a [data-ys] element of the page, `input` is the search field,
 // `tabs` the tab list and `first` the tab that shows first. Called only when the flow is on for this page (phone, gate). Returns {setTab, revealMail, paint}; `paint` is what showPoint calls once a spot is on the poster.
-export function phonePricePair(de) {
-  const box = (format, text) => `<button type="button" data-ys-pick-format="${format}" aria-pressed="false"><span>${text}</span> <strong></strong></button>`;
-  return `<div class="ys-price-pair bw-raw" data-ys="pricepair" role="group" aria-label="${de?'Druck oder Datei':'Print or file'}" hidden>${box('poster','Poster')}${box('digital',de?'Druckdatei':'Digital file')}</div>`;
+export function phonePricePair(de, {digitalNote = '', aboveBuy = false} = {}) {
+  const box = (format, text, note = '') => `<button type="button" data-ys-pick-format="${format}" aria-pressed="false">${note ? `<span class="ys-pair-head"><span>${text}</span> <strong></strong></span> <small class="ys-pair-note">${note}</small>` : `<span>${text}</span> <strong></strong>`}</button>`;
+  return `<div class="ys-price-pair bw-raw" data-ys="pricepair"${aboveBuy ? ' data-ys-pair-buy' : ''} role="group" aria-label="${de?'Druck oder Datei':'Print or file'}" hidden>${box('poster','Poster')}${box('digital',de?'Druckdatei':'Digital file',digitalNote)}</div>`;
+}
+const SAMPLE_ZOOM_ICON = '<svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm4.8 11.3L20.5 20.5M10.5 8v5M8 10.5h5"/></svg>';
+export const YS_SAMPLE_PROOF_DE = Object.freeze({
+  triggerLabel: 'Druckfoto',
+  triggerAria: 'Druckfoto: Echten Probedruck ansehen',
+  dialogTitle: 'Echter Probedruck (Beispiel)',
+  intro: 'Detailaufnahmen meines eigenen Probedrucks der Marzahner Promenade. Dein Druck zeigt deine gewählte Adresse. Rahmen nicht enthalten.',
+  close: 'Schließen',
+  altEdge: 'Schrift und unterer Rand meines Probedrucks der Marzahner Promenade',
+  capEdge: 'Schrift und unterer Rand meines Probedrucks (eigener Rahmen).',
+  alt1928: 'Ausschnitt aus dem gedruckten Luftbild um 1928 meines Probedrucks der Marzahner Promenade',
+  cap1928: 'Ausschnitt aus dem gedruckten Luftbild um 1928.',
+  altToday: 'Ausschnitt aus dem gedruckten Luftbild heute meines Probedrucks der Marzahner Promenade',
+  capToday: 'Ausschnitt aus dem gedruckten Luftbild heute.',
+});
+export function ysSampleProofHtml(edgeSrc, flatSrc) {
+  const t = YS_SAMPLE_PROOF_DE, e = esc(edgeSrc), f = esc(flatSrc);
+  return {
+    trigger: `<div class="ys-sample-proof bw-raw" data-ys="sampleproof" hidden><button type="button" class="ys-sample-trigger" data-ys="samplebtn" aria-haspopup="dialog" aria-controls="ys-sample-dialog" aria-label="${t.triggerAria}"><span class="ys-sample-thumb" aria-hidden="true"><img src="${e}" alt="" width="1200" height="1600" loading="lazy" decoding="async"><span class="ys-sample-badge">${SAMPLE_ZOOM_ICON}</span></span><span class="ys-sample-label">${t.triggerLabel}</span></button></div>`,
+    dialog: `<dialog class="ys-zoom ys-sample-dialog bw-raw" id="ys-sample-dialog" data-ys="sampledialog" aria-labelledby="ys-sample-title" tabindex="-1"><div class="ys-zoom-head"><h2 id="ys-sample-title">${t.dialogTitle}</h2><button type="button" class="ys-zoom-x" data-ys="sampleclose" aria-label="${t.close}">${CLOSE_ICON}</button></div><div class="ys-zoom-body"><p class="ys-sample-intro">${t.intro}</p><figure class="ys-sample-fig"><div class="ys-sample-crop ys-sample-crop-edge"><img src="${e}" alt="${t.altEdge}" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>${t.capEdge}</figcaption></figure><figure class="ys-sample-fig"><div class="ys-sample-crop ys-sample-crop-1928"><img src="${f}" alt="${t.alt1928}" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>${t.cap1928}</figcaption></figure><figure class="ys-sample-fig"><div class="ys-sample-crop ys-sample-crop-today"><img src="${f}" alt="${t.altToday}" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>${t.capToday}</figcaption></figure></div><div class="ys-zoom-foot"><button type="button" class="ys-zoom-move" data-ys="sampledone">${t.close}</button></div></dialog>`,
+  };
+}
+function wireSampleProof(host, {$}) {
+  const dialog = $('sampledialog'), opener = $('samplebtn'), closeBtn = $('sampleclose'), doneBtn = $('sampledone');
+  if (!dialog || !opener) return null;
+  const body = dialog.querySelector('.ys-zoom-body');
+  let lock = null, watch = 0;
+  const hold = () => {
+    if (lock) return;
+    lock = {style: document.body.style.overflow, y: scrollY};
+    document.body.style.overflow = 'hidden';
+    watch = setInterval(() => { if (!dialog.isConnected) release(); }, 400);
+  };
+  const release = () => {
+    if (!lock) return false;
+    clearInterval(watch);
+    document.body.style.overflow = lock.style;
+    if (Math.abs(scrollY - lock.y) > 2) scrollTo({top: lock.y, behavior: 'instant'});
+    lock = null;
+    return true;
+  };
+  const shut = () => { if (dialog.open) dialog.close(); return release(); };
+  const back = () => { if (opener.isConnected && !opener.closest('[hidden]')) opener.focus({preventScroll: true}); };
+  function open() {
+    if (dialog.open || host.querySelector?.('dialog[open]')) return false;
+    if (!dialog.isConnected || typeof dialog.showModal !== 'function') return false;
+    hold();
+    try { dialog.showModal(); } catch (e) { release(); return false; }
+    if (body) body.scrollTop = 0;
+    dialog.focus({preventScroll: true});
+    return true;
+  }
+  opener.addEventListener('click', () => open());
+  closeBtn?.addEventListener('click', () => { shut(); back(); });
+  doneBtn?.addEventListener('click', () => { shut(); back(); });
+  dialog.addEventListener('click', event => { if (event.target === dialog) { shut(); back(); } });
+  const still = event => { if (!body || !body.contains(event.target) || body.scrollHeight <= body.clientHeight) event.preventDefault(); };
+  dialog.addEventListener('touchmove', still, {passive: false});
+  dialog.addEventListener('wheel', still, {passive: false});
+  dialog.addEventListener('close', () => { if (release()) back(); });
+  return {open, shut};
 }
 export function wireFlow(host, state, api, {$, input, tabs, first}) {
   const flow = true;
@@ -1272,6 +1334,7 @@ export function flowScrollToPoster(host, $) {
 export function mountConfigurator(host, state, api) {
   api.copyRow?.dispose(); api.copyRow = null;   // a remount on the same host must not leave the old row's click handler behind
   api.buyCleanup?.(); api.buyCleanup = null;
+  api.sampleShut?.(); api.sampleShut = null;
   const bigWasOpen = api.lookShut?.() === true; api.lookShut = null;   // ad visitors: a redraw while the large view is up takes its dialog away; it is opened again at the end
   api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
   api.homesCleanup?.();
@@ -1298,14 +1361,17 @@ export function mountConfigurator(host, state, api) {
   host.toggleAttribute('data-ys-flow', flow);
   host.toggleAttribute('data-ys-lean', api.plain1928 === true); host.toggleAttribute('data-ys-start', api.plain1928 === true && !state.lat);
   const ad = api.plain1928 === true && ysAdVisit(), adDe = mailLocale() === 'de', adField = ad ? ysAdField(adDe) : null;
+  const adDePhone = flow && ad && adDe;
+  if (adDePhone) { state.addFile = false; state.copyIntent = null; state.offerReset = false; }
   host.toggleAttribute('data-ys-ad', ad && !state.lat);   // 24 Dec 2026 (Yusuf: "çok kalabalık, çok metin"): until an address is picked the page shows only the print, the title, the price and the address box (storefront.css)
-  host.toggleAttribute('data-ys-adv', ad); host.removeAttribute('data-ys-move');
+  host.toggleAttribute('data-ys-adv', ad); host.toggleAttribute('data-ys-uim-de-phone', adDePhone); host.removeAttribute('data-ys-move');
   // Ad visitors: the shop's caption says a tap moves the cross, which for them opens the photos large.
   const captionText = live => ad && live && ysLayout(state) !== '1928-only' ? ysAdText(adDe).same : captionFor(state, live);
   const tabsHtml = flow ? flowTabsHtml(FLOW_TABS.map(([k,t]) => [k, k === 'size' ? 'Format' : t]), state.tab || 'colour') : '';
   // Only the single-address phone layout. Price changes never replace the real format
   // controls, and both routes use chooseFormat, the same variant and the same cart line.
-  const pricePair = flow && hasQuickFormats && !api.multiPaused ? phonePricePair(mailLocale()==='de') : '';
+  const pricePair = flow && hasQuickFormats && !api.multiPaused ? phonePricePair(mailLocale()==='de', adDePhone ? {digitalNote: ysAdText(true).digitalNote, aboveBuy: true} : {}) : '';
+  const sampleProofMarkup = adDePhone && pricePair ? ysSampleProofHtml(new URL('./assets/gallery-e0778d865a4bd846c6367f4f.jpg', import.meta.url).href, new URL('./assets/gallery-3b4d1c15733d5667df3235f3.jpg', import.meta.url).href) : null;
   const addrHtml = flow ? FLOW_ADDR_HTML : '';
   visual.innerHTML = `<div class="ys-visual">
       <div class="ys-stage">
@@ -1384,7 +1450,9 @@ export function mountConfigurator(host, state, api) {
   if (flow) { visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', tabsHtml); visual.querySelector('.ys-visual').insertAdjacentHTML('afterbegin', addrHtml); }
   // Ad visitors after an example: one clear line right under the print leads to their own address (the small "Change address" link is above the pinned print on a phone).
   host.querySelector(':scope > .ys-zoom')?.remove();
+  host.querySelectorAll('[data-ys="sampleproof"], [data-ys="sampledialog"]').forEach(el => el.remove());
   if (ad) host.insertAdjacentHTML('beforeend', ysAdBigHtml(adDe));   // on the layout itself: the gallery can hide the preview block for another slide, and a dialog inside a hidden box never shows
+  if (sampleProofMarkup) host.insertAdjacentHTML('beforeend', sampleProofMarkup.dialog);
   if (ad) visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', `<div class="ys-own bw-raw" data-ys="own" hidden><p data-ys="ownlabel"></p><button type="button" class="ys-own-btn" data-ys="ownbtn">${ysAdText(adDe).own}</button></div>`);
   if (ad) visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', ysAdLookHtml(adDe));   // right under the print, above the own-address line
   // Address search first (own slot, top of the page on a phone and top of the right column on desktop). The suggestions list floats over the
@@ -1433,7 +1501,17 @@ export function mountConfigurator(host, state, api) {
   const $ = name => host.querySelector(`[data-ys="${name}"]`);
   // Ad visitors: one line directly under the Poster / print file buttons (it travels with them into the panel).
   if (ad) for (const el of [host.querySelector('[data-ys-add]')?.closest('.buy-row'), ...host.querySelectorAll('[data-ys-confirm]')]) el?.setAttribute('data-bw-da-keep-clear', '');   // the "question about the print" button steps aside for the add button and for the question before the cart
-  if (ad && pricePair) $('pricepair')?.insertAdjacentHTML('beforeend', '<p class="ys-pair-line bw-raw" data-ys="pairline"></p>');
+  if (ad && pricePair) $('pricepair')?.insertAdjacentHTML('beforeend', sampleProofMarkup ? `<div class="ys-pair-summary" data-ys="pairsummary"><p class="ys-pair-line bw-raw" data-ys="pairline"></p>${sampleProofMarkup.trigger}</div>` : '<p class="ys-pair-line bw-raw" data-ys="pairline"></p>');
+  const sampleProof = sampleProofMarkup ? wireSampleProof(host, {$}) : null;
+  api.sampleShut = sampleProof?.shut;
+  const paintSampleProof = () => {
+    const box = $('sampleproof'), summary = $('pairsummary');
+    if (!box) return;
+    const show = adDePhone && !!state.lat && state.blank !== true && !ysDigital(state) && !ysMounted(state);
+    box.hidden = !show;
+    summary?.toggleAttribute('data-has-sample', show);
+    if (!show) sampleProof?.shut();
+  };
   // Ad visitors on an upright tablet (no phone flow there): the mail box, the share buttons and the 1979 offer come after the buy box, as design2.js does it with the mail box in the phone flow.
   const behindBuyBox = () => { if (!ad || flow || !matchMedia('(min-width:741px) and (max-width:899px)').matches) return; const box = host.querySelector('[data-ys-add]')?.closest('.buy-box'), parts = [$('mail'), $('share')].filter(Boolean); if (box && parts.length && box.nextElementSibling !== parts[0]) box.after(...parts); };
   const quickFormats = [...host.querySelectorAll('[data-ys-quick-format]')];
@@ -1457,7 +1535,7 @@ export function mountConfigurator(host, state, api) {
         pair.hidden = !api.digital || ![print,file].every(n=>Number.isFinite(n) && n>0);
         if (!pair.hidden) {
           const money = new Intl.NumberFormat(mailLocale()==='de'?'de-DE':'en-IE',{style:'currency',currency:'EUR'});
-          pair.querySelectorAll('button').forEach(button=>{
+          pair.querySelectorAll('button[data-ys-pick-format]').forEach(button=>{
             const digital = button.dataset.ysPickFormat==='digital';
             button.setAttribute('aria-pressed',String(digital ? ysDigital(state) : !mounted && !ysDigital(state)));
             const price = button.querySelector('strong'), text = money.format(digital?file:print);
@@ -1479,13 +1557,15 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-poster-only]').forEach(el=>el.hidden=mounted||ysDigital(state));
     const multi=host.querySelector('[data-ys-multi]');if(multi)multi.hidden=mounted;
     const multiLine=host.querySelector('[data-ys-multi-line]');if(multiLine)multiLine.hidden=mounted;   // the line under the add button follows the box (1 Dec 2026)
+    if(adDePhone){if(multi)multi.hidden=true;if(multiLine)multiLine.hidden=true;}
+    paintSampleProof();
     $('mail').hidden=mounted||!state.lat||state.noPhoto===true;
     const gift=host.querySelector('[data-ys-gift]');if(gift)gift.hidden=mounted;
     const root=host.getRootNode();
     root.querySelectorAll('[data-ys-mounted-spec]').forEach(el=>{el.hidden=!mounted;el.textContent=framed?FRAMED_SPEC:alu?ALUMINIUM_SPEC:acr?ACRYLIC_SPEC:CANVAS_SPEC;});
     root.querySelectorAll('[data-ys-mounted-christmas]').forEach(el=>{el.hidden=!mounted||board||!mountedChristmasOpen();});
     root.querySelectorAll('[data-ys-mounted-delivery]').forEach(el=>el.hidden=!mounted);
-    root.querySelectorAll('[data-ys-mounted-saving]').forEach(el=>el.hidden=!mounted||api.multiPaused===true);
+    root.querySelectorAll('[data-ys-mounted-saving]').forEach(el=>el.hidden=!mounted||api.multiPaused===true||adDePhone);
     root.querySelectorAll('[data-ys-shipping]').forEach(el=>{el.hidden=mounted||ysDigital(state);});
     const shots=host.querySelector('[data-ys-mockups]');if(shots){shots.hidden=!mounted;const shotsCap=shots.querySelector('p');if(shotsCap)shotsCap.textContent=board?'Example view. Your print shows the address you choose.':'Example rooms. Your print shows the address you choose.';shots.querySelectorAll('[data-ys-picture]').forEach(el=>el.hidden=el.dataset.ysPicture!==(framed?'framed':alu?'aluminium':acr?'acrylic':'canvas'));}
     const frameImage=host.querySelector('[data-ys-frame-image]');if(frameImage){const room={'Black':'room-study-black','White':'room-living-white','Natural wood':'room-two-sizes'}[ysFrame(state)]||'room-study-black';frameImage.src=new URL('./assets/framed-20261111/'+room+'.webp',import.meta.url).href;const sizes=host.querySelector('[data-ys-frame-sizes]');if(sizes)sizes.hidden=room==='room-two-sizes';}
@@ -1560,6 +1640,7 @@ export function mountConfigurator(host, state, api) {
     if (['digital','framed','canvas','aluminium','acrylic'].includes(format)) api.track?.(format);
     paintVariant();
     refreshButton();
+    if ($('pricepair')?.hasAttribute?.('data-ys-pair-buy')) api.flowChanged?.();
   }
   host.querySelectorAll('[data-ys-pick-format]').forEach(button => button.addEventListener('click', () => {
     const next = button.dataset.ysPickFormat;
@@ -1679,12 +1760,13 @@ export function mountConfigurator(host, state, api) {
     host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; y.hidden = state.noPhoto === true; });
     const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : state.noPhoto === true ? NO_PHOTO_LONG : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
     paintConfirm();
+    paintSampleProof();
     api.copyRow?.paint();
   };
   api.refresh = refreshButton;
   // "One more copy" (19 Dec 2026): the row under the saving line, shown once both of my photos of THIS spot are in (copyPreview), poster only (one-more-copy.js copyEligible).
   let copyPreview = false;
-  api.copyRow = mountCopyRow(host, {
+  api.copyRow = adDePhone ? null : mountCopyRow(host, {
     state, offerChoices: true, german: () => mailLocale() === 'de', unit: () => currentPrice({...state, format: 'poster'}),
     gate: () => ({format: state.format || 'poster', homes: 1, lat: state.lat, previewShown: copyPreview, blank: state.blank, paused: api.copyOk?.() === false, addFile: addFileWanted(state, api)}),
     track: step => api.track?.(step), busy: () => api.busy(), relabel: () => paintVariant(),
@@ -1945,12 +2027,22 @@ export function mountConfigurator(host, state, api) {
     const panel = host.querySelector(`[data-ys-confirm="${state.confirming}"]`);
     const stage = host.querySelector('.ys-stage');
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-    if (panel.querySelector('[data-ys-offers]') && stage && getComputedStyle(stage).position === 'sticky') {
+    if ((panel.querySelector('[data-ys-offers]') || adDePhone) && stage && getComputedStyle(stage).position === 'sticky') {
       // The copy shortcut sits below Add. When it folds away the first option can slide behind the pinned photo.
       requestAnimationFrame(() => {
         if (!panel.isConnected || panel.hidden) return;
-        const top = stage.getBoundingClientRect().height + 10, box = panel.getBoundingClientRect();
-        if (box.top < top || box.bottom > innerHeight - 14) window.scrollBy({top: box.top - top, behavior});
+        const top = stage.getBoundingClientRect().height + (adDePhone ? 6 : 10), box = panel.getBoundingClientRect();
+        if (adDePhone) {
+          const low = innerHeight - 8;
+          const yesBottom = panel.querySelector('[data-ys-yes]')?.getBoundingClientRect().bottom || 0;
+          const noBottom = panel.querySelector('[data-ys-no]')?.getBoundingClientRect().bottom || 0;
+          const actionsBottom = Math.max(yesBottom, noBottom);
+          const needBottom = Math.min(box.bottom, actionsBottom > 0 ? actionsBottom + 8 : box.bottom);
+          let dy = 0;
+          if (box.top < top) dy = box.top - top;
+          else if (needBottom > low) dy = Math.min(needBottom - low, box.top - top);
+          if (Math.abs(dy) > 1) window.scrollBy({top: Math.round(dy), behavior});
+        } else if (box.top < top || box.bottom > innerHeight - 14) window.scrollBy({top: box.top - top, behavior});
       });
     } else if (panel.getBoundingClientRect().bottom > innerHeight - 16) panel.scrollIntoView({behavior, block: 'nearest'});
     panel.querySelector('[data-ys-yes]').focus({preventScroll: true});
@@ -2148,6 +2240,12 @@ export function mountConfigurator(host, state, api) {
   api.eraCleanup = () => { window.removeEventListener('click', onEraClick, true); eraDrop(); };
   function paintAddFile() {   // the "also add the digital file" row in every confirm panel (the 1928 add step is the panel the add buttons open)
     const panels = [...host.querySelectorAll('[data-ys-confirm]')];
+    if (adDePhone) {
+      state.addFile = false; state.copyIntent = null; state.offerReset = false;
+      for (const p of panels) p.querySelector('[data-ys-offers]')?.remove();
+      host.querySelectorAll('.ys-addfile').forEach(el => el.remove());
+      return;
+    }
     const active = panels.find(p => !p.hidden);
     const other = state.copyIntent?.kind === 'other';
     const choices = active && !other && !state.blank && copyPreview && (state.format || 'poster') === 'poster' &&

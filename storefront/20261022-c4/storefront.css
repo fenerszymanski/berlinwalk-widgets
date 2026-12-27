@@ -2952,6 +2952,52 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 :host([design2][data-bw-pdp="c"]) .ys-layout .ys-pair-line{grid-column:1/-1;margin:2px 0 0;font-size:16px;font-weight:400;line-height:22px;text-align:center;color:var(--ink);text-wrap:balance}
 .buy-bar [data-buy-bar-price][data-ship]::after{content:' ' attr(data-ship);font-weight:400;font-size:14px;white-space:nowrap}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair button{font-size:16px;column-gap:5px}
+:host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow>.ys-price-pair[data-ys-pair-buy]:not([hidden]){margin:8px 0 0;padding:0 16px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy]>button{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;padding:5px 5px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-head{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 5px;max-width:100%}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-note{display:block;max-width:100%;font-size:12.5px;font-weight:450;line-height:1.2;color:var(--ink);text-align:center;text-wrap:balance;overflow-wrap:break-word}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-summary{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px;min-height:52px;margin:2px 0 0}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-summary[data-has-sample]{grid-template-columns:minmax(0,1fr) auto}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-line{grid-column:auto;margin:0;align-content:center;min-height:44px}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-summary[data-has-sample] .ys-pair-line{min-height:0;font-size:14.5px;line-height:1.32;text-align:left;text-wrap:pretty;overflow-wrap:break-word}
+@media(max-width:359px){
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow>.ys-price-pair[data-ys-pair-buy]:not([hidden]){gap:6px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy]>button{padding:5px 4px;font-size:15px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-head{column-gap:4px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-note{font-size:12px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-summary{gap:8px;min-height:50px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-pair-summary[data-has-sample] .ys-pair-line{font-size:13px;line-height:1.28}
+}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-uim-de-phone] :is([data-ys-multi-line],[data-ys-multi],[data-ys-mounted-saving],[data-ys-copy],[data-ys-offers],.ys-addfile){display:none!important}
+:host([design2][data-bw-pdp="c"]) .ys-sample-proof{margin:0;flex:0 0 auto}
+:host([design2][data-bw-pdp="c"]) .ys-sample-proof[hidden]{display:none}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-sample-trigger{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;min-width:76px;min-height:50px;margin:0;padding:3px 5px;border:1px solid #aeb8ac;border-radius:10px;background:#fff;color:var(--green);font:650 12px/1.15 'Space Grotesk','Space Grotesk Fallback',sans-serif;text-align:center;cursor:pointer}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-sample-trigger:hover{background:#f7f9f4;border-color:var(--green)}
+:host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-sample-trigger:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+:host([design2][data-bw-pdp="c"]) .ys-sample-thumb{position:relative;display:block;width:64px;aspect-ratio:2.18/1;overflow:hidden;border-radius:5px;border:1px solid var(--line);background:#efeae0}
+:host([design2][data-bw-pdp="c"]) .ys-sample-thumb img{position:absolute;display:block;width:130%;height:auto;max-width:none;top:-204%;left:-2%}
+:host([design2][data-bw-pdp="c"]) .ys-sample-badge{position:absolute;right:2px;bottom:2px;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:999px;background:rgba(18,61,24,.9);color:#fff}
+:host([design2][data-bw-pdp="c"]) .ys-sample-label{display:block;white-space:nowrap}
+.ys-sample-dialog .ys-zoom-body{display:block;padding-bottom:6px}
+.ys-sample-intro{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--ink)}
+.ys-sample-fig{margin:0 0 12px}
+.ys-sample-fig:last-child{margin-bottom:4px}
+.ys-sample-dialog .ys-sample-fig figcaption{display:block;margin:5px 0 0;font-size:14px;font-weight:450;line-height:1.35;color:var(--ink)}
+.ys-sample-crop{position:relative;width:100%;overflow:hidden;border-radius:9px;background:#e4e0d6}
+.ys-sample-crop img{position:absolute;display:block;height:auto;max-width:none}
+.ys-sample-crop-edge{aspect-ratio:2.18/1}
+.ys-sample-crop-edge img{width:130%;top:-204%;left:-2%}
+.ys-sample-crop-1928{aspect-ratio:373/311}
+.ys-sample-crop-1928 img{width:321.72%;top:-49.52%;left:-42.09%}
+.ys-sample-crop-today{aspect-ratio:370/305}
+.ys-sample-crop-today img{width:324.32%;top:-237.7%;left:-183.78%}
+@media(max-width:359px){
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-uim-de-phone] .ys-confirm{gap:8px;padding:10px 12px}
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-uim-de-phone] .ys-confirm-row{gap:6px 14px}
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-ys-uim-de-phone] .ys-confirm-row>.primary{min-height:48px;padding:8px 14px;font-size:16px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .ys-price-pair[data-ys-pair-buy] .ys-sample-trigger{min-width:70px;min-height:48px;padding:3px 4px;font-size:11.5px}
+  :host([design2][data-bw-pdp="c"]) .ys-sample-thumb{width:58px}
+}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-mail-actions>button,[data-ys-quick-format],[data-ys-quick-format] :is(strong,small,span)){font-size:16px}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] :is(.ys-trust li,.bw-del-row,.bw-del-rescue-btn,.bw-flow-delivery,.ys-quick-delivery,.d2-ship,.d2-ship-title,.ys-legalline,.ys-legalline button,.rw-delivery p,.bw-plain-delivery,.ys-mail-sub,.ys-mail-l,.ys-mail-more summary,.bw-start-line){font-size:15px;color:var(--ink)}
 :host([design2][data-bw-pdp="c"]) .ys-layout[data-ys-adv] .bw-del-row span:not(.ys-card):not(.ys-cards){font-size:15px;color:var(--ink)}   /* the payment badges keep their own colours: "Apple Pay" is white on black */

@@ -2730,7 +2730,8 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
   // The design2 arrangement hid some of these controls (bw-hidden-control); in the flow they are the visible ones.
   const take=(el,into)=>{if(!el||!into)return null;el.classList.remove('bw-hidden-control');into.append(el);return el;};
   take(q('[data-ys="colourrow"]'),colour);
-  take(q('[data-ys="pricepair"]'),colour);
+  const pairAboveBuy=q('[data-ys="pricepair"][data-ys-pair-buy]');
+  if(!pairAboveBuy)take(q('[data-ys="pricepair"]'),colour);
   take(q('[data-ys="layoutrow"]'),design);take(q('[data-ys="designrow"]'),design);take(q('[data-ys="designhint"]'),design);
   take(q('[data-ys="fields"]'),text);
   take(q('[data-ys="format"]'),size);
@@ -2759,6 +2760,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
   // 21 Dec 2026 candidate: on plain 1928 the mail step is the first action directly under the preview, before tabs and buy box.
   flow.append(...[addr,stage,nocover,mailBox,tabs,panels,buyBox,found].filter(Boolean));
   if(mailBox&&layout.hasAttribute('data-ys-adv'))buyBox.after(mailBox);   // ad visitors only (24 Dec 2026): the mail box comes after the buy block, not between the preview and it
+  if(pairAboveBuy){pairAboveBuy.classList.remove('bw-hidden-control');pairAboveBuy.setAttribute('data-bw-da-keep-clear','');buyBox.before(pairAboveBuy);}
   const ownLine=q('[data-ys="own"]');if(ownLine)stage.after(ownLine);   // ad visitors only: the own-address line right under the pinned print
   const lookRow=q('[data-ys="look"]');if(lookRow)stage.after(lookRow);   // ad visitors only: "See the photos large" first under the print
   // Keep the original form and its distinct consent choices together. Only 1979 keeps the collapsed opener pill in buyRow.
