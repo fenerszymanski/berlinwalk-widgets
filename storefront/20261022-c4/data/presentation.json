@@ -21269,7 +21269,7 @@
     "wixProductId": "542bc09c-3891-4e79-9a13-12b8e50b3508",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "clubs-deyim-k5-gelato.jpg",
+    "image": "clubs-deyim-k5-25cm-gelato.jpg",
     "alt": "Späti Social Club Classic T-shirt · Navy · Front",
     "enabled": true,
     "cardSummary": "Two plastic chairs and a crate make a fine clubhouse outside a Berlin Späti.",
@@ -21278,25 +21278,25 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_7f8680b291ec43b1a4c1eac66097b7ed~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_f857328cc0ad430eb00bbd208cac7644~mv2.jpg",
         "alt": "Späti Social Club Classic T-shirt · Street look · AI couple visualization",
-        "sha256": "4319c3eaae1ddea747a625a44ddc5081b5a3586206392b12aad41b7861062af5",
+        "sha256": "284febb5dcb6e518b5a3cb52954d78d457c83494c9f227d76bff03623ad1cf76",
         "modelColor": "Navy",
         "modelColorDe": "Marineblau"
       },
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_7c56e17be7e943608e51a2fc9742cc01~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_273f3de7da284df6b914c60fc464c9c0~mv2.jpg",
         "alt": "Späti Social Club Classic T-shirt · Studio fit · AI couple visualization",
-        "sha256": "da3a9ae0112f8807450ae7eec52bcbf5f4e7e85378a9846cff74d8ed594a9543",
+        "sha256": "f07963585ae275362e8fb001fe655c84be57028cfc73e7b1720672789f5a2c13",
         "modelColor": "Navy",
         "modelColorDe": "Marineblau"
       },
       {
         "kind": "designDetail",
-        "image": "https://static.wixstatic.com/media/5a08a3_36169234d0d04cf1a5cd2da30f4647c3~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_59465f8b079241799db074a3fa231ef7~mv2.jpg",
         "alt": "Späti Social Club Classic T-shirt · Front print detail",
-        "sha256": "a13d9d8eebc8a6f84c00f42ad564bb0c181ed72ea82be5e0fc9cfffd21ff4b63"
+        "sha256": "0728cb7a54ec9648e67efcbdaff80b67e3316368873762ab9ac5c471d7786f02"
       }
     ],
     "descriptionOverride": true,
@@ -21310,32 +21310,32 @@
         "Navy": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "clubs-deyim-k5-gelato.jpg",
+            "image": "clubs-deyim-k5-25cm-gelato.jpg",
             "alt": "Späti Social Club Classic T-shirt · Navy · Front",
-            "sha256": "b3903bd531666827620c65fbfe9ec939915846d720fefe2ac124c85d85066405"
+            "sha256": "84b9f9ed285e1a8a4191de39dce46ce7a31fba82ea63482c8943542c875c0812"
           },
           "gallery": [
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_7f8680b291ec43b1a4c1eac66097b7ed~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_f857328cc0ad430eb00bbd208cac7644~mv2.jpg",
               "alt": "Späti Social Club Classic T-shirt · Street look · AI couple visualization",
-              "sha256": "4319c3eaae1ddea747a625a44ddc5081b5a3586206392b12aad41b7861062af5",
+              "sha256": "284febb5dcb6e518b5a3cb52954d78d457c83494c9f227d76bff03623ad1cf76",
               "modelColor": "Navy",
               "modelColorDe": "Marineblau"
             },
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_7c56e17be7e943608e51a2fc9742cc01~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_273f3de7da284df6b914c60fc464c9c0~mv2.jpg",
               "alt": "Späti Social Club Classic T-shirt · Studio fit · AI couple visualization",
-              "sha256": "da3a9ae0112f8807450ae7eec52bcbf5f4e7e85378a9846cff74d8ed594a9543",
+              "sha256": "f07963585ae275362e8fb001fe655c84be57028cfc73e7b1720672789f5a2c13",
               "modelColor": "Navy",
               "modelColorDe": "Marineblau"
             },
             {
               "kind": "designDetail",
-              "image": "https://static.wixstatic.com/media/5a08a3_36169234d0d04cf1a5cd2da30f4647c3~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_59465f8b079241799db074a3fa231ef7~mv2.jpg",
               "alt": "Späti Social Club Classic T-shirt · Front print detail",
-              "sha256": "a13d9d8eebc8a6f84c00f42ad564bb0c181ed72ea82be5e0fc9cfffd21ff4b63"
+              "sha256": "0728cb7a54ec9648e67efcbdaff80b67e3316368873762ab9ac5c471d7786f02"
             }
           ]
         }

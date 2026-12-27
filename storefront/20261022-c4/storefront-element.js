@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // Spaeti Social Club T-shirt (27 Dec 2026): corrected print, new pictures; the first match wins.
+    if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=spaeti-print-20261227',base).href;
     // Hidden Berlin at home is sold separately from the English audio walks.
     if(['design2.js','data/de-store.json','data/categories.json','data/external-products.json','data/explore-images.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hv261227',base).href;
     // Your Street in 3D, shown without a price (27 Dec 2026); the first match wins.
@@ -1120,7 +1122,7 @@
     "clubs-deyim-k2-gelato.jpg",
     "clubs-deyim-k3-gelato.jpg",
     "clubs-deyim-k4-gelato.jpg",
-    "clubs-deyim-k5-gelato.jpg",
+    "clubs-deyim-k5-25cm-gelato.jpg",
     "clubs-deyim-k6-gelato.jpg",
     "clubs-deyim-k7-gelato.jpg",
     "clubs-deyim-k8-gelato.jpg",
