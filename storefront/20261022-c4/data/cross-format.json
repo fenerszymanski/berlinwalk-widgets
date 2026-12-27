@@ -569,6 +569,167 @@
       "hoodies": [
         "hoodie-ballroom-night-1929-sf500"
       ]
+    },
+    {
+      "family": "brandenburger-tor",
+      "posters": [],
+      "tees": [
+        "shirt-brandenburger-tor-premium",
+        "shirt-brandenburger-tor-classic"
+      ],
+      "hoodies": [
+        "hoodie-brandenburger-tor-sf500"
+      ]
+    },
+    {
+      "family": "reichstag",
+      "posters": [],
+      "tees": [
+        "shirt-reichstag-classic",
+        "shirt-reichstag-premium"
+      ],
+      "hoodies": [
+        "hoodie-reichstag-sf500"
+      ]
+    },
+    {
+      "family": "fernsehturm",
+      "posters": [],
+      "tees": [
+        "shirt-fernsehturm-classic",
+        "shirt-fernsehturm-premium"
+      ],
+      "hoodies": [
+        "hoodie-fernsehturm-sf500"
+      ]
+    },
+    {
+      "family": "berliner-mauer",
+      "posters": [],
+      "tees": [
+        "shirt-berliner-mauer-premium",
+        "shirt-berliner-mauer-classic"
+      ],
+      "hoodies": [
+        "hoodie-berliner-mauer-sf500"
+      ]
+    },
+    {
+      "family": "checkpoint-charlie",
+      "posters": [],
+      "tees": [
+        "shirt-checkpoint-charlie-classic",
+        "shirt-checkpoint-charlie-premium"
+      ],
+      "hoodies": [
+        "hoodie-checkpoint-charlie-sf500"
+      ]
+    },
+    {
+      "family": "schloss-charlottenburg",
+      "posters": [],
+      "tees": [
+        "shirt-schloss-charlottenburg-classic"
+      ],
+      "hoodies": [
+        "hoodie-schloss-charlottenburg-sf500"
+      ]
+    },
+    {
+      "family": "siegessaeule",
+      "posters": [],
+      "tees": [
+        "shirt-siegessaeule-premium"
+      ],
+      "hoodies": [
+        "hoodie-siegessaeule-sf500"
+      ]
+    },
+    {
+      "family": "gedaechtniskirche",
+      "posters": [],
+      "tees": [
+        "shirt-gedaechtniskirche-classic"
+      ],
+      "hoodies": [
+        "hoodie-gedaechtniskirche-sf500"
+      ]
+    },
+    {
+      "family": "oberbaumbruecke",
+      "posters": [],
+      "tees": [
+        "shirt-oberbaumbruecke-classic"
+      ],
+      "hoodies": [
+        "hoodie-oberbaumbruecke-sf500"
+      ]
+    },
+    {
+      "family": "rotes-rathaus",
+      "posters": [],
+      "tees": [
+        "shirt-rotes-rathaus-premium",
+        "shirt-rotes-rathaus-classic"
+      ],
+      "hoodies": [
+        "hoodie-rotes-rathaus-sf500"
+      ]
+    },
+    {
+      "family": "juliusturm",
+      "posters": [],
+      "tees": [
+        "shirt-juliusturm-classic",
+        "shirt-juliusturm-premium"
+      ],
+      "hoodies": [
+        "hoodie-juliusturm-sf500"
+      ]
+    },
+    {
+      "family": "bierpinsel",
+      "posters": [],
+      "tees": [
+        "shirt-bierpinsel-premium",
+        "shirt-bierpinsel-classic"
+      ],
+      "hoodies": [
+        "hoodie-bierpinsel-sf500"
+      ]
+    },
+    {
+      "family": "schloss-friedrichsfelde",
+      "posters": [],
+      "tees": [
+        "shirt-schloss-friedrichsfelde-premium",
+        "shirt-schloss-friedrichsfelde-classic"
+      ],
+      "hoodies": [
+        "hoodie-schloss-friedrichsfelde-sf500"
+      ]
+    },
+    {
+      "family": "borsigtor",
+      "posters": [],
+      "tees": [
+        "shirt-borsigtor-premium",
+        "shirt-borsigtor-classic"
+      ],
+      "hoodies": [
+        "hoodie-borsigtor-sf500"
+      ]
+    },
+    {
+      "family": "tegel-takeoff",
+      "posters": [],
+      "tees": [
+        "shirt-tegel-takeoff-premium",
+        "shirt-tegel-takeoff-classic"
+      ],
+      "hoodies": [
+        "hoodie-tegel-takeoff-sf500"
+      ]
     }
   ]
 }

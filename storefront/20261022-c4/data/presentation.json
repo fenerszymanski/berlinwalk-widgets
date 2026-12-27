@@ -34550,5 +34550,1430 @@
     "descriptionOwn": true,
     "description": "On the second floor (2. OG) of a Berlin stairwell without a lift, a dachshund climbs with its tongue out and a red geranium strapped to its back. Turn the mug to 4. OG and both have reached the open attic window, coffee ready on the sill. A 325 ml ceramic mug with a light green handle, rim and interior.",
     "mediaCaption": "Both sides of the 4. OG ohne Aufzug mug are shown."
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-brandenburger-tor-sf500",
+    "name": "Brandenburger Tor Hoodie",
+    "wixProductId": "ded221f9-5aea-4b9e-83b0-552ab91e228d",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l1-hoodie-black-garmentPreview.jpg",
+    "alt": "Brandenburger Tor Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The Quadriga crowns the gate above a close view of its columns.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l1-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The Quadriga crowns the gate above a close view of its columns."
+      },
+      {
+        "image": "hoodie-p2-l1-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Brandenburger Tor Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The Quadriga crowns the gate above a close view of its columns.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Quadriga thront über den Säulen des Brandenburger Tors.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l1-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The Quadriga crowns the gate above a close view of its columns."
+        },
+        {
+          "image": "hoodie-p2-l1-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Brandenburger Tor Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l1-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Brandenburger Tor Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l1-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Brandenburger Tor Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l1-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l1-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l1-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Brandenburger Tor Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l1-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l1-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-reichstag-sf500",
+    "name": "Reichstag Hoodie",
+    "wixProductId": "0ff38183-244a-4e67-afa5-59f86c817a86",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l2-hoodie-black-garmentPreview.jpg",
+    "alt": "Reichstag Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The glass dome rises behind the stone pediment of the Reichstag.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l2-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+      },
+      {
+        "image": "hoodie-p2-l2-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Reichstag Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The glass dome rises behind the stone pediment of the Reichstag.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Hinter dem steinernen Giebel des Reichstags erhebt sich die Glaskuppel.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l2-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The glass dome rises behind the stone pediment of the Reichstag."
+        },
+        {
+          "image": "hoodie-p2-l2-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Reichstag Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l2-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Reichstag Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l2-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Reichstag Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l2-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l2-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l2-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Reichstag Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l2-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l2-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-fernsehturm-sf500",
+    "name": "Fernsehturm Hoodie",
+    "wixProductId": "24e80a10-2335-4095-a4f7-bc35ffa18a7f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l3-hoodie-black-garmentPreview.jpg",
+    "alt": "Fernsehturm Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l3-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+      },
+      {
+        "image": "hoodie-p2-l3-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Fernsehturm Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The steel sphere of the Fernsehturm catches the light above Alexanderplatz.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Über dem Alexanderplatz fängt die Stahlkugel des Fernsehturms das Licht ein.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l3-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The steel sphere of the Fernsehturm catches the light above Alexanderplatz."
+        },
+        {
+          "image": "hoodie-p2-l3-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Fernsehturm Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l3-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Fernsehturm Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l3-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Fernsehturm Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l3-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l3-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l3-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Fernsehturm Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l3-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l3-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-berliner-mauer-sf500",
+    "name": "Berliner Mauer Hoodie",
+    "wixProductId": "d531ee86-c192-4072-8bfd-a8616491afe9",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l4-hoodie-black-garmentPreview.jpg",
+    "alt": "Berliner Mauer Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "A watchtower stands behind a line of concrete panels along the Berlin Wall.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l4-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+      },
+      {
+        "image": "hoodie-p2-l4-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Berliner Mauer Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A watchtower stands behind a line of concrete panels along the Berlin Wall.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Hinter den Betonplatten der Berliner Mauer steht ein Wachturm.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l4-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A watchtower stands behind a line of concrete panels along the Berlin Wall."
+        },
+        {
+          "image": "hoodie-p2-l4-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berliner Mauer Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l4-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Berliner Mauer Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l4-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berliner Mauer Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l4-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l4-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l4-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berliner Mauer Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l4-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l4-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "hoodie-checkpoint-charlie-sf500",
+    "name": "Checkpoint Charlie Hoodie",
+    "wixProductId": "d3fb6e56-63f7-4f73-a7b8-4d4b99461352",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l5-hoodie-black-garmentPreview.jpg",
+    "alt": "Checkpoint Charlie Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "Sandbags line the front of the white guardhouse on Friedrichstraße.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l5-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+      },
+      {
+        "image": "hoodie-p2-l5-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Checkpoint Charlie Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>Sandbags line the front of the white guardhouse on Friedrichstraße.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Sandsäcke liegen vor dem weißen Kontrollhäuschen an der Friedrichstraße.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l5-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Sandbags line the front of the white guardhouse on Friedrichstraße."
+        },
+        {
+          "image": "hoodie-p2-l5-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Checkpoint Charlie Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l5-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Checkpoint Charlie Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l5-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Checkpoint Charlie Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l5-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l5-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l5-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Checkpoint Charlie Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l5-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l5-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "hoodie-schloss-charlottenburg-sf500",
+    "name": "Schloss Charlottenburg Hoodie",
+    "wixProductId": "5c99a941-2816-4175-87b7-d1727c9598ea",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l6-hoodie-black-garmentPreview.jpg",
+    "alt": "Schloss Charlottenburg Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The palace dome rises above the courtyard at Schloss Charlottenburg.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l6-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The palace dome rises above the courtyard at Schloss Charlottenburg."
+      },
+      {
+        "image": "hoodie-p2-l6-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Schloss Charlottenburg Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W06",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The palace dome rises above the courtyard at Schloss Charlottenburg.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die Schlosskuppel überragt den Ehrenhof von Schloss Charlottenburg.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l6-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The palace dome rises above the courtyard at Schloss Charlottenburg."
+        },
+        {
+          "image": "hoodie-p2-l6-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schloss Charlottenburg Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l6-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Schloss Charlottenburg Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l6-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Charlottenburg Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l6-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l6-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l6-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Charlottenburg Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l6-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l6-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-siegessaeule-sf500",
+    "name": "Siegessäule Hoodie",
+    "wixProductId": "611463a1-b678-4bd2-80df-97b4b4d67d08",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l7-hoodie-black-garmentPreview.jpg",
+    "alt": "Siegessäule Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The wings of the figure on the Siegessäule spread above the Großer Stern.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l7-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The wings of the figure on the Siegessäule spread above the Großer Stern."
+      },
+      {
+        "image": "hoodie-p2-l7-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Siegessäule Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The wings of the figure on the Siegessäule spread above the Großer Stern.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Über dem Großen Stern breitet die Viktoria auf der Siegessäule ihre Flügel aus.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l7-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The wings of the figure on the Siegessäule spread above the Großer Stern."
+        },
+        {
+          "image": "hoodie-p2-l7-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Siegessäule Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l7-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Siegessäule Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l7-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Siegessäule Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l7-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l7-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l7-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Siegessäule Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l7-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l7-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "hoodie-gedaechtniskirche-sf500",
+    "name": "Gedächtniskirche Hoodie",
+    "wixProductId": "894c90ba-4f86-42af-b7b6-e8a6187eac7e",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l8-hoodie-black-garmentPreview.jpg",
+    "alt": "Gedächtniskirche Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The broken spire of the Gedächtniskirche cuts into the red sky.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l8-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The broken spire of the Gedächtniskirche cuts into the red sky."
+      },
+      {
+        "image": "hoodie-p2-l8-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Gedächtniskirche Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M02",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The broken spire of the Gedächtniskirche cuts into the red sky.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Der beschädigte Turm der Gedächtniskirche ragt in den roten Himmel.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l8-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The broken spire of the Gedächtniskirche cuts into the red sky."
+        },
+        {
+          "image": "hoodie-p2-l8-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Gedächtniskirche Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M02",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l8-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Gedächtniskirche Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l8-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Gedächtniskirche Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l8-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l8-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l8-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Gedächtniskirche Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l8-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l8-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "hoodie-oberbaumbruecke-sf500",
+    "name": "Oberbaumbrücke Hoodie",
+    "wixProductId": "2445b5a3-a12d-4448-9a09-849352c429e1",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l9-hoodie-black-garmentPreview.jpg",
+    "alt": "Oberbaumbrücke Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l9-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain."
+      },
+      {
+        "image": "hoodie-p2-l9-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Oberbaumbrücke Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W01",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die beiden Backsteintürme der Oberbaumbrücke markieren den Übergang zwischen Kreuzberg und Friedrichshain.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l9-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The two brick towers of the Oberbaumbrücke frame the crossing between Kreuzberg and Friedrichshain."
+        },
+        {
+          "image": "hoodie-p2-l9-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Oberbaumbrücke Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W01",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l9-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Oberbaumbrücke Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l9-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Oberbaumbrücke Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l9-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l9-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l9-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Oberbaumbrücke Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l9-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l9-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "hoodie-rotes-rathaus-sf500",
+    "name": "Rotes Rathaus Hoodie",
+    "wixProductId": "72e88a93-9e79-4d38-b29d-adfbe468f10f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-l10-hoodie-black-garmentPreview.jpg",
+    "alt": "Rotes Rathaus Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "The clock tower of the Rotes Rathaus stands above rows of arched windows.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-l10-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+      },
+      {
+        "image": "hoodie-p2-l10-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Rotes Rathaus Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The clock tower of the Rotes Rathaus stands above rows of arched windows.</p><p>The front print is about 20 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Über den Bogenfenstern des Roten Rathauses erhebt sich der Uhrturm.</p><p>Der Frontdruck ist etwa 20 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-l10-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The clock tower of the Rotes Rathaus stands above rows of arched windows."
+        },
+        {
+          "image": "hoodie-p2-l10-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Rotes Rathaus Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-l10-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Rotes Rathaus Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-l10-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rotes Rathaus Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l10-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l10-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-l10-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Rotes Rathaus Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-l10-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-l10-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "hoodie-juliusturm-sf500",
+    "name": "Juliusturm Hoodie",
+    "wixProductId": "7bf21fa8-2b32-42e3-8c97-fd4ab051bf78",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-b1a-hoodie-white-garmentPreview.jpg",
+    "alt": "Juliusturm Hoodie in White",
+    "enabled": true,
+    "cardSummary": "The red tower of Spandau Citadel doubles in the water below the battlements.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-b1a-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The red tower of Spandau Citadel doubles in the water below the battlements."
+      },
+      {
+        "image": "hoodie-p2-b1a-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Juliusturm Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "W02",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The red tower of Spandau Citadel doubles in the water below the battlements.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Der rote Juliusturm der Zitadelle Spandau spiegelt sich im Wasser.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-b1a-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The red tower of Spandau Citadel doubles in the water below the battlements."
+        },
+        {
+          "image": "hoodie-p2-b1a-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Juliusturm Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W02",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p2-b1a-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Juliusturm Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-b1a-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Juliusturm Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b1a-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b1a-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p2-b1a-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Juliusturm Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b1a-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b1a-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "hoodie-bierpinsel-sf500",
+    "name": "Bierpinsel Hoodie",
+    "wixProductId": "e016d29f-4628-46f1-9ff3-d62bcb2dc79e",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-b2a-hoodie-sand-garmentPreview.jpg",
+    "alt": "Bierpinsel Hoodie in Sand",
+    "enabled": true,
+    "cardSummary": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-b2a-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+      },
+      {
+        "image": "hoodie-p2-b2a-hoodie-sand-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Bierpinsel Hoodie in sand",
+        "color": "Sand",
+        "role": "single",
+        "modelId": "W05",
+        "modelColor": "Sand",
+        "modelColorDe": "Sand"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße.</p><p>The front print is about 24 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein gelber Bus fährt auf der Schloßstraße unter der roten Krone des Bierpinsels vorbei.</p><p>Der Frontdruck ist etwa 24 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Sand",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-b2a-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A yellow bus passes beneath the red crown of the Bierpinsel on Schloßstraße."
+        },
+        {
+          "image": "hoodie-p2-b2a-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Bierpinsel Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W05",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        },
+        {
+          "image": "hoodie-p2-b2a-hoodie-cement-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Bierpinsel Hoodie in cement",
+          "color": "Cement",
+          "role": "single",
+          "modelId": "M05",
+          "modelColor": "Cement",
+          "modelColorDe": "Zementgrau"
+        }
+      ],
+      "colors": {
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p2-b2a-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b2a-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b2a-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        },
+        "Cement": {
+          "lead": {
+            "image": "hoodie-p2-b2a-hoodie-cement-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Bierpinsel Hoodie in Cement",
+            "color": "Cement"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b2a-hoodie-cement-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b2a-hoodie-cement-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "hoodie-schloss-friedrichsfelde-sf500",
+    "name": "Schloss Friedrichsfelde Hoodie",
+    "wixProductId": "ba4f0c04-49ea-4c49-9520-8340bdcfbb1f",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-b4a-hoodie-navy-garmentPreview.jpg",
+    "alt": "Schloss Friedrichsfelde Hoodie in Navy",
+    "enabled": true,
+    "cardSummary": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-b4a-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+      },
+      {
+        "image": "hoodie-p2-b4a-hoodie-navy-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Woman wearing the Schloss Friedrichsfelde Hoodie in navy",
+        "color": "Navy",
+        "role": "single",
+        "modelId": "W03",
+        "modelColor": "Navy",
+        "modelColorDe": "Marineblau"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Zwischen Blumenbeeten führt ein Weg zur hellen Fassade von Schloss Friedrichsfelde.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Navy",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-b4a-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A garden path leads between flower beds to the pale facade of Schloss Friedrichsfelde."
+        },
+        {
+          "image": "hoodie-p2-b4a-hoodie-navy-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schloss Friedrichsfelde Hoodie in navy",
+          "color": "Navy",
+          "role": "single",
+          "modelId": "W03",
+          "modelColor": "Navy",
+          "modelColorDe": "Marineblau"
+        },
+        {
+          "image": "hoodie-p2-b4a-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Schloss Friedrichsfelde Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "W06",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Navy": {
+          "lead": {
+            "image": "hoodie-p2-b4a-hoodie-navy-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Hoodie in Navy",
+            "color": "Navy"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b4a-hoodie-navy-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b4a-hoodie-navy-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-b4a-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schloss Friedrichsfelde Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b4a-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b4a-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "hoodie-borsigtor-sf500",
+    "name": "Borsigtor Hoodie",
+    "wixProductId": "e724d966-d8d1-4f80-99e7-945310797768",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-b5a-hoodie-white-garmentPreview.jpg",
+    "alt": "Borsigtor Hoodie in White",
+    "enabled": true,
+    "cardSummary": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-b5a-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel."
+      },
+      {
+        "image": "hoodie-p2-b5a-hoodie-white-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Borsigtor Hoodie in white",
+        "color": "White",
+        "role": "single",
+        "modelId": "M04",
+        "modelColor": "White",
+        "modelColorDe": "Weiß"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>The red brick towers of the Borsigtor frame a glimpse of industrial Tegel.</p><p>The front print is about 28 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Die roten Backsteintürme des Borsigtors rahmen den Blick auf das alte Werksgelände in Tegel.</p><p>Der Frontdruck ist etwa 28 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "White",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-b5a-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "The red brick towers of the Borsigtor frame a glimpse of industrial Tegel."
+        },
+        {
+          "image": "hoodie-p2-b5a-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Borsigtor Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M04",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        },
+        {
+          "image": "hoodie-p2-b5a-hoodie-sand-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Woman wearing the Borsigtor Hoodie in sand",
+          "color": "Sand",
+          "role": "single",
+          "modelId": "W04",
+          "modelColor": "Sand",
+          "modelColorDe": "Sand"
+        }
+      ],
+      "colors": {
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-b5a-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Borsigtor Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b5a-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b5a-hoodie-white-aiModelVisualization.jpg"
+          ]
+        },
+        "Sand": {
+          "lead": {
+            "image": "hoodie-p2-b5a-hoodie-sand-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Borsigtor Hoodie in Sand",
+            "color": "Sand"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b5a-hoodie-sand-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b5a-hoodie-sand-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "hoodie-tegel-takeoff-sf500",
+    "name": "Tegel Takeoff Hoodie",
+    "wixProductId": "2538d66f-bd65-4c15-a6ed-9c96a1766f3e",
+    "group": "apparel",
+    "typeLine": "GILDAN SF500 MIDWEIGHT FLEECE HOODIE · FRONT PRINT",
+    "image": "hoodie-p2-b5b-hoodie-black-garmentPreview.jpg",
+    "alt": "Tegel Takeoff Hoodie in Black",
+    "enabled": true,
+    "cardSummary": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.",
+    "deliveryNote": "Made to order. Free shipping to Germany, the EU and the US.",
+    "deliveryDetails": "I have this hoodie made to order by Gelato. Free shipping to Germany, the EU and the US. Compare the size measurements with a hoodie that fits you.",
+    "gallery": [
+      {
+        "image": "hoodie-p2-b5b-hoodie-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+      },
+      {
+        "image": "hoodie-p2-b5b-hoodie-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Man wearing the Tegel Takeoff Hoodie in black",
+        "color": "Black",
+        "role": "single",
+        "modelId": "M07",
+        "modelColor": "Black",
+        "modelColorDe": "Schwarz"
+      }
+    ],
+    "apparelKind": "hoodie",
+    "descriptionOverride": true,
+    "description": "<p>A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel.</p><p>The front print is about 25 cm wide and 30 cm high. The back is plain.</p><h3>Size and care</h3><p>Gildan SF500 midweight fleece hoodie, 285 g/m². Unisex classic fit with a brushed interior. 80% cotton, 20% polyester. Sizes S to 3XL. Wash inside out with similar colours. Do not iron the print or dry clean.</p>",
+    "descriptionDe": "<p>Ein Jet steigt aus einem Sechseck auf, das an das alte Terminal in Tegel erinnert.</p><p>Der Frontdruck ist etwa 25 cm breit und 30 cm hoch. Die Rückseite ist unbedruckt.</p><h3>Größe und Pflege</h3><p>Gildan SF500, Hoodie aus mittelschwerem Fleece, 285 g/m². Klassischer Unisex-Schnitt, innen angeraut. 80 % Baumwolle, 20 % Polyester. Größen S bis 3XL. Mit ähnlichen Farben auf links waschen. Den Druck nicht bügeln, nicht chemisch reinigen.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "hoodie-p2-b5b-hoodie-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A jet climbs out of a hexagon inspired by the old terminal at Berlin Tegel."
+        },
+        {
+          "image": "hoodie-p2-b5b-hoodie-black-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Tegel Takeoff Hoodie in black",
+          "color": "Black",
+          "role": "single",
+          "modelId": "M07",
+          "modelColor": "Black",
+          "modelColorDe": "Schwarz"
+        },
+        {
+          "image": "hoodie-p2-b5b-hoodie-white-aiModelVisualization.jpg",
+          "kind": "aiModelVisualization",
+          "alt": "Man wearing the Tegel Takeoff Hoodie in white",
+          "color": "White",
+          "role": "single",
+          "modelId": "M01",
+          "modelColor": "White",
+          "modelColorDe": "Weiß"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "hoodie-p2-b5b-hoodie-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Hoodie in Black",
+            "color": "Black"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b5b-hoodie-black-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b5b-hoodie-black-aiModelVisualization.jpg"
+          ]
+        },
+        "White": {
+          "lead": {
+            "image": "hoodie-p2-b5b-hoodie-white-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Tegel Takeoff Hoodie in White",
+            "color": "White"
+          },
+          "gallery": [],
+          "cardPhoto": "hoodie-p2-b5b-hoodie-white-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "hoodie-p2-b5b-hoodie-white-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]
