@@ -227,7 +227,7 @@ export const HOME_THEMES=[
     schwein-gehabt-watercolour tomaten-auf-den-augen-watercolour fuer-hier-oder-zum-mitnehmen-vintage
     fuer-hier-oder-zum-mitnehmen-watercolour mit-allem-bitte-vintage mit-allem-bitte-watercolour
     berlin-balcony-gardening-club berlin-couch-transport-club berlin-leergut-orchestra schlange-stehen-racing-team
-    5-og-ohne-aufzug altbau-alpine-club berlin-apartment-queue a-window-in-berlin window courtyard berliner-tueren
+    5-og-ohne-aufzug altbau-alpine-club berlin-apartment-queue a-window-in-berlin window courtyard berliner-hinterhof-watercolour berliner-tueren
     berlin-0417 berlin-bei-nacht berliner-gehweg zwischen-den-steinen up-close berlin-gaslaterne berlin-litfass street-lights
     pink berlin-in-pink cafe-achteck cafe-achteck-lamplight gift-bundle-santa-bear berlin-christmas-ornaments
     twenty-four-windows halbe-treppe-paper wrapped-corner-shop spaeti
@@ -241,7 +241,7 @@ export const HOME_THEMES=[
     berlin-2027-printable-calendar berlin-landmarks-set-of-5 berlin-icons-set-of-3 berlin-east-west berliner-mauer
     berliner-mauer-cyclist east-side-gallery checkpoint-charlie ghost-stations berlin-tram-map berlin-colln-1652
     berlin-colln-1652-bauhaus muehlendamm-mills-map glienicker-bruecke-birds-eye palast-der-republik red-castle-alexanderplatz schlossplatz-three-layers
-    brandenburg-gate brandenburger-tor brandenburger-tor-berlin brandenburg-gate-christmas-night-pastel brandenburg-gate-christmas-watercolour berlin-368-m fernsehturm fernsehturm-sleigh tv-tower funkturm-art-deco maerkisches-museum-etching unter-den-linden-clear-line
+    brandenburg-gate brandenburger-tor brandenburger-tor-berlin brandenburg-gate-christmas-night-pastel brandenburg-gate-christmas-watercolour berlin-368-m fernsehturm fernsehturm-sleigh tv-tower funkturm-art-deco stadion-der-weltjugend-pastel maerkisches-museum-etching unter-den-linden-clear-line
     oberbaumbruecke reichstag siegessaeule berliner-dom rotes-rathaus schloss-charlottenburg gedaechtniskirche
     world-clock berlin-uhr wasserturm museumsinsel neues-museum bode-museum haus-der-kulturen-der-welt neue-nationalgalerie
     philharmonie haus-des-lehrers olympiastadion gendarmenmarkt-winter-konzerthaus neptunbrunnen-on-ice marienkirche-cargo-bike

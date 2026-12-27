@@ -34324,5 +34324,51 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-stadion-der-weltjugend-pastel",
+    "name": "Stadion der Weltjugend Pastel Printable",
+    "place": "Chausseestraße · The vanished stadium",
+    "image": "stadion-der-weltjugend-pastel-fullart.jpg",
+    "alt": "Chalk pastel style poster of the Stadion der Weltjugend in East Berlin in evening light: an empty oval bowl of wooden benches around a running track and a football pitch, a football on a front bench, tall bare poles, autumn trees and an orange sky, with the STADION DER WELTJUGEND, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a chalk pastel style, not an exact view of the stadium in any one year.</p><p>Place facts: <a href=\"https://de.wikipedia.org/wiki/Stadion_der_Weltjugend\">Wikipedia (German), Stadion der Weltjugend</a>; <a href=\"https://en.wikipedia.org/wiki/Stadion_der_Weltjugend\">Wikipedia, Stadion der Weltjugend</a>; <a href=\"https://de.wikipedia.org/wiki/Zentrale_des_Bundesnachrichtendienstes\">Wikipedia (German), BND headquarters</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "stadion-der-weltjugend-pastel-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "stadion-der-weltjugend-pastel-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "e34999ac-c824-47b6-a167-f8f0c44301b7"
+  },
+  {
+    "id": "dl-berliner-hinterhof-watercolour",
+    "name": "Berliner Hinterhof Watercolour Printable",
+    "place": "Berlin Hinterhof · Looking up",
+    "image": "berliner-hinterhof-watercolour-fullart.jpg",
+    "alt": "Ink and watercolour style poster of a Berlin back courtyard seen from below: four walls of windows frame a square of blue sky with one bird, some windows glow yellow, a cat and flower pots sit on the sills, two drainpipes run down the corners, with the BERLINER HINTERHOF, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in ink and watercolour style, not a view of one particular courtyard.</p>",
+    "sizeImages": {
+      "30x40 cm": "berliner-hinterhof-watercolour-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "berliner-hinterhof-watercolour-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "17120f01-1958-4677-9cbb-58358611f13d"
   }
 ]
