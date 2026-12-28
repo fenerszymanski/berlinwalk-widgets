@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-27T17:18:10.000Z",
+ "updated": "2026-12-28T06:00:09.000Z",
  "reels": [
+  {
+   "id": "wittenau-dalldorf-name",
+   "title": "The U8 ends at a place that changed its name to escape a bad name.",
+   "date": "2026-12-28T06:00:09.000Z",
+   "credits": "wittenau-dalldorf-name",
+   "products": [
+    "pr-u8-blue-above-orange",
+    "pr-reinickendorf",
+    "hoodie-zug-faellt-aus-sf500"
+   ],
+   "cover": "reels/wittenau-dalldorf-name.webp"
+  },
   {
    "id": "berlin-platz-tz",
    "title": "On many Berlin street signs, the t and the z in Platz are one shape.",
@@ -130,18 +142,6 @@
     "yshouse"
    ],
    "cover": "reels/from-above-30-avus-nordkurve.webp"
-  },
-  {
-   "id": "open-the-map-28-s-bahn-code",
-   "title": "The number on your S-Bahn is a code. I use it as a clue when I read the map.",
-   "date": "2026-12-21T06:00:08.000Z",
-   "credits": "open-the-map-28-s-bahn-code",
-   "products": [
-    "pr-ostbahnhof-seven-arches",
-    "pr-hauptbahnhof-winter-light",
-    "hoodie-berlin-bear-map-sf500"
-   ],
-   "cover": "reels/open-the-map-28-s-bahn-code.webp"
   }
  ]
 }
