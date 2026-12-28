@@ -1340,6 +1340,42 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
   }
   return {setTab, revealMail, paint: paintFlow};
 }
+// On a touch pick, WebKit can finish closing the keyboard after the first
+// scroll, leaving the decision under the sticky print. Follow only this pick.
+function settlePhonePick(host, input) {
+  const view = globalThis.visualViewport;
+  if (!view || view.scale !== 1 || view.height + 100 >= innerHeight || !matchMedia('(pointer: coarse)').matches) return;
+  input.blur();  // still visible, before the address row is hidden
+  const stop = new AbortController();
+  const opts = {capture: true, passive: true, signal: stop.signal};
+  let timer, frame;
+  function cancel() {
+    stop.abort();
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+  }
+  function align() {
+    frame = 0;
+    if (!host.isConnected || view.scale !== 1 || !host.hasAttribute('data-review-one')) return cancel();
+    if (view.height + 100 < innerHeight) return;
+    const card = host.querySelector('[data-ys-review-card]');
+    const stage = host.querySelector('.ys-stage');
+    if (!card || !stage || !card.offsetHeight) return;
+    const delta = card.getBoundingClientRect().top - stage.getBoundingClientRect().height;
+    if (delta < -2) window.scrollBy({top: delta, behavior: 'instant'});
+    cancel();
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(align);
+  }
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide', 'orientationchange']) window.addEventListener(type, cancel, opts);
+  view.addEventListener('resize', schedule, opts);
+  view.addEventListener('scroll', schedule, opts);
+  schedule();
+  // The keyboard can take over five seconds to retract. This timer only expires the listeners.
+  timer = setTimeout(cancel, 10000);
+}
+
 // After a pick the pinned poster, the tab bar and the open panel must be in view together: the page goes back to the place where the poster has just reached the top. Returns false when the wrapper is not built yet.
 export function flowScrollToPoster(host, $) {
     const wrapper = host.querySelector('.bw-flow');
@@ -1783,7 +1819,7 @@ export function mountConfigurator(host, state, api) {
     });
   }
   // The confirm panel shows under the button that opened it (state.confirming = "quick" | "form"); it survives storefront re-renders.
-  // This is a local, opt-in layout. It uses the original price pair, photo dialog,
+  // The one-step mobile layout uses the original price pair, photo dialog,
   // confirm buttons, extra offers, editable fields, mail form and the existing cart.
   function syncInlineDecision() {
     if (!oneStep || !state.lat) return;
@@ -2252,6 +2288,7 @@ export function mountConfigurator(host, state, api) {
     const r = state.results?.[Number(pick.dataset.ysPick)]; if (!r) return;
     if (api.ysSearch) api.ysSearch.picked = true;
     if (api.addressListEnabled && event.isTrusted && !api.ysSearch?.addressListHandled) submitAddressList(r);
+    if (oneStep) { settlePhonePick(host, input); api.finishAddressPick?.(); }
     state.example = '';
     behindBuyBox(); choose(r); api.track?.('pick');
     showSheet();

@@ -90,7 +90,7 @@
   const asset = value => {
     // 28 Dec 2026: 1928 photo check, accessible decisions and verified cart responses.
     if(value==='storefront.css')return new URL(value+'?v=ys2812r2',base).href;
-    if(value==='street-configurator.js')return new URL(value+'?v=ys2812r3',base).href;
+    if(value==='street-configurator.js')return new URL(value+'?v=ys2812r5',base).href;
     if(value==='funnel.js')return new URL(value+'?v=ys2812r1',base).href;
     if(value==='design2.js')return new URL(value+'?v=ys2812r4',base).href;
     // 17 hoodies of T-shirt designs and the links between T-shirts and hoodies (28 Dec 2026); the first match wins.
@@ -2989,6 +2989,8 @@
       const host=this.shadowRoot.querySelector('[data-ys-host]');if(!host||!this.ysMod)return;
       this.ys=this.ys||{};if(this.ysEntryProductId!==this.context.productId){this.ysEntryProductId=this.context.productId;this.ys.format=this.productAlias()?.format||'poster';this.ysApplyPreset();}const p1979=this.ysIs1979();this.ysApi=this.ysApi||{sample:this.productMedia(p1979?'ys1979-sample.jpg':this.campaignGerman()?'ys-sample-de.jpg':'ys-sample.jpg'),busy:()=>this.busy||this.uncertain,track:step=>{try{if(p1979)this.funnel?.ysStep(step,YS1979);else{this.funnel?.ysStep(step);}}catch(e){}}};
       this.ysApi.addressListEnabled=!p1979;
+      // A chosen address ends the typing handoff. Its spare input must not reclaim the keyboard.
+      this.ysApi.finishAddressPick = () => { if (ysKeep.want) ysKeep.left(); };
       this.ysApi.reviewError = () => this.ysReviewCart ? 'verify' : this.error && !this.busy ? 'retry' : '';
       this.ysApi.cartPage = () => cartPageUrl(this.campaignGerman());
       this.ysApi.cartStage = () => this.cartRedirect === true ? 'opening' : this.busy && !this.uncertain ? 'adding' : '';
