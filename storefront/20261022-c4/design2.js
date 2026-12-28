@@ -2686,7 +2686,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
    }
   }
   const paperLbl=buyBox.querySelector('[data-ys="paperlabel"]'),paperSel=buyBox.querySelector('[data-ys="paper"]'),paperNote=buyBox.querySelector('[data-ys="papernote"]');
-  const hidePaper=digital||activeFmt==='canvas';
+  const hidePaper=digital||activeFmt==='canvas'||activeFmt==='aluminium'||activeFmt==='acrylic';
   if(paperLbl)paperLbl.hidden=hidePaper;
   if(paperSel)paperSel.hidden=hidePaper;
   if(paperNote)paperNote.hidden=hidePaper;

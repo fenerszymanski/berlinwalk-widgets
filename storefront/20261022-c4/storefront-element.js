@@ -92,6 +92,7 @@
     if(value==='storefront.css')return new URL(value+'?v=ys2812r2',base).href;
     if(value==='street-configurator.js')return new URL(value+'?v=ys2812r3',base).href;
     if(value==='funnel.js')return new URL(value+'?v=ys2812r1',base).href;
+    if(value==='design2.js')return new URL(value+'?v=ys2812r4',base).href;
     // 17 hoodies of T-shirt designs and the links between T-shirts and hoodies (28 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies7-261228',base).href;
     // Digital sections, catalogue filters and current recording lengths.
