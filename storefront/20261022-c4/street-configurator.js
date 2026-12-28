@@ -1341,17 +1341,18 @@ export function wireFlow(host, state, api, {$, input, tabs, first}) {
   return {setTab, revealMail, paint: paintFlow};
 }
 // On a touch pick, WebKit can finish closing the keyboard after the first
-// scroll, leaving the decision under the sticky print. Follow only this pick.
+// scroll. The result can sit behind the print or below the viewport.
 function settlePhonePick(host, input) {
   const view = globalThis.visualViewport;
   if (!view || view.scale !== 1 || view.height + 100 >= innerHeight || !matchMedia('(pointer: coarse)').matches) return;
   input.blur();  // still visible, before the address row is hidden
   const stop = new AbortController();
   const opts = {capture: true, passive: true, signal: stop.signal};
-  let timer, frame;
+  let timer, quiet, frame;
   function cancel() {
     stop.abort();
     clearTimeout(timer);
+    clearTimeout(quiet);
     cancelAnimationFrame(frame);
   }
   function align() {
@@ -1361,14 +1362,19 @@ function settlePhonePick(host, input) {
     const card = host.querySelector('[data-ys-review-card]');
     const stage = host.querySelector('.ys-stage');
     if (!card || !stage || !card.offsetHeight) return;
-    const delta = card.getBoundingClientRect().top - stage.getBoundingClientRect().height;
-    if (delta < -2) window.scrollBy({top: delta, behavior: 'instant'});
+    const bounds = stage.getBoundingClientRect();
+    const delta = card.getBoundingClientRect().top - bounds.height;
+    if (delta < -2 || (delta > 2 && bounds.top > 2)) window.scrollBy({top: delta, behavior: 'instant'});
     cancel();
   }
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(align);
+    // Wait out native scroll restoration, which can follow the last resize.
+    clearTimeout(quiet);
+    cancelAnimationFrame(frame);
+    quiet = setTimeout(() => { frame = requestAnimationFrame(align); }, 140);
   }
   for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide', 'orientationchange']) window.addEventListener(type, cancel, opts);
+  window.addEventListener('scroll', schedule, opts);
   view.addEventListener('resize', schedule, opts);
   view.addEventListener('scroll', schedule, opts);
   schedule();
