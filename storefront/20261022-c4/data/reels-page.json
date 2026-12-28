@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-28T06:00:09.000Z",
+ "updated": "2026-12-28T17:00:06.000Z",
  "reels": [
+  {
+   "id": "s-bahn-power-rail-below",
+   "title": "The Berlin S-Bahn gets its power from underneath the rail you see beside the track.",
+   "date": "2026-12-28T17:00:06.000Z",
+   "credits": "s-bahn-power-rail-below",
+   "products": [
+    "gs",
+    "tm",
+    "tote-ringbahn-in-or-out-red"
+   ],
+   "cover": "reels/s-bahn-power-rail-below.webp"
+  },
   {
    "id": "wittenau-dalldorf-name",
    "title": "The U8 ends at a place that changed its name to escape a bad name.",
@@ -130,18 +142,6 @@
     "hoodie-brandenburger-tor-berlin-sf500"
    ],
    "cover": "reels/christmas-1989-no-pass.webp"
-  },
-  {
-   "id": "from-above-30-avus-nordkurve",
-   "title": "This lorry park sits inside an old racing bend.",
-   "date": "2026-12-21T17:00:08.000Z",
-   "credits": "from-above-30-avus-nordkurve",
-   "products": [
-    "ys",
-    "ys1979",
-    "yshouse"
-   ],
-   "cover": "reels/from-above-30-avus-nordkurve.webp"
   }
  ]
 }
