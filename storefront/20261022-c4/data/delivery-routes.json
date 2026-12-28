@@ -1,7 +1,7 @@
 {
   "version": 2,
   "checkedAt": "2026-11-15",
-  "validThrough": "2026-12-31",
+  "validThrough": "2027-01-05",
   "destination": "DE",
   "timeZone": "Europe/Berlin",
   "cutoffHour": 12,
@@ -82,6 +82,15 @@
         "calendar": "6-16 (DE DHL Parcel, A3 wall calendar)",
         "note": "Monday 21 Dec holiday-period quote: cheapest methods span 2026-12-28 to 2027-01-07 (Christmas and New Year closures)",
         "quotedAt": "2026-12-21"
+      },
+      {
+        "source": "output/store/delivery-requote-20261228/requote/QUOTES_20261228.json",
+        "country": "DE",
+        "prints": "3-7 (PL Kleinpaket) / 4-8 (CZ Kleinpaket) / 4-7 (CZ DHL Parcel) / 2-9 (DE DHL Parcel) / 9-10 (DE Kleinpaket) / 9-11 (IT GLS)",
+        "mugs": "4-7 (CZ DHL Parcel) / 3-4 (DE DHL Parcel)",
+        "calendar": "3-4 (DE DHL Parcel, A3 wall calendar)",
+        "note": "Monday 28 Dec quote between the holidays: cheapest methods arrive 2026-12-30 to 2027-01-08",
+        "quotedAt": "2026-12-28"
       }
     ],
     "mounted": "output/production/ys1928-framed-20261111/gelato/quote-DE.json; live Wix DE profile 5-8 working days incl processing",
@@ -140,6 +149,14 @@
         "hoodies": "6-16 (CZ DHL Parcel 8-16, DE/PL/IT 6-16)",
         "totes": "8-16 (CZ DHL Parcel)",
         "quotedAt": "2026-12-21"
+      },
+      {
+        "source": "output/store/delivery-requote-20261228/requote/QUOTES_20261228.json",
+        "country": "DE",
+        "tees": "5-11 (most 9-10)",
+        "hoodies": "8-11 (most 9-10)",
+        "totes": "9-10",
+        "quotedAt": "2026-12-28"
       }
     ],
     "shipping": "SHIPPING_AUDIT.json live read 15 Nov 2026 (free rates in DE); output/store/apparel-shipping-check-20261120/READ_20261120.json: tee profile 44b6f79a and General profile e14f5be8 (hoodies, tote bags) also ship free to the EU and US (UK closed 24 Dec 2026)",
@@ -150,25 +167,25 @@
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "21 Dec 2026 (Monday) Berlin quotes for all 73 store formats/models plus explicit DE 30x40 and 45x60 250-gsm-uncoated-offwhite-archival (Museum-Quality Matte), all HTTP 200: prints (incl. DE archival 250 g) 6-16 calendar days arriving 2026-12-28 to 2027-01-07 (DHL Warenpost/Parcel and PL Kleinpaket), five mug colours 6-16 (CZ DHL Parcel) and red mug 6-10 (NL WeGrow Home Premium). Widened from [4,6] to [6,16] for the Christmas/New Year period so engine.latest covers 2027-01-07 both before and after the 12:00 cutoff (+1 German delivery business day margin). Express quotes remain 6-9 (to 2026-12-31). Requote after 7 days (28-29 Dec). See output/store/ys1928-capture-20261221/release-f/requote/QUOTES_20261221.json.",
+      "basis": "28 Dec 2026 (Monday, about 10:03 Berlin) Berlin quotes for all 86 store formats/models, all HTTP 200, cheapest method per item: prints and mugs 2-11 calendar days arriving 2026-12-30 to 2027-01-08 (PL Kleinpaket 3-7, CZ DHL Parcel 4-7, CZ Kleinpaket 4-8, DE DHL Parcel 2-9, DE Kleinpaket 9-10, IT GLS 9-11). Narrowed from [6,16] to [4,12]: median minimum day count, slowest maximum plus 1. 1 January is a holiday. Requote on Monday 4 January 2027. See output/store/delivery-requote-20261228/requote/QUOTES_20261228.json.",
       "productionShippingCalendarDays": [
-        6,
-        16
+        4,
+        12
       ],
-      "quotedAt": "2026-12-21",
-      "validThrough": "2026-12-29"
+      "quotedAt": "2026-12-28",
+      "validThrough": "2027-01-05"
     },
     "gelato-tee": {
       "provider": "Gelato",
       "approvalBusinessDays": 0,
       "bufferBusinessDays": 1,
-      "basis": "21 Dec 2026 (Monday) Berlin quotes for all live garment models x colours and both tote bag colours, all HTTP 200: tees 5-17 (one DE DHL Warenpost 16-17 arriving 2027-01-06 to 2027-01-07, Standard delivery 5-10, most 6-16), hoodies 6-16 (CZ DHL Parcel 8-16, DE/PL/IT 6-16), totes 8-16 (CZ DHL Parcel arriving 2026-12-30 to 2027-01-07). Widened from [6,10] to [6,16] for the Christmas/New Year period so engine.latest covers 2027-01-07 both before and after the 12:00 cutoff (+1 German delivery business day margin). Requote after 7 days (28-29 Dec). See output/store/ys1928-capture-20261221/release-f/requote/QUOTES_20261221.json.",
+      "basis": "28 Dec 2026 (Monday, about 10:03 Berlin) Berlin quotes for all live garment models x colours and the tote bags, all HTTP 200, cheapest method per item: tees 5-11 calendar days (DE Kleinpaket 9-10, DE Standard delivery 5-10, IT GLS 9-11), hoodies 8-11 (DE Kleinpaket 9-10, DE DHL Parcel 8-9, CZ DHL Parcel 9-10, IT GLS 9-11), totes 9-10 (CZ DHL Parcel), arriving 2027-01-02 to 2027-01-08. Changed from [6,16] to [9,12]: median minimum day count, slowest maximum plus 1. 1 January is a holiday. Requote on Monday 4 January 2027. See output/store/delivery-requote-20261228/requote/QUOTES_20261228.json.",
       "productionShippingCalendarDays": [
-        6,
-        16
+        9,
+        12
       ],
-      "quotedAt": "2026-12-21",
-      "validThrough": "2026-12-29"
+      "quotedAt": "2026-12-28",
+      "validThrough": "2027-01-05"
     },
     "gelato-mounted": {
       "provider": "Gelato",
@@ -185,24 +202,24 @@
       "approvalBusinessDays": 1,
       "bufferBusinessDays": 1,
       "productionShippingCalendarDays": [
-        13,
-        14
+        9,
+        11
       ],
-      "basis": "21 Dec 2026 (Monday) read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), all 8 cities HTTP 200: DE Berlin and Munich printed in Germany, DHL Parcel 14-16 calendar days arriving 2027-01-05 to 2027-01-07 (UPS Express Saver 15-15, DHL Express 15-16). Widened from [5,7] to [13,14] for the Christmas/New Year period so engine.earliest >= 2027-01-05 and engine.latest >= 2027-01-07 both before and after the 12:00 cutoff (+1 approval day, +1 text-check day, +1 German delivery business day margin). AT/PL 16-18, NL 16-17 (from DE); FR 6-16, GB 6-16, US 7-16 (local). Requote after 7 days (28-29 Dec). See output/store/ys1928-capture-20261221/release-f/requote/SIGN_QUOTES_20261221.json.",
-      "quotedAt": "2026-12-21",
-      "validThrough": "2026-12-29"
+      "basis": "28 Dec 2026 (Monday) read-only Gelato orders:quote for metallic_12x18-inch-300x450-mm_3-mm_4-0_hor (the Berlin street sign, 45.7 x 30.5 cm white aluminium), all 8 cities HTTP 200: DE Berlin and Munich printed in Germany, DHL Parcel 9-10 calendar days arriving 2027-01-06 to 2027-01-07 (UPS Express Saver 9-9, DHL Express 9-10). Changed from the holiday range [13,14] to [9,11] (+1 approval day, +1 text-check day, +1 German delivery business day margin). AT/PL 7-9 (from FR), NL 10-11 (from DE); FR 3-7, GB 4-7, US 8-9 (local). Requote on Monday 4 January 2027. See output/store/delivery-requote-20261228/requote/SIGN_QUOTES_20261228.json.",
+      "quotedAt": "2026-12-28",
+      "validThrough": "2027-01-05"
     },
     "gelato-acrylic": {
       "provider": "Gelato",
       "approvalBusinessDays": 1,
       "bufferBusinessDays": 1,
       "productionShippingCalendarDays": [
-        13,
-        14
+        9,
+        11
       ],
-      "basis": "21 Dec 2026 (Monday) read-only Gelato orders:quote for acrylic_300x400-mm-12x16-inch_4-mm_4-0_ver and acrylic_450x600-mm-18x24-inch_4-mm_4-0_ver (all 17 cities HTTP 200): DE Berlin and Munich printed in Germany, DHL Parcel 14-16 calendar days arriving 2027-01-05 to 2027-01-07. Matches gelato-metal holiday window [13,14] (+1 approval day, +1 text-check day, +1 German delivery business day margin). AT/PL 16-18, NL 16-17 (from DE); FR/GB 6-16, US 7-16 (local). Requote after 7 days (28-29 Dec). See output/store/ys1928-capture-20261221/job7-gelato-wall/gelato-facts/quotes-20261221.json.",
-      "quotedAt": "2026-12-21",
-      "validThrough": "2026-12-29"
+      "basis": "28 Dec 2026 (Monday) read-only Gelato orders:quote for acrylic_300x400-mm-12x16-inch_4-mm_4-0_ver and acrylic_450x600-mm-18x24-inch_4-mm_4-0_ver, all HTTP 200: DE printed in Germany, DHL Parcel 9-10 calendar days arriving 2027-01-06 to 2027-01-07. Matches gelato-metal [9,11] (+1 approval day, +1 text-check day, +1 German delivery business day margin). AT 7-9 (from FR), NL 10-11 (from DE); FR 3-7, GB 4-7, US 8-9 (local). Requote on Monday 4 January 2027. See output/store/delivery-requote-20261228/acrylic/gelato-facts/quotes-20261228.json.",
+      "quotedAt": "2026-12-28",
+      "validThrough": "2027-01-05"
     },
     "gelato-calendar": {
       "provider": "Gelato",
@@ -251,5 +268,5 @@
     "e14f5be8-effd-4d3b-ab67-2a8c1a077754": true,
     "f277153c-6055-48aa-9052-79fc84cd09f5": true
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }
