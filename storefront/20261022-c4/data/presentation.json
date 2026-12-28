@@ -21679,7 +21679,7 @@
     "wixProductId": "e9248906-5213-4f8b-b69f-a859373f699a",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "clubs-deyim-d2-gelato.jpg",
+    "image": "clubs-deyim-d2-v2-gelato.jpg",
     "alt": "Das ist mir Wurst. Classic T-shirt · Natural · Front",
     "enabled": true,
     "cardSummary": "A sausage in sunglasses takes life easy by the Spree. The German phrase means you could not care less.",
@@ -21688,25 +21688,25 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_4fe8051d62ca405390d8cfffae937f9a~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_dd21162b62f84a0cb52f7812c68c38bc~mv2.jpg",
         "alt": "Das ist mir Wurst. Classic T-shirt · Street look · AI couple visualization",
-        "sha256": "172c537ad2117153dc7813640fb750391abe6db3bcb5cf85efa75265d2434503",
+        "sha256": "6551f2c109c3a3120b15ca79e283b69415ef19bf830a7ef0f595ebc60c4fcf3d",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_0a5381bfcf414edb8463d10560aa470b~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_b44f67d21c4c4fe989715ff9596fbeda~mv2.jpg",
         "alt": "Das ist mir Wurst. Classic T-shirt · Studio fit · AI couple visualization",
-        "sha256": "efa399a92f1cae7359656fc9f5cc028517e47a1e05a51e53c52a71effbb91cc3",
+        "sha256": "b1c0c50c62df41981351f8fbc5b8a5171e74c071ed5dfb8fd71cc31529b53863",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "https://static.wixstatic.com/media/5a08a3_1a770e7be9014587a5ce3463b12fe54a~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_deabaddca0684d13a9b39d2bf4b10f08~mv2.jpg",
         "alt": "Das ist mir Wurst. Classic T-shirt · Front print detail",
-        "sha256": "d6f2c5dfa0e66db4065bcef02ff3864158fb9c2ecbda31b7ba7170c1f982ddde"
+        "sha256": "9958998100c079358be41eafae5204b90bdc02233e7beb5916894dd7848d887a"
       }
     ],
     "descriptionOverride": true,
@@ -21720,32 +21720,32 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "clubs-deyim-d2-gelato.jpg",
+            "image": "clubs-deyim-d2-v2-gelato.jpg",
             "alt": "Das ist mir Wurst. Classic T-shirt · Natural · Front",
-            "sha256": "7400e766d6f7f86b7debf3b48cf230bbe7a136b0f7a3e4cd77bf69733c083f0f"
+            "sha256": "12ed59821441c0e1ad75b19082f884d6ef64ab19d2fc7a15215aa5697677ac12"
           },
           "gallery": [
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_4fe8051d62ca405390d8cfffae937f9a~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_dd21162b62f84a0cb52f7812c68c38bc~mv2.jpg",
               "alt": "Das ist mir Wurst. Classic T-shirt · Street look · AI couple visualization",
-              "sha256": "172c537ad2117153dc7813640fb750391abe6db3bcb5cf85efa75265d2434503",
+              "sha256": "6551f2c109c3a3120b15ca79e283b69415ef19bf830a7ef0f595ebc60c4fcf3d",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_0a5381bfcf414edb8463d10560aa470b~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_b44f67d21c4c4fe989715ff9596fbeda~mv2.jpg",
               "alt": "Das ist mir Wurst. Classic T-shirt · Studio fit · AI couple visualization",
-              "sha256": "efa399a92f1cae7359656fc9f5cc028517e47a1e05a51e53c52a71effbb91cc3",
+              "sha256": "b1c0c50c62df41981351f8fbc5b8a5171e74c071ed5dfb8fd71cc31529b53863",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "designDetail",
-              "image": "https://static.wixstatic.com/media/5a08a3_1a770e7be9014587a5ce3463b12fe54a~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_deabaddca0684d13a9b39d2bf4b10f08~mv2.jpg",
               "alt": "Das ist mir Wurst. Classic T-shirt · Front print detail",
-              "sha256": "d6f2c5dfa0e66db4065bcef02ff3864158fb9c2ecbda31b7ba7170c1f982ddde"
+              "sha256": "9958998100c079358be41eafae5204b90bdc02233e7beb5916894dd7848d887a"
             }
           ]
         }
@@ -21843,7 +21843,7 @@
     "wixProductId": "de9d5859-f23c-424f-ad80-3373d9067147",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "clubs-deyim-d4-gelato.jpg",
+    "image": "clubs-deyim-d4-v2-gelato.jpg",
     "alt": "Tomaten auf den Augen. Classic T-shirt · Natural · Front",
     "enabled": true,
     "cardSummary": "Tomato sunglasses explain how someone could miss the obvious.",
@@ -21852,25 +21852,25 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_65203ba6ea4c42a3b12764763018cbc0~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_1e967b71d20f497794a395a6f310fcea~mv2.jpg",
         "alt": "Tomaten auf den Augen. Classic T-shirt · Street look · AI couple visualization",
-        "sha256": "66c5afe69aec2981e50a9c7ba95824ae78abb1fa06046c97466ab63cb3053614",
+        "sha256": "d294b569416984415f0d6252ba456e7695db4f0ca317eaa8cbac733e05d3524b",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_d3744409bdc0427d9bb30d8bfdb5139b~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_78a4f74d671542809eda3e336935a4cf~mv2.jpg",
         "alt": "Tomaten auf den Augen. Classic T-shirt · Studio fit · AI couple visualization",
-        "sha256": "88b52ba32e8d76088f73fb106f8575367d9b9021fbae6ee10463476a34d9dead",
+        "sha256": "98f472c7e92973bab0bbe7b6304705926c8aa1abcb37e433b2d594190a78911a",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "https://static.wixstatic.com/media/5a08a3_b5ed4c8425ec4a74ad31a0455bb9f462~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_60b61e5c9ebf4512aa9b5bc789a8b9fd~mv2.jpg",
         "alt": "Tomaten auf den Augen. Classic T-shirt · Front print detail",
-        "sha256": "ff229f4e3ce22663108172c739379ed0168b22d1225a71740ab9b5ec4fb0a17a"
+        "sha256": "3a6dab048f903c72edb6af14f67d7b9487317f598a89bd5f6496458cdb3d68a3"
       }
     ],
     "descriptionOverride": true,
@@ -21884,32 +21884,32 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "clubs-deyim-d4-gelato.jpg",
+            "image": "clubs-deyim-d4-v2-gelato.jpg",
             "alt": "Tomaten auf den Augen. Classic T-shirt · Natural · Front",
-            "sha256": "389cb4cee8c09657e0d3805ad964732801c8fc1cbadbb6f01e094aa85404d852"
+            "sha256": "976e28b4bf1601049db1f34322e031104a0b469015612849b752e5282c658106"
           },
           "gallery": [
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_65203ba6ea4c42a3b12764763018cbc0~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_1e967b71d20f497794a395a6f310fcea~mv2.jpg",
               "alt": "Tomaten auf den Augen. Classic T-shirt · Street look · AI couple visualization",
-              "sha256": "66c5afe69aec2981e50a9c7ba95824ae78abb1fa06046c97466ab63cb3053614",
+              "sha256": "d294b569416984415f0d6252ba456e7695db4f0ca317eaa8cbac733e05d3524b",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_d3744409bdc0427d9bb30d8bfdb5139b~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_78a4f74d671542809eda3e336935a4cf~mv2.jpg",
               "alt": "Tomaten auf den Augen. Classic T-shirt · Studio fit · AI couple visualization",
-              "sha256": "88b52ba32e8d76088f73fb106f8575367d9b9021fbae6ee10463476a34d9dead",
+              "sha256": "98f472c7e92973bab0bbe7b6304705926c8aa1abcb37e433b2d594190a78911a",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "designDetail",
-              "image": "https://static.wixstatic.com/media/5a08a3_b5ed4c8425ec4a74ad31a0455bb9f462~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_60b61e5c9ebf4512aa9b5bc789a8b9fd~mv2.jpg",
               "alt": "Tomaten auf den Augen. Classic T-shirt · Front print detail",
-              "sha256": "ff229f4e3ce22663108172c739379ed0168b22d1225a71740ab9b5ec4fb0a17a"
+              "sha256": "3a6dab048f903c72edb6af14f67d7b9487317f598a89bd5f6496458cdb3d68a3"
             }
           ]
         }
@@ -22007,7 +22007,7 @@
     "wixProductId": "369b8212-7b43-4442-a5cf-05bc2ad8daf7",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "clubs-deyim-d6-gelato.jpg",
+    "image": "clubs-deyim-d6-v2-gelato.jpg",
     "alt": "Schwein gehabt! Classic T-shirt · Natural · Front",
     "enabled": true,
     "cardSummary": "A piglet holds a four-leaf clover. In German, having a pig can mean getting lucky.",
@@ -22016,25 +22016,25 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_7dce0ab4c4b241058d44bb31d497b614~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_1abd7b37a78040ecb88a92c54b328821~mv2.jpg",
         "alt": "Schwein gehabt! Classic T-shirt · Street look · AI couple visualization",
-        "sha256": "4bb1f9dcd236c4308b0e50213b224e7b37b680610aa6ce81fd31cf35b499d6f7",
+        "sha256": "18e4150769d0a133a048bb3b94c6ae9564a5d9697d955601162a06896615df95",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_64d5a439164a460791619450e6fafedd~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_34d74995f3274e91b71e30129bc505cc~mv2.jpg",
         "alt": "Schwein gehabt! Classic T-shirt · Studio fit · AI couple visualization",
-        "sha256": "294b34bb8f2345fdcf9c5f51aff4858db8e8c41af9a05c23af805e5dfd387d2c",
+        "sha256": "54af2dfb1a8a3601bc5f3a6df89323f6041fa1c599168e9547dfb53680434067",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "https://static.wixstatic.com/media/5a08a3_767905d712b34d6899161a0891ccad44~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_579b4aa0e5f74ab89fbc664ae2c00458~mv2.jpg",
         "alt": "Schwein gehabt! Classic T-shirt · Front print detail",
-        "sha256": "ef974635c808a6145c0f99f53edd6ea59034a1adbafa4a1d8c4a1a28229dab7c"
+        "sha256": "6b83d8c2dceb63162b2ebce5a010f7d2c714b563108cb553d2a7812dea4b5da0"
       }
     ],
     "descriptionOverride": true,
@@ -22048,32 +22048,32 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "clubs-deyim-d6-gelato.jpg",
+            "image": "clubs-deyim-d6-v2-gelato.jpg",
             "alt": "Schwein gehabt! Classic T-shirt · Natural · Front",
-            "sha256": "d683819a584b74d0821f7447cbeb4de80e5cdb0a097368a1b50e89275dd5d751"
+            "sha256": "6e191aada9219b60573d033306600ff5c3df716885ebb6fc619cef60ec8baa2a"
           },
           "gallery": [
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_7dce0ab4c4b241058d44bb31d497b614~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_1abd7b37a78040ecb88a92c54b328821~mv2.jpg",
               "alt": "Schwein gehabt! Classic T-shirt · Street look · AI couple visualization",
-              "sha256": "4bb1f9dcd236c4308b0e50213b224e7b37b680610aa6ce81fd31cf35b499d6f7",
+              "sha256": "18e4150769d0a133a048bb3b94c6ae9564a5d9697d955601162a06896615df95",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_64d5a439164a460791619450e6fafedd~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_34d74995f3274e91b71e30129bc505cc~mv2.jpg",
               "alt": "Schwein gehabt! Classic T-shirt · Studio fit · AI couple visualization",
-              "sha256": "294b34bb8f2345fdcf9c5f51aff4858db8e8c41af9a05c23af805e5dfd387d2c",
+              "sha256": "54af2dfb1a8a3601bc5f3a6df89323f6041fa1c599168e9547dfb53680434067",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "designDetail",
-              "image": "https://static.wixstatic.com/media/5a08a3_767905d712b34d6899161a0891ccad44~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_579b4aa0e5f74ab89fbc664ae2c00458~mv2.jpg",
               "alt": "Schwein gehabt! Classic T-shirt · Front print detail",
-              "sha256": "ef974635c808a6145c0f99f53edd6ea59034a1adbafa4a1d8c4a1a28229dab7c"
+              "sha256": "6b83d8c2dceb63162b2ebce5a010f7d2c714b563108cb553d2a7812dea4b5da0"
             }
           ]
         }
@@ -22171,7 +22171,7 @@
     "wixProductId": "43de0f3e-1fab-4afd-b080-dc831b706dcf",
     "group": "apparel",
     "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
-    "image": "clubs-deyim-d8-gelato.jpg",
+    "image": "clubs-deyim-d8-v2-gelato.jpg",
     "alt": "Alles in Butter. Classic T-shirt · Natural · Front",
     "enabled": true,
     "cardSummary": "A miniature Berlin in a block of butter illustrates a German way of saying everything is fine.",
@@ -22180,25 +22180,25 @@
     "gallery": [
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_fd1371423c624b018a934eeb32dcb84b~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_3d76ddb5bf294e1d8645b3ae0262286a~mv2.jpg",
         "alt": "Alles in Butter. Classic T-shirt · Street look · AI couple visualization",
-        "sha256": "2eebb2621d77d8d5edd37db84b1f53277bb54e209e7f91cf75b7158ccddab1a1",
+        "sha256": "989be5de51479dbb255e55ce2034e8096be86cea08ad584115cb0d8f002e7b1c",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "aiModelVisualization",
-        "image": "https://static.wixstatic.com/media/5a08a3_2b0efcc886f340babdd8ff32c47b36d1~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_29705cbcbde041ae852ba1893f7d1a67~mv2.jpg",
         "alt": "Alles in Butter. Classic T-shirt · Studio fit · AI couple visualization",
-        "sha256": "325a4c29df7c48b27aa3cc7eaa1ca0ac68676e134e463d66dcce3fd10afca0ea",
+        "sha256": "4039c711b7582de6850ff26d19ea0ce7e6aef388197cb9895602d20965d80fd3",
         "modelColor": "Natural",
         "modelColorDe": "Natur"
       },
       {
         "kind": "designDetail",
-        "image": "https://static.wixstatic.com/media/5a08a3_78c6638b3a004541a762b1ed781d71ca~mv2.jpg",
+        "image": "https://static.wixstatic.com/media/5a08a3_5bb7cc36d90141d585d780de812c917c~mv2.jpg",
         "alt": "Alles in Butter. Classic T-shirt · Front print detail",
-        "sha256": "a23e741ed542781693d4f2142ab8afc2495805dfd6be083abd3decc5420ecf7b"
+        "sha256": "753649fbc6d59243510ef84305811d193133f2330b80039097baef400ef5d447"
       }
     ],
     "descriptionOverride": true,
@@ -22212,32 +22212,32 @@
         "Natural": {
           "lead": {
             "kind": "garmentPreview",
-            "image": "clubs-deyim-d8-gelato.jpg",
+            "image": "clubs-deyim-d8-v2-gelato.jpg",
             "alt": "Alles in Butter. Classic T-shirt · Natural · Front",
-            "sha256": "5caedd9ba9bf7f1cf38823d8aecb3af431c3aa4b418b65788a3ac5d39727a89d"
+            "sha256": "403a9ce760dfe5d608b86d675f1c72b3d53ba5592c8b3817b8779b4c34b2dbf4"
           },
           "gallery": [
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_fd1371423c624b018a934eeb32dcb84b~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_3d76ddb5bf294e1d8645b3ae0262286a~mv2.jpg",
               "alt": "Alles in Butter. Classic T-shirt · Street look · AI couple visualization",
-              "sha256": "2eebb2621d77d8d5edd37db84b1f53277bb54e209e7f91cf75b7158ccddab1a1",
+              "sha256": "989be5de51479dbb255e55ce2034e8096be86cea08ad584115cb0d8f002e7b1c",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "aiModelVisualization",
-              "image": "https://static.wixstatic.com/media/5a08a3_2b0efcc886f340babdd8ff32c47b36d1~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_29705cbcbde041ae852ba1893f7d1a67~mv2.jpg",
               "alt": "Alles in Butter. Classic T-shirt · Studio fit · AI couple visualization",
-              "sha256": "325a4c29df7c48b27aa3cc7eaa1ca0ac68676e134e463d66dcce3fd10afca0ea",
+              "sha256": "4039c711b7582de6850ff26d19ea0ce7e6aef388197cb9895602d20965d80fd3",
               "modelColor": "Natural",
               "modelColorDe": "Natur"
             },
             {
               "kind": "designDetail",
-              "image": "https://static.wixstatic.com/media/5a08a3_78c6638b3a004541a762b1ed781d71ca~mv2.jpg",
+              "image": "https://static.wixstatic.com/media/5a08a3_5bb7cc36d90141d585d780de812c917c~mv2.jpg",
               "alt": "Alles in Butter. Classic T-shirt · Front print detail",
-              "sha256": "a23e741ed542781693d4f2142ab8afc2495805dfd6be083abd3decc5420ecf7b"
+              "sha256": "753649fbc6d59243510ef84305811d193133f2330b80039097baef400ef5d447"
             }
           ]
         }

@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // T-shirts with a corrected print (28 Dec 2026, set A): new pictures; the first match wins.
+    if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=tees8a-261228',base).href;
     // Berlin Selection 50 T-shirts and Premium Tote Bags (27 Dec 2026); the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=secim50-261227-v1',base).href;
     // 28 Dec 2026: 1928 photo check, accessible decisions and verified cart responses.
@@ -1275,13 +1277,13 @@
     "bezirk-5c-premium-black-garmentPreview.jpg",
     "bezirk-5c-premium-true-royal-garmentPreview.jpg",
     "clubs-deyim-d1-gelato.jpg",
-    "clubs-deyim-d2-gelato.jpg",
+    "clubs-deyim-d2-v2-gelato.jpg",
     "clubs-deyim-d3-gelato.jpg",
-    "clubs-deyim-d4-gelato.jpg",
+    "clubs-deyim-d4-v2-gelato.jpg",
     "clubs-deyim-d5-gelato.jpg",
-    "clubs-deyim-d6-gelato.jpg",
+    "clubs-deyim-d6-v2-gelato.jpg",
     "clubs-deyim-d7-gelato.jpg",
-    "clubs-deyim-d8-gelato.jpg",
+    "clubs-deyim-d8-v2-gelato.jpg",
     "clubs-deyim-d9-gelato.jpg",
     "clubs-deyim-k1-gelato.jpg",
     "clubs-deyim-k2-gelato.jpg",
