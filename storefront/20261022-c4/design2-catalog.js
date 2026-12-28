@@ -174,7 +174,7 @@ export const HOME_THEMES=[
     `my-line zurueckbleiben-alexanderplatz zurueckbleiben-wittenbergplatz zurueckbleiben-kleistpark
     zurueckbleiben-bitte zurueckbleiben-drei-punkte bitte-drei-punkte einsteigen-bitte weiterfahren-bitte zug-faellt-aus
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
-    nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
+    potsdamer-strasse-deco nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
     ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
@@ -219,7 +219,7 @@ export const HOME_THEMES=[
     coffee-by-the-lake-1923
     laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017
     berlin-0317-berlin-fox berlin-0317-landwehrkanal
-    berlin-canal-swans berlin-teufelssee-picnic berlin-cherry-blossom-birds
+    berlin-canal-swans berlin-teufelssee-picnic im-sumpf-night berlin-cherry-blossom-birds
     berlin-water-map berlin-lime-leaf-map
     berlin-ab-hier-zu-zweit
     one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-spree-wave record-crate-teufelsberg pool-locker-key-ring tram-turning-loop green-bridge-in-moonlight garden-shed-bookends open-air-park-cinema lakeside-wave-cinema`),

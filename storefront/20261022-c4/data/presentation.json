@@ -44508,5 +44508,51 @@
         }
       }
     }
+  },
+  {
+    "id": "dl-potsdamer-strasse-deco",
+    "name": "Potsdamer Straße Art Deco Printable",
+    "place": "Potsdamer Straße · A tram through the books",
+    "image": "potsdamer-strasse-deco-fullart.jpg",
+    "alt": "Art Deco style poster of a yellow and cream 1920s tram seen head-on, coming through a canyon of giant bookshelves, with books floating above it, golden sun rays behind, two rails leading towards the viewer and the POTSDAMER STRASSE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own imagination in an Art Deco style: no real street, tram or library ever looked like this.</p><p>Place facts: <a href=\"https://www.tagesspiegel.de/kultur/schnittstelle-des-lebens-2560486.html\">Tagesspiegel, Potsdamer Straße</a>; <a href=\"https://www.preussischer-kulturbesitz.de/meldung/artikel/2026/02/12/grundinstandsetzung-des-buecherschiffs-am-kulturforum.html\">Stiftung Preußischer Kulturbesitz, State Library</a>; <a href=\"https://www.mittendran.de/strassenbahn-potsdamer-platz\">mitteNdran, trams at Potsdamer Platz</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "potsdamer-strasse-deco-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "potsdamer-strasse-deco-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "cbbe094c-5f5d-4d35-9162-c27c11da353b"
+  },
+  {
+    "id": "dl-im-sumpf-night",
+    "name": "Im Sumpf Night Printable",
+    "place": "Berlin · In the swamp",
+    "image": "im-sumpf-night-fullart.jpg",
+    "alt": "Night poster style picture of a brown bear up to its nose in dark moonlit water, looking at the viewer, with water lilies, a green frog on a lily pad, reeds and trees at the sides, a full moon and the lit Berlin TV Tower far behind, with the IM SUMPF, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own imagination in a night poster style, not a real place and not a real story about a bear.</p><p>Place facts: <a href=\"https://de.wikipedia.org/wiki/Geschichte_Berlins\">Wikipedia (German), history of Berlin</a>; <a href=\"https://www.parlament-berlin.de/media/download/480\">Berlin House of Representatives, history of Berlin</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "im-sumpf-night-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "im-sumpf-night-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "eb59b499-8aa9-45e9-aa9a-e6ebedbeb3ee"
   }
 ]
