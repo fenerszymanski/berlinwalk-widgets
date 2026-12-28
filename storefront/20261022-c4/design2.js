@@ -3296,7 +3296,8 @@ P.bwCalmProductLayout=function(){
    rightCol.append(stepsHolder.content);
   }
   rightCol.append(accList);
-  if(realPrint){realPrint.classList.add('bw-real-print-open');rightCol.append(realPrint);}
+  // 28 Dec 2026 (Yusuf): in one column (phones, upright tablets) the photos of the print come before the order steps and the information rows. From 900 px storefront.css keeps them last.
+  if(realPrint){realPrint.classList.add('bw-real-print-open');(rightCol.querySelector(':scope > [data-bw-steps]')||accList).before(realPrint);}
   this.bwSyncDeliveryCard(at);
   if(page)this.bwFlowSync?.();
  };
