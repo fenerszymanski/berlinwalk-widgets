@@ -18,7 +18,8 @@ const W = typeof window !== 'undefined' ? window : {};
 const ENDPOINT = 'https://app.berlinwalk.com/api/traffic-count';
 const HOSTS = ['www.walkofberlin.com', 'www.berlinwalk.com'];
 export const YS_ID = '8aaf5412-7f21-42c7-acfb-85dd8417d68c';
-export const YS_MOUNTED_IDS = ['33c1b670-fadc-4bcf-a1a5-82cc14b668ea','6cf293bb-ae66-4cc0-a028-e6c08a15b325'];
+export const YS_MOUNTED_IDS = ['33c1b670-fadc-4bcf-a1a5-82cc14b668ea','6cf293bb-ae66-4cc0-a028-e6c08a15b325',
+  '7729e0cc-689f-46e9-b007-8dff80105a09','aa27c641-bd23-467d-985b-727db81903bc'];
 export const YS_DIGITAL_ID = '9b6fbecf-32e4-27dc-f3e6-9c887fe7f495';   // its digital file (26 Oct 2026); add counts land on the 1928 page path
 export const YS_PATH = '/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm';
 const STORE_PATH = '/category/all-products';
@@ -108,6 +109,8 @@ const ctaCampaign = (() => {
 })();
 const ctaActive = () => ctaCampaign && W.location.pathname?.replace(/\/+$/, '') === '/de' + YS_PATH &&
   Date.now() >= Date.parse('2026-12-26T10:56:00+01:00') && Date.now() < Date.parse('2027-01-01T00:00:00+01:00');
+// Preserve the existing German inbox experiment without assigning an arm or recording an impression.
+export function uimPosterTrialActive() { return ctaActive(); }
 let ctaArm = '', ctaPicked = false;
 function ctaCount(event) {
   if (ctaArm && ctaPicked && ctaActive()) count('cta26-' + ctaArm + '-' + event, AD_BASE + 'a_de');

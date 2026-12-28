@@ -3129,3 +3129,89 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 .ci-doors a:last-child{grid-column:1/-1}
 .ci-doors a:last-child>div{aspect-ratio:2.12}
 }
+/* 1928, address already chosen. UIM's own phone layout does not receive data-short-review. */
+:host([design2][data-bw-pdp="c"]) .ys-layout .ys-confirm[data-photo-declined] :is(.ys-addfile,.bw-flow-tax,.ys-confirm-row){display:none}
+.ys-confirm[data-photo-declined] button[data-ys-reload]{display:block;margin:6px 0 0;min-height:44px}
+@media (max-width:740px) and (max-height:665px){
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .ys-stage[data-short-review]{
+    --bw-pw:clamp(110px,calc((100svh - 386px) * .75),31svh)!important;
+    transition:none
+  }
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-confirm[data-short-review]{
+    gap:6px;padding:8px;scroll-margin-bottom:8px
+  }
+  .ys-stage[data-short-review] .ys-words-tag{bottom:0;font-size:12px}
+  .ys-confirm[data-short-review] .ys-offers{gap:4px}
+  .ys-confirm[data-short-review] .ys-offers label{min-height:44px;padding:4px 6px}
+  .ys-confirm[data-short-review] .ys-confirm-row{gap:4px 10px}
+  .ys-confirm[data-short-review] .ys-confirm-row>.primary{
+    min-height:48px;font-size:15px;line-height:1.26;padding:9px 10px
+  }
+  .ys-confirm[data-short-review] .ys-confirm-row>.ys-link{min-height:44px}
+}
+@media (max-width:740px) and (max-height:529px){
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .bw-flow .ys-stage[data-short-review]{position:relative}
+}
+/* Single screen product decision. Single-address 1928 phone flow only. */
+@media(max-width:740px) {
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .bw-flow .ys-stage{
+    --bw-pw:clamp(112px,calc((100svh - 414px) * .75),32svh)!important;
+    transition:none
+  }
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .buy-box :is(.buy-row,[data-ys-why],.bw-flow-tax,[data-ys-copy]){display:none!important}
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .ys-decision{
+    display:grid;gap:8px;min-width:0;margin:0;padding:12px 16px 2px;background:#fff;
+    font:500 15px/1.26 'Space Grotesk',sans-serif;color:var(--ink)
+  }
+  .ys-decision [hidden]{display:none!important}
+  .ys-decision .ys-decision-head,.ys-decision .ys-decision-more{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ys-decision .ys-decision-head>div:first-child{min-width:0;overflow-wrap:anywhere;display:grid;gap:1px}
+  .ys-decision [data-review-title]{font-size:18px;line-height:1.15;font-weight:700;color:var(--dark,#123d18)}
+  .ys-decision [data-review-area],.ys-decision .ys-decision-spec,.ys-decision .ys-decision-state{font-size:14px;line-height:1.3;margin:0;color:#415644}
+  :host([design2][data-bw-pdp="c"]) .bw-flow .ys-decision .ys-look{padding:0;margin:0}
+  .ys-decision .ys-look .ys-look-btn{border:1px solid currentColor;border-radius:50%;width:44px;height:44px;padding:0;display:grid;place-items:center}
+  .ys-decision .ys-look-btn span{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
+  :host([design2]) .ys-decision .ys-price-pair button[data-ys-pick-format]{display:grid;justify-items:start;justify-content:stretch;gap:0;min-height:52px;padding:6px 12px;font-size:15px;line-height:1.16}
+  :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .ys-decision .ys-confirm:not([hidden]){
+    display:grid;border:0;padding:2px 0 0;background:transparent;margin:0;gap:8px;grid-template-columns:minmax(0,1fr)
+  }
+  :host([design2]) .ys-layout[data-review-one] .ys-decision .ys-confirm .ys-inline-question{
+    display:block;font:700 16px/1.25 'Space Grotesk',sans-serif;color:#123d18;margin:0
+  }
+  .ys-decision .ys-confirm:not([data-expanded-offer]) :is(.ys-offers,.ys-addfile),.ys-decision .ys-offers>b{display:none!important}
+  .ys-decision .ys-confirm [data-ys-offers]{order:4}
+  .ys-decision .ys-confirm-row:not([hidden]){display:grid;grid-template-columns:auto auto;align-items:center;justify-content:stretch;gap:0 10px}
+  :host([design2][data-bw-pdp="c"]) .ys-layout[data-review-one] .ys-decision [data-ys-yes]{
+    grid-column:1/-1;width:100%;margin:0;min-height:48px;color:#123d18;background:#ffe600;font-size:16px;line-height:1.22;border-radius:999px;border:0;padding:10px 8px
+  }
+  :host([design2]) .ys-decision .ys-link,.ys-review-return{background:none;color:#123d18;border:0;padding:4px 2px;min-height:44px;font:600 14px/1.2 'Space Grotesk',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .ys-decision .ys-confirm .bw-flow-tax{text-align:center}
+  .ys-decision .ys-decision-more{border-top:1px solid var(--line);margin-top:0}
+  .ys-review-return{display:block;margin:4px auto}
+  .ys-decision button:focus-visible,.ys-review-return:focus-visible{outline:2px solid #1b5e20;outline-offset:2px}
+}
+@media(max-height:665px) and (max-width:740px){
+ :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .bw-flow .ys-decision{padding:6px 12px 0;gap:5px}
+ .ys-decision [data-review-title]{font-size:16px}
+ .ys-decision .ys-decision-spec,.ys-decision [data-review-area]{font-size:13px}
+ :host([design2]) .ys-decision .ys-price-pair button[data-ys-pick-format]{min-height:46px;padding:4px 8px;font-size:14px}
+}
+@media(max-height:529px) and (max-width:740px){
+ :host([design2][data-bw-pdp="c"][data-bw-flow]) .ys-layout[data-review-one] .bw-flow .ys-stage{position:relative}
+}
+@media(max-width:740px){
+ :host([design2][data-bw-pdp="c"]) .ys-layout[data-review-one] .ys-decision .ys-look-btn{width:44px;min-width:44px;height:44px;padding:0;gap:0}
+ :host([design2][data-bw-pdp="c"]) .ys-layout[data-review-one]:not([data-review-mail-open]) .bw-flow .ys-mail{display:none!important}
+ .ys-layout[data-review-one] .ys-decision [data-review-change]{justify-self:start}
+ .ys-layout[data-review-one] .ys-decision [data-ys-reload]{min-height:44px}
+ .ys-layout[data-review-one] .ys-decision .ys-confirm[data-expanded-offer] [data-ys-offers]{order:0}
+ :host([design2][data-bw-pdp="c"]) .ys-layout[data-review-one] .ys-sheet:not(.ys-sample) .ys-words-tag{display:none}
+}
+
+@media(max-width:740px){
+ .ys-layout[data-review-one][data-photo-warning] .ys-sheet .ys-status,
+ .ys-layout[data-review-one] .ys-decision[data-mounted] .ys-price-pair{display:none!important}
+ .ys-decision[data-mounted] .ys-decision-spec{padding:10px;border:2px solid #123d18;border-radius:10px;background:#edf5e6;color:#123d18;font-weight:600}
+ .ys-decision .ys-confirm-row[data-no-email] [data-ys-no]{grid-column:1/-1}
+ .ys-decision [data-review-cart]:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:#123d18;font-weight:700}
+}

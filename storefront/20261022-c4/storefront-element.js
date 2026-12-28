@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 28 Dec 2026: 1928 photo check, accessible decisions and verified cart responses.
+    if(['storefront.css','street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys2812r1',base).href;
     // 17 hoodies of T-shirt designs and the links between T-shirts and hoodies (28 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies7-261228',base).href;
     // Digital sections, catalogue filters and current recording lengths.
@@ -697,6 +699,7 @@
       if(!this.node){
         const n=this.node=document.createElement('input');n.type='search';n.tabIndex=-1;n.maxLength=80;n.setAttribute('aria-label',q.getAttribute('aria-label')||q.labels?.[0]?.textContent||q.placeholder||'');
         for(const [k,v] of [['data-bw-ys-keep',''],['autocomplete','off'],['autocorrect','off'],['autocapitalize','words'],['spellcheck','false'],['enterkeyhint','search']])n.setAttribute(k,v);
+        for(const type of ['input','focusout'])n.addEventListener(type,ysConsentFocus);
         n.addEventListener('input',()=>{ysTyped.value=n.value;const root=document.querySelector('bw-storefront')?.shadowRoot,own=root?.querySelector('.surface:not([hidden]) [data-ys="q"]'),box=own||root?.querySelector('.skeleton [data-yb-q]');if(box&&box.value!==n.value){box.value=n.value;if(own)own.dispatchEvent(new Event('input',{bubbles:true}));}});
         n.addEventListener('blur',()=>setTimeout(()=>{if(this.want&&!this.held()&&document.hasFocus()&&!this.ours())this.left();},0));   // the visitor closed the keyboard, tapped elsewhere or got the cookie window
         const room=this.room=document.createElement('div');room.setAttribute('aria-hidden','true');room.style.cssText=`position:absolute;left:0;top:0;width:1px;height:${document.documentElement.scrollHeight}px;visibility:hidden;pointer-events:none;z-index:-1`;
@@ -706,16 +709,103 @@
       this.watch(root);
     },
     watch(root) {if(!this.want||!root)return;this.watcher?.disconnect();(this.watcher=new MutationObserver(()=>{if(root.host?.hidden)this.stop();else this.take();})).observe(root,{childList:true,subtree:true});},
-    take() {if(!this.want||!this.node||this.held()||!this.lost())return;this.node.value=ysTyped.value;this.node.focus({preventScroll:true});try{this.node.setSelectionRange(this.node.value.length,this.node.value.length);}catch{}this.settle(this.node);},
+    take() {if(!this.want||!this.node||this.held()||!this.lost())return;this.node.value=ysTyped.value;this.node.focus({preventScroll:true});ysRestoreCaret(this.node);this.settle(this.node);},
     give(q) {
       if(!this.lost()&&!this.held()&&!this.ours())return;   // never out of the cookie window or another field
       if(this.held()&&q.value!==this.node.value){q.value=this.node.value;q.dispatchEvent(new Event('input',{bubbles:true}));}
-      q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length);}catch{}
+      if (this.want && this.node && ysUserInput.has(this.node) && q.value === ysTyped.value) ysUserInput.add(q);
+      q.focus({preventScroll:true});ysRestoreCaret(q);
       if(this.want)this.settle(q);
     },
     left() {const host=document.querySelector('bw-storefront');if(host){host.ysFocusUntil=0;if(host.ysTypedCarry)host.ysTypedCarry.focus=false;}this.stop();},   // the visitor went elsewhere: the cursor is not pulled back
     stop() {this.want=false;ysTyped.focus=false;clearTimeout(this.timer);clearTimeout(this.busy);this.busy=0;removeEventListener('scroll',this.seen);this.watcher?.disconnect();this.watcher=null;if(this.native&&HTMLElement.prototype.focus===this.own)HTMLElement.prototype.focus=this.native;this.native=this.own=null;const n=this.node,room=this.room;this.node=this.room=null;n?.remove();room?.remove();}
   };
+  // Only resume typing interrupted by the blocking cookie dialog. The UIM strip
+  // never takes the focus and the consent controls own all decisions.
+  const ysUserInput = new WeakSet();
+  let ysConsentCaret = null;
+  function ysRestoreCaret(q) {
+    const pos = ysConsentCaret;
+    try {
+      if (pos && q.value.length === pos.length) q.setSelectionRange(pos.start,pos.end,pos.direction);
+      else q.setSelectionRange(q.value.length,q.value.length);
+    } catch {}
+  }
+  // A delayed cart response can replace the finished form, too. Use the
+  // existing eight-second handover only while a visitor is actually typing.
+  function ysRejoinTyping(host,input) {
+    const until = Date.now()+8000;
+    host.ysTypedCarry = {value:input.value,focus:true,until};
+    host.ysFocusUntil = until;
+    ysTyped.value = input.value;
+    ysKeep.start(input,host.shadowRoot);
+    clearTimeout(ysKeep.timer);
+    ysKeep.timer = setTimeout(()=>ysKeep.stop(),8000);
+    ysUserInput.add(ysKeep.node);
+  }
+  function ysConsentFocus(event) {
+    const q = event.target;
+    if (!q.value || !['input','focusout'].includes(event.type)) return;
+    if (location.pathname.replace(/^\/de\//,'/').replace(/\/$/,'') !== new URL(YS_MULTI_PAGE).pathname || /[?&]homes=[23]/.test(location.search)) return;
+    if (event.type === 'input' && event.isTrusted) {
+      const root = q.getRootNode(), host = root.host;
+      if (!ysKeep.want && root.activeElement === q && q.matches('.surface [data-ys="q"]') &&
+          host?.ysInitialFormUntil > Date.now() && !host.ys?.lat && !(host.ys?.homesCount > 1)) ysRejoinTyping(host,q);
+      ysUserInput.add(q);
+      if (ysKeep.want && ysKeep.node) ysUserInput.add(ysKeep.node);
+    }
+    if (event.type !== 'focusout' || !ysUserInput.has(q)) return;
+    const modal = document.getElementById('bw-consent-banner');
+    if (modal?.dataset.bwMode !== 'modal' || !modal.contains(event.relatedTarget)) return;
+    const value = q.value, url = location.href;
+    const pos = {start:q.selectionStart,end:q.selectionEnd,direction:q.selectionDirection,length:value.length};
+    ysKeep.left();
+    const life = new AbortController(), options = {capture:true,signal:life.signal};
+    let timer, deadline, resumed = false;
+    const cancel = () => {
+      clearInterval(timer); clearTimeout(deadline); life.abort();
+      if (ysConsentCaret === pos) ysConsentCaret = null;
+    };
+    const away = e => {
+      const first = e.composedPath()[0];
+      if (!resumed && e.target.closest?.('#bw-consent-banner,#usercentrics-cmp-ui')) return;
+      if (e.type === 'focusin' && (first.id === 'SCROLL_TO_TOP' || resumed && first.matches?.('[data-yb-q],[data-bw-ys-keep],[data-ys="q"]'))) return;
+      cancel();
+    };
+    const resume = () => {
+      if (life.signal.aborted || resumed) return;
+      if (location.href !== url || document.hidden || !document.hasFocus()) return cancel();
+      // Settings hides the card. Only removal after a decision allows a return.
+      if (document.getElementById('bw-consent-banner')) return;
+      try { if (window.UC_UI?.isConsentRequired?.() !== false) return; } catch { return cancel(); }
+      if (!ysKeep.lost()) return;
+      const blocking = node => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden';
+      if ([...document.querySelectorAll('[aria-modal="true"],dialog[open]')].some(blocking)) return cancel();
+      const host = document.querySelector('bw-storefront');
+      if (host?.ys?.lat || host?.ys?.homesCount > 1) return cancel();
+      const root = host?.shadowRoot;
+      const input = root && [...root.querySelectorAll('.surface [data-ys="q"],.skeleton [data-yb-q]')].find(el => el.getClientRects().length && !el.disabled);
+      if (!input) return;
+      if (input.value !== value || input.readOnly || !blocking(input) || input.closest('[inert]')) return cancel();
+      resumed = true; clearInterval(timer); clearTimeout(deadline);
+      // A late Wix rebuild may still replace the field. Keep the range only
+      // until the very next user action and never write text into another field.
+      ysConsentCaret = pos;
+      deadline = setTimeout(cancel,8000);
+      ysKeep.give(input);
+      if (root.activeElement !== input) return cancel();
+      if (input.matches('[data-ys="q"]')) ysRejoinTyping(host,input);
+    };
+    for (const type of ['focusin','pointerdown','keydown','input']) document.addEventListener(type,away,options);
+    for (const type of ['pagehide','popstate','hashchange']) window.addEventListener(type,cancel,options);
+    document.addEventListener('visibilitychange',cancel,options);
+    // Browser activation is still present on the same click. The interval
+    // also handles an async decision, a settings panel or a mid-swap click.
+    document.addEventListener('click',resume,{signal:life.signal});
+    timer = setInterval(resume,150);
+    deadline = setTimeout(cancel,90000);
+  }
+
   let pendingTree = null;
   // The last known cart of this browser (30 Nov 2026, audit CN-1, CN-2): how many lines in which group, written to this tab's session storage whenever the cart is known (functional storage, gone when the tab closes), read by the loading view, removed when checkout starts. No names, prices or addresses. A cart that is unknown (first visit, new tab, cleared storage, older than 12 hours) gets a neutral box instead of a guess.
   const CART_MEMORY_KEY = 'bw-cart-last-v1', CART_MEMORY_MAX_AGE = 12 * 3600 * 1000, CART_GROUP_LABELS = ['Shipped to you', 'Download', 'Sent by email', 'Delivery type to confirm'];
@@ -774,6 +864,72 @@
     if(d>0){const ok=fits(sub,d);return ok?{...ok,label,amount:quote.discount,subtotal:quote.subtotal}:null;}
     if(cp>0&&cs!==null&&Math.abs(cs-(sub+cp))<=1){const ok=fits(cs,cp);return ok?{...ok,label,amount:quote.coupon.amount,subtotal:cartSubtotal}:null;}
     return null;};
+  // projectCart() returns Size / Paper / Frame AND personal fields as title-value pairs.
+  // Read the original basket before dispatch. receive() replaces it before request() resolves.
+  // Keep the expected fields in memory only until the response. No customer fields in events.
+  function ysCartProof(before, payload, euros) {
+    const expected = new Map(Object.entries({...payload.choices, ...payload.customTextFields}));
+    const cents = money => {
+      const raw = money?.amount;
+      if (typeof raw !== 'string' || !/^\d+(?:\.\d{1,2}0*)?$/.test(raw)) return null;
+      const n = Math.round(Number(raw) * 100);
+      return Number.isSafeInteger(n) ? n : null;
+    };
+    const read = cart => {
+      if (!Array.isArray(cart?.lines)) return null;
+      let total = 0, product = 0, matching = 0, incomplete = false;
+      const rows = [], ids = new Set();
+      for (const line of cart.lines) {
+        if (!Number.isSafeInteger(line?.quantity) || line.quantity < 1) return null;
+        if (line.lineItemId) {
+          if (ids.has(line.lineItemId)) return null;
+          ids.add(line.lineItemId);
+        }
+        total += line.quantity;
+        if (line.productId !== payload.productId) continue;
+        product += line.quantity;
+        if (!Array.isArray(line.customText)) { incomplete = true; continue; }
+        const fields = new Map();
+        for (const field of line.customText) {
+          if (typeof field?.title !== 'string' || typeof field.value !== 'string' || fields.has(field.title)) return null;
+          fields.set(field.title, field.value);
+        }
+        if ([...expected.keys()].some(key => !fields.has(key))) { incomplete = true; continue; }
+        if (fields.size !== expected.size || [...expected].some(([key,value]) => fields.get(key) !== value)) continue;
+        matching += line.quantity;
+        rows.push({id:line.lineItemId, quantity:line.quantity, unit:cents(line.unitPrice), sum:cents(line.lineTotal),
+          malformed:(line.unitPrice != null && cents(line.unitPrice) == null) || (line.lineTotal != null && cents(line.lineTotal) == null)});
+      }
+      if (cart.count != null && cart.count !== total) return null;
+      return {total, product, matching, rows, incomplete};
+    };
+    const previous = read(before);
+    const price = Number.isFinite(euros) && euros > 0 ? Math.round(euros * 100) : null;
+    return answer => {
+      if (!previous || answer?.ok !== true || answer.uncertain || answer.refreshRequired || answer.retryAllowed === false ||
+          (answer.mutationStatus && answer.mutationStatus !== 'APPLIED')) return 'unverified';
+      const cart = answer.cart, added = read(cart);
+      if (!added) return 'unverified';
+      if (added.product - previous.product !== payload.quantity) return 'mismatch';
+      if (previous.incomplete || added.incomplete) return 'unverified';
+      if (added.matching - previous.matching !== payload.quantity) return 'mismatch';
+      if (added.total - previous.total !== payload.quantity || !cart.currency || !price) return 'unverified';
+      if (cart.currency !== 'EUR') return 'mismatch';
+      for (const row of added.rows) {
+        if (row.id && previous.rows.some(old => old.id === row.id && old.quantity === row.quantity)) continue;
+        if (row.malformed || (row.unit == null && row.sum == null)) return 'unverified';
+        // Compare projected merchandise prices only. Multi-print coupons and shipping
+        // are quoted separately. A reduced line total may accompany a matching unit.
+        const full = price * row.quantity;
+        if (row.sum != null && row.sum > full) return 'mismatch';
+        if (row.unit === price && (row.sum == null || row.sum > 0)) continue;
+        if (row.sum === full && (row.unit == null || row.unit >= price)) continue;
+        if (row.unit > price && row.sum == null) return 'mismatch';
+        return 'unverified';
+      }
+      return 'confirmed';
+    };
+  }
   const ysMultiProgress = n => n<=1?'Add one more print and save 10% on both.':n===2?'You save 10% now. A third print makes it 15%.':'You save 15% on all of them.';
   // Street name for "In your cart": the print title only (never the typed address, house number or the customer's own words).
   const YS_SMALL_WORDS = new Set(['der','des','die','dem','den','am','an','im','in','zum','zur','und','von','vom','bei','unter','auf']);
@@ -1658,7 +1814,10 @@
       return button?.dataset.product===this.context.productId;
     }
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
-    disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
+    disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);
+      if (this.ysApi1928?.previewJob && this.ys1928State) this.ys1928State.previewRestoreNotice = true;
+      this.ysApi1928?.previewOff?.(); this.ysApi1928?.cancelPreview?.();
+      watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
     attributeChangedCallback(name, oldValue, value) {
       if(oldValue===value)return;
       if(name==='shop-context') {const next=soonContext(json(value)||{});if(next.path!==this.context.path){if(this.context.path){this.quantity=1;this.view='poster';this.earlyAdd=null;this.earlyOpen=[];this.sizeWarningProduct=null;}this.readySent=false;this.revealed=false;this.quote=null;this.quoteRevision++;this.ysEntryProductId='';this.configuredFailure=false;this.previewPriceHeights=new Map();}this.context=next;this.syncConfiguredGuard();this.applyContextCategory();this.ensureYs1979().then(()=>{if(this.isConnected&&this.ysMod1979&&this.ysIs1979())this.render();},()=>this.fail('YS1979_UNAVAILABLE'));this.render();this.signalReady();}
@@ -1885,6 +2044,8 @@
         // answers onto this element as attributes and only the LAST value of an attribute in one batch arrives, so the instant answer to a late copy of 'get' wiped out
         // the page code's one render-state answer (lab, iPhone 13 WebKit: 5 of 10 loads of the 1979 DE page ended BRIDGE_TIMEOUT render-ack). The page code is
         // listening by then (render-ready goes out only after its catalogue arrived), so a copy in that window can only cause such a duplicate; later steps still run.
+        // A 1928 confirmation allows exactly one dispatch per item, including the optional file.
+        if (op === 'add' && this.ysSingleAdds?.has(fields)) return;
         for(const wait of BRIDGE_RESEND_MS)setTimeout(()=>{if(this.pending.has(id)&&!(this.readySent&&!this.revealed&&!this.hidden))send();},wait);
       });
     }
@@ -1911,7 +2072,9 @@
       const cartSame=!response.cart||this.cart?.signature===response.cart.signature,shownBefore=`${this.error}|${this.uncertain}`;
       if(response.cart) {
         if(this.cart?.signature!==response.cart.signature){this.quote=null;this.quoteRevision++;}
-        this.cart=response.cart;this.uncertain=false;if(this.error==='UPDATE_NOT_CONFIRMED')this.error='';this.rememberCart();
+        this.cart=response.cart;
+        if (!this.ysReviewCart) { this.uncertain=false;if(this.error==='UPDATE_NOT_CONFIRMED')this.error=''; }
+        this.rememberCart();
       }
       const pending=this.pending.get(response.id);
       const uncertainMutation=response.uncertain===true||response.refreshRequired===true||response.retryAllowed===false||['APPLIED_CART_UNREADABLE','UNKNOWN'].includes(response.mutationStatus)||(pending&&['add','update','remove','checkout'].includes(pending.op)&&response.ok===false&&response.error==='INVALID_CART_RESPONSE');
@@ -2819,7 +2982,10 @@
       const host=this.shadowRoot.querySelector('[data-ys-host]');if(!host||!this.ysMod)return;
       this.ys=this.ys||{};if(this.ysEntryProductId!==this.context.productId){this.ysEntryProductId=this.context.productId;this.ys.format=this.productAlias()?.format||'poster';this.ysApplyPreset();}const p1979=this.ysIs1979();this.ysApi=this.ysApi||{sample:this.productMedia(p1979?'ys1979-sample.jpg':this.campaignGerman()?'ys-sample-de.jpg':'ys-sample.jpg'),busy:()=>this.busy||this.uncertain,track:step=>{try{if(p1979)this.funnel?.ysStep(step,YS1979);else{this.funnel?.ysStep(step);}}catch(e){}}};
       this.ysApi.addressListEnabled=!p1979;
+      this.ysApi.reviewError = () => this.ysReviewCart ? 'verify' : this.error && !this.busy ? 'retry' : '';
+      this.ysApi.cartPage = () => cartPageUrl(this.campaignGerman());
       this.ysApi.posterTrial=!p1979?this.funnel?.uimPosterArm:null;
+      this.ysApi.keepPosterTrial = !p1979 && this.funnel?.uimPosterTrialActive?.() === true;
       this.ysApi.sw=YS_SW;this.ysApi.searchCount=YS_COUNT;this.ysApi.plain1928=!p1979&&!this.productAlias()&&!(Number(this.ys?.homesCount)>1);   // 29 Nov 2026 switches; plain1928 = the plain single-home 1928 page (desktop era panel)
       this.ysSwitches();
       if(!p1979)this.ysWallBoardsSwitch();
@@ -2842,6 +3008,15 @@
       this.ysApi.copyOk=()=>!this.bfActive()&&this.cart?.coupon?.kind!=='other'&&this.ysMultiCount()===0;   // "one more copy" row (19 Dec 2026): the saving is paused in a sale window and not given next to another code; with another 1928/1979/house/tree item in the cart two more would be the 15 % tier, so the row's 10 % amount (and the button, 20 Dec) would not match the cart (1979 too since 20 Dec)
       this.ysApi.price1928=p1979?this.ys1928MinPrice():null;
       if(p1979)this.ysApi.refreshBuyBar=this.onCartViewport;
+      if (!p1979 && (this.ysApi.queuedPreview || this.ys.previewSuperseded) && !this.busy) {
+        // A second mail link is a new form, not a variation of the visitor's old order.
+        // Discard the previous personal line, offers, selected size, and early search handoff.
+        this.ys = {format:'poster', previewRestoreNotice: !this.ysApi.queuedPreview};
+        this.ysTypedCarry = null; this.ysFocusUntil = 0;
+        ysKeep.stop();
+        if (ysTyped.path === location.pathname) Object.assign(ysTyped, {path:'', value:'', focus:false});
+        if (ysTyped.example?.path === location.pathname) ysTyped.example = null;
+      }
       this.ysApplySpotLink();
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
       this.ysTakeTyped(host);
@@ -3444,6 +3619,7 @@
     // The 1979 module is normally fetched once the page context names the 1979 print (after Wix's start); its loading view needs it at once, so the address alone is enough here.
     ysEarly1979() {try{const route=this.skeletonRoute();return !this.revealed&&!this.hidden&&route.productId===YS1979.posterId&&!!this.ysEarlyKind(route);}catch{return false;}}
     ysEarlyTyping(event) {
+      if(event.target.matches?.('[data-yb-q],.surface [data-ys="q"]'))ysConsentFocus(event);
       if(ysKeep.want&&event.target.matches?.('.surface [data-ys="q"]')){   // the page's own box, in the first seconds after it took over
         const q=event.target;
         if(event.type==='input'){ysTyped.value=q.value;if(this.ysTypedCarry)this.ysTypedCarry.value=q.value;}
@@ -3470,6 +3646,7 @@
       put();if(ysTyped.focus)for(const ms of [60,250,700,1500])setTimeout(put,ms);   // the new copy of the element can stay hidden for a moment, and a hidden box takes no cursor
     }
     ysTakeTyped(host) {
+      if (!this.ysInitialFormUntil && this.revealed) this.ysInitialFormUntil = Date.now()+8000;
       if(!this.revealed||this.ys?.lat)return;
       if(ysTyped.path===location.pathname&&(ysTyped.value||ysTyped.focus)){this.ysTypedCarry={value:ysTyped.value,focus:ysTyped.focus,until:Date.now()+8000};ysTyped.path='';if(!ysKeep.want)ysTyped.value='';ysTyped.focus=false;}
       const carry=this.ysTypedCarry;if(!carry||Date.now()>carry.until)return;   // the page can be drawn again while Wix data arrives: the search starts again in the new box, unless the visitor has changed the text
@@ -3983,10 +4160,10 @@
       if(!root||root.hidden)return;
       let cover=false;
       // Ad visitors (25 Dec 2026): on a desktop too it leaves the add button and the question before the cart free, where it lay on "Das Bild ist leer".
-      const phone=matchMedia('(max-width:740px)').matches,wide=!phone&&this.shadowRoot.querySelector('.surface .ys-layout[data-ys-adv]');
+      const phone=matchMedia('(max-width:740px)').matches,wide=!phone&&this.shadowRoot.querySelector('.surface .ys-layout:is([data-ys-adv],[data-ys-lean])');
       if(root.dataset.panelOpen!=='true'&&(phone||wide)){
         const zone=(root.querySelector('[data-da-open]:not([hidden])')||root).getBoundingClientRect();
-        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll(wide?'.surface .ys-layout[data-ys-adv] [data-bw-da-keep-clear]':'.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t,.ys-layout :is(select,input:not([type=hidden]),textarea,button,summary),.rw-reviews form :is(select,input:not([type=hidden]),textarea,button)')){
+        if(zone.height>0)for(const el of this.shadowRoot.querySelectorAll(wide?'.surface .ys-layout:is([data-ys-adv],[data-ys-lean]) [data-bw-da-keep-clear]':'.bt-page.bt-matched .bt-art,.bt-page.bt-matched #bt-name,.bt-page.bt-matched [data-bt-gift-form] [type=submit],.ys-sheet,.homes-sheet,[data-ys-quickadd],[data-bw-da-keep-clear],.ys-layout .ys-mail,.ys-layout .ys-search,.ys-layout .ys-count-t,.ys-layout :is(select,input:not([type=hidden]),textarea,button,summary),.rw-reviews form :is(select,input:not([type=hidden]),textarea,button)')){
           const box=el.getBoundingClientRect();
           if(box.height>0&&box.bottom>zone.top-6&&box.top<zone.bottom+6&&box.right>zone.left&&box.left<zone.right){cover=true;break;}
         }
@@ -4113,6 +4290,8 @@
         if(this.busy||this.uncertain||this.cartRedirect||!real.matches('[data-action="poster-add"],[data-action="add"],[data-action="ys-add"],[data-action="early-add"]'))return null;
         let choice=size&&!size.value&&!size.disabled?size:null;
         if(real.disabled&&real.hasAttribute('data-ys-add')){
+          if(this.ysMod === this.ysMod1928 && this.ys?.lat && this.ys.reviewPhase &&
+             (this.ys.reviewPhase !== 'ready' || this.ys.blank))return null;
           const fields=box.querySelector('[data-ys="fields"]:not([hidden])')||this.shadowRoot.querySelector('.surface .bw-flow [data-ys="fields"]:not([hidden])');
           choice=[...(fields?.querySelectorAll('[data-ys="title"],[data-ys="area"]')||[])].find(field=>!field.value.trim())
             ||this.shadowRoot.querySelector('.ys-search-slot [data-ys="q"]');
@@ -4199,7 +4378,11 @@
       target.box.style.scrollMarginTop='90px';target.box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
       target.choice.focus({preventScroll:true});
     }
-    errorMessage() {if(this.uncertain)return 'The cart update could not be confirmed. Refresh the cart and check it before trying again.';return ({BF_COUPON_CONFLICT:'Black Friday prices cannot be combined with a code. Remove the code from your cart, then check delivery again.',CART_UNAVAILABLE:'The cart could not be read. You can still open the original cart.',INVALID_DESTINATION:'Enter a valid destination.',NO_SHIPPING_AVAILABLE:'No delivery method is available for this address.',CART_CHANGED:'Your cart changed. Check delivery again.',BRIDGE_DISABLED:'The shop is temporarily unavailable.'})[this.error]||'This action could not be completed. Check your cart or try again.';}
+    errorMessage() {
+      if (this.ysReviewCart) return this.campaignGerman?.()
+        ? 'Bitte lade den Warenkorb neu und prüfe Artikel, Anzahl und Preis, bevor du fortfährst.'
+        : 'Please refresh your cart and check the items, quantities and prices before continuing.';
+      if(this.uncertain)return 'The cart update could not be confirmed. Refresh the cart and check it before trying again.';return ({BF_COUPON_CONFLICT:'Black Friday prices cannot be combined with a code. Remove the code from your cart, then check delivery again.',CART_UNAVAILABLE:'The cart could not be read. You can still open the original cart.',INVALID_DESTINATION:'Enter a valid destination.',NO_SHIPPING_AVAILABLE:'No delivery method is available for this address.',CART_CHANGED:'Your cart changed. Check delivery again.',BRIDGE_DISABLED:'The shop is temporarily unavailable.'})[this.error]||'This action could not be completed. Check your cart or try again.';}
     // Any address edit clears the visible quote, total and delivery choice at once and bumps quoteRevision, so a late quote response for the old address is discarded in receive().
     input(event) {const field=event.target;if(!field.closest?.('[data-address-form]')||!field.name)return;this.destination[field.name]=field.value;
       // 22 Nov 2026 (shipped carts), 24 Nov 2026 (downloads too): with an optional postal code, one typed for another country must not block the new country.
@@ -4355,9 +4538,77 @@
       if(this.uncertain&&action!=='refresh'){this.error='UPDATE_NOT_CONFIRMED';this.render();return;}
       this.busy=true;this.error='';this.render();
       try {
-        if(action==='refresh')await this.request('get');
+        if(action==='refresh'){
+          const fresh=await this.request('get');
+          if (this.ysReviewCart) {
+            if (!fresh?.ok || !Array.isArray(fresh.cart?.lines) || fresh.uncertain || fresh.refreshRequired || fresh.retryAllowed === false) throw Error('UPDATE_NOT_CONFIRMED');
+            this.ysReviewCart=this.uncertain=false;
+            this.error='';
+          }
+        }
         if(action==='gift-add'){const offer=this.gift?.giftGateOpen()?this.giftOffersAll().find(item=>item.kind===button.dataset.giftKind):null;if(!offer)throw Error('CART_ITEMS_UNAVAILABLE');await this.request('add',{productId:offer.id,quantity:1});this.measure('added',{wixProductId:offer.id,name:offer.info.name,priceCents:Math.round(offer.price*100),currency:offer.row.currency},1);this.lastAddedId=offer.id;this.notice='Added to your cart';this.render();this.afterYsAdd(true);}
-        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys,this.ysWallIds()),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';await this.request('add',digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:copies,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)});this.lastAddedId=id;let fileFailed=false;if(fileId){try{await this.request('add',{productId:fileId,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)});}catch(error){fileFailed=true;}}try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(this.ysApi.digitalPrice*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(this.ysApi.variantPrice(this.ys)*100)},copies);this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';if(this.ys)this.ys.copyIntent=null;this.render();this.afterYsAdd(false,intent);}
+        if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys,this.ysWallIds()),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';
+          const reviewLayout = this.ys?.example ? '' : this.ysApi?.reviewLayout;
+          const reportAdd = step => {
+            try { if(this.ysMod === this.ysMod1928 && !(Number(this.ys?.homesCount)>1))this.ysApi?.track?.(step); } catch {}
+          };
+          const payload = digital?{productId:id,quantity:1,customTextFields:this.ysMod.buildCustomText(this.ys)}:{productId:id,quantity:copies,customTextFields:this.ysMod.buildCustomText(this.ys),choices:this.ysMod.ysChoices(this.ys)};
+          const single = !!this.ysMod1928 && this.ysMod === this.ysMod1928 && !(Number(this.ys?.homesCount)>1);
+          const unit = digital ? this.ysApi.digitalPrice : this.ysApi.variantPrice(this.ys);
+          const check = single && ysCartProof(this.cart, payload, unit);
+          const filePrice = this.ysApi.digitalPrice;
+          let answer, review = false, fileFailed = false;
+          if (single) (this.ysSingleAdds ??= new WeakSet()).add(payload);
+          reportAdd('add-start');
+          try { answer = await this.request('add',payload); }
+          catch (error) {
+            const unknown = this.uncertain || error?.message === 'UPDATE_NOT_CONFIRMED' || error?.message === 'BRIDGE_DISCONNECTED';
+            reportAdd(unknown ? 'add-uncertain' : 'add-rejected');
+            if (single && unknown) this.ysReviewCart = this.uncertain = true;
+            if(this.ysMod === this.ysMod1928 && this.ys) this.ys.seen=false;
+            throw error;
+          }
+          if (single) {
+            const result = check(answer);
+            reportAdd('cart-' + result);
+            if (result === 'confirmed' && (reviewLayout === 'one' || reviewLayout === 'two')) {
+              reportAdd('review-' + reviewLayout + '-confirmed');
+            }
+            review = result !== 'confirmed';
+          }
+          if (fileId && !review) {
+            const file = {productId:fileId,quantity:1,customTextFields:{...payload.customTextFields}};
+            if (single) this.ysSingleAdds.add(file);
+            const verifyFile = single && ysCartProof(answer.cart, file, filePrice);
+            try {
+              const reply = await this.request('add',file);
+              if (single) {
+                const result = verifyFile(reply);
+                reportAdd('file-' + result);
+                review = result !== 'confirmed';
+              }
+            } catch (error) {
+              fileFailed = true;
+              if (single && (this.uncertain || ['UPDATE_NOT_CONFIRMED','BRIDGE_DISCONNECTED'].includes(error?.message))) {
+                review = true;
+                reportAdd('file-unverified');
+              }
+            }
+          }
+          if (fileId && (fileFailed || review)) reportAdd('file-incomplete');
+          // Preserve the historic add event (bridge acceptance). Only the separate
+          // cart-confirmed event certifies the returned item, fields, count and price.
+          const ysp=this.model.products.find(p=>p.wixProductId===this.ysMod.YS_PRODUCT_ID);
+          this.measure('added',digital?{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':this.ysIs1979?.()?'Your West Berlin Street in 1979, Digital File':this.ysIsHouse?.()?'What These Walls Have Seen, Digital File':'Your Berlin Street in 1928, Digital File',priceCents:Math.round(unit*100),currency:'EUR'}:{...ysp,wixProductId:id,name:Number(this.ys.homesCount)>1?'Your Berlin Homes in 1928':ysp.name,priceCents:Math.round(unit*100)},copies);
+          if (review) {
+            this.ysReviewCart = this.uncertain = true;
+            this.notice = '';
+            this.ys.seen = false;
+            this.ys.copyIntent = null;
+            throw Error('UPDATE_NOT_CONFIRMED');
+          }
+          this.lastAddedId=id;
+          try{sessionStorage.setItem('bwYsLastChoice',JSON.stringify({f:this.ys.format||'poster',size:this.ysMod.ysSize(this.ys),paper:this.ysMod.ysPaper(this.ys).name,lang:this.campaignGerman()?'de':'en',at:Date.now()}));}catch(e){}this.notice=fileFailed?'Added to your cart. The digital file did not go in; you can add it from its own page.':'Added to your cart';if(this.ys)this.ys.copyIntent=null;this.render();this.afterYsAdd(false,intent);}
 
         if(action==='poster-add'){
           const product=this.model.products.find(p=>p.wixProductId===button.dataset.product);

@@ -1,7 +1,7 @@
 import {HOMES_CONFIG,encodeHomes,decodeHomes} from './homes-encoding.js';
 import {mountHomes,countChoice,isHomes,homesReady} from './homes-configurator.js?v=ys-ad-20261224-v6';
 import {loadAerialPhoto,loadAerialImage,boxFromWmsUrl} from './aerial-source.js';
-import {findHouse, houseNote, outsideBerlin, renamed, spaced, withFallback} from './address-register.js?v=ys-ad-20261224-v6';   // 24 Dec 2026: exact house numbers from Berlin's address register
+import {findHouse, houseNote, outsideBerlin, renamed, spaced, withFallback, parseAddress, norm as streetNorm} from './address-register.js?v=ys-ad-20261224-v6';   // 24 Dec 2026: exact house numbers from Berlin's address register
 import {mountCopyRow, copyAmounts, toCents, money, COPY_OFF} from './one-more-copy.js?v=cart-discount-20261220-v1';   // "one more copy" row under the saving line (19 Dec 2026, local candidate)
 export {HOMES_CONFIG,decodeHomes};
 // Design "Atlas (like 1979)" on this page (7 Dec 2026): the 1979 sheet (V4 Atlas) with the 1928 photo, the four Atlas colours (Mist default). The Atlas palette file is the 1979 one; it is started first so both load at once.
@@ -655,7 +655,7 @@ export function syncPosterChoices(panel, state, api, prices, german, repaint) {
   const yes = choice === 'same' ? (german ? 'Ja, 2 in den Warenkorb' : 'Yes, add 2 to cart') : (german ? 'Ja, in den Warenkorb' : 'Yes, add to cart');
   const text = yes + ' · ' + total;
   if (button.textContent !== text) button.textContent = text;
-  if (!api.addFileSeen) { api.addFileSeen = true; api.track?.('addfile-shown'); }
+  if (!api.addFileSeen && (!panel.closest?.('[data-review-one]') || panel.hasAttribute('data-expanded-offer'))) { api.addFileSeen = true; api.track?.('addfile-shown'); }
 }
 
 // ---- "Send this to someone who lived here" (25 Nov 2026) ----
@@ -817,7 +817,18 @@ export function readyToCheck(state) {
     clean(state.title, 24).length > 0 && clean(state.area, 30).length > 0;
 }
 // The cart request itself still needs that yes, given once per spot in the confirm panel the add buttons open.
-export const readyToAdd = state => isHomes(state) ? homesReady(state) : readyToCheck(state) && state.seen === true;
+// An image review is local to this state object. Nothing about the position goes to the counter.
+// The store remounts the controls BEFORE its final readyToAdd check. Keep proof of a real
+// click across that paint, and invalidate it on a different point/layout or a negative answer.
+const reviewed = new WeakMap(), pendingPhotos = new WeakMap();
+const reviewKey = s => [s.lat, s.lon, ysLayout(s), ysDesign(s)].join('|');
+// The location changes synchronously, hashchange follows on a later task. An old answer
+// cannot authorise an add in that gap, even if the answer button is still on the page.
+const linkedForms = new WeakSet();
+const nextLink = state => linkedForms.has(state) && !!location.hash && splitPreviewToken(location.hash, '').changed;
+const canReview = s => !s.previewSuperseded && !nextLink(s) && readyToCheck(s) && !s.blank && s.reviewPhase === 'ready';
+export const readyToAdd = state => isHomes(state) ? homesReady(state) :
+  !state.previewSuperseded && !nextLink(state) && readyToCheck(state) && !state.blank && state.seen === true && reviewed.get(state) === reviewKey(state);
 
 const ysGerman = () => { try { return new URLSearchParams(location.search).get('lang') === 'de'; } catch (e) { return false; } };
 const optionImage28 = (kind, layout) => new URL(`./assets/options/${kind}-${layout}${ysGerman() ? '-de' : ''}.jpg`, import.meta.url).href;
@@ -1035,6 +1046,14 @@ function wireAdLook(host, state, {$, german, track, showSheet, posterTrial}) {
   }
   // "On to the poster": the format buttons with their line, then the buy block, right under the pinned poster (phone flow) or under the shop bar, with the add button on screen.
   function toBuy() {
+    const decision = host.querySelector?.('[data-ys-review-card]');
+    if (decision && !decision.hidden) {
+      const yes = decision.querySelector('[data-ys-yes]:enabled:not([hidden])');
+      const target = yes?.getClientRects().length ? yes : decision.querySelector('[data-ys-pick-format]');
+      target?.focus({preventScroll:true});
+      showSheet();
+      return;
+    }
     const root = host.getRootNode(), add = root.querySelector?.('.surface [data-ys-add]'), box = add?.closest('.buy-box');
     if (!box) return;
     const stage = host.querySelector('.bw-flow .ys-stage'), bar = root.querySelector?.('.shopbar');
@@ -1064,7 +1083,9 @@ function wireAdLook(host, state, {$, german, track, showSheet, posterTrial}) {
 // Use the main priced cart button as the same landmark on phones and desktops.
 // The introductory prices and the separate quick-add under the print do not qualify.
 function watchAdBuy(host, state, api) {
-  const button = host.querySelector('.buy-box [data-ys-add]');
+  const button = host.hasAttribute?.('data-review-one')
+    ? host.querySelector('[data-ys-confirm="form"] [data-ys-yes]')
+    : host.querySelector('.buy-box [data-ys-add]');
   if (!button || api.buyVisibleSeen || typeof IntersectionObserver !== 'function') return;
   const root = host.getRootNode(), dialog = host.querySelector('[data-ys="big"]'), sampleDialog = host.querySelector('[data-ys="sampledialog"]');
   let timer, since = null, inView = false, disposed = false;
@@ -1332,8 +1353,11 @@ export function flowScrollToPoster(host, $) {
 
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
+  api.previewOff?.(); api.previewOff = null;
+  if (isHomes(state)) api.cancelPreview?.();
   api.copyRow?.dispose(); api.copyRow = null;   // a remount on the same host must not leave the old row's click handler behind
   api.buyCleanup?.(); api.buyCleanup = null;
+  api.reviewOff?.(); api.reviewOff = null;
   api.sampleShut?.(); api.sampleShut = null;
   const bigWasOpen = api.lookShut?.() === true; api.lookShut = null;   // ad visitors: a redraw while the large view is up takes its dialog away; it is opened again at the end
   api.flowTeardown?.();   // the phone flow (design2.js) put the stage and the option rows into its own wrapper: take them apart before the slots are written again
@@ -1362,6 +1386,12 @@ export function mountConfigurator(host, state, api) {
   host.toggleAttribute('data-ys-lean', api.plain1928 === true); host.toggleAttribute('data-ys-start', api.plain1928 === true && !state.lat);
   const ad = api.plain1928 === true && ysAdVisit(), adDe = mailLocale() === 'de', adField = ad ? ysAdField(adDe) : null;
   const adDePhone = flow && ad && adDe;
+  // The main, single-address phone page uses one explicit photo decision. Do not mix the
+  // existing time-limited inbox trial with a different screen. The trial owns its cutoff.
+  const reviewPhone = flow && hasQuickFormats && !api.multiPaused;
+  const oneStep = reviewPhone && !api.keepPosterTrial;
+  api.reviewLayout = reviewPhone ? (oneStep ? 'one' : 'two') : '';
+  host.toggleAttribute('data-review-one', !!oneStep);
   if (adDePhone) { state.addFile = false; state.copyIntent = null; state.offerReset = false; }
   host.toggleAttribute('data-ys-ad', ad && !state.lat);   // 24 Dec 2026 (Yusuf: "çok kalabalık, çok metin"): until an address is picked the page shows only the print, the title, the price and the address box (storefront.css)
   host.toggleAttribute('data-ys-adv', ad); host.toggleAttribute('data-ys-uim-de-phone', adDePhone); host.removeAttribute('data-ys-move');
@@ -1451,10 +1481,10 @@ export function mountConfigurator(host, state, api) {
   // Ad visitors after an example: one clear line right under the print leads to their own address (the small "Change address" link is above the pinned print on a phone).
   host.querySelector(':scope > .ys-zoom')?.remove();
   host.querySelectorAll('[data-ys="sampleproof"], [data-ys="sampledialog"]').forEach(el => el.remove());
-  if (ad) host.insertAdjacentHTML('beforeend', ysAdBigHtml(adDe));   // on the layout itself: the gallery can hide the preview block for another slide, and a dialog inside a hidden box never shows
+  if (ad || oneStep) host.insertAdjacentHTML('beforeend', ysAdBigHtml(adDe));   // on the layout itself: the gallery can hide the preview block for another slide, and a dialog inside a hidden box never shows
   if (sampleProofMarkup) host.insertAdjacentHTML('beforeend', sampleProofMarkup.dialog);
   if (ad) visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', `<div class="ys-own bw-raw" data-ys="own" hidden><p data-ys="ownlabel"></p><button type="button" class="ys-own-btn" data-ys="ownbtn">${ysAdText(adDe).own}</button></div>`);
-  if (ad) visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', ysAdLookHtml(adDe));   // right under the print, above the own-address line
+  if (ad || oneStep) visual.querySelector('.ys-stage').insertAdjacentHTML('afterend', ysAdLookHtml(adDe));   // right under the print, above the own-address line
   // Address search first (own slot, top of the page on a phone and top of the right column on desktop). The suggestions list floats over the
   // content below the box, so it never pushes the poster down while it fills in.
   const searchHtml = `<div class="ys-form ys-searchform">
@@ -1500,7 +1530,7 @@ export function mountConfigurator(host, state, api) {
   if (searchSlot) { searchSlot.innerHTML = searchHtml; formSlot.innerHTML = optionsHtml; } else formSlot.innerHTML = searchHtml + optionsHtml;
   const $ = name => host.querySelector(`[data-ys="${name}"]`);
   // Ad visitors: one line directly under the Poster / print file buttons (it travels with them into the panel).
-  if (ad) for (const el of [host.querySelector('[data-ys-add]')?.closest('.buy-row'), ...host.querySelectorAll('[data-ys-confirm]')]) el?.setAttribute('data-bw-da-keep-clear', '');   // the "question about the print" button steps aside for the add button and for the question before the cart
+  if (ad || api.plain1928) for (const el of [host.querySelector('[data-ys-add]')?.closest('.buy-row'), ...host.querySelectorAll('[data-ys-confirm]')]) el?.setAttribute('data-bw-da-keep-clear', '');   // the "question about the print" button steps aside for the add button and for the question before the cart
   if (ad && pricePair) $('pricepair')?.insertAdjacentHTML('beforeend', sampleProofMarkup ? `<div class="ys-pair-summary" data-ys="pairsummary"><p class="ys-pair-line bw-raw" data-ys="pairline"></p>${sampleProofMarkup.trigger}</div>` : '<p class="ys-pair-line bw-raw" data-ys="pairline"></p>');
   const sampleProof = sampleProofMarkup ? wireSampleProof(host, {$}) : null;
   api.sampleShut = sampleProof?.shut;
@@ -1518,7 +1548,7 @@ export function mountConfigurator(host, state, api) {
   // Size and paper: the price, caption and button follow the choice; Wix still charges its own variant price.
   const optSummary = text => { $('optsummary').textContent = text; };
   $('options').addEventListener('toggle', () => { state.optionsOpen = $('options').open; });
-  function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); if (state.confirming) paintAddFile(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
+  function paintVariant() { paintVariantCore(); api.copyRow?.labels(); api.copyRow?.paint(); if (state.confirming) paintAddFile(); if (oneStep && state.lat) syncInlineDecision(); }   // "Same address again" chosen: the add buttons say 2 and carry the price of both
   function paintVariantCore() {
     if ((!api.digital && ysDigital(state)) || (ysMounted(state) && !api[state.format])) state.format = 'poster';
     const mounted=ysMounted(state),alu=mounted&&state.format==='aluminium',acr=mounted&&state.format==='acrylic',board=alu||acr,canvas=mounted&&state.format==='canvas',framed=mounted&&!canvas&&!board;
@@ -1636,7 +1666,7 @@ export function mountConfigurator(host, state, api) {
     if (!ysDigital(state)) state.lastPrintFormat = previous;
     resetPosterOffer();
     state.format = format;
-    state.confirming = null;
+    if (!state.manualBlank) state.confirming = null;
     if (['digital','framed','canvas','aluminium','acrylic'].includes(format)) api.track?.(format);
     paintVariant();
     refreshButton();
@@ -1752,14 +1782,199 @@ export function mountConfigurator(host, state, api) {
     });
   }
   // The confirm panel shows under the button that opened it (state.confirming = "quick" | "form"); it survives storefront re-renders.
+  // This is a local, opt-in layout. It uses the original price pair, photo dialog,
+  // confirm buttons, extra offers, editable fields, mail form and the existing cart.
+  function syncInlineDecision() {
+    if (!oneStep || !state.lat) return;
+    const flowBox = host.querySelector('.bw-flow');
+    const panel = host.querySelector('[data-ys-confirm="form"]');
+    const stage = host.querySelector('.ys-stage');
+    const pair = $('pricepair');
+    if (!flowBox || !panel || !stage || !pair) return;
+    let section = flowBox.querySelector('[data-ys-review-card]');
+    const words = (de,en) => adDe ? de : en;
+    const set = (node,text) => { if (node && node.textContent !== text) node.textContent = text; };
+    if (!section) {
+      section = document.createElement('section');
+      section.className = 'ys-decision';
+      section.setAttribute('data-ys-review-card','');
+      section.setAttribute('data-bw-da-keep-clear','');
+      section.setAttribute('aria-label', words('Mein Druck','My print'));
+      section.innerHTML = '<div class="ys-decision-head bw-raw"><div><strong data-review-title></strong><span data-review-area></span></div></div>' +
+        '<p class="ys-decision-spec bw-raw" data-review-spec></p>' +
+        '<p class="ys-decision-state bw-raw" data-review-state role="status" hidden></p>' +
+        '<div class="ys-decision-more bw-raw"><button type="button" class="ys-link" data-review-edit></button>' +
+        '<button type="button" class="ys-link" data-review-extra aria-expanded="false" hidden></button></div>';
+      stage.after(section);
+      const heading = section.querySelector('.ys-decision-head');
+      const lookRow = $('look');
+      if (lookRow) heading.append(lookRow);
+      heading.after(pair);
+      section.querySelector('[data-review-state]').after(panel);
+      const question = panel.querySelector('p');
+      question.classList.add('bw-raw','ys-inline-question');
+      const negative = panel.querySelector('[data-ys-no]');
+      negative.classList.add('bw-raw');
+      set(negative,words('Bild ist leer','Photo is blank'));
+      const mail = document.createElement('button');
+      mail.type = 'button'; mail.dataset.reviewMail = ''; mail.className = 'ys-link bw-raw';
+      mail.textContent = words('Vorschau per E-Mail','Email preview');
+      negative.after(mail);
+      mail.addEventListener('click', () => {
+        if ($('mail').hidden) return;
+        host.setAttribute('data-review-mail-open','');
+        api.track?.('mailopen');
+        $('mailemail').focus({preventScroll:true});
+        flowApi?.revealMail?.();
+      });
+      const change = document.createElement('button');
+      change.type = 'button'; change.className = 'ys-link bw-raw'; change.dataset.reviewChange = '';
+      change.textContent = words('Adresse ändern','Change address');
+      change.addEventListener('click', () => {
+        if (host.dataset.ysAddr !== 'open') $('addrbtn').click();
+        input.focus({preventScroll:true});
+        input.select();
+        input.scrollIntoView({block:'center',behavior:'instant'});
+      });
+      section.querySelector('[data-review-state]').after(change);
+      panel.addEventListener('change', event => {
+        if (event.target.matches?.('[data-ys-addfile]')) syncInlineDecision();
+      });
+      const edit = section.querySelector('[data-review-edit]');
+      set(edit,words('Druck anpassen','Customise print'));
+      edit.addEventListener('click', () => {
+        const tab = $('tabs').querySelector('[aria-selected="true"]') || $('tabs').querySelector('button');
+        tab?.focus({preventScroll:true});
+        window.scrollBy({top: $('tabs').getBoundingClientRect().top - stage.getBoundingClientRect().height - 8, behavior:'instant'});
+      });
+      const extra = section.querySelector('[data-review-extra]');
+      set(extra,words('Sparpakete','Bundles'));
+      extra.addEventListener('click', () => {
+        const opened = !panel.hasAttribute('data-expanded-offer');
+        panel.toggleAttribute('data-expanded-offer',opened);
+        extra.setAttribute('aria-expanded',String(opened));
+        if (opened) {
+          paintAddFile();
+          if (panel.querySelector('[data-ys-offers]')) api.track?.('copy-shown');
+          const radio = panel.querySelector('[data-ys-offers] input:checked,.ys-addfile input');
+          radio?.focus({preventScroll:true});
+          const target = panel.querySelector('[data-ys-offers],.ys-addfile');
+          if (target) window.scrollBy({top:target.getBoundingClientRect().top - stage.getBoundingClientRect().height - 6,behavior:'instant'});
+        } else showSheet();
+      });
+      const back = document.createElement('button');
+      back.type = 'button'; back.className = 'ys-link bw-raw ys-review-return';
+      back.textContent = words('Zurück zur Fotoauswahl','Back to photo check');
+      back.addEventListener('click', () => {
+        showSheet();
+        if (!panel.hidden) panel.querySelector('[data-ys-yes]')?.focus({preventScroll:true});
+      });
+      flowBox.querySelector('.bw-panels')?.after(back);
+    }
+    const label=(state.address || state.query || state.title || '').split(',')[0];
+    set(section.querySelector('[data-review-title]'),label);
+    set(section.querySelector('[data-review-area]'),state.area || '');
+    const spec = section.querySelector('[data-review-spec]');
+    const mounted = ysMounted(state), unit = toCents(currentPrice(state));
+    section.toggleAttribute('data-mounted',mounted);
+    const specText = ysAdFormatLine(adDe,state.format,ysSize(state));
+    const file = addFileWanted(state,api) ? toCents(api.digitalPrice) : 0;
+    const supplement = file ? words(' Dazu JPG und PDF ',' Plus JPG and PDF ') + money(file,adDe) : '';
+    set(spec,mounted && unit ? specText + ' ' + money(unit,adDe) + supplement : specText);
+    spec.hidden = !mounted && !!$('pairline') && !pair.hidden;
+    if (mounted && unit) {
+      const button = panel.querySelector('[data-ys-yes]');
+      button.classList.add('bw-raw');
+      set(button,words('Ja, in den Warenkorb','Yes, add to cart') + ' · ' + money(unit+file,adDe));
+    } else panel.querySelector('[data-ys-yes]').classList.remove('bw-raw');
+    host.toggleAttribute('data-photo-warning',state.noPhoto || state.reviewPhase === 'failed');
+    const status = section.querySelector('[data-review-state]');
+    const issue = api.reviewError?.();
+    const message = issue === 'verify' ? words('Bitte prüfe Artikel, Menge und Preis im Warenkorb.','Check the items, quantities and prices in your cart.') :
+      issue === 'retry' ? words('Nicht hinzugefügt. Bitte prüfe deine Auswahl und versuche es erneut.','Item not added. Check your selection and try again.') :
+      state.noPhoto ? words('Kein Luftbild von 1928 an dieser Stelle. Bitte ändere die Adresse.','No 1928 photo here. Please change the address.') :
+      state.reviewPhase === 'failed' ? words('Das Foto konnte nicht geladen werden. Bitte wähle die Adresse erneut.','The photo could not load. Select the address again.') :
+      state.reviewPhase === 'loading' ? words('Die Vorschau wird geladen.','Loading your preview.') :
+      !readyToCheck(state) ? words('Bitte ergänze Titel und Ort.','Complete the title and area.') : '';
+    set(status,message);
+    status.hidden = !message;
+    let cart = section.querySelector('[data-review-cart]');
+    if (!cart) {
+      cart = document.createElement('a');
+      cart.className = 'ys-link bw-raw'; cart.dataset.reviewCart = '';
+      cart.textContent = words('Warenkorb prüfen','Check cart');
+      status.after(cart);
+    }
+    cart.hidden = issue !== 'verify';
+    if (!cart.hidden) cart.href = api.cartPage();
+    if (issue === 'verify') panel.hidden = true;
+    section.querySelector('[data-review-change]').hidden = !(state.blank || state.reviewPhase === 'failed');
+    if (state.blank || state.reviewPhase === 'failed') host.removeAttribute('data-review-mail-open');
+    const extra = section.querySelector('[data-review-extra]');
+    set(extra,mounted ? (file ? words('Datei ändern','Edit file') : words('Datei dazu','Add a file')) :
+      file ? words('Mit JPG und PDF','With JPG and PDF') : state.copyIntent?.kind === 'same' ?
+      words('2 gleiche Poster','2 identical posters') : words('Sparpakete','Bundles'));
+    extra.hidden = panel.hidden || !!state.blank || !panel.querySelector('[data-ys-offers],.ys-addfile:not([hidden])');
+    if (extra.hidden) { panel.removeAttribute('data-expanded-offer'); extra.setAttribute('aria-expanded','false'); }
+    const question = panel.querySelector('.ys-inline-question');
+    set(question,words('Siehst du deine Straße auf dem Luftbild von 1928?','Can you see your street in the 1928 photo?'));
+    const mailChoice = panel.querySelector('[data-review-mail]');
+    mailChoice.closest('.ys-confirm-row')?.toggleAttribute('data-no-email',$('mail').hidden);
+    panel.querySelector('[data-review-mail]').hidden = !!$('mail').hidden || !!state.blank;
+    if (!panel.hidden && !state.blank && canReview(state) && !api.busy()) {
+      if (!panel.hasAttribute('data-monitoring')) {
+        panel.setAttribute('data-monitoring','');
+        markReview(panel);
+      }
+    } else panel.removeAttribute('data-monitoring');
+  }
+
+  function updateReviewInfo() {
+    for (const panel of host.querySelectorAll('[data-ys-confirm]')) {
+      const manual = !!state.blank && !state.noPhoto && !!state.manualBlank;
+      const info = panel.querySelector('[data-ys-noinfo]');
+      if (!info) continue;
+      info.hidden = panel.hidden || !manual;
+      if (!info.hidden && !info.querySelector('[data-ys-reload]')) {
+        info.classList.add('bw-raw'); info.setAttribute('role','status');
+        info.textContent = adDe ? 'Kein Foto zu sehen? Lade das Bild erneut oder wähle eine andere Adresse. ' :
+          'No photo? Reload the image or choose another address. ';
+        const again = document.createElement('button');
+        again.type = 'button'; again.className = 'ys-link bw-raw'; again.dataset.ysReload = '';
+        again.textContent = adDe ? 'Foto neu laden' : 'Reload photo';
+        again.addEventListener('click', () => {
+          if (!state.manualBlank || api.busy()) return;
+          api.track?.('review-retry');
+          showPoint(true);
+          $('sheet').scrollIntoView?.({behavior: 'auto', block: 'center'});
+          const label = $('sheet'); label.setAttribute('tabindex','-1'); label.focus?.({preventScroll:true});
+        });
+        info.append(again);
+      }
+      const question = panel.querySelector('p');
+      if (question) question.hidden = manual;
+      const no = panel.querySelector('[data-ys-no]');
+      if (no) { no.hidden = manual || !!state.noPhoto; no.disabled = !canReview(state) || api.busy(); }
+      const row = panel.querySelector('.ys-confirm-row');
+      if (row) row.hidden = manual;
+    }
+  }
   const paintConfirm = () => { host.querySelectorAll('[data-ys-confirm]').forEach(p => { p.hidden = !state.lat || state.seen === true || state.confirming !== p.dataset.ysConfirm; if (p.hidden) p.querySelector('[data-ys-noinfo]').hidden = true; }); paintOwn(); paintAddFile(); };
   const refreshButton = () => {
-    const ready = readyToCheck(state), off = !ready || api.busy() || (ysMounted(state)&&!Number.isFinite(currentPrice(state)));
+    const ready = canReview(state), off = !ready || api.busy() || (ysMounted(state)&&!Number.isFinite(currentPrice(state)));
     const b = host.getRootNode().querySelector?.('[data-ys-add]'); if (b) b.disabled = off;
     host.querySelector('[data-ys-quickadd]').disabled = off; $('quick').hidden = !state.lat;
-    host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; y.hidden = state.noPhoto === true; });
+    host.querySelectorAll('[data-ys-yes]').forEach(y => { y.disabled = off; y.hidden = state.noPhoto === true || !!state.blank; });
     const why = host.getRootNode().querySelector?.('[data-ys-why]'); if (why) why.textContent = ready ? '' : state.noPhoto === true ? NO_PHOTO_LONG : (!state.lat ? (results.hidden ? 'Search for your address to continue.' : 'Tap one of the places under the search box.') : 'Fill in the title and area lines to continue.');
+    if (why && state.lat && !state.noPhoto && readyToCheck(state) && !ready) {
+      why.textContent = state.reviewPhase === 'failed' ? (adDe ? 'Das Foto fehlt. Wähle die Adresse erneut.' : 'The photo is missing. Select the address again.') :
+        state.manualBlank ? (adDe ? 'Bitte prüfe das Foto erneut.' : 'Please check the photo again.') :
+        (adDe ? 'Bitte warte, bis die Fotos geladen sind.' : 'Please wait for the photos to load.');
+    }
+    if (oneStep && !state.seen && state.lat) state.confirming = ready || state.manualBlank ? 'form' : null;
     paintConfirm();
+    updateReviewInfo();
+    syncInlineDecision();
     paintSampleProof();
     api.copyRow?.paint();
   };
@@ -1769,7 +1984,7 @@ export function mountConfigurator(host, state, api) {
   api.copyRow = adDePhone ? null : mountCopyRow(host, {
     state, offerChoices: true, german: () => mailLocale() === 'de', unit: () => currentPrice({...state, format: 'poster'}),
     gate: () => ({format: state.format || 'poster', homes: 1, lat: state.lat, previewShown: copyPreview, blank: state.blank, paused: api.copyOk?.() === false, addFile: addFileWanted(state, api)}),
-    track: step => api.track?.(step), busy: () => api.busy(), relabel: () => paintVariant(),
+    track: step => { if (!oneStep || step !== 'copy-shown') api.track?.(step); }, busy: () => api.busy(), relabel: () => paintVariant(),
     start: () => { state.offerReset = false; api.copyClicking = true; try { host.getRootNode().querySelector?.('[data-ys-add]')?.click(); } finally { api.copyClicking = false; } },
   });
 
@@ -1783,25 +1998,37 @@ export function mountConfigurator(host, state, api) {
   }
   // The survey ends at the far eastern edge of Berlin: there the archive answers with a white picture. Measured on the picture itself (24 Dec 2026),
   // so the buyer reads it at once instead of a blank print that could still go into the cart.
-  function whiteShare() {
-    const data = rawPhotos.get('archive')?.data; if (!data) return 0;
+  function whiteShare(layer = 'archive') {
+    const data = rawPhotos.get(layer)?.data; if (!data?.length) return 1;
     let white = 0, all = 0;
     for (let p = 0; p < data.length; p += 28) { all++; if (data[p + 3] < 10 || (data[p] >= 250 && data[p + 1] >= 250 && data[p + 2] >= 250)) white++; }
     return all ? white / all : 0;
   }
   function noPhotoHere() {
-    state.blank = true; state.noPhoto = true; state.seen = false;
+    reviewed.delete(state); state.reviewPhase = 'unavailable'; state.manualBlank = false;
+    state.blank = true; state.noPhoto = true; state.seen = false; state.confirming = null;
+    api.flowChanged?.();
     $('mail').hidden = true; setStatus(NO_PHOTO_SHORT);
     paintShare(); resetPosterOffer(); paintVariant(); eraRefresh(); refreshButton();
   }
   function checkSurvey() {
     state.white = whiteShare();
-    if (state.white >= .6) { if (!state.noPhoto) api.track?.('blank'); noPhotoHere(); }
+    if (state.white >= .6) { if (!state.noPhoto) { api.track?.('blank'); api.track?.('blank-auto'); } noPhotoHere(); }
   }
   function showPoint(fresh) {
     if (!state.lat) return;
     eraCheckSpot();
     host.removeAttribute('data-ys-start'); host.removeAttribute('data-ys-ad');
+    if (oneStep && fresh) host.removeAttribute('data-review-mail-open');
+    if (fresh || reviewed.get(state) !== reviewKey(state)) {
+      reviewed.delete(state); state.seen = false;
+    }
+    if (fresh || pendingPhotos.get(state) !== reviewKey(state)) {
+      state.confirming = null; state.manualBlank = false;
+    }
+    pendingPhotos.set(state, reviewKey(state));
+    state.reviewPhase = 'loading'; state.white = undefined; state.blank = !!state.manualBlank;
+    api.flowChanged?.();
     paintOwn();
     if (fresh) look?.disarm();
     if ($('look')) $('look').hidden = false;
@@ -1824,23 +2051,61 @@ export function mountConfigurator(host, state, api) {
     const layers=ysLayout(state)==='1928-only'?['archive']:['archive','today'];
     const fromFinder = state.finderPoint?.lat === state.lat && state.finderPoint?.lon === state.lon;
     rawPhotos.clear();host.querySelectorAll('.ys-photo canvas').forEach(c=>c.remove());paintOptions();
-    const both = layer => {
+    const both = (layer, sampledTwice = false) => {
       if (!valid()) return;
-      capturePhoto(layer);
+      try {
+        capturePhoto(layer);
+        // Some decoders return a transparent first canvas immediately after onload.
+        // Confirm once from the same image, with the add gate closed throughout.
+        const empty = whiteShare(layer) >= (layer === 'archive' ? .6 : .995);
+        if (empty && !sampledTwice) {
+          const image = $(layer === 'archive' ? 'photo-1928' : 'photo-today').querySelector('img');
+          const retry = () => { if (valid() && image.isConnected) both(layer,true); };
+          const decoding = image.decode ? image.decode().catch(() => {}) : Promise.resolve();
+          Promise.race([decoding,new Promise(resolve => setTimeout(resolve,220))]).then(() => setTimeout(retry,45));
+          return;
+        }
+        if (empty && layer === 'today') throw Error('EMPTY_CURRENT_IMAGE');
+      } catch (_) {
+        if (state.noPhoto) return;
+        state.reviewPhase = 'failed'; state.confirming = null; state.seen = false; reviewed.delete(state);
+        api.track?.('preview-render-failed');
+        setStatus(adDe ? 'Foto konnte nicht angezeigt werden. Wähle die Adresse erneut.' :
+          'The photo could not be displayed. Choose the address again.');
+        refreshButton(); api.flowChanged?.(); return;
+      }
       loaded.add(layer);
       if (layer === 'archive') checkSurvey();
       if (loaded.size === layers.length) {
         if (!state.example) api.track?.('preview');   // an example tapped by an ad visitor is counted as 'example' only
-        copyPreview = true; api.copyRow?.paint(); if (state.confirming) paintAddFile();
+        copyPreview = !state.noPhoto && !state.blank && Number.isFinite(state.white);
+        if (copyPreview) {
+          state.reviewPhase = 'ready';
+          if (!state.example) {
+            api.track?.('preview-ready');
+            if (api.reviewLayout) api.track?.('review-' + api.reviewLayout + '-eligible');
+          }
+        }
+        refreshButton(); api.flowChanged?.();
+        api.copyRow?.paint(); if (state.confirming) paintAddFile();
         if (fromFinder) api.track?.('finder-preview');
         eraRefresh();   // desktop demand test: only once my own two photos are in
       }
       look?.paint();   // the large view, when it is up while the photos come in
     };
+    const onPhotoError = () => {
+      if (!valid() || state.noPhoto || state.reviewPhase === 'failed') return;
+      state.reviewPhase = 'failed'; state.confirming = null;
+      state.seen = false; reviewed.delete(state);
+      refreshButton(); api.flowChanged?.();
+    };
     const cancel = layers.map(layer => loadAerialPhoto({
       slot: $(layer === 'archive' ? 'photo-1928' : 'photo-today'),
       url: ysDesign(state) === 'atlas' ? (layer === 'archive' ? url1928Atlas(state.lat, state.lon, ysLayout(state)==='1928-only') : urlTodayAtlas(state.lat, state.lon)) : layer === 'archive' ? url1928(state.lat, state.lon, ysLayout(state)==='1928-only') : urlToday(state.lat, state.lon),
-      layer, valid, track: step => { api.track?.(step); }, status: layer === 'archive' ? setStatus : setStatusToday,
+      layer, valid, track: step => {
+        if (step === 'photoarchivefailed' || step === 'phototodayfailed') onPhotoError();
+        api.track?.(step);
+      }, status: layer === 'archive' ? setStatus : setStatusToday,
       loaded: () => both(layer),
     }));
     api.cancelPhotos = () => cancel.forEach(stop => stop());
@@ -1895,7 +2160,18 @@ export function mountConfigurator(host, state, api) {
     results.hidden = rows.length === 0;
     setNote(rows.length ? houseNote({...found, rows}) || 'Tap your place to put it on the poster:' : 'Nothing found in Berlin. Check the spelling, or try the street name with a house number.', rows.length > 0);
     if (!rows.length && !job.counted) { job.counted = true; api.track?.('noresult'); }
-    if (job.autoPick && rows.length && !state.lat && !['many', 'near', 'none'].includes(found?.kind)) { job.autoPick = false; results.querySelector('[data-ys-pick="0"]')?.click(); api.scrollSheet = Date.now(); scrollSheetSoon(); }
+    // When the register is down a different street can have the same number
+    // (Kantstraße 12 vs Neue Kantstraße 12). Leave suggestions for a deliberate tap.
+    const typed = job.autoPick && parseAddress(job.q);
+    const first = rows[0]?.address;
+    const matches = !typed || (streetNorm(first?.road) === streetNorm(typed.street) &&
+      streetNorm(first?.house_number) === streetNorm(String(typed.number) + typed.suffix) &&
+      (!typed.plz || first?.postcode === typed.plz));
+    if (typed && first && !matches && !['many', 'near', 'none'].includes(found?.kind)) {
+      setNote(adDe ? 'Bitte prüfe Straße und Hausnummer. Wähle einen Vorschlag oder ändere deine Suche.' :
+        'Check the street and house number. Choose a suggestion or change your search.', true);
+    }
+    if (job.autoPick && matches && rows.length && !state.lat && !['many', 'near', 'none'].includes(found?.kind)) { job.autoPick = false; results.querySelector('[data-ys-pick="0"]')?.click(); api.scrollSheet = Date.now(); scrollSheetSoon(); }
     refreshButton();
   }
   async function follow(job) {
@@ -1924,7 +2200,21 @@ export function mountConfigurator(host, state, api) {
     await follow(job);
   }
   const schedule = () => { clearTimeout(timer); timer = setTimeout(() => search(input.value), 450); };
-  input.addEventListener('input', () => { state.query = input.value; schedule(); });
+  // Keep the failure through catalogue redraws, never the token or the address.
+  api.paintRestoreNotice = () => {
+    if (state.previewRestoreNotice && !state.lat && !state.query && note.isConnected) {
+      setNote('I could not reopen your saved preview. The link may be older than 30 days, so search your address to start again.');
+    }
+  };
+  api.paintRestoreNotice();
+  input.addEventListener('input', () => {
+    if (!state.previewSuperseded && input.isConnected && api.ysInput === input) {
+      if (api.previewJob) setNote('');
+      api.cancelPreview?.();
+    }
+    if (state.previewRestoreNotice) { state.previewRestoreNotice = false; setNote(''); }
+    state.query = input.value; schedule();
+  });
   input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); clearTimeout(timer); search(input.value, true); } });
   $('go').addEventListener('click', () => { clearTimeout(timer); if (adField && !state.lat && !clean(input.value, 80)) { input.focus(); api.track?.('focus'); return; } search(input.value, true); });
   // Counted for ad tags only (funnel.js): the address box was touched or typed into. Never a focus the page set itself.
@@ -1940,6 +2230,8 @@ export function mountConfigurator(host, state, api) {
   });
   // One way onto the poster for a tapped result and for an example.
   function choose(r) {
+    if (!state.previewSuperseded && host.isConnected && api.ysInput === input) api.cancelPreview?.();
+    state.previewRestoreNotice = false;
     Object.assign(state, {lat: Math.round(Number(r.lat) * 1e5) / 1e5, lon: Math.round(Number(r.lon) * 1e5) / 1e5, address: addressLabel(r), title: titleFrom(r), area: areaFrom(r), query: input.value});
     host.querySelector('[data-ys="title"]').value = state.title; host.querySelector('[data-ys="area"]').value = state.area;
     results.hidden = true; setNote(''); if (flow) { host.dataset.ysAddr = ''; $('addrbtn')?.setAttribute('aria-expanded', 'false'); } showPoint(true);
@@ -1992,15 +2284,15 @@ export function mountConfigurator(host, state, api) {
       clearTimeout(undoTimer); undoTimer = setTimeout(() => { $('undo').hidden = true; }, 9000);   // it covers the title for a moment only
     });
   }
-  if (ad) { look = wireAdLook(host, state, {$, german: adDe, track: step => api.track?.(step), showSheet,
-      posterTrial: enter => api.posterTrial?.(enter && copyPreview && !api.buyVisibleSeen && !state.example && !state.blank && readyToCheck(state))});
+  if (ad || oneStep) { look = wireAdLook(host, state, {$, german: adDe, track: step => api.track?.(step), showSheet,
+      posterTrial: oneStep ? null : enter => api.posterTrial?.(enter && copyPreview && !api.buyVisibleSeen && !state.example && !state.blank && readyToCheck(state))});
     api.lookShut = look?.shut;
   }
   // A tap to look closer also moves the cross (24 Dec 2026): say so on the poster and offer the way back.
   $('undo').addEventListener('click', () => { if (before) Object.assign(state, before, {blank: false}); before = null; $('undo').hidden = true; showPoint(false); });
   // ---- Phone flow: tabs, "Change address", "Email me this picture" (9 Dec 2026): the code is wireFlow above ----
   const flowApi = flow ? wireFlow(host, state, api, {$, input, tabs: FLOW_TABS, first: 'colour'}) : null;
-  const paintFlow = () => flowApi?.paint();
+  const paintFlow = () => { flowApi?.paint(); syncInlineDecision(); };
   // The yellow "Your words" tag and the button under the preview do the same: open whatever <details> holds the three print texts (Customise), bring them to the middle of the screen and,
   // on a desktop only, put the cursor in the personal line (on a phone the keyboard would cover the fields and move the page). 1 Dec 2026.
   const showPrintText = () => { const fields = $('fields'); for (let d = fields.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; fields.scrollIntoView({behavior: 'smooth', block: 'center'}); if (matchMedia('(min-width: 741px) and (hover: hover)').matches) $('line').focus({preventScroll: true}); };
@@ -2011,16 +2303,66 @@ export function mountConfigurator(host, state, api) {
   }
   // Add buttons: before the 1928 yes they open the confirm panel instead of the cart (the click stops here, so the storefront's handler on the
   // shadow root never sees it); after it the buy-box button adds as before and the button under the poster presses it.
-  // Funnel: addtap = an add button tapped with a printable spot, seen = "Yes" in the panel, blank = "It is blank", add = the cart took it (storefront).
+  // In the default flow addtap opens the review. In 01 the single CTA records both the tap and explicit approval. blank stays a union for historical reports.
+  // Anonymous per-document opportunities only. This never sends a position, price, error or identity.
+  function markReview(panel) {
+    api.track?.('review-shown');
+    const serial = api.reviewCheck = (api.reviewCheck || 0) + 1;
+    const yes = panel.querySelector('[data-ys-yes]'), note = panel.querySelector('.ys-inline-question') || panel.querySelector('[data-ys-offers] > b') || panel.querySelector('p');
+    const visible = node => {
+      if (!node || !node.getClientRects().length) return false;
+      const b = node.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      if (!b.height || Math.min(innerHeight, b.bottom) - Math.max(0, b.top) < b.height * .75) return false;
+      const root = node.getRootNode();
+      return (!root.host || document.elementFromPoint(x,y) === root.host) && node.contains(root.elementFromPoint?.(x, y));
+    };
+    api.reviewOff?.();
+    let observer, timer;
+    const stop = api.reviewOff = () => { observer?.disconnect(); clearTimeout(timer); };
+    const tryMark = () => {
+      if (serial !== api.reviewCheck || panel.hidden || !panel.isConnected) { stop(); return; }
+      if (!document.hidden && !yes?.disabled && visible(note) && visible(yes)) {
+        api.track?.('review-visible'); stop();
+      }
+    };
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(tryMark, {threshold:[0,.75,1]});
+      if (yes) observer.observe(yes); if (note) observer.observe(note);
+    }
+    timer = setTimeout(tryMark, 650);
+  };
   const realAdd = () => host.getRootNode().querySelector?.('[data-ys-add]');
   host.addEventListener('click', event => {
     const t = event.target.closest?.('[data-ys-quickadd], [data-ys-add], [data-ys-yes], [data-ys-no], [data-ys-jump]'); if (!t) return;
     if (t.matches('[data-ys-jump]')) { if (!$('options').hidden) { $('options').open = true; state.optionsOpen = true; } $('fields').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    if (t.matches('[data-ys-no]')) { t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; state.blank = true; paintShare(); api.track?.('blank'); resetPosterOffer(); paintVariant(); eraRefresh(); api.copyRow?.paint(); if (state.white >= .02) { state.noPhoto = true; refreshButton(); t.closest('[data-ys-confirm]').querySelector('[data-ys-noinfo]').hidden = false; } return; }
-    if (t.matches('[data-ys-yes]')) { if (!readyToCheck(state) || api.busy()) return; state.seen = true; state.confirming = null; api.track?.('seen'); refreshButton(); api.copyClicking = true; try { realAdd()?.click(); } finally { api.copyClicking = false; } return; }
-    if (!readyToCheck(state)) return;
+    if (t.matches('[data-ys-no]')) {
+      if (!canReview(state) || api.busy()) return;
+      const panel = t.closest('[data-ys-confirm]');
+      state.manualBlank = true; state.seen = false; reviewed.delete(state);
+      state.blank = true; paintShare(); api.track?.('blank'); api.track?.('blank-user');
+      resetPosterOffer(); paintVariant(); eraRefresh(); refreshButton(); api.flowChanged?.();
+      const retry = panel.querySelector('[data-ys-reload]');
+      retry?.focus?.({preventScroll:true});
+      requestAnimationFrame(() => {
+        if (!panel.isConnected || panel.hidden || !state.manualBlank) return;
+        const stage = host.querySelector('.ys-stage');
+        const top = stage && getComputedStyle(stage).position === 'sticky' ? stage.getBoundingClientRect().height + 12 : 12;
+        const box = panel.getBoundingClientRect();
+        if (box.top < top || box.bottom > innerHeight - 10) window.scrollBy({top: Math.round(box.top - top), behavior: 'instant'});
+      });
+      return;
+    }
+    if (t.matches('[data-ys-yes]')) {
+      const panel = t.closest('[data-ys-confirm]');
+      if (!canReview(state) || api.busy() || !panel || panel.hidden || panel.dataset.ysConfirm !== state.confirming) return;
+      if (oneStep) api.track?.('addtap');
+      reviewed.set(state, reviewKey(state)); state.seen = true; state.confirming = null;
+      api.track?.('seen'); refreshButton(); api.copyClicking = true;
+      try { realAdd()?.click(); } finally { api.copyClicking = false; } return;
+    }
+    if (!canReview(state) || (oneStep && !api.copyClicking && state.seen !== true)) { event.stopPropagation(); return; }
     if (!api.copyClicking && state.copyIntent && !(state.confirming && state.copyIntent.kind === 'same') && !t.matches('[data-ys-yes]')) { state.copyIntent = null; paintVariant(); api.copyRow?.paint(); }   // a plain tap on Add to cart is a plain add
-    api.track?.('addtap');
+    if (!oneStep || !api.copyClicking) api.track?.('addtap');
     if (state.seen === true) { if (t.matches('[data-ys-quickadd]')) realAdd()?.click(); return; }
     event.stopPropagation();
     state.confirming = t.matches('[data-ys-quickadd]') ? 'quick' : 'form'; paintConfirm();
@@ -2046,6 +2388,8 @@ export function mountConfigurator(host, state, api) {
       });
     } else if (panel.getBoundingClientRect().bottom > innerHeight - 16) panel.scrollIntoView({behavior, block: 'nearest'});
     panel.querySelector('[data-ys-yes]').focus({preventScroll: true});
+    markReview(panel);
+    api.flowChanged?.();
   });
   // ---- "Keep this picture": success and error states under the poster ----
   // `which` names the button that was pressed: only its label shows "Sending…", and after a successful send only that button's label changes ("Send again" for the
@@ -2160,16 +2504,30 @@ export function mountConfigurator(host, state, api) {
     clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { if (button.isConnected) button.textContent = 'Copy link'; shareStatus('', ''); }, 2500);
   });
   // Both emailed links and the Finder use the same preview; the Finder transfers only the location.
-  async function restorePreview(context, fromFinder) {
+  async function restorePreview(job, fromFinder) {
+    const current = () => api.previewJob === job &&
+      !isHomes(state) && !state.previewSuperseded && !nextLink(state) && !!api.ysInput?.isConnected;
     const quiet = () => {
       api.track?.(fromFinder ? 'finder-restorefail' : 'restorefail');
-      if (host.isConnected && !state.lat) setNote(fromFinder ? 'Search for your address to continue.' :
-        'I could not reopen your saved preview. The link may be older than 30 days, so search your address to start again.');
+      if (fromFinder) {
+        if (host.isConnected && !state.lat) setNote('Search for your address to continue.');
+      } else if (!state.lat && !state.query && !isHomes(state)) {
+        // The fetch can settle on a detached form. Render the hint in the most recent mount.
+        state.previewRestoreNotice = true;
+        api.paintRestoreNotice?.();
+      }
     };
     try {
-      const spot = spotFromPreview(await context);
-      if (!spot) return quiet();
-      if (state.lat || isHomes(state) || (fromFinder && state.query)) return;
+      const answer = await job.context;
+      const preview = job.controller.signal.aborted ? null : answer;
+      if (!current() || state.lat || (fromFinder && state.query)) return;
+      const spot = spotFromPreview(preview);
+      if (!spot || (!fromFinder && (!spot.area || (spot.format === 'digital' &&
+          (!api.digital || !Number.isFinite(api.digitalPrice)))))) return quiet();
+      // A late or invalid response must never update the source of a newer product.
+      if (!fromFinder) rememberFirstSrc(preview.firstSrc);
+      if (note.isConnected) setNote('');
+      state.previewRestoreNotice = false;
       Object.assign(state, {lat: spot.lat, lon: spot.lon, title: spot.title, area: spot.area, address: spot.address, query: spot.title});
       if (fromFinder) {
         state.finderPoint = {lat: spot.lat, lon: spot.lon};
@@ -2183,7 +2541,8 @@ export function mountConfigurator(host, state, api) {
       $('title').value = state.title; $('area').value = state.area; input.value = state.query; $('paper').value = ysPaper(state).name;
       paintVariant(); showPoint(true); refreshButton();
       if (fromFinder) scrollSheetSoon();
-    } catch (e) { quiet(); }
+    } catch (e) { if (current()) quiet(); }
+    finally { if (api.previewJob === job) api.previewJob = null; }
   }
   // ---- Desktop demand test (29 Nov 2026): "Coming next: 1928, 1979 and today on one sheet" ----
   // Plain single-home 1928 page, desktop layout (wider than 740 px), switch data/era3.json on, a spot picked, my two photos loaded. Then the 1979 frame of the SAME ground box as the 1979 page
@@ -2240,13 +2599,19 @@ export function mountConfigurator(host, state, api) {
   api.eraCleanup = () => { window.removeEventListener('click', onEraClick, true); eraDrop(); };
   function paintAddFile() {   // the "also add the digital file" row in every confirm panel (the 1928 add step is the panel the add buttons open)
     const panels = [...host.querySelectorAll('[data-ys-confirm]')];
-    if (adDePhone) {
+    // An unresolved photo report must only lead to recovery. No price extras or tax row.
+    for (const p of panels) p.toggleAttribute('data-photo-declined', !!state.manualBlank && !p.hidden);
+    if (adDePhone || state.manualBlank) {
+      host.querySelector('.ys-stage')?.removeAttribute('data-short-review');
+      for (const p of panels) p.removeAttribute('data-short-review');
       state.addFile = false; state.copyIntent = null; state.offerReset = false;
       for (const p of panels) p.querySelector('[data-ys-offers]')?.remove();
       host.querySelectorAll('.ys-addfile').forEach(el => el.remove());
       return;
     }
     const active = panels.find(p => !p.hidden);
+    for (const p of panels) p.toggleAttribute('data-short-review', p === active);
+    host.querySelector('.ys-stage')?.toggleAttribute('data-short-review', !!active);
     const other = state.copyIntent?.kind === 'other';
     const choices = active && !other && !state.blank && copyPreview && (state.format || 'poster') === 'poster' &&
       api.copyOk?.() === true && addFileOffered(state, api) && posterChoices(currentPrice(state), api.digitalPrice);
@@ -2262,7 +2627,7 @@ export function mountConfigurator(host, state, api) {
       }
       return;
     }
-    syncAddFile(host, state, api, panels.map(el => ({el, before: el.querySelector('.ys-confirm-row')})), () => panels.some(panel => !panel.hidden));
+    syncAddFile(host, state, api, panels.map(el => ({el, before: el.querySelector('.ys-confirm-row')})), () => panels.some(panel => !panel.hidden && (!oneStep || panel.hasAttribute('data-expanded-offer'))));
   }
   // The design row follows data/atlas-1928.json (api.sw, filled in after the first paint). Switched off while a design is chosen: back to the 1928 design and the photos of its box.
   const paintDesignRow = () => {
@@ -2274,13 +2639,58 @@ export function mountConfigurator(host, state, api) {
     if (changed && state.lat) showPoint(true);
   };
   api.swPaint = () => { if (!host.isConnected) return; paintDesignRow(); paintAddFile(); eraRefresh(); paintMailLetter(); };
-  const emailedToken = !state.lat && !api.restoreDone ? takePreviewToken() : '';
-  if (!state.lat && !api.restoreDone && (emailedToken || api.finderPreview)) {
+  // The token itself is never put into the form state or telemetry. Keep the pending
+  // request across a normal catalogue redraw. Superseding a link aborts that request.
+  const linkJob = token => {
+    const controller = new AbortController();
+    if (!token) return {controller, context: null};
+    const deadline = setTimeout(() => controller.abort('timeout'), 12000);
+    const context = fetch(CONTEXT_ENDPOINT + token, {method: 'GET', mode: 'cors', credentials: 'omit',
+      cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal})
+      .then(response => response.ok ? response.json() : null).then(data => data?.preview)
+      .catch(() => null).finally(() => clearTimeout(deadline));
+    return {controller, context};
+  };
+  api.cancelPreview = () => {
+    api.previewJob?.controller.abort(); api.previewJob = null;
+    api.queuedPreview?.controller.abort(); api.queuedPreview = null;
+  };
+  if (api.plain1928 && api.remount && typeof location !== 'undefined') {
+    linkedForms.add(state);
+    const path = location.pathname;
+    const switchLink = () => {
+      if (!host.isConnected || api.ysInput !== input || location.pathname !== path || !nextLink(state)) return;
+      const token = takePreviewToken();
+      api.cancelPreview();
+      // Revoke the old proof before a redraw or any asynchronous work. Leave the data of
+      // any in-flight cart request intact until the store's existing busy lock is released.
+      reviewed.delete(state); pendingPhotos.delete(state);
+      state.seen = false; state.confirming = null; state.previewSuperseded = true;
+      state.token = (state.token || 0) + 1;
+      clearTimeout(timer); api.ysSearch?.controller.abort(); api.ysSearch = null;
+      api.cancelPhotos?.(); api.lookShut?.(); api.lookShut = null;
+      api.scrollSheet = 0; api.reviewOff?.(); refreshButton();
+      api.queuedPreview = linkJob(token);
+      api.remount();
+    };
+    window.addEventListener('hashchange', switchLink);
+    api.previewOff = () => window.removeEventListener('hashchange', switchLink);
+  }
+  const queued = !state.previewSuperseded && api.queuedPreview;
+  const first = !queued && !state.lat && !api.restoreDone ? splitPreviewToken() : null;
+  const mailed = queued || (first?.changed ? linkJob(takePreviewToken()) : null);
+  const finder = !queued && !state.lat && !api.restoreDone && api.finderPreview;
+  if (mailed || finder) {
     api.restoreDone = true;
     api.handoffDone = true;
-    const context = emailedToken ? fetch(CONTEXT_ENDPOINT + emailedToken, {method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'})
-      .then(response => response.ok ? response.json() : null).then(data => { rememberFirstSrc(data?.preview?.firstSrc); return data?.preview; }) : api.finderPreview;   // first-touch source of the visit that asked for the mail (8 Dec 2026)
-    restorePreview(context, !emailedToken);
+    api.queuedPreview = null;
+    if (mailed && typeof window !== 'undefined') window.__bwYsFirstSrc = '';
+    api.previewJob = mailed || {controller: new AbortController(), context: finder};
+    restorePreview(api.previewJob, !mailed);
+  }
+  if (state.previewSuperseded) host.inert = true;
+  if (api.previewJob && !state.lat && !state.query) {
+    setNote(api.addressListGerman ? 'Deine Vorschau wird geöffnet…' : 'Opening your saved preview…');
   }
   if (state.lat) showPoint(false);
   if (bigWasOpen && host.getClientRects().length) look?.open(true);
@@ -2301,7 +2711,7 @@ export function mountConfigurator(host, state, api) {
   paintOwn();
   if (api.scrollSheet && state.lat) scrollSheetSoon();
   // Address typed into the homepage banner (Yusuf, 25 Oct 2026): it arrives in sessionStorage (never in the URL, so it does not
-  // reach analytics or the pixel), is used once, and runs the normal search; the first Berlin result goes straight onto the poster.
+  // reach analytics or the pixel), is used once, and runs the normal search; a house number needs a matching street before automatic selection.
   const pending = api.ysSearch;
   if (pending && !pending.picked && pending.q === clean(input.value, 80)) { setNote('Searching…'); follow(pending); }
   if (!state.lat && !api.handoffDone) {
