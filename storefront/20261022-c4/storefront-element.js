@@ -89,7 +89,8 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 28 Dec 2026: 1928 photo check, accessible decisions and verified cart responses.
-    if(['storefront.css','street-configurator.js'].includes(value))return new URL(value+'?v=ys2812r2',base).href;
+    if(value==='storefront.css')return new URL(value+'?v=ys2812r2',base).href;
+    if(value==='street-configurator.js')return new URL(value+'?v=ys2812r3',base).href;
     if(value==='funnel.js')return new URL(value+'?v=ys2812r1',base).href;
     // 17 hoodies of T-shirt designs and the links between T-shirts and hoodies (28 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies7-261228',base).href;

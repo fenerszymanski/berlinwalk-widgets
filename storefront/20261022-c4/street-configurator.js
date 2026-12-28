@@ -2708,7 +2708,12 @@ export function mountConfigurator(host, state, api) {
   }
   const queued = !state.previewSuperseded && api.queuedPreview;
   const first = !queued && !state.lat && !api.restoreDone ? splitPreviewToken() : null;
-  const mailed = queued || (first?.changed ? linkJob(takePreviewToken()) : null);
+  // A fresh 1928 email can be read by the head before Wix scrolls to the hash.
+  // Read once. A more recent link, typed location or queued restore always wins.
+  const early = api.plain1928 && typeof window !== 'undefined' &&
+    typeof window.__wob1928Once === 'function' && window.__wob1928Once();
+  const mailed = queued || (first?.changed ? linkJob(takePreviewToken()) :
+    first && typeof early === 'string' && PREVIEW_TOKEN.test(early) && !location.hash ? linkJob(early) : null);
   const finder = !queued && !state.lat && !api.restoreDone && api.finderPreview;
   if (mailed || finder) {
     api.restoreDone = true;
