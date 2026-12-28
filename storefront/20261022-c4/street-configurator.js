@@ -828,7 +828,7 @@ const linkedForms = new WeakSet();
 const nextLink = state => linkedForms.has(state) && !!location.hash && splitPreviewToken(location.hash, '').changed;
 const canReview = s => !s.previewSuperseded && !nextLink(s) && readyToCheck(s) && !s.blank && s.reviewPhase === 'ready';
 export const readyToAdd = state => isHomes(state) ? homesReady(state) :
-  !state.previewSuperseded && !nextLink(state) && readyToCheck(state) && !state.blank && state.seen === true && reviewed.get(state) === reviewKey(state);
+  !state.previewSuperseded && !nextLink(state) && readyToCheck(state) && !state.blank && state.seen === true && reviewed.get(state)?.key === reviewKey(state);
 
 const ysGerman = () => { try { return new URLSearchParams(location.search).get('lang') === 'de'; } catch (e) { return false; } };
 const optionImage28 = (kind, layout) => new URL(`./assets/options/${kind}-${layout}${ysGerman() ? '-de' : ''}.jpg`, import.meta.url).href;
@@ -1353,6 +1353,7 @@ export function flowScrollToPoster(host, $) {
 
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
+  api.cartFeedbackOff?.(); api.cartFeedbackOff = null;
   api.previewOff?.(); api.previewOff = null;
   if (isHomes(state)) api.cancelPreview?.();
   api.copyRow?.dispose(); api.copyRow = null;   // a remount on the same host must not leave the old row's click handler behind
@@ -2020,7 +2021,7 @@ export function mountConfigurator(host, state, api) {
     eraCheckSpot();
     host.removeAttribute('data-ys-start'); host.removeAttribute('data-ys-ad');
     if (oneStep && fresh) host.removeAttribute('data-review-mail-open');
-    if (fresh || reviewed.get(state) !== reviewKey(state)) {
+    if (fresh || reviewed.get(state)?.key !== reviewKey(state)) {
       reviewed.delete(state); state.seen = false;
     }
     if (fresh || pendingPhotos.get(state) !== reviewKey(state)) {
@@ -2051,6 +2052,33 @@ export function mountConfigurator(host, state, api) {
     const layers=ysLayout(state)==='1928-only'?['archive']:['archive','today'];
     const fromFinder = state.finderPoint?.lat === state.lat && state.finderPoint?.lon === state.lon;
     rawPhotos.clear();host.querySelectorAll('.ys-photo canvas').forEach(c=>c.remove());paintOptions();
+    // Adding repaints the product on dispatch, reply and cart navigation. Fetching the same
+    // photos here flashes a blank print and WebKit reports navigation cancellation as photoerror.
+    // Reuse only the approved pixels. A changed spot, declined photo, link or retry never enters.
+    const approved = reviewed.get(state);
+    const stage = !fresh && approved && readyToAdd(state) && api.cartStage?.();
+    if (stage && layers.every(layer => approved.photos.has(layer))) {
+      for (const layer of layers) {
+        rawPhotos.set(layer, approved.photos.get(layer));
+        paintPhoto(layer);
+      }
+      state.white = approved.white;
+      state.reviewPhase = 'ready';
+      setStatus(''); setStatusToday('');
+      const feedback = document.createElement('p');
+      feedback.className = 'ys-cart-feedback bw-raw';
+      feedback.setAttribute('role','status');
+      feedback.setAttribute('data-ys-cart-feedback',stage);
+      feedback.setAttribute('data-bw-da-keep-clear','');
+      feedback.textContent = stage === 'opening'
+        ? (adDe ? 'Zum Warenkorb hinzugefügt.' : 'Added to your cart.')
+        : (adDe ? 'Wird in den Warenkorb gelegt.' : 'Adding to your cart.');
+      host.inert = true;
+      host.after(feedback);
+      api.cartFeedbackOff = () => { feedback.remove(); host.inert = false; };
+      refreshButton(); paintFlow();
+      return;
+    }
     const both = (layer, sampledTwice = false) => {
       if (!valid()) return;
       try {
@@ -2356,7 +2384,9 @@ export function mountConfigurator(host, state, api) {
       const panel = t.closest('[data-ys-confirm]');
       if (!canReview(state) || api.busy() || !panel || panel.hidden || panel.dataset.ysConfirm !== state.confirming) return;
       if (oneStep) api.track?.('addtap');
-      reviewed.set(state, reviewKey(state)); state.seen = true; state.confirming = null;
+      // Retain the reviewed layers only for the lifetime of this approval.
+      reviewed.set(state, {key:reviewKey(state), photos:new Map(rawPhotos), white:state.white});
+      state.seen = true; state.confirming = null;
       api.track?.('seen'); refreshButton(); api.copyClicking = true;
       try { realAdd()?.click(); } finally { api.copyClicking = false; } return;
     }

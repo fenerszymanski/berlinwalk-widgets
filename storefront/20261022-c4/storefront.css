@@ -3215,3 +3215,12 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
  .ys-decision .ys-confirm-row[data-no-email] [data-ys-no]{grid-column:1/-1}
  .ys-decision [data-review-cart]:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:#123d18;font-weight:700}
 }
+
+/* Keep the verified poster in view while the cart opens. */
+.ys-cart-feedback{
+  position:fixed;z-index:2147482000;left:50%;transform:translateX(-50%);
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box;
+  width:max-content;max-width:calc(100vw - 32px);margin:0;padding:14px 20px;
+  color:#fff;background:#123d18;border-radius:14px;text-align:center;
+  font-size:16px;line-height:1.35;font-weight:600;pointer-events:none;
+}

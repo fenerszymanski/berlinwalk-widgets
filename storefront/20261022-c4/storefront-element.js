@@ -89,7 +89,8 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // 28 Dec 2026: 1928 photo check, accessible decisions and verified cart responses.
-    if(['storefront.css','street-configurator.js','funnel.js'].includes(value))return new URL(value+'?v=ys2812r1',base).href;
+    if(['storefront.css','street-configurator.js'].includes(value))return new URL(value+'?v=ys2812r2',base).href;
+    if(value==='funnel.js')return new URL(value+'?v=ys2812r1',base).href;
     // 17 hoodies of T-shirt designs and the links between T-shirts and hoodies (28 Dec 2026); the first match wins.
     if(['design2.js','store-extras.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=hoodies7-261228',base).href;
     // Digital sections, catalogue filters and current recording lengths.
@@ -2949,7 +2950,11 @@
       this.cartRedirect=gift?'gift':true;if(gift)this.render();else this.mountYs();
       clearTimeout(this.cartRedirectTimer);
       this.cartRedirectTimer=setTimeout(()=>{try{location.assign(intent==='other'?this.ysCopyOtherHref():cartPageUrl(this.campaignGerman()));}catch(e){}},300);   // "Another address" (one-more-copy.js): the print is in the cart, the same page opens again with an empty search and the same options
-      setTimeout(()=>{if(!this.isConnected||!this.cartRedirect)return;this.cartRedirect=false;this.render();openDrawer();},4500);
+      setTimeout(()=>{
+        if(!this.isConnected||!this.cartRedirect)return;
+        if(this.cartRedirect===true && this.ysMod1928 && this.ysMod===this.ysMod1928 && this.ys && !(Number(this.ys.homesCount)>1))this.ys.seen=false;
+        this.cartRedirect=false;this.render();openDrawer();
+      },4500);
     }
     // Funnel measurement (funnel.js); a failure there never touches the shop.
     measure(name,...args){try{this.funnel?.[name]?.(...args);}catch(e){}}
@@ -2984,6 +2989,7 @@
       this.ysApi.addressListEnabled=!p1979;
       this.ysApi.reviewError = () => this.ysReviewCart ? 'verify' : this.error && !this.busy ? 'retry' : '';
       this.ysApi.cartPage = () => cartPageUrl(this.campaignGerman());
+      this.ysApi.cartStage = () => this.cartRedirect === true ? 'opening' : this.busy && !this.uncertain ? 'adding' : '';
       this.ysApi.posterTrial=!p1979?this.funnel?.uimPosterArm:null;
       this.ysApi.keepPosterTrial = !p1979 && this.funnel?.uimPosterTrialActive?.() === true;
       this.ysApi.sw=YS_SW;this.ysApi.searchCount=YS_COUNT;this.ysApi.plain1928=!p1979&&!this.productAlias()&&!(Number(this.ys?.homesCount)>1);   // 29 Nov 2026 switches; plain1928 = the plain single-home 1928 page (desktop era panel)
