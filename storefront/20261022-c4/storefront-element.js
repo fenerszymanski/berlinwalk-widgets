@@ -89,7 +89,8 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     // Phone: photos of the 1928 print before the information rows (28 Dec 2026); the first match wins.
-    if(['design2.js','storefront.css'].includes(value))return new URL(value+'?v=foto-261228',base).href;
+    if(value==='design2.js')return new URL(value+'?v=foto2-261228',base).href;   // the 1979 page too
+    if(value==='storefront.css')return new URL(value+'?v=foto-261228',base).href;
     // T-shirts with a corrected print (28 Dec 2026, set A): new pictures; the first match wins.
     if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=tees8a-261228',base).href;
     // Berlin Selection 50 T-shirts and Premium Tote Bags (27 Dec 2026); the first match wins.

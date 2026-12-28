@@ -3181,7 +3181,9 @@ P.bwCalmProductLayout=function(){
    accList.append(dtAcc.d);
   }
 
-  if(wallPhotos.length){
+  // 28 Dec 2026 (Yusuf): in one column (phones, upright tablets) the 1979 wall photos stand open where the 1928 page has its photos; two columns keep the row.
+  const wallOpen=typeof matchMedia==='function'&&matchMedia('(max-width:899px)').matches;
+  if(wallPhotos.length&&!wallOpen){
    const wall=makeAcc('bw-acc-wall',de?'Dein Druck an der Wand':'Your print on the wall');
    wall.d.hidden=wallPhotos.every(photo=>photo.hidden);
    for(const photo of wallPhotos){
@@ -3297,7 +3299,7 @@ P.bwCalmProductLayout=function(){
   }
   rightCol.append(accList);
   // 28 Dec 2026 (Yusuf): in one column (phones, upright tablets) the photos of the print come before the order steps and the information rows. From 900 px storefront.css keeps them last.
-  if(realPrint){realPrint.classList.add('bw-real-print-open');(rightCol.querySelector(':scope > [data-bw-steps]')||accList).before(realPrint);}
+  for(const photos of realPrint?[realPrint]:wallOpen?wallPhotos:[]){photos.classList.add('bw-real-print-open');(rightCol.querySelector(':scope > [data-bw-steps]')||accList).before(photos);}
   this.bwSyncDeliveryCard(at);
   if(page)this.bwFlowSync?.();
  };
