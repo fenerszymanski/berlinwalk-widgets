@@ -88,6 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if(value==='design2.js')return new URL(value+'?v=guides-261229',base).href;   // 29 Dec 2026: open texts on the gift pages and the sayings page
     if(['data/presentation.json','design2.js','data/de-store.json'].includes(value))return new URL(value+'?v=zugfilm-261229',base).href;
     // Wohnung mit Durchzug (29 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=durchzug-261229-v1',base).href;
@@ -1625,7 +1626,7 @@
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js'),6).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js'),6).catch(()=>null):Promise.resolve(null),   // only after six lost tries (about 30 s) does the store open in the previous design
     legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
-    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=shops-20261226-v1',base).href,6).catch(()=>null):Promise.resolve(null))
+    (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=guides-261229',base).href,6).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
   getResources.then(load => load()).catch(() => {});

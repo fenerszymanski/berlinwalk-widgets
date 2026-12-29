@@ -42,6 +42,16 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
  const kept=known?.get(key);
  return kept?`${size} · ${kept}`:size;
 }
+// The open text of the gift pages and the sayings page (29 Dec 2026, card K181): read with the design files on its own address, so it stands in the first drawing.
+// Without the file these pages stay as they were. A visitor who comes by a tap inside the store gets it with one more drawing, unless they already scrolled.
+const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-gifts|berlin-geschenke|berliner-sprueche)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
+let categoryGuides=null,guidesLoad=null,guideAsked=false;
+const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=guides-261229',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
+const guideHtml=(store,slug)=>{
+ if(!guidePage())return '';
+ if(!categoryGuides&&!guideAsked){guideAsked=true;loadGuides().then(()=>{guideAsked=false;if(categoryGuides&&store.isConnected&&guidePage()&&scrollY<200)store.render();});}
+ const g=categoryGuides?.CATEGORY_GUIDES[slug];return g?`<style>${categoryGuides.GUIDE_CSS}</style><div class="cat-guide bw-raw" lang="${g.lang}">${g.html}</div>`:'';
+};
 // Sort data for store listings (Yusuf, 17 Nov 2026). Built by scripts/store-listing-order.mjs; a missing file keeps the curated order.
 // Selections survive Wix replacing the loading element within the same document.
 const apparelSelections=new Map();
@@ -99,6 +109,7 @@ if(typeof document!=='undefined'&&document.addEventListener){
 // A station tile tapped in the first drawing opens a new document. That page then opens at the station too, as a tap on the finished page does.
 let askedStation='';try{askedStation=sessionStorage.getItem('bwHomeStation')||'';sessionStorage.removeItem('bwHomeStation');}catch{}
 export const prepareDesign=shareSuccessful(async ()=>{
+ const guidesReady=guidePage()?loadGuides():null;
  const shopId=shopAt(),shopReady=homeAt()?homeReady():shopId?new Promise(done=>{loadShop(shopId,done).then(done);}):null;
  const files=['recommendations.json','de-store.json','explore-images.json'];
  // English category browsing does not require the German product dictionary.
@@ -110,7 +121,7 @@ export const prepareDesign=shareSuccessful(async ()=>{
  const data=files.map(file=>(englishListing||englishPage)&&file==='de-store.json'?{}:read(file));
  if(englishPage)loadWordsLater=()=>read('de-store.json');
  [recommendations,translations,exploreImages]=await Promise.all([...data,listingOrderReady,extrasEnabled()?loadExtras():undefined]);
- await shopReady;
+ await shopReady;await guidesReady;
 });
 export const prepare=prepareDesign();
 prepare.catch(()=>{});
@@ -892,7 +903,7 @@ P.d2giftGuide=function(page,model,skeleton){
  // Everyday hero (16 Dec 2026). Yusuf found the drawn gift box weak, then passed on a fan of prints and on one hero photograph ("tek header görsel yerine başka bir yaklaşım"): the hero's right side is the jump navigation itself, one picture tile per shelf (the 1928 print large, then mugs, clothing, wall, email), each showing a product of that shelf with the same picture file as its card further down (the large tile: the 1928 print as a wrapped gift, a picture from its product page). On a phone the tiles are one row to swipe; the pictures are not lazy, because a lazy picture in the swipe row stays blank until its tile is swiped into view. The Christmas dress keeps the chips and the gift box.
  const tiles=festive?'':shelves.map(s=>{const tile=XG_TILES[s.id]||{},p=(tile.id&&find(tile.id))||s.ids.map(find).find(Boolean);if(!p)return '';const o=item(p,s.id),src=tile.photo?this.productMedia(tile.photo):this.image(o);return `<a href="#xg-${s.id}" data-xg-jump="${s.id}">${src?`<img class="xg-tile-${tile.photo?'photo':s.id}" src="${esc(src)}" alt="" width="300" height="400" decoding="async">`:''}<span>${esc(tile[de?'de':'en']||s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</span></a>`;}).join('');
  const gift=festive?`<div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div>`:`<nav class="xg-jump xg-tiles bw-raw" aria-label="${esc(t.jump)}">${tiles}</nav>`;
- const longText=page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
+ const guide=guideHtml(this,de?'berlin-geschenke':'berlin-gifts'),longText=guide?`<section class="wrap xg-long">${guide}</section>`:page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
  return `<div class="xg${festive?' xg-festive':''}" data-gift-dates="${festive?dates.length:-1}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p>${festive?`<nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav>`:''}</div>${gift}</div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
 };
 const insertLandingTrust=(html,bar)=>html.includes('<section class="wrap shelf">')?html.replace('<section class="wrap shelf">',bar+'<section class="wrap shelf">'):html;
@@ -957,6 +968,8 @@ P.d2shopCrumb=function(root,product){
 };
 P.d2shopTyping=function(old){if(this.landing?.shop)shopPages[this.landing.shop]?.module?.keepTyping?.(this,old);};
 P.d2reelCredits=function(){return reelsPage?.module?.credits(reelsPage.data,this.campaignGerman(),esc)||'';};
+// The sayings page: its open text takes the place of the folded one. The loading box and the finished page both draw their intro with introHtml.
+const plainIntro=P.introHtml;P.introHtml=function(...args){const html=plainIntro.apply(this,args);if(typeof location==='undefined'||!/\/berliner-sprueche\/?$/.test(location.pathname))return html;const g=guideHtml(this,'berliner-sprueche');return g?html.replace(/<details class="intro-more">[\s\S]*?<\/details>/,()=>g):html;};
 P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model||this.skeletonModel,false);if(this.landing?.reels)return this.d2reels(this.model||this.skeletonModel,false);if(this.xgGuide()){const t=document.createElement('template');t.innerHTML=this.d2giftGuide(this.landing,this.model||this.skeletonModel,false);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]:not([href^="#"])'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;}
  const html=insertLandingTrust(old.landingView.call(this),this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())),t=document.createElement('template');t.innerHTML=html;if(this.landing?.voucher)t.content.querySelector('.category-grid')?.classList.add('d2-gifts-grid');const sortGrid=this.landing?.category&&!this.landing.productIds&&!this.landing.voucher?t.content.querySelector('.category-grid'):null;if(sortGrid)this.d2sortLanding(sortGrid,this.model||this.skeletonModel);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;};
  // 30 Nov 2026 (audit LP-1 / CR-2): the poster landing is sorted and carries the sort bar on the finished page, so the loading box draws the same list. One block for both.
