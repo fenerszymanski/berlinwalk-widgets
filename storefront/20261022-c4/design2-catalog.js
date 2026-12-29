@@ -184,7 +184,8 @@ export const HOME_THEMES=[
     berlin-0317-nachtfahrt berlin-0317-currywurst-for-two
     berlin-m10-pigeon
     berlin-nur-eine-station
-    two-level-u-bahn tram-overhead-crossing tram-s-curve tram-turning-loop berlin-viaduct-teapot`),
+    two-level-u-bahn tram-overhead-crossing tram-s-curve tram-turning-loop berlin-viaduct-teapot
+    wohnung-mit-durchzug`),
   topic('imbiss','Spätis & snacks','Späti & Imbiss',
     'shirt-doner-bear-eating-classic ed-print-04-spaeti tote-ein-bund-berlin mug-berliner-wochenmarkt baby-tee-kreuzberg-currywurst hoodie-currywurst-sf500',
     `currywurst kreuzberg-currywurst doner-bear-queue doner-bear-eating spaeti berlin-after-dark-spaeti spaeti-nur-kurz
@@ -244,7 +245,8 @@ export const HOME_THEMES=[
     berlin-zu-verschenken-cat berlin-spaeti-fox berlin-balcony-neighbours berlin-fotoautomat-raccoon berlin-m10-pigeon berlin-schrippe-sparrow berlin-juten-morjen-bear
     berlin-sign-letters almost-finished-berlin berlin-grey-summer-grey berlin-disco-ball-tv-tower berlin-water-map berlin-house-front-bear berlin-doorbells berlin-lime-leaf-map
     berlin-nur-eine-station berlin-hinterhofkino berlin-ab-hier-zu-zweit berlin-kocht berlin-4-og-ohne-aufzug
-    open-door-brandwand yellow-lamp-brandwand tiled-stove-brandwand top-step-brandwand red-curtain-brandwand one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring two-level-u-bahn basement-launderette cellar-rehearsal-room berlin-pink-balloon berlin-staircase-type berlin-spree-wave berlin-long-shadow no-photos-tonight kreuzberg-36-safety-pin berlin-night-out-fotoautomat oberbaum-walk-home altbau-key-ring record-crate-fire-escape pool-locker-key-ring tram-overhead-crossing bienenstich-cake-box tram-s-curve berlin-pfannkuchen-box plum-crumble-cake-box altbau-bookends factory-studio-bookends garden-shed-bookends courtyard-noir-cinema open-air-park-cinema berlin-viaduct-teapot berlin-porcelain-plate corner-cafe-teacup lakeside-wave-cinema`),
+    open-door-brandwand yellow-lamp-brandwand tiled-stove-brandwand top-step-brandwand red-curtain-brandwand one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring two-level-u-bahn basement-launderette cellar-rehearsal-room berlin-pink-balloon berlin-staircase-type berlin-spree-wave berlin-long-shadow no-photos-tonight kreuzberg-36-safety-pin berlin-night-out-fotoautomat oberbaum-walk-home altbau-key-ring record-crate-fire-escape pool-locker-key-ring tram-overhead-crossing bienenstich-cake-box tram-s-curve berlin-pfannkuchen-box plum-crumble-cake-box altbau-bookends factory-studio-bookends garden-shed-bookends courtyard-noir-cinema open-air-park-cinema berlin-viaduct-teapot berlin-porcelain-plate corner-cafe-teacup lakeside-wave-cinema
+    wohnung-mit-durchzug`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar

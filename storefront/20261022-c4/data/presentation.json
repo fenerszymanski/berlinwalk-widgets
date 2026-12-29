@@ -44577,5 +44577,78 @@
       }
     ],
     "wixProductId": "b37ea45d-784c-47f8-b37b-fe34c1b082df"
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-wohnung-mit-durchzug-classic",
+    "name": "Wohnung mit Durchzug Classic T-shirt",
+    "wixProductId": "f55be9db-6777-41a9-85fb-b02216ee9a8a",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "durchzug-h01-classic-natural-garmentPreview.jpg",
+    "alt": "Wohnung mit Durchzug Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "At Dennewitzstraße 2 in Berlin, the U-Bahn runs right through an apartment building. In German, Durchzug means a draught, and Zug means train. I gave the cat a window seat.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "durchzug-h01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "A yellow Berlin U-Bahn passes an open window as a striped curtain and a black cat’s whiskers blow sideways. The lettering reads Wohnung mit Durchzug."
+      },
+      {
+        "image": "durchzug-h01-classic-natural-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "Wohnung mit Durchzug Classic T-shirt in Natural on a model",
+        "color": "Natural",
+        "role": "single",
+        "modelId": "W04",
+        "modelColor": "Natural",
+        "modelColorDe": "Natur"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>At Dennewitzstraße 2 in Berlin, the U-Bahn runs right through an apartment building. In German, Durchzug means a draught, and Zug means train. I gave the cat a window seat.</p><p>The front print is about 30 cm wide and 37 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>In der Dennewitzstraße 2 in Berlin fährt die U-Bahn mitten durchs Wohnhaus. Für die Katze habe ich einen Fensterplatz reserviert. Wie viel Durchzug es dort gibt, sieht man an ihren Schnurrhaaren.</p><p>Der Frontdruck ist etwa 30 cm breit und 37 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "durchzug-h01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "A yellow Berlin U-Bahn passes an open window as a striped curtain and a black cat’s whiskers blow sideways. The lettering reads Wohnung mit Durchzug."
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "durchzug-h01-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wohnung mit Durchzug Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": [
+            {
+              "image": "durchzug-h01-classic-natural-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "Wohnung mit Durchzug Classic T-shirt in Natural on a model",
+              "color": "Natural",
+              "role": "single",
+              "modelId": "W04",
+              "modelColor": "Natural",
+              "modelColorDe": "Natur"
+            }
+          ],
+          "cardPhoto": "durchzug-h01-classic-natural-aiModelVisualization.jpg",
+          "productPagePhotos": [
+            "durchzug-h01-classic-natural-aiModelVisualization.jpg"
+          ]
+        }
+      }
+    }
   }
 ]

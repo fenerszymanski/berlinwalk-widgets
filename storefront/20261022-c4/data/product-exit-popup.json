@@ -1852,6 +1852,11 @@
       "group": "tee15",
       "action": "size",
       "productId": "26751a24-31ff-4ed1-a832-86e416b72890"
+    },
+    "/product-page/wohnung-mit-durchzug-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "f55be9db-6777-41a9-85fb-b02216ee9a8a"
     }
   },
   "copy": {
