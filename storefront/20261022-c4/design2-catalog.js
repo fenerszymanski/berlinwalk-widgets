@@ -53,6 +53,7 @@ export function matchesSearch(product,query,{family,translations={}}={}) {
   if (tree||/-framed$/.test(id)) tags.push('framed frame rahmen gerahmt gerahmte gerahmter gerahmtes');
   if (id==='my-line') tags.push('strecke route weg karte map paar parchen couple liebe love beziehung fernbeziehung jahrestag anniversary valentinstag valentine zuhause home');
   if (id==='yszuhause') tags.push('karte map stadtplan paar parchen couple zuhause');
+  if (id==='gd-now-live') tags.push('expat expats guide guidebook ebook handbook survival moving to moved relocation relocating newcomer anmeldung bureaucracy flat apartment rent doctor doctors german walk walks ratgeber handbuch umzug umziehen zugezogen wohnung miete arzt arztpraxis spaziergang spaziergange');   // the book: what people who just moved here type
   if (id==='np-big-day') tags.push('hochzeit wedding');
   if (id==='np-first-day') tags.push('einzug new home housewarming');
   if (paper) tags.push('zeitung newspaper');
@@ -322,8 +323,8 @@ export function homeThemeView(products, selected, type) {
 // the home chooser and the full catalogue use these same subject matches.
 const serviceTopics={
   bahn:['gd-night-in','gd-hidden-virtual','au-hidden','trio'],
-  kiez:['gd-medieval-virtual','au-medieval','gd-photo'],
-  alltag:['gd-rescue','gd-club-night','gd-trip-planner'],
+  kiez:['gd-now-live','gd-medieval-virtual','au-medieval','gd-photo'],
+  alltag:['gd-now-live','gd-rescue','gd-club-night','gd-trip-planner'],
   geschichte:['gd-hidden-virtual','gd-medieval-virtual','gd-wall-virtual','gd-night-in',
     'au-wall','au-hidden','au-medieval','au-third-reich','trio','gd-landmarks','gd-photo']
 };

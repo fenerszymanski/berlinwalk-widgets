@@ -5,7 +5,7 @@
 const again=new URL(import.meta.url).searchParams.get('startup-retry'),{shop,shopUrl,SITE}=await import('./shop-kit.js?v=home-20261227-v1'+(again?'&startup-retry='+again:''));
 
 const DIR='shop-digital-20261226/',APP='https://app.berlinwalk.com/assets/audio-conversion-v2/';
-const PLANNER_ID='gd-trip-planner',CLUB_ID='gd-club-night',FREE_WALK='/tools/free-berlin-audio-tour',TOURS='/audio-tours';
+const PLANNER_ID='gd-trip-planner',CLUB_ID='gd-club-night',BOOK_ID='gd-now-live',FREE_WALK='/tools/free-berlin-audio-tour',TOURS='/audio-tours';
 const page_=(k,path)=>k.href(SITE+(k.de?'/de':'')+path);
 const SETS=['dl-berlin-icons-set-of-3','dl-berlin-landmarks-set-of-5','dl-all-12-berlin-districts-set'],CALENDAR='dl-berlin-2027-printable-calendar';
 const TRIO_PARTS=['au-wall','au-hidden','au-medieval'],WALK_ORDER=['au-wall','au-hidden','au-medieval','au-third-reich'];
@@ -42,6 +42,7 @@ const WHAT={
  'gd-wall-virtual':{art:'tv-wall.webp',en:'Watch Bernauer Straße from home: 30 minutes of narration with archive photos, a map and English captions.',de:'Die Bernauer Straße von zu Hause: 30 Minuten Erzählung mit Archivfotos, Karte und englischen Untertiteln.'},
  'gd-night-in':{art:'tv-night.webp',en:'Find the railway that disappeared from Berlin in archive photos and four interactive 3D views. Try the first chapter for free.',de:'Finde die verschwundene Berliner Bahn auf Archivfotos und in vier interaktiven 3D-Ansichten. Das erste Kapitel ist kostenlos.'},
  'gd-medieval-virtual':{art:'tv-old-town.jpg',en:'Turn the 3D models of Berlin’s old town and compare them with photographs and maps. Nine chapters, about 26 minutes of English narration with captions.',de:'Dreh die 3D-Modelle der Berliner Altstadt und vergleiche sie mit Fotos und Karten. Neun Kapitel mit rund 26 Minuten englischem Ton und englischen Untertiteln.'},
+ 'gd-now-live':{art:'sq-now-live.webp',en:'An expat survival guide in English: move-in costs, German for doctors and offices, and 16 walks with maps. PDF, 240 pages.',de:'Ein Ratgeber auf Englisch für alle, die neu in Berlin leben: Umzugskosten, Deutsch für Arztpraxis und Amt und 16 Spaziergänge mit Karte. PDF, 240 Seiten.'},
  'gd-rescue':{art:'sq-rescue.webp',en:'Your own arrival plan for the first hours, on the web and as a PDF. Step 1 is free.',de:'Dein Plan für die ersten Stunden nach der Ankunft, im Web und als PDF. Schritt 1 ist kostenlos.'},
  'gd-landmarks':{art:'sq-landmarks.webp',en:'12 landmarks, one page each, in a 15-page PDF you can keep open on the way.',de:'12 Wahrzeichen, je eine Seite, in einem PDF mit 15 Seiten für unterwegs.'},
  'gd-photo':{art:'',draw:'hunt',en:'A photo hunt with 10 stops, about 5 km from Anhalter Bahnhof to Alexanderplatz. On your phone or printed.',de:'Eine Fotojagd mit 10 Stationen, etwa 5 km vom Anhalter Bahnhof zum Alexanderplatz. Am Handy oder gedruckt.'},
@@ -64,8 +65,8 @@ const TEXT={
   after:'Each walk’s page also has a full chapter to hear. Routes and sample transcripts are on my page about ',moreLink:'Berlin audio walks',allAudio:'All audio walks in the store',
   freeHead:['Start','for free'],freeText:'Not sure an audio walk is for you? Try the short one, or plan your days first.',
   free:'Free',plannerText:'A day by day plan for 1 to 7 days, on the web and as a PDF.',walkName:'Free 9 minute audio walk',walkText:'From Alexanderplatz to Museum Island, in English.',
-  exploreHead:['Explore','at home or in town'],exploreText:'For a rainy evening at home, or for the day you arrive. Everything in this part is in English.',
-  sofa:'Explore Berlin in 3D',club:'For the club queue',sofaNote:'Watch online in your browser. The virtual tours and Berlin Night In are in English.',firstDay:'On your first day',outside:'Out with your camera',
+  exploreHead:['Explore','at home or in town'],exploreText:'For a rainy evening at home, for the day you arrive, or for when you live here. Everything in this part is in English.',
+  sofa:'Explore Berlin in 3D',club:'For the club queue',sofaNote:'Watch online in your browser. The virtual tours and Berlin Night In are in English.',living:'When you live here',firstDay:'On your first day',outside:'Out with your camera',
   allGuides:'All guides',allVirtual:'Virtual tours only',
   printHead:['Print a poster','tonight'],
   printText:p=>'Pick a motif, pay, and print the file at home or at a print shop. Single files start at '+p+'.',
@@ -100,8 +101,8 @@ const TEXT={
   after:'Auf jeder Tourseite kannst du auch ein ganzes Kapitel anhören. Die Routen und die Texte der Hörproben findest du unter ',moreLink:'Berlin-Audiotouren',allAudio:'Alle Audiotouren im Shop',
   freeHead:['Erst mal','kostenlos'],freeText:'Du weißt noch nicht, ob Audiotouren etwas für dich sind? Probier die kurze, oder plane zuerst deine Tage.',
   free:'Kostenlos',plannerText:'Ein Plan Tag für Tag, für 1 bis 7 Tage, im Web und als PDF.',walkName:'Kostenlose Audiotour, 9 Minuten',walkText:'Vom Alexanderplatz zur Museumsinsel, auf Englisch.',
-  exploreHead:['Berlin ansehen,','auch von zu Hause'],exploreText:'Für einen Regenabend zu Hause oder für den Tag, an dem du ankommst. Alles in diesem Teil ist auf Englisch.',
-  sofa:'Berlin in 3D entdecken',club:'Für die Schlange vorm Club',sofaNote:'Die virtuellen Touren und Berlin Night In laufen online im Browser und sind auf Englisch.',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
+  exploreHead:['Berlin ansehen,','auch von zu Hause'],exploreText:'Für einen Regenabend zu Hause, für den Tag, an dem du ankommst, oder für die Zeit, in der du hier lebst. Alles in diesem Teil ist auf Englisch.',
+  sofa:'Berlin in 3D entdecken',club:'Für die Schlange vorm Club',sofaNote:'Die virtuellen Touren und Berlin Night In laufen online im Browser und sind auf Englisch.',living:'Wenn du hier wohnst',firstDay:'Am ersten Tag',outside:'Mit der Kamera raus',
   allGuides:'Alle Guides',allVirtual:'Nur virtuelle Touren',
   printHead:['Heute Abend','ein Poster drucken'],
   printText:p=>'Motiv wählen, bezahlen und die Datei zu Hause oder im Copyshop drucken. Einzelne Dateien gibt es ab '+p+'.',
@@ -319,11 +320,11 @@ function row(k,p){
 function explore(k,s){
  if(!s.virtual.length&&!s.guides.length&&!s.missions.length)return '';const t=k.t,guides=k.host.storeHref('guides');
  const list=(title,items,cls)=>items.length?`<div class="dg-group ${cls}"><h3>${k.esc(title)}</h3><ul class="dg-rows">${items.map(p=>row(k,p)).join('')}</ul></div>`:'';
- const first=s.guides.filter(p=>p.id!==CLUB_ID),club=s.guides.filter(p=>p.id===CLUB_ID);
+ const book=s.guides.filter(p=>p.id===BOOK_ID),first=s.guides.filter(p=>p.id!==CLUB_ID&&p.id!==BOOK_ID),club=s.guides.filter(p=>p.id===CLUB_ID);
  return `<section class="sh-part dg-sheet dg-explore" id="sh-explore" aria-labelledby="sh-explore-t"><div class="wrap">
 ${k.h2(t.exploreHead,'explore')}<p class="sh-text">${k.esc(t.exploreText)}</p>
 ${s.virtual.length?`<div class="dg-sofa"><h3>${k.esc(t.sofa)}</h3><ul class="dg-videos">${s.virtual.map(p=>video(k,p)).join('')}</ul><p class="dg-sofa-note">${k.esc(t.sofaNote)}</p></div>`:''}
-<div class="dg-groups">${list(t.firstDay,first,'dg-first')}${list(t.outside,s.missions,'dg-out')}${list(t.club,club,'dg-club')}</div>
+<div class="dg-groups">${list(t.living,book,'dg-book')}${list(t.firstDay,first,'dg-first')}${list(t.outside,s.missions,'dg-out')}${list(t.club,club,'dg-club')}</div>
 <p class="dg-links"><a href="${k.href(guides)}" data-sh-go="all-guides">${k.esc(t.allGuides)}${svg(ICON.go,16)}</a>${s.virtual.length?`<a href="${k.href(guides+'&view=virtual')}" data-sh-go="all-virtual">${k.esc(t.allVirtual)}${svg(ICON.go,16)}</a>`:''}</p>
 </div></section>`;
 }
@@ -501,7 +502,7 @@ const CSS=`
 .sh-digital .dg-bar{left:auto;right:20px;bottom:20px;width:420px}
 }
 @media(min-width:901px){
-.dg-groups .dg-first{grid-row:span 2}
+.dg-groups .dg-first{grid-row:span 2}.dg-groups .dg-book{grid-column:1/-1}
 }
 /* two walks in one card stand side by side, so the four cards are about as high as each other */
 @media(min-width:1000px){

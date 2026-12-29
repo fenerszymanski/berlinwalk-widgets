@@ -177,6 +177,55 @@
     }
   },
   {
+    "sourceKey": "berlin-now-that-you-live-here",
+    "verified": true,
+    "sourceUrl": "https://walkofberlin.com/products/berlin-now-that-you-live-here",
+    "productSchema": {
+      "@context": "https://schema.org",
+      "@type": [
+        "Product",
+        "Book"
+      ],
+      "name": "Berlin, Now That You Live Here",
+      "description": "An expat guide to flats, Anmeldung, official letters, pay and doctors in Berlin, with 16 mapped walks and worksheets you can type in. PDF, 240 pages, €12.90.",
+      "image": "https://app.berlinwalk.com/assets/berlin-now-that-you-live-here/og.jpg",
+      "brand": {
+        "@type": "Brand",
+        "name": "Walk of Berlin"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Yusuf Ucuz"
+      },
+      "inLanguage": "en",
+      "bookFormat": "https://schema.org/EBook",
+      "numberOfPages": 240,
+      "offers": {
+        "@type": "Offer",
+        "price": "12.90",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.walkofberlin.com/products/berlin-now-that-you-live-here",
+        "seller": {
+          "@type": "Person",
+          "name": "Yusuf Ucuz"
+        }
+      }
+    },
+    "presentation": {
+      "id": "gd-now-live",
+      "name": "Berlin, Now That You Live Here",
+      "place": "Your first year in Berlin",
+      "typeLine": "BOOK · PDF · 240 PAGES",
+      "alt": "The book Berlin, Now That You Live Here on a café table",
+      "image": "design2/explore/clean-gd-now-live-20261229.webp",
+      "imageFit": "cover",
+      "wixProductId": null,
+      "externalSourceKey": "berlin-now-that-you-live-here",
+      "description": "An expat survival guide in English. Compare move-in costs, call a doctor in German and pick one of 16 walks with a map. PDF, 240 pages."
+    }
+  },
+  {
     "sourceKey": "berlin-first-day-rescue-plan",
     "verified": true,
     "sourceUrl": "https://walkofberlin.com/products/berlin-first-day-rescue-plan",

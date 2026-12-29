@@ -52,6 +52,16 @@
     "badgeDe": "17 Kapitel",
     "guide": true
   },
+  "gd-now-live": {
+    "image": "design2/explore/clean-gd-now-live-20261229.webp",
+    "width": 1000,
+    "height": 750,
+    "alt": "The book Berlin, Now That You Live Here on a café table",
+    "altDe": "Das Buch Berlin, Now That You Live Here auf einem Cafétisch",
+    "badge": "guide",
+    "badgeEn": "Book, PDF",
+    "badgeDe": "Buch, PDF"
+  },
   "gd-rescue": {
     "image": "design2/explore/guide-gd-rescue-20261221.webp",
     "width": 724,

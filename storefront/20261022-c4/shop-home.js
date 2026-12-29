@@ -129,7 +129,7 @@ function digital(k){
  const lead=(list,ids)=>[...ids.map(id=>list.find(p=>p.id===id)).filter(Boolean),...list.filter(p=>!ids.includes(p.id))];
  const virtual=lead(k.shelf('virtual'),['gd-hidden-virtual','gd-medieval-virtual']);
  const audio=lead(k.shelf('audio'),['trio',...Object.keys(WALKS)]);
- const guides=[...k.shelf('guides'),...k.shelf('missions'),...k.shelf('planning')];
+ const guides=lead([...k.shelf('guides'),...k.shelf('missions'),...k.shelf('planning')],['gd-now-live']);
  const files=mix(k,k.shelf('files'),2);
  const reading=[...guides.slice(0,1),...files.slice(0,1),...guides.slice(1),...files.slice(1)];
  const card=p=>{
