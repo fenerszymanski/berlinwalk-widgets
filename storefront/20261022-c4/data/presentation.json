@@ -44554,5 +44554,28 @@
       }
     ],
     "wixProductId": "eb59b499-8aa9-45e9-aa9a-e6ebedbeb3ee"
+  },
+  {
+    "id": "dl-brandenburg-gate-etching",
+    "name": "Brandenburg Gate Etching Printable",
+    "place": "Brandenburger Tor · Through the middle",
+    "image": "brandenburg-gate-etching-fullart.jpg",
+    "alt": "Etching style picture in dark brown ink on cream paper looking through the middle passage of the Brandenburg Gate, with tall fluted columns on both sides, one person walking a bicycle towards the viewer, a long shadow on the floor, trees and the small Victory Column in the distance and the BRANDENBURGER TOR, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in the style of an etching, not a pulled copperplate print and not an exact view of the gate.</p><p>Place facts: <a href=\"https://www.welt.de/geschichte/article157518142/Brandenburger-Tor-Seit-225-Jahren-ist-das-Tor-Berlins-Wahrzeichen.html\">WELT, the Brandenburg Gate at 225</a>; <a href=\"https://structurae.net/de/bauwerke/brandenburger-tor\">structurae, Brandenburger Tor</a>; <a href=\"https://www.berlinstadtservice.de/xinh/Brandenburger_Tor_Geschichte.html\">berlinstadtservice, history of the gate</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "brandenburg-gate-etching-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "brandenburg-gate-etching-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "b37ea45d-784c-47f8-b37b-fe34c1b082df"
   }
 ]
