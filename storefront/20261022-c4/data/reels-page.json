@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-28T17:00:06.000Z",
+ "updated": "2026-12-29T06:03:08.000Z",
  "reels": [
+  {
+   "id": "berliner-schluessel",
+   "title": "This two-ended Berlin key stays trapped in the lock until you lock the door behind you.",
+   "date": "2026-12-29T06:03:08.000Z",
+   "credits": "berliner-schluessel",
+   "products": [
+    "ed-print-03-courtyard",
+    "pr-wedding-fields"
+   ],
+   "cover": "reels/berliner-schluessel.webp"
+  },
   {
    "id": "s-bahn-power-rail-below",
    "title": "The Berlin S-Bahn gets its power from underneath the rail you see beside the track.",
@@ -130,18 +141,6 @@
     "hoodie-a-window-in-berlin-sf500"
    ],
    "cover": "reels/prideart-prison-nets.webp"
-  },
-  {
-   "id": "christmas-1989-no-pass",
-   "title": "When the Wall opened on 9 November 1989, East Berliners could cross west.",
-   "date": "2026-12-22T06:03:04.000Z",
-   "credits": "christmas-1989-no-pass",
-   "products": [
-    "pr-brandenburger-tor-cubist",
-    "pr-berliner-mauer-cyclist",
-    "hoodie-brandenburger-tor-berlin-sf500"
-   ],
-   "cover": "reels/christmas-1989-no-pass.webp"
   }
  ]
 }
