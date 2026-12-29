@@ -96,35 +96,79 @@ export function shelfOf(data,p,products=[]) {
  const g=familyFor(data,p.id)?.members.map(id=>products.find(x=>x.id===id)?.group).find(g=>POSTER_SHELVES.includes(g));
  return g?'posters:'+g:'';
 }
+// A personalised headline is a promise about every card. The 3D preview has no
+// native category or editorial family. A new configurator may be in the same position.
+// Only the public design entry points qualify, never their production variants or a voucher.
+const PERSONAL_DESIGNS=Object.freeze(['ys','yszuhause','yshouse','ys1979','berlin-tree-poster','my-line','berlin-street-sign','dein-berlin-2027']);
+export const isGiftVoucher=p=>!!p?.giftLabel||p?.id==='gift-ys-poster'||p?.id==='gift-ys-digital';
+export function isPersonalGiftPage(p) {
+ return !!p && !isGiftVoucher(p) && p.action!=='external' && p.source!=='external' &&
+  (p.id==='strasse3d'||PERSONAL_DESIGNS.includes(p.id)||p.categoryIds?.includes('personalised')===true||
+   p.nativeCategoryIds?.includes('bw-personalised-print')===true||p.group==='ys1928-mounted'||p.group==='ys1979-mounted');
+}
+// Keep the editor's order. Only rows that already include personalised
+// newspapers can draw on the other dated editions in the Personalised shop.
+const DATED_EDITIONS=['np-birthday','np-big-day','np-first-day','np-last-day'];
+function personalChoices(family,voucher) {
+ const chosen=(family?.similarOnly||[]).filter(id=>PERSONAL_DESIGNS.includes(id)||DATED_EDITIONS.includes(id));
+ if(voucher&&chosen.length)return [...new Set(chosen)];
+ const papers=chosen.some(id=>DATED_EDITIONS.includes(id))?DATED_EDITIONS:[];
+ return [...new Set([...chosen,...PERSONAL_DESIGNS,...papers])];
+}
 // Choose all rows together: a family can occur only once across the whole page.
 export function recommendationRows(data,product,products,related=[],{similarLimit=3,hangLimit=2,exploreLimit=1,wall=[]}={}) {
  const family=familyFor(data,product.id),excluded=excludedFamilies(data,family);
  const digital=p=>p.kind==='digital'||p.nativeProductType==='digital';
- const key=p=>familyFor(data,p.id)?.id||p.id;
+ // Mounted prints cannot recommend the unframed version of themselves, even if an editorial row disappears.
+ const key=p=>familyFor(data,p.id)?.id||(p.group==='ys1928-mounted'?'ys':p.group==='ys1979-mounted'?'ys1979':p.id);
  // A printed poster and its download are one design, and so are the Classic and Premium cut of one T-shirt: a page never shows both halves.
  const twin=p=>p?.wixProductId&&p.alternativeProductId?[p.wixProductId,p.alternativeProductId].sort().join('|'):'';
  const cut=p=>p?.group==='apparel'&&/-(classic|premium)$/.test(p.id)?'cut:'+p.id.replace(/-(classic|premium)$/,''):'';
  const used=new Set([...excluded,key(product),twin(product),cut(product)].filter(Boolean)), rows={similar:[],'hang-together':[],explore:[]};
- const personalSimilar=kind=>kind==='similar'&&Array.isArray(family?.similarOnly);
- // On a T-shirt, hoodie, tote or mug page the second row is wall art: posters only.
- const eligible=(p,kind)=>p&&p.id!==product.id&&p.visible!==false&&p.inStock===true&&p.status==='available'&&!used.has(key(p))&&!(twin(p)&&used.has(twin(p)))&&!(cut(p)&&used.has(cut(p)))&&
-  (kind!=='hang-together'||!isWear(product)||!isWear(p))&&
-  (!personalSimilar(kind)||family.similarOnly.includes(key(p)))&&
-  (personalSimilar(kind)&&p.action==='external'?family.similarOnly.includes(key(p)):kind==='explore'?p.action==='external'&&!p.externalSourceKey?.startsWith('newspaper-'):product.action==='external'?p.action==='external'&&p.categoryIds?.some(c=>product.categoryIds?.includes(c)):p.fulfilment?.cartEligible===true)&&
-  (!product.alternativeProductId||p.wixProductId!==product.alternativeProductId)&&(!p.alternativeProductId||p.alternativeProductId!==product.wixProductId);
- const members=(id,kind)=>{const f=data.families.find(f=>f.id===id);return (personalSimilar(kind)?f?.members:kind==='explore'?f?.exploreMembers:f?.eligibleMembers)?.map(id=>products.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>Number(digital(b)===digital(product))-Number(digital(a)===digital(product)))||[];};
- const editorial=kind=>(family?.[{similar:'similar','hang-together':'hangTogether',explore:'explore'}[kind]]||[]).flatMap(id=>members(id,kind));
+ const voucher=isGiftVoucher(product),giftRow=voucher||isPersonalGiftPage(product);
+ const similarOnly=giftRow?personalChoices(family,voucher):family?.similarOnly;
+ const personalSimilar=kind=>kind==='similar'&&Array.isArray(similarOnly);
+ const byId=new Map(products.map(p=>[p.id,p]));
+ const isPoster=p=>!isWear(p)&&!isGiftVoucher(p)&&p.action!=='external'&&!isPersonalGiftPage(p)&&
+  (!p.categoryIds?.length||p.categoryIds.some(c=>c==='print'||c==='digital'));
+ const own=shelfOf(data,product,products);
+ const eligible=(p,kind)=>{
+  if(!p||p.id===product.id||p.soon||p.visible===false||p.inStock!==true||p.status!=='available')return false;
+  if(used.has(key(p))||used.has(twin(p))||used.has(cut(p)))return false;
+  if(product.alternativeProductId&&p.wixProductId===product.alternativeProductId)return false;
+  if(p.alternativeProductId&&p.alternativeProductId===product.wixProductId)return false;
+  if(kind==='explore')return p.action==='external'&&!p.externalSourceKey?.startsWith('newspaper-');
+  if(kind==='hang-together'){
+   // A desk model, a voucher or a digital guide has no wall companions.
+   if(product.action==='external'||voucher||product.id==='strasse3d'||!isPoster(p))return false;
+  }else if(personalSimilar(kind)){
+   if(!similarOnly.includes(giftRow?p.id:key(p)))return false;
+   if(p.action==='external')return DATED_EDITIONS.includes(p.id)&&p.externalSourceKey==='newspaper-'+p.id.slice(3);
+   if(giftRow&&p.source==='wix'&&(!Number.isFinite(p.priceCents)||p.priceCents<=0||!p.productUrl))return false;
+  }else if(product.action==='external'){
+   return p.action==='external'&&p.categoryIds?.some(c=>product.categoryIds?.includes(c));
+  }else if(isWear(product)?shelfOf(data,p,products)!==own:!isPoster(p))return false;
+  return p.fulfilment?.cartEligible===true;
+ };
+ const members=(id,kind)=>{
+  if(giftRow&&kind==='similar')return byId.has(id)?[byId.get(id)]:[];
+  const f=data.families.find(f=>f.id===id);
+  return (personalSimilar(kind)?f?.members:kind==='explore'?f?.exploreMembers:f?.eligibleMembers)?.map(id=>byId.get(id)).filter(Boolean).sort((a,b)=>Number(digital(b)===digital(product))-Number(digital(a)===digital(product)))||[];
+ };
+ const editorial=kind=>(giftRow&&kind==='similar'?similarOnly:family?.[{similar:'similar','hang-together':'hangTogether',explore:'explore'}[kind]]||[]).flatMap(id=>members(id,kind));
  // Editorial choices are filled first; related() leads the fallback order. Wix puts every product in its "All Products"
  // collection, so that one never counts as a shared collection (it made the fallback the first posters of the whole store).
  const ALL_PRODUCTS='00000000-000000-000000-000000000001';
  const sameCollection=p=>(product.group&&p.group===product.group)||p.nativeCategoryIds?.some(id=>id!==ALL_PRODUCTS&&product.nativeCategoryIds?.includes(id))||familyFor(data,p.id)?.themes.some(t=>family?.themes.includes(t));
- const fallback=[...related,...products.filter(sameCollection),...products.filter(p=>digital(p)===digital(product)),...products];
+ // related() ranks the entire model, including provisional or unpriced cards.
+ // Use its order only. It must not bypass the verified recommendation pool.
+ const fallback=[...related.map(p=>byId.get(p.id)).filter(Boolean),...products.filter(sameCollection),...products.filter(p=>digital(p)===digital(product)),...products];
  // 8 Dec 2026 (Yusuf: "şu storedaki düzeni daha güzel yapmalıyız", then "diğer tüm serilerin sayfalarına da bakmalıyız"): every page fills
  // its gaps from its own shelf before anything else. Same format first (print beside print, download beside download), then the
  // nearest neighbours in shelf order, the earlier one first on a tie.
  const nearest=(list,self)=>{const base=id=>String(id).replace(/-(classic|premium)$/,''),at=Math.max(0,list.findIndex(p=>base(p.id)===base(self.id)));
   return list.map((p,i)=>({p,i})).sort((a,b)=>Number(digital(a.p)!==digital(product))-Number(digital(b.p)!==digital(product))||Math.abs(a.i-at)-Math.abs(b.i-at)||a.i-b.i).map(({p})=>p);};
- const own=shelfOf(data,product,products),shelf=own?nearest(products.filter(p=>shelfOf(data,p,products)===own),product):[];
+ const shelf=own?nearest(products.filter(p=>shelfOf(data,p,products)===own),product):[];
  const fill=(kind,candidates,limit)=>{for(const p of candidates){if(rows[kind].length===limit)break;if(eligible(p,kind)){rows[kind].push(p);used.add(key(p));for(const k of [twin(p),cut(p)])if(k)used.add(k);}}};
  if(isWear(product)){
   // Clothing and mugs: "Similar designs" shows the same kind of thing (hoodies on a hoodie page). The editorial picks of a design

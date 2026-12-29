@@ -88,9 +88,10 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if(value==='design2.js')return new URL(value+'?v=recs-gz-261229-v1',base).href;   // Product photo zoom, including the 1928 gallery
+    if(['design2-catalog.js','search-fuzzy.js','listing-filters.js'].includes(value))return new URL(value+'?v=gift-recs-261229-v1',base).href;
     // Berlin auf links, 29 Dec 2026. Use the same version for changed storefront files.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json','data/product-exit-popup.json'].includes(value))return new URL(value+'?v=auf-links-261229-v2',base).href;
-    if(value==='design2.js')return new URL(value+'?v=gz-261229',base).href;   // Product photo zoom, including the 1928 gallery
     if(['data/presentation.json','design2.js','data/de-store.json'].includes(value))return new URL(value+'?v=zugfilm-261229',base).href;
     // Wohnung mit Durchzug (29 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=durchzug-261229-v1',base).href;
@@ -1467,7 +1468,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=auf-links-261229-v2','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=auf-links-261229-v2','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=auf-links-261229-v2','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=gz-261229','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=gift-recs-261229-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=gift-recs-261229-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=gift-recs-261229-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=gz-261229','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
   const EARLY_SHOP = (() => {
@@ -4107,6 +4108,17 @@
         live('.native-error')?.remove();
         if(fresh('.native-error'))giftLive.before(fresh('.native-error'));
         if(fresh('.gift-about')&&!live('.gift-about'))giftLive.after(fresh('.gift-about'));   // the model can arrive after the frame
+        // The 3D editor can mount before the catalogue. Refresh the rows in the
+        // existing details block, preserving the editor, user input and open disclosures.
+        const currentAbout=live('.gift-about'),nextAbout=fresh('.gift-about');
+        if(currentAbout&&nextAbout&&this.catalogue){
+          const selector=':scope > [data-d2-recommendations]';
+          const current=[...currentAbout.querySelectorAll(selector)],next=[...nextAbout.querySelectorAll(selector)];
+          if(current.length!==next.length||current.some((row,i)=>!row.isEqualNode(next[i]))){
+            if(current.length)current[0].before(...next);else currentAbout.append(...next);
+            for(const row of current)row.remove();
+          }
+        }
         if(fresh('p.sr-only[role=status]')&&live('p.sr-only[role=status]'))live('p.sr-only[role=status]').textContent=fresh('p.sr-only[role=status]').textContent;
         if(fresh('dialog.drawer')&&live('dialog.drawer'))live('dialog.drawer').innerHTML=fresh('dialog.drawer').innerHTML;
         giftLive.giftRefresh?.();

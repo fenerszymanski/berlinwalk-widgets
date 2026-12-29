@@ -3,10 +3,10 @@ import {qualityOf,designKey,displayName,designName,designCards,designMembers,des
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=hoodies7-261228';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
-import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=auf-links-261229-v2';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=gift-recs-261229-v1';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=shops-20261226-v1';
-import {searchCorrection} from './search-fuzzy.js?v=auf-links-261229-v2';
-import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=auf-links-261229-v2';
+import {searchCorrection} from './search-fuzzy.js?v=gift-recs-261229-v1';
+import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,isGiftVoucher,isPersonalGiftPage,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=gift-recs-261229-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
 import {installGalleryZoom} from './gallery-zoom.js?v=gz-261229';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
@@ -2078,7 +2078,11 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  P.shop=function(){this.d2list=null;if(this.routeError)return old.shop.call(this);const model=this.model||this.skeletonModel;if(this.landing)return this.landingView();const q=new URLSearchParams(location.search);return this.category==='all'&&!q.get('q')&&!q.get('view')?this.d2home(model):this.d2listing(model);};
  P.skeletonShop=function(route,model){const routeState=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});const saved={category:this.category,filter:this.filter,landing:this.landing,d2Loading:this.d2Loading};this.category=routeState.category||'all';this.filter=routeState.filter||'all';this.landing=this.navigation.storeLanding?this.navigation.storeLanding(this.navigation,route.categorySlug,location.search):this.navigation.STORE_LANDINGS?.[route.categorySlug]||null;this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{if(this.landing?.shop)return this.skeletonBar(model,this.category)+this.d2shopPage(model,true);if(this.landing?.reels)return this.skeletonBar(model,this.category)+this.d2reels(model,true);const body=this.xgGuide()?this.d2giftGuide(this.landing,model,true):this.landing?this.d2sortLandingHtml(old.skeletonShop.call(this,route,model).replace(/^.*?<\/aside>/s,''),model):this.shop();return this.skeletonBar(model,this.category)+(this.landing&&!this.xgGuide()?insertLandingTrust(body,this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())):body);}finally{Object.assign(this,saved);}};
  P.skeletonProduct=function(route,model){const tree=this.treeBody(true);if(tree)return this.shopbar()+tree;const html=old.skeletonProduct.call(this,route,model),special=route.productId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||route.productId==='923c7a4c-93fe-460a-8e53-1ef546906021'||route.productId==='d35601ed-3b43-4269-afb9-32e7c3b1e128';const t=document.createElement('template');t.innerHTML=html;{const own=model?.products?.find(p=>p.wixProductId===route.productId);this.d2shipTitle(t.content,own);this.d2shopCrumb(t.content,own);}return special?t.innerHTML:t.innerHTML.replace('<div class="wrap">','<div class="wrap d2-standard">');};
- P.d2rowTarget=function(cards,kind){
+ P.d2rowTarget=function(cards,kind,product){
+ if(kind==='similar'&&isPersonalGiftPage(product))return {
+  href:this.d2href(this.navigation.STORE_PERSONAL_SHOP),
+  label:this.campaignGerman()?'Alle personalisierten Geschenke':'All personalised gifts'
+ };
  if(kind==='explore')return {href:this.storeHref('all')+'&view=explore',label:'Explore all audio walks & guides'};
  const ps=Array.isArray(cards)?cards:[cards],all=test=>ps.length>0&&ps.every(test);
  if(all(p=>p.categoryIds?.includes('audio')))return {href:this.storeHref('audio'),label:'All audio walks'};
@@ -2102,9 +2106,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  };
  const PERSONAL_POSTERS=new Set(['ys','ys1979','yshouse','berlin-tree-poster']);   // 4 Dec 2026: the tree print is bought on its own page too
  PERSONAL_POSTERS.add('yszuhause');   // 22 Dec 2026: Our Home in Berlin, bought on its own page
- // 5 Dec 2026 (Yusuf: same row as the tree page on the personalised pages): their "Similar designs" row keeps its cards and takes the tree page's heading.
- const PERSONAL_GIFT_PAGES=new Set(['ys','ys1979','yshouse','dein-berlin-2027','berlin-street-sign']);
- PERSONAL_GIFT_PAGES.add('yszuhause'); PERSONAL_GIFT_PAGES.add('strasse3d');
+ PERSONAL_POSTERS.add('my-line');   // Route editor, no options on the link card.
  const westPrints=new Set(['kottbusser-tor','mehringplatz','gleisdreieck','gleisdreieck-linocut','lietzensee-the-cut','wittenbergplatz-grenander-hall','moabit-water-ring','wedding-fields','tegel-runway']);
  P.d2westPrint=function(product){
   if(!/^(pr|dl)-/.test(product.id)||!westPrints.has(product.id.slice(3)))return '';
@@ -2129,13 +2131,24 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  const personalCard=(p,row)=>(PERSONAL_POSTERS.has(p.id)||p.group==='berlin-mugs')&&!!row&&row.visible!==false&&row.inStock===true&&Number.isFinite(row.discountedPrice??row.price)&&(row.discountedPrice??row.price)>0;
  const cardRow=p=>this.catalogue?.products.find(row=>row.productId===p.wixProductId)||earlyRow(p);
  // 16 Dec 2026 (Yusuf: "başka noel izi varsa siteden kaldıralım store işlerinden"): the Christmas Markets audio walk leaves the product page rows (it sat in Explore Berlin on almost every page); it stays on sale in the audio walks listing and on the Christmas-market blog posts.
- const products=designCards([...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))].filter(p=>p.id!=='au-christmas-mitte').filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p))),this.model.products),rows=recommendationRows(withHomePrint(recommendations,products),product,products,designCards(this.related(product),this.model.products),{similarLimit:4,hangLimit:4,exploreLimit:4,wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)}),usedLinks=new Set();
+ // My Line opens its own editor. Include it only for personal recommendations:
+ // the clothing wall rotation depends on the order of the rest of the pool.
+ const allowRoute=isPersonalGiftPage(product);
+ const pool=[...this.model.products,...gifts.filter(g=>!this.model.products.some(p=>p.id===g.id))]
+  .filter(p=>p.id!=='au-christmas-mitte'&&(p.id!=='my-line'||allowRoute))
+  .filter(p=>p.source!=='wix'||nativeRecommendationEligible(cardRow(p),{trustedBridge:true})||personalCard(p,cardRow(p)));
+ const products=designCards(pool,this.model.products);
+ const rows=recommendationRows(withHomePrint(recommendations,products),product,products,designCards(this.related(product),this.model.products),{
+  similarLimit:4,hangLimit:4,exploreLimit:4,
+  wall:(this.definitions?.categories?.find(c=>c.id==='print')?.shelf?.featuredProductIds||[]).map(id=>products.find(p=>p.id===id)).filter(Boolean)
+ }),usedLinks=new Set();
  // 9 Dec 2026 (Yusuf: too much text everywhere): on a phone the plain 1928 page keeps ONE row of other products, "Looking for a different personalised gift?" (the Similar row); Made to hang together and Explore Berlin leave it.
  const oneRow=['ys','ys1979','yshouse'].includes(product.id)&&!!this.bwFlowActive?.();
  const companionCard=oneRow?null:this.fourPair(product);
  return (companionCard?.html||'')+[['similar','Similar designs'],['hang-together','Made to hang together'],['explore','Explore Berlin']].filter(([kind])=>!oneRow||kind==='similar').map(([kind,title])=>{
   const ps=rows[kind].filter(p=>!companionCard||p.id!==companionCard.id);if(ps.length<2)return ''; // Omit a lone eligible card; never stretch it or leave a two-column orphan.
-  let target=this.d2rowTarget(ps,kind);
+  if(kind==='similar'&&isGiftVoucher(product))title=this.campaignGerman()?'Weitere Geschenkideen':'More gift ideas';
+  let target=this.d2rowTarget(ps,kind,product);
   if(usedLinks.has(target.href))target=ps.every(p=>p.categoryIds?.includes('print')||p.categoryIds?.includes('digital'))?{href:this.storeHref('print'),label:'All posters'}:null;
   if(target&&usedLinks.has(target.href))target=null;
   if(target)usedLinks.add(target.href);
@@ -2144,7 +2157,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   if(cards!==ps){puzzleLoadSwitch(this);armPuzzle(this);}
   // Recommendation trees are assembled off-document. Eager loading prevents a
   // native lazy-image observer from remaining attached to a discarded staging tree.
-  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(kind==='similar'&&PERSONAL_GIFT_PAGES.has(product.id)?(this.campaignGerman()?'Suchst du ein anderes persönliches Geschenk?':'Looking for a different personalised gift?'):kind==='hang-together'&&isWear(product)?(this.campaignGerman()?'Für deine Wand':'For your wall'):this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
+  return `<section class="d2-recommendations bw-raw" data-d2-recommendations="${kind}"><h2>${esc(kind==='similar'&&isPersonalGiftPage(product)?(this.campaignGerman()?'Suchst du ein anderes persönliches Geschenk?':'Looking for a different personalised gift?'):kind==='hang-together'&&isWear(product)?(this.campaignGerman()?'Für deine Wand':'For your wall'):this.d2text(title))}</h2>${kind==='explore'?this.d2languageNote():''}<div class="grid category-grid d2-grid">${cards.map(p=>p.puzzleCard?p.html:this.card(p.id==='yshouse'?{...p,image:this.campaignGerman()?'ys-house-sample-de.jpg':'ys-house-sample-en.jpg'}:p.id==='berlin-tree-poster'?this.d2treeCard(p):p).replace('<article ',`<article data-d2-rec="${kind}" `).replaceAll('loading="lazy"','loading="eager"')).join('')}</div>${target?`<a class="d2-view-all" href="${esc(target.href)}">${esc(this.d2text(target.label))} →</a>`:''}</section>`;
  }).join('');
  };
  // Clothing page boost (Yusuf approved 21 Nov 2026; helpers and words in clothing-boost.js and black-week.js). d2boost adds, to a clothing product page only:
