@@ -98,7 +98,8 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
 .bwpm h1{font-size:clamp(36px,4vw,50px)}
 .bwpm-lede{font-size:19px;line-height:1.45}
 .bwpm-price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--green);line-height:1.1}
-.bwpm-stage{border-radius:14px;overflow:hidden;background:var(--tile);border:1px solid var(--line);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.bwpm-stage{position:relative;border-radius:14px;overflow:hidden;background:var(--tile);border:1px solid var(--line);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.bwpm-stage:has([data-gz-host]){cursor:zoom-in}
 .bwpm-stage img{width:100%;height:100%;object-fit:cover}
 .bwpm-stage img[data-fit=contain]{width:88%;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px rgba(18,61,24,.16)}
 .bwpm-thumbs{display:flex;gap:10px}
@@ -213,12 +214,18 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
       window.__bwStoreCreditsHtml = CREDITS;
       this.render();
       this._bind();
+      const stage = this.querySelector('.bwpm-stage');
+      import(ROOT + 'storefront/20261022-c4/gallery-zoom.js?v=gz-261229').then(({mountPhotoGallery}) => {
+        if (stage?.isConnected && this.contains(stage)) this._stopZoom = mountPhotoGallery(stage);
+      }).catch(() => console.warn('Photo zoom unavailable'));
       // Wix can re-attach the page once while hydrating; count one view per page load.
       if (!window.__bwpmViewSent) { window.__bwpmViewSent = true; track('photo_missions_landing_view', { location: 'store_page' }); }
       if (new URLSearchParams(location.search).get('checkout') === 'cancelled') this._status('Checkout was cancelled. Nothing was charged; you can try again.', true);
     }
 
     disconnectedCallback() {
+      this._stopZoom?.();
+      this._stopZoom = null;
       if (this._io) this._io.disconnect();
       window.removeEventListener('message', this._onMessage);
       if (window.__bwStoreCreditsHtml === CREDITS) window.__bwStoreCreditsHtml = '';

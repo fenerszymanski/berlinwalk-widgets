@@ -88,7 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
-    if(value==='design2.js')return new URL(value+'?v=guides-261229',base).href;   // 29 Dec 2026: open texts on the gift pages and the sayings page
+    if(value==='design2.js')return new URL(value+'?v=gz-261229',base).href;   // Product photo zoom, including the 1928 gallery
     if(['data/presentation.json','design2.js','data/de-store.json'].includes(value))return new URL(value+'?v=zugfilm-261229',base).href;
     // Wohnung mit Durchzug (29 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=durchzug-261229-v1',base).href;
@@ -1465,7 +1465,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=durchzug-261229-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=durchzug-261229-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=durchzug-261229-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=zoom-sort-20261117-v1','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=durchzug-261229-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=durchzug-261229-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=durchzug-261229-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=gz-261229','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
   const EARLY_SHOP = (() => {
@@ -1835,6 +1835,8 @@
     }
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
     disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);
+      // The registry captures this callback at define time, before design2 installs its methods.
+      this.gzActive?.dispose();
       if (this.ysApi1928?.previewJob && this.ys1928State) this.ys1928State.previewRestoreNotice = true;
       this.ysApi1928?.previewOff?.(); this.ysApi1928?.cancelPreview?.();
       watchLostPage();this.waitNoteOff();this.releaseTree();this.homeImageObserver?.disconnect();this.footerWatch?.disconnect();this.footerWatch=null;this.mount=null;this.started=false;this.readySent=false;this.d2FontsWaiting=false;clearTimeout(this.readyRetry);this.dropNativeGuardHold();this.calendarCleanup?.();this.signCleanup?.();clearInterval(this.campaignTimer);clearInterval(this.campaignRefresh);clearInterval(this.consentWatch);this.consentWatch=0;window.removeEventListener('pointerdown',this.onCreditOutside);window.removeEventListener('popstate',this.onStoreNavigation);clearTimeout(this.watchdog);clearTimeout(this.loadRetryTimer);clearTimeout(this.quoteTimer);clearTimeout(this.ackRescueTimer);this.sizeObserver?.disconnect();cancelAnimationFrame(this.sizeFrame);this.stageVideoObserver?.disconnect();if(this.stageVideoVisibility){document.removeEventListener('visibilitychange',this.stageVideoVisibility);this.stageVideoVisibility=null;}cancelAnimationFrame(this.cartBarFrame);window.removeEventListener('scroll',this.onCartViewport);window.removeEventListener('resize',this.onCartViewport);for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(Error('BRIDGE_DISCONNECTED'));}this.pending.clear();}
@@ -2413,6 +2415,15 @@
       if(this.isConfiguredDigitalRoute()||this.needsTreeEditor()){ysKeep.stop();clearTimeout(this.readyRetry);this.reportFallback(reason,waiting);this.dropNativeGuardHold();this.showConfiguredFailure(message);return;}
       this.stall(reason,waiting);
     }
+    // Match the exact responsive variant. Removing a size suffix can point at a different artwork.
+    zoomOriginal(source) {
+      const prefix=new URL('assets/',base).href;
+      if(!source?.startsWith(prefix))return '';
+      const file=source.slice(prefix.length).split('?')[0];
+      if(!file.startsWith('lcp-'))return '';
+      const original=Object.keys(LCP_MEDIA).find(key=>LCP_MEDIA[key].versions.some(([,path])=>path===file));
+      return original?asset('assets/'+original):'';
+    }
     productMedia(value) {if(/^ys-zuhause-[a-z0-9-]+-en\.jpg$/.test(value||'')&&this.campaignGerman?.())value=value.replace(/-en\.jpg$/,'-de.jpg');const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
     cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
@@ -2769,6 +2780,7 @@
         if(!frame.isConnected)return;
         frame.giftBridge=giftBridge(this,cartSourceState,{kind:gift.kind,productId:id,path:gift.path,name:gift.name});
         await mountGift(frame,{lang:this.treeGerman()?'de':'en',bridge:frame.giftBridge});
+        this.gzEmbedded?.(frame);
       }catch(error){frame.giftMounting=false;}
     }
     giftLineHtml(line) {
@@ -2805,6 +2817,7 @@
       // ?for=love|own|work picks the purpose; only these three words reach the frame, nothing else from the address.
       frame.mlFor=(/^(?:love|own|work)$/.exec(new URLSearchParams(location.search).get('for')||'')||[''])[0];
       await mountMyLine(frame,{lang,css:lineDir+'myline.css?v=ys-ad-20261224-v6'});
+      this.gzEmbedded?.(frame);
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
@@ -3046,6 +3059,7 @@
       }
       this.ysApplySpotLink();
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
+      this.gzMount?.(host);
       this.ysTakeTyped(host);
       this.ysFocusSearch(host);
       this.ysTakeExample(host);

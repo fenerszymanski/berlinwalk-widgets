@@ -8,7 +8,7 @@ import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=shops-20261226-v1';
 import {searchCorrection} from './search-fuzzy.js?v=durchzug-261229-v1';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=durchzug-261229-v1';
 import {languageUrl,navigateLanguageLink} from './language-navigation.js?v=store-design2-fix4b-20261113-v1';
-import {installGalleryZoom} from './gallery-zoom.js?v=zoom-sort-20261117-v1';
+import {installGalleryZoom} from './gallery-zoom.js?v=gz-261229';
 import {BLACK_WEEK,blackWeekActive,blackWeekEligibleRow,BLACK_FRIDAY,blackFridayActive} from './black-week.js?v=bf-hero-20261127-v1';
 import {pageMedia,offerLineHtml,pickSecondItems,secondItemsHtml,sizeGuideHtml,armBlackWeekEnd} from './clothing-boost.js?v=apparel-photos-20261212-v1';
 import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzzle-notify-20261202-v1';
@@ -2309,7 +2309,6 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
  P.disconnectedCallback=function(){this.d2pillWatch?.disconnect();this.d2pillWatch=null;this.d2filterOpen?.clean();this.d2filterOpen=null;window.removeEventListener('pointerdown',this.d2Outside);this.d2OutsideAttached=false;return old.disconnectedCallback.call(this);};
  installExtras(Store);
  installQuality(Store,{esc});
- installGalleryZoom(Store);
 
  const usesCompactProductLayout=()=>new URLSearchParams(location.search).get('design')!=='old';
  const LOADING_VIEW='.skeleton ';
@@ -3356,4 +3355,6 @@ P.bwCalmProductLayout=function(){
   }
   return res;
  };
+ // Decorate the final gallery, after the room photos and the phone layout are mounted.
+ installGalleryZoom(Store);
 }
