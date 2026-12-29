@@ -44991,6 +44991,72 @@
   },
   {
     "place": "Berlin",
+    "id": "shirt-berlin-auf-links-gleisdreieck-classic",
+    "name": "Berlin auf links Gleisdreieck Skate Line Classic T-shirt",
+    "wixProductId": "7ab542bd-98fe-460e-915f-f1d2d46b8bf3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a06-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Gleisdreieck Skate Line Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A mint skateboard cuts across the shirt in a single line, with one wheel just visible at the left.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a06-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Gleisdreieck Skate Line print detail on black"
+      },
+      {
+        "image": "auf-links-a06-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Gleisdreieck Skate Line T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A mint skateboard cuts across the shirt in a single line, with one wheel just visible at the left.</p><p>The front print is about 25 cm wide and 8 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein mintfarbenes Skateboard zieht als schmale Linie über die Brust. Links ist gerade noch ein Rad zu sehen.</p><p>Der Frontdruck ist etwa 25 cm breit und 8 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a06-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Gleisdreieck Skate Line print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a06-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Gleisdreieck Skate Line Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a06-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Gleisdreieck Skate Line T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
     "id": "shirt-berlin-auf-links-rixdorf-classic",
     "name": "Berlin auf links Rixdorf Washing Line Classic T-shirt",
     "wixProductId": "004495d9-0ebb-44db-ab6b-2c1a45ce39e5",

@@ -6405,6 +6405,14 @@
     ]
   },
   {
+    "wixProductId": "7ab542bd-98fe-460e-915f-f1d2d46b8bf3",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
     "wixProductId": "004495d9-0ebb-44db-ab6b-2c1a45ce39e5",
     "nativeProductType": "physical",
     "nativeCategoryIds": [
