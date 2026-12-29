@@ -12869,6 +12869,38 @@
       "iconStatus": "live-wix-media",
       "relatedBlog": "/post/secondary-school-in-berlin",
       "cmsItemId": "c78bda20-859f-4a06-889f-b7a42a0b7207"
+    },
+    {
+      "slug": "berlin-winter-day-planner",
+      "title": "Berlin Winter Day Planner",
+      "lead": "Enter the first day of a winter trip and see three days in Berlin on a daylight chart: which stop is warm, when it gets dark, and which day avoids closed museums.",
+      "category": "Discovery",
+      "widgetUrl": "https://fenerszymanski.github.io/berlinwalk-widgets/berlin-winter-day-planner/",
+      "embedHeight": 1100,
+      "hubCategory": "Essentials",
+      "type": "Planner",
+      "priority": 3,
+      "tags": [
+        "winter",
+        "itinerary",
+        "January",
+        "February",
+        "daylight",
+        "Monday"
+      ],
+      "aliases": [
+        "3 days in berlin in winter",
+        "berlin winter itinerary",
+        "berlin in january itinerary",
+        "berlin in february itinerary",
+        "what to do in berlin in winter",
+        "berlin sunset winter",
+        "berlin winter plan"
+      ],
+      "image": "https://static.wixstatic.com/media/5a08a3_55a2792d30f4449dab700765575429bb~mv2.png",
+      "iconStatus": "live-wix-media",
+      "cmsItemId": "a0ce330c-e080-4f46-a520-7630b6307202",
+      "relatedBlog": "/post/3-days-in-berlin-in-winter"
     }
   ],
   "hubCategories": [

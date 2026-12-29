@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Winter Day Planner</title>
+<meta name="description" content="Enter the first day of a winter trip to Berlin and see three days on a daylight chart: when it gets dark, which stop is indoors, and which day avoids closed museums.">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
+  .wp { border: 1px solid #cfd8c8; border-radius: 16px; overflow: hidden; background: #f7f6ef; }
+  .top { padding: 22px 22px 18px; background: #123D18; color: #fff; }
+  .top h1 { font-family: 'Merriweather', Georgia, serif; font-size: 23px; line-height: 1.3; color: #fff; }
+  .top p { font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 700px; color: #e4eedf; }
+  .pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 16px; }
+  .pick label { font-size: 13px; font-weight: 600; display: block; }
+  .pick input { display: block; margin-top: 6px; height: 46px; min-width: 190px; padding: 0 12px; border: 0; border-radius: 8px; background: #fff; color: #1f2a2e; font: 600 16px Montserrat, sans-serif; }
+  .pick button { height: 46px; padding: 0 16px; border: 1px solid #C5E1A5; border-radius: 8px; background: transparent; color: #fff; font: 600 14px Montserrat, sans-serif; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
+  .sum { padding: 16px 22px 0; font-size: 15px; line-height: 1.6; }
+  .chart { padding: 12px 22px 4px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 4px 22px 16px; font-size: 13px; color: #35423b; }
+  .key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; border: 1px solid #123D18; }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #cfd8c8; background: #fff; }
+  .day { padding: 18px 18px 20px; border-left: 1px solid #dfe5da; }
+  .day:first-child { border-left: 0; }
+  .day h2 { font-size: 16px; line-height: 1.35; color: #123D18; }
+  .day h2 span { display: block; font-size: 14px; font-weight: 600; color: #44504a; }
+  .day ol { list-style: none; margin-top: 10px; }
+  .day li { display: grid; grid-template-columns: 48px 1fr; gap: 8px; font-size: 14px; line-height: 1.5; padding: 7px 0; }
+  .day li b { color: #123D18; font-variant-numeric: tabular-nums; }
+  .day li small { display: block; font-size: 13px; line-height: 1.5; color: #44504a; }
+  .day .warn { background: #FFF6B0; color: #1f2a2e; font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+  .fine { padding: 14px 22px 18px; font-size: 12.5px; line-height: 1.6; color: #44504a; border-top: 1px solid #cfd8c8; }
+  @media (max-width: 720px) {
+    .top { padding: 18px 16px; } .top h1 { font-size: 20px; }
+    .sum { padding: 14px 16px 0; } .chart { padding: 10px 10px 2px; } .key { padding: 4px 16px 14px; }
+    .days { grid-template-columns: 1fr; } .day { border-left: 0; border-top: 1px solid #dfe5da; padding: 16px; } .day:first-child { border-top: 0; }
+    .fine { padding: 14px 16px 18px; } .pick input { min-width: 0; width: 200px; }
+  }
+</style>
+</head>
+<body>
+<div class="wp">
+  <div class="top">
+    <h1>Three winter days in Berlin, placed around the light</h1>
+    <p>Enter your first full day. I put the outdoor part into the bright hours, the museums around it, and move the days if something is closed.</p>
+    <div class="pick">
+      <label>First full day<input type="date" id="d"></label>
+      <button type="button" id="prev">A day earlier</button>
+      <button type="button" id="next">A day later</button>
+    </div>
+  </div>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <div class="chart"><svg id="c" role="img" aria-labelledby="ct"><title id="ct">Chart of three days from 8:00 to 21:00 with daylight, darkness and every stop</title></svg></div>
+  <div class="key"><span><i style="background:#FFE600"></i>Outside</span><span><i style="background:#fff"></i>Inside, warm</span><span><i style="background:#C5E1A5"></i>At a view for sunset</span><span><i style="background:#dcebf5"></i>Daylight</span><span><i style="background:#8fa3bd"></i>Dawn and dusk</span><span><i style="background:#2b3a55"></i>Dark</span><span><i style="background:#B3261E;width:4px;border:0;border-radius:0"></i>Sunset</span></div>
+  <div class="days" id="days"></div>
+  <p class="fine">Sunrise and sunset are calculated for Berlin. Opening days and hours come from the museums' and memorials' own pages, checked on 29 December 2026. Look again before you go. The dome needs free registration in advance. Walking times are my estimates.</p>
+</div>
+<script>
+(function () {
+  var IN = 'in', OUT = 'out', VIEW = 'view';
+  // t = start, e = end in minutes. sun = starts about 45 minutes before sunset. upto = ends 10 minutes before the sunset stop.
+  var PLANS = {
+    centre: { n: 'The old centre', s: [
+      { t: 600, e: 735, k: IN, n: 'Neues Museum', i: 'Opens at 10:00. Nefertiti first, before the groups.' },
+      { t: 750, e: 900, k: OUT, n: 'Alexanderplatz to Hackescher Markt', i: 'On foot, in the warmest part of the day.' },
+      { t: 905, e: 965, upto: 1, k: IN, n: 'Coffee in the Hackesche Höfe', i: 'Eight courtyards with cafés.' },
+      { sun: 1, k: VIEW, n: 'TV Tower at sunset', i: 'Open until 23:00. Book that morning, once you see a clear sky.' },
+      { t: 1140, e: 1260, k: IN, n: 'Dinner or a show', i: 'Around Hackescher Markt or Friedrichstraße.' }] },
+    gate: { n: 'From the Gestapo site to the dome', s: [
+      { t: 600, e: 690, k: IN, n: 'Topography of Terror', i: 'Free, open every day from 10:00.' },
+      { t: 700, e: 780, k: OUT, n: 'Potsdamer Platz, Holocaust Memorial, Brandenburg Gate', i: 'One line north, on foot.' },
+      { t: 790, e: 830, k: IN, n: 'Lunch near Friedrichstraße', i: 'Sit down and warm up before the last part.' },
+      { t: 840, e: 880, k: IN, n: 'Tränenpalast', i: 'Free, a few steps from the station.', id: 'tp' },
+      { sun: 1, k: VIEW, n: 'Reichstag dome at sunset', i: 'Free, with registration. Bring photo ID.' },
+      { t: 1110, e: 1230, k: IN, n: 'Dinner', i: 'Around Friedrichstraße or in the Scheunenviertel.' }] },
+    wall: { n: 'The Wall, joined by one tram', s: [
+      { t: 600, e: 675, k: IN, n: 'Documentation Center, Bernauer Straße', i: 'Free, from 10:00. Go up the tower first.' },
+      { t: 675, e: 735, k: OUT, n: 'The memorial strip outside', i: 'Walk it while the sun is up.' },
+      { t: 740, e: 770, k: IN, n: 'Tram M10 to Warschauer Straße', i: 'Direct, about 28 minutes, and warm.' },
+      { t: 780, e: 860, k: OUT, n: 'East Side Gallery and Oberbaum Bridge', i: 'The painted Wall is open air.' },
+      { t: 880, e: 965, k: IN, n: 'Markthalle Neun', i: 'A Kreuzberg market hall. Eat something hot.', id: 'mh' },
+      { t: 1080, e: 1200, k: IN, n: 'A slow evening in Kreuzberg', i: 'Dinner close by, then the U1 back over the viaduct.' }] }
+  };
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var hm = function (m) { m = Math.round(m); return Math.floor(m / 60) + ':' + pad(m % 60); };
+  var iso = function (d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
+  var plus = function (d, n) { return new Date(d.getTime() + n * 864e5); };
+
+  // NOAA sunrise equation for 52.52 N, 13.405 E in winter time (UTC+1). angle 90.833 = sunrise and sunset, 96 = end of dusk.
+  function sun(d, angle) {
+    var r = Math.PI / 180, start = Date.UTC(d.getUTCFullYear(), 0, 0), n = (d - start) / 864e5;
+    var g = 2 * Math.PI / 365 * (n - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var la = 52.52 * r, ha = Math.acos(Math.cos(angle * r) / (Math.cos(la) * Math.cos(de)) - Math.tan(la) * Math.tan(de)) / r;
+    var noon = 720 - 4 * 13.405 - eq + 60;
+    return [noon - 4 * ha, noon + 4 * ha];
+  }
+
+  function cost(p, wd) {
+    if (p === 'centre') return wd === 1 ? 9 : 0;
+    if (p === 'wall') return wd === 1 ? 9 : wd === 0 ? 2 : 0;
+    return wd === 1 ? 1 : 0;
+  }
+  var ORDERS = [['centre', 'gate', 'wall'], ['centre', 'wall', 'gate'], ['gate', 'centre', 'wall'], ['gate', 'wall', 'centre'], ['wall', 'gate', 'centre'], ['wall', 'centre', 'gate']];
+  function best(d) {
+    var pick = null, low = 99;
+    ORDERS.forEach(function (o) {
+      var c = 0;
+      o.forEach(function (p, i) { c += cost(p, plus(d, i).getUTCDay()); });
+      if (c < low) { low = c; pick = o; }
+    });
+    return pick;
+  }
+
+  function stops(p, set) {
+    var view = Math.round((set - 45) / 15) * 15;
+    return PLANS[p].s.map(function (x) {
+      var o = {}; for (var k in x) o[k] = x[k];
+      if (x.sun) { o.t = view; o.e = view + 75; }
+      if (x.upto) o.e = Math.min(o.e, view - 10);
+      return o;
+    });
+  }
+
+  function warn(p, d) {
+    var wd = d.getUTCDay(), m = d.getUTCMonth(), day = d.getUTCDate(), w = [];
+    if (p === 'gate' && wd === 1) w.push('Tränenpalast is closed on Mondays. Leave it out and warm up in a café on Friedrichstraße.');
+    if (p === 'wall' && wd === 0) w.push('Markthalle Neun is closed on Sundays. Use a café near Schlesisches Tor for the break.');
+    if ((m === 11 && (day === 24 || day === 25 || day === 26 || day === 31)) || (m === 0 && day === 1)) w.push('This is a holiday date with its own opening hours. Check every stop.');
+    return w;
+  }
+
+  var esc = function (s) { return s.replace(/&/g, '&amp;'); };
+  function draw() {
+    var v = $('d').value; if (!v) return;
+    var a = v.split('-'), d0 = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])), order = best(d0);
+    var small = document.body.clientWidth < 640, W = small ? 360 : 900, L = small ? 34 : 70, R = small ? 10 : 14, H = small ? 58 : 64, T = 26, A = 480, B = 1260;
+    var X = function (m) { return L + (Math.max(A, Math.min(B, m)) - A) / (B - A) * (W - L - R); };
+    var svg = '', days = '', first = null, fs = small ? 11 : 13;
+    for (var h = 8; h <= 21; h += small ? 3 : 1) svg += '<text x="' + X(h * 60) + '" y="16" font-size="' + fs + '" text-anchor="middle" fill="#35423b">' + h + '</text>';
+    order.forEach(function (p, i) {
+      var d = plus(d0, i), s = sun(d, 90.833), dusk = sun(d, 96), y = T + i * (H + 8), st = stops(p, s[1]);
+      if (!first) first = s;
+      svg += '<rect x="' + X(A) + '" y="' + y + '" width="' + (X(B) - X(A)) + '" height="' + H + '" rx="4" fill="#2b3a55"/>';
+      svg += '<rect x="' + X(dusk[0]) + '" y="' + y + '" width="' + (X(dusk[1]) - X(dusk[0])) + '" height="' + H + '" fill="#8fa3bd"/>';
+      svg += '<rect x="' + X(s[0]) + '" y="' + y + '" width="' + (X(s[1]) - X(s[0])) + '" height="' + H + '" fill="#dcebf5"/>';
+      svg += '<text x="0" y="' + (y + H / 2 + 4) + '" font-size="' + fs + '" font-weight="700" fill="#123D18">' + WD[d.getUTCDay()].slice(0, 3) + '</text>';
+      st.forEach(function (x, j) {
+        var c = x.k === OUT ? '#FFE600' : x.k === VIEW ? '#C5E1A5' : '#fff', w = X(x.e) - X(x.t);
+        svg += '<rect x="' + (X(x.t) + 1) + '" y="' + (y + 10) + '" width="' + Math.max(8, w - 2) + '" height="' + (H - 20) + '" rx="4" fill="' + c + '" stroke="#123D18"><title>' + esc(hm(x.t) + ' ' + x.n) + '</title></rect>';
+        svg += '<text x="' + (X(x.t) + w / 2) + '" y="' + (y + H / 2 + 5) + '" font-size="' + (small ? 12 : 15) + '" font-weight="700" text-anchor="middle" fill="#123D18" pointer-events="none">' + (j + 1) + '</text>';
+      });
+      [[y, y + 9], [y + H - 9, y + H]].forEach(function (q) { svg += '<line x1="' + X(s[1]) + '" x2="' + X(s[1]) + '" y1="' + q[0] + '" y2="' + q[1] + '" stroke="#B3261E" stroke-width="3"/>'; });
+      days += '<section class="day"><h2><span>' + WD[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' · dark after ' + hm(dusk[1]) + '</span>' + esc(PLANS[p].n) + '</h2><ol>' +
+        st.map(function (x, j) { return '<li><b>' + hm(x.t) + '</b><div>' + (j + 1) + '. ' + esc(x.n) + '<small>' + esc(x.i) + '</small></div></li>'; }).join('') + '</ol>' +
+        warn(p, d).map(function (w) { return '<p class="warn">' + w + '</p>'; }).join('') + '</section>';
+    });
+    var tH = T + 3 * (H + 8);
+    var t = $('c').querySelector('title').outerHTML;
+    $('c').setAttribute('viewBox', '0 0 ' + W + ' ' + tH); $('c').innerHTML = t + svg;
+    $('days').innerHTML = days;
+    var len = first[1] - first[0], moved = order.join() !== ORDERS[0].join();
+    $('sum').innerHTML = 'On your first day the sun is up from <b>' + hm(first[0]) + ' to ' + hm(first[1]) + '</b>, which gives you ' + Math.floor(len / 60) + ' h ' + Math.round(len % 60) + ' min. The red marks show sunset.' + (moved ? ' I changed the order of the days, because the usual one runs into a closed museum or market.' : '');
+  }
+
+  var now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  var y = today.getUTCMonth() > 2 || (today.getUTCMonth() === 2 && today.getUTCDate() > 7) ? today.getUTCFullYear() : today.getUTCFullYear() - 1;
+  var lo = new Date(Date.UTC(y, 10, 1)), hi = new Date(Date.UTC(y + 1, 2, 7));
+  if (today > lo) lo = today;
+  var def = plus(today, 28); if (def < lo) def = plus(lo, 28); if (def > hi) def = hi;
+  $('d').min = iso(lo); $('d').max = iso(hi); $('d').value = iso(def);
+  function step(n) {
+    var a = $('d').value.split('-'); if (a.length < 3) return;
+    var t = plus(new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])), n);
+    if (t < lo || t > hi) return;
+    $('d').value = iso(t); draw();
+  }
+  $('d').addEventListener('change', function () {
+    var v = $('d').value; if (!v) return;
+    if (v < iso(lo)) $('d').value = iso(lo); if (v > iso(hi)) $('d').value = iso(hi);
+    draw();
+  });
+  $('prev').addEventListener('click', function () { step(-1); });
+  $('next').addEventListener('click', function () { step(1); });
+  var lastW = 0; window.addEventListener('resize', function () { var w = document.body.clientWidth; if (w !== lastW) { lastW = w; draw(); } });
+  draw();
+})();
+</script>
+<script src="../js/brand.js"></script>
+</body>
+</html>
