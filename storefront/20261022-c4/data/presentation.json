@@ -44646,7 +44646,15 @@
           "cardPhoto": "durchzug-h01-classic-natural-aiModelVisualization.jpg",
           "productPagePhotos": [
             "durchzug-h01-classic-natural-aiModelVisualization.jpg"
-          ]
+          ],
+          "video": {
+            "file": "durchzug-natural-wall-v1.mp4",
+            "poster": "durchzug-natural-wall-v1-poster.jpg",
+            "thumb": "durchzug-natural-wall-v1-thumb.jpg",
+            "alt": "3D animation of the Wohnung mit Durchzug T-shirt in Natural swaying on a wooden hanger. A yellow Berlin U-Bahn passes a cat at the window.",
+            "fit": "cover",
+            "position": "50% 56%"
+          }
         }
       }
     }
