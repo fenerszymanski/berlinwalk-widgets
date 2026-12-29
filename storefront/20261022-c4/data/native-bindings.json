@@ -6363,5 +6363,93 @@
       "f6ce7197-7bf4-476e-a83e-b71707b28539",
       "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
     ]
+  },
+  {
+    "wixProductId": "080d6422-7bdf-4f4d-a9e5-c9e036d74b1d",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "83708aed-6bce-4393-a48e-f6072ce2a557",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "df4c2a83-8366-429c-bf4b-bb93432208ff",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "31287973-219f-4dea-87c5-2bd2fe991733",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "668ac656-4ef5-4b27-9489-394eedd01da2",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "004495d9-0ebb-44db-ab6b-2c1a45ce39e5",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "e5948bf1-30fa-49a7-8fe5-365406b65ea1",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
+  },
+  {
+    "wixProductId": "6b395e4a-71a4-4b86-a3aa-b417b6cc96b9",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "1fbd013d-fb54-47ce-a12c-3d05a6f018bc",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "bf8ab76a-55c0-4654-a8e5-95934825d01f",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "f6ce7197-7bf4-476e-a83e-b71707b28539",
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b"
+    ]
+  },
+  {
+    "wixProductId": "49ba38fb-347c-4687-9493-ccb41a0bd268",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "c22f94d8-926b-452d-ad93-0b0aa18c3d2b",
+      "f6ce7197-7bf4-476e-a83e-b71707b28539"
+    ]
   }
 ]

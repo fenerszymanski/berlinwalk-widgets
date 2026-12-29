@@ -44658,5 +44658,731 @@
         }
       }
     }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-kotti-classic",
+    "name": "Berlin auf links Kotti Yellow Train Classic T-shirt",
+    "wixProductId": "080d6422-7bdf-4f4d-a9e5-c9e036d74b1d",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a01-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Kotti Yellow Train Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A yellow U-Bahn carriage crosses the chest at Kottbusser Tor. A passenger with headphones sits in one window.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Kotti Yellow Train print detail on black"
+      },
+      {
+        "image": "auf-links-a01-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Kotti Yellow Train T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A yellow U-Bahn carriage crosses the chest at Kottbusser Tor. A passenger with headphones sits in one window.</p><p>The front print is about 25 cm wide and 9 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein gelber U-Bahn-Wagen vom Kottbusser Tor zieht quer über die Brust. In einem Fenster sitzt ein Fahrgast mit Kopfhörern.</p><p>Der Frontdruck ist etwa 25 cm breit und 9 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Kotti Yellow Train print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a01-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Kotti Yellow Train Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a01-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Kotti Yellow Train T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-landwehrkanal-classic",
+    "name": "Berlin auf links Landwehrkanal Kayak Classic T-shirt",
+    "wixProductId": "83708aed-6bce-4393-a48e-f6072ce2a557",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a02-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Landwehrkanal Kayak Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A red kayak glides along the Landwehrkanal. Its wake stays visible as the bow slips into the black print fold.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Landwehrkanal Kayak print detail on black"
+      },
+      {
+        "image": "auf-links-a02-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Landwehrkanal Kayak T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A red kayak glides along the Landwehrkanal. Its wake stays visible as the bow slips into the black print fold.</p><p>The front print is about 25 cm wide and 7 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein rotes Kajak gleitet über den Landwehrkanal. Seine Spur bleibt sichtbar, während der Bug in der gedruckten Stofffalte verschwindet.</p><p>Der Frontdruck ist etwa 25 cm breit und 7 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Landwehrkanal Kayak print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a02-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Landwehrkanal Kayak Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a02-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Landwehrkanal Kayak T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-friedrichshain-classic",
+    "name": "Berlin auf links Friedrichshain Club Lights Classic T-shirt",
+    "wixProductId": "df4c2a83-8366-429c-bf4b-bb93432208ff",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a03-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Friedrichshain Club Lights Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Green lasers trace the path from an open club door. Two hands in the light give away what is happening inside.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Friedrichshain Club Lights print detail on black"
+      },
+      {
+        "image": "auf-links-a03-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Friedrichshain Club Lights T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Green lasers trace the path from an open club door. Two hands in the light give away what is happening inside.</p><p>The front print is about 25 cm wide and 8 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Grüne Laser ziehen von einer offenen Clubtür über den Stoff. Zwei Hände im Licht verraten, was drinnen los ist.</p><p>Der Frontdruck ist etwa 25 cm breit und 8 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Friedrichshain Club Lights print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a03-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Friedrichshain Club Lights Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a03-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Friedrichshain Club Lights T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-tempelhofer-feld-classic",
+    "name": "Berlin auf links Tempelhofer Feld Kite Classic T-shirt",
+    "wixProductId": "31287973-219f-4dea-87c5-2bd2fe991733",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a04-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Tempelhofer Feld Kite Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "An orange kite catches the wind on Tempelhofer Feld. Two thin lines stretch across the front of the shirt.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Tempelhofer Feld Kite print detail on black"
+      },
+      {
+        "image": "auf-links-a04-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Tempelhofer Feld Kite T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>An orange kite catches the wind on Tempelhofer Feld. Two thin lines stretch across the front of the shirt.</p><p>The front print is about 25 cm wide and 9 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein orangefarbener Drachen fängt den Wind auf dem Tempelhofer Feld. Zwei feine Leinen spannen sich über die Vorderseite.</p><p>Der Frontdruck ist etwa 25 cm breit und 9 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Tempelhofer Feld Kite print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a04-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Tempelhofer Feld Kite Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a04-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Tempelhofer Feld Kite T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-tiergarten-classic",
+    "name": "Berlin auf links Tiergarten Fox Classic T-shirt",
+    "wixProductId": "668ac656-4ef5-4b27-9489-394eedd01da2",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-a05-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Tiergarten Fox Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A fox peeks out at one end of the print. Its pale tail appears on the other side.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-a05-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Tiergarten Fox print detail on black"
+      },
+      {
+        "image": "auf-links-a05-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Tiergarten Fox T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A fox peeks out at one end of the print. Its pale tail appears on the other side.</p><p>The front print is about 25 cm wide and 5 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Fuchs schaut an einem Ende des Motivs hervor. Seine helle Schwanzspitze taucht auf der anderen Seite wieder auf.</p><p>Der Frontdruck ist etwa 25 cm breit und 5 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-a05-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Tiergarten Fox print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-a05-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Tiergarten Fox Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-a05-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Tiergarten Fox T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-rixdorf-classic",
+    "name": "Berlin auf links Rixdorf Washing Line Classic T-shirt",
+    "wixProductId": "004495d9-0ebb-44db-ab6b-2c1a45ce39e5",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b01-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Rixdorf Washing Line Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A lilac sheet catches a draft between the two print folds, like laundry hung across a quiet Rixdorf courtyard.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Rixdorf Washing Line print detail on black"
+      },
+      {
+        "image": "auf-links-b01-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Rixdorf Washing Line T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A lilac sheet catches a draft between the two print folds, like laundry hung across a quiet Rixdorf courtyard.</p><p>The front print is about 26 cm wide and 15 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein fliederfarbenes Laken fängt den Wind zwischen zwei gedruckten Stofffalten ein, wie auf einer Wäscheleine in einem Rixdorfer Hof.</p><p>Der Frontdruck ist etwa 26 cm breit und 15 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Rixdorf Washing Line print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b01-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Rixdorf Washing Line Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b01-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Rixdorf Washing Line T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-teufelsberg-classic",
+    "name": "Berlin auf links Teufelsberg Signal Classic T-shirt",
+    "wixProductId": "e5948bf1-30fa-49a7-8fe5-365406b65ea1",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b02-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Teufelsberg Signal Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "The pale Teufelsberg radome sits in a dark fold. Three purple signals travel across the front.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Teufelsberg Signal print detail on black"
+      },
+      {
+        "image": "auf-links-b02-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Teufelsberg Signal T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>The pale Teufelsberg radome sits in a dark fold. Three purple signals travel across the front.</p><p>The front print is about 26 cm wide and 6 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die helle Radarkuppel auf dem Teufelsberg sitzt in einer dunklen Falte. Drei violette Signallinien ziehen über die Vorderseite.</p><p>Der Frontdruck ist etwa 26 cm breit und 6 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Teufelsberg Signal print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b02-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Teufelsberg Signal Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b02-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Teufelsberg Signal T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-boxhagener-platz-classic",
+    "name": "Berlin auf links Boxhagener Platz Cassette Classic T-shirt",
+    "wixProductId": "6b395e4a-71a4-4b86-a3aa-b417b6cc96b9",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b03-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Boxhagener Platz Cassette Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A blue cassette slips out of one fold. Its loose tape curls across the front and back into the black.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Boxhagener Platz Cassette print detail on black"
+      },
+      {
+        "image": "auf-links-b03-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Boxhagener Platz Cassette T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A blue cassette slips out of one fold. Its loose tape curls across the front and back into the black.</p><p>The front print is about 26 cm wide and 9 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine blaue Kassette ragt aus einer Falte. Das lose Band zieht eine Schleife über die Brust und verschwindet wieder im Schwarz.</p><p>Der Frontdruck ist etwa 26 cm breit und 9 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Boxhagener Platz Cassette print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b03-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Boxhagener Platz Cassette Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b03-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Boxhagener Platz Cassette T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-britzer-garten-classic",
+    "name": "Berlin auf links Britzer Garten Dahlia Classic T-shirt",
+    "wixProductId": "1fbd013d-fb54-47ce-a12c-3d05a6f018bc",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b04-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Britzer Garten Dahlia Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A dark pink dahlia opens over one printed fold. Its stem follows the fabric across the front.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Britzer Garten Dahlia print detail on black"
+      },
+      {
+        "image": "auf-links-b04-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Britzer Garten Dahlia T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A dark pink dahlia opens over one printed fold. Its stem follows the fabric across the front.</p><p>The front print is about 26 cm wide and 15 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine dunkelrosa Dahlie öffnet sich an einer gedruckten Falte. Der Stiel zieht quer über die Vorderseite.</p><p>Der Frontdruck ist etwa 26 cm breit und 15 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Britzer Garten Dahlia print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b04-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Britzer Garten Dahlia Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b04-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Britzer Garten Dahlia T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-westhafen-classic",
+    "name": "Berlin auf links Westhafen Container Classic T-shirt",
+    "wixProductId": "bf8ab76a-55c0-4654-a8e5-95934825d01f",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b05-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Westhafen Container Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "A crane lifts a rust-red container across the front. The far end seems to sink into the black fabric.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b05-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Westhafen Container print detail on black"
+      },
+      {
+        "image": "auf-links-b05-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Westhafen Container T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>A crane lifts a rust-red container across the front. The far end seems to sink into the black fabric.</p><p>The front print is about 26 cm wide and 13 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Kran hebt einen rostfarbenen Container über die Vorderseite. Sein Ende scheint im schwarzen Stoff zu versinken.</p><p>Der Frontdruck ist etwa 26 cm breit und 13 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b05-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Westhafen Container print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b05-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Westhafen Container Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b05-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Westhafen Container T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "place": "Berlin",
+    "id": "shirt-berlin-auf-links-gropiusstadt-classic",
+    "name": "Berlin auf links Gropiusstadt After Dark Classic T-shirt",
+    "wixProductId": "49ba38fb-347c-4687-9493-ccb41a0bd268",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "auf-links-b06-classic-black-garmentPreview.jpg",
+    "alt": "Berlin auf links Gropiusstadt After Dark Classic T-shirt in Black",
+    "enabled": true,
+    "cardSummary": "Amber windows light up behind two printed folds. The edges pick out a concrete apartment façade after dark.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "auf-links-b06-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Berlin auf links Gropiusstadt After Dark print detail on black"
+      },
+      {
+        "image": "auf-links-b06-classic-black-aiModelVisualization.jpg",
+        "kind": "aiModelVisualization",
+        "alt": "AI-generated image of two models wearing the black Gropiusstadt After Dark T-shirt",
+        "color": "Black",
+        "role": "couple",
+        "modelColor": "Black"
+      }
+    ],
+    "apparelKind": "standalone-tee",
+    "descriptionOverride": true,
+    "description": "<p>Amber windows light up behind two printed folds. The edges pick out a concrete apartment façade after dark.</p><p>The front print is about 24 cm wide and 17 cm high. The back is plain.</p><p>Gildan 64000. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Bernsteinfarbene Fenster leuchten hinter zwei gedruckten Stofffalten. Im Dunkeln zeichnet sich eine Betonfassade ab.</p><p>Der Frontdruck ist etwa 24 cm breit und 17 cm hoch. Die Rückseite ist unbedruckt.</p><p>Gildan 64000. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "visualCreditsHtml": "<p>The image of the two models was created with OpenAI. See the front view for the print on the shirt.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Black",
+      "sharedGallery": [
+        {
+          "image": "auf-links-b06-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Berlin auf links Gropiusstadt After Dark print detail on black"
+        }
+      ],
+      "colors": {
+        "Black": {
+          "lead": {
+            "image": "auf-links-b06-classic-black-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Berlin auf links Gropiusstadt After Dark Classic T-shirt in Black",
+            "color": "Black"
+          },
+          "gallery": [
+            {
+              "image": "auf-links-b06-classic-black-aiModelVisualization.jpg",
+              "kind": "aiModelVisualization",
+              "alt": "AI-generated image of two models wearing the black Gropiusstadt After Dark T-shirt",
+              "color": "Black",
+              "role": "couple",
+              "modelColor": "Black"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
