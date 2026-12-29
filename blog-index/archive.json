@@ -1,9 +1,26 @@
 {
-  "updatedAt": "2026-12-29T04:33:06.510Z",
+  "updatedAt": "2026-12-29T09:31:50.538Z",
   "source": "Wix Blog API",
-  "totalPosts": 515,
+  "totalPosts": 516,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "allPosts": [
+    {
+      "title": "3 Days in Berlin in Winter: An Itinerary That Follows the Light",
+      "slug": "3-days-in-berlin-in-winter",
+      "path": "/post/3-days-in-berlin-in-winter",
+      "url": "https://www.berlinwalk.com/post/3-days-in-berlin-in-winter",
+      "excerpt": "3 days in Berlin in winter, planned by daylight: museums first, walks from 11:30 to 15:00, one view at sunset, and what to move when a Monday gets in the way.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "when-to-visit",
+      "topicLabel": "Month-by-Month Berlin",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-29T09:29:59.610Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+      "alt": "Berlin Cathedral and the TV Tower behind bare trees, with snow on the ground.",
+      "relatedToolSlug": "berlin-winter-day-planner"
+    },
     {
       "title": "Kreuzberg History From Above: Six Places Then and Now",
       "slug": "kreuzberg-history-then-and-now",

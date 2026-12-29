@@ -1,9 +1,10 @@
 {
   "build": "arrival-card-v2-scope-refresh",
-  "generatedAt": "2026-12-24T09:59:25.343Z",
+  "generatedAt": "2026-12-29T09:32:03.282Z",
   "categoryId": "6da64e22-3360-42ec-a558-e906e4deeb19",
   "postPaths": [
     "/post/2-days-in-berlin-itinerary",
+    "/post/3-days-in-berlin-in-winter",
     "/post/4-days-in-berlin",
     "/post/5-best-coffee-shops-near-hackescher-markt-a-local-s-guide",
     "/post/5-best-döner-kebab-spots-in-berlin-you-need-to-try-in-2026",
@@ -516,6 +517,7 @@
     "/tools/berlin-water-access-map",
     "/tools/berlin-weather-by-month",
     "/tools/berlin-weekend-first-night",
+    "/tools/berlin-winter-day-planner",
     "/tools/berlin-winter-feels-like-grid",
     "/tools/berlin-world-heritage-time-check",
     "/tools/berlin-zone-ticket-decoder",
