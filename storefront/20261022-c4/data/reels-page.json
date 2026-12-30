@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-30T06:06:06.000Z",
+ "updated": "2026-12-30T17:06:06.000Z",
  "reels": [
+  {
+   "id": "u-bahn-seat-worms",
+   "title": "The BVG called its own seats too ugly to be art. In court.",
+   "date": "2026-12-30T17:06:06.000Z",
+   "credits": "u-bahn-seat-worms",
+   "products": [
+    "pr-u-bahn-two-sizes",
+    "ed-print-13-schlesisches-tor"
+   ],
+   "cover": "reels/u-bahn-seat-worms.webp"
+  },
   {
    "id": "narrow-windows-paper",
    "title": "Brand-new flat. Toilet on the stairs.",
@@ -129,18 +140,6 @@
     "tote-ringbahn-in-or-out-red"
    ],
    "cover": "reels/open-the-map-29-no-nordkreuz.webp"
-  },
-  {
-   "id": "through-time-05-anhalter-bahnhof",
-   "title": "This football pitch in Kreuzberg was once one of Berlin's biggest train halls.",
-   "date": "2026-12-23T06:06:07.000Z",
-   "credits": "through-time-05-anhalter-bahnhof",
-   "products": [
-    "pr-gleisdreieck",
-    "ed-print-27-kreuzberg",
-    "hoodie-berlin-east-west-sf500"
-   ],
-   "cover": "reels/through-time-05-anhalter-bahnhof.webp"
   }
  ]
 }
