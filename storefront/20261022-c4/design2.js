@@ -2442,18 +2442,35 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
   if(!visual||!stage)return;
   const sampleImg=gallery.querySelector('.ys-sample img')?.getAttribute('src')||this.productMedia(product?.image||'ys-sample.jpg');
   const extras=(product?.gallery||[]).map(g=>({src:this.productMedia(g.image),alt:g.alt||product.name||''})).filter(x=>x.src);
-  const slides=[{live:true,src:sampleImg,alt:de?'Live-Vorschau':'Live print preview'},...extras];
+  const film=product?.id==='ys'?{video:this.productMedia('ys-1928-room.mp4'),poster:this.productMedia('ys-1928-room-start.jpg'),src:this.productMedia('ys-1928-room-thumb.jpg'),alt:de?'Video: der Chamissoplatz-Druck an der Wand eines Wohnzimmers. Rahmen nicht enthalten.':'Video: the Chamissoplatz print on a living room wall. Frame not included.'}:null;   // 30 Dec 2026 (Yusuf): the 3D room film is the second slide of the 1928 page
+  const slides=[{live:true,src:sampleImg,alt:de?'Live-Vorschau':'Live print preview'},...(film?[film]:[]),...extras];
   if(!visual.querySelector('.bw-ys-photo-view')){
    const pv=document.createElement('div');pv.className='bw-ys-photo-view';pv.hidden=true;
    pv.innerHTML='<img alt="" decoding="async">';
    stage.after(pv);
   }
   const photoView=visual.querySelector('.bw-ys-photo-view'),photoImg=photoView.querySelector('img');
+  // The film has its own view: the photo zoom belongs to pictures only. Nothing is fetched before the visitor opens the slide.
+  let filmView=visual.querySelector('.bw-ys-film-view');
+  if(film&&!filmView){
+   filmView=document.createElement('div');filmView.className='bw-ys-photo-view bw-ys-film-view';filmView.hidden=true;
+   filmView.innerHTML=`<video muted loop playsinline preload="none" poster="" aria-label="${esc(film.alt)}" style="display:block;width:100%;height:100%;object-fit:contain"></video>`;
+   photoView.after(filmView);
+  }
+  const filmEl=filmView?.querySelector('video');
+  const showFilm=on=>{
+   if(!filmEl)return;
+   filmView.hidden=!on;
+   if(!on){filmEl.pause();return;}
+   if(!filmEl.getAttribute('src')){filmEl.poster=film.poster;filmEl.muted=true;filmEl.src=film.video;}
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches){filmEl.controls=true;return;}
+   filmEl.play()?.catch(error=>{if(error?.name==='NotAllowedError')filmEl.controls=true;});   // iPhone low power mode: the visitor starts it
+  };
   let rail=gallery.querySelector('.bw-thumb-rail');
   if(!rail){
    rail=document.createElement('div');rail.className='bw-thumb-rail';
    const list=document.createElement('div');list.className='thumbnails';
-   list.innerHTML=slides.map((s,i)=>`<button type="button" class="thumb" data-bw-ys-slide="${i}" aria-label="${esc(s.alt)}" aria-pressed="${i===0?'true':'false'}"><img src="${esc(s.src)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+   list.innerHTML=slides.map((s,i)=>`<button type="button" class="thumb${s.video?' play':''}" data-bw-ys-slide="${i}" aria-label="${esc(s.alt)}" aria-pressed="${i===0?'true':'false'}"><img src="${esc(s.src)}" alt="" loading="lazy" decoding="async">${s.video?'<span class="play-badge" aria-hidden="true"></span>':''}</button>`).join('');
    rail.append(list);
    if(slides.length>5){
     const more=document.createElement('button');more.type='button';more.className='bw-thumb-more';
@@ -2468,22 +2485,22 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
   if(!dots&&slides.length>1){
    dots=document.createElement('div');dots.className='bw-dots bw-raw';dots.setAttribute('role','tablist');dots.setAttribute('aria-label',de?'Produktbilder':'Product images');
    dots.innerHTML=slides.map((s,i)=>`<button type="button" class="bw-dot" data-bw-ys-slide="${i}" aria-label="${esc(s.alt)}" aria-current="${i===0?'true':'false'}"></button>`).join('');
-   photoView.after(dots);
+   (filmView||photoView).after(dots);
   }
   const productId=this.productViewId();
   const selectSlide=(idx,motion=false)=>{
    const i=Math.max(0,Math.min(slides.length-1,Number(idx)||0));
    const from=currentSlide(galleryButtons(gallery));
    this.bwPersonalSlide={productId,index:i};
-   const live=i===0;
-   stage.hidden=!live;photoView.hidden=live;
-   if(!live&&photoImg){photoImg.src=slides[i].src;photoImg.alt=slides[i].alt;}
+   const live=i===0,moving=!!slides[i].video;
+   stage.hidden=!live;photoView.hidden=live||moving;showFilm(moving);
+   if(!live&&!moving&&photoImg){photoImg.src=slides[i].src;photoImg.alt=slides[i].alt;}
    gallery.querySelectorAll('.thumbnails [data-bw-ys-slide]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.bwYsSlide)===i)));
    gallery.querySelectorAll('.bw-dots [data-bw-ys-slide]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.bwYsSlide)===i)));
-   if(motion)animateGallerySlide(live?stage:photoView,from,i,slides.length);
+   if(motion)animateGallerySlide(live?stage:moving?filmView:photoView,from,i,slides.length);
   };
   if(this.bwPersonalSlide?.productId===productId&&this.bwPersonalSlide.index)selectSlide(this.bwPersonalSlide.index);
-  installMediaLabel(gallery,product,de,photoView);
+  if(product?.id!=='ys')installMediaLabel(gallery,product,de,photoView);   // 30 Dec 2026 (Yusuf: "gerek yok, zaten belli"): no "Product visualisation" line on the 1928 page
   if(!gallery.dataset.bwYsBound){
    gallery.dataset.bwYsBound='1';
    gallery.addEventListener('click',e=>{
