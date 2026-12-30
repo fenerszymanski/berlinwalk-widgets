@@ -26,9 +26,9 @@ const TRIGGERS = `
 button.gz-open,.gz-dialog button{box-sizing:border-box;display:grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:1px solid #123d1840;border-radius:50%;background:#fafaf5f5;color:#123d18;cursor:pointer;font:16px/1 'Space Grotesk',sans-serif;touch-action:manipulation}
 button.gz-open{position:absolute;right:9px;top:9px;z-index:4;box-shadow:0 1px 5px #123d181a}
 .s3-pics figure>div>svg{pointer-events:none}
-button.gz-open[aria-busy=true]{cursor:progress;background:#ffe600;color:#123d18}
-.gz-open .gz-wait{position:absolute;top:calc(100% + 4px);right:0;width:max-content;max-width:100px;border-radius:6px;padding:5px 8px;background:#fafaf5;color:#123d18;font:500 13px/1.3 'Space Grotesk',sans-serif;pointer-events:none}
-#landing>.gz-open .gz-wait{left:0;right:auto}
+button.gz-open[aria-busy=true],button.ys-hzoom[aria-busy=true]{cursor:progress;background:#ffe600;color:#123d18}
+.gz-open :is(.gz-wait,.gz-failed),.ys-hzoom :is(.gz-wait,.gz-failed){position:absolute;top:calc(100% + 4px);right:0;width:max-content;max-width:100px;border-radius:6px;padding:5px 8px;background:#fafaf5;color:#123d18;font:500 13px/1.3 'Space Grotesk',sans-serif;pointer-events:none}
+#landing>.gz-open :is(.gz-wait,.gz-failed){left:0;right:auto}
 button.gz-open svg,.gz-dialog button svg{position:static;stroke:currentColor;stroke-width:1.85;display:block;width:1.35em;height:1.35em;pointer-events:none}
 button.gz-open:focus-visible,.gz-dialog button:focus-visible{outline:3px solid #123d18;outline-offset:2px;box-shadow:0 0 0 3px #fff}
 @media (hover:hover){button.gz-open:hover,.gz-dialog button:enabled:hover{background:#ffe600;color:#123d18}}
@@ -230,6 +230,7 @@ export function installGalleryZoom(Store) {
     this.gzBind();
     return result;
   };
+  P.gzCancelPending = function () { pendingPosters.get(this)?.cancel(); };
   P.gzText = function (en, de) { return this.campaignGerman?.() ? de : en; };
   P.gzBind = function () {
     const root = this.shadowRoot;
@@ -237,7 +238,9 @@ export function installGalleryZoom(Store) {
     if (this.gzActive && (this.gzActive.route !== location.pathname || !this.gzActive.dialog.isConnected)) this.gzActive.dispose();
     const surface = root.querySelector('.surface');
     if (!surface) return;
+    guardEditorPhotos(this, root);
     this.gzMount(surface);
+    pendingPosters.get(this)?.refresh();
   };
   P.gzMount = function (surface) {
     style(this.shadowRoot, CSS);
@@ -316,31 +319,127 @@ export function mountPhotoGallery(stage) {
   };
 }
 
-// A first tap can precede even the image header. Leave the page usable and only
-// honour that tap while the same picture is visible and the visitor is still waiting.
-function waitForPhoto(app, source, src, opener) {
-  if (!opener || source.complete) return false;
+// The 1979 and Walls editors keep their own gesture handling and personalised
+// canvases. Defer only a click on a static picture that has no pixels yet.
+const guardedRoots = new WeakSet();
+function guardEditorPhotos(app, root) {
+  if (guardedRoots.has(root)) return;
+  guardedRoots.add(root);
+  root.addEventListener('click', event => {
+    const target = event.target;
+    if (event.defaultPrevented || !target.closest?.('[data-ys-zoom],.ys-sample,.bw-ys-photo-view')) return;
+    const visual = target.closest(nativeZoom);
+    if (!visual || !target.closest('.surface') || target.closest('.ys-words-tag,a,input,video')) return;
+    const img = visiblePhoto(visual), button = visual.querySelector('button[data-ys-zoom]');
+    if (!img || !button || img.naturalWidth || !srcOf(img)) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (img.complete) return showUnavailable(app, button);
+    waitForPhoto(app, img, srcOf(img), button, true);
+  }, true);
+}
+function visiblePhoto(visual) {
+  if (!visual) return null;
+  const img = visual.querySelector('.bw-ys-photo-view:not([hidden]) img') ||
+    visual.querySelector('.ys-sample:not([hidden]) > img');
+  return img?.getClientRects().length ? img : null;
+}
+function showUnavailable(app, button, timedOut = false) {
+  if (!button?.isConnected || !button.matches('.gz-open,button[data-ys-zoom]')) return;
+  button.querySelector('.gz-failed')?.remove();
+  const note = document.createElement('span');
+  note.className = 'gz-failed';
+  note.setAttribute('role','status');
+  note.textContent = timedOut
+    ? app.gzText('Still loading. Tap again.', 'Lädt noch. Erneut tippen.')
+    : app.gzText('Photo unavailable','Foto nicht verfügbar');
+  button.append(note);
+  setTimeout(() => note.remove(), 3500);
+}
+
+// An automatic catalogue refresh can replace a pending poster image. Keep the
+// original time limit and user cancellation, and transfer only an exact match.
+const pendingPosters = new WeakMap();
+function waitForPhoto(app, source, src, opener, native = false) {
+  if (!opener) return false;
+  if (source.complete) { showUnavailable(app, opener); return true; }
   if (opener.getAttribute('aria-busy') === 'true') return true;
+  pendingPosters.get(app)?.cancel();
   const controller = new AbortController(), options = {signal:controller.signal, capture:true};
   const label = document.createElement('span');
   label.className = 'gz-wait'; label.setAttribute('role','status');
   label.textContent = app.gzText('Loading photo','Foto wird geladen');
-  opener.setAttribute('aria-busy','true');
-  if (opener.matches('.gz-open')) opener.append(label);
+  const route = location.href;
+  const selector = source.closest('.ys-stage')
+    ? '.surface .ys-stage > [data-ys="example"]:not([hidden]) > img'
+    : '.surface .product-layout .gallery-stage > img:not([hidden])';
+  // On a slow mobile connection currentSrc may be empty until the browser has
+  // chosen a source from srcset. Match the declared image, never another slide.
+  const original = source.src, set = source.srcset, sizes = source.sizes;
+  const same = img => img.src === original && img.srcset === set && img.sizes === sizes &&
+    (set ? !!original : srcOf(img) === src);
+  const product = (native || source.matches(selector)) && app.productViewId?.();
+  let stopWatching, waitingButton = opener;
   const cancel = () => {
+    if (controller.signal.aborted) return;
     controller.abort(); clearTimeout(timer);
-    opener.removeAttribute('aria-busy'); label.remove();
+    stopWatching?.();
+    if (pendingPosters.get(app)?.cancel === cancel) pendingPosters.delete(app);
   };
-  const timer = setTimeout(cancel, 12000);
-  for (const event of ['pointerdown','keydown','scroll','pagehide']) window.addEventListener(event, cancel, options);
-  source.addEventListener('error', cancel, options);
-  source.addEventListener('load', () => {
+  const timer = setTimeout(() => {
     cancel();
-    if (source.naturalWidth && srcOf(source) === src && source.isConnected && opener.isConnected &&
-        source.getClientRects().length && opener.getClientRects().length && !document.hidden) {
-      openViewer.call(app, source, opener);
-    }
-  }, options);
+    if (!document.hidden && location.href === route && (!product || app.productViewId?.() === product) &&
+        waitingButton.getClientRects().length) showUnavailable(app, waitingButton, true);
+  }, 12000);
+  for (const event of ['pointerdown','keydown','scroll','pagehide']) window.addEventListener(event, cancel, options);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); }, options);
+  const watch = (img, button) => {
+    const loaded = () => {
+      if (controller.signal.aborted) return;
+      cancel();
+      if (location.href === route && (!product || app.productViewId?.() === product) &&
+          img.naturalWidth && same(img) && img.isConnected && button.isConnected &&
+          img.getClientRects().length && button.getClientRects().length && !document.hidden) {
+        if (!native) openViewer.call(app, img, button);
+        else if (button.matches('button[data-ys-zoom]') && visiblePhoto(button.closest(nativeZoom)) === img) button.click();
+      }
+    };
+    const failed = () => {
+      if (!controller.signal.aborted && button.isConnected && same(img)) showUnavailable(app, button);
+      cancel();
+    };
+    stopWatching = () => {
+      img.removeEventListener('load', loaded, true);
+      img.removeEventListener('error', failed, true);
+      button.removeAttribute('aria-busy'); label.remove();
+    };
+    waitingButton = button;
+    button.setAttribute('aria-busy','true');
+    button.querySelector('.gz-failed')?.remove();
+    if (native || button.matches('.gz-open')) button.append(label);
+    img.addEventListener('error', failed, options);
+    img.addEventListener('load', loaded, options);
+    if (img.complete) img.naturalWidth ? loaded() : failed();
+  };
+  if (product && source.getRootNode() === app.shadowRoot) {
+    let current = source;
+    pendingPosters.set(app, {cancel, refresh() {
+      if (document.hidden || location.href !== route || app.productViewId?.() !== product) return cancel();
+      const images = native
+        ? [...app.shadowRoot.querySelectorAll(nativeZoom)].map(visiblePhoto).filter(Boolean)
+        : app.shadowRoot.querySelectorAll(selector);
+      const next = images[0];
+      if (images.length !== 1 || !same(next)) return cancel();
+      if (next === current) return;
+      const button = native
+        ? next.closest(nativeZoom)?.querySelector('button[data-ys-zoom]')
+        : next.closest('.ys-stage,.gallery-stage')?.querySelector(':scope > .gz-open');
+      if (!button || !button.getClientRects().length || !next.getClientRects().length) return cancel();
+      stopWatching();
+      current = next;
+      watch(next, button);
+    }});
+  }
+  watch(source, opener);
   return true;
 }
 

@@ -88,7 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
-    if(value==='design2.js')return new URL(value+'?v=recs-gz-261229-v1',base).href;   // Product photo zoom, including the 1928 gallery
+    if(value==='design2.js')return new URL(value+'?v=rgw-261229',base).href;   // Product photo zoom, including the 1928 gallery
     if(['design2-catalog.js','search-fuzzy.js','listing-filters.js'].includes(value))return new URL(value+'?v=gift-recs-261229-v1',base).href;
     // Berlin auf links, 29 Dec 2026. Use the same version for changed storefront files.
     if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=auf-detail-261230',base).href;
@@ -1469,7 +1469,7 @@
   const applySizedMedia = list => {applyCardMedia(list);try{if(list?.schema!==1||!/^lcp-\d{8}$/.test(list.folder||''))return;for(const [file,[width,height,mask]] of Object.entries(list.files||{})){const name=list.folder+'/'+file.replace(/\.[a-z0-9]+$/i,''),versions=[];if(mask&1)versions.push([480,name+'-480.webp']);if(mask&2)versions.push([800,name+'-800.webp']);let tabletSizes='';if(mask&8){versions.push([width,file],[width*2,name+'-'+width*2+'.webp']);tabletSizes='(max-width:740px) '+Math.floor(width/3)+'px, 36.8svh';}if(versions.length&&!LCP_MEDIA[file])LCP_MEDIA[file]={width,height,versions,...(tabletSizes?{sizes:tabletSizes}:{})};if(mask&4&&!THUMB_MEDIA[file])THUMB_MEDIA[file]=name+'-thumb.webp';}}catch{}};
   // Everything the first view needs is asked for at once (24 Nov 2026). Before, the files came in four waves (this file, its imports, their imports, the data design2 reads),
   // each wave waiting for the one before it. The lists repeat the exact addresses the modules use; tests/early-hints.test.mjs keeps them in step.
-  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=gift-recs-261229-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=gift-recs-261229-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=gift-recs-261229-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=gz-261229','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
+  const EARLY_MODULES = ['clothing.js?v=shops-20261226-v1','search-fuzzy.js?v=gift-recs-261229-v1','tshirt-designs.js?v=dash-cleanup-20261225-v1','store-extras.js?v=hoodies7-261228','store-data.js','delivery-engine.mjs?v=wall-boards-20261221-v1','apparel-card-colors.js?v=list-filters-20261221-v1','listing-filters.js?v=gift-recs-261229-v1','ys-de.js?v=shops-20261226-v1','design2-catalog.js?v=gift-recs-261229-v1','language-navigation.js?v=store-design2-fix4b-20261113-v1','gallery-zoom.js?v=wait-261229','black-week.js?v=bf-hero-20261127-v1','clothing-boost.js?v=apparel-photos-20261212-v1','puzzle-notify.js?v=ys-puzzle-notify-20261202-v1','station-request.js?v=release-20261219-v1','new-home.js?v=ys-ad-20261224-v6','media-label.js?v=release-20261219-v1'];
   const EARLY_SHARED_MODULES = ['homes-encoding.js','address-register.js?v=ys-ad-20261224-v6','homes-configurator.js?v=ys-ad-20261224-v6','aerial-source.js','one-more-copy.js?v=cart-discount-20261220-v1'];
   // The five shops (26 Dec 2026): the shop of this address is asked for with the first files, not after design2.js. SHOP_SLUGS, SHOP_KEY and shopAt in design2.js hold the rule (tests/shops.test.mjs keeps the two in step).
   const EARLY_SHOP = (() => {
@@ -1840,6 +1840,7 @@
     armWatchdog(wait) {clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>{if(this.revealed||this.hidden)return;if(this.slowStartGrace()||this.treeFilesPending()||this.waitingForShirtCatalogue()){this.armWatchdog(2000);return;}this.watchdogFired=true;this.setAttribute('data-storefront-waiting',!this.layer?'resources':!this.catalogue?'catalogue':this.context.mode==='cart'&&!this.cart?'cart':this.readySent?'render-ack':'render-ready');this.fail('BRIDGE_TIMEOUT');},wait);}
     disconnectedCallback() {ysKeep.take();globalThis.__bwPlace?.leave(this);
       // The registry captures this callback at define time, before design2 installs its methods.
+      this.gzCancelPending?.();
       this.gzActive?.dispose();
       if (this.ysApi1928?.previewJob && this.ys1928State) this.ys1928State.previewRestoreNotice = true;
       this.ysApi1928?.previewOff?.(); this.ysApi1928?.cancelPreview?.();
@@ -2376,7 +2377,7 @@
       if(this.readySent||!this.model||!['shop','product','cart'].includes(this.context.mode))return;
       const stylesheet=this.shadowRoot.querySelector('link[rel=stylesheet]');if(stylesheet&&!stylesheet.sheet){stylesheet.addEventListener('load',()=>this.signalReady(),{once:true});return;}
       if(this.context.mode==='cart'&&!this.cart)return;
-      if(this.productMissing())return;
+      if(this.waitingFor3d?.()||this.productMissing())return;
       this.sendRenderReady();this.soonOpen?.();
     }
     // The page of Your Street in 3D (SOON) needs nothing from Wix, so it opens as soon as it is drawn. Wix is still asked to fold its own (empty) block until it answers.
@@ -2734,7 +2735,9 @@
         if(on.some(([,gift])=>gift.kind==='strasse3d'))gift3d=await import(giftDir+'strasse3d/about.mjs?v='+GIFT_VERSION+again);
         for(const [id] of on)giftActive.add(id);
       }).catch(()=>{giftRead=null;return 'again';});   // a file that did not come over a weak line is asked for again, a gift page has nothing else to show
-      giftRead.then(result=>{if(!this.isConnected)return;if(result==='again'){this.giftTries=(this.giftTries||0)+1;setTimeout(()=>{this.giftWaiting=false;if(this.isConnected)this.giftAsk();},Math.min(8000,700*this.giftTries));return;}const added=this.giftOpenRows?.();if(added||shown.some(id=>giftActive.has(id))){this.render();this.signalReady();}});
+      giftRead.then(result=>{if(!this.isConnected)return;if(result==='again'){this.giftTries=(this.giftTries||0)+1;setTimeout(()=>{this.giftWaiting=false;if(this.isConnected)this.giftAsk();},Math.min(8000,700*this.giftTries));return;}this.giftSwitchRead=true;
+        const added=this.giftOpenRows?.();
+        if(added||shown.some(id=>giftActive.has(id))||GIFTS[this.context?.productId]?.kind==='strasse3d'){this.render();this.signalReady();}});
     }
     giftOpenRows() {
       if(!this.presentationAll)return false;
@@ -2767,6 +2770,12 @@
           p(t('Please check the map point and every line of text in the preview before you order.','Bitte prüf vor dem Bestellen den Kartenpunkt und jede Textzeile in der Vorschau.'))+(this.legalLinks?.()||'')+(this.withdrawButton?.()||'')),
       ].join('');
       return `<div class="wrap gift-about"><style>.gift-about .p12-real-print{margin-top:20px}.gift-about .p12-real-photos figcaption{font-size:14px;color:#56604f}.gift-rows{margin:28px 0 8px;border-top:1px solid #E2E2DA}.gift-rows>details{margin:0;padding:0;border:0;border-bottom:1px solid #E2E2DA;border-radius:0;background:transparent}.gift-rows>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 4px;font:600 16px/1.35 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green);cursor:pointer;list-style:none}.gift-rows>details>summary::-webkit-details-marker{display:none}.gift-rows>details>summary::after{display:none;content:none}.gift-rows summary svg{flex:none;transition:transform .15s}.gift-rows details[open]>summary svg{transform:rotate(180deg)}.gift-rows .details-body{max-width:70ch;padding:0 4px 18px;font-size:15px;line-height:1.6;overflow-wrap:break-word}.gift-rows .details-body p{margin:0 0 10px}.gift-rows .details-body ul{margin:0 0 10px;padding-left:20px}.gift-rows .details-body h3{margin:12px 0 2px;font:600 15px/1.4 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:var(--green)}.gift-rows .eu-guarantee img{width:min(100%,260px);height:auto}</style>${model3d?'':`<section class="p12-real-print"><h2>${t('What the print looks like','So sieht der Druck aus')}</h2><p>${t('An example address. Your print shows the address you choose. Frame not included.','Eine Beispieladresse. Dein Druck zeigt die Adresse, die du wählst. Ohne Rahmen.')}</p><div class="p12-real-photos">${(product.gallery||[]).map(item=>`<figure><img src="${esc(this.productMedia(item.image))}" alt="${esc(item.alt)}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>${esc(caption(item))}</figcaption></figure>`).join('')}</div></section>`}${model3d?gift3d.pictures(de):product.storyHtml?`<section class="story"><h2>${t('About this print','Über diesen Druck')}</h2><div>${product.storyHtml}</div></section>`:''}<div class="gift-rows">${rows}</div>${model3d?`<p class="gift-sources" style="margin:18px 4px 8px;font-size:12.5px;line-height:1.5;color:#56604f">${esc(gift3d.credits(de))}</p>`:''}</div>`;
+    }
+    // The 3D tool is not a native product. When its switch comes in late, do not
+    // read a missing Wix catalogue or acknowledge an empty product as ready.
+    waitingFor3d() {
+      return this.context?.mode==='product' && this.context.productId===SOON.id &&
+        !giftActive.has(SOON.id) && (!this.giftSwitchRead || !this.catalogue);
     }
     giftFor(id) {return giftActive.has(id)?GIFTS[id]:null;}
     async mountGift() {
@@ -2825,11 +2834,24 @@
     }
     product() {
       if(this.productViewId()==='958159e0-f5ce-4614-822f-b8615c664a45')return lineFrame;
+      if(this.waitingFor3d?.())return '';
       if(this.giftFor?.(this.productViewId()))return this.revealed?giftFrame+(this.giftAbout?.()||''):'';
 
       const personalizedTree=this.treeBody();if(personalizedTree)return personalizedTree;
-      if(this.ysIs1979?.()&&!this.ysMod1979)return '';
-      if(this.ysIsHouse?.()&&!this.ysModHouse){this.ensureYsHouse().then(()=>{if(this.isConnected&&this.ysModHouse)this.render();},()=>this.fail('YSHOUSE_UNAVAILABLE'));return '';}
+const pending79=this.ysIs1979?.()&&!this.ysMod1979;
+      if(pending79||(this.ysIsHouse?.()&&!this.ysModHouse)){
+        if(!pending79)this.ensureYsHouse().then(()=>{if(this.isConnected&&this.ysModHouse)this.render();},()=>this.fail('YSHOUSE_UNAVAILABLE'));
+        // Reserve the print area with the editor's actual sample. No cart actions
+        // or sample personalisation are available until the configurator loads.
+        const de=this.campaignGerman();
+        const sample=pending79
+          ? de?new URL('assets/options-1979/mist-then-now-de.jpg?v=1979-scale-20261202',base).href:this.productMedia('ys1979-sample.jpg')
+          : new URL('assets/ys-house-sample-'+(de?'de':'en')+'.jpg',base).href;
+        return `<figure data-house-loading style="max-width:520px;margin:0 auto 28px;text-align:center">
+          <figcaption role="status" style="margin:0;line-height:28px;font-size:14px">${de?'Beispielbild. Editor wird geladen.':'Sample print. Loading the editor.'}</figcaption>
+          <div style="background:#efede5;padding:7px 0 8px"><img fetchpriority="high" src="${esc(sample)}" alt="${de?'Beispieldruck':'Sample print'}" style="display:block;width:67.5%;margin:auto;height:auto;aspect-ratio:3/4;object-fit:contain"></div>
+        </figure>`;
+      }
       const alias=this.productAlias();let product=this.model.products.find(p=>p.wixProductId===this.productViewId())||(!alias?this.unavailableProduct():null);
       if(alias&&(!product||!this.ysMod||!this.ysEntryAvailable()))return this.configuredUnavailableBody();
       if(this.signMod&&this.context.productId===this.signMod.SIGN_ID){
