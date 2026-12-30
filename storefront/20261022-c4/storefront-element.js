@@ -91,7 +91,8 @@
     if(value==='design2.js')return new URL(value+'?v=recs-gz-261229-v1',base).href;   // Product photo zoom, including the 1928 gallery
     if(['design2-catalog.js','search-fuzzy.js','listing-filters.js'].includes(value))return new URL(value+'?v=gift-recs-261229-v1',base).href;
     // Berlin auf links, 29 Dec 2026. Use the same version for changed storefront files.
-    if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json','data/product-exit-popup.json'].includes(value))return new URL(value+'?v=auf-links-261229-v2',base).href;
+    if(['data/presentation.json','data/sized-media.json'].includes(value))return new URL(value+'?v=auf-detail-261230',base).href;
+    if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/native-bindings.json','data/categories.json','data/de-store.json','data/product-exit-popup.json'].includes(value))return new URL(value+'?v=auf-links-261229-v2',base).href;
     if(['data/presentation.json','design2.js','data/de-store.json'].includes(value))return new URL(value+'?v=zugfilm-261229',base).href;
     // Wohnung mit Durchzug (29 Dec 2026): one key for the files that release changed; the first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','search-fuzzy.js','data/presentation.json','data/native-bindings.json','data/categories.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=durchzug-261229-v1',base).href;
