@@ -1,7 +1,7 @@
 // Gallery media labels (19 Dec 2026, local candidate; idea from the real-photo habits of Opal and June and The House Portrait,
-// output/research/pod-brands-20261219/OZET_TR.md). Every product picture is one of two kinds, and the page now says which:
+// output/research/pod-brands-20261219/OZET_TR.md). Every product picture is one of two kinds, and the page names the first one:
 //   - a real photograph of a real print or garment that I took: "Photo of a real print" / "Foto eines echten Drucks" (the word follows the product);
-//   - everything else (supplier previews, room scenes, model images, styling examples): "Product visualisation" / "Produktvisualisierung".
+//   - everything else (supplier previews, room scenes, model images, styling examples): no line. 30 Dec 2026 (Yusuf: "tüm mağazadan kaldıralım"): the words "Product visualisation" are gone from the whole store.
 // A picture is called real in exactly one way: its gallery entry in data/presentation.json has an `alt` that starts with "Real photograph by Yusuf"
 // (the convention realPrintPhotos() in storefront-element.js already uses), or the entry carries `"media": "real"`. Nothing is guessed from a file name.
 // To add a real photo later: append {"image": "<file>", "alt": "Real photograph by Yusuf of ...", "media": "real"} to that product's `gallery`. No code change.
@@ -10,8 +10,8 @@
 export const REAL_ALT = /^Real photograph by Yusuf/;
 
 export const MEDIA_WORDS = Object.freeze({
-  en: {visual: 'Product visualisation', real: {poster: 'Photo of a real print', apparel: 'Photo of the real garment', mug: 'Photo of a real mug', tote: 'Photo of a real tote bag', sign: 'Photo of a real sign', other: 'Photo of the real product'}},
-  de: {visual: 'Produktvisualisierung', real: {poster: 'Foto eines echten Drucks', apparel: 'Foto des echten Kleidungsstücks', mug: 'Foto einer echten Tasse', tote: 'Foto einer echten Tasche', sign: 'Foto eines echten Schilds', other: 'Foto des echten Produkts'}},
+  en: {real: {poster: 'Photo of a real print', apparel: 'Photo of the real garment', mug: 'Photo of a real mug', tote: 'Photo of a real tote bag', sign: 'Photo of a real sign', other: 'Photo of the real product'}},
+  de: {real: {poster: 'Foto eines echten Drucks', apparel: 'Foto des echten Kleidungsstücks', mug: 'Foto einer echten Tasse', tote: 'Foto einer echten Tasche', sign: 'Foto eines echten Schilds', other: 'Foto des echten Produkts'}},
 });
 
 // Which word to use for a real photo of this product.
@@ -30,7 +30,7 @@ export const classifyMedia = item => (item && (item.media === 'real' || REAL_ALT
 
 export function mediaLabel(item, product, de) {
   const words = MEDIA_WORDS[de ? 'de' : 'en'];
-  return classifyMedia(item) === 'real' ? words.real[mediaKind(product)] : words.visual;
+  return classifyMedia(item) === 'real' ? words.real[mediaKind(product)] : '';
 }
 
 // The entry shown by the pressed thumbnail, or null when no label applies (live preview, video).
@@ -47,16 +47,15 @@ export function shownItem(gallery, product) {
   return {alt: ''};   // room scene and any other view
 }
 
-// Paints (or removes) the chip under the stage. `anchor` is the element the chip follows.
+// Paints the chip under the stage for a real photo, removes it for every other picture. `anchor` is the element the chip follows.
 export function paintMediaTag(gallery, product, de, anchor) {
   if (!gallery || !anchor) return null;
   let tag = gallery.querySelector('.bw-media-tag');
   const item = shownItem(gallery, product);
-  if (!item) { tag?.remove(); return null; }
+  if (!item || classifyMedia(item) !== 'real') { tag?.remove(); return null; }
   if (!tag) { tag = gallery.ownerDocument.createElement('p'); tag.className = 'bw-media-tag bw-raw'; tag.dataset.bwMediaTag = ''; }
   if (tag.previousElementSibling !== anchor) anchor.after(tag);
-  const kind = classifyMedia(item);
-  tag.dataset.bwMedia = kind;
+  tag.dataset.bwMedia = 'real';
   tag.textContent = mediaLabel(item, product, de);
   return tag;
 }

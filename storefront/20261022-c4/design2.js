@@ -17,7 +17,7 @@ import {puzzleRow,armPuzzle,puzzleLoadSwitch} from './puzzle-notify.js?v=ys-puzz
 const NE_ARROW_SVG=(size='.72em')=>'<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false" style="overflow:visible"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 import {requestHtml,mountRequest} from './station-request.js?v=release-20261219-v1';
 import {newHomeHtml,isNewHomeView,newHomeEntryHtml,NEW_HOME_PARAM,NEW_HOME_BASE} from './new-home.js?v=ys-ad-20261224-v6';
-import {installMediaLabel} from './media-label.js?v=release-20261219-v1';
+import {installMediaLabel} from './media-label.js?v=novis3012';
 const OPTION_TITLES_DE=Object.freeze({Size:'Größe',Color:'Farbe',Paper:'Papier',Frame:'Rahmen',Format:'Format'}),OPTION_VALUES_DE=Object.freeze({
  Color:{'Ceramic Red':'Rot','Ceramic Yellow':'Gelb','Ceramic Green':'Grün','Ceramic Blue':'Blau','Ceramic Pink':'Rosa','Ceramic Black':'Schwarz'},
  Size:{'White 11oz Ceramic Mug':'Weiße Keramiktasse, 325 ml'},Frame:{Black:'Schwarz',White:'Weiß','Natural wood':'Naturholz'},
@@ -2433,7 +2433,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
     // The loading placeholder has one picture and no buttons yet; keep the phone's dot row so the title does not move when the pictures arrive.
     const dots=document.createElement('div');dots.className='bw-dots bw-raw';dots.setAttribute('aria-hidden','true');stage.after(dots);
    }
-   if(buttons.length)installMediaLabel(gallery,product,de,stage);   // 19 Dec 2026: "Product visualisation" / "Photo of a real print" under the picture (media-label.js)
+   if(buttons.length)installMediaLabel(gallery,product,de,stage);   // "Photo of a real print" under a real photo; other pictures have no line since 30 Dec 2026 (media-label.js)
    return;
   }
 
@@ -2500,7 +2500,7 @@ for(const crumb of this.shadowRoot.querySelectorAll('.breadcrumb > :is(a,span):f
    if(motion)animateGallerySlide(live?stage:moving?filmView:photoView,from,i,slides.length);
   };
   if(this.bwPersonalSlide?.productId===productId&&this.bwPersonalSlide.index)selectSlide(this.bwPersonalSlide.index);
-  if(product?.id!=='ys')installMediaLabel(gallery,product,de,photoView);   // 30 Dec 2026 (Yusuf: "gerek yok, zaten belli"): no "Product visualisation" line on the 1928 page
+  if(product?.id!=='ys')installMediaLabel(gallery,product,de,photoView);   // 30 Dec 2026 (Yusuf: "gerek yok, zaten belli"): no line at all on the 1928 page
   if(!gallery.dataset.bwYsBound){
    gallery.dataset.bwYsBound='1';
    gallery.addEventListener('click',e=>{
