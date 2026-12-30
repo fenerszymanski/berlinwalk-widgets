@@ -221,7 +221,7 @@ export const HOME_THEMES=[
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
     potsdamer-strasse-deco nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
-    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
+    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus old-u-bahn-bauhaus heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco
     elevated-railway-1925 evening-tram-1924
@@ -246,7 +246,7 @@ export const HOME_THEMES=[
     berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
     kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
     westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
-    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut rosenthaler-platz-watercolour
+    suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut rosenthaler-platz-watercolour viktoriapark-watercolour
     karl-marx-allee-wide-band strausberger-platz mehringplatz schlesisches-tor kulturbrauerei wasserturm
     havel-kingfisher havel-sunset juliusturm bierpinsel wannsee-sailing strandbad-wannsee mueggelsee-kayak mueggelsee-pier
     schloss-friedrichsfelde rummelsburg-heron lichtenberg-balcony borsigtor tegel-takeoff tegeler-see
@@ -266,7 +266,7 @@ export const HOME_THEMES=[
     coffee-by-the-lake-1923
     laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017
     berlin-0317-berlin-fox berlin-0317-landwehrkanal
-    berlin-canal-swans berlin-teufelssee-picnic im-sumpf-night berlin-cherry-blossom-birds
+    berlin-canal-swans berlin-teufelssee-picnic im-sumpf-night viktoriapark-watercolour berlin-cherry-blossom-birds
     berlin-water-map berlin-lime-leaf-map
     berlin-ab-hier-zu-zweit
     one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-spree-wave record-crate-teufelsberg pool-locker-key-ring tram-turning-loop green-bridge-in-moonlight garden-shed-bookends open-air-park-cinema lakeside-wave-cinema
