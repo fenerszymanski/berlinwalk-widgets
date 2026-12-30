@@ -1,7 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-29T06:03:08.000Z",
+ "updated": "2026-12-30T06:06:06.000Z",
  "reels": [
+  {
+   "id": "narrow-windows-paper",
+   "title": "Brand-new flat. Toilet on the stairs.",
+   "date": "2026-12-30T06:06:06.000Z",
+   "credits": "narrow-windows-paper",
+   "products": [
+    "pr-twenty-four-windows",
+    "shirt-altbau-alpine-club-classic",
+    "yshouse"
+   ],
+   "cover": "reels/narrow-windows-paper.webp"
+  },
   {
    "id": "berliner-schluessel",
    "title": "This two-ended Berlin key stays trapped in the lock until you lock the door behind you.",
@@ -129,18 +141,6 @@
     "hoodie-berlin-east-west-sf500"
    ],
    "cover": "reels/through-time-05-anhalter-bahnhof.webp"
-  },
-  {
-   "id": "prideart-prison-nets",
-   "title": "Why is a prison safety net still hanging over artists' studios in Lichterfelde?",
-   "date": "2026-12-22T17:03:05.000Z",
-   "credits": "prideart-prison-nets",
-   "products": [
-    "pr-steglitz-zehlendorf",
-    "bp",
-    "hoodie-a-window-in-berlin-sf500"
-   ],
-   "cover": "reels/prideart-prison-nets.webp"
   }
  ]
 }
