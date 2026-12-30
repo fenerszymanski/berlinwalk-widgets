@@ -88,6 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if(value==='design2.js')return new URL(value+'?v=ysinfo3012',base).href;
     // 30 Dec 2026: two digital reel posters (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=vpub-digital-20261230-v1',base).href;
     if(value==='design2.js')return new URL(value+'?v=rgw-261229',base).href;   // Product photo zoom, including the 1928 gallery
@@ -3087,6 +3088,8 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
       }
       this.ysApplySpotLink();
       this.ysMod.mountConfigurator(host,this.ys,this.ysApi);
+      // A cart retry can remount just the form after the information rows are in place.
+      if(host.dataset.bwCalm==='c')this.bw1928Privacy?.(host);
       this.gzMount?.(host);
       this.ysTakeTyped(host);
       this.ysFocusSearch(host);

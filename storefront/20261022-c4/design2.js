@@ -3122,6 +3122,14 @@ P.bwCalmProductLayout=function(){
   field.after(link);
   if(this.bwGuideFor===key)show();   // picking a size or colour draws the buy box again: the open guide stays under the field
  };
+ P.bw1928Privacy=function(layout){
+  if(!layout.hasAttribute('data-ys-lean'))return;
+  const questions=layout.querySelector('.bw-acc-faq > .details-body');
+  const notice=layout.querySelector('.ys-search-slot .ys-address-list');
+  if(!questions||!notice)return;
+  questions.querySelector('.ys-address-list')?.remove();
+  questions.prepend(notice);
+ };
  P.bwCalmArrange=function({at,wrap,layout,product}){
   const root=this.shadowRoot,page=at==='.surface ';
   if(layout.dataset.bwCalm==='c'){this.bwSyncDeliveryCard(at);if(page){this.bwSyncYsControls?.();this.bwFlowSync?.();}return;}
@@ -3323,6 +3331,22 @@ P.bwCalmProductLayout=function(){
    rightCol.append(stepsHolder.content);
   }
   rightCol.append(accList);
+  // The plain 1928 page and its loading view share the same information rows.
+  // Move the existing localised nodes after placing the review link below search.
+  if(layout.hasAttribute('data-ys-lean')){
+   const body=kind=>accList.querySelector('.bw-acc-'+kind+' > .details-body');
+   const details=body('details'),delivery=body('delivery');
+   const formats=buyBox.querySelector('.bw-start-line'),sample=realPrint?.querySelector(':scope > p');
+   const tax=titleEl.querySelector('.d2-tax');
+   if(details&&sample){
+    for(const attr of ['data-ys-poster-only','data-ys-legal'])sample.setAttribute(attr,realPrint.getAttribute(attr));
+    sample.hidden=realPrint.hidden;
+    details.prepend(sample);
+   }
+   if(details&&formats){formats.classList.remove('bw-start-line');details.prepend(formats);}
+   if(delivery&&tax)delivery.prepend(tax);
+   this.bw1928Privacy(layout);
+  }
   // 28 Dec 2026 (Yusuf): in one column (phones, upright tablets) the photos of the print come before the order steps and the information rows. From 900 px storefront.css keeps them last.
   for(const photos of realPrint?[realPrint]:wallOpen?wallPhotos:[]){photos.classList.add('bw-real-print-open');(rightCol.querySelector(':scope > [data-bw-steps]')||accList).before(photos);}
   this.bwSyncDeliveryCard(at);
