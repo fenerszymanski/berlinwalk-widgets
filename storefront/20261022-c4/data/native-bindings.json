@@ -6499,5 +6499,125 @@
       "02d24409-01f2-4b00-b24d-d762d74a4fb6",
       "00000000-000000-000000-000000000001"
     ]
+  },
+  {
+    "wixProductId": "dbf55add-4018-4be1-b675-5d7733673573",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "6414096e-b885-4660-ad43-974326eb5e99",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "10e76250-93b1-4e40-abda-48119ce29b67",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "8cc7d87b-e460-4271-bc15-c639dfca0904",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "51cff9bf-bade-432f-a102-03f70dfbf5f3",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "fa4a3baf-34ec-4b61-8daa-52eb5b723678",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "1414a013-f5df-4488-8c9d-497d932b7c7f",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "b8146524-2f48-48f3-8124-5bacdcf63e90",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "e86b9064-7590-49e8-a18c-e0a27a8019f3",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "9de9f8c1-0a6d-49cc-8135-aee0ef48f571",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "934e2556-23e1-4440-8a6c-fdaa6a3d7c5e",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "8de7f4f1-ed70-4b3d-92ee-805e97a819a9",
+    "nativeProductType": "physical",
+    "nativeCategoryIds": [
+      "112ecd5c-9ba8-41c7-b311-5901b9407526",
+      "3a0f16e1-49e5-42e1-a0bd-a79d1949e091",
+      "68b24616-6616-444d-9cda-542e54683e0c",
+      "00000000-000000-000000-000000000001"
+    ]
   }
 ]

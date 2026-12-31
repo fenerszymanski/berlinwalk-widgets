@@ -34408,7 +34408,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "e2feaa4e-f85e-49b5-b8cd-736ad2cb16a2"
+    "wixProductId": "e2feaa4e-f85e-49b5-b8cd-736ad2cb16a2",
+    "alternativeProductId": "dbf55add-4018-4be1-b675-5d7733673573"
   },
   {
     "place": "Berlin",
@@ -34831,7 +34832,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "bdf0a22f-a15a-482f-ab38-2416931cd376"
+    "wixProductId": "bdf0a22f-a15a-482f-ab38-2416931cd376",
+    "alternativeProductId": "6414096e-b885-4660-ad43-974326eb5e99"
   },
   {
     "place": "Berlin",
@@ -37022,7 +37024,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "e34999ac-c824-47b6-a167-f8f0c44301b7"
+    "wixProductId": "e34999ac-c824-47b6-a167-f8f0c44301b7",
+    "alternativeProductId": "10e76250-93b1-4e40-abda-48119ce29b67"
   },
   {
     "id": "dl-berliner-hinterhof-watercolour",
@@ -37045,7 +37048,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "17120f01-1958-4677-9cbb-58358611f13d"
+    "wixProductId": "17120f01-1958-4677-9cbb-58358611f13d",
+    "alternativeProductId": "8cc7d87b-e460-4271-bc15-c639dfca0904"
   },
   {
     "place": "Berlin",
@@ -47414,7 +47418,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "cbbe094c-5f5d-4d35-9162-c27c11da353b"
+    "wixProductId": "cbbe094c-5f5d-4d35-9162-c27c11da353b",
+    "alternativeProductId": "51cff9bf-bade-432f-a102-03f70dfbf5f3"
   },
   {
     "id": "dl-im-sumpf-night",
@@ -47437,7 +47442,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "eb59b499-8aa9-45e9-aa9a-e6ebedbeb3ee"
+    "wixProductId": "eb59b499-8aa9-45e9-aa9a-e6ebedbeb3ee",
+    "alternativeProductId": "fa4a3baf-34ec-4b61-8daa-52eb5b723678"
   },
   {
     "id": "dl-brandenburg-gate-etching",
@@ -47460,7 +47466,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "b37ea45d-784c-47f8-b37b-fe34c1b082df"
+    "wixProductId": "b37ea45d-784c-47f8-b37b-fe34c1b082df",
+    "alternativeProductId": "1414a013-f5df-4488-8c9d-497d932b7c7f"
   },
   {
     "place": "Berlin",
@@ -48476,7 +48483,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "5745694c-3739-469a-bf1e-1a243e978247"
+    "wixProductId": "5745694c-3739-469a-bf1e-1a243e978247",
+    "alternativeProductId": "b8146524-2f48-48f3-8124-5bacdcf63e90"
   },
   {
     "id": "dl-old-u-bahn-bauhaus",
@@ -48499,7 +48507,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "12214568-9c45-47c0-af93-bd200c568371"
+    "wixProductId": "12214568-9c45-47c0-af93-bd200c568371",
+    "alternativeProductId": "e86b9064-7590-49e8-a18c-e0a27a8019f3"
   },
   {
     "id": "dl-landwehrkanal-rain-night",
@@ -48522,7 +48531,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "bbee1865-a247-47a4-8fe9-442b01f8df8f"
+    "wixProductId": "bbee1865-a247-47a4-8fe9-442b01f8df8f",
+    "alternativeProductId": "9de9f8c1-0a6d-49cc-8135-aee0ef48f571"
   },
   {
     "id": "dl-altbau-fourth-floor-deco",
@@ -48545,7 +48555,8 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "167e00e8-91d6-4085-af17-3c9ea83e0697"
+    "wixProductId": "167e00e8-91d6-4085-af17-3c9ea83e0697",
+    "alternativeProductId": "934e2556-23e1-4440-8a6c-fdaa6a3d7c5e"
   },
   {
     "id": "dl-altbau-first-floor-cat",
@@ -48568,6 +48579,463 @@
         "alt": "Complete artwork at 30 x 40 cm. Digital file only."
       }
     ],
-    "wixProductId": "a5d5a8d5-ae2c-437e-9fb5-6099ab8af360"
+    "wixProductId": "a5d5a8d5-ae2c-437e-9fb5-6099ab8af360",
+    "alternativeProductId": "8de7f4f1-ed70-4b3d-92ee-805e97a819a9"
+  },
+  {
+    "place": "Unter den Linden · Towards the Brandenburg Gate",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_6540245492e24733a2aea350eba4c5c1~mv2.jpg",
+    "alt": "Clear line style poster of Unter den Linden in Berlin: a wide sandy promenade with light green lime trees, dark green benches and lanterns on both sides, people walking with a dog, cars on the roadways, pale old facades, the Brandenburg Gate with its green quadriga at the end under a pale blue sky, and the UNTER DEN LINDEN, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_d2a9388f1a3a4cd789711e86f678ad73~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_db9f478aeacb487fa6e54a2b2d89d663/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_db9f478aeacb487fa6e54a2b2d89d663f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_d2a9388f1a3a4cd789711e86f678ad73~mv2.jpg",
+    "roomAlt": "Unter den Linden Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_6540245492e24733a2aea350eba4c5c1~mv2.jpg",
+        "alt": "Clear line style poster of Unter den Linden in Berlin: a wide sandy promenade with light green lime trees, dark green benches and lanterns on both sides, people walking with a dog, cars on the roadways, pale old facades, the Brandenburg Gate with its green quadriga at the end under a pale blue sky, and the UNTER DEN LINDEN, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-unter-den-linden-clear-line",
+    "name": "Unter den Linden Art Print",
+    "wixProductId": "dbf55add-4018-4be1-b675-5d7733673573",
+    "alternativeProductId": "e2feaa4e-f85e-49b5-b8cd-736ad2cb16a2",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. The promenade, the trees, the buildings and the gate are my own interpretation in a clear line style. It is not to scale and not an exact view.</p><p>Place facts: <a href=\"https://www.visitberlin.de/en/unter-den-linden\">visitBerlin, Unter den Linden</a>; <a href=\"https://de.wikipedia.org/wiki/Unter_den_Linden\">Wikipedia, Unter den Linden (German)</a>; <a href=\"https://de.wikipedia.org/wiki/Brandenburger_Tor\">Wikipedia, Brandenburger Tor (German)</a>; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>.</p>"
+  },
+  {
+    "place": "Märkisches Museum · Köllnischer Park",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_61d0ae33b08748e18c1989550a1e99cd~mv2.jpg",
+    "alt": "Etching style poster of the Märkisches Museum in Berlin seen from a street corner: a tall brick tower with a steep tiled roof, an ornate brick gable on the right, long steep roofs, a slender spire, a few trees and a street lamp, with the MÄRKISCHES MUSEUM, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c5936ae514f04ffc925384b59c9fd14c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_06fed485500f4e059ebd93077446f3d6/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_06fed485500f4e059ebd93077446f3d6f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c5936ae514f04ffc925384b59c9fd14c~mv2.jpg",
+    "roomAlt": "Märkisches Museum Etching Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_61d0ae33b08748e18c1989550a1e99cd~mv2.jpg",
+        "alt": "Etching style poster of the Märkisches Museum in Berlin seen from a street corner: a tall brick tower with a steep tiled roof, an ornate brick gable on the right, long steep roofs, a slender spire, a few trees and a street lamp, with the MÄRKISCHES MUSEUM, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-maerkisches-museum-etching",
+    "name": "Märkisches Museum Etching Art Print",
+    "wixProductId": "6414096e-b885-4660-ad43-974326eb5e99",
+    "alternativeProductId": "bdf0a22f-a15a-482f-ab38-2416931cd376",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>Based on <a href=\"https://commons.wikimedia.org/wiki/File:Berlin_-_Maerkisches_Museum_von_Brauchitsch_1908.jpg\">Ernst von Brauchitsch's photograph of the Märkisches Museum, 1908</a> (public domain, Wikimedia Commons), reinterpreted in an etching style; my own interpretation. Trees are thinned, windows hidden behind trees are completed, and street details are invented. It is not an exact view of the building today.</p><p>Place facts: <a href=\"https://www.stadtmuseum.de/en/maerkisches-museum\">Stadtmuseum Berlin, Märkisches Museum</a>; <a href=\"https://de.wikipedia.org/wiki/M%C3%A4rkisches_Museum_(Berlin)\">Wikipedia, Märkisches Museum (German)</a>; <a href=\"https://en.wikipedia.org/wiki/M%C3%A4rkisches_Museum\">Wikipedia, Märkisches Museum</a>.</p>"
+  },
+  {
+    "place": "Chausseestraße · The vanished stadium",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_039c8d3bf32943768a55f292b48490b8~mv2.jpg",
+    "alt": "Chalk pastel style poster of the Stadion der Weltjugend in East Berlin in evening light: an empty oval bowl of wooden benches around a running track and a football pitch, a football on a front bench, tall bare poles, autumn trees and an orange sky, with the STADION DER WELTJUGEND, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_1e8b3d04e6834c60917e4773e98ed0bb~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_c2cbd23e9f5e4be0b744444fed8a63c0/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_c2cbd23e9f5e4be0b744444fed8a63c0f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_1e8b3d04e6834c60917e4773e98ed0bb~mv2.jpg",
+    "roomAlt": "Stadion der Weltjugend Pastel Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_039c8d3bf32943768a55f292b48490b8~mv2.jpg",
+        "alt": "Chalk pastel style poster of the Stadion der Weltjugend in East Berlin in evening light: an empty oval bowl of wooden benches around a running track and a football pitch, a football on a front bench, tall bare poles, autumn trees and an orange sky, with the STADION DER WELTJUGEND, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-stadion-der-weltjugend-pastel",
+    "name": "Stadion der Weltjugend Pastel Art Print",
+    "wixProductId": "10e76250-93b1-4e40-abda-48119ce29b67",
+    "alternativeProductId": "e34999ac-c824-47b6-a167-f8f0c44301b7",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a chalk pastel style, not an exact view of the stadium in any one year.</p><p>Place facts: <a href=\"https://de.wikipedia.org/wiki/Stadion_der_Weltjugend\">Wikipedia (German), Stadion der Weltjugend</a>; <a href=\"https://en.wikipedia.org/wiki/Stadion_der_Weltjugend\">Wikipedia, Stadion der Weltjugend</a>; <a href=\"https://de.wikipedia.org/wiki/Zentrale_des_Bundesnachrichtendienstes\">Wikipedia (German), BND headquarters</a>.</p>"
+  },
+  {
+    "place": "Berlin Hinterhof · Looking up",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_704584ff09c34e02b63886d0f7c0696a~mv2.jpg",
+    "alt": "Ink and watercolour style poster of a Berlin back courtyard seen from below: four walls of windows frame a square of blue sky with one bird, some windows glow yellow, a cat and flower pots sit on the sills, two drainpipes run down the corners, with the BERLINER HINTERHOF, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_078623246a1d4ac6b19e1365b78156a4~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_3928610708a34ad2ae485290ab75648a/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_3928610708a34ad2ae485290ab75648af000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_078623246a1d4ac6b19e1365b78156a4~mv2.jpg",
+    "roomAlt": "Berliner Hinterhof Watercolour Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_704584ff09c34e02b63886d0f7c0696a~mv2.jpg",
+        "alt": "Ink and watercolour style poster of a Berlin back courtyard seen from below: four walls of windows frame a square of blue sky with one bird, some windows glow yellow, a cat and flower pots sit on the sills, two drainpipes run down the corners, with the BERLINER HINTERHOF, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-berliner-hinterhof-watercolour",
+    "name": "Berliner Hinterhof Watercolour Art Print",
+    "wixProductId": "8cc7d87b-e460-4271-bc15-c639dfca0904",
+    "alternativeProductId": "17120f01-1958-4677-9cbb-58358611f13d",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in ink and watercolour style, not a view of one particular courtyard.</p>"
+  },
+  {
+    "place": "Potsdamer Straße · A tram through the books",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_1421bf7fbfc14abfae9eb310ae66ab48~mv2.jpg",
+    "alt": "Art Deco style poster of a yellow and cream 1920s tram seen head-on, coming through a canyon of giant bookshelves, with books floating above it, golden sun rays behind, two rails leading towards the viewer and the POTSDAMER STRASSE, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_41316041e6a94946977e62d467ff850e~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_8339b94dd1c54a57abac740577bf8c50/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_8339b94dd1c54a57abac740577bf8c50f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_41316041e6a94946977e62d467ff850e~mv2.jpg",
+    "roomAlt": "Potsdamer Straße Art Deco Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_1421bf7fbfc14abfae9eb310ae66ab48~mv2.jpg",
+        "alt": "Art Deco style poster of a yellow and cream 1920s tram seen head-on, coming through a canyon of giant bookshelves, with books floating above it, golden sun rays behind, two rails leading towards the viewer and the POTSDAMER STRASSE, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-potsdamer-strasse-deco",
+    "name": "Potsdamer Straße Art Deco Art Print",
+    "wixProductId": "51cff9bf-bade-432f-a102-03f70dfbf5f3",
+    "alternativeProductId": "cbbe094c-5f5d-4d35-9162-c27c11da353b",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own imagination in an Art Deco style: no real street, tram or library ever looked like this.</p><p>Place facts: <a href=\"https://www.tagesspiegel.de/kultur/schnittstelle-des-lebens-2560486.html\">Tagesspiegel, Potsdamer Straße</a>; <a href=\"https://www.preussischer-kulturbesitz.de/meldung/artikel/2026/02/12/grundinstandsetzung-des-buecherschiffs-am-kulturforum.html\">Stiftung Preußischer Kulturbesitz, State Library</a>; <a href=\"https://www.mittendran.de/strassenbahn-potsdamer-platz\">mitteNdran, trams at Potsdamer Platz</a>.</p>"
+  },
+  {
+    "place": "Berlin · In the swamp",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_fb81b41e0e964bfbaaefe6b28b22f00c~mv2.jpg",
+    "alt": "Night poster style picture of a brown bear up to its nose in dark moonlit water, looking at the viewer, with water lilies, a green frog on a lily pad, reeds and trees at the sides, a full moon and the lit Berlin TV Tower far behind, with the IM SUMPF, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_5ab7e7c3fb844f9eb8c648121495488c~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_6d4891ae0a8943ca9db06536a1fccf1c/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_6d4891ae0a8943ca9db06536a1fccf1cf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_5ab7e7c3fb844f9eb8c648121495488c~mv2.jpg",
+    "roomAlt": "Im Sumpf Night Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_fb81b41e0e964bfbaaefe6b28b22f00c~mv2.jpg",
+        "alt": "Night poster style picture of a brown bear up to its nose in dark moonlit water, looking at the viewer, with water lilies, a green frog on a lily pad, reeds and trees at the sides, a full moon and the lit Berlin TV Tower far behind, with the IM SUMPF, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-im-sumpf-night",
+    "name": "Im Sumpf Night Art Print",
+    "wixProductId": "fa4a3baf-34ec-4b61-8daa-52eb5b723678",
+    "alternativeProductId": "eb59b499-8aa9-45e9-aa9a-e6ebedbeb3ee",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own imagination in a night poster style, not a real place and not a real story about a bear.</p><p>Place facts: <a href=\"https://de.wikipedia.org/wiki/Geschichte_Berlins\">Wikipedia (German), history of Berlin</a>; <a href=\"https://www.parlament-berlin.de/media/download/480\">Berlin House of Representatives, history of Berlin</a>.</p>"
+  },
+  {
+    "place": "Brandenburger Tor · Through the middle",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_31c9a9320a4d4177b00cd028ef870357~mv2.jpg",
+    "alt": "Etching style picture in dark brown ink on cream paper looking through the middle passage of the Brandenburg Gate, with tall fluted columns on both sides, one person walking a bicycle towards the viewer, a long shadow on the floor, trees and the small Victory Column in the distance and the BRANDENBURGER TOR, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_4958611297ba4f2f8b3810ab9a971de1~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_7291daaca60440548a613b130cdcbfc2/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_7291daaca60440548a613b130cdcbfc2f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_4958611297ba4f2f8b3810ab9a971de1~mv2.jpg",
+    "roomAlt": "Brandenburg Gate Etching Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_31c9a9320a4d4177b00cd028ef870357~mv2.jpg",
+        "alt": "Etching style picture in dark brown ink on cream paper looking through the middle passage of the Brandenburg Gate, with tall fluted columns on both sides, one person walking a bicycle towards the viewer, a long shadow on the floor, trees and the small Victory Column in the distance and the BRANDENBURGER TOR, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-brandenburg-gate-etching",
+    "name": "Brandenburg Gate Etching Art Print",
+    "wixProductId": "1414a013-f5df-4488-8c9d-497d932b7c7f",
+    "alternativeProductId": "b37ea45d-784c-47f8-b37b-fe34c1b082df",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in the style of an etching, not a pulled copperplate print and not an exact view of the gate.</p><p>Place facts: <a href=\"https://www.welt.de/geschichte/article157518142/Brandenburger-Tor-Seit-225-Jahren-ist-das-Tor-Berlins-Wahrzeichen.html\">WELT, the Brandenburg Gate at 225</a>; <a href=\"https://structurae.net/de/bauwerke/brandenburger-tor\">structurae, Brandenburger Tor</a>; <a href=\"https://www.berlinstadtservice.de/xinh/Brandenburger_Tor_Geschichte.html\">berlinstadtservice, history of the gate</a>.</p>"
+  },
+  {
+    "place": "Viktoriapark · A summer evening",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_2947115d20f3413eaf823db52e15a753~mv2.jpg",
+    "alt": "Watercolour style picture of a summer evening in Viktoriapark: people sitting and lying on the meadow with bicycles and a dog, the slim dark iron monument with a small cross above the trees and the VIKTORIAPARK, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_06a0aef87cbd4be2a53d5422265c1f9b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_9d4023a16f364d36a0ace18e176fbd2b/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_9d4023a16f364d36a0ace18e176fbd2bf000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_06a0aef87cbd4be2a53d5422265c1f9b~mv2.jpg",
+    "roomAlt": "Viktoriapark Watercolour Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_2947115d20f3413eaf823db52e15a753~mv2.jpg",
+        "alt": "Watercolour style picture of a summer evening in Viktoriapark: people sitting and lying on the meadow with bicycles and a dog, the slim dark iron monument with a small cross above the trees and the VIKTORIAPARK, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-viktoriapark-watercolour",
+    "name": "Viktoriapark Watercolour Art Print",
+    "wixProductId": "b8146524-2f48-48f3-8124-5bacdcf63e90",
+    "alternativeProductId": "5745694c-3739-469a-bf1e-1a243e978247",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a watercolour style, not an exact view of the park.</p><p>Place facts: <a href=\"https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09031258\">Berlin monument database, the monument in Viktoriapark</a>; <a href=\"https://de.wikipedia.org/wiki/Nationaldenkmal_f%C3%BCr_die_Befreiungskriege\">Wikipedia (German), Nationaldenkmal für die Befreiungskriege</a>; <a href=\"https://en.wikipedia.org/wiki/Kreuzberg_(Tempelhofer_Berge)\">Wikipedia, Kreuzberg hill</a>.</p>"
+  },
+  {
+    "place": "Biesdorf-Süd · The old yellow train",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_c78603e1150746d7953b7aa9635e1c16~mv2.jpg",
+    "alt": "Bauhaus style picture of the front of an old yellow U-Bahn train seen head-on, with three windows, a door in the middle, a blank black box above it and two round lamps, on black with curved cream bands and the BIESDORF-SÜD, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_a56b178f07584a109ec61b6fce310188~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_a162ce54772c4c39875d8a6c01c7ce14/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_a162ce54772c4c39875d8a6c01c7ce14f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_a56b178f07584a109ec61b6fce310188~mv2.jpg",
+    "roomAlt": "Old Yellow U-Bahn Bauhaus Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_c78603e1150746d7953b7aa9635e1c16~mv2.jpg",
+        "alt": "Bauhaus style picture of the front of an old yellow U-Bahn train seen head-on, with three windows, a door in the middle, a blank black box above it and two round lamps, on black with curved cream bands and the BIESDORF-SÜD, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-old-u-bahn-bauhaus",
+    "name": "Old Yellow U-Bahn Bauhaus Art Print",
+    "wixProductId": "e86b9064-7590-49e8-a18c-e0a27a8019f3",
+    "alternativeProductId": "12214568-9c45-47c0-af93-bd200c568371",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a Bauhaus style, not an exact drawing of the train.</p><p>Place facts: <a href=\"https://pardok.parlament-berlin.de/starweb/adis/citat/VT/18/SchrAnfr/S18-13782.pdf\">Berlin parliament paper 18/13782, the type D cars</a>; <a href=\"https://www.bahninfo.de/artikel/11050/dora-zug-kehrt-in-den-liniendienst-zurueck\">BahnInfo, the Dora train returns</a>; <a href=\"https://de.wikipedia.org/wiki/U-Bahnhof_Biesdorf-S%C3%BCd\">Wikipedia (German), U-Bahnhof Biesdorf-Süd</a>.</p>"
+  },
+  {
+    "place": "Landwehr Canal · After the rain",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_8ffd16cf2dd043b58cfb96a3b760be5b~mv2.jpg",
+    "alt": "Night poster style picture of the Landwehr Canal after rain: a short yellow train on an elevated iron viaduct at the left, lit windows and street lamps, trees along the banks, one yellow rubber duck on the dark water and the LANDWEHRKANAL, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_c10f7743e72c426392b37a3de4015e6f~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_5c34ed7e2ee1467ba47ea030fd621125/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_5c34ed7e2ee1467ba47ea030fd621125f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_c10f7743e72c426392b37a3de4015e6f~mv2.jpg",
+    "roomAlt": "Landwehrkanal After the Rain Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_8ffd16cf2dd043b58cfb96a3b760be5b~mv2.jpg",
+        "alt": "Night poster style picture of the Landwehr Canal after rain: a short yellow train on an elevated iron viaduct at the left, lit windows and street lamps, trees along the banks, one yellow rubber duck on the dark water and the LANDWEHRKANAL, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-landwehrkanal-rain-night",
+    "name": "Landwehrkanal After the Rain Art Print",
+    "wixProductId": "9de9f8c1-0a6d-49cc-8135-aee0ef48f571",
+    "alternativeProductId": "bbee1865-a247-47a4-8fe9-442b01f8df8f",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a night poster style, not an exact view of the canal.</p>"
+  },
+  {
+    "place": "4. OG · Winter sun",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_22b788e18b16435da03733bb9a9e9ec1~mv2.jpg",
+    "alt": "Art Deco style picture of the front of an old Berlin apartment house with five storeys: winter sun lights only the top floor, one person holds a cup on a small balcony there, and the 4. OG, BERLIN footer is at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_b24e9a3374d44f8d91f79ade2285c01b~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_e9360df1a13a49349e3a9d882b150392/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_e9360df1a13a49349e3a9d882b150392f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_b24e9a3374d44f8d91f79ade2285c01b~mv2.jpg",
+    "roomAlt": "Fourth Floor Sun Art Deco Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_22b788e18b16435da03733bb9a9e9ec1~mv2.jpg",
+        "alt": "Art Deco style picture of the front of an old Berlin apartment house with five storeys: winter sun lights only the top floor, one person holds a cup on a small balcony there, and the 4. OG, BERLIN footer is at the lower left."
+      }
+    ],
+    "id": "pr-altbau-fourth-floor-deco",
+    "name": "Fourth Floor Sun Art Deco Art Print",
+    "wixProductId": "934e2556-23e1-4440-8a6c-fdaa6a3d7c5e",
+    "alternativeProductId": "167e00e8-91d6-4085-af17-3c9ea83e0697",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an Art Deco style, not a particular house.</p><p>Place facts: <a href=\"https://www.timeanddate.com/sun/germany/berlin?month=1\">timeanddate, sun height in Berlin in January</a>.</p>"
+  },
+  {
+    "place": "1. OG · A cat in the sun",
+    "group": "stories",
+    "image": "https://static.wixstatic.com/media/5a08a3_d038ce35b6014be28f99857f6589373f~mv2.jpg",
+    "alt": "Ink line style picture of a cat sitting on the sill of a tall old window in a patch of yellow sun, with a curtain and a potted plant and the 1. OG, BERLIN footer at the lower left.",
+    "roomImage": "https://static.wixstatic.com/media/5a08a3_e96a5371eaf24e0d9a3a9aab0d611947~mv2.jpg",
+    "roomVideoUrl": "https://video.wixstatic.com/video/5a08a3_1d47f7cbdcaa4a8cac378216a5c6e8a5/720p/mp4/file.mp4",
+    "roomVideoPosterUrl": "https://static.wixstatic.com/media/5a08a3_1d47f7cbdcaa4a8cac378216a5c6e8a5f000.jpg",
+    "roomVideoThumbnailUrl": "https://static.wixstatic.com/media/5a08a3_e96a5371eaf24e0d9a3a9aab0d611947~mv2.jpg",
+    "roomAlt": "First Floor Cat Art Print displayed in a living room",
+    "roomVideoFit": "cover",
+    "roomCaption": "Room styling example. The frame is shown for display.",
+    "gallery": [
+      {
+        "image": "https://static.wixstatic.com/media/5a08a3_d038ce35b6014be28f99857f6589373f~mv2.jpg",
+        "alt": "Ink line style picture of a cat sitting on the sill of a tall old window in a patch of yellow sun, with a curtain and a potted plant and the 1. OG, BERLIN footer at the lower left."
+      }
+    ],
+    "id": "pr-altbau-first-floor-cat",
+    "name": "First Floor Cat Art Print",
+    "wixProductId": "8de7f4f1-ed70-4b3d-92ee-805e97a819a9",
+    "alternativeProductId": "a5d5a8d5-ae2c-437e-9fb5-6099ab8af360",
+    "typeLine": "250 GSM MATTE OR SATIN · UNFRAMED",
+    "printProvider": "Posterflow",
+    "deliveryNote": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "deliveryDetails": "Printed to order by Posterflow. Free shipping within Germany. Unframed.",
+    "posterPapers": {
+      "Premium Matte": {
+        "weight": 250,
+        "note": "250 g white matte natural paper."
+      },
+      "Premium Semi-Gloss": {
+        "weight": 250,
+        "note": "250 g satin photo paper with a soft sheen."
+      }
+    },
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an ink line style, not a particular window.</p>"
   }
 ]
