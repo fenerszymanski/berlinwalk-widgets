@@ -6475,5 +6475,29 @@
       "02d24409-01f2-4b00-b24d-d762d74a4fb6",
       "00000000-000000-000000-000000000001"
     ]
+  },
+  {
+    "wixProductId": "bbee1865-a247-47a4-8fe9-442b01f8df8f",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "167e00e8-91d6-4085-af17-3c9ea83e0697",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "a5d5a8d5-ae2c-437e-9fb5-6099ab8af360",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
   }
 ]

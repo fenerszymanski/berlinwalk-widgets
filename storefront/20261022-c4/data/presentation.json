@@ -48152,5 +48152,74 @@
       }
     ],
     "wixProductId": "12214568-9c45-47c0-af93-bd200c568371"
+  },
+  {
+    "id": "dl-landwehrkanal-rain-night",
+    "name": "Landwehrkanal After the Rain Printable",
+    "place": "Landwehr Canal · After the rain",
+    "image": "landwehrkanal-rain-night-fullart.jpg",
+    "alt": "Night poster style picture of the Landwehr Canal after rain: a short yellow train on an elevated iron viaduct at the left, lit windows and street lamps, trees along the banks, one yellow rubber duck on the dark water and the LANDWEHRKANAL, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a night poster style, not an exact view of the canal.</p>",
+    "sizeImages": {
+      "30x40 cm": "landwehrkanal-rain-night-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "landwehrkanal-rain-night-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "bbee1865-a247-47a4-8fe9-442b01f8df8f"
+  },
+  {
+    "id": "dl-altbau-fourth-floor-deco",
+    "name": "Fourth Floor Sun Art Deco Printable",
+    "place": "4. OG · Winter sun",
+    "image": "altbau-fourth-floor-deco-fullart.jpg",
+    "alt": "Art Deco style picture of the front of an old Berlin apartment house with five storeys: winter sun lights only the top floor, one person holds a cup on a small balcony there, and the 4. OG, BERLIN footer is at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an Art Deco style, not a particular house.</p><p>Place facts: <a href=\"https://www.timeanddate.com/sun/germany/berlin?month=1\">timeanddate, sun height in Berlin in January</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "altbau-fourth-floor-deco-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "altbau-fourth-floor-deco-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "167e00e8-91d6-4085-af17-3c9ea83e0697"
+  },
+  {
+    "id": "dl-altbau-first-floor-cat",
+    "name": "First Floor Cat Printable",
+    "place": "1. OG · A cat in the sun",
+    "image": "altbau-first-floor-cat-fullart.jpg",
+    "alt": "Ink line style picture of a cat sitting on the sill of a tall old window in a patch of yellow sun, with a curtain and a potted plant and the 1. OG, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an ink line style, not a particular window.</p>",
+    "sizeImages": {
+      "30x40 cm": "altbau-first-floor-cat-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "altbau-first-floor-cat-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "a5d5a8d5-ae2c-437e-9fb5-6099ab8af360"
   }
 ]
