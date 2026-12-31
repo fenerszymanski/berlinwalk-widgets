@@ -89,7 +89,7 @@ const TEXT={
   ],
   receiptEnd:'No German VAT charged (§ 19 UStG)',
   seoTitle:'Berlin Souvenirs: Mugs and Tote Bags | Walk of Berlin',
-  seoText:'Ceramic mugs and cotton tote bags with my own Berlin designs: sayings, stations and places. Made to order, free shipping in Germany.'
+  seoText:"I’m Yusuf Ucuz. I design souvenirs in Berlin, from ceramic mugs with a favourite station to cotton bags with local sayings, all printed to order."
  },
  de:{
   title:['Souvenirs','aus Berlin'],
@@ -140,7 +140,7 @@ const TEXT={
   ],
   receiptEnd:'Umsatzsteuerfrei nach § 19 UStG',
   seoTitle:'Berlin Souvenirs: Tassen und Beutel | Walk of Berlin',
-  seoText:'Keramiktassen und Stoffbeutel mit meinen Berlin-Motiven: Sprüche, Bahnhöfe und Orte. Auf Bestellung gefertigt, Versand in Deutschland kostenlos.'
+  seoText:"Ich bin Yusuf Ucuz und entwerfe meine Souvenirs in Berlin. Keramiktassen und Baumwollbeutel mit Kiezmotiven lasse ich auf Bestellung bedrucken."
  }
 };
 

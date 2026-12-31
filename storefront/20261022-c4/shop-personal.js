@@ -32,7 +32,7 @@ const TEXT={
    ['Can I return a personalised print?','It is made for you, so I cannot take it back for a change of mind. With a newspaper you get your money back if you do not like the proof and have not approved it yet. If a piece arrives faulty, I replace it free of charge.']
   ],
   more:'More from my store',moreLinks:[['berlin-posters','Posters'],['berlin-clothing','Clothing'],['berlin-souvenirs','Souvenirs'],['digital-downloads','Digital']],
-  seoTitle:'Personalised Berlin Prints and Gifts | Walk of Berlin',seoText:'Your street from above in 1928, your name on a Berlin street sign or a city tree from your birth year. Made to order, with a free preview.'
+  seoTitle:'Personalised Berlin Prints and Gifts | Walk of Berlin',seoText:"I’m Yusuf Ucuz. I design personalised prints in Berlin using your street in 1928, a West Berlin address in 1979 or four views of your house."
  },
  de:{
   store:'Shop',crumb:'Personalisiert',abroad:'Außerhalb Deutschlands kommt es auf das Produkt an. Auf der Produktseite steht, wohin es geliefert wird.',title:['Personalisierte','Berlin-Drucke'],
@@ -61,7 +61,7 @@ const TEXT={
    ['Kann ich einen personalisierten Druck zurückgeben?','Er wird nur für dich gemacht. Deshalb nehme ich ihn nicht zurück, wenn du es dir anders überlegst. Gefällt dir bei einer Zeitung die Vorschau nicht, bekommst du dein Geld zurück, solange du den Druck noch nicht freigegeben hast. Kommt ein Stück fehlerhaft an, ersetze ich es kostenlos.']
   ],
   more:'Mehr aus meinem Shop',moreLinks:[['berlin-posters','Poster'],['berlin-clothing','Kleidung'],['berlin-souvenirs','Souvenirs'],['digital-downloads','Digital']],
-  seoTitle:'Personalisierte Berlin-Drucke und Geschenke | Walk of Berlin',seoText:'Deine Straße von oben im Jahr 1928, dein Name auf einem Straßenschild oder ein Stadtbaum aus deinem Geburtsjahr. Auf Bestellung, mit kostenloser Vorschau.'
+  seoTitle:'Personalisierte Berlin-Drucke und Geschenke | Walk of Berlin',seoText:"Ich bin Yusuf Ucuz und gestalte in Berlin persönliche Drucke mit deiner Straße im Luftbild oder der Geschichte deines Hauses in vier Bildern."
  }
 };
 const ADDRESS=['ys','strasse3d','ys1979','yshouse','yszuhause'],FORMATS=['ys-framed','ys-canvas','ys1979-framed','ys1979-canvas'],PAPERS=['np-birthday','np-big-day','np-first-day','np-last-day'];

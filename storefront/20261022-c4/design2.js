@@ -44,9 +44,9 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
 }
 // The open text of the gift pages and the sayings page (29 Dec 2026, card K181): read with the design files on its own address, so it stands in the first drawing.
 // Without the file these pages stay as they were. A visitor who comes by a tap inside the store gets it with one more drawing, unless they already scrolled.
-const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-gifts|berlin-geschenke|berliner-sprueche)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
+const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-posters|berlin-poster|berlin-landmark-posters|berlin-u-bahn-poster|berlin-everyday-posters|berlin-districts-prints|berlin-souvenirs|berlin-mugs|berlin-tote-bags|berlin-clothing|berlin-t-shirts|berlin-hoodies|berliner-sprueche|berlin-gifts|berlin-geschenke|personalised-berlin-prints|berlin-baby-t-shirts)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
 let categoryGuides=null,guidesLoad=null,guideAsked=false;
-const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=guides-261229',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
+const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=maker-261231',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
 const guideHtml=(store,slug)=>{
  if(!guidePage())return '';
  if(!categoryGuides&&!guideAsked){guideAsked=true;loadGuides().then(()=>{guideAsked=false;if(categoryGuides&&store.isConnected&&guidePage()&&scrollY<200)store.render();});}
@@ -67,7 +67,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-personal.js':'?v=s3d-261227','shop-souvenirs.js':'?v=btd-261227-v1','shop-home.js':'?v=book-261229','shop-digital.js':'?v=books-261231'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-clothing.js':'?v=maker-261231','shop-posters.js':'?v=maker-261231','shop-personal.js':'?v=maker-261231','shop-souvenirs.js':'?v=maker-261231','shop-home.js':'?v=book-261229','shop-digital.js':'?v=books-261231'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -970,6 +970,15 @@ P.d2shopTyping=function(old){if(this.landing?.shop)shopPages[this.landing.shop]?
 P.d2reelCredits=function(){return reelsPage?.module?.credits(reelsPage.data,this.campaignGerman(),esc)||'';};
 // The sayings page: its open text takes the place of the folded one. The loading box and the finished page both draw their intro with introHtml.
 const plainIntro=P.introHtml;P.introHtml=function(...args){const html=plainIntro.apply(this,args);if(typeof location==='undefined'||!/\/berliner-sprueche\/?$/.test(location.pathname))return html;const g=guideHtml(this,'berliner-sprueche');return g?html.replace(/<details class="intro-more">[\s\S]*?<\/details>/,()=>g):html;};
+P.makerNote=function(){
+ if(this.context?.mode!=='shop'||!guidePage())return '';
+ const slug=location.pathname.split('/').filter(Boolean).pop();
+ if(!categoryGuides)guideHtml(this,slug);
+ const note=categoryGuides?.MAKER_NOTES?.[slug];
+ if(!note)return '';
+ const de=location.pathname.startsWith('/de/')||this.campaignGerman()||note[0]===note[1];
+ return '<div class="wrap bw-raw" lang="'+(de?'de':'en')+'"><p data-maker-note style="max-width:65ch;margin:24px auto 36px;line-height:1.55">'+esc(note[de?1:0])+'</p></div>';
+};
 P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model||this.skeletonModel,false);if(this.landing?.reels)return this.d2reels(this.model||this.skeletonModel,false);if(this.xgGuide()){const t=document.createElement('template');t.innerHTML=this.d2giftGuide(this.landing,this.model||this.skeletonModel,false);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]:not([href^="#"])'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;}
  const html=insertLandingTrust(old.landingView.call(this),this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())),t=document.createElement('template');t.innerHTML=html;if(this.landing?.voucher)t.content.querySelector('.category-grid')?.classList.add('d2-gifts-grid');const sortGrid=this.landing?.category&&!this.landing.productIds&&!this.landing.voucher?t.content.querySelector('.category-grid'):null;if(sortGrid)this.d2sortLanding(sortGrid,this.model||this.skeletonModel);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;};
  // 30 Nov 2026 (audit LP-1 / CR-2): the poster landing is sorted and carries the sort bar on the finished page, so the loading box draws the same list. One block for both.

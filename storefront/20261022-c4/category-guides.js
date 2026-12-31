@@ -6,3 +6,75 @@ export const CATEGORY_GUIDES=Object.freeze({
  "berliner-sprueche":{lang:"de",html:"<p><strong>Welche Berliner Sprüche hört man heute wirklich noch?</strong> Jeden Tag zum Beispiel Zurückbleiben bitte in der U-Bahn und Mit Karte bitte an der Kasse. Dazu kommen ein paar, die man auf Zetteln und Anzeigen liest. Altes Berlinerisch wie icke, dit und wat ist seltener geworden, aber nicht verschwunden.</p><p><strong>In der Bahn.</strong> <a href=\"https://www.walkofberlin.com/de/product-page/zurueckbleiben-bitte-classic-t-shirt\">Zurückbleiben bitte</a>: die Ansage in der U-Bahn, kurz bevor die Türen schließen. Wer in Berlin wohnt, sagt sie irgendwann selbst, halb im Spaß, wenn jemand zu nah an der Tür steht. <a href=\"https://www.walkofberlin.com/de/product-page/zug-faellt-aus-classic-t-shirt\">Zug fällt aus</a>: die Zeile auf der Anzeige am S-Bahnsteig, die jeder kennt und keiner lesen will.</p><p><strong>An der Kasse.</strong> <a href=\"https://www.walkofberlin.com/de/product-page/mit-karte-bitte-classic-t-shirt\">Mit Karte bitte</a>: der Satz an der Supermarktkasse und am Späti, seit fast überall mit Karte bezahlt wird. <a href=\"https://www.walkofberlin.com/de/product-page/nur-bar-watercolour-classic-t-shirt\">Nur bar</a>: das Schild, das trotzdem noch an manchem Imbiss hängt. <a href=\"https://www.walkofberlin.com/de/product-page/mit-allem-bitte-watercolour-classic-t-shirt\">Mit allem, bitte</a>: die Antwort am Dönerstand, gemeint sind Salat, Zwiebeln und Soße.</p><p><strong>Vor der Haustür.</strong> <a href=\"https://www.walkofberlin.com/de/product-page/zu-verschenken-classic-t-shirt\">Zu verschenken</a>: der Zettel auf der Kiste mit Büchern, Tellern oder einem alten Toaster. <a href=\"https://www.walkofberlin.com/de/product-page/pfand-you-deserve-better-classic-t-shirt\">Pfand</a>: das Geld, das man für die leere Flasche zurückbekommt. Wer es nicht will, stellt die Flasche neben den Mülleimer, damit jemand anderes sie mitnehmen kann. Auf meinem Motiv steht dazu: You deserve better.</p><p><strong>Im Gespräch.</strong> Da kannste nich meckern: klingt nach nichts und ist ein großes Lob. Icke, dit und wat: ich, das und was. Jwd, janz weit draußen: jeder Ort, zu dem man vom eigenen Kiez aus ewig braucht.</p><p><strong>Nicht nur in Berlin.</strong> <a href=\"https://www.walkofberlin.com/de/product-page/ich-verstehe-nur-bahnhof-watercolour-classic-t-shirt\">Ich verstehe nur Bahnhof</a>, <a href=\"https://www.walkofberlin.com/de/product-page/das-ist-mir-wurst-watercolour-classic-t-shirt\">Das ist mir Wurst</a> und <a href=\"https://www.walkofberlin.com/de/product-page/da-steppt-der-baer-watercolour-classic-t-shirt\">Da steppt der Bär</a> sagt man in ganz Deutschland.</p><p>T-Shirts ab 32,90 €, Hoodies 59,90 €, der Stoffbeutel Zurückbleiben bitte 34,90 €. T-Shirts und Hoodies sind unisex in S bis 3XL und werden auf Bestellung gedruckt. Das Material steht für jede Farbe auf der Produktseite.</p><p>In English: T-shirts, hoodies and a tote bag with the lines Berliners hear every day, from Zurückbleiben bitte on the U-Bahn to Mit Karte bitte at the till, printed to order.</p>"}
 });
 export const GUIDE_CSS=".cat-guide{max-width:680px;font:400 16px/1.55 \"Space Grotesk\",\"Space Grotesk Fallback\",sans-serif;color:var(--ink,#212121)}.cat-guide p{margin:0 0 14px;max-width:none;font:inherit;color:inherit}.cat-guide a{color:inherit;text-decoration:underline;text-underline-offset:3px}.intro .cat-guide{margin:0 0 24px}";
+
+// Visible notes below the shelves. The Wix descriptions carry the same text without JavaScript.
+export const MAKER_NOTES={
+ "berlin-posters": [
+  "I’m Yusuf Ucuz, an independent designer in Berlin. My unframed posters go from the World Clock at Alexanderplatz to a corner Späti after dark, and I have each one printed to order. If you miss your old walk home, look for the station or the shop you passed every day.",
+  "Ich bin Yusuf Ucuz und arbeite als unabhängiger Designer in Berlin. Von der Weltzeituhr am Alex bis zum beleuchteten Späti lasse ich jedes meiner Poster erst auf Bestellung drucken. Wenn du deinen alten Heimweg vermisst, such nach dem Bahnhof oder dem Laden, an dem du jeden Abend vorbeikamst."
+ ],
+ "berlin-poster": [
+  "Ich heiße Yusuf Ucuz und entwerfe meine Poster als unabhängiger Designer hier in Berlin. Am Kottbusser Tor ist es die gelbe Bahn über der Kreuzung, am Späti das Licht am Abend. Wenn du jemandem ein Stück vom alten Kiez schenken möchtest, fang mit so einem vertrauten Ort an. Ich lasse jedes Motiv auf Bestellung drucken und liefere es ohne Rahmen.",
+  "Ich heiße Yusuf Ucuz und entwerfe meine Poster als unabhängiger Designer hier in Berlin. Am Kottbusser Tor ist es die gelbe Bahn über der Kreuzung, am Späti das Licht am Abend. Wenn du jemandem ein Stück vom alten Kiez schenken möchtest, fang mit so einem vertrauten Ort an. Ich lasse jedes Motiv auf Bestellung drucken und liefere es ohne Rahmen."
+ ],
+ "berlin-landmark-posters": [
+  "The Bierpinsel in Steglitz and the water tower in Prenzlauer Berg each get a print of their own. I’m Yusuf Ucuz, and I design these posters in Berlin and have them printed to order. For someone who used to meet friends at the World Clock, I’d pick that one building or object they always looked for first.",
+  "Der Bierpinsel in Steglitz und der Wasserturm im Prenzlauer Berg bekommen bei mir jeweils ein eigenes Poster. Ich bin Yusuf Ucuz, entwerfe die Motive in Berlin und lasse sie auf Bestellung drucken. Für jemanden, mit dem du dich früher immer am Alex getroffen hast, würde ich die Weltzeituhr nehmen."
+ ],
+ "berlin-u-bahn-poster": [
+  "A thatched roof at Dahlem-Dorf, a steel bridge at Gleisdreieck, a yellow train above Kotti. I’m Yusuf Ucuz and I design these station posters in Berlin, then have them printed to order. For a former commuter I’d choose the stop where they changed trains twice a day.",
+  "Das Reetdach in Dahlem-Dorf, die Stahlbrücke am Gleisdreieck und die gelbe Bahn über dem Kotti erkennst du schon von Weitem. Ich bin Yusuf Ucuz und gestalte diese Bahnhofsposter in Berlin. Ich lasse sie einzeln auf Bestellung drucken. Zum Abschied würde ich den Bahnhof nehmen, an dem du jeden Tag umgestiegen bist."
+ ],
+ "berlin-everyday-posters": [
+  "What do you remember about a late night in Berlin? For me it’s often the glow of a Späti or a single lit window across the street. I’m Yusuf Ucuz, and I design these scenes in Berlin for people who miss those little details. I have the paper posters printed to order, and you can print the digital files yourself.",
+  "Vom späten Heimweg bleibt manchmal nur das Licht vom Späti oder ein helles Fenster gegenüber in Erinnerung. Für alle, die genau das vermissen, gestalte ich, Yusuf Ucuz, Alltagsszenen in Berlin. Die Poster lasse ich auf Bestellung drucken, die digitalen Dateien druckst du selbst aus."
+ ],
+ "berlin-districts-prints": [
+  "I give each Berlin district one landmark, from the windmill in Alt-Marzahn to the Oberbaum Bridge. I’m Yusuf Ucuz and I design the prints in Berlin and have them printed to order. For a housewarming, pair the district your friend left with the one they’ve just moved to.",
+  "Für jeden Bezirk in dieser Reihe habe ich ein Wahrzeichen ausgewählt, etwa die Bockwindmühle in Alt-Marzahn oder die Oberbaumbrücke. Ich bin Yusuf Ucuz, entwerfe die Bezirksmotive in Berlin und lasse sie auf Bestellung drucken. Zum Einzug passen der alte und der neue Bezirk nebeneinander."
+ ],
+ "berlin-souvenirs": [
+  "I’m Yusuf Ucuz and I design my souvenirs here in Berlin. I put the places and phrases you encounter on an ordinary day, like the train above Kotti or the call of Zurückbleiben bitte, on ceramic mugs and cotton bags. I have them printed to order. If a friend has left Berlin, pick a detail from the journey you used to make together.",
+  "Ich bin Yusuf Ucuz und entwerfe meine Souvenirs hier in Berlin. Auf meine Keramiktassen und Baumwollbeutel kommen die Bahn über dem Kotti oder die Ansage „Zurückbleiben bitte“. Ich lasse jedes Stück auf Bestellung bedrucken. Für Freunde, die weggezogen sind, würde ich ein Motiv von eurem gemeinsamen Heimweg aussuchen."
+ ],
+ "berlin-mugs": [
+  "On one of my ceramic mugs a yellow train crosses Kotti. On another it’s Sunday karaoke at Mauerpark. I’m Yusuf Ucuz and I design these 325 ml mugs in Berlin and have them printed to order. For a colleague who’s moving away, I’d choose the place you still talk about over coffee.",
+  "Auf einer Keramiktasse fährt die gelbe Bahn über den Kotti, auf einer anderen ist sonntags Karaoke im Mauerpark. Ich heiße Yusuf Ucuz, gestalte die Tassen mit 325 ml Fassungsvermögen in Berlin und lasse sie auf Bestellung bedrucken. Zum Abschied passt der Ort, über den ihr in der Kaffeepause immer noch redet."
+ ],
+ "berlin-tote-bags": [
+  "I design my heavy cotton tote bags in Berlin and have both sides printed to order. I’m Yusuf Ucuz, and I like the way a familiar word like Späti can bring back a whole street. If your friend counts the stops home on the Ringbahn, that’s the bag I’d give them.",
+  "Meine Beutel aus schwerer Baumwolle lasse ich auf Bestellung beidseitig bedrucken. Ich bin Yusuf Ucuz und gestalte sie in Berlin, mal mit einem Wort wie Späti, mal mit der Ringbahn. Wem bei „innen oder außen?“ sofort der eigene Heimweg einfällt, dem würde ich den Ringbahnbeutel schenken."
+ ],
+ "berlin-clothing": [
+  "I’m Yusuf Ucuz. I design clothing in Berlin for people who know the sound of the U-Bahn doors closing. You’ll find the announcement Zurückbleiben bitte on adult clothing and the Berlin bear on baby T-shirts. I have the T-shirts and hoodies printed to order.",
+  "Ich bin Yusuf Ucuz und entwerfe in Berlin Kleidung für alle, die bei „Zurückbleiben bitte“ gleich die Türen der U-Bahn hören. Für Erwachsene gibt es Sprüche und Orte aus dem Alltag, für Babys den Berliner Bären. T-Shirts und Hoodies lasse ich auf Bestellung bedrucken."
+ ],
+ "berlin-t-shirts": [
+  "Mit Karte bitte at the till, Zug fällt aus on the platform, Zu verschenken on a box outside somebody’s door. I’m Yusuf Ucuz, and I put those lines on the T-shirts I design in Berlin and have printed to order. Pick the one you can hear in your friend’s voice.",
+  "„Mit Karte bitte“ an der Kasse, „Zug fällt aus“ am Bahnsteig, „Zu verschenken“ auf dem Karton vor der Haustür. Ich bin Yusuf Ucuz und entwerfe diese T-Shirts in Berlin. Ich lasse sie auf Bestellung bedrucken. Nimm den Satz, bei dem du sofort die Stimme deiner Freundin oder deines Freundes hörst."
+ ],
+ "berlin-hoodies": [
+  "I’m Yusuf Ucuz and I design my hoodies here in Berlin. The Späti, Tempelhof and Teufelsberg each tell a different story about how you spent your weekends here. For someone who misses long afternoons outdoors I’d start with Tempelhof. I have each hoodie printed to order.",
+  "Ich heiße Yusuf Ucuz und entwerfe meine Hoodies hier in Berlin. Späti, Tempelhof und Teufelsberg erzählen ganz unterschiedliche Geschichten vom Wochenende. Für jemanden, der die langen Nachmittage auf dem Feld vermisst, würde ich Tempelhof nehmen. Jeden Hoodie lasse ich auf Bestellung bedrucken."
+ ],
+ "berliner-sprueche": [
+  "Ich bin Yusuf Ucuz und gestalte in Berlin T-Shirts, Hoodies und Stoffbeutel mit Sprüchen aus dem Alltag. „Zurückbleiben bitte“ hörst du am Bahnsteig, „Mit Karte bitte“ sagst du selbst an der Kasse. Für jemanden, der weggezogen ist, würde ich den Satz nehmen, den ihr beide noch im Ohr habt. Ich lasse die Motive auf Bestellung drucken.",
+  "Ich bin Yusuf Ucuz und gestalte in Berlin T-Shirts, Hoodies und Stoffbeutel mit Sprüchen aus dem Alltag. „Zurückbleiben bitte“ hörst du am Bahnsteig, „Mit Karte bitte“ sagst du selbst an der Kasse. Für jemanden, der weggezogen ist, würde ich den Satz nehmen, den ihr beide noch im Ohr habt. Ich lasse die Motive auf Bestellung drucken."
+ ],
+ "berlin-gifts": [
+  "When a colleague leaves Berlin, I’d give them their old street seen from above in 1928. For a new flat, try the house print with four views of the same address. A mug from a favourite spot suits someone who misses the city, and a Berlin bear T-shirt fits the smallest newcomer. I’m Yusuf Ucuz, and I design these gifts in Berlin and have them printed to order.",
+  "Zum Abschied aus Berlin würde ich die alte Straße im Luftbild von 1928 verschenken, zum Einzug das Haus in vier Ansichten. Wer Berlin vermisst, bekommt eine Tasse mit dem Lieblingsort, ein Baby den Berliner Bären auf dem Shirt. Ich bin Yusuf Ucuz, entwerfe die Geschenke in Berlin und lasse sie auf Bestellung drucken."
+ ],
+ "berlin-geschenke": [
+  "Ich heiße Yusuf Ucuz und gestalte meine Geschenke in Berlin. Für den Abschied aus dem Büro nehme ich die frühere Straße im Luftbild, zum Einzug die Geschichte des eigenen Hauses in vier Bildern. Wer Berlin vermisst, freut sich vielleicht über den Kotti auf der Kaffeetasse. Für ein Neugeborenes gibt es den Berliner Bären auf dem Babyshirt. Ich lasse die Motive auf Bestellung drucken.",
+  "Ich heiße Yusuf Ucuz und gestalte meine Geschenke in Berlin. Für den Abschied aus dem Büro nehme ich die frühere Straße im Luftbild, zum Einzug die Geschichte des eigenen Hauses in vier Bildern. Wer Berlin vermisst, freut sich vielleicht über den Kotti auf der Kaffeetasse. Für ein Neugeborenes gibt es den Berliner Bären auf dem Babyshirt. Ich lasse die Motive auf Bestellung drucken."
+ ],
+ "personalised-berlin-prints": [
+  "Give me a Berlin address and I can show you the street from above in 1928 or, in West Berlin, in 1979. For a new home in the inner city, check whether the house print covers your address on the 1945 damage map. I’m Yusuf Ucuz, and I design these personal prints in Berlin and have them printed to order.",
+  "Gib mir eine Berliner Adresse und ich zeige dir die Straße im Luftbild von 1928 oder in West-Berlin auch von 1979. Zum Einzug in der Innenstadt prüfst du am besten, ob die Adresse auf der Schadenskarte von 1945 liegt. Dann kommt auch das Hausbild infrage. Ich bin Yusuf Ucuz, gestalte die Motive in Berlin und lasse sie auf Bestellung drucken."
+ ],
+ "berlin-baby-t-shirts": [
+  "I’m Yusuf Ucuz and I design these white cotton baby T-shirts in Berlin. Each one puts the Berlin bear somewhere different, from a U-Bahn train to Mauerpark. For new parents, I’d choose a place they’ll take the baby and check the sizes from 6 to 24 months. I have each shirt printed to order.",
+  "Ich bin Yusuf Ucuz und entwerfe diese weißen Babyshirts aus Baumwolle in Berlin. Der Berliner Bär ist mal in der U-Bahn, mal im Mauerpark unterwegs. Zur Geburt würde ich einen Ort wählen, den die Eltern mit dem Kind besuchen werden. Die Größen reichen von 6 bis 24 Monaten, gedruckt wird auf Bestellung."
+ ]
+};
