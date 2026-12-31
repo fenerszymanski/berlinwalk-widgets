@@ -10,35 +10,35 @@ const page_=(k,path)=>k.href(SITE+(k.de?'/de':'')+path);
 const SETS=['dl-berlin-icons-set-of-3','dl-berlin-landmarks-set-of-5','dl-all-12-berlin-districts-set'],CALENDAR='dl-berlin-2027-printable-calendar';
 const TRIO_PARTS=['au-wall','au-hidden','au-medieval'],WALK_ORDER=['au-wall','au-hidden','au-medieval','au-third-reich'];
 
-// What each walk is, from its own product page and the player's chapter list (checked 26 Dec 2026). `peaks` is the real shape of the sample file.
+// What each walk is, from its own product page and the player's chapter list (checked 31 Dec 2026). `peaks` is the real shape of the sample file.
 const WALKS={
  'au-wall':{key:'wall',art:'art-wall.webp',line:'#d8442b',seconds:45,
   legs:[{from:'Nordbahnhof',to:'Mauerpark',stops:10}],
   en:{facts:'10 stops on Bernauer Straße, 2 km, 75 to 100 minutes on foot. The 12 chapters run for 28:25, or 31:38 with both bonus chapters.',sample:'The ghost station at Nordbahnhof'},
   de:{facts:'10 Stationen an der Bernauer Straße, 2 km, 75 bis 100 Minuten zu Fuß. Die 12 Kapitel dauern 28:25, mit beiden Bonuskapiteln 31:38.',sample:'Der Geisterbahnhof Nordbahnhof'},
   peaks:[23,5,32,16,18,27,11,14,22,14,32,19,18,21,16,19,16,4,23,23,18,14,14,21,21,19,19,16,21,15,23,19,14,4,29,18,13,19,20,18,18,24,19,21,9,4,4,4]},
- 'au-hidden':{key:'hidden',art:'art-hidden.webp',line:'#137a52',seconds:42,
+ 'au-hidden':{key:'hidden',art:'art-hidden.webp',line:'#137a52',seconds:41,
   legs:[{from:'Anhalter Bahnhof',to:'Potsdamer Platz',stops:4,en:'1.44 km, 50 to 65 minutes',de:'1,44 km, 50 bis 65 Minuten'},
    {from:'Friedrichstraße (Tränenpalast)',fromDe:'Friedrichstraße (Tränenpalast)',to:'Alexanderplatz',stops:6,en:'2.82 km, 80 to 100 minutes',de:'2,82 km, 80 bis 100 Minuten'}],
-  en:{facts:'Two walks, 14 chapters, 42:49 of audio. The routes are separate, so you can walk them on different days.',sample:'Anhalter Bahnhof',card:'Walk 1 at Anhalter Bahnhof'},
-  de:{facts:'Zwei Touren, 14 Kapitel, 42:49 Minuten Audio. Die Routen sind voneinander unabhängig. Du kannst sie an verschiedenen Tagen gehen.',sample:'Anhalter Bahnhof',card:'Tour 1 am Anhalter Bahnhof'},
-  peaks:[32,22,21,20,5,17,18,18,18,29,18,17,27,13,7,32,19,23,20,17,15,19,22,21,14,19,4,21,20,13,25,17,18,21,17,18,15,16,25,22,26,12,28,24,23,25,21,12]},
+  en:{facts:'Two walks, 14 chapters, 40:03 of audio. The routes are separate, so you can walk them on different days.',sample:'Anhalter Bahnhof',card:'Walk 1 at Anhalter Bahnhof'},
+  de:{facts:'Zwei Touren, 14 Kapitel, 40:03 Minuten Audio. Die Routen sind voneinander unabhängig. Du kannst sie an verschiedenen Tagen gehen.',sample:'Anhalter Bahnhof',card:'Tour 1 am Anhalter Bahnhof'},
+  peaks:[29,18,10,22,20,8,24,12,19,32,21,18,21,16,4,30,22,16,12,7,24,16,18,4,26,18,12,9,17,16,25,23,21,15,17,23,15,7,32,16,26,10,23,24,15,19,12,7]},
  'au-medieval':{key:'medieval',art:'art-medieval.webp',line:'#a86a00',seconds:45,
   legs:[{from:'World Clock, Alexanderplatz',fromDe:'Weltzeituhr, Alexanderplatz',to:'Museum Island',toDe:'Museumsinsel',stops:15}],
   en:{facts:'15 places in the old town, from Alexanderplatz through the Nikolaiviertel to Museum Island. 17 chapters, 49 minutes of audio.',sample:'St Mary’s Church'},
   de:{facts:'15 Orte in der Altstadt, vom Alexanderplatz durch das Nikolaiviertel zur Museumsinsel. 17 Kapitel, 49 Minuten Audio.',sample:'Die Marienkirche'},
   peaks:[32,22,27,8,22,16,13,20,14,15,20,15,11,28,16,15,17,18,17,24,17,5,22,22,12,25,17,17,11,20,22,13,10,13,21,19,21,15,21,16,24,21,21,18,17,13,4,4]},
- 'au-third-reich':{key:'third',art:'art-third.webp',line:'#4b5468',seconds:45,
+ 'au-third-reich':{key:'third',art:'art-third.webp',line:'#4b5468',seconds:37,
   legs:[{from:'Reichstag',to:'Topography of Terror',toDe:'Topographie des Terrors',stops:10}],
-  en:{facts:'10 places, 2.6 km on foot. 12 chapters, 39:25 of audio. Take your time with it.',sample:'The Reichstag fire'},
-  de:{facts:'10 Orte, 2,6 km zu Fuß. 12 Kapitel, 39:25 Audio. Nimm dir Zeit dafür.',sample:'Der Reichstagsbrand'},
-  peaks:[28,16,10,13,16,12,18,4,32,16,14,9,12,22,16,4,27,16,16,21,14,13,14,10,15,14,16,17,13,13,15,8,20,22,16,14,6,15,15,14,10,17,11,7,6,4,4,4]}
+  en:{facts:'10 places, 2.6 km on foot. 12 chapters, 37:00 of audio. Take your time with it.',sample:'The Reichstag fire'},
+  de:{facts:'10 Orte, 2,6 km zu Fuß. 12 Kapitel, 37:00 Audio. Nimm dir Zeit dafür.',sample:'Der Reichstagsbrand'},
+  peaks:[28,20,8,4,22,14,11,18,11,31,16,10,13,20,17,4,29,11,22,11,21,21,12,9,12,4,30,26,15,14,9,17,17,14,9,13,32,20,12,8,21,22,14,11,16,11,9,4]}
 };
 const BY_KEY=Object.fromEntries(Object.values(WALKS).map(w=>[w.key,w]));
 
 // What you do with each thing that is not a walk. An item without words here still appears, with the catalogue's own line.
 const WHAT={
- 'gd-hidden-virtual':{art:'tv-hidden.jpg',en:'Explore six places in 3D, starting at Anhalter Bahnhof. Nine chapters, about 25 minutes of English narration with captions.',de:'Sechs Orte in 3D, vom Anhalter Bahnhof bis zum Alexanderplatz. Neun Kapitel mit rund 25 Minuten englischem Ton und englischen Untertiteln.'},
+ 'gd-hidden-virtual':{art:'tv-hidden.jpg',en:'Explore six places in 3D, starting at Anhalter Bahnhof. Nine chapters, about 24 minutes of English narration with captions.',de:'Sechs Orte in 3D, vom Anhalter Bahnhof bis zum Alexanderplatz. Neun Kapitel mit rund 24 Minuten englischem Ton und englischen Untertiteln.'},
  'gd-wall-virtual':{art:'tv-wall.webp',en:'Watch Bernauer Straße from home: 30 minutes of narration with archive photos, a map and English captions.',de:'Die Bernauer Straße von zu Hause: 30 Minuten Erzählung mit Archivfotos, Karte und englischen Untertiteln.'},
  'gd-night-in':{art:'tv-night.webp',en:'Find the railway that disappeared from Berlin in archive photos and four interactive 3D views. Try the first chapter for free.',de:'Finde die verschwundene Berliner Bahn auf Archivfotos und in vier interaktiven 3D-Ansichten. Das erste Kapitel ist kostenlos.'},
  'gd-medieval-virtual':{art:'tv-old-town.jpg',en:'Turn the 3D models of Berlin’s old town and compare them with photographs and maps. Nine chapters, about 26 minutes of English narration with captions.',de:'Dreh die 3D-Modelle der Berliner Altstadt und vergleiche sie mit Fotos und Karten. Neun Kapitel mit rund 26 Minuten englischem Ton und englischen Untertiteln.'},

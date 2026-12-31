@@ -89,6 +89,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     if (['street-configurator.js','storefront.css'].includes(value)) return new URL(value+'?v=ys2-261231',base).href;
+    if(value==='design2.js')return new URL(value+'?v=tours-261231',base).href;   // 31 Dec 2026: new recordings of the Hidden Berlin and Nazi-era walks, new lengths on the digital shop
     // 31 Dec 2026: three digital reel posters (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=duckfl-261231-v1',base).href;
     if(value==='design2.js')return new URL(value+'?v=novis3012',base).href;   // 30 Dec 2026: no "Product visualisation" line under the pictures
@@ -1484,7 +1485,7 @@
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
     const search=slug==='all-products'?location.search.replace(/([?&])tab=all(?=&|$)/,'$1'):location.search;   // the store's own "Store" links carry ?tab=all
     const page=slug==='all-products'&&!/[?&](?:department|bahnliebe|newhome|sets)=/.test(search)?'home':shop;
-    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-home.js'||file==='shop-digital.js'?'?v=book-261229':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
+    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-digital.js'?'?v=tours-261231':file==='shop-home.js'?'?v=book-261229':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
