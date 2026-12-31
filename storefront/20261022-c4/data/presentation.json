@@ -10700,6 +10700,10 @@
         }
       },
       "providerFirst": true
+    },
+    "descriptionNote": {
+      "en": "For the friend who spends a whole Berlin afternoon on Museum Island.",
+      "de": "Für jemanden, der einen ganzen Berliner Nachmittag auf der Museumsinsel verbringt."
     }
   },
   {
@@ -13201,7 +13205,11 @@
         "alt": "AI-generated studio visualization of the Kotti ceramic mug with its yellow handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "Kotti is short for Kottbusser Tor. I’d give this to a friend who knows the crossing from a bicycle as well as from the train.",
+      "de": "Kotti steht für Kottbusser Tor. Die Tasse passt zu jemandem, der die Kreuzung vom Fahrrad und aus der Bahn kennt."
+    }
   },
   {
     "id": "mug-mauerpark",
@@ -13234,7 +13242,11 @@
         "alt": "AI-generated studio visualization of the Mauerpark ceramic mug with its light green handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "My pick for the friend who always says they’ll sing next Sunday and then sits back down on the steps.",
+      "de": "Für alle, die jeden Sonntag sagen, dass sie nächstes Mal singen, und sich dann doch wieder auf die Stufen setzen."
+    }
   },
   {
     "id": "mug-wannsee",
@@ -13267,7 +13279,11 @@
         "alt": "AI-generated studio visualization of the Wannsee ceramic mug with its cobalt blue handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "For someone who misses summer afternoons at Wannsee, I’d choose this small patch of water with just the boat and the buoy.",
+      "de": "Wer die Sommernachmittage am Wannsee vermisst, bekommt hier einen kleinen Ausschnitt vom See mit Segelboot und Boje."
+    }
   },
   {
     "id": "mug-gaerten-der-welt",
@@ -13300,7 +13316,11 @@
         "alt": "AI-generated studio visualization of the Gärten der Welt ceramic mug with its dusty pink handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "I’d pick this view for someone who knows the gardens in Marzahn by the water’s edge.",
+      "de": "Für alle, die sich bei den Gärten der Welt in Marzahn vor allem an das Ufer erinnern."
+    }
   },
   {
     "id": "mug-brandenburg-gate",
@@ -13333,7 +13353,11 @@
         "alt": "AI-generated studio visualization of the Brandenburger Tor ceramic mug with its red handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "Look along the top of the gate for the horses of the Quadriga against the sun.",
+      "de": "Schau oben auf dem Tor nach den Pferden der Quadriga vor der Sonne."
+    }
   },
   {
     "id": "mug-tiergarten",
@@ -13366,7 +13390,11 @@
         "alt": "AI-generated studio visualization of the Tiergarten ceramic mug with its black handle on the left."
       }
     ],
-    "mediaCaption": "Turn the mug to see the panorama from both sides."
+    "mediaCaption": "Turn the mug to see the panorama from both sides.",
+    "descriptionNote": {
+      "en": "I’d give this to a walking companion. That empty bench is where I’d stop for a coffee on a long route through the park.",
+      "de": "Die Tasse passt zu jemandem, mit dem du oft spazieren gehst. Auf der leeren Bank würde ich bei einer langen Runde durch den Park eine Kaffeepause machen."
+    }
   },
   {
     "id": "dl-u8-weinmeisterstrasse",
@@ -14433,7 +14461,11 @@
     "roomVideo": "berlin-tree-room.mp4",
     "roomVideoPoster": "berlin-tree-room.jpg",
     "enabled": true,
-    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a framed print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. It comes in a real wood frame, 30 × 40 cm. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>"
+    "storyHtml": "<p>Enter a Berlin street you know and a birth year. I’ll find a tree with that planting year in the Berlin Tree Register and show it as a framed print with the name you choose. The print shows the tree among its neighbours, with a leaf illustration when I have one for its genus. It comes in a real wood frame, 30 × 40 cm. If you’d like to visit the tree, I’ll email you a map link to the exact spot.</p>",
+    "descriptionNote": {
+      "en": "For a birthday I’d start with the street where the person grew up.",
+      "de": "Zum Geburtstag würde ich mit der Straße anfangen, in der die Person aufgewachsen ist."
+    }
   },
   {
     "id": "berlin-tree-digital",
@@ -14495,7 +14527,11 @@
         "image": "gallery-e516a47f034f8cc0d7b185ba.jpg",
         "alt": "AI-generated studio visualization of the Berlin U-Bahn ceramic mug with its yellow handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "I brought these landmarks together for a trip around Berlin in one turn of the cup. The train is where I’d start.",
+      "de": "Für eine kleine Fahrt durch Berlin habe ich die Wahrzeichen auf einer Tasse zusammengebracht. Ich würde beim Zug anfangen."
+    }
   },
   {
     "id": "mug-berlin-city-sbahn",
@@ -14528,7 +14564,11 @@
         "image": "gallery-977fc360c53ece46512ac489.jpg",
         "alt": "AI-generated studio visualization of the Berlin S-Bahn ceramic mug with its red handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "I’d put the train towards the S-Bahn commuter at the breakfast table and let them turn the cup to find the two Berlin buildings.",
+      "de": "Beim Frühstück würde ich den Zug zur Person drehen, die jeden Tag S-Bahn fährt. Beim Weiterdrehen tauchen die beiden Berliner Gebäude auf."
+    }
   },
   {
     "id": "mug-berlin-bei-nacht",
@@ -14561,7 +14601,11 @@
         "image": "gallery-56fa68579c7c686b090db81a.jpg",
         "alt": "AI-generated studio visualization of the Berlin bei Nacht ceramic mug with its cobalt blue handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "I’d give it to the friend who insists on cycling home, even when it’s been raining.",
+      "de": "Für die Person, die auch nach einem Regenschauer unbedingt mit dem Rad nach Hause fahren will."
+    }
   },
   {
     "id": "mug-berliner-wochenmarkt",
@@ -14594,7 +14638,11 @@
         "image": "gallery-3d157a1200101aeb88127c7e.jpg",
         "alt": "AI-generated studio visualization of the Berliner Wochenmarkt ceramic mug with its red handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "Wochenmarkt means weekly market. I made this for people whose Saturday starts with a shopping bag and a walk between the stalls.",
+      "de": "Die Tasse ist für alle, deren Samstag mit einem Einkaufsbeutel und einem Bummel zwischen den Marktständen beginnt."
+    }
   },
   {
     "id": "mug-landwehrkanal",
@@ -14627,7 +14675,11 @@
         "image": "gallery-e91cb273142d36f4e6fd9c74.jpg",
         "alt": "AI-generated studio visualization of the Landwehrkanal ceramic mug with its light green handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "I’d give this to the person you always meet by the canal. Turn the handle away to follow the water from one place to the next.",
+      "de": "Für die Person, mit der du dich immer am Kanal verabredest. Dreh die Tasse, um dem Wasser von der Brücke bis zur Weide zu folgen."
+    }
   },
   {
     "id": "mug-berlin-1928-heute",
@@ -14660,7 +14712,11 @@
         "image": "gallery-daa339acfaa1fa9b7ae8267c.jpg",
         "alt": "AI-generated studio visualization of the Berlin 1928 und heute ceramic mug with its red handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "This is how I picture the passing of time on a street corner. The kiosk and the café are part of the same illustration.",
+      "de": "So stelle ich mir den Wandel an einer Straßenecke vor. Kiosk und Café gehören zur selben Illustration."
+    }
   },
   {
     "id": "mug-berliner-tueren",
@@ -14693,7 +14749,11 @@
         "image": "gallery-daaa55002f328abbac833d99.jpg",
         "alt": "AI-generated studio visualization of the Berliner Türen ceramic mug with its red handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "If the first thing you notice in a Berlin street is the entrance to each building, look closely at the brass bell plate.",
+      "de": "Wenn du in Berlin immer zuerst die Hauseingänge anschaust, achte auf das Klingelschild bei den Türen."
+    }
   },
   {
     "id": "shirt-neptunbrunnen-on-ice-classic",
@@ -16581,7 +16641,11 @@
         "image": "https://static.wixstatic.com/media/5a08a3_51eac50179694d1fa769e5941d134031~mv2.jpg",
         "alt": "AI-generated studio visualization of the Zurückbleiben bitte. Alexanderplatz ceramic mug with its white handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "If Alexanderplatz was your change of trains, you may remember that strip of yellow first.",
+      "de": "Wenn du am Alexanderplatz umgestiegen bist, erinnerst du dich vielleicht zuerst an den gelben Streifen."
+    }
   },
   {
     "id": "pr-zurueckbleiben-wittenbergplatz",
@@ -16673,7 +16737,11 @@
         "image": "https://static.wixstatic.com/media/5a08a3_7bf93131806f4de8b3caefd32481269d~mv2.jpg",
         "alt": "AI-generated studio visualization of the Zurückbleiben bitte. Wittenbergplatz ceramic mug with its white handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "The familiar call to stand clear comes just before the train doors close.",
+      "de": "Die bekannte Ansage ertönt kurz bevor sich die Türen der Bahn schließen."
+    }
   },
   {
     "id": "pr-zurueckbleiben-kleistpark",
@@ -16765,7 +16833,11 @@
         "image": "https://static.wixstatic.com/media/5a08a3_f6854b660c71426daa2d7787957299bc~mv2.jpg",
         "alt": "AI-generated studio visualization of the Zurückbleiben bitte. Kleistpark ceramic mug with its yellow handle on the left."
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "The words mean “Stand clear, please.” I’d choose Kleistpark for a regular on that platform.",
+      "de": "Die Ansage kommt vor der Abfahrt. Kleistpark passt zu jemandem, der hier regelmäßig einsteigt."
+    }
   },
   {
     "place": "Berlin",
@@ -17390,7 +17462,11 @@
         "image": "my-line.jpg",
         "alt": "Berlin route in a wooden frame"
       }
-    ]
+    ],
+    "descriptionNote": {
+      "en": "I’d choose two places you both know by heart. For a couple who once lived apart, the route between their old front doors makes a personal record of all those journeys across Berlin.",
+      "de": "Ich würde zwei Orte wählen, die ihr beide auswendig kennt. Wenn ihr früher getrennt gewohnt habt, erinnert die Strecke zwischen euren alten Haustüren an die vielen Wege quer durch Berlin."
+    }
   },
   {
     "place": "Mitte · The two that stayed",
@@ -19040,7 +19116,11 @@
       }
     },
     "apparelKind": "standalone-tee",
-    "doublePrint": true
+    "doublePrint": true,
+    "descriptionNote": {
+      "en": "You’ll hear it when it’s time to board the train.",
+      "de": "Die Ansage hörst du, wenn du in die Bahn einsteigen sollst."
+    }
   },
   {
     "place": "Berlin",
@@ -19193,7 +19273,11 @@
         }
       }
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Einmal rum means one full lap of the circle line.",
+      "de": "„Einmal rum“ heißt eine ganze Runde mit der Ringbahn."
+    }
   },
   {
     "place": "Berlin",
@@ -19250,7 +19334,11 @@
         }
       }
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Späti is Berlin shorthand for a shop that stays open late.",
+      "de": "Späti ist die Berliner Kurzform für einen Laden, der abends lange geöffnet hat."
+    }
   },
   {
     "place": "Berlin",
@@ -19307,7 +19395,11 @@
         }
       }
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Vorderhaus is the building facing the street. Hinterhof is the courtyard behind it.",
+      "de": "Vom Vorderhaus an der Straße geht es durch den Durchgang in den Hinterhof."
+    }
   },
   {
     "id": "dl-muehlendamm-mills-map",
@@ -19542,7 +19634,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Mit allem, bitte means “with everything, please”.",
+      "de": "Mit diesen drei Worten bestellst du deinen Döner mit allem."
+    }
   },
   {
     "place": "Berlin",
@@ -19746,7 +19842,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "The words mean “I have an appointment.”",
+      "de": "Mit diesem Satz meldest du dich zu deinem Termin an."
+    }
   },
   {
     "place": "Berlin",
@@ -19950,7 +20050,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Ach so is what you say when you finally get it.",
+      "de": "„Ach so!“ sagst du, wenn der Groschen fällt."
+    }
   },
   {
     "place": "Berlin",
@@ -20154,7 +20258,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Na ja is the kind of “well…” that leaves room for doubt.",
+      "de": "Mit „Na ja“ lässt die Katze ihre Zweifel durchblicken."
+    }
   },
   {
     "place": "Berlin",
@@ -20256,7 +20364,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "In English you’d start with a very long “Sooo…”",
+      "de": "So fängt eine Geschichte an, für die du etwas Zeit mitbringen solltest."
+    }
   },
   {
     "place": "Berlin",
@@ -20562,7 +20674,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Nur bar means cash only. This is the moment you check your pockets.",
+      "de": "„Nur bar“ ist der Moment, in dem du noch einmal alle Taschen nach Kleingeld absuchst."
+    }
   },
   {
     "place": "Berlin",
@@ -20970,7 +21086,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Doch is how you contradict a negative statement in German.",
+      "de": "Mit „doch“ widersprichst du einer verneinten Aussage."
+    }
   },
   {
     "place": "Berlin",
@@ -21072,7 +21192,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "In English I’d start with “well, maybe”.",
+      "de": "Auf Englisch würde ich hier mit „well, maybe“ anfangen."
+    }
   },
   {
     "place": "Berlin",
@@ -21174,7 +21298,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Read it aloud as a long “Sooo…” before you start.",
+      "de": "Zieh beim Vorlesen das letzte O so lang wie die Linien im Bild."
+    }
   },
   {
     "id": "dl-dennewitzstrasse-blueprint",
@@ -21908,7 +22036,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "The literal translation is “You have a bird.” Now you know where it lives.",
+      "de": "Hier siehst du, wo sich der Vogel aus dem Spruch eingenistet hat."
+    }
   },
   {
     "place": "Berlin",
@@ -21998,7 +22130,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "I’d give it to the friend who lives at the top of an old Berlin building without a lift.",
+      "de": "Für jemanden, der ganz oben im Berliner Altbau ohne Aufzug wohnt."
+    }
   },
   {
     "place": "Berlin",
@@ -22088,7 +22224,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "I’d give this to a friend who’s woken up at the very station where they got on.",
+      "de": "Für jemanden, der schon einmal am eigenen Einstiegsbahnhof aufgewacht ist."
+    }
   },
   {
     "place": "Berlin",
@@ -22178,7 +22318,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Leergut is the German word for empty bottles and other returnable containers.",
+      "de": "Zum Leergut gehören die leeren Flaschen, die du zum Pfandautomaten bringst."
+    }
   },
   {
     "place": "Berlin",
@@ -22268,7 +22412,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "For anyone who remembers the ride across the field more clearly than the ride back.",
+      "de": "Für alle, die sich noch genau an die Fahrt gegen den Wind über das Feld erinnern."
+    }
   },
   {
     "place": "Berlin",
@@ -22358,7 +22506,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Späti is short for Spätkauf, the late-night shop that doubles as a meeting place.",
+      "de": "Späti steht für Spätkauf, den Laden, der abends auch zum Treffpunkt wird."
+    }
   },
   {
     "place": "Berlin",
@@ -22448,7 +22600,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "I’d give this to a friend whose plants have taken over the last place to sit outside.",
+      "de": "Für jemanden, dessen Pflanzen auch den letzten Sitzplatz auf dem Balkon erobert haben."
+    }
   },
   {
     "place": "Berlin",
@@ -22538,7 +22694,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Schlange stehen means to stand in line. It’s a race nobody can win by overtaking.",
+      "de": "Beim Schlangestehen gewinnt niemand durch Überholen."
+    }
   },
   {
     "place": "Berlin",
@@ -22628,7 +22788,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "For the person who turns up on moving day and somehow gets the sofa home.",
+      "de": "Für die Person, die beim Umzug auftaucht und das Sofa irgendwie nach Hause bringt."
+    }
   },
   {
     "place": "Berlin",
@@ -22808,7 +22972,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Literally, it’s all sausage to me.",
+      "de": "Wörtlich genommen ist die Wurst hier selbst die Hauptfigur."
+    }
   },
   {
     "place": "Berlin",
@@ -22898,7 +23066,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "I’d translate it as “I can’t believe my ears!” The pig supplies the soundtrack.",
+      "de": "„Ich glaub, mein Schwein pfeift!“ sagt man, wenn man seinen Ohren kaum traut."
+    }
   },
   {
     "place": "Berlin",
@@ -22988,7 +23160,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "The German question is whether you’ve got tomatoes on your eyes.",
+      "de": "„Hast du Tomaten auf den Augen?“ fragt man, wenn jemand das Offensichtliche übersieht."
+    }
   },
   {
     "place": "Berlin",
@@ -23078,7 +23254,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "You say it when a place is really lively. Here the bear actually dances.",
+      "de": "Wenn irgendwo richtig was los ist, steppt der Bär. Hier hat er sogar die passenden Schuhe an."
+    }
   },
   {
     "place": "Berlin",
@@ -23168,7 +23348,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Say it after a narrow escape, when things could have gone very differently.",
+      "de": "Das sagst du, wenn gerade noch einmal alles gut gegangen ist."
+    }
   },
   {
     "place": "Berlin",
@@ -23258,7 +23442,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "You’d say “Ich habe die Nase voll” when you’ve had more than enough.",
+      "de": "„Ich habe die Nase voll“ sagst du, wenn dir endgültig der Geduldsfaden reißt."
+    }
   },
   {
     "place": "Berlin",
@@ -23348,7 +23536,11 @@
       },
       "providerFirst": true
     },
-    "apparelKind": "standalone-tee"
+    "apparelKind": "standalone-tee",
+    "descriptionNote": {
+      "en": "Taken literally, the words mean “everything in butter”.",
+      "de": "Auf diesem Shirt steckt tatsächlich eine ganze Stadt in Butter."
+    }
   },
   {
     "place": "Spandau",
@@ -23604,6 +23796,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d pick the kingfisher for a birdwatcher who knows the banks of the Havel.",
+      "de": "Den Eisvogel würde ich jemandem schenken, der an der Havel Vögel beobachtet."
     }
   },
   {
@@ -26452,6 +26648,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "For someone whose favourite part of Berlin is an evening on the lake.",
+      "de": "Für alle, die Berlin abends auf dem See am liebsten mögen."
     }
   },
   {
@@ -26850,6 +27050,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Look all the way up to see the four horses above Berlin’s Brandenburg Gate.",
+      "de": "Schau ganz nach oben zu den vier Pferden auf dem Brandenburger Tor."
     }
   },
   {
@@ -26930,6 +27134,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The horses above the columns tell you it’s Berlin’s Brandenburg Gate.",
+      "de": "An den Pferden über den Säulen erkennst du das Brandenburger Tor."
     }
   },
   {
@@ -27010,6 +27218,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Look at where the curve of the dome meets the straight roofline of the Berlin parliament building.",
+      "de": "Schau, wo die Rundung der Kuppel auf die gerade Dachlinie des Berliner Parlamentsgebäudes trifft."
     }
   },
   {
@@ -27090,6 +27302,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I chose the point where glass and stone meet on the Berlin skyline.",
+      "de": "Ich habe die Stelle gewählt, an der in der Berliner Silhouette Glas und Stein aufeinandertreffen."
     }
   },
   {
@@ -27170,6 +27386,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The sphere is the part of Berlin’s TV Tower I always spot first from a distance.",
+      "de": "An der Kugel erkenne ich den Berliner Fernsehturm schon von Weitem."
     }
   },
   {
@@ -27250,6 +27470,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Fernsehturm is the German word for TV tower.",
+      "de": "Fernsehturm heißt auf Englisch TV tower."
     }
   },
   {
@@ -27330,6 +27554,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The detail I’d look at first is the contrast between the low panels and the high lookout.",
+      "de": "Schau dir den Höhenunterschied zwischen den niedrigen Platten und dem Wachturm an."
     }
   },
   {
@@ -27410,6 +27638,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Berliner Mauer means Berlin Wall.",
+      "de": "Die Berliner Mauer heißt auf Englisch Berlin Wall."
     }
   },
   {
@@ -27490,6 +27722,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I chose the view at street level for this picture of the former Berlin border crossing.",
+      "de": "Für den früheren Berliner Grenzübergang habe ich den Blick von der Straße aus gewählt."
     }
   },
   {
@@ -27570,6 +27806,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The little guardhouse is the detail to look for at this former crossing.",
+      "de": "Das kleine Wachhaus ist das Erkennungszeichen des früheren Übergangs."
     }
   },
   {
@@ -27651,6 +27891,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d give this to someone who remembers looking up from the palace courtyard in Berlin.",
+      "de": "Für jemanden, der sich an den Blick aus dem Berliner Schlosshof nach oben erinnert."
     }
   },
   {
@@ -27732,6 +27976,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Siegessäule is the German name for Berlin’s Victory Column.",
+      "de": "Die Siegessäule heißt auf Englisch Victory Column."
     }
   },
   {
@@ -27813,6 +28061,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "It’s the outline of the old tower that tells you where you are in West Berlin.",
+      "de": "Am Umriss des alten Turms erkennst du sofort, wo in West-Berlin du bist."
     }
   },
   {
@@ -27894,6 +28146,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d pick it for a friend who crosses the Spree here every day.",
+      "de": "Für jemanden, der hier jeden Tag die Spree überquert."
     }
   },
   {
@@ -27974,6 +28230,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d give this view to someone who knows central Berlin by the clock on the town hall.",
+      "de": "Für alle, die sich in Berlin-Mitte an der Rathausuhr orientieren."
     }
   },
   {
@@ -28054,6 +28314,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Rotes Rathaus means Red Town Hall.",
+      "de": "Das Motiv zeigt das Rote Rathaus in Berlin."
     }
   },
   {
@@ -33661,6 +33925,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "For the friend who always packs a second pair of shoes for the ride home.",
+      "de": "Für alle, die für die Heimfahrt immer ein zweites Paar Schuhe dabeihaben."
     }
   },
   {
@@ -33773,6 +34041,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The shoe is the clue to what this Berlin fox has been up to at 03:17.",
+      "de": "Der Schuh verrät, was der Berliner Fuchs um 03:17 Uhr angestellt hat."
     }
   },
   {
@@ -33941,6 +34213,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d choose the paper boat for a friend who loves a late walk along the canal.",
+      "de": "Das Papierschiff passt zu jemandem, der abends gern am Kanal entlanggeht."
     }
   },
   {
@@ -34168,7 +34444,11 @@
     ],
     "descriptionOwn": true,
     "description": "A box of free things sits on a Berlin pavement. Turn the mug and the black cat has claimed the box for itself. “Meins!” A 325 ml ceramic mug with a black handle, rim and interior.",
-    "mediaCaption": "Both sides of the Zu verschenken mug are shown."
+    "mediaCaption": "Both sides of the Zu verschenken mug are shown.",
+    "descriptionNote": {
+      "en": "Zu verschenken means free to take. The black cat has a different idea. Meins means mine.",
+      "de": "Auf dem Gehweg heißt es „Zu verschenken“, für die Katze steht längst fest, wem der Karton gehört."
+    }
   },
   {
     "place": "Berlin",
@@ -34204,7 +34484,11 @@
     ],
     "descriptionOwn": true,
     "description": "The Späti is still open. Follow the string of lights around the mug to find a fox perched on a stack of crates. A 325 ml ceramic mug with a blue handle, rim and interior.",
-    "mediaCaption": "Both sides of the Späti Fox mug are shown."
+    "mediaCaption": "Both sides of the Späti Fox mug are shown.",
+    "descriptionNote": {
+      "en": "A Späti is a late-night shop. I’d give this to whoever kept you company outside yours.",
+      "de": "Für die Person, die dir abends vor deinem Späti Gesellschaft geleistet hat."
+    }
   },
   {
     "place": "Berlin",
@@ -34240,7 +34524,11 @@
     ],
     "descriptionOwn": true,
     "description": "A blackbird on one balcony, a dachshund on the next. A washing line links the two Berlin flats. A 325 ml ceramic mug with a pink handle, rim and interior.",
-    "mediaCaption": "Both sides of the Balcony Neighbours mug are shown."
+    "mediaCaption": "Both sides of the Balcony Neighbours mug are shown.",
+    "descriptionNote": {
+      "en": "If you know the dog across the courtyard better than you know its owner, you’ll recognise these Berlin neighbours.",
+      "de": "Wenn du den Hund auf der anderen Hofseite besser kennst als sein Herrchen, kommen dir diese Berliner Nachbarn bekannt vor."
+    }
   },
   {
     "place": "Berlin",
@@ -34276,7 +34564,11 @@
     ],
     "descriptionOwn": true,
     "description": "A striped tail sticks out from the red curtain of a Berlin photo booth. Turn the mug to see the raccoon’s two portraits. A 325 ml ceramic mug with a black handle, rim and interior.",
-    "mediaCaption": "Both sides of the Fotoautomat mug are shown."
+    "mediaCaption": "Both sides of the Fotoautomat mug are shown.",
+    "descriptionNote": {
+      "en": "Fotoautomat means photo booth. I’d give this to someone you’ve squeezed into one with.",
+      "de": "Die Fotoautomat-Tasse ist für jemanden, mit dem du dich schon einmal zusammen in so eine Kabine gezwängt hast."
+    }
   },
   {
     "place": "Berlin",
@@ -34312,7 +34604,11 @@
     ],
     "descriptionOwn": true,
     "description": "A yellow M10 tram pulls up to the stop. A pigeon has the whole bench to itself. A 325 ml ceramic mug with a yellow handle, rim and interior.",
-    "mediaCaption": "Both sides of the M10 Passenger mug are shown."
+    "mediaCaption": "Both sides of the M10 Passenger mug are shown.",
+    "descriptionNote": {
+      "en": "I’d give the M10 mug to the friend who always saves you a seat. Here the only passenger waiting for the tram has already taken it.",
+      "de": "Die M10-Tasse würde ich jemandem schenken, der dir immer einen Platz freihält. Hier hat der einzige Fahrgast an der Haltestelle ihn schon besetzt."
+    }
   },
   {
     "place": "Berlin",
@@ -34348,7 +34644,11 @@
     ],
     "descriptionOwn": true,
     "description": "A green iron bridge spans a Berlin canal. Follow the water round to a swan and its young under a willow. A 325 ml ceramic mug with a green handle, rim and interior.",
-    "mediaCaption": "Both sides of the Swan Family on the Canal mug are shown."
+    "mediaCaption": "Both sides of the Swan Family on the Canal mug are shown.",
+    "descriptionNote": {
+      "en": "I like the way the bridge gives way to the willow as you turn the cup. It’s a short walk along the water over breakfast.",
+      "de": "Beim Drehen der Tasse weicht die Brücke der Weide. So hast du schon beim Frühstück einen kleinen Spaziergang am Wasser vor Augen."
+    }
   },
   {
     "place": "Berlin",
@@ -34384,7 +34684,11 @@
     ],
     "descriptionOwn": true,
     "description": "The bakery has put out its striped awning. On the other side a Berlin sparrow has found a whole Schrippe, the local name for a bread roll. A 325 ml ceramic mug with a red handle, rim and interior.",
-    "mediaCaption": "Both sides of the Schrippe and Sparrow mug are shown."
+    "mediaCaption": "Both sides of the Schrippe and Sparrow mug are shown.",
+    "descriptionNote": {
+      "en": "This is the one I’d put beside a basket of warm rolls at Sunday breakfast.",
+      "de": "Die würde ich beim Sonntagsfrühstück neben den Korb mit den warmen Schrippen stellen."
+    }
   },
   {
     "place": "Teufelssee",
@@ -34420,7 +34724,11 @@
     ],
     "descriptionOwn": true,
     "description": "The picnic blanket is still there at Teufelssee. The yellow bag is already halfway round the mug, carried off by a wild boar with two piglets in tow. A 325 ml ceramic mug with a blue handle, rim and interior.",
-    "mediaCaption": "Both sides of the Teufelssee Picnic mug are shown."
+    "mediaCaption": "Both sides of the Teufelssee Picnic mug are shown.",
+    "descriptionNote": {
+      "en": "Start with the blanket facing you and ask your guest to find the bag.",
+      "de": "Dreh die Decke zu dir und lass deine Gäste nach der Tasche suchen."
+    }
   },
   {
     "place": "Berlin",
@@ -34456,7 +34764,11 @@
     ],
     "descriptionOwn": true,
     "description": "The Berlin TV Tower peeks through cherry blossom. Two bullfinches share a branch on the other side. A 325 ml ceramic mug with a pink handle, rim and interior.",
-    "mediaCaption": "Both sides of the Cherry Blossom mug are shown."
+    "mediaCaption": "Both sides of the Cherry Blossom mug are shown.",
+    "descriptionNote": {
+      "en": "I’d turn the birds towards the person across the table and keep the view of the Fernsehturm for myself.",
+      "de": "Die beiden Dompfaffen würde ich meinem Gegenüber zeigen und den Blick auf den Fernsehturm für mich behalten."
+    }
   },
   {
     "place": "Berlin",
@@ -34492,7 +34804,11 @@
     ],
     "descriptionOwn": true,
     "description": "Before coffee, a sleepy Berlin bear in a red dressing gown. After coffee, the same bear is already on its bike. “Juten Morjen!” A 325 ml ceramic mug with a red handle, rim and interior.",
-    "mediaCaption": "Both sides of the Juten Morjen! mug are shown."
+    "mediaCaption": "Both sides of the Juten Morjen! mug are shown.",
+    "descriptionNote": {
+      "en": "I’d give this to the person who cycles to work but needs a quiet first cup before anyone speaks to them.",
+      "de": "Die Tasse passt zu jemandem, der mit dem Rad zur Arbeit fährt und beim ersten Kaffee noch seine Ruhe braucht."
+    }
   },
   {
     "id": "dl-maerkisches-museum-etching",
@@ -36765,7 +37081,11 @@
     ],
     "descriptionOwn": true,
     "description": "Ostkreuz, 08:15. A hedgehog in a red scarf falls asleep on the Ringbahn. Turn the mug. It’s 09:15 at Ostkreuz again, and the hedgehog has made a pillow of its bag. A 325 ml ceramic mug with a red handle, rim and interior.",
-    "mediaCaption": "Both sides of the Nur eine Station mug are shown."
+    "mediaCaption": "Both sides of the Nur eine Station mug are shown.",
+    "descriptionNote": {
+      "en": "Nur eine Station means just one stop. Compare the two times to see how that worked out.",
+      "de": "„Nur eine Station“ war der Plan. Vergleich mal die beiden Uhrzeiten."
+    }
   },
   {
     "place": "Berlin",
@@ -36873,7 +37193,11 @@
     ],
     "descriptionOwn": true,
     "description": "Berlin rooftops, a cat on the ridge, two birds, a yellow sun and the TV Tower in the distance. The chimneys reach almost to the rim. Your coffee adds the steam. A 325 ml ceramic mug with a yellow handle, rim and interior.",
-    "mediaCaption": "Both sides of the Berlin kocht mug are shown."
+    "mediaCaption": "Both sides of the Berlin kocht mug are shown.",
+    "descriptionNote": {
+      "en": "Berlin kocht means Berlin is cooking. Look up at the chimneys for the joke.",
+      "de": "Bei „Berlin kocht“ lohnt sich ein Blick auf die Schornsteine."
+    }
   },
   {
     "place": "Berlin",
@@ -47587,6 +47911,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "Look from the head to the tail and imagine how long that Tiergarten fox must be.",
+      "de": "Schau vom Kopf bis zur Schwanzspitze und stell dir vor, wie lang dieser Tiergartenfuchs sein muss."
     }
   },
   {
@@ -47661,6 +47989,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I made the Gleisdreieck design for people who look for skate spots wherever they go.",
+      "de": "Das Gleisdreieck-Motiv ist für alle, die überall nach Plätzen zum Skaten Ausschau halten."
     }
   },
   {
@@ -47809,6 +48141,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d pick this one for someone who knows Teufelsberg by its domes.",
+      "de": "Für alle, die den Teufelsberg an seinen Kuppeln erkennen."
     }
   },
   {
@@ -47883,6 +48219,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "A little Boxhagener Platz nostalgia for anyone who still owns a cassette player.",
+      "de": "Ein Stück Boxhagener Platz für alle, die noch einen Kassettenrekorder besitzen."
     }
   },
   {
@@ -47957,6 +48297,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "The flower takes its name from Britzer Garten in Berlin.",
+      "de": "Der Name der Blume im Motiv verweist auf den Britzer Garten in Berlin."
     }
   },
   {
@@ -48031,6 +48375,10 @@
           }
         }
       }
+    },
+    "descriptionNote": {
+      "en": "I’d give Westhafen to someone who always watches the cranes.",
+      "de": "Westhafen würde ich jemandem schenken, der immer den Kränen zuschaut."
     }
   },
   {

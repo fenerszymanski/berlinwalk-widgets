@@ -88,6 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if(value==='design2.js'||value==='data/presentation.json')return new URL(value+'?v=facts-261231',base).href;
     if (['street-configurator.js','storefront.css'].includes(value)) return new URL(value+'?v=ys2-261231',base).href;
     if(['design2.js','data/explore-images.json'].includes(value))return new URL(value+'?v=guide4-261231',base).href;
     if(['data/de-store.json','data/external-products.json'].includes(value))return new URL(value+'?v=editions-261231',base).href;
@@ -1487,7 +1488,7 @@
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
     const search=slug==='all-products'?location.search.replace(/([?&])tab=all(?=&|$)/,'$1'):location.search;   // the store's own "Store" links carry ?tab=all
     const page=slug==='all-products'&&!/[?&](?:department|bahnliebe|newhome|sets)=/.test(search)?'home':shop;
-    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=maker-261231']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-digital.js'?'?v=editions-261231':file==='shop-home.js'?'?v=book-261229':['shop-souvenirs.js','shop-posters.js','shop-clothing.js'].includes(file)?'?v=maker-261231':'?v=home-20261227-v1')):[];
+    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=facts-261231']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-digital.js'?'?v=editions-261231':file==='shop-home.js'?'?v=book-261229':['shop-souvenirs.js','shop-posters.js','shop-clothing.js'].includes(file)?'?v=facts-261231':'?v=home-20261227-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -4133,6 +4134,11 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
       // a render (the Black Friday catalogue read re-renders every 15 s), and the cart drawer is found by its class: the first <dialog> was the house viewer, so a render took it for an open cart and opened the drawer.
       const sheet=this.ensureLink(),surface=document.createElement('template');
       surface.innerHTML=`<div class="surface" ${this.revealed?'':'hidden'}>${this.shopbar()}${this.campaignBanner()}${this.error?`<div class="native-error" role="alert">${esc(this.errorMessage())} <button class="text-button" data-action="refresh">Refresh cart</button></div>`:''}${this.context.mode==='product'?this.product():this.context.mode==='cart'?this.cartPage():this.shop()}${this.makerNote?.()||''}<p class="sr-only" role="status" aria-live="polite">${esc(this.notice)}</p><dialog class="drawer" aria-label="Shopping cart"><div class="drawer-heading"><h2>Cart (${this.cart?this.cart.count:'…'})</h2><button class="icon-button" data-action="close-drawer" aria-label="Close cart">${BW_CLOSE_SVG}</button></div>${this.notice?`<p class="notice">${esc(this.notice)}</p>`:''}${this.cart?this.lines():''}<div class="drawer-subtotal summary-row"><span>Subtotal</span><strong>${esc(textMoney(this.cart?.subtotal))}</strong></div><p class="delivery">${esc(this.drawerDeliveryNote())}</p>${this.cart?.count&&this.context.mode!=='cart'?this.legalBox():''}<div class="drawer-actions"><a class="primary" href="${cartPageUrl(this.cartGerman())}" data-drawer-checkout>Checkout</a><button class="text-button" data-action="close-drawer">Continue shopping</button></div>${this.cartTrustHtml({compact:true})}</dialog></div>`;
+      // Keep the product paragraph with its own item, before suggestions for other products.
+      if(this.context.mode==='product'){
+        const descriptionNote=surface.content.querySelector('[data-product-description-note]');
+        if(descriptionNote)surface.content.querySelector('[data-d2-recommendations]')?.before(descriptionNote.parentElement);
+      }
       // Gift configurators keep their design in the page: while one is mounted, refresh only what is around it (also
       // the error line after an unconfirmed cart answer, so the buyer's design stays).
       const giftLive=this.shadowRoot.querySelector('.surface [data-gift-frame]');

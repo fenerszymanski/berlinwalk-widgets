@@ -46,7 +46,7 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
 // Without the file these pages stay as they were. A visitor who comes by a tap inside the store gets it with one more drawing, unless they already scrolled.
 const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-posters|berlin-poster|berlin-landmark-posters|berlin-u-bahn-poster|berlin-everyday-posters|berlin-districts-prints|berlin-souvenirs|berlin-mugs|berlin-tote-bags|berlin-clothing|berlin-t-shirts|berlin-hoodies|berliner-sprueche|berlin-gifts|berlin-geschenke|personalised-berlin-prints|berlin-baby-t-shirts)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
 let categoryGuides=null,guidesLoad=null,guideAsked=false;
-const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=maker-261231',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
+const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=facts-261231',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
 const guideHtml=(store,slug)=>{
  if(!guidePage())return '';
  if(!categoryGuides&&!guideAsked){guideAsked=true;loadGuides().then(()=>{guideAsked=false;if(categoryGuides&&store.isConnected&&guidePage()&&scrollY<200)store.render();});}
@@ -67,7 +67,7 @@ function earlyJson(url) {
 const listingOrderReady=earlyJson(new URL('data/listing-order.json?v=zoom-sort-20261117-v1',import.meta.url)).catch(()=>null).then(j=>{if(j&&Array.isArray(j.popular)&&j.created&&typeof j.created==='object')listingOrder=j;});
 // The five shops (26 Dec 2026, Yusuf: every category as a shop of its own). Each one loads on its own address only, together with the design files, so its first drawing is already the shop.
 // With ?tab=, ?collection=, ?q=, ?format= or ?view= the same address stays a normal list (storeLanding in js/store-navigation.js holds the rule).
-const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-clothing.js':'?v=maker-261231','shop-posters.js':'?v=maker-261231','shop-personal.js':'?v=maker-261231','shop-souvenirs.js':'?v=maker-261231','shop-home.js':'?v=book-261229','shop-digital.js':'?v=editions-261231'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
+const SHOP_FILES={posters:'shop-posters.js',personal:'shop-personal.js',clothing:'shop-clothing.js',souvenirs:'shop-souvenirs.js',digital:'shop-digital.js',home:'shop-home.js'},SHOP_KEY='?v=home-20261227-v1',SHOP_NEWER={'shop-clothing.js':'?v=facts-261231','shop-posters.js':'?v=facts-261231','shop-personal.js':'?v=facts-261231','shop-souvenirs.js':'?v=facts-261231','shop-home.js':'?v=book-261229','shop-digital.js':'?v=editions-261231'};   // a shop file that changed on its own; the early list in storefront-element.js names the same keys
 const SHOP_SLUGS={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'};
 const SHOP_DEPARTMENTS={posters:'posters',clothing:'clothing',gifts:'souvenirs',explore:'digital'};   // the department pages of 17 Dec 2026; the same table as STORE_DEPARTMENTS in js/store-navigation.js, needed here before that file is read
 const shopAt=()=>{
@@ -971,6 +971,13 @@ P.d2reelCredits=function(){return reelsPage?.module?.credits(reelsPage.data,this
 // The sayings page: its open text takes the place of the folded one. The loading box and the finished page both draw their intro with introHtml.
 const plainIntro=P.introHtml;P.introHtml=function(...args){const html=plainIntro.apply(this,args);if(typeof location==='undefined'||!/\/berliner-sprueche\/?$/.test(location.pathname))return html;const g=guideHtml(this,'berliner-sprueche');return g?html.replace(/<details class="intro-more">[\s\S]*?<\/details>/,()=>g):html;};
 P.makerNote=function(){
+ if(this.context?.mode==='product'){
+  const id=this.context.productId;
+  const note=this.presentationAll?.find(p=>p.wixProductId===id)?.descriptionNote;
+  if(!note)return '';
+  const lang=location.pathname.startsWith('/de/')||this.campaignGerman()?'de':'en';
+  return '<div class="wrap bw-raw" lang="'+lang+'"><p data-product-description-note style="max-width:65ch;margin:24px auto 36px;line-height:1.55">'+esc(note[lang])+'</p></div>';
+ }
  if(this.context?.mode!=='shop'||!guidePage())return '';
  const slug=location.pathname.split('/').filter(Boolean).pop();
  if(!categoryGuides)guideHtml(this,slug);
