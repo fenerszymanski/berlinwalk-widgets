@@ -88,6 +88,7 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    if (['street-configurator.js','storefront.css'].includes(value)) return new URL(value+'?v=ys2-261231',base).href;
     // 31 Dec 2026: three digital reel posters (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=duckfl-261231-v1',base).href;
     if(value==='design2.js')return new URL(value+'?v=novis3012',base).href;   // 30 Dec 2026: no "Product visualisation" line under the pictures
@@ -4634,6 +4635,7 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
         if(action==='gift-add'){const offer=this.gift?.giftGateOpen()?this.giftOffersAll().find(item=>item.kind===button.dataset.giftKind):null;if(!offer)throw Error('CART_ITEMS_UNAVAILABLE');await this.request('add',{productId:offer.id,quantity:1});this.measure('added',{wixProductId:offer.id,name:offer.info.name,priceCents:Math.round(offer.price*100),currency:offer.row.currency},1);this.lastAddedId=offer.id;this.notice='Added to your cart';this.render();this.afterYsAdd(true);}
         if(action==='ys-add'){if(this.ysMod.ysMounted(this.ys)&&!this.ysVariant(this.ys))throw Error('CART_ITEMS_UNAVAILABLE');if(!this.ysMod.readyToAdd(this.ys))throw Error('YS_NOT_READY');const digital=!!this.ysApi?.digital&&this.ysMod.ysDigital?.(this.ys),id=this.ysMod.ysProductId(this.ys,this.ysWallIds()),fileId=digital?'':this.ysAddFileId();if(this.ys)this.ys.addFile=false;const copies=!digital&&!fileId&&this.ys.copyIntent?.kind==='same'?2:1,intent=this.ys.copyIntent?.kind||'';
           const reviewLayout = this.ys?.example ? '' : this.ysApi?.reviewLayout;
+          const mailArm = this.ysApi?.mailArm;
           const reportAdd = step => {
             try { if(this.ysMod === this.ysMod1928 && !(Number(this.ys?.homesCount)>1))this.ysApi?.track?.(step); } catch {}
           };
@@ -4658,6 +4660,7 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
             reportAdd('cart-' + result);
             if (result === 'confirmed' && (reviewLayout === 'one' || reviewLayout === 'two')) {
               reportAdd('review-' + reviewLayout + '-confirmed');
+              if (mailArm) reportAdd('mailab-' + mailArm + '-add');
             }
             review = result !== 'confirmed';
           }

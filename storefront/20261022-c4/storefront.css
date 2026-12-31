@@ -3225,3 +3225,13 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
   color:#fff;background:#123d18;border-radius:14px;text-align:center;
   font-size:16px;line-height:1.35;font-weight:600;pointer-events:none;
 }
+
+/* One optional second picture after a successful 1928 preview request. */
+.ys-second-view{margin:12px 0 0;padding:14px;background:#f4f6ed;border:1px solid #ccd5c3;border-radius:12px;color:var(--ink);font:inherit;font-size:15px;line-height:1.45;text-align:left;overflow-wrap:anywhere}
+.ys-second-view.ys-second-return{max-width:680px;margin:12px auto 16px;order:-1}
+.ys-second-view strong{display:block;font-size:17px;line-height:1.3}
+.ys-second-view p,.ys-mail .ys-second-view p{margin:6px 0 0;color:inherit;font-size:14px;line-height:1.45}
+.ys-second-view button[data-second-action]{display:inline-block;margin:10px 8px 0 0;padding:9px 14px;min-height:44px;max-width:100%;border:0;border-radius:22px;font:inherit;font-weight:650;line-height:1.3;color:#fff;background:var(--ink);cursor:pointer}
+.ys-second-view button:is([data-second-action=decline],[data-second-action=cancel]){background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding-inline:6px}
+.ys-second-view button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ys-second-view button:disabled{opacity:.6;cursor:progress}

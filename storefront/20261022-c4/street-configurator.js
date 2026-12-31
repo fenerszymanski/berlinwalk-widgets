@@ -466,9 +466,9 @@ export const EDIT_TEXT_HTML = '<span class="ys-edit-icon" aria-hidden="true"><sv
 // product page with ?lang=de and no /de/ in the path). The server sends the German picture email for button A when this says "de" or the path starts with /de/.
 export const mailLocale = (search = location.search, pathname = location.pathname) => (new URLSearchParams(search).get('lang') === 'de' || /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en');
 // The body of one send. `shown` is the consent sentence exactly as it is on screen (English, or German after ys-de.js translated it); the version follows it.
-export const mailRequest = ({remind, letter = false, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId, firstSrc = ''}) => ({
+export const mailRequest = ({remind, letter = false, secondView = false, shown = '', email, preview, pagePath, locale = 'en', utm, website, startedAt, submittedAt, idempotencyKey, assetId, firstSrc = ''}) => ({
   ...(letter ? {assetId: assetId || MAIL_ASSET_A.assetId, consentVersion: mailLetterVersion(shown), consentMethod: MAIL_LETTER.consentMethod, consentText: shown} : remind ? {assetId: MAIL_REMIND.assetId, consentVersion: shown === MAIL_REMIND_TEXT_EN ? MAIL_REMIND.versions.en : MAIL_REMIND.versions.de, consentMethod: MAIL_REMIND.consentMethod, consentText: shown} : assetId ? {assetId} : MAIL_ASSET_A),
-  email, consent: !!remind || !!letter, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey, ...(cleanFirstSrc(firstSrc) ? {firstSrc: cleanFirstSrc(firstSrc)} : {})});
+  ...(secondView ? {secondView:true} : {}), email, consent: !!remind || !!letter, preview, pagePath, locale: locale === 'de' ? 'de' : 'en', utm, website, startedAt, submittedAt, idempotencyKey, ...(cleanFirstSrc(firstSrc) ? {firstSrc: cleanFirstSrc(firstSrc)} : {})});
 export const mailMessage = (status, marketing, remind = false, letter = false, german = false) => {
   if (letter) {   // the first button of the picture + letter box: its own words, in the language of the consent that was on screen
     const t = mailLetterWords(german);
@@ -1393,6 +1393,161 @@ export function flowScrollToPoster(host, $) {
     return true;
 }
 
+// 31 Dec 2026: the primary mail and checkout paths do not wait on this optional request.
+// Count once per document through the normal anonymous funnel. No persistent assignment.
+export const mailPilotOpen = (now = Date.now()) => now < Date.parse('2027-01-14T23:00:00Z');
+let mailPilotArm;
+export const mailPilotStep = (arm, step) => arm === 'a' || arm === 'b' ? 'mailab-' + arm + '-' + step : '';
+export const secondViewCopy = (kind, locale) => {
+  const west = kind === 'west';
+  return locale === 'de' ? {
+    offer: west ? 'Deine Straße im Jahr 1979' : 'Deine Straße in 3D',
+    text: `7 Tage nach deiner ersten Anfrage schickt dir Walk of Berlin einmalig und kostenlos ${west ? 'ein Luftbild von 1979' : 'eine 3D-Ansicht'} zu deiner Adresse und eine kleine Postervorschau von 1928 per E-Mail. Deine Newsletter-Einstellung bleibt gleich. Bis zum Versand kannst du über den Link in der ersten E-Mail absagen.`,
+    request: 'Zweites Bild anfordern', decline: 'Nein, danke', confirm: 'Versand bestätigen', cancel: 'Versand absagen',
+    pending: 'Bitte bestätige den Versand', next: 'Öffne den Vorschau-Link in deiner ersten E-Mail und bestätige dort das zweite Bild. Erst dann schicken wir es dir.',
+    confirmed: 'Dein zweites Bild ist vorgemerkt', via: 'Bis zum Versand kannst du hier über den Link in deiner ersten E-Mail absagen.',
+    cancelled: 'Der Versand wurde abgesagt.', sent: 'Dein zweites Bild wurde verschickt.', closed: 'Diese Anfrage ist nicht mehr verfügbar.',
+    error: 'Das hat nicht geklappt. Bitte versuche es noch einmal.'
+  } : {
+    offer: west ? 'Your street in 1979' : 'Your street in 3D',
+    text: `7 days after your first request, Walk of Berlin will send you one free email with ${west ? 'a 1979 aerial photo' : 'a 3D view'} of your address and a small preview of your 1928 poster. Your newsletter preference stays the same. You can cancel via the link in your first email until we send it.`,
+    request: 'Request second image', decline: 'No thanks', confirm: 'Confirm delivery', cancel: 'Cancel delivery',
+    pending: 'Please confirm delivery', next: 'Open the preview link in your first email and confirm the second image there. We will only send it after you confirm.',
+    confirmed: 'Your second image is scheduled', via: 'You can cancel here via the link in your first email until we send it.',
+    cancelled: 'Delivery cancelled.', sent: 'Your second image has been sent.', closed: 'This request is no longer available.',
+    error: 'That did not work. Please try again.'
+  };
+};
+
+// The only way to confirm is an explicit button on a return visit. Status is read-only.
+// Credentials live in the current closure, never in the form, URL, analytics or browser storage.
+export function secondViewController(track) {
+  let host, form, outgoing, returning;
+  const post = async (card, payload) => {
+    const controller = card.controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(MAIL_ENDPOINT.replace('previewSubmit','secondView'), {
+        method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+        headers: {'content-type':'application/json'}, body: JSON.stringify(payload), signal: controller.signal
+      });
+      const body = await response.json();
+      return response.ok && body?.ok ? body : body?.state === 'closed' ? {state:'closed'} : null;
+    } catch { return null; }
+    finally { clearTimeout(timeout); }
+  };
+  const valid = card => card === outgoing || card === returning;
+  const reset = card => {
+    if (!card) return;
+    card.controller?.abort();
+    card.node?.remove();
+    card.email = card.ticket = card.token = '';
+    if (card === outgoing) outgoing = null;
+    if (card === returning) returning = null;
+  };
+  const record = (card, step) => {
+    track('second-' + step);
+    if (card.arm && step !== 'cancel') track(mailPilotStep(card.arm, step));
+  };
+  const terminal = ['closed','cancelled','sent'];
+  const action = async (card, op, locale) => {
+    if (!valid(card) || card.busy) return;
+    if (op === 'decline') { reset(card); return; }
+    card.busy = true;
+    card.node.setAttribute('aria-busy','true');
+    for (const button of card.node.querySelectorAll('button')) button.disabled = true;
+    const data = await post(card, {op, ...(card.token ? {token:card.token} : {ticket:card.ticket}),
+      ...(op === 'request' ? {email:card.email} : {}), ...(op === 'cancel' ? {} : {kind:card.kind, locale})});
+    if (!valid(card)) return;
+    card.busy = false;
+    const success = data?.state === ({request:'pending',confirm:'confirmed',cancel:'cancelled'})[op];
+    if (success || terminal.includes(data?.state)) {
+      card.state = data.state;
+      card.dueAt = data.dueAt || card.dueAt;
+      if (success) record(card, op);
+      card.email = '';
+      if (terminal.includes(card.state)) card.ticket = card.token = '';
+    }
+    paint(card, !(success || terminal.includes(data?.state)));
+  };
+  function paint(card, error = false) {
+    if (!card?.state || !valid(card)) return;
+    const locale = mailLocale(), copy = secondViewCopy(card.kind, locale);
+    const node = card.node ||= document.createElement('section');
+    node.className = 'ys-second-view bw-raw';
+    node.setAttribute('aria-live','polite');
+    node.setAttribute('aria-busy',String(!!card.busy));
+    node.replaceChildren();
+    const line = (tag, text) => {
+      const el = document.createElement(tag); el.textContent = text; node.append(el); return el;
+    };
+    const button = op => {
+      const el = line('button', copy[op]);
+      el.type = 'button'; el.dataset.secondAction = op; el.disabled = !!card.busy;
+      el.addEventListener('click', event => { event.stopPropagation(); action(card, op, locale); });
+    };
+    line('strong',copy[card.state]);
+    if (card.state === 'offer') {
+      line('p',copy.text);
+      button('request'); button('decline');
+    } else if (card.state === 'pending') {
+      line('p',card === returning ? copy.text : copy.next);
+      if (card === returning) button('confirm');
+      button('cancel');
+    } else if (card.state === 'confirmed') {
+      const date = Date.parse(card.dueAt);
+      if (Number.isFinite(date)) line('p', new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB',
+        {dateStyle:'long', timeZone:'Europe/Berlin'}).format(date));
+      line('p',copy.via); button('cancel');
+    }
+    if (error) line('p',copy.error).setAttribute('role','alert');
+    if (card === returning) { node.classList.add('ys-second-return'); host.before(node); }
+    else form.append(node);
+  }
+  return {
+    mount(nextHost, nextForm) {
+      host = nextHost; form = nextForm;
+      paint(returning); paint(outgoing);
+    },
+    clear() { reset(outgoing); reset(returning); },
+    resetOffer(key) { if (!key || outgoing?.key !== key) reset(outgoing); },
+    prepare(key, arm) {
+      reset(outgoing);
+      const card = outgoing = {key, arm};
+      return async (ticket, email) => {
+        if (!valid(card) || typeof ticket !== 'string' || !ticket || !mailPilotOpen()) return;
+        const data = await post(card, {op:'offer', ticket});
+        if (!valid(card) || !mailPilotOpen() || !data?.ok || !['west','east'].includes(data.kind)) return;
+        Object.assign(card, {state:'offer', kind:data.kind, ticket, email});
+        paint(card); record(card,'offer');
+        // Keep the first success visible while revealing the optional choice. Never
+        // pull someone back after moving on to the cart, another spot or the ad dialog.
+        const button = form.querySelector('[data-ys="mailgo"]');
+        if (!arm || !button || !form.isConnected) return;
+        const b = button.getBoundingClientRect();
+        const status = form.querySelector('.ys-mail-status')?.getBoundingClientRect();
+        if (!status || !b.height || b.bottom <= 0 || b.top >= innerHeight) return;
+        const stage = host.querySelector('.ys-stage');
+        const floor = stage && getComputedStyle(stage).position === 'sticky' ? stage.offsetHeight + 10 : 10;
+        const dy = Math.min(status.top - floor, card.node.getBoundingClientRect().bottom + 16 - innerHeight);
+        if (dy > 0) window.scrollBy({top:Math.round(dy), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      };
+    },
+    async restore(token) {
+      reset(returning);
+      const card = returning = {token};
+      const data = await post(card, {op:'status',token});
+      if (!valid(card)) return;
+      if (!data?.ok || !['pending','confirmed',...terminal].includes(data.state) ||
+        (!terminal.includes(data.state) && !['west','east'].includes(data.kind))) { reset(card); return; }
+      Object.assign(card, {state:data.state, kind:data.kind, dueAt:data.dueAt});
+      if (terminal.includes(card.state)) card.token = '';
+      paint(card);
+    }
+  };
+}
+
+
 // `host` holds two slots ([data-ys-slot="visual"], [data-ys-slot="form"]) and the add button ([data-ys-add]). Rebuilt from `state` whenever the storefront re-renders. `api.add(customText)` returns a promise; `api.busy()` says whether the cart is locked.
 export function mountConfigurator(host, state, api) {
   api.cartFeedbackOff?.(); api.cartFeedbackOff = null;
@@ -1433,6 +1588,10 @@ export function mountConfigurator(host, state, api) {
   // existing time-limited inbox trial with a different screen. The trial owns its cutoff.
   const reviewPhone = flow && hasQuickFormats && !api.multiPaused;
   const oneStep = reviewPhone && !api.keepPosterTrial;
+  const trial = () => oneStep && !ad && !state.example && !api.mailReturning && mailPilotOpen();
+  const armForPage = () => trial() ? (mailPilotArm ||= Math.random() < 0.5 ? 'a' : 'b') : '';
+  api.mailArm = trial() && api.cartStage?.() ? api.mailArm : '';
+  const countMail = (step, arm = api.mailArm) => { if (arm) api.track?.(mailPilotStep(arm,step)); };
   api.reviewLayout = reviewPhone ? (oneStep ? 'one' : 'two') : '';
   host.toggleAttribute('data-review-one', !!oneStep);
   if (adDePhone) { state.addFile = false; state.copyIntent = null; state.offerReset = false; }
@@ -2063,6 +2222,7 @@ export function mountConfigurator(host, state, api) {
     eraCheckSpot();
     host.removeAttribute('data-ys-start'); host.removeAttribute('data-ys-ad');
     if (oneStep && fresh) host.removeAttribute('data-review-mail-open');
+    api.secondView?.resetOffer(fresh ? '' : reviewKey(state));
     if (fresh || reviewed.get(state)?.key !== reviewKey(state)) {
       reviewed.delete(state); state.seen = false;
     }
@@ -2153,6 +2313,10 @@ export function mountConfigurator(host, state, api) {
           state.reviewPhase = 'ready';
           if (!state.example) {
             api.track?.('preview-ready');
+            api.mailArm = armForPage();
+            if (api.mailArm === 'b') host.setAttribute('data-review-mail-open','');
+            countMail('ready');
+            checkMailFormSeen?.();
             if (api.reviewLayout) api.track?.('review-' + api.reviewLayout + '-eligible');
           }
         }
@@ -2483,6 +2647,11 @@ export function mountConfigurator(host, state, api) {
     if (remind) { remind.disabled = busy; remind.textContent = busy && which === 'remind' ? 'Sending…' : (sent && which === 'remind' ? 'Send again with reminder' : 'Send it and remind me once before Christmas'); }
   }
   const mailForm = $('mail');
+  if (mailPrimary) {
+    api.secondView ||= secondViewController(step => api.track?.(step));
+    api.secondView.mount(host, mailForm);
+    $('mailemail').addEventListener('input', () => api.secondView.resetOffer());
+  }
   if (mailPrimary && mailForm && !api.mailFormSeen) {
     const seenTarget = mailForm.querySelector('.ys-mail-field') || mailForm;
     api.mailFormObserver?.disconnect();
@@ -2494,6 +2663,7 @@ export function mountConfigurator(host, state, api) {
       if (!seenTarget.contains(host.getRootNode().elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) return;
       api.mailFormSeen = true;
       api.track?.('mailform-seen');
+      countMail('seen');
       api.mailFormObserver?.disconnect();
     };
     if (typeof IntersectionObserver === 'function') {
@@ -2522,18 +2692,30 @@ export function mountConfigurator(host, state, api) {
     const which = letter ? 'letter' : remind ? 'remind' : 'picture', q = new URLSearchParams(location.search);
     api.track?.('mailtry');
     if (mailPrimary) api.track?.('mailform-submit');
+    const arm = trial() ? api.mailArm : '';
+    countMail('submit', arm);
+    const offer = mailPrimary && !remind && !state.example && mailPilotOpen() &&
+      api.secondView.prepare(reviewKey(state), arm);
     if (letter) api.track?.('mailletter-try');
     paintMail('busy', letterBox ? words.sending : 'Sending…', which);
     const startedAt = state.mailStartedAt || new Date(Date.now() - 5000).toISOString();
     const shown = remind || letter ? String($('mailconsenttext')?.textContent || '').replace(/\s+/g, ' ').trim() : '';
     try {
       const response = await fetch(MAIL_ENDPOINT, {method: 'POST', mode: 'cors', credentials: 'omit', headers: {'content-type': 'application/json'}, body: JSON.stringify(mailRequest({
-        remind, letter, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(),
+        remind, letter, shown, email, preview: mailPreview(state), pagePath: location.pathname, locale: mailLocale(), firstSrc: currentFirstSrc(), secondView: !!offer,
         utm: {source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '', term: q.get('utm_term') || ''},
         website: host.querySelector('[data-ys="mailhp"]').value, startedAt, submittedAt: new Date().toISOString(),
         idempotencyKey: `ys-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`}))});
       const body = await response.json().catch(() => ({}));
-      if (response.ok) { paintMail('ok', letterBox ? mailMessage(200, letter ? body.marketing : '', false, letter, german) : mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (mailPrimary) api.track?.('mailform-accepted'); if (remind) api.track?.('mailremind'); if (letter && body.marketing !== 'failed') api.track?.('mailletter-ok'); }
+      if (response.ok) { paintMail('ok', letterBox ? mailMessage(200, letter ? body.marketing : '', false, letter, german) : mailMessage(200, body.marketing, remind), which); api.track?.('mailsend'); if (mailPrimary) api.track?.('mailform-accepted'); if (remind) api.track?.('mailremind'); if (letter && body.marketing !== 'failed') api.track?.('mailletter-ok');
+        countMail('accepted', arm);
+        // HTTP success can also mean a duplicate or suppressed request. Only a fresh
+        // provider acceptance with the saved preview link has a ticket.
+        if (offer && typeof body?.secondTicket === 'string' && body.secondTicket) {
+          countMail('sent', arm);
+          offer(body.secondTicket, email).catch(() => {});
+        }
+      }
       else { api.track?.('mailerror'); paintMail('error', letterBox ? mailMessage(response.status, '', false, letter, german) : mailMessage(response.status, '', remind), which); }
     } catch (e) { api.track?.('mailerror'); paintMail('error', letterBox ? mailMessage(0, '', false, letter, german) : mailMessage(0, '', remind), which); }
   }
@@ -2717,14 +2899,17 @@ export function mountConfigurator(host, state, api) {
   const linkJob = token => {
     const controller = new AbortController();
     if (!token) return {controller, context: null};
+    api.mailReturning = true;
     const deadline = setTimeout(() => controller.abort('timeout'), 12000);
     const context = fetch(CONTEXT_ENDPOINT + token, {method: 'GET', mode: 'cors', credentials: 'omit',
       cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal})
       .then(response => response.ok ? response.json() : null).then(data => data?.preview)
       .catch(() => null).finally(() => clearTimeout(deadline));
+    api.secondView?.restore(token).catch(() => {});
     return {controller, context};
   };
   api.cancelPreview = () => {
+    api.secondView?.clear();
     api.previewJob?.controller.abort(); api.previewJob = null;
     api.queuedPreview?.controller.abort(); api.queuedPreview = null;
   };
