@@ -650,7 +650,7 @@
           <h3 id="bwResultTitle">Best value for this trip</h3>
         </div>
         <div class="bw-result-list" id="bwResults"></div>
-        <p class="bw-source">Calculations use 2026 fares. VBB fares change on 1 January 2027, so recheck your travel dates in the ticket app before buying.</p>
+        <p class="bw-source">Calculations use VBB fares from 1 January 2027. Check tourist pass prices in the ticket app before buying.</p>
       </section>
 
       <section class="bw-coverage">
@@ -667,7 +667,7 @@
           <div class="bw-chip"><small>Tourist cards</small><strong>CityTourCard, EasyCityPass, WelcomeCard, joycard and QueerCityPass</strong></div>
           <div class="bw-chip"><small>WelcomeCard variants</small><strong>Classic and Museum Island ranked; Basic and All Inclusive flagged</strong></div>
           <div class="bw-chip"><small>Special cases</small><strong>Extension and monthly tickets are no longer invisible</strong></div>
-          <div class="bw-chip"><small>Corrected</small><strong>ABC 4-trip ticket is €16.80, not the old €15.40</strong></div>
+          <div class="bw-chip"><small>2027 fare</small><strong>ABC 4-trip ticket is €17.60</strong></div>
         </div>
       </section>
 
@@ -696,23 +696,23 @@
       var PRICES = {
         AB: {
           single: { adult: 4.00, reduced: 2.50 },
-          short: { adult: 2.80, reduced: 2.10 },
-          four: { adult: 12.40, reduced: 7.40 },
-          fourShort: { adult: 7.80, reduced: 6.20 },
-          day: { adult: 11.20, reduced: 7.40 },
-          groupDay: 35.30,
-          bike24: 5.90,
-          monthly: 113.00
+          short: { adult: 2.90, reduced: 2.10 },
+          four: { adult: 13.20, reduced: 8.00 },
+          fourShort: { adult: 8.60, reduced: 6.80 },
+          day: { adult: 11.50, reduced: 7.60 },
+          groupDay: 36.00,
+          bike24: 6.10,
+          monthly: 117.20
         },
         ABC: {
-          single: { adult: 5.00, reduced: 3.50 },
-          short: { adult: 2.80, reduced: 2.10 },
-          four: { adult: 16.80, reduced: 11.60 },
-          fourShort: { adult: 7.80, reduced: 6.20 },
-          day: { adult: 12.90, reduced: 8.00 },
-          groupDay: 37.70,
-          bike24: 6.70,
-          monthly: 132.00
+          single: { adult: 5.20, reduced: 3.60 },
+          short: { adult: 2.90, reduced: 2.10 },
+          four: { adult: 17.60, reduced: 12.00 },
+          fourShort: { adult: 8.60, reduced: 6.80 },
+          day: { adult: 13.20, reduced: 8.20 },
+          groupDay: 39.10,
+          bike24: 6.90,
+          monthly: 136.90
         }
       };
 
@@ -933,8 +933,8 @@
           var reducedBest = childRegularBundle.cost + childShortBundle.cost;
           options.push({
             name: 'Deutschland-Ticket',
-            cost: (s.adults * 63) + reducedBest + bikeAddOn,
-            detail: '€63 per adult per calendar month in 2026; €66.80 from 1 January 2027. Check the subscription and cancellation timing. Not valid on ICE, IC or EC trains.',
+            cost: (s.adults * 66.80) + reducedBest + bikeAddOn,
+            detail: '€66.80 per adult per calendar month from 1 January 2027. Check the subscription and cancellation timing. Not valid on ICE, IC or EC trains.',
             caveat: true
           });
         }

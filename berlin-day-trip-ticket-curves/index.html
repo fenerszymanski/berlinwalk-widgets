@@ -55,7 +55,7 @@
 <div class="dtc">
   <div class="dtc-head">
     <h2>Berlin Day Trip Ticket Curves</h2>
-    <p>Total ticket cost for your whole group, out and back in one day. Prices checked on 4 September 2026.</p>
+    <p>Total ticket cost for your whole group, out and back in one day. <span id="dtc-tariff">VBB fares by travel date.</span> <a href="https://www.vbb.de/fileadmin/user_upload/VBB/Dokumente/Tickets-Abonnements/preise-2027.pdf" target="_blank" rel="noopener">VBB fare table</a>.</p>
   </div>
   <div class="dtc-controls">
     <div class="dtc-field">
@@ -71,7 +71,7 @@
       <div class="dtc-group" role="group" aria-labelledby="dtc-group-label" id="dtc-group"></div>
     </div>
   </div>
-  <label class="dtc-own"><input type="checkbox" id="dtc-own"> We already hold Deutschlandtickets for this month</label>
+  <label class="dtc-own"><input type="checkbox" id="dtc-own"> <span id="dtc-own-month">We already hold Deutschlandtickets for the travel month</span></label>
   <div id="dtc-badge"></div>
   <div class="dtc-chartwrap"><canvas id="dtc-canvas" aria-label="Chart of total ticket cost against group size for each ticket option"></canvas></div>
   <div class="dtc-verdict" id="dtc-verdict"></div>
@@ -84,10 +84,22 @@
   'use strict';
   var DATA = null;
   var state = { dest: 'potsdam', size: 2, owned: false, date: '' };
+  var berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' });
+  var travelMonth = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+  var own = document.getElementById('dtc-own');
   var canvas = document.getElementById('dtc-canvas');
   var ctx = canvas.getContext('2d');
 
   function euros(v) { return v.toFixed(2).replace(/\.00$/, '') + ' euros'; }
+
+  function selectedDate() { return state.date || berlinDate.format(new Date()); }
+
+  function uses2026Fares() { return selectedDate().startsWith('2026-'); }
+
+  function product(id) {
+    var before = uses2026Fares() && DATA.prices2026[id];
+    return before ? Object.assign({}, DATA.products[id], before) : DATA.products[id];
+  }
 
   function isWeekendLike(iso) {
     if (!iso) return false;
@@ -98,7 +110,7 @@
   }
 
   function productTotals(prodId, n) {
-    var p = DATA.products[prodId];
+    var p = product(prodId);
     if (p.type === 'flat') return { lo: p.price, hi: p.price };
     if (p.type === 'basePlus') { var t = p.base + p.extra * (n - 1); return { lo: t, hi: t }; }
     if (p.type === 'band') return { lo: 2 * p.lo * n, hi: 2 * p.hi * n };
@@ -161,7 +173,7 @@
     ctx.fillRect(x(state.size) - plotW / 10, padT, plotW / 5, plotH);
 
     prods.forEach(function (id) {
-      var p = DATA.products[id];
+      var p = product(id);
       if (p.type === 'band') {
         ctx.beginPath();
         for (var i = 1; i <= 5; i++) { var t = productTotals(id, i); if (i === 1) ctx.moveTo(x(i), y(t.lo)); else ctx.lineTo(x(i), y(t.lo)); }
@@ -196,7 +208,7 @@
     ctx.font = '700 11px Montserrat, sans-serif';
     var ly = padT + 4;
     prods.forEach(function (id) {
-      var p = DATA.products[id];
+      var p = product(id);
       ctx.fillStyle = p.color;
       ctx.fillRect(padL + 8, ly - 8, 14, 4);
       ctx.fillStyle = '#333';
@@ -210,11 +222,11 @@
   function verdict() {
     var d = destination();
     var n = state.size;
-    var weekendLike = isWeekendLike(state.date);
+    var weekendLike = isWeekendLike(selectedDate());
     var bestFixed = null;
     var band = null;
     d.products.forEach(function (id) {
-      var p = DATA.products[id];
+      var p = product(id);
       var t = productTotals(id, n);
       if (p.type === 'band') { band = { id: id, p: p, lo: t.lo, hi: t.hi }; return; }
       if (!bestFixed || t.lo < bestFixed.lo) bestFixed = { id: id, p: p, lo: t.lo };
@@ -247,7 +259,13 @@
     }
   }
 
-  function render() { draw(); verdict(); }
+  function render() {
+    document.getElementById('dtc-tariff').textContent = uses2026Fares() ? '2026 VBB fares for your date.' : 'VBB fares from 1 January 2027.';
+    var selectedMonth = travelMonth.format(new Date(selectedDate() + 'T12:00:00Z'));
+    document.getElementById('dtc-own-month').textContent = 'We already hold Deutschlandtickets valid in ' + selectedMonth;
+    draw();
+    verdict();
+  }
 
   function buildControls() {
     var sel = document.getElementById('dtc-dest');
@@ -271,13 +289,21 @@
     });
 
     var dateInput = document.getElementById('dtc-date');
-    var tomorrow = new Date(Date.now() + 86400000);
+    var tomorrow = new Date(berlinDate.format(new Date()) + 'T00:00:00Z');
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
     var iso = tomorrow.toISOString().slice(0, 10);
     dateInput.value = iso;
     state.date = iso;
-    dateInput.addEventListener('change', function () { state.date = dateInput.value; render(); });
+    dateInput.addEventListener('change', function () {
+      var previousMonth = selectedDate().slice(0, 7);
+      state.date = dateInput.value;
+      if (previousMonth !== selectedDate().slice(0, 7)) {
+        state.owned = false;
+        own.checked = false;
+      }
+      render();
+    });
 
-    var own = document.getElementById('dtc-own');
     own.addEventListener('change', function () { state.owned = own.checked; render(); });
 
     window.addEventListener('resize', render);

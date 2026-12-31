@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Deutschlandticket Checker | Walk of Berlin</title>
-  <meta name="description" content="Three numbers and one honest look at the subscription: see whether the 63 EUR Deutschlandticket beats normal Berlin tickets for your trip.">
+  <meta name="description" content="Three numbers and one honest look at the subscription: see whether the 66.80 EUR Deutschlandticket beats normal Berlin tickets for your trip.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/brand.css">
   <script defer src="../js/brand.js"></script>
@@ -663,15 +663,15 @@
         <p class="sub">Three numbers and one honest look at the subscription. Count transport days, not attractions, before you buy a monthly ticket for a holiday.</p>
       </div>
       <div class="dticket" aria-label="Deutschlandticket baseline price">
-        <small>Deutschlandticket 2026</small>
-        <strong>63 EUR</strong>
+        <small>Deutschlandticket 2027</small>
+        <strong>66.80 EUR</strong>
         <span>per person, per month · 66.80 EUR from 1 January 2027 · subscription, cancel monthly · local + regional transport</span>
       </div>
     </div>
 
     <div class="body">
       <div>
-        <h3 class="sec-label">What your 63 EUR covers</h3>
+        <h3 class="sec-label">What your 66.80 EUR covers</h3>
         <div class="covers">
           <div class="cover">
             <span class="ph"><img src="img/sbahn.jpg" alt="S-Bahn train at Berlin Hauptbahnhof" loading="lazy"><span class="ok">&#10003;</span></span>
@@ -750,10 +750,10 @@
               <div class="bar-track"><div class="bar normal" id="bar-normal"><b id="bar-normal-label">46 EUR</b></div></div>
             </div>
             <div class="bar-row">
-              <small>Deutschlandticket = <span id="dt-eur">63 EUR</span></small>
-              <div class="bar-track"><div class="bar dt" id="bar-dt"><b id="bar-dt-label">63 EUR</b></div></div>
+              <small>Deutschlandticket = <span id="dt-eur">66.80 EUR</span></small>
+              <div class="bar-track"><div class="bar dt" id="bar-dt"><b id="bar-dt-label">66.80 EUR</b></div></div>
             </div>
-            <p class="duel-hint" id="duel-hint">Break-even is roughly 6 Berlin AB days or 5 airport/Potsdam days per person. Estimate uses 24-hour tickets (AB 11.20 / ABC 12.90), small-group day tickets, and DB's Quer-durchs-Land day ticket for wider regional days.</p>
+            <p class="duel-hint" id="duel-hint">Break-even is roughly 6 Berlin AB days or 6 airport/Potsdam days per person. Estimate uses 24-hour tickets (AB 11.50 / ABC 13.20), small-group day tickets, and DB's Quer-durchs-Land day ticket for wider regional days.</p>
           </div>
           <div class="verdict bad" id="verdict-box" aria-live="polite">
             <small>My pick for this trip</small>
@@ -779,7 +779,7 @@
         <a href="https://www.bvg.de/en/subscriptions-and-tickets/subscriptions/deutschland-ticket" target="_blank" rel="noopener">BVG Deutschland Ticket</a>,
         <a href="https://www.berlin.de/en/public-transportation/1772016-2913840-tickets-fares-and-route-maps.en.html" target="_blank" rel="noopener">Berlin.de ticket fares</a>.
       </p>
-      <p class="fineprint">Decision aid, not a fare guarantee; prices checked July 2026. Photos: Wikimedia Commons (Martin Falbisoner, Tbachner, Wolfgang Staudt).</p>
+      <p class="fineprint">Decision aid, not a fare guarantee; Berlin fares from 1 January 2027. Photos: Wikimedia Commons (Martin Falbisoner, Tbachner, Wolfgang Staudt).</p>
     </div>
   </section>
 
@@ -788,13 +788,13 @@
       const root = document.getElementById('bw-deutschlandticket');
       const $ = (id) => root.querySelector('#' + id);
       const prices = {
-        abDay: 11.2,
-        abcDay: 12.9,
-        groupAb: 35.3,
-        groupAbc: 37.7,
-        deutschland: 63,
-        regionalBase: 51,
-        regionalExtra: 12
+        abDay: 11.5,
+        abcDay: 13.2,
+        groupAb: 36.0,
+        groupAbc: 39.1,
+        deutschland: 66.80,
+        regionalBase: 53,
+        regionalExtra: 14
       };
       const limits = { ab: 14, abc: 8, reg: 8 };
       const state = { ab: 3, abc: 1, reg: 0, group: 1, cancelOk: true, iceMain: false };
@@ -831,7 +831,7 @@
         $('bar-normal-label').textContent = eur(normalCost);
         $('bar-dt-label').textContent = eur(dtCost);
         $('normal-eur').textContent = eur(normalCost);
-        $('dt-eur').textContent = n > 1 ? n + ' × 63 = ' + eur(dtCost) : eur(dtCost);
+        $('dt-eur').textContent = n > 1 ? n + ' × 66.80 = ' + eur(dtCost) : eur(dtCost);
 
         let cls = 'bad';
         let verdict = 'Normal tickets win';
@@ -846,7 +846,7 @@
         } else if (diff >= 15 && tDays >= 5) {
           cls = 'good';
           verdict = 'Strong candidate';
-          reason = 'Your normal-ticket estimate is clearly above 63 EUR per person. Buy from an official provider, check the ticket is active, and cancel the same day if it is trip-only.';
+          reason = 'Your normal-ticket estimate is clearly above 66.80 EUR per person. Buy from an official provider, check the ticket is active, and cancel the same day if it is trip-only.';
         } else if (diff >= -8 && (state.abc + state.reg >= 2 || tDays >= 6)) {
           cls = 'warn';
           verdict = 'Close call';
@@ -854,7 +854,7 @@
         }
 
         if (n >= 3 && cls !== 'good' && !state.iceMain) {
-          reason += ' For ' + n + ' people moving together inside Berlin, the 24-hour small-group ticket (AB 35.30 / ABC 37.70) is often the calmer buy.';
+          reason += ' For ' + n + ' people moving together inside Berlin, the 24-hour small-group ticket (AB 36.00 / ABC 39.10) is often the calmer buy.';
         }
 
         $('verdict').textContent = verdict;
