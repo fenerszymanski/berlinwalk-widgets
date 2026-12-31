@@ -167,10 +167,9 @@
     "title": "Berlin Public Transport - Quick Summary",
     "icon": "🚇",
     "kicker": "WALK OF BERLIN • TOURIST TIPS",
-    "audio": "https://static.wixstatic.com/mp3/5a08a3_06535f569d4d4771896dd71c2f99d2e9.mp3",
     "items": [
       "One ticket works on **U-Bahn, S-Bahn, tram, and bus** — no separate tickets needed",
-      "Most tourists only need **Zone AB** (€4.00 single / €11.20 day ticket). Get **ABC** for BER Airport",
+      "Most tourists only need **Zone AB** (€4.00 single / €11.50 day ticket). Get **ABC** for BER Airport",
       "**Always validate** paper tickets before boarding — the fine for unvalidated tickets is **€60**",
       "U-Bahn = city center, S-Bahn = longer distances, Tram = East Berlin, Bus = fills the gaps",
       "The **24-hour ticket** pays for itself after just 3 rides — best value for a full sightseeing day"
@@ -1995,7 +1994,7 @@
     "items": [
       "**Berlin AB is enough for most city sightseeing:** Alexanderplatz, Museum Island, Brandenburg Gate, Hackescher Markt, Kreuzberg, Zoo and most hotels are usually inside AB.",
       "**Choose Berlin ABC for BER Airport, Potsdam or Oranienburg.** These common tourist trips touch zone C, so AB alone is not enough.",
-      "**VBB lists 2026 single tickets at EUR 4.00 for AB and EUR 5.00 for ABC.** The 24-hour ticket is EUR 11.20 for AB and EUR 12.90 for ABC.",
+      "**VBB lists 2027 single tickets at EUR 4.00 for AB and EUR 5.20 for ABC.** The 24-hour ticket is EUR 11.50 for AB and EUR 13.20 for ABC.",
       "**If you already have AB and need one C-zone leg, check the extension ticket.** For repeated rides or an airport day, ABC is usually simpler.",
       "**Paper tickets still need validation before travel.** Digital tickets are easier, but buy before boarding and always check the current official app before travel day."
     ]
@@ -2128,8 +2127,8 @@
     "icon": "63",
     "kicker": "WALK OF BERLIN • TOURIST TIPS",
     "items": [
-      "**The Deutschlandticket costs 63 EUR per month in 2026** and works on local public transport plus regional trains, not on normal ICE, IC or EC long-distance trains.",
-      "**For a short central Berlin trip, normal tickets are often simpler.** The AB 24-hour ticket is 11.20 EUR, so the monthly pass usually needs several real transport days to make sense.",
+      "**The Deutschlandticket costs 66.80 EUR per month from January 2027** and works on local public transport plus regional trains, not on normal ICE, IC or EC long-distance trains.",
+      "**For a short central Berlin trip, normal tickets are often simpler.** The AB 24-hour ticket is 11.50 EUR, so the monthly pass usually needs several real transport days to make sense.",
       "**It is a subscription, not a tourist day pass.** If you buy it only for one trip, cancel by the 10th of the month if you want it to end that month.",
       "**It can help for BER, Potsdam, Oranienburg and regional days** when you are travelling alone and using local or regional transport often.",
       "**Groups should compare carefully.** Berlin 24-hour small-group tickets can beat individual Deutschlandtickets when three to five people move together."
@@ -3957,8 +3956,8 @@
     "items": [
       "**Yes, every Berlin ticket sells on your phone.** There are no ticket gates in Berlin, so a ticket in an app works exactly like a paper one. Singles, day tickets, the group day ticket, the airport ABC ticket and the Deutschlandticket are all available digitally, and it is usually faster than the machine.",
       "**One app is enough: start with BVG Fahrinfo.** It plans your route and sells the right ticket at the end of it. **BVG Tickets** is a faster buy-only app, **Jelbi** adds scooters and bikes, and **VBB Bus & Bahn** or **DB Navigator** are best for Potsdam and BER regional trains.",
-      "**Know which ticket to tap (2026 fares).** Single AB **€4.00**, short-trip Kurzstrecke **€2.80**, 24-hour AB **€11.20**, 24-hour group up to 5 people **€35.30**, Deutschlandticket **€63/month**. The day ticket pays off from about the third ride.",
-      "**Zone AB covers the whole city; add zone C only for BER Airport or Potsdam.** For those, buy the **ABC** version: single €5.00 or 24-hour €12.90. Buying the wrong zone is the most common phone-ticket mistake.",
+      "**Know which ticket to tap (2027 fares).** Single AB **€4.00**, short-trip Kurzstrecke **€2.90**, 24-hour AB **€11.50**, 24-hour group up to 5 people **€36.00**, Deutschlandticket **€66.80/month**. The day ticket pays off from about the third ride.",
+      "**Zone AB covers the whole city; add zone C only for BER Airport or Potsdam.** For those, buy the **ABC** version: single €5.20 or 24-hour €13.20. Buying the wrong zone is the most common phone-ticket mistake.",
       "**A phone ticket does not need stamping.** The yellow and red boxes are for paper tickets. A mobile ticket is valid the moment you buy it, so you just board. A screenshot is not valid: keep the live ticket open in the app for the inspector.",
       "**You do not need a German bank account.** Pay by card, PayPal, Apple Pay or Google Pay, and buy singles and day tickets as a guest. Buy on the platform before you board, because your signal drops in the tunnel and the fine for no ticket is €60."
     ]

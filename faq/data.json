@@ -662,7 +662,7 @@
       },
       {
         "q": "What ticket should I buy as a tourist in Berlin?",
-        "a": "For most visitors, the **24-hour day ticket** (€11.20 for Zone AB) is the best value — it pays for itself after just 3 rides. Buy a **Zone ABC ticket** if you're going to BER airport or Potsdam. Use the **BVG Fahrinfo Plus** app to skip the validation hassle altogether."
+        "a": "For most visitors, the **24-hour day ticket** (€11.50 for Zone AB) is the best value — it pays for itself after just 3 rides. Buy a **Zone ABC ticket** if you're going to BER airport or Potsdam. Use the **BVG Fahrinfo Plus** app to skip the validation hassle altogether."
       },
       {
         "q": "Do I need to validate my paper ticket on Berlin trains?",
@@ -674,7 +674,7 @@
       },
       {
         "q": "How do I get from BER airport to central Berlin?",
-        "a": "The **S9 S-Bahn** runs directly from BER to Alexanderplatz in about 43 minutes — no transfers needed. The faster option is the **FEX express train** to Hauptbahnhof (23 minutes) plus a quick S-Bahn or U-Bahn to your destination. Both cost €5 with a Zone ABC ticket."
+        "a": "The **S9 S-Bahn** runs directly from BER to Alexanderplatz in about 43 minutes — no transfers needed. The faster option is the **FEX express train** to Hauptbahnhof (23 minutes) plus a quick S-Bahn or U-Bahn to your destination. Both cost €5.20 with a Zone ABC ticket."
       }
     ]
   },
@@ -4572,8 +4572,8 @@
         "a": "Often yes, with an **extension ticket** for the missing zone. It can fit one extra C-zone leg, but if your day includes several rides across zones, buying ABC from the start is simpler."
       },
       {
-        "q": "How much are Berlin AB and ABC tickets in 2026?",
-        "a": "VBB lists the 2026 single ticket at **EUR 4.00 for Berlin AB** and **EUR 5.00 for Berlin ABC**. The 24-hour ticket is **EUR 11.20 for AB** and **EUR 12.90 for ABC**. Check the official app before travel because fares can change."
+        "q": "How much are Berlin AB and ABC tickets in 2027?",
+        "a": "VBB lists the 2027 single ticket at **EUR 4.00 for Berlin AB** and **EUR 5.20 for Berlin ABC**. The 24-hour ticket is **EUR 11.50 for AB** and **EUR 13.20 for ABC**. Check the official app before travel because fares can change."
       },
       {
         "q": "Does your walking tour need an ABC ticket?",
@@ -4911,15 +4911,15 @@
   },
   "berlin-deutschlandticket-tourists": {
     "title": "Deutschlandticket Berlin Tourists - FAQ",
-    "subtitle": "Quick answers for visitors deciding whether the 63 EUR Germany ticket fits a Berlin trip.",
+    "subtitle": "Quick answers for visitors deciding whether the 66.80 EUR Germany ticket fits a Berlin trip.",
     "items": [
       {
         "q": "Is the Deutschlandticket worth it for Berlin tourists?",
         "a": "Sometimes. It is worth checking if you are staying longer, using public transport almost every day, and taking local or regional trips such as BER Airport, Potsdam or Oranienburg. For a short central Berlin trip, normal tickets are often simpler."
       },
       {
-        "q": "How much does the Deutschlandticket cost in 2026?",
-        "a": "The official 2026 price is **63 EUR per month**. It is a monthly subscription and is personal, so each adult needs their own ticket."
+        "q": "How much does the Deutschlandticket cost in 2027?",
+        "a": "The official 2027 price is **66.80 EUR per month**. It is a monthly subscription and is personal, so each adult needs their own ticket."
       },
       {
         "q": "Does the Deutschlandticket cover Berlin U-Bahn, S-Bahn and BER Airport?",
@@ -9246,8 +9246,8 @@
         "a": "No. The yellow and red validator boxes on Berlin platforms are only for old-style paper tickets that come blank and need a timestamp. A ticket you buy in the app is already validated: a single is live from the moment you buy it or from a start time you choose, so you simply buy it and board. Just keep the real, live ticket open in the app, because a screenshot is not accepted."
       },
       {
-        "q": "How much do Berlin tickets cost in 2026?",
-        "a": "After the 1 January 2026 fare change, a single AB ticket is €4.00, the short-trip Kurzstrecke is €2.80, a 24-hour AB day ticket is €11.20, and a 24-hour group ticket for up to five people is €35.30. If your trip includes BER Airport or Potsdam you need the ABC version: €5.00 for a single or €12.90 for 24 hours. The Deutschlandticket is €63 per month."
+        "q": "How much do Berlin tickets cost in 2027?",
+        "a": "From 1 January 2027, a single AB ticket is €4.00, the short-trip Kurzstrecke is €2.90, a 24-hour AB day ticket is €11.50, and a 24-hour group ticket for up to five people is €36.00. If your trip includes BER Airport or Potsdam you need the ABC version: €5.20 for a single or €13.20 for 24 hours. The Deutschlandticket is €66.80 per month."
       },
       {
         "q": "Which fare zone do I choose in the app, AB or ABC?",
