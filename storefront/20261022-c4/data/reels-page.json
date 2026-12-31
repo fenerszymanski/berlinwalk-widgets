@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-30T17:06:06.000Z",
+ "updated": "2026-12-31T17:09:09.000Z",
  "reels": [
+  {
+   "id": "berlin-same-street-names",
+   "title": "Berlin has 11 streets called Waldstraße.",
+   "date": "2026-12-31T17:09:09.000Z",
+   "credits": "berlin-same-street-names",
+   "products": [
+    "pr-berlin-twelve-districts",
+    "pr-moabit-water-ring"
+   ],
+   "cover": "reels/berlin-same-street-names.webp"
+  },
   {
    "id": "u-bahn-seat-worms",
    "title": "The BVG called its own seats too ugly to be art. In court.",
@@ -128,18 +139,6 @@
     "berlin-street-sign"
    ],
    "cover": "reels/building-decoder-09-hydrant-sign.webp"
-  },
-  {
-   "id": "open-the-map-29-no-nordkreuz",
-   "title": "Berlin has no Nordkreuz.",
-   "date": "2026-12-23T17:06:08.000Z",
-   "credits": "open-the-map-29-no-nordkreuz",
-   "products": [
-    "pr-gesundbrunnen-linocut",
-    "ed-print-33-westend",
-    "tote-ringbahn-in-or-out-red"
-   ],
-   "cover": "reels/open-the-map-29-no-nordkreuz.webp"
   }
  ]
 }
