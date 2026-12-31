@@ -187,7 +187,7 @@
         "Book"
       ],
       "name": "Berlin, Now That You Live Here",
-      "description": "An expat guide to flats, Anmeldung, official letters, pay and doctors in Berlin, with 16 mapped walks and worksheets you can type in. PDF, 240 pages, €12.90.",
+      "description": "How to rent a flat, register your address and call a doctor in Berlin. Includes 16 walks, a 240-page fillable PDF, EPUB, KEPUB and AZW3 for €12.90.",
       "image": "https://app.berlinwalk.com/assets/berlin-now-that-you-live-here/og.jpg",
       "brand": {
         "@type": "Brand",
@@ -216,13 +216,13 @@
       "id": "gd-now-live",
       "name": "Berlin, Now That You Live Here",
       "place": "Your first year in Berlin",
-      "typeLine": "BOOK · PDF · 240 PAGES",
+      "typeLine": "E-BOOK · ENGLISH · 4 FORMATS",
       "alt": "The book Berlin, Now That You Live Here on a café table",
       "image": "design2/explore/clean-gd-now-live-20261229.webp",
       "imageFit": "cover",
       "wixProductId": null,
       "externalSourceKey": "berlin-now-that-you-live-here",
-      "description": "An expat survival guide in English. Compare move-in costs, call a doctor in German and pick one of 16 walks with a map. PDF, 240 pages."
+      "description": "Compare move-in costs, call a doctor in German and choose from 16 mapped walks. Get the 240-page PDF with fillable worksheets plus EPUB, KEPUB and AZW3."
     }
   },
   {

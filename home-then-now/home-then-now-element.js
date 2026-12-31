@@ -1076,14 +1076,14 @@
     if (!book) return '';
     const de = bwhGerman();
     const intro = de
-      ? 'Vergleiche die Einzugskosten, bereite dich auf die Anmeldung vor und such dir einen von 16 Spaziergängen mit Karte aus.'
-      : 'Compare move-in costs, prepare for your Anmeldung and choose from 16 mapped walks around Berlin.';
+      ? 'Vergleiche die Einzugskosten, bereite dich auf die Anmeldung vor und such dir einen von 16 Spaziergängen mit Karte aus. Als PDF, EPUB, KEPUB und AZW3.'
+      : 'Compare move-in costs, prepare for your Anmeldung and choose from 16 mapped walks around Berlin. Includes PDF, EPUB, KEPUB and AZW3.';
     return `
     <section class="bwh-band bwh-book" id="bwh-book" aria-labelledby="bwh-book-title" lang="${de ? 'de' : 'en'}">
       <a class="bwh-book__link" href="${bwhEsc(bwhHref(book.href))}" data-bwh-section="book" data-bwh-item="berlin-now-that-you-live-here">
         <img src="${bwhEsc(bwhSrc(book.img))}" width="416" height="624" loading="lazy" decoding="async" alt="">
         <div class="bwh-book__copy">
-          <span class="bwh-eyebrow">${de ? 'MEIN BUCH · PDF AUF ENGLISCH' : 'MY BOOK · ENGLISH PDF'}</span>
+          <span class="bwh-eyebrow">${de ? 'MEIN BUCH · AUF ENGLISCH' : 'MY BOOK · IN ENGLISH'}</span>
           <h2 id="bwh-book-title" lang="en">${bwhEsc(book.title)}</h2>
           <p>${bwhEsc(intro)}</p>
         </div>
