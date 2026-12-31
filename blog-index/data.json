@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:33:18.043Z",
+  "updatedAt": "2026-12-31T04:33:21.388Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
   "totalPosts": 516,
@@ -49,21 +49,21 @@
   ],
   "hero": {
     "lead": {
-      "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
-      "slug": "new-years-day-in-berlin",
-      "path": "/post/new-years-day-in-berlin",
-      "url": "https://www.berlinwalk.com/post/new-years-day-in-berlin",
-      "excerpt": "Six state museums open on New Year's Eve, and many open at noon on New Year's Day. Check which markets are still running, how to get into the Brandenburg Gate party, and what to put in your two-day plan.",
+      "title": "3 Days in Berlin in Winter: An Itinerary That Follows the Light",
+      "slug": "3-days-in-berlin-in-winter",
+      "path": "/post/3-days-in-berlin-in-winter",
+      "url": "https://www.berlinwalk.com/post/3-days-in-berlin-in-winter",
+      "excerpt": "3 days in Berlin in winter, planned by daylight: museums first, walks from 11:30 to 15:00, one view at sunset, and what to move when a Monday gets in the way.",
       "category": "Tourist Tips",
       "categorySlug": "tourist-tips",
       "topic": "when-to-visit",
       "topicLabel": "Month-by-Month Berlin",
       "readTime": "6 min read",
-      "publishedDate": "2026-12-16T09:49:11.679Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-      "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
-      "relatedToolSlug": "berlin-new-year-open-planner"
+      "publishedDate": "2026-12-29T09:29:59.610Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+      "alt": "Berlin Cathedral and the TV Tower behind bare trees, with snow on the ground.",
+      "relatedToolSlug": "berlin-winter-day-planner"
     },
     "secondary": [
       {
@@ -84,38 +84,21 @@
         "relatedToolSlug": "berlin-new-year-midnight-planner"
       },
       {
-        "title": "3 Days in Berlin in Winter: An Itinerary That Follows the Light",
-        "slug": "3-days-in-berlin-in-winter",
-        "path": "/post/3-days-in-berlin-in-winter",
-        "url": "https://www.berlinwalk.com/post/3-days-in-berlin-in-winter",
-        "excerpt": "3 days in Berlin in winter, planned by daylight: museums first, walks from 11:30 to 15:00, one view at sunset, and what to move when a Monday gets in the way.",
+        "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
+        "slug": "new-years-day-in-berlin",
+        "path": "/post/new-years-day-in-berlin",
+        "url": "https://www.berlinwalk.com/post/new-years-day-in-berlin",
+        "excerpt": "Six state museums open on New Year's Eve, and many open at noon on New Year's Day. Check which markets are still running, how to get into the Brandenburg Gate party, and what to put in your two-day plan.",
         "category": "Tourist Tips",
         "categorySlug": "tourist-tips",
         "topic": "when-to-visit",
         "topicLabel": "Month-by-Month Berlin",
         "readTime": "6 min read",
-        "publishedDate": "2026-12-29T09:29:59.610Z",
-        "image": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
-        "thumb": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
-        "alt": "Berlin Cathedral and the TV Tower behind bare trees, with snow on the ground.",
-        "relatedToolSlug": "berlin-winter-day-planner"
-      },
-      {
-        "title": "Berlin Christmas Markets After Christmas: Which Ones Stay Open Until New Year",
-        "slug": "berlin-christmas-markets-after-christmas",
-        "path": "/post/berlin-christmas-markets-after-christmas",
-        "url": "https://www.berlinwalk.com/post/berlin-christmas-markets-after-christmas",
-        "excerpt": "Alexanderplatz and Potsdamer Platz pack up on 26 December, but four Berlin markets carry on into the new year. Here is which ones, until when, and how to plan the days between Christmas and New Year.",
-        "category": "Tourist Tips",
-        "categorySlug": "tourist-tips",
-        "topic": "first-day",
-        "topicLabel": "First Day in Berlin",
-        "readTime": "5 min read",
-        "publishedDate": "2026-12-08T09:28:19.027Z",
-        "image": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
-        "thumb": "https://static.wixstatic.com/media/5a08a3_9615f544ef864dbf87cf5c1f97d68d51~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-breitscheidplatz-christmas-market-cover.jpg",
-        "alt": "The Christmas market at Breitscheidplatz in the evening, a canopy of white and blue lights over a crowded lane of striped stalls, with the old tower of the Gedächtniskirche on the right",
-        "relatedToolSlug": "berlin-after-christmas-market-map"
+        "publishedDate": "2026-12-16T09:49:11.679Z",
+        "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
+        "thumb": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
+        "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
+        "relatedToolSlug": "berlin-new-year-open-planner"
       },
       {
         "title": "Berlin in January 2027: Weather, the Cheapest, Quietest Month, and What to Do",
@@ -133,6 +116,23 @@
         "thumb": "https://static.wixstatic.com/media/5a08a3_8fa40dec62794d5591d286e809a578d2~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-hero-berliner-dom-snow.jpg",
         "alt": "The Berlin Cathedral, the Berliner Dom, covered in snow on a cold January day",
         "relatedToolSlug": "best-month-to-visit-berlin"
+      },
+      {
+        "title": "Potsdam in Winter: Which Palaces Are Open and Which Close",
+        "slug": "potsdam-in-winter",
+        "path": "/post/potsdam-in-winter",
+        "url": "https://www.berlinwalk.com/post/potsdam-in-winter",
+        "excerpt": "From 1 November most Potsdam palaces shorten their hours and many close until spring. Which ones stay open on which days, why a Monday from January leaves every palace door shut, and a board that shows the palaces open on your date.",
+        "category": "Tourist Tips",
+        "categorySlug": "tourist-tips",
+        "topic": "when-to-visit",
+        "topicLabel": "Month-by-Month Berlin",
+        "readTime": "7 min read",
+        "publishedDate": "2026-10-09T08:44:33.203Z",
+        "image": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
+        "thumb": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
+        "alt": "The vineyard terraces of Sanssouci Palace covered in snow, with the yellow palace and its green dome at the top and small conical yews in the white lawn below",
+        "relatedToolSlug": "potsdam-winter-palace-board"
       },
       {
         "title": "Berlin Public Transport for Tourists: Tickets, Zones, Prices and Validation",
