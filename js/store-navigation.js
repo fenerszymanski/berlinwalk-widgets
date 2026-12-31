@@ -177,9 +177,9 @@ export const STORE_MENU_DESIGN2 = Object.freeze([
     {label:'Digital gifts & vouchers',de:'Digitale Geschenke & Gutscheine',href:STORE_GIFT_GUIDE.href+'#xg-email',hrefDe:STORE_GIFT_GUIDE.hrefDe+'#xg-email'}
   ]},
   {id:'digital',label:'Digital',de:'Digital',noteDe:'Touren und Guides auf Englisch',href:STORE_SHOPS.digital,items:[
+    {label:'Books & Guides',de:'Bücher & Ratgeber',href:storeHref('guides')},
     {label:'Audio walks',de:'Audiotouren',href:storeHref('audio')},
     {label:'Trip Planner',de:'Reiseplaner (Englisch)',href:'https://walkofberlin.com/berlin-trip-planner'},
-    {label:'Guides & photo missions',de:'Guides & Foto-Missionen',href:storeHref('guides')},
     {label:'Virtual tours & Night In',de:'Virtuelle Touren & Night In',href:storeHref('guides')+'&view=virtual'},
     {label:'Print at home',de:'Zum Selbstdrucken',href:STORE_SHOPS.digital+'?collection=all'}
   ]}

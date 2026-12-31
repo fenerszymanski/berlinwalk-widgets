@@ -55,6 +55,7 @@ const TEXT={
   seoTitle:'Berlin Guides, Audio Walks and Printables | Walk of Berlin',
   seoText:'Berlin posters to print at home, self-guided audio walks in English, virtual tours, guides and a free trip planner. All digital, nothing is shipped.',
   lead:'Listen on the street, look around from home or print a poster tonight. No shipping.',
+  bookFormat:'My book · English PDF',bookPreview:'Look inside',
   heroSub:'Two walks, 14 chapters, in English',heroAlt:'The ruin of Anhalter Bahnhof: a brick front with round openings',
   play:'Play a sample',pause:'Pause the sample',playing:'Sample: ',player:'Sample player',upTwo:'Hear walk 1 in the player at the top',up:'Hear the sample at the top',failed:'The sample did not load. Try it on the walk’s page.',close:'Stop the sample',
   apps:'Three ways into this shop',listen:'Listen',listenSub:(n,p)=>p?n+' walks, or a trio for '+p:n+' walks',explore:'Explore',exploreSub:'3D tours and guides',print:'Print',printSub:p=>'Poster files from '+p,
@@ -91,6 +92,7 @@ const TEXT={
   seoTitle:'Berlin-Guides, Audiotouren und Druckdateien | Walk of Berlin',
   seoText:'Berlin-Poster zum Selbstdrucken, Audiotouren auf Englisch, virtuelle Touren, Guides und ein kostenloser Reiseplaner. Alles digital, kein Versand.',
   lead:'Hör unterwegs eine Tour, schau dich zu Hause um oder druck heute Abend ein Poster. Ohne Versand.',
+  bookFormat:'Mein Buch · PDF auf Englisch',bookPreview:'Blick ins Buch',
   heroSub:'Zwei Touren, 14 Kapitel, auf Englisch',heroAlt:'Die Ruine des Anhalter Bahnhofs: eine Backsteinfront mit runden Öffnungen',
   play:'Hörprobe abspielen',pause:'Hörprobe anhalten',playing:'Hörprobe: ',player:'Hörprobe',upTwo:'Tour 1 oben im Player anhören',up:'Hörprobe oben anhören',failed:'Die Hörprobe hat nicht geladen. Probier es auf der Seite der Tour.',close:'Hörprobe beenden',
   apps:'Drei Wege durch diesen Shop',listen:'Hören',listenSub:(n,p)=>p?n+' Touren, Trio für '+p:n+' Touren',explore:'Ansehen',exploreSub:'3D-Touren und Guides',print:'Drucken',printSub:p=>'Posterdateien ab '+p,
@@ -249,6 +251,14 @@ function player(k,walk,from,extra=''){
 }
 const art=(k,file,size=96)=>k.photo(DIR+file,{w:size,h:size,cls:'dg-art'});
 
+function featureBook(k,s){
+ const p=s.guides.find(item=>item.id===BOOK_ID);
+ if(!p)return '';
+ return `<a class="dg-book-feature" href="${k.url(p)}" data-sh-go="book">
+${k.photo(DIR+'book-berlin-now-261231.webp',{w:240,h:360,eager:true})}
+<span><small>${k.esc(k.t.bookFormat)}</small><b lang="en">${k.name(p)}</b>
+<span class="dg-book-action">${k.price(p)}<strong>${k.esc(k.t.bookPreview)}${svg(ICON.go,15)}</strong></span></span></a>`;
+}
 function hero(k,s){
  const t=k.t,p=s.hero,walk=p&&WALKS[p.id];
  const card=walk?`<div class="dg-card dg-now" id="sh-sample">
@@ -258,7 +268,7 @@ function hero(k,s){
 ${player(k,walk,'hero',' dg-big')}</div></div>`:'';
  const apps=[['listen',t.listen,s.walks.length?t.listenSub(s.walks.length,s.trio&&s.parts.length===TRIO_PARTS.length?k.lowest([s.trio]):''):'',ICON.listen,s.walks.length],['explore',t.explore,t.exploreSub,ICON.explore,s.virtual.length+s.guides.length+s.missions.length],['print',t.print,s.singles.length?t.printSub(k.lowest(s.singles)):'',ICON.print,s.singles.length]].filter(a=>a[4]);
  return `<header class="sh-hero dg-hero"><div class="wrap">
-<div class="dg-intro">${k.crumbs()}${k.h1()}<p class="sh-lead">${k.esc(t.lead)}</p></div>
+<div class="dg-intro">${k.crumbs()}${k.h1()}<p class="sh-lead">${k.esc(t.lead)}</p>${featureBook(k,s)}</div>
 ${card}
 <nav class="dg-apps" aria-label="${k.esc(t.apps)}">${apps.map(([id,name,sub,icon])=>`<a class="dg-app dg-app-${id}" href="#${id}" data-sh-jump="${id}"><i>${svg(icon,28)}</i><span><b>${k.esc(name)}</b><small>${k.esc(sub)}</small></span></a>`).join('')}</nav>
 </div></header>`;
@@ -378,6 +388,15 @@ const CSS=`
 .sh-digital .dg-hero .sh-h1{margin-top:8px;font-size:clamp(28px,8.3vw,34px);line-height:1.06}
 .sh-digital .dg-hero .sh-h1 em{display:block;width:max-content;max-width:100%;color:var(--accent)}
 .sh-digital .dg-hero .sh-lead{margin-top:8px;font-size:15.5px;line-height:21px}
+.sh-digital .dg-book-feature{display:flex;align-items:center;gap:14px;max-width:480px;margin-top:14px;padding:12px 16px;border-radius:18px;background:#fff9e6;color:var(--night);text-decoration:none;box-shadow:0 2px 6px #0f1d4212}
+.dg-book-feature img{flex:none;width:62px;height:auto;box-shadow:0 2px 3px #0f1d4240,0 6px 12px #0f1d421a}
+.dg-book-feature small{display:block;font:600 13px/1.3 'Space Grotesk','Space Grotesk Fallback',sans-serif;color:#475044}
+.dg-book-feature b{display:block;margin:4px 0 7px;font:400 clamp(22px,6vw,27px)/1.07 var(--head);text-wrap:balance}
+.dg-book-action,.dg-book-action strong{display:flex;align-items:center;font-size:15px;line-height:20px;font-weight:700}
+.dg-book-action{gap:4px 16px;flex-wrap:wrap}.dg-book-action strong{color:var(--accent);gap:3px}
+.dg-book-feature:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1000px){.sh-digital .dg-book-feature{margin-top:20px;gap:20px;padding:14px 20px}.dg-book-feature img{width:76px}.dg-book-feature b{font-size:29px}}
+@media(max-width:359px){.sh-digital .dg-book-feature{padding:10px;gap:10px}.dg-book-feature img{width:50px}.dg-book-action{column-gap:9px}}
 .dg-now{display:flex;flex-direction:column;flex:1 0 auto;margin-top:12px;overflow:hidden}
 .dg-shot{position:relative;flex:1 0 126px;background:#9fc4ea}.dg-shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .sh-digital .dg-cap{position:absolute;left:0;right:0;bottom:0;margin:0;max-height:100%;overflow:hidden;padding:20px 14px 8px;background:linear-gradient(rgba(10,20,48,0),rgba(10,20,48,.82) 20px,rgba(10,20,48,.9));color:#fff;font-weight:500;font-size:14.5px;line-height:19px;text-align:center;text-wrap:balance}
@@ -477,13 +496,26 @@ const CSS=`
 .sh-digital .dg-bar button:focus-visible{outline-color:#fff}
 .sh-digital .sh-faq{background:#fff}
 @media(max-width:374px){.sh-digital .dg-hero .sh-lead{font-size:14.5px;line-height:20px}.dg-shot{flex-basis:96px}.sh-digital .dg-cap{font-size:13px;line-height:17px;padding:16px 10px 6px}.sh-digital .dg-title{font-size:16px}.sh-digital .dg-app{gap:6px;padding:8px 4px}.sh-digital .dg-app i{width:28px;height:28px}.dg-app b{font-size:14.5px}}
+@media(max-width:740px) and (max-height:720px){
+.sh-digital .dg-hero>.wrap{padding-top:8px}
+.sh-digital .dg-hero .sh-h1{margin-top:5px;font-size:clamp(26px,7.6vw,32px)}
+.sh-digital .dg-hero .sh-lead{margin-top:6px;font-size:14px;line-height:19px}
+.sh-digital .dg-book-feature{margin-top:10px;padding:10px 12px;gap:12px}.dg-book-feature img{width:54px}
+.dg-book-feature b{font-size:21px}.dg-shot{flex-basis:100px}
+}
 @media(prefers-reduced-motion:reduce){.sh-digital .dg-play{transition:none}}
 @media(min-width:741px){
 .sh-digital .dg-hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(440px,40%));grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px);align-items:start;padding-top:30px;padding-bottom:76px}
 .sh-digital .dg-intro{grid-column:1;padding-top:8px}.sh-digital .dg-hero .sh-h1{margin-top:28px;font-size:clamp(38px,5vw,72px);line-height:1.04}.sh-digital .dg-hero .sh-lead{margin-top:18px;font-size:19px;line-height:29px}
 .dg-now{grid-column:2;grid-row:1/span 2;align-self:stretch;min-height:470px;margin-top:0;border:7px solid #0c1630;border-radius:40px;box-shadow:0 2px 3px rgba(20,50,110,.24),0 14px 36px rgba(12,30,80,.2)}
 .dg-shot{flex-basis:230px}.sh-digital .dg-cap{font-size:18px;line-height:26px;padding:32px 26px 14px}.dg-now-body{padding:18px 18px 24px}.sh-digital .dg-title{font-size:19px;line-height:25px}.sh-digital .dg-sub{margin-top:6px;font-size:15px;line-height:21px}.dg-now .dg-player{margin-top:18px}
-.dg-apps{grid-column:1;grid-row:2;align-self:end;margin-top:34px;padding-top:0;gap:14px}.sh-digital .dg-app{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:18px 18px 16px;border-radius:22px;gap:12px}.sh-digital .dg-app:hover{transform:translateY(-3px)}.sh-digital .dg-app i{width:56px;height:56px;border-radius:15px}.dg-app i svg{width:28px;height:28px}.dg-app b{font-size:19px;line-height:25px}.dg-app small{display:block;font-size:15px;line-height:20px}
+.dg-apps{grid-column:1;grid-row:2;align-self:end;margin-top:20px;padding-top:0;gap:14px}.sh-digital .dg-app{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:18px 18px 16px;border-radius:22px;gap:12px}.sh-digital .dg-app:hover{transform:translateY(-3px)}.sh-digital .dg-app i{width:56px;height:56px;border-radius:15px}.dg-app i svg{width:28px;height:28px}.dg-app b{font-size:19px;line-height:25px}.dg-app small{display:block;font-size:15px;line-height:20px}
+@media(max-height:820px){
+.sh-digital .dg-hero>.wrap{padding-top:18px;padding-bottom:58px}.sh-digital .dg-intro{padding-top:0}
+.sh-digital .dg-hero .sh-h1{margin-top:14px;font-size:clamp(36px,4.35vw,56px)}
+.sh-digital .dg-hero .sh-lead{font-size:17px;line-height:24px;margin-top:12px}
+.sh-digital .dg-book-feature{margin-top:14px;padding-block:12px}.dg-book-feature img{width:64px}
+}
 .sh-digital .dg-sheet{padding-top:70px;border-radius:40px 40px 0 0;scroll-margin-top:50px}.sh-digital .dg-now{scroll-margin-top:80px}
 .sh-digital .dg-walks{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px;align-items:start}
 .dg-walk{display:flex;flex-direction:column;padding:24px 24px 10px}.sh-digital .dg-walk .dg-routes{margin-block:auto;padding-block:18px}.dg-walk .dg-player,.sh-digital .dg-walk .dg-up{margin-top:auto}.sh-digital .dg-art{width:96px;height:96px}.sh-digital .dg-head h3{font-size:22px}

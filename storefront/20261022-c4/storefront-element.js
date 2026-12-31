@@ -89,7 +89,7 @@
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
     if (['street-configurator.js','storefront.css'].includes(value)) return new URL(value+'?v=ys2-261231',base).href;
-    if(value==='design2.js')return new URL(value+'?v=tours-261231',base).href;   // 31 Dec 2026: new recordings of the Hidden Berlin and Nazi-era walks, new lengths on the digital shop
+    if(['design2.js','data/de-store.json'].includes(value))return new URL(value+'?v=books-261231',base).href;   // 31 Dec 2026: book feature and bilingual menu
     // 31 Dec 2026: three digital reel posters (data rows, German texts, theme lists). The first match wins.
     if(['design2.js','design2-catalog.js','listing-filters.js','data/presentation.json','data/native-bindings.json','data/de-store.json','data/sized-media.json'].includes(value))return new URL(value+'?v=duckfl-261231-v1',base).href;
     if(value==='design2.js')return new URL(value+'?v=novis3012',base).href;   // 30 Dec 2026: no "Product visualisation" line under the pictures
@@ -1485,7 +1485,7 @@
     const slug=location.pathname.match(/^\/(?:de\/)?category\/([a-z0-9-]+)\/?$/)?.[1],shop={'berlin-posters':'posters','berlin-poster':'posters','personalised-berlin-prints':'personal','berlin-clothing':'clothing','berlin-souvenirs':'souvenirs','digital-downloads':'digital'}[slug];
     const search=slug==='all-products'?location.search.replace(/([?&])tab=all(?=&|$)/,'$1'):location.search;   // the store's own "Store" links carry ?tab=all
     const page=slug==='all-products'&&!/[?&](?:department|bahnliebe|newhome|sets)=/.test(search)?'home':shop;
-    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-digital.js'?'?v=tours-261231':file==='shop-home.js'?'?v=book-261229':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
+    return page&&!/[?&](?:tab|collection|q|format|view)=/.test(search)?page==='personal'?['shop-'+page+'.js?v=s3d-261227']:['shop-kit.js','shop-'+page+'.js'].map(file=>file+(file==='shop-digital.js'?'?v=books-261231':file==='shop-home.js'?'?v=book-261229':file==='shop-souvenirs.js'?'?v=btd-261227-v1':'?v=home-20261227-v1')):[];
   })();
   // The November discounts and their price override have ended. Keep the live catalog and its prices.
   const novemberOver=Date.now()>=Date.parse('2026-12-02T00:00:00+01:00');
@@ -1493,7 +1493,7 @@
     && new URLSearchParams(location.search).get('lang')!=='de' && !new URLSearchParams(location.search).get('q');
   // 19 Dec 2026 (first-visit weight): English product and cart pages skip the German word list too; design2.js holds the same englishPage test (tests/first-visit-weight-20261219.test.mjs).
   const englishPage=typeof location!=='undefined'&&/^\/(?:product-page\/|cart-page(?:\/|$))/.test(location.pathname)&&new URLSearchParams(location.search).get('lang')!=='de'&&!new URLSearchParams(location.search).get('q')&&!(/^\/cart-page/.test(location.pathname)&&(()=>{try{return /"lang":"de"/.test(sessionStorage.getItem('bwYsLastChoice')||'')}catch(e){return true}})());
-  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=duckfl-261231-v1','data/explore-images.json?v=book-261229'];
+  const EARLY_DATA = ['data/listing-order.json?v=zoom-sort-20261117-v1','data/recommendations.json?v=tree-shelves-20261204-v1','data/de-store.json?v=books-261231','data/explore-images.json?v=book-261229'];
   try {
     for (const spec of [...EARLY_SHARED_MODULES, ...(design2Enabled ? [...EARLY_MODULES,...EARLY_SHOP] : [])]) {const link = document.createElement('link'); link.rel = 'modulepreload'; link.href = new URL(spec, base).href; document.head.append(link);}
     if (design2Enabled) {const early = globalThis.__bwStoreEarly = globalThis.__bwStoreEarly || {}; for (const spec of EARLY_DATA) {if((englishListing||englishPage)&&spec.startsWith('data/de-store.json'))continue;const href = new URL(spec, base).href; if (!early[href]) {early[href] = fetch(href,{signal:AbortSignal.timeout(30000)}); early[href].catch(() => {});
@@ -1627,7 +1627,7 @@
     importStoreModule(asset('catalog-layer.js')), importStoreModule(asset('editorial-helpers.js')), importStoreModule(asset('street-configurator.js')),
     ...['data/categories.json','data/presentation.json','data/native-bindings.json','data/external-products.json'].map(path => readStoreJson(path==='data/presentation.json'?asset('data/presentation.json'):asset(path),path==='data/presentation.json'?{cache:'no-cache'}:undefined,takeEarly(startupHref(path)))),
     importStoreModule(asset('funnel.js'),2).then(m=>{importStoreModule(asset('campaign-session.js'),2).catch(()=>{});return m;}).catch(() => null),   // measurement must never block the shop
-    importStoreModule(new URL('../../js/store-navigation.js?v=shops-20261226-v1',base).href),
+    importStoreModule(new URL('../../js/store-navigation.js?v=books-261231',base).href),
     importStoreModule(asset('gift.js'),2).catch(()=>null),
     importStoreModule(asset('gift-week.js')),
     importStoreModule(asset('black-friday.js')),

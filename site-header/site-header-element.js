@@ -283,6 +283,11 @@ const BW_HEADER_STORE_DESIGN2_EN = [
     "href": "https://www.walkofberlin.com/category/digital-downloads",
     "items": [
       {
+        "label": "Books & Guides",
+        "de": "Bücher & Ratgeber",
+        "href": "https://www.walkofberlin.com/category/all-products?tab=guides"
+      },
+      {
         "label": "Audio walks",
         "de": "Audiotouren",
         "href": "https://www.walkofberlin.com/category/all-products?tab=audio"
@@ -291,11 +296,6 @@ const BW_HEADER_STORE_DESIGN2_EN = [
         "label": "Trip Planner",
         "de": "Reiseplaner (Englisch)",
         "href": "https://www.walkofberlin.com/berlin-trip-planner"
-      },
-      {
-        "label": "Guides & photo missions",
-        "de": "Guides & Foto-Missionen",
-        "href": "https://www.walkofberlin.com/category/all-products?tab=guides"
       },
       {
         "label": "Virtual tours & Night In",
@@ -483,6 +483,11 @@ const BW_HEADER_STORE_DESIGN2_DE = [
     "href": "https://www.walkofberlin.com/de/category/digital-downloads",
     "items": [
       {
+        "label": "Bücher & Ratgeber",
+        "de": "Bücher & Ratgeber",
+        "href": "https://www.walkofberlin.com/de/category/all-products?tab=guides"
+      },
+      {
         "label": "Audiotouren",
         "de": "Audiotouren",
         "href": "https://www.walkofberlin.com/de/category/all-products?tab=audio"
@@ -491,11 +496,6 @@ const BW_HEADER_STORE_DESIGN2_DE = [
         "label": "Reiseplaner (Englisch)",
         "de": "Reiseplaner (Englisch)",
         "href": "https://www.walkofberlin.com/de/berlin-trip-planner"
-      },
-      {
-        "label": "Guides & Foto-Missionen",
-        "de": "Guides & Foto-Missionen",
-        "href": "https://www.walkofberlin.com/de/category/all-products?tab=guides"
       },
       {
         "label": "Virtuelle Touren & Night In",

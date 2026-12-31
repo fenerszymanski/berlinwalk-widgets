@@ -13,6 +13,12 @@
     "printFrom": 29.9,
     "treeFrom": 79.9
   },
+  "book": {
+    "title": "Berlin, Now That You Live Here",
+    "href": "https://www.walkofberlin.com/products/berlin-now-that-you-live-here",
+    "price": 12.9,
+    "img": "assets/book-berlin-now-261231.webp"
+  },
   "reels": [
     {
       "title": "Why is a Berlin district called Wedding?",
@@ -148,8 +154,8 @@
       "img": "assets/door-audio-walks.webp"
     },
     {
-      "name": "Guides",
-      "line": "Trip plans, a virtual tour and a night in",
+      "name": "Books & Guides",
+      "line": "My book on living in Berlin, trip plans and more",
       "href": "https://www.walkofberlin.com/category/all-products?tab=guides",
       "img": "assets/door-guides.webp"
     }

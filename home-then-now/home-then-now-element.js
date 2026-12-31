@@ -22,6 +22,12 @@
       "printFrom": 29.9,
       "treeFrom": 79.9
     },
+    "book": {
+      "title": "Berlin, Now That You Live Here",
+      "href": "https://www.walkofberlin.com/products/berlin-now-that-you-live-here",
+      "price": 12.9,
+      "img": "assets/book-berlin-now-261231.webp"
+    },
     "reels": [
       {
         "title": "Why is a Berlin district called Wedding?",
@@ -157,8 +163,8 @@
         "img": "assets/door-audio-walks.webp"
       },
       {
-        "name": "Guides",
-        "line": "Trip plans, a virtual tour and a night in",
+        "name": "Books & Guides",
+        "line": "My book on living in Berlin, trip plans and more",
         "href": "https://www.walkofberlin.com/category/all-products?tab=guides",
         "img": "assets/door-guides.webp"
       }
@@ -1064,6 +1070,31 @@
         </article>`;
   }
 
+  // A fixed link outside the rotating slides. The book and its sample pages are in English.
+  function bwhBook(d) {
+    const book = d.book;
+    if (!book) return '';
+    const de = bwhGerman();
+    const intro = de
+      ? 'Vergleiche die Einzugskosten, bereite dich auf die Anmeldung vor und such dir einen von 16 Spaziergängen mit Karte aus.'
+      : 'Compare move-in costs, prepare for your Anmeldung and choose from 16 mapped walks around Berlin.';
+    return `
+    <section class="bwh-band bwh-book" id="bwh-book" aria-labelledby="bwh-book-title" lang="${de ? 'de' : 'en'}">
+      <a class="bwh-book__link" href="${bwhEsc(bwhHref(book.href))}" data-bwh-section="book" data-bwh-item="berlin-now-that-you-live-here">
+        <img src="${bwhEsc(bwhSrc(book.img))}" width="416" height="624" loading="lazy" decoding="async" alt="">
+        <div class="bwh-book__copy">
+          <span class="bwh-eyebrow">${de ? 'MEIN BUCH · PDF AUF ENGLISCH' : 'MY BOOK · ENGLISH PDF'}</span>
+          <h2 id="bwh-book-title" lang="en">${bwhEsc(book.title)}</h2>
+          <p>${bwhEsc(intro)}</p>
+        </div>
+        <span class="bwh-book__action">
+          <span class="bwh-btn bwh-btn--green">${de ? 'Blick ins Buch' : 'Look inside'} ${bwhIcon('arrow')}</span>
+          <span>${de ? '240 Seiten' : '240 pages'} · ${bwhEsc(bwhMoney(book.price))}</span>
+        </span>
+      </a>
+    </section>`;
+  }
+
   function bwhReels(d) {
     return `
     <section class="bwh-band bwh-reels" id="bwh-reels" aria-labelledby="bwh-reels-title">
@@ -1301,7 +1332,7 @@
 
   function bwhMarkup(d) {
     const languageNote = bwhGerman() ? '<p class="bwh-language-note" lang="de">Weitere Beiträge auf dieser Seite sind auf Englisch.</p>' : '';
-    return [bwhGiftActive() ? bwhGiftHero(d) : bwhHero(d), languageNote, bwhReels(d), bwhWalk(d), bwhPosters(d), bwhShop(d), bwhLetter(), bwhStart(d),
+    return [bwhGiftActive() ? bwhGiftHero(d) : bwhHero(d), bwhBook(d), languageNote, bwhReels(d), bwhWalk(d), bwhPosters(d), bwhShop(d), bwhLetter(), bwhStart(d),
       '<dialog class="bwh-modal" aria-labelledby="bwh-modal-title"></dialog>' ].join('\n');
   }
 
@@ -1593,7 +1624,7 @@
           // The five shops of the store (26 Dec 2026), in the order of the store's own menu.
           ['Posters',DATA.postersAllHref], personalPrints, ['Clothing','/category/berlin-clothing'],
           ['Souvenirs','/category/berlin-souvenirs'], ['Digital','/category/digital-downloads'],
-          ['Gifts & vouchers','/category/berlin-gifts'], ['All products',DATA.storeHref]
+          ['Books & Guides','/category/all-products?tab=guides'], ['Gifts & vouchers','/category/berlin-gifts'], ['All products',DATA.storeHref]
         ],
         blog: [
           ['Start here','#bwh-start'], ['Tourist tips','/blog/categories/tourist-tips'], ['Living in Berlin','/blog/categories/living-in-berlin'],
