@@ -263,6 +263,12 @@
     }
 
     connectedCallback() {
+      if (this._booted) {
+        // Put back after a page rebuild: same question, same answers, sound on again.
+        if (this._screen === 'question') this._setAmbience(this._data.questions[this._questionIndex].ambience);
+        return;
+      }
+      this._booted = true;
       this._render();
       this._load();
     }

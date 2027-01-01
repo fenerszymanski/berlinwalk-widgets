@@ -5,7 +5,7 @@
   var BASE_URL = SCRIPT_URL && SCRIPT_URL.includes('/where-in-berlin-page/')
     ? SCRIPT_URL.replace(/where-in-berlin-page\/where-in-berlin-page-element\.js(?:\?.*)?$/, '')
     : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-  var BUILD = 'where-in-berlin-page-games-share-20270101';
+  var BUILD = 'where-in-berlin-page-keep-game-20270101';
   var BOOKING_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now?utm_source=game&utm_medium=where_in_berlin_page&utm_campaign=berlinwalk_games&utm_content=book_tour';
   var GAMES_URL = 'https://www.walkofberlin.com/games?utm_source=game&utm_medium=where_in_berlin_page&utm_campaign=berlinwalk_games&utm_content=all_games';
 
@@ -47,14 +47,19 @@
 
   class BWWhereInBerlinPageElement extends HTMLElement {
     connectedCallback() {
-      ensureFont();
-      this._render();
-      this._loadDependencies();
+      // Wix rebuilds the page after load and the host is put back: keep the running game.
+      if (!this._rendered) {
+        this._rendered = true;
+        ensureFont();
+        this._render();
+        this._loadDependencies();
+      }
       this._syncSoon();
     }
 
     disconnectedCallback() {
       if (this._resizeObserver) this._resizeObserver.disconnect();
+      this._resizeObserver = null;
       if (this._resizeHandler) window.removeEventListener('resize', this._resizeHandler);
     }
 
