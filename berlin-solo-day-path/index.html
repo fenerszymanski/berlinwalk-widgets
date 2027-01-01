@@ -320,6 +320,7 @@
         state = { area: null, stop: null, finish: null, step: 0 };
         renderStage();
         document.getElementById('choice-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.bwRevealToolSection) window.bwRevealToolSection(document.getElementById('choice-stage'));
       });
 
       var creditsToggle = document.getElementById('credits-toggle');

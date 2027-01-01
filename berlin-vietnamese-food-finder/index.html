@@ -231,12 +231,14 @@
       heading.focus({preventScroll:true});
     }
     out.scrollIntoView({block:'start',behavior:'instant'});
+    if (window.bwRevealToolSection) window.bwRevealToolSection(out);
     document.getElementById('vfAgain').addEventListener('click', function(){
       quiz.reset();
       clearResult();
       var first=quiz.querySelector('input:checked');
       if(first)first.focus({preventScroll:true});
       quiz.scrollIntoView({block:'start',behavior:'instant'});
+      if (window.bwRevealToolSection) window.bwRevealToolSection(quiz);
     });
   });
 })();

@@ -517,10 +517,12 @@
     document.getElementById('bw-ew-details').addEventListener('click',function () {
       resultEl.focus({preventScroll:true});
       resultEl.scrollIntoView({block:'start',behavior:'instant'});
+      if (window.bwRevealToolSection) window.bwRevealToolSection(resultEl);
     });
     document.getElementById('bw-ew-return').addEventListener('click',function () {
       menu.focus({preventScroll:true});
       menu.scrollIntoView({block:'center',behavior:'instant'});
+      if (window.bwRevealToolSection) window.bwRevealToolSection(menu, 'center');
     });
     loadLayers();
 

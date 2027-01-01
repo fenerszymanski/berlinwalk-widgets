@@ -374,6 +374,7 @@
     var title = document.getElementById('bntNightTitle');
     title.focus({preventScroll:true});
     title.scrollIntoView({block:'start'});
+    if (window.bwRevealToolSection) window.bwRevealToolSection(title);
   });
   select(0);
   function refreshBoard() {

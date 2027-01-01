@@ -770,6 +770,7 @@
     heading.setAttribute('tabindex', '-1');
     try { heading.focus({ preventScroll:true }); } catch(e) { heading.focus(); }
     heading.scrollIntoView({ block:'nearest', inline:'nearest', behavior:'auto' });
+    if (window.bwRevealToolSection) window.bwRevealToolSection(heading, 'nearest');
   }
   function showView(name){
     mode = name;
@@ -1028,7 +1029,11 @@
     ch.stageIndex += 1;
     emit('action', 'scenario_started', { stepIndex: ch.stageIndex });
     renderStage();
-    try{ document.getElementById('btmScenH').scrollIntoView({ block:'nearest' }); }catch(e){}
+    var nextStage = document.getElementById('btmScenH');
+    if (nextStage) {
+      nextStage.scrollIntoView({block:'nearest'});
+      if (window.bwRevealToolSection) window.bwRevealToolSection(nextStage, 'nearest');
+    }
   }
   function scoreTitle(correctCount){
     var n = SCENARIOS.length;

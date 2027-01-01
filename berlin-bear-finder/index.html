@@ -107,6 +107,7 @@
     markCurrent(b.key);
     h.focus({ preventScroll: true });
     res.scrollIntoView({ block: 'nearest' });
+    if (window.bwRevealToolSection) window.bwRevealToolSection(res, 'nearest');
   }
 
   function markCurrent(key) {

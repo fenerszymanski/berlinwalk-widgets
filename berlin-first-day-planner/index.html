@@ -2807,6 +2807,7 @@
     var target = root.querySelector(selector);
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start',behavior:'instant'});
+    if (window.bwRevealToolSection) window.bwRevealToolSection(target);
   }
   root.querySelector('.bw-form').addEventListener('submit', function (event) {
     event.preventDefault();

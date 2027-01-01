@@ -280,11 +280,13 @@
           finish.hidden = false;
           progress.forEach(function (item) { item.classList.add('is-done'); item.removeAttribute('aria-current'); });
           finish.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.bwRevealToolSection) window.bwRevealToolSection(finish);
           return;
         }
         state.index += 1;
         render();
         document.getElementById('prompt-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (window.bwRevealToolSection) window.bwRevealToolSection(document.getElementById('prompt-panel'), 'nearest');
       });
 
       document.getElementById('restart').addEventListener('click', function () {
@@ -295,6 +297,7 @@
         document.querySelector('.workbench').hidden = false;
         render();
         document.getElementById('chain-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.bwRevealToolSection) window.bwRevealToolSection(document.getElementById('chain-title'));
       });
       render();
     }());

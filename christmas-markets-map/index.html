@@ -672,6 +672,7 @@
             popup.tabIndex = -1;
             popup.focus({ preventScroll: true });
             mapEl.scrollIntoView({ block: 'center' });
+            if (window.bwRevealToolSection) window.bwRevealToolSection(mapEl, 'center');
           });
           row.append(show);
         }

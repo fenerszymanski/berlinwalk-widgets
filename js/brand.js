@@ -25,6 +25,31 @@
     if (params.get('resize') === 'none' || params.get('autoresize') === 'none') return;
   } catch (e) { /* old browser, proceed with resize reporting */ }
 
+  // WebKit can focus a result inside a tall cross-origin frame without
+  // bringing it into the outer viewport. Only explicit section links call
+  // this helper. The host needs geometry, never labels, URLs or field values.
+  if (window.name === 'bw-fast-tool' && params && params.get('surface') === 'tool-page') {
+    var revealTask = 0;
+    window.bwRevealToolSection = function (element, block) {
+      cancelAnimationFrame(revealTask);
+      revealTask = requestAnimationFrame(function () {
+        if (!element || !element.isConnected) return;
+        var box = element.getBoundingClientRect();
+        if (box.width < 1 || box.height < 1) return;
+        // A newly expanded result can briefly scroll the child document.
+        // Send its document position after the new height, in that order.
+        var position = Math.round(box.top + (window.pageYOffset || 0));
+        reportNow();
+        window.parent.postMessage({
+          type: 'bw-tool-reveal',
+          top: Math.max(0, position),
+          size: Math.ceil(box.height),
+          block: block || 'start'
+        }, 'https://www.walkofberlin.com');
+      });
+    };
+  }
+
   var lastReported = 0;
   var pending = false;
 

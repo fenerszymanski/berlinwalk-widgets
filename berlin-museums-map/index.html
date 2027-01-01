@@ -1091,6 +1091,7 @@
         layout();
         var marker = pins.get(id), select = mapPanel.querySelector('.bw-place-nav select');
         mapPanel.scrollIntoView({block:'nearest'});
+        if (window.bwRevealToolSection) window.bwRevealToolSection(mapPanel, 'nearest');
         if (select) select.value = String(L.stamp(marker));
         if (select && select.value) {
           select.dispatchEvent(new Event('change'));

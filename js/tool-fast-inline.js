@@ -49,6 +49,7 @@
     if (observer) observer.disconnect();
     if (resizeObserver) resizeObserver.disconnect();
     clearTimeout(shrinkTimer);
+    cancelAnimationFrame(revealTask);
     window.removeEventListener('message', receive);
     window.removeEventListener('resize', schedule);
     document.removeEventListener('scroll', schedule, true);
@@ -191,12 +192,44 @@
     }
     deferNative(); schedule();
   }
+  // A full-height tool has no inner scrollbar. Honour an explicit section
+  // request only from the active, visible tool. The target must be inside
+  // this frame, including after layout and any concurrent resize.
+  var revealTask = 0, priorHeight = 0, shrinkTime = -Infinity;
+  function revealSection(data) {
+    if (configuredUrl || document.activeElement !== frame || !document.hasFocus()) return;
+    if (!Number.isFinite(data.top) || data.top < 0 || data.top > 30000 ||
+        !Number.isFinite(data.size) || data.size < 1 || data.size > 30000 ||
+        !['start', 'nearest', 'center'].includes(data.block)) return;
+    cancelAnimationFrame(revealTask);
+    revealTask = requestAnimationFrame(function () {
+      if (stopped || !frame.isConnected || document.activeElement !== frame || !document.hasFocus()) return;
+      var box = frame.getBoundingClientRect();
+      // Resetting a quiz can remove the content that contained the focused
+      // button. Check the immediately preceding viewport in that one case.
+      var beforeReset = performance.now() - shrinkTime < 350 && box.top + priorHeight > 0;
+      if (box.width < 1 || box.top >= innerHeight || (box.bottom <= 0 && !beforeReset) ||
+          data.top >= box.height || innerHeight < 100) return;
+      var top = box.top + data.top;
+      var gap = Math.min(130, Math.round(innerHeight * 0.4));
+      var room = innerHeight - gap - 16;
+      var size = Math.min(data.size, room);
+      if (data.block === 'nearest' && top >= gap - 1 && top + size <= innerHeight - 15) return;
+      var target = gap + (data.block === 'center' ? Math.round((room - size) / 2) : 0);
+      if (Math.abs(top - target) > 2) window.scrollBy({top: Math.round(top - target), behavior: 'instant'});
+    });
+  }
   function receive(event) {
     if (!frame || !frame.isConnected || event.source !== frame.contentWindow || event.origin !== 'https://fenerszymanski.github.io') return;
     var d = event.data;
+    if (d && d.type === 'bw-tool-reveal') { revealSection(d); return; }
     if (!d || d.type !== 'bw-resize' || typeof d.height !== 'number' || !isFinite(d.height) || d.height <= 0 || d.height > 30000) return;
     var reported = Math.ceil(d.height);
     if (height === reported && portal.hasAttribute('data-bw-fast-ready-ms')) return;
+    if (reported < height && document.activeElement === frame) {
+      priorHeight = height;
+      shrinkTime = performance.now();
+    }
     height = reported;
     frame.style.height = height + 'px';
     portal.setAttribute('data-bw-fast-ready-ms', Math.round(performance.now()));
