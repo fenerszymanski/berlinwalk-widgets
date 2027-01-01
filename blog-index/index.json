@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T04:34:25.459Z",
+  "updatedAt": "2027-01-01T07:17:27.600Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
-  "totalPosts": 517,
-  "toolsTotal": 423,
+  "totalPosts": 518,
+  "toolsTotal": 0,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -1802,6 +1802,23 @@
   ],
   "latest": [
     {
+      "title": "The Reichstag Fire: Where It Happened, Episode 13",
+      "slug": "where-it-happened-reichstag-fire",
+      "path": "/post/where-it-happened-reichstag-fire",
+      "url": "https://www.berlinwalk.com/post/where-it-happened-reichstag-fire",
+      "excerpt": "Episode 13 of Where It Happened: the night of 27 February 1933, when the Reichstag burned and a young Dutchman, Marinus van der Lubbe, was arrested inside. The decree of the next day that suspended basic rights, the arrests, the Enabling Act voted in the Kroll Opera, the Leipzig trial, the verdict overturned decades later, and the question of who set the fire that historians still argue about.",
+      "category": "Where It Happened",
+      "categorySlug": "where-it-happened",
+      "topic": "free-budget",
+      "topicLabel": "Free & Budget",
+      "readTime": "13 min read",
+      "publishedDate": "2027-01-01T07:14:28.920Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_4e25c8bd2c2d46e7aa222e9faa05fa6c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-reichstag-fire-1933.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_4e25c8bd2c2d46e7aa222e9faa05fa6c~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-reichstag-fire-1933.jpg",
+      "alt": "Black and white photograph of the Reichstag building on fire on the night of 27 February 1933, with smoke and flames above the facade",
+      "relatedToolSlug": "berlin-free-things-to-do"
+    },
+    {
       "title": "Where to buy Berlin posters that not everyone has",
       "slug": "where-to-buy-berlin-posters",
       "path": "/post/where-to-buy-berlin-posters",
@@ -1987,23 +2004,6 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_7eed99c8c4e14d378bf10b6fc35f8b07~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-amo-strasse-sign-rename-day.jpg",
       "alt": "A street pole at the corner of Markgrafenstraße with the new white sign reading Anton-Wilhelm-Amo-Straße above the old sign, which is crossed out, and the dome of the French Cathedral on Gendarmenmarkt behind it.",
       "relatedToolSlug": "berlin-street-name-timeline"
-    },
-    {
-      "title": "S-Bahn Arches Berlin: Walking Under the Viaduct From Alexanderplatz to Hackescher Markt",
-      "slug": "s-bahn-arches-berlin",
-      "path": "/post/s-bahn-arches-berlin",
-      "url": "https://www.berlinwalk.com/post/s-bahn-arches-berlin",
-      "excerpt": "The brick S-Bahn arches from Alexanderplatz to Hackescher Markt sit on a filled-in moat. Why the line curves, what is in the arches and which side to walk.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "first-day",
-      "topicLabel": "First Day in Berlin",
-      "readTime": "5 min read",
-      "publishedDate": "2026-12-18T10:05:16.310Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_ba9b9e83062a4e8b8bf4e720455bd5cc~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-arches-beer-garden-hackescher-markt.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_ba9b9e83062a4e8b8bf4e720455bd5cc~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-arches-beer-garden-hackescher-markt.jpg",
-      "alt": "Cafe tables under striped umbrellas in front of the red brick arches of Hackescher Markt station, with the TV tower rising behind it under a blue sky.",
-      "relatedToolSlug": "stadtbahn-arch-walk"
     }
   ]
 }
