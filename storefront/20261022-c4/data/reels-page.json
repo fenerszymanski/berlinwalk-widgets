@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-31T17:09:09.000Z",
+ "updated": "2027-01-01T06:12:05.000Z",
  "reels": [
+  {
+   "id": "yellow-box-arrow",
+   "title": "Under many of the yellow boxes at Berlin crossings there's a small raised arrow for people who can't see the light.",
+   "date": "2027-01-01T06:12:05.000Z",
+   "credits": "yellow-box-arrow",
+   "products": [
+    "bu",
+    "hoodie-berliner-gehweg-sf500"
+   ],
+   "cover": "reels/yellow-box-arrow.webp"
+  },
   {
    "id": "berlin-same-street-names",
    "title": "Berlin has 11 streets called Waldstraße.",
@@ -127,18 +138,6 @@
     "pr-mehringplatz"
    ],
    "cover": "reels/berlin-damm-streets.webp"
-  },
-  {
-   "id": "building-decoder-09-hydrant-sign",
-   "title": "This small sign with an H hangs all over Berlin, and its numbers point to a hydrant hidden under your feet.",
-   "date": "2026-12-24T06:09:03.000Z",
-   "credits": "building-decoder-09-hydrant-sign",
-   "products": [
-    "hoodie-berliner-gehweg-sf500",
-    "pr-street-lights",
-    "berlin-street-sign"
-   ],
-   "cover": "reels/building-decoder-09-hydrant-sign.webp"
   }
  ]
 }
