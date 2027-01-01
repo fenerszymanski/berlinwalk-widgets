@@ -155,6 +155,11 @@ html[data-bw-ui] .bw-places .leaflet-marker-icon[data-bw-obstructed] {
   visibility:hidden !important;
   pointer-events:none !important;
 }
+/* Render the text and the close control at full opacity on the first frame.
+   The basemap keeps its normal pan and zoom animation. */
+html[data-bw-ui] .bw-places.leaflet-fade-anim .leaflet-popup {
+  transition: none;
+}
 html[data-bw-ui] .bw-places .leaflet-popup-content {
   max-width:var(--bw-place-limit,calc(100vw - 70px)) !important;
   max-height:var(--bw-place-h,230px);

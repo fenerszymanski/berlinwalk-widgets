@@ -55,7 +55,8 @@
         const result = marker.getPopup()?.getElement();
         if (result) {
           result.tabIndex = -1;
-          result.focus({preventScroll:true});
+          const scrollable = result.querySelector('.leaflet-popup-content[tabindex="0"]');
+          (scrollable || result).focus({preventScroll:true});
         } else {
           returnTo = null;
           if (isVisible(source)) source.focus({preventScroll:true});
@@ -119,6 +120,7 @@
         container.classList.add('bw-places');
         container.addEventListener('keydown', useMarker, true);
         map.on('popupopen', shown);
+        document.fonts?.ready.then(queueOverlay);
         map.on('popupclose', closed);
         map.on('moveend zoomend resize', queueOverlay);
         map.on('bwplaceschange', queue);
@@ -160,14 +162,26 @@
         if (element && marker) {
           element.setAttribute('role','region');
           element.setAttribute('aria-label',marker.options.title);
-          const content = element.querySelector('.leaflet-popup-content');
-          if (content && content.scrollHeight > content.clientHeight + 1) {
-            content.tabIndex = 0;
-            content.setAttribute('role','region');
-            content.setAttribute('aria-label','Place details');
-          }
+          syncContent(element);
         }
         queueOverlay();
+      }
+      function syncContent(element) {
+        const content = element?.querySelector('.leaflet-popup-content');
+        if (!content) return;
+        // A single extra pixel can trigger scrolling after the fonts finish loading.
+        // Recheck after a pan or resize and keep the tab order short on wide maps.
+        if (content.scrollHeight > content.clientHeight || content.scrollWidth > content.clientWidth) {
+          content.tabIndex = 0;
+          content.dataset.bwScroll = 'true';
+          content.setAttribute('role','region');
+          content.setAttribute('aria-label','Place details');
+        } else if (content.dataset.bwScroll) {
+          delete content.dataset.bwScroll;
+          content.removeAttribute('tabindex');
+          content.removeAttribute('role');
+          content.removeAttribute('aria-label');
+        }
       }
       function closed(event) {
         const wasInside = event.popup.getElement()?.contains(document.activeElement) ||
@@ -189,6 +203,7 @@
         if (destroyed) return;
         const popup = [...container.querySelectorAll('.leaflet-popup')]
           .find(node => node.style.opacity !== '0')?.querySelector('.leaflet-popup-content-wrapper');
+        syncContent(popup);
         const area = popup?.getBoundingClientRect();
         // Keep Tab out of the portion of the map now behind the open card.
         // Leave the selected place beneath the popup tip visible.
