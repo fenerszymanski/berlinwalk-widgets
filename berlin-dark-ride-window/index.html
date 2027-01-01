@@ -54,6 +54,9 @@
   .dw-foot { margin: 10px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .dw-foot a { color: var(--green); }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dw">
@@ -95,6 +98,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
@@ -352,8 +356,7 @@
   pmSel.addEventListener('change', render);
   window.addEventListener('resize', render);
 
-  fetch('data.json', { cache: 'default' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'default' })
     .then(function (json) { D = json; render(); })
     .catch(function () {
       read.appendChild(card(true, 'Sun data', 'The daylight table did not load. Reload the page and it should come back.'));

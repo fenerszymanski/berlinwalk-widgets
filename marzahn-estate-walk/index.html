@@ -50,6 +50,7 @@
     .mw-head h1 { font-size: 18.5px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="mw">
@@ -65,7 +66,7 @@
   </div>
   <div class="mw-body">
     <div class="mapbox">
-      <canvas id="map" width="640" height="470" style="aspect-ratio: 640 / 470" aria-label="Map of the chosen Marzahn walk"></canvas>
+      <canvas id="map" width="640" height="470" style="aspect-ratio: 640 / 470" aria-label="Map of the chosen Marzahn walk" data-bw-zoom="10"></canvas>
       <div class="legend"><span><i style="background:#1B5E20"></i>walked so far</span><span><i style="background:#c9d3c1"></i>still ahead</span><span><i style="background:#E63946"></i>you are here</span></div>
     </div>
     <div class="stop" aria-live="polite">
@@ -128,8 +129,9 @@
   var kx = Math.cos(52.54 * Math.PI / 180);
   var W = 640, H = 470;
   function size() {
-    var dpr = window.devicePixelRatio || 1, cw = canvas.clientWidth || 640;
-    W = cw; H = Math.round(cw * 470 / 640);
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), cw = canvas.clientWidth || 640;
+    W = cw; H = Math.max(204,Math.round(cw * 470 / 640));
+    canvas.style.height = H + 'px';
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -156,21 +158,44 @@
     ctx.beginPath(); pts.forEach(function (p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke();
     ctx.setLineDash([]); ctx.strokeStyle = '#1B5E20'; ctx.lineWidth = narrow ? 5 : 6;
     ctx.beginPath(); for (var i = 0; i <= currentStep; i++) { if (i === 0) ctx.moveTo(pts[i].x, pts[i].y); else ctx.lineTo(pts[i].x, pts[i].y); } ctx.stroke();
+    // Keep the walk and the scale at the projected positions. Put
+    // crowded stop numbers slightly aside, with a line to the actual stop.
+    var origins=pts;
+    pts=origins.map(function(p,i){
+      var x=p.x,y=p.y,at=0;
+      while(at<12 && origins.slice(0,i).some(function(a){return Math.hypot(x-a.mx,y-a.my)<2*rh+4;})){
+        at++;
+        var angle=at*Math.PI/3, offset=(1+Math.floor((at-1)/6))*(2*rh+4);
+        x=Math.max(rh+3,Math.min(W-rh-3,p.x+Math.cos(angle)*offset));
+        y=Math.max(rh+3,Math.min(H-rh-3,p.y+Math.sin(angle)*offset));
+      }
+      p.mx=x;p.my=y;
+      if(at) {ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(x,y);ctx.lineWidth=1;ctx.strokeStyle='#305635';ctx.stroke();}
+      return {x:x,y:y};
+    });
     window.__mwLabels = []; window.__mwMarks = pts; var boxes = pts.map(function (p) { return { x: p.x - rh - 2, y: p.y - rh - 2, w: 2 * rh + 4, h: 2 * rh + 4 }; });
     pts.forEach(function (p, i) {
       var here = i === currentStep, done = i < currentStep;
       ctx.beginPath(); ctx.arc(p.x, p.y, here ? rh : r, 0, Math.PI * 2);
-      ctx.fillStyle = here ? '#E63946' : (done ? '#1B5E20' : '#ffffff'); ctx.fill();
+      ctx.fillStyle = here ? '#ae2430' : (done ? '#1B5E20' : '#ffffff'); ctx.fill();
       ctx.lineWidth = 3; ctx.strokeStyle = here ? '#ffffff' : '#1B5E20'; ctx.stroke();
       ctx.fillStyle = (here || done) ? '#ffffff' : '#1B5E20'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '800 11px Montserrat, Arial, sans-serif'; ctx.fillText(String(i + 1), p.x, p.y + 0.5);
     });
+    boxes.push({x:W-40,y:0,w:40,h:24},{x:0,y:H-39,w:51,h:39});
+    if (W < 385) {
+      // The selected name has its own line on a small map.
+      ctx.fillStyle = '#ae2430'; ctx.font = '800 12px Montserrat, Arial, sans-serif';
+      ctx.textAlign = 'left';ctx.textBaseline = 'middle';
+      ctx.fillText((currentStep+1) + '. ' + STOPS[ids[currentStep]].name, 9, 15, Math.max(30,W-49));
+    }
     var order = [currentStep].concat(pts.map(function (_, i) { return i; }).filter(function (i) { return i !== currentStep; }));
     order.forEach(function (i) {
+      if (W < 385) return;
       if (narrow && i !== currentStep && i !== currentStep + 1) return;
       var p = pts[i], here = i === currentStep, label = STOPS[ids[i]].name;
       ctx.font = (here ? '800 ' : '600 ') + '12px Montserrat, Arial, sans-serif';
-      var tw = ctx.measureText(label).width + 8, th = 18, g = rh + 5;
+      var tw = Math.min(W-10,ctx.measureText(label).width + 8), th = 18, g = rh + 5;
       var cands = [];
       [1, 1.8, 2.8, 4].forEach(function (m) { var d = g * m; cands.push([p.x + d, p.y - th / 2], [p.x - d - tw, p.y - th / 2], [p.x - tw / 2, p.y - d - th], [p.x - tw / 2, p.y + d], [p.x + d * 0.7, p.y - d * 0.7 - th], [p.x - d * 0.7 - tw, p.y + d * 0.7], [p.x + d * 0.7, p.y + d * 0.7], [p.x - d * 0.7 - tw, p.y - d * 0.7 - th]); });
       var best = null;
@@ -184,7 +209,7 @@
       boxes.push(best); window.__mwLabels.push({ i: i, b: best });
       ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(best.x, best.y, best.w, best.h);
       ctx.fillStyle = here ? '#b3202c' : '#24301f'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, best.x + 4, best.y + th / 2 + 0.5);
+      ctx.fillText(label, best.x + 4, best.y + th / 2 + 0.5, Math.max(16,tw-8));
     });
     var bar = project(ALL[0]).scale / 111.32;
     ctx.fillStyle = '#24301f'; ctx.fillRect(16, H - 18, bar, 4);

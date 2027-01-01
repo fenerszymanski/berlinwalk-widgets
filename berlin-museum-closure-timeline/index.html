@@ -55,7 +55,7 @@
     background: var(--deep); color: #fff;
   }
   .mct-detail-top { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; }
-  .mct-cell .k { display: block; font-size: .63rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.7); }
+  .mct-cell .k { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.7); }
   .mct-cell .v { display: block; font-size: 1.02rem; font-weight: 700; line-height: 1.25; }
   .mct-cell .v.wide { font-size: .88rem; }
   .mct-detail .why { margin: 10px 0 0; font-size: .8rem; line-height: 1.55; color: rgba(255,255,255,.93); }
@@ -95,6 +95,9 @@
     .mct-detail-top { gap: 8px 14px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="mct">
@@ -129,6 +132,7 @@
   <p class="mct-foot" id="mct-foot"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -246,8 +250,7 @@
     pick(d.rows[0].id);
   }
 
-  fetch('data.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'no-store' })
     .then(boot)
     .catch(function () {
       detail.innerHTML = '<p class="why">The closure data could not be loaded. Please reload the page.</p>';

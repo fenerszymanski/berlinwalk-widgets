@@ -90,6 +90,7 @@
     .kms-stop{border:1px solid #A9C79A;padding:8px 5px;}
     .kms-stop:last-child{grid-column:1/-1;}
   }
+  html[data-bw-ui] body #cardClose {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
 
   <section class="kms-plan">
     <h2>How I would walk it</h2>
-    <p>Take the U5 to Strausberger Platz and walk east to Frankfurter Tor. That is the 1950s showpiece stretch, about 20 minutes without stops and 45 with them. Kino International and Café Moskau sit on the newer western half near U Schillingstraße, so see them first or last with a one-stop U5 hop. Full boulevard, Alexanderplatz to Frankfurter Tor, is 2.3 km. Read the full guide at <a href="https://www.berlinwalk.com/post/karl-marx-allee-berlin" target="_blank" rel="noopener">berlinwalk.com/post/karl-marx-allee-berlin</a>.</p>
+    <p>Take the U5 to Strausberger Platz and walk east to Frankfurter Tor. That is the 1950s showpiece stretch, about 20 minutes without stops and 45 with them. Kino International and Café Moskau sit on the newer western half near U Schillingstraße, so see them first or last with a one-stop U5 hop. Full boulevard, Alexanderplatz to Frankfurter Tor, is 2.3 km. Read the full guide at <a href="https://walkofberlin.com/post/karl-marx-allee-berlin" target="_blank" rel="noopener">walkofberlin.com/post/karl-marx-allee-berlin</a>.</p>
   </section>
 
   <div class="kms-foot">
@@ -154,35 +155,35 @@
 (function(){
   'use strict';
   var STOPS=[
-    {id:'kino',name:'Kino International',u:'U Schillingstraße',addr:'Karl-Marx-Allee 33',img:'img/kino-international.jpg',ar:'1280/775',
+    {id:'kino',name:'Kino International',u:'U Schillingstraße',addr:'Karl-Marx-Allee 33',img:'assets/compact/kino-international.webp',ar:'1280/775',
      alt:'Front of Kino International in Berlin, a 1960s cinema with a glass foyer floating above the entrance',
      pins:[
       {x:50,y:47,t:'The floating glass foyer',d:'The whole upper floor is one glass box pushed out over the entrance with no columns under the front edge. This was the GDR premiere cinema, opened in 1963, and it reopened in February 2026 after an 18 month renovation. Buy a ticket and you can stand inside the glass.',s:'Stand back on the plaza so the overhang reads as one floating slab.'},
       {x:22,y:30,t:'The gold lettering',d:'The KINO INTERNATIONAL letters are original 1960s aluminium type. The building was designed by Josef Kaiser as a showcase, so even the sign was treated as architecture, not advertising.',s:'Look up from the ticket doors, left of the film poster.'},
       {x:52,y:74,t:'The premiere doors',d:'On 9 November 1989 the cinema premiered Coming Out, the first GDR film with a gay lead. While the credits ran, the Berlin Wall was opening a few kilometres north. The audience walked out into a different city.',s:'The row of doors under the program boards.'}
      ]},
-    {id:'moskau',name:'Café Moskau',u:'U Schillingstraße',addr:'Karl-Marx-Allee 34',img:'img/cafe-moskau.jpg',ar:'1280/911',
+    {id:'moskau',name:'Café Moskau',u:'U Schillingstraße',addr:'Karl-Marx-Allee 34',img:'assets/compact/cafe-moskau.webp',ar:'1280/911',
      alt:'Café Moskau pavilion at night with its Sputnik model on a mast and glowing upper floor',
      pins:[
       {x:48,y:17,t:'A real Sputnik model',d:'The metal sphere on the mast is a Sputnik replica, a Soviet gift from the early 1960s. The pavilion opened in 1964 as the showcase restaurant for Soviet food and drink on the modern half of the boulevard.',s:'Visible from anywhere on the plaza, best against open sky.'},
       {x:56,y:44,t:'MOCKBA in two alphabets',d:'The roof carries the city name in both Latin and Cyrillic letters. Every nationality restaurant on this stretch advertised a friendly socialist capital. Moskau is the one that survived with its signage intact.',s:'Walk the Schillingstraße side to catch both spellings in one line.'},
       {x:50,y:80,t:'The mosaic, and a warning',d:'The band at the entrance is a glass mosaic of life in the Soviet republics. One practical note from me: this is a rented event venue today, not a public café, so do not plan your coffee break here. Café Sibylle further east is the working café.',s:'The mosaic wraps the entrance pillar at street level.'}
      ]},
-    {id:'strausberger',name:'Strausberger Platz',u:'U Strausberger Platz',addr:'Strausberger Platz',img:'img/strausberger-platz.jpg',ar:'1280/855',
+    {id:'strausberger',name:'Strausberger Platz',u:'U Strausberger Platz',addr:'Strausberger Platz',img:'assets/compact/strausberger-platz.webp',ar:'1280/855',
      alt:'Strausberger Platz fountain with sculpted copper panels, 1950s tower buildings and the TV Tower behind',
      pins:[
       {x:47,y:52,t:'The Floating Ring fountain',d:'The copper panels above the water are the Schwebender Ring by metal artist Fritz Kühn. The square itself is a huge oval roundabout, so the fountain island is calmer than anything around it.',s:'Cross to the fountain island for the full circle of jets.'},
       {x:14,y:40,t:'Henselmann tower houses',d:'The stepped corner towers framing the square are by Hermann Henselmann, the lead architect of the boulevard. They mark the gate between the 1950s stone half and the 1960s modern half of the Allee.',s:'Stand on the fountain island and turn once around.'},
       {x:66,y:34,t:'The TV Tower sightline',d:'Look west and the Fernsehturm lines up straight down the boulevard. The whole street was drawn as one axis pointing at the centre of the capital, and this is where the axis becomes obvious.',s:'Look west, down the middle of the Allee.'}
      ]},
-    {id:'portal',name:'Workers’ palace portal',u:'U Weberwiese',addr:'Karl-Marx-Allee 81',img:'img/portal-kma-81.jpg',ar:'1280/853',
+    {id:'portal',name:'Workers’ palace portal',u:'U Weberwiese',addr:'Karl-Marx-Allee 81',img:'assets/compact/portal-kma-81.webp',ar:'1280/853',
      alt:'Monumental columned portal of Karl-Marx-Allee 81 with ceramic tiled facade and a relief above the entrance',
      pins:[
       {x:50,y:16,t:'The 1952 building programme relief',d:'The plaque above the portal celebrates the Nationales Aufbauprogramm of 1952, the national rebuilding programme that raised these blocks. Ordinary flats were dressed like palaces because the street was propaganda you could live in.',s:'Step back to the lawn to read the relief over the cornice.'},
       {x:85,y:8,t:'Meissen ceramic tiles',d:'The facades are clad in ceramic tiles from Meissen, the porcelain town. In later GDR decades tiles kept dropping off, and the nets and renovations became a running Berlin joke. Look closely and you can spot replaced patches.',s:'Any facade stretch between Strausberger Platz and Frankfurter Tor.'},
       {x:32,y:52,t:'Columns for ordinary flats',d:'A full colonnade guards what is simply house number 81. Upstairs were normal apartments, awarded as prizes for model workers when the street opened. The 1953 uprising began on this street when the same workers had their quotas raised.',s:'Portal at Karl-Marx-Allee 81, two minutes from U Weberwiese.'}
      ]},
-    {id:'tor',name:'Frankfurter Tor',u:'U Frankfurter Tor',addr:'Frankfurter Tor',img:'img/frankfurter-tor.jpg',ar:'780/1280',
+    {id:'tor',name:'Frankfurter Tor',u:'U Frankfurter Tor',addr:'Frankfurter Tor',img:'assets/compact/frankfurter-tor.webp',ar:'780/1280',
      alt:'North tower of Frankfurter Tor with its green dome above a tiled 1950s residential block',
      pins:[
       {x:39,y:15,t:'Domes borrowed from Gendarmenmarkt',d:'Henselmann topped the twin towers with domes quoting the two cathedral towers on Gendarmenmarkt. East Berlin was claiming the Prussian skyline for itself, in a residential building with a supermarket downstairs.',s:'Best seen from the middle islands of the Allee, west of the towers.'},

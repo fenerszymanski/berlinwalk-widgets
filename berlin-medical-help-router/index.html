@@ -102,7 +102,7 @@
 
     .bw-grid {
       display: grid;
-      grid-template-columns: .9fr 1.1fr;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
       gap: 0;
       min-height: 620px;
     }
@@ -210,11 +210,12 @@
 
     .bw-ladder {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
       gap: 8px;
     }
 
     .bw-step {
+      overflow-wrap: anywhere;
       min-height: 96px;
       padding: 10px;
       border: 1px solid var(--bw-border);
@@ -435,11 +436,11 @@
         ['EHIC guidance', 'https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_en.htm']
       ],
       pharmacy: [
-        ['Berlin pharmacy guide', 'https://www.berlinwalk.com/post/pharmacy-in-berlin', true],
+        ['Berlin pharmacy guide', 'https://walkofberlin.com/post/pharmacy-in-berlin', true],
         ['Emergency services', 'https://www.berlin.de/en/tourism/travel-information/1748526-2862820-emergency-services-pharmacies.en.html']
       ],
       insurance: [
-        ['Lost property guide', 'https://www.berlinwalk.com/post/lost-property-berlin', true],
+        ['Lost property guide', 'https://walkofberlin.com/post/lost-property-berlin', true],
         ['EHIC guidance', 'https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_en.htm']
       ]
     };

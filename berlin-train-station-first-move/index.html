@@ -51,7 +51,7 @@
       min-height: 360px;
       background:
         linear-gradient(90deg, rgba(11, 53, 17, 0.86), rgba(11, 53, 17, 0.28)),
-        url("./assets/hero-hauptbahnhof.jpg") center / cover;
+        var(--bw-cover-0,url("./assets/hero-hauptbahnhof.jpg")) center / cover;
     }
 
     .hero-copy {
@@ -186,7 +186,7 @@
     .station-btn small,
     .need-btn small {
       color: #66715f;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       font-weight: 700;
     }
@@ -414,7 +414,7 @@
       font-weight: 650;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 960px) {
       .hero,
       .workspace,
       .result-top {
@@ -460,6 +460,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero-hauptbahnhof.webp")}}</style>
 </head>
 <body>
   <main class="station-tool" aria-labelledby="tool-title">

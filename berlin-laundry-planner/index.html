@@ -71,6 +71,7 @@
   }
   .blp-note { font-size: 13px; color: #666666; line-height: 1.5; padding: 8px 2px 2px; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="blp-wrap">
@@ -84,7 +85,7 @@
     <div class="blp-presets" id="blpPresets"></div>
   </div>
   <div class="blp-chart-card">
-    <canvas id="blpCanvas" width="720" height="400" role="img" aria-label="Cost in euros by load size for four Berlin laundry routes"></canvas>
+    <canvas id="blpCanvas" width="720" height="400" role="img" aria-label="Cost in euros by load size for four Berlin laundry routes" data-bw-zoom="5" data-bw-scaled></canvas>
     <div class="blp-legend">
       <span><i class="blp-key"></i>Eco-Express self-service</span>
       <span><i class="blp-key k2"></i>Freddy Leck self-service</span>
@@ -153,7 +154,7 @@
 
   var canvas = document.getElementById('blpCanvas');
   var ctx = canvas.getContext('2d');
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var DPR = Math.min(2, Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1));
   canvas.width = W * DPR; canvas.height = H * DPR;
   ctx.scale(DPR, DPR);
   var currentKg = 6;

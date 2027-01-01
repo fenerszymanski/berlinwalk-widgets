@@ -42,15 +42,15 @@
     .solo-intro h2 { margin: 0; color: var(--solo-green); font-size: 1.25rem; line-height: 1.2; }
     .solo-intro p { max-width: 610px; margin: 8px 0 0; color: var(--solo-muted); font-size: .82rem; line-height: 1.6; }
     .solo-facts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .solo-facts li { padding: 7px 9px; border: 1px solid #b8cdb2; color: var(--solo-green); font-size: .66rem; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
+    .solo-facts li { padding: 7px 9px; border: 1px solid #b8cdb2; color: var(--solo-green); font-size: 0.75rem; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
     .path-ribbon { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 24px 0 22px; }
     .path-ribbon::before { position: absolute; top: 20px; right: 10%; left: 10%; height: 3px; background: #c7d7bd; content: ''; }
     .path-node { position: relative; z-index: 1; min-width: 0; padding: 0 5px; text-align: center; }
     .path-dot { display: grid; place-items: center; width: 41px; height: 41px; margin: 0 auto 7px; border: 3px solid var(--solo-paper); border-radius: 50%; background: #d9e5d4; color: #61705f; box-shadow: 0 0 0 2px #b6cbb0; font-size: .78rem; font-weight: 900; }
     .path-node.complete .path-dot { background: var(--solo-yellow); color: var(--solo-green); box-shadow: 0 0 0 2px var(--solo-green); }
     .path-node.current .path-dot { background: var(--solo-green); color: #fff; box-shadow: 0 0 0 3px rgba(18, 61, 24, .15); }
-    .path-node strong { display: block; overflow: hidden; color: var(--solo-green); font-size: .72rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-    .path-node span { display: block; margin-top: 3px; overflow: hidden; color: var(--solo-muted); font-size: .63rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+    .path-node strong { display: block; overflow: hidden; color: var(--solo-green); font-size: 0.75rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+    .path-node span { display: block; margin-top: 3px; overflow: hidden; color: var(--solo-muted); font-size: 0.75rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
     .choice-stage { padding: 19px; border: 1px solid var(--solo-line); background: #f8fbf3; }
     .choice-stage h2 { margin: 0; color: var(--solo-green); font-family: Merriweather, Georgia, serif; font-size: 1.33rem; line-height: 1.2; }
     .choice-stage > p { max-width: 660px; margin: 8px 0 16px; color: var(--solo-muted); font-size: .82rem; line-height: 1.58; }
@@ -74,7 +74,7 @@
     .solo-cta:hover, .solo-cta:focus-visible { background: #f1d900; color: var(--solo-green) !important; outline: 3px solid var(--solo-green); outline-offset: 2px; }
     .solo-cta.secondary { border: 1px solid #9bb495; background: transparent; color: var(--solo-green) !important; }
     .solo-cta.secondary:hover, .solo-cta.secondary:focus-visible { background: #eef5e8; }
-    .solo-reset { margin-top: 15px; border: 0; background: transparent; color: var(--solo-green); cursor: pointer; font-size: .75rem; font-weight: 800; text-decoration: underline; }
+    .solo-reset { min-height:44px; padding:8px; max-width:100%; overflow-wrap:anywhere; margin-top: 8px; border: 0; background: transparent; color: var(--solo-green); cursor: pointer; font-size: .75rem; font-weight: 800; text-decoration: underline; }
     .solo-reset:focus-visible { outline: 3px solid var(--solo-green); outline-offset: 3px; }
     .solo-limit { margin-top: 21px; padding: 13px 15px; border: 1px dashed #a7bea0; background: #f3f8ed; color: #536052; font-size: .75rem; line-height: 1.55; }
     .solo-limit strong { color: var(--solo-green); }
@@ -98,8 +98,8 @@
       .solo-body { padding: 17px; }
       .path-ribbon { gap: 2px; }
       .path-ribbon::before { right: 9%; left: 9%; }
-      .path-node strong { font-size: .66rem; }
-      .path-node span { font-size: .58rem; }
+      .path-node strong { font-size: 0.75rem; }
+      .path-node span { font-size: 0.75rem; }
       .route-stops { grid-template-columns: minmax(0, 1fr); }
       .route-output { padding: 16px; }
       .solo-actions { flex-direction: column; }
@@ -107,11 +107,11 @@
     }
   </style>
 </head>
-<body>
+<body data-bw-focus-next="#choice-title, #route-title">
   <main id="bw-solo-day-path">
     <section class="solo-shell">
       <header class="solo-hero">
-        <img src="assets/alexanderplatz-night-tram.jpg" alt="Alexanderplatz at night with a moving tram and the TV Tower in Berlin">
+        <img src="assets/alexanderplatz-night-tram.jpg" srcset="assets/compact/alexanderplatz-night-tram.webp 880w, assets/alexanderplatz-night-tram.jpg 1600w" sizes="100vw" alt="Alexanderplatz at night with a moving tram and the TV Tower in Berlin">
         <div class="solo-hero-copy">
           <p class="solo-kicker">Berlin Solo Day Path</p>
           <h1 data-bw-heading>Choose one part of Berlin, then stay long enough to enjoy it.</h1>
@@ -148,7 +148,7 @@
           <ol class="route-stops" id="route-stops"></ol>
           <div class="route-note" id="route-note"></div>
           <div class="solo-actions">
-            <a class="solo-cta" id="route-primary" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">Check the BerlinWalk calendar</a>
+            <a class="solo-cta" id="route-primary" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">Check my walking tour dates</a>
             <a class="solo-cta secondary" href="https://www.bvg.de/en/connections" target="_blank" rel="noopener">Check the live BVG connection</a>
           </div>
           <button class="solo-reset" type="button" id="reset-path">Start a different day</button>
@@ -310,8 +310,8 @@
           routeStops.appendChild(li);
         });
         routeNote.innerHTML = '<strong>Before you move:</strong> check the <a href="https://www.bvg.de/en/connections" target="_blank" rel="noopener">live BVG connection</a> and the official page for any indoor or food stop. This plan does not promise hours, tickets or walking time.';
-        primary.textContent = state.area === 'centre' ? 'Check the BerlinWalk calendar' : 'Open the Berlin Trip Planner';
-        primary.href = state.area === 'centre' ? 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now' : 'https://www.berlinwalk.com/berlin-trip-planner';
+        primary.textContent = state.area === 'centre' ? 'Check my walking tour dates' : 'Open the Berlin Trip Planner';
+        primary.href = state.area === 'centre' ? 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now' : 'https://walkofberlin.com/berlin-trip-planner';
         stage.hidden = true;
         output.hidden = false;
       }

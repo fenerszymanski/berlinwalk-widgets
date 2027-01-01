@@ -64,6 +64,9 @@
 
   .rb-step[data-locked="true"] {opacity:1; background:#f0f3ee}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="rb">
@@ -91,7 +94,7 @@
   </div>
 
   <div class="rb-plot">
-    <canvas id="board" aria-label="The five routes into a Berlin specialist, drawn against the longest each is allowed to take"></canvas>
+    <canvas id="board" aria-label="The five routes into a Berlin specialist, drawn against the longest each is allowed to take" data-bw-zoom="9"></canvas>
     <div class="rb-key">
       <span><i style="background:#1B5E20"></i>Open to you</span>
       <span><i style="background:#FFE600;border:1px solid #1B5E20"></i>The route the board would take</span>
@@ -124,6 +127,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -216,7 +220,7 @@
 
   function paint(rows) {
     var cv = el('board');
-    var ratio = window.devicePixelRatio || 1;
+    var ratio = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var w = cv.clientWidth || 640;
     var h = cv.clientHeight || 268;
     cv.width = Math.round(w * ratio);
@@ -252,7 +256,7 @@
       c.stroke();
       c.fillStyle = '#5a665b';
       c.textAlign = t.d === 120 ? 'right' : (t.d === 0 ? 'left' : 'center');
-      c.fillText(t.label, x, h - padBottom + 15);
+      c.fillText(t.label, x, h - padBottom + (plotW < 345 ? (t.d === 0 || t.d === 35 ? 10 : 23) : 15));
     });
 
     rows.forEach(function (row, i) {
@@ -447,7 +451,7 @@
     redrawTimer = setTimeout(run, 120);
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     boot();
   });

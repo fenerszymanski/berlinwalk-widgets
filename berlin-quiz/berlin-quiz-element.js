@@ -6,17 +6,17 @@ const BW_QUIZ_QUESTIONS = [
     correct: 0, tag: '✈️ Airport',
     fact: 'The FEX departs every 15 min and reaches Hauptbahnhof in 23 minutes. A single ABC ticket is €5.20 from 1 January 2027 (€5.00 before).' },
   { q: 'What should you wear on a Berlin walking tour?',
-    options: ['Flip-flops in summer', 'High heels or dress shoes', "Doesn't matter — it's flat", 'Comfy shoes + layers'],
+    options: ['Flip-flops in summer', 'High heels or dress shoes', "It is flat, so any shoes will do", 'Comfy shoes + layers'],
     correct: 3, tag: '👟 Clothing',
     fact: 'My tour covers about 3 km over cobblestones. Layers work best: Berlin mornings are cool even in summer.' },
   { q: 'Can you drink the tap water in Berlin?',
-    options: ['Only if you boil it first', 'Yes — safe and high quality', 'No — buy bottled water', 'Only in hotels'],
+    options: ['Only if you boil it first', 'Yes, safe and high quality', 'No, buy bottled water', 'Only in hotels'],
     correct: 1, tag: '💧 Practical',
     fact: "Berlin's tap water meets strict EU standards. Bring a reusable bottle and save money!" },
   { q: 'Where does the Berlin TV Tower stand?',
     options: ['Brandenburg Gate', 'Checkpoint Charlie', 'Alexanderplatz', 'Potsdamer Platz'],
     correct: 2, tag: '📍 Stop 2',
-    fact: 'The 368m TV Tower was built in the 1960s — and accidentally reflects a cross when the sun hits it.' },
+    fact: 'The 368m TV Tower was built in the 1960s and accidentally reflects a cross when the sun hits it.' },
   { q: 'Tip etiquette in a Berlin restaurant?',
     options: ['Must tip at least 20%', 'Fixed €5 fee', 'Tips not expected', 'Round up or add 5-10%'],
     correct: 3, tag: '💶 Tipping',
@@ -24,7 +24,7 @@ const BW_QUIZ_QUESTIONS = [
   { q: 'What color is the Rotes Rathaus?',
     options: ['Red', 'Grey', 'White', 'Yellow'],
     correct: 0, tag: '📍 Stop 3',
-    fact: "'Rotes Rathaus' = 'Red City Hall' — named for its red bricks from the 1860s, not politics." },
+    fact: "The name Rotes Rathaus means Red City Hall. It comes from the red bricks used in the 1860s." },
   { q: 'Which ticket from the airport to Berlin center?',
     options: ['Special airport ticket', 'Zone A', 'Zone AB', 'Zone ABC'],
     correct: 3, tag: '🎫 Transport',
@@ -33,14 +33,14 @@ const BW_QUIZ_QUESTIONS = [
     options: ['Insel der Jugend', 'Rabbit Island', 'Scharfenberg Island', 'Museum Island'],
     correct: 3, tag: '📍 Stops 8–9',
     fact: 'Museum Island has five world-class museums, and my walking tour route passes four of them.' },
-  { q: 'Order water at a Berlin restaurant — what comes?',
+  { q: 'What do you get when you order water at a Berlin restaurant?',
     options: ['No water served', 'Free tap water', 'Flavored water', 'Sparkling (ask for still)'],
     correct: 3, tag: '🍽️ Restaurant',
     fact: "Restaurants serve sparkling by default. Still = 'stilles Wasser.' Tap = 'Leitungswasser.'" },
   { q: "Medieval painting inside St. Mary's Church?",
     options: ['Portrait of Luther', 'Creation of Adam', 'The Last Supper', 'Dance of Death (Totentanz)'],
     correct: 3, tag: '📍 Stop 4',
-    fact: "A 22-meter 'Dance of Death' fresco from 1484 — one of Europe's oldest. Entry is free!" },
+    fact: "The 22-meter Dance of Death fresco dates from 1484. Entry is free!" },
   { q: 'What to avoid at Alexanderplatz?',
     options: ['Looking for TV Tower', 'Eating at square restaurants', 'Using the U-Bahn', 'Photos of World Clock'],
     correct: 1, tag: '⚠️ Tourist Trap',
@@ -58,7 +58,7 @@ const BW_QUIZ_QUESTIONS = [
     correct: 1, tag: '📍 Stop 8',
     fact: "Kaiser Wilhelm II built Berliner Dom as a Protestant answer to St. Peter's Basilica." },
   { q: 'Can you pay by card everywhere in Berlin?',
-    options: ['Only Apple Pay', 'Need German bank card', 'Cash is king in many places', 'Yes — everywhere'],
+    options: ['Only Apple Pay', 'Need German bank card', 'Cash is king in many places', 'Yes, everywhere'],
     correct: 2, tag: '💳 Money',
     fact: 'Many cafés, shops & vendors are cash-only. Always carry euros!' }
 ];
@@ -124,7 +124,7 @@ class BWBerlinQuizElement extends HTMLElement {
       btn.className = 'bw-quiz-option';
       btn.innerHTML = '<span class="bw-quiz-option-icon">' + BW_QUIZ_LETTERS[i] + '</span><span class="bw-quiz-option-label"></span>';
       btn.querySelector('.bw-quiz-option-label').textContent = opt;
-      btn.addEventListener('click', () => this._pick(i));
+      btn.addEventListener('click', event => this._pick(i, event.detail === 0));
       options.appendChild(btn);
     });
 
@@ -132,7 +132,7 @@ class BWBerlinQuizElement extends HTMLElement {
     this._answered = false;
   }
 
-  _pick(idx) {
+  _pick(idx, keyboard) {
     if (this._answered) return;
     this._answered = true;
     const q = BW_QUIZ_QUESTIONS[this._currentQ];
@@ -140,6 +140,7 @@ class BWBerlinQuizElement extends HTMLElement {
     if (ok) this._score++;
 
     this.querySelectorAll('.bw-quiz-option').forEach((btn, i) => {
+      btn.disabled = true;
       btn.classList.add('bw-quiz-locked');
       if (i === q.correct) {
         btn.classList.add('bw-quiz-correct');
@@ -159,9 +160,11 @@ class BWBerlinQuizElement extends HTMLElement {
     this.querySelector('[data-bw-quiz-next]').textContent =
       this._currentQ < BW_QUIZ_QUESTIONS.length - 1 ? 'NEXT →' : 'SEE MY RESULT →';
     this.querySelector('[data-bw-quiz-after]').classList.add('bw-quiz-after-show');
+    if (keyboard) this.querySelector('.bw-quiz-fact-box').focus({preventScroll:true});
   }
 
   _nextQuestion() {
+    if (!this._answered) return;
     if (this._currentQ < BW_QUIZ_QUESTIONS.length - 1) {
       this._currentQ++;
       this._renderQuestion();
@@ -277,7 +280,7 @@ class BWBerlinQuizElement extends HTMLElement {
           border-radius: 24px;
           color: #FFE600;
           display: inline-block;
-          font-size: 11px;
+          font-size: 12px;
           font-weight: 700;
           letter-spacing: 2px;
           margin-bottom: 18px;
@@ -297,7 +300,7 @@ class BWBerlinQuizElement extends HTMLElement {
         }
 
         .bw-quiz-section .bw-quiz-start-desc {
-          color: rgba(255, 255, 255, 0.55);
+          color: #e4efdf;
           font-size: 15px;
           line-height: 1.65;
           margin: 0 auto 46px;
@@ -339,7 +342,7 @@ class BWBerlinQuizElement extends HTMLElement {
           border: 1px solid rgba(255, 255, 255, 0.06);
           border-radius: 6px;
           color: rgba(255, 255, 255, 0.32);
-          font-size: 10px;
+          font-size: 12px;
           font-weight: 600;
           line-height: 1.2;
           padding: 4px 9px;
@@ -430,14 +433,14 @@ class BWBerlinQuizElement extends HTMLElement {
           border-color: rgba(255, 255, 255, 0.18);
           transform: translateY(-1px);
         }
-        .bw-quiz-option.bw-quiz-locked { cursor: default; }
+        .bw-quiz-option.bw-quiz-locked { cursor: default; opacity:1; -webkit-text-fill-color:currentColor; }
         .bw-quiz-option.bw-quiz-hidden { display: none; }
 
         .bw-quiz-option-icon {
           align-items: center;
           background: rgba(255, 255, 255, 0.07);
           border-radius: 7px;
-          color: rgba(255, 255, 255, 0.45);
+          color: #e3eedb;
           display: flex;
           flex: 0 0 30px;
           font-size: 12px;
@@ -460,15 +463,15 @@ class BWBerlinQuizElement extends HTMLElement {
           border-color: #7CB342;
         }
         .bw-quiz-option.bw-quiz-correct .bw-quiz-option-icon {
-          background: #7CB342;
-          color: #FFFFFF;
+          background: #b6ec80;
+          color: #123d18;
         }
         .bw-quiz-option.bw-quiz-wrong {
           background: rgba(230, 57, 70, 0.12);
           border-color: #E63946;
         }
         .bw-quiz-option.bw-quiz-wrong .bw-quiz-option-icon {
-          background: #E63946;
+          background: #9b2634;
           color: #FFFFFF;
         }
 
@@ -482,7 +485,7 @@ class BWBerlinQuizElement extends HTMLElement {
         }
 
         .bw-quiz-fact-box {
-          background: rgba(255, 230, 0, 0.06);
+          background: #183f21;
           border: 1px solid rgba(255, 230, 0, 0.15);
           border-radius: 10px;
           margin-bottom: 12px;
@@ -495,8 +498,8 @@ class BWBerlinQuizElement extends HTMLElement {
           margin-bottom: 4px;
           text-transform: uppercase;
         }
-        .bw-quiz-fact-green { color: #7CB342; }
-        .bw-quiz-fact-red { color: #E63946; }
+        .bw-quiz-fact-green { color: #b6ec80; }
+        .bw-quiz-fact-red { color: #ffb9b9; }
         .bw-quiz-fact-text {
           color: rgba(255, 255, 255, 0.6);
           font-size: 12px;
@@ -558,7 +561,7 @@ class BWBerlinQuizElement extends HTMLElement {
           line-height: 1;
         }
         .bw-quiz-score-total {
-          color: rgba(255, 255, 255, 0.35);
+          color: #deedda;
           font-size: 10px;
           font-weight: 600;
         }
@@ -575,7 +578,7 @@ class BWBerlinQuizElement extends HTMLElement {
         }
 
         .bw-quiz-section .bw-quiz-result-desc {
-          color: rgba(255, 255, 255, 0.55);
+          color: #e4efdf;
           font-size: 13px;
           line-height: 1.6;
           margin: 0 auto 20px;
@@ -628,7 +631,7 @@ class BWBerlinQuizElement extends HTMLElement {
             padding: 34px 16px 30px;
           }
           .bw-quiz-badge {
-            font-size: 10px;
+            font-size: 12px;
             letter-spacing: 1.4px;
             margin-bottom: 14px;
             max-width: 100%;
@@ -693,8 +696,32 @@ class BWBerlinQuizElement extends HTMLElement {
             max-width: 280px;
           }
           .bw-quiz-tag-pill {
-            font-size: 9px;
+            font-size: 12px;
           }
+        }
+              .bw-quiz-section .bw-quiz-tag {font-size:12px;color:#d9ebd2}
+        .bw-quiz-section .bw-quiz-fact-label {font-size:13px}
+        .bw-quiz-section .bw-quiz-fact-text {font-size:14px;line-height:1.55;color:#f0f7ed}
+        .bw-quiz-section .bw-quiz-question, .bw-quiz-section .bw-quiz-option-label {overflow-wrap:anywhere}
+        .bw-quiz-section .bw-quiz-option-label {min-width:0; color:#f3f8f2}
+        .bw-quiz-section .bw-quiz-btn-next, .bw-quiz-section .bw-quiz-btn-restart,
+        .bw-quiz-section .bw-quiz-btn-cta {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+        .bw-quiz-section .bw-quiz-score-total,
+        .bw-quiz-section .bw-quiz-btn-restart, .bw-quiz-section .bw-quiz-watermark {
+          color:#d5e6ca;font-size:13px;
+        }
+        .bw-quiz-section .bw-quiz-btn-restart {border-color:#a1bb98}
+        .bw-quiz-section .bw-quiz-btn-next {width:100%;font-size:15px}
+        .bw-quiz-section .bw-quiz-option-label {font-size:15px}
+        .bw-quiz-section .bw-quiz-header-row {flex-wrap:wrap;gap:8px}
+        html[data-bw-ui] .bw-quiz-section :is(button,a,[tabindex]):focus-visible {
+          outline-color:#ffe600!important;outline-offset:3px!important;
+          box-shadow:0 0 0 2px #123d18;
+        }
+        @media (max-width:330px){
+          .bw-quiz-section .bw-quiz-option {padding:11px 9px;gap:8px}
+          .bw-quiz-section .bw-quiz-quiz-inner,.bw-quiz-section .bw-quiz-result-inner {padding-inline:13px}
+          .bw-quiz-section .bw-quiz-result-inner {overflow-wrap:anywhere}
         }
       </style>
 
@@ -706,7 +733,7 @@ class BWBerlinQuizElement extends HTMLElement {
             <div class="bw-quiz-start-inner">
               <div class="bw-quiz-badge">★ 15 Questions · 3 Minutes</div>
               <h2>Are You Ready<br><span>for Berlin?</span></h2>
-              <p class="bw-quiz-start-desc">From airport transfers to medieval history — test your Berlin knowledge before you visit.</p>
+              <p class="bw-quiz-start-desc">Test your Berlin knowledge, from airport transfers to medieval history.</p>
               <button class="bw-quiz-btn-primary" type="button" data-bw-quiz-start>START THE QUIZ →</button>
               <div class="bw-quiz-tags">
                 <span class="bw-quiz-tag-pill" aria-label="Airport"><span aria-hidden="true">✈️ </span>Airport</span>
@@ -730,7 +757,7 @@ class BWBerlinQuizElement extends HTMLElement {
               <div class="bw-quiz-question" data-bw-quiz-question></div>
               <div class="bw-quiz-options" data-bw-quiz-options></div>
               <div class="bw-quiz-after" data-bw-quiz-after>
-                <div class="bw-quiz-fact-box">
+                <div class="bw-quiz-fact-box" role="status" tabindex="-1">
                   <div class="bw-quiz-fact-label" data-bw-quiz-fact-label></div>
                   <div class="bw-quiz-fact-text" data-bw-quiz-fact-text></div>
                 </div>

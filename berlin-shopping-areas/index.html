@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-shopping-areas">
@@ -300,7 +302,7 @@
     #bw-shopping-areas .leaflet-popup-content { max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
   </style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
     <div class="bw-head">
@@ -337,7 +339,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-shopping-areas');
@@ -520,6 +522,8 @@
       });
       L.control.zoom({ position: 'bottomright' }).addTo(map);
 
+      map.options.bwBrowse = true;
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
@@ -555,7 +559,7 @@
       }
 
       locations.forEach(function (loc) {
-        var marker = L.marker([loc.lat, loc.lng], {
+        var marker = L.marker([loc.lat, loc.lng], { bwPlace: true, title: loc.name,
           icon: createMarkerIcon(loc)
         }).bindPopup(createPopup(loc), {
           closeButton: true,

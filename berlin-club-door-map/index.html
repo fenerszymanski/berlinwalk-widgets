@@ -106,6 +106,9 @@
     .dm-legend ul { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dm">
@@ -142,6 +145,7 @@
   <p class="dm-foot" id="dm-foot"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DAYS = ['Fri', 'Sat', 'Sun', 'Mon'];
@@ -213,14 +217,22 @@
     document.getElementById('dm-districts').innerHTML = s;
   }
 
+  // Keep the square at the station and connect its offset label.
+  var stationLabels = [
+    [7, 53], [9, 12], [6, 112], [119, 21], [83, 96],
+    [206, 52], [167, 154], [279, 87], [314, 331]
+  ];
+  var pinOffsets = {2:[10,18], 12:[-8,-8], 4:[-5,-9], 7:[6,8]};
   function drawStations() {
     var s = '', i;
     for (i = 0; i < data.stations.length; i++) {
       var st = data.stations[i], x = mx(st.lon), y = my(st.lat);
-      var anchor = st.anchor || 'start';
-      var lx = x + (st.dx == null ? 5 : st.dx), ly = y + (st.dy == null ? 3 : st.dy);
+      var anchor = 'start';
+      var pos = stationLabels[i] || [x + 5, y + 3];
+      var lx = pos[0], ly = pos[1];
+      s += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L' + Math.max(lx,Math.min(x,lx+48)).toFixed(1) + ' ' + (ly > y ? ly-9 : ly+3) + '" stroke="#778677" stroke-width="0.8" fill="none"/>';
       s += '<rect x="' + (x - 2.6).toFixed(1) + '" y="' + (y - 2.6).toFixed(1) + '" width="5.2" height="5.2" rx="1" fill="#8b968c"/>';
-      s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="7.4" fill="#5f6a60" stroke="#f7f9f4" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">' + esc(st.n) + '</text>';
+      s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="8.7" font-weight="600" fill="#435444" stroke="#f7f9f4" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">' + (st.n==='U Heinrich-Heine-Str' ? 'U Heinrich-<tspan x="7" dy="10.5">Heine-Str.</tspan>' : esc(st.n)) + '</text>';
     }
     document.getElementById('dm-stations').innerHTML = s;
   }
@@ -252,9 +264,15 @@
     for (i = 0; i < data.clubs.length; i++) {
       var c = data.clubs[i], open = isOpen(c, hour), on = c.n === sel;
       var x = mx(c.lon), y = my(c.lat);
+      var offset = pinOffsets[c.n];
+      if (offset) {
+        s += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' l' + offset[0] + ' ' + offset[1] + '" stroke="#123D18" stroke-width="1.5"/>' +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.1" fill="#123D18"/>';
+        x+=offset[0]; y+=offset[1];
+      }
       var fill = on ? '#FFE600' : (open ? '#1B5E20' : '#eceee9');
       var stroke = on ? '#123D18' : (open ? '#123D18' : '#b9c2ba');
-      var txt = on ? '#123D18' : (open ? '#ffffff' : '#8b968c');
+      var txt = on ? '#123D18' : (open ? '#ffffff' : '#485048');
       s += '<g class="pin" tabindex="0" role="button" data-n="' + c.n + '" aria-label="' + esc(c.name) + ', ' + esc(c.addr) + ', ' + (open ? 'open' : 'shut') + ' at ' + fmt(hour) + '">'
         + '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 13 : 11)
         + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (on ? 2.6 : 1.4) + '"' + (open ? '' : ' stroke-dasharray="3 2"') + '/>'
@@ -361,7 +379,7 @@
     });
 
     document.getElementById('dm-foot').textContent =
-      'Pins sit at each club’s real street address. The river and station markers are simplified for orientation, so use this to understand which part of the city you are heading into, not to navigate the last hundred metres. Opening windows are the typical weekend pattern, read on '
+      'Where clubs are close together, a short line connects the number to the address. The river and station markers are simplified. Use the street address for the last hundred metres. Opening windows are the typical weekend pattern, read on '
       + d.checkedOn + ' from each club’s own programme and the Berlin.de and visitBerlin venue listings. The two bars in each card are my judgement, not a published score, because almost no Berlin club publishes a door policy at all. Programmes change every week, so check the night before you travel.';
 
     drawDistricts();
@@ -370,8 +388,7 @@
     render();
   }
 
-  fetch('data.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'no-store' })
     .then(boot)
     .catch(function () {
       document.getElementById('dm-panel').innerHTML =

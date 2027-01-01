@@ -78,6 +78,9 @@
   .fc-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
   .fc-hide { display: none; }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="fc">
@@ -113,6 +116,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null, DESTS = [], chosen = null, currentStep = 1, delayPick = null;
@@ -324,7 +328,7 @@
     renderResults(); render(); qEl.focus();
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     DESTS = json.dests;
     footEl.innerHTML = 'Distances are great circle distances from BER to each destination airport, the measure Regulation 261/2004 uses, computed from published airport coordinates. Route list checked on '

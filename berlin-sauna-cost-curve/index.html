@@ -85,6 +85,7 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:480px){ h1{font-size:19px} }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -119,7 +120,7 @@
 
   <details class="tbl">
     <summary>See the published tariffs and rules as a table</summary>
-    <div class="tblscroll">
+    <div class="tblscroll" tabindex="0" role="region" aria-label="Sauna cost comparison">
       <table>
         <caption class="sr">Published Berlin sauna tariffs and house rules</caption>
         <thead><tr><th scope="col">Where</th><th scope="col">Ticket</th><th scope="col">Price</th><th scope="col">Rules</th></tr></thead>

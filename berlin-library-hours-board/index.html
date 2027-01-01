@@ -48,9 +48,12 @@
     .blb-go{width:100%}
   }
   .blb-wrap {display:flow-root}
+  html[data-bw-ui] body button.blb-back {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
-<body>
+<body data-bw-focus-next="#blbStep0 h2, #blbDayTitle">
 <div class="blb-wrap">
   <div class="blb-head">
     <h1 data-bw-heading>Berlin Library Hours Board</h1>
@@ -90,6 +93,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   'use strict';
@@ -285,7 +289,7 @@
   document.getElementById('blbGo').addEventListener('click',showBoard);
   document.getElementById('blbBack').addEventListener('click',backToPick);
 
-  fetch('data.json').then(function(r){return r.json();}).then(function(j){
+  window.bwReadToolData('data.json').then(function(j){
     LIBS=j.libraries; HOLIDAYS=j.holidays; SPECIAL=j.special||{}; UNSURE=j.unsure||[];
     var di=document.getElementById('blbDate');
     di.value=isoOf(new Date());

@@ -333,7 +333,7 @@
       border-radius: 999px;
       background: #fff;
       color: var(--duet-deep);
-      font: 850 .74rem/1 Montserrat, Arial, sans-serif;
+      font: 850 0.75rem/1 Montserrat, Arial, sans-serif;
       cursor: pointer;
     }
     .duet-credit-button:hover { background: var(--duet-cream); }
@@ -413,6 +413,7 @@
     .duet-grid {gap:6px}
     .duet-mini-card {width:136px}
   }
+  html[data-bw-ui] body #duet-credit-close {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 
   <section class="duet-shell">
@@ -423,8 +424,8 @@
         <p>Pick privately, pass the phone, then reveal a shared stop and one part of the day that belongs to each of you.</p>
       </div>
       <div class="duet-postcard-stack" aria-hidden="true">
-        <div class="duet-mini-card"><img src="assets/museum-island.jpg" alt=""></div>
-        <div class="duet-mini-card"><img src="assets/east-side-gallery.jpg" alt=""></div>
+        <div class="duet-mini-card"><img src="assets/compact/museum-island.webp" alt=""></div>
+        <div class="duet-mini-card"><img src="assets/compact/east-side-gallery.webp" alt=""></div>
       </div>
     </header>
 
@@ -446,27 +447,27 @@
 
         <div class="duet-grid" id="duet-grid">
           <button class="duet-card" type="button" data-id="museum" aria-pressed="false">
-            <img src="assets/museum-island.jpg" alt="Museum Island and the TV Tower across the River Spree">
+            <img src="assets/compact/museum-island.webp" alt="Museum Island and the TV Tower across the River Spree">
             <span class="duet-card-copy"><strong>Museum Island</strong><small>Collections and monumental Berlin</small></span>
           </button>
           <button class="duet-card" type="button" data-id="courtyards" aria-pressed="false">
-            <img src="assets/hackesche-hoefe.jpg" alt="The tiled first courtyard of Hackesche Höfe at night">
+            <img src="assets/compact/hackesche-hoefe.webp" alt="The tiled first courtyard of Hackesche Höfe at night">
             <span class="duet-card-copy"><strong>Hackesche Höfe</strong><small>Courtyards, cafes and city texture</small></span>
           </button>
           <button class="duet-card" type="button" data-id="wallart" aria-pressed="false">
-            <img src="assets/east-side-gallery.jpg" alt="Visitors beside murals at the East Side Gallery">
+            <img src="assets/compact/east-side-gallery.webp" alt="Visitors beside murals at the East Side Gallery">
             <span class="duet-card-copy"><strong>East Side Gallery</strong><small>Wall history and public art</small></span>
           </button>
           <button class="duet-card" type="button" data-id="bridge" aria-pressed="false">
-            <img src="assets/oberbaumbruecke.jpg" alt="Oberbaum Bridge over the Spree at sunset">
+            <img src="assets/compact/oberbaumbruecke.webp" alt="Oberbaum Bridge over the Spree at sunset">
             <span class="duet-card-copy"><strong>Oberbaumbrücke</strong><small>River views and an east-side crossing</small></span>
           </button>
           <button class="duet-card" type="button" data-id="market" aria-pressed="false">
-            <img src="assets/markthalle-neun.jpg" alt="Food counters inside Markthalle Neun">
+            <img src="assets/compact/markthalle-neun.webp" alt="Food counters inside Markthalle Neun">
             <span class="duet-card-copy"><strong>Markthalle Neun</strong><small>Food, provided today's programme fits</small></span>
           </button>
           <button class="duet-card" type="button" data-id="park" aria-pressed="false">
-            <img src="assets/tiergarten.jpg" alt="A cyclist crossing a small bridge in Tiergarten">
+            <img src="assets/compact/tiergarten.webp" alt="A cyclist crossing a small bridge in Tiergarten">
             <span class="duet-card-copy"><strong>Tiergarten</strong><small>Trees, space and a slower half-day</small></span>
           </button>
         </div>
@@ -494,7 +495,7 @@
         <p class="duet-note" id="duet-note"></p>
         <div class="duet-result-actions">
           <button class="duet-secondary" id="duet-reset" type="button">Start a new duet</button>
-          <a class="duet-primary" href="https://www.berlinwalk.com/berlin-trip-planner" target="_top">Build the whole trip</a>
+          <a class="duet-primary" href="https://walkofberlin.com/berlin-trip-planner" target="_top">Build the whole trip</a>
         </div>
       </section>
 

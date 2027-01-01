@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Private Route Brief | Walk of Berlin</title>
-  <meta name="description" content="See the main stopping points on BerlinWalk's historic-centre route, then choose the pace and emphasis your group needs before you enquire.">
+  <meta name="description" content="See the main stopping points on my route through Berlin’s historic centre, then choose the pace and emphasis your group needs before you enquire.">
   <link rel="icon" href="data:,">
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <script defer src="../js/brand.js"></script>
   <style>
     :root {
@@ -50,6 +50,7 @@
     .route-map-wrap { position: relative; overflow: hidden; border: 1px solid #bdcdb8; background: #dfe8dc; }
     #route-map { width: 100%; height: 460px; }
     .route-map-note { position: absolute; z-index: 500; left: 12px; bottom: 12px; max-width: 300px; padding: 8px 10px; border: 1px solid rgba(18, 61, 24, .2); background: rgba(255, 253, 241, .94); color: #405143; font-size: .67rem; line-height: 1.45; box-shadow: 0 4px 14px rgba(0, 0, 0, .1); }
+    .route-map-wrap .route-map-note {position:static;max-width:none;border:0;border-top:1px solid #bdcdb8;background:#f4f8ee;box-shadow:none;font-size:13px;margin:0}
     .route-map-note strong { color: var(--route-green); }
     .leaflet-control-attribution { font-size: 9px; }
     .route-marker { display: grid; place-items: center; width: 27px; height: 27px; border: 3px solid #fff; border-radius: 50%; background: var(--route-mid); color: #fff; font-size: 11px; font-weight: 900; box-shadow: 0 3px 10px rgba(18, 61, 24, .35); transition: opacity .15s ease; }
@@ -124,7 +125,7 @@
           <button class="route-version" type="button" data-version="highlights" aria-pressed="false">Just the highlights<small>One tight loop when time is short</small></button>
         </div>
         <div class="route-map-wrap">
-          <div id="route-map" role="application" aria-label="Map of the main stopping points on the BerlinWalk historic-centre route"></div>
+          <div id="route-map" role="application" aria-label="Map of the main stopping points on my historic-centre route"></div>
           <p class="route-map-note"><strong>Route order, not navigation.</strong> The line shows the order of the main stopping points. I confirm the final order and the meeting point with you before the walk.</p>
         </div>
         <ol class="route-stops" id="route-stops" aria-label="Main stopping points in walking order"></ol>
@@ -136,7 +137,7 @@
           <h3>What I let go</h3>
           <p id="route-drops"></p>
           <div class="route-cta-row">
-            <a class="route-cta" href="https://www.berlinwalk.com/private-tour" target="_blank" rel="noopener">Tell me your dates</a>
+            <a class="route-cta" href="https://walkofberlin.com/private-tour" target="_blank" rel="noopener">Tell me your dates</a>
             <a class="route-cta secondary" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">See Berlin Then and Now dates</a>
           </div>
         </section>
@@ -148,7 +149,7 @@
       </div>
     </section>
   </main>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var stops = [

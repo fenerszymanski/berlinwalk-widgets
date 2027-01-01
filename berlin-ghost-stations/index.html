@@ -64,7 +64,7 @@
   .map[data-era="then"] .sector{background:rgba(230,57,70,.16);border-left:2px dashed rgba(230,57,70,.75);border-right:2px dashed rgba(230,57,70,.75)}
   .map[data-era="now"] .sector{background:rgba(27,94,32,.05);border-left:2px dashed rgba(109,123,102,.35);border-right:2px dashed rgba(109,123,102,.35)}
   .sectorlab{position:absolute;top:2px;left:50%;transform:translateX(-50%);white-space:nowrap;
-    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;transition:color .5s}
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;transition:color .5s}
   .map[data-era="then"] .sectorlab{color:#f08b92}
   .map[data-era="now"] .sectorlab{color:#93a08c}
 
@@ -99,7 +99,7 @@
   .map[data-era="then"] .stop[aria-current="true"] .dot{box-shadow:0 0 0 6px rgba(255,230,0,.22)}
   .map[data-era="now"] .stop[aria-current="true"] .dot{background:var(--yellow);box-shadow:0 0 0 6px rgba(27,94,32,.14)}
 
-  .endcap{position:absolute;top:0;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;
+  .endcap{position:absolute;top:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;
     text-transform:uppercase;font-weight:700;transition:color .5s;white-space:nowrap}
   .endcap.l{left:0}
   .endcap.r{right:0}
@@ -197,15 +197,16 @@
     max-width:none;font-size:12px;line-height:1.28;white-space:normal;word-break:break-word;overflow-wrap:anywhere;hyphens:manual}
   .lineblock .stop:nth-of-type(even) .nm{top:auto;bottom:38px;margin-top:0}
   .lineblock .stop:nth-of-type(even)::before{display:none}
-  .lineblock .sectorlab{font-size:11px;letter-spacing:.07em}
-  .lineblock .endcap{font-size:11px;letter-spacing:.04em}
+  .lineblock .sectorlab{font-size:12px;letter-spacing:.07em}
+  .lineblock .endcap{font-size:12px;letter-spacing:.04em}
   .map[data-era="then"] .sectorlab{color:#ffb7bd}
   .map[data-era="now"] .sectorlab,.map[data-era="now"] .endcap{color:#49624a}
   @media (max-width:350px){
     .map{padding-inline:7px}
-    .lineblock .stop .nm{font-size:11px}
+    .lineblock .stop .nm{font-size:12px}
     .lineblock .lnote{letter-spacing:.03em}
   }
+  html[data-bw-ui] body #creditsClose {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
@@ -219,7 +220,7 @@
 
     <div class="switchbar">
       <div class="switch" role="group" aria-label="Choose era">
-        <button type="button" id="btnThen" aria-pressed="true">1961 &ndash; 1989</button>
+        <button type="button" id="btnThen" aria-pressed="true">1961&ndash;1989</button>
         <button type="button" id="btnNow" aria-pressed="false">Today</button>
       </div>
       <p class="tally" id="tally"><span>Status</span></p>
@@ -373,7 +374,7 @@
       html += '<span class="endcap l">West Berlin<i> (' + line.westLeft + ')</i></span>';
       html += '<span class="endcap r">West Berlin<i> (' + line.westRight + ')</i></span>';
       html += '<div class="stops">';
-      html += '<div class="track" style="background:' + line.color + '"></div>';
+      html += '<div class="track" style="background:' + (line.color.toLowerCase() === '#8c6dab' ? '#72518e' : line.color) + '"></div>';
       line.stops.forEach(function(s, si){
         var x = left + step * si;
         html += '<button type="button" class="stop" style="left:' + x + '%" '
@@ -426,7 +427,7 @@
     var line = LINES[sel.line];
     var s = line.stops[sel.stop];
     var kindPill = s.kind === 'border'
-      ? '<span class="pill" style="background:#8a7a00">Border station</span>'
+      ? '<span class="pill" style="background:#736500">Border station</span>'
       : '<span class="pill" style="background:'
         + (era === 'then' ? '#7d3b41' : (s.closed ? '#7a7a7a' : '#2e7d32')) + '">'
         + (era === 'then' ? 'Closed from 1961' : (s.closed ? 'Closed since 2020' : 'Open today')) + '</span>';
@@ -434,7 +435,7 @@
     detailEl.innerHTML =
       '<div class="dtop"><div>'
       + '<h3 class="dname">' + plain(s.n) + '</h3>'
-      + '<div class="dpills"><span class="pill" style="background:' + line.color + '">' + line.label + '</span>'
+      + '<div class="dpills"><span class="pill" style="background:' + (line.color.toLowerCase() === '#8c6dab' ? '#72518e' : line.color) + '">' + line.label + '</span>'
       + kindPill + '</div></div></div>'
       + '<div class="dgrid">'
       + '<div class="dbox then"><h4>1961 to 1989</h4><p>' + s.then + '</p></div>'

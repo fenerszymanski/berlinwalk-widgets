@@ -19,7 +19,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .control label{font-weight:800;font-size:15px}
 .budget{font-weight:900;font-size:clamp(28px,6.4vw,40px);line-height:1;font-variant-numeric:tabular-nums}
 .control input[type=range]{width:100%;accent-color:var(--green);margin:12px 0 2px;display:block}
-.ticks{display:flex;justify-content:space-between;font-size:11.5px;font-weight:750;opacity:.85}
+.ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:750;opacity:.85}
 .state{margin:12px 0 0;font-size:14.5px;font-weight:650;line-height:1.5}
 .state b{font-weight:900}
 .plotwrap{padding:18px 12px 6px;background:var(--soft)}
@@ -63,9 +63,9 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .vb{display:inline-block;background:var(--yellow);color:var(--green);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 18px}
 .cell{background:var(--soft);border-radius:12px;padding:10px 12px}
-.cell span{display:block;font-size:11px;font-weight:750;color:#4e5d50;text-transform:uppercase;letter-spacing:.4px}
+.cell span{display:block;font-size:12px;font-weight:750;color:#4e5d50;text-transform:uppercase;letter-spacing:.4px}
 .cell strong{display:block;font-size:22px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px}
-.cell em{display:block;font-style:normal;font-size:11.5px;color:#3c4a3e;margin-top:3px;line-height:1.35}
+.cell em{display:block;font-style:normal;font-size:12px;color:#3c4a3e;margin-top:3px;line-height:1.35}
 .miniwrap{padding:2px 18px 8px}
 .ringln{fill:none;stroke:#8fb3c9;stroke-width:1.1;opacity:.85}
 .mdot{fill:#b9c6b7;stroke:#5d6b5f;stroke-width:.5}
@@ -88,6 +88,9 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
   .source{padding-left:14px;padding-right:14px}
 }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <main class="tool">
@@ -152,6 +155,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
   <p class="source">Journey times are the median of twelve live queries against the VBB and BVG timetable API from S+U Alexanderplatz, with each access stop resolved from the site's real OpenStreetMap coordinates. The S-Bahn Ring outline is drawn from the real coordinates of its 27 stations. The shortest worthwhile visit is my own judgement as a Berlin guide, not a measurement. Listing years and the July 2026 extension come from the Berlin Landesdenkmalamt and the German UNESCO Commission; prices and opening times come from the SPSG. Checked on 24 December 2026.</p>
 </main>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 var NS='http://www.w3.org/2000/svg';
 var DATA=null,current=null,budget=120;
@@ -318,7 +322,7 @@ function select(key){
   $('dNote').textContent=s.note;
 }
 
-fetch('data.json').then(function(r){return r.json();}).then(function(d){
+window.bwReadToolData('data.json').then(function(d){
   DATA=d;
   drawFrame();drawPoints();buildPicks();drawMini();
   var input=$('budget');

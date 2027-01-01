@@ -64,6 +64,9 @@
     fieldset.years { gap: 6px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wg">
@@ -77,7 +80,7 @@
     <div class="probewrap">
       <div class="vcol"><input type="range" class="vr" id="probe" min="0" max="100" step="1" value="8" aria-label="Probe height, from the reservoir floor up to the tank" aria-orientation="vertical"></div>
       <div class="cwrap">
-        <canvas id="cv" role="img" aria-label="Schematic cutaway of the Wasserturm hill with the tower, park, memorial wall and two buried reservoirs"></canvas>
+        <canvas id="cv" role="img" aria-label="Schematic cutaway of the Wasserturm hill with the tower, park, memorial wall and two buried reservoirs" data-bw-zoom="10"></canvas>
         <p class="cap">Drag the probe, press the arrow keys on the vertical slider, or tap the drawing. Dashed outlines did not exist in that year, or are gone. Schematic, not to scale.</p>
       </div>
     </div>
@@ -88,6 +91,7 @@
   </div>
   <p class="foot" id="foot"></p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var data = null, year = 'today', level = 8;
@@ -116,7 +120,7 @@
   function active() { return layerAt(level); }
 
   function size() {
-    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var r = cv.getBoundingClientRect(), d = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     W = r.width; H = r.height;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -372,7 +376,7 @@
     size(); fillYear(); setLevel(level); refresh(true);
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) { data = d; build(); })
+  window.bwReadToolData('data.json').then(function (d) { data = d; build(); })
     .catch(function () { document.getElementById('card').textContent = 'The data could not be loaded.'; });
   window.addEventListener('resize', function () { if (!data) return; size(); refresh(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (data) draw(); });

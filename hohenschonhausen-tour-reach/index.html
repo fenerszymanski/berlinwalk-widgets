@@ -62,6 +62,9 @@
     .bw-board{padding:10px 7px 6px;}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bw-wrap">
@@ -87,13 +90,14 @@
     <h2>The four stops have different names. Only one is close.</h2>
     <p class="intro">Genslerstraße 66 sits in a quiet block with no station of its own. The chart shows distances to the gate to scale. The route planner uses walking distances, which can be longer.</p>
     <div class="bw-stopscroll" role="region" aria-label="Stops on the way to the memorial" tabindex="0">
-      <svg id="bw-stopsvg" viewBox="0 0 900 168" role="img" aria-label="Distances from four nearby stops to Genslerstraße 66. Walking routes can be longer."></svg>
+      <svg id="bw-stopsvg" viewBox="0 0 900 185" role="img" aria-label="Distances from four nearby stops to Genslerstraße 66. Walking routes can be longer."></svg>
     </div>
   </div>
 
   <p class="bw-foot" id="bw-foot"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   var DATA = null, pick = 1;
@@ -233,7 +237,7 @@
 
   function render(){ drawPicks(); drawBoard(); drawRoute(); }
 
-  fetch('data.json').then(function(r){ return r.json(); }).then(function(j){
+  window.bwReadToolData('data.json').then(function(j){
     DATA = j;
     var berlinDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).format(new Date());
     if (['24/12', '25/12', '26/12', '31/12', '01/01'].indexOf(berlinDay) !== -1) {

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/potsdamer-platz-time-layer-hero.webp")}}</style>
 </head>
 <body>
 <div id="bw-potsdamer-layer">
@@ -65,7 +66,7 @@
     #bw-potsdamer-layer .bw-hero {
       background-image:
         linear-gradient(90deg, rgba(14, 63, 19, .98) 0%, rgba(14, 63, 19, .88) 35%, rgba(14, 63, 19, .34) 72%, rgba(14, 63, 19, .08) 100%),
-        url("assets/potsdamer-platz-time-layer-hero.webp");
+        var(--bw-cover-0,url("assets/potsdamer-platz-time-layer-hero.webp"));
       background-position: center;
       background-size: cover;
       color: var(--bw-white);
@@ -262,7 +263,7 @@
       background: var(--bw-yellow);
       border-radius: 999px;
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       padding: 7px 10px;
@@ -503,7 +504,7 @@
       #bw-potsdamer-layer .bw-hero {
         background-image:
           linear-gradient(180deg, rgba(14, 63, 19, .96) 0%, rgba(14, 63, 19, .76) 55%, rgba(14, 63, 19, .22) 100%),
-          url("assets/potsdamer-platz-time-layer-hero.webp");
+          var(--bw-cover-0,url("assets/potsdamer-platz-time-layer-hero.webp"));
         min-height: 420px;
         padding: 20px;
       }
@@ -547,6 +548,9 @@
       #bw-potsdamer-layer .bw-stop {
         min-height: 0;
       }
+    }
+    @media(min-width:561px) and (max-width:1024px){
+      #bw-potsdamer-layer .bw-stop-list{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
   </style>
 

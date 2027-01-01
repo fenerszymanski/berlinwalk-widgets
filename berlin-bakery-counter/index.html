@@ -90,11 +90,32 @@
     display: flex; gap: 10px; align-items: flex-start;
   }
   .bbc-item:hover { border-color: var(--lime); }
+  .bbc-item { padding:0; flex-direction:column; gap:0; min-width:0; cursor:auto }
+  .bbc-add {
+    display:flex; gap:10px; align-items:flex-start; margin:0;
+    width:100%; min-width:0; text-align:left; font:inherit; border:0;
+    border-radius:12px; color:var(--ink); background:transparent;
+    padding:11px 12px; cursor:pointer; overflow-wrap:anywhere;
+  }
+  .bbc-add:hover { background:#edf6e3 }
+  .bbc-add .name { line-height:1.35 }
+  .bbc-item .bbc-qty { margin:0 12px 12px;align-self:center;gap:4px }
+  .bbc-item .bbc-qty button { width:44px; height:44px; border-radius:50% }
+  .bbc-item .bbc-qty button:focus-visible {outline-offset:-4px!important}
+  .bbc-item .bbc-qty button:disabled {background:#dce4d9;color:#526250}
+  .bbc .bbc-ticket,.bbc .bbc-script,.bbc .bbc-note,.bbc .bbc-option,.bbc .bbc-says,.bbc .bbc-final {overflow-wrap:anywhere;min-width:0}
+  .bbc .bbc-says .lines {min-width:0}
+  @media(max-width:310px){
+    .bbc .bbc-add {padding:10px; gap:7px}
+    .bbc .bbc-menu {grid-template-columns:minmax(0,1fr)}
+    .bbc .bbc-item .bbc-qty {margin:0 4px 10px}
+    .bbc .bbc-item .ico {font-size:18px}
+  }
   .bbc-item.picked { border-color: var(--green); background: #F3F9EC; box-shadow: 0 0 0 2px rgba(27,94,32,0.12); }
   .bbc-item .ico { font-size: 22px; line-height: 1; flex: 0 0 auto; }
   .bbc-item .txt { min-width: 0; display: block; }
   .bbc-item .name { display: block; font-size: 14px; font-weight: 700; color: var(--green-dark); }
-  .bbc-item .say { display: block; font-size: 12px; color: #7a8471; margin-top: 1px; }
+  .bbc-item .say { display: block; font-size: 12px; color: #4c6048; margin-top: 1px; }
   .bbc-item .gloss { display: block; font-size: 12px; color: #556050; margin-top: 4px; line-height: 1.35; }
   .bbc-qty {
     margin-top: 9px; display: flex; align-items: center; gap: 0;
@@ -117,7 +138,7 @@
   .bbc-option:hover { border-color: var(--green); background: #F5FAEF; }
   .bbc-option.picked-opt { border-color: var(--green); background: #EEF6E4; box-shadow: 0 0 0 2px rgba(27,94,32,0.12); }
   .bbc-option .de { font-size: 14.5px; font-weight: 700; color: var(--green-dark); }
-  .bbc-option .say { font-size: 12px; color: #7a8471; margin-top: 2px; }
+  .bbc-option .say { font-size: 12px; color: #4c6048; margin-top: 2px; }
   .bbc-option .en { font-size: 13px; color: #556050; margin-top: 3px; }
 
   /* Order-so-far ticket */
@@ -125,10 +146,10 @@
     background: #FFFDF3; border: 1.5px dashed var(--crust); border-radius: 12px;
     padding: 12px 14px; margin: 4px 0 15px;
   }
-  .bbc-ticket .cap { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--crust); margin-bottom: 6px; }
+  .bbc-ticket .cap { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #855218; margin-bottom: 6px; }
   .bbc-ticket .de { font-size: 15px; font-weight: 700; color: var(--green-dark); line-height: 1.4; }
   .bbc-ticket .en { font-size: 12px; color: #6b6252; margin-top: 4px; line-height: 1.4; }
-  .bbc-ticket.empty .de { color: #b3ab97; font-weight: 600; font-size: 13.5px; }
+  .bbc-ticket.empty .de { color: #665b46; font-weight: 600; font-size: 13.5px; }
 
   /* Primary / secondary buttons */
   .bbc-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
@@ -156,12 +177,12 @@
   .bbc-script .row { padding: 8px 0; border-bottom: 1px solid #E1E9D6; }
   .bbc-script .row:last-child { border-bottom: none; }
   .bbc-script .who { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
-  .bbc-script .who.you { color: var(--crust); }
+  .bbc-script .who.you { color: #855218; }
   .bbc-script .de { font-size: 14.5px; font-weight: 700; color: var(--green-dark); line-height: 1.4; margin-top: 2px; }
-  .bbc-script .say { font-size: 12px; color: #7a8471; margin-top: 2px; }
+  .bbc-script .say { font-size: 12px; color: #4c6048; margin-top: 2px; }
 
   .bbc-note {
-    font-size: 13px; color: #6b7563; line-height: 1.5; margin-top: 14px;
+    font-size: 13px; color: #4f5c48; line-height: 1.5; margin-top: 14px;
     background: #F7F9F3; border-left: 3px solid var(--lime); border-radius: 0 8px 8px 0; padding: 9px 12px;
   }
   .bbc-note strong { color: var(--green-dark); }
@@ -173,7 +194,7 @@
   }
 </style>
 </head>
-<body>
+<body data-bw-focus-next=".bbc-stage-tag, .bbc-final h2">
 <div class="bbc">
   <div class="bbc-head">
     <span class="bbc-kicker">Walk of Berlin · German Language</span>
@@ -222,9 +243,9 @@
   function ticketBlock() {
     var built = E.buildOrder(orderList());
     if (!built.sentence) {
-      return '<div class="bbc-ticket empty"><div class="cap">Your order so far</div><div class="de">Nothing picked yet. Tap a few things below.</div></div>';
+      return '<div class="bbc-ticket empty" role="status"><div class="cap">Your order so far</div><div class="de">Nothing picked yet. Tap a few things below.</div></div>';
     }
-    return '<div class="bbc-ticket"><div class="cap">Your order so far</div>' +
+    return '<div class="bbc-ticket" role="status"><div class="cap">Your order so far</div>' +
       '<div class="de">' + built.sentence + '</div>' +
       '<div class="en">' + built.english + '</div></div>';
   }
@@ -235,8 +256,13 @@
   function bump(key, delta) {
     var cur = state.order[key] || 0;
     var next = Math.max(0, Math.min(9, cur + delta));
+    var keyboard = document.activeElement?.matches('.bbc-menu button:focus-visible');
     if (next === 0) delete state.order[key]; else state.order[key] = next;
     render();
+    if (keyboard && (next === 0 || next === 9)) {
+      var attr = next === 0 ? 'data-add' : 'data-dec';
+      bodyEl.querySelector('[' + attr + '="' + key + '"]').focus({preventScroll:true});
+    }
   }
 
   function renderGreeting() {
@@ -252,20 +278,21 @@
       var qty = state.order[it.key] || 0;
       var picked = qty > 0 ? ' picked' : '';
       var qtyCtrl = qty > 0
-        ? '<div class="bbc-qty"><button data-dec="' + it.key + '" aria-label="one fewer">&minus;</button><span class="n">' + qty + '</span><button data-inc="' + it.key + '" aria-label="one more">+</button></div>'
+        ? '<div class="bbc-qty"><button type="button" data-dec="' + it.key + '" aria-label="One fewer, ' + it.singular + '">&minus;</button><output class="n" aria-label="Quantity of ' + it.singular + '">' + qty + '</output><button type="button" data-inc="' + it.key + '" aria-label="One more, ' + it.singular + '"' + (qty >= 9 ? ' disabled' : '') + '>+</button></div>'
         : '';
-      return '<div class="bbc-item' + picked + '" data-add="' + it.key + '" role="button" tabindex="0">' +
-        '<span class="ico">' + it.emoji + '</span>' +
+      return '<div class="bbc-item' + picked + '">' +
+        '<button type="button" class="bbc-add" data-add="' + it.key + '" aria-label="Add ' + it.singular + ', ' + qty + ' selected"' + (qty >= 9 ? ' disabled' : '') + '>' +
+        '<span class="ico" aria-hidden="true">' + it.emoji + '</span>' +
         '<span class="txt"><span class="name">' + it.singular.replace('belegtes ', 'belegtes&nbsp;') + '</span>' +
         '<span class="say">say: ' + it.say + '</span>' +
-        '<span class="gloss">' + it.en + '</span>' + qtyCtrl + '</span>' +
+        '<span class="gloss">' + it.en + '</span></span></button>' + qtyCtrl +
       '</div>';
     }).join('');
     var built = E.buildOrder(orderList());
     return '<div class="bbc-stage-tag">Step 2 · Placing the order</div>' +
       saysBlock('Der Nächste, bitte! Was darf es sein?', 'Next, please! What would you like? Open with "Ich hätte gern…" (I would like…).') +
       ticketBlock() +
-      '<div class="bbc-you-label">Tap what you want. Each tap adds it to your German sentence:</div>' +
+      '<div class="bbc-you-label">Choose an item to add it. Use the quantity buttons to change your order.</div>' +
       '<div class="bbc-menu">' + menu + '</div>' +
       '<div class="bbc-actions"><button class="bbc-btn primary" id="bbcNext"' + (built.totalItems ? '' : ' disabled') + '>That is my order →</button></div>';
   }
@@ -299,7 +326,7 @@
   function renderPay() {
     var opt = function (val, de, say, en) {
       var sel = state.payWith === val ? ' picked-opt' : '';
-      return '<button class="bbc-option' + sel + '" data-pay="' + val + '"><div class="de">' + de + '</div><div class="say">' + say + '</div><div class="en">' + en + '</div></button>';
+      return '<button class="bbc-option' + sel + '" data-pay="' + val + '" aria-pressed="' + (state.payWith === val) + '"><div class="de">' + de + '</div><div class="say">' + say + '</div><div class="en">' + en + '</div></button>';
     };
     return '<div class="bbc-stage-tag">Step 5 · Paying</div>' +
       saysBlock('Das macht 4,80. Bar oder Karte?', 'That is 4.80. Cash or card? Small bakeries may still be cash-only, so check for a card sign first.') +
@@ -367,9 +394,7 @@
 
     bodyEl.querySelectorAll('[data-add]').forEach(function (b) {
       b.addEventListener('click', function (ev) {
-        if (ev.target.closest('.bbc-qty')) return; // handled by +/- below
-        var key = b.getAttribute('data-add');
-        if (!state.order[key]) bump(key, 1);
+        bump(b.getAttribute('data-add'), 1);
       });
     });
     bodyEl.querySelectorAll('[data-inc]').forEach(function (b) {

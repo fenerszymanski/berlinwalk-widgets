@@ -60,11 +60,11 @@
     background:linear-gradient(90deg,var(--night) 0%,#12203a 55%,var(--dawn) 100%);
     padding:14px 15px 12px; user-select:none;
   }
-  .stagetop{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .stagetop{display:flex;flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px}
   .clockread{font-size:30px; font-weight:800; letter-spacing:.01em; line-height:1}
   .clockread small{font-size:13px; font-weight:700; color:#b9c6e0; margin-left:6px}
   .statepill{
-    font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+    font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
     padding:5px 11px; border-radius:999px; white-space:nowrap;
   }
   .sceneline{margin:10px 0 2px; font-size:13.5px; line-height:1.5; color:#eef2fb; min-height:40px}
@@ -128,6 +128,8 @@
     .dcol li{margin-bottom:5px}
     .foot{padding:8px 14px 12px}
   }
+
+  @media (max-width:300px) { .statepill{white-space:normal;max-width:100%} }
 </style>
 </head>
 <body>

@@ -45,6 +45,9 @@
     body {padding-inline:6px} .ch-days {padding-inline:5px;gap:2px}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="ch" id="chRoot">
@@ -65,6 +68,7 @@
   <p class="ch-move" id="chMove"></p>
   <p class="ch-foot" id="chFoot"></p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var D, day, sel = 'dom';
@@ -171,7 +175,7 @@
     $('chFoot').textContent = 'Hours and prices from each church’s own website, checked on ' + D.checked + '. Services, concerts and holidays can close a church at short notice. The red mark is the Dom’s last entry; the green dots are the Parochialkirche carillon at 9, 12, 15 and 18. Minutes per church are my own estimates.';
     render();
   }
-  fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { D = d; init(); });
+  window.bwReadToolData('data.json', { cache: 'no-cache' }).then(function (d) { D = d; init(); });
 })();
 </script>
 <script src="../js/brand.js"></script>

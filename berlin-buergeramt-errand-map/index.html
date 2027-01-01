@@ -35,7 +35,8 @@
   .bea-door.on { border-color: #1B5E20; background: #1B5E20; }
   .bea-door.on i { color: #FFE600; }
   .bea-door.on b { color: #fff; }
-  .bea-door.off b { color: #b0b6a8; }
+  .bea-door.off b { color: #58674d; }
+  @media (max-width: 290px) { .bea-doors { flex-direction:column; } .bea-door { flex-basis:auto; } }
   .bea-map-wrap { background: #eef3e4; border: 1px solid #d7e3c2; border-radius: 12px; overflow: hidden; }
   .bea-map-wrap svg { display: block; width: 100%; height: auto; }
   .bea-dot { cursor: pointer; }
@@ -73,6 +74,8 @@
     .bea-row u { flex-basis: 40%; font-size: 12px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="bea-head">
@@ -95,6 +98,7 @@
 <div class="bea-panel" id="beaPanel"></div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -272,7 +276,7 @@
     renderAll();
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     var opts = '';
     DATA.errands.forEach(function (e, i) { opts += '<option value="' + i + '">' + esc(e.label) + '</option>'; });

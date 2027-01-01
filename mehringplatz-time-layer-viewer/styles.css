@@ -74,7 +74,7 @@ select,
 .photo-role,
 .evidence-grid span {
   margin: 0;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -125,7 +125,7 @@ select,
   border-radius: 999px;
   padding: 6px 10px;
   color: var(--green);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -173,7 +173,7 @@ select,
 
 .tab-label {
   padding-top: 3px;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-transform: uppercase;
 }
@@ -224,7 +224,7 @@ select,
   padding: 7px 9px;
   color: #123d18;
   background: var(--yellow);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.07em;
 }
@@ -264,7 +264,7 @@ select,
 
 .compare-control label {
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -284,7 +284,7 @@ select,
 .compare-control p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   text-align: center;
 }
@@ -327,7 +327,7 @@ select,
 
 .evidence-grid span {
   color: var(--yellow);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
 }
 
 .evidence-grid h3 {
@@ -565,7 +565,7 @@ select,
   }
 
   .photo-role {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   .photo-meta h2 {
@@ -626,7 +626,7 @@ select,
   }
 
   .evidence-grid span {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
 
   .evidence-grid h3 {
@@ -647,13 +647,13 @@ select,
   }
 
   .viewer-footer p {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 
   .credits-trigger {
     padding: 8px 10px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -673,11 +673,11 @@ select,
   }
 
   .intro {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .timeline-heading h2 {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .year-tab {

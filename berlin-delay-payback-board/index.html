@@ -47,7 +47,7 @@
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--yellow);
     border:3px solid var(--green-dark);margin-top:-8px}
   input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--yellow);border:3px solid var(--green-dark)}
-  .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:var(--muted)}
+  .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)}
   .hidden{display:none}
   .loadstate{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 12px;font-size:13px}
   .loadstate p{margin:0 0 8px}
@@ -92,6 +92,7 @@
   .src a{color:var(--green)}
   @media(max-width:420px){ h1{font-size:19.5px} .read{font-size:21px} .case{padding:6px 8px;gap:8px} }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -133,7 +134,7 @@
   </div>
 
   <div class="stage" id="stage" hidden>
-    <canvas id="board" width="1400" height="900" role="img" aria-label="Two charts show the amount for one delay and the total for the selected ticket type. The €4 minimum applies separately to each single rail ticket or travel card period."></canvas>
+    <canvas id="board" width="1400" height="900" role="img" aria-label="Two charts show the amount for one delay and the total for the selected ticket type. The €4 minimum applies separately to each single rail ticket or travel card period." data-bw-zoom="7"></canvas>
   </div>
 
   <div class="addbar">
@@ -229,7 +230,7 @@
 
   function fit() {
     var w = cv.parentNode.clientWidth || 700;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), 2);
     K = Math.max(0.72, Math.min(1, w / 620));
     var h = Math.round(w * (w < 520 ? 1.12 : 0.66));
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);

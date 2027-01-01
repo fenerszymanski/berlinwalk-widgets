@@ -60,7 +60,7 @@
   .tr-years li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; font-size: .75rem; line-height: 1.4; color: var(--ink); }
   .tr-years li strong { display: block; font-size: .9rem; color: var(--deep); }
   .tr-years li.urgent { border-color: var(--red); box-shadow: inset 0 3px 0 var(--red); }
-  .tr-years li.done { opacity: .55; }
+  .tr-years li.done { background:#eef1e8; border-style:dashed; }
   .tr-foot { margin: 12px 0 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
   @media (max-width: 560px) {
     .tr-grid { grid-template-columns: 1fr 1fr; }
@@ -74,8 +74,9 @@
     label:has(input[type=checkbox]) input[type="checkbox"] {height:21px;width:21px;flex-shrink:0;cursor:pointer}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#costAdd">
 <div class="tr">
   <div class="tr-head">
     <h2 data-bw-heading>Which tax years you can still claim, and roughly what each one returns</h2>
@@ -106,7 +107,7 @@
   </div>
 
   <div class="tr-plot">
-    <canvas id="plot" role="img" aria-label="Work costs per open tax year against the flat allowance"></canvas>
+    <canvas id="plot" role="img" aria-label="Work costs per open tax year against the flat allowance" data-bw-zoom="10"></canvas>
     <div class="tr-legend">
       <span><i style="background:#1B5E20"></i>Commute</span>
       <span><i style="background:#7CB342"></i>Home office</span>
@@ -196,7 +197,7 @@
 
   function draw(results) {
     var cv = $('plot');
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var w = cv.clientWidth, h = cv.clientHeight;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     var g = cv.getContext('2d');
@@ -234,13 +235,15 @@
       g.setLineDash([]);
       g.textAlign = 'center'; g.textBaseline = 'bottom';
       g.fillStyle = '#123D18'; g.font = '800 12px Montserrat, sans-serif';
-      g.fillText(done ? 'filed' : '≈ ' + eur(r.back), cx, Y(Math.max(acc, r.yr.allowance)) - 5);
+      var amount = done ? 'filed' : '≈ ' + eur(r.back);
+      var lift = (slot < 72 && i % 2) ? 14 : 0;
+      g.fillText(amount, cx, Math.max(12, Y(Math.max(acc, r.yr.allowance)) - 5 - lift), Math.max(16, Math.min(slot - 2, g.measureText(amount).width)));
       g.textBaseline = 'top'; g.font = '800 12px Montserrat, sans-serif';
-      g.fillText(String(r.yr.y), cx, h - padB + 6);
+      g.fillText(String(r.yr.y), cx, h - padB + 6, Math.max(16,slot-2));
       var left = daysUntil(r.yr.closes);
       g.font = '600 10px Montserrat, sans-serif';
       g.fillStyle = left < 120 ? '#C62828' : '#5b655c';
-      g.fillText(left < 400 ? left + ' days left' : 'open to ' + r.yr.closes.slice(0, 4), cx, h - padB + 22);
+      if (slot >= 82) g.fillText(left < 400 ? left + ' days left' : 'open to ' + r.yr.closes.slice(0, 4), cx, h - padB + 22);
       g.globalAlpha = 1;
     });
   }
@@ -267,7 +270,7 @@
       var left = daysUntil(r.yr.closes);
       var cls = filed[r.yr.y] ? 'done' : (left < 400 ? 'urgent' : '');
       return '<li class="' + cls + '"><strong>' + r.yr.y + '</strong>' +
-        (filed[r.yr.y] ? 'Already filed' : 'Costs ' + eur(r.claimed) + ', allowance ' + eur(r.yr.allowance) + '<br>Deadline 31 Dec ' + r.yr.closes.slice(0, 4)) + '</li>';
+        (filed[r.yr.y] ? 'Already filed' : 'Costs ' + eur(r.claimed) + ', allowance ' + eur(r.yr.allowance) + '<br>Deadline 31 Dec ' + r.yr.closes.slice(0, 4) + (left < 400 ? ' (' + left + ' days left)' : '')) + '</li>';
     }).join('');
   }
 

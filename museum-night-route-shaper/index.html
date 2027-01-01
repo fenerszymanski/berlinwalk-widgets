@@ -35,7 +35,7 @@
         color: #fff;
         background:
           linear-gradient(120deg, #0b1d31d9, #0b1d3170),
-          url("assets/hero-museum-night.jpg") center/cover;
+          var(--bw-cover-0,url("assets/hero-museum-night.jpg")) center/cover;
       }
       .tag {
         color: var(--gold);
@@ -262,7 +262,8 @@
   .ask label {grid-template-columns:minmax(0,1fr)}
   .ask label select {display:block;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 </style>
-  </head>
+  <style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero-museum-night.webp")}}</style>
+</head>
   <body>
     <main class="tool">
       <section class="head">
@@ -346,7 +347,7 @@
               ><a
                 class="cta planner"
                 target="_top"
-                href="https://www.berlinwalk.com/berlin-trip-planner"
+                href="https://walkofberlin.com/berlin-trip-planner"
                 >Plan my other Berlin days</a
               >
             </div>

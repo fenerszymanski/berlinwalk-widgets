@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-6:url("assets/compact/tempelhof-field-planner-hero.webp")}}</style>
 </head>
 <body>
 <div id="bw-tempelhof-planner">
@@ -66,7 +67,7 @@
     #bw-tempelhof-planner .bw-hero {
       background-image:
         linear-gradient(90deg, rgba(14, 63, 19, .98) 0%, rgba(14, 63, 19, .88) 38%, rgba(14, 63, 19, .36) 74%, rgba(14, 63, 19, .08) 100%),
-        url("assets/visuals/tempelhof-field-planner-hero.webp");
+        var(--bw-cover-6,url("assets/visuals/tempelhof-field-planner-hero.webp"));
       background-position: center;
       background-size: cover;
       color: var(--bw-white);
@@ -252,7 +253,7 @@
       border-radius: 999px;
       color: var(--bw-green-dark);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       padding: 7px 10px;
@@ -506,7 +507,7 @@
       padding: 11px 12px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 960px) {
       #bw-tempelhof-planner {
         padding: 10px;
       }
@@ -634,7 +635,7 @@
 
           <div class="bw-visual-panel" aria-label="Visual Tempelhof plan">
             <figure class="bw-plan-photo">
-              <img id="bw-plan-image" src="../blog-drafts/images/tempelhof-airport-berlin/assets/optimized/tempelhof-airport-berlin-01-sunrise-runway-cover.jpg" alt="Sunset over the former runway at Tempelhofer Feld in Berlin">
+              <img id="bw-plan-image" src="assets/compact/tempelhof-airport-berlin-01-sunrise-runway-cover.webp" alt="Sunset over the former runway at Tempelhofer Feld in Berlin">
               <figcaption id="bw-plan-caption">Start with the runway scale before you try to understand the whole former airport.</figcaption>
             </figure>
             <div class="bw-moments" id="bw-moments" aria-label="Route moments"></div>
@@ -661,7 +662,7 @@
 
         <div class="bw-actions">
           <a class="bw-link" id="bw-map-link" href="https://www.google.com/maps/search/?api=1&query=Tempelhofer+Feld+Tempelhofer+Damm+Berlin" target="_blank" rel="noopener">Open map</a>
-          <a class="bw-link secondary" href="https://www.berlinwalk.com/post/tempelhof-airport-berlin" target="_blank" rel="noopener">Read the guide</a>
+          <a class="bw-link secondary" href="https://walkofberlin.com/post/tempelhof-airport-berlin" target="_blank" rel="noopener">Read the guide</a>
           <button type="button" class="bw-copy" id="bw-copy">Copy plan</button>
         </div>
       </main>
@@ -680,14 +681,13 @@
         weather: 'clear'
       };
 
-      var imageBase = '../blog-drafts/images/tempelhof-airport-berlin/assets/optimized/';
       var commonMoments = {
-        runway: [imageBase + 'tempelhof-airport-berlin-01-sunrise-runway-cover.jpg', 'Runway scale', 'Stop first, then walk.'],
-        building: [imageBase + 'tempelhof-airport-berlin-03-terminal-exterior.jpg', 'Building side', 'Use for history context.'],
-        hall: [imageBase + 'tempelhof-airport-berlin-02-terminal-hall.jpg', 'Interior layer', 'Tour if this matters.'],
-        memorial: [imageBase + 'tempelhof-airport-berlin-05-airlift-memorial.jpg', 'Airlift anchor', 'Best quick history stop.'],
-        open: [imageBase + 'tempelhof-airport-berlin-04-open-runway.jpg', 'Wide loop', 'Good for motion days.'],
-        evening: [imageBase + 'tempelhof-airport-berlin-06-spring-runway.jpg', 'Slow exit', 'Leave time to look back.']
+        runway: ['assets/compact/tempelhof-airport-berlin-01-sunrise-runway-cover.webp', 'Runway scale', 'Stop first, then walk.'],
+        building: ['assets/compact/tempelhof-airport-berlin-03-terminal-exterior.webp', 'Building side', 'Use for history context.'],
+        hall: ['assets/compact/tempelhof-airport-berlin-02-terminal-hall.webp', 'Interior layer', 'Tour if this matters.'],
+        memorial: ['assets/compact/tempelhof-airport-berlin-05-airlift-memorial.webp', 'Airlift anchor', 'Best quick history stop.'],
+        open: ['assets/compact/tempelhof-airport-berlin-04-open-runway.webp', 'Wide loop', 'Good for motion days.'],
+        evening: ['assets/compact/tempelhof-airport-berlin-06-spring-runway.webp', 'Slow exit', 'Leave time to look back.']
       };
 
       var starts = {
@@ -713,7 +713,7 @@
           title: 'Runway First Look',
           badge: 'Best first visit',
           summary: 'Use Tempelhof as a scale experience first: airport building, runway line, open horizon and one slow loop.',
-          image: imageBase + 'tempelhof-airport-berlin-01-sunrise-runway-cover.jpg',
+          image: 'assets/compact/tempelhof-airport-berlin-01-sunrise-runway-cover.webp',
           imageAlt: 'Sunset over the former runway at Tempelhofer Feld in Berlin',
           caption: 'Start with the runway scale before you try to understand the whole former airport.',
           moments: ['runway', 'building', 'evening'],
@@ -728,7 +728,7 @@
           title: 'Airport History Layer',
           badge: 'Book if needed',
           summary: 'Treat the field and the airport building as two different visits: free outdoor scale first, official tour for the interior.',
-          image: imageBase + 'tempelhof-airport-berlin-03-terminal-exterior.jpg',
+          image: 'assets/compact/tempelhof-airport-berlin-03-terminal-exterior.webp',
           imageAlt: 'The curved exterior of the former Berlin Tempelhof Airport building',
           caption: 'Use the building side when the airport story matters more than a casual park walk.',
           moments: ['memorial', 'building', 'hall'],
@@ -743,7 +743,7 @@
           title: 'Runway Activity Loop',
           badge: 'Best with wind',
           summary: 'Use the paved strips for motion: cycling, skating, kite sports and a wide loop that feels unlike a normal city park.',
-          image: imageBase + 'tempelhof-airport-berlin-04-open-runway.jpg',
+          image: 'assets/compact/tempelhof-airport-berlin-04-open-runway.webp',
           imageAlt: 'The former runway at Tempelhofer Feld with open grass on both sides',
           caption: 'Active Tempelhof works best when the paved runway, weather and energy line up.',
           moments: ['open', 'runway', 'evening'],
@@ -758,7 +758,7 @@
           title: 'Picnic And Local Park Time',
           badge: 'Slow Berlin',
           summary: 'Use the edges, gardens and lawns instead of trying to conquer the whole former airport.',
-          image: imageBase + 'tempelhof-airport-berlin-06-spring-runway.jpg',
+          image: 'assets/compact/tempelhof-airport-berlin-06-spring-runway.webp',
           imageAlt: 'People crossing the former runway at Tempelhofer Feld on a spring evening',
           caption: 'For a slower visit, stay near the edges and treat the field as local Berlin time.',
           moments: ['evening', 'open', 'runway'],
@@ -831,7 +831,7 @@
           var item = document.createElement('div');
           item.className = 'bw-moment';
           var image = document.createElement('img');
-          image.src = data[0];
+          image.src = 'assets/compact/thumb-' + data[0].split('/').pop();
           image.alt = data[1];
           image.loading = 'lazy';
           var copy = document.createElement('div');

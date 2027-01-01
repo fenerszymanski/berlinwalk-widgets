@@ -49,7 +49,7 @@
       padding: 24px;
       background:
         linear-gradient(90deg, rgba(18, 59, 21, 0.94), rgba(18, 59, 21, 0.74) 58%, rgba(18, 59, 21, 0.22)),
-        url("assets/bebelplatz-memory-lens-hero.jpg") center / cover no-repeat;
+        var(--bw-cover-0,url("assets/bebelplatz-memory-lens-hero.jpg")) center / cover no-repeat;
       color: #FFFFFF;
       display: grid;
       grid-template-columns: minmax(220px, 0.8fr) minmax(260px, 1fr);
@@ -351,7 +351,7 @@
         padding: 18px;
         background:
           linear-gradient(180deg, rgba(18, 59, 21, 0.96), rgba(18, 59, 21, 0.78)),
-          url("assets/bebelplatz-memory-lens-hero.jpg") center / cover no-repeat;
+          var(--bw-cover-0,url("assets/bebelplatz-memory-lens-hero.jpg")) center / cover no-repeat;
       }
 
       .choice-panel {
@@ -400,6 +400,7 @@
     .route-line .route-point {font-size:13px;padding:8px}
   }
 </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/bebelplatz-memory-lens-hero.webp")}}</style>
 </head>
 <body>
   <main class="planner" aria-labelledby="planner-title">
@@ -470,7 +471,7 @@
         <div class="side-card quote">
           <h3>My quick rule</h3>
           <p>If you remember only one move here, make it this: look down first, then look around.</p>
-          <a class="cta" href="https://www.berlinwalk.com/post/unter-den-linden-berlin" target="_blank" rel="noopener">Open Unter den Linden guide</a>
+          <a class="cta" href="https://walkofberlin.com/post/unter-den-linden-berlin" target="_blank" rel="noopener">Open Unter den Linden guide</a>
         </div>
       </aside>
     </section>

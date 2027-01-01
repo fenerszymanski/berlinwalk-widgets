@@ -44,7 +44,7 @@
         align-content: end;
         background:
           linear-gradient(90deg, #10151ef2 0%, #10151ecc 42%, #10151e22),
-          url("assets/hero-rave.jpg") center/cover;
+          var(--bw-cover-0,url("assets/hero-rave.jpg")) center/cover;
         color: #fff;
       }
       .eyebrow {
@@ -237,7 +237,8 @@
         }
       }
     </style>
-  </head>
+  <style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero-rave.webp")}}</style>
+</head>
   <body>
     <main class="tool">
       <section class="hero">
@@ -308,7 +309,7 @@
           >
           <a
             class="cta"
-            href="https://www.berlinwalk.com/berlin-trip-planner"
+            href="https://walkofberlin.com/berlin-trip-planner"
             target="_top"
             >Plan the rest of my Berlin days</a
           >

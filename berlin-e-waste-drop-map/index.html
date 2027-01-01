@@ -17,7 +17,7 @@
   .ew-top p { font-size: 12.5px; line-height: 1.5; color: #e4efe0; margin-top: 6px; }
   .ew-steps { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e1e7d9; background: #fff; }
   .ew-steps button { font-family: inherit; border: 0; background: #fff; padding: 10px 8px; font-size: 13px; font-weight: 700; color: #6b7062; cursor: pointer; border-bottom: 3px solid transparent; text-align: left; line-height: 1.3; }
-  .ew-steps button span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9a9e90; }
+  .ew-steps button span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #52604b; }
   .ew-steps button.is-on { color: #1a1d17; border-bottom-color: #FFE600; }
   .ew-steps button.is-on span { color: #1B5E20; }
   .ew-steps button:disabled { cursor: default; opacity: .55; }
@@ -59,8 +59,11 @@
     .ew-top h1 { font-size: 17px; }
     .ew-items { grid-template-columns: 1fr 1fr; }
   }
+  html[data-bw-ui] body button.ew-next {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
   <script defer src="../js/tool-tabs.js"></script>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="ew">
@@ -104,6 +107,7 @@
 
   <div class="ew-foot" id="foot"></div>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -234,7 +238,7 @@
   [1, 2, 3].forEach(function (i) { el('tab' + i).addEventListener('click', function () { goStep(i); }); });
   el('toDoors').addEventListener('click', function () { goStep(3); el('tab3').focus({preventScroll:true}); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     renderItems();
     renderMap({ map: 'all' });

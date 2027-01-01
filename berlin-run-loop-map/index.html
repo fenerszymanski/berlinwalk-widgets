@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berlin Run Loop Map — where to run in Berlin | Walk of Berlin</title>
+<title>Where to Run in Berlin | Walk of Berlin</title>
 <meta name="description" content="Six real Berlin running loops on one map: Tiergarten, Tempelhofer Feld, the Landwehrkanal, Museum Island, Treptower Park and Volkspark Friedrichshain, matched to your distance and time of day.">
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
@@ -55,6 +55,9 @@
     .rlm-fact { grid-template-columns: 80px 1fr; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="rlm-wrap">
@@ -91,6 +94,7 @@
   <p class="rlm-foot">Route lines are drawn for this map and every distance is computed from the drawn line, so treat the figures as planning values, not a measured course. Tempelhofer Feld gate times follow the September schedule (06:00 to 20:30). Checked on 2 September 2026.</p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -287,7 +291,7 @@
     if (window.bwPostResize) window.bwPostResize();
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     wireRow('bandRow', 'band');
     wireRow('timeRow', 'time');

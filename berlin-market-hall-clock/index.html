@@ -7,7 +7,7 @@
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -90,6 +90,7 @@
 </style>
 <link rel="stylesheet" href="../css/tools/map-groups.css">
 <script async src="../js/tool-map-groups.js"></script>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="mh" id="app">
@@ -136,7 +137,7 @@
   <div class="mh-foot" id="foot"></div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script>
 (function () {
   // Hours checked on 11 November 2026 against each hall's own site and berlin.de. Minutes from midnight.
@@ -308,6 +309,7 @@
 
   var mapEl = document.getElementById('map');
   var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25 });
+  map.options.bwBrowse = true;
   (window.bwToolMaps = window.bwToolMaps || []).push(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'mh-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   var bounds = L.latLngBounds(ALL.map(function (x) { return x.ll; }));
@@ -318,11 +320,33 @@
   });
   document.getElementById('foot').innerHTML = 'Hours checked on ' + CHECKED + ' with <a href="https://markthalleneun.de/en/" target="_blank" rel="noopener">Markthalle Neun</a>, <a href="https://arminiusmarkthalle.com/" target="_blank" rel="noopener">Arminiusmarkthalle</a>, <a href="https://www.meine-markthalle.de/" target="_blank" rel="noopener">Marheineke Markthalle</a> and <a href="https://www.berlin.de/en/attractions-and-sights/3561526-3104052-market-hall-vi-ackerhalle.en.html" target="_blank" rel="noopener">berlin.de</a>. Single counters keep their own hours, and every hall closes on Sundays and Berlin public holidays except for a few special markets. Hall locations from the 1896 city plans.';
 
-  var lastSize = '';
-  function remeasure() { var r = mapEl.getBoundingClientRect(), key = Math.round(r.width) + 'x' + Math.round(r.height); if (key === lastSize || r.width < 1) return; lastSize = key; map.invalidateSize({ pan: false }); map.fitBounds(bounds, { padding: [24, 24] }); }
-  if (window.ResizeObserver) new ResizeObserver(function () { window.requestAnimationFrame(remeasure); }).observe(mapEl);
-  var lastStripW = 0; if (window.ResizeObserver) new ResizeObserver(function () { var w = Math.round(document.getElementById('strip').clientWidth); if (Math.abs(w - lastStripW) > 4) { lastStripW = w; drawStrip(); } }).observe(document.getElementById('strip'));
-  window.addEventListener('load', remeasure);
+  // The strip and map share the same column. Observe the map's stable box
+  // only. Replacing the SVG changes the strip's height on small screens.
+  var lastSize = '', lastStripW = 0, pendingMeasure = 0;
+  function remeasure() {
+    pendingMeasure = 0;
+    var r = mapEl.getBoundingClientRect();
+    var key = Math.round(r.width) + 'x' + Math.round(r.height);
+    var width = Math.round(document.getElementById('strip').clientWidth);
+    if (r.width < 1 || r.height < 1) {
+      lastSize = '';
+      return;
+    }
+    if (Math.abs(width - lastStripW) > 4) {
+      lastStripW = width;
+      drawStrip();
+    }
+    if (key === lastSize) return;
+    lastSize = key;
+    map.invalidateSize({ pan: false });
+    map.fitBounds(bounds, { padding: [24, 24] });
+  }
+  function queueMeasure() {
+    if (!pendingMeasure) pendingMeasure = window.requestAnimationFrame(remeasure);
+  }
+  if (window.ResizeObserver) new ResizeObserver(queueMeasure).observe(mapEl);
+  window.addEventListener('load', queueMeasure);
+  window.addEventListener('resize', queueMeasure);
   choose('IX', false);
 })();
 </script>

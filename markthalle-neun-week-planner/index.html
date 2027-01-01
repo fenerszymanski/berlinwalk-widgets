@@ -61,7 +61,7 @@
   .mn__day.tier-good .mn__dot { background: var(--bw-lime); }
   .mn__day.tier-quiet .mn__dot { background: #C9D3BC; }
   .mn__day.tier-closed .mn__dot { background: var(--bw-red); }
-  .mn__todaymark { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-muted); height: 10px; }
+  .mn__todaymark { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-muted); height: 10px; }
   .mn__day.is-today .mn__todaymark { color: var(--bw-green); }
 
   .mn__panel {
@@ -111,8 +111,14 @@
     .mn__verdict { font-size: 12px; padding: 4px 8px; }
   }
   @media (max-width:362px) {
-    .mn__body {padding-inline:6px} .mn__week {gap:2px}
+    .mn__body {padding-inline:5px} .mn__week {gap:2px; grid-template-columns:repeat(7,minmax(0,1fr))}
+    .mn__day {min-width:0}
   }
+  @media (max-width:317px) {
+    .mn__week {gap:4px; grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  .mn__pbar .mn__verdict {background:#fff;color:#123d18}
+  .mn__pbody .mn__status {--bw-red:#a52232}
 </style>
   <script defer src="../js/tool-tabs.js"></script>
 </head>

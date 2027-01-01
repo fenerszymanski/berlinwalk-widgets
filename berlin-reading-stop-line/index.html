@@ -9,7 +9,7 @@
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <style>
     :root { --ink: #123d18; --deep: #08250f; --paper: #f8f1e1; --cream: #fffdf8; --yellow: #ffe600; --brass: #b37b19; --moss: #5b7447; --muted: #536256; --line: rgba(18,61,24,.22); }
     * { box-sizing: border-box; }
@@ -50,7 +50,7 @@
     .bookmark span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.38; }
     .place-sheet { display: grid; grid-template-columns: 195px minmax(0,1fr); gap: 20px; align-items: stretch; margin-top: 17px; overflow: hidden; border: 1px solid rgba(179,123,25,.48); border-radius: 20px; background: #fff8df; }
     .place-image { min-height: 230px; background: #315b37 center / cover no-repeat; }
-    .place-image.dussmann { background-image: linear-gradient(0deg, rgba(8,37,15,.26), rgba(8,37,15,.04)), url('assets/dussmann-exterior.jpg'); }
+    .place-image.dussmann { background-image: linear-gradient(0deg, rgba(8,37,15,.26), rgba(8,37,15,.04)), var(--bw-cover-0,url("assets/dussmann-exterior.jpg")); }
     .place-image.shakespeare { background-image: linear-gradient(135deg, #74272b, #315b37); }
     .place-image.curious { background-image: linear-gradient(135deg, #315b37, #84632d); }
     .place-detail { padding: 22px 23px 21px 0; }
@@ -72,6 +72,9 @@
     @media (max-width: 430px) { .desk { grid-template-columns: 1fr; } .tool-icon { width: 90px; } .line-key { display: block; } .line-key p { margin-top: 5px; text-align: left; } .map-stage, #reading-map { min-height: 325px; } .place-sheet { grid-template-columns: 1fr; gap: 0; } .place-image { min-height: 155px; } .place-detail { padding: 18px; } .place-links a { width: 100%; justify-content: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/dussmann-exterior.webp")}}</style>
 </head>
 <body>
   <main class="line-tool" id="bw-reading-line">
@@ -118,7 +121,7 @@
     </section>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script src="../js/brand.js"></script>
   <script>
     (function () {
@@ -164,9 +167,10 @@
       function startMap() {
         if (!window.L) { document.getElementById('reading-map').innerHTML = '<div class="map-fallback">The map could not load here. Use the three named official links below to choose a stop.</div>'; reportHeight(); return; }
         map = L.map('reading-map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([52.509, 13.421], 12);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+        (window.bwToolMaps = window.bwToolMaps || []).push(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
         Object.keys(stops).forEach(function (key) {
-          markers[key] = L.marker(stops[key].point, { icon: markerIcon(false), title: stops[key].name, keyboard: true }).addTo(map);
+          markers[key] = L.marker(stops[key].point, { bwPlace: true, icon: markerIcon(false), title: stops[key].name, keyboard: true }).addTo(map);
           markers[key].on('click', function () { selectStop(key, true); });
         });
         setTimeout(function () { map.invalidateSize(); selectStop('dussmann', false); }, 100);

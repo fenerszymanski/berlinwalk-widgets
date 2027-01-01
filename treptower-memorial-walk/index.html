@@ -38,7 +38,7 @@
   .photo{position:relative;aspect-ratio:16/9;background:#e9efe1 center/cover no-repeat;overflow:hidden}
   @media (max-width:560px){.photo{aspect-ratio:4/3}}
   .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%)}
-  .stopbadge{position:absolute;top:12px;left:14px;z-index:2;background:rgba(18,61,24,.86);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:8px}
+  .stopbadge{position:absolute;top:12px;left:14px;z-index:2;background:rgba(18,61,24,.86);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:8px}
   .caption{position:absolute;left:14px;right:14px;bottom:11px;z-index:2;color:#fff}
   .caption .de{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--yellow);font-weight:600;letter-spacing:.02em}
   .caption h2{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.45)}
@@ -108,7 +108,7 @@
 (function(){
   var STOPS = [
     {
-      img: "img/cover-memorial-axis.jpg",
+      img: "assets/compact/cover-memorial-axis.webp",
       de: "Der Weg · the approach",
       title: "The long walk in",
       statN: "~750 m",
@@ -126,7 +126,7 @@
       notice: "<b>What to notice:</b> she faces the graves, not the entrance. The memorial wants you to feel the loss first and the victory second, which is unusual for a monument this grand."
     },
     {
-      img: "img/flags-kneeling-soldiers.jpg",
+      img: "assets/compact/flags-kneeling-soldiers.webp",
       de: "Die Fahnen · the flags",
       title: "The two red flags",
       statN: "2 × granite",
@@ -135,7 +135,7 @@
       notice: "<b>Berlin myth, corrected:</b> people love to say this red granite was ripped from Hitler's ruined Reich Chancellery. It is a good story, but it is <b>not true</b>. The stone was quarried for the memorial."
     },
     {
-      img: "img/sarcophagus-relief.jpg",
+      img: "assets/compact/sarcophagus-relief.webp",
       de: "Die Sarkophage · the sarcophagi",
       title: "The field of the fallen",
       statN: "16 · ~7,000",
@@ -144,7 +144,7 @@
       notice: "<b>What to notice:</b> each block carries a carved war scene and a Stalin quotation in Russian and German. Read one or two slowly. This is a real cemetery, so keep it quiet."
     },
     {
-      img: "img/liberator-soldier-statue.jpg",
+      img: "assets/compact/liberator-soldier-statue.webp",
       de: "Der Befreier · the Liberator",
       title: "The soldier on the hill",
       statN: "11 m",
@@ -168,9 +168,6 @@
   var next = document.getElementById('next');
   var rail = document.getElementById('rail');
 
-  // preload
-  STOPS.forEach(function(s){ var im = new Image(); im.src = s.img; });
-
   // build rail
   var RAIL_LABELS = ['Approach','Mother','Flags','Graves','Statue'];
   STOPS.forEach(function(s, idx){
@@ -186,6 +183,12 @@
 
   function render(){
     var s = STOPS[i];
+    // Load only the next stop in advance. Keep the current picture first.
+    if (STOPS[i+1] && !(navigator.connection && navigator.connection.saveData)) {
+      var nextPicture = new Image();
+      nextPicture.fetchPriority = 'low';
+      nextPicture.src = STOPS[i+1].img;
+    }
     photo.style.backgroundImage = "url('"+s.img+"')";
     badge.textContent = 'Stop ' + (i+1) + ' / ' + STOPS.length;
     cde.textContent = s.de;

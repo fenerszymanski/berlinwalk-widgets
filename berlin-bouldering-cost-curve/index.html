@@ -62,6 +62,7 @@
     .cc-rank li { grid-template-columns: 24px 1fr auto; gap: 8px; padding: 9px 10px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="cc">
@@ -77,7 +78,7 @@
   </div>
 
   <div class="cc-plot">
-    <canvas id="plot" aria-label="Monthly cost per hall against visits a month" role="img"></canvas>
+    <canvas id="plot" aria-label="Monthly cost per hall against visits a month" role="img" data-bw-zoom="10"></canvas>
     <div class="cc-legend" id="legend"></div>
   </div>
 
@@ -161,7 +162,7 @@
 
   function draw(order) {
     var cv = document.getElementById('plot');
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var W = cv.clientWidth, H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -175,7 +176,7 @@
     g.font = '10px Montserrat, sans-serif'; g.fillStyle = '#5b655c'; g.strokeStyle = 'rgba(18,61,24,.1)'; g.lineWidth = 1;
     for (var v = 0; v <= top; v += 20) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.textAlign = 'right'; g.fillText('€' + v, L - 5, Y(v) + 3); }
     g.textAlign = 'center';
-    [1, 4, 8, 12, 16].forEach(function (n) { g.textAlign = n === 16 ? 'right' : 'center'; g.fillText(n + (n === 16 ? ' visits' : ''), n === 16 ? W - R : X(n), H - 8); });
+    (W < 255 ? [1, 4, 8, 16] : [1, 4, 8, 12, 16]).forEach(function (n) { g.textAlign = n === 16 ? 'right' : 'center'; g.fillText(n + (n === 16 ? ' visits' : ''), n === 16 ? W - R : X(n), H - 8); });
 
     var lead = order.slice(0, 3).map(function (r) { return r.h.id; });
     var faint = DATA.halls.filter(function (h) { return lead.indexOf(h.id) < 0; });

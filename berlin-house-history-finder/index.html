@@ -51,6 +51,7 @@
     .hh-type button.step {min-height:44px !important}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="hh">
@@ -78,7 +79,7 @@
       </div>
     </div>
   </div>
-  <div class="hh-chart"><canvas id="chart" role="img" aria-label="Timeline of Berlin house history records, 1799 to 2026"></canvas></div>
+  <div class="hh-chart"><canvas id="chart" role="img" aria-label="Timeline of Berlin house history records, 1799 to 2026" data-bw-zoom="9"></canvas></div>
   <div class="hh-note" id="note"></div>
   <ol class="hh-list" id="list"></ol>
   <div class="hh-foot">Sources: Zentral- und Landesbibliothek Berlin, Landesarchiv Berlin, Service Berlin (Bauaktenarchiv fees), Geoportal Berlin, Koordinierungsstelle Stolpersteine Berlin. Checked on 8 November 2026.</div>
@@ -124,7 +125,7 @@
   var geo = { left: 0, right: 0 };
   function X(y) { return geo.left + (y - MIN) / (MAX - MIN + 1) * (geo.right - geo.left); }
   function size() {
-    var w = cv.clientWidth || cv.parentNode.clientWidth || 800, dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || cv.parentNode.clientWidth || 800, dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var h = 62 + lanes().length * 34 + 30;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -138,7 +139,9 @@
     [[1933, 1945, '#f3e6e6'], [1944, 1953, '#ece9e2'], [1961, 1989, '#e9eef4']].forEach(function (e) { ctx.fillStyle = e[2]; ctx.fillRect(X(e[0]), 30, X(e[1]) - X(e[0]), h - 56); });
     [1800, 1850, 1900, 1950, 2000].forEach(function (t) {
       ctx.strokeStyle = '#e6dfd0'; ctx.beginPath(); ctx.moveTo(X(t), 30); ctx.lineTo(X(t), h - 26); ctx.stroke();
-      txt(String(t), X(t), h - 10, '600 10.5px', '#6b6353', 'center');
+      if (geo.right - geo.left >= 156 || t % 100 === 0 && (t !== 1900 || geo.right - geo.left >= 77)) {
+        txt(String(t), X(t), h - 10, '600 10.5px', '#5b5344', 'center');
+      }
     });
     if (!narrow) { txt('NAZI ERA', X(1933) + 3, 42, '700 9.5px', '#8a8170'); txt('WALL', X(1961) + 3, 42, '700 9.5px', '#8a8170'); }
     L.forEach(function (l, i) {

@@ -31,10 +31,10 @@
     [hidden] { display: none !important; }
     #bw-berlin-walking-kit { max-width: 900px; margin: 0 auto; padding: 4px; }
     .kit-shell { overflow: hidden; border: 1px solid var(--kit-line); border-radius: 26px; background: var(--kit-paper); box-shadow: 0 22px 55px rgba(18, 61, 24, .14); }
-    .kit-hero { position: relative; min-height: 320px; background: var(--kit-green); }
-    .kit-hero img { display: block; width: 100%; height: 320px; object-fit: cover; }
+    .kit-hero { position: relative; display:grid; align-items:end; min-height: 320px; background: var(--kit-green); }
+    .kit-hero img { position:absolute; inset:0; display: block; width: 100%; height:100%; max-height:none; object-fit: cover; }
     .kit-hero::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 61, 24, .06), rgba(18, 61, 24, .84)); content: ''; pointer-events: none; }
-    .kit-hero-copy { position: absolute; z-index: 1; right: 26px; bottom: 25px; left: 26px; color: #fff; }
+    .kit-hero-copy { position:relative; z-index:1; padding: 26px 26px 25px; color: #fff; }
     .kit-kicker { margin: 0 0 8px; color: var(--kit-yellow); font-size: .75rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
     .kit-hero h1 { max-width: 720px; margin: 0; font-family: Merriweather, Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.07; letter-spacing: -.04em; }
     .kit-hero-copy p:last-child { max-width: 680px; margin: 10px 0 0; color: #eef5e8; font-size: .9rem; line-height: 1.55; }
@@ -43,7 +43,7 @@
     .fc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
     .fc-label { margin: 0; color: var(--kit-green); font-size: .75rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
     .fc-days { display: flex; flex-wrap: wrap; gap: 5px; }
-    .fc-day { padding: 7px 11px; border: 1px solid #b6ccb2; background: #fff; color: var(--kit-green); cursor: pointer; font-size: .68rem; font-weight: 800; }
+    .fc-day { padding: 7px 11px; border: 1px solid #b6ccb2; background: #fff; color: var(--kit-green); cursor: pointer; font-size: 0.75rem; font-weight: 800; }
     .fc-day[aria-pressed="true"] { border-color: var(--kit-green); background: var(--kit-green); color: #fff; }
     .fc-day:focus-visible { outline: 3px solid rgba(18, 61, 24, .3); outline-offset: 2px; }
     .fc-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
@@ -58,7 +58,7 @@
     .kit-intro h2 { margin: 0; color: var(--kit-green); font-family: Merriweather, Georgia, serif; font-size: 1.35rem; line-height: 1.2; }
     .kit-intro p { max-width: 660px; margin: 8px 0 0; color: var(--kit-muted); font-size: .82rem; line-height: 1.6; }
     .kit-facts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .kit-facts li { padding: 7px 9px; border: 1px solid #aec6aa; color: var(--kit-green); font-size: .65rem; font-weight: 900; white-space: nowrap; }
+    .kit-facts li { padding: 7px 9px; border: 1px solid #aec6aa; color: var(--kit-green); font-size: 0.75rem; font-weight: 900; white-space: nowrap; }
     .kit-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 22px 0 19px; }
     .kit-step { position: relative; min-width: 0; width: 100%; padding: 10px 8px 9px; border: 0; border-top: 4px solid #ccd9c8; background: #f8faf2; color: #5d6a5e; cursor: default; text-align: center; }
     .kit-step.active { border-top-color: var(--kit-yellow); background: #f3f8eb; color: var(--kit-green); }
@@ -94,7 +94,7 @@
     .rail-slot { min-height: 67px; padding: 10px; border: 1px solid #d6d6ba; background: rgba(255, 253, 244, .78); }
     .rail-slot small { display: block; color: var(--kit-red); font-size: .59rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .rail-slot strong { display: block; margin-top: 5px; color: var(--kit-green); font-size: .74rem; line-height: 1.25; }
-    .rail-slot.empty strong { color: #879287; font-weight: 600; }
+    .rail-slot.empty strong { color: #53604d; font-weight: 600; }
     .kit-note { margin: 17px 0 0; padding: 12px 14px; border-left: 4px solid var(--kit-mid); background: #fffef8; color: var(--kit-muted); font-size: .75rem; line-height: 1.55; }
     .kit-result { margin-top: 22px; padding: 21px; border-top: 7px solid var(--kit-yellow); background: var(--kit-cream); }
     .kit-result h2 { margin: 0; color: var(--kit-green); font-family: Merriweather, Georgia, serif; font-size: 1.55rem; line-height: 1.17; }
@@ -127,7 +127,7 @@
     .kit-cta.secondary:hover, .kit-cta.secondary:focus-visible { background: #eef5e8; }
     .kit-copy-status { margin: 9px 0 0; color: var(--kit-green); font-size: .75rem; font-weight: 800; }
     .kit-copy-box { display: block; width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #c6d1bd; background: #fffef8; color: var(--kit-green); font-family: Montserrat, Arial, sans-serif; font-size: .75rem; line-height: 1.5; resize: vertical; }
-    .kit-reset { margin-top: 15px; border: 0; background: transparent; color: var(--kit-green); cursor: pointer; font-size: .75rem; font-weight: 800; text-decoration: underline; }
+    .kit-reset { min-height:44px; padding:8px; max-width:100%; overflow-wrap:anywhere; margin-top: 8px; border: 0; background: transparent; color: var(--kit-green); cursor: pointer; font-size: .75rem; font-weight: 800; text-decoration: underline; }
     .kit-reset:focus-visible { outline: 3px solid var(--kit-green); outline-offset: 3px; }
     .kit-disclaimer { margin-top: 20px; padding: 13px 15px; border: 1px solid #c6d9be; background: #f4f8ed; color: var(--kit-muted); font-size: .75rem; line-height: 1.55; }
     .kit-disclaimer strong { color: var(--kit-green); }
@@ -148,8 +148,9 @@
     @media (max-width: 520px) {
       #bw-berlin-walking-kit { padding: 0; }
       .kit-shell { border-radius: 0; }
-      .kit-hero, .kit-hero img { min-height: 285px; height: 285px; }
-      .kit-hero-copy { right: 18px; bottom: 18px; left: 18px; }
+      .kit-hero { min-height: 285px; }
+      .kit-hero::after { background: linear-gradient(180deg,rgba(8,40,13,.64),rgba(8,40,13,.87)); }
+      .kit-hero-copy { padding:18px; }
       .kit-forecast { padding: 14px 17px 15px; }
       .kit-body { padding: 17px; }
       .kit-progress { gap: 3px; }
@@ -163,13 +164,14 @@
       .kit-cta { width: 100%; }
       .kit-stage-actions .kit-ghost { width: 100%; }
     }
-  </style>
+  html[data-bw-ui] body .kit-stage-actions button, html[data-bw-ui] body button.kit-ghost {box-sizing:border-box;min-width:44px;min-height:44px}
+</style>
 </head>
-<body>
+<body data-bw-focus-next="#stage-title, #result-title">
   <main id="bw-berlin-walking-kit">
     <section class="kit-shell">
       <header class="kit-hero">
-        <img src="assets/alexanderplatz.jpg" alt="People walking across Alexanderplatz in Berlin with the TV Tower behind them">
+        <img src="assets/alexanderplatz.jpg" srcset="assets/compact/alexanderplatz.webp 880w, assets/alexanderplatz.jpg 1600w" sizes="100vw" alt="People walking across Alexanderplatz in Berlin with the TV Tower behind them">
         <div class="kit-hero-copy">
           <p class="kit-kicker">Berlin Walking Kit</p>
           <h1 data-bw-heading>Assemble the outfit for the Berlin day you are actually taking.</h1>
@@ -648,6 +650,7 @@
         stageActions.hidden = !state.ground || current === 'result';
         rail.hidden = !state.ground;
         result.hidden = current !== 'result';
+        document.body.dataset.bwFocusNext = current === 'result' ? '#result-title' : '#stage-title';
         copyStatus.hidden = true;
         copyBox.hidden = true;
         if (!state.ground) {
@@ -706,7 +709,7 @@
           `Carry: ${selectedLabel('carry')}`,
           `Leave: ${leave.item}`,
           `Stops: ${ground.places.map((p) => p.name).join(', ')}`,
-          'berlinwalk.com/tools/berlin-walking-kit'
+          'walkofberlin.com/tools/berlin-walking-kit'
         ].join('\n');
         copyBox.value = text;
         let copied = false;

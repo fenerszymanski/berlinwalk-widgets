@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/screen-mood-bg.webp")}}</style>
 </head>
 <body>
 <section id="bw-screen-mood" aria-labelledby="bw-screen-title">
@@ -41,7 +42,7 @@
       inset: 0;
       background:
         linear-gradient(90deg, rgba(0,0,0,0.88), rgba(0,0,0,0.52) 42%, rgba(0,0,0,0.76)),
-        url("assets/screen-mood-bg.jpg") center / cover no-repeat;
+        var(--bw-cover-0,url("assets/screen-mood-bg.jpg")) center / cover no-repeat;
       z-index: 0;
     }
     #bw-screen-mood::after {
@@ -357,7 +358,7 @@
   <div class="bw-topline" aria-hidden="true"></div>
   <div class="bw-inner">
     <header class="bw-header">
-      <span class="bw-kicker">Berlin Screen Mood Finder</span>
+      <span class="bw-kicker" data-bw-repeat>Berlin Screen Mood Finder</span>
       <h2 id="bw-screen-title" data-bw-heading>Choose your Berlin movie mood</h2>
       <p class="bw-sub">Pick a screen mood and see which films or shows match it, what to notice in the city, and where Berlin's real history sits behind the image.</p>
     </header>

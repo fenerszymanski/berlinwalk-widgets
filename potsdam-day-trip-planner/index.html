@@ -71,7 +71,7 @@
     /* Hero: real photo, light overlay so the palace stays visible */
     #bw-potsdam-planner .hero {
       align-items: end;
-      background: url("img/hero.jpg") center 38% / cover no-repeat;
+      background: url("assets/compact/hero.webp") center 38% / cover no-repeat;
       display: flex;
       min-height: 224px;
       position: relative;
@@ -124,7 +124,7 @@
       background: var(--yellow);
       border-radius: 999px;
       color: var(--green);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: .4px;
       padding: 8px 13px;
@@ -189,6 +189,7 @@
     }
 
     #bw-potsdam-planner .mood .ph {
+      display: block;
       aspect-ratio: 16 / 9;
       overflow: hidden;
       position: relative;
@@ -368,7 +369,7 @@
       border-radius: 999px;
       color: var(--green);
       display: grid;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       height: 22px;
       margin: 0 auto 9px;
@@ -396,7 +397,7 @@
       border-radius: 6px;
       bottom: 7px;
       color: var(--yellow);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       left: 7px;
       letter-spacing: .4px;
@@ -638,6 +639,7 @@
     }
   @media (max-width:359px) {
     #bw-potsdam-planner .mood {display:block}
+    #bw-potsdam-planner .mood .ph {aspect-ratio:16/9}
     #bw-potsdam-planner .stop {grid-template-columns:22px minmax(0,1fr);row-gap:5px}
     #bw-potsdam-planner .stop .ph {grid-column:2;grid-row:1}
     #bw-potsdam-planner .stop b {grid-column:2;grid-row:2;margin:5px 0 0}
@@ -649,7 +651,7 @@
     <div class="hero">
       <span class="zone-chip">Ticket zone: ABC</span>
       <div class="hero-copy">
-        <div class="kicker">Potsdam Day Trip Planner</div>
+        <div class="kicker" data-bw-repeat>Potsdam Day Trip Planner</div>
         <h2 class="title" data-bw-heading>Build the Potsdam day that will still feel good at 5pm.</h2>
         <p class="sub">Two quick choices. You get one realistic route as a photo map, the ticket to check, and the mistake to avoid.</p>
       </div>
@@ -660,17 +662,17 @@
         <h3 class="q-label"><em>1</em>Pick the Potsdam you actually want</h3>
         <div class="moods" data-group="mood" aria-label="Main interest">
           <button class="mood" type="button" data-value="classic" aria-pressed="true">
-            <span class="ph"><img src="img/sanssouci.jpg" alt="Sanssouci Palace above its vineyard terraces"></span>
+            <span class="ph"><img src="assets/compact/sanssouci.webp" alt="Sanssouci Palace above its vineyard terraces"></span>
             <b>Classic Sanssouci</b>
             <span class="note">Palace, terraces and the old town.</span>
           </button>
           <button class="mood" type="button" data-value="park" aria-pressed="false">
-            <span class="ph"><img src="img/terraces.jpg" alt="Formal gardens in Sanssouci Park"></span>
+            <span class="ph"><img src="assets/compact/terraces.webp" alt="Formal gardens in Sanssouci Park"></span>
             <b>Park without pressure</b>
             <span class="note">Open-air Potsdam, no ticket stress.</span>
           </button>
           <button class="mood" type="button" data-value="history" aria-pressed="false">
-            <span class="ph"><img src="img/glienicke.jpg" alt="Glienicke Bridge between Potsdam and Berlin"></span>
+            <span class="ph"><img src="assets/compact/glienicke.webp" alt="Glienicke Bridge between Potsdam and Berlin"></span>
             <b>Cold War edge</b>
             <span class="note">New Garden, Cecilienhof, Glienicke Bridge.</span>
           </button>
@@ -705,8 +707,8 @@
         <span class="abc">ABC</span>
         <p id="bwTicket">Potsdam is in Berlin fare zone C. For a full day with trams inside Potsdam, check the ABC 24-hour ticket (€13.20 from 1 January 2027, €12.90 before); for a simple there-and-back, compare two ABC singles (€5.20 each from 1 January 2027, €5.00 before).</p>
         <span class="links">
-          <a href="https://www.berlinwalk.com/post/berlin-ab-abc-ticket-zones" target="_blank" rel="noopener">ABC ticket guide</a>
-          <a class="secondary" href="https://www.berlinwalk.com/berlin-trip-planner" target="_blank" rel="noopener">Plan my Berlin days</a>
+          <a href="https://walkofberlin.com/post/berlin-ab-abc-ticket-zones" target="_blank" rel="noopener">ABC ticket guide</a>
+          <a class="secondary" href="https://walkofberlin.com/berlin-trip-planner" target="_blank" rel="noopener">Plan my Berlin days</a>
         </span>
       </div>
 
@@ -725,13 +727,13 @@
       const ticketEl = document.getElementById('bwTicket');
 
       const IMG = {
-        train: ['img/train.jpg', 'Train arriving at the platform'],
-        sanssouci: ['img/sanssouci.jpg', 'Sanssouci Palace and terraces'],
-        terraces: ['img/terraces.jpg', 'Sanssouci Park gardens'],
-        newpalace: ['img/new-palace.jpg', 'The New Palace in Sanssouci Park'],
-        dutch: ['img/dutch-quarter.jpg', 'Brick houses in the Dutch Quarter'],
-        cecilienhof: ['img/cecilienhof.jpg', 'Cecilienhof in the New Garden'],
-        glienicke: ['img/glienicke.jpg', 'Glienicke Bridge']
+        train: ['assets/compact/train.webp', 'Train arriving at the platform'],
+        sanssouci: ['assets/compact/sanssouci.webp', 'Sanssouci Palace and terraces'],
+        terraces: ['assets/compact/terraces.webp', 'Sanssouci Park gardens'],
+        newpalace: ['assets/compact/new-palace.webp', 'The New Palace in Sanssouci Park'],
+        dutch: ['assets/compact/dutch-quarter.webp', 'Brick houses in the Dutch Quarter'],
+        cecilienhof: ['assets/compact/cecilienhof.webp', 'Cecilienhof in the New Garden'],
+        glienicke: ['assets/compact/glienicke.webp', 'Glienicke Bridge']
       };
 
       const plans = {

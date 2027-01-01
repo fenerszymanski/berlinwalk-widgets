@@ -127,7 +127,7 @@
       var h=Math.floor(local/60), mm=Math.round(local-h*60); if(mm===60){h++;mm=0;} h=(h+24)%24;
       return {h:h,mm:mm,mins:local};
     }
-    function fmt(t){return t?t.h+':'+(t.mm<10?'0':'')+t.mm:'—';}
+    function fmt(t){return t?t.h+':'+(t.mm<10?'0':'')+t.mm:'N/A';}
     var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
     var SPOTS={

@@ -56,8 +56,11 @@
     .wg-head h1 { font-size: 18px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#toggle">
 <div class="wg">
   <div class="wg-head">
     <span class="wg-kick">BerlinTools</span>
@@ -65,7 +68,7 @@
     <p>Drag along Schönhauser Allee from Senefelderplatz to the Ringbahn. Add the stops you want, and see how long your walk takes.</p>
   </div>
   <div class="stage">
-    <canvas id="profile" role="img" aria-label="Side view of Schönhauser Allee showing the U2 in a tunnel, on a ramp and on the viaduct, with numbered stops"></canvas>
+    <canvas id="profile" role="img" aria-label="Side view of Schönhauser Allee showing the U2 in a tunnel, on a ramp and on the viaduct, with numbered stops" data-bw-zoom="10"></canvas>
     <div class="legend"><span><i class="t"></i>Tunnel</span><span><i class="r"></i>Ramp</span><span><i></i>Viaduct</span><span><i class="w"></i>Your position</span></div>
     <label class="slider-lab" for="pos">Your position on Schönhauser Allee</label>
     <input type="range" id="pos" min="0" max="1900" step="10" value="0">
@@ -76,6 +79,7 @@
   </div>
   <p class="foot" id="foot"></p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var data = null, stops = [], walk = [], focusId = null;
@@ -93,7 +97,7 @@
   function inWalk(id) { return walk.indexOf(id) >= 0; }
 
   function size() {
-    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var r = cv.getBoundingClientRect(), d = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     W = r.width; H = r.height;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -165,7 +169,9 @@
     ctx.strokeStyle = '#8d9585'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xOf(0), H - 20); ctx.lineTo(xOf(data.lengthM), H - 20); ctx.stroke();
     for (var m = 0; m <= data.lengthM; m += 500) {
       ctx.beginPath(); ctx.moveTo(xOf(m), H - 24); ctx.lineTo(xOf(m), H - 16); ctx.stroke();
-      ctx.textAlign = m === 0 ? 'left' : 'center'; ctx.fillText(m + ' m', xOf(m), bottom);
+      if (m === 0 || (W > 298 || m%1000 === 0) && xOf(data.lengthM)-xOf(m)>54 && xOf(m)-xOf(0)>46) {
+        ctx.textAlign = m === 0 ? 'left' : 'center'; ctx.fillText(m + ' m', xOf(m), bottom);
+      }
     }
     ctx.textAlign = 'right'; ctx.fillText((data.lengthM / 1000).toFixed(1) + ' km', xOf(data.lengthM) + 8, bottom);
   }
@@ -239,7 +245,7 @@
   });
   window.addEventListener('resize', function () { size(); draw(); });
 
-  fetch('./data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('./data.json').then(function (d) {
     data = d;
     stops = d.stops.slice().sort(function (a, b) { return a.atM - b.atM; });
     pos.max = d.lengthM;

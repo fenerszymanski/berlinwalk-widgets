@@ -30,7 +30,7 @@
   .nk-stage { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; }
   .nk-stage[hidden] { display: none; }
   .nk-stage h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
-  .nk-stage h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: .62rem; }
+  .nk-stage h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: 0.75rem; }
   .nk-stage.is-done h3 .num { background: var(--yellow); color: var(--deep); }
 
   .nk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
@@ -77,6 +77,9 @@
     .nk-btn {min-height:44px !important}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="nk">
@@ -129,6 +132,7 @@
   <p class="nk-note" id="src"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -322,7 +326,7 @@
     advance();
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     fillSelect();
     $('src').innerHTML = 'Ranges from the <a href="' + DATA.meta.sourceUrl + '" target="_blank" rel="noopener">Berliner Betriebskostenübersicht</a> for billing year ' + DATA.meta.billingYear + ', published with the Berliner Mietspiegel 2026 from about 1,700 buildings for cold costs and 1,300 for heating and hot water. The band is the 4/5 range, so one house in five legitimately sits outside it: a line above the band is a reason to ask for the invoices, not proof of a mistake. Deadlines follow § 556 BGB. Checked on 10 September 2026.';

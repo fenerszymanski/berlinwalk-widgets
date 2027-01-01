@@ -47,8 +47,8 @@
   }
   #esm-canvas { display: block; width: 100%; cursor: pointer; }
   .esm-maphint {
-    position: absolute; left: 10px; bottom: 8px; font-size: .62rem;
-    color: #667; background: rgba(250,250,245,.82); padding: 2px 7px;
+    position: static; font-size: 0.8125rem;line-height:1.45;
+    color: #47584c; background: #f2f4ec; padding: 5px 10px 9px;
     border-radius: 6px; pointer-events: none;
   }
   .esm-detail {
@@ -91,6 +91,7 @@
   .esm-venue.hiddenmode { display: none; }
   .esm-foot { margin-top: 14px; font-size: .75rem; color: #666666; line-height: 1.5; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="esm-wrap">
@@ -106,8 +107,8 @@
   </div>
 
   <div class="esm-mapbox">
-    <canvas id="esm-canvas" aria-label="Map of central Berlin showing nine stages colored by how much German they need"></canvas>
-    <div class="esm-maphint">Dot positions are real coordinates. Blue line: the Spree.</div>
+    <canvas id="esm-canvas" aria-label="Map of central Berlin showing nine stages colored by how much German they need" data-bw-zoom="10"></canvas>
+    <div class="esm-maphint">The dots mark the venues. The blue line follows the Spree.</div>
   </div>
 
   <div class="esm-detail" id="esm-detail" aria-live="polite"></div>
@@ -234,7 +235,7 @@
   }
 
   function draw() {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     cw = canvas.clientWidth;
     chh = Math.max(300, Math.min(430, Math.round(cw * 0.62)));
     canvas.style.height = chh + 'px';
@@ -265,7 +266,9 @@
     ctx.fillStyle = '#123D18';
     ctx.font = '700 10px Montserrat, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('Hackescher Markt', hm[0] + 10, hm[1] + 4);
+    var hmLabel = 'Hackescher Markt', hmW = ctx.measureText(hmLabel).width;
+    var hmLeft = Math.min(hm[0] + 10, cw - hmW - 5), hmY = hm[1] + (hmLeft < hm[0] + 10 ? 22 : 4);
+    ctx.fillText(hmLabel, Math.max(4,hmLeft), hmY);
 
     // venue dots (project all first so label decluttering sees every dot)
     VENUES.forEach(function (v) { v._xy = proj(v.lat, v.lon); });
@@ -295,7 +298,10 @@
         var lx = xy[0], ly = xy[1] - r - 5;
         ctx.textAlign = 'center';
         if (ly < 12) { ly = xy[1] + r + 12; }
-        ctx.fillText(v.name, Math.min(Math.max(lx, 46), cw - 46), ly);
+        var half = ctx.measureText(v.name).width / 2;
+        lx = Math.min(Math.max(lx, half + 4), cw - half - 4);
+        if (ly > hmY - 11 && ly < hmY + 13 && lx + half > hmLeft && lx - half < hmLeft + hmW) ly = hmY + 16;
+        ctx.fillText(v.name, lx, ly, Math.max(1,cw - 8));
       }
       ctx.globalAlpha = 1;
       v._xy = xy;

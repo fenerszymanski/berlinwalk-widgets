@@ -22,7 +22,7 @@
   .dd-flight output { font-size: 30px; font-weight: 800; color: #FFE600; font-variant-numeric: tabular-nums; }
   .dd-flight span { font-size: 12px; color: #b9c6cf; }
   input[type=range] { width: 100%; margin-top: 6px; accent-color: #FFE600; height: 28px; cursor: pointer; }
-  .dd-ticks { display: flex; justify-content: space-between; font-size: 10px; color: #7f93a0; font-variant-numeric: tabular-nums; }
+  .dd-ticks { display: flex; justify-content: space-between; font-size: 12px; color: #7f93a0; font-variant-numeric: tabular-nums; }
   .dd-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; border: 0; }
   .dd-seg legend { position: absolute; left: -9999px; }
   .dd-seg label { position: relative; cursor: pointer; }
@@ -32,6 +32,11 @@
   .dd-seg input:focus-visible + span { outline: 3px solid #7CB342; outline-offset: 2px; }
   .dd-by { margin-top: 10px; font-size: 13px; color: #dfe7ec; }
   .dd-by b { color: #FFE600; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .dd-origin { margin: 0 16px 10px; }
+  .dd-origin label { display: block; margin-bottom: 5px; }
+  #ddOrigin { width: 100%; max-width: 100%; min-width: 0; background:#fff; color:#123d18; padding: 8px; border: 1px solid #8da597; border-radius: 9px; font: 650 16px/1.35 "Space Grotesk",sans-serif; }
+  #ddMap .dot:focus-visible { stroke: #fff; outline: 2px solid #ffe600; outline-offset: 4px; }
+  .dd-seg label span { min-height:44px; display:inline-flex; align-items:center; box-sizing:border-box; }
   .dd-mapwrap { position: relative; margin: 0 16px; background: #0b141c; border: 1px solid #243746; border-radius: 14px; overflow: hidden; }
   #ddMap { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; touch-action: pan-y; }
   #ddMap .city { fill: #172734; stroke: #2f4657; stroke-width: 1; }
@@ -70,13 +75,14 @@
     .dd-legs li { grid-template-columns: 78px 1fr; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dd" id="dd">
   <div class="dd-head">
     <div class="dd-kick">Early flight from BER</div>
     <h1 data-bw-heading>BER Dawn Departure Map</h1>
-    <p>Set your flight time. Every dot is a central station near where visitors sleep, coloured by what actually runs before dawn, and labelled with the latest time you can leave it. Tap a dot to see the whole night timetable from there.</p>
+    <p>Set your flight time. Every dot is a central station near where visitors sleep, coloured by what actually runs before dawn, and labelled with the latest time you can leave it. Pick a station from the list or tap a dot to see the whole night timetable from there.</p>
   </div>
   <div class="dd-ctrl">
     <div class="dd-box">
@@ -99,6 +105,9 @@
       </fieldset>
       <div class="dd-by">Be at BER Airport by <b id="ddBy">04:30</b></div>
     </div>
+  </div>
+  <div class="dd-origin"><label class="dd-lab" for="ddOrigin">Starting station</label>
+    <select id="ddOrigin" disabled><option value="">Loading stations...</option></select>
   </div>
   <div class="dd-mapwrap"><svg id="ddMap" viewBox="0 0 640 560" role="group" aria-label="Map of Berlin with stations coloured by the latest public transport connection to BER Airport"></svg></div>
   <div class="dd-legend">
@@ -184,7 +193,7 @@
     pts.forEach(function (q) {
       if (q.o.id === sel) return;
       var o = q.o, p = q.p, j = q.j, k = kind(j);
-      var cc = el('circle', { cx: p[0], cy: p[1], r: 7, fill: COL[k], 'class': 'dot', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
+      var cc = el('circle', { cx: p[0], cy: p[1], r: 7, fill: COL[k], 'class': 'dot', 'data-origin': o.id, 'aria-pressed': 'false', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
       cc.addEventListener('click', function () { sel = o.id; render(); });
       cc.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel = o.id; render(); } });
     });
@@ -193,7 +202,7 @@
     pts.forEach(function (q) {
       var o = q.o, p = q.p, j = q.j, k = kind(j), isSel = o.id === sel;
       if (isSel) {
-        var sc = el('circle', { cx: p[0], cy: p[1], r: 9, fill: COL[k], 'class': 'dot sel', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
+        var sc = el('circle', { cx: p[0], cy: p[1], r: 9, fill: COL[k], 'class': 'dot sel', 'data-origin': o.id, 'aria-pressed': 'true', tabindex: 0, role: 'button', 'aria-label': o.name + ': ' + (j ? 'leave ' + j.d : 'no connection in time') }, gD);
         sc.addEventListener('click', function () { sel = o.id; render(); });
         sc.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel = o.id; render(); } });
       }
@@ -309,21 +318,59 @@
   }
 
   function render() {
+    var restore = $('ddMap').contains(document.activeElement);
     var s = state();
+    $('ddRange').setAttribute('aria-valuetext', f(s.flight));
+    $('ddOrigin').value = sel;
     $('ddOut').textContent = f(s.flight);
     $('ddOutNote').textContent = s.flight < 330 ? 'one of the first departures' : '';
     $('ddBy').textContent = f(s.target);
     drawMap(); drawDetail();
+    if (restore) $('ddMap').querySelector('.dot.sel').focus({preventScroll:true});
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
-    DATA = d;
-    $('ddFoot').textContent = 'Planned times from the VBB timetable valid from 13 December 2026, using a normal weekday (Wed 27 Jan 2027) and a weekend morning (Sat 30 Jan 2027), checked on 24 December 2026. Night works can change a route at short notice, so check the BVG or VBB app the evening before you fly. Taxi estimate: berlin.de, about 58 euros from Alexanderplatz and 63 euros from Zoo.';
-    render();
-    $('ddRange').addEventListener('input', render);
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 150); });
-    Array.prototype.forEach.call(document.querySelectorAll('input[type=radio]'), function (r) { r.addEventListener('change', render); });
-  });
+  var origin = $('ddOrigin');
+  function loadTimes(again) {
+    $('ddFoot').textContent = 'Loading timetables...';
+    fetch('data.json').then(function (r) {
+      if (!r.ok) throw new Error('Timetable offline');
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.origins || !d.origins.length) throw new Error('No stations');
+      DATA = d;
+      origin.replaceChildren();
+      d.origins.slice().sort(function (a,b) { return a.name.localeCompare(b.name, 'de'); })
+        .forEach(function (o) { origin.add(new Option(o.name, o.id)); });
+      origin.disabled = false;
+      if (again) origin.focus({preventScroll:true});
+      origin.addEventListener('change', function () { sel = origin.value; render(); });
+      $('ddFoot').textContent = 'Planned times from the VBB timetable valid from 13 December 2026, using a normal weekday (Wed 27 Jan 2027) and a weekend morning (Sat 30 Jan 2027), checked on 24 December 2026. Night works can change a route at short notice, so check the BVG or VBB app the evening before you fly. Taxi estimate: berlin.de, about 58 euros from Alexanderplatz and 63 euros from Zoo.';
+      render();
+      $('ddRange').addEventListener('input', render);
+      var rt, width = innerWidth;
+      window.addEventListener('resize', function () {
+        if (width === innerWidth) return;
+        width = innerWidth;
+        clearTimeout(rt);
+        rt = setTimeout(render, 150);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('input[type=radio]'), function (r) { r.addEventListener('change', render); });
+    }).catch(function () {
+      origin.disabled = true;
+      origin.replaceChildren(new Option('Timetable unavailable',''));
+      $('ddFoot').textContent = '';
+      $('ddDetail').textContent = 'I could not load the timetable. Check the BVG or VBB app for your airport connection. ';
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', function () {
+        $('ddDetail').textContent = '';
+        loadTimes(true);
+      }, {once:true});
+      $('ddDetail').appendChild(retry);
+    });
+  }
+  loadTimes();
 })();
 </script>
 <script src="../js/brand.js"></script>

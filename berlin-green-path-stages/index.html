@@ -29,7 +29,7 @@
   input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--yellow);border:3px solid var(--green)}
   input[type=range]:focus{outline:none}
   input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(27,94,32,.28)}
-  .gps-ticks{display:flex;justify-content:space-between;font-size:.66rem;color:#62685b;margin-top:-2px}
+  .gps-ticks{display:flex;justify-content:space-between;font-size:0.75rem;color:#62685b;margin-top:-2px}
   .gps-readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .gps-stat{flex:1 1 130px;background:#f4f7ee;border:1px solid #dde5cf;border-radius:10px;padding:9px 11px}
   .gps-stat b{display:block;font-size:1.25rem;color:var(--deep);line-height:1.15}
@@ -69,6 +69,8 @@
     .gps-km small{display:inline;margin-left:6px}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="gps-wrap">
@@ -110,6 +112,7 @@
 
   <p class="gps-foot">Route geometry: <a href="https://www.berlin.de/sen/uvk/natur-und-gruen/landschaftsplanung/gruene-hauptwege/" target="_blank" rel="noopener">Grüne Hauptwege Berlin</a>, Geoportal Berlin, Datenlizenz Deutschland Zero 2.0. Stations from OpenStreetMap contributors (ODbL). A station counts when it sits within 1 km of the route, and that walk to and from the platform is already inside the distance shown. Time is figured at 4 km/h, which is slow on purpose: these are hiking routes, not pavements. Trams and buses reach several more points than the ones drawn here. Checked on 13 September 2026.</p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -356,7 +359,7 @@
     drawDetail();
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     buildProjection();
     dial.oninput = render;

@@ -11,6 +11,7 @@
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/victory-column-climb-hero.webp")}}</style>
 </head>
 <body>
 <div id="bw-victory-planner">
@@ -73,7 +74,7 @@
     #bw-victory-planner .bw-hero {
       background-image:
         linear-gradient(90deg, rgba(18, 63, 22, .98) 0%, rgba(18, 63, 22, .9) 38%, rgba(18, 63, 22, .46) 70%, rgba(18, 63, 22, .06) 100%),
-        url("assets/victory-column-climb-hero.webp");
+        var(--bw-cover-0,url("assets/victory-column-climb-hero.webp"));
       background-position: center;
       background-size: cover;
       color: var(--bw-white);
@@ -492,7 +493,7 @@
         </div>
 
         <p class="bw-note" id="bw-note">Official pages currently list cash admission and no wheelchair-accessible ascent. Recheck hours and payment before a late or holiday visit.</p>
-        <a class="bw-link" href="https://www.berlinwalk.com/post/victory-column-berlin" target="_blank" rel="noopener">Read the full Victory Column guide</a>
+        <a class="bw-link" href="https://walkofberlin.com/post/victory-column-berlin" target="_blank" rel="noopener">Read the full Victory Column guide</a>
       </section>
     </div>
   </div>

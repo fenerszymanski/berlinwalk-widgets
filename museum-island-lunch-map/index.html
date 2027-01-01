@@ -70,6 +70,9 @@
   }
 </style>
   <script defer src="../js/tool-tabs.js"></script>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="ml" id="ml">
@@ -100,6 +103,7 @@
   </div>
   <p class="ml-foot" id="foot">Walking minutes are my estimates at an easy museum-day pace, door to door. Hours checked on 15 October 2026; holidays can differ. Map data &copy; OpenStreetMap contributors.</p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   var DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -264,7 +268,7 @@
     t.addEventListener('click',function(){ currentStep=Number(t.getAttribute('data-step')); render(); });
   });
 
-  Promise.all([fetch('places.json').then(function(r){return r.json();}),fetch('geo.json').then(function(r){return r.json();})]).then(function(res){
+  window.bwReadToolData(['places.json', 'geo.json']).then(function(res){
     DATA=res[0]; GEO=res[1]; bbox=[52.5135,13.3840,52.5275,13.4133];
     render();
   });

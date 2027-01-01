@@ -56,7 +56,7 @@
 
   .kc-mapwrap { margin: 12px 0 0; position: relative; background: #fff; border: 2px solid var(--green); border-radius: 12px; overflow: hidden; }
   .kc-map { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: crosshair; }
-  .kc-maphint { position: absolute; left: 8px; bottom: 7px; font-size: .62rem; font-weight: 700; color: var(--deep); background: rgba(255,255,255,.88); padding: 3px 7px; border-radius: 6px; pointer-events: none; }
+  .kc-maphint { position: absolute; left: 8px; bottom: 7px; font-size: 0.75rem; font-weight: 700; color: var(--deep); background: rgba(255,255,255,.88); padding: 3px 7px; border-radius: 6px; pointer-events: none; }
 
   .kc-tally { margin: 11px 0 0; padding: 12px 13px; border-radius: 11px; background: var(--yellow); color: var(--deep); }
   .kc-tally .kc-big { display: block; font-size: 1.45rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; margin: 0 0 5px; }
@@ -95,6 +95,9 @@
     .kc-size b { font-size: .86rem; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="kc">
@@ -131,6 +134,7 @@
   <p class="kc-src" id="kcSrc"></p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -444,7 +448,7 @@
     render();
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     elSrc.innerHTML = 'Data: ' + esc(d.meta.source)
       + ', published as open data by the Land Berlin under the '

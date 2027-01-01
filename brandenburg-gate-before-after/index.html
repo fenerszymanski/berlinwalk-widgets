@@ -71,7 +71,7 @@
   .stage{cursor:grab}
   /* era caption tags on the image */
   .tag{
-    position:absolute; top:10px; z-index:4; font-size:11px; font-weight:800;
+    position:absolute; top:10px; z-index:4; font-size:12px; font-weight:800;
     letter-spacing:.06em; text-transform:uppercase; padding:4px 9px;
     border-radius:999px; backdrop-filter:blur(3px);
   }
@@ -79,7 +79,7 @@
   .tag-now{right:10px; background:var(--yellow); color:var(--green-dark)}
   .hint{
     position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:6;
-    font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
     color:#fff; background:rgba(18,18,18,.55); padding:5px 12px; border-radius:999px;
     backdrop-filter:blur(3px); pointer-events:none; transition:opacity .25s;
   }
@@ -139,9 +139,9 @@
 
     <div class="stage-wrap">
       <div class="stage" id="stage">
-        <img id="imgNow" src="img/now.jpg" alt="The Brandenburg Gate today, floodlit at dusk seen from Pariser Platz" />
-        <img id="then1945" class="then" src="img/then-1945.jpg" alt="The Brandenburg Gate standing damaged among ruins in 1945" />
-        <img id="then1982" class="then" src="img/then-1982.jpg" alt="The Brandenburg Gate closed off behind the Berlin Wall barrier in 1982" />
+        <img id="imgNow" src="img/now.jpg" srcset="assets/compact/now.webp 880w, img/now.jpg 1200w" sizes="100vw" alt="The Brandenburg Gate today, floodlit at dusk seen from Pariser Platz" />
+        <img id="then1945" class="then" src="img/then-1945.jpg" srcset="assets/compact/then-1945.webp 880w, img/then-1945.jpg 1200w" sizes="100vw" alt="The Brandenburg Gate standing damaged among ruins in 1945" />
+        <img id="then1982" class="then" src="img/then-1982.jpg" srcset="assets/compact/then-1982.webp 880w, img/then-1982.jpg 1200w" sizes="100vw" alt="The Brandenburg Gate closed off behind the Berlin Wall barrier in 1982" />
         <span class="tag tag-then" id="tagThen">1945</span>
         <span class="tag tag-now">Today</span>
         <div class="hint" id="hint">Drag to fade</div>

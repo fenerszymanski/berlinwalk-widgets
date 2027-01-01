@@ -6,11 +6,11 @@
   <title>Berlin Two-Day Route Map | Walk of Berlin</title>
   <meta name="description" content="Follow a practical two-day Berlin route from Alexanderplatz to the Reichstag, then Nordbahnhof to the East Side Gallery and Kreuzberg.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script defer src="../js/brand.js"></script>
 <link rel="stylesheet" href="../css/tools/map-groups.css">
 <script async src="../js/tool-map-groups.js"></script>
@@ -74,7 +74,14 @@
       .route-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr); gap: 14px; align-items: stretch; }
       .map-panel { position: relative; min-width: 0; min-height: 580px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #dfe8d6; }
       #route-map { width: 100%; height: 100%; min-height: 580px; z-index: 1; }
-      .map-label { position: absolute; z-index: 500; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 11px; border-radius: 10px; background: rgba(13,53,20,.92); color: var(--white); font-size: 11px; font-weight: 800; line-height: 1.35; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+      .map-label { position: absolute; z-index: 500; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 11px; border-radius: 10px; background: rgba(13,53,20,.92); color: var(--white); font-size: 12px; font-weight: 800; line-height: 1.35; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+      .route-grid .map-panel {display:flex;flex-direction:column;background:#fff;height:auto}
+      .map-panel .bw-place-nav {padding-inline:7px}
+      .map-panel .bw-place-nav {padding-inline:7px}
+      .map-panel .bw-place-nav {padding-inline:7px}
+      .map-panel .bw-place-nav {padding-inline:7px}
+      .map-panel #route-map {flex:1 0 auto;height:auto}
+      .map-panel .map-label {position:static;max-width:none;border-radius:0;box-shadow:none;background:#123d18}
       .map-label span { color: var(--yellow); }
       .route-panel { min-width: 0; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; }
       .day-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
@@ -286,10 +293,11 @@
       function ensureMap() {
         if (map || !window.L) return;
         map = L.map('route-map', { scrollWheelZoom: false, zoomControl: true });
+        map.options.bwBrowse = true;
         (window.bwToolMaps = window.bwToolMaps || []).push(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          attribution: '&copy; OpenStreetMap contributors'
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
       }
 
@@ -318,7 +326,7 @@
           marker.on('click', function () { setStop(index, false); });
           markers.push(marker);
         });
-        map.fitBounds(routeLine.getBounds(), { padding: [34, 34] });
+        map.fitBounds(routeLine.getBounds(), { padding: [34, 34], animate:false });
         setTimeout(function () { map.invalidateSize(); }, 120);
       }
 

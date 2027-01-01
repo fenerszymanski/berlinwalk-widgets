@@ -79,6 +79,9 @@
     .ks-rows li .tag {grid-column:1;overflow-wrap:anywhere}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="ks">
@@ -104,7 +107,7 @@
   </div>
 
   <div class="ks-plot">
-    <canvas id="plot" aria-label="Every health fund open in Berlin plotted by what it costs you each month"></canvas>
+    <canvas id="plot" aria-label="Every health fund open in Berlin plotted by what it costs you each month" data-bw-zoom="10"></canvas>
     <div class="ks-key">
       <span><i style="background:#7CB342"></i>Open nationwide</span>
       <span><i style="background:#1B5E20"></i>Open in Berlin by region</span>
@@ -136,6 +139,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -185,7 +189,7 @@
   function draw(list, mineCost, lowCost) {
     var cv = el('plot');
     var box = cv.getBoundingClientRect();
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var W = Math.max(280, Math.round(box.width));
     var H = 236;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -341,7 +345,7 @@
     redrawTimer = setTimeout(run, 120);
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = forThisYear(j);
     boot();
   }).catch(function () { boot(); });

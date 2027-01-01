@@ -43,7 +43,7 @@
   .bo-clock { margin: 4px 12px 12px; background: #182316; border: 1px solid #2b3a27; border-radius: 14px; padding: 12px; }
   .bo-clock h3 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9fb196; }
   .bo-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 10px 0 8px; }
-  .bo-track button { font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.25; padding: 7px 4px; border-radius: 9px; border: 1px solid #3a4b35; background: #10170f; color: #b9c4b1; cursor: pointer; }
+  .bo-track button { font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.25; padding: 7px 4px; border-radius: 9px; border: 1px solid #3a4b35; background: #10170f; color: #b9c4b1; cursor: pointer; }
   .bo-track button.done { background: #24331f; color: #dfe7d8; }
   .bo-track button.on { background: #FFE600; color: #123D18; border-color: #FFE600; }
   .bo-stage { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
@@ -79,6 +79,8 @@
   }
 </style>
   <script defer src="../js/tool-tabs.js"></script>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="bo">
@@ -138,6 +140,7 @@
   <p class="bo-foot">Emergency points: Berlin Senate list of Katastrophenschutz-Leuchttürme and Informationspunkte (status and addresses as published, 74 entries, 70 with a map position). The timeline: Steglitz-Zehlendorf district review of the January 2026 power cut, June 2026. Walking time is the straight line plus a third, at 4.5 km/h. District outlines: ODIS Berlin. Postcode centres: OpenStreetMap contributors (ODbL).</p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null, home = null, homePlz = '', currentStep = 0;
@@ -344,7 +347,7 @@
   el('prev').addEventListener('click', function () { go(currentStep - 1); });
   el('next').addEventListener('click', function () { go(currentStep + 1); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d; renderMap(); renderTotals(); renderStage();
   });
 })();

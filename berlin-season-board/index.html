@@ -61,6 +61,9 @@
     .sb-pick input[type=date] { max-width: 100%; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="sb">
@@ -74,7 +77,7 @@
     <input type="date" id="sb-date" min="2026-09-01" max="2027-01-31">
   </div>
 
-  <div class="sb-chartwrap"><canvas id="sb-canvas" role="img" aria-label="Season chart showing when Berlin outdoor and seasonal places are open, on short hours, or shut between September and January"></canvas></div>
+  <div class="sb-chartwrap"><canvas id="sb-canvas" role="img" aria-label="Season chart showing when Berlin outdoor and seasonal places are open, on short hours, or shut between September and January" data-bw-zoom="10"></canvas></div>
 
   <div class="sb-legend">
     <span><i class="sb-key sb-key-open"></i> Running normally</span>
@@ -93,6 +96,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -127,7 +131,7 @@
     var rowH = cssW < 430 ? 40 : 36;
     var padL = 4, padR = 4, padT = 26, padB = 8;
     var cssH = padT + rows.length * rowH + padB;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     canvas.style.height = cssH + 'px';
@@ -269,7 +273,7 @@
       sources.join(', ') + '. Seasonal dates move by a week or two each year, so check the operator before a long trip across the city.';
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     var today = new Date();
     var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');

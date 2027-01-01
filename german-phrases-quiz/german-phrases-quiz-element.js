@@ -39,7 +39,7 @@ const BWGPQ_TIERS = [
   { max: 3,  emoji: 'Getting oriented', msg: "Looks like you need a bit more study before your Berlin trip. Bookmark the phrases guide and come back." },
   { max: 6,  emoji: 'Good start', msg: "Not bad. You've got the basics down. A few more rounds and you'll be ordering confidently." },
   { max: 9,  emoji: 'Berlin ready', msg: "Impressive. You're well-prepared for Berlin. The locals will be pleasantly surprised." },
-  { max: 10, emoji: 'Perfect score', msg: "Perfect score. You're basically ready to give walking tours yourself. But come on ours anyway." }
+  { max: 10, emoji: 'Perfect score', msg: "Perfect score. You're basically ready to give walking tours yourself. I’d still love to show you around." }
 ];
 
 class BWGermanPhrasesQuizElement extends HTMLElement {
@@ -49,6 +49,13 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
   }
 
   _bind() {
+    this.querySelector('[data-bwgpq-next]').addEventListener('click', () => {
+      if (!this._answered) return;
+      this._answered = false;
+      this._currentQ++;
+      if (this._currentQ >= BWGPQ_QUESTIONS.length) this._showResult();
+      else this._renderQuestion();
+    });
     this.querySelectorAll('[data-bwgpq-start]').forEach((button) => {
       button.addEventListener('click', () => this._startQuiz());
     });
@@ -69,6 +76,7 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
   }
 
   _renderQuestion() {
+    this.querySelector('[data-bwgpq-next]').hidden = true;
     const q = BWGPQ_QUESTIONS[this._currentQ];
     const total = BWGPQ_QUESTIONS.length;
     this._answered = false;
@@ -77,7 +85,7 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
     counter.textContent = 'Question ' + (this._currentQ + 1) + ' of ' + total;
 
     const scoreEl = this.querySelector('[data-bwgpq-score]');
-    scoreEl.textContent = 'Score: ' + this._score + '/' + this._currentQ;
+    scoreEl.textContent = 'Score ' + this._score + ' / ' + total;
 
     const bar = this.querySelector('[data-bwgpq-bar-fill]');
     bar.style.width = (((this._currentQ + 1) / total) * 100) + '%';
@@ -95,7 +103,7 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
         '<span class="bwgpq-opt-letter">' + BWGPQ_LETTERS[i] + '</span>' +
         '<span class="bwgpq-opt-text"></span>';
       btn.querySelector('.bwgpq-opt-text').textContent = opt;
-      btn.addEventListener('click', () => this._pick(i));
+      btn.addEventListener('click', event => this._pick(i, event.detail === 0));
       opts.appendChild(btn);
     });
 
@@ -104,7 +112,7 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
     fb.innerHTML = '';
   }
 
-  _pick(idx) {
+  _pick(idx, keyboard) {
     if (this._answered) return;
     this._answered = true;
 
@@ -135,14 +143,11 @@ class BWGermanPhrasesQuizElement extends HTMLElement {
       fb.innerHTML = 'Not quite. The correct answer is: <strong>' + q.opts[q.ans] + '</strong>';
     }
 
-    setTimeout(() => {
-      this._currentQ++;
-      if (this._currentQ >= BWGPQ_QUESTIONS.length) {
-        this._showResult();
-      } else {
-        this._renderQuestion();
-      }
-    }, 1800);
+    this.querySelector('[data-bwgpq-score]').textContent = 'Score ' + this._score + ' / ' + BWGPQ_QUESTIONS.length;
+    const next = this.querySelector('[data-bwgpq-next]');
+    next.textContent = this._currentQ + 1 === BWGPQ_QUESTIONS.length ? 'See my result' : 'Next question';
+    next.hidden = false;
+    if (keyboard) fb.focus({preventScroll:true});
   }
 
   _showResult() {
@@ -186,7 +191,7 @@ bw-german-phrases-quiz { display: block; width: 100%; }
   min-height: 168px;
 }
 .bwgpq-head-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   color: #FFE600;
   letter-spacing: 2.2px;
@@ -420,18 +425,18 @@ bw-german-phrases-quiz { display: block; width: 100%; }
   border-radius: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #888;
+  color: #455843;
   transition: background 0.15s, color 0.15s;
 }
 
 .bwgpq-opt-correct { border-color: #1B5E20; background: rgba(27,94,32,0.07); color: #1B5E20; }
 .bwgpq-opt-correct .bwgpq-opt-letter { background: #1B5E20; color: #fff; }
 
-.bwgpq-opt-wrong { border-color: #E63946; background: rgba(230,57,70,0.07); color: #E63946; }
-.bwgpq-opt-wrong .bwgpq-opt-letter { background: #E63946; color: #fff; }
+.bwgpq-opt-wrong { border-color: #9b2634; background: rgba(230,57,70,0.07); color: #9b2634; }
+.bwgpq-opt-wrong .bwgpq-opt-letter { background: #9b2634; color: #fff; }
 
-.bwgpq-opt-dim { border-color: #eee; color: #bbb; }
-.bwgpq-opt-dim .bwgpq-opt-letter { color: #ccc; }
+.bwgpq-opt-dim { border-color: #eee; color: #586656; }
+.bwgpq-opt-dim .bwgpq-opt-letter { color: #586656; }
 
 .bwgpq-feedback {
   margin-top: 12px;
@@ -445,7 +450,35 @@ bw-german-phrases-quiz { display: block; width: 100%; }
 }
 .bwgpq-feedback:empty { display: none; }
 .bwgpq-feedback-correct { background: rgba(27,94,32,0.08); color: #1B5E20; }
-.bwgpq-feedback-wrong { background: rgba(230,57,70,0.08); color: #E63946; }
+.bwgpq-feedback-wrong { background: rgba(230,57,70,0.08); color: #9b2634; }
+
+.bwgpq-next {
+  display:block;
+  min-height:46px;
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  color:#123d18;
+  background:#ffe600;
+  border:1px solid #d5c217;
+  border-radius:9px;
+  font:700 16px/1.35 "Space Grotesk",Arial,sans-serif;
+  cursor:pointer;
+}
+.bwgpq-next[hidden] {display:none!important}
+.bwgpq-next:is(:active,:hover,:focus-visible) {background:#123d18;color:#fff}
+.bwgpq-opt:disabled {opacity:1;-webkit-text-fill-color:currentColor}
+.bwgpq-feedback {font-size:15px;overflow-wrap:anywhere}
+.bwgpq-score-label {color:#355531}
+.bwgpq-meta {gap:4px 12px;flex-wrap:wrap}
+.bwgpq-result-actions a {display:inline-flex;align-items:center;min-height:44px}
+.bwgpq-result {overflow-wrap:anywhere}
+.bwgpq-question {overflow-wrap:anywhere}
+.bwgpq-question,.bwgpq-opt {hyphens:auto}
+@media (max-width:330px) {
+  .bwgpq-opt {padding:10px;gap:7px;min-width:0}
+  .bwgpq-result {padding:18px 12px}
+}
 
 /* ---- result screen ---- */
 .bwgpq-result {
@@ -510,7 +543,7 @@ bw-german-phrases-quiz { display: block; width: 100%; }
 }
 .bwgpq-btn-retry:hover { opacity: 0.88; }
 
-@media (max-width: 480px) {
+@media (max-width: 610px) {
   .bwgpq-head { padding: 20px 18px; grid-template-columns: 1fr; min-height: 0; }
   .bwgpq-head-mark { display: none; }
   .bwgpq-start { grid-template-columns: 1fr; }
@@ -528,7 +561,7 @@ bw-german-phrases-quiz { display: block; width: 100%; }
   <div class="bwgpq-head">
     <div>
       <div class="bwgpq-head-kicker">Interactive quiz</div>
-      <h1>How's Your Tourist German?</h1>
+      <h1 data-bw-repeat>How's Your Tourist German?</h1>
       <div class="bwgpq-head-sub">Ten practical phrases for restaurants, stations, signs, and small Berlin emergencies.</div>
     </div>
     <div class="bwgpq-head-mark" aria-hidden="true"><div><strong>10</strong><span>questions</span></div></div>
@@ -566,7 +599,8 @@ bw-german-phrases-quiz { display: block; width: 100%; }
       </div>
       <div class="bwgpq-question" data-bwgpq-question></div>
       <div class="bwgpq-options" data-bwgpq-options></div>
-      <div class="bwgpq-feedback" data-bwgpq-feedback></div>
+      <div class="bwgpq-feedback" role="status" tabindex="-1" data-bwgpq-feedback></div>
+      <button class="bwgpq-next" type="button" data-bwgpq-next hidden>Next question</button>
     </div>
 
     <div class="bwgpq-screen" id="bwgpq-screen-result">

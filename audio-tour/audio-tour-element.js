@@ -99,7 +99,7 @@
           }
           bw-audio-tour .at-kicker {
             color: var(--at-yellow);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 2.5px;
             text-transform: uppercase;
@@ -167,7 +167,7 @@
             min-width: 0;
           }
           bw-audio-tour .at-now-label {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -232,7 +232,7 @@
           }
 
           bw-audio-tour .at-hint {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--at-muted);
             line-height: 1.45;
             margin: 0;
@@ -246,7 +246,7 @@
             overflow-y: auto;
           }
           bw-audio-tour .at-chapters-label {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -290,7 +290,7 @@
           bw-audio-tour .at-chapter.current .at-chapter-time,
           bw-audio-tour .at-chapter.current .at-chapter-label { color: var(--at-yellow); font-weight: 800; }
           bw-audio-tour .at-chapter-time {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
             color: var(--at-muted);
             font-variant-numeric: tabular-nums;
@@ -320,7 +320,7 @@
           }
           bw-audio-tour .at-cta-text small {
             display: block;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--at-green);
             letter-spacing: 0.4px;
@@ -346,7 +346,7 @@
             padding: 10px 18px;
             background: #FAFAF5;
             border-top: 1px solid var(--at-border);
-            font-size: 10.5px;
+            font-size: 12px;
             color: var(--at-muted);
             text-align: center;
           }

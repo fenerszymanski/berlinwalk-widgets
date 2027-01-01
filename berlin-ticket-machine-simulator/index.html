@@ -413,13 +413,14 @@
     .btm__mode .mode-h{font-size:16px;}
     .btm__mode .mode-p{font-size:12px;}
   }
+  html[data-bw-ui] body button.btm__back {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
 <div class="btm" id="btm">
   <section class="btm__view is-on" data-view="menu" aria-label="Choose a mode">
   <header class="btm__hero">
-    <img src="./assets/ticket-machine-hero.jpg" alt="A traveller using a yellow ticket machine on a Berlin train platform" width="1400" height="788">
+    <img src="./assets/ticket-machine-hero.jpg" srcset="assets/compact/ticket-machine-hero.webp 880w, ./assets/ticket-machine-hero.jpg 1400w" sizes="100vw" alt="A traveller using a yellow ticket machine on a Berlin train platform" width="1400" height="788">
     <div class="btm__heroCopy">
       <p class="btm__eyebrow">BerlinTools by Walk of Berlin</p>
       <h2 class="btm__title" data-bw-heading>Try your first Berlin ticket</h2>

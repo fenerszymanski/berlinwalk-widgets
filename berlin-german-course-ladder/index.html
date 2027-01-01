@@ -38,6 +38,7 @@
   .gl-note { font-size: .75rem; color: var(--muted); line-height: 1.55; margin-top: 3px; }
   .gl-foot { font-size: .75rem; color: var(--muted); line-height: 1.6; margin: 11px 0 0; border-top: 1px dashed var(--line); padding-top: 9px; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="gl">
@@ -70,7 +71,7 @@
     </div>
   </div>
 
-  <div class="gl-plotwrap"><canvas id="gl-canvas" width="760" height="430" role="img" aria-label="Price range per 45-minute teaching unit for each German course route in Berlin"></canvas></div>
+  <div class="gl-plotwrap"><canvas id="gl-canvas" width="760" height="430" role="img" aria-label="Price range per 45-minute teaching unit for each German course route in Berlin" data-bw-zoom="9"></canvas></div>
 
   <ul class="gl-read" id="gl-read"></ul>
 
@@ -222,7 +223,7 @@
     var left = 10;
     var right = 10;
     var cssH = padTop + rows.length * lane + padBottom;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     cv.width = Math.round(cssW * dpr);
     cv.height = Math.round(cssH * dpr);
     cv.style.height = cssH + 'px';

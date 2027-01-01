@@ -56,7 +56,7 @@
       grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr);
       background:
         linear-gradient(90deg, rgba(18, 61, 24, .98), rgba(18, 61, 24, .8) 52%, rgba(18, 61, 24, .08)),
-        url("./assets/ticket-validation-stamping.jpg") center / cover no-repeat;
+        var(--bw-cover-0,url("./assets/ticket-validation-stamping.jpg")) center / cover no-repeat;
       color: #fff;
     }
 
@@ -426,7 +426,7 @@
       .hero {
         background:
           linear-gradient(180deg, rgba(18, 61, 24, .96), rgba(18, 61, 24, .78) 62%, rgba(18, 61, 24, .2)),
-          url("./assets/ticket-validation-stamping.jpg") center / cover no-repeat;
+          var(--bw-cover-0,url("./assets/ticket-validation-stamping.jpg")) center / cover no-repeat;
       }
 
       .hero-copy {
@@ -459,6 +459,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/ticket-validation-stamping.webp")}}</style>
 </head>
 <body>
   <main class="fine-tool" aria-labelledby="tool-title">

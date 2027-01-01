@@ -46,6 +46,7 @@
     .pc-row em {justify-self:start}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="pc">
@@ -71,7 +72,7 @@
   </div>
 
   <div class="pc-board">
-    <canvas id="pcCanvas" height="300" aria-label="Pickup windows for each carrier on a calendar" role="img"></canvas>
+    <canvas id="pcCanvas" height="300" aria-label="Pickup windows for each carrier on a calendar" role="img" data-bw-zoom="10"></canvas>
     <div class="pc-key">
       <span><i style="background:#7CB342"></i>Still waiting for you</span>
       <span><i style="background:#E63946"></i>Last day</span>
@@ -80,8 +81,8 @@
     </div>
   </div>
 
-  <div class="pc-ruler" aria-hidden="true">
-    <svg id="pcRuler" viewBox="0 0 640 112" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="pc-ruler">
+    <svg id="pcRuler" role="img" aria-label="Days left to collect a parcel with each carrier" viewBox="0 0 640 112" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
 
   <ul class="pc-list" id="pcList"></ul>
@@ -159,7 +160,7 @@
   }
 
   function drawBoard(arrival, today, data) {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var w = canvas.clientWidth || 600;
     var narrow = w < 520;
     var labelW = narrow ? 76 : 150;
@@ -177,10 +178,11 @@
       var iso = plus(start, i), x = labelW + i * colW;
       if (isOff(iso)) { ctx.fillStyle = '#eef0ea'; ctx.fillRect(x, 30, colW, h - 36); }
       var dd = toDate(iso);
+      var tick = colW >= 15 ? 1 : Math.ceil(15 / colW);
       ctx.fillStyle = isOff(iso) ? '#8f1d24' : '#4d5f46';
-      ctx.fillText(dd.toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' }), x + colW / 2, 14);
+      if (i % tick === (tick > 1 ? 1 : 0)) ctx.fillText(dd.toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' }), x + colW / 2, 14);
       ctx.fillStyle = '#123D18';
-      ctx.fillText(String(dd.getUTCDate()), x + colW / 2, 27);
+      if (i % tick === (tick > 1 ? 1 : 0)) ctx.fillText(String(dd.getUTCDate()), x + colW / 2, 27);
       ctx.strokeStyle = '#f0f3ec'; ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, h - 6); ctx.stroke();
     }
     data.forEach(function (r, k) {
@@ -220,27 +222,27 @@
     ruler.textContent = '';
     function el(tag, attrs, text) { var n = document.createElementNS(ns, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; ruler.appendChild(n); return n; }
     var W = Math.max(300, Math.round(ruler.parentNode.clientWidth - 32) || 640);
-    ruler.setAttribute('viewBox', '0 0 ' + W + ' 112');
+    ruler.setAttribute('viewBox', '0 0 ' + W + ' 160');
     var x0 = 30, x1 = W - 22, maxD = W < 460 ? 10 : 12;
     function px(d) { return x0 + (Math.max(-1, Math.min(maxD, d)) + 1) / (maxD + 1) * (x1 - x0); }
     el('text', { x: 4, y: 14, 'font-size': 11, 'font-weight': 800, fill: '#5b6f52' }, 'DAYS LEFT TO COLLECT');
-    el('line', { x1: x0, y1: 62, x2: x1, y2: 62, stroke: '#1B5E20', 'stroke-width': 3, 'stroke-linecap': 'round' });
-    el('rect', { x: x0 - 4, y: 54, width: px(0) - x0 + 4, height: 16, rx: 6, fill: '#f8dcdc' });
+    el('line', { x1: x0, y1: 110, x2: x1, y2: 110, stroke: '#1B5E20', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    el('rect', { x: x0 - 4, y: 102, width: px(0) - x0 + 4, height: 16, rx: 6, fill: '#f8dcdc' });
     for (var d = -1; d <= maxD; d++) {
-      el('line', { x1: px(d), y1: 58, x2: px(d), y2: 66, stroke: '#1B5E20', 'stroke-width': 1 });
-      if (d >= 0 && d % 2 === 0) el('text', { x: px(d), y: 84, 'font-size': 11, 'text-anchor': 'middle', fill: '#4d5f46' }, String(d));
+      el('line', { x1: px(d), y1: 106, x2: px(d), y2: 114, stroke: '#1B5E20', 'stroke-width': 1 });
+      if (d >= 0 && d % 2 === 0) el('text', { x: px(d), y: 132, 'font-size': 11, 'text-anchor': 'middle', fill: '#4d5f46' }, String(d));
     }
-    el('text', { x: px(-1), y: 84, 'font-size': 10, 'text-anchor': 'middle', fill: '#8f1d24' }, 'gone');
+    el('text', { x: px(-1), y: 132, 'font-size': 10, 'text-anchor': 'middle', fill: '#8f1d24' }, 'gone');
     var placed = {};
     data.forEach(function (r) {
       var d = Math.max(-1, Math.min(maxD, r.left));
       var slot = placed[d] || 0; placed[d] = slot + 1;
-      var cy = 44 - slot * 13;
+      var cy = 95 - slot * 13;
       var sel = r.c.id === selected;
       el('circle', { cx: px(d), cy: cy, r: sel ? 7 : 5.5, fill: r.c.colour, stroke: sel ? '#FFE600' : '#fff', 'stroke-width': sel ? 3 : 1.5 });
     });
     var s = data.filter(function (r) { return r.c.id === selected; })[0];
-    if (s) el('text', { x: px(Math.max(-1, Math.min(maxD, s.left))), y: 104, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: '#123D18' }, s.c.short);
+    if (s) el('text', { x: Math.max(44,Math.min(W-44,px(s.left))), y: 152, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: '#123D18' }, s.c.short);
   }
 
   function renderList(data) {

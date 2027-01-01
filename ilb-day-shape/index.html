@@ -44,7 +44,7 @@
         align-content: center;
       }
       .hero .image {
-        background: url("assets/hero-festspiele.jpg") center/cover;
+        background: var(--bw-cover-0,url("assets/hero-festspiele.jpg")) center/cover;
       }
       .tag {
         color: var(--lime);
@@ -227,7 +227,8 @@
         }
       }
     </style>
-  </head>
+  <style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero-festspiele.webp")}}</style>
+</head>
   <body>
     <main class="tool">
       <section class="hero">
@@ -309,7 +310,7 @@
             ><a
               class="cta secondary"
               target="_top"
-              href="https://www.berlinwalk.com/berlin-trip-planner"
+              href="https://walkofberlin.com/berlin-trip-planner"
               >Place this reading in my trip</a
             >
           </div>

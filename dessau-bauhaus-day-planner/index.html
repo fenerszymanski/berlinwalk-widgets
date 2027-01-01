@@ -72,6 +72,7 @@
     body {padding-inline:6px} .dp-cal {padding-inline:5px} .dp-wd,.dp-grid {gap:2px}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dp" id="dp">
@@ -258,7 +259,7 @@
     // Draw at the real width so the type stays readable on a phone.
     var VW = Math.max(320, Math.min(660, (svg.parentNode.clientWidth || 660) - 16));
     NARROW = VW < 520; X0 = NARROW ? 70 : 112; X1 = VW - 14;
-    svg.setAttribute('viewBox', '0 0 ' + VW + ' 284');
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' 296');
     var defs = el('defs', {});
     var pat = el('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
     pat.appendChild(el('rect', { width: 6, height: 6, fill: '#f6e6e0' }));
@@ -266,7 +267,7 @@
     defs.appendChild(pat); svg.appendChild(defs);
     for (var h = 8; h <= 22; h += NARROW ? 4 : 2) {
       svg.appendChild(el('line', { x1: x(h * 60), y1: 18, x2: x(h * 60), y2: 250, stroke: '#e6eadf', 'stroke-width': 1 }));
-      svg.appendChild(el('text', { x: x(h * 60), y: 279, 'text-anchor': 'middle', class: 't-axis' }, (h < 10 ? '0' : '') + h + ':00'));
+      svg.appendChild(el('text', { x: x(h * 60), y: 288, 'text-anchor': 'middle', class: 't-axis' }, (h < 10 ? '0' : '') + h + ':00'));
     }
     var rows = [
       { key: 'building', name: 'Bauhaus Building', short: 'Building', sub: 'west of the station', subShort: 'west side', y: 30 },
@@ -308,7 +309,7 @@
     // Trains row.
     var yT = 220;
     svg.appendChild(el('text', { x: 6, y: yT + 13, class: 't-row' }, 'Trains'));
-    svg.appendChild(el('text', { x: 6, y: yT + 26, class: 't-sub' }, 'arrive / home'));
+    svg.appendChild(el('text', { x: 6, y: yT + 26, class: 't-sub' }, 'in / out'));
     var arr = toMin(p.train[1]);
     svg.appendChild(el('rect', { x: x(toMin(p.train[0])), y: yT + 8, width: x(arr) - x(toMin(p.train[0])), height: 14, rx: 7, fill: '#123D18' }));
     svg.appendChild(el('text', { x: x(arr) + 4, y: yT + 19, class: 't-tour' }, 'in ' + p.train[1]));
@@ -318,7 +319,7 @@
     });
     if (p.home) {
       var hx = x(toMin(p.home[0])), late = hx > X1 - 120;
-      svg.appendChild(el('text', { x: late ? hx - 5 : hx + 5, y: yT + 36, 'text-anchor': late ? 'end' : 'start', class: 't-tour' }, p.home[0] + ' home, Berlin ' + p.home[1]));
+      svg.appendChild(el('text', { x: late ? hx - 5 : hx + 5, y: yT + 43, 'text-anchor': late ? 'end' : 'start', class: 't-tour' }, p.home[0] + ' home, Berlin ' + p.home[1]));
     }
   }
 

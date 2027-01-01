@@ -15478,7 +15478,7 @@
     var dayCards = days.map(function (day) {
       var active = day.dayNumber === activeDay.dayNumber;
       var toggle = '<button class="bw-compact-day-toggle' + (active ? ' is-active' : '') + '" type="button" data-compact-day-toggle="' + escapeHtml(day.dayNumber) + '" aria-expanded="' + (active ? 'true' : 'false') + '">' +
-        '<span class="bw-compact-day-toggle-copy"><strong>Day ' + escapeHtml(day.dayNumber) + ' — ' + escapeHtml(compactPreviewDayTitle(day)) + '</strong></span>' +
+        '<span class="bw-compact-day-toggle-copy"><strong>Day ' + escapeHtml(day.dayNumber) + ' · ' + escapeHtml(compactPreviewDayTitle(day)) + '</strong></span>' +
         (active ? '' : '<span class="bw-compact-day-toggle-state">View</span>') +
       '</button>';
       return '<article class="bw-compact-day-card">' +

@@ -59,6 +59,9 @@
   .gw-detail { margin: 10px 16px 0; padding: 10px 13px; border-radius: 12px; background: #eef4e7; font-size: 13px; line-height: 1.5; min-height: 40px; }
   .gw-foot { padding: 10px 16px 14px; font-size: 12px; color: #5c6b55; line-height: 1.5; }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="gw" id="gw">
@@ -94,6 +97,7 @@
   <div class="gw-detail" id="gwDetail">Tap a garden on the map to see what is in it.</div>
   <div class="gw-foot" id="gwFoot"></div>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var D = null, win = null, picked = null, arrMin = 13 * 60;
@@ -189,9 +193,9 @@
     });
     function mark(m, label, colour, up) {
       if (m < t0 || m > t1) return;
-      el('line', { x1: x(m), x2: x(m), y1: up ? 10 : 18, y2: up ? 48 : 56, stroke: colour, 'stroke-width': 2 }, svg);
+      el('line', { x1: x(m), x2: x(m), y1: up ? 15 : 18, y2: up ? 48 : 56, stroke: colour, 'stroke-width': 2 }, svg);
       var xm = x(m), anc = xm > Wt - 70 ? 'end' : (xm < 70 ? 'start' : 'middle');
-      el('text', { x: xm, y: up ? 8 : 68, 'font-size': 10.5, 'font-weight': 700, fill: colour, 'text-anchor': anc }, svg).textContent = label;
+      el('text', { x: xm, y: up ? 13 : 69, 'font-size': 10.5, 'font-weight': 700, fill: colour, 'text-anchor': anc }, svg).textContent = label;
     }
     mark(p.arr, 'You ' + hhmm(p.arr), '#1B5E20', true);
     mark(toMin(win.end), (win.end === win.desk ? 'Gardens close ' : 'Dark by ') + win.end, '#c62828', false);
@@ -258,7 +262,7 @@
     $('gwEarlier').disabled = arrMin <= 9 * 60;
     $('gwLater').disabled = arrMin >= last;
   }
-  fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { D = d; init(); });
+  window.bwReadToolData('data.json', { cache: 'no-cache' }).then(function (d) { D = d; init(); });
 })();
 </script>
 <script src="../js/brand.js"></script>

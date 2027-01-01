@@ -9,9 +9,12 @@
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/berlin-museums-map-hero.webp")}}</style>
 </head>
 <body>
 <div id="bw-berlin-museums-map">
@@ -60,7 +63,7 @@
       color: var(--bw-white);
       background-image:
         linear-gradient(90deg, rgba(14, 72, 22, .96) 0%, rgba(14, 72, 22, .84) 38%, rgba(14, 72, 22, .30) 74%, rgba(14, 72, 22, .05) 100%),
-        url("assets/berlin-museums-map-hero.png");
+        var(--bw-cover-0,url("assets/compact/berlin-museums-map-hero-wide.webp"));
       background-position: center;
       background-size: cover;
     }
@@ -465,29 +468,97 @@
   @media (max-width:760px), (pointer:coarse) {
     .bw-buttons button {min-height:44px !important}
   }
+    #bw-berlin-museums-map .bw-popup-head.free {background:#256622}
+    #bw-berlin-museums-map .bw-popup-head.unknown {background:#49523c}
+    #bw-berlin-museums-map .bw-popup-type {opacity:1}
+    #bw-berlin-museums-map .bw-place-list button {min-height:44px;background:#f4f8ed;border:1px solid #d5e4d3;margin:0 0 4px;color:#123d18;text-align:left}
+    #bw-berlin-museums-map .bw-place-list button:is(:hover,:focus-visible) {color:#123d18;background:#ffe600}
+
+    #bw-berlin-museums-map [hidden] {display:none!important}
+    #bw-berlin-museums-map .bw-hero {
+      min-height:158px; padding:22px;
+      background-image:linear-gradient(90deg,rgba(8,47,18,.98),rgba(8,47,18,.81) 54%,rgba(8,47,18,.42)),var(--bw-cover-0,url("assets/compact/berlin-museums-map-hero-wide.webp"))
+    }
+    #bw-berlin-museums-map .bw-hero :is(p,h1) {color:white}
+    #bw-berlin-museums-map .bw-hero .bw-kicker {margin:0 0 7px;color:#ffe600;font:700 12px/1.35 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em}
+    #bw-berlin-museums-map .bw-hero p {font:600 15px/1.45 "Space Grotesk",sans-serif;max-width:40ch}
+    #bw-berlin-museums-map .bw-main {grid-template-columns: minmax(298px,36%) minmax(0,1fr); min-height:0}
+    #bw-berlin-museums-map .bw-main.bw-only-list {grid-template-columns:minmax(0,1fr)}
+    #bw-berlin-museums-map .bw-sidebar {min-width:0}
+    #bw-berlin-museums-map .bw-field {min-width:0}
+    #bw-berlin-museums-map .bw-field input {min-width:0;min-height:46px;font-size:16px}
+    #bw-berlin-museums-map .bw-buttons.three {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    #bw-berlin-museums-map .bw-buttons.three button {font-size:13px;padding:6px 3px;box-shadow:none}
+    #bw-berlin-museums-map .bw-group {margin-bottom:11px}
+    #bw-berlin-museums-map .bw-group h2 {margin-bottom:5px;font:700 15px/1.3 "Space Grotesk",sans-serif}
+    #bw-berlin-museums-map .bw-count {margin:0;align-items:center;font-size:14px;padding:5px 0}
+    #bw-berlin-museums-map .bw-count strong {font-variant-numeric:tabular-nums;vertical-align:middle}
+    #bw-berlin-museums-map .bw-actions :is(a,button), #bw-berlin-museums-map #bwMuseumReset {min-height:44px;font-size:13px;padding:7px 10px;overflow-wrap:anywhere;box-sizing:border-box}
+    #bw-berlin-museums-map .bw-actions a.secondary {background:#ffe600;color:#123d18}
+    #bw-berlin-museums-map :is(.bw-map-panel,.bw-list,.bw-map-wrap,.bw-card) {min-width:0}
+    #bw-berlin-museums-map .bw-map-panel {display:block;padding:0 14px 12px}
+    #bw-berlin-museums-map .bw-map-top {padding:14px 0;border:0}
+    #bw-berlin-museums-map .bw-map-top p {font-size:13px;font-weight:600;line-height:1.5}
+    #bw-berlin-museums-map .bw-map-wrap {height:auto;min-height:0;border-radius:12px;overflow:hidden}
+    #bw-berlin-museums-map .bw-map {height:660px;min-height:0}
+    #bw-berlin-museums-map .bw-prices summary, #bw-berlin-museums-map .bw-card summary {cursor:pointer;line-height:1.5;min-height:44px;font-size:13px;padding:12px 0;font-weight:700;color:#123d18}
+    #bw-berlin-museums-map .bw-prices {border-top:1px solid var(--bw-line)}
+    #bw-berlin-museums-map .bw-prices[open] {padding-bottom:10px}
+    #bw-berlin-museums-map #bwMuseumView {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #bw-berlin-museums-map #bwMuseumView button {min-height:44px}
+    #bw-berlin-museums-map .bw-list {max-height:none;overflow:visible;padding:0}
+    #bw-berlin-museums-map .bw-card {gap:5px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+    #bw-berlin-museums-map .bw-card h3 {font:700 17px/1.25 "Space Grotesk",sans-serif}
+    #bw-berlin-museums-map .bw-card .bw-meta {font-size:13px}
+    #bw-berlin-museums-map .bw-card .bw-meta + .bw-meta {margin-top:7px}
+    #bw-berlin-museums-map .bw-card .bw-tag {font-size:12px;line-height:1.3;letter-spacing:normal;text-transform:none;white-space:normal}
+    #bw-berlin-museums-map .bw-view-pager {display:flex;align-items:center;gap:5px;margin:9px 0;flex-wrap:wrap}
+    #bw-berlin-museums-map .bw-view-pager button {width:44px;min-height:44px;font-size:19px;color:#123d18}
+    #bw-berlin-museums-map .bw-view-pager button:disabled {background:#e8ede7;color:#4f664f;cursor:default}
+    #bw-berlin-museums-map .bw-view-pager select {width:100%;min-width:0;flex:1 1 98px;font:650 16px/1.35 "Space Grotesk",sans-serif;padding:6px 3px;min-height:46px;border:1px solid #91aa94;border-radius:9px;background:white;color:#123d18}
+    #bw-berlin-museums-map #bwMuseumEmpty {padding:12px;background:#ffefc2;color:#33310f;line-height:1.5;font-size:14px;border-radius:8px}
+    #bw-berlin-museums-map #bwMuseumRange {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    #bw-berlin-museums-map .bw-popup-head {padding-right:34px}
+    @media(max-width:820px) {
+      #bw-berlin-museums-map .bw-main {grid-template-columns:minmax(0,1fr)}
+      #bw-berlin-museums-map .bw-hero {min-height:0;padding:16px;background-image:linear-gradient(90deg,rgba(8,47,18,.97),rgba(8,47,18,.70)),var(--bw-cover-0,url("assets/compact/berlin-museums-map-hero-wide.webp"))}
+      #bw-berlin-museums-map .bw-map {height:420px}
+      #bw-berlin-museums-map .bw-map-top {padding-bottom:0}
+      #bw-berlin-museums-map .bw-map-top h2 {display:none}
+      #bw-berlin-museums-map .bw-sidebar {padding:14px}
+      #bw-berlin-museums-map .bw-hero p {margin-top:6px}
+    }
+    @media(max-width:289px){
+      #bw-berlin-museums-map .bw-buttons.three button {font-size:12px;padding:5px 0}
+      #bw-berlin-museums-map .bw-sidebar {padding:10px}
+      #bw-berlin-museums-map .bw-map-panel {padding:0 7px 8px}
+      #bw-berlin-museums-map .bw-hero {padding:12px}
+    }
+    #bw-berlin-museums-map .bw-buttons.three button {min-height:44px}
+    #bw-berlin-museums-map .bw-view-pager select {height:46px}
+    @media(min-width:821px) {
+      #bw-berlin-museums-map .bw-map-panel, #bw-berlin-museums-map .bw-map-panel .bw-place-surface {display:flex;flex-direction:column}
+      #bw-berlin-museums-map .bw-map-panel .bw-place-surface {flex:1;min-height:0}
+      #bw-berlin-museums-map .bw-map-wrap {flex:1;min-height:455px;position:relative}
+      #bw-berlin-museums-map .bw-map {height:100%; min-height:455px;position:absolute;inset:0}
+    }
 </style>
 
   <div class="bw-shell">
     <header class="bw-hero">
       <div>
-        <p class="bw-kicker">Berlin Museums Map</p>
-        <h1 data-bw-heading>Find a museum that fits today.</h1>
-        <p>Filter Berlin museums by entry price, opening status and location, then jump straight to tickets or directions.</p>
-        <div class="bw-hero-stats" aria-label="Map quick facts">
-          <span class="bw-hero-stat">93 museums</span>
-          <span class="bw-hero-stat">Free + paid filters</span>
-          <span class="bw-hero-stat">Ticket and map links</span>
-        </div>
+        <p class="bw-kicker">93 Berlin museums</p>
+        <h1 data-bw-heading>Find a museum for today</h1>
+        <p>Search your street or choose free entry. Check the museum’s own site before you go.</p>
       </div>
     </header>
 
     <section class="bw-main">
       <aside class="bw-sidebar" aria-label="Museum filters">
         <div class="bw-group">
-          <h2>Search</h2>
           <div class="bw-field">
-            <label for="bwMuseumSearch">Museum name</label>
-            <input id="bwMuseumSearch" type="search" placeholder="Pergamon, Jewish Museum, Bauhaus...">
+            <label for="bwMuseumSearch">Museum, street or postcode</label>
+            <input id="bwMuseumSearch" type="search" placeholder="Bauhaus, Knesebeckstraße...">
           </div>
         </div>
 
@@ -501,39 +572,53 @@
         </div>
 
         <div class="bw-group">
-          <h2>Open now</h2>
+          <h2>Usual hours now</h2>
           <div class="bw-buttons three" data-filter-group="status">
             <button type="button" data-status="all" aria-pressed="true">Any</button>
             <button type="button" data-status="open" aria-pressed="false">Open</button>
             <button type="button" data-status="closed" aria-pressed="false">Closed</button>
           </div>
-          <p class="bw-note">Open or closed is estimated from the listed Berlin opening hours.</p>
+          <p class="bw-note">These are estimates for Berlin time. Holiday hours can differ.</p>
         </div>
 
-        <div class="bw-group">
-          <h2>Price range</h2>
+        <details class="bw-prices">
+          <summary id="bwPriceLabel">Set a price range</summary>
           <div class="bw-price-grid">
             <div class="bw-field">
               <label for="bwPriceMin">Min EUR</label>
-              <input id="bwPriceMin" type="number" min="0" max="200" value="0">
+              <input id="bwPriceMin" type="number" min="0" max="200" step="0.01" inputmode="decimal" value="0">
             </div>
             <div class="bw-field">
               <label for="bwPriceMax">Max EUR</label>
-              <input id="bwPriceMax" type="number" min="0" max="200" value="200">
+              <input id="bwPriceMax" type="number" min="0" max="200" step="0.01" inputmode="decimal" value="200">
             </div>
           </div>
-          <p class="bw-note">Free-entry museums count as EUR 0. Museums with unclear prices stay visible unless you choose only free or only paid.</p>
-        </div>
+          <p class="bw-note">The range includes published concessions. Select Free to see places with free entry. Check each venue for conditions.</p>
+        </details>
 
-        <div class="bw-count"><span>Showing</span><strong id="bwMuseumCount">93</strong></div>
-        <div id="bwMuseumList" class="bw-list" aria-live="polite"></div>
+        <div class="bw-count"><span role="status"><strong id="bwMuseumCount">93</strong> <span id="bwCountName">museums</span></span><button type="button" id="bwMuseumReset">Reset filters</button></div>
+        <p id="bwMuseumEmpty" role="status" hidden></p>
+        <p id="bwMapOffline" role="status" hidden>Map unavailable. Use the list and the directions for each museum.</p>
+        <div id="bwMuseumView" role="group" aria-label="View results" hidden>
+          <button type="button" data-mode="map" aria-pressed="true" aria-controls="bwMuseumPanel">Map</button>
+          <button type="button" data-mode="list" aria-pressed="false" aria-controls="bwMuseumResults">List</button>
+        </div>
+        <section id="bwMuseumResults" aria-label="Matching museums">
+          <div class="bw-view-pager" id="bwMuseumPager" hidden>
+            <button type="button" aria-label="Previous page" id="bwMuseumPrev">←</button>
+            <select id="bwMuseumPage" aria-label="Museums shown"></select>
+            <button type="button" aria-label="Next page" id="bwMuseumNext">→</button>
+          </div>
+          <span id="bwMuseumRange" role="status"></span>
+          <div id="bwMuseumList" class="bw-list"></div>
+        </section>
       </aside>
 
-      <section class="bw-map-panel" aria-label="Museum map">
+      <section class="bw-map-panel" id="bwMuseumPanel" aria-label="Museum map">
         <div class="bw-map-top">
           <div>
             <h2>Map view</h2>
-            <p>Every listed museum is pinned. Tap a marker for tickets and directions.</p>
+            <p>Choose a name, or tap a number to see museums close together.</p>
           </div>
         </div>
         <div class="bw-map-wrap">
@@ -543,7 +628,7 @@
     </section>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function(){
       var MUSEUMS = [{"id":"akademie-der-k-nste-pariser-platz0","name":"Akademie der Künste Pariser Platz","address":"Pariser Platz 4 10117 Berlin","feeText":"Exhibitions €6 to €10, reduced €4 to €7, under 18 free, free for all on Tuesdays from 14:00 (except public holidays)","hoursText":"Building: Monday to Sunday 10:00 to 20:00. Exhibitions: check the museum website","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5158,13.3795","website":"https://www.adk.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5158,"lng":13.3795},{"id":"allied-museum1","name":"Allied Museum","address":"Clayallee 135 14195 Berlin","feeText":"Free","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed (closed 24, 25 and 31 December and 1 January)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.456,13.2727","website":"https://www.alliiertenmuseum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.456,"lng":13.2727},{"id":"alte-nationalgalerie2","name":"Alte Nationalgalerie","address":"Bodestr. 3 10178 Berlin","feeText":"€16, concessions €8","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5207,13.3984","website":"https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=19&group=day&at=NYbxZa7HqNc","lat":52.5207,"lng":13.3984},{"id":"altes-museum3","name":"Altes Museum","address":"Am Lustgarten 1 10178 Berlin","feeText":"€14, concessions €7","hoursText":"Tuesday to Friday 10:00 to 17:00, Saturday and Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5199,13.3992","website":"https://www.smb.museum/en/museums-institutions/altes-museum/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=12&group=day&at=NYbxZa7HqNc","lat":52.5199,"lng":13.3992},{"id":"anne-frank-zentrum4","name":"Anne Frank Zentrum","address":"Rosenthaler Straße 39 10178 Berlin","feeText":"€8, concessions €4, family ticket €17. Children 10 years and under are admitted free.","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5242,13.4027","website":"https://www.annefrank.de/en/exhibition-berlin","ticketLink":"https://www.visitberlin.de/en/tickets/all-about-anne-exhibition-anne-frank-zentrum#/?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate","lat":52.5242,"lng":13.4027},{"id":"anoha-children-s-world-of-the-jewish-museum5","name":"Anoha - Children's World of the Jewish Museum","address":"Lindenstraße 9-14 10969 Berlin","feeText":"Free at the ticket office. Online bookings cost €3 per order. This fee is non-refundable.","hoursText":"Tuesday to Friday 09:00 to 16:00, Saturday, Sunday and public holidays 10:00 to 17:00, Monday closed (except public holidays)","notes":"Anoha is a non-slip socks museum. Children can bring their own non-slip socks or buy them at the museum ticket office. Entrance is across the street at Fromet-und-Moses-Mendelssohn-Platz 1.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5025,13.3956","website":"https://anoha.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5025,"lng":13.3956},{"id":"bauhaus-archive6","name":"Bauhaus Archive (Temporary Bauhaus-Archiv)","address":"Knesebeckstraße 1 10623 Berlin","feeText":"Free","hoursText":"Monday to Saturday 10:00 to 18:00, Sunday closed","notes":"Main building at Klingelhöferstraße 14 is closed for renovation.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5109,13.3227","website":"https://www.bauhaus.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5109,"lng":13.3227},{"id":"berlin-story-bunker7","name":"Berlin Story Bunker","address":"Schöneberger Straße 23a 10963 Berlin","feeText":"€18 (including audio guide), reduced €12","hoursText":"Monday to Sunday 10:00 to 19:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.503,13.3801","website":"https://www.berlinstory.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.503,"lng":13.3801},{"id":"berliner-medizinhistorisches-museum8","name":"Berliner Medizinhistorisches Museum","address":"Charitéplatz 10117 Berlin","feeText":"€10, concessions €5","hoursText":"Tuesday, Thursday, Friday and Sunday 10:00 to 17:00, Wednesday and Saturday 10:00 to 19:00, Monday closed","notes":"Due to the nature of the pathological anatomical specimens, young people under the age of 16 are only admitted to the museum if accompanied by a parent or guardian. School classes are admitted to the museum from grade 10.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5236,13.378","website":"https://bmm-charite.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5236,"lng":13.378},{"id":"berliner-unterwelten-museum9","name":"Berliner Unterwelten Museum","address":"Brunnenstraße 105 13355 Berlin","feeText":"€18, reduced €13 (guided tours; online tickets only)","hoursText":"Tours only, check the museum website","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5479,13.389","website":"https://www.berliner-unterwelten.de/en/index.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.5479,"lng":13.389},{"id":"berlinische-galerie10","name":"Berlinische Galerie","address":"Alte Jakobstraße 124 10969 Berlin","feeText":"€14, reduced €7, free admission for under 18s. First Wednesday of each month €7 for all. Different prices possible for special exhibitions.","hoursText":"Wednesday to Monday 10:00 to 18:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5038,13.3987","website":"https://berlinischegalerie.de/en/","ticketLink":"https://www.visitberlin.de/en/tickets/day-ticket-berlinische-galerie-museum-modern-art?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate#/","lat":52.5038,"lng":13.3987},{"id":"post-mill-in-berlin-marzahn11","name":"Post Mill in Berlin-Marzahn","address":"Hinter der Mühle 4 12685 Berlin","feeText":"Free","hoursText":"First Sunday of each month from April to October 11:00 to 16:00 (closed November to March)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.544,13.5635","website":"https://marzahner-muehle.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.544,"lng":13.5635},{"id":"bode-museum12","name":"Bode Museum","address":"Am Kupfergraben 10117 Berlin","feeText":"€14, concessions €7","hoursText":"Tuesday to Friday 10:00 to 17:00, Saturday and Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5219,13.3942","website":"https://www.smb.museum/en/museums-institutions/bode-museum/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=27&group=day&at=NYbxZa7HqNc","lat":52.5219,"lng":13.3942},{"id":"br-han-museum13","name":"Bröhan Museum","address":"Schloßstr. 1a 14059 Berlin","feeText":"€9, concessions €6, free admission for children under 18. Every first Wednesday of the month €4.","hoursText":"Tuesday to Sunday 11:00 to 18:00, Monday closed (closed 24 and 31 December)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5189,13.2952","website":"https://www.broehan-museum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5189,"lng":13.2952},{"id":"br-cke-museum14","name":"Brücke Museum","address":"Bussardsteig 9 14195 Berlin","feeText":"€6, concessions €4","hoursText":"Wednesday to Monday 11:00 to 17:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4669,13.2747","website":"https://www.bruecke-museum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4669,"lng":13.2747},{"id":"bud-spencer-museum15","name":"Bud Spencer Museum","address":"Unter den Linden 10 10117 Berlin","feeText":"€12, reduced €10, children 7 to 17 €8, under 6 free","hoursText":"Monday to Sunday 10:00 to 19:00","notes":"Bud Spencer Nights take place on Friday and Saturday 20:00 to 00:00 (separate evening ticket).","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5176,13.3904","website":"https://www.budspencer-museum.com/Englischer-Titel","ticketLink":"https://www.berlin.de/en/events/","lat":52.5176,"lng":13.3904},{"id":"centrum-judaicum-new-synagogue16","name":"Centrum Judaicum - New Synagogue","address":"Oranienburger Straße 28 10117 Berlin","feeText":"€7, concessions €4.50 (dome currently closed)","hoursText":"October to March: Sunday to Thursday 10:00 to 18:00, Friday 10:00 to 15:00, Saturday closed. April to September: Monday to Friday 10:00 to 18:00, Sunday 10:00 to 19:00, Saturday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5247,13.3947","website":"https://centrumjudaicum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5247,"lng":13.3947},{"id":"c-o-berlin17","name":"C/O Berlin","address":"Hardenbergstraße 22-24 10623 Berlin","feeText":"€15, reduced €8, up to 18 free","hoursText":"Daily 11:00 to 20:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5067,13.3306","website":"https://www.co-berlin.org/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5067,"lng":13.3306},{"id":"computerspielemuseum18","name":"Computerspielemuseum","address":"Karl-Marx-Allee 93A 10243 Berlin","feeText":"€12, reduced €8","hoursText":"Daily 10:00 to 20:00","notes":"Guided tours: Public guided tours take place on Saturdays (in English) and Sundays (in German) at 12:30.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5177,13.442","website":"https://www.computerspielemuseum.de/en/43-Homepage.htm","ticketLink":"https://www.berlin.de/en/events/","lat":52.5177,"lng":13.442},{"id":"ddr-museum19","name":"DDR Museum","address":"Karl-Liebknecht-Str. 1 10178 Berlin","feeText":"€13.90, concessions €8.50, children under 6 years free","hoursText":"Monday to Sunday 09:00 to 21:00 (24 and 31 December 09:00 to 16:00)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5197,13.4023","website":"https://www.ddr-museum.de/en","ticketLink":"https://www.visitberlin.de/en/tickets/time-slot-ticket-ddr-museum-berlin?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate","lat":52.5197,"lng":13.4023},{"id":"designpanoptikum-surreal-museum-for-industrial-objects20","name":"DesignPanoptikum - Surreal Museum for Industrial Objects","address":"Poststraße 7 10178 Berlin","feeText":"€14","hoursText":"Thursday and Saturday 12:00 to 18:00, Monday to Wednesday, Friday and Sunday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5167,13.4063","website":"https://www.designpanoptikum.com/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5167,"lng":13.4063},{"id":"deutsche-kinemathek-museum-of-film-and-television21","name":"Deutsche Kinemathek - Museum of Film and Television","address":"Mauerstraße 79 10117 Berlin","feeText":"Under 18 free; check the museum website for current exhibition and event prices","hoursText":"Currently closed for exhibitions (events only). Reopens 18 March 2027: Thursday to Sunday 10:00 to 18:00, Monday to Wednesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5086,13.3871","website":"https://www.deutsche-kinemathek.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5086,"lng":13.3871},{"id":"deutschlandmuseum22","name":"Deutschlandmuseum","address":"Leipziger Platz 7 10117 Berlin","feeText":"€8 to €29, concessions €6.50 to €19, children under 6 free","hoursText":"Daily 10:00 to 20:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5089,13.3786","website":"https://www.deutschlandmuseum.de/en/","ticketLink":"https://www.visitberlin.de/de/tickets/deutschlandmuseum-berlin-flex-ticket#/?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate","lat":52.5089,"lng":13.3786},{"id":"disgusting-food-museum-berlin23","name":"Disgusting Food Museum Berlin","address":"Schützenstraße 70 10117 Berlin","feeText":"€10 to €17, under 18 €7 to €12, children under 6 free","hoursText":"Friday to Tuesday 12:00 to 18:00, Wednesday and Thursday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5088,13.3913","website":"https://disgustingfoodmuseum.berlin/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5088,"lng":13.3913},{"id":"dom-ne-dahlem-estate-and-museum25","name":"Domäne Dahlem - Estate and Museum","address":"Königin-Luise-Straße 49 14195 Berlin","feeText":"€5, reduced €3, pupils, students and trainees free, outdoor area free","hoursText":"Museum: Wednesday to Sunday 10:00 to 17:00, Monday and Tuesday closed","notes":"Outdoor estate area is open daily 07:00 to 22:00 with free entry.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4583,13.2886","website":"https://www.domaene-dahlem.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4583,"lng":13.2886},{"id":"d-ppel-museum-village26","name":"Düppel Museum Village","address":"Clauertstr. 11 14163 Berlin","feeText":"€6, under 18 and concessions free","hoursText":"Closed for winter. 2027 season (13 March to 24 October 2027): Saturday, Sunday and public holidays 10:00 to 18:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4246,13.2364","website":"https://www.berlin.museum/en/museum/museumsdorf-dueppel","ticketLink":"https://www.berlin.de/en/events/","lat":52.4246,"lng":13.2364},{"id":"ethnological-museum27","name":"Ethnological Museum","address":"Schloßplatz 10178 Berlin","feeText":"€9, reduced €4.50, under 19 free","hoursText":"Wednesday to Monday 10:30 to 18:30, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5161,13.4023","website":"https://www.smb.museum/en/museums-institutions/ethnologisches-museum/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5161,"lng":13.4023},{"id":"fotografiska-berlin28","name":"Fotografiska Berlin","address":"Oranienburger Str. 54 10117 Berlin","feeText":"€15, reduced €10 (children 0 to 18 free during Social Studies)","hoursText":"Daily 10:00 to 23:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5257,13.3891","website":"https://berlin.fotografiska.com/en/visit","ticketLink":"https://www.berlin.de/en/events/","lat":52.5257,"lng":13.3891},{"id":"friedrichshain-kreuzberg-museum29","name":"Friedrichshain-Kreuzberg Museum","address":"Adalbertstraße 95A 10999 Berlin","feeText":"Free","hoursText":"Tuesday to Thursday 12:00 to 18:00, Friday to Sunday 10:00 to 20:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5008,13.4181","website":"https://www.fhxb-museum.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5008,"lng":13.4181},{"id":"friedrichswerder-church30","name":"Friedrichswerder Church","address":"Werderscher Markt 10117 Berlin","feeText":"€6, concessions €3, under 18 free","hoursText":"Wednesday to Friday 10:00 to 17:00, Saturday and Sunday 10:00 to 18:00, Monday and Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5153,13.398","website":"https://www.smb.museum/en/museums-institutions/friedrichswerdersche-kirche/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5153,"lng":13.398},{"id":"futurium-the-house-of-futures31","name":"Futurium - The House of Futures","address":"Alexanderufer 2 10117 Berlin","feeText":"Free","hoursText":"Monday, Wednesday, Friday, Saturday and Sunday 10:00 to 18:00, Thursday 10:00 to 20:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5235,13.3738","website":"https://futurium.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5235,"lng":13.3738},{"id":"gaslaternen-freilichtmuseum-berlin32","name":"Gaslaternen-Freilichtmuseum Berlin","address":"Straße des 17. Juni (Tiergarten) 10787 Berlin","feeText":"Free","hoursText":"Daily 00:00 to 24:00 (open-air park, lanterns lit at dusk)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5138,13.3381","website":"https://www.berlin.de/en/museums/3137608-3104050-gaslaternen-freilichtmuseum.en.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.5138,"lng":13.3381},{"id":"gdr-museumswohnung-wbs-7033","name":"GDR Museumswohnung WBS 70","address":"Hellersdorfer Straße 179 12627 Berlin","feeText":"Free","hoursText":"Sunday 14:00 to 16:00 (except public holidays, 24 and 31 December) or by appointment","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5343,13.5931","website":"https://www.stadtundland.de/unternehmen/museumswohnung","ticketLink":"https://www.berlin.de/en/events/","lat":52.5343,"lng":13.5931},{"id":"gedenkst-tte-berliner-mauer34","name":"Gedenkstätte Berliner Mauer","address":"Bernauer Straße 111 13355 Berlin","feeText":"Free","hoursText":"Visitor center and documentation center: Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"Outdoor memorial area is open daily 08:00 to 22:00.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5353,13.3896","website":"https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial","ticketLink":"https://www.berlin.de/en/events/","lat":52.5353,"lng":13.3896},{"id":"berlin-hohensch-nhausen-memorial35","name":"Berlin-Hohenschönhausen Memorial","address":"Genslerstr. 66 13055 Berlin","feeText":"Exhibitions free of charge, guided tours €9, concessions €5, pupils €2.50","hoursText":"Monday to Sunday 10:00 to 18:00 (Involuntary Community exhibition 10:00 to 16:00; closed 24 to 26 December, 31 December and 1 January)","notes":"Former prison rooms can only be visited on a guided tour.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5416,13.5001","website":"https://www.stiftung-hsh.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5416,"lng":13.5001},{"id":"gedenkst-tte-deutscher-widerstand36","name":"Gedenkstätte Deutscher Widerstand","address":"Stauffenbergstr. 13 10785 Berlin","feeText":"Free","hoursText":"Monday to Friday 09:00 to 18:00, Saturday, Sunday and public holidays 10:00 to 18:00 (closed 24 to 26 December, 31 December and 1 January)","notes":"Accessibility: Free video tour in German Sign Language, a media station with in-depth video content in Sign Language, a free audio tour in seven languages, and a thematic guide to the exhibition in easy-to-read language.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5078,13.3632","website":"https://www.gdw-berlin.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5078,"lng":13.3632},{"id":"gedenkst-tte-g-nter-litfin37","name":"Gedenkstätte Günter Litfin","address":"Kieler Straße 2 10115 Berlin","feeText":"Free admission, public guided tours €5, reduced €3","hoursText":"1 May to 5 October: Saturday and Sunday 11:00 to 17:00 (closed in winter)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5335,13.3696","website":"https://www.stiftung-berliner-mauer.de/en/guenter-litfin-memorial","ticketLink":"https://www.berlin.de/en/events/","lat":52.5335,"lng":13.3696},{"id":"gem-ldegalerie38","name":"Gemäldegalerie","address":"Johanna und Eduard Arnhold Platz 10785 Berlin","feeText":"€16, concessions €8 (combined ticket with Portraits! until 14 March 2027)","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.509,13.3643","website":"https://www.smb.museum/en/museums-institutions/gemaeldegalerie/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=20&group=day&at=NYbxZa7HqNc","lat":52.509,"lng":13.3643},{"id":"georg-kolbe-museum39","name":"Georg Kolbe Museum","address":"Sensburger Allee 25 14055 Berlin","feeText":"€10, reduced €6, under 18 free","hoursText":"Wednesday to Monday 11:00 to 18:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5099,13.2549","website":"https://georg-kolbe-museum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5099,"lng":13.2549},{"id":"german-historical-museum40","name":"German Historical Museum","address":"Hinter dem Gießhaus 3 10117 Berlin","feeText":"Single exhibition €7 (reduced €3.50), all exhibitions €10 (reduced €5), up to 18 free","hoursText":"Daily 10:00 to 18:00 (Pei Building; Zeughaus closed for renovation)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5189,13.3966","website":"https://www.dhm.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5189,"lng":13.3966},{"id":"german-museum-of-technology-berlin41","name":"German Museum of Technology Berlin","address":"Trebbiner Straße 9 10963 Berlin","feeText":"€15 online (€17 on site), concessions €9 online (€11 on site), free for children and young people under 18. Free for everyone on the first Friday of each month from 13:00.","hoursText":"Tuesday to Friday from 09:00 to 17:30. Saturday, Sunday and public holidays from 10:00 to 18:00. Closed Mondays, 8 March and 24, 25 and 31 December. Open on 1 May from 10:00 to 18:00.","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4986,13.3768","website":"https://technikmuseum.berlin/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4986,"lng":13.3768},{"id":"gropius-bau42","name":"Gropius Bau","address":"Niederkirchnerstraße 7 10963 Berlin","feeText":"€15, concessions €10","hoursText":"Monday, Wednesday, Thursday and Friday 12:00 to 19:00, Saturday and Sunday 10:00 to 19:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.507,13.3819","website":"https://www.berlinerfestspiele.de/en/gropius-bau","ticketLink":"https://www.berlin.de/en/events/","lat":52.507,"lng":13.3819},{"id":"hamburger-bahnhof-museum-for-contemporary-art43","name":"Hamburger Bahnhof - Museum for Contemporary Art","address":"Invalidenstr. 50 10557 Berlin","feeText":"€16, reduced €8","hoursText":"Tuesday to Sunday from 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5279,13.3732","website":"https://www.smb.museum/en/museums-institutions/hamburger-bahnhof/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=25&group=day&at=NYbxZa7HqNc","lat":52.5279,"lng":13.3732},{"id":"hanf-museum-berlin44","name":"Hanf Museum Berlin","address":"Mühlendamm 5 10178 Berlin","feeText":"€6, reduced €4","hoursText":"Tuesday to Friday 10:00 to 20:00, Saturday, Sunday and public holidays 12:00 to 20:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5164,13.408","website":"https://www.hanfmuseum.de/","ticketLink":"https://www.visitberlin.de/en/tickets/ticket-hanf-museum-berlin-hemp-museum#/?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate","lat":52.5164,"lng":13.408},{"id":"haus-am-waldsee45","name":"Haus am Waldsee","address":"Argentinische Allee 30 14163 Berlin","feeText":"€9, concessions €6, free for children and young people under 18","hoursText":"Tuesday to Sunday 11:00 to 18:00, Monday closed (closed 24, 25 and 31 December)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4421,13.2385","website":"https://hausamwaldsee.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4421,"lng":13.2385},{"id":"heinrich-zille-museum46","name":"Heinrich Zille Museum","address":"Propststraße 11 10178 Berlin","feeText":"€9, reduced €7, children under 6 free","hoursText":"Wednesday to Saturday 11:00 to 18:00, Sunday and public holidays 13:00 to 18:00, Monday and Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5164,13.4061","website":"https://zille-museum.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5164,"lng":13.4061},{"id":"house-of-the-wannsee-conference47","name":"House of the Wannsee Conference","address":"Am Großen Wannsee 56 14109 Berlin","feeText":"Free","hoursText":"Monday to Sunday 10:00 to 18:00 (closed 1 January, 8 March, Good Friday, 1 May, Ascension Day, 3 October, 24 to 26 December and 31 December)","notes":"Guided tours of the permanent exhibition focus on the Wannsee Conference. When possible, international groups are guided in their native language. As an alternative to a guided tour, audio guides are available at the reception in eight languages (German, English, Hebrew, French, Arabic, Italian, Polish, Spanish). The cost of borrowing an audio guide is €3.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4323,13.1663","website":"https://www.ghwk.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4323,"lng":13.1663},{"id":"humboldt-forum48","name":"Humboldt Forum","address":"Schloßplatz 10178 Berlin","feeText":"Free, varying prices depending on the exhibition. Roof terrace €5, concessions €2.50 from 1 January 2027 (€3, concessions €1.50 before)","hoursText":"Wednesday to Monday 10:30 to 18:30, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5161,13.4023","website":"https://www.humboldtforum.org/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5161,"lng":13.4023},{"id":"illuseum-berlin49","name":"Illuseum Berlin","address":"Karl-Liebknecht-Straße 9 10178 Berlin","feeText":"Dynamic pricing depending on day and time (check museum ticket shop); children under 4 free","hoursText":"Sunday to Thursday 10:00 to 18:00, Friday and Saturday 10:00 to 20:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5214,13.4065","website":"https://www.illuseum-berlin.de/en/","ticketLink":"https://www.berlin.de/tickets/freizeit/illuseum-berlin-610e449b-7a3a-494d-bd68-419d9649ffd2/ticketshop/","lat":52.5214,"lng":13.4065},{"id":"james-simon-gallery50","name":"James Simon Gallery","address":"Bodestraße 10178 Berlin","feeText":"€14, concessions €7 (€18, reduced €14 combined with Genghis Khan exhibition)","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5195,13.3976","website":"https://www.smb.museum/en/museums-institutions/james-simon-galerie/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=81&group=day&at=NYbxZa7HqNc","lat":52.5195,"lng":13.3976},{"id":"jewish-museum-berlin51","name":"Jewish Museum Berlin","address":"Lindenstraße 9-14 10969 Berlin","feeText":"Free core exhibition; temporary exhibitions €10, reduced €4, under 18 free","hoursText":"Tuesday to Sunday from 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5018,13.3973","website":"https://www.jmberlin.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5018,"lng":13.3973},{"id":"k-the-kollwitz-museum52","name":"Käthe Kollwitz Museum","address":"Spandauer Damm 10 14059 Berlin","feeText":"€10, reduced €7, free for students and under 18","hoursText":"Monday to Sunday 11:00 to 18:00 (closed 24 and 31 December)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5205,13.2921","website":"https://www.kaethe-kollwitz.berlin/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5205,"lng":13.2921},{"id":"kaiser-wilhelm-ged-chtnis-kirche53","name":"Kaiser Wilhelm Gedächtnis Kirche","address":"Breitscheidplatz 10789 Berlin","feeText":"Free","hoursText":"Monday to Sunday 10:00 to 18:00","notes":"New church is open daily. The Memorial Hall exhibition in the old tower is closed for renovation.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.505,13.3353","website":"https://www.gedaechtniskirche-berlin.de/","ticketLink":"https://www.berlin.de/en/events/","lat":52.505,"lng":13.3353},{"id":"konrad-adenauer-forum54","name":"Konrad Adenauer Forum","address":"Behrenstraße 18 10117 Berlin","feeText":"Free","hoursText":"Tuesday to Sunday 11:00 to 17:30, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5154,13.3867","website":"https://adenauerhaus.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5154,"lng":13.3867},{"id":"kunstgewerbemuseum-museum-of-decorative-arts56","name":"Kunstgewerbemuseum - Museum of Decorative Arts","address":"Matthäikirchplatz 10785 Berlin","feeText":"€10, concessions €5","hoursText":"Wednesday to Friday 10:00 to 17:00, Saturday and Sunday 11:00 to 18:00, Monday and Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5086,13.3665","website":"https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=23&group=day&at=NYbxZa7HqNc","lat":52.5086,"lng":13.3665},{"id":"kupferstichkabinett-museum-of-prints-and-drawings57","name":"Kupferstichkabinett - Museum of Prints and Drawings","address":"Matthäikirchplatz 8 10785 Berlin","feeText":"€8, concessions €4, under 18 free","hoursText":"Tuesday to Friday 10:00 to 18:00, Saturday and Sunday 11:00 to 18:00, Monday closed","notes":"Study hall is open Tuesday to Friday 09:00 to 16:00 (free admission).","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5082,13.3666","website":"https://www.smb.museum/en/museums-institutions/kupferstichkabinett/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=22&group=day&at=NYbxZa7HqNc","lat":52.5082,"lng":13.3666},{"id":"kw-institute-for-contemporary-art58","name":"KW Institute for Contemporary Art","address":"Auguststraße 69 10117 Berlin","feeText":"€10, concessions €6, free for children under 18","hoursText":"Wednesday to Monday 11:00 to 19:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5268,13.395","website":"https://www.kw-berlin.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5268,"lng":13.395},{"id":"labyrinth-kindermuseum-berlin59","name":"Labyrinth Kindermuseum Berlin","address":"Osloer Straße 12 13359 Berlin","feeText":"€7 (children aged 2 and up and adults)","hoursText":"Friday 13:00 to 18:00, Saturday, Sunday and public holidays 11:00 to 18:00, Monday to Thursday closed","notes":"During Berlin school holidays open Tuesday to Friday 10:00 to 18:00, Saturday and Sunday 11:00 to 18:00. The Labyrinth Kindermuseum is a sock museum. Please bring your own non-slip socks, slippers or indoor sneakers.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5561,13.386","website":"https://www.labyrinth-kindermuseum.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5561,"lng":13.386},{"id":"liebermann-villa60","name":"Liebermann Villa","address":"Colomierstraße 3 14109 Berlin","feeText":"€12, concessions €6","hoursText":"October to March: Wednesday to Monday 11:00 to 17:00, Tuesday closed. April to September: Wednesday to Monday 10:00 to 18:00, Tuesday closed (closed 24 and 31 December)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4288,13.1649","website":"https://liebermann-villa.de/en/liebermann-villa/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4288,"lng":13.1649},{"id":"lipstick-museum61","name":"Lipstick Museum","address":"Helmstedter Straße 16 10717 Berlin","feeText":"From €40 per person","hoursText":"By appointment only","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4883,13.3341","website":"https://lippenstiftmuseum.de/index.htm","ticketLink":"https://www.berlin.de/en/events/","lat":52.4883,"lng":13.3341},{"id":"m-rkisches-museum62","name":"Märkisches Museum","address":"Am Köllnischen Park 5 10179 Berlin","feeText":"","hoursText":"Closed for renovation.","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5136,13.4152","website":"https://www.berlin.museum/en/museum/maerkisches-museum","ticketLink":"https://www.berlin.de/en/events/","lat":52.5136,"lng":13.4152},{"id":"magicum-berlin-magic-museum63","name":"Magicum - Berlin Magic Museum","address":"Große Hamburger Strasse 17 10115 Berlin","feeText":"€16, reduced €14, children 4 to 18 €12, children under 4 free","hoursText":"Sunday to Friday 11:00 to 18:00, Saturday 11:00 to 19:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5248,13.399","website":"https://www.magicum-berlin.de/en/","ticketLink":"https://www.berlin.de/tickets/freizeit/magicum-berlin-magic-museum-tagesticket-a1520911-b188-4e81-b80c-6bfece1cb097/ticketshop/","lat":52.5248,"lng":13.399},{"id":"monsterkabinett64","name":"Monsterkabinett","address":"Rosenthaler Straße 39 10178 Berlin","feeText":"€12","hoursText":"Wednesday and Thursday 17:00 to 21:00, Friday and Saturday 16:00 to 22:00, Sunday to Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.525,13.4034","website":"https://www.monsterkabinett.de/index-en.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.525,"lng":13.4034},{"id":"museum-barberini65","name":"Museum Barberini","address":"Humboldtstraße 5-6 14467 Potsdam","feeText":"Weekdays €16, concessions €10, weekends €18","hoursText":"Wednesday to Monday 10:00 to 19:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.3954,13.0621","website":"https://www.museum-barberini.de/en/","ticketLink":"https://www.visitberlin.de/en/tickets/time-slot-ticket-museum-barberini-potsdam?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate#/experience/BTM00020100865114328","lat":52.3954,"lng":13.0621},{"id":"museum-berggruen66","name":"Museum Berggruen","address":"Schloßstr. 1 14059 Berlin","feeText":"","hoursText":"Closed for renovation.","notes":"Closed for renovation. No reopening date has been announced yet.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5191,13.2954","website":"https://www.smb.museum/en/museums-institutions/museum-berggruen/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5191,"lng":13.2954},{"id":"museum-berlin-karlshorst67","name":"Museum Berlin-Karlshorst","address":"Zwieseler Str. 4 10318 Berlin","feeText":"Free","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed (closed 24 and 31 December and 1 January)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4862,13.5394","website":"https://www.museum-karlshorst.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4862,"lng":13.5394},{"id":"museum-blindenwerkstatt-otto-weidt68","name":"Museum Blindenwerkstatt Otto Weidt","address":"Rosenthaler Straße 39 10178 Berlin","feeText":"Free","hoursText":"Monday to Friday 09:00 to 18:00, Saturday, Sunday and public holidays 10:00 to 18:00 (closed 24 to 26 December, 31 December and 1 January)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5245,13.4019","website":"https://www.museum-blindenwerkstatt.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5245,"lng":13.4019},{"id":"museum-ephraim-palace69","name":"Museum Ephraim Palace","address":"Poststraße 16 10178 Berlin","feeText":"€7, combo ticket €15, under 18 and concessions free","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5159,13.4072","website":"https://www.berlin.museum/en/museum/ephraim-palais","ticketLink":"https://www.berlin.de/en/events/","lat":52.5159,"lng":13.4072},{"id":"museum-f-r-asiatische-kunst70","name":"Museum für Asiatische Kunst","address":"Schloßplatz 10178 Berlin","feeText":"€9, reduced €4.50, under 19 free","hoursText":"Wednesday to Monday 10:30 to 18:30, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5161,13.401","website":"https://www.smb.museum/en/museums-institutions/museum-fuer-asiatische-kunst/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5161,"lng":13.401},{"id":"museum-of-communication-berlin71","name":"Museum of Communication Berlin","address":"Leipziger Straße 16 10117 Berlin","feeText":"€8, concessions €4, free for children and young people under 18","hoursText":"Tuesday to Friday 09:00 to 17:00, Saturday, Sunday and public holidays 10:00 to 18:00, Monday closed","notes":"Open until 20:00 on every third Wednesday of the month.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.51,13.3873","website":"https://www.mfk-berlin.de/homepage/?lang=en","ticketLink":"https://www.berlin.de/en/events/","lat":52.51,"lng":13.3873},{"id":"museum-of-european-cultures72","name":"Museum of European Cultures","address":"Arnimallee 25 14195 Berlin","feeText":"€10, concessions €5, under 18 free","hoursText":"Wednesday to Friday 10:00 to 17:00, Saturday and Sunday 11:00 to 18:00, Monday and Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4555,13.2927","website":"https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=3&group=day&at=NYbxZa7HqNc","lat":52.4555,"lng":13.2927},{"id":"museum-of-photography-helmut-newton-foundation73","name":"Museum of Photography - Helmut Newton Foundation","address":"Jebensstraße 2 10623 Berlin","feeText":"€12, concessions €6","hoursText":"Tuesday, Wednesday, Friday, Saturday and Sunday 11:00 to 19:00, Thursday 11:00 to 20:00, Monday closed","notes":"Discount: €2 discount (€1 for reduced tickets) on presentation of a valid admission ticket for C/O Berlin.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5081,13.3322","website":"https://www.smb.museum/en/museums-institutions/museum-fuer-fotografie/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=31&group=day&at=NYbxZa7HqNc","lat":52.5081,"lng":13.3322},{"id":"musical-instrument-museum74","name":"Musical Instrument Museum","address":"Ben-Gurion-Straße 1 10785 Berlin","feeText":"€10, reduced €5, under 18 free","hoursText":"Tuesday 09:00 to 13:00, Wednesday and Friday 09:00 to 17:00, Thursday 09:00 to 20:00, Saturday and Sunday 10:00 to 17:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5098,13.3709","website":"https://www.simpk.de/en/index.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.5098,"lng":13.3709},{"id":"natural-history-museum75","name":"Natural History Museum","address":"Invalidenstr. 43 10115 Berlin","feeText":"€11, concessions €5","hoursText":"Tuesday to Friday 09:30 to 18:00, Saturday and Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.53,13.3794","website":"https://www.museumfuernaturkunde.berlin/en","ticketLink":"https://www.visitberlin.de/de/tickets/museum-fuer-naturkunde-zeitfenster-ticket?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate","lat":52.53,"lng":13.3794},{"id":"neue-nationalgalerie76","name":"Neue Nationalgalerie","address":"Potsdamer Straße 50 10785 Berlin","feeText":"€20, concessions €10, free on the first Thursday of each month from 16:00 to 20:00.","hoursText":"Tuesday, Wednesday, Friday, Saturday and Sunday 10:00 to 18:00, Thursday 10:00 to 20:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5074,13.3677","website":"https://www.smb.museum/museen-einrichtungen/neue-nationalgalerie/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5074,"lng":13.3677},{"id":"neues-museum77","name":"Neues Museum","address":"Bodestr. 3 10178 Berlin","feeText":"€14, concessions €7, free for children and young people under 18","hoursText":"Tuesday to Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5207,13.3984","website":"https://www.smb.museum/en/museums-institutions/neues-museum/home/","ticketLink":"https://shop.smb.museum/#/tickets/time?museum_id=56&group=day&at=NYbxZa7HqNc","lat":52.5207,"lng":13.3984},{"id":"palais-populaire78","name":"Palais Populaire","address":"Unter den Linden 5 10117 Berlin","feeText":"€5, concessions €3. Mondays free. Under 18 free.","hoursText":"Monday, Wednesday, Friday, Saturday and Sunday 11:00 to 18:00, Thursday 11:00 to 19:00, Tuesday closed (closes permanently from 5 January 2027)","notes":"Last opening day is 4 January 2027 (free admission 1 to 4 January 2027). Closed permanently from 5 January 2027.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.517,13.3961","website":"https://palaispopulaire.db.com/index?language_id=1","ticketLink":"https://www.berlin.de/en/events/","lat":52.517,"lng":13.3961},{"id":"pergamon-museum79","name":"Pergamon Museum","address":"Am Kupfergraben 5 10178 Berlin","feeText":"","hoursText":"Closed for renovation. Reopens in part on 4 June 2027.","notes":"The north wing and the Pergamon Altar hall are due to reopen on 4 June 2027.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5203,13.3951","website":"https://www.smb.museum/en/museums-institutions/pergamonmuseum/home/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5203,"lng":13.3951},{"id":"petri-berlin80","name":"Petri Berlin","address":"Gertraudenstraße 8 10178 Berlin","feeText":"€6, concessions €3, up to 18 free","hoursText":"Tuesday to Friday 09:00 to 17:00, Saturday and Sunday 10:00 to 18:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5131,13.4039","website":"https://www.petri.berlin/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5131,"lng":13.4039},{"id":"pl-tzensee-memorial81","name":"Plötzensee Memorial","address":"Hüttigpfad 16 13627 Berlin","feeText":"Free","hoursText":"November to March: daily 09:00 to 16:00. April to October: daily 09:00 to 17:00 (closed 24 to 26 December, 31 December and 1 January)","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5418,13.3224","website":"https://www.gedenkstaette-ploetzensee.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5418,"lng":13.3224},{"id":"polyrama82","name":"Polyrama","address":"Stuttgarter Platz 2 10627 Berlin","feeText":"€8, concessions €5","hoursText":"Thursday 12:00 to 20:00, Saturday and Sunday 12:00 to 18:00, Monday to Wednesday and Friday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5058,13.3058","website":"https://www.polyrama.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5058,"lng":13.3058},{"id":"ramones-museum-berlin83","name":"Ramones Museum Berlin","address":"Weserstraße 159 12045 Berlin","feeText":"","hoursText":"Temporarily closed while moving to a new location.","notes":"Temporarily closed while relocating. Check the museum website for reopening updates.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4825,13.4429","website":"https://www.ramonesmuseum.com/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4825,"lng":13.4429},{"id":"samurai-museum-berlin84","name":"Samurai Museum Berlin","address":"Auguststraße 68 10117 Berlin","feeText":"Variable prices, €10.50 to €21, reduced €8 to €16, under 6 free","hoursText":"Daily 10:00 to 19:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5268,13.3953","website":"https://samuraimuseum.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5268,"lng":13.3953},{"id":"schwules-museum85","name":"Schwules Museum","address":"Lützowstraße 73 10785 Berlin","feeText":"€10, concessions €5","hoursText":"Monday, Wednesday and Friday 12:00 to 18:00, Thursday 12:00 to 20:00, Saturday 14:00 to 19:00, Sunday 14:00 to 18:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5043,13.3581","website":"https://www.schwulesmuseum.de/?lang=en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5043,"lng":13.3581},{"id":"german-spy-museum86","name":"German Spy Museum","address":"Leipziger Platz 9 10117 Berlin","feeText":"€12 to €19.50 online (dynamic pricing)","hoursText":"Monday to Sunday 10:00 to 20:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5096,13.3785","website":"https://www.deutsches-spionagemuseum.de/en","ticketLink":"https://www.berlin.de/en/events/","lat":52.5096,"lng":13.3785},{"id":"stasi-museum-research-and-memorial-center-at-normannenstra-e87","name":"Stasi Museum - Research and Memorial Center at Normannenstraße","address":"Ruschestr. 103 10365 Berlin","feeText":"€12, concessions €9","hoursText":"Monday to Friday 10:00 to 18:00, Saturday, Sunday and public holidays 11:00 to 18:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5153,13.4855","website":"http://www.stasi-museum.de/en/enindex.htm","ticketLink":"https://www.berlin.de/en/events/","lat":52.5153,"lng":13.4855},{"id":"synthesizer-museum-berlin88","name":"Synthesizer Museum Berlin","address":"Skalitzer Straße 135 a 10999 Berlin","feeText":"€14, children up to 14 free with an adult","hoursText":"Wednesday to Monday 10:00 to 18:00, Tuesday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4995,13.419","website":"https://www.synthesizermuseum.info/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4995,"lng":13.419},{"id":"tchoban-foundation-museum-for-architectural-drawing89","name":"Tchoban Foundation - Museum for Architectural Drawing","address":"Christinenstraße 18a 10119 Berlin","feeText":"€6, concessions €4","hoursText":"Monday to Friday 14:00 to 19:00, Saturday and Sunday 13:00 to 17:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5321,13.41","website":"http://www.tchoban-foundation.de/1-1-Home.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.5321,"lng":13.41},{"id":"the-story-of-berlin90","name":"The Story of Berlin","address":"Kurfürstendamm 206 10719 Berlin","feeText":"","hoursText":"Closed for renovation.","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5019,13.3232","website":"https://www.berlin.de/en/museums/3109026-3104050-the-story-of-berlin.en.html","ticketLink":"https://www.berlin.de/en/events/","lat":52.5019,"lng":13.3232},{"id":"topography-of-terror91","name":"Topography of Terror","address":"Niederkirchnerstraße 8 10963 Berlin","feeText":"Free","hoursText":"Daily 10:00 to 20:00 (outdoor areas until dusk, 20:00 at the latest; closed 24 and 31 December and 1 January)","notes":"Guided tours: Free guided tours in German every Saturday and Sunday at 14:00.","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5069,13.3836","website":"https://www.topographie.de/en/","ticketLink":"https://www.berlin.de/en/events/","lat":52.5069,"lng":13.3836},{"id":"urban-nation-museum-for-urban-contemporary-art92","name":"Urban Nation: Museum for Urban Contemporary Art","address":"Bülowstraße 7 10783 Berlin","feeText":"Free","hoursText":"Tuesday and Wednesday 10:00 to 18:00, Thursday to Sunday 12:00 to 20:00, Monday closed","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.4987,13.3565","website":"https://urban-nation.com/","ticketLink":"https://www.berlin.de/en/events/","lat":52.4987,"lng":13.3565},{"id":"wall-museum-museum-haus-am-checkpoint-charlie93","name":"Wall Museum - Museum Haus am Checkpoint Charlie","address":"Friedrichstr. 43 10969 Berlin","feeText":"€18.50, students €14.50, pupils aged 7 to 18 €12.50, children up to 6 free","hoursText":"Monday to Sunday 10:00 to 20:00","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.5069,13.3907","website":"https://www.mauermuseum.de/en/start/","ticketLink":"https://www.visitberlin.de/en/tickets/wall-museum-checkpoint-charlie-1-ticket-all-exhibitions?utm_source=berlinde&utm_medium=website&utm_campaign=affiliate#/","lat":52.5069,"lng":13.3907},{"id":"zeiss-gro-planetarium94","name":"Zeiss Großplanetarium","address":"Prenzlauer Allee 80 10405 Berlin","feeText":"Varies depending on the event","hoursText":"Only open during events. Check the museum website","notes":"","googleMaps":"https://www.google.com/maps/search/?api=1&query=52.543,13.4279","website":"https://www.planetarium.berlin/en#/","ticketLink":"https://www.berlin.de/en/events/","lat":52.543,"lng":13.4279}];
@@ -767,8 +852,8 @@
       }
 
       function statusLabel(value) {
-        if (value === true) return 'Open now';
-        if (value === false) return 'Closed now';
+        if (value === true) return 'Usually open';
+        if (value === false) return 'Usually closed';
         return 'Hours unclear';
       }
 
@@ -779,14 +864,15 @@
       }
 
       function matchesFilters(item) {
-        var q = state.query.trim().toLowerCase();
-        if (q && item.name.toLowerCase().indexOf(q) === -1) return false;
+        if (state.query && !state.query.split(' ').every(function(term) {
+          return item.searchText.indexOf(term) !== -1;
+        })) return false;
         if (state.fee === 'free' && item.feeType !== 'free' && item.feeType !== 'both') return false;
         if (state.fee === 'paid' && item.feeType !== 'paid' && item.feeType !== 'both') return false;
         if (state.status === 'open' && item.openNow !== true) return false;
         if (state.status === 'closed' && item.openNow !== false) return false;
         if (state.priceMin > state.priceMax) return false;
-        if (item.feeType === 'free') return state.priceMin <= 0 && state.priceMax >= 0;
+        if (state.fee === 'free' || item.feeType === 'free') return state.priceMin <= 0 && state.priceMax >= 0;
         if (item.feeMin === null || item.feeMax === null) return state.fee === 'all';
         return item.feeMin <= state.priceMax && item.feeMax >= state.priceMin;
       }
@@ -801,7 +887,7 @@
           '</div><div class="bw-popup-body">' +
           '<p><strong>' + escapeHtml(statusLabel(item.openNow)) + '</strong></p>' +
           '<p>' + escapeHtml(item.address || 'Address not listed') + '</p>' +
-          '<div class="bw-popup-actions"><a target="_blank" rel="noopener" href="' + escapeHtml(item.googleMaps) + '">Map</a>' + ticket + website + '</div>' +
+          '<div class="bw-popup-actions"><a target="_blank" rel="noopener" href="' + escapeHtml(item.googleMaps) + '">Directions</a>' + ticket + website + '</div>' +
           '</div>';
       }
 
@@ -814,10 +900,13 @@
           '<h3>' + escapeHtml(item.name) + '</h3>' +
           '<p class="bw-meta">' + escapeHtml(item.address || 'Address not listed') + '</p>' +
           '<div class="bw-tags"><span class="bw-tag ' + statusClass + '">' + escapeHtml(statusLabel(item.openNow)) + '</span><span class="bw-tag ' + priceClass + '">' + escapeHtml(priceLabel(item)) + '</span></div>' +
+          '<details><summary>Hours and admission</summary>' +
           '<p class="bw-meta"><strong>Hours:</strong> ' + escapeHtml(item.hoursText || 'Not listed') + '</p>' +
           '<p class="bw-meta"><strong>Admission:</strong> ' + escapeHtml(item.feeText || 'Not listed') + '</p>' +
           (item.notes ? '<p class="bw-meta"><strong>Note:</strong> ' + escapeHtml(item.notes) + '</p>' : '') +
-          '<div class="bw-actions"><a target="_blank" rel="noopener" href="' + escapeHtml(item.googleMaps) + '">Map</a>' + ticket + website + '</div>' +
+          '</details><div class="bw-actions">' +
+          (map ? '<button type="button" data-museum="' + escapeHtml(item.id) + '">Show pin</button>' : '') +
+          '<a target="_blank" rel="noopener" href="' + escapeHtml(item.googleMaps) + '">Directions</a>' + ticket + website + '</div>' +
           '</article>';
       }
 
@@ -832,48 +921,185 @@
         });
       }
 
-      function render() {
-        var items = MUSEUMS.filter(matchesFilters);
-        countEl.textContent = String(items.length);
-        listEl.innerHTML = items.map(cardHtml).join('');
-        markerLayer.clearLayers();
-        items.forEach(function(item) {
-          var marker = L.marker([item.lat, item.lng], { icon: makeIcon(item) }).bindPopup(popupHtml(item));
-          marker.addTo(markerLayer);
+
+      var compact = window.matchMedia('(max-width: 820px)');
+      var mapPanel = root.querySelector('.bw-map-panel');
+      var results = root.querySelector('#bwMuseumResults');
+      var empty = root.querySelector('#bwMuseumEmpty');
+      var view = root.querySelector('#bwMuseumView');
+      var pager = root.querySelector('#bwMuseumPager');
+      var pageSelect = root.querySelector('#bwMuseumPage');
+      var back = root.querySelector('#bwMuseumPrev');
+      var next = root.querySelector('#bwMuseumNext');
+      var priceNote = root.querySelector('#bwPriceLabel');
+      var selectedView = 'map', matches = [], page = 0, pageSize = 3, pins = new Map();
+
+      function lookup(text) {
+        return String(text || '').toLocaleLowerCase('de')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')
+          .replace(/([aou])e/g,'$1').replace(/[^a-z0-9]+/g,' ').trim();
+      }
+
+      function fit() {
+        if (!map || !matches.length || mapPanel.hidden || map.getContainer().clientWidth < 100) return;
+        map.invalidateSize({animate:false,pan:false});
+        var bounds = markerLayer.getBounds();
+        if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30],maxZoom:14,animate:false});
+      }
+
+      function layout() {
+        var single = compact.matches && !!map;
+        view.hidden = !single || !matches.length;
+        mapPanel.hidden = !map || !matches.length || (single && selectedView === 'list');
+        results.hidden = !matches.length || (single && selectedView !== 'list');
+        root.querySelector('.bw-main').classList.toggle('bw-only-list',!map || !matches.length);
+        view.querySelectorAll('button').forEach(function(btn) {
+          btn.setAttribute('aria-pressed',String(btn.dataset.mode === selectedView));
         });
-        if (items.length && markerLayer.getBounds().isValid()) {
-          map.fitBounds(markerLayer.getBounds(), { padding: [24, 24], maxZoom: 14 });
+        if (!mapPanel.hidden) fit();
+      }
+
+      function list(resetPage) {
+        var pages = Math.ceil(matches.length/pageSize);
+        if (resetPage) {
+          page = 0;
+          pageSelect.replaceChildren();
+          for (var i = 0; i < pages; i++) {
+            var low = i*pageSize + 1;
+            var high = Math.min(matches.length,low+pageSize-1);
+            pageSelect.add(new Option(low === high ? String(low) : low + ' to ' + high,String(i)));
+          }
         }
+        page = Math.max(0, Math.min(page,pages-1));
+        pageSelect.value = String(page);
+        var focus = document.activeElement;
+        back.disabled = page === 0;
+        next.disabled = page + 1 >= pages;
+        pager.hidden = pages < 2;
+        listEl.innerHTML = matches.slice(page*pageSize,(page+1)*pageSize).map(cardHtml).join('');
+        if ((focus === next || focus === back) && focus.disabled) pageSelect.focus({preventScroll:true});
+        if (!resetPage) document.getElementById('bwMuseumRange').textContent =
+          'Showing museums ' + pageSelect.options[page].text + ' of ' + matches.length;
+      }
+
+      function render() {
+        var invalid = state.priceMin > state.priceMax || state.priceMin < 0 ||
+          state.priceMax > 200 || minEl.validity.badInput || maxEl.validity.badInput;
+        matches = invalid ? [] : MUSEUMS.filter(matchesFilters);
+        countEl.textContent = String(matches.length);
+        document.getElementById('bwCountName').textContent = matches.length === 1 ? 'museum' : 'museums';
+        priceNote.textContent = state.priceMin === 0 && state.priceMax === 200 ?
+          'Set a price range' : '€' + state.priceMin + ' to €' + state.priceMax;
+        minEl.setAttribute('aria-invalid',String(invalid));
+        maxEl.setAttribute('aria-invalid',String(invalid));
+        empty.hidden = !!matches.length;
+        empty.textContent = !invalid ? 'No museums match. Try a shorter name or reset the filters.' :
+          'Use a range from €0 to €200. The minimum cannot be higher than the maximum.';
+        document.getElementById('bwMuseumRange').textContent = '';
+        if (map) {
+          map.closePopup();
+          var needed = new Set(matches.map(function(item) { return item.id; }));
+          pins.forEach(function(marker,id) {
+            if (!needed.has(id)) { markerLayer.removeLayer(marker); pins.delete(id); }
+          });
+          matches.forEach(function(item) {
+            if (pins.has(item.id)) return;
+            var marker = L.marker([item.lat,item.lng], {bwPlace:true,title:item.name,icon:makeIcon(item)})
+              .bindPopup(popupHtml(item));
+            marker.addTo(markerLayer);
+            pins.set(item.id,marker);
+          });
+        }
+        list(true);
+        layout();
       }
 
       function setPressed(group, key, value) {
         state[key] = value;
         group.querySelectorAll('button').forEach(function(btn) {
-          btn.setAttribute('aria-pressed', String(btn.dataset[key] === value));
+          btn.setAttribute('aria-pressed',String(btn.dataset[key] === value));
         });
-        render();
       }
 
       MUSEUMS = MUSEUMS.map(function(item) {
         var fee = parseFee(item);
-        return Object.assign({}, item, { feeType: fee.type, feeMin: fee.min, feeMax: fee.max, openNow: parseOpenNow(item.hoursText) });
+        // Keep real ticket destinations. A general city event index cannot
+        // take a visitor to the selected museum's ticket page.
+        return Object.assign({}, item, {
+          ticketLink: item.ticketLink === 'https://www.berlin.de/en/events/' ? null : item.ticketLink,
+          searchText: lookup(item.name + ' ' + item.address),
+          feeType:fee.type,feeMin:fee.min,feeMax:fee.max,openNow:parseOpenNow(item.hoursText)
+        });
       });
 
-      map = L.map(root.querySelector('#bwMuseumsMap'), { scrollWheelZoom: false }).setView([52.52, 13.405], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
-      markerLayer = L.featureGroup().addTo(map);
-
-      root.querySelector('[data-filter-group="fee"]').addEventListener('click', function(event) {
-        if (event.target.matches('button[data-fee]')) setPressed(event.currentTarget, 'fee', event.target.dataset.fee);
+      if (window.L) {
+        map = L.map(root.querySelector('#bwMuseumsMap'), {scrollWheelZoom:false,bwBrowse:true}).setView([52.52,13.405],11);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        (window.bwToolMaps = window.bwToolMaps || []).push(map);
+        markerLayer = L.featureGroup().addTo(map);
+        if (window.ResizeObserver) new ResizeObserver(function() {
+          if (mapPanel.hidden) return;
+          var active = mapPanel.querySelector('.leaflet-popup');
+          if (active && active.style.opacity !== '0') map.invalidateSize({animate:false});
+          else fit();
+        }).observe(map.getContainer());
+      } else {
+        document.getElementById('bwMapOffline').hidden = false;
+      }
+      compact.addEventListener('change',layout);
+      var feeGroup = root.querySelector('[data-filter-group="fee"]');
+      var statusGroup = root.querySelector('[data-filter-group="status"]');
+      [feeGroup,statusGroup].forEach(function(group) {
+        group.addEventListener('click',function(event) {
+          var key = group.dataset.filterGroup;
+          if (!event.target.dataset[key]) return;
+          setPressed(group,key,event.target.dataset[key]);
+          render();
+        });
       });
-      root.querySelector('[data-filter-group="status"]').addEventListener('click', function(event) {
-        if (event.target.matches('button[data-status]')) setPressed(event.currentTarget, 'status', event.target.dataset.status);
+      searchEl.addEventListener('input',function() {
+        state.query = lookup(searchEl.value);
+        if (state.query) selectedView = 'list';
+        render();
       });
-      searchEl.addEventListener('input', function() { state.query = searchEl.value || ''; render(); });
-      minEl.addEventListener('input', function() { state.priceMin = Number(minEl.value) || 0; render(); });
-      maxEl.addEventListener('input', function() { state.priceMax = Number(maxEl.value) || 0; render(); });
+      minEl.addEventListener('input',function() { state.priceMin = minEl.value === '' ? 0 : minEl.valueAsNumber; render(); });
+      maxEl.addEventListener('input',function() { state.priceMax = maxEl.value === '' ? 200 : maxEl.valueAsNumber; render(); });
+      view.addEventListener('click',function(event) {
+        if (!event.target.dataset.mode) return;
+        selectedView = event.target.dataset.mode;
+        layout();
+      });
+      document.getElementById('bwMuseumReset').addEventListener('click',function() {
+        state.priceMin = 0; state.priceMax = 200; state.query = '';
+        searchEl.value = ''; minEl.value = '0'; maxEl.value = '200';
+        root.querySelector('.bw-prices').open = false;
+        selectedView = 'map';
+        setPressed(feeGroup,'fee','all');
+        setPressed(statusGroup,'status','all');
+        render();
+      });
+      back.addEventListener('click',function() { page--; list(false); });
+      next.addEventListener('click',function() { page++; list(false); });
+      pageSelect.addEventListener('change',function() { page = Number(pageSelect.value); list(false); });
+      listEl.addEventListener('click',function(event) {
+        var id = event.target.dataset.museum;
+        if (!pins.has(id)) return;
+        selectedView = 'map';
+        layout();
+        var marker = pins.get(id), select = mapPanel.querySelector('.bw-place-nav select');
+        mapPanel.scrollIntoView({block:'nearest'});
+        if (select) select.value = String(L.stamp(marker));
+        if (select && select.value) {
+          select.dispatchEvent(new Event('change'));
+        } else {
+          map.panTo(marker.getLatLng(),{animate:false});
+          marker.openPopup();
+          var popup = marker.getPopup().getElement();
+          if (popup) { popup.tabIndex = -1; popup.focus({preventScroll:true}); }
+        }
+      });
       render();
     })();
   </script>

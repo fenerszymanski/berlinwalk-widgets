@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maybachufer Market Clock | Walk of Berlin</title>
-  <meta name="description" content="Pick a market day and a time to see what the Turkish Market on Maybachufer feels like at that moment — crowd, produce, deals — and the one move to make.">
+  <meta name="description" content="Pick a time to visit the Turkish Market on Maybachufer. Compare crowds, fresh produce and end-of-day deals.">
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
@@ -39,7 +39,7 @@
     input[type=range]::-moz-range-track{height:14px;border-radius:10px;background:linear-gradient(90deg,#dcecc9,var(--lime),var(--yellow),var(--lime),#dcecc9);}
     input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);margin-top:-8px;cursor:pointer;}
     input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer;}
-    .ticks{display:flex;justify-content:space-between;font-size:11px;color:#6a6a6a;margin-top:2px;}
+    .ticks{display:flex;justify-content:space-between;font-size:12px;color:#6a6a6a;margin-top:2px;}
     .timebig{font-size:26px;font-weight:800;color:var(--green);margin:2px 0 0;}
     .scene{margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
     .scene-top{padding:14px 16px;background:var(--cream);border-bottom:1px solid var(--line);}
@@ -62,7 +62,13 @@
     .closed .move{background:#fdece0;border-left-color:var(--red);}
     .note{font-size:13px;color:#666;margin:12px 2px 2px;}
     .fabric .arc,.fabric input[type=range]::-webkit-slider-runnable-track{filter:hue-rotate(20deg);}
-  </style>
+      @media(max-width:369px){
+      .meter-row{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0}
+      .meter-row .bar{grid-column:1/-1;grid-row:2}
+      .meter-row .val{grid-column:2;grid-row:1}
+    }
+    @media(max-width:254px){.ticks span:nth-child(even){display:none}}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -70,7 +76,7 @@
       <div class="head">
         <p class="kicker">Walk of Berlin • Maybachufer</p>
         <h2 class="title" data-bw-repeat data-bw-heading>Maybachufer Market Clock</h2>
-        <p class="sub">Pick a day and slide through the hours. The market is a different place at 11:30 than at 17:00 — this shows you which moment fits your plan.</p>
+        <p class="sub">Pick a market day, then slide from 11:30 to 17:00 to compare crowds, food stalls and late deals.</p>
       </div>
       <div class="body">
         <p class="lbl">1 · Which day are you going?</p>
@@ -115,7 +121,7 @@
           best:'The easy window. You can actually reach the stalls, ask questions, and pick good produce.',
           move:'Best slot for a first visit. Do a slow lap first, then buy on the second pass so you compare prices.'};}
         else if(step<=7){p={emoji:'🥙',name:'Lunch and street food',crowd:3,fresh:4,deal:2,
-          best:'Warm food stalls are in full swing — gözleme, börek, falafel, fresh juice.',
+          best:'Look for gözleme, börek, falafel and fresh juice at the food stalls.',
           move:'Eat first, shop second. Grab a gözleme, then browse produce with something in your hand.'};}
         else if(step<=11){p={emoji:'👥',name:'Peak crowd',crowd:5,fresh:3,deal:2,
           best:'Loud, shoulder-to-shoulder, full atmosphere. Slow to move, easy to lose your group.',
@@ -125,7 +131,7 @@
           move:'Good time to actually talk to a trader. Ask what is best today and you will get a real answer.'};}
         else{p={emoji:'🏷️',name:'Last half hour',crowd:2,fresh:2,deal:5,
           best:'Packing-up time. Selection is thin, but produce prices drop to clear the tables.',
-          move:'Bring a bag and small notes. This is when a box of tomatoes or figs gets cheap — if any are left.'};}
+          move:'Bring a bag and small notes. This is when a box of tomatoes or figs gets cheap if any are left.'};}
         // Friday runs busier: nudge crowd up
         if(busy){p.crowd=Math.min(5,p.crowd+1);}
         p.time=t;return p;
@@ -148,7 +154,7 @@
       function bar(cls,name,val){
         return '<div class="meter-row"><div class="name">'+name+'</div>'+
           '<div class="bar '+cls+'"><i style="width:'+(val*20)+'%"></i></div>'+
-          '<div class="val">'+['—','Low','Low','Med','High','High'][val]+'</div></div>';
+          '<div class="val">'+['None','Low','Low','Med','High','High'][val]+'</div></div>';
       }
       function renderScene(){
         var day=DAYS.filter(function(d){return d.id===state.day;})[0];
@@ -182,7 +188,7 @@
           scene.className='scene fabric';
           scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">🧵</span>Saturday fabric market</p>'+
             '<div class="meter">'+bar('crowd','Crowd',2)+bar('fresh','Choice',4)+bar('deal','Bargains',3)+'</div></div>'+
-            '<div class="scene-body"><p class="bestfor">This is the <b>Stoffmarkt</b>, 11:00–17:00 — bales of fabric, buttons, trims and haberdashery, not the Tuesday/Friday food market.</p>'+
+            '<div class="scene-body"><p class="bestfor">The <b>Stoffmarkt</b> runs from 11:00 to 17:00. Look for fabric, buttons and trims. The food market is on Tuesdays and Fridays.</p>'+
             '<div class="move"><span class="tag">Yusuf’s move</span>Come if you sew or want colourful photos; there are food stalls too. For fresh produce, choose Tuesday or Friday instead.</div></div>';
           notifyResize();return;
         }
@@ -199,7 +205,7 @@
         }
         scene.className='scene';
         scene.innerHTML='<div class="scene-top"><p class="phase"><span class="em">'+p.emoji+'</span>'+p.name+
-          (day.busy?' <span style="font-size:12px;font-weight:600;color:#7a5">· Friday runs busier</span>':'')+'</p>'+
+          (day.busy?' <span style="font-size:12px;font-weight:600;color:#3f643a">· Friday runs busier</span>':'')+'</p>'+
           '<div class="meter">'+bar('crowd','Crowd',p.crowd)+bar('fresh','Freshest',p.fresh)+bar('deal','End-day deals',p.deal)+'</div></div>'+
           '<div class="scene-body"><p class="bestfor">'+p.best+'</p>'+
           '<div class="move"><span class="tag">Yusuf’s move</span>'+p.move+'</div></div>';

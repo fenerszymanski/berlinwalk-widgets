@@ -65,9 +65,10 @@
   .hdf-chip[aria-pressed="true"] small { color: #C5E1A5; }
 
   .hdf-exp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .hdf-exp .hdf-chip { position: relative; padding-right: 34px; }
+  .hdf-exp .hdf-chip { display: grid; grid-template-columns: minmax(0,1fr) max-content; column-gap: 12px; align-content: center; align-items: start; }
+  .hdf-exp .hdf-chip .hdf-book-flag { grid-column: 1 / -1; }
   .hdf-exp .hdf-chip .hdf-cost {
-    position: absolute; top: 8px; right: 10px; font-size: 10.5px; font-weight: 700;
+    white-space: nowrap; font-size: 12px; font-weight: 700;
     color: #5e6a56;
   }
   .hdf-exp .hdf-chip[aria-pressed="true"] .hdf-cost { color: var(--yellow); }
@@ -97,13 +98,16 @@
     background: #EEF2E8; border: 1px solid #DDE5D2;
   }
   .hdf-seg { height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;
-    font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; min-width: 0; }
-  .hdf-seg.base { background: #90A4AE; }
+    font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; min-width: 0; }
+  .hdf-seg { container: hdf-duration / inline-size; }
+  .hdf-seg.base { background: #90A4AE; color: #0e2918; }
+  @container hdf-duration (width < 66px) { .hdf-seg span { display:none; } }
+  @container hdf-duration (width < 98px) { .hdf-seg.over span { display:none; } }
   .hdf-seg.exp1 { background: var(--green); }
-  .hdf-seg.exp2 { background: var(--lime); }
+  .hdf-seg.exp2 { background: var(--lime); color:#102f15; }
   .hdf-seg.free { background: transparent; color: #63685a; }
   .hdf-seg.over { background: var(--red); }
-  .hdf-scale { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10px; color: #63685a; font-weight: 600; }
+  .hdf-scale { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: #63685a; font-weight: 600; }
 
   .hdf-flow { margin-top: 16px; }
   .hdf-flow h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 9px; }
@@ -131,6 +135,9 @@
     .hdf-head h1 { font-size: 19px; }
     .hdf-exp { grid-template-columns: 1fr; }
   }
+
+  @media (max-width:525px) { .hdf-exp {grid-template-columns:1fr;} }
+  @media (max-width:278px) { .hdf-exp .hdf-chip {grid-template-columns:minmax(0,1fr); row-gap:3px;} }
 </style>
 </head>
 <body>
@@ -176,8 +183,8 @@
   function expRow() {
     document.getElementById('hdfExp').innerHTML = E.EXPERIENCES.map(function (x) {
       var on = state.selected.indexOf(x.key) !== -1;
-      return '<button class="hdf-chip" aria-pressed="' + on + '" data-exp="' + x.key + '">' +
-        x.label +
+      return '<button type="button" class="hdf-chip" aria-pressed="' + on + '" data-exp="' + x.key + '">' +
+        '<span class="hdf-name">' + x.label + '</span>' +
         '<span class="hdf-cost">' + E.fmt(x.cost) + '</span>' +
         (x.book ? '<small class="hdf-book-flag">book ahead</small>' : '') +
         '</button>';
@@ -222,7 +229,7 @@
   function seg(s, total) {
     var pct = Math.max(0, (s.min / total) * 100);
     var show = pct > 12 ? (s.cls === 'over' ? 'over ' + E.fmt(s.min) : E.fmt(s.min)) : '';
-    return '<div class="hdf-seg ' + s.cls + '" style="width:' + pct + '%" title="' + s.label + '">' + show + '</div>';
+    return '<div class="hdf-seg ' + s.cls + '" style="width:' + pct + '%" title="' + s.label + ' (' + E.fmt(s.min) + ')"><span>' + show + '</span></div>';
   }
 
   function render() {

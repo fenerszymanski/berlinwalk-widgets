@@ -60,6 +60,9 @@
 
   .pz-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="pz">
@@ -98,7 +101,7 @@
     <div class="pz-side">
       <div class="pz-card">
         <p class="pz-weekhead" id="pzWeekHead">The selected zone, hour by hour</p>
-        <canvas id="pzWeek" class="pz-weekcanvas" width="536" height="320"></canvas>
+        <canvas id="pzWeek" class="pz-weekcanvas" width="536" height="320" data-bw-zoom="8" data-bw-scaled aria-label="Hourly parking rules for the selected zone"></canvas>
       </div>
       <div class="pz-detail">
         <h3 id="pzTitle">Zone</h3>
@@ -114,6 +117,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -387,7 +391,7 @@
       html += '<optgroup label="' + d + '">';
       groups[d].forEach(function (i) {
         var z = DATA.zones[i];
-        var extra = z.s.length ? ' — ' + z.s.slice(0, 2).join(', ') : '';
+        var extra = z.s.length ? ' · ' + z.s.slice(0, 2).join(', ') : '';
         html += '<option value="' + i + '">' + zoneLabel(z) + extra + '</option>';
       });
       html += '</optgroup>';
@@ -442,7 +446,7 @@
 
   window.addEventListener('resize', function () { if (DATA) { drawMap(); drawWeek(); } });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     countEl.textContent = String(DATA.meta.zoneCount);
     var now = berlinNow();

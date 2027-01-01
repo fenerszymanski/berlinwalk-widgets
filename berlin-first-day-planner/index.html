@@ -9,7 +9,6 @@
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -599,7 +598,7 @@
       border-radius: 999px;
       color: var(--bw-yellow);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       justify-content: center;
       line-height: 1.2;
@@ -1062,6 +1061,33 @@
   #bw-first-day-planner .bw-option .bw-opt-sub {font-size:13px; line-height:1.45}
   html[data-bw-host="tool"] #bw-first-day-planner {margin-top:0}
   html[data-bw-host="tool"] #bw-first-day-planner .bw-head {display:none}
+  #bw-first-day-planner .bw-opt-copy, #bw-first-day-planner .bw-opt-title {overflow-wrap:anywhere}
+  #bw-first-day-planner .bw-first-day-nav {display:none;color:#123d18;font:700 15px/1.35 "Space Grotesk",sans-serif}
+  #bw-first-day-planner button[data-fd-edit] {margin-bottom:10px}
+  #bw-first-day-planner .bw-first-day-nav:focus-visible {outline-offset:2px!important}
+  #bw-first-day-planner .bw-result-head {scroll-margin-top:16px}
+  #bw-first-day-planner .bw-opt-icon {align-self:start}
+  #bw-first-day-planner button.bw-lead-close {width:44px;height:44px;min-width:44px}
+  #bw-first-day-planner .bw-lead-consent {grid-template-columns:24px minmax(0,1fr);align-content:center;cursor:pointer;min-height:44px;font-size:13px}
+  #bw-first-day-planner .bw-lead-consent input {height:22px;width:22px}
+  #bw-first-day-planner [data-fd-note]:not(:empty) {display:block;color:#6b3910;font:650 14px/1.45 "Space Grotesk",sans-serif;margin-top:8px}
+  #bw-first-day-planner [data-fd-retry][hidden] {display:none!important}
+  #bw-first-day-planner [data-fd-retry] {margin-top:7px;min-height:44px;font:700 14px/1.3 "Space Grotesk",sans-serif;color:white;background:#123d18;border:0;border-radius:8px;padding:8px 12px}
+  @media(min-width:821px) {
+    #bw-first-day-planner .bw-options.cols-4 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:820px) {
+    #bw-first-day-planner .bw-first-day-nav {display:flex;justify-content:center;align-items:center;width:100%;margin-top:9px}
+    #bw-first-day-planner button.bw-first-day-nav[data-fd-edit] {background:white;color:#123d18;border:1px solid #799d70}
+  }
+  @media(min-width:355px) and (max-width:520px) {
+    #bw-first-day-planner .bw-options:not(.cols-3) {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #bw-first-day-planner .bw-options:not(.cols-3) .bw-option {padding:10px 8px;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px}
+    #bw-first-day-planner .bw-options:not(.cols-3) .bw-opt-icon {font-size:16px;height:24px;width:24px}
+  }
+  @media(min-width:821px) and (max-width:960px) {
+    #bw-first-day-planner .bw-options.cols-3 .bw-option {grid-template-columns:minmax(0,1fr);align-content:start;gap:4px}
+  }
 </style>
 
   <section class="bw-wrap" aria-labelledby="bw-first-day-title">
@@ -1079,9 +1105,11 @@
             <span class="bw-date-icon" aria-hidden="true">📅</span>
             <label class="bw-date-field">
               <input class="bw-date-input" type="date" data-arrival-date aria-label="Day of arrival">
-              <span class="bw-date-help">Live forecast for the next 15 days; monthly Berlin average after that.</span>
+              <span class="bw-date-help">See the forecast up to 15 days ahead. Later dates show Berlin’s monthly averages.</span>
             </label>
           </div>
+          <span data-fd-note role="status"></span>
+          <button type="button" class="bw-first-day-nav bw-jump" data-fd-view>See my route</button>
         </div>
 
         <div class="bw-question">
@@ -1099,7 +1127,7 @@
           <div class="bw-options cols-4" data-group="start">
             <button class="bw-option active" type="button" data-value="ber"><span class="bw-opt-icon">✈️</span><span class="bw-opt-copy"><span class="bw-opt-title">BER Airport</span><span class="bw-opt-sub">ABC ticket logic</span></span></button>
             <button class="bw-option" type="button" data-value="hbf"><span class="bw-opt-icon">🚆</span><span class="bw-opt-copy"><span class="bw-opt-title">Hauptbahnhof</span><span class="bw-opt-sub">Station arrival</span></span></button>
-            <button class="bw-option" type="button" data-value="alex"><span class="bw-opt-icon">📍</span><span class="bw-opt-copy"><span class="bw-opt-title">Alexanderplatz/Mitte</span><span class="bw-opt-sub">Already central</span></span></button>
+            <button class="bw-option" type="button" data-value="alex"><span class="bw-opt-icon">📍</span><span class="bw-opt-copy"><span class="bw-opt-title">Alexanderplatz / Mitte</span><span class="bw-opt-sub">Already central</span></span></button>
             <button class="bw-option" type="button" data-value="hotel"><span class="bw-opt-icon">🏨</span><span class="bw-opt-copy"><span class="bw-opt-title">Hotel elsewhere</span><span class="bw-opt-sub">Plan from base</span></span></button>
           </div>
         </div>
@@ -1131,10 +1159,11 @@
             <button class="bw-option" type="button" data-value="luggage"><span class="bw-opt-icon">🧳</span><span class="bw-opt-copy"><span class="bw-opt-title">Need luggage plan</span><span class="bw-opt-sub">Drop bags first</span></span></button>
           </div>
         </div>
+        <button type="button" class="bw-first-day-nav bw-jump" data-fd-view>See my route</button>
       </form>
 
       <aside class="bw-result" aria-live="polite" aria-label="Your Berlin first-day plan">
-        <div class="bw-result-head">
+        <div class="bw-result-head" tabindex="-1">
           <span class="bw-result-tag">Your first-day route · <span data-result-date></span></span>
           <h2 class="bw-result-title" data-result-title>Start at Alexanderplatz, then keep Berlin walkable</h2>
         </div>
@@ -1146,7 +1175,7 @@
               <span class="bw-status-value" data-ticket>ABC first</span>
             </div>
             <div class="bw-status">
-              <span class="bw-status-label">Open date</span>
+              <span class="bw-status-label">Day</span>
               <span class="bw-status-value" data-open-status>Checking</span>
             </div>
             <div class="bw-status">
@@ -1173,10 +1202,12 @@
               <div class="bw-weather-metric"><span data-weather-label-three>Wind</span><strong data-weather-wind></strong></div>
             </div>
             <p class="bw-note" data-weather-advice>Comfortable shoes and one layer are the safest Berlin default.</p>
+            <button type="button" data-fd-retry hidden>Try the forecast again</button>
           </section>
 
           <div class="bw-timeline" data-timeline></div>
           <p class="bw-alert" data-alert></p>
+          <button type="button" class="bw-first-day-nav bw-jump" data-fd-edit>Change my choices</button>
 
           <div class="bw-actions">
             <a class="bw-primary" data-book-link href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now?utm_source=berlinwalk&utm_medium=widget&utm_campaign=berlin_first_day_planner&utm_content=book_free_spot" target="_top" rel="noopener">Book your spot</a>
@@ -1205,7 +1236,7 @@
           </div>
           <div class="bw-trip-planner-cta" data-bw-trip-planner-cta data-surface="tool_first_day_result_v1" hidden>
             <p>Your first day is shaped. If you want the same logic across the whole stay, I can build your arrival, departure and fixed bookings into one private Web plan and matching PDF.</p>
-            <a href="https://www.berlinwalk.com/berlin-trip-planner?bw_internal_campaign=tp_first_sale_aug2026&amp;bw_internal_content=tool_first_day_result_v1" target="_top" rel="noopener" data-trip-planner-link>Build the rest of my Berlin trip</a>
+            <a href="https://walkofberlin.com/berlin-trip-planner?bw_internal_campaign=tp_first_sale_aug2026&amp;bw_internal_content=tool_first_day_result_v1" target="_top" rel="noopener" data-trip-planner-link>Build the rest of my Berlin trip</a>
           </div>
         </div>
       </aside>
@@ -1214,14 +1245,14 @@
     <section class="bw-more-tools" data-bw-tool-recirculation aria-label="More Berlin planning tools">
       <h3 class="bw-more-title">More Berlin planning tools</h3>
       <div class="bw-links">
-        <a class="bw-link" href="https://www.berlinwalk.com/meeting-point" target="_top" rel="noopener">Meeting point</a>
-        <a class="bw-link" href="https://www.berlinwalk.com/tools/transport-ticket-calculator" target="_top" rel="noopener">Ticket calculator</a>
-        <a class="bw-link" href="https://www.berlinwalk.com/tools/whats-open-in-berlin-today" target="_top" rel="noopener">What's open</a>
-        <a class="bw-link" href="https://www.berlinwalk.com/tools/berlin-3-day-itinerary" target="_top" rel="noopener">3-day plan</a>
+        <a class="bw-link" href="https://walkofberlin.com/meeting-point" target="_top" rel="noopener">Meeting point</a>
+        <a class="bw-link" href="https://walkofberlin.com/tools/transport-ticket-calculator" target="_top" rel="noopener">Ticket calculator</a>
+        <a class="bw-link" href="https://walkofberlin.com/tools/whats-open-in-berlin-today" target="_top" rel="noopener">What's open</a>
+        <a class="bw-link" href="https://walkofberlin.com/tools/berlin-3-day-itinerary" target="_top" rel="noopener">3-day plan</a>
       </div>
     </section>
 
-    <footer class="bw-foot">Live forecasts use Open-Meteo near Alexanderplatz. Far-future dates use Berlin monthly averages. Opening notes are practical visitor rules, not a guarantee for every individual shop, museum, or restaurant.</footer>
+    <footer class="bw-foot">Forecasts near Alexanderplatz come from Open-Meteo. Monthly averages come from DWD at Berlin-Tempelhof. Opening notes are practical visitor rules, not a guarantee for every individual shop, museum, or restaurant.</footer>
   </section>
 </div>
 
@@ -1241,19 +1272,21 @@
   var LEAD_STORAGE_KEY = 'bw_first_day_lead_unlock';
   var LEAD_UNLOCK_MS = 30 * 24 * 60 * 60 * 1000;
   var BW_COMPACT_BRAND = '@walkofberlin';
+  // Berlin-Tempelhof, DWD 00433, 1991 to 2020. Inlined from month-comparison/months.json
+  // so dates outside the forecast window also work without a data request.
   var MONTH_CLIMATE = [
-    { name: 'January', hi: 3, lo: -2, rain: 40, rainDays: '10', sun: 2, icon: '❄️', season: 'winter', pack: 'Heavy winter coat, warm hat, gloves, scarf, and waterproof shoes.' },
-    { name: 'February', hi: 5, lo: -2, rain: 33, rainDays: '8', sun: 3, icon: '🌨️', season: 'winter', pack: 'Heavy coat, layers, waterproof shoes, and warm accessories.' },
-    { name: 'March', hi: 9, lo: 1, rain: 38, rainDays: '9', sun: 4, icon: '🌱', season: 'spring', pack: 'Medium jacket, sweater, layers, umbrella, and comfortable shoes.' },
-    { name: 'April', hi: 14, lo: 4, rain: 32, rainDays: '8', sun: 6, icon: '🌷', season: 'spring', pack: 'Light jacket, layers, rain jacket, and comfortable walking shoes.' },
-    { name: 'May', hi: 19, lo: 9, rain: 46, rainDays: '10', sun: 8, icon: '🌸', season: 'spring', pack: 'Light layers, one light jacket, sunglasses, and comfortable shoes.' },
-    { name: 'June', hi: 23, lo: 13, rain: 62, rainDays: '9-12', sun: 9, icon: '☀️', season: 'summer', pack: 'Light clothing, sunscreen, sunglasses, water bottle, and light rain jacket.' },
-    { name: 'July', hi: 25, lo: 15, rain: 55, rainDays: '10', sun: 8, icon: '🌞', season: 'summer', pack: 'Summer clothes, sunscreen, hat, water bottle, and packable rain jacket.' },
-    { name: 'August', hi: 25, lo: 15, rain: 52, rainDays: '10', sun: 8, icon: '🌞', season: 'summer', pack: 'Summer clothes, sunscreen, hat, water bottle, and one light evening layer.' },
-    { name: 'September', hi: 20, lo: 11, rain: 38, rainDays: '9', sun: 6, icon: '🍂', season: 'autumn', pack: 'Layers, light jacket, jeans, comfortable walking shoes, and rain jacket.' },
-    { name: 'October', hi: 13, lo: 6, rain: 32, rainDays: '9', sun: 4, icon: '🍁', season: 'autumn', pack: 'Medium jacket, sweater, layers, umbrella, and closed shoes.' },
-    { name: 'November', hi: 7, lo: 2, rain: 38, rainDays: '10', sun: 2, icon: '🌫️', season: 'autumn', pack: 'Warm jacket, layers, scarf, waterproof shoes, and umbrella.' },
-    { name: 'December', hi: 4, lo: 0, rain: 44, rainDays: '11', sun: 2, icon: '🎄', season: 'winter', pack: 'Heavy winter coat, thermal layers, hat, gloves, scarf, and waterproof boots.' }
+    { name: 'January', hi: 3.6, lo: -1.4, rainDays: '10.4', icon: '❄️', season: 'winter', pack: 'Heavy winter coat, warm hat, gloves, scarf, and waterproof shoes.' },
+    { name: 'February', hi: 5.1, lo: -0.8, rainDays: '7.8', icon: '🌨️', season: 'winter', pack: 'Heavy coat, layers, waterproof shoes, and warm accessories.' },
+    { name: 'March', hi: 9.0, lo: 1.4, rainDays: '9.4', icon: '🌱', season: 'spring', pack: 'Medium jacket, sweater, layers, umbrella, and comfortable shoes.' },
+    { name: 'April', hi: 15.1, lo: 5.2, rainDays: '6.6', icon: '🌷', season: 'spring', pack: 'Light jacket, layers, rain jacket, and comfortable walking shoes.' },
+    { name: 'May', hi: 19.6, lo: 9.3, rainDays: '8.1', icon: '🌸', season: 'spring', pack: 'Light layers, one light jacket, sunglasses, and comfortable shoes.' },
+    { name: 'June', hi: 23.1, lo: 12.8, rainDays: '8.4', icon: '☀️', season: 'summer', pack: 'Light clothing, sunscreen, sunglasses, water bottle, and light rain jacket.' },
+    { name: 'July', hi: 25.2, lo: 15.1, rainDays: '9.3', icon: '🌞', season: 'summer', pack: 'Summer clothes, sunscreen, hat, water bottle, and packable rain jacket.' },
+    { name: 'August', hi: 24.9, lo: 14.7, rainDays: '8.4', icon: '🌞', season: 'summer', pack: 'Summer clothes, sunscreen, hat, water bottle, and one light evening layer.' },
+    { name: 'September', hi: 19.9, lo: 10.9, rainDays: '7.6', icon: '🍂', season: 'autumn', pack: 'Layers, light jacket, jeans, comfortable walking shoes, and rain jacket.' },
+    { name: 'October', hi: 14.0, lo: 6.6, rainDays: '8.5', icon: '🍁', season: 'autumn', pack: 'Medium jacket, sweater, layers, umbrella, and closed shoes.' },
+    { name: 'November', hi: 8.0, lo: 2.7, rainDays: '9.1', icon: '🌫️', season: 'autumn', pack: 'Warm jacket, layers, scarf, waterproof shoes, and umbrella.' },
+    { name: 'December', hi: 4.4, lo: -0.1, rainDays: '10.1', icon: '🎄', season: 'winter', pack: 'Heavy winter coat, thermal layers, hat, gloves, scarf, and waterproof boots.' }
   ];
   var state = {
     date: initialDateKey(),
@@ -1269,6 +1302,19 @@
   var latestWeatherSummary = null;
   var weatherRequested = false;
   var weatherRequestId = 0;
+  var weatherCache = null;
+  // The same Berlin response covers all times and all routes for 16 days.
+  // Limit reuse to this tab, this Berlin day and ten minutes.
+  function readForecast() {
+    var now = Date.now(), today = berlinTodayKey();
+    if (weatherCache && weatherCache.day === today && now - weatherCache.started < 600000) return weatherCache.request;
+    var request = fetch(buildWeatherUrl()).then(function (response) {
+      if (!response.ok) throw new Error('Weather request failed: ' + response.status);
+      return response.json();
+    });
+    weatherCache = {day:today,started:now,request:request};
+    return request;
+  }
 
   function track(event, params) {
     var payload = params || {};
@@ -1291,7 +1337,8 @@
 
   function getDateOverride() {
     var date = new URLSearchParams(window.location.search).get('date');
-    return /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || toDateKey(dateFromKey(date)) !== date) return null;
+    return date < berlinTodayKey() ? berlinTodayKey() : date;
   }
 
   function berlinTodayKey() {
@@ -1408,6 +1455,14 @@
         short: 'Sunday',
         label: 'Sunday in Berlin',
         note: 'Most supermarkets close on Sundays. Use train-station shops, Spatis, museums, parks, food stops, and outdoor sights instead of errands.'
+      };
+    }
+    if (day === 6) {
+      return {
+        key: 'saturday',
+        short: 'Saturday',
+        label: 'Saturday in Berlin',
+        note: 'If you need groceries for Sunday, I would buy them today. Check the closing time of the shop near your hotel.'
       };
     }
     if (day === 1) {
@@ -1969,11 +2024,11 @@
       dateText: month.name,
       theme: 'climate',
       icon: month.icon,
-      title: month.name + ' average: ' + month.hi + ' C high',
-      copy: 'This date is too far out for a reliable live forecast, so use Berlin climate averages.',
+      title: month.name + ' averages at Tempelhof',
+      copy: 'Berlin-Tempelhof, DWD averages from 1991 to 2020. Rainy days count at least 1 mm of rain.',
       metrics: [
-        { label: 'Avg high', value: month.hi + ' C' },
-        { label: 'Avg low', value: month.lo + ' C' },
+        { label: 'Avg high', value: month.hi + ' °C' },
+        { label: 'Avg low', value: month.lo + ' °C' },
         { label: 'Rainy days', value: month.rainDays }
       ],
       advice: month.pack
@@ -1986,6 +2041,8 @@
 
   async function loadWeather() {
     var requestId = ++weatherRequestId;
+    var retry = root.querySelector('[data-fd-retry]');
+    retry.hidden = true;
     var params = new URLSearchParams(window.location.search);
     if (params.get('weather') === 'off') {
       renderWeatherFallback('Weather fallback', 'Live weather is disabled for this preview.', 'Comfortable shoes and one layer are the safe Berlin default.');
@@ -2015,9 +2072,7 @@
     });
 
     try {
-      var response = await fetch(buildWeatherUrl());
-      if (!response.ok) throw new Error('Weather request failed: ' + response.status);
-      var data = await response.json();
+      var data = await readForecast();
       if (requestId !== weatherRequestId) return;
       latestForecast = extractForecast(data);
       if (!latestForecast) throw new Error('No matching forecast');
@@ -2029,6 +2084,9 @@
       });
     } catch (error) {
       if (requestId !== weatherRequestId) return;
+      weatherCache = null;
+      latestForecast = null;
+      retry.hidden = false;
       renderWeatherFallback(
         'Weather check unavailable',
         'The live forecast could not load just now. Your first-day route still works.',
@@ -2043,6 +2101,29 @@
   }
 
   var pendingLeadAction = null;
+  var pdfReady = null;
+  function preparePdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(true);
+    if (pdfReady) return pdfReady;
+    pdfReady = new Promise(function (resolve) {
+      var script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+      script.integrity = 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk';
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      var timer = setTimeout(function () { finish(false); }, 10000);
+      function finish(ok) {
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (!ok) { pdfReady = null; script.remove(); }
+        resolve(ok);
+      }
+      script.onload = function () { finish(!!(window.jspdf && window.jspdf.jsPDF)); };
+      script.onerror = function () { finish(false); };
+      document.head.appendChild(script);
+    });
+    return pdfReady;
+  }
 
   function leadActionLabel(action) {
     return action === 'print' ? 'print view' : 'PDF';
@@ -2097,6 +2178,18 @@
     });
   }
 
+  function dismissLeadPanel() {
+    var from = pendingLeadAction === 'print' ? '[data-print-plan]' : '[data-download-pdf]';
+    closeLeadPanel();
+    root.querySelector(from).focus({preventScroll:true});
+  }
+  root.querySelector('[data-lead-panel]').addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dismissLeadPanel();
+    }
+  });
+
   function closeLeadPanel() {
     var panel = root.querySelector('[data-lead-panel]');
     if (panel) panel.hidden = true;
@@ -2134,7 +2227,10 @@
       method: method || 'stored'
     });
     if (action === 'print') printPlan();
-    else downloadPdf();
+    else {
+      setActionStatus('Preparing PDF...');
+      preparePdf().then(downloadPdf);
+    }
   }
 
   function requestGatedAction(action) {
@@ -2143,6 +2239,7 @@
       runUnlockedAction(normalized, 'stored');
       return;
     }
+    if (normalized === 'pdf') preparePdf();
     openLeadPanel(normalized);
   }
 
@@ -2672,7 +2769,12 @@
     input.value = state.date;
     input.min = berlinTodayKey();
     input.addEventListener('change', function () {
-      state.date = /^\d{4}-\d{2}-\d{2}$/.test(input.value || '') ? input.value : addDays(berlinTodayKey(), 1);
+      var date = input.value;
+      var today = berlinTodayKey();
+      input.min = today;
+      var valid = /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= today && toDateKey(dateFromKey(date)) === date;
+      root.querySelector('[data-fd-note]').textContent = valid ? '' : 'Choose today or a later date. I kept your previous choice.';
+      state.date = valid ? date : state.date < today ? today : state.date;
       input.value = state.date;
       setActionStatus('');
       renderPlan();
@@ -2701,7 +2803,36 @@
     });
   }
 
+  function focusFirstDay(selector) {
+    var target = root.querySelector(selector);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  root.querySelector('.bw-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    focusFirstDay('.bw-result-head');
+  });
+  root.querySelectorAll('.bw-options[data-group]').forEach(function(group) {
+    var label = group.closest('.bw-question').querySelector('.bw-label');
+    label.id = 'bw-first-' + group.dataset.group;
+    group.setAttribute('role','group');
+    group.setAttribute('aria-labelledby', label.id);
+    group.querySelectorAll('.bw-option').forEach(function (button) {
+      button.setAttribute('aria-pressed',String(button.classList.contains('active')));
+      button.querySelector('.bw-opt-icon').setAttribute('aria-hidden','true');
+    });
+  });
   root.addEventListener('click', function (event) {
+    if (event.target.closest('[data-fd-view]')) { focusFirstDay('.bw-result-head'); return; }
+    if (event.target.closest('[data-fd-edit]')) { focusFirstDay('[data-arrival-date]'); return; }
+    if (event.target.closest('[data-fd-retry]')) {
+      weatherCache = null;
+      var title = root.querySelector('[data-weather-title]');
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      loadWeather();
+      return;
+    }
     var option = event.target.closest('.bw-option');
     if (option) {
       var group = option.closest('[data-group]');
@@ -2709,6 +2840,7 @@
       if (!key) return;
       group.querySelectorAll('.bw-option').forEach(function (button) {
         button.classList.toggle('active', button === option);
+        button.setAttribute('aria-pressed',String(button === option));
       });
       state[key] = option.getAttribute('data-value');
       setActionStatus('');
@@ -2728,8 +2860,7 @@
     }
 
     if (event.target.closest('[data-lead-close]')) {
-      pendingLeadAction = null;
-      closeLeadPanel();
+      dismissLeadPanel();
       return;
     }
 

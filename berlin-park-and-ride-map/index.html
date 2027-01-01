@@ -64,6 +64,9 @@
     button[data-dir] {min-height:44px !important}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="pr">
@@ -77,7 +80,7 @@
 
   <div class="pr-stage">
     <div class="pr-mapwrap">
-      <canvas class="pr-canvas" id="pr-map" width="900" height="720" aria-label="Map of Berlin park and ride lots"></canvas>
+      <canvas class="pr-canvas" id="pr-map" width="900" height="720" aria-label="Map of Berlin park and ride lots" data-bw-zoom="10"></canvas>
       <div class="pr-legend">
         <span><i class="pr-dot" style="background:#7CB342"></i>under 75 per cent full</span>
         <span><i class="pr-dot" style="background:#E08600"></i>75 to 90 per cent</span>
@@ -101,6 +104,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -167,7 +171,7 @@
   }
 
   function draw() {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var cssW = canvas.clientWidth || 560;
     var cssH = Math.round(cssW * 0.8);
     canvas.width = Math.round(cssW * dpr);
@@ -376,7 +380,7 @@
 
   window.addEventListener('resize', function () { if (DATA) draw(); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     footEl.innerHTML = 'Lot positions, capacities and how-full bands come from the Berlin Senate Department for Mobility and Transport, ' + DATA.meta.dataDate
       + '. Ride times were checked against live timetables for a weekday 09:00 arrival at Alexanderplatz. Beyond the city boundary there are another '

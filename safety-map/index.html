@@ -21,13 +21,13 @@
       --bw-text: #212121;
       --bw-muted: #4E5A4E;
       --bw-white: #FFFFFF;
-      --bw-safe: #2E7D32;
-      --bw-moderate: #F9A825;
-      --bw-caution: #C62828;
+      --bw-crowds: #1b5e20;
+      --bw-transit: #145272;
+      --bw-evening: #624170;
       --bw-lime-soft: #F2F8E8;
       font-family: Montserrat, Arial, sans-serif;
       color: var(--bw-text);
-      margin: 28px 0;
+      margin: 8px 0;
       max-width: 100%;
     }
 
@@ -98,9 +98,9 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
 
-    #bw-neighborhood-map .bw-legend-dot.safe { background: var(--bw-safe); }
-    #bw-neighborhood-map .bw-legend-dot.moderate { background: var(--bw-moderate); }
-    #bw-neighborhood-map .bw-legend-dot.caution { background: var(--bw-caution); }
+    #bw-neighborhood-map .bw-legend-dot.crowds { background: var(--bw-crowds); }
+    #bw-neighborhood-map .bw-legend-dot.transit { background: var(--bw-transit); }
+    #bw-neighborhood-map .bw-legend-dot.evening { background: var(--bw-evening); }
 
     #bw-neighborhood-map .bw-map-container {
       width: 100%;
@@ -145,16 +145,16 @@
       border-radius: 11px 11px 0 0;
     }
 
-    #bw-neighborhood-map .bw-popup-head.safe {
-      background: var(--bw-safe);
+    #bw-neighborhood-map .bw-popup-head.crowds {
+      background: var(--bw-crowds);
     }
 
-    #bw-neighborhood-map .bw-popup-head.moderate {
-      background: var(--bw-moderate);
+    #bw-neighborhood-map .bw-popup-head.transit {
+      background: var(--bw-transit);
     }
 
-    #bw-neighborhood-map .bw-popup-head.caution {
-      background: var(--bw-caution);
+    #bw-neighborhood-map .bw-popup-head.evening {
+      background: var(--bw-evening);
     }
 
     #bw-neighborhood-map .bw-popup-level {
@@ -197,9 +197,9 @@
       line-height: 1;
     }
 
-    #bw-neighborhood-map .bw-marker.safe { background: var(--bw-safe); }
-    #bw-neighborhood-map .bw-marker.moderate { background: var(--bw-moderate); }
-    #bw-neighborhood-map .bw-marker.caution { background: var(--bw-caution); }
+    #bw-neighborhood-map .bw-marker.crowds { background: var(--bw-crowds); }
+    #bw-neighborhood-map .bw-marker.transit { background: var(--bw-transit); }
+    #bw-neighborhood-map .bw-marker.evening { background: var(--bw-evening); }
 
     #bw-neighborhood-map .bw-count {
       font-size: 12px;
@@ -215,7 +215,7 @@
 
     /* Mobile */
     @media (max-width: 520px) {
-      #bw-neighborhood-map { margin: 22px 0; }
+      #bw-neighborhood-map { margin: 4px 0; }
       #bw-neighborhood-map .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-neighborhood-map .bw-head-icon { font-size: 16px; }
       #bw-neighborhood-map .bw-kicker { font-size: 12px; letter-spacing: 2px; }
@@ -229,42 +229,79 @@
       #bw-neighborhood-map .bw-popup-body { font-size: 12px; }
     }
     #bw-neighborhood-map .leaflet-popup-content { max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
-  </style>
+    #bw-neighborhood-map .bw-popup-level {color:#fff}
+    #bw-neighborhood-map .bw-popup-body {font-size:13px}
+    #bw-neighborhood-map .bw-kicker {font:400 27px/1.15 "Wobby", "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+    #bw-neighborhood-map .bw-numbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+    #bw-neighborhood-map .bw-numbers div {background:white;border:1px solid #d5e0c7;border-radius:10px;padding:10px;font-size:13px;font-weight:600;line-height:1.35;color:#213d24}
+    #bw-neighborhood-map .bw-numbers strong {display:block;font:700 27px/1.1 "Space Grotesk",sans-serif;color:#123d18;margin:0 0 4px}
+    #bw-neighborhood-map .bw-marker {font-size:14px}
+    #bw-neighborhood-map .bw-legend-dot {color:#fff;width:21px;height:21px;border:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+    #bw-neighborhood-map .bw-legend {gap:6px 12px}
+    #bw-neighborhood-map .bw-help {padding-top:10px;color:#213d24;font-size:14px;line-height:1.55}
+    #bw-neighborhood-map .bw-help summary {cursor:pointer;color:#123d18;min-height:44px;padding:12px 0;font-weight:700}
+    #bw-neighborhood-map .bw-help p {margin:0 0 12px}
+    #bw-neighborhood-map .bw-help details {border-bottom:1px solid #dce8c8}
+    #bw-neighborhood-map .bw-help a {color:#184e22;text-decoration:underline;text-underline-offset:3px}
+    #bw-neighborhood-map .bw-guide-links {display:flex;flex-wrap:wrap;gap:0 18px;font-size:13px;font-weight:600}
+    #bw-neighborhood-map .bw-guide-links a {display:flex;align-items:center;min-height:44px}
+    @media(max-width:305px){
+      #bw-neighborhood-map .bw-numbers {grid-template-columns:1fr}
+      #bw-neighborhood-map .bw-numbers div {display:flex;align-items:center;gap:10px;padding:8px}
+      #bw-neighborhood-map .bw-numbers strong {font-size:23px;margin:0}
+      #bw-neighborhood-map .bw-body {padding:10px 8px}
+    }
+</style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
     <div class="bw-head">
-      <span class="bw-head-icon" aria-hidden="true">🗺️</span>
-      <span class="bw-kicker">Berlin Neighborhoods Safety Map</span>
+      <span class="bw-kicker">Help in an emergency</span>
     </div>
     <div class="bw-body">
-      <p class="bw-hint">A local's view on Berlin's main neighborhoods. Tap a pin to see safety notes and what to watch for.</p>
-
+      <div class="bw-numbers">
+        <div><strong>110</strong>Police emergency</div>
+        <div><strong>112</strong>Fire or ambulance</div>
+      </div>
+      <p class="bw-hint">Choose one of 12 places for a practical tip. The letters show the situation each tip covers. Conditions can change, even on the same street.</p>
       <div class="bw-legend">
-        <div class="bw-legend-item">
-          <span class="bw-legend-dot safe" aria-hidden="true"></span>
-          Very Safe
-        </div>
-        <div class="bw-legend-item">
-          <span class="bw-legend-dot moderate" aria-hidden="true"></span>
-          Moderate / Watch for Pickpockets
-        </div>
-        <div class="bw-legend-item">
-          <span class="bw-legend-dot caution" aria-hidden="true"></span>
-          Caution After Dark
-        </div>
+        <div class="bw-legend-item"><span class="bw-legend-dot crowds">C</span>Crowds</div>
+        <div class="bw-legend-item"><span class="bw-legend-dot transit">T</span>Transit</div>
+        <div class="bw-legend-item"><span class="bw-legend-dot evening">E</span>Evenings</div>
       </div>
 
       <div class="bw-map-container">
         <div class="bw-map" id="bw-safety-map-canvas"></div>
       </div>
 
-      <p class="bw-count"><strong>12</strong> Berlin neighborhoods mapped</p>
+      <section class="bw-help" aria-label="Visitor advice">
+        <details id="bw-safety-all">
+          <summary>Read all 12 place tips</summary>
+          <div id="bw-safety-list"></div>
+        </details>
+        <details>
+          <summary>Travelling with luggage</summary>
+          <p>Keep valuables in a zipped inside pocket. In crowds, wear your backpack in front and turn the opening of a shoulder bag towards you.</p>
+        </details>
+        <details>
+          <summary>Need help on the U-Bahn?</summary>
+          <p>Look for the SOS + i sign on the platform. For an emergency, press the red button on the call pillar to reach BVG security.</p>
+        </details>
+        <details>
+          <summary>Out on your own</summary>
+          <p>If someone threatens you, move away if you can and ask a specific person for help. Call 110 if you are in danger.</p>
+        </details>
+        <nav class="bw-guide-links" aria-label="Official guidance">
+          <a href="https://www.berlin.de/polizei/aufgaben/praevention/artikel.1445701.en.php" target="_blank" rel="noopener">Berlin Police advice</a>
+          <a href="https://www.berlin.de/en/tourism/travel-information/1749512-2862820-police.en.html" target="_blank" rel="noopener">Emergency numbers</a>
+          <a href="https://nachgefragt.bvg.de/emergency-call-pillar/" target="_blank" rel="noopener">BVG call pillars</a>
+        </nav>
+      </section>
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-neighborhood-map');
@@ -273,80 +310,94 @@
       var neighborhoods = [
         {
           name: 'Mitte',
-          level: 'safe',
+          level: 'crowds',
           lat: 52.5170, lng: 13.3888,
-          note: "Berlin's historic center — Brandenburg Gate, Museum Island, government quarter. Heavy tourist traffic means pickpocketing around crowded spots, but violent crime is extremely rare. Safe to walk any hour."
+          note: "At Brandenburg Gate, zip your phone away after taking a photo. When the square fills up, carry your backpack in front."
         },
         {
           name: 'Charlottenburg',
-          level: 'safe',
+          level: 'crowds',
           lat: 52.5075, lng: 13.3050,
-          note: "Elegant West Berlin district with the famous Ku'damm shopping street and Charlottenburg Palace. One of Berlin's safest areas, popular with families and locals. Quiet residential streets, well-lit at night."
+          note: "When you shop on Kurfürstendamm, keep your bag closed and the zip facing you. Put your wallet away before leaving the till."
         },
         {
           name: 'Prenzlauer Berg',
-          level: 'safe',
+          level: 'crowds',
           lat: 52.5400, lng: 13.4230,
-          note: "Berlin's family neighborhood — packed with cafés, playgrounds, and young parents. Leafy, relaxed, very safe day and night. Mauerpark (Sunday flea market) is here."
+          note: "At the Mauerpark flea market, keep your wallet in an inside pocket. Keep your bag with you when you stop to look through a stall."
         },
         {
           name: 'Schöneberg',
-          level: 'safe',
+          level: 'evening',
           lat: 52.4850, lng: 13.3450,
-          note: "Residential and LGBTQ+ friendly, home to Berlin's gay scene around Nollendorfplatz. Very safe, great nightlife, lots of cafés and markets. Winterfeldtplatz Saturday market is a local gem."
+          note: "If you are meeting friends around Nollendorfplatz, agree on a specific entrance before you leave. Check your way home before the evening starts."
         },
         {
           name: 'Friedrichshain',
-          level: 'safe',
+          level: 'transit',
           lat: 52.5150, lng: 13.4540,
-          note: "Young and creative — home to East Side Gallery, Boxhagener Platz, and nightlife around Revaler Straße. Busy and vibrant, generally safe. Watch for pickpockets around Warschauer Straße station."
+          note: "At Warschauer Straße station, keep luggage close when the platform fills up. Make sure your phone is secure before you board."
         },
         {
           name: 'Alexanderplatz area',
-          level: 'moderate',
+          level: 'transit',
           lat: 52.5220, lng: 13.4132,
-          note: "Major transit hub — TV Tower, shopping, tours start here. Very safe overall, but also Berlin's #1 pickpocketing spot. Keep phone in front pocket, bags zipped. Well-lit and policed at all hours."
+          note: "At Alexanderplatz, step out of the flow of passengers to read the signs. Put your wallet in an inside pocket before you get on the train."
         },
         {
           name: 'Kreuzberg (Kotti area)',
-          level: 'moderate',
+          level: 'transit',
           lat: 52.4990, lng: 13.4180,
-          note: "Multicultural, artsy, full of life. Kottbusser Tor area gets loud and chaotic at night — mostly harmless but sometimes rough. Stay aware, avoid side streets after midnight."
+          note: "At Kottbusser Tor, check your exit name before you leave the platform. For an emergency on the U-Bahn, use the red button on an SOS call pillar."
         },
         {
           name: 'Görlitzer Park',
-          level: 'caution',
+          level: 'evening',
           lat: 52.4975, lng: 13.4300,
-          note: "The one Berlin park tourists are told to avoid after dark. Known for open drug dealing. Safe during daylight if passing through, but don't linger at night. Go around, not through."
+          note: "For a late walk around Görlitzer Park, plan a route on the surrounding streets. Check the signs at the entrances rather than counting on a shortcut through the park."
         },
         {
           name: 'Northern Neukölln',
-          level: 'moderate',
+          level: 'evening',
           lat: 52.4830, lng: 13.4330,
-          note: "Rapidly gentrifying, vibrant food and bar scene along Weserstraße. Higher petty crime rates than quieter districts. Stay aware on Sonnenallee and around canal area at night."
+          note: "Before leaving a café on Weserstraße, look up your stop and the last part of the walk. Agree on a meeting point if friends are arriving separately."
         },
         {
           name: 'Hackescher Markt',
-          level: 'safe',
+          level: 'crowds',
           lat: 52.5225, lng: 13.4020,
-          note: "Shopping, cafés, boutiques, and the Hackesche Höfe courtyards. One of Berlin's most charming tourist areas. Very safe at all hours — well-policed and always busy."
+          note: "At Hackesche Höfe, keep your bag zipped as you move between the street and the courtyards. Step aside to check your map."
         },
         {
           name: 'Wedding (Leopoldplatz)',
-          level: 'moderate',
+          level: 'transit',
           lat: 52.5480, lng: 13.3580,
-          note: "Working-class residential district. Not a tourist destination. Can feel rough around Leopoldplatz at night but unlikely you'll end up here unless exploring off the beaten path."
+          note: "At Leopoldplatz, check the line and destination before changing trains. In a U-Bahn emergency, look for the SOS + i sign on the platform."
         },
         {
           name: 'Tiergarten',
-          level: 'safe',
+          level: 'evening',
           lat: 52.5145, lng: 13.3500,
-          note: "Berlin's central park, Brandenburg Gate, Reichstag, Victory Column. Safe during day — jogging, cycling, family-friendly. Avoid the unlit interior paths late at night as with any big city park."
+          note: "If you are crossing Tiergarten late, plan a route along lit streets. Check the street name at the edge of the park before setting off."
         }
       ];
 
       var mapEl = document.getElementById('bw-safety-map-canvas');
 
+      var list = document.getElementById('bw-safety-list');
+      neighborhoods.forEach(function (loc) {
+        var p = document.createElement('p'), title = document.createElement('strong');
+        title.textContent = loc.name + '. ';
+        p.append(title,loc.note);
+        list.appendChild(p);
+      });
+      if (!window.L) {
+        mapEl.parentElement.hidden = true;
+        root.querySelector('.bw-legend').style.display = 'none';
+        root.querySelector('.bw-hint').textContent = 'The map could not load. All 12 tips are available below.';
+        document.getElementById('bw-safety-all').open = true;
+        return;
+      }
       var map = L.map(mapEl, {
         zoomControl: false,
         center: [52.515, 13.382],
@@ -355,8 +406,12 @@
         scrollWheelZoom: false,
         tap: true
       });
+      if (mapEl.clientWidth && mapEl.clientHeight) {
+        map.fitBounds(neighborhoods.map(function (loc) {return [loc.lat,loc.lng];}), {padding:[30,30],maxZoom:12.5,animate:false});
+      }
       L.control.zoom({ position: 'bottomright' }).addTo(map);
 
+      map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -366,7 +421,7 @@
       map.once('click', function () { map.scrollWheelZoom.enable(); });
 
       function createMarkerIcon(level) {
-        var icons = { safe: '✓', moderate: '!', caution: '⚠' };
+        var icons = { crowds: 'C', transit: 'T', evening: 'E' };
         var html = '<div class="bw-marker ' + level + '">' + icons[level] + '</div>';
         return L.divIcon({
           className: 'bw-marker-wrap',
@@ -379,9 +434,9 @@
 
       function createPopup(loc) {
         var levelLabels = {
-          safe: 'Very Safe',
-          moderate: 'Stay Aware',
-          caution: 'Caution After Dark'
+          crowds: 'Crowds',
+          transit: 'Transit',
+          evening: 'Evenings'
         };
         return '<div class="bw-popup-head ' + loc.level + '">' +
           '<span class="bw-popup-level">' + levelLabels[loc.level] + '</span>' +

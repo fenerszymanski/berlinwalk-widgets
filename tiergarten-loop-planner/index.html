@@ -8,7 +8,7 @@
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <script defer src="../js/brand.js"></script>
 <style>
   .tlp {
@@ -104,6 +104,8 @@
   .tlp-pin.tlp-pin--entry { background: var(--bw-yellow); color: var(--bw-green-dark); }
   .tlp-pin.tlp-pin--exit { background: #fff; color: var(--bw-green-dark); border-color: var(--bw-green); }
 </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div class="tlp" id="tlp">
@@ -124,7 +126,7 @@
     <div class="tlp__result" id="tlpResult"></div>
   </div>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script>
 (function () {
   var STATIONS = [
@@ -306,27 +308,29 @@
     if (!box) return;
     if (map) { map.remove(); map = null; }
     map = L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([52.5145, 13.3520], 14);
+    map.options.bwBrowse = true;
+    (window.bwToolMaps = window.bwToolMaps || []).push(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy; OpenStreetMap contributors'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
     var pts = [];
     var entry = entryPoints[0];
     var entryIcon = L.divIcon({ className: '', html: '<div class="tlp-pin tlp-pin--entry">A</div>', iconSize: [26, 26] });
-    L.marker([entry.lat, entry.lng], { icon: entryIcon }).addTo(map).bindPopup('<b>Start:</b> ' + entry.name);
+    L.marker([entry.lat, entry.lng], { bwPlace: true, title: 'Start at ' + entry.name, icon: entryIcon }).addTo(map).bindPopup('<b>Start:</b> ' + entry.name);
     pts.push([entry.lat, entry.lng]);
 
     stops.forEach(function (s, i) {
       var l = s.landmark;
       var icon = L.divIcon({ className: '', html: '<div class="tlp-pin">' + (i + 1) + '</div>', iconSize: [26, 26] });
-      L.marker([l.lat, l.lng], { icon: icon }).addTo(map).bindPopup('<b>' + (i + 1) + '. ' + l.name + '</b><br>' + l.blurb);
+      L.marker([l.lat, l.lng], { bwPlace: true, title: (i + 1) + '. ' + l.name, icon: icon }).addTo(map).bindPopup('<b>' + (i + 1) + '. ' + l.name + '</b><br>' + l.blurb);
       pts.push([l.lat, l.lng]);
     });
 
     if (exitPoint && exitPoint.lat) {
       var exitIcon = L.divIcon({ className: '', html: '<div class="tlp-pin tlp-pin--exit">B</div>', iconSize: [26, 26] });
-      L.marker([exitPoint.lat, exitPoint.lng], { icon: exitIcon }).addTo(map).bindPopup('<b>Exit:</b> ' + exitPoint.name);
+      L.marker([exitPoint.lat, exitPoint.lng], { bwPlace: true, title: 'Exit at ' + exitPoint.name, icon: exitIcon }).addTo(map).bindPopup('<b>Exit:</b> ' + exitPoint.name);
       pts.push([exitPoint.lat, exitPoint.lng]);
     }
 

@@ -420,3 +420,63 @@
 
 // Dated Then and Now offer: only existing guided-tour prices are decorated.
 (function(){if(document.querySelector('script[data-bw-tour-offer-loader]'))return;var s=document.createElement('script');s.dataset.bwTourOfferLoader='';s.src='https://app.berlinwalk.com/then-and-now-landing/tour-offer.js?v=20261008-layout1';document.head.appendChild(s);})();
+
+/* Several tools redraw a complete row of choices when one is selected.
+   Keep the same choice focused when possible. A tool can name its new
+   question or result when a control goes away. Explicit focus always wins. */
+(function () {
+  'use strict';
+  if (!document.documentElement.hasAttribute('data-bw-ui')) return;
+  let pending = 0;
+  const content = el => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g,' ');
+  const usable = el => el && !el.disabled && !el.closest('[hidden],[inert],[aria-hidden=true]') &&
+    el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+  function remember(event) {
+    if (event.type === 'click' ? event.detail !== 0 : !['Enter',' '].includes(event.key)) return;
+    const button = document.activeElement;
+    if (!button?.matches('button,[role=button],[role=tab],[role=radio]') || !button.contains(event.target)) return;
+    const region = button.parentElement?.closest('[id]');
+    const step = button.closest('[data-bw-focus-next]');
+    const group = button.classList[0];
+    const id = button.id, name = content(button), tag = button.localName;
+    const keys = Object.keys(button.dataset).filter(k => !/^bw/.test(k)).map(k => [k, button.dataset[k]]);
+    const scope = button.parentElement;
+    const role = button.getAttribute('role');
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => {
+      if (!document.hasFocus() || (document.activeElement !== document.body && document.activeElement !== button)) return;
+      if (button.isConnected && usable(button)) {
+        if (button.ownerSVGElement && document.activeElement !== button) button.focus({preventScroll:true});
+        return;
+      }
+      let next;
+      if (id) next = document.getElementById(id);
+      else {
+        const root = scope.isConnected ? scope : region && document.getElementById(region.id);
+        const choices = !root || (!keys.length && !name) ? [] : Array.from(root.getElementsByTagName(tag)).filter(el =>
+          el.getAttribute('role') === role && (keys.length ? keys.every(([k,v]) => el.dataset[k] === v) : content(el) === name));
+        if (choices.length === 1) next = choices[0];
+        else if (group && keys.length && choices.filter(el => el.classList.contains(group)).length === 1) {
+          next = choices.find(el => el.classList.contains(group));
+        } else if (name) {
+          const exact = choices.filter(el => content(el) === name);
+          if (exact.length === 1) next = exact[0];
+        }
+      }
+      if (next?.localName === tag && usable(next)) {
+        next.focus({preventScroll:true});
+        return;
+      }
+      if (!step?.isConnected) return;
+      const target = Array.from(step.querySelectorAll(step.dataset.bwFocusNext)).find(usable);
+      if (!target) return;
+      if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      const box = target.getBoundingClientRect();
+      if (box.top < 0 || box.top > innerHeight - 24) target.scrollIntoView({block:'nearest'});
+    });
+  }
+  document.addEventListener('keydown',remember,true);
+  document.addEventListener('click',remember,true);
+  document.addEventListener('pointerdown',() => cancelAnimationFrame(pending),true);
+})();

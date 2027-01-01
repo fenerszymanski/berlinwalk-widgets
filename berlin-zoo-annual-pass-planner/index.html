@@ -73,6 +73,7 @@
     .zp-parks button,.zp-tools button{max-width:100%}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="zp-head">
@@ -83,11 +84,11 @@
 <div class="zp-label">Who comes along</div>
 <div class="zp-house">
   <div class="zp-who"><b>Adults</b><small>16 and over</small>
-    <div class="zp-step"><button type="button" data-k="adults" data-d="-1" aria-label="One adult less">−</button><output id="zp-adults">2</output><button type="button" data-k="adults" data-d="1" aria-label="One adult more">+</button></div></div>
+    <div class="zp-step" data-bw-focus-next="output"><button type="button" data-k="adults" data-d="-1" aria-label="One adult less">−</button><output id="zp-adults">2</output><button type="button" data-k="adults" data-d="1" aria-label="One adult more">+</button></div></div>
   <div class="zp-who"><b>Children</b><small>4 to 15, under 4 free</small>
-    <div class="zp-step"><button type="button" data-k="kids" data-d="-1" aria-label="One child less">−</button><output id="zp-kids">1</output><button type="button" data-k="kids" data-d="1" aria-label="One child more">+</button></div></div>
+    <div class="zp-step" data-bw-focus-next="output"><button type="button" data-k="kids" data-d="-1" aria-label="One child less">−</button><output id="zp-kids">1</output><button type="button" data-k="kids" data-d="1" aria-label="One child more">+</button></div></div>
   <div class="zp-who"><b>Reduced</b><small>students, trainees</small>
-    <div class="zp-step"><button type="button" data-k="reduced" data-d="-1" aria-label="One reduced visitor less">−</button><output id="zp-reduced">0</output><button type="button" data-k="reduced" data-d="1" aria-label="One reduced visitor more">+</button></div></div>
+    <div class="zp-step" data-bw-focus-next="output"><button type="button" data-k="reduced" data-d="-1" aria-label="One reduced visitor less">−</button><output id="zp-reduced">0</output><button type="button" data-k="reduced" data-d="1" aria-label="One reduced visitor more">+</button></div></div>
 </div>
 
 <div class="zp-label">Tap a month to add a visit to</div>
@@ -99,9 +100,9 @@
 </div>
 
 <div class="zp-board">
-  <canvas id="zp-year" tabindex="0" role="img" aria-label="Year strip for the next twelve months. Each dot is one planned visit. Tap a month to add a visit, tap a dot to remove it. With the keyboard, use the arrow keys to pick a month, Enter to add and Backspace to remove."></canvas>
+  <canvas id="zp-year" tabindex="0" role="img" aria-label="Year strip for the next twelve months. Each dot is one planned visit. Tap a month to add a visit, tap a dot to remove it. With the keyboard, use the arrow keys to pick a month, Enter to add and Backspace to remove." data-bw-zoom="8"></canvas>
   <p class="zp-hint">Tap a month to add a visit, tap a dot to take it off. Grey months: from 1 Nov to 21 Feb, both parks normally close at 16:30 with last entry at 15:30. The Tierpark closes at 16:00 from 20 Nov to 9 Jan. Both close at 14:00 on 24 Dec.</p>
-  <canvas id="zp-chart" role="img" aria-label="Running cost over the year: day tickets as a band between the online and the gate price, and one line per annual card"></canvas>
+  <canvas id="zp-chart" role="img" aria-label="Running cost over the year: day tickets as a band between the online and the gate price, and one line per annual card" data-bw-zoom="9"></canvas>
   <div class="zp-legend">
     <span><i style="background:#c9d4bf;height:9px"></i>Day tickets, online low to gate price</span>
     <span><i style="background:#1B5E20"></i>Zoo card</span>
@@ -214,7 +215,7 @@ function series() {
 }
 
 function sizeCanvas(cv, h) {
-  var w = cv.parentNode.clientWidth - 12, dpr = window.devicePixelRatio || 1;
+  var w = cv.parentNode.clientWidth - 12, dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
   cv.style.height = h + 'px';
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -239,10 +240,10 @@ function drawYear() {
     ctx.fillStyle = '#243021';
     ctx.font = '700 ' + (narrow ? 10 : 11.5) + 'px Montserrat, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(MONTHS[m], x + colW / 2, 14);
+    ctx.fillText(colW < 24 ? MONTHS[m].slice(0,1) : MONTHS[m], x + colW / 2, 14);
     if (m === 0 || MONTHS[m] === 'Jan') {
       ctx.fillStyle = '#7a847a'; ctx.font = '600 ' + (narrow ? 8.5 : 9.5) + 'px Montserrat, sans-serif';
-      ctx.fillText(String(YEARS[m]), x + colW / 2, 26);
+      ctx.fillText(String(YEARS[m]), Math.max(14,Math.min(w-14,x + colW / 2)), 26);
     }
     per[m].forEach(function (p, i) {
       var cy = h - 8 - r - i * (r * 2 + gap), cx = x + colW / 2;
@@ -276,7 +277,7 @@ function drawChart(sr) {
     ctx.fillText('€' + v, padL - 5, Y(v) + 3.5);
   }
   ctx.textAlign = 'center';
-  for (var m = 0; m < 12; m += (narrow ? 2 : 1)) ctx.fillText(MONTHS[m], (X(m) + X(m + 1)) / 2, h - 6);
+  for (var m = 0; m < 12; m += (w < 250 ? 3 : narrow ? 2 : 1)) ctx.fillText(MONTHS[m], (X(m) + X(m + 1)) / 2, h - 6);
   // Day tickets band
   ctx.beginPath();
   for (var i = 0; i <= 12; i++) { if (i === 0) ctx.moveTo(X(i), Y(sr.gate[i])); else { ctx.lineTo(X(i), Y(sr.gate[i - 1])); ctx.lineTo(X(i), Y(sr.gate[i])); } }

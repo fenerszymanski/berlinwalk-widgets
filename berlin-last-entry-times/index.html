@@ -76,7 +76,7 @@
   .blet-pick.chosen { border-color: #1B5E20; background: #F4F8F0; }
   .blet-pick-name { display: block; font-size: 13.5px; font-weight: 800; color: #1B2B1B; }
   .blet-pick-sub { display: block; font-size: 12px; color: #606960; margin-top: 2px; line-height: 1.45; }
-  .blet-pick-tag { font-size: 11px; font-weight: 800; color: #1B5E20; white-space: nowrap; }
+  .blet-pick-tag { font-size: 12px; font-weight: 800; color: #1B5E20; white-space: nowrap; }
   .blet-pick.shutday { opacity: 1; }
   .blet-pick.shutday .blet-pick-tag { color: #606960; }
   .blet-foot { margin-top: 12px; font-size: 12px; color: #606960; line-height: 1.55; }
@@ -84,7 +84,10 @@
     .blet-head h1 { font-size: 18px; }
     .blet-pills button { font-size: 13px; padding: 5px 10px; }
   }
+  button.blet-leg-drop {padding:8px 0;text-underline-offset:3px}
+  html[data-bw-ui] body button.blet-leg-drop {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="blet-wrap">
@@ -426,7 +429,12 @@
   });
 
   var wait = null;
+  // A new iframe height alone must not replace the chart and its controls.
+  var chartWidth = document.documentElement.clientWidth;
   window.addEventListener('resize', function () {
+    var width = document.documentElement.clientWidth;
+    if (width === chartWidth) return;
+    chartWidth = width;
     if (wait) clearTimeout(wait);
     wait = setTimeout(render, 150);
   });

@@ -48,27 +48,22 @@
 
   .chart{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 12px 8px;overflow:hidden}
   .sky{position:relative;height:26px;border-radius:7px;overflow:hidden;margin-bottom:4px}
-  .skylabel{position:absolute;top:5px;font:700 9.5px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+  .skylabel{position:absolute;top:5px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
   .axis{position:relative;height:16px;margin-bottom:6px}
-  .tick{position:absolute;top:0;font:600 10px 'IBM Plex Mono',monospace;color:var(--muted);transform:translateX(-50%)}
+  .tick{position:absolute;top:0;font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);transform:translateX(-50%)}
   .plot{position:relative;cursor:ew-resize;touch-action:pan-y}
-  .row{position:relative;height:26px;margin-bottom:3px}
-  .rowbg{position:absolute;inset:0;background:#F4F7F0;border-radius:5px}
-  .bar{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(180deg,#7CB342,#4d8a26);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px;overflow:hidden}
-  .bar.late{background:linear-gradient(180deg,#FFE600,#e6ce00)}
-  .bar .blab{font:700 11.5px Montserrat,Arial,sans-serif;color:#fff;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
-  .bar .btime{font:700 11px 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap;flex:0 0 auto;opacity:.92}
-  .bar.late .blab,.bar.late .btime{color:#123D18}
-  .row.shut .bar{filter:grayscale(1) brightness(1.35);opacity:.5}
-  .rowname{position:absolute;left:var(--nx);top:0;bottom:0;display:flex;align-items:center;font:700 11px Montserrat,Arial,sans-serif;color:var(--muted);white-space:nowrap;pointer-events:none}
-  .row.wide .rowname{display:none}
-  .rowname em{font-style:normal}
-  .rowname b{font-weight:700}
+  .row{position:relative;padding-bottom:15px;margin-bottom:9px}
+  .rowbg,.bar{position:absolute;height:10px;bottom:0;border-radius:4px}
+  .rowbg{left:0;right:0;background:#f0f3eb}
+  .bar{background:#548331}
+  .bar.late{background:#ffe600;box-shadow:inset 0 0 0 1px #cfb900}
+  .row.shut .bar{background:#a7afa5;box-shadow:none}
+  .rowname{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 12px;color:#123d18;line-height:1.28;font-size:13px;font-weight:700}
+  .rowname b{font:600 12px "IBM Plex Mono",monospace;white-space:nowrap}
+  .row.shut .rowname,.closedday{color:#4d5b50}
+  .row::after{content:"";position:absolute;left:clamp(0px,var(--time,0%),100% - 2px);bottom:-2px;height:14px;width:2px;background:#a10023;pointer-events:none}
+  .closedday{display:block;font:600 12px "IBM Plex Mono",monospace}
   .skycap{display:none;margin:0 0 6px;font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.03em}
-  .closedday{position:absolute;left:8px;top:0;bottom:0;display:flex;align-items:center;font:700 10.5px 'IBM Plex Mono',monospace;color:#616861;letter-spacing:.06em;text-transform:uppercase}
-  .head-line{position:absolute;top:0;bottom:0;width:2px;background:#B00020;pointer-events:none;z-index:4}
-  .head-line::before{content:'';position:absolute;top:-7px;left:-5px;width:12px;height:12px;border-radius:50%;background:#B00020}
-
   .legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 2px 0;font-size:12px;color:var(--muted)}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 
@@ -96,17 +91,13 @@
     .clock{font-size:28px}
     .skycap{display:block}
     .sky .skylabel[data-mid]{display:none}
-    .row{height:37px;margin-bottom:5px}
-    .rowbg{top:16px}
-    .rowname{left:3px !important;top:0;bottom:auto;height:15px;font-size:11px;color:var(--deep);display:flex !important;max-width:96%;overflow:hidden}
-    .rowname b{display:none}
-    .row.wide .rowname{display:flex}
-    .bar{top:16px}
-    .bar .blab{display:none}
-    .bar .btime{font-size:12px;margin-left:auto}
-    .closedday{top:16px;font-size:12px}
-    .axis .tick{font-size:9.5px}
+    .rowname{font-size:12px}
+    .axis .tick{font-size:12px}
   }
+
+  .axis{container-type:inline-size;container-name:evening-hours}
+  @container evening-hours (width < 500px){.tick:nth-child(even){display:none}}
+  @container evening-hours (width < 250px){.tick:not(:nth-child(4n + 1)){display:none}}
 </style>
 </head>
 <body>
@@ -144,9 +135,9 @@
     <div class="axis" id="axis"></div>
     <div class="plot" id="plot"></div>
     <div class="legend">
-      <span><i style="background:linear-gradient(180deg,#FFE600,#e6ce00)"></i>Still open past 18:00</span>
-      <span><i style="background:linear-gradient(180deg,#7CB342,#4d8a26)"></i>Daytime only</span>
-      <span><i style="background:#F4F7F0;border:1px solid #dfe6d8"></i>Shut at this minute</span>
+      <span><i style="background:#ffe600;box-shadow:inset 0 0 0 1px #cfb900"></i>Still open past 18:00</span>
+      <span><i style="background:#548331"></i>Daytime only</span>
+      <span><i style="background:#a7afa5;border:1px solid #7d827a"></i>Shut at this minute</span>
     </div>
   </div>
 
@@ -260,7 +251,7 @@
     /* axis */
     var axis = document.getElementById('axis');
     axis.innerHTML = '';
-    var step = (axis.getBoundingClientRect().width < 470) ? 120 : 60;
+    var step = 60;
     for (var t=T0; t<=T1; t+=step){
       var s = document.createElement('span');
       s.className='tick'; s.style.left = pct(t)+'%'; s.textContent = hhmm(t);
@@ -292,28 +283,22 @@
         row.appendChild(cd);
       } else {
         var l = Math.max(0, pct(r.open)), rr = Math.min(100, pct(r.close));
-        var wide = (rr - l) > 30;
-        if (wide) row.classList.add('wide');
         var name = document.createElement('span');
         name.className='rowname';
-        name.style.setProperty('--nx', (Math.min(rr, 84) + 1.2) + '%');
-        name.innerHTML = '<em>' + r.v.name + '</em><b> · to ' + hhmm(r.close) + '</b>';
+        var title = document.createElement('span'), closing = document.createElement('b');
+        title.textContent = r.v.name;
+        closing.textContent = 'to ' + hhmm(r.close);
+        name.append(title, closing);
         row.appendChild(name);
         if (rr > 0){
           var bar = document.createElement('div');
           bar.className = 'bar' + (r.close > 1080 ? ' late' : '');
           bar.style.left = l+'%'; bar.style.width = Math.max(0.8, rr-l)+'%';
-          var b1 = document.createElement('span'); b1.className='blab'; b1.textContent = r.v.name;
-          var b2 = document.createElement('span'); b2.className='btime'; b2.textContent = 'to ' + hhmm(r.close);
-          bar.appendChild(b1); bar.appendChild(b2);
           row.appendChild(bar);
         }
       }
       plot.appendChild(row);
     });
-    var line = document.createElement('div'); line.className='head-line'; line.id='headline';
-    plot.appendChild(line);
-
     window.__rows = rows; window.__date = date; window.__sunset = sunset; window.__civil = civil;
     paint();
   }
@@ -322,8 +307,8 @@
     var t = +document.getElementById('scrub').value;
     var rows = window.__rows || [], sunset = window.__sunset, civil = window.__civil;
     document.getElementById('clock').textContent = hhmm(t);
-    var line = document.getElementById('headline');
-    if (line) line.style.left = pct(t)+'%';
+    document.getElementById('plot').style.setProperty('--time', pct(t)+'%');
+    document.getElementById('scrub').setAttribute('aria-valuetext', hhmm(t));
 
     var band = document.getElementById('bandtag');
     if (t < sunset){ band.className='band b-day'; band.textContent='Still daylight'; }

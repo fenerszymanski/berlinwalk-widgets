@@ -250,7 +250,7 @@
 
     #bw-night-timeline .bw-segment strong {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.05;
       white-space: nowrap;
@@ -258,7 +258,7 @@
 
     #bw-night-timeline .bw-segment span {
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.15;
       margin-top: 2px;
@@ -528,12 +528,12 @@
       }
 
       #bw-night-timeline .bw-segment strong {
-        font-size: 9.5px;
+        font-size: 12px;
         white-space: normal;
       }
 
       #bw-night-timeline .bw-segment span {
-        font-size: 8.2px;
+        font-size: 12px;
       }
 
       #bw-night-timeline .bw-legend {
@@ -569,12 +569,35 @@
     #bw-night-timeline .bw-body {padding-inline:8px}
     #bw-night-timeline span {letter-spacing:0}
   }
+
+  #bw-night-timeline .bw-track { grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 14px; }
+  #bw-night-timeline .bw-segment { border-radius: 9px; }
+  #bw-night-timeline .bw-segment strong { white-space: normal; line-height: 1.25; }
+  #bw-night-timeline .bw-segment span { line-height: 1.35; }
+  @media (max-width:760px) {
+    #bw-night-timeline .bw-chart { background: #fafcf6; }
+    #bw-night-timeline .bw-row { grid-template-columns: minmax(0,1fr); gap: 7px; }
+    #bw-night-timeline .bw-hours { margin-left: 0; }
+    #bw-night-timeline .bw-row-label { font-size: 15px; }
+  }
+  @media (max-width:520px) {
+    #bw-night-timeline .bw-track { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    #bw-night-timeline .bw-segment { text-align: left; align-items: flex-start; padding: 10px; }
+    #bw-night-timeline .bw-segment strong { font-size: 14px; }
+    #bw-night-timeline .bw-hours { display:flex; justify-content:space-between; }
+  }
+  @media (max-width:350px) {
+    #bw-night-timeline .bw-track { grid-template-columns: minmax(0,1fr); }
+    #bw-night-timeline .bw-hours span:not(:first-child):not(:last-child) {display:none;}
+    #bw-night-timeline .bw-hours span:first-child::after { content:' to'; }
+    #bw-night-timeline .bw-hours { justify-content: flex-start; gap:4px; }
+  }
 </style>
 
   <section class="bw-shell" aria-labelledby="bw-night-title">
     <div class="bw-hero">
       <div>
-        <p class="bw-kicker">Berlin night transport timeline</p>
+        <p class="bw-kicker" data-bw-repeat>Berlin night transport timeline</p>
         <h2 class="bw-title" id="bw-night-title" data-bw-heading>What Runs After Midnight?</h2>
         <p class="bw-sub">Use this as the quick visual rule before you leave a bar, restaurant, concert, club or late arrival. It does not replace live routing; it tells you what to search for first.</p>
       </div>
@@ -661,7 +684,7 @@
           </div>
           <div class="bw-links">
             <a class="bw-link" href="https://www.bvg.de/en/connections/connection-search" target="_blank" rel="noopener">Open BVG route search</a>
-            <a class="bw-link secondary" href="https://www.berlinwalk.com/tools/transport-ticket-calculator" target="_blank" rel="noopener">Check ticket zones</a>
+            <a class="bw-link secondary" href="https://walkofberlin.com/tools/transport-ticket-calculator" target="_blank" rel="noopener">Check ticket zones</a>
           </div>
         </section>
 

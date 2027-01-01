@@ -59,7 +59,7 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.78fr);
       background:
         linear-gradient(105deg, rgba(16, 47, 19, 0.96), rgba(16, 47, 19, 0.82) 48%, rgba(16, 47, 19, 0.26)),
-        url("../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/01-holocaust-memorial-berlin-cover.jpg") center / cover no-repeat;
+        var(--bw-cover-0,url("../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/01-holocaust-memorial-berlin-cover.jpg")) center / cover no-repeat;
       color: #FFFFFF;
     }
 
@@ -467,6 +467,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/01-holocaust-memorial-berlin-cover.webp")}}</style>
 </head>
 <body>
   <main class="memorial-tool" data-tool="holocaust-memorial-visit-planner">
@@ -554,11 +555,11 @@
 
     <section class="photo-strip" aria-label="Nearby context photos">
       <figure>
-        <img src="../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/04-holocaust-memorial-berlin-human-scale.jpg" alt="Visitors walking quietly through the Holocaust Memorial Berlin stelae">
+        <img src="../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/04-holocaust-memorial-berlin-human-scale.jpg" srcset="assets/compact/04-holocaust-memorial-berlin-human-scale.webp 880w, ../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/04-holocaust-memorial-berlin-human-scale.jpg 1800w" sizes="100vw" alt="Visitors walking quietly through the Holocaust Memorial Berlin stelae">
         <figcaption>Human scale matters more than speed here.</figcaption>
       </figure>
       <figure>
-        <img src="../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/05-brandenburg-gate-nearby.jpg" alt="Pariser Platz sign with Brandenburg Gate behind it">
+        <img src="../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/05-brandenburg-gate-nearby.jpg" srcset="assets/compact/05-brandenburg-gate-nearby.webp 880w, ../blog-drafts/images/holocaust-memorial-berlin/assets/optimized/05-brandenburg-gate-nearby.jpg 1800w" sizes="100vw" alt="Pariser Platz sign with Brandenburg Gate behind it">
         <figcaption>Brandenburg Gate is close, but the mood changes fast.</figcaption>
       </figure>
     </section>

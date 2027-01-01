@@ -49,7 +49,13 @@
     .so-ctl { padding: 10px 12px; }
     .so-foot { padding: 8px 12px 12px; }
   }
+  @media(max-width:340px) {
+    .so-stats {grid-template-columns: minmax(0, 1fr)}
+    .so-stat {display:grid;grid-template-columns:minmax(0,35%) 1fr;gap:8px;align-items:center}
+    .so-stat span {margin:0}
+  }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="so">
@@ -70,7 +76,7 @@
     <div class="so-stat"><b id="s3">-</b><span id="s3t"></span></div>
   </div>
   <div class="so-chart">
-    <canvas id="chart" role="img" aria-label="Heat map of snow cover for 31 Berlin winters. Each row is a winter, each column a day from 1 November to 31 March."></canvas>
+    <canvas id="chart" role="img" aria-label="Heat map of snow cover for 31 Berlin winters. Each row is a winter, each column a day from 1 November to 31 March." data-bw-zoom="10"></canvas>
     <div class="so-legend">
       <span><i style="background:#1f5f9e"></i>weekend day with enough snow</span>
       <span><i style="background:#b6d2e8"></i>weekday with enough snow</span>
@@ -124,7 +130,7 @@
   }
   function layoutW() { return Math.max(300, el('chart').parentNode.clientWidth - 12); }
   function draw() {
-    var S = stats(), w = layoutW(), cell = (w - LEFT - RIGHT) / COLS, h = TOP + W.length * ROW + 6, dpr = window.devicePixelRatio || 1;
+    var S = stats(), w = layoutW(), cell = (w - LEFT - RIGHT) / COLS, h = TOP + W.length * ROW + 6, dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);

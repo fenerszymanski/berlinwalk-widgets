@@ -31,7 +31,7 @@
 
   .gs-view { position: relative; width: 100%; aspect-ratio: 900 / 565; border: 1.5px dashed #9fb18f; border-radius: 8px; background: #f3f6ee; overflow: hidden; }
   .gs-view img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; height: auto; border-radius: 3px; box-shadow: 0 1px 6px rgba(0,0,0,.25); transition: width .25s ease; }
-  .gs-view span { position: absolute; left: 8px; top: 6px; font-size: 10.5px; font-weight: 700; color: #596254; letter-spacing: .03em; }
+  .gs-view span { position: absolute; left: 8px; top: 6px; font-size: 12px; font-weight: 700; color: #596254; letter-spacing: .03em; }
 
   .gs-read { margin-top: 12px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
   .gs-read strong { color: #10230f; }
@@ -44,6 +44,7 @@
     .gs-grid { grid-template-columns: 1fr; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="gs-head">
@@ -63,7 +64,7 @@
   </div>
   <div class="gs-card">
     <h2>The archive photo from your spot</h2>
-    <div class="gs-view"><span>Dashed frame: front row</span><img id="gs-photo" src="neuer-markt-1880.jpg" alt="Archive photograph from about 1880 of the houses on Neuer Markt in front of St. Mary's Church in Berlin" width="900" height="565"></div>
+    <div class="gs-view"><span>Dashed frame: front row</span><img id="gs-photo" src="assets/compact/neuer-markt-1880.webp" alt="Archive photograph from about 1880 of the houses on Neuer Markt in front of St. Mary's Church in Berlin" width="900" height="565"></div>
     <small>Neuer Markt and St. Mary's Church around 1880, photographed by F. Albert Schwartz. Every house in it is gone.</small>
   </div>
 </div>
@@ -150,7 +151,7 @@
     });
     list.forEach(function (p, i) {
       var isYou = i === state.you;
-      var dot = el('circle', { cx: CX + p.x * PX, cy: CY + p.y * PX, r: isYou ? 11.5 : 9, fill: isYou ? '#FFE600' : '#7CB342', stroke: isYou ? '#123D18' : '#4d7a25', 'stroke-width': isYou ? 2.5 : 1, 'class': 'gs-person', tabindex: 0, role: 'button', 'aria-label': 'Stand ' + fmt(p.d) + ' metres from the guide' });
+      var dot = el('circle', { cx: CX + p.x * PX, cy: CY + p.y * PX, r: isYou ? 11.5 : 9, fill: isYou ? '#FFE600' : '#7CB342', stroke: isYou ? '#123D18' : '#4d7a25', 'stroke-width': isYou ? 2.5 : 1, 'class': 'gs-person', 'data-person': i, tabindex: 0, role: 'button', 'aria-pressed': String(isYou), 'aria-label': 'Stand ' + fmt(p.d) + ' metres from the guide' });
       dot.addEventListener('click', function () { state.you = i; render(); });
       dot.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); state.you = i; render(); } });
       svg.appendChild(dot);

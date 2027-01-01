@@ -41,7 +41,7 @@
   .tl-bar.peak{box-shadow:inset 0 0 0 2px rgba(0,0,0,.14);}
   .tl-window{position:absolute;top:-4px;bottom:-4px;background:rgba(255,230,0,.28);border-left:2px dashed #b59a00;border-right:2px dashed #b59a00;border-radius:4px;pointer-events:none;z-index:3;}
   .tl-axis{position:relative;height:16px;margin:2px 0 0 104px;}
-  .tl-tick{position:absolute;transform:translateX(-50%);font-size:10px;color:#5e6b4d;font-weight:700;}
+  .tl-tick{position:absolute;transform:translateX(-50%);font-size:12px;color:#5e6b4d;font-weight:700;}
   .tl-note{font-size:12px;color:#5e6b4d;margin:8px 0 0 104px;line-height:1.4;}
 
   /* Result */
@@ -53,7 +53,7 @@
   .agenda{list-style:none;margin:0;padding:6px 16px 4px;}
   .agenda li{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);}
   .agenda li:last-child{border-bottom:none;}
-  .agenda .t{font-size:13px;font-weight:800;color:var(--karaoke);white-space:nowrap;}
+  .agenda .t{font-size:13px;font-weight:800;color:#a44905;white-space:nowrap;}
   .agenda .d{font-size:13px;color:#2c3720;line-height:1.5;}
   .agenda .d b{color:var(--green);}
   .caveat{margin:2px 16px 14px;background:#fff8db;border:1px solid #f0e2a8;border-radius:10px;padding:10px 12px;font-size:12px;color:#5b5324;line-height:1.5;}
@@ -61,6 +61,16 @@
   .getthere{margin:0 16px 16px;font-size:12px;color:#41502f;line-height:1.5;}
   .getthere b{color:var(--green);}
   .empty{margin-top:14px;font-size:13px;color:#5e6b4d;background:#eef3e6;border-radius:12px;padding:14px 16px;line-height:1.5;}
+
+  .tl-axis{container:park-hours / inline-size}
+  @container park-hours (width < 236px) {
+    .tl-tick:not(:first-child):not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(10)):not(:last-child){display:none}
+  }
+  @media(max-width:425px){
+    .tl-row{grid-template-columns:minmax(0,1fr);gap:4px;margin:12px 0}
+    .tl-lab{text-align:left}
+    .tl-axis,.tl-note{margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -125,9 +135,9 @@
     });
     // window overlay drawn inside a full-width track on top
     var winHtml='';
-    if(win){ winHtml='<div class="tl-row"><div class="tl-lab" style="color:#b59a00">Your window</div><div class="tl-track" style="background:transparent"><div class="tl-window" style="left:'+pct(win[0])+'%;width:'+(pct(win[1])-pct(win[0]))+'%"></div><div class="tl-bar" style="left:'+pct(win[0])+'%;width:'+(pct(win[1])-pct(win[0]))+'%;background:rgba(255,230,0,.35);border-radius:5px"></div></div></div>'; }
+    if(win){ winHtml='<div class="tl-row"><div class="tl-lab" style="color:#705f00">Your window</div><div class="tl-track" style="background:transparent"><div class="tl-window" style="left:'+pct(win[0])+'%;width:'+(pct(win[1])-pct(win[0]))+'%"></div><div class="tl-bar" style="left:'+pct(win[0])+'%;width:'+(pct(win[1])-pct(win[0]))+'%;background:rgba(255,230,0,.35);border-radius:5px"></div></div></div>'; }
     var ticks='';
-    for(var h=H0; h<=H1; h+=1){ if(h%2!==H0%2 && h!==H1) {} ticks+='<span class="tl-tick" style="left:'+pct(h)+'%">'+h+'</span>'; }
+    for(var h=H0; h<=H1; h+=1){ ticks+='<span class="tl-tick" style="left:'+pct(h)+'%">'+h+'</span>'; }
     var axis='<div class="tl-axis">'+ticks+'</div>';
     var note='<div class="tl-note">Darker band inside a bar = the busiest stretch. Times are the usual Sunday pattern, not a fixed schedule.</div>';
     document.getElementById('timeline').innerHTML=rows+winHtml+axis+note;

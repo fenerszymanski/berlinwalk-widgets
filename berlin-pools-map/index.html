@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-pool-map">
@@ -210,7 +212,12 @@
       #bw-pool-map .bw-pop-name { font-size: 14px; }
       #bw-pool-map .bw-pop-body { font-size: 12px; }
     }
-  </style>
+      #bw-pool-map .leaflet-popup-content .bw-pop-head {flex-wrap:wrap;gap:5px 8px;padding-right:36px}
+    #bw-pool-map .bw-pop-head:is(.sbahn,.outdoor) {background:#256622;color:#fff}
+    #bw-pool-map .bw-pop-head .bw-pop-tier {font-size:11px;letter-spacing:.04em;white-space:normal;background:#f2f7e7;color:#123d18}
+    #bw-pool-map .bw-pop-head:is(.city,.indoor) .bw-pop-tier {background:#123d18;color:#fff}
+    #bw-pool-map .bw-pop-links a {white-space:normal;overflow-wrap:anywhere}
+</style>
 
   <div class="bw-wrap">
     <div class="bw-head">
@@ -239,7 +246,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-pool-map');
@@ -277,6 +284,8 @@
         tap: true
       });
 
+      map.options.bwBrowse = true;
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
@@ -312,13 +321,14 @@
       }
 
       pools.forEach(function (p) {
-        L.marker([p.lat, p.lng], { title: p.name, icon: poolIcon(p.type) })
+        L.marker([p.lat, p.lng], { bwPlace: true, title: p.name, icon: poolIcon(p.type) })
           .bindPopup(popupHtml(p), { closeButton: true, maxWidth: 260 })
           .addTo(map);
       });
 
       /* On a phone, start with every pin in view until the visitor moves the map. */
       var moved = false;
+      map.on('popupopen bwselect', function () { moved = true; });
       mapEl.addEventListener('pointerdown', function () { moved = true; });
       function refreshSize() {
         try {

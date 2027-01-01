@@ -48,6 +48,7 @@
     .st-ctl output { font-size: 21px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="st-head">
@@ -71,7 +72,7 @@
 </div>
 
 <div class="st-label">Your Saturday, spa by spa</div>
-<div class="st-chart"><canvas id="st-gantt" role="img" aria-label="Timeline of train out, time in the water and train home for each thermal bath"></canvas>
+<div class="st-chart"><canvas id="st-gantt" role="img" aria-label="Timeline of train out, time in the water and train home for each thermal bath" data-bw-zoom="10"></canvas>
   <div class="st-legend">
     <span><i style="background:#b9c2b3"></i>Train and walk</span>
     <span><i style="background:#1B5E20"></i>In the water</span>
@@ -84,7 +85,7 @@
 <div class="st-rows" id="st-rows"></div>
 
 <div class="st-label">Where they sit around Berlin</div>
-<div class="st-mapwrap"><canvas id="st-map" role="img" aria-label="Map of the six thermal baths around Berlin with door-to-door travel times from Hauptbahnhof"></canvas></div>
+<div class="st-mapwrap"><canvas id="st-map" role="img" aria-label="Map of the six thermal baths around Berlin with door-to-door travel times from Hauptbahnhof" data-bw-zoom="9"></canvas></div>
 
 <p class="st-foot">Timetable read from the VBB journey planner for Saturdays in January and April 2027, door to door from Hauptbahnhof, regional trains and buses only, so a Deutschlandticket covers every leg. Ludwigsfelde also sits inside the Berlin ABC fare area. Adult Saturday prices with sauna from each operator's own price list. Engineering works can move these trains: check the journey planner on the morning you go.</p>
 
@@ -182,7 +183,7 @@ var mapCv = document.getElementById('st-map');
 
 function sizeCanvas(cv, cssH) {
   var w = cv.parentNode.clientWidth - 8;
-  var dpr = window.devicePixelRatio || 1;
+  var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
   cv.style.height = cssH + 'px';
   cv.width = Math.max(260, w) * dpr; cv.height = cssH * dpr;
   var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -273,9 +274,17 @@ function drawMap(plans) {
     else if (pos === 'left') { ctx.textAlign = 'right'; tx = q[0] - 11; }
     else if (pos === 'below') { ctx.textAlign = 'center'; ty = q[1] + 20; }
     else if (pos === 'belowleft') { ctx.textAlign = 'right'; tx = q[0] - 6; ty = q[1] + 20; }
+    var span = ctx.measureText(p.spa.town).width;
+    ctx.font = '600 10px Montserrat, sans-serif';
+    var caption = ride ? ride + ' door to door' : '';
+    if (c.w < 550) caption = ride;
+    span = Math.max(span,ctx.measureText(caption).width);
+    var inset = ctx.textAlign === 'center' ? span/2 : ctx.textAlign === 'right' ? span : 0;
+    tx = Math.max(inset+4, Math.min(c.w-span+inset-4,tx));
+    ctx.font = '700 11px Montserrat, sans-serif';
     ctx.fillText(p.spa.town, tx, ty);
     ctx.font = '600 10px Montserrat, sans-serif'; ctx.fillStyle = '#475044';
-    ctx.fillText(ride + ' door to door', tx, ty + 12);
+    if(caption) ctx.fillText(caption, tx, ty + 12);
     ctx.textAlign = 'left';
   });
   ctx.fillStyle = '#10230f'; ctx.beginPath(); ctx.arc(hb[0], hb[1], 5, 0, 6.3); ctx.fill();

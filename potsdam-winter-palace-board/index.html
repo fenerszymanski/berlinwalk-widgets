@@ -45,6 +45,7 @@
   .t-sun { font-size: 12px; font-weight: 800; fill: #a35a00; }
   .t-month { font-size: 12px; font-weight: 700; fill: #4a5866; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="pw" id="pw">
@@ -186,7 +187,7 @@
     return n;
   }
 
-  function frameWidth(id) { var w = document.getElementById(id).parentNode.clientWidth - 24; return Math.max(300, Math.round(w)); }
+  function frameWidth(id) { var w = document.getElementById(id).parentNode.clientWidth - 24; return Math.max(id === 'pw-chart' ? 382 : 300, Math.round(w)); }
 
   var NS = 'http://www.w3.org/2000/svg';
   function el(name, attrs, text) {
@@ -239,11 +240,15 @@
   function drawBoard() {
     var svg = document.getElementById('pw-chart');
     svg.textContent = '';
-    var W = frameWidth('pw-chart'), narrow = W < 520, labelW = narrow ? 122 : 186, x0 = labelW, x1 = W - 6, h0 = 8, h1 = 22;
-    var rowH = 30, top = 26;
+    var W = frameWidth('pw-chart'), narrow = W < 520, labelW = narrow ? 154 : 186, x0 = labelW, x1 = W - 6, h0 = 8, h1 = 22;
+    var rowH = 34, top = 26;
+    function caption(s){
+      return s.sub.replace(' (€8 before)', '\n(€8 before)').replace('2026, ', '2026,\n').split('\n');
+    }
     var groups = [];
     SITES.forEach(function (s) { if (groups.indexOf(s.group) < 0) groups = groups.concat([s.group]); });
-    var H = top + SITES.length * rowH + groups.length * 18 + 10;
+    var extra = SITES.reduce(function(sum,s){return sum + (caption(s).length - 1) * 14;}, 0);
+    var H = top + SITES.length * rowH + groups.length * 18 + 10 + extra;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     function X(t) { return x0 + (Math.max(h0, Math.min(h1, t)) - h0) / (h1 - h0) * (x1 - x0); }
 
@@ -268,14 +273,16 @@
       }
       var r = s.rule(current);
       svg.appendChild(el('text', { 'class': 't-name', x: 4, y: y + 13 }, s.name));
-      svg.appendChild(el('text', { 'class': 't-sub', x: 4, y: y + 25 }, s.sub));
+      caption(s).forEach(function(text,n){
+        svg.appendChild(el('text', { 'class': 't-sub', x: 4, y: y + 27 + n*14 }, text));
+      });
       if (Array.isArray(r)) {
         var color = r[2] === 'market' ? '#7a5a8c' : r[2] === 'guided' ? '#3f6f95' : '#1B5E20';
         svg.appendChild(el('rect', { x: X(r[0]), y: y + 5, width: X(r[1]) - X(r[0]), height: 18, rx: 6, fill: color }));
         if (!s.market) svg.appendChild(el('line', { x1: X(r[1] - 0.5), x2: X(r[1] - 0.5), y1: y + 3, y2: y + 25, stroke: '#FFE600', 'stroke-width': 2 }));
         var lbl = narrow ? hm(r[0]) + '-' + hm(r[1]) : hm(r[0]) + ' to ' + hm(r[1]);
-        var fits = X(r[1]) - X(r[0]) > lbl.length * 6 + 10;
-        var tx = el('text', { 'class': 't-bar', x: fits ? X(r[0]) + 5 : X(r[1]) + 5, y: y + 18 }, lbl);
+        var fits = X(r[1]) - X(r[0]) > lbl.length * 7.5 + 12;
+        var tx = el('text', { 'class': 't-bar', x: fits ? X(r[0]) + 5 : Math.min(x1 - lbl.length * 7.5 - 8, X(r[1])+6), y: fits ? y + 18 : y + 32 }, lbl);
         if (!fits) tx.setAttribute('style', 'fill:#16212b');
         svg.appendChild(tx);
       } else {
@@ -283,7 +290,7 @@
         svg.appendChild(el('rect', { x: x0 + 4, y: y + 6, width: Math.min(x1 - x0 - 8, r.shut.length * 5.9 + 12), height: 16, rx: 5, fill: '#f7f9fb' }));
         svg.appendChild(el('text', { 'class': 't-shut', x: x0 + 10, y: y + 18 }, r.shut));
       }
-      y += rowH;
+      y += rowH + (caption(s).length - 1)*14;
     });
   }
 

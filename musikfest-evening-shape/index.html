@@ -62,7 +62,7 @@
         color: #fae8ea;
       }
       .photo {
-        background: url("assets/hero-philharmonie.jpg") center/cover;
+        background: var(--bw-cover-0,url("assets/hero-philharmonie.jpg")) center/cover;
       }
       .inner {
         padding: 24px;
@@ -113,7 +113,7 @@
       }
       .district-marker span {
         color: #f6d67e;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 900;
         letter-spacing: 0.1em;
       }
@@ -239,7 +239,8 @@
   .picks label {grid-template-columns:minmax(0,1fr)}
   .picks label select {display:block;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 </style>
-  </head>
+  <style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero-philharmonie.webp")}}</style>
+</head>
   <body>
     <main class="tool">
       <section class="top">
@@ -307,7 +308,7 @@
               >Open Musikfest programme</a
             ><a
               class="cta planner"
-              href="https://www.berlinwalk.com/berlin-trip-planner"
+              href="https://walkofberlin.com/berlin-trip-planner"
               target="_top"
               >Plan my other Berlin days</a
             >

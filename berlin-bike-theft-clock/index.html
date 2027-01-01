@@ -28,7 +28,7 @@
   .bt-step { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; }
   .bt-step.is-waiting { opacity: 1; }
   .bt-step h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
-  .bt-step h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: .62rem; }
+  .bt-step h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: 0.75rem; }
   .bt-step.is-done h3 .num { background: var(--yellow); color: var(--deep); }
 
   .bt-map svg { display: block; width: 100%; height: auto; }
@@ -75,6 +75,8 @@
     .bt-say .big { font-size: 1.5rem; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="bt">
@@ -113,6 +115,7 @@
   <p class="bt-note" id="src"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -307,7 +310,7 @@
   elDsel.addEventListener('change', function () { pickDistrict(elDsel.value); });
   elWsel.addEventListener('change', function () { pickedBand = elWsel.value; advance(); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     drawMap();
     document.getElementById('src').innerHTML = 'Case shape from the Polizei Berlin open dataset '

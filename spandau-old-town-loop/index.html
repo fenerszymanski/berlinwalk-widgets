@@ -137,6 +137,7 @@
     .sl-stat b { font-size: 17px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="sl-wrap">
@@ -361,7 +362,7 @@
 
   function drawPins(svg) {
     STOPS.forEach(function (s, idx) {
-      var g = svgEl('g', { 'class': 'sl-pin' + (state.selected[s.id] ? ' on' : ''), tabindex: '0', role: 'button' });
+      var g = svgEl('g', { 'class': 'sl-pin' + (state.selected[s.id] ? ' on' : ''), 'data-stop': s.id, tabindex: '0', role: 'button' });
       g.setAttribute('aria-pressed', state.selected[s.id] ? 'true' : 'false');
       g.setAttribute('aria-label', s.name + (state.selected[s.id] ? ' (in your loop)' : ' (tap to add)'));
       g.appendChild(svgEl('circle', { 'class': 'halo', cx: s.x, cy: s.y, r: 19 }));

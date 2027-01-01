@@ -58,6 +58,9 @@
   .rc-pick, .rc-pick select {min-width:0; max-width:100%}
   @media (max-width:520px) {.rc-pick select {width:100%;padding-inline:6px}}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="rc" id="rc">
@@ -90,6 +93,7 @@
   <p class="rc-note" id="rcNote"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var COLORS = { cut: '#E63946', thin: '#F2C200', better: '#2E7D32', same: '#C9CFC3' };
@@ -233,7 +237,7 @@
     document.getElementById('rcFareOut').innerHTML = out + (tip ? '<div class="rc-tip">' + tip + '</div>' : '');
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     data = d;
     var lines = document.getElementById('rcLines');
     d.lines.forEach(function (l) {

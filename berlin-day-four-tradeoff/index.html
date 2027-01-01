@@ -33,7 +33,7 @@
   .d4-hours{font-size:27px;font-weight:800;color:var(--gd);line-height:1;}
   .d4-hours small{font-size:13px;font-weight:600;color:var(--mute);}
   input[type=range]{width:100%;margin:11px 0 3px;accent-color:var(--g);height:28px;}
-  .d4-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);}
+  .d4-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);}
 
   .d4-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:10px 2px 0;}
   .d4-legend span{display:inline-flex;align-items:center;gap:6px;}
@@ -68,6 +68,9 @@
     .d4-picker button{font-size:13px;padding:6px 11px;}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="d4-wrap">
@@ -107,6 +110,7 @@
   <p class="d4-foot" id="d4-foot"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   var DATA=null, sel='potsdam', hours=8;
@@ -242,7 +246,7 @@
     drawDial(); drawCard(); drawCount(); drawPicker();
   }
 
-  fetch('data.json').then(function(r){return r.json();}).then(function(j){
+  window.bwReadToolData('data.json').then(function(j){
     DATA=j;
     document.getElementById('d4-foot').textContent = j.meta.travelSource+' '+j.meta.onSiteSource;
     var range=document.getElementById('d4-range');

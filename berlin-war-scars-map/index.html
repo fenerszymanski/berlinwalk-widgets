@@ -28,6 +28,9 @@
   .wsm-head h2 { font-size: 1.06rem; margin: 0 0 2px; color: var(--green); }
   .wsm-head p { margin: 0; font-size: .76rem; color: #555; line-height: 1.45; }
 
+  #wsmStage[hidden], #wsmLoad[hidden], #wsmRetry[hidden], .wsm-mapwrap[hidden] {display:none}
+  #wsmLoad {padding:16px 0;font-size:14px;line-height:1.55}
+  #wsmRetry {display:block;padding:10px 18px;font:inherit;font-weight:700;color:#fff;background:#1B5E20;border:0;border-radius:9px;margin-top:8px;cursor:pointer}
   .wsm-filters { margin: 11px 0 9px; }
   .wsm-filters .wsm-legend-label {
     font-size: .75rem; font-weight: 800; letter-spacing: .07em;
@@ -108,6 +111,7 @@
   .wsm-empty { font-size: .8rem; color: #666; padding: 10px 2px; }
   .wsm-fine { margin-top: 10px; font-size: .75rem; color: #666; line-height: 1.5; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wsm">
@@ -116,6 +120,11 @@
     <p>Seventeen places in Berlin where the marks of 1943 to 1945 are still there to find. Pick the kinds of mark you want, then work down the list, which runs outward from Museum Island.</p>
   </div>
 
+  <div id="wsmLoad">
+    <span id="wsmStatus" role="status">Loading the map and the list of places…</span>
+    <button id="wsmRetry" type="button" hidden>Try again</button>
+  </div>
+  <div id="wsmStage" hidden>
   <div class="wsm-filters">
     <span class="wsm-legend-label">What am I looking for</span>
     <div class="wsm-chips" id="wsmChips"></div>
@@ -123,16 +132,17 @@
   </div>
 
   <div class="wsm-mapwrap">
-    <canvas id="wsmMap" width="660" height="620" role="img" aria-label="Map of central Berlin showing the Spree, the Landwehrkanal, the Ringbahn and the numbered sites where war damage is still visible"></canvas>
+    <canvas id="wsmMap" width="660" height="620" role="img" aria-label="Map of central Berlin showing the Spree, the Landwehrkanal, the Ringbahn and the numbered sites where war damage is still visible" data-bw-zoom="10"></canvas>
   </div>
   <p class="wsm-maphelp" id="wsmMapHelp">Tap a numbered pin to read what to look at. Five of these stand within 200 metres of each other on Museum Island, so those pins are fanned apart and a hairline runs back to the real spot.</p>
 
-  <div class="wsm-detail" id="wsmDetail"></div>
+  <div class="wsm-detail" id="wsmDetail" aria-live="polite" aria-atomic="true"></div>
 
   <p class="wsm-listhead" id="wsmListHead">Nearest first from Museum Island</p>
   <ul class="wsm-list" id="wsmList"></ul>
 
   <p class="wsm-fine" id="wsmFine"></p>
+  </div>
 </div>
 
 <script src="../js/brand.js"></script>
@@ -156,6 +166,10 @@
   var listHeadEl = document.getElementById('wsmListHead');
   var fineEl = document.getElementById('wsmFine');
 
+  var stateEl = document.getElementById('wsmStatus');
+  var retryEl = document.getElementById('wsmRetry');
+  var loadEl = document.getElementById('wsmLoad');
+  var stageEl = document.getElementById('wsmStage');
   var DATA = null;
   var active = {};
   var selectedId = null;
@@ -241,9 +255,15 @@
   }
 
   function draw() {
-    var cssW = canvas.clientWidth || 660;
+    var cssW = canvas.clientWidth;
+    if (!ctx || !cssW) {
+      var index = 0;
+      var list = ordered();
+      list.forEach(function (item) { if (item.on) item.n = ++index; });
+      return list;
+    }
     var cssH = Math.max(380, Math.min(560, Math.round(cssW * 0.95)));
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     canvas.style.height = cssH + 'px';
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
@@ -272,10 +292,17 @@
 
     ctx.save();
     ctx.font = '700 10px Montserrat, Arial, sans-serif';
-    ctx.fillStyle = '#8a7a00';
+    ctx.fillStyle = '#504700';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(DATA.anchor.name, ax + 18, ay + 16);
+    var caption = DATA.anchor.name, textW = ctx.measureText(caption).width;
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    ctx.fillRect(4,6,textW+28,24);
+    ctx.beginPath();
+    ctx.arc(15,18,6,0,Math.PI*2);
+    ctx.lineWidth = 2; ctx.strokeStyle = '#9b8500'; ctx.stroke();
+    ctx.fillStyle = '#504700';
+    ctx.fillText(caption, 26, 18);
     ctx.restore();
 
     var rows = ordered();
@@ -392,7 +419,7 @@
     if (badge) {
       ctx.save();
       ctx.font = '700 12px Montserrat, Arial, sans-serif';
-      var tw = ctx.measureText(badge.name).width;
+      var tw = Math.min(cssW - 20, ctx.measureText(badge.name).width);
       var lx = Math.min(Math.max(badge.x, tw / 2 + 10), cssW - tw / 2 - 10);
       var ly = badge.y - badge.r - 17;
       if (ly < 18) ly = badge.y + badge.r + 21;
@@ -403,7 +430,7 @@
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(badge.name, lx, ly);
+      ctx.fillText(badge.name, lx, ly, Math.max(12,tw));
       ctx.restore();
     }
 
@@ -412,7 +439,7 @@
     ctx.fillStyle = '#7c877a';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('Spree', p.x(13.404) + 4, p.y(52.505));
+    if (cssW >= 320) ctx.fillText('Spree', p.x(13.404) + 4, p.y(52.505));
     ctx.fillText('Ringbahn', p.left + 6, p.y(52.462));
     ctx.fillText('N', p.right - 12, 20);
     ctx.restore();
@@ -529,9 +556,11 @@
   }
 
   function update() {
+    if (!DATA) return;
     var rows = draw();
     renderDetail(rows);
     renderList(rows);
+    lastWidth = canvas.clientWidth;
   }
 
   /* ---------- controls ---------- */
@@ -594,14 +623,32 @@
     update();
   });
 
-  var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(update, 120);
-  });
+  // Wix can resize the frame before the request finishes. A width-only
+  // redraw leaves the focused list item and active filters in place.
+  var lastWidth = 0, pendingDraw = 0;
+  function fit() {
+    if (!DATA || !ctx || pendingDraw) return;
+    pendingDraw = requestAnimationFrame(function () {
+      pendingDraw = 0;
+      var width = canvas.clientWidth;
+      if (!width || lastWidth === width) return;
+      lastWidth = width;
+      draw();
+    });
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas);
 
   function boot(data) {
+    if (!data || !data.view || !Array.isArray(data.kinds) || !Array.isArray(data.sites) ||
+        !data.sites.length || !data.anchor || !data.geom || !data.bands) throw Error('Map data incomplete');
     DATA = data;
+    chipsEl.replaceChildren();
+    stageEl.hidden = false;
+    if (!ctx) {
+      canvas.parentElement.hidden = true;
+      document.getElementById('wsmMapHelp').textContent = 'The map is unavailable. Select any place in the list to see what to look for.';
+    }
     for (var i = 0; i < DATA.kinds.length; i++) active[DATA.kinds[i].id] = true;
     buildChips();
     hintEl.textContent = 'All six kinds are on. Switch one off to thin the map down to what you actually want to find.';
@@ -612,9 +659,31 @@
     update();
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(boot).catch(function () {
-    fineEl.textContent = 'The map data could not load. Reload the page, or open the article above for the same seventeen places in writing.';
-  });
+  async function loadMap() {
+    if (retryEl.disabled) return;
+    retryEl.disabled = true;
+    var retry = !retryEl.hidden;
+    stateEl.textContent = 'Loading the map and the list of places…';
+    var request = new AbortController();
+    var timeout = setTimeout(function () { request.abort(); }, 9500);
+    try {
+      var response = await fetch('data.json', {signal:request.signal, cache:retry ? 'reload' : 'default'});
+      if (!response.ok) throw Error('Map data unavailable');
+      boot(await response.json());
+      loadEl.hidden = true;
+      if (retry) chipsEl.querySelector('button').focus();
+    } catch (error) {
+      DATA = null;
+      stageEl.hidden = true;
+      stateEl.textContent = 'The map and list could not load. Check your connection and try again.';
+      retryEl.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      retryEl.disabled = false;
+    }
+  }
+  retryEl.addEventListener('click', loadMap);
+  loadMap();
 })();
 </script>
 </body>

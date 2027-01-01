@@ -71,21 +71,62 @@ const EXPECTED_COMPATIBILITY_HASHES = new Map([
   ['_compat/wix/f985d8f5288df84d46e904298ad9186236561df1/history-lead-magnet-element.js', '0e2f99098dd6dee94d112b0349a1542b61194b9b1cf8fb0e9cb88a858405666d'],
   ['_compat/wix/e7ea2563499af1987863402a1c181dfcbd44b3a5/booking-calendar-element.js', 'dcc49ee9a72c2b94071e0a64279e22916c41c292637990eedb8edf79ab2ddc4c'],
 ]);
+// Enforce SRI on the local files and their host tags. A correct-looking tag
+// alone cannot catch a vendor file that changed during a distribution build.
+const LEAFLET_MAPS = [
+  'alexanderplatz-parking-map',
+  'berlin-atm-fee-checker',
+  'berlin-bauhaus-lineage-map',
+  'berlin-beer-gardens-map',
+  'berlin-bezirk-finder',
+  'berlin-day-trips-finder',
+  'berlin-free-map',
+  'berlin-gas-lamp-map',
+  'berlin-hotel-location-checker',
+  'berlin-lakes-map',
+  'berlin-landmarks-map',
+  'berlin-market-hall-clock',
+  'berlin-museums-map',
+  'berlin-pools-map',
+  'berlin-pride-parade-map',
+  'berlin-private-route-brief',
+  'berlin-reading-stop-line',
+  'berlin-shopping-areas',
+  'berlin-two-day-route-map',
+  'berlin-wall-map',
+  'cafe-achteck-survivor-map',
+  'christmas-markets-map',
+  'currywurst-finder',
+  'drinking-water-map',
+  'east-west-1989',
+  'free-things-map',
+  'gleisdreieck-rail-relic-walk',
+  'koepenick-waterside-route',
+  'leipziger-platz-look-for-walk',
+  'luggage-storage-map',
+  'mitte-christmas-market-walk',
+  'public-toilets-map',
+  'safety-map',
+  'sunday-map',
+  'tiergarten-loop-planner',
+  'tv-tower-sightline-map',
+  'vegan-berlin-locations-map',
+];
 const REQUIRED_SUBRESOURCE_INTEGRITY = [
   {
-    file: 'berlin-hotel-location-checker/index.html',
-    src: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
+    hosts: LEAFLET_MAPS,
+    asset: 'js/vendor/leaflet/1.9.4/leaflet.min.js',
     integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO',
   },
   {
-    file: 'east-west-1989/index.html',
-    src: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-    integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO',
+    hosts: LEAFLET_MAPS,
+    asset: 'js/vendor/leaflet/1.9.4/leaflet.min.css',
+    integrity: 'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb',
   },
   {
-    file: 'east-west-1989/index.html',
-    src: 'https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js',
-    integrity: 'sha384-82q0nm29xZzIo5BMtDYnh2/NxeO6FoaK1S/0nF84w3cEsqbBfun3JdMyDVYWfVY5',
+    hosts: ['east-west-1989'],
+    asset: 'js/vendor/turf/6.5.0/geometry.min.js',
+    integrity: 'sha384-BRqKIYrmd9EeJVWZWjeDdXfNDZ5GAD/rzgifXQPGshu3IDfv0XG3TdrGdaXtwy1S',
   },
 ];
 // The guard exists to stop a customer or lead address reaching the public
@@ -147,15 +188,30 @@ for (const [relative, expectedHash] of EXPECTED_COMPATIBILITY_HASHES) {
   if (actualHash !== expectedHash) errors.push(`compatibility asset changed: ${relative}`);
 }
 
-for (const required of REQUIRED_SUBRESOURCE_INTEGRITY) {
-  if (!fileSet.has(required.file)) {
-    errors.push(`SRI host file missing: ${required.file}`);
+for (const { hosts, asset, integrity } of REQUIRED_SUBRESOURCE_INTEGRITY) {
+  if (!fileSet.has(asset)) {
+    errors.push(`SRI asset missing: ${asset}`);
     continue;
   }
-  const body = await readFile(path.join(root, required.file), 'utf8');
-  const tag = (body.match(/<script\b[^>]*>/gi) || []).find((candidate) => candidate.includes(`src="${required.src}"`));
-  if (!tag || !tag.includes(`integrity="${required.integrity}"`) || !/crossorigin=["']anonymous["']/i.test(tag)) {
-    errors.push(`required subresource integrity missing or changed: ${required.file} -> ${required.src}`);
+  const bytes = await readFile(path.join(root, asset));
+  const digest = crypto.createHash('sha384').update(bytes).digest('base64');
+  if (`sha384-${digest}` !== integrity) errors.push(`SRI asset changed: ${asset}`);
+
+  const css = asset.endsWith('.css');
+  for (const host of hosts) {
+    const file = `${host}/index.html`;
+    if (!fileSet.has(file)) {
+      errors.push(`SRI host file missing: ${file}`);
+      continue;
+    }
+    const body = await readFile(path.join(root, file), 'utf8');
+    const tags = body.match(css ? /<link\b[^>]*>/gi : /<script\b[^>]*>/gi) || [];
+    const url = path.posix.relative(host, asset);
+    const matches = tags.filter(tag => tag.includes(` ${css ? 'href' : 'src'}="${url}"`));
+    const valid = matches.length === 1 && matches[0].includes(` integrity="${integrity}"`)
+      && /\scrossorigin=["']anonymous["']/i.test(matches[0])
+      && (!css || /\srel=["']stylesheet["']/i.test(matches[0]));
+    if (!valid) errors.push(`required subresource integrity missing or changed: ${file} -> ${url}`);
   }
 }
 

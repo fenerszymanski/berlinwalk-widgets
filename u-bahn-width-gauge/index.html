@@ -61,6 +61,9 @@
     button {min-height:44px !important}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wg" id="wg">
@@ -73,7 +76,7 @@
   <div class="wg-body">
     <div class="stage">
       <p class="cap" id="cap" aria-live="polite"></p>
-      <canvas id="gauge" width="900" height="960" role="img" aria-label="Scale drawing of the selected train"></canvas>
+      <canvas id="gauge" width="900" height="960" role="img" aria-label="Scale drawing of the selected train" data-bw-zoom="10" data-bw-scaled></canvas>
       <div class="legend"><span><i class="l-car"></i>This line's car body</span><span><i class="l-ghost"></i>The other width</span><span><i class="l-power"></i>Power rail and contact shoe</span></div>
       <button type="button" class="compare" id="compareBtn">Show the other width</button>
     </div>
@@ -85,6 +88,7 @@
   </div>
   <div class="foot" id="foot"></div>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -271,8 +275,7 @@
     render();
   }
 
-  fetch('data.json', { cache: 'no-cache' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'no-cache' })
     .then(function (d) { DATA = d; build(); })
     .catch(function () { document.getElementById('card').textContent = 'The line data did not load. Please reload the page.'; });
 })();

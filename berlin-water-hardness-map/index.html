@@ -49,6 +49,9 @@
     .whm-legend{flex-wrap:wrap}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="whm">
@@ -85,6 +88,7 @@
   </div>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   'use strict';
@@ -229,7 +233,7 @@
     }
   }
 
-  fetch('data.json').then(function(r){return r.json();}).then(function(d){
+  window.bwReadToolData('data.json').then(function(d){
     DATA=d; features=d.plz;
     var minX=99,minY=99,maxX=-99,maxY=-99;
     for(var i=0;i<features.length;i++){

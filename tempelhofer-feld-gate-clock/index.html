@@ -44,7 +44,7 @@
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--yellow);
     border:3px solid var(--green-dark);margin-top:-8px}
   input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--yellow);border:3px solid var(--green-dark)}
-  .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:var(--muted)}
+  .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)}
 
   .stage{border:2px solid var(--green-dark);border-radius:14px;overflow:hidden;background:#EFF1E7;margin:0 0 8px;position:relative}
   canvas{display:block;width:100%;height:auto}
@@ -86,6 +86,9 @@
     .rmeta {overflow-wrap:anywhere}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -111,7 +114,7 @@
   </div>
 
   <div class="stage">
-    <canvas id="map" width="1400" height="900" role="img" aria-label="Map of Tempelhofer Feld showing the two runways, the ten public gates and which of them are open, exit-only or locked at the selected time"></canvas>
+    <canvas id="map" width="1400" height="900" role="img" aria-label="Map of Tempelhofer Feld showing the two runways, the ten public gates and which of them are open, exit-only or locked at the selected time" data-bw-zoom="7" data-bw-scaled></canvas>
     <p class="mapcred">Field outline, runways and gate positions from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Opening times and entrance list from Grün Berlin. Distances are in straight lines. The actual walk can take longer than shown.</p>
   </div>
 
@@ -129,6 +132,7 @@
   <div class="rows" id="rows"></div>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -200,7 +204,7 @@
 
   function draw() {
     var css = cv.clientWidth || 700;
-    var ratio = Math.min(2, window.devicePixelRatio || 1);
+    var ratio = Math.min(2, Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1));
     var narrow = css < 520;
     var W = narrow ? 1000 : 1400, H = Math.round(W * (narrow ? 0.92 : 0.62));
     cv.width = W; cv.height = H;
@@ -303,6 +307,7 @@
   }
 
   function render() {
+    if (!DATA) return;
     var now = +hourEl.value, hh = hours();
     var isOpen = now >= hh.open && now < hh.close;
     readEl.textContent = hhmm(now);
@@ -389,7 +394,7 @@
   var rt = null;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 140); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     mi = seedMonth();
     hourEl.value = seedHour();

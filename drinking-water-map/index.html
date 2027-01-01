@@ -80,7 +80,7 @@
       color: var(--bw-white);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       gap: 7px;
       line-height: 1;
@@ -425,12 +425,16 @@
   .bw-nearest-list button.bw-nearest-item:focus-visible {outline-offset:-4px!important}
 </style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../css/tools/map-groups.css">
+  <link rel="stylesheet" href="../css/tools/amenities.css">
+  <script async src="../js/tool-map-groups.js"></script>
 
   <div class="bw-wrap">
     <div class="bw-head">
       <div class="bw-title-group">
-        <span class="bw-kicker">Berlin Drinking Water Map</span>
+        <span class="bw-kicker" data-bw-repeat>Berlin Drinking Water Map</span>
         <div class="bw-title" data-bw-heading>Find the nearest free drinking fountain</div>
       </div>
       <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-water-live">Loading live data</span></div>
@@ -450,7 +454,7 @@
       </div>
 
       <div class="bw-filters" aria-label="Drinking fountain filters">
-        <button class="bw-filter active" type="button" data-filter="active">In service (May-Oct)</button>
+        <button class="bw-filter active" type="button" data-filter="active">Seasonal fountains</button>
         <button class="bw-filter" type="button" data-filter="all">All fountains</button>
       </div>
 
@@ -477,11 +481,12 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+  <script src="../js/tool-amenities.js"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-water-map');
-      if (!root || typeof L === 'undefined') return;
+      if (!root) return;
 
       var DATA_URL = 'https://gdi.berlin.de/services/wfs/trinkwasserbrunnen?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=trinkwasserbrunnen:trinkwasserbrunnen&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326';
       var BERLIN_CENTER = [52.5172, 13.3889];
@@ -491,6 +496,7 @@
       var isWinter = berlinMonth < 5 || berlinMonth > 10;
       var winterEl = document.getElementById('bw-water-winter');
       if (winterEl && isWinter) winterEl.hidden = false;
+      root.querySelector('[data-filter=active]').textContent = isWinter ? 'No listed faults' : 'In service';
 
       var state = {
         all: [],
@@ -515,24 +521,39 @@
       var panelSub = document.getElementById('bw-water-panel-sub');
       var loadingData = false;
 
-      var map = L.map(mapEl, {
+      var map = window.L && L.map(mapEl, {
         zoomControl: false,
         center: BERLIN_CENTER,
         zoom: 12,
         scrollWheelZoom: false
       });
-      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      if (map) {
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19
-      }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 19
+        }).addTo(map);
 
-      map.once('click', function () { map.scrollWheelZoom.enable(); });
+        map.once('click', function () { map.scrollWheelZoom.enable(); });
+      }
 
-      var markerLayer = L.layerGroup().addTo(map);
+      var markerLayer = map && L.layerGroup().addTo(map);
       var userMarker = null;
       var nearestLine = null;
+      var view = window.BWAmenityView && window.BWAmenityView({
+        root:root, map:map, state:state, list:listEl, draw:renderList,
+        select:selectFountain, details:popupHtml, describe:function(p) {
+          var extra = p.issue ? 'Out of service' : (isWinter ? 'Off in winter' : 'Free water');
+          return {text:[p.district, extra].filter(Boolean).join(' · '),cls:p.issue || isWinter ? 'bw-off':'bw-water'};
+        }
+      });
+
+      // Accept both German place names and their common keyboard spellings.
+      function searchText(value) {
+        return normalize(value).replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/strasse\b/g,'str').replace(/[.,/\-]+/g,' ').replace(/\s+/g,' ').trim();
+      }
 
       function escapeHtml(v) {
         return String(v == null ? '' : v)
@@ -566,19 +587,6 @@
         if (f.issue) return 'Temporarily out of service (' + f.issue + ')';
         if (isWinter) return 'Switched off for winter (runs May to October)';
         return 'Free drinking water (May to October)';
-      }
-
-      function markerStyle(f) {
-        var selected = state.activeId === f.id;
-        var out = !!f.issue;
-        return {
-          radius: selected ? 9 : 6,
-          color: selected ? '#1B5E20' : (out ? '#8A5A00' : '#0E516B'),
-          fillColor: selected ? '#FFE600' : (out ? '#F2C94C' : '#1E88B5'),
-          fillOpacity: selected ? 0.95 : 0.84,
-          opacity: 1,
-          weight: selected ? 3 : 2
-        };
       }
 
       function popupHtml(f) {
@@ -616,13 +624,13 @@
           issue: issue,
           lat: Number(coords[1]),
           lng: Number(coords[0]),
-          search: normalize([name, district, postcode, model, issue].join(' '))
+          search: searchText([name, district, postcode, model, issue].join(' '))
         };
       }
 
       function passesFilter(f) {
         if (state.activeFilter === 'active' && f.issue) return false;
-        if (state.query && f.search.indexOf(state.query) === -1) return false;
+        if (state.query && !state.query.split(' ').every(function(part) { return f.search.includes(part); })) return false;
         return true;
       }
 
@@ -637,12 +645,27 @@
         return next;
       }
 
-      function addMarker(f) {
-        var marker = L.circleMarker([f.lat, f.lng], markerStyle(f));
-        marker.bindPopup(popupHtml(f), { closeButton: true, maxWidth: 270 });
-        marker.on('click', function () { selectFountain(f.id, true); });
+      function addMarker(p) {
+        if (!markerLayer) return;
+        var marker = view ? view.marker(p) : L.circleMarker([p.lat, p.lng], {radius: 8, color: '#123d18'});
+        if (!view) marker.on('click', function () { selectFountain(p.id, true); });
         marker.addTo(markerLayer);
-        state.markers.set(f.id, marker);
+        state.markers.set(p.id, marker);
+      }
+
+      function redrawMarkers() {
+        if (view) view.reset();
+        if (!markerLayer) return;
+        // Keep unchanged pins in place when a search narrows or expands.
+        var next = new Map(state.filtered.map(function (p) { return [p.id, p]; }));
+        state.markers.forEach(function (marker, id) {
+          if (next.has(id) && (!view || marker.options.bwLocation === next.get(id))) return;
+          markerLayer.removeLayer(marker);
+          state.markers.delete(id);
+        });
+        state.filtered.forEach(function (p) {
+          if (!state.markers.has(p.id)) addMarker(p);
+        });
       }
 
       function chip(label, cls) {
@@ -650,7 +673,7 @@
       }
 
       function renderList() {
-        var top = state.filtered.slice(0, 9);
+        var top = view ? view.slice() : state.filtered;
         listEl.innerHTML = '';
         if (!top.length) {
           listEl.innerHTML = '<li class="bw-empty">No fountains match your search. Clear the filter or search to see all Berlin fountains.</li>';
@@ -668,18 +691,22 @@
             + (f.issue ? chip('Out of service', 'warn') : chip(isWinter ? 'Off in winter' : 'Free water', isWinter ? 'warn' : 'water'))
             + (f.district ? chip(f.district) : '')
             + '</span>';
-          item.addEventListener('click', function () {
-            var restore = document.activeElement === item;
-            selectFountain(f.id, true);
-            var active = listEl.querySelector('.bw-nearest-item.active');
-            if (restore && active) active.focus({preventScroll:true});
-          });
           line.appendChild(item);
+          if (view) view.attach(item,line,f);
+          else {
+            item.addEventListener('click',function () { selectFountain(f.id, true); });
+            if (state.activeId === f.id) {
+              var extra = document.createElement('div');
+              extra.innerHTML = popupHtml(f);
+              line.appendChild(extra);
+            }
+          }
           listEl.appendChild(line);
         });
       }
 
       function updateNearestLine() {
+        if (!map) return;
         if (nearestLine) { map.removeLayer(nearestLine); nearestLine = null; }
         if (!state.userLocation || !state.filtered.length) return;
         var n = state.filtered[0];
@@ -699,38 +726,36 @@
       function applyFilters() {
         if (!state.loaded) return;
         state.filtered = sortFountains(state.all.filter(passesFilter));
-        markerLayer.clearLayers();
-        state.markers.clear();
-        state.filtered.forEach(addMarker);
+        redrawMarkers();
         renderList();
         panelTitle.textContent = state.userLocation ? 'Nearest fountains' : 'Fountains in Berlin';
         panelSub.textContent = state.userLocation
           ? 'Straight-line estimates. Open the route for walking directions.'
           : 'Use your location or tap the map to see the closest ones first.';
+        if (!map) panelSub.textContent = 'Select a result to see its details and walking directions.';
         updateNearestLine();
         updateStatus();
       }
 
       function selectFountain(id, openPopup) {
+        var point = state.filtered.find(function (p) { return p.id === id; });
+        if (!point) return;
+        if (view) return view.selected(point,openPopup);
         state.activeId = id;
-        state.markers.forEach(function (marker, mid) {
-          var f = state.all.find(function (x) { return x.id === mid; });
-          if (f) marker.setStyle(markerStyle(f));
-        });
-        var sel = state.all.find(function (x) { return x.id === id; });
-        var m = state.markers.get(id);
-        if (!sel || !m) return;
-        m.setPopupContent(popupHtml(sel));
-        m.setStyle(markerStyle(sel));
-        if (openPopup) {
-          map.setView([sel.lat, sel.lng], Math.max(map.getZoom(), 15), { animate: false });
-          m.openPopup();
+        if (map && openPopup) {
+          map.setView([point.lat,point.lng],15,{ animate:false });
+          L.popup().setLatLng([point.lat,point.lng]).setContent(popupHtml(point)).openOn(map);
         }
         renderList();
       }
 
       function setUserLocation(lat, lng, src) {
         state.userLocation = { lat: lat, lng: lng };
+        if (!map) {
+          applyFilters();
+          if (state.filtered.length) selectFountain(state.filtered[0].id,false);
+          return;
+        }
         if (userMarker) {
           userMarker.setLatLng([lat, lng]);
         } else {
@@ -778,7 +803,9 @@
 
       function handleLocationError() {
         setLocateLoading(false, 'Use my location');
-        panelSub.textContent = 'Location was not shared. Tap the map to choose your starting point instead.';
+        var hint = map ? 'Location was not shared. Search by district or tap the map to choose a starting point.' : 'Location was not shared. Search by place or district instead.';
+        if (view) view.notice(hint);
+        else panelSub.textContent = hint;
       }
 
       function locateUser() {
@@ -812,10 +839,10 @@
             state.all = (geojson.features || []).map(fountainFromFeature).filter(function (f) { return f && isFinite(f.lat) && isFinite(f.lng); });
             loadingEl.style.display = 'none';
             applyFilters();
-            if (state.filtered.length) {
+            if (map && state.filtered.length) {
               map.fitBounds(L.latLngBounds(state.filtered.map(function (f) { return [f.lat, f.lng]; })).pad(0.05), { maxZoom: 12 });
             }
-            setTimeout(function () { map.invalidateSize(); }, 200);
+            if (map) setTimeout(function () { map.invalidateSize(); }, 200);
           })
           .catch(function () {
             clearTimeout(deadline);
@@ -831,7 +858,7 @@
 
       retryButton.addEventListener('click', loadData);
       locateButton.addEventListener('click', locateUser);
-      searchInput.addEventListener('input', function () { state.query = normalize(searchInput.value.trim()); applyFilters(); });
+      searchInput.addEventListener('input', function () { state.query = searchText(searchInput.value); applyFilters(); });
       root.querySelectorAll('.bw-filter').forEach(function (btn) {
         btn.addEventListener('click', function () {
           root.querySelectorAll('.bw-filter').forEach(function (b) { b.classList.remove('active'); });
@@ -840,8 +867,18 @@
           applyFilters();
         });
       });
-      map.on('click', function (ev) { if (state.all.length) setUserLocation(ev.latlng.lat, ev.latlng.lng, 'map'); });
+      if (map) map.on('click', function (ev) { if (state.all.length) setUserLocation(ev.latlng.lat, ev.latlng.lng, 'map'); });
 
+      root.querySelector('.bw-filters').addEventListener('click', function () {
+        if (view && !state.userLocation) view.fit();
+      });
+      var searchTimer = null;
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          if (view && !state.userLocation) view.fit();
+        },260);
+      });
       loadData();
     })();
   </script>

@@ -55,7 +55,16 @@
     .xp-controls input, .xp-controls select { min-width: 0; width: 100%; }
     .xp-controls label { flex: 1 1 140px; }
   }
+  html[data-bw-ui] body button.xp-back {box-sizing:border-box;min-width:44px;min-height:44px}
+  .xp-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:5px;margin:12px 0}
+  .xp-routes button{min-height:44px;background:white;border:1px solid #cdd9c6;border-radius:10px;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:6px;text-align:left;color:#123d18;font:700 13px/1.3 Montserrat,sans-serif;padding:7px;cursor:pointer}
+  .xp-routes button:hover{border-color:#1b5e20;background:#f1f6ed}
+  .xp-routes strong{border-radius:50%;background:#ffe600;color:#123d18;display:grid;place-items:center;min-height:25px}
+  .xp-routes .closed strong{background:#e5e5e0;color:#3a443a}
+  .xp-routes small{display:block;color:#4b5c48;font-size:12px;font-weight:600}
+  .xp-routes time{white-space:nowrap;font-size:12px}
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
   <aside class="bw-edition"><strong>2026 archive</strong> These days and hours belong to Advent 2026. Check each town’s programme before buying train tickets.</aside>
@@ -80,12 +89,13 @@
   </div>
   <div class="xp-body">
     <div class="xp-map">
-      <canvas id="map" width="520" height="460" aria-label="Map of the market towns around Berlin with train times"></canvas>
+      <canvas id="map" width="520" height="460" aria-label="Map of the market towns around Berlin with train times" data-bw-zoom="10"></canvas>
       <div class="xp-legend">
         <span><em style="background:#FFE600;border:1.5px solid #123D18"></em>Open on your day</span>
         <span><em style="background:#d9d7cf"></em>Shut on your day</span>
         <span><em style="background:#1B5E20"></em>Berlin Hbf</span>
       </div>
+      <div id="town-routes" class="xp-routes" role="group" aria-label="Train times from Berlin Hbf"></div>
     </div>
     <div class="xp-panel">
       <div class="xp-board" id="board">
@@ -256,7 +266,7 @@
 
   function sizeCanvas(c, ratio) {
     var cssW = c.clientWidth || c.parentNode.clientWidth || 480;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     c.width = Math.round(cssW * dpr); c.height = Math.round(cssW * ratio * dpr);
     var ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx: ctx, w: cssW, h: cssW * ratio };
@@ -286,33 +296,49 @@
       ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(o.P.x, o.P.y);
       ctx.strokeStyle = o.on ? '#1B5E20' : '#c9c6bb'; ctx.lineWidth = o.on ? 2.5 : 1.5; ctx.setLineDash(o.on ? [] : [4, 4]); ctx.stroke(); ctx.setLineDash([]);
     });
-    st.forEach(function (o) {
-      var P = o.P, r = o.picked ? 13 : 10;
-      ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = o.on ? '#FFE600' : '#d9d7cf'; ctx.fill();
-      ctx.lineWidth = o.picked ? 3 : 1.5; ctx.strokeStyle = o.on ? '#123D18' : '#a9a69b'; ctx.stroke();
-      if (o.t.items.length > 1) { ctx.fillStyle = '#123D18'; ctx.font = '800 11px Montserrat, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(o.openHere.length), P.x, P.y + 4); ctx.textAlign = 'left'; }
-      hitAreas.push({ x: P.x, y: P.y, items: o.t.items });
+    var oldButtons = el('town-routes');
+    var pins = st.map(function (o) { return {x:o.P.x, y:o.P.y}; });
+    // The true town coordinates are the ends of the route lines. Use
+    // short leaders where two numbered controls would obscure each other.
+    var locked = [B];
+    pins.forEach(function (pt,i) {
+      var order = [0,-1,1,-2,2,-3,3];
+      for (var k=0;k<order.length;k++) {
+        var mode = order[k];
+        var y = Math.max(14,Math.min(h-14,st[i].P.y+mode*27));
+        if (locked.every(function(q){return Math.hypot(pt.x-q.x,y-q.y)>25;})) { pt.y=y;break; }
+      }
+      locked.push(pt);
+      if (Math.abs(pt.y-st[i].P.y)>2) {
+        ctx.beginPath();ctx.moveTo(st[i].P.x,st[i].P.y);ctx.lineTo(pt.x,pt.y);
+        ctx.strokeStyle='#6b795f';ctx.lineWidth=1;ctx.stroke();
+      }
     });
-    st.forEach(function (o) {
-      var P = o.P, L = o.L, on = o.on, t = o.t;
-      var mid = L.pillAt ? { x: P.x + L.pillAt[0], y: P.y + L.pillAt[1] } : { x: B.x + (P.x - B.x) * L.pill, y: B.y + (P.y - B.y) * L.pill };
-      ctx.font = '800 11px Montserrat, sans-serif';
-      var lbl = dur(t.train);
-      var tw = ctx.measureText(lbl).width;
-      ctx.fillStyle = on ? '#1B5E20' : '#bdbab0'; roundRect(ctx, mid.x - tw / 2 - 5, mid.y - 9, tw + 10, 17, 8); ctx.fill();
-      ctx.fillStyle = on ? '#fff' : '#fbf8ee'; ctx.fillText(lbl, mid.x - tw / 2, mid.y + 4);
-      ctx.font = '800 12px Montserrat, sans-serif';
-      var nameW = ctx.measureText(t.name).width;
-      var lx = L.lx < 0 ? P.x + L.lx - nameW : P.x + L.lx, ly = P.y + L.ly;
-      if (lx + nameW > w - 4) lx = w - 4 - nameW;
-      if (lx < 4) lx = 4;
-      ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = '#f2eedd'; ctx.strokeText(t.name, lx, ly);
-      ctx.fillStyle = on ? '#123D18' : '#8a8f80'; ctx.fillText(t.name, lx, ly);
+    st.forEach(function (o,i) {
+      var P=pins[i],r=o.picked?13:11;
+      ctx.beginPath();ctx.arc(P.x,P.y,r,0,Math.PI*2);
+      ctx.fillStyle=o.on?'#FFE600':'#e5e5e0';ctx.fill();
+      ctx.strokeStyle=o.on?'#123D18':'#666e61';ctx.lineWidth=o.picked?3:1.5;ctx.stroke();
+      ctx.fillStyle='#123D18';ctx.font='800 12px Montserrat, sans-serif';ctx.textAlign='center';ctx.fillText(String(i+1),P.x,P.y+4);
+      hitAreas.push({x:P.x,y:P.y,items:o.t.items});
+      var btn=oldButtons.children[i];
+      if (!btn) {
+        btn=document.createElement('button');btn.type='button';
+        btn.addEventListener('click',function(){
+          var list=hitAreas[i].items,day=parseDay(el('day').value || '2026-12-05');
+          openPlan(list.filter(function(m){return isOpen(m,day);})[0]||list[0]);
+        });
+        oldButtons.appendChild(btn);
+      }
+      btn.className=o.on?'':'closed';
+      var status=o.t.items.length>1 ? o.openHere.length+' of '+o.t.items.length+' open' : o.on?'Open':'Closed';
+      var markup='<strong>'+(i+1)+'</strong><span>'+o.t.name+'<small>'+status+'</small></span><time datetime="PT'+o.t.train+'M">'+dur(o.t.train)+'</time>';
+      if (btn.innerHTML!==markup) btn.innerHTML=markup;
     });
+    ctx.textAlign='left';
     ctx.beginPath(); ctx.arc(B.x, B.y, 8, 0, Math.PI * 2); ctx.fillStyle = '#1B5E20'; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
-    ctx.font = '800 12px Montserrat, sans-serif'; ctx.fillStyle = '#1B5E20'; ctx.fillText('Berlin Hbf', B.x + 12, B.y - 8);
+    ctx.font = '800 12px Montserrat, sans-serif'; ctx.fillStyle = '#1B5E20'; ctx.fillText('Berlin Hbf', Math.max(4,Math.min(B.x + 12,w-ctx.measureText('Berlin Hbf').width-5)), Math.max(13,B.y-14));
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -356,21 +382,21 @@
     var c = el('line');
     var s = sizeCanvas(c, 0.3), ctx = s.ctx, w = s.w, h = s.h;
     ctx.clearRect(0, 0, w, h);
-    var t0 = 9, t1 = 24, pad = 8;
+    var t0 = 9, t1 = 24, pad = 19;
     function X(t) { return pad + (t - t0) / (t1 - t0) * (w - pad * 2); }
     ctx.font = '700 10px Montserrat, sans-serif'; ctx.fillStyle = '#8a8f80'; ctx.strokeStyle = '#ece6d2'; ctx.lineWidth = 1;
-    for (var t = 10; t <= 24; t += 2) { ctx.beginPath(); ctx.moveTo(X(t), 14); ctx.lineTo(X(t), h - 6); ctx.stroke(); ctx.fillText((t === 24 ? '00' : t) + ':00', X(t) - 14, 10); }
+    for (var t = 10; t <= 24; t += (w < 365 ? 4 : 2)) { ctx.beginPath(); ctx.moveTo(X(t), 14); ctx.lineTo(X(t), h - 6); ctx.stroke(); ctx.fillText((t === 24 ? '00' : t) + ':00', X(t) - 14, 10); }
     var yOpen = h * 0.3, yTrip = h * 0.62, bh = h * 0.2;
     ctx.fillStyle = open ? 'rgba(124,179,66,.25)' : 'rgba(170,170,160,.25)';
     roundRect(ctx, X(p.hrs[0]), yOpen, X(p.hrs[1]) - X(p.hrs[0]), bh, 6); ctx.fill();
-    ctx.fillStyle = '#1B5E20'; ctx.font = '700 10px Montserrat, sans-serif'; ctx.fillText(open ? 'Market open' : 'Market shut that day', X(p.hrs[0]) + 5, yOpen + bh * 0.68);
+    ctx.fillStyle = '#1B5E20'; ctx.font = '700 10px Montserrat, sans-serif'; ctx.fillText(open ? 'Market open' : 'Market shut that day', Math.min(X(p.hrs[0]) + 5, w - 134), yOpen + bh * 0.68);
     ctx.fillStyle = '#1B5E20'; roundRect(ctx, X(LEAVE), yTrip, X(p.arrive) - X(LEAVE), bh, 6); ctx.fill();
     var retStart = back - p.leg;
     roundRect(ctx, X(retStart), yTrip, X(back) - X(retStart), bh, 6); ctx.fill();
     if (open && p.stay > 0) { ctx.fillStyle = '#FFE600'; roundRect(ctx, X(p.start), yTrip, X(p.end) - X(p.start), bh, 6); ctx.fill(); ctx.strokeStyle = '#123D18'; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.fillStyle = '#123D18'; ctx.font = '700 10px Montserrat, sans-serif';
     ctx.fillText('train', X(LEAVE) + 3, yTrip + bh + 12);
-    ctx.fillText('back by ' + hm(back), Math.min(X(retStart), w - 70), yTrip + bh + 12);
+    ctx.fillText('back by ' + hm(back), Math.min(X(retStart), w - 82), yTrip + bh + 12);
   }
 
   el('day').addEventListener('change', render);

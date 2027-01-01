@@ -77,12 +77,32 @@
   @media (max-width:362px) {
     .cb-week {gap:2px}
   }
+  .cb-pick {padding:2px 0 0}
+  .cb-pick label {display:block}
+  #cbPick {width:100%; min-width:0; max-width:100%; padding:6px; border-radius:9px; border:1px solid #76936b; background:#fff; color:#123d18; font:600 16px/1.35 "Space Grotesk",sans-serif}
+  .cb-dot:focus-visible {outline:3px solid #123d18;outline-offset:3px}
+  .cb-bike-head {flex-wrap:wrap; align-items:center}
+  .cb-bike-head a {font-size:13px; min-height:44px; display:inline-flex; align-items:center; padding:5px 10px; border-radius:8px; text-decoration:none; background:#ffe600; color:#123d18}
+  .cb-bike-head a:visited,.cb-bike-head a:hover,.cb-bike-head a:focus-visible,.cb-bike-head a:active {color:#123d18}
+  .cb-sample {margin-top:9px; font-size:12px; color:#3e503a; line-height:1.55}
+  .cb-strip .R {background:repeating-linear-gradient(45deg,#eff4eb,#eff4eb 2px,#7b9277 2px,#7b9277 4px)}
+  .cb-dates,.cb-strip {grid-template-columns:repeat(15,minmax(0,1fr))}
+  .cb-bike details {font-size:13px;line-height:1.6}
+  .cb-bike summary {display:flex;align-items:center;color:#123d18;cursor:pointer;font-weight:650}
+  .cb-bike summary::before {content:'+';margin-right:7px}
+  .cb-bike details[open] summary::before {content:'−'}
+  .cb-bike ul {padding-left:17px}
+  .cb-bike li {margin-bottom:3px}
+  @media(max-width:335px){.cb-dates,.cb-strip{display:none}}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="cb-top">
   <h1 data-bw-heading>Berlin Free Cargo Bike Map</h1>
-  <p>Every free fLotte cargo bike in Berlin and the belt around it, placed at its real pickup point. Pick the day you want to collect it and what it has to carry, then tap a dot to see the hand-over hours and how booked each bike was in a sample fortnight from 22 September 2026.</p>
+  <p>Compare fLotte pickup points by day and bike features. This sample is from <strong>22 September 2026</strong>. Check the bike’s booking page for current hours and availability.</p>
 </div>
 
 <div class="cb-step">1. Which day do you want to collect it?</div>
@@ -92,6 +112,11 @@
 <div class="cb-jobs" id="cbJobs" role="group" aria-label="Bike features"></div>
 
 <div class="cb-count" id="cbCount" aria-live="polite"></div>
+
+<div class="cb-pick">
+  <label for="cbPick" class="cb-step">3. Choose a pickup point</label>
+  <select id="cbPick" aria-controls="cbStation"></select>
+</div>
 
 <div class="cb-map">
   <svg id="cbSvg" viewBox="0 0 720 600" role="group" aria-label="Map of Berlin with every fLotte cargo bike pickup point, lit when a matching bike can be collected on the chosen day"></svg>
@@ -103,10 +128,10 @@
   </div>
 </div>
 
-<div class="cb-station" id="cbStation"></div>
+<div class="cb-station" id="cbStation" aria-live="polite"></div>
 
 <div class="cb-charts">
-  <h3>How full a sample fortnight was</h3>
+  <h3>How often bikes were booked</h3>
   <p class="cb-sub" id="cbSnap"></p>
   <div class="cb-chart"><svg id="cbWd" viewBox="0 0 700 250" role="img" aria-label="Share of bookable bike days already booked, by weekday"></svg></div>
   <div class="cb-chart"><svg id="cbBz" viewBox="0 0 700 420" role="img" aria-label="Share of bookable bike days already booked, by district"></svg></div>
@@ -115,6 +140,7 @@
 <p class="cb-src" id="cbSrc"></p>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -133,6 +159,7 @@
   var countEl = document.getElementById('cbCount');
   var svg = document.getElementById('cbSvg');
   var stEl = document.getElementById('cbStation');
+  var picker = document.getElementById('cbPick');
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -174,7 +201,7 @@
       if (!inFrame(l)) return;
       var m = matches(l).length;
       var q = proj(l.lon, l.lat);
-      var g = '<g class="cb-dot" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(l.name) + ', ' + m + ' matching bike' + (m === 1 ? '' : 's') + '" style="cursor:pointer">' +
+      var g = '<g class="cb-dot" data-i="' + i + '" tabindex="' + (sel === i ? '0' : '-1') + '" role="button" aria-pressed="' + (sel === i) + '" aria-label="' + esc(l.name) + ', ' + m + ' matching bike' + (m === 1 ? '' : 's') + '" style="cursor:pointer">' +
         '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="17" fill="transparent"/>';
       if (m) {
         g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (4.6 + 1.6 * Math.min(m, 3)) + '" fill="#1B5E20" stroke="#fff" stroke-width="1.4"/>';
@@ -216,17 +243,18 @@
       l.bikes.forEach(function (b) { if (b.wd.indexOf(day) >= 0) all++; });
     });
     var anyJob = Object.keys(jobs).some(function (k) { return jobs[k]; });
-    var txt = '<strong>' + all + ' of ' + D.totals.active + '</strong> bikes can be collected on a ' + ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][day] + '.';
+    var txt = '<strong>' + all + ' of ' + D.totals.active + '</strong> bikes had pickup hours on a ' + ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][day] + '.';
     if (anyJob) txt += ' <strong>' + bikes + '</strong> of them have everything you ticked, at ' + sites + ' pickup point' + (sites === 1 ? '' : 's') + '.';
-    if (day >= 5) txt += ' Weekday-only stations still work: book Friday to Monday, and the closed weekend counts as one booking day.';
+    if (!bikes) txt += ' Turn off a feature or change the day to see other bikes.';
     countEl.innerHTML = txt;
   }
 
   function dateLabel(iso) { var p = iso.split('-'); return String(+p[2]); }
 
   function drawStation() {
+    picker.value = sel === null ? '' : String(sel);
     if (sel === null) {
-      stEl.innerHTML = '<h2>Tap a dot on the map</h2><p class="cb-empty">You will see the pickup point, its hand-over hours and every bike parked there, with a sample fortnight from 22 September 2026 as booked, free or closed. The booking page has the live calendar.</p>';
+      stEl.innerHTML = '<h2>No pickup points match</h2><p class="cb-empty">Choose another day or turn off a feature above.</p>';
       return;
     }
     var l = D.locations[sel];
@@ -234,14 +262,18 @@
       '<p class="cb-hours"><strong>Hand-over hours:</strong> ' + esc(l.hours || 'see the bike page') + '</p>';
     l.bikes.forEach(function (b) {
       var ok = fits(b);
+      var labels = [];
       html += '<div class="cb-bike"><div class="cb-bike-head"><b>' + esc(b.name) + (ok ? '' : ' <span style="font-weight:600;color:#60685c;font-size:11px">(not a match)</span>') + '</b>' +
-        '<a href="' + esc(b.link) + '" target="_blank" rel="noopener">Booking page</a></div><p>' + esc(b.desc) + '</p>' +
-        '<div class="cb-strip">' + b.days.split('').map(function (c, i) {
+        '<a href="' + esc(b.link) + '" target="_blank" rel="noopener" aria-label="Booking page for ' + esc(b.name) + '">Booking page</a></div><p>' + esc(b.desc) + '</p>' +
+        '<p class="cb-sample">22 Sep to 6 Oct 2026. Green was free, red was booked and grey was closed.</p>' +
+        '<div class="cb-strip" aria-hidden="true">' + b.days.split('').map(function (c, i) {
           var wd = (new Date(D.dates[i] + 'T12:00:00Z').getUTCDay() + 6) % 7;
           var t = { B: 'booked', F: 'free', C: 'closed', X: 'out of service', R: 'not open for booking yet' }[c] || c;
-          var cls = c === 'R' ? 'F' : c;
+          var cls = c;
+          labels.push('<li>' + dateLabel(D.dates[i]) + (D.dates[i].slice(5,7)==='09'?' Sep, ':' Oct, ') + t + '</li>');
           return '<span class="' + cls + (wd === day ? ' sel' : '') + '" title="' + D.dates[i] + ': ' + t + '">' + (c === 'B' ? '&times;' : '') + '</span>';
-        }).join('') + '</div><div class="cb-dates">' + D.dates.map(function (d) { return '<span>' + dateLabel(d) + '</span>'; }).join('') + '</div></div>';
+        }).join('') + '</div><div class="cb-dates">' + D.dates.map(function (d) { return '<span>' + dateLabel(d) + '</span>'; }).join('') + '</div>' +
+        '<details><summary>Sample dates and status</summary><ul>'+labels.join('')+'</ul></details></div>';
     });
     stEl.innerHTML = html;
   }
@@ -290,28 +322,58 @@
     sel = best;
   }
 
-  function render() { drawWeek(); drawJobs(); drawCount(); drawMap(); drawBelt(); drawStation(); }
+  // The text list includes the belt stations beyond the edges of the map.
+  function drawPicker() {
+    var available=[], others=[];
+    D.locations.forEach(function (l,i) {
+      var target=matches(l).length ? available : others;
+      target.push({index:i, name:l.area + ' · ' + l.name + (inFrame(l) ? '' : ' (outside map)')});
+    });
+    picker.replaceChildren();
+    if (sel === null) picker.add(new Option('No matches',''));
+    for (var pair of [[available,'Matching stations'],[others,'Other stations']]) {
+      if (!pair[0].length) continue;
+      var group=document.createElement('optgroup');
+      group.label=pair[1]+' ('+pair[0].length+')';
+      pair[0].sort(function (a,b) { return a.name.localeCompare(b.name,'de'); });
+      pair[0].forEach(function (r) { group.append(new Option(r.name,String(r.index))); });
+      picker.append(group);
+    }
+  }
+  picker.addEventListener('change',function () {
+    sel=picker.value===''?null:Number(picker.value);
+    drawMap(); drawStation();
+  });
+  function render() {
+    if (!weekEl.childElementCount) { drawWeek(); drawJobs(); }
+    else {
+      weekEl.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed',String(Number(button.dataset.d)===day)); });
+      jobsEl.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed',String(!!jobs[button.dataset.j])); });
+    }
+    drawCount(); drawMap(); drawBelt(); drawPicker(); drawStation();
+  }
 
   weekEl.addEventListener('click', function (e) {
     var b = e.target.closest('.cb-day'); if (!b) return;
     day = +b.getAttribute('data-d');
-    if (sel !== null && !matches(D.locations[sel]).length) pickDefault();
+    if (sel === null || !matches(D.locations[sel]).length) pickDefault();
     render();
   });
   jobsEl.addEventListener('click', function (e) {
     var b = e.target.closest('.cb-job'); if (!b) return;
     var id = b.getAttribute('data-j'); jobs[id] = !jobs[id];
-    if (sel !== null && !matches(D.locations[sel]).length) pickDefault();
+    if (sel === null || !matches(D.locations[sel]).length) pickDefault();
     render();
   });
   function choose(e) {
     var g = e.target.closest('.cb-dot'); if (!g) return;
     sel = +g.getAttribute('data-i'); drawMap(); drawStation();
+    if (e.type==='keydown') svg.querySelector('[data-i="'+sel+'"]').focus({preventScroll:true});
   }
   svg.addEventListener('click', choose);
   svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
 
-  fetch('data.json', { cache: 'default' }).then(function (r) { return r.json(); }).then(function (data) {
+  window.bwReadToolData('data.json', { cache: 'default' }).then(function (data) {
     D = data; setup(); pickDefault(); render(); drawCharts();
     var rt = null;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawCharts, 120); });

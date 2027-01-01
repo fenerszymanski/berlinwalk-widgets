@@ -54,8 +54,9 @@
     #tl { height: 270px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#stage .ar-q">
 <div class="ar">
   <div class="ar-head">
     <span class="ar-kick">Altbau Age Reader</span>
@@ -65,7 +66,7 @@
   <div class="ar-rail" id="rail"></div>
   <div class="ar-box" id="stage"></div>
   <div class="ar-viz">
-    <canvas id="tl" aria-label="Timeline of your clues from 1850 to 2000, with the years they share highlighted" role="img"></canvas>
+    <canvas id="tl" aria-label="Timeline of your clues from 1850 to 2000, with the years they share highlighted" role="img" data-bw-zoom="8"></canvas>
     <div class="ar-key">
       <span><i style="background:#7CB342"></i>Years a clue points to</span>
       <span><i style="background:#FFE600;border:1px solid #c9b400"></i>Years all clues share</span>
@@ -165,11 +166,11 @@
   }
 
   function draw() {
-    var dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w) return;
     canvas.width = w * dpr; canvas.height = h * dpr;
     var g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    var narrow = w < 480, padL = narrow ? 70 : 104, padR = 10, top = 10, bandH = 26, axisY = h - 22;
+    var narrow = w < 480, padL = narrow ? 70 : 104, padR = 17, top = 10, bandH = 26, axisY = h - 22;
     var x = function (yr) { return padL + (yr - FROM) / (TO - FROM) * (w - padL - padR); };
     var list = chosen(), win = window_(list);
     var rowH = Math.min(34, (axisY - bandH - 18 - top) / 4);
@@ -178,7 +179,7 @@
     for (var yr = FROM; yr <= TO; yr += 10) {
       g.strokeStyle = yr % 50 === 0 ? '#c3cdbb' : '#e6ece1'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(x(yr) + .5, top); g.lineTo(x(yr) + .5, axisY); g.stroke();
-      if (yr % (narrow ? 50 : 25) === 0) { g.fillStyle = '#5b6352'; g.fillText(String(yr), x(yr), h - 8); }
+      if ((yr - FROM) % (w < 192 ? 75 : narrow ? 50 : 25) === 0) { g.fillStyle = '#5b6352'; g.fillText(String(yr), x(yr), h - 8); }
     }
     // shared window
     if (win && win.ok) {
@@ -190,7 +191,7 @@
     STOPS.forEach(function (s, i) {
       var y = top + i * rowH, o = optOf(s), mid = y + rowH / 2;
       g.fillStyle = '#22201c'; g.font = '700 11px Montserrat, sans-serif'; g.fillText(s.label, 4, mid);
-      if (!o) { g.fillStyle = '#9aa391'; g.font = '11px Montserrat, sans-serif'; g.fillText('no clue yet', padL + 6, mid); return; }
+      if (!o) { g.fillStyle = '#58614f'; g.font = '11px Montserrat, sans-serif'; g.fillText('no clue yet', padL + 6, mid); return; }
       var x0 = x(o.r[0]), x1 = x(o.r[1] + 1);
       g.fillStyle = o.soft ? '#d9e1d2' : '#7CB342'; roundRect(g, x0, y + 5, Math.max(4, x1 - x0), rowH - 10, 5); g.fill();
       if (o.stripped) { g.strokeStyle = '#1B5E20'; g.setLineDash([4, 3]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(1950), mid); g.lineTo(x(1970), mid); g.stroke(); g.setLineDash([]); }

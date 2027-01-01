@@ -28,14 +28,14 @@
   .tw-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
 
   .tw-plot { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 10px 10px; }
-  .tw-plot h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
+  .tw-plot h3 { font-size: 0.75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
   .tw-canvas-wrap { position: relative; touch-action: pan-y; }
   canvas { display: block; width: 100%; height: auto; cursor: ew-resize; border-radius: 4px; }
   .tw-scrub { width: 100%; margin: 9px 0 0; display: block; accent-color: var(--green); }
   .tw-scrub:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
   .tw-date { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 7px; flex-wrap: wrap; }
   .tw-date .d { font-size: 1.02rem; font-weight: 800; color: var(--deep); }
-  .tw-date .h { font-size: .66rem; color: var(--muted); line-height: 1.5; }
+  .tw-date .h { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
   .tw-key { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 9px; font-size: .75rem; color: var(--muted); }
   .tw-key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid rgba(0,0,0,.08); }
 
@@ -51,6 +51,7 @@
   .tw-foot a { color: var(--green); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="tw">
@@ -62,7 +63,7 @@
   <div class="tw-plot">
     <h3>Thirty Berlin winters, day by day</h3>
     <div class="tw-canvas-wrap">
-      <canvas id="tw-canvas" width="740" height="268" role="img" aria-label="Heat map of thirty Berlin winters showing ground frost, air frost and ice days for every day from 1 September to 30 April"></canvas>
+      <canvas id="tw-canvas" width="740" height="268" role="img" aria-label="Heat map of thirty Berlin winters showing ground frost, air frost and ice days for every day from 1 September to 30 April" data-bw-zoom="8"></canvas>
     </div>
     <label class="sr" for="tw-scrub">Planned swap date</label>
     <input class="tw-scrub" id="tw-scrub" type="range" min="0" max="241" step="1" value="45">
@@ -190,7 +191,7 @@
   function layout() {
     var wrap = canvas.parentNode;
     var cssW = Math.max(240, Math.round(wrap.getBoundingClientRect().width));
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), 2);
     W = cssW;
     H = cssW < 420 ? 244 : 268;
     PAD_L = cssW < 420 ? 42 : 52;

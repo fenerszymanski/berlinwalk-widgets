@@ -118,7 +118,7 @@
 
     .bw-main {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(242px, 31%) minmax(0, 1fr);
       min-height: 690px;
     }
 
@@ -338,6 +338,8 @@
 
     .bw-word {
       display: flex;
+      flex-wrap: wrap;
+      overflow-wrap: anywhere;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -348,6 +350,7 @@
     }
 
     .bw-category {
+      max-width: 100%;
       flex: 0 0 auto;
       padding: 4px 7px;
       border-radius: 999px;

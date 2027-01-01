@@ -55,6 +55,7 @@
   .rk-foot { margin-top: 11px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
   .rk-foot a { color: var(--green); }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="rk">
@@ -95,7 +96,7 @@
   </div>
 
   <div class="rk-plot">
-    <canvas id="rk-canvas" width="760" height="220" role="img" aria-label="Month by month band of what the flat owes against estimated charges"></canvas>
+    <canvas id="rk-canvas" width="760" height="220" role="img" aria-label="Month by month band of what the flat owes against estimated charges" data-bw-zoom="10"></canvas>
     <div class="rk-key">
       <span><i style="background:#1B5E20"></i>What the flat owes</span>
       <span><i style="background:#FFE600;border:1px solid rgba(27,94,32,.35)"></i>Possible extra charges</span>
@@ -218,11 +219,13 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = '#5a665b';
     var everyN = s.n <= 14 ? 1 : (s.n <= 30 ? 3 : (s.n <= 60 ? 6 : 12));
+    var room = Math.ceil(46 / Math.max(bw, .1));
+    everyN = Math.max(everyN, room);
     for (var j = 0; j < s.n; j += everyN) {
       var d2 = new Date(s.first.getFullYear(), s.first.getMonth() + j, 1);
       var lx = padL + j * bw + bw / 2;
-      if (lx > padL + 8 && lx < w - padR - 8) {
-        ctx.fillText(MONTHS[d2.getMonth()] + ' ' + String(d2.getFullYear()).slice(2), lx, h - 14);
+      if (j === 0 || lx <= w - 24 && lx >= padL + 10) {
+        ctx.fillText(MONTHS[d2.getMonth()] + ' ' + String(d2.getFullYear()).slice(2), Math.max(padL+12, lx), h - 14);
       }
     }
     ctx.textAlign = 'left';
@@ -282,7 +285,7 @@
 
   function fit() {
     var r = cv.getBoundingClientRect();
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     cv.width = Math.max(320, Math.round(r.width * dpr));
     cv.height = Math.round(220 * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

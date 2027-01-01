@@ -61,6 +61,9 @@
     .bh-nav { margin-left: 0; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bh">
@@ -119,6 +122,7 @@
   </section>
   <div class="bh-foot" id="foot"></div>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -373,7 +377,7 @@
     });
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     var today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
     state.i = Math.max(0, Math.min(MAX_IDX, Math.round((today - START) / DAY_MS)));

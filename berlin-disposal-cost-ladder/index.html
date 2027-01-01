@@ -85,6 +85,9 @@
     .dl-routes li .price { float: none; display: block; margin: 4px 0 0; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dl">
@@ -114,7 +117,7 @@
     <div class="grid">
       <div class="cell"><span class="n" id="dl-total">€0</span><span class="k">cheapest lawful total</span></div>
       <div class="cell"><span class="n" id="dl-route">nothing yet</span><span class="k">how you would do it</span></div>
-      <div class="cell"><span class="n bad" id="dl-fine">—</span><span class="k">fine if you leave it out</span></div>
+      <div class="cell"><span class="n bad" id="dl-fine"></span><span class="k">fine if you leave it out</span></div>
     </div>
     <p class="say" id="dl-say"></p>
   </div>
@@ -129,6 +132,7 @@
   <p class="dl-foot" id="dl-foot"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -344,7 +348,7 @@
 
       var f = fineFor(tot);
       document.getElementById('dl-fine').textContent = picked.length
-        ? euro(f.lo) + ' to ' + euro(f.hi) : '—';
+        ? euro(f.lo) + ' to ' + euro(f.hi) : 'Select items';
 
       var say;
       if (!picked.length) {
@@ -405,8 +409,7 @@
     render();
   }
 
-  fetch('data.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'no-store' })
     .then(boot)
     .catch(function () {
       document.getElementById('dl-empty').textContent =

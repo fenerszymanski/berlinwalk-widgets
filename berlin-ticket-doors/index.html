@@ -87,7 +87,7 @@
   }
 </style>
 </head>
-<body>
+<body data-bw-focus-next="#chips button, #doors .stub">
 <div class="wrap">
 
   <div class="head">
@@ -163,9 +163,13 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
+      b.dataset.sight = s.id;
       b.setAttribute('aria-label', 'Add ' + s.name + ' to the board');
       b.innerHTML = '<span class="plus" aria-hidden="true">+</span>' + s.name;
-      b.addEventListener('click', function(){ add(s.id); });
+      b.addEventListener('click', function(e){
+        add(s.id);
+        if (!e.detail) doorsEl.querySelector('[data-sight="' + s.id + '"]')?.focus({preventScroll:true});
+      });
       chipsEl.appendChild(b);
     });
     chipsEl.hidden = shown === 0;
@@ -207,6 +211,7 @@
         var stub = document.createElement('button');
         stub.type = 'button';
         stub.className = 'stub';
+        stub.dataset.sight = s.id;
         stub.setAttribute('aria-label', 'Remove ' + s.name + ' from the board');
 
         var top = document.createElement('div');
@@ -237,7 +242,10 @@
         rm.textContent = 'tap to remove';
         stub.appendChild(rm);
 
-        stub.addEventListener('click', function(){ remove(s.id); });
+        stub.addEventListener('click', function(e){
+          remove(s.id);
+          if (!e.detail) chipsEl.querySelector('[data-sight="' + s.id + '"]')?.focus({preventScroll:true});
+        });
         col.appendChild(stub);
       });
 

@@ -30,7 +30,7 @@
   #ws-map { display: block; width: 100%; cursor: pointer; border-radius: 10px; }
   #ws-chart { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: pan-y; }
   #ws-chart:focus { outline: 2px solid #FFE600; outline-offset: 2px; border-radius: 8px; }
-  .ws-scale { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: #475044; margin: 6px 4px 0; }
+  .ws-scale { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #475044; margin: 6px 4px 0; }
   .ws-scale i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(0,0,0,.15); }
   .ws-nudge { display: flex; gap: 6px; align-items: center; margin: 6px 4px 0; flex-wrap: wrap; }
   .ws-nudge button { font-size: 13px; padding: 5px 10px; }
@@ -50,6 +50,9 @@
     .ws-rank { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="ws-head">
@@ -66,7 +69,7 @@
 <div class="ws-grid">
   <div class="ws-card">
     <h2 id="ws-map-title">Every gauge on the day</h2>
-    <canvas id="ws-map" width="600" height="500" aria-label="Map of Berlin with lake gauges coloured by water temperature"></canvas>
+    <canvas id="ws-map" width="600" height="500" aria-label="Map of Berlin with lake gauges coloured by water temperature" data-bw-zoom="10"></canvas>
     <div class="ws-scale" id="ws-scale"></div>
   </div>
   <div class="ws-card">
@@ -102,6 +105,7 @@
 <p class="ws-foot" id="ws-foot">Daily mean water temperature from the Berlin Wasserportal gauges (Land Berlin), downloaded 29 Sep 2026. Map outlines: Geoportal Berlin. A gauge sits at one fixed point and depth, so the water at your entry spot can be a degree or two off, and the surface of a still lake is often colder on a frosty morning.</p>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -220,7 +224,7 @@
   function proj(x, y) { return [OFF[0] + (x - BOUNDS.minX) * SCALE, OFF[1] + (BOUNDS.maxY - y) * SCALE]; }
   function drawMap() {
     var cv = document.getElementById('ws-map');
-    var cssW = cv.clientWidth || 300, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = cv.clientWidth || 300, dpr = Math.min(Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), 2);
     var w = BOUNDS.maxX - BOUNDS.minX, h = BOUNDS.maxY - BOUNDS.minY;
     var cssH = Math.round(cssW * (h / w) + 8);
     cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); cv.style.height = cssH + 'px';
@@ -336,7 +340,7 @@
   }
 
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d; computeBounds(); buildControls(); render();
   });
 })();

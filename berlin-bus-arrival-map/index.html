@@ -115,6 +115,9 @@
     .bam-head h2 { font-size: 18px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bam-wrap">
@@ -138,6 +141,7 @@
   <div class="bam-fallback" id="bam-fallback"></div>
   <p class="bam-foot" id="bam-foot"></p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -226,10 +230,7 @@
     sel.addEventListener('change', function () { render(sel.value); });
     render(DATA.areas[0].id);
   }
-  Promise.all([
-    fetch('data.json').then(function (r) { return r.json(); }),
-    fetch('city-shape.json').then(function (r) { return r.json(); })
-  ]).then(function (loaded) { boot(loaded[0], loaded[1]); });
+  window.bwReadToolData(['data.json', 'city-shape.json']).then(function (loaded) { boot(loaded[0], loaded[1]); });
 })();
 </script>
 <script src="../js/brand.js"></script>

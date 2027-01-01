@@ -24,7 +24,7 @@
   .pb-time { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; }
   .pb-clock { font-size: 26px; font-weight: 800; color: #1B5E20; font-variant-numeric: tabular-nums; min-width: 82px; }
   .pb-range { width: 100%; accent-color: #1B5E20; height: 30px; }
-  .pb-ticks { grid-column: 2; display: flex; justify-content: space-between; font-size: 10px; color: #66685b; margin-top: -4px; }
+  .pb-ticks { grid-column: 2; display: flex; justify-content: space-between; font-size: 12px; color: #66685b; margin-top: -4px; }
   .pb-fam { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .pb-step { background: #fff; border: 1px solid #e3dcbc; border-radius: 12px; padding: 7px 4px 6px; text-align: center; }
   .pb-step span { display: block; font-size: 12px; font-weight: 700; color: #5b5f4f; line-height: 1.2; min-height: 26px; }
@@ -60,7 +60,14 @@
     .pb-fam {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
     .pb-step .ctl button {width:44px;min-height:44px;flex-shrink:0}
   }
+  @media(max-width:420px) {
+    .pb-time {grid-template-columns: minmax(0, 1fr); gap: 6px}
+    .pb-range {margin:0}
+    .pb-ticks {grid-column:1; font-size:12px}
+  }
+  @media(max-width:270px) { .pb-ticks span:nth-child(even) {display:none} }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="pb" id="pb">
@@ -77,7 +84,7 @@
       <span class="pb-daytag" id="pb-daytag"></span>
     </div>
     <div class="pb-time">
-      <label class="pb-lab" for="pb-arrive" style="grid-column:1 / 3">You arrive at</label>
+      <label class="pb-lab" for="pb-arrive" style="grid-column:1 / -1">You arrive at</label>
       <output class="pb-clock" id="pb-clock" for="pb-arrive">15:00</output>
       <input class="pb-range" type="range" id="pb-arrive" min="600" max="1110" step="15" value="900" aria-label="Arrival time">
       <div class="pb-ticks"><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:30</span></div>
@@ -239,7 +246,7 @@
   function buildFamily() {
     var box = document.getElementById('pb-fam');
     box.innerHTML = FAM_LABELS.map(function (r) {
-      return '<div class="pb-step"><span>' + r[1] + '</span><div class="ctl">' +
+      return '<div class="pb-step"><span>' + r[1] + '</span><div class="ctl" data-bw-focus-next="b">' +
         '<button type="button" data-k="' + r[0] + '" data-d="-1" aria-label="Fewer: ' + r[1] + '">−</button>' +
         '<b id="pb-n-' + r[0] + '">' + fam[r[0]] + '</b>' +
         '<button type="button" data-k="' + r[0] + '" data-d="1" aria-label="More: ' + r[1] + '">+</button></div></div>';

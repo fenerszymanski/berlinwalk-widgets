@@ -47,7 +47,7 @@
   .lvls { list-style: none; display: grid; gap: 4px; margin-top: 12px; }
   .lvl { width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.35; padding: 8px 10px; border-radius: 9px; border: 1px solid #dde3da; background: #fff; color: #1f2a2e; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; }
   .lvl[aria-current=true] { border-color: #1B5E20; background: #eef6e6; font-weight: 700; }
-  .lvl span:last-child { font-size: 11px; color: #5a665c; white-space: nowrap; }
+  .lvl span:last-child { font-size: 12px; color: #5a665c; white-space: nowrap; }
   .lvl .tag39 { font-size: 12px; font-weight: 800; background: #FFE600; color: #123D18; border-radius: 3px; padding: 1px 5px; margin-left: 4px; }
   .map-wrap { margin-top: 12px; }
   .map-svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #eef3e8; }
@@ -60,6 +60,7 @@
     .vc-head h1 { font-size: 19px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="vc">
@@ -75,7 +76,7 @@
         <label><input type="radio" name="era" value="1873"> 1873, Königsplatz</label>
         <label><input type="radio" name="era" value="1939" checked> Since 1939, Großer Stern</label>
       </fieldset>
-      <svg class="col-svg" id="col" viewBox="0 0 220 460" role="img" aria-label="Elevation of the Victory Column with the current level marked"></svg>
+      <svg class="col-svg" id="col" viewBox="0 0 249 460" role="img" aria-label="Elevation of the Victory Column with the current level marked"></svg>
       <div class="climb"><button type="button" class="down" id="down">Down one level</button><button type="button" id="up">Up one level</button></div>
       <div class="hread"><span id="stepinfo">Level 1 of 9</span><output id="hout">0 to 7.5 m</output></div>
       <p class="note">Totals from the Bundestag research service and the Mitte memorial plaque: 60.5 m in 1873, 66.9 m since 1939, Victoria 8.3 m. Heights of the levels in between are approximate.</p>
@@ -179,7 +180,7 @@
       }
       if (l.is39) {
         for (var j = 0; j < 3; j++) el('path', { d: 'M' + (x + 2) + ' ' + (y(l.to) + 8 + j * 9) + ' q' + (w / 4) + ' 6 ' + (w / 2 - 2) + ' 0 q' + (w / 4) + ' 6 ' + (w / 2 - 2) + ' 0', fill: 'none', stroke: '#C99A1E', 'stroke-width': 2 });
-        el('rect', { x: 130 + w / 2 + 16, y: (y(l.to) + y(l.from)) / 2 - 10, width: 70, height: 18, rx: 3, fill: '#FFE600' }); var tl = el('text', { x: 130 + w / 2 + 51, y: (y(l.to) + y(l.from)) / 2 + 3.5, 'font-size': 11, 'font-weight': 800, fill: '#123D18', 'text-anchor': 'middle' }); tl.textContent = '+6.5 m, 1939';
+        el('rect', { x: 130 + w / 2 + 16, y: (y(l.to) + y(l.from)) / 2 - 10, width: 79, height: 18, rx: 3, fill: '#FFE600' }); var tl = el('text', { x: 130 + w / 2 + 55.5, y: (y(l.to) + y(l.from)) / 2 + 3.5, 'font-size': 11, 'font-weight': 800, fill: '#123D18', 'text-anchor': 'middle' }); tl.textContent = '+6.5 m, 1939';
       }
     });
     // marker

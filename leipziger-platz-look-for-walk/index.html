@@ -8,7 +8,7 @@
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -61,6 +61,8 @@
     .times button { flex: 1 1 0; padding: 9px 8px; }
   }
 </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div class="lp">
@@ -84,7 +86,7 @@
   </div>
   <p class="foot">Positions are approximate and taken from OpenStreetMap; the Wall line follows the Berlin monument authority's description of the inner wall across the square. The Mall of Berlin is closed on most Sundays, so the Wertheim stop is a look from outside then. Checked 22 November 2026.</p>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script>
 (function () {
   var OCTAGON = [[52.50940,13.37745],[52.50990,13.37738],[52.51023,13.37786],[52.51023,13.37902],[52.50997,13.37943],[52.50935,13.37951],[52.50904,13.37907],[52.50898,13.37803]];
@@ -126,7 +128,9 @@
   ];
 
   var map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([52.5098, 13.3790], 17);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  map.options.bwBrowse = true;
+  (window.bwToolMaps = window.bwToolMaps || []).push(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   L.polygon(OCTAGON, { color: '#1B5E20', weight: 3, fillColor: '#C5E1A5', fillOpacity: .28 }).addTo(map);
   L.polyline(WALL, { color: '#E63946', weight: 3, dashArray: '8 6' }).addTo(map);
   var layer = L.layerGroup().addTo(map);
@@ -155,7 +159,9 @@
     STOPS.forEach(function (s) {
       var idx = ids.indexOf(s.id);
       var html = idx >= 0 ? '<div class="pin">' + (idx + 1) + '</div>' : '<div class="pin skip">·</div>';
-      L.marker(s.ll, { icon: L.divIcon({ className: '', html: html, iconSize: [28, 28], iconAnchor: [14, 14] }), title: s.name, keyboard: false }).addTo(layer);
+      L.marker(s.ll, { bwPlace: true, icon: L.divIcon({ className: '', html: html, iconSize: [28, 28], iconAnchor: [14, 14] }), title: s.name, keyboard: true })
+        .bindPopup('<strong>' + s.name + '</strong><br>' + (idx >= 0 ? 'Stop ' + (idx + 1) + '. ' : 'Outside the ' + minutes + ' minute walk. ') + s.look)
+        .addTo(layer);
     });
     var left = STOPS.filter(function (s) { return ids.indexOf(s.id) < 0; });
     var out = '<div class="verdict"><b>' + minutes + ' minutes, ' + res.chosen.length + ' stops.</b> About ' + res.used + ' minutes of walking and looking, starting from the S-Bahn and U2 exits at Potsdamer Platz. ' +

@@ -58,7 +58,11 @@
     .mpp-date{flex:1 1 100%}
     .mpp-maplabel{font-size:14px}
   }
+  html[data-bw-ui] body button.mpp-drop {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="mpp-wrap">
@@ -98,6 +102,7 @@
 </div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function(){
   var DATA=null, ZONES=[], MOVE=null;
@@ -255,7 +260,7 @@
     if(window.__bwRequestEmbedResize) window.__bwRequestEmbedResize();
   }
 
-  fetch('data.json').then(function(r){return r.json();}).then(function(j){
+  window.bwReadToolData('data.json').then(function(j){
     DATA=j;
     drawMap();
     var di=document.getElementById('mppDate');

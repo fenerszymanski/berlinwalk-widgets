@@ -40,7 +40,7 @@
   .qh-row i { font-style: normal; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #123D18; color: #FFE600; font-weight: 800; font-size: 12px; align-items: center; justify-content: center; }
   .qh-row b { color: #123D18; display: block; }
   .qh-row em { font-style: normal; font-weight: 800; color: #1B5E20; white-space: nowrap; }
-  .qh-row[aria-pressed="false"] { opacity: .45; }
+  .qh-row[aria-pressed="false"] { background:#f5f7f2; border-style:dashed; }
   .qh-row[aria-pressed="false"] i { background: #fff; color: #9aa590; border: 2px solid #b8c2ae; }
   .qh-row[aria-pressed="false"] em { color: #9aa590; }
   .qh-warn { margin-top: 8px; display: grid; gap: 6px; }
@@ -69,7 +69,9 @@
     .qh-body { grid-template-columns: 1fr; }
     .qh-head h1 { font-size: 17px; }
   }
+  .qh-row[aria-pressed="false"] em {color:#445b3f}
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="qh">

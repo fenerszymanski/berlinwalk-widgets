@@ -20,7 +20,7 @@
   .ol-top p { margin: 4px 0 0; font-size: .76rem; color: var(--muted); line-height: 1.5; flex-basis: 100%; }
 
   .ol-station { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
-  .ol-station label { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .ol-station label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
   .ol-station input { width: 100%; font: inherit; font-size: .9rem; padding: 10px 12px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--ink); }
   .ol-station input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
   .ol-station button { font: inherit; font-size: .8rem; font-weight: 700; padding: 11px 16px; border-radius: 999px; border: 0; background: var(--yellow); color: var(--deep); cursor: pointer; }
@@ -88,6 +88,9 @@
     .ol-map text.ringl { font-size: 22px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="ol" id="app">
@@ -135,10 +138,10 @@
   <p class="ol-src">Tool visual credits: forest areas from Berliner Forsten, Hundeauslauf im Wald; fenced runs and ban zones from the Berlin Geoportal Hundefreilauf dataset (Datenlizenz Deutschland Zero 2.0, four districts); runs in the other districts, forest outlines and station positions © OpenStreetMap contributors (ODbL); district borders from the Berlin Geoportal ALKIS.</p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (async function () {
-  const res = await fetch('data.json');
-  const D = await res.json();
+  const D = await window.bwReadToolData('data.json');
   const svg = document.getElementById('map');
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; };

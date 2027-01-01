@@ -116,6 +116,8 @@
     .sc-chip { font-size: .75rem; padding: 6px 9px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="sc">
@@ -148,6 +150,7 @@
   <p class="sc-src" id="src"></p>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -440,7 +443,7 @@
     if (ev.target.id === 'hideNear') { state.showNear = false; renderAll(); }
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (j) {
+  window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
     document.getElementById('src').innerHTML =
       'Catchment boundaries and school addresses: Geoportal Berlin, WFS <em>schulen</em> and <em>schulen_esb</em>, Senatsverwaltung f&uuml;r Bildung, Jugend und Familie, school year 2026/27, Datenlizenz Deutschland Zero 2.0. Boundaries simplified to about 20 m for drawing. Read on ' +

@@ -17,7 +17,7 @@
 * { box-sizing: border-box; }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   background: var(--batm-cream);
   color: var(--batm-ink);
 }
@@ -82,13 +82,13 @@ input:focus-visible,
 .batm-hero-rail span { padding: 13px 16px; border-left: 1px solid rgba(255, 255, 255, .17); }
 .batm-hero-rail span:first-child { border-left: 0; }
 .batm-hero-rail strong { display: block; color: var(--batm-yellow); font-size: 12px; }
-.batm-hero-rail small { display: block; margin-top: 3px; color: #D9E7D4; font-size: 10px; line-height: 1.35; }
+.batm-hero-rail small { display: block; margin-top: 3px; color: #D9E7D4; font-size: 12px; line-height: 1.35; }
 
 .batm-kicker,
 .batm-eyebrow {
   margin: 0 0 9px;
   color: var(--batm-green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.7px;
   line-height: 1.25;
@@ -227,7 +227,7 @@ input:focus-visible,
 .batm-accuracy-note,
 .batm-source-note {
   color: var(--batm-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -307,7 +307,7 @@ input:focus-visible,
 
 .batm-privacy-note p {
   margin-bottom: 0;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -342,7 +342,7 @@ input:focus-visible,
   padding: 10px 13px;
   background: #fff;
   color: var(--batm-green-dark);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.4px;
 }
@@ -407,7 +407,7 @@ input:focus-visible,
   border: 1px solid rgba(27, 94, 32, 0.2);
   background: rgba(250, 250, 245, 0.94);
   color: var(--batm-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -420,7 +420,7 @@ input:focus-visible,
   flex-wrap: wrap;
   gap: 8px 18px;
   color: var(--batm-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 

@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-day-trips">
@@ -125,7 +127,7 @@
       color: var(--bw-green);
       background: var(--bw-yellow);
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.5px;
       padding: 5px 9px;
@@ -405,10 +407,10 @@
   #bw-day-trips .bw-filter.time.active {background:#ffe600; color:#123d18}
 </style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
-    <div class="bw-head">
+    <div class="bw-head" data-bw-repeat>
       <span class="bw-head-icon" aria-hidden="true">🚆</span>
       <span class="bw-kicker">Berlin Day Trip Finder</span>
     </div>
@@ -457,7 +459,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-day-trips');
@@ -644,6 +646,8 @@
           tap: true
         });
 
+        map.options.bwBrowse = true;
+        (window.bwToolMaps = window.bwToolMaps || []).push(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
           maxZoom: 18
@@ -662,7 +666,7 @@
         markerLayer.clearLayers();
         lineLayer.clearLayers();
 
-        L.marker([berlin.lat, berlin.lng], {
+        L.marker([berlin.lat, berlin.lng], { bwPlace: true, title: berlin.name,
           icon: createMarkerIcon(berlin, true)
         }).bindPopup(popupHtml(berlin), {
           closeButton: true,
@@ -683,7 +687,7 @@
             dashArray: '4 6'
           }).addTo(lineLayer);
 
-          L.marker(point, {
+          L.marker(point, { bwPlace: true, title: trip.num + '. ' + trip.name,
             icon: createMarkerIcon(trip, false)
           }).bindPopup(popupHtml(trip), {
             closeButton: true,

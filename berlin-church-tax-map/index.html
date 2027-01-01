@@ -64,6 +64,9 @@
     .ct-card dl { grid-template-columns: 66px 1fr; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
   <div class="ct-head">
@@ -97,6 +100,7 @@
   <div class="ct-src" id="ctSrc"></div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var D = null, picked = null, later = 5, MONTHS = [];
@@ -153,7 +157,7 @@
         d: d, fill: COL[a.c], 'fill-opacity': '.86', class: 'ct-area', tabindex: '0',
         role: 'button', 'data-i': String(i)
       }, g);
-      el('title', {}, path).textContent = a.n + ' – ' + courtById(a.c).name;
+      el('title', {}, path).textContent = a.n + ', ' + courtById(a.c).name;
     });
     var pins = el('g', { class: 'ct-pin' }, mapEl);
     D.courts.forEach(function (c) {
@@ -256,10 +260,12 @@
       t.textContent = mo.short;
     });
 
-    var l1 = el('text', { x: X0, y: 282, 'font-size': '14', fill: '#1B5E20', 'font-weight': '700' }, chartEl);
-    l1.textContent = '– –  you go this month';
-    var l2 = el('text', { x: X0 + 286, y: 282, 'font-size': '14', fill: '#C1440E', 'font-weight': '700' }, chartEl);
-    l2.textContent = '—  you wait until ' + MONTHS[later].label;
+    el('line', {x1:X0,x2:X0+23,y1:277,y2:277,stroke:'#1B5E20','stroke-width':3,'stroke-dasharray':'7 5'}, chartEl);
+    el('line', {x1:X0+286,x2:X0+309,y1:277,y2:277,stroke:'#C1440E','stroke-width':3}, chartEl);
+    var l1 = el('text', { x: X0 + 29, y: 282, 'font-size': '14', fill: '#1B5E20', 'font-weight': '700' }, chartEl);
+    l1.textContent = 'Go this month';
+    var l2 = el('text', { x: X0 + 315, y: 282, 'font-size': '14', fill: '#C1440E', 'font-weight': '700' }, chartEl);
+    l2.textContent = 'Wait until ' + MONTHS[later].label;
 
     var cost = lateLine[n - 1] - nowLine[n - 1];
     document.getElementById('ctVerdict').innerHTML = m === 0
@@ -312,7 +318,7 @@
   });
   document.getElementById('ctMonthly').addEventListener('input', drawChart);
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     D = json;
     MONTHS = buildMonths();
     document.getElementById('ctMonthly').value = String(D.defaultMonthly);

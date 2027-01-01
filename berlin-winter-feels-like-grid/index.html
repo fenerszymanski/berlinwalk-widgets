@@ -57,8 +57,11 @@
     .fg-steps { padding-left: 8px; padding-right: 8px; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#panel h2">
 <div class="fg">
   <div class="fg-head">
     <div class="fg-kick">Berlin winter, hour by hour</div>
@@ -79,6 +82,7 @@
   <p class="fg-src" id="src"></p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA, wk = 0, hr = 12, dur = 2.5, act = 'walk', currentStep = 0;
@@ -236,7 +240,7 @@
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (DATA) render(); }, 120); });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     var now = new Date(), start = new Date(now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1, 10, 1);
     var w = Math.floor((now - start) / 6048e5);

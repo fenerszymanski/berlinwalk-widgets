@@ -64,7 +64,6 @@
 
   .tile{width:52px;height:52px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--enamel);color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--enamel);flex:none}
   .tile .num{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700;line-height:1}
-  .tile .st{font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px;opacity:.85;text-align:center;line-height:1.1;padding:0 2px}
   .site.out .tile{background:#9aa694;box-shadow:0 0 0 1.5px #9aa694}
 
   .nm{margin:0;font-size:14.5px;font-weight:700;line-height:1.25}
@@ -331,7 +330,7 @@
         var el = document.createElement('div');
         el.className = 'site' + (ok ? '' : ' out');
         el.innerHTML =
-          '<div class="tile"><span class="num">'+s.num+'</span><span class="st">'+s.street+'</span></div>'+
+          '<div class="tile" title="'+s.street+'"><span class="num">'+s.num+'</span></div>'+
           '<div>'+
             '<p class="nm">'+s.name+'</p>'+
             '<p class="meta"><span class="'+(shut?'tag shut':(ok?'tag':'tag no'))+'">'+(shut ? s.shutTag : LEVELS[s.level-1].label)+'</span>'+

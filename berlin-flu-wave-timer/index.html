@@ -60,6 +60,9 @@
   .fw-foot { margin: 10px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .fw-foot a { color: var(--green); }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="fw">
@@ -102,6 +105,7 @@
   <p class="fw-foot">Data: weekly lab-confirmed influenza cases reported in Berlin, <a href="https://github.com/robert-koch-institut/Influenzafaelle_in_Deutschland" target="_blank" rel="noopener">Robert Koch Institute</a>, CC BY 4.0, read on 21 September 2026. Each winter counts reporting weeks 35 to 20. Lab-confirmed cases are only the people who were tested, so the real wave is larger, but its timing is what matters here. The 2020/21 and 2021/22 seasons are left out: the first had almost no flu under pandemic rules and the second peaked in May. Dates are for the 2026/27 winter. This is timing guidance, not medical advice.</p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -256,8 +260,7 @@
     });
   }
 
-  fetch('data.json', { cache: 'default' })
-    .then(function (r) { return r.json(); })
+  window.bwReadToolData('data.json', { cache: 'default' })
     .then(function (j) { DATA = j; currentStep = START; bind(); draw(); window.addEventListener('resize', function () { if (DATA) draw(); }); })
     .catch(function () {
       document.getElementById('fwMove').textContent = 'The Berlin flu data did not load. Reload the page to try again.';

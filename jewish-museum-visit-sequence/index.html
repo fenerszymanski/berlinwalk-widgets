@@ -169,7 +169,7 @@
       bottom: 20px;
       color: var(--green-deep);
       display: flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 850;
       gap: 8px;
       line-height: 1.35;
@@ -424,14 +424,14 @@
     }
 
     #bw-jm-sequence .allocation-segment b {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.1;
       white-space: nowrap;
     }
 
     #bw-jm-sequence .allocation-segment span {
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.15;
       margin-top: 3px;
@@ -554,7 +554,7 @@
 
     #bw-jm-sequence .turn-row b {
       color: var(--yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       text-align: right;
       white-space: nowrap;
@@ -685,7 +685,7 @@
       background: linear-gradient(0deg, rgba(10, 31, 14, .88), rgba(10, 31, 14, .08));
       bottom: 0;
       color: #fff;
-      font-size: 9px;
+      font-size: 12px;
       font-style: italic;
       font-weight: 650;
       left: 0;
@@ -717,7 +717,7 @@
       background: rgba(18, 63, 23, .92);
       bottom: 8px;
       color: #fff;
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 850;
       left: 8px;
       line-height: 1.25;
@@ -754,7 +754,7 @@
       background: var(--yellow);
       border-radius: 999px;
       color: var(--green-deep);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1;
       padding: 7px 9px;
@@ -1144,7 +1144,7 @@
       }
 
       #bw-jm-sequence .allocation-segment b {
-        font-size: 9px;
+        font-size: 12px;
       }
 
       #bw-jm-sequence .allocation-key {
@@ -1193,7 +1193,7 @@
 
       #bw-jm-sequence .photo-pair span {
         bottom: 6px;
-        font-size: 7.5px;
+        font-size: 12px;
         left: 6px;
       }
 
@@ -1399,11 +1399,33 @@
         transition-duration: .01ms !important;
       }
     }
-  </style>
+
+    #bw-jm-sequence .stage[data-stage="axes"] .stage-photo {
+      display: grid;
+      grid-template-rows: minmax(0,1fr) auto;
+      background: #123d18;
+    }
+    #bw-jm-sequence .photo-pair { height:auto; }
+    #bw-jm-sequence .photo-pair div { min-height:145px; }
+    #bw-jm-sequence .photo-pair img { position:absolute; inset:0; }
+    #bw-jm-sequence .photo-pair span { bottom:6px; left:6px; max-width:calc(100% - 12px); }
+    #bw-jm-sequence .photo-pair + figcaption { position:static; padding:10px 12px; background:#123d18; }
+    #bw-jm-sequence .allocation-segment { container: allocation / inline-size; }
+    @container allocation (width < 43px) {
+      #bw-jm-sequence .allocation-segment span { display:none; }
+    }
+    @container allocation (width < 34px) {
+      #bw-jm-sequence .allocation-segment b { display:none; }
+    }
+    #bw-jm-sequence .key-item b { font-size:inherit; white-space:nowrap; color:#123d18; }
+    @media (max-width:360px) {
+      #bw-jm-sequence .allocation-key { grid-template-columns:minmax(0,1fr); }
+    }
+</style>
 
   <section class="shell" aria-labelledby="widget-title">
     <header class="hero">
-      <img src="assets/01-jewish-museum-berlin-cover.jpg" alt="Jewish Museum Berlin with the Baroque Kollegienhaus and the zinc-clad Libeskind building" width="1800" height="1012" fetchpriority="high" decoding="async">
+      <img src="assets/01-jewish-museum-berlin-cover.jpg" srcset="assets/compact/01-jewish-museum-berlin-cover.webp 880w, assets/01-jewish-museum-berlin-cover.jpg 1800w" sizes="100vw" alt="Jewish Museum Berlin with the Baroque Kollegienhaus and the zinc-clad Libeskind building" width="1800" height="1012" fetchpriority="high" decoding="async">
       <div class="hero-copy">
         <div class="eyebrow">A visit measured in attention</div>
         <h1 id="widget-title" data-bw-repeat data-bw-heading>Jewish Museum Visit Sequence</h1>
@@ -1468,10 +1490,10 @@
             </div>
           </div>
           <div class="allocation-key" aria-hidden="true">
-            <div class="key-item"><i class="key-dot"></i>Security and entry</div>
-            <div class="key-item"><i class="key-dot"></i>Axes, Garden and Tower</div>
-            <div class="key-item"><i class="key-dot"></i>Core exhibition</div>
-            <div class="key-item"><i class="key-dot"></i>Pause and Between the Lines</div>
+            <div class="key-item"><i class="key-dot"></i><span>Security and entry <b id="key-entry-time">20m</b></span></div>
+            <div class="key-item"><i class="key-dot"></i><span>Axes, Garden and Tower <b id="key-axes-time">50m</b></span></div>
+            <div class="key-item"><i class="key-dot"></i><span>Core exhibition <b id="key-core-time">80m</b></span></div>
+            <div class="key-item"><i class="key-dot"></i><span>Pause and Between the Lines <b id="key-pause-time">15m</b></span></div>
           </div>
         </div>
 
@@ -1516,7 +1538,7 @@
           <div class="stage-pin" aria-hidden="true">01</div>
           <article class="stage-card">
             <figure class="stage-photo">
-              <img src="assets/01-jewish-museum-berlin-cover.jpg" alt="The Jewish Museum Berlin ensemble on Lindenstrasse" width="1800" height="1012" loading="lazy" decoding="async">
+              <img src="assets/01-jewish-museum-berlin-cover.jpg" srcset="assets/compact/01-jewish-museum-berlin-cover.webp 880w, assets/01-jewish-museum-berlin-cover.jpg 1800w" sizes="100vw" alt="The Jewish Museum Berlin ensemble on Lindenstrasse" width="1800" height="1012" loading="lazy" decoding="async">
               <figcaption>The visit starts in the former Collegienhaus before the route enters the Libeskind building.</figcaption>
             </figure>
             <div class="stage-copy">
@@ -1539,11 +1561,11 @@
             <figure class="stage-photo">
               <div class="photo-pair">
                 <div>
-                  <img src="assets/03-garden-of-exile.jpg" alt="Concrete columns in the Garden of Exile at the Jewish Museum Berlin" width="1600" height="1200" loading="lazy" decoding="async">
+                  <img src="assets/03-garden-of-exile.jpg" srcset="assets/compact/03-garden-of-exile.webp 880w, assets/03-garden-of-exile.jpg 1600w" sizes="100vw" alt="Concrete columns in the Garden of Exile at the Jewish Museum Berlin" width="1600" height="1200" loading="lazy" decoding="async">
                   <span>Garden of Exile</span>
                 </div>
                 <div>
-                  <img src="assets/04-holocaust-tower-light.jpg" alt="Light entering the high concrete Holocaust Tower at the Jewish Museum Berlin" width="1600" height="1200" loading="lazy" decoding="async">
+                  <img src="assets/04-holocaust-tower-light.jpg" srcset="assets/compact/04-holocaust-tower-light.webp 880w, assets/04-holocaust-tower-light.jpg 1600w" sizes="100vw" alt="Light entering the high concrete Holocaust Tower at the Jewish Museum Berlin" width="1600" height="1200" loading="lazy" decoding="async">
                   <span>Holocaust Tower</span>
                 </div>
               </div>
@@ -1567,7 +1589,7 @@
           <div class="stage-pin" aria-hidden="true">03</div>
           <article class="stage-card">
             <figure class="stage-photo">
-              <img src="assets/06-core-exhibition.jpg" alt="Display cases, wall text and a map in the current Jewish Museum Berlin core exhibition" width="1600" height="1200" loading="lazy" decoding="async">
+              <img src="assets/06-core-exhibition.jpg" srcset="assets/compact/06-core-exhibition.webp 880w, assets/06-core-exhibition.jpg 1600w" sizes="100vw" alt="Display cases, wall text and a map in the current Jewish Museum Berlin core exhibition" width="1600" height="1200" loading="lazy" decoding="async">
               <figcaption>The current core exhibition expands the story beyond the building and beyond one period.</figcaption>
             </figure>
             <div class="stage-copy">
@@ -1588,7 +1610,7 @@
           <div class="stage-pin" aria-hidden="true">04</div>
           <article class="stage-card">
             <figure class="stage-photo">
-              <img src="assets/05-glass-courtyard.jpg" alt="The Glass Courtyard inside the Jewish Museum Berlin" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/05-glass-courtyard.jpg" srcset="assets/compact/05-glass-courtyard.webp 880w, assets/05-glass-courtyard.jpg 1600w" sizes="100vw" alt="The Glass Courtyard inside the Jewish Museum Berlin" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>A final pause helps the building and exhibition settle before the city takes over again.</figcaption>
             </figure>
             <div class="stage-copy">
@@ -1621,8 +1643,8 @@
           <p>Opening conditions, timed slots and temporary closures can change. The museum's own site is the final source. For broader planning, pair this sequence with Walk of Berlin's free-museum and museum-bag guides.</p>
           <div class="links">
             <a href="https://www.jmberlin.de/en" target="_blank" rel="noopener">Official Jewish Museum Berlin</a>
-            <a href="https://www.berlinwalk.com/post/which-berlin-museums-are-free-2026" target="_blank" rel="noopener">Berlin free museums</a>
-            <a href="https://www.berlinwalk.com/post/berlin-museum-bag-rules" target="_blank" rel="noopener">Berlin museum bag rules</a>
+            <a href="https://walkofberlin.com/post/which-berlin-museums-are-free-2026" target="_blank" rel="noopener">Berlin free museums</a>
+            <a href="https://walkofberlin.com/post/berlin-museum-bag-rules" target="_blank" rel="noopener">Berlin museum bag rules</a>
           </div>
         </div>
       </div>
@@ -1793,6 +1815,7 @@
         segment.style.flexBasis = minutes ? ((minutes / total) * 100).toFixed(2) + '%' : '0%';
         segment.classList.toggle('is-zero', minutes === 0);
         segmentMinutes.textContent = minutes ? minutes + 'm' : '0m';
+        root.querySelector('#key-' + key + '-time').textContent = segmentMinutes.textContent;
         segment.setAttribute('aria-label', minutes ? key + ': ' + minutes + ' minutes' : key + ': no separate time block');
         guidanceNode.textContent = guidance;
         return end;

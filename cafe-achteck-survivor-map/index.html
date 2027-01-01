@@ -8,7 +8,7 @@
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -28,7 +28,7 @@
   .mapbox { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 8px; min-width: 0; }
   #map { width: 100%; height: 560px; border-radius: 10px; background: #efeee6; cursor: crosshair; }
   #map .leaflet-tile-pane { filter: saturate(.4) brightness(1.05); }
-  .oct { width: 22px; height: 22px; background: #1B5E20; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); display: flex; align-items: center; justify-content: center; color: #FFE600; font-size: 12px; font-weight: 800; }
+  .oct { width: 30px; height: 30px; background: #1B5E20; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); display: flex; align-items: center; justify-content: center; color: #FFE600; font-size: 12px; font-weight: 800; }
   .oct.off { background: #9aa192; color: #fff; }
   .oct.top { background: #FFE600; color: #123D18; outline: none; }
   .octwrap { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
@@ -65,6 +65,8 @@
     .where {overflow-wrap:anywhere}
   }
 </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div class="ca">
@@ -88,7 +90,7 @@
   </div>
   <p class="foot" id="foot"></p>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script>
 (function () {
   var SITES = [{"id":"chamissoplatz","name":"Chamissoplatz","address":"Chamissoplatz 1 / Arndtstraße","district":"Kreuzberg","lat":52.488528,"lon":13.390903,"inService":true,"menOnly":true,"note":"Listed monument from c. 1895 on the central island at Chamissoplatz. In 1995 this was the first historic Café Achteck Wall restored. Free, 24h, urinal only."},{"id":"senefelderplatz","name":"Senefelderplatz","address":"Senefelderplatz / Metzer Straße / Schönhauser Allee","district":"Prenzlauer Berg","lat":52.532444,"lon":13.412889,"inService":true,"menOnly":true,"note":"Directly behind U-Bahnhof Senefelderplatz on Metzer Straße. One of the easiest surviving units to spot from the U2 exit. Free, 24h, urinal only."},{"id":"leuthener-platz","name":"Leuthener Platz","address":"Leuthener Platz / Naumannstraße / Leuthener Straße","district":"Schöneberg","lat":52.481146,"lon":13.363288,"inService":true,"menOnly":true,"note":"Listed monument from c. 1905 on the Rote Insel corner of Naumannstraße and Leuthener Straße, restored between 2010 and 2013. Free, 24h, urinal only."},{"id":"friedenstrasse","name":"Friedenstraße (Alt-Mariendorf)","address":"Friedenstraße beside no. 16 / Mariendorfer Damm","district":"Mariendorf","lat":52.438695,"lon":13.386907,"inService":true,"menOnly":true,"note":"Listed monument built c. 1910 on Ringbahnstraße in Tempelhof and moved beside U-Bahnhof Alt-Mariendorf after restoration in 1999. Free, 24h, urinal only."},{"id":"stephanplatz","name":"Stephanplatz","address":"Stephanplatz / Stephanstraße / Havelberger Straße","district":"Moabit","lat":52.533528,"lon":13.347014,"inService":true,"menOnly":true,"note":"Built in 1899 in Moabit's Stephankiez and back in active operation since 2000. Listed monument. Free, 24h, urinal only."},{"id":"unionplatz","name":"Unionplatz","address":"Unionplatz / Siemensstraße / Oldenburger Straße","district":"Moabit","lat":52.533222,"lon":13.336778,"inService":true,"menOnly":true,"note":"Built in 1902 in Moabit, only a ten-minute walk west of Stephanplatz. Listed monument. Free, 24h, urinal only."},{"id":"pekinger-platz","name":"Pekinger Platz","address":"Pekinger Platz / Nordufer / Kiautschoustraße","district":"Wedding","lat":52.539903,"lon":13.35325,"inService":true,"menOnly":true,"note":"Built c. 1890 near the Berlin-Spandau Ship Canal in Wedding (borough Mitte). Listed monument. Free, 24h, urinal only."},{"id":"kirchhofstrasse","name":"Karl-Marx-Straße / Kirchhofstraße","address":"Kirchhofstraße / Karl-Marx-Straße (near no. 199)","district":"Neukölln","lat":52.471556,"lon":13.441389,"inService":true,"menOnly":true,"note":"Stands on the corner of Kirchhofstraße and Karl-Marx-Straße near U-Bahnhof Karl-Marx-Straße. Free, 24h, urinal only."},{"id":"alt-tegel","name":"Alt-Tegel (Schloßstraße)","address":"Berliner Straße 105–106 / Schloßstraße","district":"Tegel","lat":52.590697,"lon":13.283026,"inService":true,"menOnly":true,"note":"Built c. 1910 on Jean-Jaurès-Straße in Waidmannslust, dismantled in 1999, restored and reopened in Alt-Tegel in August 2000. Free, 24h, urinal only."},{"id":"ruedesheimer-platz","name":"Rüdesheimer Platz","address":"Rüdesheimer Platz 6 / Rüdesheimer Straße","district":"Wilmersdorf","lat":52.473363,"lon":13.314755,"inService":true,"menOnly":false,"note":"Rebuilt by Wall in 2006 using parts of an 1895 pavilion. One of only two Café Achtecks converted into two seated cabins for all genders. Free, 24h."},{"id":"fellbacher-platz","name":"Fellbacher Platz","address":"Fellbacher Platz / Heinsestraße / Fellbacher Straße","district":"Hermsdorf","lat":52.616139,"lon":13.307611,"inService":true,"menOnly":false,"note":"Originally stood c. 1900 on Alt-Reinickendorf Dorfanger, moved and rebuilt by Wall in November 2001 with two cabins for all genders. Free, 24h."},{"id":"huttenstrasse","name":"Huttenstraße / Wiebestraße","address":"Corner of Huttenstraße and Wiebestraße","district":"Moabit","lat":52.528249,"lon":13.319759,"inService":false,"menOnly":true,"note":"Listed monument from 1914 beside the former BEWAG power station site in Moabit. Not on Wall's active Berlin toilet list and kept locked."},{"id":"museum-reinickendorf","name":"Museum Reinickendorf Pavilion","address":"Alt-Hermsdorf 35","district":"Hermsdorf","lat":52.615457,"lon":13.318683,"inService":false,"menOnly":false,"note":"Saved from the 1970s Tegel-Center open-air street-furniture collection, restored and set up on the lawn of Museum Reinickendorf in 2022 as an info and exhibition pavilion."}];
@@ -105,7 +107,9 @@
   var tapOpt = document.createElement('option'); tapOpt.value = 'tap'; tapOpt.textContent = 'My spot on the map'; tapOpt.disabled = true; startSel.appendChild(tapOpt);
 
   var map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([52.505, 13.40], 12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  map.options.bwBrowse = true;
+  (window.bwToolMaps = window.bwToolMaps || []).push(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
 
   function dist(a, b) {
     var R = 6371000, toR = Math.PI / 180;
@@ -124,8 +128,8 @@
 
   var markers = {}, meMarker = null, start = START_POINTS[0].ll, selectedId = null;
   SITES.forEach(function (s) {
-    var icon = L.divIcon({ className: 'octwrap', html: '<div class="oct' + (usable(s) ? '' : ' off') + '"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
-    var m = L.marker([s.lat, s.lon], { icon: icon, keyboard: false, title: s.name }).addTo(map);
+    var icon = L.divIcon({ className: 'octwrap', html: '<div class="oct' + (usable(s) ? '' : ' off') + '"></div>', iconSize: [30, 30], iconAnchor: [15, 15] });
+    var m = L.marker([s.lat, s.lon], { bwPlace: true, icon: icon, keyboard: true, title: s.name }).addTo(map);
     m.on('click', function (e) { L.DomEvent.stopPropagation(e); select(s.id, true); });
     markers[s.id] = m;
   });
@@ -160,6 +164,7 @@
       inner.className = 'oct' + (usable(s) ? '' : ' off');
       inner.textContent = '';
     });
+    map.fire('bwplaceschange');
     list.forEach(function (r, i) { var el = markers[r.s.id].getElement(); if (el && i < 3) { var inner = el.querySelector('.oct'); inner.className = 'oct top'; inner.textContent = String(i + 1); } });
     var firstOn = list.filter(function (r) { return usable(r.s); })[0];
     var top = list[0];

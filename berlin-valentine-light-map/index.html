@@ -62,8 +62,9 @@
   }
     .map text.area { font-size: .2px; font-weight: 600; text-anchor: middle; opacity: .85; pointer-events: none; letter-spacing: .02px; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#head">
 <div class="vl">
   <div class="top">
     <h1 data-bw-heading>Your Valentine's Sunday in Berlin, by the light</h1>
@@ -133,7 +134,7 @@
   var park = el('path', { d: W.park }, map);
   var canal = el('path', { d: W.canal, fill: 'none', 'stroke-width': .06, 'stroke-linejoin': 'round' }, map);
   var spree = el('path', { d: W.spree, fill: 'none', 'stroke-width': .15, 'stroke-linejoin': 'round' }, map);
-  var areas = [['Moabit', -4.1, -2.3], ['Wedding', -2.3, -3.2], ['Prenzlauer Berg', 1.9, -2.2], ['Kreuzberg', .3, 1.2]].map(function (a) { return el('text', { x: a[1], y: a[2], 'class': 'area' }, map, a[0]); });
+  var areas = [['Moabit', -4.1, -2.3], ['Wedding', -2.3, -3.2], ['Prenzlauer Berg', 1.68, -2.2], ['Kreuzberg', .3, 1.2]].map(function (a) { return el('text', { x: a[1], y: a[2], 'class': 'area' }, map, a[0]); });
   var way = el('path', { 'class': 'way' }, map), G = {}, chip = {};
   Object.keys(P).forEach(function (k) {
     var p = P[k], c = spot(k), g = G[k] = el('g', { 'class': 'pt', role: 'button', tabindex: 0 }, map);

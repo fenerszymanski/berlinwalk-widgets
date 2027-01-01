@@ -38,7 +38,7 @@
   .sl-strip { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
   .sl-year { font: inherit; position: relative; min-width: 0; aspect-ratio: 1 / 1.08; min-height: 44px; border-radius: 6px; border: 2px dashed #b9bfae; background: #fff; color: var(--muted); cursor: pointer; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .sl-year b { font-size: .72rem; font-weight: 800; }
-  .sl-year i { font-style: normal; font-size: .56rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  .sl-year i { font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
   .sl-year[aria-pressed="true"] { border: 2px solid var(--green); background: var(--soft); color: var(--deep); }
   .sl-year[aria-pressed="true"] i::before { content: ''; }
   .sl-year.is-out { opacity: 1; }
@@ -75,14 +75,14 @@
     .sl-strip { gap: 3px; }
     .sl-year { min-height: 40px; border-radius: 5px; }
     .sl-year b { font-size: .62rem; }
-    .sl-year i { font-size: .46rem; }
+    .sl-year i { font-size: 0.75rem; }
     .sl-window span { font-size: .48rem; }
   }
   @media (max-width: 330px) {
     .sl { padding: 12px 8px 6px; }
     .sl-strip { gap: 2px; }
     .sl-year { aspect-ratio: auto; height: 38px; min-height: 0; border-width: 1.5px; }
-    .sl-year i { font-size: .4rem; letter-spacing: 0; }
+    .sl-year i { font-size: 0.75rem; letter-spacing: 0; }
     .sl-start button { font-size: .75rem; padding: 7px 9px; }
   }
   @media (max-width: 380px) {
@@ -94,7 +94,7 @@
   .sl-year.is-out {background:#edf0ea}
   .sl-strip .sl-year {min-height:50px;padding:3px 1px}
   .sl-strip .sl-year b {font-size:13px}
-  .sl-strip .sl-year i {font-size:11px;letter-spacing:0;text-transform:none}
+  .sl-strip .sl-year i {font-size:12px;letter-spacing:0;text-transform:none}
   .sl-caption {display:none}
   @media(max-width:600px) {
     .sl-strip {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
@@ -106,6 +106,7 @@
     .sl-strip {grid-template-columns:repeat(3,minmax(0,1fr))}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <main class="sl" aria-labelledby="sl-title">

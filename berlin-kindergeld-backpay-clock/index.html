@@ -55,6 +55,8 @@
     .kg-go {min-height:44px !important}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="kg">
@@ -88,8 +90,8 @@
       <span><i class="kg-swatch" style="background:#FFFFFF"></i> Before the entitlement</span>
     </div>
     <div class="kg-figures">
-      <div class="kg-fig"><b id="kg-payable">&mdash;</b><i id="kg-payable-label">payable if you apply now</i></div>
-      <div class="kg-fig kg-gone"><b id="kg-lost">&mdash;</b><i id="kg-lost-label">already out of reach</i></div>
+      <div class="kg-fig"><b id="kg-payable"></b><i id="kg-payable-label">payable if you apply now</i></div>
+      <div class="kg-fig kg-gone"><b id="kg-lost"></b><i id="kg-lost-label">already out of reach</i></div>
     </div>
     <div class="kg-verdict"><h3 id="kg-vh">&nbsp;</h3><p id="kg-vp">&nbsp;</p></div>
     <div class="kg-status"><h3 id="kg-sh">&nbsp;</h3><p id="kg-sp">&nbsp;</p></div>
@@ -99,6 +101,7 @@
   <p class="kg-foot" id="kg-foot"></p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DATA = null;
@@ -252,9 +255,9 @@
     draw();
 
     if (model.startsLater) {
-      document.getElementById('kg-payable').innerHTML = '&mdash;';
+      document.getElementById('kg-payable').innerHTML = '';
       document.getElementById('kg-payable-label').textContent = 'nothing to claim yet';
-      document.getElementById('kg-lost').innerHTML = '&mdash;';
+      document.getElementById('kg-lost').innerHTML = '';
       document.getElementById('kg-lost-label').textContent = 'no month has passed';
       document.getElementById('kg-vh').textContent = 'That date has not arrived.';
       document.getElementById('kg-vp').textContent = 'Put the application in during the month the entitlement starts and nothing is ever at risk.';
@@ -313,7 +316,7 @@
 
   window.addEventListener('resize', draw);
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     var sel = document.getElementById('kg-status');
     var markup = '';

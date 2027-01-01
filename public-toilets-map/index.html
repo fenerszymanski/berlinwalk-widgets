@@ -82,7 +82,7 @@
       color: var(--bw-white);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       gap: 7px;
       line-height: 1;
@@ -572,12 +572,16 @@
   .bw-nearest-list button.bw-nearest-item:focus-visible {outline-offset:-4px!important}
 </style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../css/tools/map-groups.css">
+  <link rel="stylesheet" href="../css/tools/amenities.css">
+  <script async src="../js/tool-map-groups.js"></script>
 
   <div class="bw-wrap">
     <div class="bw-head">
       <div class="bw-title-group">
-        <span class="bw-kicker">Berlin Public Toilet Finder</span>
+        <span class="bw-kicker" data-bw-repeat>Berlin Public Toilet Finder</span>
         <div class="bw-title" data-bw-heading>Find the nearest official toilet</div>
       </div>
       <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-toilet-live">Loading live data</span></div>
@@ -598,6 +602,7 @@
         <button class="bw-filter active" type="button" data-filter="all">All toilets</button>
         <button class="bw-filter" type="button" data-filter="free">Free</button>
         <button class="bw-filter" type="button" data-filter="accessible">Accessible</button>
+        <button class="bw-filter" type="button" data-filter="partial">Limited access</button>
         <button class="bw-filter" type="button" data-filter="baby">Baby changing</button>
         <button class="bw-filter" type="button" data-filter="berlinwc">Berlin WC cafés</button>
       </div>
@@ -610,8 +615,8 @@
 
         <aside class="bw-panel" aria-live="polite">
           <div class="bw-panel-head">
-            <p class="bw-panel-title" id="bw-toilet-panel-title">Closest toilets</p>
-            <p class="bw-panel-sub" id="bw-toilet-panel-sub">Allow location access or tap the map to sort by walking distance.</p>
+            <p class="bw-panel-title" id="bw-toilet-panel-title">Toilets in Berlin</p>
+            <p class="bw-panel-sub" id="bw-toilet-panel-sub">Use your location or tap the map to sort by straight-line distance.</p>
           </div>
           <ul class="bw-nearest-list" id="bw-toilet-list"></ul>
         </aside>
@@ -625,11 +630,12 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+  <script src="../js/tool-amenities.js"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-toilet-map');
-      if (!root || typeof L === 'undefined') return;
+      if (!root) return;
 
       var DATA_URL = 'https://gdi.berlin.de/services/wfs/toiletten?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=toiletten:toiletten&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326';
       var BERLIN_CENTER = [52.5172, 13.3889];
@@ -656,26 +662,42 @@
       var panelTitle = document.getElementById('bw-toilet-panel-title');
       var panelSub = document.getElementById('bw-toilet-panel-sub');
 
-      var map = L.map(mapEl, {
+      var map = window.L && L.map(mapEl, {
         zoomControl: false,
         center: BERLIN_CENTER,
         zoom: 12,
         scrollWheelZoom: false
       });
-      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      if (map) {
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19
-      }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 19
+        }).addTo(map);
 
-      map.once('click', function () {
-        map.scrollWheelZoom.enable();
-      });
+        map.once('click', function () {
+          map.scrollWheelZoom.enable();
+        });
+      }
 
-      var markerLayer = L.layerGroup().addTo(map);
+      var markerLayer = map && L.layerGroup().addTo(map);
       var userMarker = null;
       var nearestLine = null;
+      var view = window.BWAmenityView && window.BWAmenityView({
+        root:root, map:map, state:state, list:listEl, draw:renderList,
+        select:selectToilet, details:popupHtml, describe:function(p) {
+          var access = p.accessible ? 'Accessible' : (p.lowBarrier ? 'Low-barrier' : (p.partial ? 'Partially accessible' : ''));
+          var extra = [formatFee(p), access, p.baby ? 'Baby changing' : '', p.district].filter(Boolean);
+          return {text:extra.join(' · '),cls:isFree(p) ? 'bw-free' : 'bw-paid'};
+        }
+      });
+
+      // Accept both German place names and their common keyboard spellings.
+      function searchText(value) {
+        return normalize(value).replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/strasse\b/g,'str').replace(/[.,/\-]+/g,' ').replace(/\s+/g,' ').trim();
+      }
 
       function escapeHtml(value) {
         return String(value == null ? '' : value)
@@ -742,18 +764,6 @@
         return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(toilet.lat + ',' + toilet.lng) + '&travelmode=walking';
       }
 
-      function markerStyle(toilet) {
-        var selected = state.activeId === toilet.id;
-        return {
-          radius: selected ? 9 : 6,
-          color: selected ? '#126A8A' : (isFree(toilet) ? '#1B5E20' : '#655400'),
-          fillColor: selected ? '#126A8A' : (isFree(toilet) ? '#7CB342' : '#FFE600'),
-          fillOpacity: selected ? 0.95 : 0.82,
-          opacity: 1,
-          weight: selected ? 3 : 2
-        };
-      }
-
       function paymentLabel(raw) {
         var v = normalize(raw).trim();
         if (!v) return '';
@@ -783,7 +793,7 @@
           + '<div class="bw-popup-row"><span class="bw-popup-label">Cost</span><span>' + formatFee(toilet) + '</span></div>'
           + payment
           + cabins
-          + '<div class="bw-popup-row"><span class="bw-popup-label">Access</span><span>' + (toilet.accessible ? 'Accessible' : (toilet.lowBarrier ? 'Low-barrier' : 'Not marked accessible')) + '</span></div>'
+          + '<div class="bw-popup-row"><span class="bw-popup-label">Access</span><span>' + (toilet.accessible ? 'Accessible' : (toilet.lowBarrier ? 'Low-barrier' : (toilet.partial ? 'Partially accessible' : 'Not marked accessible'))) + '</span></div>'
           + '<div class="bw-popup-row"><span class="bw-popup-label">Changing</span><span>' + (toilet.baby ? 'Baby changing table' : 'Not listed') + '</span></div>'
           + distance
           + hours
@@ -855,19 +865,21 @@
           payment: p.zahlungsart || '',
           accessible: isYes(p.barrierefrei),
           lowBarrier: isYes(p.barrierearm),
+          partial: normalize(p.barrierefrei).trim() === 'zum teil',
           baby: isYes(p.wickeltisch),
           lat: Number(coords[1]),
           lng: Number(coords[0]),
-          search: normalize([p.standort, p.bezirk, p.modelltyp, p.kategorie, type, p.betreiber, partner ? 'berlin wc cafe café' : ''].join(' '))
+          search: searchText([p.standort, p.bezirk, p.modelltyp, p.kategorie, type, p.betreiber, partner ? 'berlin wc cafe café' : ''].join(' '))
         };
       }
 
       function passesFilter(toilet) {
         if (state.activeFilter === 'berlinwc' && !toilet.partner) return false;
         if (state.activeFilter === 'free' && !isFree(toilet)) return false;
-        if (state.activeFilter === 'accessible' && !toilet.accessible && !toilet.lowBarrier) return false;
+        if (state.activeFilter === 'accessible' && !toilet.accessible) return false;
+        if (state.activeFilter === 'partial' && (toilet.accessible || !(toilet.lowBarrier || toilet.partial))) return false;
         if (state.activeFilter === 'baby' && !toilet.baby) return false;
-        if (state.query && toilet.search.indexOf(state.query) === -1) return false;
+        if (state.query && !state.query.split(' ').every(function(part) { return toilet.search.includes(part); })) return false;
         return true;
       }
 
@@ -888,20 +900,27 @@
         return next;
       }
 
-      function addMarker(toilet) {
-        var marker = L.circleMarker([toilet.lat, toilet.lng], markerStyle(toilet));
-        marker.bindPopup(popupHtml(toilet), { closeButton: true, maxWidth: 280, autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) });
-        marker.on('click', function () {
-          selectToilet(toilet.id, true);
-        });
+      function addMarker(p) {
+        if (!markerLayer) return;
+        var marker = view ? view.marker(p) : L.circleMarker([p.lat, p.lng], {radius: 8, color: '#123d18'});
+        if (!view) marker.on('click', function () { selectToilet(p.id, true); });
         marker.addTo(markerLayer);
-        state.markers.set(toilet.id, marker);
+        state.markers.set(p.id, marker);
       }
 
       function redrawMarkers() {
-        markerLayer.clearLayers();
-        state.markers.clear();
-        state.filtered.forEach(addMarker);
+        if (view) view.reset();
+        if (!markerLayer) return;
+        // Keep unchanged pins in place when a search narrows or expands.
+        var next = new Map(state.filtered.map(function (p) { return [p.id, p]; }));
+        state.markers.forEach(function (marker, id) {
+          if (next.has(id) && (!view || marker.options.bwLocation === next.get(id))) return;
+          markerLayer.removeLayer(marker);
+          state.markers.delete(id);
+        });
+        state.filtered.forEach(function (p) {
+          if (!state.markers.has(p.id)) addMarker(p);
+        });
       }
 
       function chip(label, extraClass) {
@@ -911,7 +930,7 @@
       function listItemHtml(toilet) {
         var distance = state.userLocation ? chip(formatDistance(toilet.distance)) : '';
         var cost = chip(formatFee(toilet), isFree(toilet) ? 'free' : 'paid');
-        var access = toilet.accessible ? chip('Accessible') : (toilet.lowBarrier ? chip('Low-barrier') : '');
+        var access = toilet.accessible ? chip('Accessible') : (toilet.lowBarrier ? chip('Low-barrier') : (toilet.partial ? chip('Partially accessible') : ''));
         var baby = toilet.baby ? chip('Baby table') : '';
         var partner = toilet.partner ? chip('Berlin WC') : '';
 
@@ -927,7 +946,7 @@
       }
 
       function renderList() {
-        var topItems = state.filtered.slice(0, 9);
+        var topItems = view ? view.slice() : state.filtered;
         listEl.innerHTML = '';
 
         if (!topItems.length) {
@@ -946,13 +965,16 @@
           item.className = 'bw-nearest-item' + (state.activeId === toilet.id ? ' active' : '');
           item.setAttribute('aria-pressed',String(state.activeId === toilet.id));
           item.innerHTML = listItemHtml(toilet);
-          item.addEventListener('click', function () {
-            var restore = document.activeElement === item;
-            selectToilet(toilet.id, true);
-            var active = listEl.querySelector('.bw-nearest-item.active');
-            if (restore && active) active.focus({preventScroll:true});
-          });
           line.appendChild(item);
+          if (view) view.attach(item,line,toilet);
+          else {
+            item.addEventListener('click',function () { selectToilet(toilet.id, true); });
+            if (state.activeId === toilet.id) {
+              var extra = document.createElement('div');
+              extra.innerHTML = popupHtml(toilet);
+              line.appendChild(extra);
+            }
+          }
           listEl.appendChild(line);
         });
       }
@@ -962,12 +984,13 @@
           panelTitle.textContent = 'Nearest toilets';
           panelSub.textContent = 'Distances are straight-line estimates. Open the route for walking directions.';
         } else {
-          panelTitle.textContent = 'Closest toilets';
-          panelSub.textContent = 'Allow location access or tap the map to sort by walking distance.';
+          panelTitle.textContent = 'Toilets in Berlin';
+          panelSub.textContent = 'Use your location or tap the map to sort by straight-line distance.';
         }
       }
 
       function updateNearestLine() {
+        if (!map) return;
         if (nearestLine) {
           map.removeLayer(nearestLine);
           nearestLine = null;
@@ -999,32 +1022,30 @@
         redrawMarkers();
         renderList();
         updatePanelText();
+        if (!map) panelSub.textContent = 'Select a result to see its details and walking directions.';
         updateNearestLine();
         updateStatus();
       }
 
       function selectToilet(id, openPopup) {
+        var point = state.filtered.find(function (p) { return p.id === id; });
+        if (!point) return;
+        if (view) return view.selected(point,openPopup);
         state.activeId = id;
-        state.markers.forEach(function (marker, markerId) {
-          var toilet = state.all.find(function (item) { return item.id === markerId; });
-          if (toilet) marker.setStyle(markerStyle(toilet));
-        });
-
-        var selected = state.all.find(function (item) { return item.id === id; });
-        var marker = state.markers.get(id);
-        if (!selected || !marker) return;
-
-        marker.setPopupContent(popupHtml(selected));
-        marker.setStyle(markerStyle(selected));
-        if (openPopup) {
-          map.setView([selected.lat, selected.lng], Math.max(map.getZoom(), 15), { animate: false });
-          marker.openPopup();
+        if (map && openPopup) {
+          map.setView([point.lat,point.lng],15,{ animate:false });
+          L.popup().setLatLng([point.lat,point.lng]).setContent(popupHtml(point)).openOn(map);
         }
         renderList();
       }
 
       function setUserLocation(lat, lng, source) {
         state.userLocation = { lat: lat, lng: lng };
+        if (!map) {
+          applyFilters();
+          if (state.filtered.length) selectToilet(state.filtered[0].id,false);
+          return;
+        }
         if (userMarker) {
           userMarker.setLatLng([lat, lng]);
         } else {
@@ -1100,7 +1121,9 @@
 
       function handleLocationError() {
         setLocateLoading(false, 'Use my location');
-        panelSub.textContent = 'Location was not shared. Tap the map to choose your starting point instead.';
+        var hint = map ? 'Location was not shared. Search by district or tap the map to choose a starting point.' : 'Location was not shared. Search by place or district instead.';
+        if (view) view.notice(hint);
+        else panelSub.textContent = hint;
       }
 
       function locateUser() {
@@ -1169,8 +1192,8 @@
               });
             loadingEl.style.display = 'none';
             applyFilters();
-            fitInitialView();
-            setTimeout(function () { map.invalidateSize(); }, 200);
+            if (map) fitInitialView();
+            if (map) setTimeout(function () { map.invalidateSize(); }, 200);
           })
           .catch(function () {
             clearTimeout(deadline);
@@ -1188,7 +1211,7 @@
       locateButton.addEventListener('click', locateUser);
 
       searchInput.addEventListener('input', function () {
-        state.query = normalize(searchInput.value.trim());
+        state.query = searchText(searchInput.value);
         applyFilters();
       });
 
@@ -1203,11 +1226,21 @@
         });
       });
 
-      map.on('click', function (event) {
+      if (map) map.on('click', function (event) {
         if (!state.all.length) return;
         setUserLocation(event.latlng.lat, event.latlng.lng, 'map');
       });
 
+      root.querySelector('.bw-filters').addEventListener('click', function () {
+        if (view && !state.userLocation) view.fit();
+      });
+      var searchTimer = null;
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          if (view && !state.userLocation) view.fit();
+        },260);
+      });
       loadData();
     })();
   </script>

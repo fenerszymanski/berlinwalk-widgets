@@ -141,6 +141,9 @@
   }
 </style>
   <script defer src="../js/tool-tabs.js"></script>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
   <div class="wam-head">
@@ -162,7 +165,8 @@
   </div>
   <p class="wam-foot">Rules per Wasserschutzpolizei Berlin, checked on 30 August 2026. Map lines from OpenStreetMap contributors (ODbL). This is orientation, not legal advice: the water police and the rental briefing have the final word.</p>
 
-  <script>
+  <script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
+<script>
   (function () {
     'use strict';
     var CRAFTS = [
@@ -277,7 +281,7 @@
       };
     }
 
-    fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+    window.bwReadToolData('data.json').then(function (d) {
       state.data = d;
       buildTabs();
       drawMap(d);

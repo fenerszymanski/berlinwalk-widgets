@@ -55,6 +55,7 @@
     .cc-days label b { font-size: 14px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
   <aside class="bw-edition"><strong>2026 archive</strong> These hours cover 24 to 27 December 2026. Check the venue’s holiday hours for your visit.</aside>
@@ -72,7 +73,7 @@
   </div>
   <div class="cc-dayline" id="dayline" aria-live="polite"></div>
   <div class="cc-chart">
-    <canvas id="chart" width="700" height="560" aria-label="Opening hours chart for the selected day"></canvas>
+    <canvas id="chart" width="700" height="560" aria-label="Opening hours chart for the selected day" data-bw-zoom="10"></canvas>
     <div class="cc-legend">
       <span><i style="background:#1B5E20"></i>Hours published for this date</span>
       <span><i style="background:#7CB342"></i>Usual hours, no holiday change announced</span>
@@ -178,14 +179,14 @@
 
   var layout = null;
   function drawChart() {
-    var cv = el('chart'), cssW = Math.max(300, cv.clientWidth || 700), dpr = window.devicePixelRatio || 1;
+    var cv = el('chart'), cssW = Math.max(300, cv.clientWidth || 700), dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var narrow = cssW < 520, labelW = narrow ? 112 : 168, rowH = narrow ? 25 : 27, headH = 26, groupH = 20;
     var hgt = headH + ROWS.length * rowH + GROUPS.length * groupH + 8;
     cv.width = Math.round(cssW * dpr); cv.height = Math.round(hgt * dpr); cv.style.height = hgt + 'px';
     var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cssW, hgt);
     var x0 = labelW, x1 = cssW - 8, X = function (h) { return x0 + (Math.min(Math.max(h, START), END) - START) / (END - START) * (x1 - x0); };
     ctx.font = '700 10px Montserrat, Arial, sans-serif'; ctx.textBaseline = 'middle';
-    var stepH = cssW < 400 ? 6 : (narrow ? 4 : 2);
+    var stepH = (x1-x0) / (END-START) < 12 ? 6 : (x1-x0) / (END-START) < 24 ? 4 : 2;
     for (var h = START; h <= END; h += stepH) {
       ctx.strokeStyle = '#ece8da'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(h) + .5, headH - 4); ctx.lineTo(X(h) + .5, hgt - 4); ctx.stroke();
       ctx.fillStyle = '#6b7262'; ctx.textAlign = h === END ? 'right' : (h === START ? 'left' : 'center'); ctx.fillText(hm(h), X(h), 11);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Berlin Train Announcement Decoder — What the U-Bahn and S-Bahn Voice Is Saying</title>
+<title>Berlin Train Announcement Decoder | U-Bahn and S-Bahn</title>
 <meta name="description" content="Ride one Berlin train and decode the German announcements you actually hear: Zurückbleiben bitte, Nächster Halt, Ausstieg rechts, Ersatzverkehr and Endstation. Switch between the U-Bahn and S-Bahn voice, see the plain-English meaning, and know what to do." />
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
@@ -105,7 +105,7 @@
   .bta__do svg { flex: none; margin-top: 1px; }
   .bta__do p { margin: 0; font-size: 14px; line-height: 1.5; color: #223528; }
   .bta__do b { color: #1B5E20; }
-  .bta__wordshead { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6a8471; margin: 0 0 6px; }
+  .bta__wordshead { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #465f4d; margin: 0 0 6px; }
   .bta__words { display: flex; flex-wrap: wrap; gap: 6px; }
   .bta__word {
     font-size: 12.5px; background: #FAFAF5; border: 1px solid #e2e4d6; border-radius: 8px;
@@ -156,7 +156,7 @@
   }
 </style>
 </head>
-<body>
+<body data-bw-focus-next="#btaEn, #btaReveal">
 <div class="bta bta--s" id="bta">
   <p class="bta__eyebrow">Walk of Berlin · Transport German</p>
   <h1 class="bta__title" data-bw-repeat data-bw-heading>Berlin Train Announcement Decoder</h1>
@@ -177,7 +177,7 @@
     </div>
     <div class="bta__de" id="btaDe">Zug nach Alexanderplatz. Einsteigen, bitte.</div>
     <p class="bta__phon" id="btaPhon">tsook nakh · ain-shty-gen, bit-uh</p>
-    <div class="bta__jingle" id="btaJingle" aria-hidden="true">♪ doo · DOO · doo <span style="opacity:.75">— the old S-Bahn door chime</span></div>
+    <div class="bta__jingle" id="btaJingle" aria-hidden="true">♪ doo · DOO · doo <span style="opacity:.75">(the old S-Bahn door chime)</span></div>
   </div>
 
   <button type="button" class="bta__reveal" id="btaReveal">What does it mean? →</button>

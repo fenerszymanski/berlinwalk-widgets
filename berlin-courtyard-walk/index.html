@@ -159,7 +159,7 @@
   .node .halo { fill: var(--green); opacity: 0; transition: opacity .15s; }
   .node.cur .halo { opacity: .16; }
   .street { stroke: #D8DECF; stroke-width: 9; stroke-linecap: round; fill: none; }
-  .street-lbl { font-size: 12px; font-weight: 700; fill: #9AA48B; letter-spacing: .02em; }
+  .street-lbl { font-size: 12px; font-weight: 700; fill: #505f49; letter-spacing: .02em; }
   .route { fill: none; stroke: var(--brick); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 6; }
   .viaduct { stroke: #B9C0AC; stroke-width: 13; fill: none; }
   .viaduct-lbl { font-size: 12px; font-weight: 700; fill: #8A937A; }
@@ -174,6 +174,7 @@
     .cw-btn { padding: 11px 8px; font-size: 13px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="cw">
@@ -198,11 +199,11 @@
         <path class="street" d="M60 150 L470 120" />
         <path class="street" d="M120 70 L95 250" />
         <text class="street-lbl" x="205" y="98" transform="rotate(9 205 98)">Sophienstraße</text>
-        <text class="street-lbl" x="300" y="150" transform="rotate(9 300 150)">Rosenthaler Straße</text>
+        <text class="street-lbl" x="257" y="139" transform="rotate(-4 257 139)">Rosenthaler Straße</text>
         <text class="street-lbl" x="52" y="140" transform="rotate(0 52 140)">Oranienburger Str.</text>
         <!-- S-Bahn viaduct -->
         <path class="viaduct" d="M470 405 L610 380" />
-        <text class="viaduct-lbl" x="474" y="428">S Hackescher Markt (S-Bahn)</text>
+        <text class="viaduct-lbl" x="625" y="428" text-anchor="end">S Hackescher Markt (S-Bahn)</text>
 
         <!-- route path (progressively revealed via stroke-dashoffset trick using segments) -->
         <path class="route" id="route" d="" />
@@ -224,8 +225,8 @@
     <div class="cw-card">
       <div class="cw-card-top">
         <span class="cw-badge" id="badge">Start</span>
-        <h2 id="c-name">—</h2>
-        <div class="addr" id="c-addr">—</div>
+        <h2 id="c-name"></h2>
+        <div class="addr" id="c-addr"></div>
       </div>
       <div class="cw-card-body">
         <div id="c-desc"></div>

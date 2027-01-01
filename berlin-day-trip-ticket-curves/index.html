@@ -39,7 +39,7 @@
   .dtc-own input { width: 17px; height: 17px; accent-color: var(--green); }
   .dtc-badge {
     display: inline-block; margin: 8px 0 2px; padding: 4px 10px; border-radius: 999px;
-    background: var(--yellow); color: var(--deep); font-size: .72rem; font-weight: 700;
+    background: var(--yellow); color: var(--deep); font-size: 0.75rem; font-weight: 700;
   }
   .dtc-badge.dtc-badge-free { background: var(--lightgreen); color: var(--deep); }
   .dtc-chartwrap { margin: 8px 0 2px; }
@@ -55,6 +55,9 @@
     label.dtc-own {min-height:44px !important}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="dtc">
@@ -78,12 +81,13 @@
   </div>
   <label class="dtc-own"><input type="checkbox" id="dtc-own"> <span id="dtc-own-month">We already hold Deutschlandtickets for the travel month</span></label>
   <div id="dtc-badge"></div>
-  <div class="dtc-chartwrap"><canvas id="dtc-canvas" aria-label="Chart of total ticket cost against group size for each ticket option"></canvas></div>
+  <div class="dtc-chartwrap"><canvas id="dtc-canvas" aria-label="Chart of total ticket cost against group size for each ticket option" data-bw-zoom="10"></canvas></div>
   <div class="dtc-verdict" id="dtc-verdict"></div>
   <p class="dtc-note" id="dtc-note"></p>
   <p class="dtc-foot">Second-class prices for adults. Up to three children aged 6 to 14 ride free on the Brandenburg-Berlin and Quer-durchs-Land tickets. Public holidays follow the weekend rules. Advance ICE fares are floor prices and climb as the train fills.</p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -136,7 +140,7 @@
     var wrap = canvas.parentElement;
     var cssW = Math.max(280, wrap.clientWidth);
     var cssH = Math.min(360, Math.max(250, Math.round(cssW * 0.52)));
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     canvas.style.height = cssH + 'px';
@@ -170,9 +174,10 @@
       ctx.fillText(Math.round(val) + '€', padL - 6, y(val) + 4);
     }
     for (var n = 1; n <= 5; n++) {
-      ctx.textAlign = n === 1 ? 'left' : n === 5 ? 'right' : 'center';
-      ctx.fillText(n + (n === 1 ? ' person' : ' people'), x(n) + (n === 1 ? -6 : n === 5 ? 6 : 0), cssH - padB + 18);
+      ctx.textAlign = 'center';
+      ctx.fillText(String(n), x(n), cssH - padB + 14);
     }
+    ctx.fillText('People', x(3), cssH - 5);
 
     ctx.fillStyle = 'rgba(255, 230, 0, 0.14)';
     ctx.fillRect(x(state.size) - plotW / 10, padT, plotW / 5, plotH);
@@ -314,7 +319,7 @@
     window.addEventListener('resize', render);
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     buildControls();
     render();

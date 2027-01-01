@@ -37,14 +37,14 @@
   .lt-sun { font-size: .75rem; color: var(--muted); }
   .lt-sun b { color: var(--bark); }
   .lt-range { width: 100%; margin: 10px 0 2px; accent-color: var(--peak); height: 28px; }
-  .lt-ticks { display: flex; justify-content: space-between; font-size: .6rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .lt-ticks { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .lt-species { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
   .lt-sp { font-family: inherit; font-size: .75rem; font-weight: 800; color: var(--bark); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 6px; min-height: 40px; cursor: pointer; }
   .lt-sp[aria-pressed="true"] { background: var(--forest); color: #fff; border-color: var(--forest); }
   .lt-sp:focus-visible, .lt-range:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
   .lt-read { margin-top: 10px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; align-items: center; background: var(--bark); color: #fff; border-radius: 12px; padding: 11px 14px; }
-  .lt-state { font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 8px; color: var(--ink); background: var(--turn); white-space: nowrap; }
+  .lt-state { font-size: 0.75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 8px; color: var(--ink); background: var(--turn); white-space: nowrap; }
   .lt-read p { margin: 0; font-size: .8rem; line-height: 1.55; }
   .lt-read b { color: var(--yellow); }
 
@@ -59,7 +59,7 @@
   .lt-places { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   .lt-place { background: var(--paper); border: 1px solid var(--rule); border-left: 6px solid var(--leafg); border-radius: 10px; padding: 9px 11px; }
   .lt-place h4 { margin: 0; font-size: .8rem; color: var(--bark); display: flex; justify-content: space-between; gap: 8px; }
-  .lt-place h4 span { font-size: .62rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .lt-place h4 span { font-size: 0.75rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
   .lt-place p { margin: 4px 0 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
   .lt-place .lt-now { color: var(--ink); font-weight: 700; }
   .lt-foot { margin-top: 10px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
@@ -74,6 +74,7 @@
     .lt-date { font-size: 1.1rem; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="lt" id="lt">

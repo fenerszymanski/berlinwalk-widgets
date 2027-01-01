@@ -65,8 +65,9 @@
     .by-src { padding: 10px 14px 14px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#q, #moveBig">
 <div class="by">
   <div class="by-head">
     <h1 data-bw-heading>Berlin boar year: what the wild boar are doing on your date</h1>
@@ -81,7 +82,7 @@
 
   <div class="by-stage">
     <div class="by-dial">
-      <canvas id="dial" width="320" height="320" role="img" aria-label="Year dial of the wild boar calendar with a 24-hour ring of daylight and darkness in Berlin"></canvas>
+      <canvas id="dial" width="320" height="320" role="img" aria-label="Year dial of the wild boar calendar with a 24-hour ring of daylight and darkness in Berlin" data-bw-zoom="9" data-bw-scaled></canvas>
       <div class="by-key">
         <span><i style="background:#8a3b12"></i>Mating peak</span>
         <span><i style="background:#d9a46b"></i>Mating season</span>
@@ -230,7 +231,7 @@
   function draw() {
     var cv = document.getElementById('dial');
     var css = cv.clientWidth || 300;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     cv.width = Math.round(css * dpr); cv.height = Math.round(css * dpr);
     var ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

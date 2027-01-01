@@ -30,7 +30,7 @@
   .cc-route { display: flex; border: 2px solid var(--deep); border-radius: 8px; overflow: hidden; }
   .cc-route label { display: block; cursor: pointer; }
   .cc-route input { position: absolute; opacity: 0; pointer-events: none; }
-  .cc-route span { display: block; padding: 7px 11px; font-size: .7rem; font-weight: 700; color: var(--deep); background: #fff; white-space: nowrap; }
+  .cc-route span { display: block; padding: 7px 11px; font-size: 0.75rem; font-weight: 700; color: var(--deep); background: #fff; white-space: nowrap; }
   .cc-route input:checked + span { background: var(--deep); color: #fff; }
   .cc-route input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: -3px; }
 
@@ -74,7 +74,10 @@
   .cc-foot { margin: 8px 0 4px; font-size: .75rem; line-height: 1.45; color: var(--muted); }
 
   @media (max-width: 560px) {
-    .cc-head { grid-template-columns: 1fr; }
+    .cc-head { grid-template-columns: minmax(0, 1fr); }
+    .cc-route { max-width: 100%; }
+    .cc-route label { flex: 1; min-width: 0; }
+    .cc-route span { display:flex; text-align:center; align-items:center; justify-content:center; min-height:44px; height:100%; white-space: normal; }
     .cc-route { justify-self: start; }
     .cc-inputs { grid-template-columns: 1fr; }
     .cc-trip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

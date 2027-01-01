@@ -47,7 +47,7 @@
       align-items: end;
       background:
         linear-gradient(90deg, rgba(15, 63, 22, .95) 0%, rgba(15, 63, 22, .72) 42%, rgba(15, 63, 22, .08) 100%),
-        url("assets/phrase-card-hero-1600.jpg") center/cover no-repeat;
+        var(--bw-cover-0,url("assets/phrase-card-hero-1600.jpg")) center/cover no-repeat;
       color: #fff;
       padding: 34px;
     }
@@ -387,7 +387,7 @@
         padding: 24px;
         background:
           linear-gradient(180deg, rgba(15, 63, 22, .92) 0%, rgba(15, 63, 22, .7) 55%, rgba(15, 63, 22, .18) 100%),
-          url("assets/phrase-card-hero-1600.jpg") center/cover no-repeat;
+          var(--bw-cover-0,url("assets/phrase-card-hero-1600.jpg")) center/cover no-repeat;
       }
 
       .workspace {
@@ -448,6 +448,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/phrase-card-hero-1600.webp")}}</style>
 </head>
 <body>
   <main class="phrase-tool" aria-labelledby="tool-title">

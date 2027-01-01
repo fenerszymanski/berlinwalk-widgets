@@ -361,6 +361,7 @@ function renderScore(result) {
   panel.hidden = false;
   $('#result-location').textContent = `${state.selectedLocation.label} · ${state.selectedLocation.lat.toFixed(4)}, ${state.selectedLocation.lon.toFixed(4)}`;
   $('#score-number').textContent = String(result.totalScore);
+  $('.score-ring').setAttribute('aria-label', 'Location fit score ' + result.totalScore + ' out of 100');
   $('#score-band').textContent = result.band.label;
   $('#score-explanation').textContent = `Based on ${result.selectedPriorityIds.length} selected ${result.selectedPriorityIds.length === 1 ? 'priority' : 'priorities'}, this is a ${result.band.id} location fit.`;
   $('#score-ring-progress').style.strokeDashoffset = String(402.12 - (402.12 * result.totalScore) / 100);

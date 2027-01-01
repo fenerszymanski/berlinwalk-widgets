@@ -43,7 +43,7 @@
   .mff-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
   .mff-badge {
     background: var(--yellow); color: var(--deep); font-weight: 700;
-    font-size: .72rem; border-radius: 6px; padding: 3px 8px;
+    font-size: 0.75rem; border-radius: 6px; padding: 3px 8px;
   }
   .mff-badge.line { background: var(--lightgreen); color: var(--deep); }
   .mff-list { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -51,7 +51,7 @@
     text-align: left; font-family: inherit; background: #fff; border: 1px solid #e0e0d4;
     border-radius: 11px; padding: 9px 11px; cursor: pointer; transition: opacity .15s, border-color .15s;
   }
-  .mff-card.dim { opacity: .32; }
+  .mff-card.dim { background:#f7f8f3; border-color:#96ab90; border-style:dashed; }
   .mff-card.sel { border-color: var(--green); box-shadow: 0 0 0 2px var(--lightgreen); }
   .mff-card .n {
     display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--green);
@@ -70,6 +70,7 @@
     .mff-head h2 { font-size: 1.08rem; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="mff-wrap">
@@ -171,18 +172,18 @@
     var w = host.clientWidth || 700;
     var big = w >= 540;
     var margin = big ? 74 : 30;
-    var h = Math.round(Math.min(w * 0.92, 560));
+    var h = Math.round(Math.min(Math.max(310, w * 0.92), 560));
     var cx = w / 2, cy = h / 2 + 6;
-    var maxR = Math.min(w, h) / 2 - margin;
+    var maxR = Math.min(Math.max(245, w), h) / 2 - margin;
     var scale = maxR / 90;
     var svg = svgEl('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, role: 'img', 'aria-label': 'Forests by direction and travel time from central Berlin' });
     var rings = [30, 60, 90];
     for (var ri = 0; ri < rings.length; ri += 1) {
       var rr = rings[ri] * scale;
       svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: rr, fill: 'none', stroke: '#dcdccb', 'stroke-width': 1.2, 'stroke-dasharray': ri === 2 ? 'none' : '4 5' }));
-      svg.appendChild(svgEl('text', { x: cx + 4, y: cy - rr + (big ? 15 : 12), fill: '#9a9a88', 'font-size': big ? 11 : 9, 'font-family': 'inherit' }, rings[ri] + ' min'));
+      svg.appendChild(svgEl('text', { x: cx, y: cy + rr + (big ? 12 : 10), 'text-anchor':'middle', fill: '#43533a', stroke:'#fff', 'stroke-width':3, 'paint-order':'stroke', 'font-size': big ? 12 : 10, 'font-family': 'inherit' }, rings[ri] + ' min'));
     }
-    svg.appendChild(svgEl('text', { x: cx, y: cy - maxR - (big ? 10 : 6), fill: '#9a9a88', 'font-size': big ? 11 : 9, 'text-anchor': 'middle', 'font-family': 'inherit' }, 'N'));
+    svg.appendChild(svgEl('text', { x: cx, y: cy - maxR - (big ? 10 : 6), fill: '#536346', 'font-size': 12, 'text-anchor': 'middle', 'font-family': 'inherit' }, 'N'));
     svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 5.5, fill: '#212121' }));
     svg.appendChild(svgEl('text', { x: cx, y: cy + (big ? 22 : 18), fill: '#212121', 'font-size': big ? 12 : 10, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'inherit' }, 'Alex'));
     for (var i = 0; i < ranked.length; i += 1) {
@@ -198,7 +199,7 @@
         var nodeR = big ? 13 : 11;
         if (selNow) { g.appendChild(svgEl('circle', { cx: x, cy: y, r: nodeR + 4, fill: 'none', stroke: '#FFE600', 'stroke-width': 3 })); }
         g.appendChild(svgEl('circle', { cx: x, cy: y, r: nodeR, fill: f.zone === 'berlin' ? '#1B5E20' : '#7CB342' }));
-        g.appendChild(svgEl('text', { x: x, y: y + 4, fill: '#fff', 'font-size': big ? 12 : 11, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'inherit' }, String(idx + 1)));
+        g.appendChild(svgEl('text', { x: x, y: y + 4, fill: f.zone === 'berlin' ? '#fff' : '#102808', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'inherit' }, String(idx + 1)));
         if (big) {
           var lx = x + (x >= cx ? nodeR + 5 : -(nodeR + 5));
           var anchor = x >= cx ? 'start' : 'end';
@@ -269,7 +270,12 @@
   }
 
   var resizeTimer = null;
+  // A new iframe height alone must not replace the chart and its controls.
+  var chartWidth = document.documentElement.clientWidth;
   window.addEventListener('resize', function () {
+    var width = document.documentElement.clientWidth;
+    if (width === chartWidth) return;
+    chartWidth = width;
     if (resizeTimer) { clearTimeout(resizeTimer); }
     resizeTimer = setTimeout(drawBoard, 150);
   });

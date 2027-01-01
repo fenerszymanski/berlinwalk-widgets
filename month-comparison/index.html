@@ -335,7 +335,7 @@
     }
     .mc-tool .mct-diff {
       flex: 0 0 auto;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -562,12 +562,15 @@
       }
     }
   </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div id="bw-month-compare" aria-live="polite">
   <div class="mc-empty">Loading comparison…</div>
 </div>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var root = document.getElementById('bw-month-compare');
@@ -621,8 +624,7 @@
   }
 
   if (!isToolCompare) {
-    fetch('./data.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
+    window.bwReadToolData('./data.json', { cache: 'no-store' })
       .then(function (d) { renderBlog(d[postKey]); })
       .catch(function () { renderEmpty('Comparison data unavailable.'); });
     return;
@@ -1086,8 +1088,7 @@
     renderComparison();
   }
 
-  fetch('./months.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
+  window.bwReadToolData('./months.json', { cache: 'no-store' })
     .then(initTool)
     .catch(function () { renderEmpty('Comparison data unavailable.'); });
 })();

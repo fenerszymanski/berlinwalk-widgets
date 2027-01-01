@@ -36,7 +36,7 @@
   .t-route { font-size: 12.5px; font-weight: 800; fill: #1a1d17; }
   .t-rule { font-size: 12px; fill: #5d6154; }
   .t-eur { font-size: 15px; font-weight: 800; fill: #1B5E20; }
-  .t-eur.is-off { fill: #9a9d90; font-size: 12px; font-weight: 700; }
+  .t-eur.is-off { fill: #566052; font-size: 12px; font-weight: 700; }
   .t-delta { font-size: 12px; font-weight: 700; fill: #5d6154; }
   .t-now { font-size: 12px; font-weight: 800; fill: #b23a1e; }
   .t-axis { font-size: 10px; fill: #7a7e70; }
@@ -53,6 +53,7 @@
     .sw-top h1 { font-size: 17px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="sw" id="sw">
@@ -145,7 +146,7 @@
     return [
       { key: 'portal', name: 'Swap on the state-owned portal', rule: both ? 'Both net cold rents stay as they are' : 'Only if both flats belong to a state-owned company',
         rate: v.tr, open: both },
-      { key: 'shrink', name: 'Downsizing offer from your own company', rule: state.mine !== 'lwu' ? 'Only for tenants of the seven state-owned companies' : (smaller ? 'A vacant flat from your company at the Mietspiegel rent' : 'Needs a flat at least 10 m² and one room smaller'),
+      { key: 'shrink', name: 'Downsizing offer from your own company', rule: state.mine !== 'lwu' ? 'Only for tenants of the seven state-owned companies' : (smaller ? 'Your company’s vacant flat at the Mietspiegel rate' : 'Needs a flat at least 10 m² and one room smaller'),
         rate: MS, open: state.mine === 'lwu' && smaller },
       { key: 'private', name: 'Private swap or new lease', rule: prevHigher ? 'The landlord may keep the previous rent if it was higher' : 'New lease, capped at the Mietspiegel plus 10%',
         rate: Math.max(CAP, v.tr), open: true },
@@ -158,7 +159,7 @@
     var svg = $('bars');
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var W = Math.max(300, Math.round(svg.parentNode.clientWidth || 640)), narrow = W < 520;
-    var left = 8, right = W - 8, top = 18, rowH = narrow ? 86 : 72;
+    var left = 8, right = W - 8, top = 18, rowH = narrow ? 104 : 78;
     var now = v.my * v.mr;
     var max = Math.max(now, v.t * ASK.inner, v.t * Math.max(CAP, v.tr)) * 1.08;
     var x = function (val) { return left + (right - left) * val / max; };
@@ -172,7 +173,18 @@
       var y = top + i * rowH;
       var month = v.t * r.rate;
       svg.appendChild(el('text', { x: left, y: y + 12, 'class': 't-route' }, r.name));
-      svg.appendChild(el('text', { x: left, y: y + 27, 'class': 't-rule' }, r.rule));
+      var words = r.rule.split(' '), lines = [''];
+      var test = el('text', {'class':'t-rule',visibility:'hidden'}, '');
+      svg.appendChild(test);
+      words.forEach(function (word) {
+        var next = (lines[lines.length-1]+' '+word).trim();
+        test.textContent = next;
+        if (test.getComputedTextLength() > right-left-3) lines.push(word);
+        else lines[lines.length-1] = next;
+      });
+      test.remove();
+      lines.forEach(function(line,n){svg.appendChild(el('text', { x:left, y:y+28+n*15, 'class':'t-rule' }, line));});
+      if (narrow) y+=15;
       svg.appendChild(el('rect', { x: left, y: y + 35, width: right - left, height: 20, rx: 6, fill: '#eef2e9' }));
       if (r.open) {
         var w = Math.max(4, x(month) - left);
@@ -188,7 +200,10 @@
       }
     });
     var xn = x(now);
-    svg.appendChild(el('line', { x1: xn, y1: top + 30, x2: xn, y2: top + rowH * 4 - 8, stroke: '#b23a1e', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+    rs.forEach(function (row, i) {
+      var mid = top+i*rowH+(narrow?60:45);
+      svg.appendChild(el('line', { x1: xn, y1: mid+9, x2: xn, y2: mid+16, stroke: '#b23a1e', 'stroke-width': 3 }));
+    });
     svg.appendChild(el('text', { x: Math.min(Math.max(xn, 60), right - 60), y: top + rowH * 4 + 22, 'class': 't-now', 'text-anchor': 'middle' }, 'You pay now: ' + eur(now)));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (top + rowH * 4 + 30));
     svg.setAttribute('height', top + rowH * 4 + 30);

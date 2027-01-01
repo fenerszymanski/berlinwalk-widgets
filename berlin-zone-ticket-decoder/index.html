@@ -876,7 +876,7 @@
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <img src="../blog-drafts/images/berlin-ab-abc-ticket-zones/assets/optimized/01-berlin-ab-abc-ticket-zones-cover.jpg" alt="">
+        <img src="../blog-drafts/images/berlin-ab-abc-ticket-zones/assets/optimized/01-berlin-ab-abc-ticket-zones-cover.jpg" srcset="assets/compact/01-berlin-ab-abc-ticket-zones-cover.webp 960w, ../blog-drafts/images/berlin-ab-abc-ticket-zones/assets/optimized/01-berlin-ab-abc-ticket-zones-cover.jpg 1600w" sizes="100vw" alt="">
         <div class="ticket-stack">
           <div class="ticket-card">
             <small>Fare zones</small>
@@ -914,7 +914,6 @@
       var root = document.getElementById('bw-zone-decoder');
       if (!root) return;
 
-      var imageBase = '../blog-drafts/images/berlin-ab-abc-ticket-zones/assets/optimized/';
       var choices = [
         {
           id: 'city',
@@ -922,7 +921,7 @@
           type: 'City sightseeing',
           label: 'Berlin city only',
           note: 'Historic centre, Museum Island, Alexanderplatz, Zoo, East Side Gallery.',
-          image: imageBase + '02-sbahn-hauptbahnhof-berlin.jpg',
+          image: 'assets/compact/02-sbahn-hauptbahnhof-berlin.webp',
           title: 'Buy AB',
           resultMark: 'AB',
           ticketNote: 'Berlin city ticket',
@@ -935,7 +934,7 @@
           type: 'Airport route',
           label: 'BER Airport',
           note: 'Arrival or departure at Berlin Brandenburg Airport.',
-          image: imageBase + '03-ber-airport-station-zone-c.jpg',
+          image: 'assets/compact/03-ber-airport-station-zone-c.webp',
           title: 'Buy ABC',
           resultMark: 'ABC',
           ticketNote: 'Zone C stop included',
@@ -948,7 +947,7 @@
           type: 'Classic day trip',
           label: 'Potsdam or Oranienburg',
           note: 'Sanssouci, Potsdam city, Sachsenhausen or Oranienburg.',
-          image: imageBase + '05-sanssouci-potsdam-zone-c.jpg',
+          image: 'assets/compact/05-sanssouci-potsdam-zone-c.webp',
           title: 'Buy ABC',
           resultMark: 'ABC',
           ticketNote: 'Zone C day trip',
@@ -961,7 +960,7 @@
           type: 'Not a simple zone choice',
           label: 'Another city or unsure station',
           note: 'Dresden, Leipzig, Spreewald, or a hotel near the boundary.',
-          image: imageBase + '04-bvg-ticket-machine.jpg',
+          image: 'assets/compact/04-bvg-ticket-machine.webp',
           title: 'Check route first',
           resultMark: 'CHECK',
           ticketNote: 'Exact stop matters',

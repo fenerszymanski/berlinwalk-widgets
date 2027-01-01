@@ -40,6 +40,7 @@
     .plan { padding: 16px 14px; } .plan li { grid-template-columns: 1fr; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bp">
@@ -47,7 +48,7 @@
     <h1 data-bw-heading>Which mornings do you need to be online for Berlinale tickets?</h1>
     <p>Slide your stay along the festival, 10 to 21 February 2027. Each line runs from the 10:00 sale to the day you would sit in the cinema.</p>
   </div>
-  <div class="strip"><canvas id="cv" role="img" aria-label="Calendar lines from each sale morning to its festival day"></canvas>
+  <div class="strip"><canvas id="cv" role="img" aria-label="Calendar lines from each sale morning to its festival day" data-bw-zoom="9"></canvas>
     <p class="key">Solid line: on sale three days ahead. Dashed line: Audience Days, on sale from the first morning.</p></div>
   <div class="ctrl">
     <label for="arr">I arrive on <output id="arrOut" for="arr"></output>
@@ -96,7 +97,7 @@
   }
 
   function draw(s) {
-    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1), w = cv.clientWidth, h = cv.clientHeight;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     var narrow = w < 520, pad = narrow ? 16 : 34, step = (w - pad * 2) / (LAST - FIRST);

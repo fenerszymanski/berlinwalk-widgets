@@ -135,7 +135,7 @@
       border-radius: 999px;
       background: rgba(18, 61, 24, .9);
       color: #fff;
-      font-size: .7rem;
+      font-size: 0.75rem;
       font-weight: 800;
       line-height: 1.2;
       text-align: center;
@@ -301,7 +301,7 @@
     </header>
 
     <div class="lens-scene">
-      <img class="lens-photo" src="assets/humboldt-question-lens.jpg" alt="Yusuf holding a historical photograph in front of the Humboldt Forum in Berlin">
+      <img class="lens-photo" src="assets/humboldt-question-lens.jpg" srcset="assets/compact/humboldt-question-lens.webp 880w, assets/humboldt-question-lens.jpg 1600w" sizes="100vw" alt="Yusuf holding a historical photograph in front of the Humboldt Forum in Berlin">
       <button class="lens-question" type="button" data-q="story" data-mode="guided" aria-pressed="false" aria-label="Open question: What disappeared here?">
         1<span>What disappeared here?</span>
       </button>
@@ -331,13 +331,13 @@
         </div>
       </div>
     </section>
-    <p class="lens-context">Scene: Schlüterhof at the Humboldt Forum. Photo from the BerlinWalk collection.</p>
+    <p class="lens-context">Schlüterhof at the Humboldt Forum. Photo from my Walk of Berlin collection.</p>
   </section>
 
   <script>
   (function () {
     var BOOKING = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now';
-    var SELF_GUIDED = 'https://www.berlinwalk.com/post/self-guided-berlin-walking-tour-audio-guide';
+    var SELF_GUIDED = 'https://walkofberlin.com/post/self-guided-berlin-walking-tour-audio-guide';
     var notes = {
       story: {
         title: 'The vanished palace is part of the view',
@@ -378,7 +378,7 @@
         ? 'You opened more context questions. Start with a live guide, then revisit the places that made you curious at your own pace.'
         : 'You opened more pace-and-control questions. Start with audio or your own notes, then use a live guide when you want connections and follow-up questions.';
       primaryLink.href = chooseGuided ? BOOKING : SELF_GUIDED;
-      primaryLink.textContent = chooseGuided ? 'See the next BerlinWalk tour' : 'Open the self-guided audio guide';
+      primaryLink.textContent = chooseGuided ? 'See my next walking tour' : 'Open the self-guided audio guide';
       result.hidden = false;
     }
 

@@ -376,6 +376,9 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
   <main class="shell" id="footballBoard">
@@ -447,7 +450,8 @@
   </main>
 
   <script src="engine.js"></script>
-  <script>
+  <script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
+<script>
   (function () {
     'use strict';
 
@@ -755,11 +759,7 @@
       renderBoard();
     });
 
-    fetch('data.json')
-      .then(function (response) {
-        if (!response.ok) throw new Error('Venue data returned HTTP ' + response.status + '.');
-        return response.json();
-      })
+    window.bwReadToolData('data.json')
       .then(function (payload) {
         var errors = engine.validateData(payload);
         if (errors.length) throw new Error(errors.join(' '));

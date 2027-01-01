@@ -65,6 +65,9 @@
     .stepper .dots button {min-height:44px;min-width:44px}
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="aw">
@@ -81,7 +84,7 @@
     <button type="button" data-layer="trains" aria-pressed="false">Trains overhead</button>
   </div>
   <div class="stage">
-    <canvas id="map" aria-label="Map of the S-Bahn viaduct between Alexanderplatz and the Spree with numbered walk stops" role="img"></canvas>
+    <canvas id="map" aria-label="Map of the S-Bahn viaduct between Alexanderplatz and the Spree with numbered walk stops" role="img" data-bw-zoom="10"></canvas>
     <div class="legend" aria-hidden="true">
       <span><i style="background:#9c4a2c"></i>Brick viaduct</span>
       <span><i style="background:#9ec6e3"></i>Filled moat (Königsgraben)</span>
@@ -109,6 +112,7 @@
   </div>
   <p class="foot">Street and track geometry: © OpenStreetMap contributors (ODbL), read 18 December 2026. Distances follow the viaduct and are rounded; your route on the pavement will be a little longer. Businesses in the arches change: the names here were checked on 18 December 2026.</p>
 </div>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var STOPS = [
@@ -168,7 +172,7 @@
     view = w < 600 ? { x0: 150, x1: 1000, y0: 150, y1: 470 } : { x0: 90, x1: 1110, y0: 160, y1: 460 };
     var ratio = (view.y1 - view.y0) / (view.x1 - view.x0);
     var h = Math.max(230, Math.round(w * ratio));
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -183,7 +187,7 @@
     opts = opts || {};
     var q = tx(p);
     ctx.save();
-    ctx.translate(q[0], q[1]);
+    ctx.translate(q[0], q[1] + (opts.shift || 0));
     if (opts.angle) ctx.rotate(opts.angle);
     ctx.font = (opts.weight || "700") + " " + (opts.size || 11) + "px Montserrat, sans-serif";
     ctx.textAlign = opts.align || "center";
@@ -218,10 +222,10 @@
     var small = W < 600, fs = small ? 10 : 12;
     if (layers.streets) {
       if (small) {
-        label("Dircksenstraße", [690, 445], { angle: 0.1, size: fs });
-        label("Spree", [205, 190], { size: fs + 1, weight: "800", color: "#123a5a", halo: "#ffffff", align: "left" });
-        label("Alexanderplatz", [990, 395], { size: fs, weight: "800", color: "#6e2a1d", align: "right" });
-        label("Hackescher Markt", [520, 175], { size: fs, weight: "800", color: "#6e2a1d" });
+        label("Dircksenstraße", [W < 288 ? 550 : 690, W < 288 ? 530 : 445], { shift: W<288 ? -19 : 0, angle: 0.1, size: fs });
+        label("Spree", [W < 288 ? 170 : 205, W < 288 ? 87 : 190], { shift: W<288 ? 22 : 0, size: fs + 1, weight: "800", color: "#123a5a", halo: "#ffffff", align: "left" });
+        label("Alexanderplatz", [990, 395], { shift: W<288 ? -14 : 0, size: fs, weight: "800", color: "#6e2a1d", align: "right" });
+        label("Hackescher Markt", [W < 288 ? 590 : 520, 175], { shift: W<288 ? 22 : 0, size: fs, weight: "800", color: "#6e2a1d" });
       } else {
         label("Dircksenstraße", [720, 425], { angle: 0.1, size: fs });
         label("Am Zwirngraben", [380, 265], { size: fs - 1 });
@@ -291,7 +295,7 @@
     if (best >= 0) go(best);
   });
 
-  fetch("data.json?v=20261218").then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData("data.json?v=20261218").then(function (d) {
     data = d; resize(); render();
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(resize, 120); });
   });

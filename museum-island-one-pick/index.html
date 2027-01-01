@@ -10,7 +10,7 @@
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
 </head>
-<body>
+<body data-bw-focus-next="#mi-q, #mi-win">
 <div id="bw-mi-pick">
   <style>
     #bw-mi-pick{
@@ -81,6 +81,7 @@
   html[data-bw-host="tool"] #bw-mi-pick .mi-head {display:none}
   #bw-mi-pick .mi-head p {font-size:15px;line-height:1.5}
   #bw-mi-pick .mi-skipbtn {min-height:44px;padding:8px 12px;font-size:14px}
+  html[data-bw-ui] body button.mi-again {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 
   <div class="mi-card">
@@ -93,7 +94,7 @@
       <div class="mi-progress" id="mi-progress"></div>
 
       <div id="mi-game">
-        <div class="mi-q" id="mi-q">Which of these two pulls you more?</div>
+        <div class="mi-q" id="mi-q" aria-live="polite">Which of these two pulls you more?</div>
         <div class="mi-pair" id="mi-pair"></div>
         <div class="mi-skip"><button class="mi-skipbtn" id="mi-skip" type="button">No strong feeling, show me the safe pick</button></div>
       </div>
@@ -177,7 +178,7 @@
     function optionButton(key){
       var m=M[key];
       var b=document.createElement('button');
-      b.type='button'; b.className='mi-opt';
+      b.type='button'; b.className='mi-opt'; b.dataset.round=String(round);
       b.innerHTML='<span class="n"></span><span class="draw"></span><span class="meta"></span>';
       b.querySelector('.n').textContent=m.n;
       b.querySelector('.draw').textContent=m.draw;

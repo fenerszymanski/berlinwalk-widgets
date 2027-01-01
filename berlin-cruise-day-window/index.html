@@ -51,7 +51,7 @@
   .cdw-verdict.tight { border-color: #b98a00; }
   .cdw-verdict.no { border-color: var(--red); }
   .cdw-badge {
-    display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+    display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em;
     padding: 3px 9px; border-radius: 99px; margin-bottom: 5px;
   }
   .cdw-badge.go { background: var(--yellow); color: var(--deep); }
@@ -63,7 +63,11 @@
   .cdw-fine {
     margin-top: 8px; font-size: .75rem; color: #666; line-height: 1.45;
   }
+  .cdw-badge.no {background:#a02134;color:#fff}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="cdw">
@@ -82,12 +86,13 @@
     </div>
   </div>
   <div class="cdw-canvas-wrap">
-    <canvas id="cdwBoard" aria-label="Timeline of trains between Warnemünde and Berlin with your usable window"></canvas>
+    <canvas id="cdwBoard" aria-label="Timeline of trains between Warnemünde and Berlin with your usable window" data-bw-zoom="9"></canvas>
   </div>
   <div class="cdw-verdict" id="cdwVerdict" role="status"></div>
   <div class="cdw-fine" id="cdwFine"></div>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -158,12 +163,12 @@
   var DAY_START = 5 * 60, DAY_END = 23 * 60;
 
   function draw(state) {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var cssW = canvas.clientWidth || canvas.parentNode.clientWidth || 640;
     var narrow = cssW < 480;
-    var barH = 15, subGap = 4;
-    var laneOutTop = 34, laneBackTop = laneOutTop + 2 * (barH + subGap) + 34;
-    var axisY = laneBackTop + 2 * (barH + subGap) + 8;
+    var barH = 17, subGap = 4;
+    var laneOutTop = 43, laneBackTop = laneOutTop + 2 * (barH + subGap) + 45;
+    var axisY = laneBackTop + 2 * (barH + subGap) + 22;
     var cssH = axisY + 26;
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
@@ -171,7 +176,7 @@
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var padL = 8, padR = 8;
+    var padL = 18, padR = 18;
     function x(min) {
       return padL + (min - DAY_START) / (DAY_END - DAY_START) * (cssW - padL - padR);
     }
@@ -187,11 +192,11 @@
     }
 
     ctx.strokeStyle = '#e4e4e4';
-    ctx.fillStyle = '#777777';
+    ctx.fillStyle = '#505c53';
     ctx.font = '10px Montserrat, sans-serif';
     ctx.textAlign = 'center';
     var h;
-    for (h = 5; h <= 23; h += (narrow ? 3 : 2)) {
+    for (h = 5; h <= 23; h += (cssW < 274 ? 6 : narrow ? 3 : 2)) {
       var hx = x(h * 60);
       ctx.beginPath();
       ctx.moveTo(hx, 18);
@@ -203,8 +208,8 @@
     ctx.textAlign = 'left';
     ctx.font = '700 10px Montserrat, sans-serif';
     ctx.fillStyle = '#1B5E20';
-    ctx.fillText('SHIP → BERLIN', padL, laneOutTop - 5);
-    ctx.fillText('BERLIN → SHIP', padL, laneBackTop - 5);
+    ctx.fillText('Ship to Berlin' + (state.out ? '  ' + state.out.dep : ''), 8, laneOutTop - 5);
+    ctx.fillText('Berlin to ship' + (state.pick ? '  ' + state.pick.dep : ''), 8, laneBackTop - 5);
 
     function bar(dep, arr, top, sub, isPicked, isLast, type) {
       var y = top + sub * (barH + subGap);
@@ -223,7 +228,7 @@
       }
       ctx.font = '700 9px Montserrat, sans-serif';
       ctx.fillStyle = isPicked ? '#FFE600' : '#123D18';
-      if (!narrow || isPicked || isLast) {
+      if (bw >= ctx.measureText(fmt(dep)).width + 10 && cssW >= 530) {
         ctx.fillText(fmt(dep), bx + 5, y + barH - 4);
       }
     }
@@ -245,27 +250,29 @@
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(mx, 18);
-      ctx.lineTo(mx, axisY);
+      ctx.moveTo(mx, laneOutTop);
+      ctx.lineTo(mx, laneOutTop + 2 * (barH + subGap) - subGap);
+      ctx.moveTo(mx, laneBackTop);
+      ctx.lineTo(mx, laneBackTop + 2 * (barH + subGap) - subGap);
       ctx.stroke();
       ctx.lineWidth = 1;
       ctx.fillStyle = color;
       ctx.font = '700 9px Montserrat, sans-serif';
-      var align = mx > cssW - 110 ? 'right' : 'left';
+      var align = min === state.dock ? 'left' : 'right';
       ctx.textAlign = align;
-      ctx.fillText(label, align === 'right' ? mx - 4 : mx + 4, yText);
+      ctx.fillText(label, align === 'right' ? cssW - 6 : 6, yText);
       ctx.textAlign = 'left';
     }
-    marker(state.dock, 'GANGWAY ' + fmt(state.dock), '#1B5E20', 12);
-    marker(state.aboard, 'ALL ABOARD ' + fmt(state.aboard), '#E63946', 12);
-    marker(state.pierDeadline, 'BACK ON PIER ' + fmt(state.pierDeadline), '#b98a00', axisY - 4);
+    marker(state.dock, 'Gangway ' + fmt(state.dock), '#1B5E20', 12);
+    marker(state.aboard, 'All aboard ' + fmt(state.aboard), '#a02134', 12);
+    marker(state.pierDeadline, 'Back on pier ' + fmt(state.pierDeadline), '#705600', axisY - 5);
 
     if (winStart !== null && winEnd !== null && winEnd > winStart) {
       ctx.fillStyle = '#123D18';
       ctx.font = '800 11px Montserrat, sans-serif';
       ctx.textAlign = 'center';
       var midY = (laneOutTop + 2 * (barH + subGap) + laneBackTop) / 2;
-      ctx.fillText('BERLIN: ' + fmtDur(winEnd - winStart), (x(winStart) + x(winEnd)) / 2, midY);
+      ctx.fillText('Berlin · ' + fmtDur(winEnd - winStart), cssW / 2, midY - 3);
       ctx.textAlign = 'left';
     }
   }
@@ -319,7 +326,7 @@
     update();
   }
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(boot).catch(function () {
+  window.bwReadToolData('data.json').then(boot).catch(function () {
     fineEl.textContent = 'The timetable could not load. Check trains for your date on bahn.de: Warnemünde to Berlin Hbf.';
   });
 })();

@@ -17,6 +17,12 @@
   .sk-night label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FFE600; }
   .sk-night output { display: block; font-size: 23px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .sk-night output small { font-size: 12.5px; font-weight: 600; color: #b9c6d8; margin-left: 6px; }
+  .sk-date-row { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 6px; align-items:center; margin:9px 0 6px; }
+  .sk-date-row select,.sk-date-row button { min-width:0; width:100%; height:46px; color:#101e31; background:#f7f9ff; border:1px solid #8290a1; font:650 16px/1.3 "Space Grotesk",sans-serif; border-radius:9px; padding:5px 8px; cursor:pointer; }
+  .sk-date-row button { background: #263d59; color:#ffe600; font-size: 22px; }
+  .sk-date-row button:disabled { color:#b5c3d5; background:#152338; cursor:default; }
+  .sk-date-row button:enabled:is(:hover,:focus-visible) { background:#ffe600; color:#123d18; }
+  @media(max-width:300px) { .sk-date-row { grid-template-columns:1fr 1fr; } .sk-date-row select { grid-row:1; grid-column:1 / -1; } }
   .sk-cal { margin-top: 10px; }
   .sk-cal svg { display: block; width: 100%; height: auto; }
   .sk-cal .cell { cursor: pointer; }
@@ -28,6 +34,9 @@
   .sk-hours button:disabled { opacity: .38; cursor: default; }
 
   .sk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
+  .sk-key {font-size:14px;line-height:1.55;color:#123d18}
+  .sk-key summary {padding:12px 0;min-height:44px;font-weight:700;cursor:pointer}
+  .sk-key p {margin:0 0 12px}
   .sk-dome { border-radius: 14px; background: #0f1a2c; padding: 8px; }
   .sk-dome canvas { display: block; width: 100%; }
   .sk-key { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 12px; color: #c9d3e0; padding: 6px 4px 2px; }
@@ -41,7 +50,7 @@
   .sk-card.is-off { background: #f6f7f4; border-style: dashed; }
   .sk-card h3 { font-size: 14px; color: #1B5E20; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .sk-card h3 span { font-size: 12px; font-weight: 800; white-space: nowrap; color: #10230f; }
-  .sk-card.is-off h3 span { color: #7a847a; }
+  .sk-card.is-off h3 span { color: #525f52; }
   .sk-card p { font-size: 12.5px; line-height: 1.5; color: #3b4337; margin-top: 3px; }
 
   .sk-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 16px 0 7px; }
@@ -58,6 +67,7 @@
     .sk-night output { font-size: 20px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="sk-head">
@@ -66,7 +76,12 @@
 </div>
 
 <div class="sk-night">
-  <label id="sk-date-lbl">Night</label>
+  <label id="sk-date-lbl" for="sk-pick">Night</label>
+  <div class="sk-date-row">
+    <button id="sk-prev" type="button" aria-label="Previous night on the chart">←</button>
+    <select id="sk-pick"></select>
+    <button id="sk-next" type="button" aria-label="Next night on the chart">→</button>
+  </div>
   <output id="sk-date-out" aria-labelledby="sk-date-lbl">Sat 26 Dec</output>
   <div class="sk-hours" role="group" aria-label="Start time">
     <button type="button" data-h="18" aria-pressed="false">18:00 kids</button>
@@ -84,7 +99,7 @@
 
 <div class="sk-grid">
   <div class="sk-dome">
-    <canvas id="sk-sky" role="img" aria-label="Sky chart over Berlin for the chosen night and time, horizon at the edge and the point overhead in the middle"></canvas>
+    <canvas id="sk-sky" role="img" aria-label="Sky chart over Berlin for the chosen night and time, horizon at the edge and the point overhead in the middle" data-bw-zoom="9"></canvas>
     <div class="sk-key">
       <span><i style="background:#f5f1d8"></i>Moon</span>
       <span><i style="background:#ffb36b"></i>Jupiter</span>
@@ -92,6 +107,7 @@
       <span><i style="background:transparent;border:1.2px solid #C5E1A5"></i>Deep-sky target</span>
       <span><i style="background:#3b4d6b"></i>Too low over the rooftops</span>
     </div>
+  <details class="sk-key"><summary>Objects on this sky chart</summary><p id="sk-targets"></p></details>
   </div>
   <div>
     <div class="sk-verdict" id="sk-verdict" aria-live="polite"></div>
@@ -296,9 +312,34 @@ function findNextSession() {
 var initialPick = findNextSession();
 var selIdx = initialPick ? initialPick.idx : null;
 var hour = initialPick ? initialPick.hour : 20;
+var datePicker = document.getElementById('sk-pick');
+var prevNight = document.getElementById('sk-prev');
+var nextNight = document.getElementById('sk-next');
+var nights = [];
+if (!initialPick) datePicker.add(new Option('Last programme', ''));
+for (var index = 0; index < NIGHTS; ++index) {
+  var when = nightDate(index);
+  if ([4, 5, 6].indexOf(when.getDay()) === -1) continue;
+  nights.push(index);
+  datePicker.add(new Option(label(when), String(index)));
+}
+datePicker.addEventListener('change', function () {
+  selIdx = datePicker.value === '' ? null : Number(datePicker.value);
+  render();
+});
+function skipNight(step) {
+  var target = nights.indexOf(selIdx) + step;
+  if (target < 0 || target >= nights.length) return;
+  var current = document.activeElement;
+  selIdx = nights[target];
+  render();
+  if (current && current.disabled) datePicker.focus({preventScroll:true});
+}
+prevNight.addEventListener('click',function () { skipNight(-1); });
+nextNight.addEventListener('click',function () { skipNight(1); });
 
 function setupCanvas(cv, cssH) {
-  var w = cv.clientWidth || cv.parentNode.clientWidth || 320, dpr = window.devicePixelRatio || 1;
+  var w = cv.clientWidth || cv.parentNode.clientWidth || 320, dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
   var hgt = cssH === 'square' ? w : cssH;
   cv.style.height = hgt + 'px';
   cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr);
@@ -333,19 +374,25 @@ function drawSky(s) {
     var r = R * (1 - Math.max(p.alt, 0) / 90), a = p.az * Math.PI / 180;
     return [cx - r * Math.sin(a), cy - r * Math.cos(a)];
   }
+  // Reserve labels independently of the projected positions. Put planets
+  // and the Moon first. The list below contains every named target.
+  var points = [], priority = [];
+  function mark(text,xy,rank,size,color) {
+    points.push({name:text,x:xy[0],y:xy[1],rank:rank,size:size,color:color});
+  }
   // bright stars and winter deep-sky targets
   var rd = Math.PI / 180;
   STARS.forEach(function (st) {
     var p = AST.altAz(st[1] * 15 * rd, st[2] * rd, s.t, LAT, LON); if (p.alt < 2) return;
     var xy = pos(p), sz = Math.max(1, 2.6 - st[3] * 0.7);
     ctx.beginPath(); ctx.arc(xy[0], xy[1], sz, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
-    if (st[4] && p.alt > 12) { ctx.font = '600 9px Montserrat, sans-serif'; ctx.fillStyle = 'rgba(214,224,238,0.75)'; ctx.textAlign = 'left'; ctx.fillText(st[0], xy[0] + 5, xy[1] + 3); }
+    if (st[4] && p.alt > 12) mark(st[0],xy,3,10,'#e1e9f5');
   });
   DEEP.forEach(function (dp) {
     var p = AST.altAz(dp[1] * 15 * rd, dp[2] * rd, s.t, LAT, LON); if (p.alt < 10) return;
     var xy = pos(p);
     ctx.beginPath(); ctx.ellipse(xy[0], xy[1], 6, 3.5, 0.6, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(197,225,165,0.85)'; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.font = '700 9px Montserrat, sans-serif'; ctx.fillStyle = 'rgba(197,225,165,0.95)'; ctx.textAlign = 'left'; ctx.fillText(dp[0], xy[0] + 8, xy[1] + 3);
+    mark(dp[0],xy,2,10,'#d7f0bc');
   });
   // planets
   [['jupiter', '#ffb36b', 'Jupiter'], ['saturn', '#FFE600', 'Saturn']].forEach(function (pl) {
@@ -353,8 +400,7 @@ function drawSky(s) {
     var xy = pos(p);
     ctx.beginPath(); ctx.arc(xy[0], xy[1], 10, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,230,0,0.14)'; ctx.fill();
     ctx.beginPath(); ctx.arc(xy[0], xy[1], 4.5, 0, Math.PI * 2); ctx.fillStyle = pl[1]; ctx.fill();
-    ctx.font = '800 11px Montserrat, sans-serif'; ctx.fillStyle = pl[1]; ctx.textAlign = 'left';
-    ctx.fillText(pl[2] + ' ' + Math.round(p.alt) + '°', xy[0] + 9, xy[1] - 9);
+    mark(pl[2] + ' ' + Math.round(p.alt) + '°',xy,0,11,pl[1]);
   });
   // moon with its phase
   if (s.moon.alt > 0) {
@@ -368,9 +414,31 @@ function drawSky(s) {
     ctx.ellipse(0, 0, Math.abs(k) * mr, mr, 0, Math.PI / 2, -Math.PI / 2, (k > 0) === (dir > 0));
     ctx.fillStyle = '#f5f1d8'; ctx.fill();
     ctx.restore();
-    ctx.font = '800 11px Montserrat, sans-serif'; ctx.fillStyle = '#f5f1d8'; ctx.textAlign = 'left';
-    ctx.fillText('Moon ' + Math.round(f * 100) + '% lit', m[0] + 16, m[1] + 14);
+    mark('Moon ' + Math.round(f * 100) + '% lit',m,1,11,'#f5f1d8');
   }
+  priority = points.sort(function(a,b){return a.rank-b.rank;});
+  var used = [[cx-35,cy-16,cx+35,cy-2],[cx-14,cy+R*2/3-14,cx+22,cy+R*2/3+2],
+    [0,cy-10,23,cy+10],[W-24,cy-10,W,cy+10],[cx-12,0,cx+12,21],[cx-12,W-21,cx+12,W]];
+  points.forEach(function(a) {
+    var pad = a.rank===1 ? 12 : a.rank===3 ? 3 : 6;
+    used.push([a.x-pad,a.y-pad,a.x+pad,a.y+pad]);
+  });
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  priority.forEach(function(a) {
+    ctx.font = (a.rank<2 ? '800 ' : '600 ') + a.size + 'px Montserrat, sans-serif';
+    var w = ctx.measureText(a.name).width, gap = a.rank===1 ? 15 : 9;
+    var offsets = [[gap,0],[-gap-w,0],[-w/2,-gap-7],[-w/2,gap+7],[gap,-17],[-gap-w,-17],[gap,17],[-gap-w,17]];
+    for (var i=0;i<offsets.length;i++) {
+      var x = Math.max(4,Math.min(W-w-4,a.x+offsets[i][0])), y = a.y+offsets[i][1];
+      if(y<8||y>W-8||used.some(function(b){return x<b[2]+2 && x+w>b[0]-2 && y-7<b[3] && y+7>b[1];}))continue;
+      used.push([x,y-7,x+w,y+7]);
+      ctx.fillStyle=a.color;
+      ctx.fillText(a.name,x,y);
+      break;
+    }
+  });
+  var full = document.getElementById('sk-targets');
+  if (full) full.textContent = points.map(function(a){return a.name;}).join(' · ') || 'No named targets are shown at this time.';
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 }
 
@@ -380,9 +448,10 @@ function drawCalendar() {
   var box = document.getElementById('sk-cal'), W = box.clientWidth || 320;
   var weeks = [];
   for (var i = 0; i < NIGHTS; i++) { var dt = nightDate(i), d = dt.getDay(); if (d === 4 || d === 5 || d === 6) { var w = Math.floor(i / 7); (weeks[w] = weeks[w] || [null, null, null])[d - 4] = i; } }
-  var wide = W >= 620, cols = wide ? weeks.length : 3, rows = wide ? 3 : weeks.length;
+  var active = box.contains(document.activeElement);
+  var wide = W >= 1100, cols = wide ? weeks.length : 3, rows = wide ? 3 : weeks.length;
   var lab = wide ? 30 : 0, head = wide ? 0 : 18, gap = 3;
-  var cw = (W - lab - gap * (cols - 1)) / cols, ch = wide ? 46 : 40;
+  var cw = (W - lab - gap * (cols - 1)) / cols, ch = 48;
   var H = head + rows * ch + gap * (rows - 1);
   box.innerHTML = '';
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Thursday, Friday and Saturday nights from 24 December 2026 to 27 March 2027' }, box);
@@ -399,13 +468,13 @@ function drawCalendar() {
       var s = skyAt(i, hour), k = key(s.dt), on = sessionsOn(k, hour);
       var moonUp = s.moon.alt > 0, glow = moonUp ? s.moon.frac : 0;
       var isSel = selIdx !== null && i === selIdx;
-      var g = el('g', { 'class': 'cell', tabindex: 0, role: 'button', 'aria-pressed': String(isSel), 'aria-label': label(s.dt) + ', ' + (on.length ? on.length + ' observatory open' : 'no session') + ', Moon ' + (moonUp ? Math.round(s.moon.frac * 100) + '% lit and up' : 'down'), 'data-i': i }, svg);
+      var g = el('g', { 'class': 'cell', 'data-night': i, tabindex: isSel || (selIdx === null && i === nights[0]) ? 0 : -1, role: 'button', 'aria-pressed': String(isSel), 'aria-label': label(s.dt) + ', ' + (on.length ? on.length + ' observatory open' : 'no session') + ', Moon ' + (moonUp ? Math.round(s.moon.frac * 100) + '% lit and up' : 'down'), 'data-i': i }, svg);
       var r = Math.round(20 + glow * 150), gg = Math.round(32 + glow * 150), bb = Math.round(56 + glow * 110);
       el('rect', { 'class': 'bg', x: x, y: y, width: cw, height: ch, rx: 7, fill: 'rgb(' + r + ',' + gg + ',' + bb + ')', stroke: isSel ? '#FFE600' : 'rgba(255,255,255,0.12)', 'stroke-width': isSel ? 2.5 : 1 }, g);
-      var txt = el('text', { x: x + 6, y: y + 15, fill: glow > 0.55 ? '#10230f' : '#f2f5ee', 'font-size': wide ? 11 : 11.5, 'font-weight': 800 }, g);
+      var txt = el('text', { x: x + 6, y: y + 15, fill: glow > 0.5 ? '#07131e' : '#fff', 'font-size': cw < 70 ? 11 : 13, 'font-weight': 800 }, g);
       txt.textContent = s.dt.getDate() + ' ' + MON[s.dt.getMonth()];
       // moon glyph
-      var mx = x + cw - 12, my = y + 13, mr = 6;
+      var mx = x + cw - 11, my = y + (cw < 72 ? 24 : 13), mr = 6;
       el('circle', { cx: mx, cy: my, r: mr, fill: '#2b3a52', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 0.8 }, g);
       var f = s.moon.frac, dir = s.moon.phaseAngle < 180 ? 1 : -1, kk = Math.cos(f * Math.PI);
       var sweepOuter = dir > 0 ? 1 : 0, rx = Math.abs(kk) * mr;
@@ -415,11 +484,28 @@ function drawCalendar() {
       var bx = x + 6, by = y + ch - 12;
       if (on.indexOf('arch') !== -1) { el('rect', { x: bx, y: by, width: 16, height: 7, rx: 2, fill: '#1B5E20', stroke: '#7CB342', 'stroke-width': 1 }, g); bx += 20; }
       if (on.indexOf('wfs') !== -1) { el('rect', { x: bx, y: by, width: 16, height: 7, rx: 2, fill: '#7CB342' }, g); }
-      if (!on.length) { var t2 = el('text', { x: x + 6, y: y + ch - 6, fill: glow > 0.55 ? '#3b4337' : '#8f9bb0', 'font-size': 9, 'font-weight': 600 }, g); t2.textContent = 'closed'; }
+      if (!on.length) { var t2 = el('text', { x: x + 6, y: y + ch - 6, fill: glow > 0.5 ? '#07131e' : '#fff', 'font-size': 11, 'font-weight': 600 }, g); t2.textContent = 'closed'; }
       g.addEventListener('click', function () { selIdx = i; render(); });
-      g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selIdx = i; render(); } });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.altKey || ev.metaKey || ev.ctrlKey) return;
+        var pos = nights.indexOf(i), target = pos;
+        switch (ev.key) {
+          case 'ArrowRight': target += wide ? 3 : 1; break;
+          case 'ArrowLeft': target -= wide ? 3 : 1; break;
+          case 'ArrowDown': target += wide ? 1 : 3; break;
+          case 'ArrowUp': target -= wide ? 1 : 3; break;
+          case 'Home': target = 0; break;
+          case 'End': target = nights.length - 1; break;
+          case 'Enter': case ' ': break;
+          default: return;
+        }
+        ev.preventDefault();
+        selIdx = nights[Math.max(0, Math.min(nights.length-1, target))];
+        render();
+      });
     });
   });
+  if (active) box.querySelector('.cell[tabindex="0"]').focus();
 }
 
 function moonLine(s) {
@@ -431,6 +517,9 @@ function moonLine(s) {
 }
 
 function render() {
+  datePicker.value = selIdx === null ? '' : String(selIdx);
+  prevNight.disabled = nights.indexOf(selIdx) <= 0;
+  nextNight.disabled = selIdx === nights[nights.length - 1];
   hourBtns.forEach(function (b) {
     var h = Number(b.dataset.h);
     b.setAttribute('aria-pressed', String(h === hour));
@@ -491,7 +580,13 @@ function render() {
 }
 
 hourBtns.forEach(function (b) { b.addEventListener('click', function () { hour = Number(b.dataset.h); render(); }); });
-var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+var rt, displayWidth = innerWidth;
+window.addEventListener('resize', function () {
+  if (displayWidth === innerWidth) return;
+  displayWidth = innerWidth;
+  clearTimeout(rt);
+  rt = setTimeout(render, 120);
+});
 render();
 </script>
 </body>

@@ -53,6 +53,7 @@
   .bcl-dot { cursor: pointer; }
   #bclPlot text, #bclPlot line { pointer-events: none; }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bcl-wrap">
@@ -197,11 +198,11 @@
       var dotFill = sel ? '#FFE600' : (ok ? '#7CB342' : '#CDD6C8');
       var ring = sel ? '<circle cx="' + cx2 + '" cy="' + dotY + '" r="' + (dotR + 4) + '" fill="none" stroke="#FFE600" stroke-width="2" opacity="0.7"/>' : '';
       var tag = '';
-      if (r.u30 && side[r.id] !== 'right') {
+      if (r.u30 && side[r.id] !== 'right' && !narrow && ok && picked !== 'lunch') {
         tag = '<text x="' + (cx2 + dotR + 4) + '" y="' + (dotY + 3.5) + '" font-size="9.5" font-weight="700" fill="' + (ok ? '#1B5E20' : '#AEB9A9') + '">u30</text>';
       }
       var lbl = '';
-      if (!narrow || sel) {
+      if (sel) {
         var lblY = y1 - 8, anchor = 'middle', lblX = cx2;
         if (side[r.id] === 'below') { lblY = (r.hi === r.lo ? dotY : y2) + dotR + 12; }
         else if (side[r.id] === 'right') { anchor = 'start'; lblX = cx2 + dotR + 6; lblY = dotY + 3.5; }
@@ -210,7 +211,8 @@
           if (lblX > w - 80) { anchor = 'end'; lblX = Math.min(lblX + 10, w - 4); }
           else if (lblX < 80) { anchor = 'start'; lblX = Math.max(lblX - 10, 4); }
         }
-        lbl = '<text x="' + lblX + '" y="' + lblY + '" text-anchor="' + anchor + '" font-size="' + (narrow ? 9.5 : 10.5) + '" font-weight="600" fill="' + (ok ? '#334131' : '#AEB9A9') + '">' + esc(r.short) + '</text>';
+        if (r.id === 'lunch') { lblY = dotY - 47; anchor = 'end'; lblX = w - padR; }
+        lbl = '<text x="' + lblX + '" y="' + lblY + '" text-anchor="' + anchor + '" font-size="' + 12 + '" font-weight="600" fill="' + (ok ? '#334131' : '#AEB9A9') + '">' + esc(r.short) + '</text>';
       }
       parts = parts.concat(['<g class="bcl-dot" data-route="' + r.id + '">', bar, ring,
         '<circle cx="' + cx2 + '" cy="' + dotY + '" r="' + dotR + '" fill="' + dotFill + '" stroke="' + col + '" stroke-width="2"/>',
@@ -250,7 +252,12 @@
   };
 
   var resizeTimer = null;
+  // A new iframe height alone must not replace the chart and its controls.
+  var chartWidth = document.documentElement.clientWidth;
   window.onresize = function () {
+    var width = document.documentElement.clientWidth;
+    if (width === chartWidth) return;
+    chartWidth = width;
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(render, 120);
   };

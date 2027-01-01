@@ -339,3 +339,51 @@ html[data-bw-ui] body > .bw-edition {
 }
 html[data-bw-ui] body > .bw-edition[hidden] {display: none !important}
 html[data-bw-ui] body > .bw-edition strong {display: block; color: #123d18; font-weight: 700}
+
+
+/* Wider frames can still contain compact forms. Enlarge text controls
+   without moving map pins, SVG labels or chart handles. */
+@media (min-width:761px) and (pointer:fine) {
+  html[data-bw-ui] body :is(select,textarea,input:not([type="hidden"],[type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"])) {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+    min-height:40px;
+    font-size:max(16px,1rem) !important;
+  }
+  html[data-bw-ui] body select:not([multiple],[size],[hidden]) {
+    height:44px;
+    min-inline-size:0;
+  }
+  html[data-bw-ui] body input[type="range"] {
+    min-height:40px;
+    max-width:100%;
+    cursor:pointer;
+  }
+  html[data-bw-ui] body button:not([class], [style]),
+  html[data-bw-ui] body button:is(.bw-btn,.bw-chip,.chip,.pill,.choice,.tab,.seg,.bw-filter,.preset,.option,.opt,.bw-option,.toggle,.pick,.bw-area,.area,.filter,.action,.rm,.reset,.clear,.pd-clear,.sc-chip,.sa__lchip,.rd__chip,.memory-credit-toggle,.duet-credit-button,.credits-button,.creditsTrigger),
+  html[data-bw-ui] body button:is(.bw-opt,.ct-kb,.esm-venue,.blp-preset,.rbtn,.bnp__filter,.sw-step,.vpf__pill,.rl,.stopbtn,.ts-btn,.credits-toggle,.wrm-credits-btn,.credits-button,.wrm-prev,.wrm-next,.nav,.go,.dark,.gl-drow,.kgm-chip,.ff-chip,.udb-chip,.lr-chip,.wh-chip,.mo,.rb-opt),
+  html[data-bw-ui] body button:is([data-action="reset"],[aria-controls*="credit" i]) {
+    min-height:40px;
+  }
+  html[data-bw-ui] body summary {
+    min-height:40px;
+    align-content:center;
+  }
+  html[data-bw-ui] body label:has(> input:is([type="checkbox"],[type="radio"])) {
+    min-height:40px;
+    align-content:center;
+    cursor:pointer;
+  }
+  html[data-bw-ui] body .leaflet-bar a:is(.leaflet-control-zoom-in,.leaflet-control-zoom-out) {
+    width:40px;
+    height:40px;
+    line-height:40px;
+    color:#123d18;
+  }
+  html[data-bw-ui] body button:is(.vb-btn,.zl-go,.step,.nk-btn,.af-spot,.sl-day,.sl-chip,.rbx__side,.bw-locate-btn,.tv-chip,.wk-chip,.source,.fw-age,.rk-eve,.esm-mode,.rl-kind,.rl-btn,.lz-day,.sl-treat,.bw-copy,.kg-go,.copy,.wsm-chip,.nowbtn,.kr-chip,.mh-now,.mh-show,.mh-add,.cb-job,.bta__mode,.tbx__chip,.ven,.pk-kind,.wt-opt,.rlm-btn,.rlm-loopbtn,.mff-chip,.wam-tab,.ks-mode,.fc-day,.bw-filter,.rbtn) {
+    min-height:40px !important;
+  }
+  html[data-bw-ui] body button:is(.rm,.clear,.remove,.close,.delete,.credits-close,.pd-clear) {min-width:40px}
+  html[data-bw-ui] body :is(.bw-stat,.bw-link,.bw-opt-title,.bw-kicker) {overflow-wrap:anywhere}
+}

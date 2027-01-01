@@ -41,6 +41,9 @@
   .qc-verdict p { margin: 0; font-size: .86rem; line-height: 1.5; }
   .qc-foot { margin: 10px 0 0; font-size: .75rem; line-height: 1.55; color: #666666; }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="qc">
@@ -58,7 +61,7 @@
     <span class="qc-when" id="qc-when">Thursday 22:00</span>
   </div>
 
-  <div class="qc-gridwrap"><canvas id="qc-canvas" aria-label="Grid of the week showing which hours are normal, which are restricted, and which are against the Berlin noise law"></canvas></div>
+  <div class="qc-gridwrap"><canvas id="qc-canvas" aria-label="Grid of the week showing which hours are normal, which are restricted, and which are against the Berlin noise law" data-bw-zoom="9"></canvas></div>
 
   <div class="qc-legend">
     <span><i class="qc-swatch" style="background:#C5E1A5"></i>Normal</span>
@@ -74,6 +77,7 @@
   <p class="qc-foot">Berlin's Landes-Immissionsschutzgesetz protects the night between 22:00 and 06:00, and Sundays and public holidays for the whole day. Building sites count 20:00 to 07:00 as night. A house rulebook is a private agreement, so it binds you through the flat, not through the city. Rules checked on 6 September 2026.</p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -103,11 +107,11 @@
     if (!DATA || !current) return;
     var wrap = canvas.parentElement;
     var cssW = Math.max(280, wrap.clientWidth);
-    var gutter = cssW < 420 ? 62 : 88;
+    var gutter = cssW < 420 ? 74 : 92;
     var topAxis = 20;
     var rowH = cssW < 420 ? 21 : 26;
     var cssH = topAxis + DATA.rows.length * rowH + 6;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     canvas.style.height = cssH + 'px';
@@ -197,7 +201,7 @@
   range.addEventListener('input', function () { pos = parseInt(range.value, 10); render(); });
   window.addEventListener('resize', draw);
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (json) {
+  window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     buildActs();
     render();

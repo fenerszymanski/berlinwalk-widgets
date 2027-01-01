@@ -48,7 +48,7 @@
       align-items: end;
       background:
         linear-gradient(180deg, rgba(24, 33, 26, 0.08), rgba(24, 33, 26, 0.72)),
-        url("assets/berliner-dom-visit-planner-hero.png") center / cover no-repeat;
+        var(--bw-cover-0,url("assets/compact/berliner-dom-visit-planner-hero-wide.webp")) center / cover no-repeat;
     }
 
     .hero__content {
@@ -396,6 +396,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/berliner-dom-visit-planner-hero.webp")}}</style>
 </head>
 <body>
   <main class="planner" aria-labelledby="tool-title">

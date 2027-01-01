@@ -249,9 +249,12 @@
       #bw-free-things-map .bw-popup-name { font-size: 14px; }
       #bw-free-things-map .bw-popup-body { font-size: 12px; }
     }
-  </style>
+      #bw-free-things-map .bw-popup-head.museum {background:#256622;color:#fff}
+    #bw-free-things-map .bw-popup-head.view {color:#212121}
+    #bw-free-things-map .bw-popup-type {opacity:1}
+</style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
     <div class="bw-head">
@@ -275,7 +278,7 @@
     <div class="bw-footer">A few stops require an advance booking (Reichstag dome) or a standard transport ticket (Bus 100). Check the official website before going.</div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-free-things-map');
@@ -460,6 +463,7 @@
         tap: true
       });
 
+      map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

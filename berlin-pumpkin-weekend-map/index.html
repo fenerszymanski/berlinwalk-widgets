@@ -78,14 +78,20 @@
     .pk-wk .pk-pips i { width: 3px; }
     .pk-card dl { grid-template-columns: 56px 1fr; }
   }
+  .pk-select label { display:block }
+  .pk-select select { width:100%; min-width:0; max-width:100%; border:1px solid #76936b; background:#fff; color:#123d18; padding:7px; border-radius:8px; font:600 16px/1.35 "Space Grotesk",sans-serif }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These seven weekends ran from 26 September to 8 November 2026. Check each venue’s new dates before travelling.</aside>
   <div class="pk-head">
     <div class="pk-dot" aria-hidden="true"></div>
     <div>
       <h1 data-bw-heading>Berlin Pumpkin Weekend Map</h1>
-      <p>Six pumpkin places in and around Berlin, one weekend at a time. Step through the autumn to see which one is worth the trip that Saturday, and how long the train takes from Alexanderplatz.</p>
+      <p>Compare six pumpkin farms, shows and festivals around Berlin. Pick a weekend to see the events and the journey times from Alexanderplatz in 2026.</p>
     </div>
   </div>
 
@@ -97,30 +103,35 @@
   </div>
   <div class="pk-strip" id="pkStrip"></div>
 
-  <div class="pk-label">2. What kind of pumpkin day</div>
+  <div class="pk-label">2. Choose activities</div>
   <div class="pk-kinds" id="pkKinds"></div>
 
-  <div class="pk-count" id="pkCount"></div>
+  <div class="pk-count" id="pkCount" role="status"></div>
   <div class="pk-map">
     <svg id="pkMap" viewBox="0 0 640 470" role="group" aria-label="Map of Berlin and the surrounding Brandenburg belt with pumpkin places and travel times from Alexanderplatz"></svg>
     <div class="pk-key">
-      <span><i style="background:#E8761C"></i>Special event this weekend</span>
+      <span><i style="background:#E8761C"></i>Special event that weekend</span>
       <span><i style="background:#2e7d32"></i>Open as usual</span>
       <span><i style="background:#a9ab9f"></i>Unconfirmed</span>
       <span><i style="background:#dcded6;border:1px solid #b9bbb2"></i>Nothing on</span>
     </div>
   </div>
 
-  <div class="pk-card" id="pkCard"></div>
+  <div class="pk-select">
+    <label for="pkPlace" class="pk-label">3. Choose a venue</label>
+    <select id="pkPlace"></select>
+  </div>
+  <div class="pk-card" id="pkCard" aria-live="polite"></div>
 
   <div class="pk-bars">
     <h3>Door to door from Alexanderplatz</h3>
-    <div class="pk-sub" id="pkBarsSub">Fastest Saturday morning connection in the VBB timetable, coloured by what is on the weekend you picked.</div>
+    <div class="pk-sub" id="pkBarsSub">Saturday travel times from the 2026 VBB timetable. The colours match the weekend you picked.</div>
     <svg id="pkBars" viewBox="0 0 640 230" aria-label="Travel time bars"></svg>
   </div>
   <div class="pk-src" id="pkSrc"></div>
 
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var D = null, currentStep = 0, sel = null;
@@ -158,7 +169,7 @@
     var strip = document.getElementById('pkStrip');
     strip.innerHTML = D.weekendLabels.map(function (l, i) {
       var pips = D.places.map(function (p) { return '<i class="' + (p.weeks[i][0] === 'E' ? 'E' : '') + '"></i>'; }).join('');
-      return '<button type="button" class="pk-wk' + (i === currentStep ? ' is-on' : '') + '" data-w="' + i + '"><span class="pk-pips">' + pips + '</span><em>' + l.replace(' ', '<br>') + '</em></button>';
+      return '<button type="button" class="pk-wk' + (i === currentStep ? ' is-on' : '') + '" aria-pressed="' + (i === currentStep) + '" aria-label="' + l + ' 2026" data-w="' + i + '"><span class="pk-pips">' + pips + '</span><em>' + l.replace(' ', '<br>') + '</em></button>';
     }).join('');
   }
 
@@ -174,9 +185,9 @@
     var ev = vis.filter(function (p) { return status(p)[0] === 'E'; });
     var txt;
     if (!vis.length) txt = 'No place matches those filters. Switch one back on.';
-    else if (!live.length) txt = 'Nothing that matches is on over <strong>' + D.weekendLabels[currentStep] + '</strong>. Step to another weekend.';
-    else txt = '<strong>' + live.length + ' of ' + vis.length + '</strong> matching places are worth going to over ' + D.weekendLabels[currentStep] +
-      (ev.length ? ', and <strong>' + ev.map(function (p) { return p.name; }).join(' and ') + '</strong> ' + (ev.length > 1 ? 'have' : 'has') + ' something special on.' : '.');
+    else if (!live.length) txt = 'No matching event ran on <strong>' + D.weekendLabels[currentStep] + '</strong>. Step to another weekend.';
+    else txt = '<strong>' + live.length + ' of ' + vis.length + '</strong> matching venues had a listing for ' + D.weekendLabels[currentStep] +
+      (ev.length ? ', and <strong>' + ev.map(function (p) { return p.name; }).join(' and ') + '</strong> ' + 'had a special event.' : '.');
     document.getElementById('pkCount').innerHTML = txt;
   }
 
@@ -202,7 +213,7 @@
     D.places.forEach(function (p, i) {
       if (!visible(p)) return;
       var s = status(p)[0], x = px(p.lon), y = py(p.lat);
-      var g = el('g', { class: 'pk-pin', 'data-i': i, tabindex: 0, role: 'button', 'aria-label': p.name + ', ' + p.min + ' minutes' }, mapEl);
+      var g = el('g', { class: 'pk-pin', 'data-i': i, tabindex: 0, role: 'button', 'aria-pressed': String(i === sel), 'aria-label': p.name + ', ' + p.min + ' minutes' }, mapEl);
       if (sel === i) el('circle', { cx: x, cy: y, r: 17, fill: 'none', stroke: '#FFE600', 'stroke-width': 4 }, g);
       el('circle', { class: 'pk-c', cx: x, cy: y, r: s === 'E' ? 11 : (s === 'X' ? 7 : 9), fill: COL[s], stroke: s === 'X' ? '#b9bbb2' : '#fff', 'stroke-width': 2 }, g);
       el('rect', { x: x - 1.5, y: y - (s === 'E' ? 15 : 12), width: 3, height: 5, rx: 1, fill: s === 'X' ? '#b9bbb2' : '#1B5E20' }, g);
@@ -214,10 +225,21 @@
     });
   }
 
+  var chooser = document.getElementById('pkPlace');
+  chooser.addEventListener('change', function () {
+    sel = Number(chooser.value); drawMap(); drawCard(); drawBars();
+  });
   function drawCard() {
+    chooser.replaceChildren();
+    D.places.forEach(function (p,i) {
+      if (visible(p)) chooser.add(new Option(p.name, String(i)));
+    });
+    chooser.disabled = !chooser.options.length;
+    if (chooser.disabled) chooser.add(new Option('No matching venues',''));
+    else chooser.value = String(sel);
     var card = document.getElementById('pkCard');
     if (sel === null || !visible(D.places[sel])) {
-      card.innerHTML = '<p>Tap a pumpkin on the map to see what is on there that weekend, the hours, the price and the way there.</p>';
+      card.innerHTML = '<p>Select a pumpkin to see the 2026 programme, hours and travel details.</p>';
       return;
     }
     var p = D.places[sel], s = status(p);
@@ -267,31 +289,37 @@
   function render() { drawStepper(); drawKinds(); drawCount(); drawMap(); drawCard(); drawBars(); }
   function goTo(n) { currentStep = Math.max(0, Math.min(D.weekends.length - 1, n)); pickDefault(); render(); }
 
-  document.getElementById('pkPrev').addEventListener('click', function () { goTo(currentStep - 1); });
-  document.getElementById('pkNext').addEventListener('click', function () { goTo(currentStep + 1); });
+  document.getElementById('pkPrev').addEventListener('click', function (e) {
+    goTo(currentStep - 1);
+    if (this.disabled && !e.detail) document.getElementById('pkNext').focus({preventScroll:true});
+  });
+  document.getElementById('pkNext').addEventListener('click', function (e) {
+    goTo(currentStep + 1);
+    if (this.disabled && !e.detail) document.getElementById('pkPrev').focus({preventScroll:true});
+  });
   document.getElementById('pkStrip').addEventListener('click', function (e) {
-    var b = e.target.closest('.pk-wk'); if (b) goTo(+b.getAttribute('data-w'));
+    var b = e.target.closest('.pk-wk'); if (!b) return;
+    goTo(+b.getAttribute('data-w'));
+    if (!e.detail) this.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   });
   document.getElementById('pkKinds').addEventListener('click', function (e) {
     var b = e.target.closest('.pk-kind'); if (!b) return;
     var k = b.getAttribute('data-k'); kinds[k] = !kinds[k];
     if (sel === null || !visible(D.places[sel])) pickDefault();
     render();
+    if (!e.detail) this.querySelector('[data-k="'+k+'"]').focus({preventScroll:true});
   });
   function choose(e) {
     var g = e.target.closest('.pk-pin'); if (!g) return;
     sel = +g.getAttribute('data-i'); drawMap(); drawCard(); drawBars();
+    if (e.type==='keydown') mapEl.querySelector('[data-i="'+sel+'"]').focus({preventScroll:true});
   }
   mapEl.addEventListener('click', choose);
   mapEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
 
-  fetch('data.json', { cache: 'default' }).then(function (r) { return r.json(); }).then(function (data) {
+  window.bwReadToolData('data.json', { cache: 'default' }).then(function (data) {
     D = data;
-    var today = new Date().toISOString().slice(0, 10);
-    D.weekends.forEach(function (w, i) {
-      var sun = new Date(w + 'T12:00:00Z'); sun.setUTCDate(sun.getUTCDate() + 1);
-      if (sun.toISOString().slice(0, 10) < today) currentStep = Math.min(i + 1, D.weekends.length - 1);
-    });
+    currentStep = 0;
     pickDefault(); render();
     document.getElementById('pkSrc').textContent = 'Checked on ' + D.checked + ' against each place\'s own page: Domäne Dahlem, Späth\'sche Baumschulen, Spargelhof Klaistow, Karls, Spargelhof Kremmen and the berlin.de listing for Fredersdorf. Journey times from the VBB timetable for a Saturday around 10:00. Farms change plans with the weather, so check the official page on the morning you go.';
     var rt = null;

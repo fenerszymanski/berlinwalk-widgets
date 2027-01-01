@@ -64,7 +64,7 @@
     border-radius: 8px; padding: 6px 9px; cursor: pointer; min-height: 34px;
   }
   .pd-back:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-  .pd-maphint { position: absolute; left: 8px; bottom: 7px; font-size: .61rem; font-weight: 700; color: var(--deep); background: rgba(255,255,255,.9); padding: 3px 7px; border-radius: 6px; pointer-events: none; }
+  .pd-maphint { position: absolute; left: 8px; bottom: 7px; font-size: 0.75rem; font-weight: 700; color: var(--deep); background: rgba(255,255,255,.9); padding: 3px 7px; border-radius: 6px; pointer-events: none; }
 
   .pd-key { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 9px 0 0; }
   .pd-key span { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: #444; }
@@ -106,6 +106,8 @@
     .pd-head h2 { font-size: .98rem; }
   }
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
 <body>
 <div class="pd">
@@ -153,6 +155,7 @@
   <p class="pd-src" id="pdSrc"></p>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   'use strict';
@@ -495,7 +498,7 @@
   });
   elBack.addEventListener('click', wholeCity);
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
     VIEW = { scale: d.view.w / (LON_E - LON_W) };
     STREETS = decode(d);

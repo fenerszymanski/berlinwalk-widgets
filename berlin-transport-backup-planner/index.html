@@ -535,6 +535,10 @@
       line-height: 1.45;
     }
 
+    @media (min-width: 921px) {
+      .bw-action-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
     @media (max-width: 920px) {
       .bw-hero,
       .bw-result {
@@ -658,15 +662,15 @@
       </div>
       <div class="bw-photo-column" aria-label="Berlin transport photos">
         <div class="bw-photo-card">
-          <img src="assets/alexanderplatz-ubahn.jpg" alt="Yellow U-Bahn train at Alexanderplatz station" loading="eager" decoding="async">
+          <img src="assets/compact/alexanderplatz-ubahn.webp" alt="Yellow U-Bahn train at Alexanderplatz station" loading="eager" decoding="async">
           <span>Alexanderplatz: several layers in one place</span>
         </div>
         <div class="bw-photo-card">
-          <img src="assets/ber-airport-station.jpg" alt="Rail platform at Flughafen BER Airport station" loading="lazy" decoding="async">
+          <img src="assets/compact/ber-airport-station.webp" alt="Rail platform at Flughafen BER Airport station" loading="lazy" decoding="async">
           <span>BER: protect the flight first</span>
         </div>
         <div class="bw-photo-card">
-          <img src="assets/mobility-hub-suedkreuz.jpg" alt="Shared bikes and scooters at the Südkreuz mobility hub" loading="lazy" decoding="async">
+          <img src="assets/compact/mobility-hub-suedkreuz.webp" alt="Shared bikes and scooters at the Südkreuz mobility hub" loading="lazy" decoding="async">
           <span>Final leg: walk, bike, scooter or taxi</span>
         </div>
       </div>
@@ -726,7 +730,7 @@
 
       <main class="bw-result" aria-live="polite">
         <div class="bw-result-photo">
-          <img id="resultImage" src="assets/alexanderplatz-ubahn.jpg" alt="Yellow U-Bahn train at Alexanderplatz station" decoding="async">
+          <img id="resultImage" src="assets/compact/alexanderplatz-ubahn.webp" alt="Yellow U-Bahn train at Alexanderplatz station" decoding="async">
           <div class="bw-photo-caption" id="resultCaption">If the day is central, a red board can become a walking route instead of a lost hour.</div>
         </div>
 
@@ -801,7 +805,7 @@
         mode: 'Best move: make central Berlin the plan',
         title: 'Walk the city that is already near you',
         lead: 'If you are already around Alexanderplatz or Museum Island and the day is flexible, stop forcing the same train. Walk west, keep the official app open, and rejoin transport from a calmer hub.',
-        image: 'assets/alexanderplatz-ubahn.jpg',
+        image: 'assets/compact/alexanderplatz-ubahn.webp',
         alt: 'Yellow U-Bahn train at Alexanderplatz station',
         caption: 'If the day is central, a red board can become a walking route instead of a lost hour.',
         routeTitle: 'Central walk that still works',
@@ -814,7 +818,7 @@
         mode: 'Best move: protect the flight',
         title: 'Move the BER fallback earlier',
         lead: 'Airport journeys are not the place for clever guessing. If the first safe rail option is unstable, compare FEX, regional trains, S9/S85, X7/X71 and taxi before the final window disappears.',
-        image: 'assets/ber-airport-station.jpg',
+        image: 'assets/compact/ber-airport-station.webp',
         alt: 'Rail platform at Flughafen BER Airport station',
         caption: 'BER has rail and bus options, but flight timing needs a bigger buffer than sightseeing.',
         routeTitle: 'Airport order I would use',
@@ -840,7 +844,7 @@
         mode: 'Best move: get near Alexanderplatz',
         title: 'Reach the tour start by any working layer',
         lead: 'For the Berlin Then and Now walking tour, the useful target is Alexanderplatz. If your exact route breaks, look for any working way into the area, then walk the last part calmly.',
-        image: 'assets/alexanderplatz-ubahn.jpg',
+        image: 'assets/compact/alexanderplatz-ubahn.webp',
         alt: 'Yellow U-Bahn train at Alexanderplatz station',
         caption: 'Alexanderplatz works well for visitors because several transport choices overlap there.',
         routeTitle: 'Tour-start order I would use',

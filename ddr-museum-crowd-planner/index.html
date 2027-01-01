@@ -63,7 +63,7 @@
 
   @media (max-width: 430px) {
     .bw-day { font-size: 12px; padding: 8px 5px; }
-    .bw-hr { font-size: 7.5px; }
+    .bw-hr { font-size: 12px; }
     .bw-chart { height: 118px; }
   }
 </style>
@@ -168,7 +168,7 @@
       var bar = document.createElement('div');
       bar.className = 'bw-bar ' + level(v);
       bar.style.height = Math.round(v) + '%';
-      bar.setAttribute('title', h + ':00 — ' + (level(v) === 'calm' ? 'room to move' : level(v) === 'mod' ? 'filling up' : 'very busy'));
+      bar.setAttribute('title', h + ':00 · ' + (level(v) === 'calm' ? 'room to move' : level(v) === 'mod' ? 'filling up' : 'very busy'));
       col.appendChild(bar);
       chart.appendChild(col);
 

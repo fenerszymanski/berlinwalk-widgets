@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Berlin Ringbahn Explorer — Ride the S41/S42 Circle Line</title>
+<title>Berlin Ringbahn Explorer | S41 and S42</title>
 <meta name="description" content="An interactive map of Berlin's Ringbahn, the S41/S42 circle line locals call the Hundekopf. Tap any of the 27 stations to see which neighbourhood it opens up, or follow the ring clockwise (S41) and anticlockwise (S42)." />
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
@@ -123,6 +123,7 @@
     button.rbx__side {min-height:44px !important}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="rbx">
@@ -211,7 +212,7 @@
       blurb: 'Berlin’s busiest interchange, rebuilt into a cathedral of steel and glass. Change here for the <b>East Side Gallery</b>, the RAW nightlife yard and the rest of Friedrichshain.' },
     { n: 'Treptower Park', side: 'se', worth: 'yes', lines: 'S8 S85 S9',
       blurb: 'Get off for the vast <b>Soviet War Memorial</b> in the park and the green Spree riverside. In summer, boats leave from here toward the centre.' },
-    { n: 'Sonnenallee', side: 'se', worth: 'yes', lines: '—',
+    { n: 'Sonnenallee', side: 'se', worth: 'yes', lines: '',
       blurb: 'For <b>Neukölln’s Arab quarter</b>, take bus M41 along Sonnenallee toward Hermannplatz. Come hungry for Levantine bakeries, shawarma and knafeh.' },
     { n: 'Neukölln', side: 'se', worth: 'yes', lines: 'U7',
       blurb: 'Kreuzkölln nightlife, Turkish and Arab food. For the <b>Maybachufer canal market</b>, take the U7 to Hermannplatz, then the U8 to Schönleinstraße.' },
@@ -231,17 +232,17 @@
       blurb: 'Worth a glance for its <b>grand vaulted station hall</b>, hidden under leafy Wilmersdorf like a small cathedral.' },
     { n: 'Hohenzollerndamm', side: 'sw', worth: 'skip', lines: 'S46',
       blurb: 'West Berlin residential streets. Not a sight.' },
-    { n: 'Halensee', side: 'sw', worth: 'ok', lines: '—',
+    { n: 'Halensee', side: 'sw', worth: 'ok', lines: '',
       blurb: 'The western edge, near the far end of the <b>Ku’damm</b> shopping mile and the Grunewald forest and lakes beyond.' },
     { n: 'Westkreuz', side: 'sw', corner: true, worth: 'transfer', lines: 'S3 S5 S9',
       blurb: 'The western interchange, where the ring meets the trains running out to the west and the trade-fair grounds. A change, not a destination.' },
     { n: 'Messe Nord/ZOB', side: 'nw', worth: 'event', lines: 'S46',
       blurb: 'Berlin’s <b>exhibition grounds</b> and the space-age ICC congress hall. Handy during a trade fair, quiet otherwise.' },
-    { n: 'Westend', side: 'nw', worth: 'skip', lines: '—',
+    { n: 'Westend', side: 'nw', worth: 'skip', lines: '',
       blurb: 'Quiet villa streets. The Funkturm radio tower and the fair are the nearest landmarks.' },
     { n: 'Jungfernheide', side: 'nw', worth: 'skip', lines: 'U7 · regional',
       blurb: 'A north-west transfer stop with a green park beside it. Not a reason to get off.' },
-    { n: 'Beusselstraße', side: 'nw', worth: 'skip', lines: '—',
+    { n: 'Beusselstraße', side: 'nw', worth: 'skip', lines: '',
       blurb: 'Industrial <b>Moabit</b>: freight yards and the wholesale market, not tourists.' },
     { n: 'Westhafen', side: 'nw', worth: 'skip', lines: 'U9',
       blurb: 'Berlin’s inland harbour on the canal, with working docks and a well-known tiled U-Bahn hall below.' },
@@ -378,7 +379,7 @@
     metaEl.innerHTML = '';
     var w = WORTH[s.worth];
     metaEl.appendChild(tag(w.t, w.cls));
-    if (s.lines && s.lines !== '—') metaEl.appendChild(tag('Change: ' + s.lines, ''));
+    if (s.lines) metaEl.appendChild(tag('Change: ' + s.lines, ''));
     blurbEl.innerHTML = s.blurb;
     var hub = nextHubFrom(i);
     hintEl.innerHTML = 'On the <b>' + (clockwise ? 'S41' : 'S42') + '</b> in this direction, the next big interchange is <b>' + hub + '</b>.';

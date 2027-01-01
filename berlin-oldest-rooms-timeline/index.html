@@ -68,6 +68,7 @@
     button[id^="bort-sort-"] {min-height:44px !important}
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="bort-wrap">
@@ -184,7 +185,7 @@
   var state = { sort: 'story', sel: 'instanz' };
 
   var Y0 = 1550, Y1 = 2030;
-  var W = 720, ROW = 34, TOP = 26, BOT = 20, LEFT = 8, RIGHT = 30;
+  var W = 720, ROW = 34, TOP = 26, BOT = 20, LEFT = 8, RIGHT = 36;
   var LABELW = 148;
   var plotX0 = LEFT + LABELW, plotX1 = W - RIGHT;
   function xOf(year) { return plotX0 + (year - Y0) / (Y1 - Y0) * (plotX1 - plotX0); }
@@ -227,7 +228,7 @@
       parts = parts.concat([
         '<line x1="' + xOf(ticks[t]) + '" y1="' + (TOP - 6) + '" x2="' + xOf(ticks[t]) + '" y2="' + (H - BOT + 2) + '" stroke="#1B5E20" opacity="' + (big ? 0.14 : 0.07) + '" stroke-width="1"/>'
       ]);
-      if (big) parts = parts.concat(['<text x="' + xOf(ticks[t]) + '" y="' + (H - 5) + '" font-size="' + F.tick + '" fill="#7A857A" text-anchor="middle">' + ticks[t] + '</text>']);
+      if (big && ticks[t] !== 2000) parts = parts.concat(['<text x="' + xOf(ticks[t]) + '" y="' + (H - 5) + '" font-size="' + F.tick + '" fill="#7A857A" text-anchor="middle">' + ticks[t] + '</text>']);
     }
     parts = parts.concat(['<line x1="' + xOf(NOW) + '" y1="' + (TOP - 6) + '" x2="' + xOf(NOW) + '" y2="' + (H - BOT + 2) + '" stroke="#1B5E20" opacity="0.5" stroke-width="1.5" stroke-dasharray="2 3"/>',
       '<text x="' + xOf(NOW) + '" y="' + (H - 5) + '" font-size="' + F.tick + '" fill="#1B5E20" font-weight="700" text-anchor="middle">today</text>']);

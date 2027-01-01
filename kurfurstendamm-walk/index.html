@@ -43,11 +43,11 @@
   .pin{position:absolute;top:-7px;transform:translateX(-50%);min-width:44px;min-height:44px;background:none;border:0;padding:7px 3px 0;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;font-family:inherit}
   .pin .dot{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #c3d2b3;transition:all .25s}
-  .pin .km{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#5f685c;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
+  .pin .km{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#5f685c;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
   .pin[data-state="done"] .dot{border-color:var(--green);background:var(--green)}
   .pin[data-state="done"] .km{color:var(--green)}
   .pin[data-state="now"] .dot{border-color:var(--green);background:var(--yellow);width:19px;height:19px;box-shadow:0 0 0 5px rgba(27,94,32,.13)}
-  .pin[data-state="now"] .km{color:var(--green-deep);font-size:10.5px}
+  .pin[data-state="now"] .km{color:var(--green-deep);font-size:12px}
   .pin:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:8px}
   .pin .kmshort{display:none}
   .pin.pin-first{transform:translateX(-22px)}
@@ -59,9 +59,9 @@
   .shot img{display:block;width:100%;height:auto;aspect-ratio:88/55;object-fit:cover}
   .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;
     background:linear-gradient(180deg,rgba(18,61,24,0) 0%,rgba(18,61,24,.82) 60%);
-    color:#eaf3e4;font-size:11px;line-height:1.35}
+    color:#eaf3e4;font-size:12px;line-height:1.35}
   .stopno{position:absolute;top:12px;left:12px;background:var(--yellow);color:var(--green-deep);
-    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;
     padding:5px 10px;border-radius:20px}
 
   .body{padding:20px 22px 22px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px}
@@ -131,8 +131,8 @@
     .body{padding:17px 16px 19px}
     .verdict,.nav,.credits-row{padding-left:16px;padding-right:16px}
     .pin .km{display:none}
-    .pin .kmshort{display:block;font-size:9.5px}
-    .pin[data-state="now"] .kmshort{font-size:11px}
+    .pin .kmshort{display:block;font-size:12px}
+    .pin[data-state="now"] .kmshort{font-size:12px}
     .rail-top{flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:12px}
     .pin.pin-first{transform:translateX(-22px)}
     .pin.pin-last{transform:translateX(calc(-100% + 22px))}
@@ -155,6 +155,8 @@
     .rail-wrap{padding:10px 10px 9px}
     .rail-top{gap:2px;margin-bottom:8px}
     .rail-label,.rail-total{font-size:12px}
+  }
+  @media (max-width:348px){
     .rail{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .rail-track,.rail-fill{display:none}
     .pin,.pin.pin-first,.pin.pin-last{position:relative;left:auto!important;top:auto;transform:none;width:100%;min-width:0;min-height:48px;
@@ -162,7 +164,9 @@
     .pin[data-state="done"]{background:#edf5e5}
     .pin[data-state="now"]{background:var(--yellow);border-color:var(--green)}
     .pin[data-state="now"] .dot{box-shadow:none;background:#fff}
-    .pin .kmshort,.pin[data-state="now"] .kmshort{font-size:9px;color:var(--green-deep)}
+    .pin .kmshort,.pin[data-state="now"] .kmshort{font-size:12px;color:var(--green-deep)}
+  }
+  @media (max-width:300px){
     .shot figcaption{padding:18px 10px 7px;font-size:12px}
     .stopno{top:8px;left:8px;font-size:12px;padding:4px 8px}
     .body{padding:12px 11px 13px;gap:10px}
@@ -172,7 +176,7 @@
     .metrics{gap:4px;margin-top:9px}
     .metric{padding:6px 4px;border-radius:8px}
     .metric .v{font-size:12.5px}
-    .metric .k{font-size:7.5px;line-height:1.2;margin-top:2px}
+    .metric .k{font-size:12px;line-height:1.2;margin-top:2px}
     .meter{margin-top:9px;gap:7px}
     .meter .b{width:15px;height:7px}
     .meter .lab{font-size:12px}
@@ -191,6 +195,15 @@
     .credits-head h3{font-size:16px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  @media (min-width:721px) {
+    .rail{height:74px}
+    .pin{width:44px}
+    .pin .km{position:absolute;top:31px;left:50%;transform:translateX(-50%)}
+    .pin:nth-of-type(even) .km{top:52px}
+    .pin.pin-first .km{left:10px;transform:none}
+    .pin.pin-last .km{left:auto;right:10px;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -216,7 +229,7 @@
     <div class="stop">
       <figure class="shot" style="margin:0">
         <span class="stopno" id="stopNo">Stop 1 of 6</span>
-        <img id="shotImg" src="img/stop1-wittenbergplatz.jpg" alt="The exterior entrance pavilion of Wittenbergplatz U-Bahn station in Berlin" width="880" height="545" />
+        <img id="shotImg" src="assets/compact/stop1-wittenbergplatz.webp" alt="The exterior entrance pavilion of Wittenbergplatz U-Bahn station in Berlin" width="880" height="545" />
         <figcaption id="shotCap"></figcaption>
       </figure>
 
@@ -268,19 +281,19 @@
     <p>All photographs are from Wikimedia Commons. Article images were resized to a 1600 px long edge; route versions were resized and cropped to 880 × 545 px.</p>
     <h4>Article photographs</h4>
     <ul class="credits-list">
-      <li><a href="https://commons.wikimedia.org/wiki/File:20220812_Kaiser-Wilhelm-Ged%C3%A4chtniskirche.jpg" target="_blank" rel="noopener">Kaiser Wilhelm Memorial Church</a> — Flocci Nivis, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Tauentzienstr_from_KaDeWe.jpg" target="_blank" rel="noopener">Tauentzienstraße from KaDeWe</a> — A.Savin, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:2023-01-23_Kurf%C3%BCrstendamm_(Berlin-Charlottenburg)_3.jpg" target="_blank" rel="noopener">Kurfürstendamm street view</a> — Maksym Kozlenko, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Bikinihaus,_Berlin.jpg" target="_blank" rel="noopener">Bikini Berlin</a> — Dreas, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Charlottenburg_Savignyplatz_03.jpg" target="_blank" rel="noopener">Savignyplatz</a> — Fridolin freudenfett, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Berlin_Schaub%C3%BChne_nachts.jpg" target="_blank" rel="noopener">Schaubühne at night</a> — Andreas Praefcke, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:1978-04-XX_Berlin-Charlottenburg_Tauentzienstra%C3%9Fe_b.jpg" target="_blank" rel="noopener">Tauentzienstraße in 1978</a> — Lothar Weber, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:20220812_Kaiser-Wilhelm-Ged%C3%A4chtniskirche.jpg" target="_blank" rel="noopener">Kaiser Wilhelm Memorial Church</a> · Flocci Nivis, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tauentzienstr_from_KaDeWe.jpg" target="_blank" rel="noopener">Tauentzienstraße from KaDeWe</a> · A.Savin, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:2023-01-23_Kurf%C3%BCrstendamm_(Berlin-Charlottenburg)_3.jpg" target="_blank" rel="noopener">Kurfürstendamm street view</a> · Maksym Kozlenko, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Bikinihaus,_Berlin.jpg" target="_blank" rel="noopener">Bikini Berlin</a> · Dreas, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Charlottenburg_Savignyplatz_03.jpg" target="_blank" rel="noopener">Savignyplatz</a> · Fridolin freudenfett, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Berlin_Schaub%C3%BChne_nachts.jpg" target="_blank" rel="noopener">Schaubühne at night</a> · Andreas Praefcke, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:1978-04-XX_Berlin-Charlottenburg_Tauentzienstra%C3%9Fe_b.jpg" target="_blank" rel="noopener">Tauentzienstraße in 1978</a> · Lothar Weber, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
     </ul>
     <h4>Additional route photographs</h4>
     <ul class="credits-list">
-      <li><a href="https://commons.wikimedia.org/wiki/File:U-Bahnhof_Wittenbergplatz,_entrance_building_exterior.jpg" target="_blank" rel="noopener">Wittenbergplatz entrance pavilion</a> — Avi1111 dr. avishai teicher, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Charlottenburg_Kurf%C3%BCrstendamm_68.jpg" target="_blank" rel="noopener">Kurfürstendamm 68</a> — Fridolin freudenfett, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Rathenauplatz,_Berlin-Grunewald,_Beton-Cadillacs_Wolf_Vostell_05_2014.jpg" target="_blank" rel="noopener">Beton-Cadillacs at Rathenauplatz</a> — Gunnar Klack, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:U-Bahnhof_Wittenbergplatz,_entrance_building_exterior.jpg" target="_blank" rel="noopener">Wittenbergplatz entrance pavilion</a> · Avi1111 dr. avishai teicher, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Charlottenburg_Kurf%C3%BCrstendamm_68.jpg" target="_blank" rel="noopener">Kurfürstendamm 68</a> · Fridolin freudenfett, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Rathenauplatz,_Berlin-Grunewald,_Beton-Cadillacs_Wolf_Vostell_05_2014.jpg" target="_blank" rel="noopener">Beton-Cadillacs at Rathenauplatz</a> · Gunnar Klack, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
     </ul>
   </section>
 </div>
@@ -292,7 +305,7 @@
   var STOPS = [
     {
       name: 'Wittenbergplatz',
-      img: 'img/stop1-wittenbergplatz.jpg',
+      img: 'assets/compact/stop1-wittenbergplatz.webp',
       alt: 'The exterior entrance pavilion of Wittenbergplatz U-Bahn station in Berlin',
       cap: 'The listed 1913 entrance pavilion on Wittenbergplatz, seen from the square.',
       lines: ['U1', 'U2', 'U3'],
@@ -352,7 +365,7 @@
     },
     {
       name: 'Lehniner Platz',
-      img: 'img/stop5-lehniner-platz.jpg',
+      img: 'assets/compact/stop5-lehniner-platz.webp',
       alt: 'The lit Schaubühne theatre sign on the western Kurfürstendamm at night',
       cap: 'The Schaubühne occupies Erich Mendelsohn\'s Universum cinema of 1928.',
       lines: ['M19', 'M29', 'No U-Bahn'],
@@ -367,7 +380,7 @@
     },
     {
       name: 'Rathenauplatz',
-      img: 'img/stop6-rathenauplatz.jpg',
+      img: 'assets/compact/stop6-rathenauplatz.webp',
       alt: 'Wolf Vostell\'s two concrete Cadillacs standing on end at Rathenauplatz in Berlin',
       cap: 'Two Cadillacs set in concrete, left over from West Berlin\'s 750th birthday in 1987.',
       lines: ['M19/M29', '143/N43', 'S Halensee • 400 m'],

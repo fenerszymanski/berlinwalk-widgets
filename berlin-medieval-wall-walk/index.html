@@ -14,16 +14,23 @@ h1{font-size:clamp(28px,6vw,46px);margin:0}h2{font-size:1.48rem;margin:.5rem 0}p
 fieldset{border:0;padding:0;margin:1.1rem 0 .6rem;display:flex;gap:7px;flex-wrap:wrap}
 legend{font-weight:700;margin-bottom:7px}fieldset label{display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--green);border-radius:8px;padding:8px 11px;background:#fff9ea;color:var(--green);cursor:pointer}
 label:has(:checked){background:var(--yellow);font-weight:700}input{accent-color:var(--green)}
-#map{width:100%;height:clamp(280px,63vw,425px);background:#193d24;border-radius:12px}.stop-marker{box-shadow:0 2px 6px #0005;border:1px solid #123d18;background:#fff2cf;border-radius:50%;font:700 14px/26px system-ui;text-align:center;color:#123d18}.leaflet-tooltip{background:#193d24;color:#fff4d5;border:0;box-shadow:none}
+#map{width:100%;height:clamp(280px,63vw,425px);background:#193d24;border-radius:12px}.stop-marker{box-shadow:0 2px 6px #0005;border:1px solid #123d18;background:#fff2cf;border-radius:50%;font:700 14px/30px system-ui;text-align:center;color:#123d18}.leaflet-tooltip{background:#193d24;color:#fff4d5;border:0;box-shadow:none}
 .walking-progress{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:14px 0}.walking-progress progress{width:100%;accent-color:#123d18}.walking-progress output{font-size:.92rem}.stage-directions{display:flex;justify-content:space-between;margin-top:12px;gap:8px}button:disabled{opacity:.55}.key{padding:.35rem 0 .6rem;font-size:.88rem}.key strong{color:#703b20}
 nav{display:flex;gap:7px;flex-wrap:wrap}button{padding:9px 13px;border:1px solid var(--green);min-height:44px;border-radius:8px;font:inherit;color:var(--green);background:#fff9ea;cursor:pointer}
 button[aria-pressed=true]{background:var(--yellow);font-weight:700}
 button:focus-visible,input:focus-visible{outline:3px solid #99400c;outline-offset:3px}
 .detail{margin-top:9px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fffaf0;min-height:154px}
 a{color:var(--green);text-underline-offset:2px}footer{margin-top:1.2rem;font-size:.88rem}
+#map .stop-marker[aria-pressed="true"] {background:#ffe600;color:#123d18;border:2px solid #123d18;line-height:28px}
+#map .leaflet-tooltip {pointer-events:none}
+#map .leaflet-tooltip:before {display:none}
+#map .leaflet-control-scale-line {color:#123d18;background:#fff9ea}
+@media (max-width:320px) { #map .leaflet-tooltip {display:none} }
+.detail a {min-height:44px;display:inline-flex;align-items:center}
+.stage-directions button {overflow-wrap:anywhere;min-width:0}
 </style>
-<main>
-<h1>Berlin medieval wall walk</h1>
+<main data-bw-focus-next="#stop">
+<h1 data-bw-heading data-bw-repeat>Berlin medieval wall walk</h1>
 <p>Start near Klosterstraße station. Follow Parochialstraße to Waisenstraße for the surviving wall, then continue to the river if you have time.</p>
 <div class="walking-progress" aria-live="polite">
 <progress id="distance" max="200" value="0" aria-label="Distance walked"></progress>
@@ -45,9 +52,11 @@ const stops = [
 ];
 const path = [stops[0].point,[13.4131966,52.517301],[13.4136777,52.5173794],[13.4138135,52.5170687],[13.4139326,52.5168309],stops[1].point];
 const extension = [[13.4139765,52.5167497],[13.4142528,52.5162181],[13.4143949,52.5159881],[13.4144931,52.5158013],[13.414751,52.51568],[13.4150414,52.5157265],[13.4151192,52.515585],stops[2].point];
-const map=L.map('map',{scrollWheelZoom:false, zoomSnap:.2, attributionControl:false});
+const board=document.getElementById('map');
+let map, progress, cursor;
+const marksOnMap=[];
 const ll=([lon,lat])=>[lat,lon];
-const geomIcon=(number)=>L.divIcon({className:'stop-marker',html:String(number),iconSize:[26,26],iconAnchor:[13,13]});
+const geomIcon=(number)=>L.divIcon({className:'stop-marker',html:String(number),iconSize:[32,32],iconAnchor:[16,16]});
 
 const buttons=[...document.querySelectorAll('[data-stop]')];
 const lines=JSON.parse(document.getElementById('local-geometry').textContent);
@@ -62,18 +71,43 @@ const marks=[0,distances[path.length-1],distances.at(-1)];
 scrub.max=Math.round(marks[2]);
 const cursorAt=(position)=>{
   const segment=distances.findIndex(d=>d>=position);
-  if(segment<=0)return route[0];
+  if(segment<0)return route.at(-1);
+  if(segment===0)return route[0];
   const a=route[segment-1],b=route[segment], f=(position-distances[segment-1])/(distances[segment]-distances[segment-1]);
   return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
 };
-const routeLayer=L.polyline(route.map(ll),{color:'#a4ad97',weight:5}).addTo(map);
-const progress=L.polyline([],{color:'#ffe600',weight:6}).addTo(map);
-const cursor=L.circleMarker(ll(stops[0].point),{color:'#ffe600',radius:8,weight:3,fillColor:'#123d18',fillOpacity:1}).addTo(map);
-lines.forEach(({kind,points})=>L.polyline(points.map(ll),{color:kind==='wall'?'#ffad88':'#849385',weight:kind==='wall'?7:3}).addTo(map));
-stops.forEach((s,i)=>L.marker(ll(s.point),{icon:geomIcon(i+1),alt:s.name}).addTo(map)
-  .bindTooltip(s.name,{direction:i<2?'right':'left',permanent:true,opacity:.94}).on('click',()=>showStop(i)));
-L.control.scale({imperial:false}).addTo(map);
-map.fitBounds(routeLayer.getBounds(),{padding:[36,36]});
+// Wix can start this iframe at zero width. Leaflet needs a real viewport
+// before it can calculate the scale or project the first bounds.
+let lastSize='';
+function sizeWalk() {
+  const size=board.clientWidth+'x'+board.clientHeight;
+  if (board.clientWidth<100 || board.clientHeight<100 || size===lastSize) return;
+  lastSize=size;
+  if (!map) {
+    map=L.map(board,{scrollWheelZoom:false,zoomSnap:.2,minZoom:14,maxZoom:21,attributionControl:false});
+    L.polyline(route.map(ll),{color:'#a4ad97',weight:5}).addTo(map);
+    progress=L.polyline([],{color:'#ffe600',weight:6}).addTo(map);
+    cursor=L.circleMarker(ll(stops[0].point),{color:'#ffe600',radius:8,weight:3,fillColor:'#123d18',fillOpacity:1}).addTo(map);
+    lines.forEach(({kind,points})=>L.polyline(points.map(ll),{color:kind==='wall'?'#ffad88':'#849385',weight:kind==='wall'?7:3}).addTo(map));
+    stops.forEach((s,i)=>{
+      const marker=L.marker(ll(s.point),{icon:geomIcon(i+1),title:s.name,alt:s.name}).addTo(map)
+        .bindTooltip(s.name,{direction:i<2?'right':'left',offset:[i<2?11:-11,0],permanent:true,opacity:.97})
+        .on('click',()=>showStop(i));
+      marksOnMap.push(marker);
+    });
+    L.control.scale({imperial:false}).addTo(map);
+    board.addEventListener('keydown',e=>{
+      const i=marksOnMap.findIndex(m=>m.getElement()===e.target);
+      if (i<0 || (e.key!==' ' && e.key!=='Enter')) return;
+      e.stopPropagation();
+      e.preventDefault();
+      showStop(i);
+    },true);
+  }
+  map.invalidateSize({animate:false,pan:false});
+  map.fitBounds(L.latLngBounds(route.map(ll)),{paddingTopLeft:[58,34],paddingBottomRight:[30,32],animate:false});
+  render();
+}
 function render(){
   const index=currentStep, position=marks[index];
   scrub.value=Math.round(position);
@@ -85,6 +119,13 @@ function render(){
   const [lon,lat]=stops[index].point;
   document.getElementById('open').href=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=19/${lat}/${lon}`;
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  if (!map) return;
+  marksOnMap.forEach((pin,i)=>{
+    const node=pin.getElement();
+    if (!node) return;
+    node.setAttribute('aria-label',stops[i].name);
+    node.setAttribute('aria-pressed',String(i===index));
+  });
   const traced=route.filter((_,i)=>distances[i]<=position);
   progress.setLatLngs([...traced,cursorAt(position)].map(ll));
   cursor.setLatLng(ll(cursorAt(position)));
@@ -94,6 +135,14 @@ previous.addEventListener('click',()=>showStop(currentStep-1));
 next.addEventListener('click',()=>showStop(currentStep+1));
 buttons.forEach((button,i)=>button.addEventListener('click',()=>showStop(i)));
 render();
+if (window.L) {
+  sizeWalk();
+  if (window.ResizeObserver) new ResizeObserver(sizeWalk).observe(board);
+  else window.addEventListener('resize',sizeWalk);
+} else {
+  board.hidden=true;
+  document.querySelector('.key').textContent='The map is unavailable. Use the stops below for directions and street links.';
+}
 </script>
 <script src="../js/brand.js" defer></script>
 </html>

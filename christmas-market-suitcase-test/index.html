@@ -71,9 +71,14 @@
     .st-sum b { font-size: 16px; }
     #bag { height: 220px; }
   }
+  .it-c button {width:44px;height:44px}
+  .it-n {overflow-wrap:anywhere;min-width:0}
+  @media (max-width:389px) {.it {grid-template-columns:1fr}.it-c {justify-self:start}}
+  html[data-bw-ui] body .it-c button {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
-<body>
+<body data-bw-focus-next=".st-box .st-lab, #p2 h2">
 <div class="st">
   <div class="st-head">
     <span class="st-kick">Christmas market suitcase test</span>
@@ -96,7 +101,7 @@
     <div class="st-next"><button type="button" class="ghost" data-go="0">Back</button><button type="button" data-go="2">Next: will it fly?</button></div>
   </div>
   <div class="st-viz">
-    <canvas id="bag" role="img" aria-label="Diagram of your bag filling up"></canvas>
+    <canvas id="bag" role="img" aria-label="Diagram of your bag filling up" data-bw-zoom="10"></canvas>
     <div class="st-key">
       <span><i style="background:#9CCC65"></i>Packs easily</span>
       <span><i style="background:#FFD54F"></i>Fragile, wrap it</span>
@@ -189,7 +194,7 @@
 
   var canvas = document.getElementById('bag');
   function draw(t) {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var W = canvas.clientWidth, H = canvas.clientHeight;
     if (!W || !H) return;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -206,7 +211,7 @@
     var bagW = cap * scale;
     c.font = '700 12px Montserrat, sans-serif';
     c.fillStyle = '#6b604c';
-    c.fillText('Your spare space: ' + cap + ' litres, ' + t.bag.kg + ' kg', padX, 14);
+    c.fillText((W < 272 ? 'Spare · ' : 'Your spare space · ') + cap + ' litres, ' + t.bag.kg + ' kg', padX, 14, fullW);
     // bag outline
     c.fillStyle = '#f2ecdd';
     c.strokeStyle = '#123D18'; c.lineWidth = 3;
@@ -237,7 +242,8 @@
     });
     if (!state.haul.length) {
       c.fillStyle = '#6b604c'; c.font = '600 13px Montserrat, sans-serif'; c.textAlign = 'center';
-      c.fillText('Empty so far. Add things in step 2.', padX + bagW / 2, top + h / 2 + 4); c.textAlign = 'left';
+      c.fillText('Empty so far.', padX + bagW / 2, top + h / 2 - 5, Math.max(12,bagW-12));
+      c.fillText('Add items in step 2.', padX + bagW / 2, top + h / 2 + 13, Math.max(12,bagW-12)); c.textAlign = 'left';
     }
     // weight bar under the bag
     var wy = top + h + 12;
@@ -247,7 +253,7 @@
     c.fillStyle = t.kg > t.bag.kg ? '#8a2b2b' : '#1B5E20'; c.fillRect(padX, wy, ww, 8);
     c.fillStyle = '#123D18'; c.fillRect(padX + wcap - 1, wy - 4, 3, 16);
     c.fillStyle = '#6b604c'; c.font = '600 10.5px Montserrat, sans-serif';
-    c.fillText('weight: ' + (Math.round(t.kg * 10) / 10) + ' of ' + t.bag.kg + ' kg spare', padX, wy + 22);
+    c.fillText('weight: ' + (Math.round(t.kg * 10) / 10) + ' of ' + t.bag.kg + ' kg spare', padX, wy + 22, fullW);
   }
   function roundRect(c, x, y, w, h, r) {
     c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);

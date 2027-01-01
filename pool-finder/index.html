@@ -292,14 +292,17 @@
     }
 
   #bw-pool-finder [hidden] {display:none!important}
+  html[data-bw-ui] body button.bw-pf-restart, html[data-bw-ui] body button.bw-pf-back, html[data-bw-ui] body button.bw-pf-retake {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 </head>
-<body>
+<body data-bw-focus-next=".bw-pf-q, .bw-pf-result-name, .bw-pf-start-btn">
 <section id="bw-pool-finder" aria-label="Berlin Pool Finder Quiz">
   <div class="bw-pf-head">
     <div class="bw-pf-kicker">BERLIN WALK • POOL FINDER</div>
     <div class="bw-pf-title">Find your Berlin pool</div>
-    <div class="bw-pf-sub">Answer 5 quick questions — get a match plus a backup.</div>
+    <div class="bw-pf-sub">Answer five questions to find a pool and a backup.</div>
   </div>
 
   <div class="bw-pf-progress" data-field="progress" hidden></div>
@@ -309,6 +312,7 @@
   </div>
 </section>
 
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var root = document.getElementById('bw-pool-finder');
@@ -363,7 +367,7 @@
     renderProgress();
     var opts = q.options.map(function (opt, i) {
       var sel = answers[idx] === i ? ' is-selected' : '';
-      return '<button type="button" class="bw-pf-opt' + sel + '" data-action="answer" data-i="' + i + '">' + escapeHtml(opt.label) + '</button>';
+      return '<button type="button" class="bw-pf-opt' + sel + '" data-action="answer" data-question="' + idx + '" data-i="' + i + '">' + escapeHtml(opt.label) + '</button>';
     }).join('');
     var backDisabled = idx === 0 ? ' disabled' : '';
     bodyEl.innerHTML =
@@ -372,7 +376,7 @@
         '<h3 class="bw-pf-q">' + escapeHtml(q.text) + '</h3>' +
         '<div class="bw-pf-options">' + opts + '</div>' +
         '<div class="bw-pf-actions">' +
-          '<button type="button" class="bw-pf-back" data-action="back"' + backDisabled + '>← Back</button>' +
+          '<button type="button" class="bw-pf-back" data-action="back" data-question="' + idx + '"' + backDisabled + '>← Back</button>' +
           '<button type="button" class="bw-pf-restart" data-action="restart">Restart</button>' +
         '</div>' +
       '</div>';
@@ -457,8 +461,7 @@
     }
   });
 
-  fetch('./data.json')
-    .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
+  window.bwReadToolData('./data.json')
     .then(function (d) {
       data = d;
       renderStart();

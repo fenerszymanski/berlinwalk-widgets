@@ -137,7 +137,7 @@
       <ul class="tips" id="tips"></ul>
       <div class="tonight" id="tonight"></div>
     </div>
-    <div class="foot">A rough guide for planning, not a thermostat. The full picture is in my <a href="https://www.berlinwalk.com/post/air-conditioning-in-berlin" target="_blank" rel="noopener">air conditioning in Berlin</a> guide.</div>
+    <div class="foot">A rough guide for planning, not a thermostat. The full picture is in my <a href="https://walkofberlin.com/post/air-conditioning-in-berlin" target="_blank" rel="noopener">air conditioning in Berlin</a> guide.</div>
   </div>
 </div>
 
@@ -255,16 +255,16 @@
     // tips, prioritised
     var tips=[];
     if(state.room==='ac'){
-      tips.push({k:false,h:'Still open the windows at night if the outside air is cool — it is free and often nicer than running AC all night.'});
+      tips.push({k:false,h:'Still open the windows at night if the outside air is cool. It is free and often nicer than running AC all night.'});
       tips.push({k:false,h:'Even with AC, keep <b>curtains closed on the sunny side</b> during the day so the unit is not fighting direct sun.'});
     }else{
       if(state.face==='sun'&&state.shade==='no'){
         tips.push({k:true,h:'<b>Your weak point:</b> sun-facing windows with no shade. Keep the curtains drawn on the sunny side from late morning, and drape a spare sheet over the window if that is all you have.'});
       }else if(state.shade==='yes'){
-        tips.push({k:true,h:'<b>Use the shutters early.</b> Pull them down on the sunny side before the room heats up in the late morning, not after — that is your biggest single win.'});
+        tips.push({k:true,h:'<b>Use the shutters early.</b> Pull them down on the sunny side before the room heats up in the late morning.'});
       }
       tips.push({k:false,h:'<b>Get the window timing right:</b> shut through the hot afternoon, then wide open on opposite sides for 10-15 minutes once the evening cools to around 13-18°C.'});
-      if(state.fan==='no')tips.push({k:true,h:'<b>Get a fan on day one.</b> They sell out during a heatwave — try a drugstore or electronics shop early, and ask reception, since many hotels will lend one.'});
+      if(state.fan==='no')tips.push({k:true,h:'<b>Get a fan on day one.</b> They sell out during a heatwave. Try a drugstore or electronics shop early, and ask reception, since many hotels will lend one.'});
       else tips.push({k:false,h:'Point the fan <b>across an open window at night</b> to push cooler outside air through the room.'});
       if(state.floor==='top')tips.push({k:false,h:'Top-floor and attic rooms bake under the roof. If you can still switch, ask for a <b>lower or courtyard-facing room</b>.'});
       if(state.heat==='heat')tips.push({k:false,h:'On the hottest days, <b>be out of the room in the afternoon</b>: a museum, a mall, or a lake beats any fan.'});
@@ -274,7 +274,7 @@
 
     // tonight line
     var ton;
-    if(state.room==='ac')ton='<b>Tonight:</b> set the AC to a steady, moderate temperature and let the room settle before bed — no need to blast it.';
+    if(state.room==='ac')ton='<b>Tonight:</b> set the AC to a steady, moderate temperature and let the room settle before bed.';
     else if(state.heat==='mild')ton='<b>Tonight:</b> open both windows wide once it cools, and you should sleep fine without much effort.';
     else ton='<b>Tonight:</b> keep it shut and shaded until the evening drops, then open opposite windows wide with the fan across the draft. That night swing is your free air conditioning.';
     el('tonight').innerHTML=ton;

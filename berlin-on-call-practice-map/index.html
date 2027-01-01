@@ -49,8 +49,8 @@
   .oc-list li { font-size: 12px; line-height: 1.4; color: #4c5a48; display: flex; justify-content: space-between; gap: 8px; border-top: 1px dashed #e1e8d8; padding-top: 5px; }
   .oc-list li b { color: #123D18; font-weight: 700; }
   .oc-list li span:last-child { white-space: nowrap; }
-  .oc-list li.is-off { color: #9aa595; }
-  .oc-list li.is-off b { color: #9aa595; }
+  .oc-list li.is-off { color: #566251; }
+  .oc-list li.is-off b { color: #566251; }
   .oc-112 { margin: 0 14px 12px; font-size: 12px; line-height: 1.5; color: #7a1c24; background: #fdeeee; border: 1px solid #f4c9cc; border-radius: 12px; padding: 9px 12px; }
   .oc-foot { padding: 0 16px 14px; font-size: 12px; line-height: 1.5; color: #5f695b; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
@@ -70,6 +70,9 @@
   }
   .oc-opts label:has(#holiday) {min-height:44px;cursor:pointer;padding-inline:4px}
 </style>
+<link rel="preload" href="../js/tool-data.js" as="script">
+<style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="oc" id="oc">
@@ -111,6 +114,7 @@
   <div class="oc-foot" id="foot"></div>
 </div>
 <script src="../js/brand.js"></script>
+<script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
 <script>
 (function () {
   var DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -273,7 +277,7 @@
     return { t: Math.max(0, day) * 24 + hour, winter: month >= 10 || month <= 3 };
   }
 
-  fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+  window.bwReadToolData('data.json', { cache: 'no-cache' }).then(function (d) {
     DATA = d;
     var now = berlinNow();
     el('season').value = now.winter ? 'winter' : 'summer';

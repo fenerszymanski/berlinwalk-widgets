@@ -54,7 +54,7 @@
       grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.08fr);
       background:
         linear-gradient(90deg, rgba(10, 43, 18, 0.96), rgba(13, 54, 24, 0.76) 44%, rgba(13, 54, 24, 0.08)),
-        url("assets/museum-bag-planner-hero.jpg") center / cover no-repeat;
+        var(--bw-cover-0,url("assets/museum-bag-planner-hero.jpg")) center / cover no-repeat;
       color: #fff;
     }
 
@@ -422,7 +422,7 @@
       .bw-hero {
         background:
           linear-gradient(180deg, rgba(10, 43, 18, 0.96), rgba(13, 54, 24, 0.72) 58%, rgba(13, 54, 24, 0.18)),
-          url("assets/museum-bag-planner-hero.jpg") center bottom / cover no-repeat;
+          var(--bw-cover-0,url("assets/museum-bag-planner-hero.jpg")) center bottom / cover no-repeat;
       }
 
       .bw-copy {
@@ -470,6 +470,7 @@
       }
     }
   </style>
+<style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/museum-bag-planner-hero.webp")}}</style>
 </head>
 <body>
   <main class="bw-bag" data-widget="berlin-museum-bag-planner">
@@ -551,8 +552,8 @@
             <p id="resultText">A normal day backpack is often too large for exhibition rooms. Arrive a few minutes early, use the cloakroom or lockers, and keep only phone, wallet and ticket with you.</p>
             <div class="bw-checks" id="checks"></div>
             <div class="bw-links">
-              <a href="https://www.berlinwalk.com/post/luggage-storage-in-berlin-2026" target="_blank" rel="noopener">Luggage storage guide</a>
-              <a href="https://www.berlinwalk.com/tools/berlin-museums-map" target="_blank" rel="noopener">Berlin museums map</a>
+              <a href="https://walkofberlin.com/post/luggage-storage-in-berlin-2026" target="_blank" rel="noopener">Luggage storage guide</a>
+              <a href="https://walkofberlin.com/tools/berlin-museums-map" target="_blank" rel="noopener">Berlin museums map</a>
             </div>
           </div>
         </aside>

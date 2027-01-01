@@ -48,6 +48,7 @@
     .plot canvas { height: 300px; }
   }
 </style>
+<script defer src="../js/tool-figure.js"></script>
 </head>
 <body>
 <div class="sf" id="app">
@@ -64,7 +65,7 @@
     <div class="dayline" id="dayline" aria-live="polite"></div>
   </div>
   <div class="plot">
-    <canvas id="chart" role="img" aria-label="Chart of the shows playing on the chosen evening, by German needed and cheapest seat"></canvas>
+    <canvas id="chart" role="img" aria-label="Chart of the shows playing on the chosen evening, by German needed and cheapest seat" data-bw-zoom="10"></canvas>
     <div class="legend">
       <span><i style="background:#1B5E20"></i>No German needed</span>
       <span><i style="background:#d4b800"></i>Some German helps</span>
@@ -182,7 +183,7 @@
   }
 
   function draw(st) {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.max(window.devicePixelRatio || 1, window.innerWidth < 780 ? 2 : 1);
     var w = canvas.clientWidth, h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -206,7 +207,12 @@
       ctx.fillStyle = COLORS[c];
       ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.font = '800 10.5px Montserrat, sans-serif';
-      if (w < 520) {
+      if (colW < 60) {
+        ctx.font = '800 10px Montserrat, sans-serif';
+        ctx.fillStyle = '#153f1d';
+        ctx.fillText(['None', 'Some', 'Lots'][c], left + (c+.5)*colW, top + ph + 8, colW - 2);
+        if(c===1) ctx.fillText('German needed', left + 1.5*colW, top + ph + 24);
+      } else if (w < 520) {
         ctx.fillText(['NO', 'SOME', 'A LOT OF'][c], left + c * colW + colW / 2, top + ph + 10);
         ctx.fillText('GERMAN', left + c * colW + colW / 2, top + ph + 24);
       } else {
@@ -235,6 +241,7 @@
         var text = r.show.tag;
         var tw = ctx.measureText(text).width;
         var lx = x + 14, ly = y;
+        if(lx + tw > w - 3) lx = Math.max(3,x - 13 - tw);
         var guard = 0;
         while (guard < 12 && placed.some(function (b) { return lx < b.x2 && lx + tw > b.x1 && Math.abs(ly - b.y) < 14; })) { ly += 14; guard++; }
         if (ly > top + ph - 4) ly = top + ph - 4;

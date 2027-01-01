@@ -82,7 +82,7 @@
       color: var(--bw-white);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       gap: 7px;
       line-height: 1;
@@ -385,7 +385,7 @@
       border: 1px solid var(--bw-border);
       border-radius: 999px;
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1;
       padding: 5px 7px;
@@ -449,12 +449,12 @@
     }
   </style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
     <div class="bw-head">
       <div>
-        <span class="bw-kicker">Berlin Currywurst Finder</span>
+        <span class="bw-kicker" data-bw-repeat>Berlin Currywurst Finder</span>
         <div class="bw-title" data-bw-heading>Pick the right currywurst stand for your Berlin day</div>
       </div>
       <div class="bw-meta"><span class="bw-meta-dot" aria-hidden="true"></span>Ratings checked May 2026</div>
@@ -488,7 +488,7 @@
     <div class="bw-footer"><strong>Note:</strong> Ratings and hours change. Google ratings are manual snapshots from public listing aggregators, paired with a second source where available. Recheck before publishing or travelling.</div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-currywurst-finder');
@@ -646,12 +646,14 @@
         center: [52.515, 13.385],
         zoom: 11,
         minZoom: 10,
-        maxBounds: [[52.32, 13.05], [52.68, 13.75]],
+        // Leave room for a selected place and its full card at zoom 10.
+        maxBounds: [[52.15, 12.65], [52.99, 14.15]],
         maxBoundsViscosity: 0.6,
         scrollWheelZoom: false,
         tap: true
       });
 
+      map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -780,7 +782,7 @@
             var marker = markers[id];
             if (!marker) return;
             setActivePlace(id);
-            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 13), { animate: true });
+            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 13), { animate: false });
             marker.openPopup();
           });
         });

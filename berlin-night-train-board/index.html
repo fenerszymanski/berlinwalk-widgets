@@ -23,17 +23,54 @@
     padding: 10px 10px 6px; margin-bottom: 10px;
   }
   .bnt-card h3 { font-size: 13px; color: #1B5E20; letter-spacing: 0.02em; margin: 2px 2px 6px; }
-  .bnt-card canvas { display: block; width: 100%; height: auto; }
-  .bnt-picker { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .bnt-card {padding:14px}
+  .bnt-card h3 {font-size:17px;letter-spacing:0;margin:0 0 6px}
+  .bnt-guide,.bnt-dates,.bnt-legend,.bnt-axis,.bnt-stops{font-size:13px;line-height:1.45;color:#455746}
+  .bnt-dates{margin:0 0 10px}
   .bnt-picker label {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 12.5px; font-weight: 600; color: #1B5E20;
-    background: #F1F6EC; border: 1.5px solid #C5E1A5; border-radius: 999px;
-    padding: 6px 12px; cursor: pointer; user-select: none;
+    display:grid; grid-template-columns: minmax(0, 1fr) minmax(235px, 44%);
+    gap:6px 12px; align-items:center; padding:9px; margin:4px 0;
+    border:1px solid #dce5d8;border-radius:10px;cursor:pointer;line-height:1.3;
   }
-  .bnt-picker label:hover { border-color: #7CB342; background: #E8F1DF; }
-  .bnt-picker label.bnt-on { background: #1B5E20; border-color: #1B5E20; color: #FFFFFF; }
-  .bnt-picker input { accent-color: #1B5E20; margin: 0; }
+  .bnt-picker label:hover {background:#f8faf2;border-color:#94af89}
+  .bnt-picker label:focus-within{outline:3px solid #134f26;outline-offset:2px}
+  .bnt-picker label.bnt-on{background:#f0f7e9;border-color:#1b5e20;box-shadow:inset 0 0 0 1px #1b5e20}
+  .bnt-dest{display:flex;align-items:center;gap:8px;font-size:14px;color:#143816;font-weight:700}
+  .bnt-dest input{flex:0 0 19px;width:19px;height:19px;accent-color:#1b5e20;margin:0}
+  .bnt-name{flex:1}
+  .bnt-leave{display:block;color:#405845;font-size:12px;font-weight:600;line-height:1.5;margin-top:1px}
+  .bnt-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .bnt-day{background:#eef1ea;color:#495849;display:grid;place-items:center;min-height:28px;border-radius:5px;font:700 12px/1.1 'Space Grotesk',sans-serif}
+  .bnt-day[data-runs=true]{background:#1b5e20;color:#fff}
+  .bnt-day[data-runs=unknown]{background:#fff1d2;color:#684300}
+  .bnt-day.bnt-today{box-shadow:inset 0 -4px 0 #ffe600,0 1px 0 #13411b}
+  .bnt-legend{margin-top:10px}
+  .bnt-select{display:block;width:100%;margin-top:12px;padding:10px;min-height:44px;background:#ffe600;color:#123d18;border:0;border-radius:8px;font:700 15px/1.4 'Space Grotesk',sans-serif;cursor:pointer}
+  .bnt-select:hover,.bnt-select:focus-visible{background:#f6de00}
+  #bntNightTitle {scroll-margin-top:14px}
+  .bnt-ends{margin:12px 0 4px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .bnt-ends span{flex:1 1 124px;font-size:13px;color:#435347;line-height:1.4}
+  .bnt-ends strong{display:block;font:700 18px/1.2 'Space Grotesk',sans-serif;color:#123d18}
+  .bnt-ends span:last-child{text-align:right}
+  .bnt-axis{display:flex;justify-content:space-between;gap:4px;font-variant-numeric:tabular-nums;font-weight:600}
+  .bnt-rail{position:relative;background:linear-gradient(90deg,#f3f5e8 0 31.818%,#dce4ef 31.818% 68.182%,#fff5ce 68.182%);border-radius:8px;height:38px;margin:9px 0 4px}
+  .bnt-rail:before{content:"";position:absolute;inset:calc(50% - 1px) 0 auto;height:2px;background:#637866}
+  .bnt-range,.bnt-mark{position:absolute;background:#1b5e20;top:11px;bottom:11px;border-radius:12px}
+  .bnt-range{box-shadow:0 0 0 2px #fff}
+  .bnt-mark{width:7px;top:15px;bottom:15px;transform:translateX(-50%);background:#ffe600}
+  .bnt-guide{margin:5px 0}
+  .bnt-stops{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+  .bnt-stops li{background:#f0f6ea;color:#163f1a;font-weight:600;padding:6px 9px;border-radius:6px}
+  @media(max-width:580px){
+    .bnt-picker label{grid-template-columns:1fr}
+    .bnt-card{padding:10px}
+  }
+  @media(max-width:295px){
+    .bnt-card{padding:7px}
+    .bnt-picker label{padding:7px}
+    .bnt-week{gap:2px}
+    .bnt-ends span:last-child{text-align:left}
+  }
   .bnt-verdict {
     background: #FFFFFF; border: 1px solid #DDE5D8; border-radius: 12px;
     padding: 12px; margin-bottom: 10px;
@@ -56,10 +93,6 @@
   @media (max-width: 430px) {
     body { padding: 12px 8px 6px; }
     .bnt-head h2 { font-size: 19px; }
-    .bnt-picker label { padding: 6px 10px; font-size: 12px; }
-  }
-  @media (max-width:760px), (pointer:coarse) {
-    .bnt-picker label {min-height:44px !important}
   }
 </style>
 </head>
@@ -67,19 +100,20 @@
 <div class="bnt-wrap">
   <div class="bnt-head">
     <h2 data-bw-heading>Berlin Night Train Board</h2>
-    <p>Every sleeper that leaves Berlin this season, on one board. Pick where you want to wake up and check which nights the train actually runs. Timetables checked on 1 September 2026.</p>
+    <p>Choose a train from Berlin to see the next listed departure, the overnight stops and when you arrive. Timetables checked on 1 September 2026.</p>
   </div>
 
   <div class="bnt-card">
-    <h3>THE WEEK FROM BERLIN</h3>
-    <canvas id="bntWeek" width="720" height="300" role="img" aria-label="Grid of Berlin night train departures by weekday"></canvas>
+    <h3 id="bntWeek">Departures this week</h3>
+    <p id="bntDates" class="bnt-dates"></p>
+    <div class="bnt-picker" id="bntPicker" role="radiogroup" aria-labelledby="bntWeek" aria-describedby="bntLegend"></div>
+    <p class="bnt-legend" id="bntLegend">Green day labels show departures. A dash means no service. A question mark means the date is unconfirmed. Yellow marks today.</p>
+    <button class="bnt-select" id="bntSelect" type="button" aria-controls="bntNight bntVerdict">See journey</button>
   </div>
 
-  <div class="bnt-picker" id="bntPicker" role="radiogroup" aria-label="Choose a night train destination"></div>
-
   <div class="bnt-card">
-    <h3 id="bntNightTitle">YOUR NIGHT, HOUR BY HOUR</h3>
-    <canvas id="bntNight" width="720" height="150" role="img" aria-label="Timeline of the selected night train from departure to arrival"></canvas>
+    <h3 id="bntNightTitle" tabindex="-1">Your night train</h3>
+    <div id="bntNight"></div>
   </div>
 
   <div class="bnt-verdict" id="bntVerdict"></div>
@@ -173,8 +207,6 @@
     }
   ];
 
-  var GREEN = '#1B5E20', LIME = '#7CB342', LIGHT = '#C5E1A5', INK = '#212121',
-      CREAM = '#FAFAF5', YELLOW = '#FFE600', GREY = '#8A8A8A';
   var todayIdx, berlinDay, berlinMinute;
   function updateClock() {
     var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
@@ -225,8 +257,8 @@
   refreshTimes();
   var current = 0;
 
-  var weekCanvas = document.getElementById('bntWeek');
-  var nightCanvas = document.getElementById('bntNight');
+  var dates = document.getElementById('bntDates');
+  var night = document.getElementById('bntNight');
   var picker = document.getElementById('bntPicker');
   var verdict = document.getElementById('bntVerdict');
 
@@ -236,184 +268,47 @@
     return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
   }
 
-  function setupCanvas(canvas, cssHeight) {
-    var ratio = window.devicePixelRatio || 1;
-    var w = canvas.parentNode.clientWidth - 4;
-    if (w < 280) w = 280;
-    canvas.width = w * ratio;
-    canvas.height = cssHeight * ratio;
-    canvas.style.width = w + 'px';
-    canvas.style.height = cssHeight + 'px';
-    var ctx = canvas.getContext('2d');
-    ctx.scale(ratio, ratio);
-    return { ctx: ctx, w: w, h: cssHeight };
+  function shortDate(offset) {
+    return new Date(berlinDay + offset * 86400000).toLocaleDateString('en-GB', { timeZone:'UTC', day:'numeric', month:'short' });
   }
-
   function drawWeek() {
-    var narrow = weekCanvas.parentNode.clientWidth < 480;
-    var labelW = narrow ? 128 : 218;
-    var rowH = narrow ? 34 : 36;
-    var topH = 30;
-    var c = setupCanvas(weekCanvas, topH + rowH * ROUTES.length + 12);
-    var ctx = c.ctx;
-    var gridW = c.w - labelW - 8;
-    var colW = gridW / 7;
-
-    ctx.fillStyle = CREAM;
-    ctx.fillRect(0, 0, c.w, c.h);
-
-    // today's column
-    ctx.fillStyle = '#FFFDE0';
-    ctx.fillRect(labelW + todayIdx * colW, 4, colW, c.h - 12);
-    ctx.strokeStyle = YELLOW;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(labelW + todayIdx * colW, 4, colW, c.h - 12);
-
-    ctx.textBaseline = 'middle';
-    for (var d = 0; d < 7; d++) {
-      ctx.fillStyle = d === todayIdx ? '#123D18' : GREEN;
-      ctx.font = (d === todayIdx ? '700 ' : '600 ') + (narrow ? '11px' : '12px') + ' Montserrat, sans-serif';
-      ctx.textAlign = 'center';
-      var dLabel = DAY_NAMES[d];
-      ctx.fillText(dLabel, labelW + d * colW + colW / 2, 16);
-      if (d === todayIdx) {
-        ctx.font = '600 9px Montserrat, sans-serif';
-        ctx.fillText('today', labelW + d * colW + colW / 2, 27);
-      }
-    }
-
-    for (var i = 0; i < ROUTES.length; i++) {
-      var r = ROUTES[i];
-      var y = topH + i * rowH + rowH / 2;
-      if (i === current) {
-        ctx.fillStyle = '#F1F6EC';
-        ctx.fillRect(0, topH + i * rowH + 2, labelW - 6, rowH - 4);
-      }
-      ctx.fillStyle = i === current ? GREEN : INK;
-      ctx.font = (i === current ? '700 ' : '600 ') + (narrow ? '10.5px' : '12px') + ' Montserrat, sans-serif';
-      ctx.textAlign = 'left';
-      var name = narrow ? r.shortName : r.board;
-      ctx.fillText(name, 6, y - (narrow ? 6 : 7));
-      ctx.fillStyle = GREY;
-      ctx.font = '600 ' + (narrow ? '9px' : '10px') + ' Montserrat, sans-serif';
-      ctx.fillText(r.depLabel + ' ' + (r.station === 'Berlin Hbf' ? 'Hbf' : 'Gesundbr.'), 6, y + (narrow ? 7 : 8));
-      for (var d2 = 0; d2 < 7; d2++) {
-        var cx = labelW + d2 * colW + colW / 2;
-        var runs = service(r, d2 - todayIdx);
-        if (runs === null) {
-          ctx.fillStyle = GREY;
-          ctx.textAlign = 'center';
-          ctx.fillText('?', cx, y);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(cx, y, runs ? (narrow ? 6 : 7) : 2.5, 0, Math.PI * 2);
-        if (runs) {
-          ctx.fillStyle = i === current ? GREEN : LIME;
-          ctx.fill();
-        } else {
-          ctx.fillStyle = '#D8DED2';
-          ctx.fill();
-        }
-      }
-      ctx.strokeStyle = '#EAEFE6';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, topH + i * rowH);
-      ctx.lineTo(c.w, topH + i * rowH);
-      ctx.stroke();
-    }
+    dates.textContent = shortDate(-todayIdx) + ' to ' + shortDate(6 - todayIdx) + ' · Today is ' + DAY_NAMES[todayIdx] + ' in Berlin.';
+    var labels = picker.getElementsByTagName('label');
+    ROUTES.forEach(function (r, i) {
+      var wk = labels[i].querySelector('.bnt-week'), on = [], pending = [];
+      wk.textContent = '';
+      labels[i].querySelector('.bnt-leave').textContent = r.depLabel + ' · ' + r.station;
+      DAY_NAMES.forEach(function (day, d) {
+        var offset = d - todayIdx, runs = service(r, offset), tag = document.createElement('span');
+        tag.className = 'bnt-day' + (offset === 0 ? ' bnt-today' : '');
+        tag.dataset.runs = runs === null ? 'unknown' : String(runs);
+        tag.title = day + ' ' + shortDate(offset) + ', ' + (runs === null ? 'check with operator' : runs ? toLabel(departure(r, dateAt(offset))) : 'no service');
+        tag.textContent = runs === null ? '?' : runs ? day.slice(0,2) : '−';
+        if (runs) on.push(day);
+        if (runs === null) pending.push(day);
+        wk.appendChild(tag);
+      });
+      var summary = on.length ? 'Runs this week on ' + on.join(', ') : 'No confirmed departures this week';
+      if (pending.length) summary += '. Unconfirmed on ' + pending.join(', ');
+      labels[i].querySelector('input').setAttribute('aria-label',r.pick + ', ' + r.depLabel + ' from ' + r.station + '. ' + summary + '.');
+    });
   }
 
   function drawNight() {
     var r = ROUTES[current];
-    var narrow = nightCanvas.parentNode.clientWidth < 480;
-    var c = setupCanvas(nightCanvas, narrow ? 150 : 150);
-    var ctx = c.ctx;
-    var startMin = 16 * 60;
-    var endMin = (24 + 14) * 60;
-    var pad = 14;
-    var span = endMin - startMin;
-    var axisY = 96;
-
-    function x(min) { return pad + (min - startMin) / span * (c.w - pad * 2); }
-
-    ctx.fillStyle = CREAM;
-    ctx.fillRect(0, 0, c.w, c.h);
-
-    // sleep window shading 23:00 to 07:00
-    ctx.fillStyle = '#E4E9F2';
-    ctx.fillRect(x(23 * 60), 30, x((24 + 7) * 60) - x(23 * 60), axisY - 30);
-    ctx.fillStyle = '#5A6B8C';
-    ctx.font = '600 10px Montserrat, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('sleep window', (x(23 * 60) + x((24 + 7) * 60)) / 2, 42);
-
-    // axis with hour ticks
-    ctx.strokeStyle = '#D8DED2';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad, axisY);
-    ctx.lineTo(c.w - pad, axisY);
-    ctx.stroke();
-    ctx.fillStyle = GREY;
-    ctx.font = '600 9.5px Montserrat, sans-serif';
-    var step = narrow ? 240 : 120;
-    for (var t = 16 * 60; t <= endMin; t += step) {
-      ctx.beginPath();
-      ctx.strokeStyle = '#D8DED2';
-      ctx.moveTo(x(t), axisY - 3);
-      ctx.lineTo(x(t), axisY + 3);
-      ctx.stroke();
-      ctx.fillText(toLabel(t), x(t), axisY + 13);
-    }
-    ctx.fillStyle = '#5A6B8C';
-    ctx.font = '600 9px Montserrat, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('evening', pad, axisY + 28);
-    ctx.textAlign = 'right';
-    ctx.fillText('next day', c.w - pad, axisY + 28);
-
-    // journey band
-    var bandY = 58, bandH = 26;
-    var gx = ctx.createLinearGradient(x(r.dep), 0, x(r.arr), 0);
-    gx.addColorStop(0, LIME);
-    gx.addColorStop(0.5, GREEN);
-    gx.addColorStop(1, LIME);
-    ctx.fillStyle = gx;
-    ctx.beginPath();
-    var bx = x(r.dep), bw = x(r.arr) - x(r.dep), rr = 9;
-    ctx.moveTo(bx + rr, bandY);
-    ctx.arcTo(bx + bw, bandY, bx + bw, bandY + bandH, rr);
-    ctx.arcTo(bx + bw, bandY + bandH, bx, bandY + bandH, rr);
-    ctx.arcTo(bx, bandY + bandH, bx, bandY, rr);
-    ctx.arcTo(bx, bandY, bx + bw, bandY, rr);
-    ctx.fill();
-
-    // dep + arr labels
-    ctx.fillStyle = GREEN;
-    ctx.font = '700 11px Montserrat, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(r.depLabel + ' ' + r.station, Math.max(pad, bx - 4), bandY - 6);
-    ctx.textAlign = 'right';
-    ctx.fillText(r.arrLabel + ' ' + r.arrPlace, Math.min(c.w - pad, bx + bw + 4), bandY + bandH + 14);
-
-    // intermediate marks
-    ctx.font = '600 9.5px Montserrat, sans-serif';
-    for (var m = 0; m < r.marks.length; m++) {
-      var mk = r.marks[m];
-      var mx = x(mk.at);
-      ctx.strokeStyle = CREAM;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(mx, bandY + 3);
-      ctx.lineTo(mx, bandY + bandH - 3);
-      ctx.stroke();
-      ctx.fillStyle = '#123D18';
-      ctx.textAlign = 'center';
-      var above = m % 2 === 0;
-      ctx.fillText(mk.text, Math.min(Math.max(mx, 70), c.w - 70), above ? bandY + bandH + 26 : bandY - 6);
-    }
+    // The full scale runs from 16:00 to 14:00 on the following day.
+    function pct(min) { return ((min - 16 * 60) * 100 / (22 * 60)) + '%'; }
+    var marks = r.marks.map(function (m) {
+      return '<span class="bnt-mark" style="left:' + pct(m.at) + '"></span>';
+    }).join('');
+    var stops = r.marks.length ? '<ul class="bnt-stops" aria-label="Along the way">' + r.marks.map(function (m) {
+      return '<li>' + m.text + '</li>';
+    }).join('') + '</ul>' : '';
+    night.innerHTML = '<div class="bnt-ends"><span><strong>' + r.depLabel + '</strong>' + r.station + '</span><span><strong>' +
+      r.arrLabel + '</strong>' + r.arrPlace + '</span></div>' +
+      '<div class="bnt-rail" aria-hidden="true"><span class="bnt-range" style="left:' + pct(r.dep) + ';right:calc(100% - ' + pct(r.arr) + ')"></span>' + marks + '</div>' +
+      '<div class="bnt-axis" aria-hidden="true"><span>16:00</span><span>03:00</span><span>14:00</span></div>' +
+      '<p class="bnt-guide">The blue band marks 23:00 to 07:00. Arrival is the next day.</p>' + stops;
   }
 
   function nextNightText(r) {
@@ -452,7 +347,8 @@
     for (var k = 0; k < labels.length; k++) {
       labels[k].className = k === i ? 'bnt-on' : '';
     }
-    document.getElementById('bntNightTitle').textContent = 'YOUR NIGHT, HOUR BY HOUR: ' + ROUTES[i].pick.toUpperCase();
+    document.getElementById('bntNightTitle').textContent = ROUTES[i].pick + ' overnight';
+    document.getElementById('bntSelect').textContent = 'See journey to ' + ROUTES[i].pick;
     drawWeek();
     drawNight();
     renderVerdict();
@@ -468,18 +364,17 @@
       input.value = r.id;
       if (idx === 0) input.checked = true;
       input.onchange = function () { select(idx); };
-      label.appendChild(input);
-      label.appendChild(document.createTextNode(r.pick));
+      label.innerHTML = '<span class="bnt-dest"><span class="bnt-name">' + r.pick + '<span class="bnt-leave"></span></span></span><span class="bnt-week" aria-hidden="true"></span>';
+      label.firstChild.prepend(input);
       picker.appendChild(label);
     })(i);
   }
 
-  var resizeTimer = null;
-  window.onresize = function () {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { drawWeek(); drawNight(); }, 120);
-  };
-
+  document.getElementById('bntSelect').addEventListener('click',function () {
+    var title = document.getElementById('bntNightTitle');
+    title.focus({preventScroll:true});
+    title.scrollIntoView({block:'start'});
+  });
   select(0);
   function refreshBoard() {
     var oldDay = berlinDay, oldMinute = berlinMinute;

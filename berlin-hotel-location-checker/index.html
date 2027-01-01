@@ -8,10 +8,13 @@
     <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+    <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
     <link rel="stylesheet" href="./styles.css">
     <link rel="icon" type="image/png" href="../tools-home/icons/berlin-hotel-location-checker-160.png">
-  </head>
+  <style>
+  .score-panel .related-number, .related-number {color:#465f49;font-size:12px}
+</style>
+</head>
   <body>
     <main id="hotel-location-checker" class="bw-tool-shell">
       <section class="hero-panel" aria-labelledby="tool-title">
@@ -105,7 +108,7 @@
         </div>
 
         <div class="result-overview">
-          <div class="score-ring" aria-label="Location fit score">
+          <div class="score-ring" role="img" aria-label="Location fit score">
             <svg viewBox="0 0 160 160" aria-hidden="true">
               <circle class="score-ring-track" cx="80" cy="80" r="64"></circle>
               <circle id="score-ring-progress" class="score-ring-progress" cx="80" cy="80" r="64"></circle>
@@ -157,12 +160,12 @@
         <div class="related-links" aria-labelledby="related-heading">
           <h3 id="related-heading">Keep planning with Walk of Berlin</h3>
           <div class="related-link-grid">
-            <a class="related-link" data-cta-action="article_opened" href="https://www.berlinwalk.com/post/where-to-stay-in-berlin-best-neighborhoods-for-every-type-of-tourist" target="_blank" rel="noopener">
+            <a class="related-link" data-cta-action="article_opened" href="https://walkofberlin.com/post/where-to-stay-in-berlin-best-neighborhoods-for-every-type-of-tourist" target="_blank" rel="noopener">
               <span class="related-number">01</span>
               <span><strong>Where to stay in Berlin</strong><small>Compare neighbourhoods by traveller type.</small></span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a class="related-link" data-cta-action="planner_opened" href="https://www.berlinwalk.com/berlin-trip-planner" target="_blank" rel="noopener">
+            <a class="related-link" data-cta-action="planner_opened" href="https://walkofberlin.com/berlin-trip-planner" target="_blank" rel="noopener">
               <span class="related-number">02</span>
               <span><strong>Berlin Trip Planner</strong><small>Turn the base into a realistic 1–7 day plan.</small></span>
               <span aria-hidden="true">↗</span>
@@ -193,7 +196,7 @@
 
     <script src="../js/tool-event-bridge.js"></script>
     <script src="../js/brand.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+    <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
     <script type="module" src="./app.js?bw_brand_release=20261005-brand-2"></script>
   </body>
 </html>

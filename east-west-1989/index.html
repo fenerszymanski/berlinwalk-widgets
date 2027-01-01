@@ -289,21 +289,77 @@
   @media (max-width:760px), (pointer:coarse) {
     #bw-locate-btn {min-height:44px !important}
   }
+
+    #bw-eastwest1989 [hidden] {display:none!important}
+    #bw-eastwest1989 .bw-head {padding:18px 20px}
+    #bw-eastwest1989 .bw-map-container {height:clamp(345px,59vw,500px)}
+    #bw-eastwest1989 .bw-ew-controls {display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0 2px}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control {float:none;margin:0}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-zoom {display:flex;background:transparent;gap:6px;box-shadow:none;border:0}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-zoom a {display:grid;place-items:center;min-height:44px;min-width:44px;background:#123d18;color:#fff;text-decoration:none;border:0;border-radius:9px;font:700 23px/1 Arial,sans-serif}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-zoom a:focus-visible {outline:3px solid #123d18;outline-offset:3px}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-zoom a:hover {background:#ffe600;color:#123d18}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-attribution {font:12px/1.5 Arial,sans-serif;color:#123d18;background:transparent;padding:0;max-width:100%}
+    #bw-eastwest1989 .bw-ew-controls .leaflet-control-attribution a {line-height:2;color:#123d18;text-decoration:underline}
+    #bw-eastwest1989 .bw-ew-select {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+    #bw-eastwest1989 .bw-ew-select label {grid-column:1/-1;font:700 15px/1.3 "Space Grotesk",sans-serif}
+    #bw-eastwest1989 .bw-ew-select select {min-width:0;width:100%;height:46px;color:#123d18;font:600 16px/1.3 "Space Grotesk",sans-serif;padding:6px;border:1px solid #799e73;border-radius:9px;background:#fff}
+    #bw-eastwest1989 .bw-ew-action {border:1px solid #123d18;padding:8px 12px;font:700 14px/1.25 "Space Grotesk",sans-serif;border-radius:9px;min-height:44px;background:white;color:#123d18;cursor:pointer}
+    #bw-eastwest1989 .bw-ew-action:disabled {background:#e5eee2;cursor:default}
+    #bw-eastwest1989 #bw-ew-details {background:#ffe600;min-width:115px;flex-shrink:0}
+    #bw-eastwest1989 #bw-ew-note {display:flex;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap;border-radius:10px;background:#164a1a;padding:9px 10px}
+    #bw-eastwest1989 #bw-ew-summary {font:700 15px/1.4 "Space Grotesk",sans-serif;flex:1 1 152px;color:white}
+    #bw-eastwest1989 :is(#bw-ew-status,[data-ew-tiles]):not(:empty) {display:block;padding:10px;margin-bottom:12px;background:#f5f3d9;border-radius:9px;color:#414213;font:600 14px/1.38 "Space Grotesk",sans-serif}
+    #bw-eastwest1989 #bw-ew-retry {margin:0 0 10px}
+    #bw-eastwest1989 #bw-ew-return {margin-top:9px}
+    #bw-eastwest1989 .bw-result.visible {max-height:none;scroll-margin-block:14px}
+    #bw-eastwest1989 .bw-result-head.wall {background:#98242c}
+    #bw-eastwest1989 :is(.bw-cell,.bw-cell-value,.bw-ew-select,.bw-result,.bw-map-container) {min-width:0;overflow-wrap:anywhere}
+    #bw-eastwest1989 :is(.bw-cell-label,.bw-result-kicker) {font-size:12px}
+    #bw-eastwest1989 .bw-locate {flex-wrap:wrap;gap:6px}
+    #bw-eastwest1989 .bw-locate-btn {min-height:44px}
+    #bw-eastwest1989 .bw-locate-note {font-size:13px;font-weight:600}
+    #bw-eastwest1989 .bw-legend {gap:8px 14px}
+    #bw-eastwest1989 .bw-legend-item {min-height:17px}
+    #bw-eastwest1989 .bw-hint {font:550 15px/1.45 "Space Grotesk",sans-serif}
+    #bw-eastwest1989 .bw-map-container .bw-ew-centre-mark {pointer-events:none;position:absolute;z-index:2;inset:50% auto auto 50%;width:18px;height:18px;border:2px solid #153f22;outline:2px solid white;transform:translate(-50%,-50%);border-radius:50%;opacity:.9}
+    #bw-eastwest1989 .bw-map-container.has-pin .bw-ew-centre-mark {opacity:0}
+    #bw-eastwest1989 .leaflet-popup-content {max-width:calc(100vw - 120px);font-size:13px;padding:12px 12px 5px 0}
+    @media(max-width:550px){
+      #bw-eastwest1989 .bw-ew-select {grid-template-columns:minmax(0,1fr)}
+      #bw-eastwest1989 .bw-cells {grid-template-columns:minmax(0,1fr)}
+      #bw-eastwest1989 .bw-cell {padding:9px 11px}
+      #bw-eastwest1989 .bw-body {padding:12px}
+      #bw-eastwest1989 .bw-legend {font-size:12px;gap:6px 12px}
+      #bw-eastwest1989 .bw-result-body {padding:10px}
+    }
 </style>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 
   <div class="bw-wrap">
     <div class="bw-head">
-      <span class="bw-kicker">East or West? · 1989</span>
-      <div class="bw-title" data-bw-heading>Tap anywhere in Berlin — see which side you'd be on the day the Wall fell.</div>
+      <span class="bw-kicker">Berlin · 9 November 1989</span>
+      <h1 class="bw-title" data-bw-heading>Which side of the Wall was this?</h1>
     </div>
 
     <div class="bw-body">
-      <p class="bw-hint">Click the map to drop a pin. The widget shows whether that spot was West Berlin, East Berlin, on the Wall itself, or inside its death strip in November 1989.</p>
-
+      <p class="bw-hint">Choose a place or tap the map. To check a street with the keyboard, use the arrow keys to move the map under the ring.</p>
+      <div class="bw-ew-select">
+        <label for="bw-ew-place">Find a Berlin landmark</label>
+        <select id="bw-ew-place" disabled><option value="" disabled selected>Choose a place</option></select>
+        <button type="button" class="bw-ew-action" id="bw-ew-centre" disabled>Check map centre</button>
+      </div>
+      <div id="bw-ew-status" role="status">Loading the 1989 map…</div>
+      <button id="bw-ew-retry" type="button" class="bw-ew-action" hidden>Try again</button>
+      <div data-ew-tiles hidden>Street tiles are unavailable. The historical boundaries still work.</div>
+      <div id="bw-ew-note" hidden>
+        <span id="bw-ew-summary" role="status"></span>
+        <button id="bw-ew-details" type="button" class="bw-ew-action" aria-controls="bw-result">See details</button>
+      </div>
       <div class="bw-map-container">
         <div class="bw-map" id="bw-ew-map"></div>
+        <span class="bw-ew-centre-mark" aria-hidden="true"></span>
       </div>
 
       <div class="bw-legend">
@@ -311,30 +367,31 @@
         <div class="bw-legend-item"><span class="bw-legend-swatch east"></span>East Berlin</div>
         <div class="bw-legend-item"><span class="bw-legend-swatch strip"></span>Death strip</div>
         <div class="bw-legend-item"><span class="bw-legend-swatch wall"></span>Wall</div>
-        <div class="bw-legend-item"><span class="bw-legend-swatch wall-zone"></span>On the Wall (≤25m)</div>
+        <div class="bw-legend-item"><span class="bw-legend-swatch wall-zone"></span>Within 25 m of the line</div>
       </div>
 
       <div class="bw-locate" id="bw-locate-row" hidden>
-        <button type="button" class="bw-locate-btn" id="bw-locate-btn">📍 Use my location</button>
-        <span class="bw-locate-note" id="bw-locate-note"></span>
+        <button type="button" class="bw-locate-btn" id="bw-locate-btn">Use my location</button>
+        <span class="bw-locate-note" id="bw-locate-note" role="status"></span>
       </div>
 
-      <div class="bw-result" id="bw-result" aria-live="polite"></div>
+      <div class="bw-result" id="bw-result" role="region" aria-label="1989 boundary details" tabindex="-1" hidden></div>
+      <button id="bw-ew-return" class="bw-ew-action" type="button" hidden>Check another place</button>
     </div>
 
     <div class="bw-footer">
-      Wall geometry: Berlin Open Data Portal · Map: © OpenStreetMap contributors · For walking tour booking: <a href="https://www.berlinwalk.com/" target="_top" style="color:inherit;text-decoration:underline;">berlinwalk.com</a>
+      The Wall line is from the Berlin Open Data Portal. Street map © OpenStreetMap contributors. Distances are approximate and measured in a straight line.
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js" integrity="sha384-82q0nm29xZzIo5BMtDYnh2/NxeO6FoaK1S/0nF84w3cEsqbBfun3JdMyDVYWfVY5" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" referrerpolicy="no-referrer" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+  <script src="../js/vendor/turf/6.5.0/geometry.min.js" integrity="sha384-BRqKIYrmd9EeJVWZWjeDdXfNDZ5GAD/rzgifXQPGshu3IDfv0XG3TdrGdaXtwy1S" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
   (function () {
     var root = document.getElementById('bw-eastwest1989');
     if (!root) return;
 
-    var TOUR_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now';
+    var TOUR_URL = 'https://walkofberlin.com/book-then-and-now';
 
     var mapEl = document.getElementById('bw-ew-map');
     var resultEl = document.getElementById('bw-result');
@@ -342,49 +399,129 @@
     var locateBtn = document.getElementById('bw-locate-btn');
     var locateNote = document.getElementById('bw-locate-note');
 
-    var berlinBounds = L.latLngBounds([[52.30, 12.95], [52.72, 13.80]]);
-    var map = L.map(mapEl, {
-        zoomControl: false,
-      center: [52.520, 13.405],
-      zoom: 11,
-      minZoom: 10,
-      maxZoom: 16,
-      maxBounds: berlinBounds,
-      maxBoundsViscosity: 0.7,
-      scrollWheelZoom: false
-    });
-      L.control.zoom({ position: 'bottomright' }).addTo(map);
-    map.once('click', function () { map.scrollWheelZoom.enable(); });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    }).addTo(map);
-
-    var dataLoaded = 0, dataNeeded = 5;
+    var map = null, berlinBounds = null;
+    var ready = false;
     var westFC, eastFC, stripFC, wallFC, landmarks;
     var currentPin = null;
-
-    function tryRender() {
-      dataLoaded++;
-      if (dataLoaded < dataNeeded) return;
-      renderLayers();
-    }
-
-    function fetchJSON(path, setter) {
-      fetch(path).then(function (r) { return r.json(); }).then(function (j) {
-        setter(j);
-        tryRender();
-      }).catch(function (e) {
-        console.error('Failed loading', path, e);
+    var selectedPlace = null;
+    var menu = document.getElementById('bw-ew-place');
+    var centerBtn = document.getElementById('bw-ew-centre');
+    var mapNote = document.getElementById('bw-ew-status');
+    var retry = document.getElementById('bw-ew-retry');
+    var mapWrap = root.querySelector('.bw-map-container');
+    var summary = document.getElementById('bw-ew-summary');
+    var spots = [];
+    var mapUnavailable = !window.L;
+    var places = [['tour_landmarks','City landmarks'],['checkpoints','Former checkpoints'],['watchtowers','Watchtowers']];
+    if (!mapUnavailable) {
+      berlinBounds = L.latLngBounds([[52.30, 12.95], [52.72, 13.80]]);
+      map = L.map(mapEl, {
+        zoomControl:false, center:[52.520,13.405], zoom:11,
+        minZoom:10, maxZoom:16, maxBounds:berlinBounds, maxBoundsViscosity:0.7,
+        scrollWheelZoom:false
       });
+      var zoom = L.control.zoom({position:'bottomright'}).addTo(map);
+      // Keep all original geographic points accessible above the credits.
+      var dock = document.createElement('div');
+      dock.setAttribute('class','bw-ew-controls');
+      dock.setAttribute('role','group');
+      dock.setAttribute('aria-label','Map controls and attribution');
+      mapWrap.after(dock);
+      dock.append(zoom.getContainer(),map.attributionControl.getContainer());
+      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom:19
+      }).addTo(map);
+      var hasTile = false;
+      tiles.on('tileload',function () {
+        hasTile = true;
+        mapWrap.classList.remove('no-tiles');
+        root.querySelector('[data-ew-tiles]').hidden = true;
+      });
+      tiles.on('tileerror',function () {
+        if (!hasTile) {
+          mapWrap.classList.add('no-tiles');
+          root.querySelector('[data-ew-tiles]').hidden = false;
+        }
+      });
+      // Keep page scrolling available. The map has zoom controls and keyboard shortcuts.
+      mapEl.setAttribute('aria-label','Berlin in 1989. Use the arrow keys to pan and plus or minus to zoom. Then check the centre.');
+      mapEl.setAttribute('role','region');
+    } else {
+      mapWrap.hidden = true;
+      root.querySelector('.bw-legend').hidden = true;
+      centerBtn.hidden = true;
     }
 
-    fetchJSON('data/west-berlin.geojson', function (j) { westFC = j; });
-    fetchJSON('data/east-berlin.geojson', function (j) { eastFC = j; });
-    fetchJSON('data/death-strip.geojson', function (j) { stripFC = j; });
-    fetchJSON('data/wall-line.geojson', function (j) { wallFC = j; });
-    fetchJSON('data/landmarks.json',     function (j) { landmarks = j; });
+    async function loadLayers() {
+      retry.hidden = true;
+      menu.disabled = centerBtn.disabled = true;
+      mapNote.textContent = 'Loading the 1989 map…';
+      var urls = ['west-berlin.geojson','east-berlin.geojson','death-strip.geojson','wall-line.geojson','landmarks.json'];
+      try {
+        if (!window.turf) throw Error('Geometry is unavailable');
+        var items = await Promise.all(urls.map(function (url) {
+          return fetch('data/'+url).then(function (response) {
+            if (!response.ok) throw Error('Missing layer');
+            return response.json();
+          });
+        }));
+        westFC = items[0]; eastFC = items[1]; stripFC = items[2]; wallFC = items[3]; landmarks = items[4];
+        if (![westFC,eastFC,stripFC].every(function (x) { return x.features && x.features.length; }) ||
+            !wallFC.coordinates || !wallFC.coordinates.length ||
+            !places.every(function (pair) { return Array.isArray(landmarks[pair[0]]) && landmarks[pair[0]].length; })) throw Error('Incomplete data');
+      } catch (e) {
+        mapNote.textContent = 'The 1989 boundaries could not load. Check your connection and try again.';
+        retry.hidden = false;
+        return;
+      }
+      places.forEach(function (pair) {
+        var group = document.createElement('optgroup');
+        group.label = pair[1];
+        landmarks[pair[0]].forEach(function (site) {
+          group.appendChild(new Option(site.name, String(spots.length)));
+          spots.push(site);
+        });
+        menu.appendChild(group);
+      });
+      if (map) renderLayers();
+      ready = true;
+      menu.disabled = centerBtn.disabled = false;
+      mapNote.textContent = mapUnavailable ? 'The map is unavailable. Choose a place to check its position against the 1989 boundaries.' : '';
+    }
+    function checkSelected() {
+      if (!ready || !menu.value) return;
+      var site = spots[Number(menu.value)];
+      if (map) {
+        map.closePopup();
+        map.setView([site.lat,site.lng],14,{animate:false});
+      }
+      placePin(site.lat,site.lng,site);
+    }
+    menu.addEventListener('change',checkSelected);
+    centerBtn.addEventListener('click',function () {
+      if (!ready || !map) return;
+      var point = map.getCenter();
+      map.closePopup();
+      placePin(point.lat,point.lng);
+    });
+    retry.addEventListener('click',function () {
+      if (!window.turf) { window.location.reload(); return; }
+      loadLayers().then(function () {
+        if (ready) menu.focus({preventScroll:true});
+        else retry.focus({preventScroll:true});
+      });
+    });
+    document.getElementById('bw-ew-details').addEventListener('click',function () {
+      resultEl.focus({preventScroll:true});
+      resultEl.scrollIntoView({block:'start',behavior:'instant'});
+    });
+    document.getElementById('bw-ew-return').addEventListener('click',function () {
+      menu.focus({preventScroll:true});
+      menu.scrollIntoView({block:'center',behavior:'instant'});
+    });
+    loadLayers();
 
     function renderLayers() {
       L.geoJSON(eastFC, {
@@ -397,7 +534,7 @@
         style: { fillColor: '#000000', fillOpacity: 0.18, color: '#444', weight: 0.5, dashArray: '2,2', interactive: false }
       }).addTo(map);
 
-      // Wall line — accept both raw geometry and FeatureCollection.
+      // Accept either raw geometry or a FeatureCollection for drawing.
       var wallLayer = wallFC.type === 'FeatureCollection'
         ? wallFC
         : { type: 'Feature', geometry: wallFC, properties: {} };
@@ -410,7 +547,8 @@
         L.circleMarker([c.lat, c.lng], {
           radius: 5, fillColor: '#1B5E20', fillOpacity: 1,
           color: '#FFFFFF', weight: 2
-        }).bindPopup('<b>' + esc(c.name) + '</b><br>' + esc(c.note), { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) }).addTo(map);
+        }).bindPopup('<b>' + esc(c.name) + '</b><br>' + esc(c.note), { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) })
+          .on('click', function () { placePin(c.lat,c.lng,c); }).addTo(map);
       });
 
       // Watchtower triangle icons
@@ -421,9 +559,11 @@
           iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -8]
         });
         L.marker([w.lat, w.lng], { title: w.name, icon: icon })
-          .bindPopup('<b>' + esc(w.name) + '</b><br>' + esc(w.note), { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) }).addTo(map);
+          .bindPopup('<b>' + esc(w.name) + '</b><br>' + esc(w.note), { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) })
+          .on('click', function () { placePin(w.lat,w.lng,w); }).addTo(map);
       });
 
+      map.on('movestart',function() { mapWrap.classList.remove('has-pin'); });
       map.on('click', function (e) {
         placePin(e.latlng.lat, e.latlng.lng);
       });
@@ -446,22 +586,27 @@
         var lat = pos.coords.latitude;
         var lng = pos.coords.longitude;
         if (!berlinBounds.contains([lat, lng])) {
-          locateNote.textContent = "You're outside Berlin — try clicking the map.";
+          locateNote.textContent = "You’re outside Berlin. Choose a place or tap the map.";
           return;
         }
-        map.setView([lat, lng], 14);
+        map.setView([lat, lng], 14, {animate:false});
         placePin(lat, lng);
       }, function (err) {
         locateBtn.disabled = false;
-        if (err.code === 1) locateNote.textContent = 'Location permission denied.';
+        if (err.code === 1) locateNote.textContent = 'Location was not shared. Choose a place or tap the map.';
         else locateNote.textContent = "Couldn't get your location.";
       }, { timeout: 8000, enableHighAccuracy: false });
     }
 
-    function placePin(lat, lng) {
+    function placePin(lat, lng, site) {
+      selectedPlace = site || null;
+      menu.value = site ? String(spots.indexOf(site)) : '';
+      if (!map) { analyze(lat, lng); return; }
       if (currentPin) map.removeLayer(currentPin);
+      var distance = map.latLngToContainerPoint([lat,lng]).distanceTo(map.getSize().divideBy(2));
+      mapWrap.classList.toggle('has-pin',distance < 12);
       currentPin = L.circleMarker([lat, lng], {
-        radius: 7, fillColor: '#FFE600', fillOpacity: 1,
+        interactive:false, radius: 7, fillColor: '#FFE600', fillOpacity: 1,
         color: '#1B5E20', weight: 2
       }).addTo(map);
       analyze(lat, lng);
@@ -489,7 +634,7 @@
     }
 
     function distanceToWall(pt) {
-      // Wall is MultiLineString — turf.pointToLineDistance wants a LineString.
+      // Measure each LineString of the MultiLineString.
       var wallGeom = wallFC.type === 'FeatureCollection'
         ? wallFC.features[0].geometry
         : (wallFC.geometry || wallFC);
@@ -509,7 +654,7 @@
 
       var wallDist = distanceToWall(pt);
 
-      // "On the Wall itself" check runs first — overrides polygon membership
+      // A proximity label takes precedence over polygon membership
       // for points within 25m of the Wall trace.
       var onWall = wallDist <= 25;
 
@@ -537,29 +682,30 @@
       var nt = nearestLandmark(pt, landmarks.tour_landmarks);
 
       var cells = ''
-        + cell('Distance to the Wall', formatM(wallDistM))
-        + cell('Nearest checkpoint', esc(nc.landmark.name) + ' (' + formatM(Math.round(nc.distance)) + ')')
-        + cell('Nearest tour landmark', esc(nt.landmark.name) + ' (' + formatM(Math.round(nt.distance)) + ')');
+        + cell('Distance to the mapped Wall', formatM(wallDistM))
+        + cell('Closest listed checkpoint', esc(nc.landmark.name) + ' (' + formatM(Math.round(nc.distance)) + ')')
+        + cell('Closest listed city landmark', esc(nt.landmark.name) + ' (' + formatM(Math.round(nt.distance)) + ')');
 
       var ctx, head;
       if (category === 'west') {
-        head = headerHTML('west', 'West Berlin', 'Allied sector');
-        ctx = '<div class="bw-context amber">In 1989, this point sat inside the Allied sector of West Berlin — surrounded by Wall but free from East German jurisdiction. ' + esc(nc.landmark.name) + ' was the closest official crossing, ' + formatM(Math.round(nc.distance)) + ' away.</div>';
+        head = headerHTML('west', 'West Berlin', 'Western sectors');
+        ctx = '<div class="bw-context amber">The pin falls inside the mapped boundary of West Berlin. Move across the dashed line to compare the distance on the other side.</div>';
       } else if (category === 'east') {
-        head = headerHTML('east', 'East Berlin', 'Capital of the GDR');
-        ctx = '<div class="bw-context amber">In 1989, this point was in East Berlin, capital of the German Democratic Republic. Movement to the West required a permit and a checkpoint crossing — the nearest, ' + esc(nc.landmark.name) + ', was ' + formatM(Math.round(nc.distance)) + ' away.</div>';
+        head = headerHTML('east', 'East Berlin', 'Eastern sector');
+        ctx = '<div class="bw-context amber">The pin falls inside the mapped boundary of East Berlin. Try Alexanderplatz and then Potsdamer Platz to see how much closer the Wall came to the second square.</div>';
       } else if (category === 'wall') {
-        head = headerHTML('wall', 'On the Wall itself', 'Border fortification zone');
-        ctx = '<div class="bw-context redbox">You’re standing exactly where the Wall ran in 1989. The fortification here was 3.6 meters of concrete on the West-facing side, plus a patrolled corridor up to 100 meters wide on the East side — watchtowers, anti-vehicle trenches, signal fences, and floodlights. Anyone caught inside this zone could be shot on sight.</div>';
-      } else { // strip
-        head = headerHTML('strip', 'The Death Strip', 'No man’s land');
-        ctx = '<div class="bw-context redbox">In 1989, this point sat inside the <em>Mauerstreifen</em> — the patrolled corridor between the inner and outer Wall. Civilians could not enter. Border guards had standing orders to use lethal force on anyone attempting to cross.</div>';
+        head = headerHTML('wall', 'Near the Wall', 'Within 25 metres of the mapped line');
+        ctx = '<div class="bw-context redbox">The pin is close to the Wall line. Small differences in the historical map or your GPS position can change which side the point falls on.</div>';
+      } else {
+        head = headerHTML('strip', 'The border strip', 'Mauerstreifen');
+        ctx = '<div class="bw-context redbox">This point falls in the area marked as the border strip. Zoom in to see how its width changes along the Wall.</div>';
       }
 
-      var cta = '<a class="bw-cta" href="' + TOUR_URL + '" target="_top" rel="noopener">See Berlin’s historic city center with a local →</a>';
+      var cta = '<a class="bw-cta" href="' + TOUR_URL + '" target="_top" rel="noopener">See my Berlin Then and Now walk</a>';
 
       renderResult({
         category: category,
+        distance: wallDistM,
         html: head
             + '<div class="bw-result-body">'
             +   '<div class="bw-cells">' + cells + '</div>'
@@ -571,7 +717,7 @@
 
     function headerHTML(cat, title, sub) {
       return '<div class="bw-result-head ' + cat + '">'
-           +   '<span class="bw-result-kicker">Your location in 1989</span>'
+           +   '<span class="bw-result-kicker">The selected point in 1989</span>'
            +   '<div class="bw-result-title">' + esc(title) + '</div>'
            +   '<div class="bw-result-sub">' + esc(sub) + '</div>'
            + '</div>';
@@ -579,11 +725,11 @@
 
     function outsideHTML() {
       return '<div class="bw-result-head outside">'
-           +   '<span class="bw-result-kicker">Your location in 1989</span>'
+           +   '<span class="bw-result-kicker">The selected point in 1989</span>'
            +   '<div class="bw-result-title">Outside historical Berlin</div>'
            + '</div>'
            + '<div class="bw-result-body">'
-           +   '<div class="bw-context neutral">This location is outside the historical Berlin city boundary. The Wall surrounded West Berlin only — surrounding GDR territory was East German countryside, not part of the divided city.</div>'
+           +   '<div class="bw-context neutral">The selected point falls outside both mapped city boundaries. Try Alexanderplatz or choose another point in Berlin.</div>'
            + '</div>';
     }
 
@@ -606,14 +752,21 @@
     }
 
     function renderResult(r) {
+      resultEl.hidden = false;
       resultEl.innerHTML = r.html;
+      resultEl.dataset.side = r.category;
+      document.getElementById('bw-ew-note').hidden = false;
+      document.getElementById('bw-ew-return').hidden = false;
+      var label = resultEl.querySelector('.bw-result-title').textContent;
+      summary.textContent = (selectedPlace ? selectedPlace.name + ' · ' : '') + label +
+        (Number.isFinite(r.distance) ? ' · ' + formatM(r.distance) + ' from the Wall' : '');
       resultEl.classList.add('visible');
       // Tell brand.js to remeasure once content slides in.
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 280);
     }
 
     window.addEventListener('resize', function () {
-      setTimeout(function () { map.invalidateSize(); }, 50);
+      if (map) setTimeout(function () { map.invalidateSize(); }, 50);
     });
   })();
   </script>
