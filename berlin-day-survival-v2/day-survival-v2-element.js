@@ -8,14 +8,14 @@
  *   <bw-day-survival-v2></bw-day-survival-v2>
  *   <script src=".../berlin-day-survival-v2/day-survival-v2-element.js" defer></script>
  *
- * Build marker: day-survival-v2-stable-frame-20260708a
+ * Build marker: games-share-20270101
  */
 (function () {
   'use strict';
 
   var BOOK_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now';
-  var GAMES_URL = 'https://www.berlinwalk.com/games';
-  var BUILD = 'day-survival-v2-stable-frame-20260708a';
+  var GAMES_URL = 'https://www.walkofberlin.com/games';
+  var BUILD = 'games-share-20270101';
 
   // Asset base. Default to the absolute GitHub Pages folder so images resolve
   // even when the element is mounted by a host (e.g. Wix) that loads this
@@ -223,6 +223,7 @@
     '.bw-dsv-r-stat-k{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--lg);margin-top:3px;}',
     '.bw-dsv-r-tip{background:rgba(255,255,255,.08);border-radius:14px;padding:15px 16px;font-size:15px;line-height:1.5;color:var(--cream);margin-bottom:4px;}',
     '.bw-dsv-r-tip b{color:var(--y);}',
+    '.bw-dsv-linkrow{display:flex;gap:4px;justify-content:center;}.bw-dsv-linkrow .bw-dsv-btn.link{flex:0 1 auto;white-space:nowrap;width:auto;}',
     '.bw-dsv-copied{text-align:center;font-size:13px;color:var(--y);font-weight:700;min-height:18px;margin-top:8px;}',
     '.bw-dsv{max-width:560px;padding:0;}',
     '.bw-dsv-card{height:720px;border-radius:18px;padding:22px 20px;overflow:hidden;}',
@@ -272,6 +273,14 @@
 
   function clamp(n) { return Math.max(0, Math.min(100, n)); }
   function euro(cents) { return (cents < 0 ? '-' : '') + '€' + (Math.abs(cents) / 100).toFixed(2); }
+  function loadShareCard(done) {
+    if (window.BerlinWalkShareCard) return done(window.BerlinWalkShareCard);
+    var el = document.createElement('script');
+    el.src = 'https://fenerszymanski.github.io/berlinwalk-widgets/js/bw-share-card.js';
+    el.onload = function () { done(window.BerlinWalkShareCard); };
+    el.onerror = function () { done(null); };
+    document.head.appendChild(el);
+  }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -492,7 +501,9 @@
   Proto._renderResult = function () {
     var st = this.state;
     var r = computeResult(st);
-    var shareText = 'Berlin Day Survival: I am a ' + r.title + '. Play free at walkofberlin.com/games';
+    var shareText = 'My Berlin Day Survival result: ' + r.title + '. How long would you last?';
+    var shareUrl = 'https://www.walkofberlin.com/games/berlin-day-survival';
+    var shareFile = null;
     var heroHtml = r.img
       ? '<div class="bw-dsv-r-photo" data-rphoto><img alt="" data-rphoto-img src="' + this._assetBase + 'assets/results/' + r.img + '"></div>'
       : '<div class="bw-dsv-r-emoji">' + r.emoji + '</div>';
@@ -509,9 +520,12 @@
           '</div>' +
           '<div class="bw-dsv-r-tip"><b>Local move:</b> ' + esc(r.tip) + '</div>' +
           '<div class="bw-dsv-btnrow">' +
-            '<a class="bw-dsv-btn" href="' + BOOK_URL + '" target="_blank" rel="noopener">Walk Berlin with me, free</a>' +
-            '<button type="button" class="bw-dsv-btn ghost" data-copy="1">Copy my result</button>' +
-            '<button type="button" class="bw-dsv-btn link" data-again="1">Play again</button>' +
+            '<button type="button" class="bw-dsv-btn" data-share="1">Share my result</button>' +
+            '<a class="bw-dsv-btn ghost" href="' + BOOK_URL + '" target="_blank" rel="noopener">Walk Berlin with me</a>' +
+            '<div class="bw-dsv-linkrow">' +
+              '<button type="button" class="bw-dsv-btn link" data-again="1">Play again</button>' +
+              '<a class="bw-dsv-btn link" href="https://www.walkofberlin.com/games/berlin-time-detective">Next: Time Detective</a>' +
+            '</div>' +
           '</div>' +
           '<div class="bw-dsv-copied" data-copied></div>' +
         '</div>' +
@@ -521,16 +535,44 @@
     if (rImg) rImg.addEventListener('error', function () { var c = self.querySelector('[data-rphoto]'); if (c) c.style.display = 'none'; });
     var again = this.querySelector('[data-again]');
     if (again) again.addEventListener('click', function () { self._renderStart(); });
-    var copy = this.querySelector('[data-copy]');
-    if (copy) copy.addEventListener('click', function () {
+    // Drawn now, so the tap itself can open the phone's share sheet.
+    loadShareCard(function (api) {
+      if (!api || !window.File || !r.img) return;
+      var image = new Image();
+      image.crossOrigin = 'anonymous';
+      image.onload = function () {
+        api.createCard({
+          title: 'Berlin Day Survival',
+          subtitle: r.title,
+          score: euro(st.wallet) + ' left',
+          meta: 'Fuel ' + Math.round(st.fuel) + ', smarts ' + Math.round(st.smarts),
+          height: 1240,
+          lines: [r.desc, 'Local move: ' + r.tip],
+          footer: 'walkofberlin.com/games/berlin-day-survival',
+          cta: 'How long would you last?',
+          image: image
+        }).toBlob(function (blob) {
+          if (blob) shareFile = new File([blob], 'berlin-day-survival-result.png', { type: 'image/png' });
+        }, 'image/png');
+      };
+      image.src = self._assetBase + 'assets/results/' + r.img;
+    });
+    var share = this.querySelector('[data-share]');
+    if (share) share.addEventListener('click', function () {
       var note = self.querySelector('[data-copied]');
-      function ok() { if (note) note.textContent = 'Copied. Paste it anywhere.'; }
-      function fail() { if (note) note.textContent = shareText; }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareText).then(ok, fail);
-        } else { fail(); }
-      } catch (e) { fail(); }
+      var full = shareText + ' ' + shareUrl;
+      function fail() { if (note) note.textContent = full; }
+      function copy() {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return fail();
+        navigator.clipboard.writeText(full).then(function () { if (note) note.textContent = 'Result and link copied.'; }, fail);
+      }
+      var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!navigator.share || !touch) return copy();
+      var payload = { title: 'Berlin Day Survival', text: shareText, url: shareUrl };
+      if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) payload.files = [shareFile];
+      navigator.share(payload).catch(function (error) {
+        if (!error || error.name !== 'AbortError') copy();
+      });
     });
   };
 

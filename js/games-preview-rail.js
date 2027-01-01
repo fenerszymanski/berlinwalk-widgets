@@ -12,7 +12,7 @@
       kicker: 'District match',
       lead: 'Six quick choices. One Berlin borough that fits your city rhythm.',
       image: 'where-in-berlin/assets/social/where-in-berlin-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/where-in-berlin',
+      href: 'https://www.walkofberlin.com/games/where-in-berlin',
       cta: 'Find your borough'
     },
     {
@@ -21,7 +21,7 @@
       kicker: 'Choice battle',
       lead: 'Pick winners across food, districts, museums, nights out and tiny Berlin loyalties.',
       image: 'berlin-battle/assets/social/berlin-battle-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/berlin-battle',
+      href: 'https://www.walkofberlin.com/games/berlin-battle',
       cta: 'Play Battle'
     },
     {
@@ -30,7 +30,7 @@
       kicker: 'Door test',
       lead: 'A quick Berghain simulator with outfits, answers and one hard look.',
       image: 'berlin-bouncer/assets/social/berlin-bouncer-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/berghain-bouncer',
+      href: 'https://www.walkofberlin.com/games/berghain-bouncer',
       cta: 'Try the door'
     },
     {
@@ -39,7 +39,7 @@
       kicker: 'Dress code test',
       lead: 'Nine honest outfit and attitude questions, then a fictional KitKat door verdict.',
       image: 'kitkat-door-test/assets/social/kitkat-door-test-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/kitkat-door-test',
+      href: 'https://www.walkofberlin.com/games/kitkat-door-test',
       cta: 'Take the test'
     },
     {
@@ -48,7 +48,7 @@
       kicker: 'Budget game',
       lead: 'Try one Berlin day on €10, €15 or €20 and see what the city does to your wallet.',
       image: 'berlin-day-survival-v2/assets/social/berlin-day-survival-v2-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/berlin-day-survival',
+      href: 'https://www.walkofberlin.com/games/berlin-day-survival',
       cta: 'Survive the day'
     },
     {
@@ -57,7 +57,7 @@
       kicker: 'Social puzzle',
       lead: 'Seven tiny social tests. One mission: make a Berliner almost smile.',
       image: 'berlin-smile-challenge/assets/social/berlin-smile-challenge-social-1200x630.jpg',
-      href: 'https://www.berlinwalk.com/games/berlin-smile-challenge',
+      href: 'https://www.walkofberlin.com/games/berlin-smile-challenge',
       cta: 'Start challenge'
     }
   ];
@@ -326,7 +326,7 @@
           <p class="bw-games-preview-kicker">${escapeHtml(kicker)}</p>
           <h2>${escapeHtml(title)}</h2>
         </div>
-        ${showAllLink ? `<a href="${gameUrl({ href: 'https://www.berlinwalk.com/games' }, source, 'all_games')}">All games</a>` : ''}
+        ${showAllLink ? `<a href="${gameUrl({ href: 'https://www.walkofberlin.com/games' }, source, 'all_games')}">All games</a>` : ''}
       </div>
       <div class="bw-games-preview-grid">
         ${items.map((game) => `

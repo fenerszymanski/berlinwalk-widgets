@@ -2,7 +2,7 @@ const SCRIPT_URL = document.currentScript && document.currentScript.src ? docume
 const BASE_URL = SCRIPT_URL
   ? new URL('../', SCRIPT_URL).toString()
   : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-const ASSET_BUILD = 'smile-embedded-height-lock-20260708';
+const ASSET_BUILD = 'smile-games-share-20270101';
 const GAMES_PREVIEW_BUILD = 'games-preview-rail-hero-preview-20260708a';
 
 function loadGamesPreviewRail(callback) {
@@ -44,7 +44,7 @@ class BwBerlinSmileChallengePage extends HTMLElement {
     source.searchParams.set('attribution', 'none');
     source.searchParams.set('resize', 'none');
     source.searchParams.set('parent_path', window.location.pathname || '/games/berlin-smile-challenge');
-    source.searchParams.set('parent_url', window.location.href || 'https://www.berlinwalk.com/games/berlin-smile-challenge');
+    source.searchParams.set('parent_url', window.location.href || 'https://www.walkofberlin.com/games/berlin-smile-challenge');
 
     const current = new URLSearchParams(window.location.search || '');
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'tracking'].forEach((key) => {
@@ -333,8 +333,8 @@ class BwBerlinSmileChallengePage extends HTMLElement {
             <li>Leave with a shareable almost-smile result</li>
           </ul>
           <div class="bw-smile-more" aria-label="More Walk of Berlin games">
-            <a href="https://www.berlinwalk.com/games/berlin-battle">Berlin Battle</a>
-            <a href="https://www.berlinwalk.com/games/berghain-bouncer">Berghain Bouncer</a>
+            <a href="https://www.walkofberlin.com/games/berlin-battle">Berlin Battle</a>
+            <a href="https://www.walkofberlin.com/games/berghain-bouncer">Berghain Bouncer</a>
           </div>
         </section>
 

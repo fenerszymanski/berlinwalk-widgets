@@ -19,7 +19,7 @@ class BwKitkatDoorTestElement extends HTMLElement {
       <!-- Loads the standalone game hosted on GitHub Pages -->
       <iframe
         src="https://fenerszymanski.github.io/berlinwalk-widgets/kitkat-door-test/index.html?v=kitkat-door-test-v1-20260825"
-        allow="clipboard-write"
+        allow="clipboard-write; web-share"
         title="KitKat Club Door Test">
       </iframe>
     `;

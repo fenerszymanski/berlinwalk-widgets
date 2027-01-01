@@ -5,9 +5,9 @@
   var BASE_URL = SCRIPT_URL && SCRIPT_URL.includes('/where-in-berlin-page/')
     ? SCRIPT_URL.replace(/where-in-berlin-page\/where-in-berlin-page-element\.js(?:\?.*)?$/, '')
     : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-  var BUILD = 'where-in-berlin-page-20260712-share-card-v3';
+  var BUILD = 'where-in-berlin-page-games-share-20270101';
   var BOOKING_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now?utm_source=game&utm_medium=where_in_berlin_page&utm_campaign=berlinwalk_games&utm_content=book_tour';
-  var GAMES_URL = 'https://www.berlinwalk.com/games?utm_source=game&utm_medium=where_in_berlin_page&utm_campaign=berlinwalk_games&utm_content=all_games';
+  var GAMES_URL = 'https://www.walkofberlin.com/games?utm_source=game&utm_medium=where_in_berlin_page&utm_campaign=berlinwalk_games&utm_content=all_games';
 
   function asset(path) {
     var url = new URL(path, BASE_URL);

@@ -312,3 +312,5 @@
   .route-map--progress-13 img,
   .route-map--progress-13 .map-pins { transform: none !important; }
 }
+
+.next-game-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

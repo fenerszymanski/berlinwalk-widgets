@@ -503,6 +503,39 @@
     outline-offset: 2px;
   }
 
+  .kk-action-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kk-share-status { color: var(--kk-yellow); font-size: 13px; font-weight: 700; margin: 0; text-align: center; }
+  .kk-share-status:empty { display: none; }
+
+  button.kk-replay-btn.kk-quiet-btn,
+  a.kk-next-game {
+    align-items: center;
+    background: rgba(0,0,0,0.45);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 8px;
+    box-sizing: border-box;
+    color: var(--kk-white);
+    display: flex;
+    font-size: 13px;
+    font-weight: 800;
+    justify-content: center;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    min-height: 46px;
+    padding: 8px 10px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  button.kk-replay-btn.kk-quiet-btn:hover,
+  a.kk-next-game:hover { background: rgba(255,255,255,0.14); }
+
+  a.kk-next-game:focus-visible {
+    outline: 3px solid var(--kk-yellow);
+    outline-offset: 2px;
+  }
+
   .kk-tour-link {
     text-align: center;
     color: var(--kk-gray);
@@ -622,7 +655,12 @@
       <p class="kk-result-fix" id="kk-result-fix"></p>
     </div>
     <div class="kk-result-actions">
-      <button type="button" class="kk-replay-btn" id="kk-replay-btn">Play again</button>
+      <button type="button" class="kk-replay-btn kk-share-btn" id="kk-share-btn">Share result</button>
+      <p class="kk-share-status" id="kk-share-status" role="status" aria-live="polite"></p>
+      <div class="kk-action-pair">
+        <button type="button" class="kk-replay-btn kk-quiet-btn" id="kk-replay-btn">Play again</button>
+        <a class="kk-quiet-btn kk-next-game" href="https://www.walkofberlin.com/games/berlin-battle" target="_top">Next: Berlin Battle</a>
+      </div>
       <p class="kk-tour-link">My walking tour starts at Alexanderplatz and shows you where Berlin's old city stood, with an archive photo at every stop.<br>
         <a href="https://walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noopener">Book the Walking Tour</a>
       </p>
@@ -652,6 +690,8 @@
     resultMessage: document.getElementById('kk-result-message'),
     resultFix: document.getElementById('kk-result-fix'),
     replayBtn: document.getElementById('kk-replay-btn'),
+    shareBtn: document.getElementById('kk-share-btn'),
+    shareStatus: document.getElementById('kk-share-status'),
     backdropImg: document.getElementById('kk-backdrop-img'),
     backdropAvif: document.getElementById('kk-backdrop-avif'),
     backdropWebp: document.getElementById('kk-backdrop-webp'),
@@ -1026,9 +1066,68 @@
     els.resultMessage.textContent = resData.message;
     els.resultFix.innerHTML = '<strong>My advice:</strong> ' + resData.fix;
 
+    prepareShare(tier, resData, persona);
     showScreen(els.result);
     window.setTimeout(function () { els.resultTitle.focus({ preventScroll: true }); }, 0);
   }
+
+  // Share: the card is drawn as soon as the verdict lands, so the tap itself
+  // can open the phone's share sheet without waiting.
+  var SHARE_URL = 'https://www.walkofberlin.com/games/kitkat-door-test';
+  var SHARE_WORDS = {
+    straight_in: 'Straight in',
+    in_after_look: 'In, just',
+    not_tonight: 'Not tonight',
+    go_home_change: 'Go change'
+  };
+  var share = { text: '', file: null, run: 0 };
+
+  function prepareShare(tier, resData, persona) {
+    var run = share.run += 1;
+    share.file = null;
+    share.text = 'KitKat Club Door Test: "' + resData.title + '"' + (persona ? ' I am ' + persona.title + '.' : '') + ' Would you get in?';
+    els.shareStatus.textContent = '';
+    if (!window.BerlinWalkShareCard || !window.File) return;
+    var image = new Image();
+    image.onload = function () {
+      var canvas = window.BerlinWalkShareCard.createCard({
+        title: 'KitKat Club Door Test',
+        subtitle: gameData.nights[state.nightKey].title || 'Fictional door test',
+        score: SHARE_WORDS[tier],
+        meta: persona ? persona.title : '',
+        height: 1240,
+        lines: [resData.message, 'My advice: ' + resData.fix],
+        footer: 'walkofberlin.com/games/kitkat-door-test',
+        cta: 'Would you get in?',
+        image: image
+      });
+      canvas.toBlob(function (blob) {
+        if (blob && run === share.run) share.file = new File([blob], 'kitkat-door-test-result.png', { type: 'image/png' });
+      }, 'image/png');
+    };
+    image.src = optimizedAsset(resData.scene, 'webp') || resData.scene;
+  }
+
+  function copyResult() {
+    var full = share.text + ' ' + SHARE_URL;
+    function fail() { els.shareStatus.textContent = full; }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return fail();
+    navigator.clipboard.writeText(full).then(function () {
+      els.shareStatus.textContent = 'Result and link copied.';
+    }, fail);
+  }
+
+  function shareResult() {
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (!navigator.share || !touch) return copyResult();
+    var payload = { title: 'KitKat Club Door Test', text: share.text, url: SHARE_URL };
+    if (share.file && navigator.canShare && navigator.canShare({ files: [share.file] })) payload.files = [share.file];
+    navigator.share(payload).catch(function (error) {
+      if (!error || error.name !== 'AbortError') copyResult();
+    });
+  }
+
+  els.shareBtn.addEventListener('click', shareResult);
 
   function replay() {
     showStartScene();
@@ -1060,6 +1159,7 @@
 })();
 </script>
 
+<script src="../js/bw-share-card.js" defer></script>
 <script src="../js/brand.js"></script>
 </body>
 </html>

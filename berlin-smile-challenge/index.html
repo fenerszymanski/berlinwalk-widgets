@@ -845,6 +845,19 @@
         padding: 8px 6px;
       }
 
+      .bw-result-card .bw-book-wide {
+        grid-column: 1 / -1;
+      }
+
+      html[data-bw-embedded="true"] .bw-result-visual {
+        width: min(100%, 132px);
+      }
+
+      html[data-bw-embedded="true"] .bw-result-card {
+        gap: 6px;
+        padding: 10px 12px 12px;
+      }
+
       html[data-bw-embedded="true"],
       html[data-bw-embedded="true"] body {
         height: 100%;
@@ -863,6 +876,11 @@
         min-height: 0;
         overflow: hidden;
       }
+
+      /* A long result must scroll instead of losing its last buttons. */
+      html[data-bw-embedded="true"] .bw-result-screen {
+        overflow-y: auto;
+      }
     }
   </style>
 </head>
@@ -873,7 +891,7 @@
 
   <script>
     (() => {
-      const BUILD = 'smile-embedded-height-lock-20260708';
+      const BUILD = 'smile-games-share-20270101';
       const DATA_URL = `data.json?v=${BUILD}`;
       const PROD_ENDPOINT = 'https://berlinwalk-content-app.vercel.app/api/smile-event';
       const LOCAL_ENDPOINT = 'http://127.0.0.1:5173/api/smile-event';
@@ -1181,7 +1199,7 @@
             if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: data.title,
-                text,
+                text: state.result.shareLine,
                 url: data.shareUrl,
                 files: [file]
               });
@@ -1192,7 +1210,7 @@
             }
             await navigator.share({
               title: data.title,
-              text,
+              text: state.result.shareLine,
               url: data.shareUrl
             });
             showToast('Result shared');
@@ -1592,7 +1610,8 @@
                 <button class="bw-primary" type="button" data-action="share">Share result</button>
                 <button class="bw-secondary" type="button" data-action="download">Download card</button>
                 <button class="bw-secondary" type="button" data-action="restart">Try again</button>
-                <a class="bw-primary" href="${escapeAttr(data.bookingUrl)}" target="_top" rel="noopener" data-action="book">Book the walking tour</a>
+                <a class="bw-secondary" href="https://www.walkofberlin.com/games/berlin-day-survival" target="_top">Next game</a>
+                <a class="bw-primary bw-book-wide" href="${escapeAttr(data.bookingUrl)}" target="_top" rel="noopener" data-action="book">Book the walking tour</a>
               </div>
             </article>
           </section>

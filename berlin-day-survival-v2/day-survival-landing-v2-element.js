@@ -13,7 +13,7 @@
 
   var TAG = 'bw-day-survival-landing-v2';
   var BUILD = 'day-survival-landing-v2-mobile-no-hero-cta-20260708a';
-  var GAME_BUILD = 'day-survival-v2-stable-frame-20260708a';
+  var GAME_BUILD = 'games-share-20270101';
   var GAME_TAG = 'bw-day-survival-frame-v2';
   var SCRIPT_URL = document.currentScript && document.currentScript.src ? document.currentScript.src : '';
   var BASE_URL = SCRIPT_URL && !/static\.wixstatic\.com/i.test(SCRIPT_URL)
@@ -21,8 +21,8 @@
     : 'https://fenerszymanski.github.io/berlinwalk-widgets/berlin-day-survival-v2/';
 
   var BOOK_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=book_cta';
-  var GAMES_URL = 'https://www.berlinwalk.com/games?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games';
-  var FINAL_URL = 'https://www.berlinwalk.com/games/berlin-day-survival';
+  var GAMES_URL = 'https://www.walkofberlin.com/games?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games';
+  var FINAL_URL = 'https://www.walkofberlin.com/games/berlin-day-survival';
   var SEO = {
     title: 'Berlin Day Survival Game | Free Berlin Budget Game',
     description: 'Play Berlin Day Survival by Walk of Berlin. Pick €10, €15 or €20, make six first-day Berlin choices, and see if your wallet and energy survive.',
@@ -232,9 +232,9 @@
               '<p>On my Berlin walking tour, I help you read the city the same way: what to ignore, where to slow down, and which Berlin details actually change how the day feels.</p>',
               '<div class="bw-dslp-more" aria-label="More Walk of Berlin games">',
                 '<a class="bw-dslp-chip" href="' + GAMES_URL + '">All Walk of Berlin games</a>',
-                '<a class="bw-dslp-chip" href="https://www.berlinwalk.com/games/berlin-battle?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berlin Battle</a>',
-                '<a class="bw-dslp-chip" href="https://www.berlinwalk.com/games/berghain-bouncer?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berghain Bouncer</a>',
-                '<a class="bw-dslp-chip" href="https://www.berlinwalk.com/games/berlin-smile-challenge?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berlin Smile Challenge</a>',
+                '<a class="bw-dslp-chip" href="https://www.walkofberlin.com/games/berlin-battle?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berlin Battle</a>',
+                '<a class="bw-dslp-chip" href="https://www.walkofberlin.com/games/berghain-bouncer?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berghain Bouncer</a>',
+                '<a class="bw-dslp-chip" href="https://www.walkofberlin.com/games/berlin-smile-challenge?utm_source=day_survival&utm_medium=game_landing&utm_campaign=berlinwalk_games&utm_content=more_games">Berlin Smile Challenge</a>',
               '</div>',
             '</div>',
             '<a class="bw-dslp-btn primary" href="' + BOOK_URL + '">Book your spot</a>',

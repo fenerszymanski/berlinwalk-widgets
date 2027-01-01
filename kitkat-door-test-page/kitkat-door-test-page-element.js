@@ -2,7 +2,7 @@ const SCRIPT_URL = document.currentScript && document.currentScript.src ? docume
 const BASE_URL = SCRIPT_URL
   ? new URL('../', SCRIPT_URL).toString()
   : 'https://fenerszymanski.github.io/berlinwalk-widgets/';
-const ASSET_BUILD = 'kitkat-door-test-page-v8-20260827';
+const ASSET_BUILD = 'kitkat-games-share-20270101';
 const GAMES_PREVIEW_BUILD = 'games-preview-rail-kitkat-door-test-20260825';
 
 function loadGamesPreviewRail(callback) {
@@ -514,7 +514,7 @@ class BwKitkatDoorTestPage extends HTMLElement {
           <div class="kkp-device-bar" aria-hidden="true">The Door · Interactive</div>
           <iframe
             src="${iframeUrl.toString()}"
-            allow="clipboard-write"
+            allow="clipboard-write; web-share"
             scrolling="no"
             title="KitKat Club Door Test">
           </iframe>
@@ -628,7 +628,7 @@ class BwKitkatDoorTestPage extends HTMLElement {
           </div>
 
           <nav class="kkp-links" aria-label="Related pages">
-            <a href="https://www.berlinwalk.com/games">All Walk of Berlin games</a>
+            <a href="https://www.walkofberlin.com/games">All Walk of Berlin games</a>
             <a href="https://www.berlinwalk.com/post/what-to-wear-to-berlin-clubs">Full Berlin club dress-code guide</a>
           </nav>
 

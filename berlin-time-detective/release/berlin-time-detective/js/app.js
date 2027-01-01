@@ -144,7 +144,7 @@ function renderResult(state) {
   const total = selectTotalScore(state);
   const saved = persistedRevision === state.revision && persistence.getVerifiedRevision() === state.revision;
   const collectibles = MISSION_REGISTRY.map((definition) => `<li><img src="${definition.collectible.image}" width="640" height="640" alt="${definition.collectible.name} collectible"><span>Mission ${definition.number}</span><strong>${definition.collectible.name}</strong></li>`).join("");
-  resultView.innerHTML = `<article class="result-card"><div class="result-card__header"><div><p class="eyebrow">Case closed</p><h2 id="result-title">${titleForScore(total)}</h2><p>All five mission records are complete and the passport is frozen.</p></div><div class="result-score"><span class="mono-label">5 / 5 missions</span><strong>${formatScore(total)} / 1000</strong></div></div><ul class="collectible-grid" aria-label="Five mission collectibles">${collectibles}</ul><p class="result-save-status">${saved ? "Saved case verified." : "This result is in memory only because the latest save is not verified."}</p><div class="result-actions"><button class="primary-button" type="button" data-share-result>Share result</button><button class="outline-button" type="button" data-result-restart>Restart case</button>${saved ? `<a class="booking-button" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noreferrer">Book a Berlin walking tour</a>` : ""}</div></article>`;
+  resultView.innerHTML = `<article class="result-card"><div class="result-card__header"><div><p class="eyebrow">Case closed</p><h2 id="result-title">${titleForScore(total)}</h2><p>All five mission records are complete and the passport is frozen.</p></div><div class="result-score"><span class="mono-label">5 / 5 missions</span><strong>${formatScore(total)} / 1000</strong></div></div><ul class="collectible-grid" aria-label="Five mission collectibles">${collectibles}</ul><p class="result-save-status">${saved ? "Saved case verified." : "This result is in memory only because the latest save is not verified."}</p><div class="result-actions"><button class="primary-button" type="button" data-share-result>Share result</button><button class="outline-button" type="button" data-result-restart>Restart case</button><a class="outline-button next-game-link" href="https://www.walkofberlin.com/games/berghain-bouncer" target="_blank" rel="noopener">Next game: Berghain Bouncer</a>${saved ? `<a class="booking-button" href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_blank" rel="noreferrer">Book a Berlin walking tour</a>` : ""}</div></article>`;
 }
 
 function focusMissionHeading() {
@@ -307,12 +307,22 @@ resultView.addEventListener("click", async (event) => {
   if (event.target.closest("[data-result-restart]")) dialogManager.open("restart-modal", event.target.closest("[data-result-restart]"));
   if (!event.target.closest("[data-share-result]")) return;
   const sentence = `I completed Berlin Time Detective with ${selectTotalScore(store.getState())} of 1000 points across 5 missions.`;
+  const url = "https://www.walkofberlin.com/games/berlin-time-detective";
+  const touch = window.matchMedia("(pointer: coarse)").matches;
   try {
-    if (navigator.share) await navigator.share({ title: "Berlin Time Detective", text: sentence });
-    else if (navigator.clipboard) await navigator.clipboard.writeText(sentence);
-    announce("Result ready to share.");
-    toast("Result copied for sharing.");
-  } catch { announce("Share cancelled."); }
+    if (navigator.share && touch) {
+      await navigator.share({ title: "Berlin Time Detective", text: sentence, url });
+      announce("Result shared.");
+      return;
+    }
+    await navigator.clipboard.writeText(`${sentence} Play it here: ${url}`);
+    announce("Result and link copied.");
+    toast("Result and link copied.");
+  } catch (error) {
+    if (error?.name === "AbortError") { announce("Share cancelled."); return; }
+    announce("Sharing is not available here.");
+    toast("Sharing is not available here.");
+  }
 });
 
 runner = createMissionRunner({ registry: MISSION_REGISTRY, store, announce, toast, audio, root: missionWorkspace, onRender: () => renderGlobal(store.getState()) });

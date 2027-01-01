@@ -953,7 +953,7 @@
   var ASSET_BUILD = URL_PARAMS.get('v') || 'battle-game-focus-20260623';
   var DATA_URL = 'data.json?v=' + encodeURIComponent(ASSET_BUILD);
   var BOOKING_URL = 'https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now?utm_source=berlin_battle&utm_medium=game&utm_campaign=berlin_battle&utm_content=result_cta';
-  var SHARE_URL_BASE = 'https://www.berlinwalk.com/games/berlin-battle';
+  var SHARE_URL_BASE = 'https://www.walkofberlin.com/games/berlin-battle';
   var TRACKING_ENDPOINT_PROD = 'https://berlinwalk-content-app.vercel.app/api/battle-event';
   var TRACKING_ENDPOINT_LOCAL = 'http://127.0.0.1:5173/api/battle-event';
   var TRACKING_SESSION_KEY = 'bw_berlin_battle_session_id';
@@ -1453,6 +1453,7 @@
             '<div class="bb-actions">' +
               '<a class="bb-btn bb-btn-primary" data-booking-link href="' + escapeHtml(BOOKING_URL) + '" target="_blank" rel="noopener">Walk Berlin with me</a>' +
               '<button class="bb-btn bb-btn-secondary" type="button" data-restart>Play again</button>' +
+              '<a class="bb-btn bb-btn-secondary" data-next-game href="https://www.walkofberlin.com/games/where-in-berlin" target="_top">Next game: Where in Berlin</a>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1498,6 +1499,8 @@
   function loadImage(src) {
     return new Promise(function (resolve, reject) {
       var image = new Image();
+      // Without CORS the canvas is tainted and the card can be neither shared nor downloaded.
+      image.crossOrigin = 'anonymous';
       image.onload = function () { resolve(image); };
       image.onerror = reject;
       image.src = src;
@@ -1680,6 +1683,10 @@
       }
       track('bw_berlin_battle_share_result', { winner: winner.id, method: shareMethod });
     } catch (error) {
+      if (error && error.name === 'AbortError') {
+        setStatus('Sharing cancelled.');
+        return;
+      }
       try {
         await copyText(caption);
         setStatus('Sharing was unavailable, so the caption was copied.');
