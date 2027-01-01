@@ -5,30 +5,49 @@ import css from './catalog.css';
 
 const ASSETS='https://fenerszymanski.github.io/berlinwalk-widgets/tools-hub/v4/';
 const DATA='https://fenerszymanski.github.io/berlinwalk-widgets/tools-hub/data.json';
+// Wix can replace the element once after a visitor starts typing. Hand the
+// parsed catalogue and unfinished search only to the same page and source.
+// Nothing is written to storage, the URL or analytics.
+let handoff;
+function remember(record) {
+  handoff=record;
+  setTimeout(()=>{if(handoff===record)handoff=null},2500);
+}
 class ToolsCatalog extends HTMLElement {
   connectedCallback() {
     if(this._started)return;
     this._started=true;
+    this._inPage=!!this.closest('#comp-mp3h6ahr') && ['/berlin-tools','/berlin-tools/'].includes(location.pathname);
+    this._pageURL=location.href;
+    this._url=this.getAttribute('data-url')||DATA;
+    const saved=this._inPage && handoff?.page===location.href && handoff.url===this._url ? handoff : null;
+    if(this._inPage)handoff=null;
     this.setAttribute('data-bw-catalog-version','4');
     this.innerHTML=`<style>${css}</style><div class="bw-hub-v4"></div>`;
     this._root=this.querySelector('.bw-hub-v4');
-    this._load();
+    this._load(saved);
   }
-  async _load() {
+  async _load(saved) {
     this._request?.abort();
     const request = this._request = new AbortController();
     const timeout = setTimeout(()=>request.abort(),7500);
     delete this.dataset.error;
     this._root.innerHTML='<div class="notice"><p role="status">Loading Berlin tools…</p></div>';
     try {
-      const url=this.getAttribute('data-url')||DATA;
-      const response=await fetch(url,{credentials:'omit',cache:'no-cache',signal:request.signal});
-      if(!response.ok)throw Error('Tools HTTP '+response.status);
-      const data=await response.json();
-      if(!Array.isArray(data.tools)||!Array.isArray(data.hubCategories))throw Error('Invalid catalog');
-      if(!this.isConnected || this._request !== request)return;
-      const catalog=createCatalog(data,shortLeads,ASSETS);
-      this._unmount=mountCatalog(this._root,catalog,()=>this._fit());
+      let catalog=saved?.catalog;
+      if(!catalog) {
+        const response=await fetch(this._url,{credentials:'omit',cache:'no-cache',signal:request.signal});
+        if(!response.ok)throw Error('Tools HTTP '+response.status);
+        const data=await response.json();
+        if(!Array.isArray(data.tools)||!Array.isArray(data.hubCategories))throw Error('Invalid catalog');
+        if(!this.isConnected || this._request !== request)return;
+        catalog=createCatalog(data,shortLeads,ASSETS);
+      }
+      this._catalog=catalog;
+      this._unmount=mountCatalog(this._root,catalog,()=>{
+        this._pageURL=location.href;
+        this._fit();
+      },saved?.draft);
       this._observer=new ResizeObserver(()=>this._fit());
       this._observer.observe(this._root);
       this.dataset.ready='true';
@@ -74,7 +93,12 @@ class ToolsCatalog extends HTMLElement {
   disconnectedCallback() {
     this._request?.abort();
     this._request=null;
-    this._unmount?.();
+    const draft=this._unmount?.();
+    this._unmount=null;
+    if(this._inPage && this._catalog && this.dataset.ready==='true' && this._pageURL===location.href) {
+      remember({page:this._pageURL,url:this._url,catalog:this._catalog,draft});
+    }
+    this._catalog=null;
     this._observer?.disconnect();
     this._started=false;
     this._height=0;

@@ -1,4 +1,31 @@
-export function mountCatalog(root, catalog, changed) {
+// Wix briefly moves focus to the page's scroll anchor just after hydration.
+// Only follow the edit already in progress. A new user action always wins.
+function restoreWixEdit(field,restore) {
+  const active = document.activeElement;
+  if (active && active !== document.body && active !== field && active.id !== 'SCROLL_TO_TOP') return;
+  if (!field.isConnected) return;
+  restore();
+  if (document.activeElement !== field) return;
+  const pending = new AbortController();
+  const stop = () => pending.abort();
+  const options = {capture:true,signal:pending.signal};
+  for (const type of ['pointerdown','keydown','input','wheel','touchstart']) {
+    document.addEventListener(type,stop,{...options,passive:true});
+  }
+  setTimeout(stop,250);
+  field.addEventListener('blur',e => {
+    const next = e.relatedTarget;
+    if (next?.id !== 'SCROLL_TO_TOP') return stop();
+    requestAnimationFrame(() => {
+      if (!pending.signal.aborted && field.isConnected && document.activeElement === next) {
+        stop();
+        restore();
+      }
+    });
+  },{once:true,signal:pending.signal});
+}
+
+export function mountCatalog(root, catalog, changed, draft) {
   const life = new AbortController();
   const on = (el, type, fn) => el?.addEventListener(type, fn, {signal:life.signal});
   const $ = sel => root.querySelector(sel);
@@ -6,6 +33,7 @@ export function mountCatalog(root, catalog, changed) {
   let current = state(location.search);
   let timer;
   let selected = -1;
+  let editing = false;
 
   function reveal(el) {
     if (!el) return;
@@ -42,6 +70,7 @@ export function mountCatalog(root, catalog, changed) {
 
   function closeQuick() {
     clearTimeout(timer);
+    timer = null;
     selected = -1;
     const field = $('#search');
     if (!field) return;
@@ -51,7 +80,15 @@ export function mountCatalog(root, catalog, changed) {
     $('#quick-count').textContent = '';
   }
 
+  function markOption(opts,index) {
+    selected = index;
+    opts.forEach((opt,i) => opt.setAttribute('aria-selected',String(i===selected)));
+    $('#search').setAttribute('aria-activedescendant',opts[selected].id);
+    opts[selected].scrollIntoView({block:'nearest'});
+  }
+
   function complete() {
+    timer = null;
     const field = $('#search');
     const query = field.value.trim();
     if (document.activeElement !== field || query.length < 2) return closeQuick();
@@ -147,6 +184,7 @@ export function mountCatalog(root, catalog, changed) {
   });
 
   const outside = e => {
+    editing = e.target === $('#search');
     if (!$('[data-type-filter]')?.contains(e.target)) closeMenu();
     if (!$('.finder')?.contains(e.target)) closeQuick();
   };
@@ -173,10 +211,7 @@ export function mountCatalog(root, catalog, changed) {
       const opts = [...$('#quick-list').children];
       if (!opts.length) return;
       e.preventDefault();
-      selected = e.key === 'ArrowDown' ? (selected+1)%opts.length : (selected>0 ? selected-1 : opts.length-1);
-      opts.forEach((opt,i) => opt.setAttribute('aria-selected',String(i===selected)));
-      e.target.setAttribute('aria-activedescendant',opts[selected].id);
-      opts[selected].scrollIntoView({block:'nearest'});
+      markOption(opts,e.key === 'ArrowDown' ? (selected+1)%opts.length : (selected>0 ? selected-1 : opts.length-1));
       return;
     }
     if (!e.target.closest('[data-type-filter]')) return;
@@ -202,5 +237,39 @@ export function mountCatalog(root, catalog, changed) {
     }
   });
   on(window,'popstate',() => navigate(location.pathname + location.search,null,false));
-  return () => {clearTimeout(timer);life.abort()};
+  if (draft) {
+    const field = $('#search');
+    field.value = draft.value;
+    $('.search-clear').hidden = !field.value && !current.q;
+    if (draft.extra) {
+      $('.suggestions')?.classList.add('expanded');
+      const more = $('.suggestion-toggle');
+      if (more) {
+        more.setAttribute('aria-expanded','true');
+        more.textContent = 'Show less';
+      }
+    }
+    if (draft.editing) restoreWixEdit(field,() => {
+      field.focus({preventScroll:true});
+      field.setSelectionRange(draft.start,draft.end,draft.direction);
+      if (draft.open) {
+        complete();
+        const opts = [...$('#quick-list').children];
+        if (draft.selected >= 0 && draft.selected < opts.length) markOption(opts,draft.selected);
+      }
+    });
+  }
+
+  return () => {
+    clearTimeout(timer);
+    life.abort();
+    const field = $('#search');
+    if (!field) return;
+    return {
+      value:field.value, start:field.selectionStart, end:field.selectionEnd,
+      direction:field.selectionDirection, editing, selected,
+      open:field.getAttribute('aria-expanded') === 'true' || selected < 0 && editing && !!timer,
+      extra:$('.suggestions')?.classList.contains('expanded')
+    };
+  };
 }

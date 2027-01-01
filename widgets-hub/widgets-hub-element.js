@@ -21,6 +21,38 @@ const BW_EMBED_RESIZE_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets
 // Used only for this gallery's own page headings and widget card titles. The embed snippets that visitors copy stay Arial (third-party sites do not have Wobby).
 const BW_WIDGETS_HUB_WOBBY_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/brand/fonts/wobby/Wobby-Regular.woff2';
 
+// A second Wix mount must not discard the query the visitor just typed.
+// Keep this handoff in this page only, for the short hydration window.
+let bwGalleryHandoff;
+
+// Wix briefly moves focus to the page's scroll anchor just after hydration.
+// Only follow the edit already in progress. A new user action always wins.
+function bwRestoreWidgetEdit(field,restore) {
+  const active = document.activeElement;
+  if (active && active !== document.body && active !== field && active.id !== 'SCROLL_TO_TOP') return;
+  if (!field.isConnected) return;
+  restore();
+  if (document.activeElement !== field) return;
+  const pending = new AbortController();
+  const stop = () => pending.abort();
+  const options = {capture:true,signal:pending.signal};
+  for (const type of ['pointerdown','keydown','input','wheel','touchstart']) {
+    document.addEventListener(type,stop,{...options,passive:true});
+  }
+  setTimeout(stop,250);
+  field.addEventListener('blur',e => {
+    const next = e.relatedTarget;
+    if (next?.id !== 'SCROLL_TO_TOP') return stop();
+    requestAnimationFrame(() => {
+      if (!pending.signal.aborted && field.isConnected && document.activeElement === next) {
+        stop();
+        restore();
+      }
+    });
+  },{once:true,signal:pending.signal});
+}
+
+
 const BW_WIDGETS_THEMES = {
   standard: {
     label: 'Standard',
@@ -69,14 +101,46 @@ class BWWidgetsHubElement extends HTMLElement {
   connectedCallback() {
     this._life?.abort();
     this._life = new AbortController();
+    this._fromWix = !!this.closest('#comp-mp9s5n32') && ['/widgets','/widgets/'].includes(location.pathname);
+    this._pageURL = location.href;
+    const saved = this._fromWix && bwGalleryHandoff?.page === location.href ? bwGalleryHandoff : null;
+    if (this._fromWix) bwGalleryHandoff = null;
     this._renderShell();
     this._loadResizeScript();
-    this._loadDataAndRender();
     this._bindGlobalHandlers();
+    const query = this.querySelector('#bw-widget-query');
+    const topic = this.querySelector('#bw-widget-topic');
+    this._searchFocus = '';
+    if (this._fromWix) {
+      const track = e => { this._searchFocus = e.target === query ? 'query' : e.target === topic ? 'topic' : ''; };
+      for (const event of ['pointerdown','focusin']) {
+        document.addEventListener(event,track,{signal:this._life.signal});
+      }
+    }
+    if (saved) {
+      query.value = saved.value;
+      this.querySelector('.bw-terms-card').open = saved.terms;
+      if (saved.focus === 'query') bwRestoreWidgetEdit(query,() => {
+        query.focus({preventScroll:true});
+        query.setSelectionRange(saved.start,saved.end,saved.direction);
+      });
+    }
+    this._loadDataAndRender(saved);
   }
 
   disconnectedCallback() {
     this._life?.abort();
+    const field = this.querySelector('#bw-widget-query');
+    if (this._fromWix && field && this._pageURL === location.href) {
+      const saved = bwGalleryHandoff = {
+        page:this._pageURL, data:this._payload, focus:this._searchFocus,
+        value:field.value, start:field.selectionStart, end:field.selectionEnd, direction:field.selectionDirection,
+        topic:this.querySelector('#bw-widget-topic')?.value,
+        terms:!!this.querySelector('.bw-terms-card')?.open
+      };
+      setTimeout(() => { if (bwGalleryHandoff === saved) bwGalleryHandoff = null; },2500);
+    }
+    this._payload = null;
   }
 
   _loadResizeScript() {
@@ -189,6 +253,8 @@ class BWWidgetsHubElement extends HTMLElement {
         .bw-widgets-hub textarea.bw-embed-code {width:100%;min-height:140px;padding:14px;display:block;margin-top:15px;border:1px solid #759372;border-radius:10px;background:#f7faf4;resize:vertical;font:16px/1.4 monospace}
         .bw-widgets-hub .bw-copy-feedback {font-size:15px;color:#18531e;font-weight:600}
         .bw-widgets-hub .bw-empty,.bw-widgets-hub .bw-tools-error {padding:30px 0}
+        /* Leave room for results until the directory has arrived. */
+        .bw-widgets-hub .bw-tools-root[aria-busy="true"] {min-height:max(420px, 85vh)}
         .bw-widgets-hub .bw-hub-footer {text-align:center}
         .bw-widgets-hub .bw-hub-footer p {margin:10px auto 16px;max-width:64ch}
         .bw-widgets-hub .bw-btn-primary{display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:10px 22px;min-height:48px;border-radius:30px;text-decoration:none}
@@ -258,7 +324,7 @@ class BWWidgetsHubElement extends HTMLElement {
             </div>
           </details>
 
-          <div class="bw-tools-root" aria-live="polite">Loading widgets...</div>
+          <div class="bw-tools-root" aria-live="polite" aria-busy="true">Loading widgets...</div>
         </main>
 
         <div class="bw-hub-footer">
@@ -270,19 +336,32 @@ class BWWidgetsHubElement extends HTMLElement {
     `;
   }
 
-  async _loadDataAndRender() {
+  async _loadDataAndRender(saved) {
     const { signal } = this._life;
+    const root = this.querySelector('.bw-tools-root');
+    root.setAttribute('aria-busy','true');
+    const request = new AbortController();
+    const cancel = () => request.abort();
+    signal.addEventListener('abort',cancel,{once:true});
+    const timeout = setTimeout(cancel,7500);
     try {
-      const response = await fetch(BW_WIDGETS_HUB_DATA_URL, { signal });
-      if (!response.ok) throw new Error('Could not load widgets');
-      const data = await response.json();
-      if (!signal.aborted) this._renderHub(data);
+      let data = saved?.data;
+      if (!data) {
+        const response = await fetch(BW_WIDGETS_HUB_DATA_URL, { signal:request.signal });
+        if (!response.ok) throw new Error('Could not load widgets');
+        data = await response.json();
+      }
+      if (!signal.aborted) this._renderHub(data,saved);
     } catch (error) {
       if (!signal.aborted) this._renderError();
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort',cancel);
+      if (!signal.aborted) root.removeAttribute('aria-busy');
     }
   }
 
-  _renderHub(data) {
+  _renderHub(data,saved) {
     const root = this.querySelector('.bw-tools-root');
     const categories = data && Array.isArray(data.categories) ? data.categories : [];
     const tools = data && Array.isArray(data.tools)
@@ -426,12 +505,16 @@ class BWWidgetsHubElement extends HTMLElement {
       }
     },{signal});
     const fromHash = () => {
+      this._pageURL = location.href;
       const hash = location.hash.slice(1);
       if (/^bw-(widget|wcat)-[-a-z0-9]+$/.test(hash)) reveal(hash);
     };
     window.addEventListener('hashchange',fromHash,{signal});
+    if (saved?.topic && [...topic.options].some(o => o.value === saved.topic)) topic.value = saved.topic;
     filter();
-    if (location.hash) requestAnimationFrame(fromHash);
+    this._payload = data;
+    if (saved?.focus === 'topic') bwRestoreWidgetEdit(topic,() => topic.focus({preventScroll:true}));
+    if (location.hash && !saved) requestAnimationFrame(fromHash);
   }
 
   _image(raw) {
