@@ -53,6 +53,7 @@
 </style>
 <link rel="stylesheet" href="../css/tools/map-groups.css">
 <script async src="../js/tool-map-groups.js"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#day" data-date-after=".controls" data-date-results="#daynote,.mw-body"></script>
 </head>
 <body>
   <aside class="bw-edition" hidden data-bw-archive-from="2027-01-04T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> This route uses the 2026/27 market hours. Check the next dates and closing times before setting off.</aside>
@@ -145,7 +146,10 @@
   var layer = L.layerGroup().addTo(map);
 
   function render() {
-    var s = dayEl.value || D.season.first;
+    if (!dayEl.value || !dayEl.validity.valid) return;
+    var s = dayEl.value;
+    // A window resize while the date is blank leaves Leaflet with a zero-size viewport.
+    map.invalidateSize({ pan: false, animate: false });
     var start = +startEl.value, stay = +stayEl.value / 60;
     var d = parse(s);
     var rows = D.markets.map(function (m) { return { m: m, h: hoursFor(m, s) }; });
@@ -223,7 +227,9 @@
   dayEl.value = (today >= '2026-11-23' && today <= D.season.last) ? today : '2026-11-28';
   [dayEl, startEl, stayEl].forEach(function (el) { el.addEventListener('change', render); el.addEventListener('input', render); });
   render();
-  window.addEventListener('resize', function () { map.invalidateSize(); });
+  window.addEventListener('resize', function () {
+    if (dayEl.value && dayEl.validity.valid) map.invalidateSize();
+  });
 })();
 </script>
 <script src="../js/brand.js"></script>

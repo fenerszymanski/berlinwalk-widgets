@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Sunset Planner | Walk of Berlin</title>
-  <meta name="description" content="Pick any date and get Berlin's real sunset time, golden hour and blue hour, plus the best-facing spot to watch the light for that time of year.">
+  <meta name="description" content="Pick a date to estimate sunset, golden hour and civil dusk in Berlin. Compare six viewpoints, from Oberbaumbrücke to Tempelhofer Feld.">
   <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
@@ -24,37 +24,50 @@
     .sub{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.9);}
     .body{padding:18px 20px 20px;}
     .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin:2px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
-    .lbl .datepick{font-size:15px;font-weight:800;color:var(--ink);text-transform:none;letter-spacing:0;}
-    /* sky panel: real data readout, not decoration */
-    .sky{position:relative;height:120px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px;}
-    .sky .sun{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff7cf,#ffd23f 55%,#ff9d2f 100%);box-shadow:0 0 26px 8px rgba(255,180,60,.6);transform:translate(-50%,-50%);transition:left .25s ease,top .25s ease;}
-    .sky .horizon{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(20,30,25,.15),#12251b);}
-    .sky .skyline{position:absolute;left:0;right:0;bottom:34%;height:22px;background:
-      repeating-linear-gradient(90deg,transparent 0 14px,rgba(10,20,15,.85) 14px 20px,transparent 20px 30px,rgba(10,20,15,.7) 30px 40px,transparent 40px 58px,rgba(10,20,15,.9) 58px 64px);}
+    .sun-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+    .sun-pick input{min-width:0;max-width:100%;width:100%;flex:1 1 152px;min-height:46px;color:#123d18;background:#fff;border:1.5px solid #61806a;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;font-weight:700}
+    .sun-pick button{flex:1 1 75px;font:inherit;font-size:15px;background:#ffe600;color:#123d18;min-height:46px;border:1px solid #887918;border-radius:10px;font-weight:750;cursor:pointer}
+    .sun-pick button:hover{background:#ffef55;color:#123d18}
+    .sun-pick input:focus-visible,.sun-pick button:focus-visible,.chip:focus-visible{outline:3px solid #123d18;outline-offset:3px}
+    .sun-clock{font:inherit;font-size:14px;font-weight:700;text-align:center;margin:15px 0 0;color:#123d18}
+    @media(max-width:305px){.months span:nth-child(2n){display:none}}
     .sliderwrap{margin:14px 0 2px;}
     input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;margin:0;}
-    input[type=range]:focus{outline:none;}
+    input[type=range]:focus-visible,.sun-reset:focus-visible{outline:3px solid #123d18;outline-offset:3px;}
     input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:10px;background:linear-gradient(90deg,#9fb7d6,#cfe0b6,var(--yellow),#ffb35c,#9fb7d6);}
     input[type=range]::-moz-range-track{height:12px;border-radius:10px;background:linear-gradient(90deg,#9fb7d6,#cfe0b6,var(--yellow),#ffb35c,#9fb7d6);}
     input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);margin-top:-8px;cursor:pointer;}
     input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer;}
     .months{display:flex;justify-content:space-between;font-size:12px;color:#666666;margin-top:4px;letter-spacing:.02em;}
-    .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px;}
-    .tcell{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;}
-    .tcell .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;margin:0 0 4px;}
-    .tcell .v{font-size:22px;font-weight:800;color:var(--green);margin:0;line-height:1;}
-    .tcell.mid{background:var(--green);border-color:var(--green);}
-    .tcell.mid .k{color:var(--yellow);}
-    .tcell.mid .v{color:#fff;}
-    .tcell .s{display:block;font-size:12px;color:#666666;margin-top:3px;}
-    .tcell.mid .s{color:rgba(255,255,255,.8);}
+    .times{margin:8px 0 0;padding:16px;border-radius:16px;background:linear-gradient(112deg,#583321,#423040 60%,#172b4c);color:#fff;font-variant-numeric:tabular-nums}
+    .sun-line{margin:18px 5px 16px;position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,#ffdb8d,#ff9668 var(--set),#a1beff)}
+    .sun-line::before,.sun-line::after,.sun-mark{content:"";position:absolute;top:50%;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%)}
+    .sun-line::before,.sun-line::after{width:12px;height:12px;border:2px solid #fff;background:#432f3e}
+    .sun-line::before{left:0}.sun-line::after{left:100%}
+    .sun-mark{left:var(--set);height:22px;width:22px;background:#ffe600;box-shadow:0 0 0 4px #ffbd454d,0 0 24px #ff874fe8}
+    .readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px}
+    .readings p{color:inherit;margin:0;text-align:left}
+    .readings .dusk{text-align:right}
+    .readings .mid{text-align:center;color:#ffe600}
+    .readings span{display:block;color:inherit;font-weight:700;font-size:clamp(12px,3.2vw,15px);line-height:1.28}
+    .readings b{display:block;color:inherit;font-size:clamp(20px,6.6vw,32px);line-height:1.1;margin-top:3px}
+    .readings .mid b{font-size:clamp(22px,7.8vw,38px)}
+    .minutes{display:flex;justify-content:space-between;font-size:13px;font-weight:650;line-height:1.35;gap:10px}
+    .minutes span:last-child{text-align:right}
+    @media(max-width:360px){
+      .times{padding:12px}
+      .readings{grid-template-columns:1fr}
+      .readings p{display:flex;justify-content:space-between;align-items:center;gap:4px}
+      .readings .mid,.readings .dusk{text-align:left}
+      .readings b,.readings .mid b{font-size:19px}
+      .minutes{font-size:12px}
+    }
     .why{font-size:13px;color:#3a3a3a;background:#f3f8ec;border-left:4px solid var(--lime);border-radius:10px;padding:10px 12px;margin:12px 0 4px;}
     .spotlbl{margin-top:18px;}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
-    .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;}
+    .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;transition:box-shadow .15s;}
     .chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(27,94,32,.22);}
-    .chip .pin{color:var(--yellow);margin-right:5px;}
-    .chip[aria-pressed="true"] .pin{color:var(--yellow);}
+    .chip[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;background:#ffe600;border-radius:50%;margin-right:7px;vertical-align:1px}
     .spot{border:1px solid var(--line);border-radius:16px;overflow:hidden;}
     .spot-top{padding:13px 15px;background:var(--cream);border-bottom:1px solid var(--line);}
     .spot-name{font-size:17px;font-weight:800;margin:0;color:var(--green);}
@@ -70,7 +83,12 @@
     .getthere{font-size:12.5px;color:#555;margin:10px 2px 0;}
     .getthere b{color:#333;}
     .note{font-size:13px;color:#666666;margin:14px 2px 2px;}
-    @media(max-width:430px){.times{grid-template-columns:repeat(3,1fr);gap:7px}.tcell .v{font-size:19px}}
+    .spot-name .auto{display:inline-block;margin:5px 0 0;white-space:nowrap}
+    .spot-name{display:flex;flex-wrap:wrap;column-gap:8px;align-items:center}
+    .spotlbl{flex-wrap:wrap;gap:6px}
+    .sun-reset{background:#fff;font:inherit;letter-spacing:0;font-size:14px;color:#123d18;border:1px solid #61806a;border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer}
+    .sun-reset[hidden]{display:none!important}
+    @media(max-width:305px){.spot-name{font-size:15px}.spot-top{padding:12px 9px}}
   </style>
 </head>
 <body>
@@ -79,171 +97,208 @@
       <div class="head">
         <p class="kicker">Walk of Berlin • Sunset</p>
         <h2 class="title" data-bw-repeat data-bw-heading>Berlin Sunset Planner</h2>
-        <p class="sub">Slide to any date to get Berlin's real sunset, golden hour and blue hour, then the best-facing spot to be standing in for that light.</p>
+        <p class="sub">Choose a date to see when the sun sets in Berlin. Pick a viewpoint below for directions and my advice on where to stand.</p>
       </div>
       <div class="body">
-        <p class="lbl"><span>1 · When are you in Berlin?</span><span class="datepick" id="datelabel">9 July</span></p>
-        <div class="sky" id="sky"><div class="skyline"></div><div class="horizon"></div><div class="sun" id="sun"></div></div>
+        <label class="lbl" for="sun-date">1 · When are you in Berlin?</label>
+        <div class="sun-pick">
+          <input type="date" id="sun-date" min="1900-01-01" max="2100-12-31">
+          <button id="sun-now" type="button" aria-label="Today in Berlin">Today</button>
+        </div>
+        <div id="sun-results">
         <div class="sliderwrap">
-          <input type="range" id="slider" min="0" max="364" step="1" value="189" aria-label="Date of year">
+          <input type="range" id="slider" min="0" max="364" step="1" value="0" aria-label="Date of year">
           <div class="months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div>
         </div>
 
-        <div class="times">
-          <div class="tcell"><p class="k">Golden hour</p><p class="v" id="golden">20:57</p><span class="s">warm light starts</span></div>
-          <div class="tcell mid"><p class="k">Sunset</p><p class="v" id="sunset">21:29</p><span class="s">sun touches horizon</span></div>
-          <div class="tcell"><p class="k">Blue hour ends</p><p class="v" id="blue">22:17</p><span class="s">sky goes dark</span></div>
+        <p class="sun-clock" id="datelabel"></p>
+        <div class="times" role="status" aria-atomic="true">
+          <div class="readings">
+            <p><span>Golden hour</span><b id="golden"></b></p>
+            <p class="mid"><span>Sunset</span><b id="sunset"></b></p>
+            <p class="dusk"><span>Civil dusk</span><b id="blue"></b></p>
+          </div>
+          <div class="sun-line" id="sun-line" aria-hidden="true"><span class="sun-mark"></span></div>
+          <div class="minutes" role="group" aria-label="Time before and after sunset"><span id="before-set"></span><span id="after-set"></span></div>
         </div>
         <p class="why" id="why"></p>
 
-        <p class="lbl spotlbl">2 · Where to stand</p>
+        <div class="lbl spotlbl"><span>2 · Where to stand</span><button class="sun-reset" id="sun-reset" type="button" hidden>Show suggested spot</button></div>
         <div class="chips" id="chips"></div>
-        <div class="spot" id="spot"></div>
-        <p class="note">Times are calculated for Berlin (52.52°N, 13.41°E) and adjust for summer/winter clock. Tempelhofer Feld and parks have official closing times near sunset in summer, so arrive with time to spare.</p>
+        <div class="spot" id="spot" aria-live="polite"></div>
+        </div>
+        <p class="note">These estimates use central Berlin and local clock time. I use a sun angle of 6° for the start of golden hour and −6° for civil dusk. Buildings can block the sun earlier. Check the gate times before visiting Tempelhofer Feld.</p>
       </div>
     </div>
   </div>
 
   <script src="../js/brand.js"></script>
+  <script defer src="../js/tool-date-input.js" data-date-fields="#sun-date" data-date-after=".sun-pick" data-date-results="#sun-results"></script>
   <script>
   (function(){
-    var LAT=52.52, LON=13.405, rad=Math.PI/180, deg=180/Math.PI, YEAR=2026;
-    function isLeap(y){return (y%4===0&&y%100!==0)||y%400===0;}
-    function fromDOY(doy){var d=new Date(Date.UTC(YEAR,0,1));d.setUTCDate(d.getUTCDate()+doy);return {m:d.getUTCMonth()+1,d:d.getUTCDate(),mon:d.getUTCMonth()};}
-    function dayNumber(m,d){return Math.floor((Date.UTC(YEAR,m-1,d)-Date.UTC(YEAR,0,0))/86400000);}
-    function utcOffset(m,d){ // Berlin: last Sun Mar .. last Sun Oct => +2, else +1
-      function lastSun(mon){var dt=new Date(Date.UTC(YEAR,mon,31));while(dt.getUTCDay()!==0)dt.setUTCDate(dt.getUTCDate()-1);return dt.getUTCDate();}
-      var t=Date.UTC(YEAR,m-1,d),start=Date.UTC(YEAR,2,lastSun(2),1),end=Date.UTC(YEAR,9,lastSun(9),1);
-      return (t>=start&&t<end)?2:1;
+    var year, days, day = 86400000;
+    var calendar = new Intl.DateTimeFormat('sv-SE', {
+      timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'
+    });
+    var clock = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+    });
+    function fromDOY(index){
+      return new Date(Date.UTC(year, 0, index + 1));
     }
-    function sunEvent(m,d,angle){
-      var n=dayNumber(m,d), gamma=2*Math.PI/365*(n-1+0.5);
-      var eq=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
-      var decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
-      var cosH=(Math.cos((90-angle)*rad)-Math.sin(LAT*rad)*Math.sin(decl))/(Math.cos(LAT*rad)*Math.cos(decl));
-      if(cosH<-1)return null; if(cosH>1)return null;
-      var ha=Math.acos(cosH)*deg;
-      var utcMin=720-4*LON-eq+4*ha, local=utcMin+utcOffset(m,d)*60;
-      var h=Math.floor(local/60), mm=Math.round(local-h*60); if(mm===60){h++;mm=0;} h=(h+24)%24;
-      return {h:h,mm:mm,mins:local};
+    // USNO approximate solar coordinates and sunset convention.
+    // https://aa.usno.navy.mil/faq/sun_approx and https://aa.usno.navy.mil/faq/RST_defs
+    // Solve the evening crossing using the position at the estimated event,
+    // then convert that instant, not midnight, to local time in Berlin.
+    function sunEvent(date, angle){
+      var rad = Math.PI / 180, lat = 52.52 * rad, longitude = 13.405;
+      var minutes = 1080;
+      for(var i=0; i<3; i++){
+        var d = (date.getTime() - Date.UTC(2000,0,1,12)) / day + minutes / 1440;
+        var g = (357.529 + 0.98560028 * d) * rad;
+        var q = 280.459 + 0.98564736 * d;
+        var lambda = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2*g)) * rad;
+        var tilt = (23.439 - 0.00000036 * d) * rad;
+        var dec = Math.asin(Math.sin(tilt) * Math.sin(lambda));
+        var ra = Math.atan2(Math.cos(tilt) * Math.sin(lambda), Math.cos(lambda)) / rad;
+        var eq = (q - ra) - Math.round((q - ra) / 360) * 360;
+        var h = Math.acos((Math.sin(angle * rad) - Math.sin(lat) * Math.sin(dec)) /
+          (Math.cos(lat) * Math.cos(dec))) / rad;
+        minutes = 720 + 4 * (h - longitude - eq);
+      }
+      return clock.format(new Date(date.getTime() + Math.round(minutes) * 60000));
     }
-    function fmt(t){return t?t.h+':'+(t.mm<10?'0':'')+t.mm:'N/A';}
     var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
     var SPOTS={
       oberbaum:{name:'Oberbaumbrücke',
-        tags:[['Free','free'],['Water + skyline',''],['No climb','']],
-        why:'Berlin’s most cinematic bridge, with the sun dropping down the Spree between the two brick towers and a U-Bahn rattling across on top.',
-        move:'Take the stairs to the upper walkway rather than standing on the road deck. You get the arches, the water and the train line all in one frame.',
-        get:'U1/U3 Schlesisches Tor or S+U Warschauer Straße, then a 5-minute walk to the river.'},
+        tags:[['Free','free'],['River view',''],['No climb','']],
+        why:'The U-Bahn crosses the Spree over a covered footpath. The brick arches frame the river.',
+        move:'Follow the pedestrian arcade under the tracks. I use an arch to frame the water, then walk to the riverbank for a view of both towers.',
+        get:'Take the U1 or U3 to Schlesisches Tor and follow the elevated railway to the river.'},
       tempelhof:{name:'Tempelhofer Feld',
-        tags:[['Free','free'],['Biggest sky',''],['Wide flat horizon','']],
-        why:'A former airport with nothing between you and the western sky. On the old runways the sun sets over a horizon most cities do not have, and the whole field turns out to watch it.',
-        move:'Walk out onto a runway line, not just the grass edge, and face west. Bring something to sit on and stay for the blue hour after the sun goes.',
-        get:'U6 Paradestraße, U8 Boddinstraße or S+U Tempelhof. Check the closing time on the gate in summer.'},
+        tags:[['Free','free'],['Wide sky',''],['Level paths','']],
+        why:'The former airport has long runways and an open view of the western sky.',
+        move:'Check the closing time at the gate first. I pick a runway marking for the foreground and leave enough time to walk back before the gate closes.',
+        get:'From S+U Tempelhof, walk towards the field along the southern edge of the former airport.'},
       viktoria:{name:'Viktoriapark, Kreuzberg',
-        tags:[['Free','free'],['Elevated view',''],['Short climb','']],
-        why:'The highest natural hill in inner Berlin, with a waterfall, the Nationaldenkmal monument and a view over Kreuzberg’s rooftops toward the city.',
-        move:'Climb to the monument terrace and look north over the rooftops. It is central, quick and green, so it works even on an evening you did not plan around.',
-        get:'U6 Platz der Luftbrücke or U7 Yorckstraße, then a short walk up the hill.'},
+        tags:[['Free','free'],['Rooftop view',''],['Short climb','']],
+        why:'From the monument above the waterfall you look north over the roofs of Kreuzberg.',
+        move:'I climb to the terrace while it is still light. Watch how the colour changes on the rooftops below.',
+        get:'Take the U6 to Platz der Luftbrücke and walk to Viktoriapark. Follow the uphill paths to the monument.'},
       drachenberg:{name:'Drachenberg, Grunewald',
-        tags:[['Free','free'],['360° panorama',''],['Real effort','']],
-        why:'A rubble hill on the western edge of the city with a wide panorama over the Grunewald forest. On a clear evening it is the biggest view Berlin gives you.',
-        move:'Only make the trip when the sky is clear. It is a proper walk out west and uphill, so it rewards a planned clear-weather evening, not a spur-of-the-moment one.',
-        get:'S3/S7 Grunewald, then roughly a 30-minute walk plus the climb. Good shoes help.'},
+        tags:[['Free','free'],['Hilltop',''],['Steep climb','']],
+        why:'Drachenberg rises above the trees in Grunewald. On a clear evening you can follow the skyline from the hilltop.',
+        move:'I set off early enough to climb before golden hour and leave time for the walk back to the station.',
+        get:'Take the S7 to Grunewald. Follow Teufelsseechaussee towards Drachenberg and allow time for the climb.'},
       klunker:{name:'Klunkerkranich, Neukölln',
-        tags:[['Small fee','fee'],['Rooftop bar',''],['Drinks + DJ','']],
-        why:'A rooftop bar on top of the Neukölln Arcaden car park, with a scrappy skyline view, plants, drinks and a DJ as the sun goes down.',
-        move:'Go early to get a spot at the western railing before it fills, and check it is open and dry first, since it is weather-dependent and busiest in summer.',
-        get:'U7/U8 Rathaus Neukölln, then up through the shopping-centre car park to the roof.'},
-      landwehr:{name:'Admiralbrücke & the Landwehrkanal',
-        tags:[['Free','free'],['Low-key, local',''],['No climb','']],
-        why:'A quiet canal instead of a big view: people sit on the Admiralbrücke with drinks and a guitar while the low light comes down the water through the trees.',
-        move:'Skip the search for a viewpoint and just sit on the canal bank. This is the easy, local version of a Berlin summer evening.',
-        get:'U8 Schönleinstraße or U1/U8 Kottbusser Tor, then a couple of minutes to the bridge.'}
+        tags:[['Check admission','fee'],['Rooftop bar','']],
+        why:'This bar looks out over Neukölln from the top of the Neukölln Arcaden car park.',
+        move:'I check the evening programme before going. Allow time for the queue if you want to get to the railing before sunset.',
+        get:'Take the U7 to Rathaus Neukölln. Inside Neukölln Arcaden, take the lift to parking level 5, turn left and follow the ramp up.'},
+      landwehr:{name:'Admiralbrücke and the Landwehrkanal',
+        tags:[['Free','free'],['Canal view',''],['No climb','']],
+        why:'The trees along the Landwehrkanal catch the last light, and you can see their reflections from Admiralbrücke.',
+        move:'I walk a little way along the bank for a view back towards the bridge. Keep the pavement clear for neighbours.',
+        get:'Take the U8 to Schönleinstraße and walk to the canal. Follow the bank to Admiralbrücke.'}
     };
     var ORDER=['oberbaum','tempelhof','viktoria','drachenberg','klunker','landwehr'];
-
-    function autoPick(mon){ // 0=Jan
-      if(mon>=4&&mon<=7)return {key:'tempelhof',note:'Long summer light: the sky stays lit late, so a wide-open horizon like this earns the trip.'};
-      if(mon===8||mon===9)return {key:'oberbaum',note:'Early-autumn evenings light up the Spree beautifully, at a comfortable, sociable time.'};
-      if(mon>=10||mon<=1)return {key:'oberbaum',note:'Winter sun sets early, so pick a central spot with no climb and go straight after lunch.'};
-      return {key:'drachenberg',note:'Clear spring evenings are made for the big western panorama, before the trees fill in.'};
+    function autoPick(mon){
+      if(mon>=4 && mon<=7)return {key:'tempelhof',note:'On a long summer evening, the open runways at Tempelhofer Feld give you a clear western view. Check the gate time when you arrive.'};
+      if(mon>=2 && mon<4)return {key:'drachenberg',note:'On a clear spring evening I head to Drachenberg early. The climb from Grunewald station takes time.'};
+      return {key:'oberbaum',note:'For an earlier sunset I like Oberbaumbrücke. From Schlesisches Tor you can reach the river on foot without a long climb.'};
     }
-    function whyLine(mon,sunset,blue){
-      var ss=fmt(sunset), bl=fmt(blue);
-      if(mon>=4&&mon<=7)return 'In '+MONTHS[mon]+' the sun does not set until <b>'+ss+'</b>, and the sky only really goes dark around <b>'+bl+'</b>. You can have dinner and still catch the colour, so aim for the golden hour, not the exact sunset minute.';
-      if(mon>=10||mon<=1)return 'In '+MONTHS[mon]+' the sun sets early, around <b>'+ss+'</b>, with the light gone by <b>'+bl+'</b>. Plan your viewpoint for the afternoon rather than the evening, and dress warm.';
-      return 'In '+MONTHS[mon]+' sunset lands around <b>'+ss+'</b> and the sky fades by <b>'+bl+'</b>. Comfortable timing: get to your spot about 40 minutes before sunset for the best of the light.';
-    }
+    var state={doy:0,spot:null,manual:false};
+    var slider=document.getElementById('slider'), dateInput=document.getElementById('sun-date');
 
-    var state={doy:189,spot:null,manual:false};
-    var slider=document.getElementById('slider');
-
-    function sunPosition(mon){ // place sun marker: summer high & central, winter low
-      var t=(mon)/11; // 0..1 Jan..Dec, symmetric-ish
-      var season=Math.sin((state.doy/365)*Math.PI); // 0 winter .. 1 summer
-      var left=18+64*(state.doy/365); // drifts across the panel through the year
-      var top=78-52*season; // higher (smaller top%) in summer
-      return {left:left,top:top,season:season};
+    var reset=document.getElementById('sun-reset');
+    reset.addEventListener('click',function(){
+      state.manual=false;
+      render();
+      choices[ORDER.indexOf(state.spot)].focus();
+    });
+    function timeInMinutes(value){
+      var parts=value.split(':').map(Number);
+      return parts[0]*60+parts[1];
     }
-    function paintSky(mon){
-      var p=sunPosition(mon), sun=document.getElementById('sun'), sky=document.getElementById('sky');
-      sun.style.left=p.left+'%'; sun.style.top=p.top+'%';
-      // warmer, longer glow in summer; cooler, more compressed band in winter
-      var s=p.season;
-      var band=Math.round(62-8*s);          // where the warm band sits
-      var glow=Math.round(150+70*s);        // warmer orange in summer
-      var warm='rgb(255,'+glow+',96)';
-      sky.style.background='linear-gradient(180deg,#2b4a6e '+(6+s*4)+'%,#6f86a8 '+(24+s*6)+'%,#f2b559 '+band+'%,'+warm+' '+(band+18)+'%,#7a4a2a 100%)';
+    function timeline(golden,sunset,dusk){
+      var left=timeInMinutes(sunset)-timeInMinutes(golden);
+      var right=timeInMinutes(dusk)-timeInMinutes(sunset);
+      document.getElementById('before-set').textContent=left+' min before';
+      document.getElementById('after-set').textContent=right+' min after';
+      document.getElementById('sun-line').style.setProperty('--set',100*left/(left+right)+'%');
     }
-
-    function renderChips(){
-      var el=document.getElementById('chips'); el.innerHTML='';
-      ORDER.forEach(function(k){
-        var b=document.createElement('button'); b.className='chip'; b.type='button';
-        b.setAttribute('aria-pressed', k===state.spot);
-        b.innerHTML='<span class="pin">◉</span>'+SPOTS[k].name.split(',')[0].split(' &')[0];
-        b.addEventListener('click',function(){state.spot=k;state.manual=true;render();});
-        el.appendChild(b);
+    var choices=ORDER.map(function(k){
+      var b=document.createElement('button');
+      b.className='chip';
+      b.type='button';
+      b.textContent=SPOTS[k].name.split(',')[0].split(' and the ')[0];
+      b.addEventListener('click',function(){
+        state.spot=k;
+        state.manual=true;
+        render();
       });
+      document.getElementById('chips').appendChild(b);
+      return b;
+    });
+    function showChoice(auto){
+      reset.hidden=!state.manual;
+      if(!state.manual) state.spot=auto.key;
+      choices.forEach(function(b,i){ b.setAttribute('aria-pressed', ORDER[i]===state.spot); });
+      if(document.getElementById('spot').dataset.key!==(state.manual?'your-':'auto-')+state.spot) renderSpot(auto);
     }
     function renderSpot(auto){
       var s=SPOTS[state.spot], el=document.getElementById('spot');
       var isAuto=!state.manual&&state.spot===auto.key;
+      el.dataset.key=(isAuto?'auto-':'your-')+state.spot;
       var tags=s.tags.map(function(t){return '<span class="tag '+(t[1]||'')+'">'+t[0]+'</span>';}).join('');
-      el.innerHTML='<div class="spot-top"><p class="spot-name">'+s.name+(isAuto?'<span class="auto">Best for this date</span>':'')+'</p>'+
+      el.innerHTML='<div class="spot-top"><p class="spot-name">'+s.name+(isAuto?'<span class="auto">My pick</span>':'')+'</p>'+
         '<div class="tags">'+tags+'</div></div>'+
         '<div class="spot-body"><p class="spot-why">'+s.why+'</p>'+
         '<div class="move"><span class="mtag">Yusuf’s move</span>'+s.move+'</div>'+
-        '<p class="getthere"><b>Getting there:</b> '+s.get+'</p></div>';
+        '<p class="getthere">'+s.get+'</p></div>';
     }
     function render(){
-      var dt=fromDOY(state.doy), mon=dt.mon;
-      document.getElementById('datelabel').textContent=dt.d+' '+MONTHS[mon];
-      var sunset=sunEvent(dt.m,dt.d,-0.833), golden=sunEvent(dt.m,dt.d,6), blue=sunEvent(dt.m,dt.d,-6);
-      document.getElementById('sunset').textContent=fmt(sunset);
-      document.getElementById('golden').textContent=fmt(golden);
-      document.getElementById('blue').textContent=fmt(blue);
+      var dt=fromDOY(state.doy), mon=dt.getUTCMonth();
+      var longDate=dt.getUTCDate()+' '+MONTHS[mon]+' '+year;
+      var sunset=sunEvent(dt,-0.8333), golden=sunEvent(dt,6), blue=sunEvent(dt,-6);
+      slider.setAttribute('aria-valuetext',longDate);
+      document.getElementById('datelabel').textContent=longDate+' · Berlin time';
+      document.getElementById('sunset').textContent=sunset;
+      document.getElementById('golden').textContent=golden;
+      document.getElementById('blue').textContent=blue;
       var auto=autoPick(mon);
-      if(!state.manual)state.spot=auto.key;
-      if(!state.spot)state.spot=auto.key;
-      document.getElementById('why').innerHTML=whyLine(mon,sunset,blue)+(state.manual?'':' <em style="color:#5a6a4a">'+auto.note+'</em>');
-      paintSky(mon);
-      renderChips();
-      renderSpot(auto);
+      var why=document.getElementById('why');
+      why.hidden=state.manual;
+      why.textContent=state.manual?'':auto.note;
+      timeline(golden,sunset,blue);
+      showChoice(auto);
       notifyResize();
     }
-    function notifyResize(){try{window.dispatchEvent(new Event('resize'));}catch(e){}}
-
-    // default to today if within 2026, else keep July
-    (function initDate(){
-      var now=new Date();
-      var doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
-      if(doy>=1&&doy<=365){state.doy=Math.min(364,doy-1);slider.value=state.doy;}
-    })();
-    slider.addEventListener('input',function(){state.doy=+slider.value;state.manual=false;render();});
-    render();
+    function notifyResize(){window.dispatchEvent(new Event('resize'));}
+    function setDate(){
+      if(!dateInput.value || !dateInput.validity.valid)return;
+      var date=dateInput.valueAsDate;
+      year=date.getUTCFullYear();
+      days=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/day;
+      state.doy=(date.getTime()-Date.UTC(year,0,1))/day;
+      slider.max=days-1;
+      slider.value=state.doy;
+      render();
+    }
+    function today(){
+      dateInput.value=calendar.format(new Date());
+      setDate();
+    }
+    dateInput.addEventListener('input',setDate);
+    dateInput.addEventListener('change',setDate);
+    document.getElementById('sun-now').addEventListener('click',today);
+    slider.addEventListener('input',function(){
+      state.doy=+slider.value;
+      dateInput.valueAsDate=fromDOY(state.doy);
+      render();
+    });
+    today();
   })();
   </script>
 </body>

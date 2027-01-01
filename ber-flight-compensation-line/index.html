@@ -76,6 +76,35 @@
   .fc-out .fc-big { font-size: 1.5rem; font-weight: 800; display: block; margin: 2px 0 4px; color: var(--deep); }
   .fc-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; background: #FFF6E0; border: 1px solid #EBD08A; color: #6B4B00; font-size: .77rem; line-height: 1.5; }
   .fc-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
+  .fc-search input { min-height: 48px; padding-right: 52px; }
+  .fc-search input::-webkit-search-cancel-button { display: none; }
+  .fc-clear { right: 3px; width: 44px; height: 44px; color: var(--deep); font-size: 24px; border-radius: 8px; }
+  .fc-clear:hover { background: #edf3e6; }
+  .fc select {
+    box-sizing: border-box; display: block; min-height: 46px; width: 100%; max-width: 100%;
+    padding: 8px; border-radius: 9px; border: 1px solid #879c7e; color: var(--deep);
+    font: inherit; font-size: 16px; background: white; text-overflow: ellipsis;
+  }
+  .fc-period { margin-top: 12px; }
+  .fc-period label { display: block; font-size: 13px; font-weight: 700; color: var(--deep); margin-bottom: 5px; }
+  .fc-results:empty { margin: 0 0 6px; }
+  .fc-results button { min-height: 44px; line-height: 1.4; }
+  .fc-results button > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .fc-rmeta { color: #505750; }
+  .fc .fc-out { background: #edf4e5; }
+  .fc .fc-out[data-amount] { background: var(--yellow); }
+  .fc-out .fc-big { line-height: 1.15; font-size: clamp(20px,5.9vw,26px); }
+  .fc-delay { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items:stretch; }
+  .fc-delay button { min-height: 46px; padding: 7px; border-radius: 10px; }
+  .fc-delay button:disabled { background:#f6f7f4; border-color:#cdd5c8; color:#4e594d; opacity:1; }
+  .fc-details { font-size: 13px; line-height: 1.5; margin-top: 12px; color:#445243; }
+  .fc-details a { color: var(--deep); text-underline-offset: 3px; }
+  .fc-details summary { font-weight: 700; color: var(--deep); cursor: pointer; min-height:44px; padding:12px 0; }
+  .fc-details p { margin: 0 0 8px; }
+  @media(max-width:319px){
+    .fc-delay { grid-template-columns:1fr; }
+    .fc-results button { display:grid; grid-template-columns:1fr; gap:2px; }
+  }
   .fc-hide { display: none; }
 </style>
 <link rel="preload" href="../js/tool-data.js" as="script">
@@ -86,18 +115,34 @@
 <div class="fc">
   <div class="fc-head">
     <h2 data-bw-heading>BER Flight Compensation Line</h2>
-    <p>157 destinations from the September 2026 BER list, shown by great circle distance. The distance, whether the other airport is inside the EU and your arrival delay decide whether the tool shows 250, 300, 400 or 600 euro.</p>
+    <p>Check a delayed direct flight from Berlin Brandenburg. Search 157 destinations from the September 2026 timetable.</p>
   </div>
 
-  <span class="fc-step">Step 1 <em>&middot; where were you flying to?</em></span>
+  <label class="fc-step" for="fc-q">Step 1 <em>&middot; where did you fly?</em></label>
   <div class="fc-search">
-    <label class="fc-hide" for="fc-q">Search BER destinations</label>
-    <input id="fc-q" type="search" autocomplete="off" placeholder="Type a city, for example Tenerife, Dubai or Vienna">
-    <button class="fc-clear fc-hide" id="fc-clear" type="button" aria-label="Clear">&times;</button>
+    <input id="fc-q" type="search" autocomplete="off" placeholder="City, country or airport code" aria-controls="fc-results">
+    <button class="fc-clear fc-hide" id="fc-clear" type="button" aria-label="Clear destination">&times;</button>
   </div>
   <ul class="fc-results" id="fc-results"></ul>
-  <p class="fc-none fc-hide" id="fc-none"></p>
+  <p class="fc-none fc-hide" role="status" id="fc-none"></p>
+  <select id="fc-airport" aria-label="Choose from all destinations by country">
+    <option value="">All destinations by country</option>
+  </select>
 
+  <div class="fc-period">
+    <label for="fc-period">When was your flight?</label>
+    <select id="fc-period">
+      <option value="before">Before 23 October 2027</option>
+      <option value="after">23 October 2027 or later</option>
+    </select>
+  </div>
+  <span class="fc-step" id="fc-step2">Step 2 <em>&middot; how late did you arrive?</em></span>
+  <div class="fc-delay" id="fc-delay" role="group" aria-labelledby="fc-step2"></div>
+
+  <div aria-live="polite" aria-atomic="true">
+    <div class="fc-out" id="fc-out"></div>
+    <p class="fc-note fc-hide" id="fc-warn"></p>
+  </div>
   <div class="fc-plotwrap">
     <svg class="fc-plot" id="fc-plot" viewBox="0 0 700 210" role="img" aria-label="BER destinations plotted by distance, with the 1500 and 3500 kilometre compensation boundaries"></svg>
     <div class="fc-legend">
@@ -107,12 +152,12 @@
     </div>
   </div>
 
-  <span class="fc-step" id="fc-step2">Step 2 <em>&middot; how late did you arrive at your final destination?</em></span>
-  <div class="fc-delay" id="fc-delay"></div>
-
-  <div class="fc-out" id="fc-out"></div>
-  <p class="fc-note fc-hide" id="fc-warn"></p>
-  <p class="fc-foot" id="fc-foot"></p>
+  <details class="fc-details">
+    <summary>How the estimate works</summary>
+    <p id="fc-foot"></p>
+    <p>The estimate covers arrival delays on the original direct flight. Cancellations, connections and rerouting can have different rules. If the airline proves that extraordinary circumstances caused the delay and that it took all reasonable measures, it may owe no compensation.</p>
+    <p>Check the <a target="_blank" rel="noopener noreferrer" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/">EU passenger guide</a>, the <a target="_blank" rel="noopener noreferrer" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202405687">Commission guidelines on delays</a> and <a target="_blank" rel="noopener noreferrer" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02004R0261-20271023">Articles 6 and 7 from 23 October 2027</a>.</p>
+  </details>
 </div>
 
 <script src="../js/brand.js"></script>
@@ -130,11 +175,45 @@
   var warnEl = document.getElementById('fc-warn');
   var footEl = document.getElementById('fc-foot');
 
-  var DELAYS = [
-    { id: 'under', label: 'Under 3 hours' },
-    { id: 'three', label: '3 to under 4 hours' },
-    { id: 'over', label: '4 hours or more' }
-  ];
+  var airport = document.getElementById('fc-airport');
+  var period = document.getElementById('fc-period');
+  var newRules = false;
+
+  function setPeriod() {
+    newRules = period.value === 'after';
+    delayPick = null;
+    render();
+  }
+
+  function buildAirports() {
+    var groups = Object.create(null);
+    DESTS.forEach(function (dest, i) {
+      (groups[dest.c] || (groups[dest.c] = [])).push(i);
+    });
+    Object.keys(groups).sort().forEach(function (country) {
+      var group = document.createElement('optgroup');
+      group.label = country;
+      groups[country].sort(function (a,b) { return DESTS[a].n.localeCompare(DESTS[b].n,'en'); }).forEach(function (i) {
+        var d = DESTS[i], o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = d.n + (d.i ? ' (' + d.i + ')' : '');
+        group.appendChild(o);
+      });
+      airport.appendChild(group);
+    });
+  }
+
+  function selectAirport(d) {
+    chosen = d || null;
+    currentStep = chosen ? 2 : 1;
+    delayPick = null;
+    qEl.value = chosen ? chosen.n : '';
+    airport.value = chosen ? String(DESTS.indexOf(chosen)) : '';
+    resEl.textContent = '';
+    clearEl.classList.toggle('fc-hide', !chosen);
+    noneEl.classList.add('fc-hide');
+    render();
+  }
 
   var SVG = 'http://www.w3.org/2000/svg';
   function el(name, attrs) {
@@ -209,6 +288,9 @@
       var lab = el('text', { x: cx, y: BOT + 42, 'text-anchor': anchor, 'font-size': '14', 'font-weight': '700', fill: '#123D18' });
       lab.textContent = chosen.n + ' · ' + num(Math.round(chosen.k)) + ' km';
       plotEl.appendChild(lab);
+      var bounds = lab.getBBox();
+      if (bounds.x < 6) lab.setAttribute('x', cx + 6 - bounds.x);
+      if (bounds.x + bounds.width > 694) lab.setAttribute('x', cx + 694 - bounds.x - bounds.width);
       plotEl.appendChild(el('line', { x1: cx, y1: BOT + 6, x2: cx, y2: BOT + 12, stroke: '#123D18', 'stroke-width': '2' }));
     } else {
       var hint = el('text', { x: (X0 + X1) / 2, y: BOT + 42, 'text-anchor': 'middle', 'font-size': '13', fill: '#777' });
@@ -242,14 +324,9 @@
       b.className = d.b === 400 ? 'b400' : (d.b === 600 ? 'b600' : '');
       b.innerHTML = '<span><span class="fc-rname">' + d.n + '</span> <span class="fc-rmeta">' + d.c + (d.i ? ' · ' + d.i : '') + '</span></span>'
         + '<span class="fc-rkm">' + num(Math.round(d.k)) + ' km</span>';
-      b.addEventListener('click', function () {
-        chosen = d;
-        currentStep = 2;
-        delayPick = null;
-        qEl.value = d.n;
-        resEl.innerHTML = '';
-        noneEl.classList.add('fc-hide');
-        render();
+      b.addEventListener('click', function (event) {
+        selectAirport(d);
+        if (!event.detail) period.focus();
       });
       li.appendChild(b);
       resEl.appendChild(li);
@@ -258,14 +335,26 @@
 
   function buildDelay() {
     delayEl.innerHTML = '';
-    DELAYS.forEach(function (o) {
+    var delays = [
+      { id: 'under', label: newRules ? 'Up to 3 hours' : 'Under 3 hours' },
+      { id: 'three', label: newRules ? 'Over 3 to 4 hours' : '3 to under 4 hours' },
+      { id: 'over', label: newRules ? 'Over 4 hours' : '4 hours or more' }
+    ];
+    delays.forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = o.label;
       b.className = delayPick === o.id ? 'is-on' : '';
       b.disabled = currentStep < 2;
       b.setAttribute('aria-pressed', delayPick === o.id ? 'true' : 'false');
-      b.addEventListener('click', function () { delayPick = o.id; render(); });
+      b.addEventListener('click', function () {
+        delayPick = o.id;
+        Array.from(delayEl.children).forEach(function (other) {
+          other.classList.toggle('is-on', other === b);
+          other.setAttribute('aria-pressed',String(other === b));
+        });
+        renderOut();
+      });
       delayEl.appendChild(b);
     });
   }
@@ -278,39 +367,47 @@
   }
 
   function renderOut() {
+    warnEl.textContent = '';
     warnEl.classList.add('fc-hide');
+    outEl.toggleAttribute('data-amount', !!(chosen && delayPick));
     if (!chosen) {
-      outEl.innerHTML = '<h3>Start with your destination</h3><p>The regulation does not care how long you sat at the gate. It cares how far the flight was going and how late you finally arrived.</p>';
+      outEl.innerHTML = '<h3>Choose a destination first</h3><p>Use your arrival delay at the destination, measured from the scheduled arrival until a plane door opened for passengers to leave.</p>';
       return;
     }
-    var euLine = chosen.e
-      ? chosen.c + ' is inside the EU, so this counts as an intra-EU flight.'
-      : chosen.c + ' is outside the EU, so the 3,500 kilometre line applies to it.';
-    var bandWhy;
-    if (chosen.b === 250) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it is under 1,500, so it sits in the 250 euro band.';
-    else if (chosen.b === 400 && chosen.e && chosen.k > 3500) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it is well past 3,500, but an intra-EU flight never reaches the 600 euro band. It stays at 400 euro.';
-    else if (chosen.b === 400) bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres it lands in the 400 euro band.';
-    else bandWhy = 'At ' + num(Math.round(chosen.k)) + ' kilometres, outside the EU, it is in the 600 euro band. Only ' + DATA.meta.count600 + ' of the ' + DATA.meta.destCount + ' destinations in this list get there.';
-
+    outEl.textContent = '';
+    var heading = document.createElement('h3');
+    heading.textContent = 'BER to ' + chosen.n;
+    outEl.appendChild(heading);
+    function line(tag, copy, kind) {
+      var node = document.createElement(tag);
+      if (kind) node.className = kind;
+      node.textContent = copy;
+      outEl.appendChild(node);
+    }
+    var kms = num(Math.round(chosen.k)) + ' km';
+    var reason = chosen.b === 250 ? 'within 1,500 km' : chosen.e ?
+      'within the EU and over 1,500 km' : chosen.b === 400 ?
+      'between 1,500 and 3,500 km' : 'outside the EU and over 3,500 km';
+    var floor = newRules ? 'more than three hours' : 'at least three hours';
     if (!delayPick) {
-      outEl.innerHTML = '<h3>BER to ' + chosen.n + '</h3><p>' + bandWhy + ' ' + euLine + '</p>'
-        + '<p>Now say how late you arrived at your final destination. Delay compensation starts at an arrival delay of three hours.</p>';
+      line('p',kms + ' from BER, ' + reason + '. Choose your arrival delay above. The threshold is ' + floor + '.');
       return;
     }
-    var p = payout();
-    if (p === 0) {
-      outEl.innerHTML = '<h3>BER to ' + chosen.n + '</h3><span class="fc-big">No compensation</span>'
-        + '<p>Under three hours late at the destination pays nothing, however long you waited in the terminal. ' + bandWhy + '</p>'
-        + '<p>You may still be owed food, drinks and a hotel for the waiting itself, and those are separate from compensation.</p>';
+    var amount = payout();
+    if (!amount) {
+      line('span','Below the threshold','fc-big');
+      line('p','For this flight, the arrival delay must be ' + floor + ' for delay compensation. You may still have a right to care while waiting.');
       return;
     }
-    outEl.innerHTML = '<h3>BER to ' + chosen.n + '</h3><span class="fc-big">' + p + ' euro per passenger</span>'
-      + '<p>' + bandWhy + ' ' + euLine + '</p>'
-      + '<p>That is per person on the booking, children included, and it is separate from any refund of the ticket.</p>';
     if (delayPick === 'three' && chosen.b === 600) {
+      line('span','€300 to €600 per person','fc-big');
+      warnEl.textContent = 'The airline may halve €600 to €300 on the original flight if the delay is ' +
+        (newRules ? 'over three hours and no more than four hours.' : 'at least three hours but less than four hours.');
       warnEl.classList.remove('fc-hide');
-      warnEl.textContent = 'The airline may reduce 600 to 300 euro even on your original flight. ' + (newRules ? 'For flights from 23 October 2027, this applies to delays over three hours and up to four hours. For earlier flights, it applies from three hours to under four hours.' : 'This applies to delays of at least three hours but less than four hours.');
+    } else {
+      line('span','Up to €' + amount + ' per person','fc-big');
     }
+    line('p',kms + ' from BER, ' + reason + '. This estimate assumes the flight qualifies. Extraordinary circumstances can rule out compensation.');
   }
 
   function render() {
@@ -320,22 +417,37 @@
   }
 
   qEl.addEventListener('input', function () {
-    if (chosen && norm(qEl.value) !== norm(chosen.n)) { chosen = null; currentStep = 1; delayPick = null; render(); }
+    if (chosen) { chosen = null; airport.value = ''; currentStep = 1; delayPick = null; render(); }
     renderResults();
   });
-  clearEl.addEventListener('click', function () {
-    qEl.value = ''; chosen = null; currentStep = 1; delayPick = null;
-    renderResults(); render(); qEl.focus();
+  qEl.addEventListener('keydown', function (e) {
+    var choices = resEl.querySelectorAll('button');
+    if (e.key === 'ArrowDown' && choices.length) { e.preventDefault(); choices[0].focus(); }
+    if (e.key === 'Enter' && choices.length === 1) { e.preventDefault(); choices[0].click(); }
+    if (e.key === 'Escape') { e.preventDefault(); selectAirport(null); }
   });
+  resEl.addEventListener('keydown', function(e) {
+    var list = Array.from(resEl.querySelectorAll('button')), i = list.indexOf(e.target);
+    if (i < 0 || !['ArrowUp','ArrowDown','Escape'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === 'Escape' || (i === 0 && e.key === 'ArrowUp')) { qEl.focus(); return; }
+    list[Math.min(list.length - 1,i + (e.key === 'ArrowDown' ? 1 : -1))].focus();
+  });
+  clearEl.addEventListener('click', function () { selectAirport(null); qEl.focus(); });
+  airport.addEventListener('change', function () {
+    selectAirport(airport.value === '' ? null : DESTS[Number(airport.value)]);
+  });
+  period.addEventListener('change', setPeriod);
 
   window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
     DESTS = json.dests;
-    footEl.innerHTML = 'Distances are great circle distances from BER to each destination airport, the measure Regulation 261/2004 uses, computed from published airport coordinates. Route list checked on '
-      + DATA.meta.checked + ': ' + DATA.meta.destCount + ' scheduled destinations, of which ' + DATA.meta.count250 + ' pay 250 euro, '
-      + DATA.meta.count400 + ' pay 400 euro and ' + DATA.meta.count600 + ' pay 600 euro. Nothing BER flies sits between '
-      + num(DATA.meta.gapLow) + ' and ' + num(DATA.meta.gapHigh) + ' kilometres, so the 1,500 kilometre line falls in an empty gap. This is a guide to the bands, not legal advice.';
-    render();
+    buildAirports();
+    // The date of the traveller's flight controls the threshold, even for an older claim.
+    var today = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date());
+    period.value = today >= '2027-10-23' ? 'after' : 'before';
+    footEl.textContent = 'The chart uses the great circle distance from BER to each destination airport. The route list was checked on ' + DATA.meta.checked + '. It is a snapshot, so check the airport code on your ticket.';
+    setPeriod();
   });
 })();
 </script>

@@ -20,7 +20,7 @@
   .ct-map { border: 1px solid #dfe6d6; border-radius: 12px; overflow: hidden; background: #f7f9f3; }
   .ct-map svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
   .ct-area { cursor: pointer; stroke: #ffffff; stroke-width: .8; }
-  .ct-area:focus { outline: none; }
+  .ct-area:focus-visible { stroke:#10230f; stroke-width:4; outline:3px solid #10230f; outline-offset:3px; }
   .ct-area.is-on { stroke: #10230f; stroke-width: 2.4; }
   .ct-pin { pointer-events: none; }
   .ct-hint { font-size: 13px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6; background: #fcfdf9; line-height: 1.45; }
@@ -63,6 +63,18 @@
     .ct-head h1 { font-size: 17px; }
     .ct-card dl { grid-template-columns: 66px 1fr; }
   }
+  .ct-choice { display:block; width:100%; min-height:46px; margin:6px 0 12px; padding:8px; border:1.5px solid #1B5E20; border-radius:9px; background:white; color:#123d18; font:inherit; font-size:16px; }
+  .ct-head p, .ct-card .ct-where, .ct-card dl, .ct-hint, .ct-fee { font-size:14px; }
+  .ct-card dl { grid-template-columns: minmax(0,68px) minmax(0,1fr); overflow-wrap:anywhere; }
+  .ct-kb, .ct-mo { min-height:44px; }
+  .ct-legend { margin-top:12px; font-size:13px; font-weight:700; color:#123d18; }
+  .ct-card a { color:#123d18; display:inline-block; padding:10px 0 4px; font-size:14px; font-weight:700; }
+  .ct-chart[hidden],.ct-fee[hidden] { display:none!important; }
+  .ct-in input[aria-invalid=true] { border-color:#a82a32; }
+  .ct-in input:focus-visible { outline:3px solid #123d18; outline-offset:2px; }
+  .ct-verdict.ct-invalid { padding:9px 11px; border-left:3px solid #9a3036; background:#fff0eb; color:#6f2527; }
+  .ct-src { color:#505d4d; }
+  @media(max-width:325px) { .ct-months { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 </style>
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
@@ -71,29 +83,33 @@
 <body>
   <div class="ct-head">
     <h1 data-bw-heading>Which Berlin court takes your church exit, and what waiting costs</h1>
-    <p>Berlin runs the declaration through ten Amtsgerichte, and their map is the old district map, not today's twelve Bezirke. Tap where you live, then put your own payslip figure in.</p>
+    <p>Prenzlauer Berg is in Pankow, but Amtsgericht Mitte handles its church exit declarations. Choose your neighbourhood to find the court for your address.</p>
   </div>
 
-  <div class="ct-label">Tap your Ortsteil</div>
+  <label class="ct-label" for="ctArea">Your neighbourhood (Ortsteil)</label>
+  <select id="ctArea" class="ct-choice" aria-controls="ctMap ctCard">
+    <option value="">Choose a neighbourhood</option>
+  </select>
   <div class="ct-map">
-    <svg id="ctMap" viewBox="0 0 640 530" role="group" aria-label="Map of Berlin coloured by the Amtsgericht that takes a church exit declaration"></svg>
+    <svg id="ctMap" viewBox="0 0 640 530" role="group" aria-label="Berlin court areas. Use the arrow keys to move through neighbourhoods and Enter to select."></svg>
     <div class="ct-hint" id="ctHint"></div>
   </div>
-  <div class="ct-key" id="ctKey"></div>
-
-  <div class="ct-card" id="ctCard"></div>
+  <div class="ct-card" id="ctCard" aria-live="polite" aria-atomic="true"></div>
+  <div class="ct-legend" id="ctList">Browse the ten courts</div>
+  <div class="ct-key" id="ctKey" role="group" aria-labelledby="ctList"></div>
 
   <div class="ct-money">
     <div class="ct-label">What the delay costs</div>
     <div class="ct-in">
       <label for="ctMonthly">Church tax on your monthly payslip, the line marked <b>Kirchensteuer</b> or <b>KiSt</b></label>
-      <div class="ct-euro"><span>&euro;</span><input id="ctMonthly" type="number" min="0" max="900" step="1" value="54" inputmode="decimal" aria-label="Church tax per month in euros"></div>
+      <div class="ct-euro"><span>&euro;</span><input id="ctMonthly" type="number" min="0" max="900" step="0.01" value="54" required inputmode="decimal" aria-label="Church tax per month in euros"></div>
     </div>
-    <div class="ct-verdict" id="ctVerdict"></div>
+    <div class="ct-verdict" id="ctVerdict" role="status" aria-atomic="true"></div>
     <div class="ct-chart">
       <svg id="ctChart" viewBox="0 0 640 300" role="img" aria-label="Church tax still deducted over the next twelve months"></svg>
     </div>
-    <div class="ct-months" id="ctMonths"></div>
+    <div class="ct-legend" id="ctDelayLabel">Compare this month with a later one</div>
+    <div class="ct-months" id="ctMonths" role="group" aria-labelledby="ctDelayLabel"></div>
     <div class="ct-fee" id="ctFee"></div>
   </div>
 
@@ -107,8 +123,8 @@
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function buildMonths() {
-    var now = new Date();
-    var y = now.getFullYear(), m = now.getMonth();
+    var today = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date()).split('-');
+    var y = Number(today[0]), m = Number(today[1]) - 1;
     var list = [];
     for (var i = 0; i < 12; i += 1) {
       var mm = (m + i) % 12, yy = y + Math.floor((m + i) / 12);
@@ -124,6 +140,37 @@
   };
   var mapEl = document.getElementById('ctMap');
   var chartEl = document.getElementById('ctChart');
+  var areaSelect = document.getElementById('ctArea');
+  var areasByName = [], mapStop = 0;
+  var amountInput = document.getElementById('ctMonthly');
+  var official = '<a target="_blank" rel="noopener noreferrer" href="https://service.berlin.de/dienstleistung/326908/">Check the court and documents on Berlin’s service portal</a>';
+
+  function buildAreas() {
+    areasByName = D.areas.map(function (_, i) { return i; }).sort(function (a,b) {
+      return D.areas[a].n.localeCompare(D.areas[b].n,'de');
+    });
+    mapStop = areasByName[0];
+    areasByName.forEach(function (i) {
+      var a = D.areas[i];
+      areaSelect.add(new Option(a.n + ' (' + a.b + ')', String(i)));
+    });
+  }
+
+  function focusArea(i) {
+    var previous = mapEl.querySelector('[data-i="' + mapStop + '"]');
+    if (previous) previous.setAttribute('tabindex','-1');
+    mapStop = i;
+    var active = mapEl.querySelector('[data-i="' + mapStop + '"]');
+    if (active) active.setAttribute('tabindex','0');
+    return active;
+  }
+
+  function chooseArea(i) {
+    picked = i < 0 ? null : D.areas[i];
+    areaSelect.value = picked ? String(i) : '';
+    focusArea(picked ? i : areasByName[0]);
+    redraw();
+  }
 
   function el(tag, attrs, parent) {
     var n = document.createElementNS(NS, tag);
@@ -154,8 +201,8 @@
         return 'M' + ring.map(function (p) { return px(p[0]).toFixed(1) + ' ' + py(p[1]).toFixed(1); }).join('L') + 'Z';
       }).join(' ');
       var path = el('path', {
-        d: d, fill: COL[a.c], 'fill-opacity': '.86', class: 'ct-area', tabindex: '0',
-        role: 'button', 'data-i': String(i)
+        d: d, fill: COL[a.c], 'fill-opacity': '.86', class: 'ct-area', tabindex: i === mapStop ? '0' : '-1',
+        role: 'button', 'data-i': String(i), 'aria-label': a.n + ', ' + courtById(a.c).name
       }, g);
       el('title', {}, path).textContent = a.n + ', ' + courtById(a.c).name;
     });
@@ -179,59 +226,72 @@
     for (var i = 0; i < nodes.length; i += 1) {
       var a = D.areas[Number(nodes[i].getAttribute('data-i'))];
       var on = picked && a.c === picked.c;
+      nodes[i].setAttribute('aria-pressed',String(!!picked && a.n === picked.n));
       nodes[i].setAttribute('fill-opacity', on ? '1' : (picked ? '.3' : '.86'));
       nodes[i].setAttribute('class', 'ct-area' + (picked && a.n === picked.n ? ' is-on' : ''));
     }
     var keys = document.querySelectorAll('.ct-kb');
     for (var k = 0; k < keys.length; k += 1) {
+      keys[k].setAttribute('aria-pressed',String(!!picked && keys[k].getAttribute('data-c') === picked.c));
       keys[k].className = 'ct-kb' + (picked && keys[k].getAttribute('data-c') === picked.c ? ' is-on' : '');
     }
-    document.getElementById('ctHint').innerHTML = picked
-      ? '<b>' + esc(picked.n) + '</b> sits in Bezirk ' + esc(picked.b) + ', and signs at ' + esc(courtById(picked.c).name) + '.'
-      : 'Ten colours, ten courts. Three Bezirke are split between two of them, which is the whole trap.';
+    var hint = document.getElementById('ctHint');
+    if (!picked) hint.textContent = 'Select your neighbourhood above or tap its outline on the map.';
+    else if (picked.n) hint.textContent = picked.n + ' is served by ' + courtById(picked.c).name + '.';
+    else hint.textContent = 'The highlighted areas are served by ' + courtById(picked.c).name + '.';
   }
 
   function drawCard() {
     var box = document.getElementById('ctCard');
     if (!picked) {
-      box.innerHTML = '<h2>Pick the part of Berlin you live in</h2>' +
-        '<p class="ct-where">Your court follows your registered address, not your Bezirk and not the church you belong to. ' +
-        'Tap the map or a colour above.</p>';
+      box.innerHTML = '<h2>Which court covers my address?</h2>' +
+        '<p class="ct-where">Court boundaries can split a borough. Use your home address to check which court to contact.</p>' + official;
       return;
     }
     var c = courtById(picked.c);
     box.innerHTML = '<h2>' + esc(c.name) + '</h2>' +
-      '<div class="ct-where">' + esc(picked.n) + ', Bezirk ' + esc(picked.b) + '</div>' +
+      (picked.n ? '<div class="ct-where">' + esc(picked.n) + ', Bezirk ' + esc(picked.b) + '</div>' : '') +
       '<dl><dt>Address</dt><dd>' + esc(c.street) + ', ' + esc(c.postcode) + '</dd>' +
       '<dt>Covers</dt><dd>' + esc(c.covers) + '</dd>' +
-      '<dt>Fee</dt><dd>' + eur(D.fee) + ', in person, no online route</dd></dl>' +
-      '<div class="ct-flag">' + esc(c.note) + '</div>';
+      '<dt>Fee</dt><dd>' + eur(D.fee) + ' at the court. You can also submit a written declaration with a notarised signature. Notary fees are extra.</dd></dl>' +
+      '<div class="ct-flag">' + esc(c.note) + '</div>' + official;
   }
 
   function drawMonths() {
     document.getElementById('ctMonths').innerHTML = MONTHS.map(function (m, i) {
       if (i === 0) return '';
-      return '<button type="button" class="ct-mo' + (i === later ? ' is-on' : '') + '" data-m="' + i + '">' +
+      return '<button type="button" class="ct-mo' + (i === later ? ' is-on' : '') + '" data-m="' + i + '" aria-pressed="' + (i === later) + '">' +
         esc(m.short) + '<br>' + esc(m.label.split(' ')[1]) + '</button>';
     }).join('');
   }
 
-  function monthly() {
-    var v = Number(document.getElementById('ctMonthly').value);
-    if (!isFinite(v) || v < 0) return 0;
-    return Math.min(v, 900);
+  function money(n) {
+    return '€' + n.toLocaleString('en-GB',{minimumFractionDigits:Number.isInteger(n) ? 0 : 2, maximumFractionDigits:2});
   }
 
   function drawChart() {
-    var m = monthly();
+    var m = amountInput.valueAsNumber;
+    var valid = amountInput.validity.valid && Number.isFinite(m);
+    var result = document.getElementById('ctVerdict');
+    amountInput.setAttribute('aria-invalid', String(!valid));
+    result.classList.toggle('ct-invalid', !valid);
+    document.querySelector('.ct-chart').hidden = !valid;
+    document.getElementById('ctFee').hidden = !valid;
+    if (!valid) {
+      amountInput.setAttribute('aria-describedby', 'ctVerdict');
+      result.textContent = 'Enter a monthly amount from €0 to €900, with up to two decimal places.';
+      chartEl.innerHTML = '';
+      return;
+    }
+    amountInput.removeAttribute('aria-describedby');
     var n = MONTHS.length;
     var nowLine = [], lateLine = [];
     for (var i = 0; i < n; i += 1) {
       nowLine.push(m);
       lateLine.push(m * Math.min(i + 1, later + 1));
     }
-    var top = Math.max(lateLine[n - 1], m * 2, 1);
-    var X0 = 68, X1 = 624, Y0 = 26, Y1 = 246;
+    var top = Math.max(lateLine[n - 1], m * 2, 0.02);
+    var X0 = 80, X1 = 624, Y0 = 26, Y1 = 246;
     function cx(i) { return X0 + i / (n - 1) * (X1 - X0); }
     function cy(v) { return Y1 - v / top * (Y1 - Y0); }
 
@@ -241,7 +301,7 @@
       var v = top * f;
       el('line', { x1: X0, y1: cy(v).toFixed(1), x2: X1, y2: cy(v).toFixed(1), stroke: '#e2e9da', 'stroke-width': '1' }, chartEl);
       var t = el('text', { x: X0 - 8, y: (cy(v) + 4).toFixed(1), 'text-anchor': 'end', 'font-size': '13', fill: '#6b7366' }, chartEl);
-      t.textContent = eur(v);
+      t.textContent = top < 2 ? money(v) : eur(v);
     });
 
     var lateD = lateLine.map(function (v, i) { return (i ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + cy(v).toFixed(1); }).join('');
@@ -267,17 +327,15 @@
     var l2 = el('text', { x: X0 + 315, y: 282, 'font-size': '14', fill: '#C1440E', 'font-weight': '700' }, chartEl);
     l2.textContent = 'Wait until ' + MONTHS[later].label;
 
-    var cost = lateLine[n - 1] - nowLine[n - 1];
-    document.getElementById('ctVerdict').innerHTML = m === 0
-      ? 'Put the number from your payslip in and the two lines separate.'
-      : 'Sign this month and <strong>' + eur(m) + '</strong> is the last church tax that leaves your salary. Wait until ' +
-        esc(MONTHS[later].label) + ' and another <strong>' + eur(cost) + '</strong> goes first.';
-
-    var days = m > 0 ? Math.ceil(D.fee / m * 30.4) : 0;
-    document.getElementById('ctFee').innerHTML = m > 0
-      ? 'The court charges <b>' + eur(D.fee) + '</b>. At ' + eur(m) + ' a month that fee is back in your pocket after about <b>' +
-        days + ' days</b>. The exemption starts at the end of the month your declaration reaches the court, so the calendar, not the queue, is what you are racing.'
-      : 'The court charges <b>' + eur(D.fee) + '</b> whatever you earn.';
+    var cost = Math.round(m * 100) * later / 100;
+    result.innerHTML = m === 0
+      ? 'At €0 a month, the two dates have the same estimated cost.'
+      : 'Waiting until ' + esc(MONTHS[later].label) + ' adds an estimated <strong>' + money(cost) +
+        '</strong> at ' + money(m) + ' a month.';
+    chartEl.setAttribute('aria-label', 'Estimated deductions for ' + MONTHS[0].label + ' and ' + MONTHS[later].label + '. ' + result.textContent);
+    document.getElementById('ctFee').innerHTML =
+      'The estimate assumes a constant monthly amount and excludes the <b>' + eur(D.fee) +
+      '</b> court fee. The tax exemption starts at the end of the month when the court receives the declaration.';
   }
 
   function drawSrc() {
@@ -288,32 +346,47 @@
 
   function redraw() { paintSelection(); drawCard(); drawChart(); }
 
+  areaSelect.addEventListener('change', function () {
+    chooseArea(areaSelect.value === '' ? -1 : Number(areaSelect.value));
+  });
   mapEl.addEventListener('click', function (ev) {
-    var t = ev.target.closest ? ev.target.closest('.ct-area') : null;
-    if (!t) return;
-    picked = D.areas[Number(t.getAttribute('data-i'))];
-    redraw();
+    var t = ev.target.closest('.ct-area');
+    if (t) chooseArea(Number(t.dataset.i));
   });
   mapEl.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Enter' && ev.key !== ' ') return;
-    var t = ev.target.closest ? ev.target.closest('.ct-area') : null;
+    var t = ev.target.closest('.ct-area');
     if (!t) return;
+    var i = Number(t.dataset.i), idx = areasByName.indexOf(i);
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      chooseArea(i);
+      return;
+    }
+    if (ev.key === 'Home') idx = 0;
+    else if (ev.key === 'End') idx = areasByName.length - 1;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') idx -= 1;
+    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') idx += 1;
+    else return;
     ev.preventDefault();
-    picked = D.areas[Number(t.getAttribute('data-i'))];
-    redraw();
+    focusArea(areasByName[(idx + areasByName.length) % areasByName.length]).focus();
   });
   document.getElementById('ctKey').addEventListener('click', function (ev) {
     var b = ev.target.closest('.ct-kb');
     if (!b) return;
     var id = b.getAttribute('data-c');
-    for (var i = 0; i < D.areas.length; i += 1) { if (D.areas[i].c === id) { picked = D.areas[i]; break; } }
+    picked = picked && picked.c === id && !picked.n ? null : { c:id };
+    areaSelect.value = '';
+    focusArea(areasByName.find(function (i) { return !picked || D.areas[i].c === id; }));
     redraw();
   });
   document.getElementById('ctMonths').addEventListener('click', function (ev) {
     var b = ev.target.closest('.ct-mo');
     if (!b) return;
     later = Number(b.getAttribute('data-m'));
-    drawMonths();
+    Array.from(document.querySelectorAll('.ct-mo')).forEach(function (item) {
+      item.classList.toggle('is-on',item === b);
+      item.setAttribute('aria-pressed',String(item === b));
+    });
     drawChart();
   });
   document.getElementById('ctMonthly').addEventListener('input', drawChart);
@@ -322,7 +395,7 @@
     D = json;
     MONTHS = buildMonths();
     document.getElementById('ctMonthly').value = String(D.defaultMonthly);
-    drawMap(); drawKey(); drawMonths(); drawSrc(); redraw();
+    buildAreas(); drawMap(); drawKey(); drawMonths(); drawSrc(); redraw();
     if (window.BW && window.BW.resize) window.BW.resize();
   });
 })();

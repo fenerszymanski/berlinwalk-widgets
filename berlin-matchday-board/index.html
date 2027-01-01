@@ -125,6 +125,8 @@
   .rail .pip.dim {opacity:.48}
   .rail .pip.dim:is(:hover,:focus-visible) {opacity:1}
 </style>
+<script defer src="../js/tool-date-input.js" data-date-fields="#from,#to" data-date-order="true" data-date-after=".when" data-date-results=".railWrap,#out"></script>
+<script defer src="../js/tool-keyboard.js" data-key-group="matches"></script>
 </head>
 <body>
 <div class="bx">
@@ -223,6 +225,8 @@
     block.appendChild(name);
     var lane = document.createElement('div');
     lane.className = 'lane';
+    lane.setAttribute('role','group');
+    lane.setAttribute('aria-label', D.teams[key].label + ' home matches. Use the arrow keys to move through the season.');
     D.fixtures.filter(function (f) { return f.team === key; }).forEach(function (f, i) {
       var pip = document.createElement('button');
       pip.type = 'button';

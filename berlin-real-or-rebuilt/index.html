@@ -80,6 +80,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-keyboard.js" data-key-group="diagram"></script>
 </head>
 <body>
 <main class="tool">
@@ -94,7 +95,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
       <output id="yearOut" class="year" for="year">2026</output>
     </div>
     <input id="year" type="range" min="1200" max="2026" step="1" value="2026" aria-describedby="stateLine">
-    <div class="ticks"><span>1200</span><span>1500</span><span>1800</span><span>1945</span><span>today</span></div>
+    <div class="ticks"><span>1200</span><span>1500</span><span>1800</span><span>1945</span><span>2026</span></div>
     <p id="stateLine" class="state-line" aria-live="polite"></p>
   </section>
 
@@ -129,7 +130,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
     </div>
     <div class="life">
       <svg id="life" viewBox="0 0 480 44" role="img" aria-labelledby="lifeTitle">
-        <title id="lifeTitle">Lifeline of the selected building from 1200 to today</title>
+        <title id="lifeTitle">Lifeline of the selected building from 1200 to 2026</title>
       </svg>
     </div>
     <p id="dToday"></p>
@@ -286,7 +287,7 @@ function lifeline(b){
   for(const yr of [1200,1400,1600,1800,1900,1945,2026]){
     svg.appendChild(el('line',{x1:at(yr).toFixed(1),y1:y+h+2,x2:at(yr).toFixed(1),y2:y+h+5,stroke:'#8e968b','stroke-width':'.8'}));
     const t=el('text',{x:at(yr).toFixed(1),y:y+h+14,class:'lb','text-anchor':yr===1200?'start':yr===2026?'end':'middle'});
-    t.textContent=yr===2026?'today':yr; svg.appendChild(t);
+    t.textContent=yr; svg.appendChild(t);
   }
   const cur=Number($('year').value);
   svg.appendChild(el('line',{x1:at(cur).toFixed(1),y1:y-5,x2:at(cur).toFixed(1),y2:y+h+2,stroke:'#9c3b1b','stroke-width':'1.6'}));

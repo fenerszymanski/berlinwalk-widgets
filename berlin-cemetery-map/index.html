@@ -91,6 +91,7 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#dd,#tt" data-date-after=".clock-top" data-date-results="#dayline,.stage,.legend,#rows,#panel"></script>
 </head>
 <body>
 <div class="wrap">
@@ -133,6 +134,7 @@
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   var COLOR = { good:'#2E7D32', tight:'#E8A400', shut:'#575f58' };
+  function textColour(status) { return status === 'tight' ? '#805000' : COLOR[status]; }
 
   var ddEl = document.getElementById('dd');
   var ttEl = document.getElementById('tt');
@@ -346,7 +348,7 @@
         '<span class="dot" style="background:' + COLOR[r.status] + '"></span>' +
         '<span class="rmain"><span class="rname">' + esc(s.name) + '</span>' +
         '<span class="rmeta">' + esc(s.sub) + ' &middot; ' + s.travelMin + ' min from Alexanderplatz</span></span>' +
-        '<span class="rtime"><span class="rbig" style="color:' + COLOR[r.status] + '">' + esc(r.headline) + '</span>' +
+        '<span class="rtime"><span class="rbig" style="color:' + textColour(r.status) + '">' + esc(r.headline) + '</span>' +
         '<span class="rsmall">' + (r.minutes < 0 ? 'no visit' : 'inside') + '</span></span></button>';
     }
     rowsEl.innerHTML = html;
@@ -367,7 +369,7 @@
           '<span class="fact">Founded <b>' + s.founded + '</b></span>' +
           '<span class="fact">Grounds <b>' + s.hectares + ' ha</b></span>' +
           '<span class="fact">Door to gate <b>' + s.travelMin + ' min</b></span>' +
-          '<span class="fact" style="border-color:' + COLOR[r.status] + '">Your slot <b style="color:' + COLOR[r.status] + '">' + esc(r.headline) + '</b></span>' +
+          '<span class="fact" style="border-color:' + COLOR[r.status] + '">Your slot <b style="color:' + textColour(r.status) + '">' + esc(r.headline) + '</b></span>' +
         '</div>' +
         '<div class="p-body">' +
           '<p>' + esc(s.seeIt) + '</p>' +

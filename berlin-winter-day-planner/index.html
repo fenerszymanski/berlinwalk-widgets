@@ -43,8 +43,10 @@
     .days { grid-template-columns: 1fr; } .day { border-left: 0; border-top: 1px solid #dfe5da; padding: 16px; } .day:first-child { border-top: 0; }
     .fine { padding: 14px 16px 18px; } .pick input { min-width: 0; width: 200px; }
   }
+.pick button:disabled { opacity:.5; cursor:default; }
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#d" data-date-after=".pick" data-date-results="#prev,#next,#sum,.chart,.key,#days"></script>
 </head>
 <body>
 <div class="wp">
@@ -144,7 +146,9 @@
 
   var esc = function (s) { return s.replace(/&/g, '&amp;'); };
   function draw() {
-    var v = $('d').value; if (!v) return;
+    var v = $('d').value; if (!v || !$('d').validity.valid) return;
+    $('prev').disabled = v === $('d').min;
+    $('next').disabled = v === $('d').max;
     var a = v.split('-'), d0 = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])), order = best(d0);
     var small = document.body.clientWidth < 640, W = small ? 360 : 900, L = small ? 34 : 70, R = small ? 10 : 14, H = small ? 58 : 64, T = 26, A = 480, B = 1260;
     var X = function (m) { return L + (Math.max(A, Math.min(B, m)) - A) / (B - A) * (W - L - R); };
@@ -175,7 +179,7 @@
     $('sum').innerHTML = 'On your first day the sun is up from <b>' + hm(first[0]) + ' to ' + hm(first[1]) + '</b>, which gives you ' + Math.floor(len / 60) + ' h ' + Math.round(len % 60) + ' min. The red marks show sunset.' + (moved ? ' I changed the order of the days, because the usual one runs into a closed museum or market.' : '');
   }
 
-  var now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  var today = new Date(new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date()) + 'T00:00:00Z');
   var y = today.getUTCMonth() > 2 || (today.getUTCMonth() === 2 && today.getUTCDate() > 7) ? today.getUTCFullYear() : today.getUTCFullYear() - 1;
   var lo = new Date(Date.UTC(y, 10, 1)), hi = new Date(Date.UTC(y + 1, 2, 7));
   if (today > lo) lo = today;

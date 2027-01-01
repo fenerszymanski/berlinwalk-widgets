@@ -45,18 +45,17 @@
   .vf-opts{display:flex;gap:8px;flex-wrap:wrap}
   .vf-opt{flex:1 1 auto;cursor:pointer}
   .vf-opt input{position:absolute;opacity:0;pointer-events:none}
-  .vf-opt span{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-align:center;padding:11px 10px;border:1.5px solid #e0d3bd;border-radius:10px;font-size:.83rem;font-weight:600;color:#5c4a38;background:#fdfaf3;transition:all .15s;line-height:1.3}
+  .vf-opt span{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-align:center;padding:11px 10px;border:1.5px solid #e0d3bd;border-radius:10px;font-size:.83rem;font-weight:600;color:#5c4a38;background:#fdfaf3;transition:box-shadow .15s;line-height:1.3}
   .vf-opt input:checked + span{background:var(--pho);border-color:var(--pho);color:#fff;box-shadow:0 4px 12px rgba(184,52,27,.28)}
-  .vf-opt input:focus-visible + span{outline:3px solid #ffcf33;outline-offset:2px}
+  .vf-opt input:focus-visible + span{outline:3px solid #123D18;outline-offset:2px}
 
   .vf-cta{width:100%;margin-top:6px;border:0;cursor:pointer;background:var(--bw-yellow,#FFE600);color:#123D18;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;font-family:inherit;transition:filter .15s}
   .vf-cta:hover{filter:brightness(.95)}
   .vf-cta:focus-visible{outline:3px solid var(--pho);outline-offset:2px}
 
   .vf-result{margin-top:16px;display:none}
-  .vf-result.on{display:block;animation:vfin .3s ease}
-  @keyframes vfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
+  .vf-result.on{display:block}
+  .vf-result h3[tabindex="-1"]:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
   .vf-verdict{background:linear-gradient(135deg,#123D18,#1B5E20);color:#fff;border-radius:15px;padding:15px 16px;margin-bottom:12px}
   .vf-verdict .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#ffe600;margin:0 0 4px}
   .vf-verdict h3{margin:0 0 6px;font-size:1.16rem;font-weight:800;line-height:1.2}
@@ -66,7 +65,7 @@
   .vf-venue-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px}
   .vf-venue-h b{font-size:1rem;color:var(--pho-dark);line-height:1.2}
   .vf-price{font-size:.8rem;font-weight:700;color:var(--herb);white-space:nowrap}
-  .vf-area{font-size:.76rem;color:#8a7860;margin-bottom:7px;font-weight:600}
+  .vf-area{font-size:.8rem;color:#69503a;margin-bottom:7px;font-weight:600}
   .vf-area .stn{color:#5c4a38}
   .vf-venue p{margin:0 0 6px;font-size:.86rem;line-height:1.5;color:#4a3d2e}
   .vf-order{font-size:.82rem;line-height:1.45;background:var(--broth);border-radius:8px;padding:7px 10px;color:#5c4a38}
@@ -81,7 +80,7 @@
   .vf-deep p{margin:0;font-size:.83rem;line-height:1.5;color:#5c4a38}
 
   .vf-again{min-height:44px;background:none;border:0;color:var(--pho-dark);font-weight:700;font-size:.86rem;cursor:pointer;padding:11px 8px;font-family:inherit;text-decoration:underline}
-  .vf-note{font-size:.75rem;color:#9a8a72;text-align:center;margin:8px 4px 0;line-height:1.4}
+  .vf-note{font-size:.8rem;color:#68553e;text-align:center;margin:8px 4px 0;line-height:1.4}
   @media (max-width:430px){
     .vf-top h2{font-size:1.24rem}
     .vf-world{flex:1 1 100%}
@@ -95,8 +94,8 @@
   <div class="vf-top">
     <div class="vf-bowls" aria-hidden="true">🍜</div>
     <p class="vf-kicker" data-bw-repeat>Berlin Vietnamese Food Finder</p>
-    <h2 data-bw-heading>Which Vietnamese bowl is right for you tonight?</h2>
-    <p>Vietnamese food is part of everyday Berlin, but the useful choice depends on your evening. Tell me your situation and I will point you to a current place, with one dish to consider and the nearest station.</p>
+    <h2 data-bw-heading>Where to eat Vietnamese food in Berlin?</h2>
+    <p>Choose a quick bowl in Mitte, a sit-down meal on Kantstraße or a daytime visit to the Dong Xuan Center. I’ll suggest a dish and the nearest station.</p>
   </div>
 
   <div class="vf-worlds" aria-hidden="false">
@@ -205,6 +204,11 @@
   var quiz=document.getElementById('vfQuiz');
   var out=document.getElementById('vfResult');
 
+  function clearResult(){
+    out.classList.remove('on');
+    out.textContent='';
+  }
+  quiz.addEventListener('change',clearResult);
   quiz.addEventListener('submit', function(e){
     e.preventDefault();
     var mood=quiz.mood.value, diet=quiz.diet.value, reach=quiz.reach.value;
@@ -221,11 +225,19 @@
     html+='<p class="vf-note">Places change. Check current opening hours before you set off, especially for a trip out to Lichtenberg.</p>';
     out.innerHTML=html;
     out.classList.add('on');
+    var heading=out.querySelector('h3');
+    if(heading){
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+    out.scrollIntoView({block:'start',behavior:'instant'});
     document.getElementById('vfAgain').addEventListener('click', function(){
-      out.classList.remove('on'); out.innerHTML='';
-      out.scrollIntoView?window.scrollTo(0,0):null;
+      quiz.reset();
+      clearResult();
+      var first=quiz.querySelector('input:checked');
+      if(first)first.focus({preventScroll:true});
+      quiz.scrollIntoView({block:'start',behavior:'instant'});
     });
-    out.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 })();
 </script>

@@ -64,6 +64,7 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#range" data-date-after=".bh-pick" data-date-results="#cursor,.bh-date,.bh-day,.bh-sec + .bh-sec"></script>
 </head>
 <body>
 <div class="bh">
@@ -85,10 +86,10 @@
         <span><i style="background:#c9d3e6"></i>After dark</span>
       </div>
     </div>
-    <label class="bh-pick" for="range">Your visit date <input id="range" type="date" min="2026-10-19" max="2027-02-28" value="2026-12-24"></label>
+    <label class="bh-pick" for="range">Your visit date <input id="range" type="date" min="2026-10-19" max="2027-02-28"></label>
     <div class="bh-date">
-      <b id="dateLabel">Thursday 24 December 2026</b>
-      <span class="bh-badge" id="badge">Closed</span>
+      <b id="dateLabel"></b>
+      <span class="bh-badge" id="badge"></span>
       <div class="bh-nav">
         <button type="button" id="prev" aria-label="Previous day">&larr; Day</button>
         <button type="button" id="next" aria-label="Next day">Day &rarr;</button>
@@ -217,7 +218,6 @@
     svg.appendChild(node('text', { x: x0 + 3, y: yOf(sun(START).set) + 12, class: 't-ax', fill: '#E63946', style: 'fill:#E63946' }, 'sunset'));
     var cur = node('rect', { id: 'cursor', x: x0, y: top - 4, width: Math.max(w, 2.5), height: h + 8, fill: 'none', stroke: '#c62828', 'stroke-width': 1.6, rx: 1 });
     svg.appendChild(cur);
-    svg.addEventListener('click', function (e) { var r = e.target.closest && e.target.closest('.d-hit'); if (r) setDay(+r.getAttribute('data-i')); });
     svg._geo = { x0: x0, w: w };
   }
 
@@ -290,7 +290,8 @@
 
   function render() {
     var t = START + state.i * DAY_MS, dd = new Date(t), info = dayInfo(t), s = sun(t);
-    el('range').value = iso(START + state.i * DAY_MS);
+    el('prev').disabled = state.i === 0;
+    el('next').disabled = state.i === MAX_IDX;
     el('dateLabel').textContent = WD[dd.getUTCDay()] + ' ' + dd.getUTCDate() + ' ' + MO[dd.getUTCMonth()] + ' ' + dd.getUTCFullYear();
     var b = el('badge'); b.className = 'bh-badge';
     if (info.kind === 'day') b.textContent = 'Day park ' + fmtH(info.open) + ' to ' + fmtH(info.close);
@@ -362,9 +363,14 @@
     el('price').textContent = price;
   }
 
-  function setDay(i) { state.i = Math.max(0, Math.min(MAX_IDX, i)); render(); }
+  function setDay(i) {
+    state.i = Math.max(0, Math.min(MAX_IDX, i));
+    el('range').value = iso(START + state.i * DAY_MS);
+    render();
+  }
 
   function fromInput(e) { var v = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; var p = v.split('-'); setDay(Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - START) / DAY_MS)); }
+  el('strip').addEventListener('click', function (e) { var r = e.target.closest && e.target.closest('.d-hit'); if (r) setDay(+r.getAttribute('data-i')); });
   el('range').addEventListener('change', fromInput);
   el('range').addEventListener('input', fromInput);
   el('prev').addEventListener('click', function () { setDay(state.i - 1); });
@@ -379,10 +385,9 @@
 
   window.bwReadToolData('data.json').then(function (d) {
     DATA = d;
-    var today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    state.i = Math.max(0, Math.min(MAX_IDX, Math.round((today - START) / DAY_MS)));
+    var today = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date());
     drawStrip();
-    render();
+    setDay(Math.round((Date.parse(today) - START) / DAY_MS));
     var lastW = window.innerWidth;
     window.addEventListener('resize', function () { if (Math.abs(window.innerWidth - lastW) < 20) return; lastW = window.innerWidth; drawStrip(); render(); });
     el('foot').textContent = 'Opening days, hours and prices checked on ' + d.checkedOn + ' against the Baum & Zeit site (opening hours, prices and tours). Direct RE7 train times from Berlin Hauptbahnhof checked on ' + d.checkedOn + ' for ' + d.trainCheckedFor + ' via DB Regio and int.bahn.de (verified through ' + d.trainVerifiedUntil + '; Stadtbahn works ended on 12 December 2026). Sunset is calculated for the site. Hours can change at short notice for weather or events.';

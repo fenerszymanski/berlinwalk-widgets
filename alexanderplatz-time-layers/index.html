@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexanderplatz Time Layers: The Square Era by Era, From 1805 to Today</title>
-<meta name="description" content="Step through Alexanderplatz from the 1805 cattle market to today on a real map of the square: what stood where, what is gone and what you can still see.">
+<title>Alexanderplatz Time Layers: The Square Era by Era, From 1805 to 2026</title>
+<meta name="description" content="Step through Alexanderplatz from the 1805 cattle market to 2026 on a real map of the square: what stood where, what is gone and what you can still see.">
 <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
@@ -57,7 +57,7 @@
   <div class="tl-head">
     <span class="tl-kick">Alexanderplatz Time Layers</span>
     <h1 data-bw-heading>Stand at the World Clock and step back in time</h1>
-    <p>The map is today's Alexanderplatz, drawn from OpenStreetMap. Pick a year: the buildings that already stood then turn green, the ones that came later stay grey, and the card tells you what has gone and what you can still see.</p>
+    <p>The map shows Alexanderplatz in 2026, drawn from OpenStreetMap. Pick a year: the buildings that already stood then turn green, the ones that came later stay grey, and the card tells you what has gone and what you can still see.</p>
   </div>
   <div class="years" id="years" aria-label="Choose a year"></div>
   <div class="tl-body">
@@ -109,7 +109,7 @@
       what: 'On 4 November 1989 East Berliners filled the square for one of the biggest demonstrations the GDR ever saw, called by East Berlin actors, artists and opposition groups. Estimates run from 500,000 to nearly a million. Five days later the Wall opened.',
       keep: 'Everything you saw in the 1971 step.', gone: 'The state the crowd was protesting against.',
       look: 'Stand still for a minute and picture the whole open space around you full of people, from the station to the Haus des Lehrers.' },
-    { year: 2026, title: 'Today: towers that are still coming',
+    { year: 2026, title: 'Towers under construction in 2026',
       what: 'A 1993 competition, won by Hans Kollhoff, planned a ring of high-rises. For years almost none were built. Trams came back across the square in 1998, the Alexa mall opened in 2007, and new towers are now rising at the edges, such as Covivio\'s 130-metre 030BLN, which the developer expects to finish in the second half of 2027.',
       keep: 'Layers from 1882, 1932 and 1969 side by side.', gone: 'The Berolina, still. A society has campaigned for a copy since 2000.',
       look: 'Count the layers from where you stand: viaduct, Behrens, the GDR ring, then the glass towers behind.' }
@@ -151,7 +151,7 @@
   var yearsBox = document.getElementById('years');
   var yearButtons = ERAS.map(function (era, i) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'yr'; b.textContent = era.year === 2026 ? 'Today' : String(era.year);
+    b.type = 'button'; b.className = 'yr'; b.textContent = String(era.year);
     b.addEventListener('click', function () { currentStep = i; render(); });
     yearsBox.appendChild(b); return b;
   });
@@ -171,7 +171,7 @@
     tram.forEach(function (t) { t.setAttribute('opacity', year === 2026 ? .75 : 0); });
     berolina.setAttribute('opacity', (year >= 1932 && year < 1971) ? 1 : 0);
     labelNodes.forEach(function (l) { var s = shapes.filter(function (x) { return x.i === l.id; })[0]; var on = s && standing(s.y, year); l.node.setAttribute('fill', on ? '#123D18' : '#5f655a'); l.node.setAttribute('opacity', on ? 1 : .8); });
-    document.getElementById('count').textContent = 'Layer ' + (currentStep + 1) + ' of ' + ERAS.length + ' · ' + (year === 2026 ? 'today' : year);
+    document.getElementById('count').textContent = 'Layer ' + (currentStep + 1) + ' of ' + ERAS.length + ' · ' + year;
     document.getElementById('title').textContent = era.title;
     document.getElementById('what').textContent = era.what;
     document.getElementById('keep').textContent = era.keep;

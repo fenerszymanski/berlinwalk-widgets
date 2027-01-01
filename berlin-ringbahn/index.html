@@ -124,6 +124,7 @@
   }
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-keyboard.js" data-key-group="diagram"></script>
 </head>
 <body>
 <div class="rbx">
@@ -383,7 +384,7 @@
     blurbEl.innerHTML = s.blurb;
     var hub = nextHubFrom(i);
     hintEl.innerHTML = 'On the <b>' + (clockwise ? 'S41' : 'S42') + '</b> in this direction, the next big interchange is <b>' + hub + '</b>.';
-    stnEls.forEach(function (g, k) { g.classList.toggle('is-sel', k === i); });
+    stnEls.forEach(function (g, k) { g.classList.toggle('is-sel', k === i); g.setAttribute('aria-pressed',String(k === i)); });
     // if selection is on a side that is not lit, follow the selection's side softly
   }
 
@@ -394,7 +395,7 @@
     return e;
   }
   function sideColor(side) {
-    return side === 'ne' ? '#5a8a2a' : side === 'se' ? '#b9791a' : side === 'sw' ? '#2f7ba5' : '#8a58a0';
+    return side === 'ne' ? '#365e1c' : side === 'se' ? '#805000' : side === 'sw' ? '#22577a' : '#754286';
   }
 
   function setDirection(cw) {

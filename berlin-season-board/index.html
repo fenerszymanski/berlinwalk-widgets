@@ -64,6 +64,7 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#sb-date" data-date-after=".sb-pick" data-date-results=".sb-chartwrap,.sb-legend,#sb-state,.sb-next,#sb-note"></script>
 </head>
 <body>
 <div class="sb">
@@ -233,7 +234,8 @@
   }
 
   function render() {
-    var iso = clamp(dateInput.value || DATA.window.start);
+    if (!dateInput.value || !dateInput.validity.valid) return;
+    var iso = clamp(dateInput.value);
     if (dateInput.value !== iso) dateInput.value = iso;
     draw(iso);
 
@@ -275,8 +277,7 @@
 
   window.bwReadToolData('data.json').then(function (json) {
     DATA = json;
-    var today = new Date();
-    var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    var iso = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date());
     dateInput.value = clamp(iso);
     dateInput.addEventListener('change', render);
     window.addEventListener('resize', render);

@@ -112,6 +112,16 @@
   .cn-emergency a:focus-visible { outline:3px solid #123d18; outline-offset:3px; }
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+  .cn-choice { display:block; margin:4px 14px 12px; color:#fff; font-size:14px; font-weight:700; }
+  .cn-choice select { display:block; width:100%; min-width:0; margin-top:6px; background:white; color:#123d18; padding:8px; border:1px solid #e8efe2; border-radius:8px; font:inherit; font-size:16px; font-weight:500; text-overflow:ellipsis; min-height:46px; }
+  .cn-choice select:focus-visible { outline:3px solid #ffe600; outline-offset:3px; }
+  .cn #bw-date-check-note { margin:8px 14px 14px; }
+  .cn #bw-date-check-note p { color:#583900; }
+  .cn-pin[aria-hidden="true"] { pointer-events:none; }
+</style>
+<script defer src="../js/tool-keyboard.js" data-key-group="diagram"></script>
+<script defer src="../js/tool-date-input.js" data-date-fields="#cnDate" data-date-after=".cn-when" data-date-results=".cn-step,#cnHours,#cnSum,#cnWarn,#cnFilter,#cnZoom,.cn-choice,.cn-map,#cnCard,.cn-lines,#cnCalls"></script>
 </head>
 <body>
 <div class="cn">
@@ -136,13 +146,16 @@
       <button type="button" id="cnNext" aria-label="One hour later">&#8250;</button>
     </div>
   </div>
-  <div class="cn-hours" id="cnHours" role="group" aria-label="Hour of the night"></div>
+  <div class="cn-hours" id="cnHours" data-key-row role="group" aria-label="Hour of the night"></div>
   <div class="cn-sum" id="cnSum" aria-live="polite"></div>
   <div class="cn-warn" id="cnWarn" hidden></div>
   <div class="cn-filter" id="cnFilter" role="group" aria-label="Who the shelter takes"></div>
+  <label class="cn-choice" for="cnSelect">Find a shelter or night café
+    <select id="cnSelect" aria-controls="cnCard cnMap"></select>
+  </label>
   <div class="cn-zoom" id="cnZoom" role="group" aria-label="Map view"><button type="button" data-z="city" aria-pressed="true">Whole city</button><button type="button" data-z="inner" aria-pressed="false">Inner city close-up</button></div>
   <div class="cn-map"><svg id="cnMap" viewBox="0 0 913 748" role="group" aria-label="Map of Berlin districts with the emergency shelters on the Kältehilfe list"></svg></div>
-  <div class="cn-card" id="cnCard"></div>
+  <div class="cn-card" id="cnCard" aria-live="polite"></div>
   <div class="cn-lines">
     <h3>Listed phone hours</h3>
     <svg id="cnLines" viewBox="0 0 640 226" role="img" aria-label="Opening hours of the Berlin cold-weather help lines across the night"></svg>
@@ -214,7 +227,7 @@
   }
 
   var dateIn = document.getElementById('cnDate');
-  var today = new Date(); today.setHours(12, 0, 0, 0);
+  var today = parseDay(new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date()));
   var lo = parseDay('2026-10-01'), hi = parseDay('2027-04-30');
   if (today > hi) hi = today; // after the winter: today, with the places that stay open all year
   dateIn.max = iso(hi);
@@ -259,11 +272,30 @@
   var pins = {};
   var VIEWS = { city: { box: '0 0 913 748', k: 1 }, inner: { box: '285 235 300 246', k: 3.04 } };
   var view = 'city';
+  var chooser = document.getElementById('cnSelect');
+  chooser.addEventListener('change', function () {
+    picked = chooser.value;
+    if (view === 'inner' && pins[picked].getAttribute('aria-hidden') === 'true') {
+      document.querySelector('#cnZoom [data-z="city"]').click();
+    }
+    render();
+  });
+  function available(p) {
+    return shown[p.group] && (view === 'city' || (p._x >= 285 && p._x <= 585 && p._y >= 235 && p._y <= 481));
+  }
+  function showPin(p) {
+    var g = pins[p.id];
+    var hidden = !available(p);
+    if (g.getAttribute('aria-hidden') !== String(hidden)) g.setAttribute('aria-hidden',String(hidden));
+    g.classList.toggle('is-hidden', hidden);
+    g.classList.toggle('is-pick', p.id === picked);
+    g.setAttribute('aria-pressed',String(p.id === picked));
+  }
   var order = DATA.places.slice().sort(function (a, b) { return b.beds - a.beds; });
   order.forEach(function (p) {
     var x = px(p.lon) + (nudge[p.id] ? nudge[p.id][0] : 0), y = py(p.lat) + (nudge[p.id] ? nudge[p.id][1] : 0);
     var r = 6 + Math.sqrt(p.beds) * 1.15;
-    p._r = r;
+    p._r = r; p._x = x; p._y = y;
     var g = el('g', { 'class': 'cn-pin', tabindex: '0', role: 'button', 'aria-label': p.name + ', ' + p.addr }, svg);
     el('circle', { cx: x, cy: y, r: r + 9, 'class': 'halo' }, g);
     el('circle', { cx: x, cy: y, r: r, fill: GCOL[p.group], 'class': 'ring', stroke: '#0f1f12', 'stroke-width': 2 }, g);
@@ -280,6 +312,7 @@
       svg.setAttribute('viewBox', VIEWS[view].box); svg.classList.toggle('is-inner', view === 'inner');
       var k = VIEWS[view].k;
       DATA.places.forEach(function (p) {
+        showPin(p);
         var c = pins[p.id].querySelectorAll('circle');
         var r = view === 'inner' ? Math.max(4, p._r / k * 1.25) : p._r;
         c[0].setAttribute('r', r + 9 / (view === 'inner' ? k / 1.25 : 1)); c[1].setAttribute('r', r);
@@ -296,18 +329,31 @@
   var SHORT = { kht: 'Kältehilfetelefon', waerme: 'Wärmebus', kaelte: 'Kältebus', obdach: 'Obdachbus', karuna: 'Karuna Sub', sos: '112 emergency' };
 
   function render() {
+    if (!dateIn.value || !dateIn.validity.valid) return;
     var d = parseDay(dateIn.value), t = STEPS[currentStep];
     var later = t >= 24 ? new Date(d.getTime() + 864e5) : d;
     document.getElementById('cnClock').textContent = hh(t);
     [].forEach.call(hoursBox.children, function (b, i) { b.classList.toggle('is-on', i === currentStep); b.setAttribute('aria-pressed', i === currentStep ? 'true' : 'false'); });
 
+    var eligible = DATA.places.filter(function (p) { return shown[p.group]; });
+    eligible.sort(function (a,b) {
+      return Number(placeOpen(b,d,t)) - Number(placeOpen(a,d,t)) || a.name.localeCompare(b.name,'de');
+    });
+    if (!eligible.some(function (p) { return p.id === picked; })) picked = eligible.length ? eligible[0].id : '';
+    chooser.replaceChildren();
+    chooser.disabled = !eligible.length;
+    if (!eligible.length) chooser.add(new Option('Choose a group above',''));
+    eligible.forEach(function (p) {
+      var text = (placeOpen(p,d,t) ? 'Open' : 'Closed') + ' · ' + p.name + ' (' + p.area + ')';
+      chooser.add(new Option(text,p.id));
+    });
+    chooser.value = picked;
     var openN = 0, inGroups = 0;
     DATA.places.forEach(function (p) {
       var g = pins[p.id], on = placeOpen(p, d, t), vis = shown[p.group];
-      g.classList.toggle('is-hidden', !vis);
+      showPin(p);
       g.classList.toggle('is-open', on);
       g.classList.toggle('is-closed', !on);
-      g.classList.toggle('is-pick', p.id === picked);
       if (vis) { inGroups++; if (on) openN++; }
     });
     var when = DAYNAMES[wd(later)] + ' ' + later.getDate() + ' ' + MONTHS[later.getMonth()] + ', ' + hh(t);
@@ -319,16 +365,21 @@
     warn.textContent = 'This map shows published hours. Call first to check for a free bed.';
 
     var p = DATA.places.filter(function (x) { return x.id === picked; })[0];
-    var on = placeOpen(p, d, t);
-    var who = { all: 'Everyone', women: 'Women only', men: 'Men only', families: 'Adults with children only', cafe: 'Night café, everyone' }[p.group];
-    if (p.who) who = p.who;
-    var hours = (p.open === 0 && p.close === 24) ? 'Open day and night' : ('From ' + hh(p.id === 'marie' && wd(d) === 1 ? 15 : p.open) + (p.close === null ? '' : ' to ' + hh(p.id === 'lichtblick' && (wd(d) > 4) ? 9 : p.close)));
-    var season = p.season === 'year' ? 'All year' : (p.season[0] === '10-01' && p.season[1] === '04-30' ? '1 October to 30 April' : p.season.map(function (s) { return +s.slice(3) + ' ' + MONTHS[+s.slice(0, 2) - 1]; }).join(' to '));
-    document.getElementById('cnCard').innerHTML = '<h2>' + p.name + '</h2><div class="meta">' + p.addr + ', ' + p.area + ' &middot; ' + who + ' &middot; ' + (p.beds ? p.beds + ' places' : 'no beds') + '</div>' +
-      '<span class="state ' + (on ? 'open' : 'closed') + '">' + (on ? 'Listed as open at ' + hh(t) : 'Listed as closed at ' + hh(t)) + '</span>' +
-      '<p>' + hours + '. ' + season + '. ' + (p.note ? p.note + ' ' : '') + (p.phone ? 'Phone <a href="tel:' + p.phone.replace(/\s/g, '') + '">' + p.phone + '</a>.' : 'The list gives no phone number.') + '</p>';
+    if (!p) {
+      document.getElementById('cnCard').textContent = 'Choose a group above to see places and contact details.';
+      document.getElementById('cnSum').textContent = 'All groups are hidden.';
+    } else {
+      var on = placeOpen(p, d, t);
+      var who = { all: 'Everyone', women: 'Women only', men: 'Men only', families: 'Adults with children only', cafe: 'Night café, everyone' }[p.group];
+      if (p.who) who = p.who;
+      var hours = (p.open === 0 && p.close === 24) ? 'Open day and night' : ('From ' + hh(p.id === 'marie' && wd(d) === 1 ? 15 : p.open) + (p.close === null ? '' : ' to ' + hh(p.id === 'lichtblick' && (wd(d) > 4) ? 9 : p.close)));
+      var season = p.season === 'year' ? 'All year' : (p.season[0] === '10-01' && p.season[1] === '04-30' ? '1 October to 30 April' : p.season.map(function (s) { return +s.slice(3) + ' ' + MONTHS[+s.slice(0, 2) - 1]; }).join(' to '));
+      document.getElementById('cnCard').innerHTML = '<h2>' + p.name + '</h2><div class="meta">' + p.addr + ', ' + p.area + ' &middot; ' + who + ' &middot; ' + (p.beds ? p.beds + ' places' : 'no beds') + '</div>' +
+        '<span class="state ' + (on ? 'open' : 'closed') + '">' + (on ? 'Listed as open at ' + hh(t) : 'Listed as closed at ' + hh(t)) + '</span>' +
+        '<p>' + hours + '. ' + season + '. ' + (p.note ? p.note + ' ' : '') + (p.phone ? 'Phone <a href="tel:' + p.phone.replace(/\s/g, '') + '">' + p.phone + '</a>.' : 'The list gives no phone number.') + '</p>';
 
-    while (lineSvg.firstChild) lineSvg.removeChild(lineSvg.firstChild);
+    }
+    lineSvg.replaceChildren();
     var cw = lineSvg.parentNode.clientWidth || 640;
     VW = Math.max(330, Math.min(640, cw)); X0 = VW < 480 ? 104 : 140; X1 = VW - 4;
     lineSvg.setAttribute('viewBox', '0 0 ' + VW + ' ' + (TOP + ROW * DATA.lines.length));
