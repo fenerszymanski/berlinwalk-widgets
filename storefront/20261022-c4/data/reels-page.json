@@ -1,7 +1,18 @@
 {
  "schema": 1,
- "updated": "2027-01-01T06:12:05.000Z",
+ "updated": "2027-01-01T17:12:06.000Z",
  "reels": [
+  {
+   "id": "open-the-map-31-phone-code-03",
+   "title": "Did you know these phone codes hide a shape?",
+   "date": "2027-01-01T17:12:06.000Z",
+   "credits": "open-the-map-31-phone-code-03",
+   "products": [
+    "wc",
+    "hoodie-berlin-plattenbau-sf500"
+   ],
+   "cover": "reels/open-the-map-31-phone-code-03.webp"
+  },
   {
    "id": "yellow-box-arrow",
    "title": "Under many of the yellow boxes at Berlin crossings there's a small raised arrow for people who can't see the light.",
@@ -126,18 +137,6 @@
     "hoodie-zug-faellt-aus-sf500"
    ],
    "cover": "reels/line-logic-07-u-bahn-through-house.webp"
-  },
-  {
-   "id": "berlin-damm-streets",
-   "title": "Berlin has almost a hundred streets that end in Damm, and hardly any of them is a dam.",
-   "date": "2026-12-24T17:09:07.000Z",
-   "credits": "berlin-damm-streets",
-   "products": [
-    "hoodie-tempelhof-sf500",
-    "ed-print-28-kudamm",
-    "pr-mehringplatz"
-   ],
-   "cover": "reels/berlin-damm-streets.webp"
   }
  ]
 }
