@@ -62,6 +62,16 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
+<style>
+.gw-map .g-shape:focus-visible { stroke: #123d18; stroke-width: 4; }
+.gw-map .g-badge, .gw-map .g-num { pointer-events:none; }
+</style>
 </head>
 <body>
 <div class="gw" id="gw">
@@ -94,7 +104,11 @@
   <div class="gw-time" id="gwTime"></div>
   <div class="gw-out" id="gwOut" aria-live="polite"></div>
   <div class="gw-move" id="gwMove"></div>
-  <div class="gw-detail" id="gwDetail">Tap a garden on the map to see what is in it.</div>
+  <div class="bw-choice-row" style="margin:12px 16px 0">
+    <label for="gwGarden">Explore a garden</label>
+    <select id="gwGarden" aria-controls="gwDetail"><option value="">All gardens</option></select>
+  </div>
+  <div class="gw-detail" id="gwDetail" aria-live="polite"></div>
   <div class="gw-foot" id="gwFoot"></div>
 </div>
 <script src="../js/tool-data.js" onerror="window.bwReadToolData=(p,o)=>Array.isArray(p)?Promise.all(p.map(u=>fetch(u,o).then(r=>r.json()))):fetch(p,o).then(r=>r.json())"></script>
@@ -151,7 +165,7 @@
 
   function drawMap(p) {
     var box = $('gwMap'); box.innerHTML = '';
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Map of the Gardens of the World in Marzahn with the themed gardens, the main entrance and the cable car to U5 Kienberg' }, box);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Map of the Gardens of the World in Marzahn with the themed gardens, the main entrance and the cable car to U5 Kienberg' }, box);
     var defs = el('defs', {}, svg);
     var pat = el('pattern', { id: 'gwHatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
     el('rect', { width: 6, height: 6, fill: '#eef1ec' }, pat); el('rect', { width: 2.4, height: 6, fill: '#c7cdc3' }, pat);
@@ -174,8 +188,22 @@
       if (g.shape) shape = el('path', { d: pathOf(g.shape, true), 'class': 'g-shape ' + cls, tabindex: 0 }, svg);
       else { var q = proj(g.at); shape = el('circle', { cx: q[0], cy: q[1], r: 13, 'class': 'g-shape ' + cls, tabindex: 0 }, svg); }
       el('title', {}, shape).textContent = g.name;
+      shape.setAttribute('role','button');
+      shape.setAttribute('aria-label',g.name + (closed ? ', closed during this period' : order[g.key] ? ', on the route' : ', beyond this visit'));
+      shape.setAttribute('aria-pressed',String(g.key === picked));
+      shape.dataset.id = g.key;
+      shape.setAttribute('tabindex', g.key === (picked || D.gardens[0].key) ? '0' : '-1');
       shape.addEventListener('click', function () { picked = g.key; render(); });
-      shape.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picked = g.key; render(); } });
+      shape.addEventListener('keydown', function(e) {
+        var i = D.gardens.indexOf(g), max = D.gardens.length;
+        var target = {'ArrowRight':(i+1)%max, 'ArrowDown':(i+1)%max, 'ArrowLeft':(i+max-1)%max, 'ArrowUp':(i+max-1)%max, Home:0, End:max-1, Enter:i, ' ':i}[e.key];
+        if (target === undefined) return;
+        e.preventDefault();
+        picked = D.gardens[target].key;
+        render();
+        var active = $('gwMap').querySelector('.g-shape[tabindex="0"]');
+        if (active) active.focus({preventScroll:true});
+      });
       if (order[g.key]) { var c = proj(g.at); el('circle', { cx: c[0], cy: c[1], r: 11, 'class': 'g-badge' }, svg); el('text', { x: c[0], y: c[1] + .5, 'class': 'g-num g-num-w' }, svg).textContent = order[g.key]; }
     });
   }
@@ -227,8 +255,9 @@
         (closed.length ? '<p class="muted">Closed for part or all of this period: ' + closed.join(', ') + '.</p>' : '');
     }
     $('gwMove').innerHTML = '<b>My move:</b> ' + win.move;
+    $('gwGarden').value = picked || '';
     var g = D.gardens.filter(function (x) { return x.key === picked; })[0];
-    $('gwDetail').innerHTML = g ? '<b>' + g.name + '</b> (about ' + g.min + ' min): ' + g.note : 'Tap a garden on the map to see what is in it.';
+    $('gwDetail').innerHTML = g ? '<b>' + g.name + '</b> (about ' + g.min + ' min). ' + (win.closed.indexOf(g.key) >= 0 ? 'Closed for part or all of this period. ' : '') + g.note : 'Choose a garden from the list or select it on the map.';
   }
 
   function init() {
@@ -248,6 +277,21 @@
       wins.appendChild(b);
     });
     win = ahead[0];
+    D.gardens.forEach(function(g) { $('gwGarden').add(new Option(g.name,g.key)); });
+    $('gwGarden').addEventListener('change',function() { picked = this.value || null; render(); });
+    function radioStops() {
+      Array.from(wins.children).forEach(function(btn) { btn.tabIndex = btn.getAttribute('aria-checked') === 'true' ? 0 : -1; });
+    }
+    radioStops();
+    wins.addEventListener('click',radioStops);
+    wins.addEventListener('keydown',function(e) {
+      var i = Array.from(wins.children).indexOf(e.target), max = wins.children.length;
+      if (i === -1) return;
+      var index = {'ArrowRight':(i+1)%max,'ArrowDown':(i+1)%max,'ArrowLeft':(i+max-1)%max,'ArrowUp':(i+max-1)%max,Home:0,End:max-1}[e.key];
+      if (index === undefined) return;
+      e.preventDefault();
+      wins.children[index].click();wins.children[index].focus();
+    });
     clampArrival();
     $('gwEarlier').addEventListener('click', function () { arrMin -= 30; clampArrival(); render(); });
     $('gwLater').addEventListener('click', function () { arrMin += 30; clampArrival(); render(); });

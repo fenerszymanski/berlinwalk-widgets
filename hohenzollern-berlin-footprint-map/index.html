@@ -12,6 +12,17 @@
   <script defer src="../js/brand.js"></script>
 <style>@media(max-width:700px){html[data-bw-ui]{--bw-cover-0:url("assets/compact/hero.webp")}}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
+<style>
+#bw-hohenzollern-map .bw-stop-card .bw-choice-row { margin-top: 0; margin-bottom: 12px; }
+#bw-hohenzollern-map .bw-stop-card .bw-choice-row label { color: inherit; }
+#bw-hohenzollern-map .bw-stop-card, #bw-hohenzollern-map .bw-stop-card select { min-width: 0; }
+</style>
 </head>
 <body>
 <div id="bw-hohenzollern-map">
@@ -751,7 +762,11 @@
           </article>
 
           <article class="bw-stop-card">
-            <h3 id="bw-stop-title">Schlossplatz / Humboldt Forum</h3>
+            <div class="bw-choice-row">
+              <label for="hzSelect">Explore a stop on this route</label>
+              <select id="hzSelect" aria-controls="bw-stop-title bw-stop-copy"></select>
+            </div>
+            <h3 id="bw-stop-title" aria-live="polite">Schlossplatz / Humboldt Forum</h3>
             <p id="bw-stop-copy">Start here because the old palace site explains the geography. Look from the palace facades toward the Berliner Dom, Museum Island and Unter den Linden before you move.</p>
             <div class="bw-facts" aria-label="Selected stop details">
               <div class="bw-fact"><strong id="bw-stop-why">Power</strong><span>Layer</span></div>
@@ -957,6 +972,13 @@
         setText('#bw-fact-start', mode.start);
         setText('#bw-fact-extra', hint.extra || mode.extra);
 
+        var choice = $('#hzSelect');
+        if (choice.dataset.stopKeys !== active.join(',')) {
+          choice.replaceChildren();
+          active.forEach(function(id) { choice.add(new Option(stops[id].title,id)); });
+          choice.dataset.stopKeys = active.join(',');
+        }
+        choice.value = state.selected;
         renderRouteList(active);
         renderStop(state.selected);
 
@@ -968,7 +990,9 @@
         });
         all('[data-node]').forEach(function (node) {
           var id = node.getAttribute('data-node');
-          node.classList.toggle('bw-inactive', active.indexOf(id) === -1);
+          var disabled = active.indexOf(id) === -1;
+          node.classList.toggle('bw-inactive', disabled);
+          node.style.pointerEvents = disabled ? 'none' : '';
           node.classList.toggle('bw-selected', id === state.selected);
         });
 
@@ -992,6 +1016,7 @@
         });
       });
 
+      $('#hzSelect').addEventListener('change', function() { state.selected = this.value; render(); });
       all('[data-node]').forEach(function (node) {
         node.addEventListener('click', function () {
           state.selected = node.getAttribute('data-node');

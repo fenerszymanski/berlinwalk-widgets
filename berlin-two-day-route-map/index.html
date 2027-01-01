@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-map="route-map" src="../js/tool-map-recovery.js"></script>
   <script defer src="../js/brand.js"></script>
 <link rel="stylesheet" href="../css/tools/map-groups.css">
 <script async src="../js/tool-map-groups.js"></script>
@@ -75,6 +76,8 @@
       .map-panel { position: relative; min-width: 0; min-height: 580px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #dfe8d6; }
       #route-map { width: 100%; height: 100%; min-height: 580px; z-index: 1; }
       .map-label { position: absolute; z-index: 500; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 11px; border-radius: 10px; background: rgba(13,53,20,.92); color: var(--white); font-size: 12px; font-weight: 800; line-height: 1.35; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+      .route-grid.no-streets {grid-template-columns: minmax(0, 1fr)}
+      .route-grid.no-streets .map-panel {display:none}
       .route-grid .map-panel {display:flex;flex-direction:column;background:#fff;height:auto}
       .map-panel .bw-place-nav {padding-inline:7px}
       .map-panel .bw-place-nav {padding-inline:7px}
@@ -188,7 +191,7 @@
             <div class="meta-card"><b id="meta-shape">Mitte</b><span>main area</span></div>
           </div>
 
-          <div class="stop-strip" id="stop-strip" aria-label="Route stops"></div>
+          <div class="stop-strip" id="stop-strip" role="group" aria-label="Route stops"></div>
 
           <article class="stop-card" aria-live="polite">
             <p class="stop-time" id="stop-time"></p>
@@ -295,7 +298,7 @@
         map = L.map('route-map', { scrollWheelZoom: false, zoomControl: true });
         map.options.bwBrowse = true;
         (window.bwToolMaps = window.bwToolMaps || []).push(map);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
@@ -415,18 +418,18 @@
         if (event.key === 'Escape' && !creditsBackdrop.hidden) closeCredits();
       });
 
-      var leafletWaits = 0;
-      var leafletTimer = setInterval(function () {
-        leafletWaits += 1;
-        if (window.L) {
-          clearInterval(leafletTimer);
-          setDay(0);
-        } else if (leafletWaits > 40) {
-          clearInterval(leafletTimer);
-          document.getElementById('route-map').textContent = 'The map could not load. Use the stop sequence beside it.';
-          setDay(0);
-        }
-      }, 100);
+      // Deferred scripts have settled when DOMContentLoaded fires.
+      // Show both days immediately even when only the route list is available.
+      if (!window.L?.map) {
+        const grid = document.querySelector('.route-grid');
+        grid.classList.add('no-streets');
+        window.bwToolMapStart = function () {
+          grid.classList.remove('no-streets');
+          drawDay();
+          renderCard(false);
+        };
+      }
+      setDay(0);
     });
   </script>
 </body>

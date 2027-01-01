@@ -91,12 +91,31 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
+<style>
+.ol-need[hidden] { display: none !important; }
+.ol-point:not(:empty) { padding: 10px 12px; font-size: 14px; line-height: 1.5; background: #edf4e9; color: #123d18; border-left: 4px solid #1b5e20; border-radius: 6px; overflow-wrap: anywhere; }
+.ol-list .t { background: transparent; padding: 0; border: 0; text-align: left; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; max-width: 100%; }
+.ol-list li { grid-template-columns: 31px minmax(0,1fr) auto; overflow-wrap: anywhere; }
+.ol-list li:focus-within { outline: 2px solid #123d18; outline-offset: 2px; }
+.ol-list li .d { white-space: normal; max-width: 80px; }
+@media (max-width: 340px) {
+  .ol-list li { grid-template-columns: 30px minmax(0,1fr); gap: 5px 8px; }
+  .ol-list .d { text-align: left; grid-column: 2; max-width: none; }
+  .ol-list .d small { display: inline; margin-left: 5px; }
+}
+</style>
 </head>
 <body>
 <div class="ol" id="app">
   <div class="ol-top">
     <h2 data-bw-heading>Where the leash comes off in Berlin</h2>
-    <p>Twelve forest areas from Berliner Forsten, the fenced runs four districts publish as open data, and the runs mapped in the other eight. Type your station and the map measures how far each one is from there.</p>
+    <p>Choose a forest area or a dog run on the map. Enter your station to see the closest options and their straight-line distances.</p>
   </div>
 
   <div class="ol-station">
@@ -107,7 +126,7 @@
     </div>
     <button id="go" type="button">Measure from here</button>
   </div>
-  <p class="ol-hint" id="hint">Start typing and pick a station from the list.</p>
+  <p class="ol-hint" id="hint" role="status">Start typing and pick a station from the list.</p>
 
   <div class="ol-map"><svg id="map" viewBox="0 0 1000 824" role="img" aria-label="Map of Berlin with forest dog areas, fenced dog runs and dog-ban zones"></svg></div>
   <div class="ol-key">
@@ -117,7 +136,11 @@
     <span><i class="b">✕</i> dogs not allowed at all</span>
   </div>
 
-  <div class="ol-need is-waiting" id="need">
+  <div class="bw-choice-row"><label for="olPlace">Find a dog run or forest area</label>
+    <select id="olPlace" aria-controls="olPoint"></select>
+  </div>
+  <div class="ol-point" role="status" id="olPoint"></div>
+  <div class="ol-need" id="need" hidden>
     <h3>What does your dog need today?</h3>
     <div class="row">
       <button type="button" data-need="fenced">A fence<small>no reliable recall yet, or a young dog</small></button>
@@ -127,7 +150,7 @@
   </div>
 
   <div class="ol-out" id="out" hidden>
-    <div class="ol-move" id="move"></div>
+    <div class="ol-move" id="move" role="status"></div>
     <ul class="ol-list" id="list"></ul>
     <p class="ol-empty" id="empty" hidden></p>
   </div>
@@ -210,17 +233,35 @@
   const hint = document.getElementById('hint');
   const needBox = document.getElementById('need');
   const out = document.getElementById('out');
+  const olSelect = document.getElementById('olPlace');
+  const olPoint = document.getElementById('olPoint');
+  olSelect.add(new Option('All locations (' + places.length + ')',''));
+  const groups = new Map();
+  places.slice().sort((a,b) => a.district.localeCompare(b.district,'de') || a.name.localeCompare(b.name,'de')).forEach(p => {
+    if (!groups.has(p.district)) {
+      const group = document.createElement('optgroup');
+      group.label = p.district;
+      olSelect.appendChild(group);
+      groups.set(p.district,group);
+    }
+    groups.get(p.district).appendChild(new Option(p.name + (p.closed ? ' (closed)' : ''), p.id));
+  });
+  olSelect.addEventListener('change', () => highlight(olSelect.value || null));
+  const stationKey = text => text.trim().toLocaleLowerCase('de').replace(/ß/g,'ss').replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/^(?:s\+u|u\+s|u|s)\s+/,'');
   function setStation() {
     const q = input.value.trim().toLowerCase();
-    const s = D.stations.find(x => x.n.toLowerCase() === q) || D.stations.find(x => x.n.toLowerCase().startsWith(q) && q.length > 2);
+    const key = stationKey(q);
+    const starts = key.length > 2 ? D.stations.filter(x => stationKey(x.n).startsWith(key)) : [];
+    const s = D.stations.find(x => x.n.toLowerCase() === q) || D.stations.find(x => stationKey(x.n) === key) || (starts.length === 1 ? starts[0] : null);
+    if (!s && starts.length > 1) { hint.textContent = 'Several stations match. Choose one from the station list.'; return; }
     if (!s) { hint.textContent = 'No station by that name. Pick one from the list.'; return; }
     input.value = s.n;
     origin = { n: s.n, lon: s.lon, lat: s.lat, pt: px(s.lon, s.lat) };
     currentStep = Math.max(currentStep, 1);
     hint.textContent = 'Measuring from ' + s.n + '. Rings are 2 km and 5 km as the crow flies.';
-    needBox.classList.remove('is-waiting');
+    needBox.hidden = false;
     drawPin();
-    if (currentStep >= 2) render(); else { out.hidden = false; render(); }
+    render();
   }
   document.getElementById('go').addEventListener('click', setStation);
   input.addEventListener('change', setStation);
@@ -267,6 +308,10 @@
   }
   function render() {
     if (!origin) return;
+    needBox.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed',String(need === b.dataset.need));
+      b.classList.toggle('on',need === b.dataset.need);
+    });
     const ranked = places.filter(passes).map(p => ({ p, d: distanceTo(p) })).sort((a, b) => a.d - b.d).slice(0, 7);
     const list = document.getElementById('list'); list.innerHTML = '';
     const maxD = ranked.length ? ranked[ranked.length - 1].d : 1;
@@ -278,7 +323,7 @@
       if (p.kind === 'forest') sub += (p.station ? ' · ' + p.station : '') + (p.approx ? ' · position approximate, see the forest map' : '');
       else if (p.official) { sub += p.m2 ? ' · about ' + p.m2.toLocaleString('en-GB') + ' m²' : ''; sub += p.fence ? ' · fence ' + p.fence.toFixed(2).replace('.', ',') + ' m' + (p.big ? ', suits big dogs' : '') : ''; sub += ' · city open data'; }
       else sub += (p.fenced ? ' · fenced' : '') + ' · community-mapped, check the sign on site';
-      li.innerHTML = `<span class="n ${cls}">${i + 1}</span><div><div class="t">${p.name}</div><div class="s">${sub}</div></div><div class="d">${fmt(r.d)}<small>${p.kind === 'forest' ? 'to the edge' : 'straight line'}</small></div><div class="bar"><i style="width:${Math.max(4, (r.d / maxD) * 100)}%"></i></div>`;
+      li.innerHTML = `<span class="n ${cls}">${i + 1}</span><div><button type="button" class="t" aria-pressed="false">${p.name}</button><div class="s">${sub}</div></div><div class="d">${fmt(r.d)}<small>${p.kind === 'forest' ? 'to the edge' : 'straight line'}</small></div><div class="bar"><i style="width:${Math.max(4, (r.d / maxD) * 100)}%"></i></div>`;
       li.addEventListener('click', () => highlight(p.id));
       list.appendChild(li);
     });
@@ -296,14 +341,24 @@
     // dim what does not pass
     const keep = new Set(ranked.map(r => r.p.id));
     Object.keys(nodes).forEach(id => nodes[id].classList.toggle('dim', currentStep >= 2 && !keep.has(id)));
+    highlight(currentStep >= 2 && !keep.has(hitId) ? null : hitId);
     if (window.bwResize) window.bwResize();
   }
   function highlight(id) {
     hitId = id;
+    olSelect.value = id || '';
     Object.keys(nodes).forEach(k => nodes[k].classList.toggle('hit', k === id));
-    document.querySelectorAll('#list li').forEach(li => li.classList.toggle('on', li.dataset.id === id));
+    document.querySelectorAll('#list li').forEach(li => {
+      li.classList.toggle('on', li.dataset.id === id);
+      li.querySelector('button').setAttribute('aria-pressed', String(li.dataset.id === id));
+    });
     const p = places.find(x => x.id === id);
-    if (p && !origin) hint.textContent = p.name + ' · ' + p.district + (p.kind === 'forest' ? ' · forest area, dogs run free' : (p.official ? ' · fenced run from the city open-data layer' : ' · community-mapped run'));
+    if (!p) { olPoint.textContent = ''; return; }
+    const kind = p.closed ? 'listed as closed' : p.kind === 'forest' ? 'forest area' : p.official ? 'city-listed dog run' : 'community-mapped dog run';
+    const bits = [p.name,p.district,kind];
+    if (p.addr || p.station) bits.push(p.addr || p.station);
+    if (origin) bits.push(fmt(distanceTo(p))+' from '+origin.n+(p.kind==='forest'?' to the edge':' in a straight line'));
+    olPoint.textContent = bits.join(' · ');
   }
 })();
 </script>

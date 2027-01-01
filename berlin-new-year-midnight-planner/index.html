@@ -53,14 +53,25 @@
   html[data-bw-ui] body button.redo {box-sizing:border-box;min-width:44px;min-height:44px}
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
+<style>
+.bw-edition { background: #fff7c0; color: #123d18; padding: 10px 12px; font-size: 14px; line-height: 1.45; border-radius: 8px; margin: 12px 0; }
+.bw-edition strong { display: block; margin-bottom: 3px; }
+</style>
 </head>
 <body>
 <div class="wrap">
   <p class="kicker">WALK OF BERLIN &bull; NEW YEAR&rsquo;S EVE</p>
   <h1 data-bw-heading>Berlin New Year Midnight Planner</h1>
-  <p class="lede">Five realistic Berlin midnights, plotted hour by hour. Answer three questions and watch the board eliminate the plans that do not fit your night.</p>
+  <p class="lede">Answer three questions to compare five Berlin plans, from dinner in your neighbourhood to midnight at the Brandenburg Gate.</p>
+  <aside class="bw-edition"><strong>31 December 2026</strong> These plans show the event times and access rules for that night. Check the next edition before you book.</aside>
 
-  <div class="qbox" id="qbox"></div>
+  <div class="qbox" id="qbox" aria-live="polite"></div>
 
   <div class="stage"><svg id="board" viewBox="0 0 340 552" role="img" aria-label="Five New Year's Eve plans plotted on a timeline from 18:00 to 02:00"></svg></div>
   <div class="legend">
@@ -70,9 +81,12 @@
     <span><i style="background:#FFE600"></i>Midnight window</span>
     <span><i style="background:#A7B8A2"></i>Getting home</span>
   </div>
-  <p class="hint" id="hint">Tap any column name to read that plan.</p>
+  <div class="bw-choice-row">
+    <label for="midnightChoice">Read any of the five plans</label>
+    <select id="midnightChoice" aria-controls="card"><option value="">Choose a plan</option></select>
+  </div>
 
-  <div class="card" id="card" hidden></div>
+  <div class="card" id="card" aria-live="polite" aria-atomic="true" hidden></div>
 </div>
 
 <script>
@@ -252,7 +266,14 @@
     return PLANS[0];
   }
 
+  var planSelect = document.getElementById('midnightChoice');
+  PLANS.forEach(function(plan) { planSelect.add(new Option(plan.short,plan.id)); });
+  planSelect.addEventListener('change',function(){
+    if (planSelect.value) showCard(planSelect.value);
+    else { openPlan = null; document.getElementById('card').hidden = true; }
+  });
   function showCard(id){
+    planSelect.value = id;
     openPlan = id;
     var plan = planById(id);
     var card = document.getElementById('card');
@@ -287,19 +308,21 @@
     var btns = box.querySelectorAll('[data-pick]');
     for (var b = 0; b < btns.length; b++){
       (function(node){
-        node.addEventListener('click', function(){
+        node.addEventListener('click', function(ev){
           picks[currentStep] = Number(node.getAttribute('data-pick'));
           currentStep = currentStep + 1;
           openPlan = null;
           render();
+          if (!ev.detail) (box.querySelector('[data-pick]') || box.querySelector('#redo'))?.focus({preventScroll:true});
         });
       })(btns[b]);
     }
     var redo = document.getElementById('redo');
-    if (redo) redo.addEventListener('click', function(){
+    if (redo) redo.addEventListener('click', function(ev){
       currentStep = 0; picks = [null, null, null]; openPlan = null;
       document.getElementById('card').hidden = true;
       render();
+      if (!ev.detail) box.querySelector('[data-pick]')?.focus({preventScroll:true});
     });
   }
 
@@ -314,7 +337,13 @@
   function render(){
     drawQuestions();
     drawBoard();
-    if (currentStep >= 3 && openPlan === null) showCard(winner());
+    if (openPlan === null) {
+      if (currentStep >= 3) showCard(winner());
+      else {
+        document.getElementById('card').hidden = true;
+        planSelect.value = '';
+      }
+    }
     if (window.bwResize) window.bwResize();
   }
 

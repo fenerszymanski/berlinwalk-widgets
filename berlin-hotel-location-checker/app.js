@@ -128,10 +128,16 @@ function renderMap() {
   state.map = map;
   map.fitBounds(MAP_BOUNDS, { padding: [18, 18], maxZoom: 11 });
 
-  const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const tiles = window.bwToolTiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
   }).addTo(map);
+  tiles.on('tileload', () => {
+    if (!state.mapTileFailed) return;
+    state.mapTileFailed = false;
+    const hint = $('#selection-status');
+    if (hint.textContent.startsWith('The basemap is partly unavailable.')) setStatus(hint, '');
+  });
   tiles.on('tileerror', () => {
     if (state.mapTileFailed) return;
     state.mapTileFailed = true;

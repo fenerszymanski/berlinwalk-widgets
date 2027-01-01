@@ -61,11 +61,28 @@
 </style>
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
+<style>
+.kgm-find { background: white; border: 1px solid #d5e0cc; padding: 14px; border-radius: 12px; }
+.kgm-search { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; }
+.kgm-search input, .kgm-search button { font: inherit; font-size: 16px; padding: 8px; border-radius: 8px; border: 1px solid #64755f; min-width: 0; min-height: 46px; }
+.kgm-search input { width: 100%; background: #fff; color: #123d18; }
+.kgm-search button { background: #1b5e20; border-color: #1b5e20; color: white; font-weight: 700; }
+#kgmMatches { font-size: 13px; line-height: 1.4; color: #3b543c; margin: 6px 0 12px; }
+#kgmPicked { overflow-wrap: anywhere; }
+#kgmPicked a { display: inline-flex; align-items: center; min-height: 44px; color: #123d18; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+.kgm-find select:disabled { background: #f2f4ef; color: #42523c; opacity: 1; }
+</style>
 </head>
 <body>
 <div class="kgm-head">
   <h1 data-bw-heading>Berlin Kleingarten Colony Map</h1>
-  <p>Every allotment colony in the city, sized by how many plots it holds. Tap your district to see how thin or generous the supply really is, and which association runs the waiting list you would join.</p>
+  <p>Look up an allotment garden by name or street. Choose a district to compare plot counts and find the local associations.</p>
 </div>
 <div class="kgm-chips" id="kgmChips"></div>
 <div class="kgm-map-wrap">
@@ -75,6 +92,17 @@
     <span><span class="kgm-swatch" style="background:#b98a2e"></span>Railway-land colony (Bahn-Landwirtschaft)</span>
     <span>Dot size = number of plots</span>
   </div>
+</div>
+<div class="bw-choice-row kgm-find">
+  <label for="kgmQuery">Garden name or street</label>
+  <div class="kgm-search">
+    <input id="kgmQuery" type="search" autocomplete="off" placeholder="e.g. Schönholz or Fuchsbau" aria-controls="kgmPlaces" aria-describedby="kgmMatches">
+    <button id="kgmClear" type="button">Reset</button>
+  </div>
+  <p id="kgmMatches" role="status"></p>
+  <label for="kgmPlaces">Select an allotment garden</label>
+  <select id="kgmPlaces" aria-controls="kgmPicked"></select>
+  <div id="kgmPicked" aria-live="polite" aria-atomic="true"></div>
 </div>
 <div class="kgm-panel" id="kgmPanel"></div>
 <script src="../js/brand.js"></script>
@@ -173,8 +201,8 @@
     var c = DATA.colonies[state.colony];
     var zp = c.zp === 'BLW' ? 'Bahn-Landwirtschaft (railway land)' : (c.zp === 'ohne Zwischenpächter' ? 'the district green space office directly' : c.zp);
     return '<div class="kgm-colony-card"><h4>' + esc(c.n) + '</h4><p>' +
-      (c.s ? esc(c.s) + ', ' : '') + c.d + ' · <strong>' + fmt(c.pz) + ' plots</strong> on ' + c.ha +
-      ' ha · managed by ' + zp + '</p></div>';
+      (c.s ? esc(c.s) + ', ' : '') + esc(c.d) + ' · <strong>' + fmt(c.pz) + (c.pz === 1 ? ' plot' : ' plots') + '</strong> on ' + c.ha +
+      ' ha · managed by ' + esc(zp) + '</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + c.lat + '%2C' + c.lon + '">Open in Google Maps</a></div>';
   }
 
   function renderPanel() {
@@ -188,8 +216,7 @@
         '<div class="kgm-stat"><b>' + fmt(t.ha) + ' ha</b><i>garden land</i></div>' +
         '</div>' +
         '<h3>Plots per district</h3><div class="kgm-bars">' + barChart() + '</div>' +
-        colonyCard() +
-        '<p class="kgm-note">The east and the edge hold the supply. Pick your district above to see its colonies, its plot count and the association that runs its waiting list.</p>' +
+        '<p class="kgm-note">The map records plot counts. Ask the local association about vacancies and waiting lists.</p>' +
         '<p class="kgm-src">Colony locations, sizes and managing associations: Berlin Senate open data (Kleingartenbestand, February 2025 revision). Waiting lists move in registration order; register with the district association, not with this map.</p>';
       return;
     }
@@ -197,10 +224,6 @@
     var mine = DATA.colonies.filter(function (c) { return c.d === state.district; });
     var top = mine.slice().sort(function (a, b) { return b.pz - a.pz; }).slice(0, 3);
     var share = ((d.parcels / t.parcels) * 100).toFixed(1);
-    var supply;
-    if (d.parcels < 1000) supply = 'the thinnest supply band in Berlin. Register here for the location, but put realistic hope on a neighbouring district too.';
-    else if (d.parcels < 5000) supply = 'a mid-band supply. Lists move, but slowly; name several colonies on your application if the form allows it.';
-    else supply = 'one of the deepest supplies in the city. This is where first offers tend to arrive soonest.';
     panelEl.innerHTML =
       '<h2>' + state.district + '</h2>' +
       '<div class="kgm-stats">' +
@@ -208,8 +231,7 @@
       '<div class="kgm-stat"><b>' + fmt(d.parcels) + '</b><i>plots</i></div>' +
       '<div class="kgm-stat"><b>' + share + '%</b><i>of all Berlin plots</i></div>' +
       '</div>' +
-      colonyCard() +
-      '<p class="kgm-note"><strong>' + fmt(d.parcels) + ' plots</strong> for a whole district is ' + supply + '</p>' +
+      '<p class="kgm-note">These are recorded plots. Ask the association about current vacancies and waiting times.</p>' +
       '<h3>Who runs the waiting lists here</h3>' +
       '<ul class="kgm-list">' + d.associations.map(function (a) {
         return '<li><span>' + a + '</span></li>';
@@ -218,10 +240,69 @@
       '<ul class="kgm-list">' + top.map(function (c) {
         return '<li><span>' + esc(c.n) + (c.s ? ' · ' + esc(c.s) : '') + '</span><span class="kgm-v">' + fmt(c.pz) + ' plots</span></li>';
       }).join('') + '</ul>' +
-      '<p class="kgm-src">Tap a dot on the map for a single colony. Data: Berlin Senate open data, February 2025 revision.</p>';
+      '<p class="kgm-src">Source: Berlin Senate open data, February 2025 revision.</p>';
   }
 
-  function renderAll() { renderChips(); renderMap(); renderPanel(); }
+  var search = document.getElementById('kgmQuery');
+  var choose = document.getElementById('kgmPlaces');
+  var matches = document.getElementById('kgmMatches');
+  var picked = document.getElementById('kgmPicked');
+  var sorted = [];
+  function key(s) {
+    return String(s).toLowerCase().replace(/ß/g,'ss').replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  function options() {
+    var words = key(search.value).split(' ').filter(Boolean);
+    var list = sorted.filter(function (v) {
+      return (!state.district || v.c.d === state.district) && words.every(function (q) { return v.text.includes(q); });
+    });
+    if (!list.some(function(v) { return v.i === state.colony; })) state.colony = null;
+    var where = state.district ? ' in ' + state.district : ' in Berlin';
+    matches.textContent = list.length ? fmt(list.length) + (list.length === 1 ? ' match' : ' matches') + where + '.' : 'No matches' + where + '. Try a shorter name or reset the search.';
+    choose.disabled = !list.length;
+    choose.replaceChildren(new Option(list.length ? 'Choose from the list' : 'No matching gardens',''));
+    var part = document.createDocumentFragment(), district, group;
+    list.forEach(function (v) {
+      if (district !== v.c.d) {
+        group = document.createElement('optgroup');group.label = district = v.c.d;part.appendChild(group);
+      }
+      group.appendChild(new Option(v.label, String(v.i)));
+    });
+    choose.appendChild(part);
+    choose.value = state.colony === null ? '' : String(state.colony);
+    picked.innerHTML = colonyCard();
+  }
+  function preview() {
+    var words = key(search.value).split(' ').filter(Boolean);
+    svgEl.querySelectorAll('circle[data-c]').forEach(function(n) {
+      var c = DATA.colonies[Number(n.dataset.c)];
+      var text = words.length ? key(c.n+' '+c.s+' '+c.d) : '';
+      var matched = (!state.district || c.d === state.district) && words.every(function(w) { return text.includes(w); });
+      n.style.opacity = matched ? '' : '0.1';
+    });
+  }
+  function renderAll() { renderChips(); options(); renderMap(); preview(); renderPanel(); }
+  search.addEventListener('input',function() {
+    var clear = state.colony !== null;
+    state.colony = null;
+    options(); if (clear) renderMap();
+    preview();
+  });
+  search.addEventListener('keydown',function(e) {
+    if (e.key !== 'Enter' || choose.disabled) return;
+    e.preventDefault();
+    if (choose.options.length === 2) { choose.selectedIndex = 1; selectOption(); }
+    choose.focus();
+  });
+  function selectOption() {
+    state.colony = choose.value === '' ? null : Number(choose.value);
+    picked.innerHTML = colonyCard();
+    renderMap(); preview();
+  }
+  choose.addEventListener('change',selectOption);
+  document.getElementById('kgmClear').addEventListener('click',function() {
+    state.district = null;state.colony = null;search.value = '';renderAll();search.focus();
+  });
 
   chipsEl.addEventListener('click', function (ev) {
     var btn = ev.target.closest('.kgm-chip');
@@ -234,6 +315,7 @@
   svgEl.addEventListener('click', function (ev) {
     var dot = ev.target.closest('.kgm-dot');
     if (dot) {
+      search.value = '';
       var i = parseInt(dot.getAttribute('data-c'), 10);
       state.colony = state.colony === i ? null : i;
       var c = DATA.colonies[i];
@@ -252,6 +334,14 @@
 
   window.bwReadToolData('data.json').then(function (j) {
     DATA = j;
+    var names = new Map();
+    sorted = DATA.colonies.map(function(c,i) {
+      var label = c.n + ' · ' + c.s + ' · ' + fmt(c.pz) + (c.pz === 1 ? ' plot' : ' plots');
+      var id = c.d + ' ' + label;
+      names.set(id, (names.get(id) || 0) + 1);
+      return {c:c,i:i,id:id,label:label,text:key(c.n+' '+c.s+' '+c.d)};
+    }).sort(function(a,b) { return a.c.d.localeCompare(b.c.d,'de') || a.label.localeCompare(b.label,'de'); });
+    sorted.forEach(function(v) { if (names.get(v.id) > 1) v.label += ' ('+v.c.lat.toFixed(5)+', '+v.c.lon.toFixed(5)+')'; });
     computeBounds();
     renderAll();
   });

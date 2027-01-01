@@ -255,8 +255,10 @@
   </style>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-pending=".workspace,.reading-card,.comparison,.completion,.tool-footer" data-bw-map="map" src="../js/tool-map-recovery.js"></script>
   <script>
-    (() => {
+    (function startToolMap() {
+
       const places = {
         archive: {
           order: '01',
@@ -307,8 +309,13 @@
 
       const seen = new Set(['archive']);
       const buttons = Array.from(document.querySelectorAll('.place-button'));
+      if (!window.L?.map) {
+        window.bwToolMapStart = startToolMap;
+        window.bwToolMapPlaces = Object.values(places);
+        return;
+      }
       const map = L.map('map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([52.519, 13.405], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       }).addTo(map);

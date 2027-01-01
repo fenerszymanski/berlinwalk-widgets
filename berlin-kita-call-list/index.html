@@ -98,6 +98,14 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.kc-adjust { margin: 9px 0 0; padding: 10px; background: #f0f5eb; border-radius: 10px; color: #123d18; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.kc-adjust[hidden] { display: none !important; }
+.kc-adjust div { display: grid; gap: 5px; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 5px 0; }
+.kc-adjust button { font: inherit; cursor: pointer; border: 1px solid #6a805f; background: #fff; color: #123d18; border-radius: 7px; padding: 5px; min-height: 44px; }
+.kc-adjust p { margin: 0; }
+@media (max-width: 335px) { .kc-adjust div { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
 </head>
 <body>
 <div class="kc">
@@ -113,13 +121,23 @@
     </div>
     <button class="kc-go" id="kcGo" type="button">Show my range</button>
   </div>
-  <p class="kc-note" id="kcMsg">Every dot is one Kita, drawn at its real address and sized by its licensed places.</p>
+  <p class="kc-note" id="kcMsg" role="status">Every dot is one Kita, drawn at its real address and sized by its licensed places.</p>
 
   <div class="kc-rings" id="kcRings" role="group" aria-label="Walking range"></div>
 
   <div class="kc-mapwrap">
     <svg class="kc-map" id="kcMap" viewBox="0 0 800 660" role="img" aria-label="Map of Berlin Kitas around the chosen point"></svg>
     <span class="kc-maphint" id="kcScale"></span>
+  </div>
+  <div id="kcAdjust" class="kc-adjust" hidden>
+    <p id="kcLabel">Move the starting point by 100 metres</p>
+    <div role="group" aria-labelledby="kcLabel">
+      <button type="button" data-way="north">North</button>
+      <button type="button" data-way="south">South</button>
+      <button type="button" data-way="west">West</button>
+      <button type="button" data-way="east">East</button>
+    </div>
+    <p role="status" id="kcMoved"></p>
   </div>
 
   <div class="kc-tally" id="kcTally"></div>
@@ -367,7 +385,30 @@
     }).join('');
   }
 
+  var movement = { x: 0, y: 0 };
+  var adjust = document.getElementById('kcAdjust');
+  var moved = document.getElementById('kcMoved');
+  adjust.addEventListener('click',function(ev) {
+    var btn = ev.target.closest('[data-way]');
+    if (!btn || !home) return;
+    var dx = {west:-1,east:1}[btn.dataset.way] || 0;
+    var dy = {north:1,south:-1}[btn.dataset.way] || 0;
+    var lat = home.lat + dy*0.1/111.32, lon = home.lon + dx*0.1/(111.32*KX);
+    if (lat < CITY.s - 0.02 || lat > CITY.n + 0.02 || lon < CITY.w - 0.02 || lon > CITY.e + 0.02) {
+      moved.textContent = 'That would put the starting point outside this map.';
+      return;
+    }
+    movement.x += dx;movement.y += dy;
+    home = { lat:lat, lon:lon, label:'the adjusted starting point' };
+    render();
+  });
   function render() {
+    adjust.hidden = !home;
+    if (!home || home.label !== 'the adjusted starting point') { movement.x = movement.y = 0; }
+    var offsets = [];
+    if (movement.y) offsets.push(Math.abs(movement.y)*100 + ' m ' + (movement.y>0?'north':'south'));
+    if (movement.x) offsets.push(Math.abs(movement.x)*100 + ' m ' + (movement.x>0?'east':'west'));
+    moved.textContent = offsets.length ? offsets.join(', ') + ' of the original point.' : '';
     var inRange = doorsInRange();
     drawMap(inRange);
     renderTally(inRange);

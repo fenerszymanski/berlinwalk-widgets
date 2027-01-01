@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="../js/vendor/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <link rel="stylesheet" href="../css/tools/map-groups.css">
 <script async src="../js/tool-map-groups.js"></script>
+<style>
+#bw-koep-route .kr-leg .kr-show-stop { min-height: 44px; min-width: 44px; line-height: 1.4; overflow-wrap: anywhere; border: 0; font: inherit; color: #1b5e20; text-decoration: underline; text-underline-offset: 3px; padding: 0; margin: 0; background: transparent; text-align: left; cursor: pointer; max-width: 100%; }
+#bw-koep-route .kr-leg:focus-within { outline: 2px solid #123d18; outline-offset: -2px; }
+#bw-koep-route .kr-leg .kr-show-stop[aria-pressed=true] { color: #123d18; text-decoration-thickness: 2px; }
+</style>
 </head>
 <body>
 <div id="bw-koep-route">
@@ -208,7 +213,7 @@
       </div>
     </div>
     <div id="kr-map" role="group" aria-label="Map of the Köpenick waterside route"></div>
-    <p class="kr-mapnote">Lines are schematic connections between real stops, not turn-by-turn navigation. Tap a stop for details.</p>
+    <p class="kr-mapnote">The lines connect the stops. Follow the list below for each leg of the route and select a stop for details.</p>
     <div class="kr-total"><span id="kr-total-text"></span><span class="kr-fit" id="kr-fit"></span></div>
     <ol class="kr-legs" id="kr-legs"></ol>
     <div class="kr-foot">
@@ -217,6 +222,7 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-map="kr-map" src="../js/tool-map-recovery.js"></script>
   <script>
   (function () {
     var STOPS = {
@@ -260,15 +266,21 @@
     var root = document.getElementById('bw-koep-route');
     var state = { budget: 'short', palace: false, turm: false };
 
-    var map = L.map('kr-map', { scrollWheelZoom: false, tap: true }).setView([52.4435, 13.5850], 13);
+    var map = null, routeLayer = null;
+    if (window.L && window.L.map) {
+    map = L.map('kr-map', { scrollWheelZoom: false, tap: true }).setView([52.4435, 13.5850], 13);
     map.options.bwBrowse = true;
     (window.bwToolMaps = window.bwToolMaps || []).push(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    window.bwToolTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    var routeLayer = L.layerGroup().addTo(map);
+    routeLayer = L.layerGroup().addTo(map);
+    } else {
+      document.getElementById('kr-map').hidden = true;
+      root.querySelector('.kr-mapnote').textContent = 'The map did not load. The times and route below still work.';
+    }
     var markerByStop = {};
 
     var MODE_COLORS = { sbahn: '#2E7D32', bus: '#5B2C83', tram: '#7CB342', walk: '#123D18', ferry: '#2D6E8E', visit: null };
@@ -298,11 +310,12 @@
       turmWrap.classList.toggle('kr-off', tier < 3);
       turmWrap.querySelector('input').disabled = tier < 3;
 
-      routeLayer.clearLayers();
+      if (routeLayer) routeLayer.clearLayers();
       markerByStop = {};
       var seen = [];
       legs.forEach(function (l) { if (l.to && seen.indexOf(l.to) === -1) seen.push(l.to); });
 
+      if (map) {
       var lineStops = [];
       legs.forEach(function (l) {
         if (l.from && l.to && STOPS[l.from] && STOPS[l.to]) {
@@ -336,6 +349,7 @@
         try { map.fitBounds(L.latLngBounds(lineStops).pad(0.18), { maxZoom: 15 }); } catch (e) {}
       }
 
+      }
       var list = document.getElementById('kr-legs');
       list.innerHTML = '';
       var total = 0;
@@ -346,10 +360,24 @@
         li.innerHTML = '<span class="kr-mode m-' + l.mode + '">' + MODE_LABEL[l.mode] + '</span>' +
           '<span class="kr-leg-main"><p class="kr-leg-title">' + l.title + '</p><p class="kr-leg-text">' + l.text + '</p></span>' +
           '<span class="kr-leg-min">' + fmt(l.min) + '</span>';
-        li.addEventListener('click', function () {
-          var target = l.to && markerByStop[l.to];
-          if (target) { map.panTo(target.getLatLng()); target.openPopup(); }
-        });
+        var target = l.to && markerByStop[l.to];
+        if (target) {
+          var title = li.querySelector('.kr-leg-title');
+          var go = document.createElement('button');
+          go.type = 'button';
+          go.className = 'kr-show-stop';
+          go.textContent = title.textContent;
+          go.setAttribute('aria-label', title.textContent + '. Show this stop on the map');
+          go.setAttribute('aria-controls', 'kr-map');
+          go.setAttribute('aria-pressed','false');
+          title.replaceChildren(go);
+          li.addEventListener('click',function () {
+            list.querySelectorAll('.kr-show-stop').forEach(function(b) { b.setAttribute('aria-pressed', String(b === go)); });
+            map.panTo(target.getLatLng()); target.openPopup();
+          });
+        } else {
+          li.style.cursor = 'default';
+        }
         list.appendChild(li);
       });
 
@@ -368,6 +396,7 @@
     document.getElementById('kr-turm').addEventListener('change', function (e) { state.turm = e.target.checked; render(); });
 
     function refit() {
+      if (!map) return;
       map.invalidateSize();
       var legs = activeLegs();
       var pts = [];

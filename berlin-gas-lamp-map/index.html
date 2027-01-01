@@ -131,9 +131,12 @@
 </div>
 
 <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-label="Find a street in the survey" data-bw-pending=".gl-search,#try,.gl-main,.gl-districts" data-bw-map="map" src="../js/tool-map-recovery.js"></script>
 <script src="data.js"></script>
 <script>
-(function () {
+(function startToolMap() {
+
+  if (!window.GAS_DATA) { window.bwToolMapMissingData = true; return; }
   var D = window.GAS_DATA, A = D.lamps, N = A.length / 6;
   var TYPES = D.types, STATUS = D.status, AREAS = D.areas, STREETS = D.streets;
   var DISTRICTS = ['Steglitz-Zehlendorf', 'Charlottenburg-Wilmersdorf', 'Reinickendorf', 'Tempelhof-Schöneberg', 'Friedrichshain-Kreuzberg', 'Mitte', 'Marzahn-Hellersdorf', 'Spandau', 'Treptow-Köpenick', 'Neukölln', 'Pankow', 'Lichtenberg'];
@@ -161,8 +164,13 @@
   var streetKeys = STREETS.map(function (s) { return norm(s[0]); });
 
   /* map */
+  if (!window.L?.map) {
+    window.bwToolMapStart = startToolMap;
+    window.bwToolMapPlaces = STREETS.map(function (street,i) { return { name:street[0] + ' (' + street[1] + ')', district:street[2], details:byStreet[i].length + ' lamps in the survey' }; });
+    return;
+  }
   var map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25, preferCanvas: true, attributionControl: true });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  window.bwToolTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, className: 'gl-tiles',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);

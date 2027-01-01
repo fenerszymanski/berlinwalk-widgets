@@ -385,6 +385,7 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" referrerpolicy="no-referrer" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-own-notice data-bw-map="bw-ew-map" data-bw-own-tiles src="../js/tool-map-recovery.js"></script>
   <script src="../js/vendor/turf/6.5.0/geometry.min.js" integrity="sha384-BRqKIYrmd9EeJVWZWjeDdXfNDZ5GAD/rzgifXQPGshu3IDfv0XG3TdrGdaXtwy1S" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
   (function () {
@@ -429,7 +430,7 @@
       dock.setAttribute('aria-label','Map controls and attribution');
       mapWrap.after(dock);
       dock.append(zoom.getContainer(),map.attributionControl.getContainer());
-      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      var tiles = window.bwToolTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom:19
       }).addTo(map);

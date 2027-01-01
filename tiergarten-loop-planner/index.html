@@ -127,6 +127,7 @@
   </div>
 </div>
 <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-anchor="tlpResult" data-bw-map="tlpMap" src="../js/tool-map-recovery.js"></script>
 <script>
 (function () {
   var STATIONS = [
@@ -264,9 +265,8 @@
     var plan = planRoute(state.entry, state.minutes === 90 ? 105 : state.minutes);
     var resultWrap = document.getElementById('tlpResult');
     if (map) { map.remove(); map = null; }
+    var mapBox = document.getElementById('tlpMap') || el('div', 'tlp__map');
     resultWrap.innerHTML = '';
-
-    var mapBox = el('div', 'tlp__map');
     mapBox.id = 'tlpMap';
     resultWrap.appendChild(mapBox);
 
@@ -306,11 +306,15 @@
   function drawMap(entryPoints, stops, exitPoint) {
     var box = document.getElementById('tlpMap');
     if (!box) return;
+    if (!window.L?.map) {
+      window.bwToolMapStart = function () { drawMap(entryPoints, stops, exitPoint); };
+      return;
+    }
     if (map) { map.remove(); map = null; }
     map = L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([52.5145, 13.3520], 14);
     map.options.bwBrowse = true;
     (window.bwToolMaps = window.bwToolMaps || []).push(map);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);

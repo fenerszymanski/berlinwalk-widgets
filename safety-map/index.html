@@ -302,6 +302,7 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-own-notice data-bw-map="bw-safety-map-canvas" src="../js/tool-map-recovery.js"></script>
   <script>
     (function () {
       var root = document.getElementById('bw-neighborhood-map');
@@ -413,7 +414,7 @@
 
       map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
       }).addTo(map);

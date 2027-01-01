@@ -138,8 +138,10 @@
 </div>
 
 <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-label="Find a market hall" data-bw-pending=".mh-ctrl,.mh-strip,#cards,#pick,#crawl,.mh-map" data-bw-map="map" src="../js/tool-map-recovery.js"></script>
 <script>
-(function () {
+(function startToolMap() {
+
   // Hours checked on 11 November 2026 against each hall's own site and berlin.de. Minutes from midnight.
   var CHECKED = '11 November 2026';
   function h(x) { var p = x.split(':'); return (+p[0]) * 60 + (+(p[1] || 0)); }
@@ -187,6 +189,11 @@
   ];
 
   // Berlin public holidays: every hall is closed.
+  if (!window.L?.map) {
+    window.bwToolMapStart = startToolMap;
+    window.bwToolMapPlaces = LIVE.map(function (h) { return { name:h.name, address:h.where, coords:LAT[h.n] }; });
+    return;
+  }
   var HOL = { '2026-12-25': 'Christmas Day', '2026-12-26': 'Second Day of Christmas', '2027-01-01': 'New Year\'s Day', '2027-03-08': 'International Women\'s Day (a Berlin holiday)', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-05-01': 'Labour Day', '2027-05-06': 'Ascension Day', '2027-05-17': 'Whit Monday', '2027-10-03': 'German Unity Day', '2027-12-25': 'Christmas Day', '2027-12-26': 'Second Day of Christmas' };
   var SLOTS = [['Early', 510], ['Late morning', 660], ['Lunch', 780], ['Afternoon', 960], ['Evening', 1110], ['Late', 1260]];
   var day = 5, t = 780, sel = 'IX', iso = '', hol = '', crawl = new Set(), crawlLine = null;
@@ -311,7 +318,7 @@
   var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25 });
   map.options.bwBrowse = true;
   (window.bwToolMaps = window.bwToolMaps || []).push(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'mh-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  window.bwToolTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'mh-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   var bounds = L.latLngBounds(ALL.map(function (x) { return x.ll; }));
   map.fitBounds(bounds, { padding: [24, 24] });
   var markers = ALL.map(function (hall) {

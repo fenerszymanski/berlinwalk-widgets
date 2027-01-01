@@ -340,8 +340,10 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-pending=".bw-ask,.bw-filters,.bw-hint,.bw-map-container,.bw-count,.bw-legend,.bw-controls,#bw-vegan-list" data-bw-map="bw-shopping-areas-canvas" src="../js/tool-map-recovery.js"></script>
   <script>
-    (function () {
+    (function startToolMap() {
+
       var root = document.getElementById('bw-shopping-areas');
       if (!root) return;
 
@@ -513,6 +515,11 @@
       var countEl = document.getElementById('bw-count-num');
       var filterBtns = root.querySelectorAll('.bw-filter');
 
+      if (!window.L?.map) {
+        window.bwToolMapStart = startToolMap;
+        window.bwToolMapPlaces = locations;
+        return;
+      }
       var map = L.map(mapEl, {
         zoomControl: false,
         center: [52.515, 13.402],
@@ -524,7 +531,7 @@
 
       map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
       }).addTo(map);

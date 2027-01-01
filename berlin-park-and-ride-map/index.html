@@ -67,6 +67,20 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.pr-list { padding: 3px; }
+.pr-list li { padding: 0; min-width: 0; }
+.pr-list li:focus-within { outline: 2px solid #123d18; outline-offset: 1px; }
+.pr-list li label { cursor: pointer; display: flex; padding: 9px; align-items: flex-start; gap: 7px; }
+.pr-list li label input { margin: 2px 0 0; accent-color: #1b5e20; width: 17px; height: 17px; flex: 0 0 17px; }
+.pr-line { display: block; min-width: 0; flex: 1; }
+.pr-list .pr-row2 { display: block; color: #495c47; }
+.pr-row1 { flex-wrap: wrap; row-gap: 3px; }
+</style>
+<style>
+.pr-dirs button, button[data-dir] { min-height:44px; }
+.pr-list .pr-row2 { overflow-wrap:anywhere; }
+</style>
 </head>
 <body>
 <div class="pr">
@@ -90,11 +104,11 @@
     </div>
     <div class="pr-side">
       <p class="pr-count" id="pr-count"></p>
-      <ul class="pr-list" tabindex="0" aria-label="Park and ride locations" id="pr-list"></ul>
+      <ul class="pr-list" aria-label="Choose a park and ride location" id="pr-list"></ul>
     </div>
   </div>
 
-  <div class="pr-detail">
+  <div class="pr-detail" aria-live="polite" aria-atomic="true">
     <h3 id="pr-dt">&nbsp;</h3>
     <p id="pr-dp1"></p>
     <p id="pr-dp2"></p>
@@ -274,10 +288,12 @@
     var html = '';
     for (var i = 0; i < rows.length; i++) {
       var lot = rows[i];
+      var selected = chosen && chosen.lot === lot.lot;
       html += '<li class="occ-' + lot.occupancy + (chosen && chosen.lot === lot.lot ? ' is-sel' : '') + '" data-lot="' + lot.lot + '">'
-        + '<div class="pr-row1"><span class="pr-name">' + lot.lot + '</span><span class="pr-min">' + (lot.minutesToAlex === null ? '' : lot.minutesToAlex + ' min') + '</span></div>'
-        + '<div class="pr-row2">' + num(lot.spaces) + ' spaces, ' + WORDS[lot.occupancy] + ' &middot; ' + lot.station + ' &middot; zone ' + lot.zone + '</div>'
-        + '</li>';
+        + '<label><input type="radio" name="pr-lot" value="' + i + '"' + (selected ? ' checked' : '') + '><span class="pr-line">'
+        + '<span class="pr-row1"><span class="pr-name">' + lot.lot + '</span><span class="pr-min">' + (lot.minutesToAlex === null ? '' : lot.minutesToAlex + ' min') + '</span></span>'
+        + '<span class="pr-row2">' + num(lot.spaces) + ' spaces, ' + WORDS[lot.occupancy] + ' &middot; ' + lot.station + ' &middot; zone ' + lot.zone + '</span>'
+        + '</span></label></li>';
     }
     listEl.innerHTML = html;
   }
@@ -343,7 +359,7 @@
   function buildDirs() {
     var html = '';
     for (var i = 0; i < DIRS.length; i++) {
-      html += '<button type="button" data-dir="' + DIRS[i].key + '" class="' + (DIRS[i].key === pick ? 'is-on' : '') + '">' + DIRS[i].label + '</button>';
+      html += '<button type="button" data-dir="' + DIRS[i].key + '" aria-pressed="' + String(DIRS[i].key === pick) + '" class="' + (DIRS[i].key === pick ? 'is-on' : '') + '">' + DIRS[i].label + '</button>';
     }
     dirsEl.innerHTML = html;
   }
@@ -357,11 +373,13 @@
     render();
   });
 
-  listEl.addEventListener('click', function (ev) {
+  listEl.addEventListener('change', function (ev) {
     var li = ev.target.closest('li[data-lot]');
     if (!li) return;
     chosen = findLot(li.getAttribute('data-lot'));
-    render();
+    listEl.querySelectorAll('li').forEach(function (item) { item.classList.toggle('is-sel', item === li); });
+    verdict(visible());
+    draw();
   });
 
   canvas.addEventListener('click', function (ev) {

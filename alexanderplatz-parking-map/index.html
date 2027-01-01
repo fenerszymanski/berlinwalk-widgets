@@ -301,11 +301,13 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-pending=".bw-ask,.bw-filters,.bw-hint,.bw-map-container,.bw-count,.bw-legend,.bw-controls,#bw-vegan-list" data-bw-map="bw-parking-map-canvas" src="../js/tool-map-recovery.js"></script>
   <script>
-    (function () {
+    (function startToolMap() {
+
       var root = document.getElementById('bw-parking-map');
       var mapEl = document.getElementById('bw-parking-map-canvas');
-      if (!root || !mapEl || !window.L) return;
+      if (!root || !mapEl) return;
 
       var tourStart = { lat: 52.52192, lng: 13.41322 };
       var places = [
@@ -392,6 +394,11 @@
         }
       ];
 
+      if (!window.L?.map) {
+        window.bwToolMapStart = startToolMap;
+        window.bwToolMapPlaces = places;
+        return;
+      }
       var map = L.map(mapEl, {
         center: [52.525, 13.444],
         zoom: 12,
@@ -401,7 +408,7 @@
 
       map.options.bwBrowse = true;
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
       }).addTo(map);

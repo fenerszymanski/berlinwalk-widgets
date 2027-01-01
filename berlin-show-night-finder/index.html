@@ -49,6 +49,15 @@
   }
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.item .show-pick { font: inherit; color: inherit; display: block; text-align: left; border: 0; padding: 0; background: transparent; cursor: pointer; min-width: 0; width: 100%; line-height: 1.4; }
+.item .show-pick .sf-view { display: block; margin-top: 3px; color: #1b5e20; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.item .show-pick[aria-pressed=true] .sf-view { text-decoration: none; }
+.item:focus-within { outline: 2px solid #123d18; outline-offset: 2px; }
+</style>
+<style>
+#chart[hidden] { display:none !important; }
+</style>
 </head>
 <body>
 <div class="sf" id="app">
@@ -152,11 +161,14 @@
   function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
   function euro(v) { return 'EUR ' + (v % 1 ? v.toFixed(2) : String(v)); }
 
-  (function setDefault() {
-    var now = new Date();
-    var t = iso(now);
-    if (t >= dayInput.min && t <= dayInput.max) dayInput.value = t;
-  })();
+  function berlinDay() {
+    var parts = {};
+    new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value;});
+    return [parts.year,parts.month,parts.day].join('-');
+  }
+  var today = berlinDay();
+  dayInput.value = today < dayInput.min ? dayInput.min : today > dayInput.max ? dayInput.max : today;
 
   function playing(show, d) {
     var s = iso(d);
@@ -164,7 +176,7 @@
   }
 
   function state() {
-    var d = parse(dayInput.value || '2026-12-27');
+    var d = parse(dayInput.value || dayInput.min);
     var rows = SHOWS.map(function (s) { return { show: s, on: playing(s, d) }; });
     if (wordless.checked) rows = rows.filter(function (r) { return r.show.german === 0; });
     rows = rows.filter(function (r) { return r.on || (r.show.from <= dayInput.max && r.show.to >= dayInput.min); });
@@ -255,6 +267,13 @@
   }
 
   function render() {
+    if (!dayInput.value) {
+      selected = null; hits = [];
+      dayline.textContent = 'Choose a date between 20 December 2026 and 31 January 2027.';
+      list.replaceChildren();canvas.hidden = true;
+      return;
+    }
+    canvas.hidden = false;
     var st = state();
     var on = st.rows.filter(function (r) { return r.on; });
     var d = st.d;
@@ -268,7 +287,7 @@
       var free = on.filter(function (r) { return r.show.german === 0; }).length;
       dayline.innerHTML = '<strong>' + label + ':</strong> ' + on.length + (on.length === 1 ? ' show' : ' shows') + ' on, ' + free + ' of them with no German needed.';
     }
-    if (!outside && iso(new Date()) > dayInput.max) dayline.innerHTML = '<strong>This board covers 20 December 2026 to 31 January 2027, and that period has ended.</strong> Check each venue\'s own page for later dates.<br>' + dayline.innerHTML;
+    if (!outside && berlinDay() > dayInput.max) dayline.innerHTML = '<strong>This board covers 20 December 2026 to 31 January 2027, and that period has ended.</strong> Check each venue\'s own page for later dates.<br>' + dayline.innerHTML;
     if (selected && !on.some(function (r) { return r.show.id === selected; })) selected = on.length ? on[0].show.id : null;
     if (!selected && on.length) selected = on[0].show.id;
     draw(st);
@@ -278,7 +297,6 @@
       var s = r.show;
       var el = document.createElement('div');
       el.className = 'item' + (r.on ? '' : ' off') + (selected === s.id ? ' sel' : '');
-      el.tabIndex = r.on ? 0 : -1;
       el.setAttribute('data-id', s.id);
       var inRun = iso(st.d) >= s.from && iso(st.d) <= s.to;
       var when = r.on ? s.times : (inRun ? 'No show on this date; it plays on other days of its run (' + nice(s.from) + ' to ' + nice(s.to) + ').' : 'Not on this evening: it runs ' + nice(s.from) + ' to ' + nice(s.to) + '.');
@@ -287,8 +305,31 @@
         '<p>' + s.line + '</p>' +
         (selected === s.id && r.on ? '<p><strong>Times:</strong> ' + s.times + '. <strong>Length:</strong> ' + s.length + '. <strong>Station:</strong> ' + s.station + '.</p>' : '<p>' + when + '</p>');
       if (r.on) {
-        el.addEventListener('click', function () { selected = s.id; render(); });
-        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = s.id; render(); } });
+        var head = el.querySelector('h3');
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'show-pick';
+        button.setAttribute('aria-pressed',String(selected === s.id));
+        button.dataset.show = s.id;
+        var facts = el.lastElementChild;
+        facts.id = 'show-facts-' + s.id;
+        button.setAttribute('aria-controls',facts.id);
+        button.append.apply(button,Array.from(head.childNodes));
+        var stateLabel = document.createElement('small');
+        stateLabel.className = 'sf-view';
+        stateLabel.textContent = selected === s.id ? 'Details shown' : 'Show details';
+        button.appendChild(stateLabel);
+        head.appendChild(button);
+        el.addEventListener('click',function(){
+          if (selected === s.id) return;
+          var focusHere = document.activeElement === button;
+          selected = s.id;
+          render();
+          if (focusHere) {
+            var next = Array.from(list.querySelectorAll('.show-pick')).find(function(b){ return b.dataset.show === s.id; });
+            if (next) next.focus({preventScroll:true});
+          }
+        });
       }
       list.appendChild(el);
     });
@@ -307,7 +348,17 @@
   dayInput.addEventListener('input', render);
   wordless.addEventListener('change', render);
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+  var lastWidth = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(function() {
+      var active = document.activeElement?.dataset?.show;
+      render();
+      if (active) Array.from(list.querySelectorAll('.show-pick')).find(function(b){ return b.dataset.show === active; })?.focus({preventScroll:true});
+    },120);
+  });
   render();
 })();
 </script>

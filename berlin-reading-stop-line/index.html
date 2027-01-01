@@ -122,6 +122,7 @@
   </main>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-own-notice data-bw-map="reading-map" src="../js/tool-map-recovery.js"></script>
   <script src="../js/brand.js"></script>
   <script>
     (function () {
@@ -168,7 +169,7 @@
         if (!window.L) { document.getElementById('reading-map').innerHTML = '<div class="map-fallback">The map could not load here. Use the three named official links below to choose a stop.</div>'; reportHeight(); return; }
         map = L.map('reading-map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([52.509, 13.421], 12);
         (window.bwToolMaps = window.bwToolMaps || []).push(map);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+        window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
         Object.keys(stops).forEach(function (key) {
           markers[key] = L.marker(stops[key].point, { bwPlace: true, icon: markerIcon(false), title: stops[key].name, keyboard: true }).addTo(map);
           markers[key].on('click', function () { selectStop(key, true); });

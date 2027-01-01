@@ -649,10 +649,12 @@
   </div>
 
   <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-label="Find an ATM near a station" data-bw-pending=".bw-controls,.bw-areas,.bw-filters,.bw-map-grid,.bw-status" data-bw-map="bw-atm-map-canvas" src="../js/tool-map-recovery.js"></script>
   <script>
-    (function () {
+    (function startToolMap() {
+
       var root = document.getElementById('bw-atm-finder');
-      if (!root || typeof L === 'undefined') return;
+      if (!root) return;
 
       var BERLIN_BBOX = { south: 52.33, west: 13.05, north: 52.70, east: 13.78 };
       var AREAS = {
@@ -696,6 +698,11 @@
       var panelTitle = document.getElementById('bw-atm-panel-title');
       var panelSub = document.getElementById('bw-atm-panel-sub');
 
+      if (!window.L?.map) {
+        window.bwToolMapStart = startToolMap;
+        window.bwToolMapPlaces = fallbackAtms.map(function (a) { return { name:a.tags.tourism_area, search:'ATMs near ' + a.tags.tourism_area + ', Berlin', details:'Search the area for cash machines. Availability is not confirmed.' }; });
+        return;
+      }
       var map = L.map(mapEl, {
         center: [AREAS.center.lat, AREAS.center.lng],
         zoom: AREAS.center.zoom,
@@ -704,7 +711,7 @@
       });
 
       (window.bwToolMaps = window.bwToolMaps || []).push(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19
       }).addTo(map);

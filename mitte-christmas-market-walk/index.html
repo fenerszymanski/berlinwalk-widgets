@@ -91,9 +91,12 @@
   <p class="foot" id="foot"></p>
 </div>
 <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-pending=".controls,.mw-body" data-bw-map="map" src="../js/tool-map-recovery.js"></script>
 <script src="markets.js"></script>
 <script>
-(function () {
+(function startToolMap() {
+
+  if (!window.MITTE_MARKETS) { window.bwToolMapMissingData = true; return; }
   var D = window.MITTE_MARKETS;
   var dayEl = document.getElementById('day'), startEl = document.getElementById('start'), stayEl = document.getElementById('stay');
   var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -130,10 +133,15 @@
     return { open: r[0], close: r[1], unsure: !!(m.unsure && m.unsure.indexOf(s) >= 0) };
   }
 
+  if (!window.L?.map) {
+    window.bwToolMapStart = startToolMap;
+    window.bwToolMapPlaces = D.markets;
+    return;
+  }
   var map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([52.519, 13.403], 15);
   map.options.bwBrowse = true;
   (window.bwToolMaps = window.bwToolMaps || []).push(map);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   var layer = L.layerGroup().addTo(map);
 
   function render() {

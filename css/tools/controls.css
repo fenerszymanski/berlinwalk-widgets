@@ -111,8 +111,13 @@ html[data-bw-ui] :is(.bw-note,.foot,.footnote,.source-note,.bw-sub,.hint,.help,.
   text-decoration-thickness: .075em;
 }
 html[data-bw-ui] :is(.bw-btn,.bw-chip,.chip,.pill,.choice,.tab,.seg,.bw-filter,.preset,.option,.opt,.bw-option,.toggle,.pick,.stepper) {
-  transition-property: background-color, border-color, color, box-shadow;
+  transition-property: border-color, box-shadow, transform;
   transition-duration: 120ms;
+}
+/* When a control swaps dark text for a dark fill, both colours must
+   change in the same frame. Keep motion, outlines and elevation. */
+html[data-bw-ui] body :is(button,summary,[role="button"],[role="tab"],[role="radio"],[role="option"],[role="switch"],[aria-pressed],input[type="submit"],input[type="button"],a[href]):not(svg *, .leaflet-marker-icon) {
+  transition-property: transform, border-color, box-shadow, opacity, filter, outline-color, text-underline-offset !important;
 }
 @media (hover:hover) and (pointer:fine) {
   html[data-bw-ui] button:not(:disabled,[aria-disabled="true"],.leaflet-marker-icon):hover {

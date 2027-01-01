@@ -69,6 +69,12 @@
   }
 </style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.bw-choice-row { margin: 12px 0 8px; min-width: 0; }
+.bw-choice-row > label { display: block; font-size: 13px; font-weight: 700; color: #123d18; margin: 0 0 5px; line-height: 1.4; }
+.bw-choice-row select { width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 8px; border: 1.5px solid #617c5d; border-radius: 9px; background: #fff; color: #123d18; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.bw-choice-row select:focus-visible { outline: 3px solid #123d18; outline-offset: 3px; }
+</style>
 </head>
 <body>
 <div class="bort-wrap">
@@ -88,6 +94,9 @@
     <span class="bort-k-claim"><b></b>the story</span>
     <span class="bort-k-original"><b></b>the original room, still in service</span>
     <span class="bort-k-again"><b></b>rebuilt, replica or revived</span>
+  </div>
+  <div class="bw-choice-row"><label for="bortVenue">Pick a pub or restaurant</label>
+    <select id="bortVenue" aria-controls="bort-card"></select>
   </div>
   <div class="bort-card" id="bort-card" aria-live="polite"></div>
   <p class="bort-foot">I include special holiday hours where available. Check the venue’s website before you go. Kitchens can close early on quiet nights.</p>
@@ -207,8 +216,20 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+  var venueChoice = document.getElementById('bortVenue');
+  venueChoice.addEventListener('change', function () { select(venueChoice.value); });
   function draw() {
     var order = orderOf();
+    btnStory.setAttribute('aria-pressed',String(state.sort === 'story'));
+    btnRoom.setAttribute('aria-pressed',String(state.sort === 'room'));
+    if (venueChoice.dataset.sort !== state.sort) {
+      venueChoice.replaceChildren();
+      order.forEach(function(v) {
+        venueChoice.add(new Option(v.name + ' (' + (state.sort === 'story' ? v.claim : v.room) + ')', v.id));
+      });
+      venueChoice.dataset.sort = state.sort;
+    }
+    venueChoice.value = state.sel;
     var F = scaleFor();
     var rowH = F.row;
     var H = TOP + order.length * rowH + BOT;

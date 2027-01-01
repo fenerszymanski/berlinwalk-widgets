@@ -87,8 +87,10 @@
   <p class="foot">Positions are approximate and taken from OpenStreetMap; the Wall line follows the Berlin monument authority's description of the inner wall across the square. The Mall of Berlin is closed on most Sundays, so the Wertheim stop is a look from outside then. Checked 22 November 2026.</p>
 </div>
 <script src="../js/vendor/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script defer data-bw-pending=".times,.lp-body" data-bw-map="map" src="../js/tool-map-recovery.js"></script>
 <script>
-(function () {
+(function startToolMap() {
+
   var OCTAGON = [[52.50940,13.37745],[52.50990,13.37738],[52.51023,13.37786],[52.51023,13.37902],[52.50997,13.37943],[52.50935,13.37951],[52.50904,13.37907],[52.50898,13.37803]];
   var WALL = [[52.50843,13.37857],[52.50910,13.37818],[52.51017,13.37873],[52.51120,13.37852]];
   // order = walking order from the station side; rank = how much it earns its minutes (1 = must see)
@@ -127,10 +129,15 @@
       look: '<b>Look for:</b> the courtyard front behind the railings. It is one of the few buildings nearby that visitors in the early 1900s would recognise.' }
   ];
 
+  if (!window.L?.map) {
+    window.bwToolMapStart = startToolMap;
+    window.bwToolMapPlaces = STOPS;
+    return;
+  }
   var map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([52.5098, 13.3790], 17);
   map.options.bwBrowse = true;
   (window.bwToolMaps = window.bwToolMaps || []).push(map);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  window.bwToolTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   L.polygon(OCTAGON, { color: '#1B5E20', weight: 3, fillColor: '#C5E1A5', fillOpacity: .28 }).addTo(map);
   L.polyline(WALL, { color: '#E63946', weight: 3, dashArray: '8 6' }).addTo(map);
   var layer = L.layerGroup().addTo(map);

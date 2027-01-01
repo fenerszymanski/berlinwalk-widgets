@@ -52,16 +52,29 @@
 <link rel="preload" href="../js/tool-data.js" as="script">
 <style>html[data-bw-ui] body > [data-bw-waiting], html[data-bw-ui] [data-bw-loader][hidden], html[data-bw-ui] [data-bw-loader] button[hidden] {display:none!important}</style>
 <script defer src="../js/tool-figure.js"></script>
+<style>
+.whm-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:0 0 5px; gap:4px; min-height:44px; }
+#whmMessage { font-size:14px; line-height:1.45; color:#123d18; font-weight:600; flex:1 1 124px; }
+#whmClear { background:#fff; border:1px solid #647663; color:#123d18; border-radius:8px; font:inherit; font-size:14px; font-weight:700; padding:7px 12px; min-height:44px; }
+#whmClear[hidden],.whm-set[hidden] { display:none !important; }
+.whm-lookup { margin-bottom:2px; }
+#whmPlz[aria-invalid=true] { border-color:#9c3815; }
+@media (max-width:330px) { .whm-lookup { flex-direction:column; } .whm-lookup input { width:100%; max-width:none; } }
+</style>
 </head>
 <body>
 <div class="whm">
   <div class="whm-head">
     <h1 data-bw-heading>Berlin Water Hardness Map</h1>
-    <p>Every Berlin tap runs hard water, but not equally hard. Type your postcode or tap your area to see the official hardness range for your street and the machine settings that follow.</p>
+    <p>Enter your postcode or select an area on the map to see the local water hardness range and appliance settings.</p>
   </div>
   <div class="whm-lookup">
-    <input id="whmPlz" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 10437" aria-label="Your Berlin postcode">
+    <input list="whmCodes" aria-describedby="whmMessage" id="whmPlz" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 10437" aria-label="Your Berlin postcode">
     <button id="whmGo" type="button">Check my tap</button>
+  </div>
+  <datalist id="whmCodes"></datalist>
+  <div class="whm-line"><p id="whmMessage" role="status">Enter five digits.</p>
+    <button id="whmClear" type="button" hidden>Clear</button>
   </div>
   <p class="whm-hint">Values are Berliner Wasserbetriebe network medians per postcode. Checked on 11 September 2026.</p>
   <div class="whm-maprow">
@@ -124,7 +137,7 @@
     }
     if(sel){
       ctx.beginPath();
-      tracePaths(sel);
+      features.forEach(function(f){if(f.plz===sel.plz)tracePaths(f);});
       ctx.strokeStyle='#FFE600';
       ctx.lineWidth=3*DPR;
       ctx.stroke();
@@ -158,7 +171,7 @@
     for(var i=0;i<features.length;i++){
       var f=features[i];
       for(var p=0;p<f.polys.length;p++){
-        if(inRing([lon,lat],f.polys[p][0])) return f;
+        if(inRing([lon,lat],f.polys[p][0]) && !f.polys[p].slice(1).some(function(hole){return inRing([lon,lat],hole);})) return f;
       }
     }
     return null;
@@ -193,15 +206,41 @@
     if(f){
       var a=toX(f.gh[0]), b=toX(f.gh[1]);
       s+='<rect x="'+a+'" y="'+(y-8)+'" width="'+Math.max(b-a,4)+'" height="16" rx="8" fill="#FFE600" stroke="#123D18" stroke-width="1.5"/>';
-      s+='<text x="'+a+'" y="'+(y-32)+'" text-anchor="start" font-size="16" font-weight="700" fill="#123D18">'+f.gh[0].toFixed(1)+'</text>';
-      s+='<text x="'+b+'" y="'+(y-32)+'" text-anchor="end" font-size="16" font-weight="700" fill="#123D18">'+f.gh[1].toFixed(1)+'</text>';
+      var centre=Math.max(x0+65,Math.min(x1-65,(a+b)/2));
+      s+='<text x="'+centre+'" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="#123D18">'+f.gh[0].toFixed(1)+' to '+f.gh[1].toFixed(1)+'</text>';
     }
     document.getElementById('whmScale').innerHTML=s;
   }
 
   function fmtRange(r){return r?(String(r[0]).replace('.',',')+' to '+String(r[1]).replace('.',',')):'n/a';}
+  var inputEl=document.getElementById('whmPlz');
+  var msg=document.getElementById('whmMessage');
+  var clearEl=document.getElementById('whmClear');
+  var settings=document.querySelector('.whm-set');
+  var original=['whmTitle','whmRangeText','whmFacts','whmSetTitle','whmSetList'].map(function(id){var el=document.getElementById(id);return [el,el.innerHTML]});
+  function resetWater(message, invalid){
+    sel=null;if(bbox && DATA){drawMap();scaleSvg(null);}
+    original.forEach(function(item){item[0].innerHTML=item[1];});
+    msg.textContent=message;
+    clearEl.hidden=!inputEl.value&&!invalid;
+    inputEl.setAttribute('aria-invalid',String(!!invalid));
+    settings.hidden=!!invalid;
+    if(invalid){
+      document.getElementById('whmTitle').textContent='No postcode result';
+      document.getElementById('whmRangeText').textContent=message;
+    }
+  }
+  clearEl.addEventListener('click',function(){inputEl.value='';resetWater('Enter five digits.',false);inputEl.focus();});
+  inputEl.addEventListener('input',function(){
+    if (sel||inputEl.getAttribute('aria-invalid')==='true')resetWater('Enter five digits.',false);
+    clearEl.hidden=!inputEl.value;
+  });
   function show(f){
     sel=f; drawMap(); scaleSvg(f);
+    settings.hidden=false;
+    inputEl.setAttribute('aria-invalid','false');
+    clearEl.hidden=false;
+    msg.textContent=f.plz + ' · ' + fmtRange(f.gh) + ' °dH';
     document.getElementById('whmTitle').innerHTML=f?('Postcode '+f.plz+'<span class="whm-klass">'+(f.klass||'hart (3)')+'</span>'):'Berlin citywide';
     var upper=f?f.gh[1]:25.7;
     if(f){
@@ -222,19 +261,17 @@
   }
 
   function lookup(){
-    var v=document.getElementById('whmPlz').value.replace(/\D/g,'');
-    if(v.length<5) return;
-    var f=null;
-    for(var i=0;i<features.length;i++){ if(features[i].plz===v){f=features[i];break;} }
-    if(f){ show(f); }
-    else{
-      document.getElementById('whmTitle').textContent='Postcode '+v;
-      document.getElementById('whmRangeText').innerHTML='That postcode is outside the Berliner Wasserbetriebe data set. Inside Berlin, try the map instead; in Brandenburg, your local supplier publishes its own values.';
-    }
+    var v=inputEl.value.trim();
+    if(!/^\d{5}$/.test(v)){ resetWater('Enter a five-digit Berlin postcode, such as 10437.',true);return; }
+    var match=features.find(function(f){return f.plz===v;});
+    if(match){show(match);return;}
+    resetWater('No data for '+v+'. Check the postcode or select an area on the Berlin map.',true);
   }
 
   window.bwReadToolData('data.json').then(function(d){
     DATA=d; features=d.plz;
+    var list=document.getElementById('whmCodes');
+    Array.from(new Set(features.map(function(f){return f.plz;}))).sort().forEach(function(code){list.appendChild(new Option(code,code));});
     var minX=99,minY=99,maxX=-99,maxY=-99;
     for(var i=0;i<features.length;i++){
       var flat=[];

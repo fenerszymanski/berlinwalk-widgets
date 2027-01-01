@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<style>
+#bw-safety-compare caption { text-align:left; font-size:14px; line-height:1.5; color:#314531; padding:12px 14px; }
+#bw-safety-compare .bw-footer a { display:inline-flex; align-items:center; min-height:44px; color:#123d18; font-size:14px; font-weight:700; text-underline-offset:3px; }
+@media (max-width:520px) { #bw-safety-compare caption { display:block; } }
+</style>
 </head>
 <body>
 <div id="bw-safety-compare">
@@ -253,15 +258,16 @@
   <div class="bw-wrap">
     <div class="bw-head">
       <span class="bw-icon" aria-hidden="true">📊</span>
-      <span class="bw-kicker">European Capitals Safety Comparison</span>
+      <span class="bw-kicker">How safe people feel in six capitals</span>
     </div>
     <div class="bw-body">
       <table>
+        <caption>Numbeo survey results, checked in December 2026. A higher score means respondents felt safer. The survey measures perceptions and does not count crimes reported to police.</caption>
         <thead>
           <tr>
-            <th>City</th>
-            <th>Safety Score</th>
-            <th>Crime Level</th>
+            <th scope="col">City</th>
+            <th scope="col">Safety index</th>
+            <th scope="col">Perceived crime</th>
           </tr>
         </thead>
         <tbody>
@@ -272,8 +278,8 @@
                 Amsterdam
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score safe">69.9 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label safe">Low</span></td>
+            <td data-label="Safety index"><span class="bw-score safe">69.9 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label safe">Low</span></td>
           </tr>
           <tr class="highlight">
             <td data-label="City">
@@ -282,8 +288,8 @@
                 Berlin
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score safe">55.3 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label moderate">Moderate</span></td>
+            <td data-label="Safety index"><span class="bw-score safe">55.3 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label moderate">Moderate</span></td>
           </tr>
           <tr>
             <td data-label="City">
@@ -292,8 +298,8 @@
                 Rome
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score moderate">53.1 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label moderate">Moderate</span></td>
+            <td data-label="Safety index"><span class="bw-score moderate">53.1 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label moderate">Moderate</span></td>
           </tr>
           <tr>
             <td data-label="City">
@@ -302,8 +308,8 @@
                 London
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score moderate">45.1 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label moderate">Moderate</span></td>
+            <td data-label="Safety index"><span class="bw-score moderate">45.1 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label moderate">Moderate</span></td>
           </tr>
           <tr>
             <td data-label="City">
@@ -312,8 +318,8 @@
                 Brussels
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score moderate">44.3 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label moderate">Moderate</span></td>
+            <td data-label="Safety index"><span class="bw-score moderate">44.3 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label moderate">Moderate</span></td>
           </tr>
           <tr>
             <td data-label="City">
@@ -322,14 +328,14 @@
                 Paris
               </div>
             </td>
-            <td data-label="Safety Score"><span class="bw-score moderate">41.7 / 100</span></td>
-            <td data-label="Crime Level"><span class="bw-label moderate">Moderate</span></td>
+            <td data-label="Safety index"><span class="bw-score moderate">41.7 / 100</span></td>
+            <td data-label="Perceived crime"><span class="bw-label moderate">Moderate</span></td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="bw-footer">
-      <strong>Source:</strong> Numbeo Europe crime and safety index by city, checked December 2026. Higher safety score = safer city. In this set Berlin scores above Rome, London, Brussels and Paris, and below Amsterdam.
+      <a href="https://www.numbeo.com/crime/indices_explained.jsp" target="_blank" rel="noopener">How Numbeo calculates these scores</a>
     </div>
   </div>
 </div>
