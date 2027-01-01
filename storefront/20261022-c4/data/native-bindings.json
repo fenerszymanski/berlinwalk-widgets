@@ -6619,5 +6619,21 @@
       "68b24616-6616-444d-9cda-542e54683e0c",
       "00000000-000000-000000-000000000001"
     ]
+  },
+  {
+    "wixProductId": "c50c4290-40f1-4ece-af28-462d192ff02b",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
+  },
+  {
+    "wixProductId": "28e4ef9a-aefb-41be-8da5-4397cd72aa23",
+    "nativeProductType": "digital",
+    "nativeCategoryIds": [
+      "02d24409-01f2-4b00-b24d-d762d74a4fb6",
+      "00000000-000000-000000-000000000001"
+    ]
   }
 ]

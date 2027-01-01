@@ -49037,5 +49037,51 @@
       }
     },
     "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an ink line style, not a particular window.</p>"
+  },
+  {
+    "id": "dl-fox-on-the-ringbahn",
+    "name": "Fox on the Ringbahn Printable",
+    "place": "Ringbahn · Winter night",
+    "image": "fox-on-the-ringbahn-fullart.jpg",
+    "alt": "Linocut style picture of a red fox crossing a snowy S-Bahn track at night, in black, white and orange: old apartment houses behind it with one lit window, snowflakes, bare trees and the RINGBAHN, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a linocut style, not a particular spot on the Ring.</p><p>Place facts: <a href=\"https://www.izw-berlin.de/de/pressemitteilung/stadtfuchs-und-landfuchs-genetische-analysen-zeigen-unterschiedliche-fuchs-populationen-in-und-um-berlin-auf.html\">Leibniz-IZW, city foxes and railway lines</a>; <a href=\"https://berlin.t-online.de/region/berlin/id_101073496/berlin-verletzte-und-humpelnde-fuechse-gesichtet-iwz-klaert-auf.html\">t-online with Leibniz-IZW, fox calls in January</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "fox-on-the-ringbahn-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "fox-on-the-ringbahn-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "c50c4290-40f1-4ece-af28-462d192ff02b"
+  },
+  {
+    "id": "dl-railway-mushroom-plate",
+    "name": "Railway Mushroom Plate Printable",
+    "place": "Pilzkonzept · The mushroom plan",
+    "image": "railway-mushroom-plate-fullart.jpg",
+    "alt": "Engraving style picture of one large mushroom made of railways: tracks as gills, two steam trains around the cap, a small station at the top of the stem, a brick tunnel as the stem, branching rails as roots and the PILZKONZEPT, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in an old botanical plate style, not an official drawing or a map of the network.</p><p>Place facts: <a href=\"https://www.railwaygazette.com/news/1997/06/01/mushroom-concept-will-transform-berlin\">Railway Gazette, the mushroom concept (1997)</a>; <a href=\"https://www.signalarchiv.de/Meldungen/10001644\">signalarchiv.de, why the station stands where the lines cross</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "railway-mushroom-plate-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "railway-mushroom-plate-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "28e4ef9a-aefb-41be-8da5-4397cd72aa23"
   }
 ]

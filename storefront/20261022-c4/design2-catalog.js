@@ -221,7 +221,7 @@ export const HOME_THEMES=[
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
     potsdamer-strasse-deco nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
-    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus old-u-bahn-bauhaus landwehrkanal-rain-night heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
+    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus old-u-bahn-bauhaus landwehrkanal-rain-night fox-on-the-ringbahn railway-mushroom-plate heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco
     elevated-railway-1925 evening-tram-1924
@@ -266,7 +266,7 @@ export const HOME_THEMES=[
     coffee-by-the-lake-1923
     laptop-boar-2020 shoe-fox-2020 almost-a-lioness-2023 rainy-day-crayfish-2017
     berlin-0317-berlin-fox berlin-0317-landwehrkanal
-    berlin-canal-swans berlin-teufelssee-picnic im-sumpf-night viktoriapark-watercolour landwehrkanal-rain-night berlin-cherry-blossom-birds
+    berlin-canal-swans berlin-teufelssee-picnic im-sumpf-night viktoriapark-watercolour landwehrkanal-rain-night fox-on-the-ringbahn berlin-cherry-blossom-birds
     berlin-water-map berlin-lime-leaf-map
     berlin-ab-hier-zu-zweit
     one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-spree-wave record-crate-teufelsberg pool-locker-key-ring tram-turning-loop green-bridge-in-moonlight garden-shed-bookends open-air-park-cinema lakeside-wave-cinema
